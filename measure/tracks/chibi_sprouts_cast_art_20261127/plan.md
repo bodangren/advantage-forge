@@ -25,6 +25,13 @@ The gate set is fixed. The orchestrator adds no gate.
 
 The track changes no asset source, no script, no test, no preset, and no shipped file.
 
+## PM decisions of 2026-11-27 (owner PM)
+
+| #   | Decision        | Rule                                                                                                                                                                                                                                        |
+| --- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Foot-row line   | The cut-out check allows 4 px at the foot row. Dad and Grandpa (6 px) and Lily (9 px) exceed it. The task accepts that one check line for them, records the arithmetic and `bounds.min[1]`, and keeps one 900 ppm folder (spec decision f). |
+| 2   | Sprite verifier | The sprite verifier stays a scratch file under `/tmp/opencode`, as Mom's track did. Each task record names its path.                                                                                                                        |
+
 ## Role brief template
 
 Every task brief carries these lines:
@@ -44,7 +51,7 @@ Every task brief carries these lines:
 
 ## Phase 1: The worktree and the three adults
 
-- [ ] T0 Measure: Create the worktree and prove the five baseline builds.
+- [x] T0 Measure: Create the worktree and prove the five baseline builds.
   - Command: `git worktree add /home/daniebo/Desktop/forge-worktrees/sprouts-cast-art -b
 chibi-sprouts-cast-art master`, run from the main checkout. Record the base commit and
     `git worktree list`.
@@ -66,6 +73,43 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     and its log.
   - Note: the last lit render replaces the GLB and `stats.json` of its asset. The hash pair is taken
     after that render.
+  - Result (2026-11-27, owner PM): done. Worktree `/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art`
+    on branch `chibi-sprouts-cast-art`, base commit `b69f46a4e63404e695b875c32460df915b1010a6`,
+    node `v24.19.0`. `git worktree add` exited 0 and `node_modules` links to the main checkout's
+    `node_modules`. All fifteen commands exited 0 in the final pass. Each command ran through the
+    heavy runner with `HEAVY_MIN_AVAIL_MB=1500`.
+  - Result: the five GLB SHA-256 sums equal the cast record. Dad
+    `896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61`; Grandma
+    `95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b`; Grandpa
+    `9994ff971eb5af19b17ac4f464e29e71b3dbe0eee4699024a0b05b75ae6d7a50`; Tom
+    `3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000`; Lily
+    `fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d`.
+  - Result: the five stable stats projections equal the cast record. Dad
+    `19eba13496778ff03d57cb92c4ccf0592f0888175fec7e351de123fe25756494`; Grandma
+    `0edfe64317b2b1ae4e940677ddab17c2b0a514e3d082e05d0ee752ee63634b67`; Grandpa
+    `c80900021f99fb872a2944f39ffba836287be65912c1716d48d06720e22f79bc`; Tom
+    `9776ad8174f88f91b7292db2afcb80871ff2afcbda7c3f0f743858b2dcd46e83`; Lily
+    `613ca8417caa5023f229ccc271c5798bbc97fe9ca464b2c2fde540d12d5658aa`. The projection script is
+    `/tmp/opencode/stable-stats-projection.mjs`.
+  - Result: the raw `stats.json` hashes, for traceability only, are Dad
+    `bd1c4738a72f1e9be308caf7d90c0546ef7b43fe57be2138526e28817beb5c09`; Grandma
+    `f3d65994a21f4216a75776e290942ac364ba3b332305f3e299cf3a0aaf809cff`; Grandpa
+    `29e88905acaa6cb1121f92880f6688bbbe1acb9ab485fc4e68219bb3a6527a41`; Tom
+    `f43dbbde78725993d7488c0d7e27219865e4b069aa47b5a73c5daee3c98d04ab`; Lily
+    `ccee3306dd03da192d77eb4356bbaf1d97d0d5050bed74b8215801a8bdb79aea`.
+  - Result: the build and bounds lines are Dad 51,623 triangles, `1.547` m; Grandma 50,430 triangles,
+    `1.588` m; Grandpa 50,427 triangles, `1.507` m; Tom 41,529 triangles, `1.090` m; Lily 51,352
+    triangles, `1.067` m. The `bounds.min[1]` values are Dad `-0.007`, Grandma `-0.005`, Grandpa
+    `-0.007`, Tom `-0.002` and Lily `-0.010` m.
+  - Result: `measure/runs/chibi_sprouts_cast_art_20261127/t0-baseline.json` holds the facts and
+    `t0-log.txt` holds the command lines and key output lines.
+  - Result: the first pass gave four non-zero exits and three empty logs. The stdout write to the log
+    under `/tmp/opencode` failed with `errno -122 EDQUOT`, because `/tmp` is a tmpfs mounted with
+    usrquota. The asset output in the worktree was written. Grandma, Grandpa and Tom were rebuilt and
+    re-rendered with logs in the worktree `out/t0-logs/`; every command exited 0 and no hash changed.
+  - Result: the worktree holds only this plan, the run record and the run log outside the new `out/`
+    tree. The main checkout's track file is unchanged, and no file was written to the main checkout's
+    `out/` or the cast worktree's `out/`.
 
 - [ ] T1 Measure: Dad, the cut-out and the idle sprite.
   - Asset: `sprout-dad-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
