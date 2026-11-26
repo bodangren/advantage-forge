@@ -216,7 +216,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     `3cd8582a1cd6a5d0c5a154e84d87f2d7fb29de98` and base commit
     `41458a54a0282af2e062a1ed8a213f71856d7a40` each equal
     `git log -1 --format=%H -- <path>`. The figure is 1403 px and the cell is 128 px.
-  - Closed by commit `PENDING_T1_T3_COMMIT` (this plan, the three judge records).
+  - Closed by commit `9e0156320ee4812da74560935c01042a3509018b` (this plan, the three judge records).
 
 - [x] T2 Measure: Grandma, the cut-out and the idle sprite.
   - Asset: `sprout-grandma-kim` on `assets/parts/humanoid-kim.ts`. Adult table. Her bun sits above
@@ -301,7 +301,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     `git log -1 --format=%H -- assets/sprout-grandma-kim.ts` is
     `b73f7104e3461cc9dfa57a5f1e5ef67c615f525a`, the commit
     `feat(chibi_sprouts_cast): grandma look remediation round 3`. The judge record holds it.
-  - Closed by commit `PENDING_T1_T3_COMMIT` (this plan, the three judge records).
+  - Closed by commit `9e0156320ee4812da74560935c01042a3509018b` (this plan, the three judge records).
 
 - [x] T3 Measure: Grandpa, the cut-out and the idle sprite.
   - Asset: `sprout-grandpa-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
@@ -388,7 +388,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     `git log -1 --format=%H -- assets/sprout-grandpa-kim.ts` is
     `78be77a2af409704e5d132018d4d4c30e6e85169`, the commit
     `feat(chibi_sprouts_cast): grandpa adult variant`. The judge record holds it.
-  - Closed by commit `PENDING_T1_T3_COMMIT` (this plan, the three judge records).
+  - Closed by commit `9e0156320ee4812da74560935c01042a3509018b` (this plan, the three judge records).
 
 - [ ] T4 Measure: The Phase 1 gate.
   - Done-when: the T0 baseline holds; the three cut-outs and the three sprite sets pass decision (e),
