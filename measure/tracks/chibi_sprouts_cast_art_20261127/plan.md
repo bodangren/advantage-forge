@@ -111,7 +111,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     tree. The main checkout's track file is unchanged, and no file was written to the main checkout's
     `out/` or the cast worktree's `out/`.
 
-- [~] T1 Measure: Dad, the cut-out and the idle sprite.
+- [x] T1 Measure: Dad, the cut-out and the idle sprite.
   - Asset: `sprout-dad-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
   - Commands, through the heavy runner, in this order:
 
@@ -196,8 +196,29 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     light mouth, and the hair mass reads as a dark cap.
   - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
     checkout's `out/` or the cast worktree's `out/`. The judge record is not written by this role.
+  - Result (2026-11-27, judge write): the judge record is
+    `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-dad-kim.json`. Route
+    `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`, family nvidia, round 1, verdict `pass`, pass
+    line 7.5. Scores: cut-out identity 9, cut-out proportion 8, sprite identity 8.5, sprite
+    proportion 8, sprite face reads 7.5. Faults: the sprite face details are small and barely
+    legible at 128 px; the cut-out face is stylized differently from the drawing (rectangular brows,
+    wide flat face); the hair is blocky and flat compared with the drawing.
+  - Result: the foot-row line is accepted for Dad under PM decision 1. `bounds.min[1]` is `-0.007` m.
+    Arithmetic: 0.007 x 900 = 6.3 px; the lowest opaque row 1490 minus the foot row 1484 is 6 px; the
+    check allows 4 px. No other line of his fails. The judge's hands note is the base slab and holds
+    nothing.
+  - Result: the judge inputs re-verified at the close. Cut-out
+    `3522ad0916cdc44e6b59a4117cef5f03d672333f31ddfe4213d7db3b68877843`; static `preview.png`
+    `2e8919c7080d1b2b46108fca63393b4ed3c408ee230b496f12f713f220735748`; idle `metrics.json`
+    `d9faf96eb7b05ffb52f9f3c2303a35b4b68a9c5b7561ad9224aae19b5dab9ee7`; delivered GLB
+    `896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61`; base file
+    `769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268`. Asset commit
+    `3cd8582a1cd6a5d0c5a154e84d87f2d7fb29de98` and base commit
+    `41458a54a0282af2e062a1ed8a213f71856d7a40` each equal
+    `git log -1 --format=%H -- <path>`. The figure is 1403 px and the cell is 128 px.
+  - Closed by commit `PENDING_T1_T3_COMMIT` (this plan, the three judge records).
 
-- [~] T2 Measure: Grandma, the cut-out and the idle sprite.
+- [x] T2 Measure: Grandma, the cut-out and the idle sprite.
   - Asset: `sprout-grandma-kim` on `assets/parts/humanoid-kim.ts`. Adult table. Her bun sits above
     the projected crown; the cut-out canvas must hold it.
   - The commands, checks, done-when, and record are those of T1, with `sprout-grandma-kim`.
@@ -258,8 +279,31 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     small mouth, and the white bun reads as the highest shape.
   - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
     checkout's `out/` or the cast worktree's `out/`. The judge record is not written by this role.
+  - Result (2026-11-27, judge write): the judge record is
+    `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-grandma-kim.json`. Route
+    `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`, family nvidia, round 1, verdict `pass`, pass
+    line 7.5. Scores: cut-out identity 9, cut-out proportion 8.5, sprite identity 9, sprite
+    proportion 8.5, sprite face reads 8. Faults: the cut-out face is rounder and simpler than the
+    drawing's expressive face; the cardigan knit texture is lost in the cut-out; the sprite face at
+    128 px reads weakly.
+  - Result: the foot-row line does not apply to Grandma. Her line was `ok` in the production pass,
+    and her lowest row 1488 is 4 px below the foot row 1484, which the check allows.
+  - Result: the judge inputs re-verified at the close. Cut-out
+    `4766936fd96ef0168d1ec76ee37cee87dc4a50adc3bafa403f6947566832b1e9`; static `preview.png`
+    `b05fa258f1846d5d9da99bc608d731da43c276e9fa6e030c8f264c11b6f382b7`; idle `metrics.json`
+    `b1f0f5d136ae07c7a3ca307d5a73c233470e5c52f32f29ffb1b6c521a9fcd8c9`; delivered GLB
+    `95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b`; base file
+    `769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268`. Base commit
+    `41458a54a0282af2e062a1ed8a213f71856d7a40` equals
+    `git log -1 --format=%H -- assets/parts/humanoid-kim.ts`.
+  - Result: the production line above names asset commit `3cd8582a...`. That value is Dad's commit
+    and is wrong for Grandma. This line supersedes it:
+    `git log -1 --format=%H -- assets/sprout-grandma-kim.ts` is
+    `b73f7104e3461cc9dfa57a5f1e5ef67c615f525a`, the commit
+    `feat(chibi_sprouts_cast): grandma look remediation round 3`. The judge record holds it.
+  - Closed by commit `PENDING_T1_T3_COMMIT` (this plan, the three judge records).
 
-- [~] T3 Measure: Grandpa, the cut-out and the idle sprite.
+- [x] T3 Measure: Grandpa, the cut-out and the idle sprite.
   - Asset: `sprout-grandpa-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
   - The commands, checks, done-when, and record are those of T1, with `sprout-grandpa-kim`.
   - Note: his lowest point is -0.007 m, which is 6 px at 900 px per metre. The foot-row line is
@@ -321,6 +365,30 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     mouth reads as a red smile, and the white brow and moustache marks read on the S cell.
   - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
     checkout's `out/` or the cast worktree's `out/`. The judge record is not written by this role.
+  - Result (2026-11-27, judge write): the judge record is
+    `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-grandpa-kim.json`. Route
+    `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`, family nvidia, round 1, verdict `pass`, pass
+    line 7.5. Scores: cut-out identity 9, cut-out proportion 8.5, sprite identity 9, sprite
+    proportion 8.5, sprite face reads 8. Faults: the white side hair is a blocky bald cap with side
+    blocks instead of fluffy tufts; the collar is a flat light-green rectangle instead of a V-neck
+    collared shirt; the sprite face details are small at 128 px.
+  - Result: the foot-row line is accepted for Grandpa under PM decision 1. `bounds.min[1]` is
+    `-0.007` m. Arithmetic: 0.007 x 900 = 6.3 px; the lowest opaque row 1490 minus the foot row 1484
+    is 6 px; the check allows 4 px. No other line of his fails.
+  - Result: the judge inputs re-verified at the close. Cut-out
+    `fd2f8aa6bf1ff0df6eaa3f2930371c41df006e0711c74adba07c4ed3cfc309d2`; static `preview.png`
+    `cd45fc628286f4b619ed52f64b78ba06b9f03603ddaaab3cd49e8d55dfbdf9e4`; idle `metrics.json`
+    `c7836a21c277cda3a026a3a1374b2fff063455a74b9ef90d47dc75970f3df08f`; delivered GLB
+    `9994ff971eb5af19b17ac4f464e29e71b3dbe0eee4699024a0b05b75ae6d7a50`; base file
+    `769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268`. Base commit
+    `41458a54a0282af2e062a1ed8a213f71856d7a40` equals
+    `git log -1 --format=%H -- assets/parts/humanoid-kim.ts`.
+  - Result: the production line above names asset commit `3cd8582a...`. That value is Dad's commit
+    and is wrong for Grandpa. This line supersedes it:
+    `git log -1 --format=%H -- assets/sprout-grandpa-kim.ts` is
+    `78be77a2af409704e5d132018d4d4c30e6e85169`, the commit
+    `feat(chibi_sprouts_cast): grandpa adult variant`. The judge record holds it.
+  - Closed by commit `PENDING_T1_T3_COMMIT` (this plan, the three judge records).
 
 - [ ] T4 Measure: The Phase 1 gate.
   - Done-when: the T0 baseline holds; the three cut-outs and the three sprite sets pass decision (e),

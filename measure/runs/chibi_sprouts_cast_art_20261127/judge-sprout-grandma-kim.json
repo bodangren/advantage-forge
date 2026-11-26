@@ -1,0 +1,41 @@
+{
+  "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "family": "nvidia",
+  "red_family": "not applicable (no code)",
+  "green_family": "not applicable (no code)",
+  "asset_path": "assets/sprout-grandma-kim.ts",
+  "asset_commit": "b73f7104e3461cc9dfa57a5f1e5ef67c615f525a",
+  "asset_sha256": "b7885d0d6dc0c18ff9d5147f4a4ea2b5422c2cec963afd8bff8edf990aafeb13",
+  "base_path": "assets/parts/humanoid-kim.ts",
+  "base_commit": "41458a54a0282af2e062a1ed8a213f71856d7a40",
+  "base_sha256": "769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268",
+  "delivered_glb_path": "out/sprout-grandma-kim/sprout-grandma-kim.glb",
+  "delivered_glb_sha256": "95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b",
+  "cutout_path": "out/chibi-sprouts/redesign/cutout/sprout-grandma-kim/front.png",
+  "cutout_sha256": "4766936fd96ef0168d1ec76ee37cee87dc4a50adc3bafa403f6947566832b1e9",
+  "cutout_identity": 9,
+  "cutout_proportion": 8.5,
+  "cutout_comment": "The cut-out reads as Grandma with the white bun, sage-green jacket and skirt; her face is rounder and simpler than the expressive drawing, and the cardigan knit texture is lost in the cut-out.",
+  "sprite_preview_path": "out/sprout-grandma-kim/sprites/preview.png",
+  "sprite_preview_sha256": "b05fa258f1846d5d9da99bc608d731da43c276e9fa6e030c8f264c11b6f382b7",
+  "sprite_metrics_path": "out/sprout-grandma-kim/sprites/idle/metrics.json",
+  "sprite_metrics_sha256": "b1f0f5d136ae07c7a3ca307d5a73c233470e5c52f32f29ffb1b6c521a9fcd8c9",
+  "sprite_identity": 9,
+  "sprite_proportion": 8.5,
+  "sprite_face_reads": 8,
+  "sprite_comment": "The 128 px sprite keeps Grandma's identity and proportion, but the face reads weakly at 128 px.",
+  "round": 1,
+  "verdict": "pass",
+  "pass_line": 7.5,
+  "judged_at": "2026-11-27",
+  "judged_inputs": [
+    "out/chibi-sprouts/redesign/cutout/sprout-grandma-kim/front.png",
+    "out/sprout-grandma-kim/sprites/preview.png"
+  ],
+  "faults": [
+    "cut-out face rounder and simpler than the drawing's expressive face",
+    "cardigan knit texture lost in the cut-out",
+    "sprite face at 128 px reads weakly"
+  ],
+  "note": "The judge read the cut-out front.png and the static sprite preview.png only. The hands are the base slab and hold nothing, so they are not a fault. Round 1 is the only round. Every score is 7.5 or more, so the verdict is pass."
+}
