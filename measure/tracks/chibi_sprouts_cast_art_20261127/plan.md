@@ -111,7 +111,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     tree. The main checkout's track file is unchanged, and no file was written to the main checkout's
     `out/` or the cast worktree's `out/`.
 
-- [ ] T1 Measure: Dad, the cut-out and the idle sprite.
+- [~] T1 Measure: Dad, the cut-out and the idle sprite.
   - Asset: `sprout-dad-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
   - Commands, through the heavy runner, in this order:
 
@@ -136,6 +136,66 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
   - Note: the cut-out check walks the whole folder. The first run holds Dad alone; later runs hold
     more figures. The task reads one line per figure.
   - Note: a failing score on the accepted shape stops the task and reports to the PM (decision l).
+  - Result (2026-11-27, production role): the production part is done. This role is
+    `opencode-go/deepseek-v4.1-flash`, family deepseek. The judge is a separate role and did not run
+    here; the judge input is `/tmp/opencode/judge-cast-art-dad-brief.md`. All six commands exited 0
+    except `cutout-check`, which exits 1 on the foot-row line only (PM decision 1). Every textured
+    command ran through `HEAVY_MIN_AVAIL_MB=1500 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>'`. Logs are in
+    `out/t1-logs/` in the worktree, because `/tmp` gave EDQUOT at T0.
+  - Result: the commands in order, through the heavy runner. `./forge cutout sprout-dad-kim --out
+    out/chibi-sprouts/redesign/cutout --views front --ppm 900 --canvas 1024x1500` exited 0 and
+    wrote the cut-out and the manifest (ppm 900, canvas 1024 x 1500, elevation 0, footPoint 512,
+    1484). `./forge sprites sprout-dad-kim --clip idle --cell` exited 0. `./forge sprites
+    sprout-dad-kim` exited 0. The build line is 51,623 triangles, `0.421 x 1.547 x 0.315` m. The
+    asset sets `texture: false`, so the build line reads `texture none (vertex colors)` and the
+    delivered GLB keeps the T0 `--fast` hash.
+  - Result: cut-out `out/chibi-sprouts/redesign/cutout/sprout-dad-kim/front.png` is 429,873 bytes,
+    1024 x 1500, figure rows 88..1490, height 1403 px, SHA-256
+    `3522ad0916cdc44e6b59a4117cef5f03d672333f31ddfe4213d7db3b68877843`.
+  - Result: `node scripts/cutout-check.mjs out/chibi-sprouts/redesign/cutout` exited 1 and printed
+    `FAIL sprout-dad-kim/front.png  1024x1500 soft 5048 edge 4679 worstDrop 93% rows 88..1490 cols
+    322..701  lowest opaque row 1490, foot row 1484` then `result fail`. The only problem is the
+    foot-row line, so decision (f) and PM decision 1 apply. Arithmetic: `bounds.min[1]` is `-0.007`
+    m; 0.007 x 900 = 6.3 px; lowest opaque row 1490 - foot row 1484 = 6 px; the check allows 4 px.
+  - Result: `node /tmp/opencode/verify-cutout.mjs <cut-out>` exited 0: size 1024 x 1500, outer 1 px
+    ring 0 opaque pixels, 0 alpha-0 pixels holding colour, 1 alpha component, figure rows 88..1490.
+    The corners are transparent. This script did not exist at T0; it is new, scratch, under
+    `/tmp/opencode`, and not in git.
+  - Result: the sprite static set `out/sprout-dad-kim/sprites/` holds 8 direction frames
+    (E, N, NE, NW, S, SE, SW, W) at 128 x 128, `preview.png` (151,733 bytes, SHA-256
+    `2e8919c7080d1b2b46108fca63393b4ed3c408ee230b496f12f713f220735748`), `sheet.png` and
+    `metrics.json`. The animated set `sprites/idle/` holds 64 frames (8 directions x 8 frames),
+    `sheet.png` (316,538 bytes), `preview.png` (357,611 bytes), `idle.gif` (295,575 bytes) and
+    `metrics.json` (5,878 bytes, SHA-256
+    `d9faf96eb7b05ffb52f9f3c2303a35b4b68a9c5b7561ad9224aae19b5dab9ee7`). `metrics.json` reports
+    size 128, clip `idle`, frames 8, directions 8, pivot 64, 111.
+  - Result: `/tmp/opencode/verify-sprouts-art.mjs` did not exist at T0. This role wrote it from the
+    T14 practice and it checks the 128 x 128 static set, the empty outer ring of every frame, one
+    alpha component per frame, the 64 frame idle set, `sheet.png`, `preview.png`, `idle.gif`, and
+    the `metrics.json` size 128 and clip idle. It is scratch, under `/tmp/opencode`, and not in git.
+    `node /tmp/opencode/verify-sprouts-art.mjs out/sprout-dad-kim/sprites sprout-dad-kim` exited 0
+    with `static sprout-dad-kim: 8 frames`, `idle sprout-dad-kim: 64 frames`, `metrics
+    sprout-dad-kim: size 128 clip "idle" directions 8 frames 8 pivot [64,111]` and `result ok`.
+  - Result: the five hashes. Cut-out `3522ad0916cdc44e6b59a4117cef5f03d672333f31ddfe4213d7db3b68877843`;
+    static `preview.png` `2e8919c7080d1b2b46108fca63393b4ed3c408ee230b496f12f713f220735748`; idle
+    `metrics.json` `d9faf96eb7b05ffb52f9f3c2303a35b4b68a9c5b7561ad9224aae19b5dab9ee7`; delivered GLB
+    `out/sprout-dad-kim/sprout-dad-kim.glb` 2,020,416 bytes,
+    `896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61`; base file
+    `assets/parts/humanoid-kim.ts` `769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268`.
+    Asset commit `3cd8582a1cd6a5d0c5a154e84d87f2d7fb29de98`; base commit
+    `41458a54a0282af2e062a1ed8a213f71856d7a40`.
+  - Result: my look at the cut-out with `read`. One line: a standing boy-faced adult in a red plaid
+    open shirt over a white tee, blue jeans and brown boots, dark hair cap, big eyes, thick brows and
+    an open smile. Second line: the figure fills the canvas with clean edges; the hands are two thin
+    hanging slabs of curled fingers, which the base provides and the brief tells the judge to
+    ignore.
+  - Result: my look at `sprites/preview.png` with `read`. One line: eight 3x cells show the same
+    figure from S to SE, with the red plaid, white tee, blue jeans and brown boots in every cell.
+    Second line: at 128 px the face still reads as two dark eyes under a black brow bar with a small
+    light mouth, and the hair mass reads as a dark cap.
+  - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
+    checkout's `out/` or the cast worktree's `out/`. The judge record is not written by this role.
 
 - [ ] T2 Measure: Grandma, the cut-out and the idle sprite.
   - Asset: `sprout-grandma-kim` on `assets/parts/humanoid-kim.ts`. Adult table. Her bun sits above
