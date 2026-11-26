@@ -2,49 +2,93 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GAME_LOADS, gameBudgetErrors, editionModelIndex, modelEditionOf, MODEL_PACKS, packVersion, modelPackSchema, unboundModelKeys, type ModelPack } from '../../../src/apk3d/contracts/index.js';
+import {
+  GAME_LOADS,
+  gameBudgetErrors,
+  editionModelIndex,
+  modelEditionOf,
+  MODEL_PACKS,
+  packVersion,
+  modelPackSchema,
+  unboundModelKeys,
+  type ModelPack,
+} from '../../../src/apk3d/contracts/index.js';
 import { createI18n } from '../../../src/apk3d/i18n/catalog.js';
 import { briefing } from '../../../src/games/magic-defense/briefing.js';
 import { FILES_2D, MODELS_3D, manifest } from '../../../src/games/magic-defense/manifest.js';
 import strings from '../../../src/games/magic-defense/strings.en.js';
 import { MONSTER_KINDS } from '../../../src/games/magic-defense/core/index.js';
-import { HEROES } from '../../../src/games/shared/battle/stage2d.js';
-import { vaultModels } from '../../../src/games/shared/battle/stage3d.js';
 import { STORY } from './helpers.js';
 
-const readPack = (id: string): ModelPack => modelPackSchema.parse(JSON.parse(readFileSync(join(process.cwd(), 'demo', 'public', 'packs', id, packVersion(id), 'pack.json'), 'utf8')));
+const readPack = (id: string): ModelPack =>
+  modelPackSchema.parse(
+    JSON.parse(
+      readFileSync(join(process.cwd(), 'demo', 'public', 'packs', id, packVersion(id), 'pack.json'), 'utf8'),
+    ),
+  );
+
+/** The c2 look: four ramparts on grass, a far hill ridge, skeleton mages, fireballs, and the student. */
+const C2_MODELS_3D = [
+  'avatar-base',
+  'fireball',
+  'grass-ground',
+  'hill-slope',
+  'rampart',
+  'skeleton-mage',
+] as const;
+const C2_FILES_2D = [
+  'avatar-base.cast',
+  'avatar-base.idle',
+  'background.magic-defense',
+  'fireball.fly',
+  'prop.grass-ground',
+  'prop.hill-slope',
+  'prop.rampart',
+  'skeleton-mage.attack',
+  'skeleton-mage.death',
+  'skeleton-mage.hit',
+  'skeleton-mage.idle',
+] as const;
 
 describe('manifest', () => {
   it('is a valid story-mode turn game for both renderers', () => {
-    expect(manifest).toMatchObject({ id: 'magic-defense', inputMode: 'practice', simulation: 'turn', renderers: ['three', 'phaser'] });
+    expect(manifest).toMatchObject({
+      id: 'magic-defense',
+      inputMode: 'practice',
+      simulation: 'turn',
+      renderers: ['three', 'phaser'],
+    });
     expect(manifest.needs.vocabulary).toBe(4);
     expect(manifest.briefingKey).toBe('magicDefense.briefing');
     expect(manifest.requiredAssetBindings).toEqual([...FILES_2D]);
     expect(manifest.requiredModelBindings).toEqual([...MODELS_3D]);
   });
 
-  it('lists the packs of real models and binds every model the stage names', () => {
+  it('lists the c2 models and binds every model from the listed packs', () => {
+    expect([...MODELS_3D].sort()).toEqual([...C2_MODELS_3D].sort());
+    expect(manifest.packs).not.toContain('sunken-vault');
     const known = new Set<string>([...Object.keys(MODEL_PACKS), 'sunken-vault']);
     expect(manifest.packs.every((p) => known.has(p))).toBe(true);
-    const wanted = [...vaultModels(), ...HEROES, ...MONSTER_KINDS];
-    expect(wanted.filter((n) => !MODELS_3D.includes(n))).toEqual([]);
-    const edition = modelEditionOf(Object.fromEntries(manifest.packs.map((id) => [id, readPack(id)])), manifest.requiredModelBindings);
+    const edition = modelEditionOf(
+      Object.fromEntries(manifest.packs.map((id) => [id, readPack(id)])),
+      manifest.requiredModelBindings,
+    );
     expect(unboundModelKeys(edition, manifest.requiredModelBindings)).toEqual([]);
     const index = editionModelIndex(edition);
     expect(manifest.requiredModelBindings.filter((k) => !index.path(k))).toEqual([]);
   });
 
-  it('the proposed model load (models only, no hero in the list) fits the 6 MB game budget', () => {
-    const load = { models: MODELS_3D.filter((m) => !(HEROES as readonly string[]).includes(m)), hero: true };
+  it('the proposed c2 model load fits the 6 MB game budget', () => {
+    const load = { models: C2_MODELS_3D.filter((m) => m !== 'avatar-base'), hero: true };
     const packs = Object.fromEntries(manifest.packs.map((id) => [id, readPack(id)]));
     expect(gameBudgetErrors('magic-defense', load, packs)).toEqual([]);
     const registered = GAME_LOADS['magic-defense'];
     if (registered) expect(registered.hero).toBe(true);
   });
 
-  it('the 2D files cover the party and both monsters', () => {
-    for (const kind of MONSTER_KINDS) expect(FILES_2D.some((f) => f.startsWith(`${kind}.`))).toBe(true);
-    for (const hero of HEROES) expect(FILES_2D).toContain(`${hero}.attack`);
+  it('lists the c2 sprites and baked background, not the Monster Encounters files', () => {
+    expect([...FILES_2D].sort()).toEqual([...C2_FILES_2D].sort());
+    expect(FILES_2D).not.toContain('background.monster-encounters');
   });
 });
 

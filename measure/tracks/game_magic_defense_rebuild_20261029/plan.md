@@ -364,14 +364,48 @@ Phase 1 is closed, so the first task below is ready for Red.
 Roles: Red writes the failing view tests. Green builds both views, runs the QC bot, renders the
 frames, updates the design, and sends the report.
 
-- [ ] Task: Write the failing view tests (Red).
+- [~] Task: Write the failing view tests (Red).
   Owned paths: `tests/games/magic-defense/manifest.test.ts` and a new
   `tests/games/magic-defense/scene.test.ts`.
   Test these rows: no file in `src/games/magic-defense/` imports
   `src/games/shared/battle/stage3d.ts` or `src/games/shared/battle/stage2d.ts`; `MODELS_3D` and
   `FILES_2D` list the models and the sprites of the picked look; `FILES_2D` does not list
   `background.monster-encounters`.
+  Red c2 contract: `MODELS_3D` holds `avatar-base`, `fireball`, `grass-ground`, `hill-slope`,
+  `rampart`, and `skeleton-mage`. `FILES_2D` holds `background.magic-defense`, the three prop
+  stills, `fireball.fly`, the avatar idle and cast clips, and the skeleton mage idle, attack, hit,
+  and death clips. The shared `view/scene.ts` contract holds four castles in one x-ordered row,
+  the far ridge, four mages, the foreground avatar, the missile height, the side camera, and the
+  sunset. The spec gives no numeric camera or palette values. The tests check the stated side-view
+  and warm-sunset invariants without invented float tolerances.
   Run `VIEW_TEST_COMMAND`. Record the failing result. Commit the tests alone, by explicit paths.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base `8e5e893dba276cd65b2294eaaeb61e96314bc506`,
+    phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+  - Command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'`.
+    Exit code: 1. The raw log is `measure/runs/game_magic_defense_rebuild_20261029/red-views-vitest.log`.
+    Every failure is an `AssertionError`. No collection error occurred. All other selected tests passed.
+  - Failing case `manifest > lists the c2 models and binds every model from the listed packs`:
+    `MODELS_3D` still holds the Sunken Vault models.
+  - Failing case `manifest > the proposed c2 model load fits the 6 MB game budget`:
+    the listed packs do not hold `fireball`, `grass-ground`, `hill-slope`, `rampart`, or `skeleton-mage`.
+  - Failing case `manifest > lists the c2 sprites and baked background, not the Monster Encounters files`:
+    `FILES_2D` still holds the party, the old monsters, and `background.monster-encounters`.
+  - Failing case `c2 scene architecture > V1: no Magic Defense file imports stage3d or stage2d`:
+    `view/game.ts` and `view/hud.ts` import `stage3d.js`; `view2d/game.ts` imports `stage2d.js`.
+  - Failing case `c2 scene architecture > the 3D view uses the shared core, event driver, and c2 scene contract`:
+    `view/game.ts` does not import `SCENE_LAYOUT` from `./scene.js`.
+  - Failing case `c2 scene architecture > the 2D view uses the same core, event driver, and c2 scene contract`:
+    `view2d/game.ts` does not import `SCENE_LAYOUT` from `../view/scene.js`.
+  - Failing case `c2 scene architecture > the 2D projection uses the Magic Defense background`:
+    `BACKGROUND_FILE` still equals `background.monster-encounters`.
+  - Failing case `c2 scene architecture > the shared 3D layout puts four castles in a row under a side camera and sunset`:
+    `src/games/magic-defense/view/scene.ts` does not exist.
+  - Prettier check: `node_modules/.bin/prettier --check tests/games/magic-defense/manifest.test.ts tests/games/magic-defense/scene.test.ts`.
+    Exit code: 0.
+  - Type check: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'`.
+    Exit code: 2. Total diagnostics: 51. Owned diagnostics: 0 in `src/games/magic-defense/` and 0 in
+    `tests/games/magic-defense/`. The raw log is
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-tsc.log`.
 - [ ] Task: Build the 3D view on the picked look (Green).
   Owned paths: `src/games/magic-defense/view/`, `manifest.ts`, `briefing.ts`, and `strings.en.ts`.
   Show the plain, the castles, the far ridge, and the skeleton mages.
