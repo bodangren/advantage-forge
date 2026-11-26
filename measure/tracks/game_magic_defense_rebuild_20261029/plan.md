@@ -364,7 +364,7 @@ Phase 1 is closed, so the first task below is ready for Red.
 Roles: Red writes the failing view tests. Green builds both views, runs the QC bot, renders the
 frames, updates the design, and sends the report.
 
-- [~] Task: Write the failing view tests (Red).
+- [x] Task: Write the failing view tests (Red). Test commit `72be75e1`.
   Owned paths: `tests/games/magic-defense/manifest.test.ts` and a new
   `tests/games/magic-defense/scene.test.ts`.
   Test these rows: no file in `src/games/magic-defense/` imports
