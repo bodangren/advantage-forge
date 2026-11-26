@@ -390,7 +390,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     `feat(chibi_sprouts_cast): grandpa adult variant`. The judge record holds it.
   - Closed by commit `9e0156320ee4812da74560935c01042a3509018b` (this plan, the three judge records).
 
-- [ ] T4 Measure: The Phase 1 gate.
+- [x] T4 Measure: The Phase 1 gate.
   - Done-when: the T0 baseline holds; the three cut-outs and the three sprite sets pass decision (e),
     decision (h), and decision (j); each judge input of spec "The gate check of the judge inputs" is
     verified at the gate HEAD; the three records hold no open blocking finding; the three records sit
@@ -399,6 +399,36 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     pair, the cut-out check lines, the sprite metrics lines, and the phase diff.
   - Note: no panel, no sheet, and no source change. A failing line returns the named character to its
     task.
+  - Result (2026-11-27, orchestrator): phase acceptance PASS at gate HEAD
+    `291f54e8fe627d032c1c03f8e00e0f6ea34b9c0f`. The role record is
+    `measure/runs/chibi_sprouts_cast_art_20261127/phase-acceptance-p1-291f54e8.json` with status
+    `pass`, no blocking finding, `confidence` `high`, and `retry_recommendation` `none`.
+  - Result: the phase base is `b69f46a4e63404e695b875c32460df915b1010a6`. The phase diff holds six
+    commits and seven paths: this plan, `measure/generated/status.md`, the three judge records, the
+    T0 JSON and the T0 log. It holds no source, script, test, filter, or registry change.
+  - Result: the three verdicts are `pass`: Dad 9/8/8.5/8/7.5, Grandma 9/8.5/9/8.5/8, Grandpa
+    9/8.5/9/8.5/8. Every score is 7.5 or more. The cut-out hashes, sprite preview hashes,
+    `metrics.json` hashes, asset commits, base commit `41458a54a0282af2e062a1ed8a213f71856d7a40`,
+    and base file hash `769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268` all equal
+    their record values at the gate HEAD. The three cut-outs are 1024 x 1500 and 1403, 1431 and
+    1362 px tall. The three sprite sets hold 8 static frames and 64 idle frames, 128 x 128, and
+    `metrics.json` reports size 128 and clip `idle`.
+  - Result: the two nonblocking findings of the role record, copied:
+    - F1 [Nit] phase-acceptance: Prettier fails on the current plan, but the plan at the phase base
+      passes. T8 owns the formatting gate. Do not record this as a pre-existing failure at phase
+      creation.
+    - F2 [Nit] phase-acceptance: The judge records omit `audited_head_sha`, which section 1 of the
+      strategy names. Each record has every spec field and its input hashes and commits match the
+      current HEAD. Record the judge HEAD in subsequent records.
+  - Result: the foot-row line is accepted for Dad and Grandpa under PM decision 1. `bounds.min[1]` is
+    `-0.007` m for both. Arithmetic: 0.007 x 900 = 6.3 px; the lowest opaque row 1490 minus the foot
+    row 1484 is 6 px; the check allows 4 px. Grandma's line is `ok` at 4 px. No other figure's line
+    fails. The two failing lines are `FAIL sprout-dad-kim/front.png ... lowest opaque row 1490, foot
+    row 1484` and `FAIL sprout-grandpa-kim/front.png ... lowest opaque row 1490, foot row 1484`.
+  - Result: `./measure/generate.sh` exits 0 at the gate and writes four Measure facts.
+    `./measure/doctor.sh` exits 1 on one archived broken link only,
+    `out/storytime-review/muse-cast/teacher-kim-sheet.png`, which T8 owns.
+  - Note: no panel, no sheet, no source change, and no file outside the track record changed.
 
 ## Phase 2: The two children
 
@@ -439,13 +469,18 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     track, an archived track, or an open debt entry is recorded with its owner and does not fail
     this gate. A line that names this track fails it.
 
-- [b] T9 Measure: Record the PM's answer. deferred:pm trigger: event the PM answers. Human gate.
+- [ ] T9 Measure: Record the five judge passes as the acceptance.
+  - PM decision 2026-11-27 (owner PM): "The PM accepts each character when its look judge passes at
+    7.5 or higher. No other PM answer is needed." The rule replaces the former PM wait. No PM answer
+    and no `deferred:pm` line applies.
   - The handoff names: the ten delivery files with their paths, sizes, and SHA-256 sums; the five
     judge records; the five scores; the cut-out check lines; the sprite metrics lines; the worktree
     and branch; and the fact that no customer-facing claim is made.
-  - Done-when: this plan holds the handoff date, the PM's word, and the next step.
-  - Record: an approval opens the closeout. A change list names each character and returns it to its
-    task. A reshape request is a new track, because this track changes no source (decision l).
+  - Done-when: T8 passes and the five judge records each read `pass` at 7.5 or more. This task then
+    closes `[x]` and its result is the five judge records. `./measure/generate.sh` exits 0.
+  - Record: the five judge record paths, the five scores, and the handoff date.
+  - Note: a change list names each character and returns it to its task. A reshape request is a new
+    track, because this track changes no source (decision l). The closeout follows this task.
 
 ## Known limits
 
