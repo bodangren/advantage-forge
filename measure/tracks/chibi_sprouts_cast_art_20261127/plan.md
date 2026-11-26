@@ -197,12 +197,67 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
   - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
     checkout's `out/` or the cast worktree's `out/`. The judge record is not written by this role.
 
-- [ ] T2 Measure: Grandma, the cut-out and the idle sprite.
+- [~] T2 Measure: Grandma, the cut-out and the idle sprite.
   - Asset: `sprout-grandma-kim` on `assets/parts/humanoid-kim.ts`. Adult table. Her bun sits above
     the projected crown; the cut-out canvas must hold it.
   - The commands, checks, done-when, and record are those of T1, with `sprout-grandma-kim`.
   - Note: her lowest point is -0.005 m, which is 4 px at 900 px per metre. The foot-row line is
     expected to pass, as it did for Mom.
+  - Result (2026-11-27, production role): the production part is done. This role is
+    `opencode-go/deepseek-v4.1-flash`, family deepseek. The judge is a separate role and did not run
+    here; the judge input is `/tmp/opencode/judge-cast-art-grandma-brief.md`. The three Forge
+    commands and both verifiers exited 0. `cutout-check` exits 1 through Dad's foot-row line only;
+    Grandma's own line is `ok`. Logs are in `out/t2-logs/`.
+  - Result: the commands in order, through the heavy runner. `./forge cutout sprout-grandma-kim
+    --out out/chibi-sprouts/redesign/cutout --views front --ppm 900 --canvas 1024x1500` exited 0.
+    `./forge sprites sprout-grandma-kim --clip idle --cell` exited 0. `./forge sprites
+    sprout-grandma-kim` exited 0. The build line is 50,430 triangles, `0.428 x 1.588 x 0.345` m,
+    `texture none (vertex colors)`. The folder manifest still holds ppm 900, canvas 1024 x 1500,
+    elevation 0, footPoint 512, 1484, and now two `files` entries.
+  - Result: cut-out `out/chibi-sprouts/redesign/cutout/sprout-grandma-kim/front.png` is 348,842
+    bytes, 1024 x 1500, figure rows 58..1488, height 1431 px, SHA-256
+    `4766936fd96ef0168d1ec76ee37cee87dc4a50adc3bafa403f6947566832b1e9`. The figure height is
+    measured from the alpha channel.
+  - Result: `node scripts/cutout-check.mjs out/chibi-sprouts/redesign/cutout` exited 1 and printed
+    `ok   sprout-grandma-kim/front.png  1024x1500 soft 4644 edge 4182 worstDrop 51% rows 58..1488
+    cols 318..705`, next to Dad's accepted foot-row line, then `result fail`. Grandma's line holds
+    no problem. Her lowest row 1488 is 4 px below the foot row 1484, and the check allows 4 px, so
+    decision (f) is not needed for her. Arithmetic: `bounds.min[1]` is `-0.005` m; 0.005 x 900 =
+    4.5 px, which rounds to 4 px and passes.
+  - Result: `node /tmp/opencode/verify-cutout.mjs <cut-out>` exited 0: size 1024 x 1500, outer 1 px
+    ring 0 opaque pixels, 0 alpha-0 pixels holding colour, 1 alpha component, figure rows 58..1488.
+    The bun sits inside the top edge with 58 rows clear above it, so the canvas holds it.
+  - Result: the sprite static set `out/sprout-grandma-kim/sprites/` holds 8 direction frames at
+    128 x 128, `preview.png` (150,506 bytes, SHA-256
+    `b05fa258f1846d5d9da99bc608d731da43c276e9fa6e030c8f264c11b6f382b7`), `sheet.png` and
+    `metrics.json`. The animated set `sprites/idle/` holds 64 frames (8 directions x 8 frames),
+    `sheet.png` (280,937 bytes), `preview.png` (321,684 bytes), `idle.gif` (266,607 bytes) and
+    `metrics.json` (5,863 bytes, SHA-256
+    `b1f0f5d136ae07c7a3ca307d5a73c233470e5c52f32f29ffb1b6c521a9fcd8c9`). `metrics.json` reports
+    size 128, clip `idle`, frames 8, directions 8, pivot 64, 111.
+  - Result: `node /tmp/opencode/verify-sprouts-art.mjs out/sprout-grandma-kim/sprites
+    sprout-grandma-kim` exited 0 with `static sprout-grandma-kim: 8 frames`, `idle
+    sprout-grandma-kim: 64 frames`, `metrics sprout-grandma-kim: size 128 clip "idle" directions 8
+    frames 8 pivot [64,111]` and `result ok`.
+  - Result: the five hashes. Cut-out
+    `4766936fd96ef0168d1ec76ee37cee87dc4a50adc3bafa403f6947566832b1e9`; static `preview.png`
+    `b05fa258f1846d5d9da99bc608d731da43c276e9fa6e030c8f264c11b6f382b7`; idle `metrics.json`
+    `b1f0f5d136ae07c7a3ca307d5a73c233470e5c52f32f29ffb1b6c521a9fcd8c9`; delivered GLB
+    `out/sprout-grandma-kim/sprout-grandma-kim.glb`,
+    `95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b`; base file
+    `assets/parts/humanoid-kim.ts` `769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268`.
+    Asset commit `3cd8582a1cd6a5d0c5a154e84d87f2d7fb29de98`; base commit
+    `41458a54a0282af2e062a1ed8a213f71856d7a40`.
+  - Result: my look at the cut-out with `read`. One line: an older woman in a sage-green buttoned
+    jacket and a green knee-length skirt, white hair in a high bun, brown slip-on shoes, rounded
+    cheeks with blush. Second line: the eyes, thin grey brows and a small closed mouth read at full
+    size, the bun clears the top edge, and the hands are the base's two thin finger slabs.
+  - Result: my look at `sprites/preview.png` with `read`. One line: eight 3x cells show the same
+    figure with the white bun, green jacket and skirt and brown shoes in every direction.
+    Second line: at 128 px the face reads on the S and SW cells as two dark eyes, a blush line and a
+    small mouth, and the white bun reads as the highest shape.
+  - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
+    checkout's `out/` or the cast worktree's `out/`. The judge record is not written by this role.
 
 - [ ] T3 Measure: Grandpa, the cut-out and the idle sprite.
   - Asset: `sprout-grandpa-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
