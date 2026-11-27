@@ -1158,8 +1158,8 @@ frames, updates the design, and sends the report.
     nonblocking. ADV-V9 (native answers enabled during feedback) DECLINE to tech debt, a nit
     that needs a core change. ADV-V10 (2D mount and destroy cycles leave resize listeners)
     DECLINE to tech debt, nonblocking. No committed Red test changed.
-- [~] Task: Move the compact breakpoint so every width keeps all controls inside the viewport (Green). Routed from Review A A-R10-1 and Review C C-R10-1. Owned paths: `src/games/magic-defense/view/magic-defense.css` and this plan.
-  Keep the one-row layout where it fits. Move the two-row breakpoint (now `max-width: 359px`)
+- [x] Task: Move the compact breakpoint so every width keeps all controls inside the viewport (Green). Implementation commit `b15a36ba1079f21c0571e8052f129cd99aeecffa`. Routed from Review A A-R10-1 and Review C C-R10-1. Owned paths: `src/games/magic-defense/view/magic-defense.css` and this plan.
+  Keep the one-row layout where it fits. Move the two-row breakpoint (it was `max-width: 359px`)
   so the full 44 px Sound target fits at 360-361 px without layer scroll. Owned test pin:
   `tests/games/magic-defense/views-compact-boundary.test.ts` (Red, this round).
   - The pin plays right casts until the longest Thai label (`การทำงานเป็นทีม`) is held,
@@ -1185,6 +1185,53 @@ frames, updates the design, and sends the report.
     advances synchronously at dispatch but the card re-renders only after the cast
     presentation, so the next click landed on the stale card while answers were locked and
     every width timed out. The pin now waits for the card prompt text to change instead.
+  - The measurement. The live probe `green-r14-status-probe.mjs` measures the one-row status
+    bar of the 3D view at the start of a round and in the settled play state with the longest
+    Thai label held. Both states give the same row: the place chip from x=10 to x=72, the
+    castles meter to x=209, the storm button to x=261, the Story button to x=313, and the
+    Sound button to x=365. The row therefore needs 355 px of content. The bar keeps a 10 px
+    inset on each side, so the one-row layout needs 365 px of viewport for the Sound button
+    and 375 px for the button to sit inside the bar. Raw logs: `green-r14-status-probe-before.log`
+    and `green-r14-status-probe-after.log`.
+  - The fix. The two-row rule moves from `max-width: 359px` to `max-width: 374px`. Every width
+    where the one-row bar does not fit now uses the two-row grid, and the one-row layout stays
+    from 375 px up. The rule keeps the layer marker, so the shared kit CSS and every other game
+    stay unchanged. The layer keeps `overflow: hidden` with the `overflow: clip` fallback.
+    Implementation commit `b15a36ba1079f21c0571e8052f129cd99aeecffa`.
+  - The gates. The targeted pin `views-compact-boundary.test.ts` exits 0
+    (`green-r14-targeted.log`). The Red rerun before the fix exits 1 with the same two failures
+    (`green-r14-red-rerun.log`). The ADV-V7 regression `views-adversarial-compact.test.ts`
+    exits 0 (`green-r14-adv-v7.log`). The selected `VIEW_TEST_COMMAND` exits 0
+    (`green-r14-view-tests.log`). The wider command `vitest run tests/apk3d tests/games
+    tests/old-browser tests/host --maxWorkers=1` exits 0 (`green-r14-wide-tests.log`).
+    Prettier on `magic-defense.css` exits 0 (`green-r14-prettier.log`). The type check exits 2
+    with the Red baseline of 51 total diagnostics and 0 owned (`green-r14-tsc.log`).
+  - The QC bot. `scripts/apk3d-shot.ts both --game magic-defense` exits 0 for the 3D view, and
+    the same command with `--2d` exits 0 for the 2D view. Each run ends with `diagnostics none`
+    and `errors none` at 390x844, 844x390 and 1280x720 (`green-r14-qc-3d.log`,
+    `green-r14-qc-2d.log`). The probe `green-r14-qc-probe.mjs` exits 0 at 360x640 and 320x480
+    in both views, with the wrong spell and the storm in every run (`green-r14-qc-probe.log`).
+  - The live probes. `probe-regress-r11.mjs` exits 0: the host and the layer keep the scroll at
+    zero, and no control, mage, or tag collides at 390x844, 844x390 and 1280x720
+    (`green-r14-live-probe.log`). `probe-isolation-r12.mjs` exits 0: the Magic Defense layer
+    reads `overflow: clip` and the Monster Encounters layer reads `overflow: visible`
+    (`green-r14-isolation-probe.log`).
+  - The frames. The probe `green-r14-frames.mjs` saves the status bar at 320x480, 359x480,
+    360x480, 361x480, 374x640, 375x640 and 390x640, and the QC frames at 360x640 and 320x480
+    in both views. The files are the `views/green-r14-*.png` frames, with their SHA-256 in
+    `views/SHA256-r14.txt`. The two-row layout runs from 320 px to 374 px, and the one-row
+    layout from 375 px up. Every server and browser of the probes and the QC runs was closed.
+  - New debt, not fixed in this round. DEBT-R10-THAI-RESIZE: one live resize from 360x640 to
+    390x844 places the longest Thai tag at x=-20.25..138.75, while a fresh 390x844 mount places
+    it at x=10..169. Review C C-R10-3 found it. The tag placement is outside this breakpoint
+    change, so it stays as tech debt for the owner of the tag placement. The 320 px DOM order
+    against the row order (Review C C-R10-2) stays tech debt as well.
+  - Dispositions. A-R10-1 FIX. C-R10-1 FIX, the same visible control contract as A-R10-1.
+    C-R10-2 DECLINE: the 320 px tab order keeps the DOM order, and every control stays inside
+    the viewport, so the nit stays as tech debt. C-R10-3 DECLINE: it is recorded above as
+    DEBT-R10-THAI-RESIZE.
+  - No committed Red test changed. The Phase 1 core, the shared kit CSS `src/apk3d/hud/hud.css`,
+    and every other game source stayed as they were.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
