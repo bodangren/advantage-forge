@@ -733,6 +733,36 @@ frames, updates the design, and sends the report.
     three sizes logged one wrong cast, a storm, `diagnostics none`, and `errors none`. Logs:
     `green-r5-qc-3d.log` and `green-r5-qc-2d.log`.
   - No committed Red test or Phase 1 core file changed. No shared source file changed in this round.
+- [x] Task: Pin game-level pause suppression for the 2D controls (Red). Test commit: pending (this commit).
+  Owned paths: `tests/games/magic-defense/views-overlay.test.ts` and this plan.
+  Review C at b3b68e62 fails with F15: the factory pauses the Phaser game before the scene pause
+  event can fire, so game-only pause leaves the 2D DOM controls active (Enter activated mute
+  while paused). Pin: the view subscribes to synchronous game-level pause/resume events in
+  addition to the scene events (teardown on shutdown), and a pure unit test with a fake game
+  event emitter fires pause on the game (not the scene) and asserts the controls go
+  disabled/inert and resume restores them. Tests only; no `src/` edit.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base `b3b68e62ea2c58dda01177807f10d3fbe9d4c1c5a`,
+    phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+  - Command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout
+    -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+    tests/apk3d/budget.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed, 11 passed (12)`.
+    `Tests: 4 failed, 271 passed (275)`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r5-vitest.log` (not committed).
+  - Every failure is an `AssertionError` (4 occurrences). No failure is a `TypeError` or a
+    collection error, and no unhandled rejection remains. All other selected tests pass.
+  - The 4 failing cases: game-level pause subscription, game-level teardown on shutdown, game
+    pause (not scene pause) disables with resume restoring, shutdown disconnects game-level
+    listeners. The unit harness mounts the real `createGameConfig` with a fake scene, fake DOM,
+    and a fake game event emitter; the scene-pause guard still passes.
+  - Prettier check exit 0 on the extended test file (`plan.md` keeps its pre-existing drift).
+  - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
+    `tests/games/magic-defense/`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r5-tsc.log` (not committed).
+- [~] Task: Fix game-level pause suppression for the 2D controls (Green). Routed from Review C F15;
+  the orchestrator owns the fix brief. Owned paths: `src/games/magic-defense/view2d/` and the
+  browser evidence (pause without reader at 390x844, then resume). Subscribe to the synchronous
+  game-level pause/resume events in addition to the scene events, combine game and scene pause
+  with reader state, keep storm readiness, and remove both listeners on cleanup.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
