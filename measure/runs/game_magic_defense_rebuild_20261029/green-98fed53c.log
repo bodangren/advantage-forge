@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: b48474b4b635b91fa9f5fd0eb9b1c0d558750cc8 (implementation); 98fed53c4609e8ab11cac146de20bbbdd7e789c0 (plan evidence); this log commit follows
+tests_run: adversarial regression views-adversarial-compact.test.ts exit 1 (5 assertions) before, exit 0 after; VIEW_TEST_COMMAND exit 0 (15 files, 314 tests); wider tests/apk3d tests/games tests/old-browser tests/host exit 0; prettier on magic-defense.css exit 0; tsc exit 2 with 51 total and 0 owned diagnostics; QC bot 3D exit 0 and 2D exit 0; probe-regress-r11 exit 0; probe-isolation-r12 exit 0
+files_changed: src/games/magic-defense/view/magic-defense.css; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; measure/runs/game_magic_defense_rebuild_20261029/green-r13-*, green-provisional-r13.log, views/green-r13-*.png, views/SHA256-r13.txt
+plan_updates: no [~] Green task was open; the ADV-V7 evidence sits under the [x] remediation task "Scope the Magic Defense scroll-clip rule" (plan-evidence commit 98fed53c). The PM-report task stays [ ].
+known_failures: none for ADV-V7. The role gate reports one expected failure, the open PM-report task.
+handoff: ADV-V7 fixed in magic-defense.css only: overflow: clip on .apk3d-layer.md-game (blocks focus scrolling of the layer) and a max-width 359px two-row grid for .md-status so Sound ends at 310 px. src/apk3d/hud/hud.css, other games and every test file are unchanged. Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506, role base 67f9791c63306ed21eb5b75833a4114c2c1d4a79, Green HEAD 98fed53c4609e8ab11cac146de20bbbdd7e789c0 before this log commit. New files: probe green-r13-status-probe.mjs, green-r13-frames-320.mjs, 15 frames views/green-r13-*.png with SHA256-r13.txt. Tab order is the DOM order; the storm button sits visually below its tab position at 320 px (note for UX review). Declined to tech debt by the orchestrator brief: ADV-V8 (2x font plus safe-area overflow, nonblocking), ADV-V9 (nit: native answers enabled during feedback, no core change), ADV-V10 (2D mount and destroy cycles leave resize listeners, nonblocking). Re-run the adversarial and UX reviews on the new HEAD.
+dispositions: ADV-V7=FIX; ADV-V8=DECLINE; ADV-V9=DECLINE; ADV-V10=DECLINE
+END_MEASURE_AGENT_RESULT
