@@ -88,6 +88,8 @@ const answers = () => {
 
 /** The status controls and the projected mages, with the Thai tags. */
 const hudGeometry = async (threeUrl) => {
+  // The page must not be scrolled: the numbers below are viewport coordinates.
+  window.scrollTo(0, 0);
   const rect = (el) => {
     const r = el.getBoundingClientRect();
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, w: r.width, h: r.height };
@@ -128,7 +130,18 @@ const hudGeometry = async (threeUrl) => {
       });
     }
   }
+  const de = document.documentElement;
   return {
+    scroll: {
+      x: window.scrollX,
+      y: window.scrollY,
+      docScrollWidth: de.scrollWidth,
+      docClientWidth: de.clientWidth,
+      bodyScrollWidth: document.body.scrollWidth,
+      bodyClientWidth: document.body.clientWidth,
+    },
+    hudRect: rect(document.querySelector('.apk3d-hud') ?? document.body),
+    canvasRect: canvasRect ? { left: canvasRect.left, top: canvasRect.top, right: canvasRect.right, bottom: canvasRect.bottom } : null,
     tags,
     controls,
     mages,
@@ -237,11 +250,13 @@ try {
       await captureStage(page);
       await page.waitForSelector('.md-tag', { timeout: 180000 });
       await playToLabel(page);
-      await page.waitForTimeout(1200);
+      // The answer card slides in over 0.3 s; wait for it to settle before measuring.
+      await page.waitForTimeout(2500);
       const data = await page.evaluate(hudGeometry, THREE_URL);
       await page.screenshot({ path: frame(`3d-hud-${w}x${h}`) });
       console.log(
-        `HUD ${w}x${h} label=${THAI} tags=${JSON.stringify(data.tags.map((t) => ({ text: t.text, left: t.left, top: t.top, right: t.right, bottom: t.bottom })))} ` +
+        `HUD ${w}x${h} label=${THAI} scroll=${JSON.stringify(data.scroll)} hud=${JSON.stringify(data.hudRect)} canvas=${JSON.stringify(data.canvasRect)} ` +
+          `tags=${JSON.stringify(data.tags.map((t) => ({ text: t.text, left: t.left, top: t.top, right: t.right, bottom: t.bottom })))} ` +
           `controls=${JSON.stringify(data.controls.map((c) => ({ sel: c.sel, left: c.left, top: c.top, right: c.right, bottom: c.bottom })))} ` +
           `mages=${JSON.stringify(data.mages)} ` +
           `controlCollisions=${JSON.stringify(data.controlCollisions)} mageCollisions=${JSON.stringify(data.mageCollisions)} tagCollisions=${JSON.stringify(data.tagCollisions)}`,
