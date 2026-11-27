@@ -432,7 +432,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
 
 ## Phase 2: The two children
 
-- [~] T5 Measure: Tom, the cut-out and the idle sprite.
+- [x] T5 Measure: Tom, the cut-out and the idle sprite.
   - Asset: `sprout-tom-kim` on `assets/parts/humanoid-kim-child.ts`. Child table.
   - The commands, checks, done-when, and record are those of T1, with `sprout-tom-kim`.
   - Note: his height is 1.090 m, which is 981 px at 900 px per metre. His lowest point is -0.002 m,
@@ -500,8 +500,26 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     top tuft.
   - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
     checkout's `out/`. The judge record is not written by this role.
+  - Result (2026-11-27, judge write): the judge record is
+    `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-tom-kim.json`. Route
+    `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`, family nvidia, round 1, verdict `pass`, pass
+    line 7.5. Scores: cut-out identity 9, cut-out proportion 8.5, sprite identity 8.5, sprite
+    proportion 8, sprite face reads 8. Faults: the sprite face details are small at 128 px and the
+    brows and mouth are faint but readable; the cut-out hair is blockier and less swept than the
+    drawing; the cut-out face is flatter and simpler than the drawing's expressive cheeks and open
+    smile.
+  - Result: the record was checked against the live files and git with
+    `/tmp/opencode/verify-judge-record.mjs`, which exited 0. Every field holds, the asset commit
+    `58c66c25e8020c5bd948cc3a67c6a975d9cd74d0` and the base commit
+    `1e1d3ab7a13445f9c58f129521c03a400310ea4c` equal `git log -1`, and the asset, base, GLB, cut-out,
+    preview and `metrics.json` hashes equal the files. The record had no `audited_head_sha` field,
+    which strategy section 1 names. The field was added with the judge HEAD
+    `f9fa7583d7b4355aac6649c6ae672345cceffad5`. No score was changed.
+  - Evidence: production commit `d93f0432d2286b09e4bdf03aa5f9d4759c4c5c59`; judge record
+    `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-tom-kim.json`, verdict `pass`,
+    scores 9, 8.5, 8.5, 8, 8.
 
-- [~] T6 Measure: Lily, the cut-out and the idle sprite.
+- [x] T6 Measure: Lily, the cut-out and the idle sprite.
   - Asset: `sprout-lily-kim` on `assets/parts/humanoid-kim-child.ts`. Child table, hair slot.
   - The commands, checks, done-when, and record are those of T1, with `sprout-lily-kim`.
   - Note: her height is 1.067 m, which is 960 px at 900 px per metre. Her lowest point is -0.010 m,
@@ -572,6 +590,24 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     reads as a clean helmet shape and never covers the mouth.
   - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
     checkout's `out/`. The judge record is not written by this role.
+  - Result (2026-11-27, judge write): the judge record is
+    `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-lily-kim.json`. Route
+    `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`, family nvidia, round 1, verdict `pass`, pass
+    line 7.5. Scores: cut-out identity 9, cut-out proportion 9, sprite identity 9, sprite
+    proportion 8.5, sprite face reads 7.5. The face score sits on the pass line and passes.
+    Faults: the sprite face details are small and the brows are barely legible at 128 px; the cut-out
+    face is simpler than the drawing with simpler brows and less detailed eyes; the cut-out shoes are
+    slip-on with white toes while the drawing shows lace-up sneakers.
+  - Result: the record was checked against the live files and git with
+    `/tmp/opencode/verify-judge-record.mjs`, which exited 0. Every field holds, the asset commit
+    `fc22048b17dd02d31169ff192071293ee571ab3e` and the base commit
+    `1e1d3ab7a13445f9c58f129521c03a400310ea4c` equal `git log -1`, and the asset, base, GLB, cut-out,
+    preview and `metrics.json` hashes equal the files. The record had no `audited_head_sha` field,
+    which strategy section 1 names. The field was added with the judge HEAD
+    `f9fa7583d7b4355aac6649c6ae672345cceffad5`. No score was changed.
+  - Evidence: production commit `489fa5d94242670a3d4f3282d09a3c9cc9c78516`; judge record
+    `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-lily-kim.json`, verdict `pass`,
+    scores 9, 9, 9, 8.5, 7.5.
 
 - [ ] T7 Measure: The Phase 2 gate.
   - Done-when: the two cut-outs and the two sprite sets pass decision (e), decision (h), and
