@@ -32,16 +32,19 @@ type FreeRect = readonly [number, number, number, number];
 
 /** A Thai word iterator: break opportunities fall between words, never inside one. */
 type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
-const SegmenterCtor = (Intl as unknown as {
-  Segmenter?: new (locale: string, options: { granularity: 'word' }) => ThaiSegmenter;
-}).Segmenter;
+const SegmenterCtor = (
+  Intl as unknown as {
+    Segmenter?: new (locale: string, options: { granularity: 'word' }) => ThaiSegmenter;
+  }
+).Segmenter;
 
 /** Escapes a label and inserts word break opportunities at Thai word boundaries. */
 function markedText(value: string): string {
   if (!SegmenterCtor || !hasThai(value)) return esc(value);
   const segmenter = new SegmenterCtor('th', { granularity: 'word' });
   let out = '';
-  for (const part of segmenter.segment(value)) out += part.isWordLike ? `<wbr>${esc(part.segment)}` : esc(part.segment);
+  for (const part of segmenter.segment(value))
+    out += part.isWordLike ? `<wbr>${esc(part.segment)}` : esc(part.segment);
   return out;
 }
 
@@ -50,6 +53,8 @@ export class MagicHud {
   private readonly tags = new Map<string, HTMLElement>();
   /** The last placed rectangle of every tag, so one tag never covers another one. */
   private readonly placedTags = new Map<string, KeepOut>();
+  /** The size of the HUD when the tags were last placed. */
+  private placedSize = '';
   private paused = false;
   private answerLocked = false;
   private stormReady = false;
@@ -105,7 +110,9 @@ export class MagicHud {
   /** The hearts of each castle; a castle in ruins shows no heart. */
   setCastles(castles: readonly number[], max: number): void {
     // One group of hearts for each castle (a gap between the groups, no brackets: it fits a phone).
-    this.status.querySelector('[data-castles]')!.innerHTML = castles.map((h) => `<i>${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}</i>`).join('');
+    this.status.querySelector('[data-castles]')!.innerHTML = castles
+      .map((h) => `<i>${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}</i>`)
+      .join('');
   }
 
   /** The storm button shows the mana and wakes when the mana is full. */
@@ -134,12 +141,21 @@ export class MagicHud {
   // ---------------------------------------------------------------- the held missiles
 
   /** Shows the meaning of a held missile over its place (`where` gives the screen point every frame). */
-  addMissile(key: string, prompt: string, where: () => TagPoint, freeArea: () => FreeRect = () => [0, 0, 1, 1]): void {
+  addMissile(
+    key: string,
+    prompt: string,
+    where: () => TagPoint,
+    freeArea: () => FreeRect = () => [0, 0, 1, 1],
+  ): void {
     this.removeMissile(key);
     const el = document.createElement('div');
     const thai = hasThai(prompt);
     el.className = `md-tag ${thai ? 'th' : ''}`;
     el.innerHTML = `<b class="${thai ? 'th' : ''}">${markedText(prompt)}</b>`;
+    // The tag is an absolute box: without a width of its own it shrinks to the space left to
+    // the right of its left edge, so one meaning would change size with its placement, and a
+    // tag near the right edge would be measured smaller than it is drawn.
+    el.style.width = 'max-content';
     this.tags.set(key, el);
     /** The displayed status controls and progress panel are excluded tag zones. */
     const statusRects = (): KeepOut[] => {
@@ -149,7 +165,12 @@ export class MagicHud {
         for (const control of this.status.querySelectorAll(selector)) {
           const r = control.getBoundingClientRect();
           if (r.width <= 0 || r.height <= 0) continue;
-          zones.push({ left: r.left - root.left, top: r.top - root.top, right: r.right - root.left, bottom: r.bottom - root.top });
+          zones.push({
+            left: r.left - root.left,
+            top: r.top - root.top,
+            right: r.right - root.left,
+            bottom: r.bottom - root.top,
+          });
         }
       }
       return zones;
@@ -176,15 +197,28 @@ export class MagicHud {
       const minY = freeRect.top + height + cardMargin;
       const maxY = freeRect.bottom - cardMargin;
       let tagX = minX <= maxX ? Math.max(minX, Math.min(maxX, p.x)) : freeRect.left + freeWidth / 2;
-      let tagY = minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
+      let tagY =
+        minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
       // A tag never covers a status control, a projected mage, or another tag.
       const hard = [...statusRects(), ...(p.keepOut ?? [])];
+      const rootWidth = this.root.el.clientWidth;
+      const rootHeight = this.root.el.clientHeight;
+      // A new screen size starts a fresh placement: the rectangles of the other tags describe
+      // a layout the screen no longer has, so after a resize or a rotation they would hold a
+      // tag in a spot a fresh mount would not pick.
+      const size = `${rootWidth}x${rootHeight}`;
+      if (size !== this.placedSize) {
+        this.placedSize = size;
+        this.placedTags.clear();
+      }
       const soft = [...this.placedTags.entries()].filter(([other]) => other !== key).map(([, rect]) => rect);
       const hits = (rx: number, ry: number, keep: KeepOut): boolean =>
-        rx - halfWidth < keep.right && rx + halfWidth > keep.left && ry - height < keep.bottom && ry > keep.top;
+        rx - halfWidth < keep.right &&
+        rx + halfWidth > keep.left &&
+        ry - height < keep.bottom &&
+        ry > keep.top;
       const clampX = (x: number): number => (minX <= maxX ? Math.max(minX, Math.min(maxX, x)) : tagX);
       const clampY = (y: number): number => (minY <= maxY ? Math.max(minY, Math.min(maxY, y)) : tagY);
-      const rootWidth = this.root.el.clientWidth;
       const edge = Math.min(rootWidth / 2, el.offsetWidth / 2 + 8);
       const finalX = (x: number): number => Math.min(rootWidth - edge, Math.max(edge, x));
       const clear = (x: number, y: number, zones: readonly KeepOut[]): boolean =>
@@ -219,7 +253,12 @@ export class MagicHud {
       }
       el.style.maxWidth = `${Math.max(80, freeWidth - 2 * cardMargin)}px`;
       // The next tag avoids this one.
-      this.placedTags.set(key, { left: tagX - halfWidth, top: tagY - height, right: tagX + halfWidth, bottom: tagY });
+      this.placedTags.set(key, {
+        left: tagX - halfWidth,
+        top: tagY - height,
+        right: tagX + halfWidth,
+        bottom: tagY,
+      });
       return { x: tagX, y: tagY, visible: p.visible };
     };
     this.root.anchor(el, freePoint, { spread: false, keepX: true });
@@ -257,10 +296,15 @@ export class MagicHud {
     this.setActive(round.enemyId);
     const thai = hasThai(round.prompt);
     const buttons = round.choices
-      .map((c) => `<button class="opt md-spell${c.blocked ? ' blocked' : ''}" data-choice="${c.index}" ${c.blocked ? 'disabled' : ''}>${esc(c.term)}</button>`)
+      .map(
+        (c) =>
+          `<button class="opt md-spell${c.blocked ? ' blocked' : ''}" data-choice="${c.index}" ${c.blocked ? 'disabled' : ''}>${esc(c.term)}</button>`,
+      )
       .join('');
     const card = this.root.card;
-    card.show(`<div class="ask">${esc(t('castThe'))}</div><div class="prompt ${thai ? 'th' : ''}">${esc(round.prompt)}</div><div class="options md-spells">${buttons}</div>`);
+    card.show(
+      `<div class="ask">${esc(t('castThe'))}</div><div class="prompt ${thai ? 'th' : ''}">${esc(round.prompt)}</div><div class="options md-spells">${buttons}</div>`,
+    );
     card.el.onclick = (e) => {
       // A paused game (or an open reader) never casts from a hidden answer.
       if (this.paused || this.answerLocked) return;
@@ -280,7 +324,9 @@ export class MagicHud {
   /** Marks the chosen spell on the card and on the missile label, then holds a short beat. */
   async markCast(choice: number, correct: boolean): Promise<void> {
     const card = this.root.card;
-    card.el.querySelector<HTMLElement>(`[data-choice="${choice}"]`)?.classList.add(correct ? 'right' : 'wrong');
+    card.el
+      .querySelector<HTMLElement>(`[data-choice="${choice}"]`)
+      ?.classList.add(correct ? 'right' : 'wrong');
     const active = [...this.tags.values()].find((el) => el.classList.contains('active'));
     active?.classList.add(correct ? 'right' : 'failed');
     if (!correct) setTimeout(() => active?.classList.remove('failed'), 900);
@@ -291,8 +337,17 @@ export class MagicHud {
 
   // ---------------------------------------------------------------- messages
 
-  banner(key: 'rest' | 'victory' | 'storm' | null, title: string, text: string, seconds = 2.2): Promise<void> {
-    return this.root.banner.show(key ? this.t(`${key}.title`) : title, key ? this.t(`${key}.text`) : text, seconds);
+  banner(
+    key: 'rest' | 'victory' | 'storm' | null,
+    title: string,
+    text: string,
+    seconds = 2.2,
+  ): Promise<void> {
+    return this.root.banner.show(
+      key ? this.t(`${key}.title`) : title,
+      key ? this.t(`${key}.text`) : text,
+      seconds,
+    );
   }
 
   popup(at: { x: number; y: number; visible: boolean }, text: string, kind: PopKind = ''): void {
@@ -303,7 +358,11 @@ export class MagicHud {
   popupOver(text: string, kind: PopKind = 'good'): void {
     const r = this.root.card.el.getBoundingClientRect();
     const o = this.root.el.getBoundingClientRect();
-    this.root.popup({ x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, visible: true }, text, kind);
+    this.root.popup(
+      { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, visible: true },
+      text,
+      kind,
+    );
   }
 
   dispose(): void {
