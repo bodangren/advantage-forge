@@ -578,7 +578,7 @@ frames, updates the design, and sends the report.
     check, settled-card capture), A F5 (plan background size and test-strategy section 11), Review C
     F7 (settled-round QC captures, Helper-mode frames, an 844x390 touch layout), and C F9 (design
     table coordinates). C F8 and A F6 were fixed cheaply and are covered by the new Red cases.
-- [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance — deferred:pm
+- [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
