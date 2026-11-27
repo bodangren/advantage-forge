@@ -1232,6 +1232,12 @@ frames, updates the design, and sends the report.
     DEBT-R10-THAI-RESIZE.
   - No committed Red test changed. The Phase 1 core, the shared kit CSS `src/apk3d/hud/hud.css`,
     and every other game source stayed as they were.
+- [~] Task: Re-place the Thai HUD tags after every resize and rotation so they stay inside the viewport (Green). Routed from Review A DEBT-R10-THAI-RESIZE (FR-10). Owned paths: `src/games/magic-defense/view/hud.ts` and this plan. Keep every committed Red test unchanged.
+  - Red evidence (2026-11-28, role `measure-mid-red`, role base `e912decac4488c00944ae5ff98d8c6b618b31ee3`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Test commit follows; it holds only `tests/games/magic-defense/views-thai-resize.test.ts` and this plan.
+  - Targeted: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-thai-resize.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed (1)`. `Tests: 3 failed (3)`. Every failure is an `AssertionError`. No `TypeError`, timeout, or collection error occurred.
+  - The 3 failing cases: live resize 360x640 -> 390x844 keeps every Thai tag inside and matches a fresh mount (stale box 252.50..348.50 vs fresh 10.00..169.00); seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps every tag inside with no overlap (tag at -20.25..138.75, offscreen left edge); resize storm across five sizes ending at 390x844 (tag at -20.25..138.75, offscreen left edge). The storm path mounts at 320x480 and ends with the 360x640 -> 390x844 step; the earlier 1280x720 -> 390x844 ending passed at this HEAD, so the storm keeps the failing last step.
+  - `VIEW_TEST_COMMAND` exit code: 1. `Test Files: 1 failed, 16 passed (17)`. `Tests: 3 failed, 324 passed (327)`. Only `views-thai-resize.test.ts` fails; every pre-existing selected test passes.
+  - Prettier check exit 0 on the new test file. Type check exit 2 with 51 total diagnostics (the Red baseline) and 0 owned diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
