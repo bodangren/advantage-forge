@@ -1128,6 +1128,36 @@ frames, updates the design, and sends the report.
     mid-slide resize case has no fake-scene failure and stays with the live browser probe.
   - No committed Red test changed. The Phase 1 core and every other game source stayed as
     they were. The shared kit CSS `src/apk3d/hud/hud.css` was not touched.
+  - Round 13, adversarial blocker ADV-V7 (the plan held no open Green task for this round, so
+    the evidence sits under this remediation task). Implementation commit
+    `b48474b4b635b91fa9f5fd0eb9b1c0d558750cc8`, owned path
+    `src/games/magic-defense/view/magic-defense.css`. Red: the adversarial commit `67f9791c`
+    pins `tests/games/magic-defense/views-adversarial-compact.test.ts`; it failed five
+    assertions before the fix (`green-r13-red-rerun.log`). At 320x480 the five status controls
+    needed 365 px, so the Sound button ended outside the layer, and keyboard focus on it scrolled
+    the layer by 45 px (`overflow: hidden` still allows script and focus scrolling).
+  - The fix. The layer rule gains `overflow: clip` after `overflow: hidden`, which blocks every
+    scroll of the layer, so focus cannot move the card, the held meanings, or the status bar.
+    A `max-width: 359px` rule lays the status bar in a two-row grid: the place with Story and
+    Sound, then the castles with the storm button. The selectors carry the layer marker to
+    outrank the kit rule `.apk3d-hud .status`; `src/apk3d/hud/hud.css` is unchanged. The DOM and
+    tab order are unchanged; only the storm button sits one row lower than its tab position.
+    A viewport of 360 px and wider keeps the one-row layout.
+  - The regression passes (`green-r13-targeted.log`). The selected suite exits 0
+    (`green-r13-view-tests.log`). The wider suite exits 0 (`green-r13-wide-tests.log`). Prettier
+    on `magic-defense.css` exits 0 (`green-r13-prettier.log`). The type check shows the 51
+    baseline diagnostics and 0 owned (`green-r13-tsc.log`). The QC bot exits 0 for the 3D and the
+    2D view at 390x844, 844x390 and 1280x720 with `errors none` (`green-r13-qc-3d.log`,
+    `green-r13-qc-2d.log`). The live probes `probe-regress-r11.mjs` and `probe-isolation-r12.mjs`
+    exit 0: the host stays unscrolled and the Monster Encounters layer keeps `overflow: visible`
+    (`green-r13-live-probe.log`, `green-r13-isolation-probe.log`). The 320 px status layout is
+    measured by `green-r13-status-probe.mjs`. The 15 frames `views/green-r13-*.png`, with
+    `views/SHA256-r13.txt`, include 320x480 before and after Tab, 3D and 2D. Every server and
+    browser started in this round was closed.
+  - Dispositions: ADV-V7 FIX. ADV-V8 (2x font with safe-area overflow) DECLINE to tech debt,
+    nonblocking. ADV-V9 (native answers enabled during feedback) DECLINE to tech debt, a nit
+    that needs a core change. ADV-V10 (2D mount and destroy cycles leave resize listeners)
+    DECLINE to tech debt, nonblocking. No committed Red test changed.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
