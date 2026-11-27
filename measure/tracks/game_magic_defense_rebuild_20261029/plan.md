@@ -1158,6 +1158,33 @@ frames, updates the design, and sends the report.
     nonblocking. ADV-V9 (native answers enabled during feedback) DECLINE to tech debt, a nit
     that needs a core change. ADV-V10 (2D mount and destroy cycles leave resize listeners)
     DECLINE to tech debt, nonblocking. No committed Red test changed.
+- [~] Task: Move the compact breakpoint so every width keeps all controls inside the viewport (Green). Routed from Review A A-R10-1 and Review C C-R10-1. Owned paths: `src/games/magic-defense/view/magic-defense.css` and this plan.
+  Keep the one-row layout where it fits. Move the two-row breakpoint (now `max-width: 359px`)
+  so the full 44 px Sound target fits at 360-361 px without layer scroll. Owned test pin:
+  `tests/games/magic-defense/views-compact-boundary.test.ts` (Red, this round).
+  - The pin plays right casts until the longest Thai label (`การทำงานเป็นทีม`) is held,
+    then asserts at each width in {320, 336, 344, 352, 359, 360, 361, 375, 390, 400} (480 px
+    high up to 361 px wide, 640 px above): every status control (Story, Sound, storm button,
+    place chip, castles meter) stays fully inside the viewport, touch targets keep 44 px,
+    Tab through every control leaves the layer scroll at 0, and no two controls overlap.
+    The pin never asserts which layout the CSS picks, so the fix may move the breakpoint.
+  - Red evidence (role `measure-mid-red`, role base `c9dcb292`, phase base `8e5e893d`).
+    Targeted: `HEAVY_MIN_AVAIL_MB=1500 bash
+    ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+    node_modules/.bin/vitest run tests/games/magic-defense/views-compact-boundary.test.ts
+    --maxWorkers=1'` exits 1: 8 passed, 2 failed. Both failures are `AssertionError`: `sound
+    stays inside the right edge at 360px: expected 365 to be less than or equal to 360` and
+    the same at 361 px. No collection or timeout error.
+    Full `VIEW_TEST_COMMAND` exits 1: 16 files (15 passed, 1 failed), 322 passed and 2 failed
+    (324). The 314 existing selected tests pass, including the ADV-V7 regression
+    `views-adversarial-compact.test.ts`; the only failures are the two new boundary cases.
+    `node_modules/.bin/prettier --check` on the new test exits 0. The type check exits 2 with
+    the Red baseline of 51 total diagnostics and 0 owned (`src/games/magic-defense/` and
+    `tests/games/magic-defense/` clean).
+  - A first version of the pin waited for the sim round to change after each cast. The sim
+    advances synchronously at dispatch but the card re-renders only after the cast
+    presentation, so the next click landed on the stale card while answers were locked and
+    every width timed out. The pin now waits for the card prompt text to change instead.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
