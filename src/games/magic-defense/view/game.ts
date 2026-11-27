@@ -160,16 +160,23 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     hud.clearMissiles();
   };
 
-  /** Screen point of a held meaning, kept clear of the mage actor that threw it. */
+  /** Screen rectangle of a projected actor, from its real model bounds. */
+  const actorRect = (actor: Actor): { left: number; top: number; right: number; bottom: number } => {
+    const box = new THREE.Box3().setFromObject(actor.root, true);
+    const points: { x: number; y: number }[] = [];
+    for (const x of [box.min.x, box.max.x])
+      for (const y of [box.min.y, box.max.y])
+        for (const z of [box.min.z, box.max.z]) points.push(stage.screenOfPoint(new THREE.Vector3(x, y, z)));
+    const xs = points.map((p) => p.x);
+    const ys = points.map((p) => p.y);
+    return { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
+  };
+
+  /** Screen point and actor rectangles the held meaning must avoid. */
   const tagPoint = (m: MissileView, mageId: string) => () => {
     const at = stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
     const mage = mages.get(mageId);
-    if (mage) {
-      const mageAt = stage.screenOfPoint(mage.root.position.clone().add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0)));
-      // Move the tag above the mage when their rectangles overlap (clear of the actor).
-      if (Math.abs(at.x - mageAt.x) < 90 && at.y > mageAt.y - 70) return { ...at, y: mageAt.y - 70 };
-    }
-    return at;
+    return { ...at, keepOut: mage ? [actorRect(mage)] : [] };
   };
 
   let pending: Promise<void> = Promise.resolve();

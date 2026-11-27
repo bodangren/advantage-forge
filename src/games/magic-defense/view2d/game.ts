@@ -13,9 +13,9 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, type FigureSource, type Rect } from '../../../apk3d/view2d/index.js';
+import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, textureKeyOf, type FigureSource, type Rect } from '../../../apk3d/view2d/index.js';
 import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
-import { FILES_2D } from '../manifest.js';
+import { AVATAR_CLIPS_2D, FILES_2D } from '../manifest.js';
 import strings from '../strings.en.js';
 import { MagicDefensePlayer, type Presentation, type Sfx } from '../view/driver.js';
 import { SCENE_LAYOUT } from '../view/scene.js';
@@ -46,15 +46,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
   // CSS px, not FIT-scaled game px: 44 game px renders at about 36 CSS px on a portrait phone.
   const touchPx = ctx.composition?.minimumTouchTargetPx ?? 44;
-  /** Missing avatar sheets select a neutral silhouette fallback, so the view still reaches ready. */
-  const figure: FigureSource = playerFigure(ctx) ?? {
-    image: null,
-    ready: Promise.resolve(false),
-    size: 64,
-    ppm: 64,
-    origin: { x: 0.5, y: 0.85 },
-    facing: 1,
-  };
+  const launchFigure = playerFigure(ctx);
   const edition = ctx.edition;
   const seed = ctx.seed ?? Date.now() >>> 1;
   const needed = FILES_2D.filter((id) => edition.bindings[id]);
@@ -77,8 +69,26 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     // ---------------------------------------------------------------- layout: the battle and the card
     const top = 66;
     const battle: Rect = portrait ? { x: 0, y: top, width: W, height: H * 0.6 - top } : { x: 0, y: top, width: W * 0.56, height: H - top };
-    const cardArea: Rect = portrait ? { x: 10, y: H * 0.5, width: W - 20, height: H * 0.5 - 10 } : { x: W * 0.56 + 6, y: top, width: W * 0.44 - 16, height: H - top - 8 };
+    const cardArea = (): Rect => {
+      const { width, height } = scene.scale;
+      return height > width
+        ? { x: 10, y: height * 0.5, width: width - 20, height: height * 0.5 - 10 }
+        : { x: width * 0.56 + 6, y: 66, width: width * 0.44 - 16, height: height - 74 };
+    };
     scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.sunset.skyHorizon);
+    // A missing avatar sheet selects a neutral silhouette; healthy sheets keep the real texture.
+    const avatarReady = AVATAR_CLIPS_2D.every((clip) => {
+      const file = edition.pack.files[`avatar-base.${clip}`];
+      return Boolean(file) && scene.textures.exists(textureKeyOf(edition, file!.id)) === true;
+    });
+    const figure: FigureSource | null = launchFigure ?? (avatarReady ? null : {
+      image: null,
+      ready: Promise.resolve(false),
+      size: 64,
+      ppm: 64,
+      origin: { x: 0.5, y: 0.85 },
+      facing: 1,
+    });
     const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
     const stage = new MissileStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, sim.state.castles.length, figure);
 
@@ -163,7 +173,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     let place = '';
     let hearts = '';
     const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
-    const card = new Card2D(scene, () => cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top');
+    const card = new Card2D(scene, cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top', 18_000, { nativeAnswers: true });
     cardRef = card;
     card.setAnswersPaused(controlsBlocked);
     let awaiting: 'round' | null = null;
@@ -255,7 +265,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       },
       hideRound: () => card.hide(),
       async markCast(choice, correct) {
-        card.markChoice(String(choice), correct, '');
+        const active = round;
+        const rightTerm = active ? active.choices.find((c) => c.wordId === active.wordId)?.term ?? '' : '';
+        card.markChoice(String(choice), correct, rightTerm);
         const label = round ? labels.get(round.enemyId) : undefined;
         if (label) recolorTag(label, correct ? COLORS.green : 0x5a2a2a, correct ? 0xffffff : COLORS.red);
         if (correct) await card.feedback(true, `<b>${t('right')}</b>`);
@@ -291,7 +303,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         clearLabels();
         await stage.clearWave(enemies.map((e) => e.id));
       },
-      cardPopup: (value) => popup(scene, cardArea.x + cardArea.width / 2, cardArea.y + 40, value, 'good', 19_500),
+      cardPopup: (value) => {
+        const area = cardArea();
+        popup(scene, area.x + area.width / 2, area.y + 40, value, 'good', 19_500);
+      },
       sfx: (name) => audio.play(SFX[name]),
       async victory() {
         audio.music('calm');

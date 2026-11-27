@@ -11,11 +11,20 @@ import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
 import './magic-defense.css';
 
-/** A screen point of a held missile tag. */
+/** A screen rectangle to keep a held tag clear of (a projected mage actor). */
+interface KeepOut {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/** A screen point of a held missile tag, with the actors the tag must avoid. */
 interface TagPoint {
   x: number;
   y: number;
   visible: boolean;
+  keepOut?: readonly KeepOut[];
 }
 
 /** The free scene rectangle as fractions of the HUD: left, top, right, bottom. */
@@ -149,11 +158,33 @@ export class MagicHud {
       const height = el.offsetHeight;
       const minY = freeRect.top + height + cardMargin;
       const maxY = freeRect.bottom - cardMargin;
-      const y = minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
+      let tagX = minX <= maxX ? Math.max(minX, Math.min(maxX, p.x)) : freeRect.left + freeWidth / 2;
+      let tagY = minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
+      // Choose a measured placement disjoint from every projected actor rectangle.
+      const hits = (rx: number, ry: number, keep: KeepOut): boolean =>
+        rx - halfWidth < keep.right && rx + halfWidth > keep.left && ry - height < keep.bottom && ry > keep.top;
+      for (const keep of p.keepOut ?? []) {
+        if (!hits(tagX, tagY, keep)) continue;
+        const guesses = [
+          { x: tagX, y: keep.top - height - cardMargin },
+          { x: keep.left - halfWidth - cardMargin, y: tagY },
+          { x: keep.right + halfWidth + cardMargin, y: tagY },
+          { x: tagX, y: keep.bottom + height + cardMargin },
+        ];
+        const open = guesses.find((guess) => {
+          const gx = minX <= maxX ? Math.max(minX, Math.min(maxX, guess.x)) : tagX;
+          const gy = minY <= maxY ? Math.max(minY, Math.min(maxY, guess.y)) : tagY;
+          return !hits(gx, gy, keep);
+        });
+        if (open) {
+          tagX = minX <= maxX ? Math.max(minX, Math.min(maxX, open.x)) : tagX;
+          tagY = minY <= maxY ? Math.max(minY, Math.min(maxY, open.y)) : tagY;
+        }
+      }
       el.style.maxWidth = `${Math.max(80, freeWidth - 2 * cardMargin)}px`;
-      return { x, y, visible: p.visible };
+      return { x: tagX, y: tagY, visible: p.visible };
     };
-    this.root.anchor(el, freePoint, { spread: true, keepX: true });
+    this.root.anchor(el, freePoint, { spread: false, keepX: true });
   }
 
   removeMissile(key: string): void {

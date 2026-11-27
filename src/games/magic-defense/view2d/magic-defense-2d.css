@@ -53,7 +53,22 @@
   outline-offset: 2px;
 }
 .apk2d-answer:disabled {
+  cursor: default;
+}
+.apk2d-answer.blocked {
   opacity: 0.45;
   text-decoration: line-through;
-  cursor: default;
+}
+.apk2d-answer.muted {
+  opacity: 0.55;
+}
+.apk2d-answer.right {
+  border-color: #2fa84f;
+  background: #dff3e4;
+  color: #145c27;
+}
+.apk2d-answer.wrong {
+  border-color: #e0452f;
+  background: #fbe7e2;
+  color: #8a2a1c;
 }

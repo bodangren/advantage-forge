@@ -63,6 +63,8 @@ export class Card2D {
   private answerLayer: HTMLDivElement | null = null;
   private answerButtons: HTMLButtonElement[] = [];
   private answersPaused = false;
+  private readonly nativeAnswers: boolean;
+  private readonly onResize = (): void => this.placeAnswers();
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -71,7 +73,54 @@ export class Card2D {
     private readonly tap: () => void = () => undefined,
     private readonly anchor: 'top' | 'bottom' = 'top',
     private readonly depth = 18_000,
-  ) {}
+    options: { nativeAnswers?: boolean } = {},
+  ) {
+    this.nativeAnswers = options.nativeAnswers === true;
+    if (this.nativeAnswers && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', this.onResize);
+      (this.scene.scale as unknown as { on?: (e: string, fn: () => void) => void }).on?.('resize', this.onResize);
+      (this.scene.events as unknown as { once?: (e: string, fn: () => void) => void } | undefined)?.once?.('shutdown', () => {
+        window.removeEventListener?.('resize', this.onResize);
+        this.answerLayer?.remove();
+      });
+    }
+  }
+
+  /** CSS-pixel geometry of the canvas, used only by the opt-in native layer. */
+  private answerScale(): { scale: number; ox: number; oy: number; cssW: number; cssH: number } {
+    const canvas = this.scene.game.canvas as (HTMLCanvasElement & { getBoundingClientRect?: () => DOMRect }) | undefined;
+    const parent = canvas?.parentElement ?? document.body;
+    const display = this.scene.scale.displaySize?.width;
+    const scale = display && this.scene.scale.width ? display / this.scene.scale.width : 1;
+    const canvasRect = typeof canvas?.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : null;
+    const parentRect = typeof parent.getBoundingClientRect === 'function' ? parent.getBoundingClientRect() : null;
+    return {
+      scale,
+      ox: canvasRect && parentRect ? canvasRect.left - parentRect.left : 0,
+      oy: canvasRect && parentRect ? canvasRect.top - parentRect.top : 0,
+      cssW: parentRect?.width ?? this.scene.scale.displaySize?.width ?? 0,
+      cssH: parentRect?.height ?? this.scene.scale.displaySize?.height ?? 0,
+    };
+  }
+
+  /** Repositions the native answers after a resize or a card fit, without changing identity or state. */
+  private placeAnswers(): void {
+    if (!this.nativeAnswers || this.answerButtons.length === 0) return;
+    const { scale, ox, oy, cssW, cssH } = this.answerScale();
+    const a = this.area();
+    const boxX = this.box?.x ?? a.x;
+    const boxY = this.box?.y ?? a.y;
+    for (const b of this.answerButtons) {
+      const width = Number.parseFloat(b.style.width) || 44;
+      const height = Number.parseFloat(b.style.height) || 44;
+      const lx = Number(b.dataset.localX ?? 0);
+      const ly = Number(b.dataset.localY ?? 0);
+      const left = (boxX + lx) * scale + ox;
+      const top = (boxY + ly) * scale + oy - height / 2;
+      b.style.left = `${Math.max(0, Math.min(cssW - width, left))}px`;
+      b.style.top = `${Math.max(0, Math.min(cssH - height, top))}px`;
+    }
+  }
 
   private get width(): number {
     return this.area().width;
@@ -180,33 +229,31 @@ export class Card2D {
    */
   choose(options: readonly CardOption[]): Promise<string> {
     const columns = options.length >= 3 && options.every((o) => o.text.length <= 14) ? 2 : 1;
-    const w = (this.width - 2 * PAD - GAP * (columns - 1)) / columns;
+    const scale = this.answerScale().scale;
+    const colGap = this.nativeAnswers ? 8 / scale : GAP;
+    const w = (this.width - 2 * PAD - colGap * (columns - 1)) / columns;
     return new Promise((resolve) => {
       let done = false;
-      let rowH = 0;
-      // The canvas keeps its chips for pointer play; a DOM layer makes the same choices usable
-      // by keyboard and assistive technology. Sizes are CSS pixels, so FIT cannot shrink them.
-      const canvas = this.scene.game.canvas as (HTMLCanvasElement & { getBoundingClientRect?: () => DOMRect }) | undefined;
-      const parent = canvas?.parentElement ?? document.body;
-      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
-      const layer = document.createElement('div');
-      layer.className = 'apk2d-answers';
-      layer.style.position = 'absolute';
-      layer.style.left = '0';
-      layer.style.top = '0';
-      layer.style.pointerEvents = 'none';
-      layer.style.zIndex = '15';
-      layer.inert = this.answersPaused;
-      parent.append(layer);
-      this.answerLayer = layer;
+      // A native row reserves 44 CSS px plus an 8 CSS px gap after the FIT conversion.
+      const minRow = this.nativeAnswers ? 52 / scale : 0;
+      // Opt-in native layer: other games keep the canvas-only card and an unchanged DOM.
+      let layer: HTMLDivElement | null = null;
+      if (this.nativeAnswers) {
+        const canvas = this.scene.game.canvas as (HTMLCanvasElement & { parentElement?: HTMLElement }) | undefined;
+        const parent = canvas?.parentElement ?? document.body;
+        if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+        layer = document.createElement('div');
+        layer.className = 'apk2d-answers';
+        layer.style.position = 'absolute';
+        layer.style.left = '0';
+        layer.style.top = '0';
+        layer.style.pointerEvents = 'none';
+        layer.style.zIndex = '15';
+        layer.inert = this.answersPaused;
+        parent.append(layer);
+        this.answerLayer = layer;
+      }
       this.answerButtons = [];
-      const display = this.scene.scale.displaySize?.width;
-      const scale = display && this.scene.scale.width ? display / this.scene.scale.width : 1;
-      const canvasRect = typeof canvas?.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : null;
-      const parentRect = typeof parent.getBoundingClientRect === 'function' ? parent.getBoundingClientRect() : null;
-      const ox = canvasRect && parentRect ? canvasRect.left - parentRect.left : 0;
-      const oy = canvasRect && parentRect ? canvasRect.top - parentRect.top : 0;
-      const a = this.area();
       const pick = (id: string): void => {
         if (done) return;
         done = true;
@@ -215,39 +262,50 @@ export class Card2D {
         for (const b of this.answerButtons) b.disabled = true;
         resolve(id);
       };
-      for (const [i, o] of options.entries()) {
-        const chip = this.chip(o.text, 20, 0xf1ebff, COLORS.purple, w);
-        const col = i % columns;
-        const centerY = this.y + chip.height / 2;
-        chip.setPosition(PAD + col * (w + GAP) + w / 2, centerY);
-        rowH = Math.max(rowH, chip.height);
-        if (col === columns - 1 || i === options.length - 1) {
-          this.y += rowH + GAP;
-          rowH = 0;
+      const chips = options.map((o) => this.chip(o.text, 20, 0xf1ebff, COLORS.purple, w));
+      const rowCount = Math.ceil(options.length / columns);
+      const rowHeights = Array.from({ length: rowCount }, (_, row) => {
+        let height = minRow;
+        for (let col = 0; col < columns; col++) {
+          const index = row * columns + col;
+          if (index < chips.length) height = Math.max(height, chips[index]!.height);
         }
+        return height;
+      });
+      let rowTop = this.y;
+      for (const [i, o] of options.entries()) {
+        const row = Math.floor(i / columns);
+        const col = i % columns;
+        const chip = chips[i]!;
+        const rowH = rowHeights[row]!;
+        const centerY = rowTop + rowH / 2;
+        const localX = PAD + col * (w + colGap);
+        chip.setPosition(localX + w / 2, centerY);
+        if (col === columns - 1 || i === options.length - 1) rowTop += rowH + (this.nativeAnswers ? 0 : GAP);
         this.add(chip);
         this.options.set(o.id, { chip, label: chip.list[1] as Phaser.GameObjects.Text });
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'apk2d-answer';
-        button.textContent = o.text;
-        button.setAttribute('aria-label', o.text);
-        button.style.minWidth = '44px';
-        button.style.minHeight = '44px';
-        button.style.width = `${Math.max(44, w * scale)}px`;
-        button.style.height = `${Math.max(44, chip.height * scale)}px`;
-        button.dataset.blocked = o.disabled ? '1' : '0';
-        button.dataset.localY = String(centerY);
-        button.disabled = Boolean(o.disabled) || this.answersPaused;
-        const bx = (a.x + PAD + col * (w + GAP)) * scale + ox;
-        const by = (a.y + centerY) * scale + oy;
-        button.style.left = `${bx}px`;
-        button.style.top = `${by - Math.max(44, chip.height * scale) / 2}px`;
-        button.addEventListener('click', () => {
-          if (!button.disabled) pick(o.id);
-        });
-        layer.append(button);
-        this.answerButtons.push(button);
+        if (layer) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'apk2d-answer';
+          if (o.disabled) button.classList.add('blocked');
+          button.textContent = o.text;
+          button.setAttribute('aria-label', o.text);
+          button.style.minWidth = '44px';
+          button.style.minHeight = '44px';
+          button.style.width = `${Math.max(44, w * scale)}px`;
+          button.style.height = `${Math.max(44, chip.height * scale)}px`;
+          button.dataset.id = o.id;
+          button.dataset.blocked = o.disabled ? '1' : '0';
+          button.dataset.localX = String(localX);
+          button.dataset.localY = String(centerY);
+          button.disabled = Boolean(o.disabled) || this.answersPaused;
+          button.addEventListener('click', () => {
+            if (!button.disabled) pick(o.id);
+          });
+          layer.append(button);
+          this.answerButtons.push(button);
+        }
         if (o.disabled) {
           chip.disableInteractive();
           chip.setAlpha(0.45);
@@ -257,13 +315,9 @@ export class Card2D {
           chip.on('pointerup', () => pick(o.id));
         }
       }
+      this.y = rowTop;
       this.fit();
-      // The card can grow upward from a bottom sheet; align the DOM answers to its final box.
-      const boxY = this.box?.y ?? a.y;
-      for (const b of this.answerButtons) {
-        const height = Number.parseFloat(b.style.height) || 44;
-        b.style.top = `${(boxY + Number(b.dataset.localY ?? 0)) * scale + oy - height / 2}px`;
-      }
+      this.placeAnswers();
     });
   }
 
@@ -278,6 +332,22 @@ export class Card2D {
       }
       this.paint(chip, color, color);
       label.setColor('#ffffff');
+    }
+    for (const button of this.answerButtons) {
+      const picked = button.dataset.id === pickedId;
+      const right = button.textContent === correctText;
+      button.classList.remove('right', 'wrong');
+      delete button.dataset.state;
+      let state = '';
+      if (picked) state = correct ? 'right' : 'wrong';
+      else if (!correct && right) state = 'right';
+      else if (!picked && !right) button.classList.add('muted');
+      if (state) {
+        button.classList.add(state);
+        button.dataset.state = state;
+      }
+      const suffix = state ? `, ${state === 'right' ? 'correct' : 'incorrect'}` : '';
+      button.setAttribute('aria-label', `${button.textContent}${suffix}`);
     }
   }
 
@@ -366,6 +436,7 @@ export class Card2D {
     this.y += GAP;
     if (!actions.length) {
       this.fit();
+      this.placeAnswers();
       return Promise.resolve(null);
     }
     return this.buttons(actions);
