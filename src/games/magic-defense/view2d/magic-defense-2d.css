@@ -1,0 +1,36 @@
+/* Magic Defense 2D: native controls over the FIT canvas. Sizes are CSS pixels, so a phone's
+   FIT scale cannot shrink a 44 px touch target below the composition minimum. */
+.md2d-controls {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+.md2d-control {
+  pointer-events: auto;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 22px;
+  background: rgba(18, 26, 44, 0.88);
+  color: #fff;
+  font: 700 18px/1 'Fredoka', 'Mitr', 'Noto Sans Thai', system-ui, sans-serif;
+  cursor: pointer;
+}
+.md2d-control:focus-visible {
+  outline: 3px solid #ffd84a;
+  outline-offset: 2px;
+}
+.md2d-control:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.md2d-control.ready {
+  border-color: #ffd84a;
+  background: #2b1d3a;
+}

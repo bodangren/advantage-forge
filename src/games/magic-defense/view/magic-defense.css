@@ -42,8 +42,8 @@
   opacity: 0.45;
   text-decoration: line-through;
 }
-/* Every status control meets the composition's minimum touch target (set by the HUD). */
-.status button {
+/* Every Magic Defense status control meets the composition's minimum touch target. */
+.md-status button {
   min-width: var(--md-touch, 44px);
   min-height: var(--md-touch, 44px);
 }

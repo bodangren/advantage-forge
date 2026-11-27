@@ -21,6 +21,8 @@ export default {
       progress: 'Wave {wave}/{count} · {done}/{size}',
       castles: 'Castles',
       stormButton: '⚡ Storm',
+      stormReady: 'Storm ready',
+      stormCharging: 'Storm charging',
       mute: '🔊 Sound',
       muted: 'Sound muted',
       unmuted: 'Sound on',

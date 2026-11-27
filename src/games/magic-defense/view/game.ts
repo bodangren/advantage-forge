@@ -211,7 +211,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       actor.root.scale.setScalar(1);
       actor.root.position.copy(home);
       view.state = 'held';
-      hud.addMissile(enemy.id, missile.prompt, tagPoint(view));
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), () => free);
     },
     showRound(r, cast) {
       hud.showRound(r, cast);

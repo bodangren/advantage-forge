@@ -22,6 +22,7 @@ import { SCENE_LAYOUT } from '../view/scene.js';
 import { nextCommand } from '../qc/bot.js';
 import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
 import { MissileStage2D } from './scene2d.js';
+import './magic-defense-2d.css';
 
 const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
 
@@ -43,8 +44,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const i18n = ctx.i18n ?? createI18n([strings]).scope('magicDefense');
   const t = i18n.scope('hud').t;
   const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
-  // The status icons meet the composition's minimum touch target at both phone layouts.
-  const touchRadius = (ctx.composition?.minimumTouchTargetPx ?? 44) / 2;
+  // CSS px, not FIT-scaled game px: 44 game px renders at about 36 CSS px on a portrait phone.
+  const touchPx = ctx.composition?.minimumTouchTargetPx ?? 44;
   /** The student's own figure when the session has an avatar (it loads while the pack loads). */
   const figure = playerFigure(ctx);
   const edition = ctx.edition;
@@ -76,24 +77,46 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
 
     // ---------------------------------------------------------------- HUD
     const status = new StatusBar2D(scene, t('place'));
-    if (ctx.host?.toggleMute) {
-      const icon = status.icon(t('mute'), () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'), {
-        glyph: '🔊',
-        radius: touchRadius,
-      });
-    }
-    const stormIcon = status.icon(
+    // Native DOM buttons over the canvas: keyboard-focusable, named from the game catalog,
+    // and sized in CSS pixels so the FIT scale cannot shrink them on a phone.
+    const canvasParent = scene.game.canvas.parentElement ?? document.body;
+    if (getComputedStyle(canvasParent).position === 'static') canvasParent.style.position = 'relative';
+    const controls = document.createElement('div');
+    controls.className = 'md2d-controls';
+    canvasParent.append(controls);
+    const control = (label: string, glyph: string, onTap: () => void): HTMLButtonElement => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'md2d-control';
+      button.textContent = glyph;
+      button.setAttribute('aria-label', label);
+      button.style.minWidth = `${touchPx}px`;
+      button.style.minHeight = `${touchPx}px`;
+      button.addEventListener('click', onTap);
+      controls.append(button);
+      return button;
+    };
+    let muted = false;
+    const muteButton = ctx.host?.toggleMute
+      ? control(t('mute'), '🔊', () => {
+          muted = ctx.host?.toggleMute?.() ?? false;
+          muteButton!.textContent = muted ? '🔇' : '🔊';
+          muteButton!.setAttribute('aria-label', `${t('mute')}, ${muted ? t('muted') : t('unmuted')}`);
+          muteButton!.setAttribute('aria-pressed', String(muted));
+        })
+      : null;
+    if (muteButton) muteButton.setAttribute('aria-pressed', String(muted));
+    const stormButton = control(
       t('stormButton'),
+      '⚡0/100',
       () => {
         if (stormReady) void player?.storm();
       },
-      { glyph: '⚡', radius: touchRadius },
     );
-    if (ctx.host?.openStory) status.icon(t('story'), () => ctx.host?.openStory?.(), { glyph: '📖', radius: touchRadius });
+    if (ctx.host?.openStory) control(t('story'), '📖', () => ctx.host?.openStory?.());
     let place = '';
     let hearts = '';
-    let manaText = '';
-    const drawStatus = (): void => status.set(`${place} ${hearts}`, manaText);
+    const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
     const card = new Card2D(scene, () => cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top');
     let awaiting: 'round' | null = null;
     audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
@@ -108,8 +131,26 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const markActive = (): void => {
       for (const [id, label] of labels) {
         const active = Boolean(round && id === round.enemyId);
-        // A non-color active mark: a gold tag frame, kept past the old scale cue.
-        recolorTag(label, active ? 0xffd84a : COLORS.tagFill, active ? 0xffffff : 0xb88cff);
+        // A dark fill, a contrasting frame, and a named badge: the active cue is not color alone.
+        recolorTag(label, active ? 0x2b1d3a : COLORS.tagFill, active ? 0xffd84a : 0xb88cff);
+        const badge = label.list.find((o) => o.name === 'md-active') as Phaser.GameObjects.Text | undefined;
+        if (active && !badge) {
+          const made = scene.add
+            .text(0, -label.height / 2 - 8, t('missile'), {
+              fontFamily: 'Fredoka, Mitr, system-ui, sans-serif',
+              fontSize: '13px',
+              color: '#2b1d3a',
+              backgroundColor: '#ffd84a',
+              padding: { x: 6, y: 2 },
+            })
+            .setOrigin(0.5)
+            .setName('md-active');
+          label.add(made);
+        } else if (active) {
+          badge!.setText(t('missile'));
+        } else if (badge) {
+          badge.destroy();
+        }
       }
     };
 
@@ -125,10 +166,11 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         drawStatus();
       },
       setMana: (v, max) => {
-        manaText = `⚡${v}/${max}`;
         stormReady = v >= max;
-        stormIcon.setText(stormReady ? '⚡!' : '⚡');
-        stormIcon.setTint(stormReady ? 0xffd84a : 0xffffff);
+        stormButton.textContent = `⚡${v}/${max}`;
+        stormButton.disabled = !stormReady;
+        stormButton.classList.toggle('ready', stormReady);
+        stormButton.setAttribute('aria-label', `${t('stormButton')}, ${stormReady ? t('stormReady') : t('stormCharging')}`);
         drawStatus();
       },
       setProgress: (wave, count, done, size) => {
@@ -143,8 +185,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       },
       async throwMissile(missile, enemy) {
         audio.play('whoosh');
-        await stage.throwMissile(enemy.id, missile.castle);
+        // Remove the old meaning at the replacement boundary, before the new missile flies.
         labels.get(enemy.id)?.destroy();
+        labels.delete(enemy.id);
+        await stage.throwMissile(enemy.id, missile.castle);
         labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff, true, battle.width - 24).setDepth(17_000));
         markActive();
       },
@@ -221,7 +265,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           const half = (label.width * label.scaleX) / 2;
           const minX = battle.x + half + 2;
           const maxX = battle.x + battle.width - half - 2;
-          label.setPosition(Math.max(minX, Math.min(maxX, at.x)), at.y);
+          const x = minX <= maxX ? Math.max(minX, Math.min(maxX, at.x)) : battle.x + battle.width / 2;
+          label.setPosition(x, at.y);
         }
       }
     };
@@ -250,6 +295,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       frame = null;
       clearLabels();
       card.hide();
+      controls.remove();
       if (qc.__apk3dView2d === hook) delete qc.__apk3dView2d;
       unlock?.();
     };

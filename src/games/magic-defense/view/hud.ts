@@ -18,6 +18,9 @@ interface TagPoint {
   visible: boolean;
 }
 
+/** The free scene rectangle as fractions of the HUD: left, top, right, bottom. */
+type FreeRect = readonly [number, number, number, number];
+
 export class MagicHud {
   private readonly status: HTMLElement;
   private readonly tags = new Map<string, HTMLElement>();
@@ -84,14 +87,40 @@ export class MagicHud {
   // ---------------------------------------------------------------- the held missiles
 
   /** Shows the meaning of a held missile over its place (`where` gives the screen point every frame). */
-  addMissile(key: string, prompt: string, where: () => TagPoint): void {
+  addMissile(key: string, prompt: string, where: () => TagPoint, freeArea: () => FreeRect = () => [0, 0, 1, 1]): void {
     this.removeMissile(key);
     const el = document.createElement('div');
     const thai = hasThai(prompt);
     el.className = `md-tag ${thai ? 'th' : ''}`;
     el.innerHTML = `<b class="${thai ? 'th' : ''}">${esc(prompt)}</b>`;
     this.tags.set(key, el);
-    this.root.anchor(el, where, { spread: true, keepX: true });
+    /** Clamp the tag to the free scene, not the whole root or the answer card. */
+    const freePoint = (): TagPoint => {
+      const p = where();
+      const box = this.root.el.getBoundingClientRect();
+      const [leftF, topF, rightF, bottomF] = freeArea();
+      const freeRect = {
+        left: box.width * leftF,
+        top: box.height * topF,
+        right: box.width * rightF,
+        bottom: box.height * bottomF,
+      };
+      const freeWidth = freeRect.right - freeRect.left;
+      const freeHeight = freeRect.bottom - freeRect.top;
+      // The card margin keeps the whole tag clear of the answer card at either orientation.
+      const cardMargin = 10;
+      const halfWidth = el.offsetWidth / 2;
+      const minX = freeRect.left + halfWidth + cardMargin;
+      const maxX = freeRect.right - halfWidth - cardMargin;
+      const x = minX <= maxX ? Math.max(minX, Math.min(maxX, p.x)) : freeRect.left + freeWidth / 2;
+      const height = el.offsetHeight;
+      const minY = freeRect.top + height + cardMargin;
+      const maxY = freeRect.bottom - cardMargin;
+      const y = minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
+      el.style.maxWidth = `${Math.max(80, freeWidth - 2 * cardMargin)}px`;
+      return { x, y, visible: p.visible };
+    };
+    this.root.anchor(el, freePoint, { spread: true, keepX: true });
   }
 
   removeMissile(key: string): void {

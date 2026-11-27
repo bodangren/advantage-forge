@@ -72,17 +72,17 @@ runs, so a fireball waits until the student answers.
 
 | Part | Value |
 | --- | --- |
-| Castles | four places in one row, x from -4.5 to 4.5 m, on the plain (y = 0, z = 0); the core has 3 (2 in Helper mode), spread over the row |
-| Ridge | crest 1.3 m high, 9 m behind the castles (`hill-slope` pieces) |
+| Castles | four places in one row, x from -2.85 to 2.85 m, on the grass surface (y = 0.1782 m, z = 0); the core has 3 (2 in Helper mode), spread over the row |
+| Ridge | crest 2.2 m high, 5 m behind the castles (`hill-slope` pieces) |
 | Mages | one on the crest behind each castle (`skeleton-mage`) |
-| Student | the avatar stands in front of the castles, between two of them |
-| Missile | a fireball held 2.1 m over its castle |
-| Camera | a side view: centered on the row, 1.5 m high, 38 degrees of view; it backs away on a narrow screen |
+| Student | the avatar stands in front of the castles, between two of them, feet on the grass surface |
+| Missile | a fireball held 2.3 m over its castle |
+| Camera | a side view: position (0, 1, 6.5), target (0, 0.85, 0), 38 degrees of view; it backs away on a narrow screen |
 | Light | a sky from rose (`#e8605a`) to gold (`#ffb35a`) and a low gold sun (`#ffd27a`) behind the ridge |
 
 The 2D view uses the same layout. The plain, the ridge, and the sky are one baked background
-(`background.magic-defense`, 45 degrees, 64 pixels per meter). The castles, the mages, the
-fireballs, and the avatar are sprites on it.
+(`background.magic-defense`, 12 degrees, 64 pixels per meter, 896 by 522 pixels in
+`primary-chibi-2d` 1.4.1). The castles, the mages, the fireballs, and the avatar are sprites on it.
 
 ## 6. Screens
 
@@ -91,7 +91,8 @@ fireballs, and the avatar are sprites on it.
   bar shows the hearts of each castle, the wave, and the Storm button. A castle in ruins sinks and
   darkens until the rest.
 - 2D (`view2d/game.ts`, `view2d/scene2d.ts`): Phaser on the same layout. The tag is a Phaser tag over
-  the fireball, the spell buttons are on `Card2D`, and the storm is an icon in the status bar.
+  the fireball with a named active badge, the spell buttons are on `Card2D`, and mute, storm, and
+  story are native DOM buttons with catalog names and a 44 CSS-px minimum.
 - One event driver (`view/driver.ts`) plays the core events for both views.
 - The student's avatar casts the counter spell (the session avatar in 3D and in 2D; the avatar base
   when the session has none).

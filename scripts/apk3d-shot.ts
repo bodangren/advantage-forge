@@ -2,7 +2,7 @@
  * QC for the standalone host and its 3D games: plays the whole flow in headless Chromium and
  * saves screenshots of each step, in portrait (a 390 x 844 phone) and landscape (1280 x 720).
  *
- *   node --import tsx scripts/apk3d-shot.ts [portrait|landscape|both] [--game <id>] [--story <id>] [--dist] [--2d] [--avatar <class>]
+ *   node --import tsx scripts/apk3d-shot.ts [portrait|landscape|touch-landscape|both] [--game <id>] [--story <id>] [--dist] [--2d] [--avatar <class>]
  *
  * The page opens with `?qc=1` (the device gate then accepts headless Chromium's software
  * renderer). The game bot answers from the story data, with one wrong answer on purpose.
@@ -753,14 +753,14 @@ const BOTS_2D: Record<string, (page: Page, shot: (name: string) => Promise<void>
   'magic-defense': playMagicDefense,
 };
 
-async function play(layout: 'portrait' | 'landscape'): Promise<void> {
+async function play(layout: 'portrait' | 'landscape' | 'touch-landscape'): Promise<void> {
   const dir = join(ROOT, 'out', 'apk3d-shots', GAME, `${layout}${TWO_D ? '-2d' : ''}${AUDIO ? '-audio' : ''}${AVATAR ? `-avatar-${AVATAR}` : ''}${NO_PACK ? '-no-pack' : ''}`);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const { s, url } = await server();
   const browser = await chromium.launch({ args: ['--use-angle=gl', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
-  const size = layout === 'portrait' ? { width: 390, height: 844 } : { width: 1280, height: 720 };
-  const page = await browser.newPage({ viewport: size, deviceScaleFactor: layout === 'portrait' ? 2 : 1, isMobile: layout === 'portrait', hasTouch: layout === 'portrait' });
+  const size = layout === 'portrait' ? { width: 390, height: 844 } : layout === 'touch-landscape' ? { width: 844, height: 390 } : { width: 1280, height: 720 };
+  const page = await browser.newPage({ viewport: size, deviceScaleFactor: layout === 'portrait' ? 2 : 1, isMobile: layout !== 'landscape', hasTouch: layout !== 'landscape' });
   if (NO_PACK) await page.route('**/avatar-pack/**', (route) => route.abort());
   page.setDefaultTimeout(180_000);
   const errors: string[] = [];
@@ -843,5 +843,5 @@ async function play(layout: 'portrait' | 'landscape'): Promise<void> {
   }
 }
 
-const which = process.argv.slice(2).find((a) => a === 'portrait' || a === 'landscape' || a === 'both') ?? 'both';
-for (const layout of ['portrait', 'landscape'] as const) if (which === 'both' || which === layout) await play(layout);
+const which = process.argv.slice(2).find((a) => a === 'portrait' || a === 'landscape' || a === 'touch-landscape' || a === 'both') ?? 'both';
+for (const layout of ['portrait', 'landscape', 'touch-landscape'] as const) if (which === 'both' || which === layout) await play(layout);
