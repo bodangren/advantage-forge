@@ -863,6 +863,40 @@ frames, updates the design, and sends the report.
     has a failing test in this round. ADV-V4 and ADV-V6 have passing guards.
   - No committed Red test or Phase 1 core file changed. No shared source file regressed its default
     behavior for other games.
+- [x] Task: Pin the six review-a/c regressions (Red). Test commit `d8373d27`.
+  Owned paths: `tests/games/magic-defense/views-regress.test.ts` (new) and this plan.
+  Review A and C at 1a1fe424 fail with A-R7-2/F16, A-R7-1/F17, A-R7-3, F18, F19, and F20.
+  The Card2D contract uses a final `{ nativeAnswers?: boolean }` option. The default stays canvas-only.
+  Only Magic Defense passes `nativeAnswers: true`. No file in `src/` changes in this round.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base
+    `1a1fe424e7b319c3998129745367b7f7d4b40cca`, phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+  - Command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout
+    -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+    tests/apk3d/budget.test.ts --maxWorkers=1'`. Exit code: 1. Every failure is an `AssertionError` in
+    `views-regress.test.ts`. No `TypeError` or collection error occurred. Counts are in
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r8-vitest.log`.
+  - Failing cases: default Card2D creates DOM; Magic Defense lacks the opt-in; healthy avatar sheets
+    use the silhouette; resize leaves answers offscreen; both phone layouts fail the 8 CSS px gap;
+    wrong and right native feedback stay neutral; Magic Defense passes an empty correct term;
+    feedback leaves native buttons behind the canvas chips; projected mage rectangles intersect tags.
+  - Passing guards: the opt-in overlay detaches on shutdown; no other game opts in; failed avatar
+    sheets use the silhouette.
+  - Wider command: `vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1`.
+    Exit code: 1. Only `views-regress.test.ts` fails; every other selected test passes. Counts are in
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r8-wide-vitest.log`.
+  - Prettier check on the new test file exits 0. Type check exits 2 with the same 51 unrelated
+    baseline diagnostics and 0 owned diagnostics. Log: `red-views-r8-tsc.log` in the run folder.
+  - Remaining non-pinnable items: A-R7-4 independent preset-hero list; A-R7-5 exact castle-heart,
+    full-restoration, and fail-on-error QC assertions; A-R7-6 settled browser capture of all tags,
+    status, and card. Live Chromium verification remains with Green and UX review.
+- [~] Task: Fix the six review-a/c regressions (Green). Implementation commit: pending.
+  Owned paths: `src/apk3d/view2d/card2d.ts`, `src/games/magic-defense/view2d/game.ts`,
+  `src/games/magic-defense/view2d/magic-defense-2d.css`, `src/games/magic-defense/view/game.ts`,
+  `src/games/magic-defense/view/hud.ts`, and this plan.
+  Keep every committed Red test unchanged. Preserve the canvas-only Card2D default for other games.
+  Reposition native answers on resize, keep the 8 CSS px gap, sync feedback, and use projected actor
+  rectangles with measured tag dimensions.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
