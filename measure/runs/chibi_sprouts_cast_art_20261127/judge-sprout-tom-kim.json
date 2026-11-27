@@ -1,0 +1,42 @@
+{
+  "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "family": "nvidia",
+  "red_family": "not applicable (no code)",
+  "green_family": "not applicable (no code)",
+  "asset_path": "assets/sprout-tom-kim.ts",
+  "asset_commit": "58c66c25e8020c5bd948cc3a67c6a975d9cd74d0",
+  "asset_sha256": "58125cba4396a605e5b4dca9ea4271cc6c2f0ccbd64c271cf14e16a06e41a0ee",
+  "base_path": "assets/parts/humanoid-kim-child.ts",
+  "base_commit": "1e1d3ab7a13445f9c58f129521c03a400310ea4c",
+  "base_sha256": "415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905",
+  "delivered_glb_path": "out/sprout-tom-kim/sprout-tom-kim.glb",
+  "delivered_glb_sha256": "3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000",
+  "cutout_path": "out/chibi-sprouts/redesign/cutout/sprout-tom-kim/front.png",
+  "cutout_sha256": "3a85981754212fb3a2d2b5e142bfeec6a8f98c1d41757f5e7bdbc141918338fd",
+  "cutout_identity": 9,
+  "cutout_proportion": 8.5,
+  "cutout_comment": "The cut-out reads as Tom with the blue-orange striped shirt, green shorts, white socks, grey shoes, brown spiky hair and big head on a short body; the face is simpler than the drawing's expressive round cheeks and open smile.",
+  "sprite_preview_path": "out/sprout-tom-kim/sprites/preview.png",
+  "sprite_preview_sha256": "4bad3b3e82b8bb4472911401f9cebca5e6c669c3d989dbb865b92366a16a7772",
+  "sprite_metrics_path": "out/sprout-tom-kim/sprites/idle/metrics.json",
+  "sprite_metrics_sha256": "e798827504c2608f496844fe2eacd27c2df0b91ccb4bfb2aeb80b50fe8a6088f",
+  "sprite_identity": 8.5,
+  "sprite_proportion": 8,
+  "sprite_face_reads": 8,
+  "sprite_comment": "The 128 px sprite keeps Tom's identity and chibi child proportions across all 8 directions; the eyes read clearly, the brows are faint but present, and the smile reads at 128 px.",
+  "round": 1,
+  "verdict": "pass",
+  "pass_line": 7.5,
+  "judged_at": "2026-11-27T22:31:33Z",
+  "audited_head_sha": "f9fa7583d7b4355aac6649c6ae672345cceffad5",
+  "judged_inputs": [
+    "out/chibi-sprouts/redesign/cutout/sprout-tom-kim/front.png",
+    "out/sprout-tom-kim/sprites/preview.png"
+  ],
+  "faults": [
+    "sprite face details are small at 128 px; brows and mouth are faint but readable",
+    "cut-out hair is blockier and less swept than the drawing's brown hair",
+    "cut-out face is flatter and simpler than the drawing's expressive cheeks and open smile"
+  ],
+  "note": "The judge read the cut-out front.png, the static sprite preview.png, and the drawing docs/sprout-mockups/tom.jpg only. The shared child base is assets/parts/humanoid-kim-child.ts at base commit 1e1d3ab7a13445f9c58f129521c03a400310ea4c, base SHA-256 415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905. The asset file sha256 and base sha256 match git (git rev-parse and git show | sha256sum both confirm). The hands are the base slab and hold nothing, so they are not a fault. Round 1 is the only round. Every score is 7.5 or more, so the verdict is pass."
+}
