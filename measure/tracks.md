@@ -17,10 +17,6 @@ Shelved 2026-11-27 by the PM board rule (at most 2 tracks In progress). The shel
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [x] **Track: Chibi Sprouts cast art: the five cut-outs and the 128 px idle sprites**
-  *Link: [./tracks/chibi_sprouts_cast_art_20261127/](./tracks/chibi_sprouts_cast_art_20261127/)*
-  *QUEUE item 1: the cut-outs and the 128 px idle sprites of the five cast characters.*
-
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
@@ -324,6 +320,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Chibi Sprouts cast art: the five cut-outs and the 128 px idle sprites, completed 2026-11-28; the cut-outs and the idle sprite sets of Dad, Grandma, Grandpa, Tom and Lily passed the look judge at 7.5 or more, the PM accepted the delivery on the T8 gate record, and the ten delivery files sit in the main checkout out/ tree. The branch chibi-sprouts-cast-art was merged into master and the track moves to the archive.
+  *Link: [./archive/chibi_sprouts_cast_art_20261127/](./archive/chibi_sprouts_cast_art_20261127/)*
 
 - [x] Vendor the three.js VFX builder and debug profiler skills, completed 2026-11-28; the two skills from github.com/majidmanzarpour/threejs-game-skills at commit 8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2 sit under `.claude/skills/`, each with the MIT licence and a `VENDORED.md` source line, and the Forge device floor. The two generator skills stayed out because they call paid generation services. The safety scan found no network call, no key, no paid service, no install script, and no binary file.
   *Link: [./archive/vendor_threejs_vfx_skills_20261128/](./archive/vendor_threejs_vfx_skills_20261128/)*
