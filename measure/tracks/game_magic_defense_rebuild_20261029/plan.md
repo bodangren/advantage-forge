@@ -604,6 +604,38 @@ frames, updates the design, and sends the report.
     passed, 1 skipped (178)`, `Tests 2780 passed, 3 skipped (2783)`.
   - Prettier check exit 0 on both test files (`plan.md` keeps its pre-existing drift).
   - `TYPE_CHECK_COMMAND` exit 2: 51 total diagnostics (the Red baseline), 0 owned.
+- [x] Task: Pin the Review C F5, F6, and F8 gaps (Red). Test commit: pending (this commit).
+  Owned paths: `tests/games/magic-defense/views-access.test.ts` (new),
+  `tests/games/magic-defense/views-review.test.ts` (superseded rows removed), and this plan.
+  Review C at 5bca65ed fails with F5 (2D controls have no accessible semantics; canvas icons render
+  below the 44 CSS px minimum after FIT scaling) and F6 (3D keepX clamps to the full root, so long
+  tags enter the answer card); F8 (active marker is color-only) is nonblocking but pinned here.
+  The older F5/F6/C-F8 Red rows only inspect strings and permit these defects, so this round
+  tightens them to: real DOM buttons with localized names and states in the 2D view (keyboard by
+  default), a 44 CSS px minimum at 390x844 and 844x390, FIT-scale-converted touch sizes, free-scene
+  and card-aware width/vertical tag clamps in 3D, and a non-color active marker. No file in `src/`,
+  `scripts/`, or `assets/` changes.
+  - Superseded rows removed from `views-review.test.ts` (their stronger successors live in
+    `views-access.test.ts`; keeping them would false-fail a Green that replaces canvas icons with
+    DOM buttons): the 2D icon-name, storm-icon-object, and composition-minimum cases; the keepX-only
+    3D clamp case; the color-tolerant 2D active case. All other rows of that file are unchanged.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base `5bca65edc7496fd8c011a36215413fe8e7c`,
+    phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+  - Command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout
+    -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+    tests/apk3d/budget.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed, 10 passed (11)`.
+    `Tests: 8 failed, 258 passed (266)`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r3-vitest.log` (not committed).
+  - Every failure is an `AssertionError` (8 occurrences). No failure is a `TypeError` or a
+    collection error. All other selected tests pass, including the 3 new guards (FIT calibration,
+    longest-label wrap, 3D text marker).
+  - The 8 failing cases: F5 DOM buttons, F5 names and states, F5 44 CSS px minimum, F5 FIT-scale
+    conversion; F6 free-rect clamp, F6 width-aware card margin, F6 free vertical clamp; F8 non-color
+    active marker.
+  - Prettier check exit 0 on both test files (`plan.md` keeps its pre-existing drift).
+  - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
+    `tests/games/magic-defense/`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r3-tsc.log` (not committed).
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.

@@ -307,31 +307,15 @@ describe('review F5: controls at 390x844 and 844x390 expose names, states, and s
     }
   });
 
-  it('2D: every status icon carries a localized name', () => {
-    const calls = [...game2d.matchAll(/status\.icon\(([^)]*)\)/g)].map((m) => m[1] ?? '');
-    expect(calls.length, 'status icons exist (labeled count)').toBeGreaterThanOrEqual(2);
-    for (const args of calls) {
-      expect(args, `icon(${args}) passes a localized name`).toMatch(/t\('/);
-    }
-  });
-
-  it('2D: the storm control shows its ready state', () => {
-    expect(game2d, 'the storm icon is kept for state updates').toMatch(/stormIcon/);
-  });
-
-  it('the views size controls from the composition minimum', () => {
-    const views = game3d + hud3d + game2d + scene2d;
-    expect(views, 'controls read minimumTouchTargetPx').toMatch(/minimumTouchTargetPx/);
-  });
+  // The 2D canvas-icon rows below were superseded by views-access.test.ts (Review C F5):
+  // icon names alone permit the remaining defect, so the 2D controls must become real DOM
+  // buttons with names, states, and CSS-px sizes. Their assertions moved there, strengthened.
 });
 
 describe('review F6: long Thai labels stay inside the scene', () => {
-  it('3D: missile tags clamp to the scene width', () => {
-    const body = fnBody(hud3d, 'view/hud.ts', 'addMissile(');
-    expect(body, 'held tags clamp sideways (keepX) or pin to the screen').toMatch(
-      /keepX:\s*true|pin:\s*true/,
-    );
-  });
+  // The keepX-only row below was superseded by views-access.test.ts (Review C F6): clamping
+  // to the full root still lets long tags enter the answer card, so tags must clamp to the free
+  // scene rectangle with a width-aware card margin and a free vertical bound.
 
   it('2D: missile labels clamp to the battle area', () => {
     const frame = fnBody(
@@ -382,12 +366,8 @@ describe('nonblocking: 2D card parity and the QC gate', () => {
     expect(body, 'the 2D card renders blocked words disabled').toMatch(/disabled/);
   });
 
-  it('2D: the active missile reads past a scale change', () => {
-    const body = fnBody(game2d, 'view2d/game.ts', 'const markActive');
-    expect(body, 'the active mark changes more than scale').toMatch(
-      /border|recolor|tint|stroke|flash|outline/,
-    );
-  });
+  // The color-tolerant row below was superseded by views-access.test.ts (Review C F8): the
+  // active marker must be shape, outline, or text, not color alone.
 
   it('QC: the player fails when the wrong spell or the storm never happens', () => {
     const shot = readSrc('scripts/apk3d-shot.ts');
