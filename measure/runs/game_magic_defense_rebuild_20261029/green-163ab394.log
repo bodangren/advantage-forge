@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 374aa26d (implementation), 163ab394 (plan evidence), 9c1d7210 (task SHA and role gate), plus this log commit
+tests_run: VIEW_TEST_COMMAND exit 0 (12 files, 275 tests); wider vitest exit 0 (179 files passed, 1 skipped; 2795 tests passed, 3 skipped); TYPE_CHECK_COMMAND exit 2 at the 51-diagnostic baseline with 0 owned; QC bot exit 0 in 3D and 2D at 390x844, 844x390 and 1280x720; live 390x844 game-pause probe passed; Green role-gate exit 1 on the PM-ordered [ ] task
+files_changed: src/games/magic-defense/view2d/game.ts; plan, ten run logs, two live frames and SHA256-r6.txt
+plan_updates: routed Green task marked [x] with implementation SHA; recorded game-pause listener, live Enter and click proof, reader regression and QC evidence; PM report task left [ ] by PM order
+known_failures: the Green role-gate exits 1 with "current phase still has 1 non-deferred incomplete tasks". The remaining task is "Send the report to the PM", left [ ] by PM order for the orchestrator. No test gate fails. Helper-mode settled captures remain for the UX browser auditor (nonblocking, unchanged).
+handoff: phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha 0a558ff114fc290220b0d56bcf26616b7421ae8e; Red commit e376308c is inside the phase range. Game-level pause and resume listeners join scene and reader state; shutdown removes them. Live game pause with no reader made controls inert and disabled, blocked Enter and click, and resume restored both actions. Frames: views/green-r6-game-paused-390x844.png (bf38417d36b0d10b53621c0aabba9af30442132ef19b50843920b6f2d1cce5fe) and views/green-r6-game-resumed-390x844.png (4eda8199d4110dfeadab487a11dc8ff6a41d9398f46a786c0058ca05f553323e). No test file or Phase 1 core changed. Final Green HEAD is this log commit.
+dispositions: F15=FIX
+END_MEASURE_AGENT_RESULT
