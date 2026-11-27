@@ -105,11 +105,16 @@
   color: #2a1a00;
 }
 /*
- * A 320 px phone: the five status controls do not fit one row (the Sound button ended outside the
- * layer). The selectors carry the layer marker to outrank the kit rule `.apk3d-hud .status`. Two rows: the place with Story and Sound, then the castles with the storm button.
+ * A narrow phone: the five status controls do not fit one row. The live probe
+ * `green-r14-status-probe.mjs` measures the one-row bar at 355 px of content, so the Sound button
+ * ends at x=365. A 360 px viewport cuts 5 px of that button, and a 374 px viewport leaves the
+ * button 1 px outside the bar. The one-row bar therefore needs 375 px, with the 10 px bar inset
+ * as the margin. Every width below 375 px uses two rows: the place with Story and Sound, then
+ * the castles with the storm button.
+ * The selectors carry the layer marker to outrank the kit rule `.apk3d-hud .status`.
  * The DOM order and the tab order stay as they are.
  */
-@media (max-width: 359px) {
+@media (max-width: 374px) {
   .apk3d-layer.md-game .md-status {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
