@@ -35,6 +35,8 @@ interface SceneContractModule {
     };
   };
   SCENE_MODELS: readonly string[];
+  /** The grass surface in meters: every castle and the avatar stand on it, not under it. */
+  GRASS_SURFACE_M: number;
 }
 
 function sourceFiles(dir: string): string[] {
@@ -150,12 +152,17 @@ describe('c2 scene architecture', () => {
     expect(load, 'create src/games/magic-defense/view/scene.ts with the c2 layout').toBeTypeOf('function');
     if (!load) return;
 
-    const { SCENE_LAYOUT: layout, SCENE_MODELS } = await load();
+    const { SCENE_LAYOUT: layout, SCENE_MODELS, GRASS_SURFACE_M } = await load();
     expect([...SCENE_MODELS].sort()).toEqual([...C2_MODELS_3D].sort());
     expect(layout.castles).toHaveLength(4);
-    expect(layout.castles.every(([x, y, z]) => Number.isFinite(x) && y === 0 && Number.isFinite(z))).toBe(
-      true,
-    );
+    expect(GRASS_SURFACE_M, 'the scene names its grass surface (labeled meters)').toBeGreaterThan(0);
+    // Review C F3 and A F3: the castles stand on the grass surface, not at the tile origin.
+    expect(
+      layout.castles.every(
+        ([x, y, z]) => Number.isFinite(x) && Math.abs(y - GRASS_SURFACE_M) <= 0.005 && Number.isFinite(z),
+      ),
+      'every castle stands on the grass surface within 0.005 m',
+    ).toBe(true);
     const castleX = layout.castles.map(([x]) => x);
     const castleZ = layout.castles.map(([, , z]) => z);
     expect(new Set(castleX).size).toBe(4);

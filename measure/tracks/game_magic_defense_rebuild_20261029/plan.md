@@ -578,6 +578,32 @@ frames, updates the design, and sends the report.
     check, settled-card capture), A F5 (plan background size and test-strategy section 11), Review C
     F7 (settled-round QC captures, Helper-mode frames, an 844x390 touch layout), and C F9 (design
     table coordinates). C F8 and A F6 were fixed cheaply and are covered by the new Red cases.
+- [x] Task: Reconcile older Red rows with the c2 contract (Red). Test commit: pending (this commit).
+  Owned paths: `tests/games/magic-defense/manifest.test.ts`, `tests/games/magic-defense/scene.test.ts`,
+  and this plan.
+  Green evidence `green-ee5c87cf.log` shows all 25 new Red cases pass and two older committed Red
+  rows contradict the new contract, so no implementation can satisfy both. Decide from the spec:
+  the shared avatar rule (the student's own avatar is the hero; no preset hero stands in) and
+  Review A F2 make `hero: false` with `avatar-base` listed the right side; FR-10 with Review C F3
+  and A F3 make the grass surface (0.1782 m) the right side. Update the two older rows to the c2
+  contract and weaken nothing else. No file in `src/`, `scripts/`, or `assets/` changes.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base `37abb506e782ac1709d6e831d3e4bc90b6db2942`,
+    phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). The new Red contract stands: the two
+    older rows were the wrong side in each contradiction.
+  - Row 1 `manifest.test.ts` "the proposed c2 model load fits the 6 MB game budget": the load is now
+    `{ models: [...C2_MODELS_3D], hero: false }` (avatar-base listed, no preset hero); the row still
+    asserts zero budget errors and now also asserts the registered load lists `avatar-base` and has
+    `hero: false`. Nothing else in the file changed.
+  - Row 2 `scene.test.ts` "the shared 3D layout puts four castles in a row under a side camera and
+    sunset": the castles now stand on `GRASS_SURFACE_M` within 0.005 m (the scene module exports it;
+    the row asserts it is positive first). Every other assertion of the row is unchanged: four
+    x-ordered castles at one depth, the far ridge, four mages, the foreground avatar, the side
+    camera, and the warm sunset.
+  - `VIEW_TEST_COMMAND` exit 0: `Test Files 10 passed (10)`, `Tests 260 passed (260)`.
+  - Wider `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 0: `Test Files 177
+    passed, 1 skipped (178)`, `Tests 2780 passed, 3 skipped (2783)`.
+  - Prettier check exit 0 on both test files (`plan.md` keeps its pre-existing drift).
+  - `TYPE_CHECK_COMMAND` exit 2: 51 total diagnostics (the Red baseline), 0 owned.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.

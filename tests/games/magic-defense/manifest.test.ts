@@ -79,11 +79,17 @@ describe('manifest', () => {
   });
 
   it('the proposed c2 model load fits the 6 MB game budget', () => {
-    const load = { models: C2_MODELS_3D.filter((m) => m !== 'avatar-base'), hero: true };
+    // The student's own avatar is the hero (spec shared constraints): the load lists avatar-base
+    // and counts no preset hero. Review A F2 removed the preset hero flag and the unused heroes pack.
+    const load = { models: [...C2_MODELS_3D], hero: false };
     const packs = Object.fromEntries(manifest.packs.map((id) => [id, readPack(id)]));
     expect(gameBudgetErrors('magic-defense', load, packs)).toEqual([]);
     const registered = GAME_LOADS['magic-defense'];
-    if (registered) expect(registered.hero).toBe(true);
+    expect(registered, 'the game registers its model load').toBeDefined();
+    expect(registered!.models ?? [], 'the load lists avatar-base, the student avatar').toContain(
+      'avatar-base',
+    );
+    expect(registered!.hero ?? false, 'no preset hero stands in for the student').toBe(false);
   });
 
   it('lists the c2 sprites and baked background, not the Monster Encounters files', () => {
