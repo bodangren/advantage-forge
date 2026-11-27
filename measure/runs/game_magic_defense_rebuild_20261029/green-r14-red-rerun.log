@@ -1,0 +1,39 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-compact-boundary.test.ts (10 tests | 2 failed) 157401ms
+   × compact boundary 360x480: every status control stays inside the viewport 8013ms
+   × compact boundary 361x480: every status control stays inside the viewport 10897ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-compact-boundary.test.ts > compact boundary 360x480: every status control stays inside the viewport
+AssertionError: sound stays inside the right edge at 360px: expected 365 to be less than or equal to 360
+ ❯ tests/games/magic-defense/views-compact-boundary.test.ts:162:12
+    160|         expect
+    161|           .soft(control.box.right, `${control.name} stays inside the r…
+    162|           .toBeLessThanOrEqual(width);
+       |            ^
+    163|         if (control.touch) {
+    164|           expect
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-compact-boundary.test.ts > compact boundary 361x480: every status control stays inside the viewport
+AssertionError: sound stays inside the right edge at 361px: expected 365 to be less than or equal to 361
+ ❯ tests/games/magic-defense/views-compact-boundary.test.ts:162:12
+    160|         expect
+    161|           .soft(control.box.right, `${control.name} stays inside the r…
+    162|           .toBeLessThanOrEqual(width);
+       |            ^
+    163|         if (control.touch) {
+    164|           expect
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  04:14:04
+   Duration  157.78s (tests 100%)
+
