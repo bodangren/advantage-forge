@@ -113,7 +113,31 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         if (stormReady) void player?.storm();
       },
     );
-    if (ctx.host?.openStory) control(t('story'), '📖', () => ctx.host?.openStory?.());
+    const storyButton = ctx.host?.openStory ? control(t('story'), '📖', () => ctx.host?.openStory?.()) : null;
+    const controlButtons = [muteButton, stormButton, storyButton].filter((b): b is HTMLButtonElement => Boolean(b));
+    let scenePaused = false;
+    let controlsBlocked = false;
+    /** The host reader and a paused scene suppress pointer and keyboard input on game controls. */
+    const syncControls = (): void => {
+      controlsBlocked = scenePaused || Boolean(document.querySelector('.reader.over-game'));
+      controls.inert = controlsBlocked;
+      for (const button of controlButtons) {
+        button.disabled = controlsBlocked || (button === stormButton && !stormReady); // pause/reader-open suppress; resume/close restore
+        button.setAttribute('aria-disabled', String(button.disabled));
+      }
+    };
+    const onPause = (): void => {
+      scenePaused = true;
+      syncControls(); // pause suppresses pointer and keyboard input
+    };
+    const onResume = (): void => {
+      scenePaused = false;
+      syncControls(); // resume restores pointer and keyboard input
+    };
+    scene.events.on('pause', onPause);
+    scene.events.on('resume', onResume);
+    const readerObserver = new MutationObserver(() => syncControls()); // reader open suppresses, reader close restores
+    readerObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     let place = '';
     let hearts = '';
     const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
@@ -168,7 +192,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       setMana: (v, max) => {
         stormReady = v >= max;
         stormButton.textContent = `⚡${v}/${max}`;
-        stormButton.disabled = !stormReady;
+        stormButton.disabled = !stormReady || controlsBlocked; // pause or the open reader keeps the storm disabled
+        stormButton.setAttribute('aria-disabled', String(stormButton.disabled));
         stormButton.classList.toggle('ready', stormReady);
         stormButton.setAttribute('aria-label', `${t('stormButton')}, ${stormReady ? t('stormReady') : t('stormCharging')}`);
         drawStatus();
@@ -295,6 +320,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       frame = null;
       clearLabels();
       card.hide();
+      readerObserver.disconnect();
+      scene.events.off('pause', onPause);
+      scene.events.off('resume', onResume);
       controls.remove();
       if (qc.__apk3dView2d === hook) delete qc.__apk3dView2d;
       unlock?.();
