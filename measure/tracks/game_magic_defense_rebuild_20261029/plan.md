@@ -487,6 +487,52 @@ frames, updates the design, and sends the report.
 - [x] Task: Update the design document (Green). Commit `23de33f9`.
   Owned path: `docs/game-magic-defense-3d.md`.
   Describe the rebuilt scene, the rules, the commands, the events, the evidence, and the screens.
+- [x] Task: Close Review A and C gaps (Red). Test commit: pending (this commit).
+  Owned paths: `tests/games/magic-defense/views-review.test.ts` (new) and this plan.
+  Test the blocking rows: F1 the replaced missile actor is removed in both views; F2/A-F1
+  flight, held, and impact are separate missile states and only held missiles bob; F3/A-F3 the
+  avatar and the castles stand on the grass surface; F4 the baked 2D background shows the c2
+  sunset sky past the top strip; F5 the mute and storm controls expose localized names and states
+  and size from the composition minimum at 390x844 and 844x390; F6 long Thai labels stay inside
+  the scene width; A-F2 `GAME_LOADS` lists `avatar-base` with no preset hero and the un-skipped
+  hero binding rule holds for the other hero games. Cheap nonblocking rows: C-F8 the 2D card
+  shows blocked words and marks the active missile past a scale change; A-F6 the QC player fails
+  when the wrong spell or the storm is missing. No file in `src/`, `scripts/`, or `assets/` changes.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base `dc2442fd43f2d30fb66ecd4561a8b212cc3a673c`,
+    phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+  - Command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout
+    -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+    tests/apk3d/budget.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed, 9 passed (10)`.
+    `Tests: 25 failed, 235 passed (260)`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r2-vitest.log` (not committed).
+  - Every failure is an `AssertionError` (25 occurrences). No failure is a `TypeError` or a
+    collection error. All other selected tests passed, including the 8 earlier Red view cases.
+  - The 25 failing cases: F1 3D throwMissile drops the replaced actor, F1 2D throwMissile destroys
+    the replaced actor, F2 3D missile flight-state field, F2 3D only held missiles bob, F2 3D flight
+    leaves held state until the tween ends, F2 3D impact restores held state after re-form, F2 2D
+    flight does not bob mid-flight, F3 avatar on grass surface (avatar y 0 vs surface 0.1782 m),
+    F3 castles on grass surface, F4 baked sky past the top strip (deepest warm band top 5% vs 25%
+    required), F4 projection below 45 degrees (got 45), F5 catalog mute name and state, F5 3D mute
+    name, F5 3D storm name, F5 2D icon names, F5 2D storm ready state, F5 composition minimum,
+    F6 3D tag clamp, F6 2D label clamp, A-F2 avatar-base in GAME_LOADS, A-F2 no preset hero,
+    A-F2 generic rule with no skip, C-F8 2D blocked words disabled, C-F8 2D active mark, A-F6 QC
+    fails on missing actions.
+  - Two passing guards in the same file pin Green against regressions: the 2D background id is
+    already `background.magic-defense`, and potion-rush, village-guardian, and monster-encounters
+    already bind the preset heroes.
+  - Prettier check: `node_modules/.bin/prettier --check
+    tests/games/magic-defense/views-review.test.ts`. Exit code: 0 (`plan.md` keeps its
+    pre-existing prettier drift from HEAD; not reformatted).
+  - Type check: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c
+    'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'`. Exit code: 2. Total
+    diagnostics: 51. Owned diagnostics: 0 in `tests/games/magic-defense/` (none names
+    `views-review.test.ts`). Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r2-tsc.log` (not committed).
+  - Nonblocking findings without a cheap test go to Green or tech-debt, not to this round: Review
+    A F4 (extensionless-import scan, unused-import check, settled-card capture), Review A F5 (plan
+    background size 832x882 vs generated 896x769; test-strategy section 11 post-pick revision),
+    Review C F7 (settled-round QC captures, Helper-mode frames, 844x390 touch layout), Review
+    C F9 (design table coordinates vs final scene and pack).
 - [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance — deferred:pm
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
