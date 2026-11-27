@@ -42,7 +42,7 @@ except the track record and the registry row.
 | ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------ |
 | 1     | T0 to T4 | The five baseline hashes, the three adult cut-outs, the three adult sprite sets, the three judge records, the cut-out check lines | `high` | The build hashes must reproduce the accepted shapes, and a wrong camera, scale, or cell voids every delivery.      |
 | 2     | T5 to T7 | The two child cut-outs, the two child sprite sets, the two judge records, the shared child base hash                              | `high` | The child base is shared. A base change voids both records, and the children are the shortest figures at 900 px/m. |
-| 3     | T8, T9   | The five re-verified records, the ten files, the project gates, the handoff                                                       | `low`  | Read, hash, and record. T9 runs no test; the PM accepts the delivery on the T8 record (PM decision 2026-11-27). |
+| 3     | T8, T9   | The five re-verified records, the ten files, the project gates, the handoff                                                       | `low`  | Read, hash, and record. T9 runs no test; the PM accepts the delivery on the T8 record (PM decision 2026-11-27).    |
 
 A risk of `high` here means a wrong number or a wrong build, not a code defect. No phase changes a
 source file, so no phase runs Red, Green, adversarial testing, or a review role.
