@@ -1,0 +1,40 @@
+FAIL: current phase still has 2 non-deferred incomplete tasks
+FAIL: GREEN_TEST_COMMAND failed (expected success, exit 1): timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1
+FAIL: 
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial.test.ts (16 tests | 1 failed) 63ms
+   ❯ UX F2: 2D answers are native DOM buttons with a 44 CSS px minimum (3)
+     × answer buttons are keyboard-operable DOM controls with disabled states 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial.test.ts > UX F2: 2D answers are native DOM buttons with a 44 CSS px minimum > answer buttons are keyboard-operable DOM controls with disabled states
+AssertionError: two DOM answer buttons exist (labeled count): expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/games/magic-defense/views-adversarial.test.ts:721:82
+    719|       ]);
+    720|       const doc = fakeDocument as unknown as { buttons: FakeButton[] };
+    721|       expect(doc.buttons.length, 'two DOM answer buttons exist (labele…
+       |                                                                                  ^
+    722|       const [cat, dog] = doc.buttons as [FakeButton, FakeButton];
+    723|       expect(cat!.tag, 'answers are native buttons').toBe('button');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 304 passed (305)
+   Start at  17:07:52
+   Duration  4.84s (tests 51%, import 39%, transform 10%, worker 1%)
+
+    Isolate  14 workers spawned · ~74ms startup each (spawn + environment, per file)
+             at least ~957ms faster with isolate: false — reuses workers across files instead of one per file
+
+
