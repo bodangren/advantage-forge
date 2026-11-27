@@ -705,6 +705,10 @@ frames, updates the design, and sends the report.
   - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
     `tests/games/magic-defense/`. Raw log:
     `measure/runs/game_magic_defense_rebuild_20261029/red-views-r4-tsc.log` (not committed).
+- [~] Task: Fix the 2D controls-over-reader regression (Green). Routed from Review A A-R3-1;
+  the orchestrator owns the fix brief. Owned paths: `src/games/magic-defense/view2d/` and the
+  QC/browser evidence. Keep the controls below host overlays, suppress pointer and keyboard input
+  while paused or the reader is open, and restore on resume/close.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
