@@ -533,14 +533,15 @@ frames, updates the design, and sends the report.
     background size 832x882 vs generated 896x769; test-strategy section 11 post-pick revision),
     Review C F7 (settled-round QC captures, Helper-mode frames, 844x390 touch layout), Review
     C F9 (design table coordinates vs final scene and pack).
-- [~] Task: Close Review A and C view gaps (Green). Owned paths: the 3D view, HUD, scene, the 2D
+- [x] Task: Close Review A and C view gaps (Green). Implementation commit `3763e339`; plan evidence
+  `ee5c87cf`. Owned paths: the 3D view, HUD, scene, the 2D
   view and stage, the projection and baked background, `scripts/apk2d-bake.ts`, `scripts/apk3d-shot.ts`,
   the model-load contract, and the generic pack-binding test. Fix F1 actor replacement, F2 missile
   states, F3 actor ground, F4 the c2 sunset projection, F5 control names, states and touch targets,
   F6 wrapped clamped labels, A-F2 the avatar load, and the cheap C-F8 and A-F6 rows. The Phase 1
   core stays unchanged. No committed Red test changes.
-  - Implementation commit `3763e339` (role base `e9cc1719`, phase base `8e5e893d`). The task stays
-    `[~]`: the gate cannot pass until Mid Red reconciles two older committed Red tests below.
+  - Implementation commit `3763e339` (role base `e9cc1719`, phase base `8e5e893d`). Mid Red commits
+    `5bca65ed` and `8f19c033` reconciled the two older rows below; their logs record the clean gate.
   - `VIEW_TEST_COMMAND` exit 1: `Test Files 2 failed, 8 passed (10)`, `Tests 2 failed, 258 passed
     (260)`. All 25 cases of `views-review.test.ts` now pass. The wider command
     `vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1` exited 1 with
@@ -578,7 +579,7 @@ frames, updates the design, and sends the report.
     check, settled-card capture), A F5 (plan background size and test-strategy section 11), Review C
     F7 (settled-round QC captures, Helper-mode frames, an 844x390 touch layout), and C F9 (design
     table coordinates). C F8 and A F6 were fixed cheaply and are covered by the new Red cases.
-- [x] Task: Reconcile older Red rows with the c2 contract (Red). Test commit: pending (this commit).
+- [x] Task: Reconcile older Red rows with the c2 contract (Red). Test commit `5bca65ed`.
   Owned paths: `tests/games/magic-defense/manifest.test.ts`, `tests/games/magic-defense/scene.test.ts`,
   and this plan.
   Green evidence `green-ee5c87cf.log` shows all 25 new Red cases pass and two older committed Red
@@ -604,7 +605,7 @@ frames, updates the design, and sends the report.
     passed, 1 skipped (178)`, `Tests 2780 passed, 3 skipped (2783)`.
   - Prettier check exit 0 on both test files (`plan.md` keeps its pre-existing drift).
   - `TYPE_CHECK_COMMAND` exit 2: 51 total diagnostics (the Red baseline), 0 owned.
-- [x] Task: Pin the Review C F5, F6, and F8 gaps (Red). Test commit: pending (this commit).
+- [x] Task: Pin the Review C F5, F6, and F8 gaps (Red). Test commit `8f19c033`.
   Owned paths: `tests/games/magic-defense/views-access.test.ts` (new),
   `tests/games/magic-defense/views-review.test.ts` (superseded rows removed), and this plan.
   Review C at 5bca65ed fails with F5 (2D controls have no accessible semantics; canvas icons render
