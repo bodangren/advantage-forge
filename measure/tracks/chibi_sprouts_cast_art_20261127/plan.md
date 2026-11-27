@@ -609,12 +609,44 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-lily-kim.json`, verdict `pass`,
     scores 9, 9, 9, 8.5, 7.5.
 
-- [ ] T7 Measure: The Phase 2 gate.
+- [x] T7 Measure: The Phase 2 gate.
   - Done-when: the two cut-outs and the two sprite sets pass decision (e), decision (h), and
     decision (j); each judge input is verified at the gate HEAD, including the shared child base
     commit and hash; the two records hold no open blocking finding; `./measure/generate.sh` exits 0.
   - Record: the phase base, the gate HEAD, the two verdicts, each verified input with its hash pair,
     the cut-out check lines, the sprite metrics lines, and the phase diff.
+  - Result (2026-11-28, orchestrator): the gate passes. The gate HEAD is
+    `c087f1b0a02f2c83851f22088d2c8dc074e3b1c9` and the phase base is
+    `1fe69b50fdd6c6fbc111d7f53e7969a9aff2aacd`, the Phase 1 gate commit. The gate record is
+    `measure/runs/chibi_sprouts_cast_art_20261127/gate-p2-c087f1b0.json`.
+  - Result: the two verdicts are `pass`. Tom 9/8.5/8.5/8/8 and Lily 9/9/9/8.5/7.5. Lily's face
+    score sits on the pass line 7.5 and passes. Both records use the approved nvidia route, round 1,
+    and hold no open blocking finding.
+  - Result: every judge input re-verifies at the gate HEAD. The asset commits are
+    `58c66c25e8020c5bd948cc3a67c6a975d9cd74d0` and `fc22048b17dd02d31169ff192071293ee571ab3e`.
+    The shared child base commit is `1e1d3ab7a13445f9c58f129521c03a400310ea4c` and its SHA-256 is
+    `415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905`. The cut-out hashes are
+    `3a85981754212fb3a2d2b5e142bfeec6a8f98c1d41757f5e7bdbc141918338fd` and
+    `7fdcea6f43b7426b1a6624b8aadaaa705cd5842c8bc7c1f332a37201fc7432ae`. The static preview hashes
+    are `4bad3b3e82b8bb4472911401f9cebca5e6c669c3d989dbb865b92366a16a7772` and
+    `d3993845d7890a76879071a671541ef984faa668448a28572548a54b5bf99468`. The `metrics.json` hashes
+    are `e798827504c2608f496844fe2eacd27c2df0b91ccb4bfb2aeb80b50fe8a6088f` and
+    `cabc6c64520f5917fc66e1aadab38d219d008a541f037a6891b4a92c155b7e7e`. The delivered GLB hashes
+    are `3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000` and
+    `fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d`. Every pair equals the
+    file at the gate HEAD.
+  - Result: the cut-out check lines are the five lines of the T6 run. Tom's line is `ok` at 981 px
+    and Lily's line fails on the foot row only, 1492 minus 1484 is 8 px against the 9 px of
+    `bounds.min[1]` -0.010 m, under PM decision 1. Dad's and Grandpa's lines hold their accepted
+    foot-row exceptions. No other line fails.
+  - Result: the sprite metrics lines are `metrics sprout-tom-kim: size 128 clip "idle" directions 8
+    frames 8 pivot [64,109]` and `metrics sprout-lily-kim: size 128 clip "idle" directions 8 frames
+    8 pivot [64,108]`. Both static sets hold 8 frames and both idle sets hold 64 frames. The
+    `verify-cutout.mjs` and `verify-sprouts-art.mjs` runs exited 0 for both children.
+  - Result: `./measure/generate.sh` exits 0 with four Measure facts. The phase diff holds six
+    commits and seven paths, all under `measure/`. It changes no source, script, or test.
+  - Note: the two judge records had no `audited_head_sha` field. The field was added with the judge
+    HEAD `f9fa7583d7b4355aac6649c6ae672345cceffad5` before the gate. No score was changed.
 
 ## Phase 3: The final gate and the handoff
 

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "role": "phase-gate",
+  "track": "chibi_sprouts_cast_art_20261127",
+  "phase": "Phase 2: The two children",
+  "baseline_sha": "1fe69b50fdd6c6fbc111d7f53e7969a9aff2aacd",
+  "phase_base_sha": "1fe69b50fdd6c6fbc111d7f53e7969a9aff2aacd",
+  "audited_head_sha": "c087f1b0a02f2c83851f22088d2c8dc074e3b1c9",
+  "status": "pass",
+  "summary": "Tom and Lily hold a cut-out and a 128 px idle sprite that pass the cut-out, sprite and judge gates. The only failing cut-out lines are the three approved foot-row lines.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "verdicts": [
+    {
+      "character": "sprout-tom-kim",
+      "record": "measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-tom-kim.json",
+      "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "round": 1,
+      "verdict": "pass",
+      "pass_line": 7.5,
+      "scores": [9, 8.5, 8.5, 8, 8]
+    },
+    {
+      "character": "sprout-lily-kim",
+      "record": "measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-lily-kim.json",
+      "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "round": 1,
+      "verdict": "pass",
+      "pass_line": 7.5,
+      "scores": [9, 9, 9, 8.5, 7.5]
+    }
+  ],
+  "verified_inputs": [
+    {
+      "character": "sprout-tom-kim",
+      "asset_commit": "58c66c25e8020c5bd948cc3a67c6a975d9cd74d0",
+      "base_commit": "1e1d3ab7a13445f9c58f129521c03a400310ea4c",
+      "base_sha256": "415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905",
+      "cutout_sha256": "3a85981754212fb3a2d2b5e142bfeec6a8f98c1d41757f5e7bdbc141918338fd",
+      "sprite_preview_sha256": "4bad3b3e82b8bb4472911401f9cebca5e6c669c3d989dbb865b92366a16a7772",
+      "sprite_metrics_sha256": "e798827504c2608f496844fe2eacd27c2df0b91ccb4bfb2aeb80b50fe8a6088f",
+      "delivered_glb_sha256": "3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000"
+    },
+    {
+      "character": "sprout-lily-kim",
+      "asset_commit": "fc22048b17dd02d31169ff192071293ee571ab3e",
+      "base_commit": "1e1d3ab7a13445f9c58f129521c03a400310ea4c",
+      "base_sha256": "415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905",
+      "cutout_sha256": "7fdcea6f43b7426b1a6624b8aadaaa705cd5842c8bc7c1f332a37201fc7432ae",
+      "sprite_preview_sha256": "d3993845d7890a76879071a671541ef984faa668448a28572548a54b5bf99468",
+      "sprite_metrics_sha256": "cabc6c64520f5917fc66e1aadab38d219d008a541f037a6891b4a92c155b7e7e",
+      "delivered_glb_sha256": "fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d"
+    }
+  ],
+  "cutout_check_lines": [
+    "FAIL sprout-dad-kim/front.png  1024x1500 soft 5048 edge 4679 worstDrop 93% rows 88..1490 cols 322..701  lowest opaque row 1490, foot row 1484",
+    "ok   sprout-grandma-kim/front.png  1024x1500 soft 4644 edge 4182 worstDrop 51% rows 58..1488 cols 318..705",
+    "FAIL sprout-grandpa-kim/front.png  1024x1500 soft 4931 edge 4532 worstDrop 60% rows 129..1490 cols 320..702  lowest opaque row 1490, foot row 1484",
+    "FAIL sprout-lily-kim/front.png  1024x1500 soft 3761 edge 3327 worstDrop 65% rows 532..1492 cols 343..679  lowest opaque row 1492, foot row 1484",
+    "ok   sprout-tom-kim/front.png  1024x1500 soft 3861 edge 3438 worstDrop 55% rows 505..1485 cols 348..677",
+    "result fail"
+  ],
+  "foot_row_arithmetic": {
+    "sprout-dad-kim": "bounds.min[1] -0.007 m; 0.007 x 900 = 6.3 px; 1490 - 1484 = 6 px; limit 4 px; PM decision 1",
+    "sprout-grandpa-kim": "bounds.min[1] -0.007 m; 0.007 x 900 = 6.3 px; 1490 - 1484 = 6 px; limit 4 px; PM decision 1",
+    "sprout-lily-kim": "bounds.min[1] -0.010 m; 0.010 x 900 = 9 px; 1492 - 1484 = 8 px; limit 4 px; PM decision 1"
+  },
+  "sprite_metrics_lines": [
+    "metrics sprout-tom-kim: size 128 clip \"idle\" directions 8 frames 8 pivot [64,109]",
+    "metrics sprout-lily-kim: size 128 clip \"idle\" directions 8 frames 8 pivot [64,108]"
+  ],
+  "figure_heights": {
+    "sprout-tom-kim": "rows 505..1485, 981 px",
+    "sprout-lily-kim": "rows 532..1492, 961 px"
+  },
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node scripts/cutout-check.mjs out/chibi-sprouts/redesign/cutout': exit 1, three approved foot-row lines only",
+    "node /tmp/opencode/verify-cutout.mjs out/chibi-sprouts/redesign/cutout/sprout-tom-kim/front.png: exit 0, result ok",
+    "node /tmp/opencode/verify-sprouts-art.mjs out/sprout-tom-kim/sprites sprout-tom-kim: exit 0, result ok",
+    "node /tmp/opencode/verify-cutout.mjs out/chibi-sprouts/redesign/cutout/sprout-lily-kim/front.png: exit 0, result ok",
+    "node /tmp/opencode/verify-sprouts-art.mjs out/sprout-lily-kim/sprites sprout-lily-kim: exit 0, result ok",
+    "node /tmp/opencode/verify-judge-record.mjs measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-tom-kim.json sprout-tom-kim: exit 0, result ok",
+    "node /tmp/opencode/verify-judge-record.mjs measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-lily-kim.json sprout-lily-kim: exit 0, result ok",
+    "./measure/generate.sh: exit 0, generated 4 Measure facts"
+  ],
+  "phase_diff": {
+    "commits": 6,
+    "paths": 7,
+    "paths_list": [
+      "measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-lily-kim.json",
+      "measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-tom-kim.json",
+      "measure/runs/chibi_sprouts_cast_art_20261127/phase-acceptance-p1-291f54e8.json",
+      "measure/runs/chibi_sprouts_cast_art_20261127/phase-acceptance-p1-291f54e8.log",
+      "measure/tracks/chibi_sprouts_cast_art_20261127/plan.md",
+      "measure/tracks/chibi_sprouts_cast_art_20261127/spec.md",
+      "measure/tracks/chibi_sprouts_cast_art_20261127/test-strategy.md"
+    ],
+    "source_change": false
+  },
+  "changed_files": [
+    "measure/runs/chibi_sprouts_cast_art_20261127/gate-p2-c087f1b0.json",
+    "measure/tracks/chibi_sprouts_cast_art_20261127/plan.md"
+  ],
+  "customer_facing_claim": false,
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "confidence": "high"
+}
