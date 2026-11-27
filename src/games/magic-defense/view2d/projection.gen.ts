@@ -2,4 +2,4 @@
 import type { Projection2D } from '../../../apk3d/view2d/projection.js';
 
 export const BACKGROUND_FILE = 'background.magic-defense';
-export const PROJECTION: Projection2D = {"elevation":45,"ppm":64,"uMin":-7,"vMax":8.838834764831844,"width":896,"height":769};
+export const PROJECTION: Projection2D = {"elevation":12,"ppm":64,"uMin":-7,"vMax":7.22031159471827,"width":896,"height":522};

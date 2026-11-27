@@ -23,13 +23,20 @@ export const SCENE_MODELS: readonly string[] = [
   'skeleton-mage',
 ];
 
+/** The model scales in meters (the avatar is 0.9 m tall). */
+export const SCALES = { castle: 0.4, hill: 2.2, mage: 1.3, fireball: 1.5, avatar: 1.1, grass: 2.2 } as const;
+
+/** The grass-top node of `grass-ground.glb` is 0.081 m above the tile origin. Actors stand on it. */
+const GRASS_TOP_M = 0.081;
+export const GRASS_SURFACE_M = GRASS_TOP_M * SCALES.grass;
+
 export const SCENE_LAYOUT = {
-  /** The castle places in one row, ordered by x, all on the plain (y = 0) at the same depth. */
+  /** The castle places in one row, ordered by x, all on the grass surface at the same depth. */
   castles: [
-    [-2.85, 0, 0],
-    [-0.95, 0, 0],
-    [0.95, 0, 0],
-    [2.85, 0, 0],
+    [-2.85, GRASS_SURFACE_M, 0],
+    [-0.95, GRASS_SURFACE_M, 0],
+    [0.95, GRASS_SURFACE_M, 0],
+    [2.85, GRASS_SURFACE_M, 0],
   ] as readonly V3[],
   /** The far ridge: its crest height and its depth behind the castles. */
   ridge: [0, 2.2, -5] as V3,
@@ -40,8 +47,8 @@ export const SCENE_LAYOUT = {
     [0.95, 2.2, -5],
     [2.85, 2.2, -5],
   ] as readonly V3[],
-  /** The student's avatar in the foreground, in front of the castles. */
-  avatar: [0, 0, 3] as V3,
+  /** The student's avatar in the foreground, in front of the castles, feet on the grass. */
+  avatar: [0, GRASS_SURFACE_M, 3] as V3,
   /** The height of a held missile over the plain, in meters. */
   missileHeight: 2.3,
   /** The side camera: level with the castles, centered on the row, a little above the plain. */
@@ -56,9 +63,6 @@ export const SCENE_LAYOUT = {
     sunIntensity: 2.4,
   },
 } as const;
-
-/** The size of the models in the scene: scales that make the c2 proportions (the avatar is 0.9 m tall). */
-export const SCALES = { castle: 0.4, hill: 2.2, mage: 1.3, fireball: 1.5, avatar: 1.1, grass: 2.2 } as const;
 
 /** A fixed pseudo-random number in [0, 1) for the pieces of the ridge (the same scene on every load). */
 const noise = (i: number): number => {

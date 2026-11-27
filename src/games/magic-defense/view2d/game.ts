@@ -43,6 +43,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const i18n = ctx.i18n ?? createI18n([strings]).scope('magicDefense');
   const t = i18n.scope('hud').t;
   const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
+  // The status icons meet the composition's minimum touch target at both phone layouts.
+  const touchRadius = (ctx.composition?.minimumTouchTargetPx ?? 44) / 2;
   /** The student's own figure when the session has an avatar (it loads while the pack loads). */
   const figure = playerFigure(ctx);
   const edition = ctx.edition;
@@ -75,12 +77,19 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     // ---------------------------------------------------------------- HUD
     const status = new StatusBar2D(scene, t('place'));
     if (ctx.host?.toggleMute) {
-      const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
+      const icon = status.icon(t('mute'), () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'), {
+        glyph: '🔊',
+        radius: touchRadius,
+      });
     }
-    status.icon('⚡', () => {
-      if (stormReady) void player?.storm();
-    });
-    if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
+    const stormIcon = status.icon(
+      t('stormButton'),
+      () => {
+        if (stormReady) void player?.storm();
+      },
+      { glyph: '⚡', radius: touchRadius },
+    );
+    if (ctx.host?.openStory) status.icon(t('story'), () => ctx.host?.openStory?.(), { glyph: '📖', radius: touchRadius });
     let place = '';
     let hearts = '';
     let manaText = '';
@@ -97,7 +106,11 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     };
     let round: Round | null = null;
     const markActive = (): void => {
-      for (const [id, label] of labels) label.setScale(round && id === round.enemyId ? 1.12 : 1);
+      for (const [id, label] of labels) {
+        const active = Boolean(round && id === round.enemyId);
+        // A non-color active mark: a gold tag frame, kept past the old scale cue.
+        recolorTag(label, active ? 0xffd84a : COLORS.tagFill, active ? 0xffffff : 0xb88cff);
+      }
     };
 
     // ---------------------------------------------------------------- the game
@@ -114,6 +127,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       setMana: (v, max) => {
         manaText = `⚡${v}/${max}`;
         stormReady = v >= max;
+        stormIcon.setText(stormReady ? '⚡!' : '⚡');
+        stormIcon.setTint(stormReady ? 0xffd84a : 0xffffff);
         drawStatus();
       },
       setProgress: (wave, count, done, size) => {
@@ -130,7 +145,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         audio.play('whoosh');
         await stage.throwMissile(enemy.id, missile.castle);
         labels.get(enemy.id)?.destroy();
-        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff).setDepth(17_000));
+        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff, true, battle.width - 24).setDepth(17_000));
         markActive();
       },
       showRound(r, cast) {
@@ -140,7 +155,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
         card.line(r.prompt, 30);
         awaiting = 'round';
-        void card.choose(r.choices.filter((c) => !c.blocked).map((c) => ({ id: String(c.index), text: c.term }))).then((id) => {
+        void card.choose(r.choices.map((c) => ({ id: String(c.index), text: c.term, disabled: c.blocked }))).then((id) => {
           awaiting = null;
           cast(Number(id));
         });
@@ -201,7 +216,13 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       stage.update(dt);
       for (const [id, label] of labels) {
         const at = stage.missilePoint(id);
-        if (at) label.setPosition(at.x, at.y);
+        if (at) {
+          // Keep a long Thai tag inside the battle rect, clear of the card and the screen edge.
+          const half = (label.width * label.scaleX) / 2;
+          const minX = battle.x + half + 2;
+          const maxX = battle.x + battle.width - half - 2;
+          label.setPosition(Math.max(minX, Math.min(maxX, at.x)), at.y);
+        }
       }
     };
     const hook: MagicDefense2DTest = {

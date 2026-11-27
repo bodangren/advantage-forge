@@ -720,6 +720,9 @@ async function playMagicDefense(page: Page, shot: (name: string) => Promise<void
     if (Date.now() - started > 8 * 60_000) throw new Error('Magic Defense did not end in 8 minutes');
     await page.waitForTimeout(300);
   }
+  // The QC gate fails when a deliberate wrong cast or the storm never happened.
+  if (!wrongDone || !stormDone)
+    throw new Error(`Magic Defense QC: missing actions (wrong ${wrongDone}, storm ${stormDone})`);
   console.log(`bot    wrong spell ${wrongDone ? 'cast' : 'not cast'}, storm ${stormDone ? 'called' : 'not called'}`);
 }
 

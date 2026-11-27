@@ -102,8 +102,8 @@ const GAMES = {
 describe('3D editions', () => {
   it.each(Object.entries(GAMES))('%s: the manifest lists every model the game names', (game, { manifest, named }) => {
     const load = GAME_LOADS[game]!;
-    // The hero of a game that lists `avatar-base` is the student's avatar, not one of the three preset heroes.
-    const heroes = load.hero && !manifest.requiredModelBindings.includes('avatar-base') ? HEROES : [];
+    // A game with hero:true binds the preset heroes. Magic Defense uses the student's avatar and sets hero:false.
+    const heroes = load.hero ? HEROES : [];
     const wanted = new Set([...named, ...(load.models ?? []), ...heroes]);
     expect([...wanted].filter((n) => !manifest.requiredModelBindings.includes(n))).toEqual([]);
   });

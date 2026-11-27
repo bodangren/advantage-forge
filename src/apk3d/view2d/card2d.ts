@@ -21,6 +21,8 @@ export interface Rect {
 export interface CardOption {
   id: string;
   text: string;
+  /** A word already shut by a wrong cast: shown struck through, never tappable. */
+  disabled?: boolean;
 }
 
 export interface CardAction {
@@ -179,14 +181,20 @@ export class Card2D {
         }
         this.add(chip);
         this.options.set(o.id, { chip, label: chip.list[1] as Phaser.GameObjects.Text });
-        this.target('option', o.id, chip);
-        chip.on('pointerup', () => {
-          if (done) return;
-          done = true;
-          this.tap();
-          for (const { chip: c } of this.options.values()) c.disableInteractive();
-          resolve(o.id);
-        });
+        if (o.disabled) {
+          chip.disableInteractive();
+          chip.setAlpha(0.45);
+          (chip.list[1] as Phaser.GameObjects.Text).setStyle({ strikethrough: true });
+        } else {
+          this.target('option', o.id, chip);
+          chip.on('pointerup', () => {
+            if (done) return;
+            done = true;
+            this.tap();
+            for (const { chip: c } of this.options.values()) c.disableInteractive();
+            resolve(o.id);
+          });
+        }
       }
       this.fit();
     });

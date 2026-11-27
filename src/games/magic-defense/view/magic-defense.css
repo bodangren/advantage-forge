@@ -18,8 +18,10 @@
   color: #d9c4ff;
 }
 .md-tag b {
+  display: block;
   font-size: 18px;
   line-height: 1.15;
+  white-space: normal;
 }
 .md-tag.active {
   border-color: #ffd84a;
@@ -39,6 +41,11 @@
 .card .md-spell:disabled {
   opacity: 0.45;
   text-decoration: line-through;
+}
+/* Every status control meets the composition's minimum touch target (set by the HUD). */
+.status button {
+  min-width: var(--md-touch, 44px);
+  min-height: var(--md-touch, 44px);
 }
 .status .md-castles b {
   white-space: nowrap;

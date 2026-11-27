@@ -33,6 +33,8 @@ interface MissileView {
   home: THREE.Vector3;
   castle: number;
   phase: number;
+  /** flight: on the throw arc; held: bobbing above the castle; impact: diving onto it. */
+  state: 'flight' | 'held' | 'impact';
 }
 
 export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
@@ -40,7 +42,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const story: PracticeInput = ctx.input;
   const stage = ctx.stage;
   const audio = ctx.audio;
-  const hud = new MagicHud(ctx.hud, stage, ctx.i18n, ctx.audio, ctx.host);
+  const touchPx = 'minimumTouchTargetPx' in ctx.composition ? ctx.composition.minimumTouchTargetPx : 44;
+  const hud = new MagicHud(ctx.hud, stage, ctx.i18n, ctx.audio, ctx.host, touchPx);
   // The student's avatar stands in the foreground; the base model stands in when the session has none.
   const avatarId = 'avatar-base';
   const [, avatarBody] = await Promise.all([
@@ -133,7 +136,11 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const vec = (v: readonly [number, number, number]): THREE.Vector3 => new THREE.Vector3(v[0], v[1], v[2]);
   const mageHand = (lane: number): THREE.Vector3 => vec(places.mages[lane]!).add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0.3));
   stage.onFrame((_dt, time) => {
-    for (const m of missiles.values()) m.actor.root.position.y = m.home.y + Math.sin(time * 2.2 + m.phase) * 0.07;
+    for (const m of missiles.values()) {
+      // Only a held missile bobs. A throw or an impact owns its height until the tween ends.
+      if (m.state !== 'held') continue;
+      m.actor.root.position.y = m.home.y + Math.sin(time * 2.2 + m.phase) * 0.07;
+    }
   });
 
   /** Grows an actor from nothing to its size (the root scale is a factor on the model scale). */
@@ -192,7 +199,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       const actor = stage.addActor(new Actor('fireball', fireGltf, stage.timeline, { idle: 'fly', scale: SCALES.fireball, phase: missile.castle * 0.3 }));
       const from = mageHand(missile.castle);
       actor.placeAt(from.x, from.y, from.z, 0);
-      const view: MissileView = { actor, home, castle: missile.castle, phase: missile.castle * 1.7 };
+      const view: MissileView = { actor, home, castle: missile.castle, phase: missile.castle * 1.7, state: 'flight' };
+      // A replacement belongs to the same enemy: remove the old actor and its tag first.
+      dropMissile(enemy.id);
       missiles.set(enemy.id, view);
       await stage.timeline.tween(0.8, (u) => {
         actor.root.position.lerpVectors(from, home, u);
@@ -200,6 +209,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
         actor.root.scale.setScalar(0.6 + 0.4 * u);
       });
       actor.root.scale.setScalar(1);
+      actor.root.position.copy(home);
+      view.state = 'held';
       hud.addMissile(enemy.id, missile.prompt, tagPoint(view));
     },
     showRound(r, cast) {
@@ -237,6 +248,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       if (view) {
         const from = view.home.clone();
         view.phase = 0;
+        view.state = 'impact';
         await stage.timeline.tween(0.35, (u) => view.actor.root.position.lerpVectors(from, castleTop, u * u));
         audio.play('hit');
         void burst(stage, castleTop, FIREBALL, 20, 1.2);
@@ -247,9 +259,10 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       if (health <= 0) {
         dropMissile(enemy.id);
       } else if (view) {
-        // The meaning stays in play: a new fireball forms above the castle.
+        // The meaning stays in play: a new fireball forms above the castle, then bobs again.
         view.actor.root.position.copy(view.home);
         await grow(view.actor, 0.4);
+        view.state = 'held';
       }
     },
     rest: () => hud.banner('rest', '', '', 2.4),

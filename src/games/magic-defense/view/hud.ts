@@ -11,6 +11,13 @@ import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
 import './magic-defense.css';
 
+/** A screen point of a held missile tag. */
+interface TagPoint {
+  x: number;
+  y: number;
+  visible: boolean;
+}
+
 export class MagicHud {
   private readonly status: HTMLElement;
   private readonly tags = new Map<string, HTMLElement>();
@@ -24,22 +31,30 @@ export class MagicHud {
     private readonly i18n: ScopedI18n,
     private readonly audio: AudioBus,
     host: HostServices,
+    touchPx = 44,
   ) {
     this.t = i18n.scope('hud').t;
     const t = this.t;
     this.status = document.createElement('div');
     this.status.className = 'status md-status';
+    // Accessible controls stay at least as large as the composition's touch minimum.
+    this.status.style.setProperty('--md-touch', `${touchPx}px`);
     this.status.innerHTML = `
       <div class="place"><small>${esc(t('place'))}</small><span data-place></span></div>
       <div class="meter md-castles">${esc(t('castles'))}<b data-castles></b></div>
-      <button class="book md-storm" data-storm disabled><span data-mana></span> <span class="md-storm-name">${esc(t('stormButton'))}</span></button>
-      ${host.openStory ? `<button class="book" data-story>${esc(t('story'))}</button>` : ''}
-      ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('story'))}">🔊</button>` : ''}`;
+      <button class="book md-storm" data-storm aria-label="${esc(t('stormButton'))}" disabled><span data-mana></span> <span class="md-storm-name">${esc(t('stormButton'))}</span></button>
+      ${host.openStory ? `<button class="book" data-story aria-label="${esc(t('story'))}">${esc(t('story'))}</button>` : ''}
+      ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}, ${esc(t('unmuted'))}" aria-pressed="false">🔊</button>` : ''}`;
     root.el.prepend(this.status);
     this.status.querySelector('[data-storm]')?.addEventListener('click', () => this.onStorm?.());
     this.status.querySelector('[data-story]')?.addEventListener('click', () => host.openStory?.());
     const mute = this.status.querySelector<HTMLButtonElement>('[data-mute]');
-    mute?.addEventListener('click', () => (mute.textContent = host.toggleMute?.() ? '🔇' : '🔊'));
+    mute?.addEventListener('click', () => {
+      const muted = host.toggleMute?.() ?? false;
+      mute.textContent = muted ? '🔇' : '🔊';
+      mute.setAttribute('aria-label', `${t('mute')}, ${muted ? t('muted') : t('unmuted')}`);
+      mute.setAttribute('aria-pressed', String(muted));
+    });
   }
 
   private readonly tap = (): void => this.audio.play('tap');
@@ -69,14 +84,14 @@ export class MagicHud {
   // ---------------------------------------------------------------- the held missiles
 
   /** Shows the meaning of a held missile over its place (`where` gives the screen point every frame). */
-  addMissile(key: string, prompt: string, where: () => { x: number; y: number; visible: boolean }): void {
+  addMissile(key: string, prompt: string, where: () => TagPoint): void {
     this.removeMissile(key);
     const el = document.createElement('div');
     const thai = hasThai(prompt);
     el.className = `md-tag ${thai ? 'th' : ''}`;
     el.innerHTML = `<b class="${thai ? 'th' : ''}">${esc(prompt)}</b>`;
     this.tags.set(key, el);
-    this.root.anchor(el, where, { spread: true });
+    this.root.anchor(el, where, { spread: true, keepX: true });
   }
 
   removeMissile(key: string): void {

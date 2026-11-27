@@ -16,9 +16,14 @@ import {
 } from '../../../apk3d/view2d/index.js';
 import { AVATAR_CLIPS_2D, MAGE_CLIPS_2D } from '../manifest.js';
 import { SCALES, SCENE_LAYOUT, placesOf } from '../view/scene.js';
+import { PROJECTION } from './projection.gen.js';
 
-/** The extent of the scene on screen, in meters: the castle row with its margin, and the height from the avatar's feet to the mages' heads. */
-const EXTENT = { width: 8.4, vTop: 7.2, vBottom: -2.6 };
+/** The extent of the baked scene: the castle row with its margin, and the exact vertical range of the backdrop. */
+const EXTENT = {
+  width: 8.4,
+  vTop: PROJECTION.vMax,
+  vBottom: PROJECTION.vMax - PROJECTION.height / PROJECTION.ppm,
+};
 const FIREBALL = 0xff8a2a;
 /** A warm tint puts the day-lit forge sprites in the sunset light. */
 const SUNSET_TINT = 0xffe6c8;
@@ -34,6 +39,8 @@ interface Missile2D {
   actor: Actor2D;
   home: { x: number; z: number; lift: number };
   phase: number;
+  /** flight is owned by the glide; held bobs; impact is owned by the castle dive. */
+  state: 'held' | 'impact';
 }
 
 export class MissileStage2D {
@@ -232,6 +239,8 @@ export class MissileStage2D {
     const [cx, , cz] = this.places.castles[castle]!;
     const home = { x: cx, z: cz, lift: SCENE_LAYOUT.missileHeight };
     const from = this.places.mages[castle]!;
+    // A replacement belongs to the same enemy: destroy the old actor before the new one lands.
+    this.dropMissile(enemyId);
     const ball = new Actor2D(
       this.scene,
       this.edition,
@@ -243,8 +252,9 @@ export class MissileStage2D {
     ball.sprite.setScale(SCALES.fireball);
     ball.lift = from[1] + 1.6;
     ball.placeAt(from[0], from[2] + 0.3);
-    this.missiles.set(enemyId, { actor: ball, home, phase: castle * 1.7 });
+    // The glide owns the height. The missile joins the held bob only after it lands.
     await this.glide(ball, home, 800, 1.4);
+    this.missiles.set(enemyId, { actor: ball, home, phase: castle * 1.7, state: 'held' });
   }
 
   private dropMissile(enemyId: string): void {
@@ -289,6 +299,7 @@ export class MissileStage2D {
     if (m) {
       const home = { ...m.home };
       m.phase = 0;
+      m.state = 'impact';
       await this.glide(m.actor, { x: c[0], z: c[2], lift: 1.2 }, 350);
       const at = this.castlePoint(castle, 1.2);
       this.burst(at.x, at.y, FIREBALL, 18);
@@ -303,6 +314,7 @@ export class MissileStage2D {
       m.actor.placeAt(home.x, home.z);
       await this.tween({ targets: m.actor.sprite, alpha: 1, duration: 400 });
       m.phase = castle * 1.7 + 0.5;
+      m.state = 'held';
     }
   }
 
@@ -334,7 +346,8 @@ export class MissileStage2D {
   update(dt: number): void {
     this.time += dt;
     for (const m of this.missiles.values()) {
-      if (m.phase === 0) continue;
+      // A glide or an impact dive owns its height; only a held missile bobs.
+      if (m.state !== 'held') continue;
       m.actor.lift = m.home.lift + Math.sin(this.time * 2.2 + m.phase) * 0.07;
     }
     this.avatar.update(dt);
