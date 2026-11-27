@@ -50,6 +50,14 @@
   min-width: var(--md-touch, 44px);
   min-height: var(--md-touch, 44px);
 }
+/*
+ * The answer card slides in from the right. Its off-screen box must not scroll the host shell:
+ * the shell scrolled by the overflow of the card and moved the whole scene with it, so the Thai
+ * meaning jumped off screen for the length of the slide.
+ */
+.apk3d-layer {
+  overflow: hidden;
+}
 .status .md-castles b {
   white-space: nowrap;
 }
