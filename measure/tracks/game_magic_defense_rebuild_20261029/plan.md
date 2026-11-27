@@ -682,6 +682,29 @@ frames, updates the design, and sends the report.
     buttons, clamped Thai tags, and the named active badge at each size. Six settled frames and
     their SHA-256 are under `views/` in `green-r4-{3d,2d}-{390x844,844x390,1280x720}.png`, summed
     in `views/SHA256-r4.txt`.
+- [x] Task: Pin the 2D controls-over-reader regression (Red). Test commit: pending (this commit).
+  Owned paths: `tests/games/magic-defense/views-overlay.test.ts` (new) and this plan.
+  Review A at 0f3df319 fails with A-R3-1: the new 2D DOM controls (`z-index: 30`) cover the host
+  story reader (`z-index: 20`) and stay interactive while the game is paused. Pin: (1) the controls
+  stack below host overlays, against the reader's own z-index; (2) controls go non-interactive
+  (disabled or inert, so pointer and keyboard input stop) while paused or the reader is open;
+  (3) closing the reader / resume restores them. Tests only; no `src/` edit.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base `0f3df31919015183092fcd021e7b48847ffd6b5a`,
+    phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+  - Command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout
+    -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+    tests/apk3d/budget.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed, 11 passed (12)`.
+    `Tests: 3 failed, 267 passed (270)`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r4-vitest.log` (not committed).
+  - Every failure is an `AssertionError` (3 occurrences). No failure is a `TypeError` or a
+    collection error. All other selected tests pass.
+  - The 3 failing cases: controls z 30 stays below reader z 20 (stacking, live-parsed from both
+    stylesheets); suppression tied to pause or the open reader (the only `disabled` assignment is
+    the storm-readiness line); restore on resume or reader close (no re-enable path exists).
+  - Prettier check exit 0 on the new test file (`plan.md` keeps its pre-existing drift).
+  - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
+    `tests/games/magic-defense/`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r4-tsc.log` (not committed).
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
