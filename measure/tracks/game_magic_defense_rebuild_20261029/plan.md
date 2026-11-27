@@ -890,7 +890,8 @@ frames, updates the design, and sends the report.
   - Remaining non-pinnable items: A-R7-4 independent preset-hero list; A-R7-5 exact castle-heart,
     full-restoration, and fail-on-error QC assertions; A-R7-6 settled browser capture of all tags,
     status, and card. Live Chromium verification remains with Green and UX review.
-- [~] Task: Fix the six review-a/c regressions (Green). Implementation commit `8cd9a6e6`.
+- [x] Task: Fix the six review-a/c regressions (Green). Implementation commit `8cd9a6e6`; Red
+  contradiction resolution commit `2c9cf69d`.
   Owned paths: `src/apk3d/view2d/card2d.ts`, `src/games/magic-defense/view2d/game.ts`,
   `src/games/magic-defense/view2d/magic-defense-2d.css`, `src/games/magic-defense/view/game.ts`,
   `src/games/magic-defense/view/hud.ts`, and this plan.
@@ -917,18 +918,19 @@ frames, updates the design, and sends the report.
   - F20: `tagPoint` supplies the projected eight-corner rectangle of the throwing mage. The HUD
     measures the displayed tag and chooses an unobstructed placement within the free rectangle,
     with no vertical spread override.
-  - `VIEW_TEST_COMMAND` exit 1: `Test Files 1 failed, 13 passed (14)`, `Tests 1 failed, 304 passed
-    (305)`. Before the change the same command exited 1 with the 11 new cases. Wider
-    `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 1 with the same single
-    failure: `Test Files 1 failed, 180 passed, 1 skipped (182)`, `Tests 1 failed, 2824 passed,
-    3 skipped (2828)`. Log: `green-r8-red-rerun.log`, `green-r8-view-tests.log`,
+  - `VIEW_TEST_COMMAND` exit 1 at the blocked HEAD: `Test Files 1 failed, 13 passed (14)`, `Tests
+    1 failed, 304 passed (305)`. Before the change the same command exited 1 with the 11 new cases.
+    Wider `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 1 with the same
+    single failure at that HEAD. Logs: `green-r8-red-rerun.log`, `green-r8-view-tests.log`,
     `green-r8-wide-tests.log`.
-  - Blocked by a contradiction between two committed Red tests. `views-regress.test.ts:971-994`
-    (F16, commit `d8373d27`) requires a default `Card2D` to create no DOM nodes. The older
-    `views-adversarial.test.ts:700-747` (UX F2, commit `d102c1b0`) constructs a default `Card2D`
-    and requires `document.buttons.length === 2`. No implementation can satisfy both. Green did
-    not edit either test. Handoff: Mid Red retry must make the older UX F2 case opt in to
-    `{ nativeAnswers: true }` or mark it superseded by F16.
+  - The contradiction was resolved by Mid Red commit `2c9cf69d`, tests only. The older UX F2 case
+    in `views-adversarial.test.ts` now passes `{ nativeAnswers: true }`, so the opt-in contract of
+    F16 and the keyboard-operability contract of F2 both hold. Green made no source or test edit
+    after `8cd9a6e6`.
+  - Final gates at HEAD `2c9cf69d`: `VIEW_TEST_COMMAND` exit 0, `Test Files 14 passed (14)`,
+    `Tests 305 passed (305)`. Wider `vitest run tests/apk3d tests/games tests/old-browser tests/host`
+    exit 0, `Test Files 181 passed, 1 skipped (182)`, `Tests 2825 passed, 3 skipped (2828)`.
+    Logs: `green-r9-view-tests.log` and `green-r9-wide-tests.log`.
   - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned. Log:
     `green-r8-tsc.log`.
   - Live Chromium: Magic Defense 2D answers were 351x44 CSS px with an 8 px vertical gap at
