@@ -7,6 +7,8 @@
  * F18: answer targets keep 44 CSS px and an 8 CSS px gap after FIT scaling.
  * F19: native feedback matches the canvas chips and stays clear of the feedback marker.
  * F20: projected actor rectangles and measured tag rectangles never intersect.
+ * F21: projected tag rectangles also clear the Story, Sound, and progress rectangles.
+ * A-R9-1: scene shutdown removes the scale and window resize listeners.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -51,6 +53,10 @@ class FakeEvents {
   emit(event: string, ...args: unknown[]): boolean {
     for (const fn of [...(this.handlers.get(event) ?? [])]) fn(...args);
     return true;
+  }
+
+  listenerCount(event: string): number {
+    return this.handlers.get(event)?.size ?? 0;
   }
 
   private add(event: string, fn: Listener): void {
@@ -356,6 +362,7 @@ function installFakeDom(
 ): {
   document: FakeDocument;
   window: Record<string, unknown>;
+  listenerCount(type: string): number;
   restore(): void;
 } {
   const real = globalThis as Record<string, unknown>;
@@ -402,6 +409,7 @@ function installFakeDom(
   return {
     document: fakeDocument,
     window: fakeWindow,
+    listenerCount: (type: string): number => windowListeners.get(type)?.length ?? 0,
     restore: (): void => {
       for (const [key, value] of Object.entries(previous)) {
         if (value === undefined) delete real[key];
@@ -707,7 +715,10 @@ function mountCard(cssW: number, cssH: number, nativeAnswers = false): CardMount
 }
 
 function answerButtons(document: FakeDocument): FakeElement[] {
-  return document.buttons.filter((button) => button.classList.contains('apk2d-answer'));
+  return document.buttons.filter(
+    (button) =>
+      button.classList.contains('apk2d-answer') && button.parentElement?.classList.contains('apk2d-answers'),
+  );
 }
 
 function rectOf(element: FakeElement): Rect {
@@ -779,6 +790,8 @@ interface MagicMount {
   };
   document: FakeDocument;
   sceneEvents: FakeEvents;
+  scaleEvents: FakeEvents;
+  windowListenerCount(type: string): number;
   spriteKeys: string[];
   textureKeys: string[];
   fireResize(cssW: number, cssH: number): void;
@@ -894,21 +907,28 @@ function mountMagicDefense(cssW: number, cssH: number, loader: FakeSheetLoader):
     (installed.window as { __apk3dView2d?: MagicMount['hook'] extends () => infer T ? T : never })
       .__apk3dView2d as MagicMount['hook'] extends () => infer T ? T : never;
   const fireResize = (nextW: number, nextH: number): void => {
-    const [nextGameW, nextGameH] = fitGameSize(nextW, nextH);
+    // Phaser FIT keeps the logical game size and letterboxes the displayed canvas.
+    const fit = Math.min(nextW / gameW, nextH / gameH);
+    const displayW = gameW * fit;
+    const displayH = gameH * fit;
+    const left = (nextW - displayW) / 2;
+    const top = (nextH - displayH) / 2;
     Object.assign(scale, {
-      width: nextGameW,
-      height: nextGameH,
-      displaySize: { width: nextW, height: nextH },
-      displayWidth: nextW,
-      displayHeight: nextH,
+      displaySize: { width: displayW, height: displayH },
+      displayWidth: displayW,
+      displayHeight: displayH,
     });
     Object.assign(canvas.customRect!, {
-      width: nextW,
-      height: nextH,
-      right: nextW,
-      bottom: nextH,
+      left,
+      top,
+      width: displayW,
+      height: displayH,
+      right: left + displayW,
+      bottom: top + displayH,
     });
     Object.assign(canvasParent.customRect!, {
+      left: 0,
+      top: 0,
       width: nextW,
       height: nextH,
       right: nextW,
@@ -917,13 +937,15 @@ function mountMagicDefense(cssW: number, cssH: number, loader: FakeSheetLoader):
     installed.window.innerWidth = nextW;
     installed.window.innerHeight = nextH;
     (installed.window.emit as (type: string) => void)('resize');
-    scaleEvents.emit('resize', { width: nextGameW, height: nextGameH });
-    sceneEvents.emit('resize', { width: nextGameW, height: nextGameH });
+    scaleEvents.emit('resize', { width: gameW, height: gameH });
+    sceneEvents.emit('resize', { width: gameW, height: gameH });
   };
   return {
     hook: hook as MagicMount['hook'],
     document: installed.document,
     sceneEvents,
+    scaleEvents,
+    windowListenerCount: installed.listenerCount,
     spriteKeys,
     textureKeys,
     fireResize,
@@ -1126,10 +1148,67 @@ describe('A-R7-3: resize repositions answers without resetting the round', () =>
   }, 15000);
 });
 
+describe('A-R7-3/F18: unanswered rotation keeps usable answer geometry', () => {
+  it('an unanswered portrait-landscape-portrait rotation keeps separated targets and the same round', async () => {
+    const mounted = mountMagicDefense(390, 844, new FakeSheetLoader(false));
+    try {
+      await waitForRound(mounted, 'a round is showing before resize');
+      await waitForAnswers(mounted, 'native answers are ready before resize');
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const current = mounted.hook().state();
+      const before = JSON.parse(JSON.stringify(current)) as typeof current;
+      const beforeButtons = answerButtons(mounted.document);
+      expect(before.casts, 'the round is unanswered before resize').toBe(0);
+      expect(before.missiles.length, 'held missiles exist before resize').toBeGreaterThan(0);
+      expect(beforeButtons.length, 'native answers exist before resize').toBeGreaterThan(0);
+      const ids = beforeButtons.map((button) => button.dataset.id);
+      const assertLayout = (cssW: number, cssH: number, stage: string): void => {
+        const active = answerButtons(mounted.document);
+        expect(
+          active.map((button) => button.dataset.id),
+          `${stage} keeps the answer identities`,
+        ).toEqual(ids);
+        for (const [index, button] of active.entries()) {
+          expect(button, `${stage} keeps the same answer node ${index}`).toBe(beforeButtons[index]!);
+          const rect = rectOf(button);
+          expect(
+            rect.left >= 0 && rect.top >= 0 && rect.right <= cssW && rect.bottom <= cssH,
+            `${stage} answer ${index} stays inside ${cssW}x${cssH}: ${JSON.stringify(rect)}`,
+          ).toBe(true);
+          expect(rect.width, `${stage} answer ${index} keeps 44 CSS px width`).toBeGreaterThanOrEqual(44);
+          expect(rect.height, `${stage} answer ${index} keeps 44 CSS px height`).toBeGreaterThanOrEqual(44);
+        }
+        for (let index = 0; index < active.length - 1; index++) {
+          expect(
+            gapBetween(rectOf(active[index]!), rectOf(active[index + 1]!)),
+            `${stage} adjacent answers ${index} and ${index + 1} keep an 8 CSS px gap`,
+          ).toBeGreaterThanOrEqual(8);
+        }
+      };
+      assertLayout(390, 844, 'initial portrait');
+      for (const [cssW, cssH, stage] of [
+        [844, 390, 'rotated landscape'],
+        [390, 844, 'restored portrait'],
+      ] as const) {
+        mounted.fireResize(cssW, cssH);
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        const after = mounted.hook().state();
+        expect(after.round, `${stage} keeps the same question`).toEqual(before.round);
+        expect(after.missiles, `${stage} keeps every held missile`).toEqual(before.missiles);
+        expect(after.casts, `${stage} casts no answer`).toBe(0);
+        assertLayout(cssW, cssH, stage);
+      }
+    } finally {
+      mounted.restore();
+    }
+  }, 15000);
+});
+
 describe('F18: answer targets keep 44 CSS px and an 8 CSS px FIT-scaled gap', () => {
   it.each([
     [390, 844],
     [844, 390],
+    [1280, 720],
   ])('answers at %dx%d keep their minimum size and separation', (cssW, cssH) => {
     const mounted = mountCard(cssW, cssH, true);
     try {
@@ -1161,6 +1240,27 @@ describe('F18: answer targets keep 44 CSS px and an 8 CSS px FIT-scaled gap', ()
       mounted.restore();
     }
   });
+});
+
+describe('A-R9-1: shutdown removes every Card2D resize listener', () => {
+  it('scene shutdown leaves no resize listener on the scale manager or window', async () => {
+    const mounted = mountMagicDefense(390, 844, new FakeSheetLoader(false));
+    try {
+      await waitForAnswers(mounted, 'native answers register resize listeners');
+      expect(
+        mounted.scaleEvents.listenerCount('resize'),
+        'the scale manager has a resize listener',
+      ).toBeGreaterThan(0);
+      expect(mounted.windowListenerCount('resize'), 'the window has a resize listener').toBeGreaterThan(0);
+      mounted.sceneEvents.emit('shutdown');
+      expect(mounted.scaleEvents.listenerCount('resize'), 'shutdown removes the scale resize listener').toBe(
+        0,
+      );
+      expect(mounted.windowListenerCount('resize'), 'shutdown removes the window resize listener').toBe(0);
+    } finally {
+      mounted.restore();
+    }
+  }, 15000);
 });
 
 describe('F19: native feedback matches the canvas card', () => {
@@ -1436,6 +1536,33 @@ function displayedTagRect(element: FakeElement): Rect {
   return { x: left, y: top, left, top, width, height, right: left + width, bottom };
 }
 
+/** Measures the real HUD children in the status row; the fake DOM has no flex layout engine. */
+function statusKeepOutRects(status: FakeElement, cssW: number): { name: string; rect: Rect }[] {
+  const progress = status.querySelector('.place');
+  const story = status.querySelector('[data-story]');
+  const sound = status.querySelector('[data-mute]');
+  expect(progress, 'the progress panel exists').not.toBeNull();
+  expect(story, 'the Story button exists').not.toBeNull();
+  expect(sound, 'the Sound button exists').not.toBeNull();
+  const touch = Number.parseFloat(status.style['--md-touch'] ?? '') || 44;
+  const top = 10;
+  const soundLeft = cssW - 10 - touch;
+  const storyLeft = soundLeft - 8 - touch;
+  const setRect = (element: FakeElement, left: number, width: number): void => {
+    element.measuredWidth = width;
+    element.measuredHeight = touch;
+    element.customRect = { left, top, width, height: touch, right: left + width, bottom: top + touch };
+  };
+  setRect(sound!, soundLeft, touch);
+  setRect(story!, storyLeft, touch);
+  setRect(progress!, 10, Math.max(0, storyLeft - 18));
+  return [
+    { name: 'progress', rect: rectOf(progress!) },
+    { name: 'Story', rect: rectOf(story!) },
+    { name: 'Sound', rect: rectOf(sound!) },
+  ];
+}
+
 function longestThai(): string {
   let longest = '';
   for (const id of STORY_IDS) {
@@ -1529,5 +1656,91 @@ describe('F20: projected mage rectangles and measured Thai tags stay disjoint', 
       }
     }
     expect(collisions, 'no displayed Thai tag intersects a projected mage rectangle').toEqual([]);
+  }, 30000);
+});
+
+describe('F21: projected Thai tags clear HUD controls, progress, and mages', () => {
+  it('the longest Thai label clears every HUD and mage rectangle at all three viewports', async () => {
+    const thai = longestThai();
+    const collisions: string[] = [];
+    for (const [cssW, cssH, profile] of [
+      [390, 844, 'compact'],
+      [844, 390, 'wide'],
+      [1280, 720, 'wide'],
+    ] as const) {
+      const installed = installFakeDom(cssW, cssH);
+      const stage = make3dStage(cssW, cssH, profile);
+      const { root, el, anchors } = makeHudRoot(cssW, cssH, installed.document, stage);
+      let instance: Awaited<ReturnType<typeof createGame>> | undefined;
+      try {
+        const ctx = {
+          stage,
+          hud: root,
+          audio: { play: (): void => undefined, music: (): void => undefined },
+          i18n: { scope: (): { t: (key: string) => string } => ({ t: (key: string) => key }) },
+          input: loadStory('pip-and-the-red-car'),
+          edition: {},
+          seed: 2,
+          sessionMode: 'story',
+          composition: { profile, safe: { x: 0, y: 0, width: cssW, height: cssH } },
+          options: { helper: true, hero: 'knight', looks: {} },
+          host: { openStory: (): void => undefined, toggleMute: (): boolean => false },
+          complete: (): void => undefined,
+          diagnostic: (): void => undefined,
+        };
+        instance = await createGame(ctx as never);
+        instance.start();
+        await waitFor(
+          () => anchors.size === 2 && root.card.visible,
+          `settled tags and card at ${cssW}x${cssH}`,
+        );
+        const status = el.querySelector('.md-status');
+        expect(status, 'the status panel exists').not.toBeNull();
+        const hudRects = statusKeepOutRects(status!, cssW);
+        const settleHud = (): void => {
+          for (let frame = 0; frame < 20; frame++) (root as unknown as { place(): void }).place();
+        };
+        stage.__updateCamera();
+        settleHud();
+        const mages = stage.actors.filter((actor: any) => actor.kind === 'skeleton-mage');
+        expect(mages.length, 'projected mage actors exist').toBeGreaterThan(0);
+        const keepOuts = [
+          ...hudRects,
+          ...mages.map((mage: any, index: number) => ({
+            name: `mage${index}`,
+            rect: projectedActorRect(stage, mage),
+          })),
+        ];
+        for (const keep of keepOuts) {
+          expect(keep.rect.width > 0 && keep.rect.height > 0, `${keep.name} rectangle has area`).toBe(true);
+        }
+        expect(
+          [...anchors.keys()].some((element) => element.textContent.includes(thai)),
+          'the longest Thai label is displayed',
+        ).toBe(true);
+        for (const enlargement of [0, 1]) {
+          for (const element of anchors.keys()) {
+            if (enlargement === 1) {
+              element.measuredWidth = element.offsetWidth + 24;
+              element.measuredHeight = element.offsetHeight + 12;
+            }
+            settleHud();
+            const tagRect = displayedTagRect(element);
+            for (const keep of keepOuts) {
+              if (intersects(tagRect, keep.rect)) {
+                collisions.push(
+                  `${cssW}x${cssH} size=${enlargement} tag=${JSON.stringify(tagRect)} ${keep.name}=${JSON.stringify(keep.rect)}`,
+                );
+              }
+            }
+          }
+        }
+      } finally {
+        await instance?.destroy();
+        root.dispose();
+        installed.restore();
+      }
+    }
+    expect(collisions, 'no displayed Thai tag intersects a HUD or mage rectangle').toEqual([]);
   }, 30000);
 });
