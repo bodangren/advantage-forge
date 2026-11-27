@@ -682,7 +682,7 @@ frames, updates the design, and sends the report.
     buttons, clamped Thai tags, and the named active badge at each size. Six settled frames and
     their SHA-256 are under `views/` in `green-r4-{3d,2d}-{390x844,844x390,1280x720}.png`, summed
     in `views/SHA256-r4.txt`.
-- [x] Task: Pin the 2D controls-over-reader regression (Red). Test commit: pending (this commit).
+- [x] Task: Pin the 2D controls-over-reader regression (Red). Test commit `76c3bbfc`.
   Owned paths: `tests/games/magic-defense/views-overlay.test.ts` (new) and this plan.
   Review A at 0f3df319 fails with A-R3-1: the new 2D DOM controls (`z-index: 30`) cover the host
   story reader (`z-index: 20`) and stay interactive while the game is paused. Pin: (1) the controls
