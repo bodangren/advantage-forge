@@ -1,0 +1,132 @@
+Green round r8 (final) — track game_magic_defense_rebuild_20261029, Phase 2: Views
+
+Role: measure-jr-green (jr-green). Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (run 5965).
+Worktree: /home/daniebo/Desktop/forge-worktrees/md-views, branch game-md-views.
+Phase base sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+Role base sha: 929f49eee4ea6633977a0df6f5932221ffb3ff8c
+Red commit: 78b9d5825d8dc8f223f5ff7a3a8d2dac0b9acfe5 (inside phase_base_sha..HEAD)
+Implementation commits: 55df38a892b56e63a3489040c9d4daf6c0fe0c82, 16ca1b86f4844753b440a1dd8d258aee0e800715
+Plan evidence commit: baaab1e3dc39cdf6db5f6a15902f9ea57bc09486
+Green HEAD after this log: the commit of this file.
+
+Routed findings: A-R7-3 (Blocker), F18 (Blocker), F21 (Blocker), A-R9-1 (Nit), A-R9-2 (Nit).
+
+What changed
+- src/apk3d/view2d/card2d.ts (commit 55df38a8)
+  - layoutNative() lays the canvas chips and the DOM answer buttons out from the current FIT
+    scale: the button width is max(44, chip width * scale), the row height is
+    max(44, chip height * scale), and the CSS gap is 8.5 px. The chips move with the buttons,
+    the card grows with the rows, and the content under the answers keeps its height.
+  - placeAnswers() puts the DOM buttons back on their chips. fit() calls it, so the buttons
+    follow the card when the feedback moves it.
+  - choose() keeps the canvas-only path in chooseCanvas(). That path is the layout of the
+    commit before 8cd9a6e6: top-aligned chips, the GAP advance, and no native geometry.
+    The native branch stays inside choose(), because the committed UX F2 case reads the body
+    of choose( and asks for the native button, its name, its 44 CSS px minimum and its click
+    listener there.
+  - The scene shutdown removes the window resize listener and the scale resize listener.
+- src/games/magic-defense/view/hud.ts (commit 55df38a8)
+  - The Thai tag excludes the displayed .place, .md-castles, [data-storm], [data-story] and
+    [data-mute] rectangles and the projected mage rectangle (hard zones). The other tags are
+    the second choice. The guess search tries every zone first, then the hard zones only.
+- src/games/magic-defense/view/magic-defense.css (commit 16ca1b86)
+  - The HUD layer clips its overflow, so the answer card slide-in cannot scroll the host shell.
+- measure/runs/game_magic_defense_rebuild_20261029/probe-regress-r11.mjs (commit 55df38a8):
+  the live probe. The three scroll probes (probe-scroll-r11.mjs, probe-hud-offset-r11.mjs,
+  probe-hud-trace-r11.mjs) stay untracked.
+
+Gates (every command through HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>')
+- Targeted Red: timeout -k 30 600 node_modules/.bin/vitest run
+  tests/games/magic-defense/views-regress.test.ts --maxWorkers=1. Exit code 0.
+  Test Files 1 passed (1), Tests 18 passed (18).
+- VIEW_TEST_COMMAND (GREEN_TEST_COMMAND): timeout -k 30 600 node_modules/.bin/vitest run
+  tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts
+  --maxWorkers=1. Exit code 0. Test Files 14 passed (14), Tests 309 passed (309).
+  Log: green-r11-view-tests.log
+- Wider command: timeout -k 30 900 node_modules/.bin/vitest run tests/apk3d tests/games
+  tests/old-browser tests/host --maxWorkers=1. Exit code 0.
+  Test Files 181 passed | 1 skipped (182), Tests 2829 passed | 3 skipped (2832).
+  Log: green-r11-wide-tests.log
+- TYPE_CHECK_COMMAND: timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit.
+  Exit code 2, 51 total diagnostics (the Red baseline), 0 owned diagnostics in
+  src/apk3d/view2d/, src/games/magic-defense/ or tests/games/magic-defense/.
+  Log: green-r11-tsc.log
+- QC: node --import tsx scripts/apk3d-shot.ts both --game magic-defense. Exit code 0 in 3D and
+  with --2d in 2D, at portrait 390x844, landscape 1280x720 and touch-landscape 844x390. Each run
+  logged one wrong spell on purpose, the storm called, diagnostics none and errors none.
+  Logs: green-r11-qc-3d.log, green-r11-qc-2d.log
+- Live Chromium (probe-regress-r11.mjs). Exit code 0. Log: green-r11-live-probe.log
+  - The unanswered round rotates without a cast. Portrait 390x844: two answers 351x44 CSS px,
+    gap 8.5 px, inside the viewport, casts 0, 2 missiles, prompt unchanged. Landscape 844x390:
+    two answers 175.5x44 CSS px, gap 8.5 px, inside the viewport, the same prompt, casts 0,
+    2 missiles, the same two DOM nodes. Back to portrait: two answers 351x44 CSS px, gap 8.5 px,
+    the same prompt and the same two nodes.
+  - A fresh desktop 1280x720: two answers 496.97x63 CSS px, gap 8.5 px.
+  - The Thai tags against the status controls and the projected mages, with the longest Thai
+    label "การทำงานเป็นทีม": 0 control collisions, 0 mage collisions and 0 tag collisions at
+    390x844, 844x390 and 1280x720. At 1280x720 the scroll was 0, the document scroll width
+    equalled the client width (1280), and the HUD root and the canvas both filled 0 to 1280.
+  - The avatar: the real sheets load; with the sheets blocked the round starts and the neutral
+    silhouette shows. Monster Encounters 2D reports 0 native answer buttons. No page error.
+- The desktop scroll finding (the orchestrator asked for it). The page never overflows and
+  never scrolls. At 1280x720 documentElement.scrollWidth === clientWidth === 1280 and
+  body.scrollWidth === clientWidth === 1280, and window.scrollX was 0 in every sample. The host
+  shell .app is an overflow hidden scroll box; the answer card slide-in transform gave it
+  scrollable overflow, so the shell scrolled by the overflow and moved the whole scene with it.
+  The 50 ms trace showed app.scrollLeft 179, 434 and 544 px with the HUD root at the same
+  offset, and 0 px everywhere else. The first probe read -311 px because it measured 1.2 s
+  after the last cast, inside the 0.3 s slide window. The game CSS now clips the HUD layer:
+  the trace after the fix has 455 samples, every one with app.scrollLeft 0 and the HUD root at
+  [0, 1280]. Logs: green-r11-scroll-probe.log, green-r11-hud-offset-probe.log,
+  green-r11-hud-trace.log, green-r11-hud-trace-fixed.log.
+- Frames: 23 frames under measure/runs/game_magic_defense_rebuild_20261029/views/ as
+  green-r11-*.png, with their SHA-256 in views/SHA256-r11.txt. Every server and browser of the
+  probes and the QC run was closed.
+
+Plan updates (commit baaab1e3): the Green task changed from [~] to [x] with the two
+implementation commits, the gate results, the live numbers and the dispositions. The PM report
+task stays [ ]; the orchestrator owns it. No task changed to [b].
+
+New files for the reviewers to scope
+- src/games/magic-defense/view/magic-defense.css (one rule added)
+- measure/runs/game_magic_defense_rebuild_20261029/probe-regress-r11.mjs (committed)
+- measure/runs/game_magic_defense_rebuild_20261029/probe-scroll-r11.mjs,
+  probe-hud-offset-r11.mjs, probe-hud-trace-r11.mjs (untracked probes)
+- measure/runs/game_magic_defense_rebuild_20261029/views/green-r11-*.png and views/SHA256-r11.txt
+  (untracked evidence, as the earlier rounds)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 929f49eee4ea6633977a0df6f5932221ffb3ff8c
+commits: 55df38a8, 16ca1b86, baaab1e3
+targeted_red_command: timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1
+targeted_red_exit: 0
+targeted_red_tests: 18 passed (18)
+green_test_command: timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1
+green_test_exit: 0
+green_test_files: 14 passed (14)
+green_test_tests: 309 passed (309)
+wider_command: timeout -k 30 900 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1
+wider_exit: 0
+wider_tests: 2829 passed, 3 skipped (2832)
+type_check_exit: 2
+type_check_total: 51
+type_check_owned: 0
+qc_exit: 0
+qc_3d: exit 0 at 390x844, 844x390 and 1280x720; one wrong spell, the storm, diagnostics none, errors none
+qc_2d: exit 0 at 390x844, 844x390 and 1280x720; one wrong spell, the storm, diagnostics none, errors none
+live_probe_exit: 0
+live_probe: rotation keeps 8.5 CSS px gaps and 44 CSS px targets at 390x844, 844x390 and 1280x720; the desktop answers are 496.97x63 CSS px with an 8.5 px gap; the Thai labels have 0 control, 0 mage and 0 tag collisions at the three viewports; the page never overflows and never scrolls
+tasks_completed: the Green task "Fix the f8afa57 answer-layout, HUD-label, and resize-cleanup gaps (Green)" changed from [~] to [x] with implementation commits 55df38a8 and 16ca1b86 and plan evidence baaab1e3
+tasks_blocked: none
+files_changed: src/apk3d/view2d/card2d.ts; src/games/magic-defense/view/hud.ts; src/games/magic-defense/view/magic-defense.css; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; measure/runs/game_magic_defense_rebuild_20261029/probe-regress-r11.mjs
+plan_updates: closed the Green task with the two implementation commits, the gate exit codes and counts, the live measurements, the desktop scroll finding and the dispositions; left the PM report task [ ]
+known_failures: none in the selected gate. The only expected role-gate failure is the PM report task [ ], which the orchestrator owns.
+handoff: the reviewers scope the two implementation commits (55df38a8, 16ca1b86) and the plan evidence (baaab1e3). The native answer geometry now comes from the current FIT scale; the canvas-only Card2D path keeps the pre-8cd9a6e6 layout; the Thai tags exclude the status controls and the projected mages; the shutdown removes both resize listeners. The live frames and their SHA-256 are under views/ with views/SHA256-r11.txt. The shared kit CSS still gives the same slide overflow to the other 3D games; that is tech debt for the next owner of src/apk3d/hud/hud.css.
+dispositions: A-R7-3=FIX; F18=FIX; F21=FIX; A-R9-1=FIX; A-R9-2=FIX
+END_MEASURE_AGENT_RESULT
