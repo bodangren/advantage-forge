@@ -733,7 +733,7 @@ frames, updates the design, and sends the report.
     three sizes logged one wrong cast, a storm, `diagnostics none`, and `errors none`. Logs:
     `green-r5-qc-3d.log` and `green-r5-qc-2d.log`.
   - No committed Red test or Phase 1 core file changed. No shared source file changed in this round.
-- [x] Task: Pin game-level pause suppression for the 2D controls (Red). Test commit: pending (this commit).
+- [x] Task: Pin game-level pause suppression for the 2D controls (Red). Test commit `e376308c`.
   Owned paths: `tests/games/magic-defense/views-overlay.test.ts` and this plan.
   Review C at b3b68e62 fails with F15: the factory pauses the Phaser game before the scene pause
   event can fire, so game-only pause leaves the 2D DOM controls active (Enter activated mute
