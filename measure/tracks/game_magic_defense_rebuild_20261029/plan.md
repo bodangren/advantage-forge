@@ -705,10 +705,34 @@ frames, updates the design, and sends the report.
   - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
     `tests/games/magic-defense/`. Raw log:
     `measure/runs/game_magic_defense_rebuild_20261029/red-views-r4-tsc.log` (not committed).
-- [~] Task: Fix the 2D controls-over-reader regression (Green). Routed from Review A A-R3-1;
-  the orchestrator owns the fix brief. Owned paths: `src/games/magic-defense/view2d/` and the
-  QC/browser evidence. Keep the controls below host overlays, suppress pointer and keyboard input
-  while paused or the reader is open, and restore on resume/close.
+- [x] Task: Fix the 2D controls-over-reader regression (Green). Implementation commit `780d611f`.
+  Routed from Review A A-R3-1. Owned paths: `src/games/magic-defense/view2d/game.ts` and
+  `magic-defense-2d.css` only.
+  - Role base `6d5489ae45c2cc453181b0668b02cacab425a8f2`; phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`. Red commit `76c3bbfc` is inside the phase range.
+  - The control layer now has `z-index: 10`, below the host reader's `.reader.over-game` z-index of
+    20. A scene `pause` event, a `resume` event, and a DOM MutationObserver on `.reader.over-game`
+    keep `disabled`, `aria-disabled`, and `inert` in step. The storm button also honors mana after a
+    restore. Listeners and the observer are removed at shutdown.
+  - `VIEW_TEST_COMMAND` exit 0: `Test Files 12 passed (12)`, `Tests 270 passed (270)`. Before the
+    change the same command exited 1 with three `views-overlay.test.ts` cases. Wider
+    `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 0: `Test Files 179 passed,
+    1 skipped (180)`, `Tests 2790 passed, 3 skipped (2793)`. Logs: `green-r5-red-rerun.log`,
+    `green-r5-view-tests.log`, and `green-r5-wide-tests.log`.
+  - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned. Log:
+    `green-r5-tsc.log`.
+  - Live 390x844 probe through the heavy runner: controls z 10 and reader z 20 while open; controls
+    inert true and all three buttons disabled with `aria-disabled="true"`; `elementFromPoint` at
+    each control center returned the reader (`H1`, `H1`, `SPAN.pill`), all with `inReader: true`
+    and `inControls: false`; a click with the reader open left mute `aria-pressed` at `false`.
+    After closing the reader the layer was inert false, mute and story were enabled, hit test
+    returned `BUTTON.md2d-control` at all three centers, and a mute click changed `aria-pressed`
+    from false to true. The 44 by 44 CSS-px sizes stayed unchanged. `ERRORS none`. Log:
+    `green-r5-live-probe.log`; the two frames and SHA-256 are in `views/SHA256-r5.txt`.
+  - QC: `apk3d-shot.ts both --game magic-defense` exit 0 in 3D and with `--2d` in 2D. Each of the
+    three sizes logged one wrong cast, a storm, `diagnostics none`, and `errors none`. Logs:
+    `green-r5-qc-3d.log` and `green-r5-qc-2d.log`.
+  - No committed Red test or Phase 1 core file changed. No shared source file changed in this round.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.

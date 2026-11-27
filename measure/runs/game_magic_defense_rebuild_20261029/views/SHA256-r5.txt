@@ -1,0 +1,2 @@
+373f1ded92d0bff7a1fa0bb007ba7cd69f4f9793e1bd5532d930cdea0f9560ff  green-r5-controls-restored-390x844.png
+0e9f2479c666de95f1bd2d3fb2bfdc2a1d1c0617a5debed04e23228dc33d8343  green-r5-reader-open-390x844.png
