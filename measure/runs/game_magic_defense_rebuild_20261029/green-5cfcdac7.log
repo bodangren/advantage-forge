@@ -1,0 +1,110 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 030fd0bd, 5cfcdac7
+tests_run: Red rerun of tests/games/magic-defense/views-regress.test.ts exit 1 before the fix (4 failed, 18 passed); the same command after the fix exit 0; VIEW_TEST_COMMAND exit 0 (14 files, 313 tests); wider tests/apk3d tests/games tests/old-browser tests/host exit 0; prettier on magic-defense.css exit 0 and on hud.ts exit 1 with the drift it already had; tsc --noEmit exit 2 with 51 total diagnostics and 0 owned; QC bot 3D exit 0 and QC bot 2D exit 0; live probe exit 0; HUD trace exit 0; isolation probe exit 0
+files_changed: src/games/magic-defense/view/hud.ts; src/games/magic-defense/view/magic-defense.css; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; measure/runs/game_magic_defense_rebuild_20261029/green-5cfcdac7.log
+plan_updates: the Green scope task moved from [~] to [x] with the implementation commit 030fd0bd972a29fea82e5b9ea8a374c5017ebd2e; the PM report task stays [ ]; the dispositions A-R8-CSS FIX and A-R8-PROBE DECLINE are recorded
+known_failures: none in the owned scope; the PM report task stays open for the orchestrator; hud.ts keeps the prettier drift it had before this round
+handoff: the clip rule is now .apk3d-layer.md-game and the view adds the md-game class to its HUD root, so the clip holds inside Magic Defense and no other 3D game layer changes. The phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506 and the role base is 887394d1830c02c3efbf8203e2b3249cdc586915. The implementation commit is 030fd0bd972a29fea82e5b9ea8a374c5017ebd2e, the plan evidence commit is 5cfcdac7134e42e8d1adc7cbfdadd4cfa7baf12c, and this log commit follows it. New files for the reviewers: measure/runs/game_magic_defense_rebuild_20261029/probe-isolation-r12.mjs and the 22 frames views/green-r12-*.png with views/SHA256-r12.txt. The role gate reports one expected failure, the open PM report task.
+dispositions: A-R8-CSS=FIX; A-R8-PROBE=DECLINE
+END_MEASURE_AGENT_RESULT
+
+Final Green log (2026-11-28, role `measure-jr-green`, route minimax-cn-coding-plan/MiniMax-M3.1-Flash).
+Role base 887394d1830c02c3efbf8203e2b3249cdc586915. Phase base
+8e5e893dba276cd65b2294eaaeb61e96314bc506. HEAD at role start f66d9df5. The Red commit bfafce98
+and the Red plan commit f66d9df5 sit inside the phase range. No test file changed in this round.
+
+The fix. The HUD root of the Magic Defense view is the factory layer element.
+`src/apk3d/factory/three-factory.ts` creates the layer with the class `apk3d-layer` and passes it
+to `new HudRoot(layer, stage)`, and `HudRoot` keeps that element as `el`. The view adds the class
+`md-game` to that element in `src/games/magic-defense/view/hud.ts`. The clip rule in
+`src/games/magic-defense/view/magic-defense.css` names the class:
+`.apk3d-layer.md-game { overflow: hidden; }`. The rule is a compound selector because the marker
+and the layer are the same element. A descendant form such as `.md-game .apk3d-layer` would never
+match, so it would bring the 320 px host-shell scroll back. The shared kit CSS
+`src/apk3d/hud/hud.css` was not touched, and no other game source changed.
+
+Red rerun before the fix. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1'.
+Exit code 1. Test Files: 1 failed (1). Tests: 4 failed, 18 passed (22). Every failure is an
+AssertionError that names the bare `.apk3d-layer { overflow: hidden; }` rule. Raw log:
+measure/runs/game_magic_defense_rebuild_20261029/green-r12-red-rerun.log.
+
+Targeted command after the fix. The same command. Exit code 0. Test Files: 1 passed (1).
+Tests: 22 passed (22). Raw log: green-r12-targeted.log.
+
+VIEW_TEST_COMMAND (GREEN_TEST_COMMAND). HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+tests/apk3d/budget.test.ts --maxWorkers=1'. Exit code 0. Test Files: 14 passed (14).
+Tests: 313 passed (313). Raw log: green-r12-view-tests.log.
+
+Wider suite. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900
+node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1'.
+Exit code 0. Test Files: 181 passed and 1 skipped (182). Tests: 2833 passed and 3 skipped (2836).
+Raw log: green-r12-wide-tests.log.
+
+Prettier. `node_modules/.bin/prettier --check src/games/magic-defense/view/magic-defense.css`
+exits 0. The same command on `src/games/magic-defense/view/hud.ts` exits 1. That file already
+failed at the phase base 8e5e893d, at 16ca1b86, at f8afa57a and at HEAD before this round, so the
+drift is not new. The diff of the prettier output against the file names four pre-existing spots
+(the Segmenter cast, the segment loop, the hearts line and the addMissile signature). The added
+lines add no drift. Raw log: green-r12-prettier.log.
+
+Type check. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node
+node_modules/typescript/bin/tsc --noEmit'. Exit code 2. Total diagnostics: 51, the Red baseline.
+Owned diagnostics: 0 in `src/games/magic-defense/` and 0 in `tests/games/magic-defense/`. Raw log:
+green-r12-tsc.log.
+
+QC bot, 3D. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node --import
+tsx scripts/apk3d-shot.ts both --game magic-defense'. Exit code 0. The run covers the three
+sizes: portrait 390x844, landscape 1280x720 and touch-landscape 844x390. It reports one wrong
+spell cast on purpose, the storm called, `diagnostics none` and `errors none` in every layout.
+Raw log: green-r12-qc-3d.log.
+
+QC bot, 2D. The same command with `--2d`. Exit code 0, with the same three sizes and the same
+`diagnostics none` and `errors none`. Raw log: green-r12-qc-2d.log.
+
+The clip stays in force inside Magic Defense. The live HUD trace at 1280x720 samples the page
+every 50 ms through the answer card slide-in. Every one of the 137 samples has `app.scrollLeft`
+0, `scrollX` 0 and `documentElement.scrollLeft` 0, and the HUD root stays at [0, 1280]. Raw log:
+green-r12-hud-trace.log. The live regression probe reports the same scroll facts at 390x844,
+844x390 and 1280x720, with `documentElement.scrollWidth` equal to `clientWidth` at every size, no
+control, mage or tag collision, and `PAGE_ERRORS []`. Raw log: green-r12-live-probe.log.
+
+The clip stays out of every other 3D game. The new live probe loads the Magic Defense cartridge,
+then mounts Monster Encounters in the same document with the Magic Defense stylesheet still
+loaded. The Magic Defense layer reads the class `apk3d-layer apk3d-hud md-game` with the
+computed overflow `hidden`. The Monster Encounters layer reads `apk3d-layer apk3d-hud` with the
+computed overflow `visible`. The only rule in the document that names the layer class is
+`.apk3d-layer.md-game { overflow: hidden }`. A probe element with the class `apk3d-layer` reads
+`visible` in the same document, and one with `apk3d-layer md-game` reads `hidden`. Raw log:
+green-r12-isolation-probe.log. The probe is measure/runs/game_magic_defense_rebuild_20261029/
+probe-isolation-r12.mjs.
+
+Frames. This round re-shot the live probe and the QC bot. The 22 files
+`measure/runs/game_magic_defense_rebuild_20261029/views/green-r12-*.png` hold the frames, and
+`views/SHA256-r12.txt` holds their SHA-256. The 23 `green-r11-*.png` frames of the earlier round
+and `views/SHA256-r11.txt` stay as they were. Every server and browser of the probes and the QC
+runs was closed; no playwright, vite or shot runner process was left behind.
+
+Plan updates (commit 5cfcdac7). The Green scope task moved from [~] to [x] with the
+implementation commit 030fd0bd972a29fea82e5b9ea8a374c5017ebd2e on the task line. The plan records
+the gate exit codes, the live scroll and isolation numbers, the frames and their SHA-256, and the
+dispositions. The PM report task stays [ ] for the orchestrator. No task changed to [b]. The
+track was not moved to the archive, and `measure/tracks.md` and `metadata.json` were not touched.
+
+Dispositions of the routed findings.
+- A-R8-CSS FIX: the clip rule is scoped to the Magic Defense marker, the marker sits on the
+  Magic Defense layer, and the live isolation probe shows that another 3D game layer keeps the
+  shared overflow while the Magic Defense stylesheet stays loaded.
+- A-R8-PROBE DECLINE: the finding is a Nit. The mid-slide resize case has no fake-scene failure,
+  so it stays with the live browser probe, as the Red role recorded. The trace and the live probe
+  cover the settled and the sliding states.
