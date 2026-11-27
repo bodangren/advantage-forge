@@ -9,6 +9,8 @@
  * F20: projected actor rectangles and measured tag rectangles never intersect.
  * F21: projected tag rectangles also clear the Story, Sound, and progress rectangles.
  * A-R9-1: scene shutdown removes the scale and window resize listeners.
+ * A-R8-CSS: the scroll-clip overflow rule on .apk3d-layer is scoped to the Magic Defense
+ * root marker the view adds to its mount element, so other 3D games keep their layout.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -1743,4 +1745,148 @@ describe('F21: projected Thai tags clear HUD controls, progress, and mages', () 
     }
     expect(collisions, 'no displayed Thai tag intersects a HUD or mage rectangle').toEqual([]);
   }, 30000);
+});
+
+// ---------------------------------------------------------------------------
+// A-R8-CSS: the Magic Defense scroll-clip rule stays inside the Magic Defense layer.
+//
+// Review A at 887394d1: `.apk3d-layer { overflow: hidden }` in magic-defense.css matches the
+// shared factory layer of every 3D cartridge, so loading the Magic Defense stylesheet changes
+// the layout of every other 3D game. The clip must be scoped to the Magic Defense root marker
+// that the view adds to its own mount element.
+// ---------------------------------------------------------------------------
+
+/** One parsed stylesheet rule: its selector list and its declaration block. */
+interface CssRule {
+  selectors: string[];
+  declarations: string;
+}
+
+function parseCssRules(css: string): CssRule[] {
+  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//gu, '');
+  const rules: CssRule[] = [];
+  for (const match of withoutComments.matchAll(/([^{}]+)\{([^{}]*)\}/gu)) {
+    const selectors = match[1]!
+      .split(',')
+      .map((selector) => selector.trim())
+      .filter(Boolean);
+    if (selectors.length === 0) continue;
+    rules.push({ selectors, declarations: match[2] ?? '' });
+  }
+  expect(rules.length, 'the Magic Defense stylesheet holds parsed rules').toBeGreaterThan(0);
+  return rules;
+}
+
+/** True when a declaration block sets an overflow property (overflow, overflow-x, overflow-y). */
+function hasOverflowDeclaration(declarations: string): boolean {
+  return declarations
+    .split(';')
+    .map((part) => part.split(':')[0]?.trim().toLowerCase())
+    .some((property) => property === 'overflow' || property === 'overflow-x' || property === 'overflow-y');
+}
+
+/**
+ * A Magic Defense root marker: a class or data attribute the view adds to its own mount
+ * element, so a scoped rule still clips the Magic Defense layer but never a foreign one.
+ */
+const MD_ROOT_MARKER = /(?:\.md-game|\.magic-defense|#magic-defense|\[data-(?:game|md)[^\]]*\])/u;
+
+function overflowRulesOnLayer(rules: CssRule[]): CssRule[] {
+  return rules.filter(
+    (rule) =>
+      rule.selectors.some((selector) => selector.includes('.apk3d-layer')) &&
+      hasOverflowDeclaration(rule.declarations),
+  );
+}
+
+/**
+ * True when a selector matches a bare .apk3d-layer element with no Magic Defense ancestor:
+ * the situation of every other 3D game after the Magic Defense stylesheet loads.
+ */
+function selectorAppliesToBareLayer(selector: string, layer: FakeElement): boolean {
+  if (MD_ROOT_MARKER.test(selector)) return false;
+  const parts = selector
+    .split(/[\s>+~]+/u)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return false;
+  const target = parts[parts.length - 1]!.replace(/:{1,2}[\w-]+(\([^)]*\))?/gu, '');
+  if (!target.includes('.apk3d-layer')) return false;
+  const names = layer.className.split(/\s+/u).filter(Boolean);
+  for (const match of target.matchAll(/\.([\w-]+)/gu)) {
+    if (!names.includes(match[1]!)) return false;
+  }
+  if (/#[\w-]+/u.test(target)) return false;
+  if (/\[/u.test(target)) return false;
+  const tag = /^([a-z][\w-]*)/iu.exec(target)?.[1];
+  if (tag && tag.toLowerCase() !== 'div' && tag.toLowerCase() !== layer.tagName.toLowerCase()) return false;
+  return true;
+}
+
+describe('A-R8-CSS: the scroll-clip rule is scoped to the Magic Defense layer', () => {
+  const css = readSrc('src/games/magic-defense/view/magic-defense.css');
+  const viewSources = [
+    readSrc('src/games/magic-defense/view/hud.ts'),
+    readSrc('src/games/magic-defense/view/game.ts'),
+  ].join('\n');
+
+  it('no top-level rule with the bare .apk3d-layer selector sets overflow', () => {
+    const bare = overflowRulesOnLayer(parseCssRules(css)).filter((rule) =>
+      rule.selectors.some((selector) => selector === '.apk3d-layer'),
+    );
+    expect(bare, 'bare .apk3d-layer overflow rules leak into every 3D game').toEqual([]);
+  });
+
+  it('every overflow rule on .apk3d-layer is scoped to the Magic Defense root marker', () => {
+    const rules = overflowRulesOnLayer(parseCssRules(css));
+    expect(rules.length, 'the stylesheet keeps one scoped scroll-clip rule').toBeGreaterThan(0);
+    const unscoped = rules.filter((rule) =>
+      rule.selectors.some((selector) => !MD_ROOT_MARKER.test(selector)),
+    );
+    expect(unscoped, 'every .apk3d-layer overflow rule carries the Magic Defense root marker').toEqual([]);
+  });
+
+  it('the view adds the root marker to its mount element, so the scoped rule takes effect', () => {
+    const rules = overflowRulesOnLayer(parseCssRules(css));
+    const markers = new Set<string>();
+    for (const rule of rules) {
+      for (const selector of rule.selectors) {
+        for (const match of selector.matchAll(
+          /\.md-game|\.magic-defense|#magic-defense|\[data-(?:game|md)[^\]]*\]/gu,
+        )) {
+          markers.add(match[0]!);
+        }
+      }
+    }
+    expect([...markers], 'the stylesheet names a Magic Defense root marker for the clip').not.toEqual([]);
+    const attached = [...markers].filter((marker) => {
+      const token =
+        /^\[data-([a-z]+)/u.exec(marker)?.[1] ?? marker.replace(/^[.#]/u, '').split(/[^a-z0-9-]+/iu)[0];
+      return (
+        token !== undefined &&
+        token.length > 0 &&
+        new RegExp(`(root\\.el|hud\\.el)\\.(classList\\.add|setAttribute)\\([^\\n]*${token}`).test(
+          viewSources,
+        )
+      );
+    });
+    expect(attached, 'the view adds its scoped clip marker to its own mount element').not.toEqual([]);
+  });
+
+  it('a .apk3d-layer outside the Magic Defense root keeps no overflow:hidden from this stylesheet', () => {
+    const rules = parseCssRules(css);
+    const layer = new FakeElement('div');
+    layer.className = 'apk3d-layer';
+    expect(layer.parentElement, 'the probed layer has no Magic Defense ancestor').toBeNull();
+    const matched: string[] = [];
+    for (const rule of rules) {
+      if (!hasOverflowDeclaration(rule.declarations)) continue;
+      for (const selector of rule.selectors) {
+        if (selectorAppliesToBareLayer(selector, layer)) {
+          matched.push(`${selector} { ${rule.declarations.trim()} }`);
+        }
+      }
+    }
+    expect(matched, 'no stylesheet rule gives a foreign .apk3d-layer an overflow').toEqual([]);
+  });
 });
