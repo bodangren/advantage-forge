@@ -487,7 +487,7 @@ frames, updates the design, and sends the report.
 - [x] Task: Update the design document (Green). Commit `23de33f9`.
   Owned path: `docs/game-magic-defense-3d.md`.
   Describe the rebuilt scene, the rules, the commands, the events, the evidence, and the screens.
-- [ ] Task: Send the report to the PM (Green).
+- [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance — deferred:pm
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
