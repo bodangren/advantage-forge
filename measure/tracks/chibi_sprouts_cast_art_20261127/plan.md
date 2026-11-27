@@ -501,7 +501,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
   - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
     checkout's `out/`. The judge record is not written by this role.
 
-- [ ] T6 Measure: Lily, the cut-out and the idle sprite.
+- [~] T6 Measure: Lily, the cut-out and the idle sprite.
   - Asset: `sprout-lily-kim` on `assets/parts/humanoid-kim-child.ts`. Child table, hair slot.
   - The commands, checks, done-when, and record are those of T1, with `sprout-lily-kim`.
   - Note: her height is 1.067 m, which is 960 px at 900 px per metre. Her lowest point is -0.010 m,
@@ -509,6 +509,69 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     arithmetic, and every other check line must be `ok`.
   - Note: the bob must stay clear of the face at 128 px. The face reads in `preview.png` is the
     sprite score that protects it.
+  - Result (2026-11-27, production role): the production part is done. This role is
+    `opencode-go/deepseek-v4.1-flash`, family deepseek. The judge is a separate role and did not run
+    here; the judge input is `/tmp/opencode/judge-cast-art-lily-brief.md`. The three Forge commands
+    and both verifiers exited 0. `cutout-check` exits 1 through Dad's, Grandpa's and Lily's
+    foot-row lines only; Lily's only failing line is the foot row. Logs are in `out/t6-logs/`.
+    Every textured command ran through `HEAVY_MIN_AVAIL_MB=1500 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>'`.
+  - Result: the commands in order. `./forge cutout sprout-lily-kim --out
+    out/chibi-sprouts/redesign/cutout --views front --ppm 900 --canvas 1024x1500` exited 0.
+    `./forge sprites sprout-lily-kim --clip idle --cell` exited 0. `./forge sprites sprout-lily-kim`
+    exited 0. `node scripts/cutout-check.mjs out/chibi-sprouts/redesign/cutout` exited 1 through the
+    three foot-row lines. The build line is 51,352 triangles, `0.374 x 1.067 x 0.310` m, `texture
+    none (vertex colors)`. The folder manifest still holds ppm 900, canvas 1024 x 1500, elevation
+    0, footPoint 512, 1484, and now five `files` entries.
+  - Result: cut-out `out/chibi-sprouts/redesign/cutout/sprout-lily-kim/front.png` is 266,438 bytes,
+    1024 x 1500, figure rows 532..1492, height 961 px, SHA-256
+    `7fdcea6f43b7426b1a6624b8aadaaa705cd5842c8bc7c1f332a37201fc7432ae`. The figure height is
+    measured from the alpha channel and is 961 px against the 960 px note value.
+  - Result: `node scripts/cutout-check.mjs out/chibi-sprouts/redesign/cutout` printed
+    `FAIL sprout-lily-kim/front.png  1024x1500 soft 3761 edge 3327 worstDrop 65% rows 532..1492
+    cols 343..679  lowest opaque row 1492, foot row 1484`, next to Dad's and Grandpa's accepted
+    lines and Grandma's and Tom's `ok` lines, then `result fail`. Lily's only failing line is the
+    foot row, so decision (f) and PM decision 1 apply. Arithmetic: `bounds.min[1]` is `-0.010` m;
+    0.010 x 900 = 9 px; the lowest opaque row 1492 minus the foot row 1484 is 8 px; the check
+    allows 4 px.
+  - Result: `node /tmp/opencode/verify-cutout.mjs <cut-out>` exited 0: size 1024 x 1500, outer 1 px
+    ring 0 opaque pixels, 0 alpha-0 pixels holding colour, 1 alpha component, figure rows
+    532..1492.
+  - Result: the sprite static set `out/sprout-lily-kim/sprites/` holds 8 direction frames (E, N, NE,
+    NW, S, SE, SW, W) at 128 x 128, `sheet.png` (55,638 bytes), `preview.png` (160,104 bytes,
+    SHA-256 `d3993845d7890a76879071a671541ef984faa668448a28572548a54b5bf99468`) and
+    `metrics.json`. The occupied boxes are S 38x98, SW 34x100, W 32x99, NW 34x97, N 38x94,
+    NE 34x97, E 32x98, SE 34x100. The animated set `sprites/idle/` holds 64 frames (8 directions x
+    8 frames), `sheet.png` (320,289 bytes), `preview.png` (360,458 bytes), `idle.gif` (291,467
+    bytes) and `metrics.json` (5,837 bytes, SHA-256
+    `cabc6c64520f5917fc66e1aadab38d219d008a541f037a6891b4a92c155b7e7e`). `metrics.json` reports
+    size 128, clip `idle`, frames 8, directions 8, pivot 64, 108.
+  - Result: `node /tmp/opencode/verify-sprouts-art.mjs out/sprout-lily-kim/sprites sprout-lily-kim`
+    exited 0 with `static sprout-lily-kim: 8 frames`, `idle sprout-lily-kim: 64 frames`, `metrics
+    sprout-lily-kim: size 128 clip "idle" directions 8 frames 8 pivot [64,108]` and `result ok`.
+  - Result: the five hashes. Cut-out
+    `7fdcea6f43b7426b1a6624b8aadaaa705cd5842c8bc7c1f332a37201fc7432ae`; static `preview.png`
+    `d3993845d7890a76879071a671541ef984faa668448a28572548a54b5bf99468`; idle `metrics.json`
+    `cabc6c64520f5917fc66e1aadab38d219d008a541f037a6891b4a92c155b7e7e`; delivered GLB
+    `out/sprout-lily-kim/sprout-lily-kim.glb` 1,945,784 bytes,
+    `fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d`, which equals the T0
+    value because the asset sets `texture: false`; base file `assets/parts/humanoid-kim-child.ts`
+    `415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905`. Asset commit
+    `fc22048b17dd02d31169ff192071293ee571ab3e`; base commit
+    `1e1d3ab7a13445f9c58f129521c03a400310ea4c`. Both equal `git log -1 --format=%H -- <path>`.
+  - Result: my look at the cut-out with `read`. One line: a small girl with a big light-brown bob
+    and a straight fringe over the brow, round brown eyes with white highlights, pink blush,
+    freckles and an open red-lipped smile, in a blue short-sleeve top with a white collar, a red
+    flared skirt, white knee socks and red-and-white shoes. Second line: the figure is whole with
+    clean transparent edges, the bob clears the eyes at full size, and the hands are the base's two
+    thin finger slabs.
+  - Result: my look at `sprites/preview.png` with `read`. One line: eight 3x cells show the same
+    girl from S to SE, with the light-brown bob, the blue top, the red skirt, the white socks and
+    the red shoes in every direction. Second line: at 128 px the fringe sits close over the eyes,
+    so the eyes, the small brow marks and the mouth read weakly in the S and SE cells; the bob
+    reads as a clean helmet shape and never covers the mouth.
+  - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
+    checkout's `out/`. The judge record is not written by this role.
 
 - [ ] T7 Measure: The Phase 2 gate.
   - Done-when: the two cut-outs and the two sprite sets pass decision (e), decision (h), and
