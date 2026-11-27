@@ -946,6 +946,43 @@ frames, updates the design, and sends the report.
   - Tech debt left for the next owner: A-R7-4 independent preset-hero list, A-R7-5 exact castle
     transition and fail-on-errors in the shared QC runner, A-R7-6 settled multi-tag frame geometry,
     plus the earlier UX F4-F7 and ADV-V3 items. No committed Red test or Phase 1 core changed.
+- [x] Task: Pin the f8afa57 answer-layout, HUD-label, and resize-cleanup gaps (Red). Test commit `78b9d582`.
+  Owned paths: `tests/games/magic-defense/views-regress.test.ts` and this plan.
+  Review A and C at `f8afa57a` fail with A-R7-3/F18, F21, and A-R9-1.
+  The rotation case starts from a settled, unanswered round. It keeps the logical FIT size,
+  letterboxes the displayed canvas, snapshots the state, and checks the same answer nodes after
+  both rotations. The desktop row pins the 8 CSS px gap. The F21 row measures the real HUD children
+  and projected mage bounds. The shutdown row counts scale and window resize listeners.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base
+    `f8afa57aa8aa335ab981607505d0226e507c3431`, phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Commit `78b9d582` changes only the owned test file.
+  - Targeted command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1'`.
+    Exit code: 1. Raw log: `measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57-targeted.log`.
+  - `VIEW_TEST_COMMAND`: the same heavy runner with `timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1`.
+    Exit code: 1. Raw log: `measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57-view.log`.
+  - Every failure is an `AssertionError`. No `TypeError` or collection error occurred. Only
+    `views-regress.test.ts` fails; every pre-existing selected test passes.
+  - Failing cases: A-R7-3 unanswered portrait-landscape-portrait rotation; F18 answers at 1280x720;
+    A-R9-1 scene shutdown leaves no resize listener; F21 longest Thai label clears HUD and mages.
+  - Wider command: `vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1`
+    through the same heavy runner. Exit code: 1, only because `views-regress.test.ts` fails. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57-wide.log`.
+  - Prettier check on the owned test file exits 0. The plan check exits 1 with its pre-existing
+    formatting drift; this round does not reformat unrelated plan prose. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57-prettier.log`.
+  - Type check through the heavy runner exits 2 with 51 baseline diagnostics and 0 owned diagnostics
+    in `src/games/magic-defense/` or `tests/games/magic-defense/`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57-tsc.log`.
+  - Not pinned in this round: A-R9-2 shared canvas-only card alignment. It needs a separate shared
+    `Card2D` layout regression for the other callers.
+- [~] Task: Fix the f8afa57 answer-layout, HUD-label, and resize-cleanup gaps (Green).
+  Owned paths: `src/apk3d/view2d/card2d.ts`, `src/games/magic-defense/view/hud.ts`,
+  `src/games/magic-defense/view/game.ts`, and this plan.
+  Keep every committed Red test unchanged. Reflow the current card and native targets from the
+  current FIT scale. Keep 44 CSS px targets and an 8 CSS px gap. Preserve the unanswered round and
+  held missiles. Exclude the displayed Story, Sound, progress, and projected mage rectangles from
+  every Thai tag. Remove the scale and window resize listeners at shutdown. Run `VIEW_TEST_COMMAND`,
+  the wider command, the type check, and live checks at all three viewports.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
