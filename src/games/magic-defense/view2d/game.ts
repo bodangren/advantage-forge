@@ -116,10 +116,11 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const storyButton = ctx.host?.openStory ? control(t('story'), '📖', () => ctx.host?.openStory?.()) : null;
     const controlButtons = [muteButton, stormButton, storyButton].filter((b): b is HTMLButtonElement => Boolean(b));
     let scenePaused = false;
+    let gamePaused = false;
     let controlsBlocked = false;
-    /** The host reader and a paused scene suppress pointer and keyboard input on game controls. */
+    /** The reader, a paused scene, or a paused game suppress pointer and keyboard input. */
     const syncControls = (): void => {
-      controlsBlocked = scenePaused || Boolean(document.querySelector('.reader.over-game'));
+      controlsBlocked = scenePaused || gamePaused || Boolean(document.querySelector('.reader.over-game'));
       controls.inert = controlsBlocked;
       for (const button of controlButtons) {
         button.disabled = controlsBlocked || (button === stormButton && !stormReady); // pause/reader-open suppress; resume/close restore
@@ -136,6 +137,18 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     };
     scene.events.on('pause', onPause);
     scene.events.on('resume', onResume);
+    // The factory pauses the whole game first; the scene event can be queued until resume.
+    const onGamePause = (): void => {
+      gamePaused = true;
+      syncControls(); // game pause suppresses pointer and keyboard input before the scene event fires
+    };
+    const onGameResume = (): void => {
+      gamePaused = false;
+      scenePaused = false;
+      syncControls(); // game resume restores pointer and keyboard input with its scenes
+    };
+    scene.game.events.on('pause', onGamePause);
+    scene.game.events.on('resume', onGameResume);
     const readerObserver = new MutationObserver(() => syncControls()); // reader open suppresses, reader close restores
     readerObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     let place = '';
@@ -323,6 +336,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       readerObserver.disconnect();
       scene.events.off('pause', onPause);
       scene.events.off('resume', onResume);
+      scene.game.events.off('pause', onGamePause);
+      scene.game.events.off('resume', onGameResume);
       controls.remove();
       if (qc.__apk3dView2d === hook) delete qc.__apk3dView2d;
       unlock?.();
