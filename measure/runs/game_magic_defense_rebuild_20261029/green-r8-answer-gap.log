@@ -1,0 +1,26 @@
+{
+ "scale": {
+  "w": {
+   "width": 480,
+   "height": 960
+  },
+  "gameW": 390,
+  "cssW": 390
+ },
+ "buttons": [
+  {
+   "text": "funny",
+   "localY": "116",
+   "topStyle": "703.875px",
+   "top": 703.875,
+   "h": 44
+  },
+  {
+   "text": "scary",
+   "localY": "180",
+   "topStyle": "755.875px",
+   "top": 755.875,
+   "h": 44
+  }
+ ]
+}

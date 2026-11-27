@@ -890,13 +890,60 @@ frames, updates the design, and sends the report.
   - Remaining non-pinnable items: A-R7-4 independent preset-hero list; A-R7-5 exact castle-heart,
     full-restoration, and fail-on-error QC assertions; A-R7-6 settled browser capture of all tags,
     status, and card. Live Chromium verification remains with Green and UX review.
-- [~] Task: Fix the six review-a/c regressions (Green). Implementation commit: pending.
+- [~] Task: Fix the six review-a/c regressions (Green). Implementation commit `8cd9a6e6`.
   Owned paths: `src/apk3d/view2d/card2d.ts`, `src/games/magic-defense/view2d/game.ts`,
   `src/games/magic-defense/view2d/magic-defense-2d.css`, `src/games/magic-defense/view/game.ts`,
   `src/games/magic-defense/view/hud.ts`, and this plan.
   Keep every committed Red test unchanged. Preserve the canvas-only Card2D default for other games.
   Reposition native answers on resize, keep the 8 CSS px gap, sync feedback, and use projected actor
   rectangles with measured tag dimensions.
+  - Role base `848a2224dc28dc174563e17b0876105ee78341a1`; phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`. Red commit `d8373d27` is inside the phase range.
+  - F16/A-R7-2: `Card2D` takes an opt-in `{ nativeAnswers: true }` sixth argument, default false.
+    The default creates no DOM nodes, changes no host styles, and keeps canvas pointer targets.
+    Magic Defense alone passes the opt-in; resize listeners and overlay removal are registered only
+    for that instance. Monster Encounters 2D remains canvas-only in the live probe.
+  - F17/A-R7-1: `playerFigure` is kept when present. Without a launch avatar, the neutral figure is
+    selected only when a required avatar sheet file is absent or `textures.exists` does not return
+    boolean true. Healthy sheets keep the real `avatar-base.idle` texture.
+  - A-R7-3: `placeAnswers` recomputes button rectangles from the current card box, canvas rect and
+    FIT scale on window or scale resize. The card area is now a function of the current scale.
+    Live 390x844 to 844x390 kept the round prompt and both answers inside the viewport.
+  - F18: native rows reserve `(44 + 8) / scale` game pixels; column gaps use `8 / scale`. Buttons
+    stay 44 CSS px high. Clamping uses the canvas parent rectangle, not the FIT letterbox height.
+  - F19: `markChoice` writes right/wrong class, `data-state` and an aria suffix on the native
+    buttons. Magic Defense passes the real right term. `feedback` repositions the native layer
+    after the card fits; the blocked class alone carries the strike-through.
+  - F20: `tagPoint` supplies the projected eight-corner rectangle of the throwing mage. The HUD
+    measures the displayed tag and chooses an unobstructed placement within the free rectangle,
+    with no vertical spread override.
+  - `VIEW_TEST_COMMAND` exit 1: `Test Files 1 failed, 13 passed (14)`, `Tests 1 failed, 304 passed
+    (305)`. Before the change the same command exited 1 with the 11 new cases. Wider
+    `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 1 with the same single
+    failure: `Test Files 1 failed, 180 passed, 1 skipped (182)`, `Tests 1 failed, 2824 passed,
+    3 skipped (2828)`. Log: `green-r8-red-rerun.log`, `green-r8-view-tests.log`,
+    `green-r8-wide-tests.log`.
+  - Blocked by a contradiction between two committed Red tests. `views-regress.test.ts:971-994`
+    (F16, commit `d8373d27`) requires a default `Card2D` to create no DOM nodes. The older
+    `views-adversarial.test.ts:700-747` (UX F2, commit `d102c1b0`) constructs a default `Card2D`
+    and requires `document.buttons.length === 2`. No implementation can satisfy both. Green did
+    not edit either test. Handoff: Mid Red retry must make the older UX F2 case opt in to
+    `{ nativeAnswers: true }` or mark it superseded by F16.
+  - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned. Log:
+    `green-r8-tsc.log`.
+  - Live Chromium: Magic Defense 2D answers were 351x44 CSS px with an 8 px vertical gap at
+    390x844; focus landed on `.apk2d-answer` and Enter cast once. After rotation to 844x390 both
+    answers stayed inside the viewport with the same prompt and an 8 px gap. Healthy sheets
+    returned `idle.png` and `cast.png` with the real avatar visible; with sheets blocked the round
+    still started and the neutral figure showed. Monster Encounters 2D had zero native answer
+    buttons. Three 3D sizes each showed a held Thai tag. Logs: `green-r8-live-probe.log` and
+    `green-r8-answer-gap.log`. Frames and SHA-256 are in `views/SHA256-r8.txt`.
+  - QC: `apk3d-shot.ts both --game magic-defense` exit 0 in 3D and with `--2d` in 2D, three sizes
+    each, with a wrong cast, a storm, no diagnostics and no errors. Logs: `green-r8-qc-3d.log` and
+    `green-r8-qc-2d.log`.
+  - Tech debt left for the next owner: A-R7-4 independent preset-hero list, A-R7-5 exact castle
+    transition and fail-on-errors in the shared QC runner, A-R7-6 settled multi-tag frame geometry,
+    plus the earlier UX F4-F7 and ADV-V3 items. No committed Red test or Phase 1 core changed.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
