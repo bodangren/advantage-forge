@@ -56,9 +56,12 @@
  * meaning jumped off screen for the length of the slide.
  * The rule names the Magic Defense marker, because the factory gives the layer class to every
  * 3D game. A bare rule would change the layout of every other 3D game.
+ * `overflow: clip` also blocks programmatic scrolling: keyboard focus on a control cannot move the
+ * layer, so the card, the held meanings, and the status bar keep their place.
  */
 .apk3d-layer.md-game {
   overflow: hidden;
+  overflow: clip;
 }
 .status .md-castles b {
   white-space: nowrap;
@@ -100,4 +103,41 @@
 .status .md-storm.ready {
   background: #ffd84a;
   color: #2a1a00;
+}
+/*
+ * A 320 px phone: the five status controls do not fit one row (the Sound button ended outside the
+ * layer). The selectors carry the layer marker to outrank the kit rule `.apk3d-hud .status`. Two rows: the place with Story and Sound, then the castles with the storm button.
+ * The DOM order and the tab order stay as they are.
+ */
+@media (max-width: 359px) {
+  .apk3d-layer.md-game .md-status {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px;
+    align-items: stretch;
+  }
+  .apk3d-layer.md-game .md-status .place {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  .apk3d-layer.md-game .md-status [data-story] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .apk3d-layer.md-game .md-status [data-mute] {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .apk3d-layer.md-game .md-status .md-castles {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    padding: 6px;
+  }
+  .apk3d-layer.md-game .md-status .md-storm {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
 }
