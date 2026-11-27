@@ -48,6 +48,8 @@ function markedText(value: string): string {
 export class MagicHud {
   private readonly status: HTMLElement;
   private readonly tags = new Map<string, HTMLElement>();
+  /** The last placed rectangle of every tag, so one tag never covers another one. */
+  private readonly placedTags = new Map<string, KeepOut>();
   private paused = false;
   private answerLocked = false;
   private stormReady = false;
@@ -136,6 +138,19 @@ export class MagicHud {
     el.className = `md-tag ${thai ? 'th' : ''}`;
     el.innerHTML = `<b class="${thai ? 'th' : ''}">${markedText(prompt)}</b>`;
     this.tags.set(key, el);
+    /** The displayed status controls and progress panel are excluded tag zones. */
+    const statusRects = (): KeepOut[] => {
+      const root = this.root.el.getBoundingClientRect();
+      const zones: KeepOut[] = [];
+      for (const selector of ['.place', '.md-castles', '[data-storm]', '[data-story]', '[data-mute]']) {
+        for (const control of this.status.querySelectorAll(selector)) {
+          const r = control.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) continue;
+          zones.push({ left: r.left - root.left, top: r.top - root.top, right: r.right - root.left, bottom: r.bottom - root.top });
+        }
+      }
+      return zones;
+    };
     /** Clamp the tag to the free scene, not the whole root or the answer card. */
     const freePoint = (): TagPoint => {
       const p = where();
@@ -154,34 +169,54 @@ export class MagicHud {
       const halfWidth = el.offsetWidth / 2;
       const minX = freeRect.left + halfWidth + cardMargin;
       const maxX = freeRect.right - halfWidth - cardMargin;
-      const x = minX <= maxX ? Math.max(minX, Math.min(maxX, p.x)) : freeRect.left + freeWidth / 2;
       const height = el.offsetHeight;
       const minY = freeRect.top + height + cardMargin;
       const maxY = freeRect.bottom - cardMargin;
       let tagX = minX <= maxX ? Math.max(minX, Math.min(maxX, p.x)) : freeRect.left + freeWidth / 2;
       let tagY = minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
-      // Choose a measured placement disjoint from every projected actor rectangle.
+      // A tag never covers a status control, a projected mage, or another tag.
+      const hard = [...statusRects(), ...(p.keepOut ?? [])];
+      const soft = [...this.placedTags.entries()].filter(([other]) => other !== key).map(([, rect]) => rect);
       const hits = (rx: number, ry: number, keep: KeepOut): boolean =>
         rx - halfWidth < keep.right && rx + halfWidth > keep.left && ry - height < keep.bottom && ry > keep.top;
-      for (const keep of p.keepOut ?? []) {
-        if (!hits(tagX, tagY, keep)) continue;
+      const clampX = (x: number): number => (minX <= maxX ? Math.max(minX, Math.min(maxX, x)) : tagX);
+      const clampY = (y: number): number => (minY <= maxY ? Math.max(minY, Math.min(maxY, y)) : tagY);
+      const rootWidth = this.root.el.clientWidth;
+      const edge = Math.min(rootWidth / 2, el.offsetWidth / 2 + 8);
+      const finalX = (x: number): number => Math.min(rootWidth - edge, Math.max(edge, x));
+      const clear = (x: number, y: number, zones: readonly KeepOut[]): boolean =>
+        zones.every((zone) => !hits(finalX(x), y, zone));
+      if (!clear(tagX, tagY, [...hard, ...soft])) {
+        const belowAll = Math.max(0, ...hard.map((zone) => zone.bottom)) + height + cardMargin;
         const guesses = [
-          { x: tagX, y: keep.top - height - cardMargin },
-          { x: keep.left - halfWidth - cardMargin, y: tagY },
-          { x: keep.right + halfWidth + cardMargin, y: tagY },
-          { x: tagX, y: keep.bottom + height + cardMargin },
+          { x: tagX, y: belowAll },
+          { x: tagX, y: freeRect.top + height + cardMargin },
+          { x: freeRect.left + halfWidth + cardMargin, y: tagY },
+          { x: freeRect.right - halfWidth - cardMargin, y: tagY },
         ];
-        const open = guesses.find((guess) => {
-          const gx = minX <= maxX ? Math.max(minX, Math.min(maxX, guess.x)) : tagX;
-          const gy = minY <= maxY ? Math.max(minY, Math.min(maxY, guess.y)) : tagY;
-          return !hits(gx, gy, keep);
-        });
+        for (const zone of [...hard, ...soft]) {
+          guesses.push(
+            { x: tagX, y: zone.top - cardMargin },
+            { x: tagX, y: zone.bottom + height + cardMargin },
+            { x: zone.left - halfWidth - cardMargin, y: tagY },
+            { x: zone.right + halfWidth + cardMargin, y: tagY },
+          );
+        }
+        for (const fy of [0.25, 0.5, 0.75])
+          for (const fx of [0.2, 0.5, 0.8])
+            guesses.push({ x: freeRect.left + freeWidth * fx, y: freeRect.top + freeHeight * fy });
+        // The status controls and the mages come first; another tag is the second choice.
+        const open =
+          guesses.find((guess) => clear(clampX(guess.x), clampY(guess.y), [...hard, ...soft])) ??
+          guesses.find((guess) => clear(clampX(guess.x), clampY(guess.y), hard));
         if (open) {
-          tagX = minX <= maxX ? Math.max(minX, Math.min(maxX, open.x)) : tagX;
-          tagY = minY <= maxY ? Math.max(minY, Math.min(maxY, open.y)) : tagY;
+          tagX = finalX(clampX(open.x));
+          tagY = clampY(open.y);
         }
       }
       el.style.maxWidth = `${Math.max(80, freeWidth - 2 * cardMargin)}px`;
+      // The next tag avoids this one.
+      this.placedTags.set(key, { left: tagX - halfWidth, top: tagY - height, right: tagX + halfWidth, bottom: tagY });
       return { x: tagX, y: tagY, visible: p.visible };
     };
     this.root.anchor(el, freePoint, { spread: false, keepX: true });
@@ -192,6 +227,7 @@ export class MagicHud {
     if (!el) return;
     this.root.unanchor(el);
     this.tags.delete(key);
+    this.placedTags.delete(key);
   }
 
   /** The tag of the active missile (the one the card asks about) shows its label and a bright frame. */
@@ -206,6 +242,7 @@ export class MagicHud {
   clearMissiles(): void {
     for (const el of this.tags.values()) this.root.unanchor(el);
     this.tags.clear();
+    this.placedTags.clear();
   }
 
   // ---------------------------------------------------------------- the card
