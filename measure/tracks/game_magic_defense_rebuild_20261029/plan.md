@@ -758,11 +758,36 @@ frames, updates the design, and sends the report.
   - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
     `tests/games/magic-defense/`. Raw log:
     `measure/runs/game_magic_defense_rebuild_20261029/red-views-r5-tsc.log` (not committed).
-- [~] Task: Fix game-level pause suppression for the 2D controls (Green). Routed from Review C F15;
-  the orchestrator owns the fix brief. Owned paths: `src/games/magic-defense/view2d/` and the
-  browser evidence (pause without reader at 390x844, then resume). Subscribe to the synchronous
-  game-level pause/resume events in addition to the scene events, combine game and scene pause
-  with reader state, keep storm readiness, and remove both listeners on cleanup.
+- [x] Task: Fix game-level pause suppression for the 2D controls (Green). Implementation commit
+  `374aa26d`. Routed from Review C F15. Owned paths: `src/games/magic-defense/view2d/game.ts`
+  and the browser evidence.
+  - Role base `0a558ff114fc290220b0d56bcf26616b7421ae8e`; phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`. Red commit `e376308c` is inside the phase range.
+  - The view now subscribes to `scene.game.events` pause and resume alongside the scene listeners.
+    A separate `gamePaused` flag joins `scenePaused` and the reader class in `syncControls`.
+    Game resume clears both pause flags, keeps the storm disabled until mana is ready, and
+    shutdown removes the game-level listeners with the scene listeners and the observer.
+  - `VIEW_TEST_COMMAND` exit 0: `Test Files 12 passed (12)`, `Tests 275 passed (275)`. Before the
+    change the same command exited 1 with four `views-overlay.test.ts` cases. Wider
+    `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 0: `Test Files 179 passed,
+    1 skipped (180)`, `Tests 2795 passed, 3 skipped (2798)`. Logs: `green-r6-red-rerun.log`,
+    `green-r6-view-tests.log`, and `green-r6-wide-tests.log`.
+  - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned. Log:
+    `green-r6-tsc.log`.
+  - Live 390x844 probe used the real Phaser Game captured from the Vite-loaded module through the
+    production pause call. Reader open gave controls z 10 below reader z 20, inert true, all
+    buttons disabled with `aria-disabled="true"`, and hit tests in the reader. Reader close
+    restored inert false, mute and story enabled, and hit tests in the controls. Game pause with
+    no reader gave `gamePaused=true`, `readerOpen=false`, inert true, all buttons disabled, and
+    focus null; Enter left mute `aria-pressed=false` and a click left it `false`. Game resume gave
+    inert false and mute and story enabled; Enter then changed `false` to `true` with focus on
+    Sound, and a click changed `true` back to `false`. Buttons stayed 44 by 44 CSS px and Storm
+    stayed 84 by 44. `ERRORS none`. Log: `green-r6-live-pause.log`. Two frames and SHA-256 are in
+    `views/SHA256-r6.txt`.
+  - QC: `apk3d-shot.ts both --game magic-defense` exit 0 in 3D and with `--2d` in 2D. Each of
+    three sizes logged one wrong cast, a storm, `diagnostics none`, and `errors none`. Logs:
+    `green-r6-qc-3d.log` and `green-r6-qc-2d.log`.
+  - No committed Red test or Phase 1 core file changed. No shared source file changed.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.

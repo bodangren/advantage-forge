@@ -1,0 +1,2260 @@
+[
+ {
+  "url": "http://127.0.0.1:5190/@vite/client",
+  "keys": [
+   "ErrorOverlay",
+   "createHotContext",
+   "injectQuery",
+   "removeStyle",
+   "updateStyle"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/main.ts",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/main.ts",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/index.ts",
+  "keys": [
+   "APK3D_CAPABILITIES",
+   "APK_RUNTIME_API_VERSION",
+   "BOUNDED_FRAME_DELTA_CEILING_MS",
+   "CARTRIDGE_3D_RUNTIME_API_VERSION",
+   "CEFR_LEVELS",
+   "CHARACTER_COLLISION",
+   "CHARACTER_ORIGIN",
+   "CLASS_BOSS_DAMAGE_PER_CORRECT",
+   "DEVICE_REQUIREMENTS_DEFAULT",
+   "FORGE_DIRECTIONS_4",
+   "FORGE_DIRECTIONS_8",
+   "GAME_LOADS"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/index.ts",
+  "keys": [
+   "AudioBus",
+   "ClipPlayer",
+   "ListeningAudioControllerError",
+   "canSpeak",
+   "chibiPreload",
+   "chibiSoundFiles",
+   "createAnswerChoiceAudioController",
+   "installAudioUnlock",
+   "speak",
+   "stopSpeaking",
+   "wireChibiSounds"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/launch.ts",
+  "keys": [
+   "AVATAR_CLIP_ALIASES",
+   "CLASS_ROLES",
+   "DEFAULT_HAIR",
+   "ROLE_HEROES",
+   "fromServedVersion",
+   "pieceDyes",
+   "readLaunchAvatar",
+   "roleHero",
+   "shownHero",
+   "starterLaunchAvatar"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/device/gate.ts",
+  "keys": [
+   "browserEnvironment",
+   "checkDevice",
+   "isLineApp",
+   "isSoftwareRenderer",
+   "parseAndroidWebViewChrome",
+   "parseIosVersion"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/index.ts",
+  "keys": [
+   "Apk3dError",
+   "RENDERER_SETTINGS_KEY",
+   "SESSION_OPTIONS_DEFAULT",
+   "chooseRenderer",
+   "createCartridgeMounter",
+   "createInputController",
+   "createPhaserGameFactory",
+   "createThreeGameFactory",
+   "detectRenderer",
+   "isPhaserCartridge",
+   "isThreeCartridge",
+   "readFlatMode"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/i18n/catalog.ts",
+  "keys": [
+   "catalogKeys",
+   "createI18n",
+   "format",
+   "hasKey",
+   "lookup",
+   "mergeCatalogs",
+   "pluralCategory"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/index.ts",
+  "keys": [
+   "Actor",
+   "FollowRig",
+   "InstancedSet",
+   "ModelLoader",
+   "OrbitRig",
+   "QUALITY",
+   "ShotRig",
+   "Stage3D",
+   "Timeline",
+   "Walker",
+   "bodyHeight",
+   "burst"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/sheets.ts",
+  "keys": [
+   "animationKeyOf",
+   "registerSheetAnimations",
+   "sheetBinding",
+   "sheetBindings",
+   "textureKeyOf"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/answer-audio.ts",
+  "keys": [
+   "demoAnswerAudio",
+   "wantsAnswerAudio"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/boss-screen.ts",
+  "keys": [
+   "renderBoss"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/briefing.ts",
+  "keys": [
+   "renderBriefing"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/classBoss.ts",
+  "keys": [
+   "BOSS_HP",
+   "BOSS_NAME",
+   "CLASS_SIZE",
+   "DAMAGE_PER_CORRECT",
+   "simulateClassBoss"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/content.ts",
+  "keys": [
+   "Content"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/gate-screen.ts",
+  "keys": [
+   "renderGate"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/lobby.ts",
+  "keys": [
+   "LOBBY_PACKS",
+   "Lobby"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/persistence.ts",
+  "keys": [
+   "load",
+   "save"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/reader.ts",
+  "keys": [
+   "Reader"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/registry.ts",
+  "keys": [
+   "GAMES",
+   "GAME_STRINGS",
+   "fits",
+   "gameById",
+   "playable"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/results.ts",
+  "keys": [
+   "renderResults"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/router.ts",
+  "keys": [
+   "Screens",
+   "parseRoute",
+   "routeHash"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "host"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/selector.ts",
+  "keys": [
+   "HEROES",
+   "PRESETS",
+   "Selector"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/theme.css",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/host.css",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/client/env.mjs",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/apk.ts",
+  "keys": [
+   "APK3D_CAPABILITIES",
+   "APK_RUNTIME_API_VERSION",
+   "BOUNDED_FRAME_DELTA_CEILING_MS",
+   "capabilityIdSchema",
+   "gameResultsSchema",
+   "runtimeCartridgeManifestSchema",
+   "semanticAssetKeySchema",
+   "sentenceInputSchema",
+   "validateRuntimeCartridgeManifest",
+   "vocabularyInputSchema",
+   "vocabularyItemSchema"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/avatar.ts",
+  "keys": [
+   "avatarCatalogVersionSchema",
+   "avatarClassIdSchema",
+   "avatarClothSchema",
+   "avatarDyeSchema",
+   "avatarEyesSchema",
+   "avatarHairSchema",
+   "avatarLoadoutPieceSchema",
+   "avatarSkinSchema",
+   "avatarTintsSchema",
+   "launchAvatarSchema"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/briefing.ts",
+  "keys": [
+   "gameBriefingControlHintSchema",
+   "gameBriefingControlSchema",
+   "gameBriefingInstructionSchema",
+   "gameBriefingLabelsSchema",
+   "gameBriefingLearningPreviewSchema",
+   "gameBriefingSchema",
+   "gameBriefingStartPhaseSchema",
+   "gameBriefingTextSchema",
+   "resolveGameBriefingStartPhase"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/story-input.ts",
+  "keys": [
+   "CEFR_LEVELS",
+   "baseLevel",
+   "cefrLevelSchema",
+   "fromStoryPack",
+   "isCompatible",
+   "missingFor",
+   "normalizeCefrLevel",
+   "parsePracticeInput",
+   "parseStoryIndex",
+   "parseStoryInput",
+   "practiceInputSchema",
+   "practiceSentenceSchema"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/manifest.ts",
+  "keys": [
+   "CARTRIDGE_3D_RUNTIME_API_VERSION",
+   "DEVICE_REQUIREMENTS_DEFAULT",
+   "cartridge3DManifestSchema",
+   "challengeCapabilitySchema",
+   "deviceRequirementsSchema",
+   "hasRenderer",
+   "rendererIdSchema",
+   "storyNeedsSchema",
+   "validateCartridge3DManifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/evidence.ts",
+  "keys": [
+   "practiceOf",
+   "storyGameEvidenceItemSchema",
+   "storyGameEvidenceSchema",
+   "storyItemKindSchema"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/results.ts",
+  "keys": [
+   "CLASS_BOSS_DAMAGE_PER_CORRECT",
+   "accuracyOf",
+   "calculateXP",
+   "classBossDamage",
+   "countResponses",
+   "firstTryAccuracy",
+   "starsFor",
+   "starsOf",
+   "toGameResults",
+   "toOutcome"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/model-asset.ts",
+  "keys": [
+   "MODEL_BUDGET",
+   "MODEL_LICENSE",
+   "MODEL_PACK_TOOL",
+   "MODEL_PACK_TOOLS",
+   "editionIdSchema",
+   "modelAssetFileSchema",
+   "modelBindingSchema",
+   "modelPackSchema",
+   "modelProvenanceSchema",
+   "packsByteSize",
+   "runtimeEdition3DSchema"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/model-pack.ts",
+  "keys": [
+   "GAME_LOADS",
+   "MODEL_PACKS",
+   "MODEL_PACK_IDS",
+   "MODEL_PACK_VERSION",
+   "PACK_VERSIONS",
+   "SPRITE_PACK_ID",
+   "VAULT_PACK",
+   "assembleModelPack",
+   "buildModelIndex",
+   "editionModelIndex",
+   "fileBudgetErrors",
+   "gameBudgetErrors"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/sprite-asset.ts",
+  "keys": [
+   "CHARACTER_COLLISION",
+   "CHARACTER_ORIGIN",
+   "FORGE_DIRECTIONS_4",
+   "FORGE_DIRECTIONS_8",
+   "ISOMETRIC_WANG_TILE_GRID",
+   "SIDE_SCROLL_CHARACTER_ANIMATIONS",
+   "SIDE_SCROLL_CHARACTER_GRID",
+   "SPRITE_PACK_ROOT_PREFIX",
+   "SpriteEditionError",
+   "TOP_DOWN_CHARACTER_ANIMATIONS",
+   "TOP_DOWN_CHARACTER_GRID",
+   "WANG_MASK_FRAMES"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/i18n.ts",
+  "keys": [
+   "I18N_MISSING_KEY_CODE"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/device.ts",
+  "keys": [
+   "GATE_REASONS",
+   "QUALITY_TIER_IDS"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/listening.ts",
+  "keys": [
+   "MAX_ANSWER_AUDIO_EVIDENCE_PAIRS",
+   "MAX_LISTENING_SESSION_ITEMS",
+   "getReadToSelectAudioCompletionCounts",
+   "readToSelectAudioEvidenceSchema",
+   "readToSelectAudioSessionConfigSchema"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/chibi.ts",
+  "keys": [
+   "chibiPreload",
+   "chibiSoundFiles",
+   "wireChibiSounds"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/bus.ts",
+  "keys": [
+   "AudioBus",
+   "hasOwn",
+   "installAudioUnlock"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/speech.ts",
+  "keys": [
+   "canSpeak",
+   "speak",
+   "stopSpeaking"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/clip.ts",
+  "keys": [
+   "ClipPlayer"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/answer-choice.ts",
+  "keys": [
+   "ListeningAudioControllerError",
+   "createAnswerChoiceAudioController"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/pack.ts",
+  "keys": [
+   "AVATAR_PACK_VERSION",
+   "avatarPackPath"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/starters.ts",
+  "keys": [
+   "STARTER_SETS"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/device/tier.ts",
+  "keys": [
+   "PIXEL_RATIO_CAP",
+   "chooseTier",
+   "pixelRatioFor"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/three-factory.ts",
+  "keys": [
+   "Apk3dError",
+   "createThreeGameFactory"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/phaser-factory.ts",
+  "keys": [
+   "createPhaserGameFactory"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/input.ts",
+  "keys": [
+   "createInputController"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/select.ts",
+  "keys": [
+   "isPhaserCartridge",
+   "isThreeCartridge",
+   "savedRendererSetting",
+   "selectRenderer",
+   "validateCartridge"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/renderer-setting.ts",
+  "keys": [
+   "RENDERER_SETTINGS_KEY",
+   "chooseRenderer",
+   "detectRenderer",
+   "readFlatMode",
+   "saveFlatMode"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/mount.ts",
+  "keys": [
+   "createCartridgeMounter",
+   "guardOrientation"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/types.ts",
+  "keys": [
+   "SESSION_OPTIONS_DEFAULT"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/actor.ts",
+  "keys": [
+   "Actor"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/avatar.ts",
+  "keys": [
+   "bodyHeight",
+   "isAvatarBody",
+   "loadAvatarBody",
+   "neutralAvatarBody",
+   "playerBody"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/camera.ts",
+  "keys": [
+   "FollowRig",
+   "OrbitRig",
+   "ShotRig"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/fx.ts",
+  "keys": [
+   "burst",
+   "projectile"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/instanced.ts",
+  "keys": [
+   "InstancedSet"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/loader.ts",
+  "keys": [
+   "ModelLoader",
+   "disposeObject",
+   "fetchModelPack"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/stage.ts",
+  "keys": [
+   "QUALITY",
+   "Stage3D",
+   "guessTier"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/timeline.ts",
+  "keys": [
+   "Timeline",
+   "smooth"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/walker.ts",
+  "keys": [
+   "Walker"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/index.ts",
+  "keys": [
+   "Banner",
+   "Board",
+   "Card",
+   "HudRoot",
+   "arrange",
+   "attachJoystick",
+   "choose",
+   "esc",
+   "feedback",
+   "hasThai",
+   "hit",
+   "installCss"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/rng.ts",
+  "keys": [
+   "createRng",
+   "hashString"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/three.js?v=7160657c",
+  "keys": [
+   "ACESFilmicToneMapping",
+   "AddEquation",
+   "AddOperation",
+   "AdditiveAnimationBlendMode",
+   "AdditiveBlending",
+   "AgXToneMapping",
+   "AlphaFormat",
+   "AlwaysCompare",
+   "AlwaysDepth",
+   "AlwaysStencilFunc",
+   "AmbientLight",
+   "AnimationAction"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/index.ts",
+  "keys": [
+   "MAX_FRAME_MS",
+   "MAX_STEPS_PER_FRAME",
+   "SPREAD_GAP",
+   "STEP_MS",
+   "angleDelta",
+   "atIndex",
+   "bounce",
+   "bouncePatroller",
+   "circlesTouch",
+   "clamp",
+   "clamp01",
+   "clampToBounds"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/monster-encounters/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "monsterEncounters"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rpg-battle/manifest.ts",
+  "keys": [
+   "ENEMY_CLIPS_2D",
+   "FILES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/monster-encounters/manifest.ts",
+  "keys": [
+   "ENEMY_CLIPS_2D",
+   "FILES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rpg-battle/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "rpgBattle"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/paladins-twin-soul/manifest.ts",
+  "keys": [
+   "ENEMY_CLIPS_2D",
+   "FILES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/paladins-twin-soul/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "paladinsTwinSoul"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/village-guardian/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "THREAT_CLIPS_2D",
+   "VILLAGER_CLIPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/village-guardian/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "villageGuardian"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/archers-revenge/manifest.ts",
+  "keys": [
+   "ENEMY_CLIPS_2D",
+   "FILES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/archers-revenge/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "archersRevenge"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/astral-mage/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/astral-mage/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "astralMage"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/spellweavers-run/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "ROAD_PROPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/spellweavers-run/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "spellweaversRun"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/haunted-library/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HAZARD_CLIPS_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/haunted-library/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "hauntedLibrary"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/shadow-gate-dungeon/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "SHADOW_CLIPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/shadow-gate-dungeon/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "shadowGateDungeon"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/realm-carver/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "MONSTER_CLIPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/realm-carver/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "realmCarver"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/alchemists-synthesis/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "PROPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/alchemists-synthesis/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "alchemistsSynthesis"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/enchanted-library/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "enchantedLibrary"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/enchanted-library/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "SPIRIT_CLIPS_2D",
+   "SPIRIT_LOOKS",
+   "SPIRIT_MODEL",
+   "manifest",
+   "spiritModel2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/gryphon-patrol/manifest.ts",
+  "keys": [
+   "BAT_CLIPS_2D",
+   "FILES_2D",
+   "GRYPHON_CLIPS_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "LAND_PROPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/gryphon-patrol/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "gryphonPatrol"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/manifest.ts",
+  "keys": [
+   "AVATAR_CLIPS_2D",
+   "FILES_2D",
+   "MAGE_CLIPS_2D",
+   "MODELS_3D",
+   "PROPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "magicDefense"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-sky-joust/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "GRIFFIN_CLIPS_2D",
+   "GROUND_PROPS_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "RIDER_CLIPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-sky-joust/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "griffinSkyJoust"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/abyssal-well/manifest.ts",
+  "keys": [
+   "CREATURE_CLIPS_2D",
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/abyssal-well/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "abyssalWell"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-forge-chamber/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "PROPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-forge-chamber/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "runeForgeChamber"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-rider/manifest.ts",
+  "keys": [
+   "DRAGON_CLIPS_2D",
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "LAND_PROPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-rider/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "dragonRider"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-riders-escape/manifest.ts",
+  "keys": [
+   "BAT_CLIPS_2D",
+   "FILES_2D",
+   "GRIFFIN_CLIPS_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "LAND_PROPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-riders-escape/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "griffinRidersEscape"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/castle-defense/manifest.ts",
+  "keys": [
+   "ENEMY_CLIPS_2D",
+   "FILES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/castle-defense/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "castleDefense"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/sorcerer-ziggurat/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/sorcerer-ziggurat/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "sorcererZiggurat"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/storm-castle-tower/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "stormCastleTower"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-match/manifest.ts",
+  "keys": [
+   "ENEMY_CLIPS_2D",
+   "FILES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/storm-castle-tower/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "PROPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-match/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "runeMatch"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/labyrinth/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "GOBLIN_CLIPS_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MAZE_IDS",
+   "MODELS_3D",
+   "backgroundOf",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/labyrinth/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "labyrinth"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/potion-rush/manifest.ts",
+  "keys": [
+   "CUSTOMER_CLIPS_2D",
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "INGREDIENTS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/potion-rush/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "potionRush"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-flight/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "dragonFlight"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dungeon-liberator/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "SKELETON_CLIPS_2D",
+   "VILLAGER_CLIPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-flight/manifest.ts",
+  "keys": [
+   "DRAGON_CLIPS_2D",
+   "FILES_2D",
+   "LAND_PROPS_2D",
+   "MODELS_3D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/devourer-slime/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "GUARD_CLIPS_2D",
+   "MODELS_3D",
+   "SLIME_CLIPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dungeon-liberator/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "dungeonLiberator"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/devourer-slime/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "devourerSlime"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/hero-vs-zombie/manifest.ts",
+  "keys": [
+   "FILES_2D",
+   "HEROES_2D",
+   "HERO_CLIPS_2D",
+   "MODELS_3D",
+   "ZOMBIE_CLIPS_2D",
+   "manifest"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/hero-vs-zombie/strings.en.ts",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "heroVsZombie"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/zod.js?v=7160657c",
+  "keys": [
+   "$brand",
+   "$input",
+   "$output",
+   "INVALID",
+   "NEVER",
+   "TimePrecision",
+   "ZodAny",
+   "ZodArray",
+   "ZodBase64",
+   "ZodBase64URL",
+   "ZodBigInt",
+   "ZodBigIntFormat"
+  ],
+  "defaultKeys": [
+   "$brand",
+   "$input",
+   "$output",
+   "INVALID",
+   "NEVER",
+   "TimePrecision",
+   "ZodAny",
+   "ZodArray",
+   "ZodBase64",
+   "ZodBase64URL",
+   "ZodBigInt",
+   "ZodBigIntFormat"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/pack-versions.ts",
+  "keys": [
+   "PACK_VERSIONS"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/chibi-events.gen.ts",
+  "keys": [
+   "CHIBI_EVENTS"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/pack-version.ts",
+  "keys": [
+   "AVATAR_PACK_VERSION"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/root.ts",
+  "keys": [
+   "HudRoot"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/compose.ts",
+  "keys": [
+   "avatarModelOf",
+   "composeAvatar",
+   "hairFormOf",
+   "hairTint",
+   "loadoutErrors",
+   "nodeName",
+   "positiveHalf",
+   "strongestHairForm",
+   "tintScales"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/three_addons_utils_SkeletonUtils__js.js?v=7160657c",
+  "keys": [
+   "clone",
+   "retarget",
+   "retargetClip"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/three_addons_libs_meshopt___decoder__module__js.js?v=7160657c",
+  "keys": [
+   "MeshoptDecoder"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v=7160657c",
+  "keys": [
+   "GLTFLoader"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/three.module-D8bueArH.js?v=7160657c",
+  "keys": [
+   "$",
+   "$a",
+   "$i",
+   "$n",
+   "$o",
+   "$r",
+   "$s",
+   "$t",
+   "A",
+   "Aa",
+   "Ai",
+   "An"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/index-math.ts",
+  "keys": [
+   "atIndex",
+   "lastIndexWhere"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/copy.ts",
+  "keys": [
+   "deepCopy"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/simulation.ts",
+  "keys": [
+   "MAX_FRAME_MS",
+   "MAX_STEPS_PER_FRAME",
+   "STEP_MS",
+   "createFixedStepLoop",
+   "createManualClock",
+   "createRecorder"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/arena.ts",
+  "keys": [
+   "bouncePatroller",
+   "circlesTouch",
+   "clampToBounds",
+   "clampToCircle",
+   "clampToRect",
+   "directionTo",
+   "distance",
+   "followLeader",
+   "headingOf",
+   "isCircle",
+   "length",
+   "moveToward"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/motion.ts",
+  "keys": [
+   "angleDelta",
+   "bounce",
+   "clamp",
+   "clamp01",
+   "damp",
+   "easeInOutCubic",
+   "easeInOutQuad",
+   "easeInQuad",
+   "easeOutBack",
+   "easeOutCubic",
+   "easeOutQuad",
+   "inverseLerp"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/spread.ts",
+  "keys": [
+   "SPREAD_GAP",
+   "spreadBoxes"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/dom.ts",
+  "keys": [
+   "esc",
+   "hasThai"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/drag.ts",
+  "keys": [
+   "hit",
+   "makeDraggable"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/joystick.ts",
+  "keys": [
+   "attachJoystick"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/board.ts",
+  "keys": [
+   "Board"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/css.ts",
+  "keys": [
+   "installCss"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/widgets.ts",
+  "keys": [
+   "Banner",
+   "Card",
+   "arrange",
+   "choose",
+   "feedback",
+   "markChoice",
+   "pips",
+   "sentenceBar"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/hair.ts",
+  "keys": [
+   "strongestHairForm"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/tint.ts",
+  "keys": [
+   "hairTint",
+   "tintScales"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/hud.css",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/stories/index.json",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/stories/index.json"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/heroes/1.0.1/pack.json",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/heroes/1.0.1/pack.json"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/sunken-vault/1.0.0/pack.json",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/sunken-vault/1.0.0/pack.json"
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/fonts/fredoka-latin.woff2",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/heroes/1.0.1/knight.glb",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/heroes/1.0.1/knight.glb"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/heroes/1.0.1/wizard.glb",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/heroes/1.0.1/wizard.glb"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/heroes/1.0.1/cleric.glb",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/heroes/1.0.1/cleric.glb"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/heroes/1.0.1/adventurer.glb",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/heroes/1.0.1/adventurer.glb"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/heroes/1.0.1/ranger.glb",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/heroes/1.0.1/ranger.glb"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/heroes/1.0.1/paladin.glb",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/heroes/1.0.1/paladin.glb"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/sunken-vault/1.0.0/brazier.glb",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/sunken-vault/1.0.0/brazier.glb"
+ },
+ {
+  "url": "http://127.0.0.1:5190/stories/mias-balloon-animals/story.json",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/stories/mias-balloon-animals/story.json"
+ },
+ {
+  "url": "http://127.0.0.1:5190/stories/mias-balloon-animals/img-1.webp",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/stories/mias-balloon-animals/img-1.webp"
+ },
+ {
+  "url": "http://127.0.0.1:5190/stories/mia-is-a-big-bear/img-1.webp",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/stories/mia-is-a-big-bear/img-1.webp"
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/fonts/mitr-600-thai.woff2",
+  "keys": [
+   "default"
+  ],
+  "defaultKeys": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/stories/mias-balloon-animals/img-2.webp",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/stories/mias-balloon-animals/img-2.webp"
+ },
+ {
+  "url": "http://127.0.0.1:5190/stories/mias-balloon-animals/img-3.webp",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/stories/mias-balloon-animals/img-3.webp"
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/index.ts",
+  "keys": [
+   "cartridge"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/briefing.ts",
+  "keys": [
+   "briefing"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/game.ts",
+  "keys": [
+   "createGame"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/game.ts",
+  "keys": [
+   "createGameConfig"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/index.ts",
+  "keys": [
+   "CASTER",
+   "HEROES",
+   "MAGIC_DEFENSE_EVENT_TYPES",
+   "MAGIC_DEFENSE_GAME_ID",
+   "MONSTER_KINDS",
+   "TUNING",
+   "createMagicDefense",
+   "distinctTerms",
+   "evidenceItemsOf",
+   "evidenceOf",
+   "formationOf",
+   "isVocabularyInput"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/qc/bot.ts",
+  "keys": [
+   "nextCommand"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/driver.ts",
+  "keys": [
+   "MagicDefensePlayer"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/hud.ts",
+  "keys": [
+   "MagicHud"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/scene.ts",
+  "keys": [
+   "GRASS_SURFACE_M",
+   "SCALES",
+   "SCENE_LAYOUT",
+   "SCENE_MODELS",
+   "SceneRig",
+   "buildScene",
+   "placesOf"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/portrait-of.ts",
+  "keys": [
+   "APP_AVATAR_URL",
+   "PORTRAIT_FACE",
+   "PORTRAIT_FEET",
+   "PORTRAIT_PPM",
+   "avatarPortrait",
+   "playerFigure",
+   "portraitFigure",
+   "portraitIcon"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/index.ts",
+  "keys": [
+   "Actor2D",
+   "Arena2D",
+   "Board2D",
+   "COLORS",
+   "Card2D",
+   "DIRECTION_NAMES_8",
+   "FONT",
+   "Figure2D",
+   "Joystick2D",
+   "SPRITE_PPM",
+   "StatusBar2D",
+   "WordPanel2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/scene2d.ts",
+  "keys": [
+   "MissileStage2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/projection.gen.ts",
+  "keys": [
+   "BACKGROUND_FILE",
+   "PROJECTION"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/magic-defense-2d.css",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/types.ts",
+  "keys": [
+   "CASTER",
+   "HEROES",
+   "MAGIC_DEFENSE_EVENT_TYPES",
+   "MONSTER_KINDS",
+   "wardOf"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/content.ts",
+  "keys": [
+   "distinctTerms",
+   "formationOf",
+   "isVocabularyInput",
+   "roundOf",
+   "standingCastles",
+   "targetsOf",
+   "waveSizes",
+   "wordsOf"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/sim.ts",
+  "keys": [
+   "TUNING",
+   "createMagicDefense"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/evidence.ts",
+  "keys": [
+   "MAGIC_DEFENSE_GAME_ID",
+   "evidenceItemsOf",
+   "evidenceOf",
+   "resultsOf",
+   "scoreOf"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/magic-defense.css",
+  "keys": [],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/portrait.ts",
+  "keys": [
+   "BASE_LAYERS",
+   "NO_TINT",
+   "PORTRAIT_CAMERA",
+   "PORTRAIT_ORDER",
+   "PORTRAIT_SIZE",
+   "hairLayer",
+   "overHairLayer",
+   "portraitLayers",
+   "portraitPixels",
+   "portraitPlan",
+   "recolorLayer",
+   "stackLayers"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/projection.ts",
+  "keys": [
+   "DIRECTION_NAMES_8",
+   "depthOf",
+   "directionRow",
+   "fitGameSize",
+   "project"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/actor.ts",
+  "keys": [
+   "Actor2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/figure.ts",
+  "keys": [
+   "Figure2D",
+   "SPRITE_PPM",
+   "figureTexture",
+   "silhouetteCanvas"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/hud2d.ts",
+  "keys": [
+   "COLORS",
+   "FONT",
+   "StatusBar2D",
+   "WordPanel2D",
+   "banner",
+   "button",
+   "popup",
+   "recolorTag",
+   "tag",
+   "text"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/arena.ts",
+  "keys": [
+   "Arena2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/joystick.ts",
+  "keys": [
+   "Joystick2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/board2d.ts",
+  "keys": [
+   "Board2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/card2d.ts",
+  "keys": [
+   "Card2D"
+  ],
+  "defaultKeys": null,
+  "hasGame": false
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/pack.json",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/pack.json"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/missile-defense/1.0.0/pack.json",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/missile-defense/1.0.0/pack.json"
+ },
+ {
+  "url": "http://127.0.0.1:5190/packs/flight-land/1.0.0/pack.json",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/packs/flight-land/1.0.0/pack.json"
+ },
+ {
+  "url": "http://127.0.0.1:5190/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/phaser.js?v=7160657c",
+  "keys": [
+   "AUTO",
+   "Actions",
+   "Animations",
+   "BlendModes",
+   "CANVAS",
+   "Cache",
+   "Cameras",
+   "Class",
+   "Core",
+   "Curves",
+   "DOM",
+   "DOWN"
+  ],
+  "defaultKeys": [
+   "Actions",
+   "Animations",
+   "BlendModes",
+   "Cache",
+   "Cameras",
+   "Core",
+   "Class",
+   "Curves",
+   "Data",
+   "Display",
+   "DOM",
+   "Events"
+  ],
+  "hasGame": true
+ },
+ {
+  "url": "http://127.0.0.1:5190/audio/chibi/tap.ogg",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/audio/chibi/tap.ogg"
+ },
+ {
+  "url": "http://127.0.0.1:5190/audio/chibi/right.ogg",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/audio/chibi/right.ogg"
+ },
+ {
+  "url": "http://127.0.0.1:5190/audio/chibi/wrong.ogg",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/audio/chibi/wrong.ogg"
+ },
+ {
+  "url": "http://127.0.0.1:5190/audio/chibi/level-end.ogg",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/audio/chibi/level-end.ogg"
+ },
+ {
+  "url": "http://127.0.0.1:5190/audio/chibi/pop.ogg",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/audio/chibi/pop.ogg"
+ },
+ {
+  "url": "http://127.0.0.1:5190/audio/chibi/whoosh.ogg",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/audio/chibi/whoosh.ogg"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/backgrounds/magic-defense.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/backgrounds/magic-defense.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/props/rampart.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/props/rampart.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/props/grass-ground.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/props/grass-ground.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/props/hill-slope.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/props/hill-slope.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/fireball/fly.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/fireball/fly.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/avatar-base/idle.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/avatar-base/idle.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/avatar-base/cast.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/avatar-base/cast.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/idle.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/idle.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/attack.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/attack.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/hit.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/hit.png"
+ },
+ {
+  "url": "http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/death.png",
+  "error": "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5190/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/death.png"
+ }
+]
