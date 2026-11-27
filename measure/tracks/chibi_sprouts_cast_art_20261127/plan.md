@@ -49,7 +49,7 @@ Every task brief carries these lines:
   checkout's `out/` is a stop-and-report event.
 - Stage by explicit path. Never stage `measure/generated/asset-inventory.json`.
 
-## Phase 1: The worktree and the three adults
+## Phase 1: The worktree and the three adults [checkpoint: 1fe69b50]
 
 - [x] T0 Measure: Create the worktree and prove the five baseline builds.
   - Command: `git worktree add /home/daniebo/Desktop/forge-worktrees/sprouts-cast-art -b
@@ -432,12 +432,74 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
 
 ## Phase 2: The two children
 
-- [ ] T5 Measure: Tom, the cut-out and the idle sprite.
+- [~] T5 Measure: Tom, the cut-out and the idle sprite.
   - Asset: `sprout-tom-kim` on `assets/parts/humanoid-kim-child.ts`. Child table.
   - The commands, checks, done-when, and record are those of T1, with `sprout-tom-kim`.
   - Note: his height is 1.090 m, which is 981 px at 900 px per metre. His lowest point is -0.002 m,
     which is 2 px. The foot-row line is expected to pass.
   - Note: the shared child base is a judge input. The record holds its commit and its SHA-256.
+  - Result (2026-11-27, production role): the production part is done. This role is
+    `opencode-go/deepseek-v4.1-flash`, family deepseek. The judge is a separate role and did not run
+    here; the judge input is `/tmp/opencode/judge-cast-art-tom-brief.md`. The three Forge commands
+    and both verifiers exited 0. `cutout-check` exits 1 through Dad's and Grandpa's accepted
+    foot-row lines only; Tom's own line is `ok`. Logs are in `out/t5-logs/`. Every textured command
+    ran through `HEAVY_MIN_AVAIL_MB=1500 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>'`.
+  - Result: the commands in order. `./forge cutout sprout-tom-kim --out
+    out/chibi-sprouts/redesign/cutout --views front --ppm 900 --canvas 1024x1500` exited 0.
+    `./forge sprites sprout-tom-kim --clip idle --cell` exited 0. `./forge sprites sprout-tom-kim`
+    exited 1 with 75 on the first try (`heavy-run: load hold`), and exited 0 on the retry.
+    `node scripts/cutout-check.mjs out/chibi-sprouts/redesign/cutout` exited 1 through Dad and
+    Grandpa only. The build line is 41,529 triangles, `0.366 x 1.090 x 0.294` m, `texture none
+    (vertex colors)`. The folder manifest still holds ppm 900, canvas 1024 x 1500, elevation 0,
+    footPoint 512, 1484, and now four `files` entries.
+  - Result: cut-out `out/chibi-sprouts/redesign/cutout/sprout-tom-kim/front.png` is 240,606 bytes,
+    1024 x 1500, figure rows 505..1485, height 981 px, SHA-256
+    `3a85981754212fb3a2d2b5e142bfeec6a8f98c1d41757f5e7bdbc141918338fd`. The figure height is
+    measured from the alpha channel and equals the T5 note value.
+  - Result: `node scripts/cutout-check.mjs out/chibi-sprouts/redesign/cutout` printed
+    `ok   sprout-tom-kim/front.png  1024x1500 soft 3861 edge 3438 worstDrop 55% rows 505..1485 cols
+    348..677`, next to Dad's and Grandpa's accepted lines and Grandma's `ok` line, then `result
+    fail`. Tom's lowest opaque row 1485 is 1 px below the foot row 1484, which the check allows.
+    Arithmetic: `bounds.min[1]` is `-0.002` m; 0.002 x 900 = 1.8 px. Decision (f) is not needed for
+    him.
+  - Result: `node /tmp/opencode/verify-cutout.mjs <cut-out>` exited 0: size 1024 x 1500, outer 1 px
+    ring 0 opaque pixels, 0 alpha-0 pixels holding colour, 1 alpha component, figure rows
+    505..1485.
+  - Result: the sprite static set `out/sprout-tom-kim/sprites/` holds 8 direction frames (E, N, NE,
+    NW, S, SE, SW, W) at 128 x 128, `sheet.png` (52,468 bytes), `preview.png` (154,230 bytes,
+    SHA-256 `4bad3b3e82b8bb4472911401f9cebca5e6c669c3d989dbb865b92366a16a7772`) and
+    `metrics.json`. The occupied boxes are S 37x100, SW 33x100, W 30x98, NW 34x97, N 37x93,
+    NE 33x100, E 30x101, SE 34x102. The animated set `sprites/idle/` holds 64 frames (8 directions
+    x 8 frames), `sheet.png` (327,599 bytes), `preview.png` (368,775 bytes), `idle.gif` (268,819
+    bytes) and `metrics.json` (5,838 bytes, SHA-256
+    `e798827504c2608f496844fe2eacd27c2df0b91ccb4bfb2aeb80b50fe8a6088f`). `metrics.json` reports
+    size 128, clip `idle`, frames 8, directions 8, pivot 64, 109.
+  - Result: `node /tmp/opencode/verify-sprouts-art.mjs out/sprout-tom-kim/sprites sprout-tom-kim`
+    exited 0 with `static sprout-tom-kim: 8 frames`, `idle sprout-tom-kim: 64 frames`, `metrics
+    sprout-tom-kim: size 128 clip "idle" directions 8 frames 8 pivot [64,109]` and `result ok`.
+  - Result: the five hashes. Cut-out
+    `3a85981754212fb3a2d2b5e142bfeec6a8f98c1d41757f5e7bdbc141918338fd`; static `preview.png`
+    `4bad3b3e82b8bb4472911401f9cebca5e6c669c3d989dbb865b92366a16a7772`; idle `metrics.json`
+    `e798827504c2608f496844fe2eacd27c2df0b91ccb4bfb2aeb80b50fe8a6088f`; delivered GLB
+    `out/sprout-tom-kim/sprout-tom-kim.glb` 1,615,652 bytes,
+    `3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000`, which equals the T0
+    value because the asset sets `texture: false`; base file `assets/parts/humanoid-kim-child.ts`
+    `415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905`. Asset commit
+    `58c66c25e8020c5bd948cc3a67c6a975d9cd74d0`; base commit
+    `1e1d3ab7a13445f9c58f129521c03a400310ea4c`. Both equal `git log -1 --format=%H -- <path>`.
+  - Result: my look at the cut-out with `read`. One line: a small boy with a big brown tousled bowl
+    of hair and spiky tufts, round brown eyes with white highlights, thick brows, pink blush,
+    freckles and an open smile, in a blue-and-orange striped tee, green shorts, white socks and grey
+    sneakers. Second line: the figure is whole with clean transparent edges and stands high on the
+    canvas, and the hands are the base's two thin finger slabs.
+  - Result: my look at `sprites/preview.png` with `read`. One line: eight 3x cells show the same boy
+    from S to SE, with the brown hair, the blue-and-orange striped tee, the green shorts, the white
+    socks and the grey sneakers in every direction. Second line: at 128 px the eyes, the brow bar
+    and the mouth read in the S and SE cells, and the hair reads as a rounded brown cap with a small
+    top tuft.
+  - Note: no asset, base, script, test, or committed file changed. Nothing was written to the main
+    checkout's `out/`. The judge record is not written by this role.
 
 - [ ] T6 Measure: Lily, the cut-out and the idle sprite.
   - Asset: `sprout-lily-kim` on `assets/parts/humanoid-kim-child.ts`. Child table, hair slot.
