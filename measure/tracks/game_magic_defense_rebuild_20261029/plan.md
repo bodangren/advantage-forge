@@ -487,7 +487,7 @@ frames, updates the design, and sends the report.
 - [x] Task: Update the design document (Green). Commit `23de33f9`.
   Owned path: `docs/game-magic-defense-3d.md`.
   Describe the rebuilt scene, the rules, the commands, the events, the evidence, and the screens.
-- [x] Task: Close Review A and C gaps (Red). Test commit: pending (this commit).
+- [x] Task: Close Review A and C gaps (Red). Test commit `e9cc1719`.
   Owned paths: `tests/games/magic-defense/views-review.test.ts` (new) and this plan.
   Test the blocking rows: F1 the replaced missile actor is removed in both views; F2/A-F1
   flight, held, and impact are separate missile states and only held missiles bob; F3/A-F3 the
@@ -533,6 +533,51 @@ frames, updates the design, and sends the report.
     background size 832x882 vs generated 896x769; test-strategy section 11 post-pick revision),
     Review C F7 (settled-round QC captures, Helper-mode frames, 844x390 touch layout), Review
     C F9 (design table coordinates vs final scene and pack).
+- [~] Task: Close Review A and C view gaps (Green). Owned paths: the 3D view, HUD, scene, the 2D
+  view and stage, the projection and baked background, `scripts/apk2d-bake.ts`, `scripts/apk3d-shot.ts`,
+  the model-load contract, and the generic pack-binding test. Fix F1 actor replacement, F2 missile
+  states, F3 actor ground, F4 the c2 sunset projection, F5 control names, states and touch targets,
+  F6 wrapped clamped labels, A-F2 the avatar load, and the cheap C-F8 and A-F6 rows. The Phase 1
+  core stays unchanged. No committed Red test changes.
+  - Implementation commit `3763e339` (role base `e9cc1719`, phase base `8e5e893d`). The task stays
+    `[~]`: the gate cannot pass until Mid Red reconciles two older committed Red tests below.
+  - `VIEW_TEST_COMMAND` exit 1: `Test Files 2 failed, 8 passed (10)`, `Tests 2 failed, 258 passed
+    (260)`. All 25 cases of `views-review.test.ts` now pass. The wider command
+    `vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1` exited 1 with
+    the same two failures (`2 failed, 2778 passed, 3 skipped`). Logs: `green-r2-view-tests.log` and
+    `green-r2-wide-tests.log` in the run folder.
+  - Two committed Red tests contradict the new Red contract. `tests/games/magic-defense/manifest.test.ts:86`
+    (commit `72be75e1`) asserts `GAME_LOADS['magic-defense'].hero === true`; the new
+    `views-review.test.ts:354` asserts it is `false` because the student's `avatar-base` replaces a
+    preset hero. `tests/games/magic-defense/scene.test.ts:156` (commit `72be75e1`) asserts every
+    castle `y === 0`; the new `views-review.test.ts:221,231` asserts `y` equals the grass-top surface
+    `0.081 * SCALES.grass = 0.1782 m`. Both pairs cannot hold at once. Green did not edit either
+    committed Red test. Handoff: Mid Red retry must update the two older Red rows to the c2 contract
+    before Green can close this task.
+  - `TYPE_CHECK_COMMAND` exit 2: 51 total diagnostics, the Red baseline; 0 owned diagnostics in
+    `src/games/magic-defense/`, the changed scripts, or the changed shared files. Log:
+    `green-r2-tsc.log`.
+  - The c2 backdrop was rebaked at a 12-degree side projection (896x522) and packed as
+    `primary-chibi-2d` 1.4.1. Only the magic-defense background, `pack.json`, the version table, and
+    `projection.gen.ts` changed. Logs: `green-r2-bake.log` and `green-r2-pack.log`. The shared bake
+    script keeps 45 degrees for every other game; Magic Defense alone uses the side pitch the spec
+    names. The shared `hud2d.ts` gained optional word wrap, an accessible name, and a touch radius;
+    `card2d.ts` gained an optional disabled choice. Both keep their old defaults for other games.
+    `model-pack.ts` lists the six actual models with `hero: false`; the generic pack-binding rule no
+    longer skips avatar-base games.
+  - QC: `scripts/apk3d-shot.ts both --game magic-defense` exit 0 in both phone layouts, and the
+    same command with `--2d` exit 0. Each layout logged `wrong one wrong spell cast on purpose`,
+    `bot wrong spell cast, storm called`, `diagnostics none`, `errors none`. The new QC assertion
+    (A-F6) throws when either action is missing. Logs: `green-r2-qc-3d.log` and `green-r2-qc-2d.log`.
+  - One look round against mockup c2. The 3D landscape now shows the warm sky and the sun, with the
+    avatar and castles on the grass. The 2D landscape shows the sunset sky and the ridge instead of
+    the old top-down grass. The four settled frames and their SHA-256 are under `views/` in
+    `green-r2-3d-landscape.png`, `green-r2-3d-portrait.png`, `green-r2-2d-landscape.png`, and
+    `green-r2-2d-portrait.png`, summed in `views/SHA256-r2.txt`.
+  - Nonblocking items left for the next owner: Review A F4 (extensionless-import scan, unused-import
+    check, settled-card capture), A F5 (plan background size and test-strategy section 11), Review C
+    F7 (settled-round QC captures, Helper-mode frames, an 844x390 touch layout), and C F9 (design
+    table coordinates). C F8 and A F6 were fixed cheaply and are covered by the new Red cases.
 - [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance — deferred:pm
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.

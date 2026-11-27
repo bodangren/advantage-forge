@@ -1,0 +1,59 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/scene.test.ts (5 tests | 1 failed) 98ms
+   ❯ c2 scene architecture (5)
+     × the shared 3D layout puts four castles in a row under a side camera and sunset 30ms
+ ❯ tests/games/magic-defense/manifest.test.ts (6 tests | 1 failed) 18ms
+   ❯ manifest (4)
+     × the proposed c2 model load fits the 6 MB game budget 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/manifest.test.ts > manifest > the proposed c2 model load fits the 6 MB game budget
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/manifest.test.ts:86:45
+     84|     expect(gameBudgetErrors('magic-defense', load, packs)).toEqual([]);
+     85|     const registered = GAME_LOADS['magic-defense'];
+     86|     if (registered) expect(registered.hero).toBe(true);
+       |                                             ^
+     87|   });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/scene.test.ts > c2 scene architecture > the shared 3D layout puts four castles in a row under a side camera and sunset
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/scene.test.ts:156:102
+    154|     expect([...SCENE_MODELS].sort()).toEqual([...C2_MODELS_3D].sort());
+    155|     expect(layout.castles).toHaveLength(4);
+    156|     expect(layout.castles.every(([x, y, z]) => Number.isFinite(x) && y…
+       |                                                                                                      ^
+    157|       true,
+    158|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 175 passed | 1 skipped (178)
+      Tests  2 failed | 2778 passed | 3 skipped (2783)
+   Start at  08:22:28
+   Duration  43.03s (tests 49%, import 46%, transform 3%, worker 2%)
+
+    Isolate  178 workers spawned · ~74ms startup each (spawn + environment, per file)
+             at least ~13.16s faster with isolate: false — reuses workers across files instead of one per file
+
