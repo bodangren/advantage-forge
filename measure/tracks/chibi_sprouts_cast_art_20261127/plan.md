@@ -594,16 +594,19 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     track, an archived track, or an open debt entry is recorded with its owner and does not fail
     this gate. A line that names this track fails it.
 
-- [ ] T9 Measure: Record the five judge passes as the acceptance.
-  - PM decision 2026-11-27 (owner PM): "The PM accepts each character when its look judge passes at
-    7.5 or higher. No other PM answer is needed." The rule replaces the former PM wait. No PM answer
-    and no `deferred:pm` line applies.
+- [ ] T9 Measure: Record the PM's answer.
+  - PM decision 2026-11-27 (owner PM): the PM accepts the delivery on the T8 record. The look judge
+    pass at 7.5 or more accepts each character. When T8 passes with its recorded gates, this task
+    closes `[x]` with the line `Evidence: PM accepted on the T8 gate record, 2026-11-27` and the T8
+    sha, the commit that records the T8 gate. No handoff is sent and no role waits for the PM. The
+    same rule applies to any future "Record the PM's answer" task.
   - The handoff names: the ten delivery files with their paths, sizes, and SHA-256 sums; the five
     judge records; the five scores; the cut-out check lines; the sprite metrics lines; the worktree
     and branch; and the fact that no customer-facing claim is made.
-  - Done-when: T8 passes and the five judge records each read `pass` at 7.5 or more. This task then
-    closes `[x]` and its result is the five judge records. `./measure/generate.sh` exits 0.
-  - Record: the five judge record paths, the five scores, and the handoff date.
+  - Done-when: T8 passes and its record holds every gate. This task then writes the evidence line
+    and the T8 sha. `./measure/generate.sh` exits 0.
+  - Record: the date, the evidence line, the T8 sha, and the five judge scores.
+  - Note: the track makes no customer-facing claim, so no Daniel gate applies.
   - Note: a change list names each character and returns it to its task. A reshape request is a new
     track, because this track changes no source (decision l). The closeout follows this task.
 

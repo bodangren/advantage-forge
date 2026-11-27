@@ -246,8 +246,9 @@ Any mismatch voids the verdict, and the gate fails with `judge input <field> cha
 4. `./measure/generate.sh` and `./measure/doctor.sh` exit 0 at the Phase 3 gate, or the plan names
    each failing line and its owner.
 5. Every commit stages explicit paths only.
-6. T9 is a normal task under PM decision 2026-11-27: the look judge pass at 7.5 or more accepts each
-   character, and no other PM answer is needed.
+6. T9 is a normal task under PM decision 2026-11-27: the PM accepts the delivery on the T8 record.
+   When T8 passes with its recorded gates, T9 closes with the evidence line and the T8 sha. No
+   handoff is sent and no role waits for the PM.
 
 ### AC6: no customer-facing claim
 

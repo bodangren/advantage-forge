@@ -42,7 +42,7 @@ except the track record and the registry row.
 | ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------ |
 | 1     | T0 to T4 | The five baseline hashes, the three adult cut-outs, the three adult sprite sets, the three judge records, the cut-out check lines | `high` | The build hashes must reproduce the accepted shapes, and a wrong camera, scale, or cell voids every delivery.      |
 | 2     | T5 to T7 | The two child cut-outs, the two child sprite sets, the two judge records, the shared child base hash                              | `high` | The child base is shared. A base change voids both records, and the children are the shortest figures at 900 px/m. |
-| 3     | T8, T9   | The five re-verified records, the ten files, the project gates, the handoff                                                       | `low`  | Read, hash, and record. T9 runs no test; the judge pass at 7.5 or more is the acceptance (PM decision 2026-11-27). |
+| 3     | T8, T9   | The five re-verified records, the ten files, the project gates, the handoff                                                       | `low`  | Read, hash, and record. T9 runs no test; the PM accepts the delivery on the T8 record (PM decision 2026-11-27). |
 
 A risk of `high` here means a wrong number or a wrong build, not a code defect. No phase changes a
 source file, so no phase runs Red, Green, adversarial testing, or a review role.
@@ -185,10 +185,11 @@ node_modules/.bin/prettier --check measure/tracks/chibi_sprouts_cast_art_2026112
 ./measure/doctor.sh
 ```
 
-T9 is a normal task under PM decision 2026-11-27: "The PM accepts each character when its look judge
-passes at 7.5 or higher. No other PM answer is needed." It records the handoff date, the five judge
-records, and the five scores. It closes `[x]` when T8 passes and the five records read `pass`. A
-change list returns the named character to its task. No role waits for a PM answer.
+T9 is a normal task under PM decision 2026-11-27: the PM accepts the delivery on the T8 record. The
+look judge pass at 7.5 or more accepts each character. When T8 passes with its recorded gates, T9
+closes with the line `Evidence: PM accepted on the T8 gate record, 2026-11-27` and the T8 sha, the
+commit that records the T8 gate. No handoff is sent and no role waits for the PM. The same rule
+applies to any future "Record the PM's answer" task.
 
 ## 8. Anti-pattern coverage and falsification
 
