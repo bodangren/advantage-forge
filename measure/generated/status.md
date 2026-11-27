@@ -1,7 +1,7 @@
 # Measure status
 
 Tracks: 77.
-Tracks by status: new: 27; in_progress: 49; completed: 1.
+Tracks by status: new: 27; in_progress: 48; completed: 2.
 Tracks by workstream: assets: 34; games: 40; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
@@ -22,7 +22,7 @@ Tracks by workstream: assets: 34; games: 40; foundation: 3.
 | [asset_scenes_wilderness_20260928](../tracks/asset_scenes_wilderness_20260928/) | in_progress | assets | 0/9 | 9 | — |
 | [audio_sfx_library_20261013](../tracks/audio_sfx_library_20261013/) | in_progress | assets | 18/19 | 12 | — |
 | [audio_sources_expand_20261014](../tracks/audio_sources_expand_20261014/) | in_progress | assets | 7/11 | 10 | — |
-| [chibi_sprouts_cast_art_20261127](../tracks/chibi_sprouts_cast_art_20261127/) | in_progress | assets | 8/10 | 10 | — |
+| [chibi_sprouts_cast_art_20261127](../tracks/chibi_sprouts_cast_art_20261127/) | completed | assets | 10/10 | 10 | 10 |
 | [game_2d_parity_20260928](../tracks/game_2d_parity_20260928/) | new | games | 0/5 | 5 | — |
 | [game_abyssal_well_20260928](../tracks/game_abyssal_well_20260928/) | in_progress | games | 6/8 | 8 | — |
 | [game_alchemists_synthesis_20260928](../tracks/game_alchemists_synthesis_20260928/) | in_progress | games | 6/8 | 8 | — |
@@ -86,6 +86,6 @@ Tracks by workstream: assets: 34; games: 40; foundation: 3.
 
 ## Project health
 
-Completed feature tracks with comparable estimates and actuals: 0.
-Recent feature velocity: unavailable.
-Estimate accuracy ratio: unavailable.
+Completed feature tracks with comparable estimates and actuals: 1.
+Recent feature velocity: 10.00 tasks per track.
+Estimate accuracy ratio: 1.00.

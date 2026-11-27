@@ -663,7 +663,7 @@ frames 8 pivot [64,109]` and `metrics sprout-lily-kim: size 128 clip "idle" dire
 
 ## Phase 3: The final gate and the handoff
 
-- [~] T8 Measure: The final gate and the project gate.
+- [x] T8 Measure: The final gate and the project gate.
   - Done-when: all five cut-outs and all five sprite sets exist at the decision (a) paths; the five
     judge inputs re-verify at the gate HEAD; the five verdicts are `pass`; the ten files sit inside
     the worktree `out/` tree; `PROJECT_TESTS` with the TD-40 exclusion exits 0; `PROJECT_LINT` exits
@@ -739,10 +739,10 @@ tests/storytime-book-pictures.test.ts`, through the heavy runner, exits 0. The r
     asset behaviour changed.
   - Result: the three adult judge records hold no `audited_head_sha` field. That is the nonblocking
     finding F2 of the Phase 1 gate, and it stays open. The two child records hold the field.
-  - Evidence: gate commit is the commit that carries this record, and T9 names its sha; five judge
-    records under `measure/runs/chibi_sprouts_cast_art_20261127/`, each with verdict `pass`.
+  - Evidence: gate commit `20194ecdc98a55fb6a5eefdbb9c5134ac056ffa6`; five judge records under
+    `measure/runs/chibi_sprouts_cast_art_20261127/`, each with verdict `pass`.
 
-- [ ] T9 Measure: Record the PM's answer.
+- [x] T9 Measure: Record the PM's answer.
   - PM decision 2026-11-27 (owner PM): the PM accepts the delivery on the T8 record. The look judge
     pass at 7.5 or more accepts each character. When T8 passes with its recorded gates, this task
     closes `[x]` with the line `Evidence: PM accepted on the T8 gate record, 2026-11-27` and the T8
@@ -757,6 +757,14 @@ tests/storytime-book-pictures.test.ts`, through the heavy runner, exits 0. The r
   - Note: the track makes no customer-facing claim, so no Daniel gate applies.
   - Note: a change list names each character and returns it to its task. A reshape request is a new
     track, because this track changes no source (decision l). The closeout follows this task.
+  - Result (2026-11-28, orchestrator): the task is closed. T8 passed at
+    `20194ecdc98a55fb6a5eefdbb9c5134ac056ffa6`, "measure(chibi_sprouts_cast_art): T8 done, final gate
+    and project gate pass". Every project gate exits 0 there: `PROJECT_TESTS` 0, `PROJECT_LINT` 0,
+    `PROJECT_CHECKS` 0, prettier 0, `./measure/generate.sh` 0 and `./measure/doctor.sh` 0.
+  - Result: the five scores are Dad 9/8/8.5/8/7.5, Grandma 9/8.5/9/8.5/8, Grandpa 9/8.5/9/8.5/8, Tom
+    9/8.5/8.5/8/8 and Lily 9/9/9/8.5/7.5. Each verdict is `pass`.
+  - Evidence: PM accepted on the T8 gate record, 2026-11-27. T8 sha
+    `20194ecdc98a55fb6a5eefdbb9c5134ac056ffa6`.
 
 ## Known limits
 
