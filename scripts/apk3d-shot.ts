@@ -650,6 +650,79 @@ async function playJoust(page: Page, shot: (name: string) => Promise<void>): Pro
   console.log(`tags   ${samples} samples, ${overlapped} with two word tags touching or overlapping`);
 }
 
+/**
+ * Magic Defense, in 3D and in 2D: the game's own bot plays through the test hook (`auto` casts the
+ * right word of the active missile). The run takes one wrong spell on purpose (a castle takes a
+ * hit), calls the storm when the mana is full, and shoots the held missiles, the hit, and each wave.
+ * No timer runs: the bot waits for the game, and the run ends at the results screen.
+ */
+async function playMagicDefense(page: Page, shot: (name: string) => Promise<void>): Promise<void> {
+  await page.waitForFunction(
+    () => {
+      const s = (window as any).__apk3d.game()?.state();
+      return Boolean(s?.round) && s.missiles.length >= 2;
+    },
+    undefined,
+    { timeout: 180_000, polling: 250 },
+  );
+  await page.waitForTimeout(2500);
+  await shot('missiles');
+  let wrongDone = false;
+  let stormDone = false;
+  let wave = 1;
+  const started = Date.now();
+  for (;;) {
+    const s = await page.evaluate(() => {
+      if (document.querySelector('.results.on')) return null;
+      const st = (window as any).__apk3d.game()?.state();
+      return st ? { casts: st.casts as number, mana: st.mana as number, max: st.maxMana as number, wave: st.wave as number, phase: st.phase as string } : null;
+    });
+    if (!s) break;
+    if (s.wave !== wave && s.wave <= 3) {
+      wave = s.wave;
+      await page.waitForTimeout(2500);
+      await shot(`wave-${wave}`);
+    }
+    wave = s.wave;
+    if (!wrongDone && s.casts >= 2) {
+      // One wrong spell on purpose: the first open choice that is not the missile's word.
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        const st = g.state();
+        const missile = st.missiles.find((m: any) => m.id === st.activeMissileId);
+        const wrong = st.round?.choices.find((c: any) => c.wordId !== missile?.wordId && !c.blocked);
+        if (!wrong) return false;
+        const before = st.casts;
+        g.dispatch({ type: 'cast', choice: wrong.index });
+        return g.state().casts > before;
+      });
+      if (done) {
+        wrongDone = true;
+        await page.waitForTimeout(900);
+        await shot('castle-hit');
+        console.log('wrong  one wrong spell cast on purpose');
+        await page.waitForTimeout(1500);
+      }
+    } else if (!stormDone && s.mana >= s.max) {
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        g.dispatch({ type: 'storm' });
+        return g.state().mana === 0;
+      });
+      if (done) {
+        stormDone = true;
+        await page.waitForTimeout(900);
+        await shot('storm');
+      }
+    } else {
+      await page.evaluate(() => (window as any).__apk3d.game()?.auto());
+    }
+    if (Date.now() - started > 8 * 60_000) throw new Error('Magic Defense did not end in 8 minutes');
+    await page.waitForTimeout(300);
+  }
+  console.log(`bot    wrong spell ${wrongDone ? 'cast' : 'not cast'}, storm ${stormDone ? 'called' : 'not called'}`);
+}
+
 const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) => Promise<void>> = {
   'dungeon-liberator': playArena,
   'devourer-slime': playArena,
@@ -660,6 +733,7 @@ const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) =
   'potion-rush': playPotionRush,
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
+  'magic-defense': playMagicDefense,
 };
 
 /** The 2D (Phaser) players, for `--2d`. */
@@ -673,6 +747,7 @@ const BOTS_2D: Record<string, (page: Page, shot: (name: string) => Promise<void>
   'monster-encounters': playMonsterEncounters2D,
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
+  'magic-defense': playMagicDefense,
 };
 
 async function play(layout: 'portrait' | 'landscape'): Promise<void> {
