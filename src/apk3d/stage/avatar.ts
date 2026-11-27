@@ -198,13 +198,31 @@ export function neutralAvatarBody(avatar: LaunchAvatar, dropped: readonly Droppe
  * (loaded through the edition). A missing piece or avatar sends a `warning` diagnostic; the game
  * never stops for it.
  */
+/** A neutral grey figure when the hero base is missing, usable as an ordinary actor body. */
+export function neutralHeroBody(): ActorBody {
+  const figure = neutralFigure();
+  return { scene: figure.root, animations: [], neutral: true, fallback: true } as unknown as ActorBody;
+}
+
 export async function playerBody(
   loader: ModelLoader,
   avatar: LaunchAvatar | undefined,
   hero: string,
   diagnostic: (event: APKDiagnosticInput) => void,
 ): Promise<ActorBody> {
-  if (!avatar) return loader.load(loader.modelPath(hero));
+  if (!avatar) { // a missing or failed base selects the neutral fallback; the game never stops
+    try {
+      return await loader.load(loader.modelPath(hero));
+    } catch (error) {
+      diagnostic({
+        level: 'warning',
+        code: 'apk3d/avatar-fallback',
+        message: 'The hero base did not load; the game shows a neutral figure in its place.',
+        details: { hero, reason: reasonOf(error) },
+      });
+      return neutralHeroBody();
+    }
+  }
   const about = { classId: avatar.classId, catalogVersion: avatar.catalogVersion };
   try {
     const body = await loadAvatarBody(loader, avatar);

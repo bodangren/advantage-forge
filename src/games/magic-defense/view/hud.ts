@@ -21,9 +21,27 @@ interface TagPoint {
 /** The free scene rectangle as fractions of the HUD: left, top, right, bottom. */
 type FreeRect = readonly [number, number, number, number];
 
+/** A Thai word iterator: break opportunities fall between words, never inside one. */
+type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
+const SegmenterCtor = (Intl as unknown as {
+  Segmenter?: new (locale: string, options: { granularity: 'word' }) => ThaiSegmenter;
+}).Segmenter;
+
+/** Escapes a label and inserts word break opportunities at Thai word boundaries. */
+function markedText(value: string): string {
+  if (!SegmenterCtor || !hasThai(value)) return esc(value);
+  const segmenter = new SegmenterCtor('th', { granularity: 'word' });
+  let out = '';
+  for (const part of segmenter.segment(value)) out += part.isWordLike ? `<wbr>${esc(part.segment)}` : esc(part.segment);
+  return out;
+}
+
 export class MagicHud {
   private readonly status: HTMLElement;
   private readonly tags = new Map<string, HTMLElement>();
+  private paused = false;
+  private answerLocked = false;
+  private stormReady = false;
   readonly t: ScopedI18n['t'];
   /** Called when the student taps the storm button. */
   onStorm: (() => void) | null = null;
@@ -78,11 +96,26 @@ export class MagicHud {
 
   /** The storm button shows the mana and wakes when the mana is full. */
   setMana(value: number, max: number): void {
+    this.stormReady = value >= max;
     this.status.querySelector('[data-mana]')!.textContent = `${value}/${max}`;
     const b = this.status.querySelector<HTMLButtonElement>('[data-storm]')!;
-    b.disabled = value < max;
-    b.classList.toggle('ready', value >= max);
+    b.disabled = !this.stormReady || this.paused;
+    b.classList.toggle('ready', this.stormReady);
   }
+
+  /** Paused, including the host reader: stop pointer and keyboard input, then restore it. */
+  setPaused = (paused: boolean): void => {
+    this.paused = paused;
+    if (!paused) this.answerLocked = false;
+    const card = this.root.card;
+    card.el.style.pointerEvents = paused ? 'none' : '';
+    for (const b of card.el.querySelectorAll<HTMLButtonElement>('[data-choice]')) {
+      b.disabled = paused || b.classList.contains('blocked');
+    }
+    for (const b of this.status.querySelectorAll<HTMLButtonElement>('button')) {
+      b.disabled = paused || (b.classList.contains('md-storm') && !this.stormReady);
+    }
+  };
 
   // ---------------------------------------------------------------- the held missiles
 
@@ -92,7 +125,7 @@ export class MagicHud {
     const el = document.createElement('div');
     const thai = hasThai(prompt);
     el.className = `md-tag ${thai ? 'th' : ''}`;
-    el.innerHTML = `<b class="${thai ? 'th' : ''}">${esc(prompt)}</b>`;
+    el.innerHTML = `<b class="${thai ? 'th' : ''}">${markedText(prompt)}</b>`;
     this.tags.set(key, el);
     /** Clamp the tag to the free scene, not the whole root or the answer card. */
     const freePoint = (): TagPoint => {
@@ -149,17 +182,20 @@ export class MagicHud {
   /** The meaning to find, and one button per spell word. */
   showRound(round: Round, cast: (choice: number) => void): void {
     const t = this.t;
+    this.answerLocked = false;
     this.setActive(round.enemyId);
     const thai = hasThai(round.prompt);
     const buttons = round.choices
-      .map((c) => `<button class="opt md-spell" data-choice="${c.index}" ${c.blocked ? 'disabled' : ''}>${esc(c.term)}</button>`)
+      .map((c) => `<button class="opt md-spell${c.blocked ? ' blocked' : ''}" data-choice="${c.index}" ${c.blocked ? 'disabled' : ''}>${esc(c.term)}</button>`)
       .join('');
     const card = this.root.card;
     card.show(`<div class="ask">${esc(t('castThe'))}</div><div class="prompt ${thai ? 'th' : ''}">${esc(round.prompt)}</div><div class="options md-spells">${buttons}</div>`);
     card.el.onclick = (e) => {
+      // A paused game (or an open reader) never casts from a hidden answer.
+      if (this.paused || this.answerLocked) return;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-choice]');
       if (!b || b.disabled) return;
-      card.el.onclick = null;
+      this.answerLocked = true;
       b.classList.add('picked');
       this.tap();
       cast(Number(b.dataset.choice));

@@ -34,3 +34,26 @@
   border-color: #ffd84a;
   background: #2b1d3a;
 }
+/* Native answer choices: CSS pixels survive the FIT canvas scale at both phone sizes. */
+.apk2d-answer {
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #6a3fd1;
+  border-radius: 12px;
+  background: #f1ebff;
+  color: #2b1d3a;
+  font: 700 18px 'Fredoka', 'Mitr', system-ui, sans-serif;
+  cursor: pointer;
+}
+.apk2d-answer:focus-visible {
+  outline: 3px solid #ffd84a;
+  outline-offset: 2px;
+}
+.apk2d-answer:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: default;
+}

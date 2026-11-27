@@ -9,7 +9,10 @@
   background: rgba(30, 18, 52, 0.9);
   color: #fff;
   text-align: center;
-  overflow-wrap: anywhere;
+  /* Thai breaks at word spaces only; a stable width keeps a long meaning readable. */
+  min-width: 96px;
+  overflow-wrap: normal;
+  word-break: keep-all;
   pointer-events: none;
 }
 .md-tag small {

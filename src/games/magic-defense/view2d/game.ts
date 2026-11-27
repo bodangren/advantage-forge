@@ -13,7 +13,7 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, type Rect } from '../../../apk3d/view2d/index.js';
+import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, type FigureSource, type Rect } from '../../../apk3d/view2d/index.js';
 import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
 import { FILES_2D } from '../manifest.js';
 import strings from '../strings.en.js';
@@ -46,8 +46,15 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
   // CSS px, not FIT-scaled game px: 44 game px renders at about 36 CSS px on a portrait phone.
   const touchPx = ctx.composition?.minimumTouchTargetPx ?? 44;
-  /** The student's own figure when the session has an avatar (it loads while the pack loads). */
-  const figure = playerFigure(ctx);
+  /** Missing avatar sheets select a neutral silhouette fallback, so the view still reaches ready. */
+  const figure: FigureSource = playerFigure(ctx) ?? {
+    image: null,
+    ready: Promise.resolve(false),
+    size: 64,
+    ppm: 64,
+    origin: { x: 0.5, y: 0.85 },
+    facing: 1,
+  };
   const edition = ctx.edition;
   const seed = ctx.seed ?? Date.now() >>> 1;
   const needed = FILES_2D.filter((id) => edition.bindings[id]);
@@ -118,10 +125,12 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     let scenePaused = false;
     let gamePaused = false;
     let controlsBlocked = false;
+    let cardRef: Card2D | null = null;
     /** The reader, a paused scene, or a paused game suppress pointer and keyboard input. */
     const syncControls = (): void => {
       controlsBlocked = scenePaused || gamePaused || Boolean(document.querySelector('.reader.over-game'));
       controls.inert = controlsBlocked;
+      cardRef?.setAnswersPaused(controlsBlocked);
       for (const button of controlButtons) {
         button.disabled = controlsBlocked || (button === stormButton && !stormReady); // pause/reader-open suppress; resume/close restore
         button.setAttribute('aria-disabled', String(button.disabled));
@@ -155,6 +164,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     let hearts = '';
     const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
     const card = new Card2D(scene, () => cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top');
+    cardRef = card;
+    card.setAnswersPaused(controlsBlocked);
     let awaiting: 'round' | null = null;
     audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
 

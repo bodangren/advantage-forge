@@ -59,6 +59,10 @@ export class Card2D {
   private readonly options = new Map<string, { chip: Chip; label: Phaser.GameObjects.Text }>();
   /** Tappable elements in card coordinates. */
   private local: CardTarget[] = [];
+  /** Native answer buttons over the canvas, so a keyboard user can reach every choice. */
+  private answerLayer: HTMLDivElement | null = null;
+  private answerButtons: HTMLButtonElement[] = [];
+  private answersPaused = false;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -90,7 +94,17 @@ export class Card2D {
     this.options.clear();
   }
 
+  /** Pause or resume the native answers with the rest of the game's controls. */
+  setAnswersPaused(paused: boolean): void {
+    this.answersPaused = paused;
+    if (this.answerLayer) this.answerLayer.inert = paused;
+    for (const b of this.answerButtons) b.disabled = paused || b.dataset.blocked === '1';
+  }
+
   hide(): void {
+    this.answerLayer?.remove();
+    this.answerLayer = null;
+    this.answerButtons = [];
     this.box?.destroy();
     this.box = null;
     this.bg = null;
@@ -170,10 +184,42 @@ export class Card2D {
     return new Promise((resolve) => {
       let done = false;
       let rowH = 0;
+      // The canvas keeps its chips for pointer play; a DOM layer makes the same choices usable
+      // by keyboard and assistive technology. Sizes are CSS pixels, so FIT cannot shrink them.
+      const canvas = this.scene.game.canvas as (HTMLCanvasElement & { getBoundingClientRect?: () => DOMRect }) | undefined;
+      const parent = canvas?.parentElement ?? document.body;
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      const layer = document.createElement('div');
+      layer.className = 'apk2d-answers';
+      layer.style.position = 'absolute';
+      layer.style.left = '0';
+      layer.style.top = '0';
+      layer.style.pointerEvents = 'none';
+      layer.style.zIndex = '15';
+      layer.inert = this.answersPaused;
+      parent.append(layer);
+      this.answerLayer = layer;
+      this.answerButtons = [];
+      const display = this.scene.scale.displaySize?.width;
+      const scale = display && this.scene.scale.width ? display / this.scene.scale.width : 1;
+      const canvasRect = typeof canvas?.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : null;
+      const parentRect = typeof parent.getBoundingClientRect === 'function' ? parent.getBoundingClientRect() : null;
+      const ox = canvasRect && parentRect ? canvasRect.left - parentRect.left : 0;
+      const oy = canvasRect && parentRect ? canvasRect.top - parentRect.top : 0;
+      const a = this.area();
+      const pick = (id: string): void => {
+        if (done) return;
+        done = true;
+        this.tap();
+        for (const { chip: c } of this.options.values()) c.disableInteractive();
+        for (const b of this.answerButtons) b.disabled = true;
+        resolve(id);
+      };
       for (const [i, o] of options.entries()) {
         const chip = this.chip(o.text, 20, 0xf1ebff, COLORS.purple, w);
         const col = i % columns;
-        chip.setPosition(PAD + col * (w + GAP) + w / 2, this.y + chip.height / 2);
+        const centerY = this.y + chip.height / 2;
+        chip.setPosition(PAD + col * (w + GAP) + w / 2, centerY);
         rowH = Math.max(rowH, chip.height);
         if (col === columns - 1 || i === options.length - 1) {
           this.y += rowH + GAP;
@@ -181,22 +227,43 @@ export class Card2D {
         }
         this.add(chip);
         this.options.set(o.id, { chip, label: chip.list[1] as Phaser.GameObjects.Text });
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'apk2d-answer';
+        button.textContent = o.text;
+        button.setAttribute('aria-label', o.text);
+        button.style.minWidth = '44px';
+        button.style.minHeight = '44px';
+        button.style.width = `${Math.max(44, w * scale)}px`;
+        button.style.height = `${Math.max(44, chip.height * scale)}px`;
+        button.dataset.blocked = o.disabled ? '1' : '0';
+        button.dataset.localY = String(centerY);
+        button.disabled = Boolean(o.disabled) || this.answersPaused;
+        const bx = (a.x + PAD + col * (w + GAP)) * scale + ox;
+        const by = (a.y + centerY) * scale + oy;
+        button.style.left = `${bx}px`;
+        button.style.top = `${by - Math.max(44, chip.height * scale) / 2}px`;
+        button.addEventListener('click', () => {
+          if (!button.disabled) pick(o.id);
+        });
+        layer.append(button);
+        this.answerButtons.push(button);
         if (o.disabled) {
           chip.disableInteractive();
           chip.setAlpha(0.45);
           (chip.list[1] as Phaser.GameObjects.Text).setStyle({ strikethrough: true });
         } else {
           this.target('option', o.id, chip);
-          chip.on('pointerup', () => {
-            if (done) return;
-            done = true;
-            this.tap();
-            for (const { chip: c } of this.options.values()) c.disableInteractive();
-            resolve(o.id);
-          });
+          chip.on('pointerup', () => pick(o.id));
         }
       }
       this.fit();
+      // The card can grow upward from a bottom sheet; align the DOM answers to its final box.
+      const boxY = this.box?.y ?? a.y;
+      for (const b of this.answerButtons) {
+        const height = Number.parseFloat(b.style.height) || 44;
+        b.style.top = `${(boxY + Number(b.dataset.localY ?? 0)) * scale + oy - height / 2}px`;
+      }
     });
   }
 

@@ -160,10 +160,22 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     hud.clearMissiles();
   };
 
-  const tagPoint = (m: MissileView) => () => stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
+  /** Screen point of a held meaning, kept clear of the mage actor that threw it. */
+  const tagPoint = (m: MissileView, mageId: string) => () => {
+    const at = stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
+    const mage = mages.get(mageId);
+    if (mage) {
+      const mageAt = stage.screenOfPoint(mage.root.position.clone().add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0)));
+      // Move the tag above the mage when their rectangles overlap (clear of the actor).
+      if (Math.abs(at.x - mageAt.x) < 90 && at.y > mageAt.y - 70) return { ...at, y: mageAt.y - 70 };
+    }
+    return at;
+  };
 
   let pending: Promise<void> = Promise.resolve();
   let player: MagicDefensePlayer | null = null;
+  /** Paused also covers the host reader: no hidden spell may reach the core. */
+  let paused = false;
 
   const presentation: Presentation = {
     setCastles: (c, max) => {
@@ -211,7 +223,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       actor.root.scale.setScalar(1);
       actor.root.position.copy(home);
       view.state = 'held';
-      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), () => free);
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view, enemy.id), () => free);
     },
     showRound(r, cast) {
       hud.showRound(r, cast);
@@ -296,8 +308,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
 
   return {
     start: () => void player?.start(),
-    pause: () => undefined,
-    resume: () => undefined,
+    pause: () => {
+      paused = true;
+      hud.setPaused(true);
+    },
+    resume: () => {
+      paused = false;
+      hud.setPaused(false);
+    },
     resize: () => undefined,
     recompose: (c) => {
       free = c.profile === 'compact' ? FREE_PORTRAIT : FREE_WIDE;
@@ -315,12 +333,12 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     test: {
       state: () => sim.state,
       dispatch: (command) => {
-        if (!command || typeof command !== 'object' || !player || player.isBusy) return;
+        if (paused || !command || typeof command !== 'object' || !player || player.isBusy) return;
         void player.play(sim.dispatch(command as MagicDefenseCommand));
       },
       tick: () => undefined,
       auto: () => {
-        if (!player || player.isBusy || player.finished) return false;
+        if (paused || !player || player.isBusy || player.finished) return false;
         const command = nextCommand(sim.state);
         if (!command) return false;
         void player.play(sim.dispatch(command));

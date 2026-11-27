@@ -686,6 +686,7 @@ async function playMagicDefense(page: Page, shot: (name: string) => Promise<void
     wave = s.wave;
     if (!wrongDone && s.casts >= 2) {
       // One wrong spell on purpose: the first open choice that is not the missile's word.
+      const heartsBefore = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
       const done = await page.evaluate(() => {
         const g = (window as any).__apk3d.game();
         const st = g.state();
@@ -699,11 +700,15 @@ async function playMagicDefense(page: Page, shot: (name: string) => Promise<void
       if (done) {
         wrongDone = true;
         await page.waitForTimeout(900);
+        const heartsAfter = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+        if (heartsAfter.reduce((a, b) => a + b, 0) >= heartsBefore.reduce((a, b) => a + b, 0))
+          throw new Error('Magic Defense QC: the wrong spell did not cost a heart');
         await shot('castle-hit');
         console.log('wrong  one wrong spell cast on purpose');
         await page.waitForTimeout(1500);
       }
     } else if (!stormDone && s.mana >= s.max) {
+      const heartsBefore = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
       const done = await page.evaluate(() => {
         const g = (window as any).__apk3d.game();
         g.dispatch({ type: 'storm' });
@@ -712,6 +717,9 @@ async function playMagicDefense(page: Page, shot: (name: string) => Promise<void
       if (done) {
         stormDone = true;
         await page.waitForTimeout(900);
+        const heartsAfter = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+        if (!heartsAfter.every((h) => h > 0) || heartsAfter.reduce((a, b) => a + b, 0) < heartsBefore.reduce((a, b) => a + b, 0))
+          throw new Error('Magic Defense QC: the storm did not mend the castles');
         await shot('storm');
       }
     } else {
