@@ -636,6 +636,51 @@ frames, updates the design, and sends the report.
   - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
     `tests/games/magic-defense/`. Raw log:
     `measure/runs/game_magic_defense_rebuild_20261029/red-views-r3-tsc.log` (not committed).
+- [x] Task: Close the last Review C view gaps (Green). Implementation commit `d70fbab5`. Owned paths:
+  the 2D view and its new CSS, the 3D HUD, the game's CSS, the design record, and this plan. F5
+  replaces the 2D canvas icons with native DOM buttons that carry localized names, states and 44
+  CSS-px touch targets. F6 clamps 3D tags to the free scene rectangle with a width-aware card margin
+  and a free vertical bound. F8 adds a non-color active marker. The Phase 1 core and all committed
+  Red tests stay unchanged; no test file changed in this round.
+  - Role base `8f19c0331f56d2007171cb4b6423ae161abda3df`; phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`. Red commit `8f19c033` is inside the phase range.
+    The earlier `[~]` task is closed by Red commits `5bca65ed` and `8f19c033`; its block note no
+    longer applies.
+  - `VIEW_TEST_COMMAND` exit 0: `Test Files 11 passed (11)`, `Tests 266 passed (266)`. Before the
+    change the same command exited 1 with the 8 cases of `views-access.test.ts`. Wider
+    `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 0: `Test Files 178 passed,
+    1 skipped (179)`, `Tests 2786 passed, 3 skipped (2789)`. Logs: `green-r4-red-rerun.log`,
+    `green-r4-view-tests.log`, and `green-r4-wide-tests.log`.
+  - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned diagnostics
+    in the game, the shared 2D widgets, or the QC script. Log: `green-r4-tsc.log`.
+  - New file `src/games/magic-defense/view2d/magic-defense-2d.css` sizes the native buttons in CSS
+    pixels; the FIT scale cannot shrink a 44 CSS-px target. The buttons use catalog names
+    (`mute`, `muted`, `unmuted`, `stormButton`, `stormReady`, `stormCharging`, `story`) and real
+    `disabled` and `aria-pressed` states. The 3D tag clamp reads the free fraction passed from
+    `view/game.ts` and measures the tag width before bounding it. The 2D active label gains a named
+    `☄ Missile` badge over a dark fill and a gold frame.
+  - Cheap nonblocking fixes: F10 removes the old Thai label at the 2D replacement boundary; F11
+    scopes the 3D status button rule to `.md-status button`; F9 updates the design table to the
+    delivered values (grass surface 0.1782 m, castles x -2.85..2.85, ridge 2.2 m, missile 2.3 m,
+    camera (0,1,6.5), 12-degree bake, 896x522, pack 1.4.1).
+  - Corrected stale evidence. The earlier round named "both phone layouts" but the QC command then
+    used 390x844 touch portrait and 1280x720 non-touch landscape. This round adds a touch
+    `844x390` run to `scripts/apk3d-shot.ts` and captures settled frames at all three sizes.
+    Helper-mode settled captures (Review C F7) remain with the UX browser auditor.
+  - Corrected the A-F5 decline reason. The earlier plan copied 832x882 from an intermediate bundle,
+    not from the delivered bake. The delivered projection is 12 degrees and 896x522 in
+    `primary-chibi-2d` 1.4.1; the design table above now records those values. Section 11 of
+    `test-strategy.md` still calls Phase 2 blocked because it predates the recorded c2 pick; the
+    pick is recorded in `spec.md` and at the top of this plan.
+  - QC: `apk3d-shot.ts both --game magic-defense` exit 0 in portrait and landscape, and the same
+    with `--2d` exit 0. The new `touch-landscape` layout exit 0 in both renderers. Every run logged
+    one deliberate wrong cast, a storm, `diagnostics none`, and `errors none`. Logs:
+    `green-r4-qc-3d.log`, `green-r4-qc-2d.log`, `green-r4-qc-touch-3d.log`,
+    `green-r4-qc-touch-2d.log`.
+  - Three look rounds against mockup c2. The frames show the sunset scene, the 44 CSS-px DOM
+    buttons, clamped Thai tags, and the named active badge at each size. Six settled frames and
+    their SHA-256 are under `views/` in `green-r4-{3d,2d}-{390x844,844x390,1280x720}.png`, summed
+    in `views/SHA256-r4.txt`.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
