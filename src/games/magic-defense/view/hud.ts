@@ -77,6 +77,9 @@ export class MagicHud {
       <button class="book md-storm" data-storm aria-label="${esc(t('stormButton'))}" disabled><span data-mana></span> <span class="md-storm-name">${esc(t('stormButton'))}</span></button>
       ${host.openStory ? `<button class="book" data-story aria-label="${esc(t('story'))}">${esc(t('story'))}</button>` : ''}
       ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}, ${esc(t('unmuted'))}" aria-pressed="false">🔊</button>` : ''}`;
+    // The Magic Defense root marker. The scroll-clip rule in this stylesheet names the marker,
+    // so loading Magic Defense CSS leaves the layer of every other 3D game unchanged.
+    root.el.classList.add('md-game');
     root.el.prepend(this.status);
     this.status.querySelector('[data-storm]')?.addEventListener('click', () => this.onStorm?.());
     this.status.querySelector('[data-story]')?.addEventListener('click', () => host.openStory?.());

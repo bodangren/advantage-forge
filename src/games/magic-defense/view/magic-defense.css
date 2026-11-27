@@ -54,8 +54,10 @@
  * The answer card slides in from the right. Its off-screen box must not scroll the host shell:
  * the shell scrolled by the overflow of the card and moved the whole scene with it, so the Thai
  * meaning jumped off screen for the length of the slide.
+ * The rule names the Magic Defense marker, because the factory gives the layer class to every
+ * 3D game. A bare rule would change the layout of every other 3D game.
  */
-.apk3d-layer {
+.apk3d-layer.md-game {
   overflow: hidden;
 }
 .status .md-castles b {
