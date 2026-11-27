@@ -817,10 +817,52 @@ frames, updates the design, and sends the report.
     ADV-V5 QC assertions for heart loss, castle restoration, and fail-on-errors/diagnostics;
     UX F4 c2-vs-live composition note, F5 2D composition and blank orange area, F6 feedback card
     viewport escape, F7 strategy section 11 refresh. ADV-V6 is covered by the F2 DOM-answer pins.
-- [~] Task: Fix the adversarial/UX blockers (Green). Routed from ADV-V1, ADV-V2/F1, F2, F3; the
-  orchestrator owns the fix brief. Owned paths: `src/games/magic-defense/view/` and `view2d/`,
-  `src/apk3d/stage/avatar.ts`, `src/apk3d/view2d/card2d.ts` (shared: extend, do not regress other
-  games), and the browser evidence (pause without reader, both phone sizes, longest Thai label).
+- [x] Task: Fix the adversarial/UX blockers (Green). Implementation commit `2352f657`. Routed from
+  ADV-V1, ADV-V2/UX F1, F2, F3. Owned paths: `src/games/magic-defense/view/` and `view2d/`,
+  `src/apk3d/stage/avatar.ts`, `src/apk3d/view2d/card2d.ts`, and `scripts/apk3d-shot.ts`.
+  - Role base `7ac2ae6caaa4c334eb9e944226640557a5ee972d`; phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`. Red commit `d102c1b0` is inside the phase range.
+  - ADV-V1: `playerBody` catches a missing or failed base and returns a neutral grey `fallback`
+    body with an `apk3d/avatar-fallback` warning. The 2D view supplies a neutral `FigureSource`
+    when no avatar sheets load, so `Figure2D` displays its silhouette texture and the round starts.
+    The shared avatar helper keeps its existing behavior when assets load.
+  - ADV-V2/UX F1: `Game3DInstance.pause` and `resume` now call `MagicHud.setPaused`, and the 3D
+    dispatch and auto hooks check `paused`. The HUD disables answer and status buttons while
+    paused and restores them, keeping blocked choices disabled.
+  - UX F2: `Card2D.choose` creates native DOM buttons with catalog text, `aria-label`, disabled
+    state, 44 CSS-px minimums, and a `click` listener. They sit over the canvas chips at the card's
+    final position, survive FIT scaling, and honor `setAnswersPaused` from the 2D pause/reader path.
+    The shared card keeps canvas chips and pointer targets for the other games.
+  - UX F3: Thai tags use `Intl.Segmenter('th')` to insert `<wbr>` at word boundaries. The CSS drops
+    `overflow-wrap:anywhere`, uses `word-break:keep-all`, and sets a 96 px minimum width. The 3D
+    tag point keeps the label clear of the throwing mage actor.
+  - `VIEW_TEST_COMMAND` exit 0: `Test Files 13 passed (13)`, `Tests 291 passed (291)`. Before the
+    change the same command exited 1 with 14 cases of `views-adversarial.test.ts`. Wider
+    `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 0: `Test Files 180 passed,
+    1 skipped (181)`, `Tests 2811 passed, 3 skipped (2814)`. Logs: `green-r7-red-rerun.log`,
+    `green-r7-view-tests.log`, and `green-r7-wide-tests.log`.
+  - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned. Log:
+    `green-r7-tsc.log`.
+  - Live Chromium at 390x844 and 1280x720: with `avatar-base.glb` blocked, both renderers reached a
+    round (`castles=2` in Helper mode) with `apk3d/avatar-fallback` in 3D; with the avatar sheets
+    blocked, 2D also reached a round. Both frames show a neutral grey figure. Log:
+    `green-r7-live-fallback.log`.
+  - Live 390x844 3D reader: with the reader open, Tab, Tab, Enter and Space left `casts` at 0;
+    after close it was still 0. Thai tags at 390x844, 844x390 and 1280x720 carried `<wbr>`,
+    `word-break: keep-all`, widths 96 to 136 CSS px, and no card overlap. 2D answer buttons were
+    44 CSS px high at both touch sizes (x 19.5 / 486.3), focused as `.apk2d-answer`, and Enter
+    changed casts from 0 to 1. Logs: `green-r7-live-keys.log`, `green-r7-live-fallback.log`.
+    Frames and SHA-256 are in `views/SHA256-r7.txt`.
+  - Cheap nonblocking fix ADV-V5: the QC player now fails when the deliberate wrong cast does not
+    cost a heart or the storm does not mend the castles. QC exit 0 in 3D and 2D at three sizes, each
+    with a wrong cast, a storm, no diagnostics, and no errors. Logs: `green-r7-qc-3d.log` and
+    `green-r7-qc-2d.log`.
+  - Tech debt left for the next owner: ADV-V3 2D rotation recompose; UX F4 c2-vs-live composition
+    note, F5 2D composition and blank orange area, F6 feedback card viewport escape, F7 strategy
+    section 11 refresh; ADV-V5 fail-on-page-errors and diagnostics in the shared QC runner. None
+    has a failing test in this round. ADV-V4 and ADV-V6 have passing guards.
+  - No committed Red test or Phase 1 core file changed. No shared source file regressed its default
+    behavior for other games.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
