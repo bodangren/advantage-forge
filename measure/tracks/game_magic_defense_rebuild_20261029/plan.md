@@ -406,25 +406,85 @@ frames, updates the design, and sends the report.
     Exit code: 2. Total diagnostics: 51. Owned diagnostics: 0 in `src/games/magic-defense/` and 0 in
     `tests/games/magic-defense/`. The raw log is
     `measure/runs/game_magic_defense_rebuild_20261029/red-views-tsc.log`.
-- [ ] Task: Build the 3D view on the picked look (Green).
+- [x] Task: Build the 3D view on the picked look (Green). Implementation commit `27675270`.
   Owned paths: `src/games/magic-defense/view/`, `manifest.ts`, `briefing.ts`, and `strings.en.ts`.
   Show the plain, the castles, the far ridge, and the skeleton mages.
   Show the held missiles with their Thai meanings and the student's avatar. Register every new model
   in the manifest and in a pack.
-- [ ] Task: Build the Phaser 2D view on the same core (Green).
+  - Evidence (2026-11-27, role `measure-jr-green`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+    New `view/scene.ts` (`SCENE_LAYOUT`, `SCENE_MODELS`, `placesOf`, `buildScene`), rebuilt `view/game.ts` and
+    `view/hud.ts` on `Stage3D` (no import of `stage3d.ts` or `stage2d.ts` in the game). The new 3D pack
+    `missile-defense` 1.0.0 (`rampart`, `hill-slope`, `skeleton-mage`, `fireball`, `avatar-base`; 1.3 MB) and
+    `GAME_LOADS['magic-defense']` (1.46 MB of the 6 MB budget) in `src/apk3d/contracts/model-pack.ts`.
+    The manifest packs are `missile-defense`, `flight-land`, and `heroes` (the budget check of the Red test
+    counts the largest hero of the `heroes` pack).
+  - Existing tests edited by Green, with the reason: `tests/games/shared/battle.test.ts` no longer lists Magic
+    Defense (the Red handoff names this edit; the game leaves the shared battle stage), and
+    `tests/apk3d/pack-bindings.test.ts` names the game's `SCENE_MODELS` instead of the vault models and
+    skips the three preset heroes for a game that lists `avatar-base` (its hero is the student's avatar).
+    The Red test files `manifest.test.ts` and `scene.test.ts` are unchanged.
+  - `VIEW_TEST_COMMAND`: exit 0. Log `measure/runs/game_magic_defense_rebuild_20261029/green-views-gates-qc.log`.
+    The log holds the counts. The eight Red cases pass.
+    The wider command `vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1`: exit 0
+    (log `measure/runs/game_magic_defense_rebuild_20261029/green-views-wide-vitest.log`).
+  - `TYPE_CHECK_COMMAND`: exit 2 with the same total of diagnostics as the Red baseline (the log holds the count). Owned
+    diagnostics: 0 in `src/games/magic-defense/`, `tests/games/magic-defense/`, and the changed scripts.
+- [x] Task: Build the Phaser 2D view on the same core (Green). Implementation commit `92d00a01`.
   Owned path: `src/games/magic-defense/view2d/`.
   Show the same scene from the same core. Add the 2D sprites and the baked background of the picked
   look to the 2D pack.
-- [ ] Task: Run the QC bot in 3D and in 2D (Green).
+  - Evidence: new `view2d/scene2d.ts` (`MissileStage2D`) and rebuilt `view2d/game.ts` on the shared core, the
+    shared driver, and `SCENE_LAYOUT`. `BACKGROUND_FILE` is `background.magic-defense` (832 by 882 px at
+    elevation 45, from `demo/bake.ts` and `scripts/apk2d-bake.ts`). The 2D pack `primary-chibi-2d` went from
+    1.3.0 to 1.4.0 (19 new files: the avatar base clips, `fireball.fly`, the mage clips, `prop.rampart`,
+    `prop.hill-slope`, and the background). The file `pack.json` also shows a key reorder of the background
+    entries; no entry changed or left. No file of the game imports `stage2d.ts`.
+- [x] Task: Run the QC bot in 3D and in 2D (Green). Implementation commit `f0b5a5f1`.
   Add a QC player for this game to `scripts/apk3d-shot.ts` when it has none.
   Run the QC run command in 3D and in 2D. Record the exit codes, the page errors, and the
   diagnostics. Run `VIEW_TEST_COMMAND` and `TYPE_CHECK_COMMAND` again and record the results.
-- [ ] Task: Render one frame of the game and compare it across games (Green).
+  - Evidence: `playMagicDefense` in `scripts/apk3d-shot.ts` plays through the test hook `auto` (the core bot)
+    with one wrong spell on purpose and the storm called.
+  - 3D: `node --import tsx scripts/apk3d-shot.ts both --game magic-defense`. Exit code 0. Portrait and landscape:
+    `wrong  one wrong spell cast on purpose`, `bot    wrong spell cast, storm called`, `diagnostics none`,
+    `errors none`.
+  - 2D: the same command with `--2d`. Exit code 0. Both layouts: the same four lines, no page error, no diagnostic.
+  - Log: `measure/runs/game_magic_defense_rebuild_20261029/green-views-gates-qc.log`. Shots: `out/apk3d-shots/magic-defense/<layout>[-2d]/` (the held
+    missiles, the castle hit, wave 2, wave 3, the storm, and the results).
+  - `VIEW_TEST_COMMAND` again: exit 0. `TYPE_CHECK_COMMAND` again: exit 2, the Red baseline total, 0 owned.
+    The QC hooks ignore a null command and a command during the event play (NB-2 and ADV-MD-2).
+- [x] Task: Render one frame of the game and compare it across games (Green). Evidence commit is the plan-evidence commit that follows `23de33f9`.
   Run the frame command in 3D and in 2D. Look at each frame.
   Put each frame beside one frame of each other rebuild game and of Monster Encounters. Record that
   the scenes differ, the three largest differences from the picked mockup, and each path with its
   SHA-256.
-- [ ] Task: Update the design document (Green).
+  - Frame commands: `node --import tsx scripts/apk3d-shot.ts landscape --game <game> --first` and the same with
+    `--2d`, for `magic-defense`, `monster-encounters`, `castle-defense`, `archers-revenge`, and
+    `paladins-twin-soul`. Every exit code is 0, with `errors none` and `diagnostics none`. Log `measure/runs/game_magic_defense_rebuild_20261029/green-views-frames.log`.
+    Portrait frames of the game (3D and 2D) were also rendered and looked at.
+  - Look rounds: 4 (the sky shader, the ridge and plain scale, the camera span, and the 2D bake extent changed).
+  - The scenes differ: the sheet `measure/runs/game_magic_defense_rebuild_20261029/views/compare-landscape.png` puts the 3D frames (top row) and the 2D
+    frames (bottom row) of the five games side by side. The four other games show the same vault hall.
+    Magic Defense shows a sunset plain with castles, a ridge, mages, and the avatar.
+  - The three largest differences from the picked mockup `out/a28-mockups/1-magic-defense-c2.png`
+    (SHA-256 `197a8a1e573b3ad9d9f63ac31337258215ed3276ccf5fd44da3099dfb22557a1`, side by side in
+    `measure/runs/game_magic_defense_rebuild_20261029/views/mockup-vs-3d.png`):
+    1. The mockup puts the skeleton mages on top of the castles. The scene puts them on the far ridge (spec).
+    2. The mockup castle is a low, wide drum. The `rampart` model is a tall tower with a wall on one side.
+    3. The mockup camera is near the ground: a thin band of grass, a big sun, and clouds. The scene camera is
+       farther back, with about 40 percent grass, a smaller sun, and no clouds.
+  - Paths with SHA-256 (the folder `measure/runs/game_magic_defense_rebuild_20261029/views/` holds copies; `SHA256.txt` lists all):
+    - `measure/runs/game_magic_defense_rebuild_20261029/views/magic-defense-3d-landscape.png`: `ecae970a978cf41f7b05b484d4f841be71b4a33763c22fab3d16ff9afb4b69ed`
+    - `measure/runs/game_magic_defense_rebuild_20261029/views/magic-defense-2d-landscape.png`: `46cf63c641742791a5da6cea4c5efff8596179b7d53bdfa11e38c85a12b41c7f`
+    - `measure/runs/game_magic_defense_rebuild_20261029/views/compare-landscape.png`: `c3a91884e87650ee804cf6cd62f6fc5566b745fbafc5eaf13283a9a68c215899`
+    - `measure/runs/game_magic_defense_rebuild_20261029/views/mockup-vs-3d.png`: `02c7a2becaeada040365693c9a795f785b82f60e4bb4050c8f2e65c94be79673`
+    - Other games (scratch, `out/frames/` of this worktree): monster-encounters 3D `63c3efc2afb1c8697952485285d7e328de150b4bbaaeabba1fb867247c0c3470`,
+      2D `fb03b7a25a8d5fa39ea6b21fa18475de67e508a39eb5e13f534d7336cbf56c66`; castle-defense 3D
+      `2a20b69985e1a2db9c7142f67c09fddd6eb935c02940eb4cf1dbe3fb0555fc20`, 2D `dbd68e1f3ce3617f6c6f2b8b51e43c99941d250838c0973a2ae4c13cdca2efc2`;
+      archers-revenge 3D `67725004b271b88af1e1df5704aced02425104163b2f8c0e17ce3ca4ce6d3895`, 2D
+      `8f812d7e4e572e975b83c7e6db9f84d235599c1874b71402dc136721045d84cb`; paladins-twin-soul 3D
+      `946fb78500f3f4846a2ee35b3f9455567eb5d41124934b0896c9a98563dcff80`, 2D `e0dcc8d84a1635c44791340c0348fb607c2b9576bfb84b08d8f67d9f63f27307`.
+- [x] Task: Update the design document (Green). Commit `23de33f9`.
   Owned path: `docs/game-magic-defense-3d.md`.
   Describe the rebuilt scene, the rules, the commands, the events, the evidence, and the screens.
 - [ ] Task: Send the report to the PM (Green).
