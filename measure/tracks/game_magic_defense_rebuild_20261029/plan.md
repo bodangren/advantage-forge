@@ -975,14 +975,78 @@ frames, updates the design, and sends the report.
     `measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57-tsc.log`.
   - Not pinned in this round: A-R9-2 shared canvas-only card alignment. It needs a separate shared
     `Card2D` layout regression for the other callers.
-- [~] Task: Fix the f8afa57 answer-layout, HUD-label, and resize-cleanup gaps (Green).
+- [x] Task: Fix the f8afa57 answer-layout, HUD-label, and resize-cleanup gaps (Green).
+  Implementation commits `55df38a892b56e63a3489040c9d4daf6c0fe0c82` and
+  `16ca1b86f4844753b440a1dd8d258aee0e800715`.
   Owned paths: `src/apk3d/view2d/card2d.ts`, `src/games/magic-defense/view/hud.ts`,
-  `src/games/magic-defense/view/game.ts`, and this plan.
+  `src/games/magic-defense/view/magic-defense.css`, and this plan.
   Keep every committed Red test unchanged. Reflow the current card and native targets from the
   current FIT scale. Keep 44 CSS px targets and an 8 CSS px gap. Preserve the unanswered round and
   held missiles. Exclude the displayed Story, Sound, progress, and projected mage rectangles from
   every Thai tag. Remove the scale and window resize listeners at shutdown. Run `VIEW_TEST_COMMAND`,
   the wider command, the type check, and live checks at all three viewports.
+  - Role base `929f49eee4ea6633977a0df6f5932221ffb3ff8c`; phase base
+    `8e5e893dba276cd65b2294eaaeb61e96314bc506`. Red commit `78b9d5825d8dc8f223f5ff7a3a8d2dac0b9acfe5`
+    is inside the phase range. No committed Red test changed. The Phase 1 core stayed unchanged.
+  - A-R7-3 and F18: `Card2D.layoutNative` lays the canvas chips and the DOM answer buttons out from
+    the current FIT scale. The button width is `max(44, chip width * scale)`, the row height is
+    `max(44, chip height * scale)`, and the CSS gap is 8.5 px. The chips move with the buttons, the
+    card grows with the rows, and the content under the answers keeps its height.
+    `Card2D.placeAnswers` puts the buttons back on their chips, and `fit` calls it, so the buttons
+    follow the card when the feedback moves it. The resize handler reflows the current card; it
+    keeps the round, the held missiles, and the answer nodes.
+  - A-R9-1: the scene shutdown removes the window resize listener and the scale resize listener.
+  - A-R9-2: `Card2D.choose` keeps the canvas-only path in `chooseCanvas`. That path is the layout
+    of the commit before `8cd9a6e6`: top-aligned chips, the `GAP` advance, and no native geometry.
+    The native branch stays inside `choose`, because the committed UX F2 case reads the body of
+    `choose(` and asks for the native button, its name, its 44 CSS px minimum, and its click
+    listener there.
+  - F21: the Thai tag excludes the displayed `.place`, `.md-castles`, `[data-storm]`, `[data-story]`
+    and `[data-mute]` rectangles and the projected mage rectangle. The other tags are the second
+    choice. The guess search tries every zone first, then the hard zones only.
+  - The desktop scroll finding: the page never overflows and never scrolls. At 1280x720
+    `documentElement.scrollWidth === clientWidth === 1280` and `body.scrollWidth === clientWidth
+    === 1280`, and `window.scrollX` was 0 in every sample. The host shell `.app` is an overflow
+    hidden scroll box, and the answer card slide-in transform gave it scrollable overflow, so the
+    shell scrolled by the overflow and moved the whole scene with it. The trace showed
+    `app.scrollLeft` 179, 434 and 544 px with the HUD root at the same offset, and 0 px everywhere
+    else. The game CSS now clips the HUD layer. The trace after the fix: 455 samples, every one
+    with `app.scrollLeft` 0 and the HUD root at `[0, 1280]`.
+  - `VIEW_TEST_COMMAND` exit 0: `Test Files 14 passed (14)`, `Tests 309 passed (309)`. Log
+    `green-r11-view-tests.log`. The wider command `vitest run tests/apk3d tests/games tests/old-browser
+    tests/host` exit 0: `Test Files 181 passed, 1 skipped (182)`, `Tests 2829 passed, 3 skipped (2832)`.
+    Log `green-r11-wide-tests.log`. The targeted Red command
+    `vitest run tests/games/magic-defense/views-regress.test.ts` exit 0: 18 tests passed.
+  - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned
+    diagnostics. Log `green-r11-tsc.log`.
+  - Live Chromium at the three viewports, with the longest Thai label `การทำงานเป็นทีม`:
+    - The unanswered round rotates without a cast. Portrait 390x844: two answers 351x44 CSS px, gap
+      8.5 px, inside the viewport, `casts` 0, 2 missiles, prompt unchanged. Landscape 844x390: two
+      answers 175.5x44 CSS px, gap 8.5 px, inside the viewport, the same prompt, `casts` 0, 2
+      missiles, the same two DOM nodes. Back to portrait: two answers 351x44 CSS px, gap 8.5 px,
+      the same prompt and the same two nodes.
+    - A fresh desktop 1280x720: two answers 496.97x63 CSS px, gap 8.5 px.
+    - The Thai tags against the status controls and the projected mages: 0 control collisions, 0
+      mage collisions, and 0 tag collisions at 390x844, 844x390 and 1280x720. At 1280x720 the
+      scroll was 0, the document scroll width equalled the client width, and the HUD root and the
+      canvas both filled 0 to 1280.
+    - The avatar: the real sheets load; with the sheets blocked the round starts and the neutral
+      silhouette shows. Monster Encounters 2D reports 0 native answer buttons. No page error.
+    - Log `green-r11-live-probe.log`. The scroll probes are `green-r11-scroll-probe.log`,
+      `green-r11-hud-offset-probe.log`, `green-r11-hud-trace.log` and `green-r11-hud-trace-fixed.log`.
+  - QC: `apk3d-shot.ts both --game magic-defense` exit 0 in 3D and the same command with `--2d`
+    exit 0, at the three sizes. Each run logged one wrong spell, the storm, `diagnostics none`, and
+    `errors none`. Logs `green-r11-qc-3d.log` and `green-r11-qc-2d.log`.
+  - 23 frames and their SHA-256 are under `views/` in `green-r11-*.png`, summed in
+    `views/SHA256-r11.txt`.
+  - Dispositions of the routed findings: A-R7-3 FIX, F18 FIX, F21 FIX, A-R9-1 FIX, A-R9-2 FIX.
+    A-R9-2 had no Red case; the canvas-only path now keeps the old layout. The other 3D games keep
+    their canvas-only card.
+  - Tech debt left for the next owner: the shared kit CSS `src/apk3d/hud/hud.css` gives the same
+    slide overflow to every other 3D game; owner next owner of the shared HUD kit.
+    A-R7-4 independent preset-hero list, A-R7-5 exact castle transition and fail-on-errors in the
+    shared QC runner, A-R7-6 settled multi-tag frame geometry, the earlier UX F4-F7 and ADV-V3
+    items. No committed Red test or Phase 1 core file changed in this round.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
