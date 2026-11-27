@@ -758,8 +758,8 @@ frames, updates the design, and sends the report.
   - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned in
     `tests/games/magic-defense/`. Raw log:
     `measure/runs/game_magic_defense_rebuild_20261029/red-views-r5-tsc.log` (not committed).
-- [x] Task: Fix game-level pause suppression for the 2D controls (Green). Implementation commit
-  `374aa26d`. Routed from Review C F15. Owned paths: `src/games/magic-defense/view2d/game.ts`
+- [x] Task: Fix game-level pause suppression for the 2D controls (Green). Implementation commit `374aa26d`.
+  Routed from Review C F15. Owned paths: `src/games/magic-defense/view2d/game.ts`
   and the browser evidence.
   - Role base `0a558ff114fc290220b0d56bcf26616b7421ae8e`; phase base
     `8e5e893dba276cd65b2294eaaeb61e96314bc506`. Red commit `e376308c` is inside the phase range.
