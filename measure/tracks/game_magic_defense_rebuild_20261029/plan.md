@@ -788,7 +788,7 @@ frames, updates the design, and sends the report.
     three sizes logged one wrong cast, a storm, `diagnostics none`, and `errors none`. Logs:
     `green-r6-qc-3d.log` and `green-r6-qc-2d.log`.
   - No committed Red test or Phase 1 core file changed. No shared source file changed.
-- [x] Task: Pin adversarial/UX gaps — avatar fallback, 3D key suppression, 2D answers, Thai wrap (Red). Test commit: pending (this commit).
+- [x] Task: Pin adversarial/UX gaps — avatar fallback, 3D key suppression, 2D answers, Thai wrap (Red). Test commit `d102c1b0`.
   Owned paths: `tests/games/magic-defense/views-adversarial.test.ts` (new) and this plan.
   Adversarial (ADV-V1 avatar-base fallback, ADV-V2 3D key cast) and UX browser review (F1 = ADV-V2,
   F2 answer targets, F3 Thai wrap) fail at a0bc6183. Pin with failing tests: (1) neutral silhouette
