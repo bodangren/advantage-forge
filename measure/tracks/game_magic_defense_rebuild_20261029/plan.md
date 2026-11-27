@@ -1083,9 +1083,51 @@ frames, updates the design, and sends the report.
     rotation geometry already passes per A-R7-3. No mid-slide resize case fails now for the
     right reason with these helpers. Mid-slide timing stays with the live browser probe that
     Review C already ran at 887394d1.
-- [~] Task: Scope the Magic Defense scroll-clip rule to the Magic Defense layer (Green).
+- [x] Task: Scope the Magic Defense scroll-clip rule to the Magic Defense layer (Green). Implementation commit `030fd0bd972a29fea82e5b9ea8a374c5017ebd2e`.
   Routed from Review A A-R8-CSS. Owned paths: `src/games/magic-defense/view/` and this plan.
   Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
+  - The fix. The HUD root of the Magic Defense view is the factory layer element:
+    `src/apk3d/factory/three-factory.ts` creates the layer and passes it to
+    `new HudRoot(layer, stage)`, and `HudRoot` keeps that element as `el`. The view adds the
+    class `md-game` to that element (`src/games/magic-defense/view/hud.ts`), and the clip rule
+    names the class: `.apk3d-layer.md-game { overflow: hidden; }`.
+    The rule is a compound selector because the marker and the layer are the same element.
+    A descendant form such as `.md-game .apk3d-layer` never matches, so it would bring the
+    320 px host-shell scroll back.
+  - The 4 Red cases of commit `bfafce98` pass, and the selected suite exits 0. The raw logs
+    are `measure/runs/game_magic_defense_rebuild_20261029/green-r12-targeted.log` and
+    `green-r12-view-tests.log`. The Red rerun before the fix failed those 4 cases:
+    `green-r12-red-rerun.log`.
+  - The wider suite `tests/apk3d tests/games tests/old-browser tests/host` exits 0:
+    `green-r12-wide-tests.log`. The type check exits 2 with the Red baseline of 51 total
+    diagnostics and 0 owned: `green-r12-tsc.log`.
+  - Prettier: `magic-defense.css` exits 0. `hud.ts` exits 1 with the drift it already had at
+    the phase base `8e5e893d` and at HEAD; the added lines add no drift. The raw log is
+    `green-r12-prettier.log`.
+  - The clip stays in force inside Magic Defense. The live trace at 1280x720 samples the
+    slide-in every 50 ms: every sample has `app.scrollLeft` 0, `scrollX` 0 and
+    `documentElement.scrollLeft` 0, and the HUD root stays at [0, 1280]. Raw log:
+    `green-r12-hud-trace.log`.
+  - The clip stays out of every other 3D game. The live isolation probe loads Magic Defense,
+    then mounts Monster Encounters in the same document with the Magic Defense stylesheet
+    still loaded. The Magic Defense layer reads `apk3d-layer apk3d-hud md-game` with the
+    computed overflow `hidden`. The Monster Encounters layer reads `apk3d-layer apk3d-hud`
+    with the computed overflow `visible`. The only rule in the document that names the layer
+    class is `.apk3d-layer.md-game { overflow: hidden }`. Raw log:
+    `green-r12-isolation-probe.log`; the probe is `probe-isolation-r12.mjs`.
+  - The live probe reports no scroll and no collision at 390x844, 844x390 and 1280x720, and
+    no page error: `green-r12-live-probe.log`.
+  - The QC bot exits 0 for the 3D and the 2D view at 390x844, 844x390 and 1280x720, with
+    `diagnostics none` and `errors none`: `green-r12-qc-3d.log`, `green-r12-qc-2d.log`.
+  - The frames of this round are the 22 `green-r12-*.png` files under
+    `measure/runs/game_magic_defense_rebuild_20261029/views/`, with their SHA-256 in
+    `views/SHA256-r12.txt`. The `green-r11-*.png` frames of the earlier round stay as they
+    were, with `views/SHA256-r11.txt`. Every server and browser of the probes and the QC run
+    was closed.
+  - Dispositions of the routed findings: A-R8-CSS FIX. A-R8-PROBE DECLINE, because the
+    mid-slide resize case has no fake-scene failure and stays with the live browser probe.
+  - No committed Red test changed. The Phase 1 core and every other game source stayed as
+    they were. The shared kit CSS `src/apk3d/hud/hud.css` was not touched.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
