@@ -1047,6 +1047,45 @@ frames, updates the design, and sends the report.
     A-R7-4 independent preset-hero list, A-R7-5 exact castle transition and fail-on-errors in the
     shared QC runner, A-R7-6 settled multi-tag frame geometry, the earlier UX F4-F7 and ADV-V3
     items. No committed Red test or Phase 1 core file changed in this round.
+- [x] Task: Pin the A-R8 CSS isolation gap (Red). Test commit `bfafce98`.
+  Owned paths: `tests/games/magic-defense/views-regress.test.ts` and this plan.
+  Review A at 887394d1 fails with A-R8-CSS: the rule `.apk3d-layer { overflow: hidden }` in
+  `src/games/magic-defense/view/magic-defense.css` (commit 16ca1b86) matches every 3D cartridge
+  layer, so loading Magic Defense CSS changes the layout of every other 3D game. Pin the
+  contract at source level: no top-level rule with the bare `.apk3d-layer` selector sets
+  overflow; every overflow rule on `.apk3d-layer` is scoped to the Magic Defense root marker;
+  the view adds that marker to its mount element; a bare layer outside the marker keeps no
+  `overflow: hidden` from this stylesheet. Tests only; no `src/` edit.
+  - Red evidence (2026-11-28, role `measure-mid-red`, role base `887394d1`, phase base `8e5e893d`).
+    Test commit changes only the owned test file; plan commit changes only this plan.
+  - Targeted command: `HEAVY_MIN_AVAIL_MB=1500 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+    node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1'`.
+    Exit code: 1. `Test Files: 1 failed (1)`. `Tests: 4 failed, 18 passed (22)`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-targeted.log` (not committed).
+  - `VIEW_TEST_COMMAND` exit 1: `Test Files: 1 failed, 13 passed (14)`.
+    `Tests: 4 failed, 309 passed (313)`. Every failure is an `AssertionError`. No `TypeError`
+    or collection error occurred. All 309 pre-existing selected tests pass. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-view.log` (not committed).
+  - The 4 failing cases: bare `.apk3d-layer` selector sets overflow; unscoped overflow rule on
+    `.apk3d-layer`; no root marker named or added by the view; a foreign `.apk3d-layer`
+    matches `.apk3d-layer { overflow: hidden; }`. Each names the leaking declaration.
+  - Wider `vitest run tests/apk3d tests/games tests/old-browser tests/host` exit 1 only
+    because `views-regress.test.ts` fails: `4 failed, 2829 passed, 3 skipped (2836)`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-wide.log` (not committed).
+  - Prettier check on the owned test file exits 0 (the file was reformatted with
+    `prettier --write`; `plan.md` keeps its pre-existing drift).
+  - `TYPE_CHECK_COMMAND` exit 2 with 51 total diagnostics, the Red baseline, and 0 owned
+    diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-tsc.log` (not committed).
+  - A-R8-PROBE is not pinned in this round: the fake scene harness has no
+    `requestAnimationFrame`, so `Card2D.onResize` reflows synchronously and the settled
+    rotation geometry already passes per A-R7-3. No mid-slide resize case fails now for the
+    right reason with these helpers. Mid-slide timing stays with the live browser probe that
+    Review C already ran at 887394d1.
+- [~] Task: Scope the Magic Defense scroll-clip rule to the Magic Defense layer (Green).
+  Routed from Review A A-R8-CSS. Owned paths: `src/games/magic-defense/view/` and this plan.
+  Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
