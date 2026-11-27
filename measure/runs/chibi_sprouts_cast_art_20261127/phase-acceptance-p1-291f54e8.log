@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: chibi_sprouts_cast_art_20261127
+phase: Phase 1: The worktree and the three adults
+commits: none
+tests_run: live hash, commit, judge and independent PNG checks pass; wrapped cut-out check exits 1 on the two approved foot-row lines only; six wrapped scratch checks pass; generate exits 0; doctor exits 1 on archived link only; prettier current fails, baseline passes; role-gate exits 1 only on T4 incomplete
+files_changed: result JSON and log, untracked
+plan_updates: none
+known_failures: Dad and Grandpa foot-row exceptions accepted by PM decision 1; archived doctor link; current plan formatting
+handoff: Phase 1 acceptance passes at 291f54e8. The role gate confirms that T4's open marker is the only remaining failure. The orchestrator may mark T4.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,41 @@
+{
+  "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "family": "nvidia",
+  "red_family": "not applicable (no code)",
+  "green_family": "not applicable (no code)",
+  "asset_path": "assets/sprout-grandpa-kim.ts",
+  "asset_commit": "78be77a2af409704e5d132018d4d4c30e6e85169",
+  "asset_sha256": "5d4f1fa0dfb400cc02c69c15c1a564818d4b408fd06dd9c25d0ace800c62e594",
+  "base_path": "assets/parts/humanoid-kim.ts",
+  "base_commit": "41458a54a0282af2e062a1ed8a213f71856d7a40",
+  "base_sha256": "769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268",
+  "delivered_glb_path": "out/sprout-grandpa-kim/sprout-grandpa-kim.glb",
+  "delivered_glb_sha256": "9994ff971eb5af19b17ac4f464e29e71b3dbe0eee4699024a0b05b75ae6d7a50",
+  "cutout_path": "out/chibi-sprouts/redesign/cutout/sprout-grandpa-kim/front.png",
+  "cutout_sha256": "fd2f8aa6bf1ff0df6eaa3f2930371c41df006e0711c74adba07c4ed3cfc309d2",
+  "cutout_identity": 9,
+  "cutout_proportion": 8.5,
+  "cutout_comment": "The cut-out reads as Grandpa with the glasses, white brows and moustache, green top and brown trousers; the white side hair is a blocky bald cap with side blocks instead of fluffy tufts, and the collar is a flat light-green rectangle instead of a V-neck collared shirt.",
+  "sprite_preview_path": "out/sprout-grandpa-kim/sprites/preview.png",
+  "sprite_preview_sha256": "cd45fc628286f4b619ed52f64b78ba06b9f03603ddaaab3cd49e8d55dfbdf9e4",
+  "sprite_metrics_path": "out/sprout-grandpa-kim/sprites/idle/metrics.json",
+  "sprite_metrics_sha256": "c7836a21c277cda3a026a3a1374b2fff063455a74b9ef90d47dc75970f3df08f",
+  "sprite_identity": 9,
+  "sprite_proportion": 8.5,
+  "sprite_face_reads": 8,
+  "sprite_comment": "The 128 px sprite keeps Grandpa's identity and proportion, but the face details are small at 128 px.",
+  "round": 1,
+  "verdict": "pass",
+  "pass_line": 7.5,
+  "judged_at": "2026-11-27",
+  "judged_inputs": [
+    "out/chibi-sprouts/redesign/cutout/sprout-grandpa-kim/front.png",
+    "out/sprout-grandpa-kim/sprites/preview.png"
+  ],
+  "faults": [
+    "white side hair is a blocky bald-cap with side blocks rather than fluffy tufts",
+    "collar is a flat light-green rectangle instead of a V-neck collared shirt",
+    "sprite face details small at 128 px"
+  ],
+  "note": "The judge read the cut-out front.png and the static sprite preview.png only. The hands are the base slab and hold nothing, so they are not a fault. Round 1 is the only round. Every score is 7.5 or more, so the verdict is pass."
+}

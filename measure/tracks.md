@@ -17,7 +17,7 @@ Shelved 2026-11-27 by the PM board rule (at most 2 tracks In progress). The shel
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Chibi Sprouts cast art: the five cut-outs and the 128 px idle sprites**
+- [x] **Track: Chibi Sprouts cast art: the five cut-outs and the 128 px idle sprites**
   *Link: [./tracks/chibi_sprouts_cast_art_20261127/](./tracks/chibi_sprouts_cast_art_20261127/)*
   *QUEUE item 1: the cut-outs and the 128 px idle sprites of the five cast characters.*
 

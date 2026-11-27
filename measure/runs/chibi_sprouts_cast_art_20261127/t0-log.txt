@@ -1,0 +1,96 @@
+T0 baseline rebuild log, chibi_sprouts_cast_art_20261127
+Date: 2026-11-27
+Worktree: /home/daniebo/Desktop/forge-worktrees/sprouts-cast-art
+Branch: chibi-sprouts-cast-art
+Base commit: b69f46a4e63404e695b875c32460df915b1010a6
+Node: v24.19.0
+
+Every command runs through: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>'
+
+== sprout-dad-kim
+$ ./forge build sprout-dad-kim --fast
+  first-pass exit: 0
+$ ./forge render sprout-dad-kim --fast --views front-level,side-level --ortho --flat --bg none --size 1024
+  first-pass exit: 0
+$ ./forge render sprout-dad-kim --fast --views front-level,side-level --ortho --bg none --size 1024
+  first-pass exit: 0
+  build line: sprout-dad-kim: 51,623 triangles, 0.421 x 1.547 x 0.315 m, built in 3018 ms
+  flat: flat     out/sprout-dad-kim/flat/  (2 views, 367 ms)
+  lit: glb      out/sprout-dad-kim/sprout-dad-kim.glb  (1973 KB)
+  lit: render   out/sprout-dad-kim/render.png  (495 ms)
+  glb sha256: 896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61 (expected 896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61, match True)
+  raw stats sha256: bd1c4738a72f1e9be308caf7d90c0546ef7b43fe57be2138526e28817beb5c09
+  projection sha256: 19eba13496778ff03d57cb92c4ccf0592f0888175fec7e351de123fe25756494 (expected 19eba13496778ff03d57cb92c4ccf0592f0888175fec7e351de123fe25756494, match True)
+
+== sprout-grandma-kim
+$ ./forge build sprout-grandma-kim --fast
+  first-pass exit: 0
+$ ./forge render sprout-grandma-kim --fast --views front-level,side-level --ortho --flat --bg none --size 1024
+  first-pass exit: 1
+$ ./forge render sprout-grandma-kim --fast --views front-level,side-level --ortho --bg none --size 1024
+  first-pass exit: 0
+  build line: sprout-grandma-kim: 50,430 triangles, 0.428 x 1.588 x 0.345 m, built in 2887 ms
+  flat: flat     out/sprout-grandma-kim/flat/  (2 views, 327 ms)
+  lit: glb      out/sprout-grandma-kim/sprout-grandma-kim.glb  (1878 KB)
+  lit: render   out/sprout-grandma-kim/render.png  (384 ms)
+  glb sha256: 95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b (expected 95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b, match True)
+  raw stats sha256: f3d65994a21f4216a75776e290942ac364ba3b332305f3e299cf3a0aaf809cff
+  projection sha256: 0edfe64317b2b1ae4e940677ddab17c2b0a514e3d082e05d0ee752ee63634b67 (expected 0edfe64317b2b1ae4e940677ddab17c2b0a514e3d082e05d0ee752ee63634b67, match True)
+
+== sprout-grandpa-kim
+$ ./forge build sprout-grandpa-kim --fast
+  first-pass exit: 0
+$ ./forge render sprout-grandpa-kim --fast --views front-level,side-level --ortho --flat --bg none --size 1024
+  first-pass exit: 1
+$ ./forge render sprout-grandpa-kim --fast --views front-level,side-level --ortho --bg none --size 1024
+  first-pass exit: 0
+  build line: sprout-grandpa-kim: 50,427 triangles, 0.424 x 1.507 x 0.284 m, built in 2360 ms
+  flat: flat     out/sprout-grandpa-kim/flat/  (2 views, 410 ms)
+  lit: glb      out/sprout-grandpa-kim/sprout-grandpa-kim.glb  (1852 KB)
+  lit: render   out/sprout-grandpa-kim/render.png  (369 ms)
+  glb sha256: 9994ff971eb5af19b17ac4f464e29e71b3dbe0eee4699024a0b05b75ae6d7a50 (expected 9994ff971eb5af19b17ac4f464e29e71b3dbe0eee4699024a0b05b75ae6d7a50, match True)
+  raw stats sha256: 29e88905acaa6cb1121f92880f6688bbbe1acb9ab485fc4e68219bb3a6527a41
+  projection sha256: c80900021f99fb872a2944f39ffba836287be65912c1716d48d06720e22f79bc (expected c80900021f99fb872a2944f39ffba836287be65912c1716d48d06720e22f79bc, match True)
+
+== sprout-tom-kim
+$ ./forge build sprout-tom-kim --fast
+  first-pass exit: 0
+$ ./forge render sprout-tom-kim --fast --views front-level,side-level --ortho --flat --bg none --size 1024
+  first-pass exit: 1
+$ ./forge render sprout-tom-kim --fast --views front-level,side-level --ortho --bg none --size 1024
+  first-pass exit: 1
+  build line: sprout-tom-kim: 41,529 triangles, 0.366 x 1.09 x 0.294 m, built in 4319 ms
+  flat: flat     out/sprout-tom-kim/flat/  (2 views, 281 ms)
+  lit: glb      out/sprout-tom-kim/sprout-tom-kim.glb  (1578 KB)
+  lit: render   out/sprout-tom-kim/render.png  (358 ms)
+  glb sha256: 3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000 (expected 3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000, match True)
+  raw stats sha256: f43dbbde78725993d7488c0d7e27219865e4b069aa47b5a73c5daee3c98d04ab
+  projection sha256: 9776ad8174f88f91b7292db2afcb80871ff2afcbda7c3f0f743858b2dcd46e83 (expected 9776ad8174f88f91b7292db2afcb80871ff2afcbda7c3f0f743858b2dcd46e83, match True)
+
+== sprout-lily-kim
+$ ./forge build sprout-lily-kim --fast
+  first-pass exit: 0
+$ ./forge render sprout-lily-kim --fast --views front-level,side-level --ortho --flat --bg none --size 1024
+  first-pass exit: 0
+$ ./forge render sprout-lily-kim --fast --views front-level,side-level --ortho --bg none --size 1024
+  first-pass exit: 0
+  build line: sprout-lily-kim: 51,352 triangles, 0.374 x 1.067 x 0.31 m, built in 4941 ms
+  flat: flat     out/sprout-lily-kim/flat/  (2 views, 284 ms)
+  lit: glb      out/sprout-lily-kim/sprout-lily-kim.glb  (1900 KB)
+  lit: render   out/sprout-lily-kim/render.png  (379 ms)
+  glb sha256: fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d (expected fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d, match True)
+  raw stats sha256: ccee3306dd03da192d77eb4356bbaf1d97d0d5050bed74b8215801a8bdb79aea
+  projection sha256: 613ca8417caa5023f229ccc271c5798bbc97fe9ca464b2c2fde540d12d5658aa (expected 613ca8417caa5023f229ccc271c5798bbc97fe9ca464b2c2fde540d12d5658aa, match True)
+
+== First-pass anomaly
+stdout write to the log under /tmp/opencode failed with errno -122 EDQUOT; /tmp is a tmpfs mounted with usrquota. The asset output under the worktree was written correctly.
+errno: -122, syscall: 'write', code: 'UNKNOWN'
+Re-ran build, flat render and lit render for Grandma, Grandpa and Tom with logs inside the worktree out/ tree. Every command exited 0. The GLB hashes and projections were unchanged.
+
+== Result
+all_glb_match: True
+all_projection_match: True
+Main checkout for this track: (unchanged)
+Sprite verifier path (not used at T0): /tmp/opencode/verify-sprouts-art.mjs
+Projection script: /tmp/opencode/stable-stats-projection.mjs
+No customer-facing claim is made.
