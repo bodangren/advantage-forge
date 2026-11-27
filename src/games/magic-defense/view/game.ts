@@ -1,56 +1,207 @@
 /**
- * Magic Defense as a 3D cartridge game: the core decides everything; the driver (./driver.ts)
- * plays each event in order on the battle stage and the HUD, the HTML card holds the meaning and
- * the spell buttons, and the run is reported once to the host (results, outcome, evidence).
+ * Magic Defense as a 3D cartridge game on its own scene (./scene.ts, the picked look "c2"): the
+ * core decides everything; the driver (./driver.ts) plays each event in order. Skeleton mages on a
+ * far ridge throw fireballs that stop above the castles; each held fireball shows its Thai meaning;
+ * the student's avatar answers with a counter spell. The HTML card holds the meaning and the spell
+ * buttons, and the run is reported once to the host (results, outcome, evidence).
  */
+import * as THREE from 'three';
 import type { PracticeInput } from '../../../apk3d/contracts/index.js';
-import { roleHero } from '../../../apk3d/avatar/launch.js';
+import { Actor, burst, isAvatarBody, playerBody, projectile } from '../../../apk3d/stage/index.js';
 import type { Game3DContext, Game3DInstance } from '../../../apk3d/factory/index.js';
-import { playerBody } from '../../../apk3d/stage/index.js';
-import { BattleStage } from '../../shared/battle/stage3d.js';
-import { CASTER, createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput } from '../core/index.js';
-import { MagicDefensePlayer, type Presentation, type Sfx } from './driver.js';
+import { createMagicDefense, type HeldMissile, type MagicDefenseCommand, type MagicDefenseInput } from '../core/index.js';
+import { nextCommand } from '../qc/bot.js';
+import { MagicDefensePlayer, type EnemyShown, type Presentation, type Sfx } from './driver.js';
 import { MagicHud } from './hud.js';
+import { buildScene, placesOf, SCALES, SCENE_LAYOUT, SCENE_MODELS, SceneRig } from './scene.js';
 
-const PRESET_HEROES = ['knight', 'wizard', 'cleric'] as const;
 const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
+/** The part of the screen the card leaves free for the scene. */
+const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0, 1, 0.55];
+const FREE_WIDE: readonly [number, number, number, number] = [0, 0, 0.56, 1];
+const FIREBALL = 0xff8a2a;
+
+interface CastleView {
+  root: THREE.Group;
+  materials: { material: THREE.MeshStandardMaterial; color: THREE.Color }[];
+  top: THREE.Vector3;
+  ruined: boolean;
+}
+
+interface MissileView {
+  actor: Actor;
+  home: THREE.Vector3;
+  castle: number;
+  phase: number;
+}
 
 export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   if (Array.isArray(ctx.input)) throw new Error('Magic Defense needs a practice input.');
   const story: PracticeInput = ctx.input;
-  const stage = new BattleStage(ctx.stage);
-  const hud = new MagicHud(ctx.hud, stage, ctx.i18n, ctx.audio, ctx.host);
+  const stage = ctx.stage;
   const audio = ctx.audio;
+  const hud = new MagicHud(ctx.hud, stage, ctx.i18n, ctx.audio, ctx.host);
+  // The student's avatar stands in the foreground; the base model stands in when the session has none.
+  const avatarId = 'avatar-base';
+  const [, avatarBody] = await Promise.all([
+    stage.loader.preload(SCENE_MODELS.filter((m) => ctx.options.avatar === undefined || m !== avatarId).map((m) => stage.loader.modelPath(m))),
+    playerBody(stage.loader, ctx.options.avatar, avatarId, ctx.diagnostic),
+  ]);
   const portrait = (): boolean => ctx.composition.profile === 'compact';
-  // The student's avatar takes the party place of its class's role; the other two stay heroes.
-  const avatar = ctx.options.avatar;
-  const place = avatar ? roleHero(avatar.classId) : null;
-  await stage.load(() => undefined, avatar && place ? { place, body: playerBody(ctx.stage.loader, avatar, place, ctx.diagnostic) } : undefined);
-  for (const hero of PRESET_HEROES) {
-    if (hero === place) continue;
-    const look = ctx.options.looks[hero];
-    if (look && look !== 'default') void stage.setPreset(hero, look);
-  }
-  stage.setLayout(portrait());
-  stage.setFreeArea(true);
+  let free = portrait() ? FREE_PORTRAIT : FREE_WIDE;
 
   const sim = createMagicDefense(story as MagicDefenseInput, { seed: ctx.seed, helper: ctx.options.helper });
+  const places = placesOf(sim.state.castles.length);
+  buildScene(stage);
+
+  // ---------------------------------------------------------------- camera: the row of castles, side-on
+  stage.setRig(
+    new SceneRig(() => {
+      const { width, height } = stage.size;
+      return (width * (free[2] - free[0])) / Math.max(1, height * (free[3] - free[1]));
+    }),
+  );
+  stage.setFreeArea(free);
+  const cam = SCENE_LAYOUT.camera;
+  stage.pose.pos.set(cam.position[0], cam.position[1], cam.position[2] + 8);
+  stage.pose.look.set(...cam.target);
+  stage.pose.fov = cam.fov;
+
+  // ---------------------------------------------------------------- the castles
+  const rampart = stage.loader.get(stage.loader.modelPath('rampart'))!;
+  const castles: CastleView[] = places.castles.map(([x, y, z]) => {
+    const root = new THREE.Group();
+    const model = rampart.scene.clone();
+    const materials: CastleView['materials'] = [];
+    model.traverse((node) => {
+      if (!(node instanceof THREE.Mesh)) return;
+      node.castShadow = true;
+      node.receiveShadow = true;
+      const own = (Array.isArray(node.material) ? node.material : [node.material]).map((m: THREE.Material) => {
+        const copy = m.clone() as THREE.MeshStandardMaterial;
+        materials.push({ material: copy, color: copy.color.clone() });
+        return copy;
+      });
+      node.material = Array.isArray(node.material) ? own : own[0]!;
+    });
+    model.scale.setScalar(SCALES.castle);
+    root.add(model);
+    root.position.set(x, y, z);
+    stage.scene.add(root);
+    return { root, materials, top: new THREE.Vector3(x, y + 3.67 * SCALES.castle, z), ruined: false };
+  });
+
+  /** A castle in ruins sinks and darkens; a standing castle stands full and bright. */
+  function setCastles(hearts: readonly number[]): void {
+    hearts.forEach((h, i) => {
+      const castle = castles[i];
+      if (!castle) return;
+      const ruined = h <= 0;
+      if (ruined === castle.ruined) return;
+      castle.ruined = ruined;
+      castle.root.scale.set(1, ruined ? 0.4 : 1, 1);
+      for (const { material, color } of castle.materials) material.color.copy(color).multiplyScalar(ruined ? 0.4 : 1);
+    });
+  }
+
+  function flashCastle(i: number, seconds = 0.5): Promise<void> {
+    const castle = castles[i];
+    if (!castle) return Promise.resolve();
+    return stage.timeline.tween(seconds, (u) => {
+      for (const { material } of castle.materials) {
+        material.emissive.setRGB(1 - u, 0.25 * (1 - u), 0);
+        material.emissiveIntensity = 0.8;
+      }
+    }).then(() => {
+      for (const { material } of castle.materials) material.emissive.setRGB(0, 0, 0);
+    });
+  }
+
+  // ---------------------------------------------------------------- the avatar
+  const [ax, ay, az] = places.avatar;
+  const avatar = stage.addActor(new Actor(avatarId, avatarBody, stage.timeline, { scale: SCALES.avatar }));
+  avatar.placeAt(ax, ay, az, 0);
+  const look = isAvatarBody(avatarBody) ? undefined : ctx.options.looks[avatarId];
+  if (look && look !== 'default') void stage.loader.texture(stage.loader.presetPath(avatarId, look)).then((tex) => avatar.setMap(tex)).catch(() => undefined);
+  const avatarHand = (): THREE.Vector3 => new THREE.Vector3(ax, ay + 0.62, az + 0.1);
+
+  // ---------------------------------------------------------------- the mages and the missiles
+  const mageGltf = stage.loader.get(stage.loader.modelPath('skeleton-mage'))!;
+  const fireGltf = stage.loader.get(stage.loader.modelPath('fireball'))!;
+  const mages = new Map<string, Actor>();
+  const missiles = new Map<string, MissileView>();
+  const vec = (v: readonly [number, number, number]): THREE.Vector3 => new THREE.Vector3(v[0], v[1], v[2]);
+  const mageHand = (lane: number): THREE.Vector3 => vec(places.mages[lane]!).add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0.3));
+  stage.onFrame((_dt, time) => {
+    for (const m of missiles.values()) m.actor.root.position.y = m.home.y + Math.sin(time * 2.2 + m.phase) * 0.07;
+  });
+
+  /** Grows an actor from nothing to its size (the root scale is a factor on the model scale). */
+  const grow = (actor: Actor, seconds: number): Promise<void> =>
+    stage.timeline.tween(seconds, (u) => actor.root.scale.setScalar(Math.max(0.001, u)));
+
+  const dropMissile = (enemyId: string): void => {
+    const m = missiles.get(enemyId);
+    if (!m) return;
+    missiles.delete(enemyId);
+    hud.removeMissile(enemyId);
+    stage.removeActor(m.actor);
+  };
+
+  const clearMissiles = (): void => {
+    for (const id of [...missiles.keys()]) dropMissile(id);
+    hud.clearMissiles();
+  };
+
+  const tagPoint = (m: MissileView) => () => stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
+
   let pending: Promise<void> = Promise.resolve();
   let player: MagicDefensePlayer | null = null;
 
   const presentation: Presentation = {
-    setCastles: (c, max) => hud.setCastles(c, max),
+    setCastles: (c, max) => {
+      hud.setCastles(c, max);
+      setCastles(c);
+    },
     setMana: (v, max) => hud.setMana(v, max),
     setProgress: (wave, count, done, size) => hud.setProgress(wave, count, done, size),
     async spawnWave(_wave, _count, enemies) {
-      hud.clearMissile();
+      clearMissiles();
+      for (const mage of mages.values()) stage.removeActor(mage);
+      mages.clear();
       audio.music('battle');
       audio.play('spawn');
-      const spawn = stage.spawn(enemies.map((e) => ({ id: e.id, kind: e.kind, hp: 1, maxHp: 1, defeated: false })));
-      await Promise.all([hud.banner(null, hud.label('intro'), '', 2.2), spawn]);
+      const entrances = enemies.map(async (e, i) => {
+        const mage = stage.addActor(new Actor('skeleton-mage', mageGltf, stage.timeline, { scale: SCALES.mage, phase: i * 0.4 }));
+        const at = places.mages[e.lane]!;
+        mage.placeAt(at[0], at[1], at[2], 0);
+        mage.root.scale.setScalar(0.001);
+        mages.set(e.id, mage);
+        await stage.timeline.wait(i * 0.3);
+        await grow(mage, 0.45);
+      });
+      await Promise.all([hud.banner(null, hud.label('intro'), '', 2.2), ...entrances]);
     },
-    // Phase 2 adds held missiles. This view still shows only the active meaning through showRound.
-    async throwMissile() {},
+    async throwMissile(missile: HeldMissile, enemy: EnemyShown) {
+      const mage = mages.get(enemy.id);
+      const throwing = mage?.play('attack', 0.5, 1.4);
+      await throwing?.hit;
+      audio.play('whoosh');
+      const [cx, , cz] = places.castles[missile.castle]!;
+      const home = new THREE.Vector3(cx, SCENE_LAYOUT.missileHeight, cz);
+      const actor = stage.addActor(new Actor('fireball', fireGltf, stage.timeline, { idle: 'fly', scale: SCALES.fireball, phase: missile.castle * 0.3 }));
+      const from = mageHand(missile.castle);
+      actor.placeAt(from.x, from.y, from.z, 0);
+      const view: MissileView = { actor, home, castle: missile.castle, phase: missile.castle * 1.7 };
+      missiles.set(enemy.id, view);
+      await stage.timeline.tween(0.8, (u) => {
+        actor.root.position.lerpVectors(from, home, u);
+        actor.root.position.y += Math.sin(u * Math.PI) * 1;
+        actor.root.scale.setScalar(0.6 + 0.4 * u);
+      });
+      actor.root.scale.setScalar(1);
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view));
+    },
     showRound(r, cast) {
       hud.showRound(r, cast);
     },
@@ -58,31 +209,70 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     markCast: (choice, correct) => hud.markCast(choice, correct),
     async castSpell(enemy, correct) {
       audio.play('whoosh');
+      const target = missiles.get(enemy.id);
+      const at = target ? target.home.clone() : vec(places.castles[0]!).add(new THREE.Vector3(0, SCENE_LAYOUT.missileHeight, 0));
+      avatar.yaw = THREE.MathUtils.clamp((at.x - ax) * 14, -55, 55);
+      const cast = avatar.play('cast', 0.55, 1.2);
+      await cast.hit;
       if (!correct) {
-        await stage.heroMiss(CASTER, enemy.id);
+        // The spell goes wide and fizzles beside the missile.
+        await projectile(stage, avatarHand(), at.clone().add(new THREE.Vector3(1.0, 0.5, 0)), 0x9ac8ff, 0.42, 0.5);
+        await cast.done;
+        avatar.yaw = 0;
         return;
       }
-      const move = stage.heroAttack(CASTER, enemy.id, 'attack2');
-      await move.hit;
+      await projectile(stage, avatarHand(), at, 0x7ad0ff, 0.42, 0.5);
       audio.play('hit');
-      pending = move.done;
-      await stage.enemyHit(enemy.id);
+      void burst(stage, at, FIREBALL, 24, 1.4);
+      dropMissile(enemy.id);
+      const mage = mages.get(enemy.id);
+      pending = Promise.all([cast.done, mage?.play('hit', 0.5, 1.2).done]).then(() => {
+        avatar.yaw = 0;
+      });
+      void mage?.flash(0xffffff, 0.25);
     },
-    async castleHit(enemy, hero) {
-      await stage.enemyAttack(enemy.id, hero as 'knight' | 'wizard' | 'cleric');
-      hud.popup(hero, hud.label('castleHit'), '', 1.2);
+    async castleHit(enemy, _hero, castle, health) {
+      const view = missiles.get(enemy.id);
+      const castleTop = castles[castle]?.top ?? view?.home ?? new THREE.Vector3();
+      if (view) {
+        const from = view.home.clone();
+        view.phase = 0;
+        await stage.timeline.tween(0.35, (u) => view.actor.root.position.lerpVectors(from, castleTop, u * u));
+        audio.play('hit');
+        void burst(stage, castleTop, FIREBALL, 20, 1.2);
+      }
+      stage.shake(0.16, 0.3);
+      void flashCastle(castle);
+      hud.popup(stage.screenOfPoint(castleTop.clone().add(new THREE.Vector3(0, 0.6, 0))), hud.label('castleHit'), '');
+      if (health <= 0) {
+        dropMissile(enemy.id);
+      } else if (view) {
+        // The meaning stays in play: a new fireball forms above the castle.
+        view.actor.root.position.copy(view.home);
+        await grow(view.actor, 0.4);
+      }
     },
     rest: () => hud.banner('rest', '', '', 2.4),
-    storm: () => hud.banner('storm', '', '', 1.8),
+    async storm() {
+      for (const castle of castles) void burst(stage, castle.top, 0xffe27a, 18, 1.4);
+      await hud.banner('storm', '', '', 1.8);
+    },
     async clearWave(enemies) {
-      await Promise.all(enemies.map((e) => stage.enemyDefeated(e.id)));
-      hud.clearMissile();
+      clearMissiles();
+      const falls = enemies.map(async (e) => {
+        const mage = mages.get(e.id);
+        if (!mage) return;
+        await mage.play('death', 1, 1).done;
+        await stage.timeline.tween(0.4, (u) => mage.root.scale.setScalar(Math.max(0.001, 1 - u)));
+      });
+      await Promise.all(falls);
     },
     cardPopup: (text) => hud.popupOver(text),
     sfx: (name) => audio.play(SFX[name]),
     async victory() {
       audio.music('calm');
-      await Promise.all([stage.victory(), hud.banner('victory', '', '', 2.2)]);
+      void avatar.play('victory', 0.8, 1).done;
+      await hud.banner('victory', '', '', 2.2);
     },
     settle: () => pending,
   };
@@ -97,21 +287,32 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     resume: () => undefined,
     resize: () => undefined,
     recompose: (c) => {
-      stage.setLayout(c.profile === 'compact');
-      stage.setFreeArea(true);
+      free = c.profile === 'compact' ? FREE_PORTRAIT : FREE_WIDE;
+      stage.setFreeArea(free);
     },
     captureResponsiveState: () => null,
     restoreResponsiveState: () => undefined,
     setMuted: () => undefined,
     destroy: async () => {
       player?.destroy();
+      clearMissiles();
       hud.dispose();
       delete (window as unknown as { __apk3dGame?: unknown }).__apk3dGame;
     },
     test: {
       state: () => sim.state,
-      dispatch: (command) => void player?.play(sim.dispatch(command as MagicDefenseCommand)),
+      dispatch: (command) => {
+        if (!command || typeof command !== 'object' || !player || player.isBusy) return;
+        void player.play(sim.dispatch(command as MagicDefenseCommand));
+      },
       tick: () => undefined,
+      auto: () => {
+        if (!player || player.isBusy || player.finished) return false;
+        const command = nextCommand(sim.state);
+        if (!command) return false;
+        void player.play(sim.dispatch(command));
+        return true;
+      },
     },
   };
 }

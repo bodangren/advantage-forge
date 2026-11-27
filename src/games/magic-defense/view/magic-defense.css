@@ -1,4 +1,4 @@
-/* Magic Defense 3D: the missile label over the caster, the spell buttons of the kit card, the storm button. */
+/* Magic Defense 3D: the Thai meaning over each held missile, the spell buttons of the kit card, the storm button. */
 .md-tag {
   position: absolute;
   transform: translate(-50%, -100%);
@@ -20,6 +20,11 @@
 .md-tag b {
   font-size: 18px;
   line-height: 1.15;
+}
+.md-tag.active {
+  border-color: #ffd84a;
+  background: rgba(60, 30, 20, 0.95);
+  box-shadow: 0 0 14px rgba(255, 170, 60, 0.7);
 }
 .md-tag.failed {
   border-color: #e0452f;

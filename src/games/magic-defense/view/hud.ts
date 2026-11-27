@@ -1,13 +1,13 @@
 /**
  * The Magic Defense overlay on the kit HUD: the status bar (wave, courage, story, sound), the
- * missile label over the casting enemy, banners, popups, and the card that holds the meaning to find.
+ * Thai meaning of each held missile over its castle, banners, popups, and the card that holds the meaning to find.
  * Every text comes from the game's catalog scope. Nothing here is timed.
  */
 import type { ScopedI18n } from '../../../apk3d/contracts/index.js';
 import type { AudioBus } from '../../../apk3d/audio/index.js';
 import type { HostServices } from '../../../apk3d/factory/index.js';
 import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk3d/hud/index.js';
-import type { BattleStage } from '../../shared/battle/stage3d.js';
+import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
 import './magic-defense.css';
 
@@ -20,7 +20,7 @@ export class MagicHud {
 
   constructor(
     private readonly root: HudRoot,
-    private readonly stage: BattleStage,
+    private readonly stage: Stage3D,
     private readonly i18n: ScopedI18n,
     private readonly audio: AudioBus,
     host: HostServices,
@@ -48,10 +48,6 @@ export class MagicHud {
     return this.t(key);
   }
 
-  monsterName(kind: string): string {
-    return this.i18n.t(`monsters.${kind}`);
-  }
-
   setProgress(wave: number, count: number, done: number, size: number): void {
     this.status.querySelector('[data-place]')!.textContent = this.t('progress', { wave, count, done, size });
   }
@@ -70,19 +66,36 @@ export class MagicHud {
     b.classList.toggle('ready', value >= max);
   }
 
-  // ---------------------------------------------------------------- the missile over the caster
+  // ---------------------------------------------------------------- the held missiles
 
-  /** Puts the meaning of the missile over the enemy that cast it. */
-  setMissile(round: Round): void {
-    this.clearMissile();
+  /** Shows the meaning of a held missile over its place (`where` gives the screen point every frame). */
+  addMissile(key: string, prompt: string, where: () => { x: number; y: number; visible: boolean }): void {
+    this.removeMissile(key);
     const el = document.createElement('div');
-    el.className = `md-tag ${hasThai(round.prompt) ? 'th' : ''}`;
-    el.innerHTML = `<small>${esc(this.t('missile'))}</small><b class="${hasThai(round.prompt) ? 'th' : ''}">${esc(round.prompt)}</b>`;
-    this.tags.set(round.enemyId, el);
-    this.root.anchor(el, () => this.stage.screenOf(round.enemyId, 1.3), { spread: true });
+    const thai = hasThai(prompt);
+    el.className = `md-tag ${thai ? 'th' : ''}`;
+    el.innerHTML = `<b class="${thai ? 'th' : ''}">${esc(prompt)}</b>`;
+    this.tags.set(key, el);
+    this.root.anchor(el, where, { spread: true });
   }
 
-  clearMissile(): void {
+  removeMissile(key: string): void {
+    const el = this.tags.get(key);
+    if (!el) return;
+    this.root.unanchor(el);
+    this.tags.delete(key);
+  }
+
+  /** The tag of the active missile (the one the card asks about) shows its label and a bright frame. */
+  setActive(key: string | null): void {
+    for (const [k, el] of this.tags) {
+      el.classList.toggle('active', k === key);
+      el.querySelector('small')?.remove();
+      if (k === key) el.insertAdjacentHTML('afterbegin', `<small>${esc(this.t('missile'))}</small>`);
+    }
+  }
+
+  clearMissiles(): void {
     for (const el of this.tags.values()) this.root.unanchor(el);
     this.tags.clear();
   }
@@ -92,7 +105,7 @@ export class MagicHud {
   /** The meaning to find, and one button per spell word. */
   showRound(round: Round, cast: (choice: number) => void): void {
     const t = this.t;
-    this.setMissile(round);
+    this.setActive(round.enemyId);
     const thai = hasThai(round.prompt);
     const buttons = round.choices
       .map((c) => `<button class="opt md-spell" data-choice="${c.index}" ${c.blocked ? 'disabled' : ''}>${esc(c.term)}</button>`)
@@ -117,10 +130,12 @@ export class MagicHud {
   async markCast(choice: number, correct: boolean): Promise<void> {
     const card = this.root.card;
     card.el.querySelector<HTMLElement>(`[data-choice="${choice}"]`)?.classList.add(correct ? 'right' : 'wrong');
-    for (const el of this.tags.values()) el.classList.add(correct ? 'right' : 'failed');
+    const active = [...this.tags.values()].find((el) => el.classList.contains('active'));
+    active?.classList.add(correct ? 'right' : 'failed');
+    if (!correct) setTimeout(() => active?.classList.remove('failed'), 900);
     if (correct) await feedback(card, true, `<b>${esc(this.t('right'))}</b>`);
     else await feedback(card, false, esc(this.t('blocked')));
-    await this.stage.kit.timeline.wait(correct ? 0.5 : 0.8);
+    await this.stage.timeline.wait(correct ? 0.5 : 0.8);
   }
 
   // ---------------------------------------------------------------- messages
@@ -129,8 +144,8 @@ export class MagicHud {
     return this.root.banner.show(key ? this.t(`${key}.title`) : title, key ? this.t(`${key}.text`) : text, seconds);
   }
 
-  popup(actorId: string, text: string, kind: PopKind = '', lift = 1.4): void {
-    this.root.popup(this.stage.screenOf(actorId, lift), text, kind);
+  popup(at: { x: number; y: number; visible: boolean }, text: string, kind: PopKind = ''): void {
+    this.root.popup(at, text, kind);
   }
 
   /** A popup over the middle of the card. */
@@ -141,7 +156,7 @@ export class MagicHud {
   }
 
   dispose(): void {
-    this.clearMissile();
+    this.clearMissiles();
     this.status.remove();
     this.root.card.hide();
   }
