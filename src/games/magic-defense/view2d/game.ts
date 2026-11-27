@@ -1,23 +1,27 @@
 /**
  * Magic Defense in 2D (Phaser): the fallback for old phones and the renderer a player may choose.
  * The same core decides everything (../core) and the same driver plays the events (../view/driver.ts);
- * this view gives the driver a Phaser presentation: the baked vault hall with the forge sprites of
- * the `primary-chibi-2d` pack (the hall and the sprites of Monster Encounters), a missile label over
- * the casting enemy, and the paper card (`Card2D`) that holds the meaning and the spell buttons. Nothing is
- * timed. On a phone the battle is above the card; on a wide screen, beside it.
+ * this view gives the driver a Phaser presentation on the same scene as the 3D view (../view/scene.ts,
+ * the picked look "c2"): the baked plain and ridge, the castles, the skeleton mages with their
+ * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. Each held fireball has
+ * a tag with its Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
+ * buttons. Nothing is timed. On a phone the scene is above the card; on a wide screen, beside it.
  */
 import type * as Phaser from 'phaser';
 import { preloadAssetBindings, type PracticeInput } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
+import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
 import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, type Rect } from '../../../apk3d/view2d/index.js';
-import { BattleStage2D, partyPlayer2D } from '../../shared/battle/stage2d.js';
-import { CASTER, createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type HeroId, type Round } from '../core/index.js';
+import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
 import { FILES_2D } from '../manifest.js';
 import strings from '../strings.en.js';
 import { MagicDefensePlayer, type Presentation, type Sfx } from '../view/driver.js';
+import { SCENE_LAYOUT } from '../view/scene.js';
+import { nextCommand } from '../qc/bot.js';
 import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
+import { MissileStage2D } from './scene2d.js';
 
 const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
 
@@ -29,6 +33,8 @@ export interface MagicDefense2DTest {
   busy(): boolean;
   dispatch(command: unknown): void;
   tick(): void;
+  /** QC only: plays one correct move when the game waits for input; true when it moved. */
+  auto(): boolean;
 }
 
 export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, unknown>> {
@@ -37,8 +43,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const i18n = ctx.i18n ?? createI18n([strings]).scope('magicDefense');
   const t = i18n.scope('hud').t;
   const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
-  /** The student in the party when the session has an avatar (the figure loads while the pack loads). */
-  const partyPlayer = partyPlayer2D(ctx);
+  /** The student's own figure when the session has an avatar (it loads while the pack loads). */
+  const figure = playerFigure(ctx);
   const edition = ctx.edition;
   const seed = ctx.seed ?? Date.now() >>> 1;
   const needed = FILES_2D.filter((id) => edition.bindings[id]);
@@ -62,9 +68,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const top = 66;
     const battle: Rect = portrait ? { x: 0, y: top, width: W, height: H * 0.6 - top } : { x: 0, y: top, width: W * 0.56, height: H - top };
     const cardArea: Rect = portrait ? { x: 10, y: H * 0.5, width: W - 20, height: H * 0.5 - 10 } : { x: W * 0.56 + 6, y: top, width: W * 0.44 - 16, height: H - top - 8 };
-    scene.cameras.main.setBackgroundColor('#0c1118');
-    const stage = new BattleStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, partyPlayer);
-    const headOf = (id: string, lift = 1.4) => stage.headOf(id, lift);
+    scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.sunset.skyHorizon);
+    const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
+    const stage = new MissileStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, sim.state.castles.length, figure);
 
     // ---------------------------------------------------------------- HUD
     const status = new StatusBar2D(scene, t('place'));
@@ -83,20 +89,18 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     let awaiting: 'round' | null = null;
     audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
 
-    // The missile label over the casting enemy, kept over its head every frame.
+    // The Thai meaning of each held missile, kept over its fireball every frame.
     const labels = new Map<string, Phaser.GameObjects.Container>();
     const clearLabels = (): void => {
       for (const s of labels.values()) s.destroy();
       labels.clear();
     };
-    const setLabel = (round: Round): void => {
-      clearLabels();
-      labels.set(round.enemyId, tag(scene, round.prompt, 18, COLORS.tagFill, 0xb88cff).setDepth(17_000));
-    };
     let round: Round | null = null;
+    const markActive = (): void => {
+      for (const [id, label] of labels) label.setScale(round && id === round.enemyId ? 1.12 : 1);
+    };
 
     // ---------------------------------------------------------------- the game
-    const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
     let player: MagicDefensePlayer | null = null;
     let stormReady = false;
     let pending: Promise<void> = Promise.resolve();
@@ -104,6 +108,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const presentation: Presentation = {
       setCastles: (castles, max) => {
         hearts = castles.map((h) => `${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}`).join('  ');
+        stage.setCastles(castles);
         drawStatus();
       },
       setMana: (v, max) => {
@@ -117,16 +122,20 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       },
       async spawnWave(_wave, _count, enemies) {
         clearLabels();
-        stage.setEnemies([]);
         audio.music('battle');
         audio.play('spawn');
-        await Promise.all([banner(scene, t('intro'), '', 2.2), stage.spawn(enemies.map((e) => ({ id: e.id, kind: e.kind })))]);
+        await Promise.all([banner(scene, t('intro'), '', 2.2), stage.spawn(enemies)]);
       },
-      // Phase 2 adds held missiles. This view still shows only the active meaning through showRound.
-      async throwMissile() {},
+      async throwMissile(missile, enemy) {
+        audio.play('whoosh');
+        await stage.throwMissile(enemy.id, missile.castle);
+        labels.get(enemy.id)?.destroy();
+        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff).setDepth(17_000));
+        markActive();
+      },
       showRound(r, cast) {
         round = r;
-        setLabel(r);
+        markActive();
         card.begin();
         card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
         card.line(r.prompt, 30);
@@ -144,29 +153,35 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         if (correct) await card.feedback(true, `<b>${t('right')}</b>`);
         else await card.feedback(false, t('blocked'));
         await stage.wait(correct ? 0.5 : 0.8);
+        if (!correct && label) recolorTag(label, COLORS.tagFill, 0xb88cff);
       },
       async castSpell(enemy, correct) {
         audio.play('whoosh');
-        if (!correct) {
-          await stage.heroMiss(CASTER, enemy.id);
-          return;
+        await stage.castSpell(enemy.id, correct);
+        if (correct) {
+          audio.play('hit');
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
         }
-        const move = stage.heroAttack(CASTER, enemy.id, 'attack2');
-        await move.hit;
-        audio.play('hit');
-        pending = move.done;
-        await stage.enemyHit(enemy.id);
       },
-      async castleHit(enemy, hero) {
-        await stage.enemyAttack(enemy.id, hero as HeroId);
-        const at = headOf(hero, 1.2);
+      async castleHit(enemy, _hero, castle, health) {
+        await stage.hitCastle(enemy.id, castle, health);
+        audio.play('hit');
+        const at = stage.castlePoint(castle, 1.9);
         popup(scene, at.x, at.y, t('castleHit'), '', 17_800);
+        if (health <= 0) {
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
+        }
       },
       rest: () => banner(scene, t('rest.title'), t('rest.text'), 2.4),
-      storm: () => banner(scene, t('storm.title'), t('storm.text'), 1.8),
+      async storm() {
+        stage.storm();
+        await banner(scene, t('storm.title'), t('storm.text'), 1.8);
+      },
       async clearWave(enemies) {
-        await Promise.all(enemies.map((e) => stage.enemyDefeated(e.id)));
         clearLabels();
+        await stage.clearWave(enemies.map((e) => e.id));
       },
       cardPopup: (value) => popup(scene, cardArea.x + cardArea.width / 2, cardArea.y + 40, value, 'good', 19_500),
       sfx: (name) => audio.play(SFX[name]),
@@ -185,8 +200,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       last = time;
       stage.update(dt);
       for (const [id, label] of labels) {
-        const at = headOf(id, 1.3);
-        label.setPosition(at.x, at.y - 18);
+        const at = stage.missilePoint(id);
+        if (at) label.setPosition(at.x, at.y);
       }
     };
     const hook: MagicDefense2DTest = {
@@ -194,8 +209,18 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       card: () => ({ awaiting, targets: card.targets }),
       size: () => ({ width: W, height: H }),
       busy: () => player?.isBusy ?? false,
-      dispatch: (command) => void player?.play(sim.dispatch(command as MagicDefenseCommand)),
+      dispatch: (command) => {
+        if (!command || typeof command !== 'object' || !player || player.isBusy) return;
+        void player.play(sim.dispatch(command as MagicDefenseCommand));
+      },
       tick: () => undefined,
+      auto: () => {
+        if (!player || player.isBusy || player.finished) return false;
+        const command = nextCommand(sim.state);
+        if (!command) return false;
+        void player.play(sim.dispatch(command));
+        return true;
+      },
     };
     const qc = window as unknown as { __apk3dView2d?: MagicDefense2DTest };
     qc.__apk3dView2d = hook;
