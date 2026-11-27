@@ -788,6 +788,39 @@ frames, updates the design, and sends the report.
     three sizes logged one wrong cast, a storm, `diagnostics none`, and `errors none`. Logs:
     `green-r6-qc-3d.log` and `green-r6-qc-2d.log`.
   - No committed Red test or Phase 1 core file changed. No shared source file changed.
+- [x] Task: Pin adversarial/UX gaps — avatar fallback, 3D key suppression, 2D answers, Thai wrap (Red). Test commit: pending (this commit).
+  Owned paths: `tests/games/magic-defense/views-adversarial.test.ts` (new) and this plan.
+  Adversarial (ADV-V1 avatar-base fallback, ADV-V2 3D key cast) and UX browser review (F1 = ADV-V2,
+  F2 answer targets, F3 Thai wrap) fail at a0bc6183. Pin with failing tests: (1) neutral silhouette
+  fallback when avatar-base assets are missing in both views; (2) 3D keyboard suppression while
+  paused/reader open with restore; (3) native DOM 2D answer buttons, 44 CSS px, keyboard
+  operable; (4) Thai no-mid-word-break wrap plus mage-clear placement for the longest label at
+  390x844, 844x390, 1280x720. Cheap guards for ADV-V4 (independent hero list). ADV-V3, ADV-V5,
+  UX F4-F7 go to tech debt. Tests only; no `src/` edit.
+  - Red evidence (2026-11-27, role `measure-mid-red`, role base `a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159`,
+    phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`).
+  - Command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout
+    -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+    tests/apk3d/budget.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed, 12 passed (13)`.
+    `Tests: 14 failed, 277 passed (291)`. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r6-vitest.log` (not committed).
+  - Every failure is an `AssertionError` (14 occurrences). No failure is a `TypeError` or a
+    collection error, and no unhandled rejection remains. All other selected tests pass.
+  - The 14 failing cases: V1 playerBody fallback unit + base-load guard; V1 2D missing-base and
+    missing-sheets fallback units; F1 pause/resume implemented, HUD suppression, cast guard, and
+    the Enter-suppression unit; F2 DOM answers with names and 44px, click activation, and the
+    keyboard unit; F3 no-mid-word-break wrap and mage-clear placement.
+  - Prettier check exit 0 on the new test file (`plan.md` keeps its pre-existing drift).
+  - Type check: exit 2, 51 total diagnostics (the Red baseline), 0 owned. Raw log:
+    `measure/runs/game_magic_defense_rebuild_20261029/red-views-r6-tsc.log` (not committed).
+  - Tech debt (no failing tests left behind): ADV-V3 2D rotation recompose on orientation change;
+    ADV-V5 QC assertions for heart loss, castle restoration, and fail-on-errors/diagnostics;
+    UX F4 c2-vs-live composition note, F5 2D composition and blank orange area, F6 feedback card
+    viewport escape, F7 strategy section 11 refresh. ADV-V6 is covered by the F2 DOM-answer pins.
+- [~] Task: Fix the adversarial/UX blockers (Green). Routed from ADV-V1, ADV-V2/F1, F2, F3; the
+  orchestrator owns the fix brief. Owned paths: `src/games/magic-defense/view/` and `view2d/`,
+  `src/apk3d/stage/avatar.ts`, `src/apk3d/view2d/card2d.ts` (shared: extend, do not regress other
+  games), and the browser evidence (pause without reader, both phone sizes, longest Thai label).
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
