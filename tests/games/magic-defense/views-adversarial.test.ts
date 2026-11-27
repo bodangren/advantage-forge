@@ -709,6 +709,8 @@ describe('UX F2: 2D answers are native DOM buttons with a 44 CSS px minimum', ()
         () => ({ x: 10, y: 400, width: 370, height: 230 }),
         () => undefined,
         'bottom',
+        18_000,
+        { nativeAnswers: true },
       );
       const prompt = 'ความหมายยาว';
       card.begin();
