@@ -23,7 +23,7 @@ A book passes only when every script row passes and the judge agrees.
 
 ## Phase 1: the 9 layer repairs
 
-- [~] Task 1: Layer repair of `quest-6.1-headroom-repair` (Quest 6.1).
+- [ ] Task 1: Layer repair of `quest-6.1-headroom-repair` (Quest 6.1).
   - Done-when: `results/cover-wide-Quest-6.1-r5-1920x1280.png` holds the picture, every script
     check passes, the judge agrees, and the total spend stays at or under 1.00 USD.
   - Evidence:
@@ -51,7 +51,7 @@ A book passes only when every script row passes and the judge agrees.
   - Done-when: `results/cover-wide-Adventure-9.2-r5-1920x1280.png` holds the picture, every
     script check passes, the judge agrees, and the total spend stays at or under 1.00 USD.
   - Evidence:
-- [ ] Task 8: Layer repair of `quest-5-headroom-repair` (Quest 5).
+- [~] Task 8: Layer repair of `quest-5-headroom-repair` (Quest 5).
   - Done-when: `results/cover-wide-Quest-5-r5-1920x1280.png` holds the picture, every script
     check passes, the judge agrees, and the total spend stays at or under 1.00 USD.
   - Evidence:
