@@ -21,7 +21,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 - [~] **Track: Primary Advantage covers, levels 5 to 9: the layer repair of the fox (r5)**
   *Link: [./tracks/asset_covers_l5_9_layers_r5_20261129/](./tracks/asset_covers_l5_9_layers_r5_20261129/)*
-  *PM GO 2026-11-29 01:40, the 7 books that still fail; the cover fix stop rises to 1.00 USD.*
+  *PM GO 2026-11-29 03:40, all 9 books under request r3; the cover fix stop is 1.00 USD.*
 
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
