@@ -11,6 +11,7 @@
 //
 // The old area of the result holds the old picture with one direct resample, so the mean absolute
 // difference over that area stays at zero.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
@@ -72,7 +73,7 @@ export const placementOf = (row) => {
   if (row.operation === 'crop') {
     // The old picture moves down by D rows and the bottom D rows of the source are cut.
     const D = row.sky_extension_D_wide_px;
-    return { x: 0, y: D, scale: 1, width: tw, height: th - D };
+    return { x: 0, y: D, scale: 1, width: tw, height: th - D, crop: th - D };
   }
   const place = row.machineChecks.unchanged_area.old_picture_placed_at;
   return {
@@ -91,11 +92,22 @@ export const placementOf = (row) => {
 export const buildResult = async (sourcePath, row, variant) => {
   const [tw, th] = row.machineChecks.size_px;
   const place = placementOf(row);
-  const scaled = await sharp(sourcePath)
-    .removeAlpha()
-    .resize(place.width, place.height, { kernel: 'lanczos3' })
-    .png()
-    .toBuffer();
+  // The old picture is scaled with the resampler of the placement check, so the old area of the
+  // result and the old picture of the source match under the check.
+  const scaledPath = join(
+    ROOT,
+    'out/primary-covers/headroom/scaled-' + place.width + 'x' + place.height + '.png',
+  );
+  execFileSync('python3', [
+    '-I',
+    'scripts/cover-headroom-scale.py',
+    resolve(sourcePath),
+    scaledPath,
+    String(place.width),
+    String(place.height),
+    ...(place.crop ? [String(place.crop)] : []),
+  ]);
+  const scaled = await sharp(scaledPath).removeAlpha().png().toBuffer();
   const { data, info } = await sharp(scaled).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const sw = info.width;
   const sh = info.height;
@@ -195,12 +207,27 @@ export const foxMove = async (row, file, up, work) => {
       }
     }
   }
-  // Keep the largest connected group: the fox, not the grass and the rocks.
+  // The group of the fox: the seed sits at the ear tip of the fox, and the group that holds the
+  // seed is the fox. The largest group is not used: the sand or the rock can be larger.
   const label = new Int32Array(w * h).fill(-1);
   let best = { size: 0, id: -1 };
   let next = 0;
   const stack = [];
-  for (let start = y0 * w + x0; start < y1 * w + x1; start++) {
+  const seedX = Math.round(x0 + (x1 - x0) * 0.45);
+  const seedY = Math.round(headTop + 12);
+  let seed = -1;
+  let seedDistance = 1e9;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      if (!mask[y * w + x]) continue;
+      const d = (x - seedX) * (x - seedX) + (y - seedY) * (y - seedY);
+      if (d < seedDistance) {
+        seedDistance = d;
+        seed = y * w + x;
+      }
+    }
+  }
+  for (const start of seed >= 0 ? [seed] : []) {
     if (!mask[start] || label[start] >= 0) continue;
     const id = next++;
     let size = 0;

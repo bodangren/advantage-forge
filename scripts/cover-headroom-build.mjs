@@ -33,11 +33,10 @@ export const unchangedDifference = async (sourcePath, resultPath, row) => {
   const place = placementOf(row);
   const scaledW = place.width;
   const scaledH = place.height;
-  const source = await sharp(sourcePath)
-    .removeAlpha()
-    .resize(scaledW, scaledH, { kernel: 'lanczos3' })
-    .raw()
-    .toBuffer();
+  // The old picture is compared with the scaled file of the build, so the number shows what the
+  // fox move changed and not the difference of two resamplers.
+  const scaledPath = join(ROOT, 'out/primary-covers/headroom/scaled-' + scaledW + 'x' + scaledH + '.png');
+  const source = await sharp(scaledPath).removeAlpha().raw().toBuffer();
   const result = await sharp(resultPath)
     .removeAlpha()
     .extract({ left: place.x, top: place.y, width: scaledW, height: scaledH })
