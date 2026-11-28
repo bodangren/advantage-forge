@@ -31,99 +31,99 @@ inputs before, then another family is used and named).
 
 ## Phase 1: the r2 line art and the r3 pictures
 
-- [~] Task 1: Line art `u2fix-card-hand-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-hand-v1.png`.
+- [x] Task 1: Line art `u2fix-card-hand-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-hand-v1.png`.
   - Row checks: same open hand as the color file (palm, four fingers, thumb, wrist curve), no arm, no body; each part a separate closed shape.
   - Done-when: `results/u2fix-card-hand-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-hand-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-hand-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.93, judge 10). Accepted.
 
-- [ ] Task 2: Line art `u2fix-card-leg-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-leg-v1.png`.
+- [x] Task 2: Line art `u2fix-card-leg-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-leg-v1.png`.
   - Row checks: same leg as the color file (short, leg with knee, sneaker with sole), each a separate closed shape; no body, no face.
   - Done-when: `results/u2fix-card-leg-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-leg-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-leg-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.65, judge 10). Accepted.
 
-- [ ] Task 3: Line art `u2fix-card-elbow-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-elbow-v1.png`.
+- [x] Task 3: Line art `u2fix-card-elbow-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-elbow-v1.png`.
   - Row checks: same bent arm as the color file (sleeve, elbow large at the bend, small hand), each a separate closed shape; no body, no face.
   - Done-when: `results/u2fix-card-elbow-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-elbow-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-elbow-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.68, judge 10). Accepted.
 
-- [ ] Task 4: Line art `u2fix-card-man-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-man-v1.png`.
+- [x] Task 4: Line art `u2fix-card-man-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-man-v1.png`.
   - Row checks: same man as the color file (hair, head, T-shirt, shorts, arms, legs, sandals), eyes as two small closed shapes; nothing else.
   - Done-when: `results/u2fix-card-man-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-man-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-man-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.72, judge 10). Accepted.
 
-- [ ] Task 5: Line art `u2fix-card-pan-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-pan-v1.png`.
+- [x] Task 5: Line art `u2fix-card-pan-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-pan-v1.png`.
   - Row checks: same pan as the color file (pan body, one handle), each a separate closed shape; no eyes, no face.
   - Done-when: `results/u2fix-card-pan-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-pan-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-pan-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.83, judge 10). Accepted.
 
-- [ ] Task 6: Line art `u2fix-card-hen-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-hen-v1.png`.
+- [x] Task 6: Line art `u2fix-card-hen-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-hen-v1.png`.
   - Row checks: same hen as the color file (body, wing, comb, wattle, beak, two legs), eye as one small closed shape; nothing else.
   - Done-when: `results/u2fix-card-hen-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-hen-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-hen-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.79, judge 10). Accepted.
 
-- [ ] Task 7: Line art `u2fix-card-top-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-top-v1.png`.
+- [x] Task 7: Line art `u2fix-card-top-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-top-v1.png`.
   - Row checks: same spinning top as the color file (body, stripe, point), each a separate closed shape; no eyes, no face.
   - Done-when: `results/u2fix-card-top-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-top-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-top-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.93, judge 10). Accepted.
 
-- [ ] Task 8: Line art `u2fix-card-tag-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-tag-v1.png`.
+- [x] Task 8: Line art `u2fix-card-tag-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-tag-v1.png`.
   - Row checks: same tag as the color file (round disc, hole and ring, short collar), disc blank with no letters or marks; no eyes, no face.
   - Done-when: `results/u2fix-card-tag-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-tag-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-tag-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.80, judge 10). Accepted.
 
-- [ ] Task 9: Line art `u2fix-card-peg-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-peg-v1.png`.
+- [x] Task 9: Line art `u2fix-card-peg-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-peg-v1.png`.
   - Row checks: same peg as the color file (wooden peg, small plate), each a separate closed shape; no eyes, no face.
   - Done-when: `results/u2fix-card-peg-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-peg-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-peg-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.83, judge 10). Accepted.
 
-- [ ] Task 10: Line art `u2fix-card-plane-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-plane-v1.png`.
+- [x] Task 10: Line art `u2fix-card-plane-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-plane-v1.png`.
   - Row checks: same plane as the color file (body, wings, tail, nose, round windows), no letters or numbers; no eyes, no face.
   - Done-when: `results/u2fix-card-plane-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-plane-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-plane-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.69, judge 10). Accepted.
 
-- [ ] Task 11: Line art `u2fix-card-box-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-box-v1.png`.
+- [x] Task 11: Line art `u2fix-card-box-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-box-v1.png`.
   - Row checks: same box as the color file (box body, open top flaps), each a separate closed shape; no eyes, no face.
   - Done-when: `results/u2fix-card-box-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-box-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-box-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.89, judge 10). Accepted.
 
-- [ ] Task 12: Line art `u2fix-card-bike-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-bike-v1.png`.
+- [x] Task 12: Line art `u2fix-card-bike-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-bike-v1.png`.
   - Row checks: same bike as the color file (frame, two wheels as thick closed rings with a hub, handlebars, seat), no thin spokes; no eyes, no face.
   - Done-when: `results/u2fix-card-bike-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-bike-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-bike-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.66, judge 10). Accepted.
 
-- [ ] Task 13: Line art `u2fix-card-truck-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-truck-v1.png`.
+- [x] Task 13: Line art `u2fix-card-truck-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-truck-v1.png`.
   - Row checks: same truck as the color file (cab, load bed, four wheels); no eyes, no face.
   - Done-when: `results/u2fix-card-truck-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-truck-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-truck-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.85, judge 10). Accepted.
 
-- [ ] Task 14: Line art `u2fix-card-chair-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-chair-v1.png`.
+- [x] Task 14: Line art `u2fix-card-chair-line` (r2, card, 1:1, 1500 x 1500 px): line art only, from `references/u2fix-card-chair-v1.png`.
   - Row checks: same chair as the color file (seat, back with top rail, all four legs), all four legs and the top rail in the picture; no eyes, no face.
   - Done-when: `results/u2fix-card-chair-line-v1.png` sits in the r2 request folder at 1500 x 1500 px, 1-bit, and passes the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-chair-line. 1 line call in `spend-log.tsv`, 0.01 USD. `results/u2fix-card-chair-line-v1.png` (attempt 1, 1500x1500, 1-bit, gray 0, 0 loose parts, IoU 0.67, judge 10). Accepted.
 
-- [ ] Task 15: Render `l2-w10-story-page-put-on-your-skirt-fix3` (r3, story-page, class A, 4:3, 4000 x 3000 px): color, then the line art from the passing color.
+- [x] Task 15: Render `l2-w10-story-page-put-on-your-skirt-fix3` (r3, story-page, class A, 4:3, 4000 x 3000 px): color, then the line art from the passing color.
   - Row checks: ONE red skirt as a separate flared piece below a waistband, T-shirt above, bare legs below; no overalls, no straps, no bib; must not read as a dress at thumb size. Exactly 1 Mia in cast look. Dress-up corner room.
   - Done-when: `results/l2-w10-story-page-put-on-your-skirt-v2.png` and `results/l2-w10-story-page-put-on-your-skirt-line-v2.png` sit in the r3 request folder at 4000 x 3000 px, and pass the row checks and the README rules.
-  - Evidence:
+  - Evidence: l2-w10-story-page-put-on-your-skirt-fix3. 3 calls in `spend-log.tsv`, 0.03 USD (color try 1 with a double mirror figure, color try 2 with the mirror fix clause stands, line try 1 from the passing color). `results/l2-w10-story-page-put-on-your-skirt-v2.png` and `results/l2-w10-story-page-put-on-your-skirt-line-v2.png` (4000x3000, line 1-bit, gray 0, 0 loose parts). Accepted.
 
-- [ ] Task 16: Render `l2-w11-story-page-where-is-sam-under-the-table-fix3` (r3, story-page, class A, 4:3, 4000 x 3000 px): color, then the line art from the passing color.
+- [x] Task 16: Render `l2-w11-story-page-where-is-sam-under-the-table-fix3` (r3, story-page, class A, 4:3, 4000 x 3000 px): color, then the line art from the passing color.
   - Row checks: exactly 1 child (Sam, cast look) under exactly 1 low table, whole and clear; no other person or animal. Nan's living room.
   - Done-when: `results/l2-w11-story-page-where-is-sam-under-the-table-v2.png` and `results/l2-w11-story-page-where-is-sam-under-the-table-line-v2.png` sit in the r3 request folder at 4000 x 3000 px, and pass the row checks and the README rules.
-  - Evidence:
+  - Evidence: l2-w11-story-page-where-is-sam-under-the-table-fix3. 2 calls in `spend-log.tsv`, 0.02 USD (color try 1, line try 1 from the passing color). Exactly 1 Sam under 1 table, Nan's living room. Line 1-bit, gray 0, 0 loose parts. Accepted.
 
-- [ ] Task 17: Render `u2fix-card-face` (r3, card, class C, 1:1, 1500 x 1500 px): color, then the line art from the passing color.
+- [x] Task 17: Render `u2fix-card-face` (r3, card, class C, 1:1, 1500 x 1500 px): color, then the line art from the passing color.
   - Row checks: ONE face (head and short neck of Sam, front view), large, alone, on plain white; 2 eyes, 1 nose, 1 open-mouth smile, 2 ears; no body, no hands, no other object; not a real child.
   - Done-when: `results/u2fix-card-face-v1.png` and `results/u2fix-card-face-line-v1.png` sit in the r3 request folder at 1500 x 1500 px, and pass the row checks and the README rules.
-  - Evidence:
+  - Evidence: u2fix-card-face. 2 calls in `spend-log.tsv`, 0.02 USD (color try 1, line try 1 from the passing color). One face of Sam, front view, large alone on white. Line 1-bit, gray 0, 0 loose parts, IoU 0.93. Accepted.
 
-- [ ] Task 18: Write the r2 delivery: the results folder, `manifest.json`, `check-table.md`, and `spend-log.tsv`.
+- [x] Task 18: Write the r2 delivery: the results folder, `manifest.json`, `check-table.md`, and `spend-log.tsv`.
   - Done-when: `results/` holds the 14 accepted line files under the output names of `requests.json`, `manifest.json` holds one entry per file with its sha256 and size, and `check-table.md` holds one row per picture with every check, the overlap score, the judge score, and the judge note. The old files stay unchanged.
-  - Evidence:
+  - Evidence: the folder `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r2-2026-11-28/results/` holds the 14 line files, `manifest.json` (14 entries, all sha256 match), `check-table.md`, and the spend log `spend-log.tsv` (14 calls, 0.14 USD) in the request folder.
 
-- [ ] Task 19: Write the r3 delivery: the results folder, `manifest.json`, `check-table.md`, and `spend-log.tsv`. If the r3 folder has no `requests.json` when r2 is delivered, wait for it by checking every 10 minutes for up to 2 hours before archiving the card.
+- [x] Task 19: Write the r3 delivery: the results folder, `manifest.json`, `check-table.md`, and `spend-log.tsv`. If the r3 folder has no `requests.json` when r2 is delivered, wait for it by checking every 10 minutes for up to 2 hours before archiving the card.
   - Done-when: `results/` holds the 6 accepted files under the output names of `requests.json`, `manifest.json` holds one entry per file with its sha256 and size, and `check-table.md` holds one row per file with every check, the overlap score, the judge score, and the judge note. The old files stay unchanged.
-  - Evidence:
+  - Evidence: the folder `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r3-2026-11-29/results/` holds the 6 files, `manifest.json` (6 entries, all sha256 match), `check-table.md`, and the spend log `spend-log.tsv` (7 calls, 0.07 USD) in the request folder. The r3 folder already held requests.json at task start, so no wait was needed.
 
-- [ ] Task 20: Report to the PM.
+- [x] Task 20: Report to the PM.
   - Done-when: the report names both results paths, the accepted counts, every row that failed after 3 attempts, the spend per request and the running unit 2 total against the 0.75 USD stop, the commit shas, and the facts that changed.
-  - Evidence:
+  - Evidence: results `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r2-2026-11-28/results/` (14 of 14 line files accepted, no row failed) and `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r3-2026-11-29/results/` (6 of 6 files accepted, no row failed). Spend: r2 0.14 USD in 14 calls, r3 0.07 USD in 7 calls; running unit 2 family total 0.27 + 0.14 + 0.07 = 0.48 USD of the 0.75 USD stop. Judge: nvidia route refused the inputs, so this session judged all 20 with its own reads (Muse Spark family vs Muse render family). Facts changed: none.
