@@ -1,6 +1,6 @@
 # Trial: Blender in the asset loop
 
-Status: in progress (2026-11-28). The plan records the trial state. The PM task and the seven tasks are the whole scope.
+Status: closed (2026-11-28). The plan records the trial state. The PM task and the seven tasks are the whole scope.
 
 Lane: light. One phase. The PM card is Daniel's Google Task `Z2JLNEp4NEM4QnEwdzNXUQ` of 2026-11-27:
 "We do not use blender now. That choice was made when we were developing in a very constrained system.
@@ -35,9 +35,17 @@ Rules for this trial:
 - [x] Task: T6. One-page readout with the numbers and a recommendation (adopt, adopt for some steps, or no), to the PM: write it to measure/tracks/asset_blender_trial_20261127/readout.md and report the commit sha. Commit `d9b71e8`
   - Done when: `measure/tracks/asset_blender_trial_20261127/readout.md` holds the numbers and one recommendation, and the readout names the commit sha.
   - Evidence: `readout.md` (scores, sizes, costs, recommendation: adopt for some steps) names trial record commit `f82ef829`; close commit in report.
-- [~] Task: T7. Scenario Blender expert family (PM 2026-11-28, Daniel's links): install only the scenario-blender-expert family from github.com/scenario-labs/skills (MIT) at project level, pinned to a commit; run one asset through its review and mesh-audit loop next to the current loop; record keep or drop with the result.
+- [x] Task: T7. Scenario Blender expert family (PM 2026-11-28, Daniel's links): install only the scenario-blender-expert family from github.com/scenario-labs/skills (MIT) at project level, pinned to a commit; run one asset through its review and mesh-audit loop next to the current loop; record keep or drop with the result. Verdict: keep, with a narrowed use.
   - Done when: the family is pinned and vendored at project level, one trial asset ran through the expert mesh-audit and review loop next to the Forge loop, and the plan records keep or drop with the numbers.
-  - Evidence: pending.
+  - Evidence: `measure/tracks/asset_blender_trial_20261127/t7-scenario-loop.json` (the raw run record), `t7-review-sheet.png` and `t7-review-sheet-noculling.png` (the review sheets), `scripts/t7-scenario-loop.py` (the driver). Vendored at project level from github.com/scenario-labs/skills at commit `3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b` (MIT): `.claude/skills/scenario-blender-expert/` (the router, the mesh audit `bx_audit`, the review loop `bx_review`, the live brushes `bx_gui`) and `.claude/skills/scenario-blender-animation/`. Dropped: `scenario-blender-blockout`, because its own required background is the Scenario Blender Plugin and the hosted video route, which need an account and Creative Units. The safety scan of the two folders taken found no Scenario API call, no API key, no paid service, no install hook, no download-and-run and no binary or minified file. The asset was the wash basin arm A GLB, rebuilt in the worktree from `assets/bt-wash-basin.ts` and byte-identical to the file the T5 judge scored. The Scenario delivery gate failed it with 4 errors and 7 warnings: 1 duplicate face and 23 back-to-back faces on `basin-bowl`, 1 back-to-back face on `dipper-cup`, and `basin-water` floating 0.0126 m from `basin-bowl`. A separate check in the same Blender confirmed every count, including a 0.0118 m minimum distance from the water mesh to the bowl mesh. The source explains the gap: the water is a cylinder of radius 0.16 m while the inner wall stands at about 0.169 m, so the fix is a water radius of 0.172 m. Forge's own loop found none of it: `./forge inspect` reported "Warnings: none" and `./forge check` had no held item and no ground fault. The audit's topology numbers are not defects for a Forge mesh: every part is all-triangle with 0 % quads, high valence-6+ counts, hundreds of position-duplicate vertices and 207 boundary loops on `basin-bowl`. Those thresholds are written for hand-authored Blender retopology, and T4 already showed that a re-unwrap plus re-bake pass adds artifacts. The keep decision covers two things only: run `bx_audit.deliverable()` on a GLB before it ships, and use `bx_review.review()` as the look sheet.
+
+| Loop | What it read | What it found | Time |
+| --- | --- | --- | --- |
+| `./forge render` | the source | 7,428 triangles, 0.42 x 0.189 x 0.452 m, 1,933,556-byte GLB | 6.5 s |
+| `./forge inspect` | the shaded render and the part visibility | no warning, no floating part, silhouette and colour per view | 7.8 s |
+| `./forge check` | the clip list and the ground | no held item to check, ground ok | 2.0 s |
+| Scenario `bx_audit.deliverable` | the mesh geometry of the same GLB | 4 errors, 7 warnings | 0.2 s |
+| Scenario `bx_review.review` | the mesh from 4 views in 3 modes | 2 contact sheets, no inside-out hole | 28.4 s |
 
 ## State so far
 
@@ -58,3 +66,27 @@ Blender tool enters the authoring loop.
 
 T7 opens a second line: the Scenario Blender expert family from github.com/scenario-labs/skills.
 T7 runs in the worktree `asset-blender-t7`, never in the main checkout `out/`.
+
+## What T7 changes
+
+Two skills are vendored at project level, pinned to commit
+`3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b`: `scenario-blender-expert` and `scenario-blender-animation`.
+Both are MIT and run offline through `~/opt/blender-5.3.0-linux-x64`. No MCP bridge, no Scenario
+account, no Creative Units, no paid call.
+
+The rule the keep decision gives the project:
+
+- Run `bx_audit.deliverable()` on a GLB before it ships to the monorepo. It is a mesh check, it
+  costs 0.2 s, and it finds what the Forge loop cannot: duplicate faces, back-to-back faces,
+  zero-area faces, inside-out faces, and parts that float.
+- Use `bx_review.review()` as the look sheet when a mesh needs reading.
+- Do not read the audit's topology numbers as defects for a code-first mesh. They are thresholds for
+  hand-authored Blender retopology.
+- Do not adopt any authoring step, and do not run a re-unwrap plus re-bake pass. T4 already showed
+  that the pass adds artifacts.
+- Do not install `scenario-blender-blockout`, and do not install the Scenario Blender Plugin.
+
+One defect stays open on the trial asset, because the trial record holds the judged file. The water
+in `assets/bt-wash-basin.ts` has a radius of 0.16 m while the inner wall stands at about 0.169 m,
+so the water floats 1.2 cm inside the bowl. A later change to that source should use a water radius
+of 0.172 m.
