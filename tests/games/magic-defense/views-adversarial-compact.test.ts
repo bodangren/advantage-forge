@@ -30,7 +30,7 @@ it('keeps the sound control and the missile labels inside the 320px touch viewpo
       const card = document.querySelector('.card.on');
       return card && card.getBoundingClientRect().bottom <= innerHeight + 0.5;
     });
-    const labelCount = await page.locator('.md-tag').count();
+    const labelCount = await page.locator('.md-rail-item').count();
     expect(labelCount).toBe(3);
 
     const sound = page.locator('.md-status [data-mute]');
@@ -52,12 +52,15 @@ it('keeps the sound control and the missile labels inside the 320px touch viewpo
       return {
         scrollLeft: layer.scrollLeft,
         cardLeft: card.left,
-        tagLefts: [...layer.querySelectorAll('.md-tag')].map((tag) => tag.getBoundingClientRect().left),
+        tagLefts: [...layer.querySelectorAll('.md-rail-item')].map((tag) => tag.getBoundingClientRect().left),
       };
     });
     expect.soft(after.scrollLeft, 'keyboard focus must not scroll the HUD layer').toBe(0);
     expect.soft(after.cardLeft, 'the answer card must remain in the viewport').toBeGreaterThanOrEqual(0);
-    expect.soft(Math.min(...after.tagLefts), 'each held meaning must remain in the viewport').toBeGreaterThanOrEqual(0);
+    expect
+      .soft(Math.min(...after.tagLefts), 'each held meaning must remain in the viewport')
+      .toBeGreaterThanOrEqual(0);
+    expect(after.tagLefts.length, 'held rail items exist (labeled count)').toBeGreaterThan(0);
     await page.keyboard.press('Enter');
     expect(await sound.getAttribute('aria-pressed')).toBe('true');
   } finally {

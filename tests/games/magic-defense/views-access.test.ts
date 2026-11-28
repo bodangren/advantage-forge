@@ -161,7 +161,9 @@ describe('review F6: 3D labels stay out of the answer card', () => {
     expect(thai.length, 'a longest Thai meaning exists (labeled chars)').toBeGreaterThan(0);
     expect(english.length, 'a longest English word exists (labeled chars)').toBeGreaterThan(0);
     expect(tagCss, 'tags wrap long meanings').toMatch(/overflow-wrap/);
-    expect(tagCss, 'tags never force one line').not.toMatch(/\.md-tag[^}]*white-space:\s*nowrap/);
+    expect(tagCss, 'rail items never force one line').not.toMatch(
+      /\.(md-tag|md-rail-item)[^}]*white-space:\s*nowrap/,
+    );
   });
 });
 

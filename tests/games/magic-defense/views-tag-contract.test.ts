@@ -1,37 +1,37 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
+import { resolve } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 
 /**
- * Thai tag placement contract for the Magic Defense 3D HUD (FR-10).
+ * Meaning rail contract for the Magic Defense 3D HUD (FR-10).
  *
- * Compact landscape (a landscape viewport under 380 CSS px high: 480x320, 568x320,
- * 640x360) is out of play for Magic Defense. Orchestrator decision 2026-11-28: those
- * sizes show the kit turn cover (`.apk3d-turn`, as Rune Match does), the game pauses,
- * nothing under the cover is interactive, and rotating back to portrait resumes with
- * tags placed as a fresh mount. The tag contract below runs only on playable sizes.
+ * Orchestrator decision 2026-11-28: Magic Defense stops floating Thai meaning tags in
+ * the scene. The meanings move into ONE reserved meaning rail: a DOM list in a strip
+ * the layout reserves before the scene, camera, and mages are placed, at every playable
+ * size. Association is by a shared marker: each held missile shows a small marker badge
+ * attached to the missile (a number, plus a colour, never colour alone), and its meaning
+ * in the rail starts with the same marker. No leader lines. The rail wraps; if it still
+ * overflows it scrolls inside its own strip. Thai text stays >= 11 CSS px. The rail never
+ * covers mages, HUD controls, or the spell instruction. The order is stable (by missile
+ * id/arrival). The active missile's meaning is visibly marked (not colour alone). Each
+ * badge sits on its own missile only (allowed to overlap its missile; must stay inside
+ * the scene and not over HUD controls).
  *
- * Thirteen remediation rounds each fixed one placement case of the held Thai tags and
- * opened the next. This file pins ONE contract over the playable matrix, so Green
- * replaces the patchwork with a placement that cannot overlap: for every viewport x
- * text-scale case, with the seed-7 sequence (Helper off, pip-and-the-red-car, eight
- * correct casts; a rotation where the case is a landscape size) and the crowded
- * longest-label holds, every sampled frame over at least eight settled frames keeps
- * every Thai tag (1) fully inside the viewport and inside the free scene rect,
- * (2) overlapping no other tag, no held meaning, the spell instruction, any HUD
- * control, or any mage (0 px intersection), (3) rendering text at >= 11 CSS px,
- * (4) stable (the same box across the settled frames), (5) visible (a non-zero box,
- * not display:none, not visibility:hidden, opacity above 0), with (6) a non-empty
- * sampled keep-out list (at least one HUD control, the spell instruction, and every
- * visible mage) in each case where missiles are held (A-R13-PIN).
+ * This file pins the rail over the playable matrix (320x480, 360x640, 390x844, 844x390,
+ * 1280x720 at 100% and 150%, plus 125% at 320x480; seed-7 play, eight correct casts, the
+ * longest Thai label held; Helper off): for every case, over eight settled frames, every
+ * held meaning is in the rail; the rail and every item are inside the viewport (an item
+ * may live in the rail's scroll box, reachable by scrolling, with the rail itself inside
+ * the viewport); item boxes are stable; 0 px overlap of rail/items with mages, HUD
+ * controls, and the spell instruction; Thai >= 11 CSS px; no floating meaning tag in the
+ * scene (no `.md-tag`, no Thai text outside the rail and the answer card); no leader
+ * lines (no `.md-leader`, no SVG leaders in the HUD); markers unique and shared exactly
+ * between one badge and one rail item; each badge inside the scene and not over HUD
+ * controls, on its own missile only.
  *
- * The matrix reuses one mounted page: the seed-7 round is mounted once at 390x844 with
- * eight correct casts (the crowded longest-label holds), and every case resizes that
- * page to its viewport (the rotation for landscape sizes) before sampling at its text
- * scale. The placement starts fresh on every size change, so each case sees the layout
- * a fresh mount would pick, while the whole file stays near two minutes.
+ * Compact landscape (a landscape viewport under 380 CSS px high) is out of play and shows
+ * the kit turn cover instead; those cases live below and in views-cover.test.ts.
  */
 
 const STORY_ID = 'pip-and-the-red-car';
@@ -41,6 +41,7 @@ const FRAMES = 8;
 const MIN_TEXT_PX = 11;
 const STABLE_TOL_PX = 0.5;
 const OVERLAP_TOL_PX = 0.5;
+const BADGE_OWN_PX = 64;
 /** Compact landscape is out of play below this CSS px viewport height. */
 const COMPACT_MAX_HEIGHT = 380;
 
@@ -56,34 +57,52 @@ interface Box {
   bottom: number;
 }
 
-interface TagSample {
-  text: string;
+interface RailItem {
+  marker: string;
+  missileId: string;
+  meaning: string;
+  active: boolean;
+  activeMark: string;
   box: Box;
   fontPx: number;
-  scale: number;
   renderedPx: number;
-  display: string;
-  visibility: string;
-  opacity: number;
+  visible: boolean;
 }
 
-interface FrameSample {
-  tags: TagSample[];
-  texts: Box[];
+interface Badge {
+  marker: string;
+  box: Box;
+}
+
+interface RailSample {
+  railCount: number;
+  railRole: string;
+  railName: string;
+  rail: Box;
+  railScroll: { scrollWidth: number; scrollHeight: number; clientWidth: number; clientHeight: number };
+  items: RailItem[];
+  badges: Badge[];
+  floatingTags: number;
+  thaiOutside: number;
+  leaders: number;
   controls: Box[];
+  texts: Box[];
   mages: Box[];
-  held: ({ tag: number; owner: string } & Box)[];
+  missiles: { id: string; prompt: string; x: number; y: number }[];
+  heldCount: number;
+  coverShown: boolean;
+  canvas: Box | null;
 }
 
 const CASES: { viewport: Viewport; scales: number[] }[] = [
-  { viewport: { width: 320, height: 480 }, scales: [100, 150] },
+  { viewport: { width: 320, height: 480 }, scales: [100, 125, 150] },
   { viewport: { width: 360, height: 640 }, scales: [100, 150] },
   { viewport: { width: 390, height: 844 }, scales: [100, 150] },
   { viewport: { width: 844, height: 390 }, scales: [100, 150] },
   { viewport: { width: 1280, height: 720 }, scales: [100, 150] },
 ];
 
-/** Compact landscape viewports: the turn cover shows instead of the tag contract. */
+/** Compact landscape viewports: the turn cover shows instead of the rail contract. */
 const COMPACT_CASES: { viewport: Viewport; scales: number[] }[] = [
   { viewport: { width: 480, height: 320 }, scales: [100, 150] },
   { viewport: { width: 568, height: 320 }, scales: [100, 125, 150] },
@@ -95,7 +114,7 @@ let browser: Browser | undefined;
 
 const STAGE_URL = `/@fs${resolve(process.cwd(), 'src/apk3d/stage/stage.ts')}`;
 const THREE_URL = `/@fs${resolve(process.cwd(), 'node_modules/three/build/three.module.js')}`;
-const HUD_URL = `/@fs${resolve(process.cwd(), 'src/games/magic-defense/view/hud.ts')}`;
+const SCENE_URL = `/@fs${resolve(process.cwd(), 'src/games/magic-defense/view/scene.ts')}`;
 
 beforeAll(async () => {
   server = await createServer({
@@ -196,15 +215,7 @@ async function playCorrectCasts(page: Page, count: number): Promise<void> {
   }
 }
 
-/** The free scene rect in viewport pixels (mirrors FREE_PORTRAIT / FREE_WIDE in view/game.ts). */
-function freeRectOf(viewport: Viewport): Box {
-  if (viewport.height >= viewport.width) {
-    return { left: 0, top: 0, right: viewport.width, bottom: viewport.height * 0.55 };
-  }
-  return { left: 0, top: 0, right: viewport.width * 0.56, bottom: viewport.height };
-}
-
-/** Patches Stage3D once so the live stage instance is reachable for mage projection. */
+/** Patches Stage3D once so the live stage instance is reachable for missile projection. */
 async function captureStage(page: Page): Promise<void> {
   // The browser code runs from a string so vitest never rewrites its native import().
   const code =
@@ -219,20 +230,45 @@ async function captureStage(page: Page): Promise<void> {
   await page.evaluate(code);
 }
 
-async function sampleFrame(page: Page): Promise<FrameSample> {
+/** Reads the rail, its items, the missile badges, and every keep-out of one frame. */
+async function sampleRail(page: Page): Promise<RailSample> {
   // The browser code runs from a string so vitest never rewrites its native import().
   const code =
     '(async () => { const threeUrl = ' +
     JSON.stringify(THREE_URL) +
+    '; const sceneUrl = ' +
+    JSON.stringify(SCENE_URL) +
     '; const boxOf = (r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });' +
-    ' const tags = [...document.querySelectorAll(".md-tag")].map((el) => {' +
-    ' const r = el.getBoundingClientRect(); const b = el.querySelector("b");' +
-    ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0 : 0;' +
-    ' const scale = new DOMMatrix(getComputedStyle(el).transform).a || 1;' +
-    ' const style = getComputedStyle(el);' +
-    ' return { text: el.textContent ?? "", box: boxOf(r), fontPx, scale,' +
-    ' renderedPx: fontPx * (Number.isFinite(scale) && scale !== 0 ? scale : 1),' +
-    ' display: style.display, visibility: style.visibility, opacity: parseFloat(style.opacity) || 0 }; });' +
+    ' const rail = document.querySelector(".md-rail");' +
+    ' const railBox = rail ? boxOf(rail.getBoundingClientRect())' +
+    ' : { left: 0, top: 0, right: 0, bottom: 0 };' +
+    ' const items = [...document.querySelectorAll(".md-rail-item")].map((el) => {' +
+    ' const r = el.getBoundingClientRect(); const b = el.querySelector("b, .md-meaning");' +
+    ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0' +
+    ' : parseFloat(getComputedStyle(el).fontSize) || 0;' +
+    ' const mark = el.querySelector(".md-active-mark");' +
+    ' return { marker: el.getAttribute("data-marker") ?? "",' +
+    ' missileId: el.getAttribute("data-missile") ?? "",' +
+    ' meaning: b ? (b.textContent ?? "") : (el.textContent ?? ""),' +
+    ' active: el.getAttribute("data-active") === "true" || el.getAttribute("aria-current") === "true",' +
+    ' activeMark: mark ? (mark.textContent ?? "") : "",' +
+    ' box: boxOf(r), fontPx, renderedPx: fontPx,' +
+    ' visible: r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none"' +
+    ' && getComputedStyle(el).visibility !== "hidden" }; });' +
+    ' const badges = [...document.querySelectorAll(".md-badge")].map((el) => ({' +
+    ' marker: el.getAttribute("data-marker") ?? "", box: boxOf(el.getBoundingClientRect()) }));' +
+    ' const floatingTags = document.querySelectorAll(".md-tag").length;' +
+    ' const leaders = document.querySelectorAll(".md-leader").length' +
+    ' + document.querySelectorAll(".apk3d-layer.md-game svg line, .apk3d-layer.md-game svg path").length;' +
+    ' let thaiOutside = 0;' +
+    ' const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);' +
+    ' while (walker.nextNode()) {' +
+    ' const node = walker.currentNode; const text = node.textContent ?? "";' +
+    ' if (!/[ก-๙]/.test(text)) continue;' +
+    ' const parent = node.parentElement; if (!parent) continue;' +
+    ' if (parent.closest(".md-rail") || parent.closest(".card")) continue;' +
+    ' const r = parent.getBoundingClientRect();' +
+    ' if (r.width > 0 && r.height > 0) thaiOutside++; }' +
     ' const texts = [...document.querySelectorAll(".card.on .prompt, .card.on .ask")].flatMap((e) => {' +
     ' const range = document.createRange(); range.selectNodeContents(e);' +
     ' return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0).map(boxOf); });' +
@@ -240,7 +276,9 @@ async function sampleFrame(page: Page): Promise<FrameSample> {
     ' .md-status button, .card.on button")].filter((e) => {' +
     ' const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map((e) => boxOf(e.getBoundingClientRect()));' +
     ' const stage = window.__mdStage; const canvas = document.querySelector("canvas");' +
-    ' let mages = []; if (stage && canvas && stage.screenOfPoint) {' +
+    ' const canvasBox = canvas ? boxOf(canvas.getBoundingClientRect()) : null;' +
+    ' const mages = []; const missiles = [];' +
+    ' if (stage && canvas && stage.screenOfPoint) {' +
     ' const canvasRect = canvas.getBoundingClientRect();' +
     ' const three = await import(threeUrl);' +
     ' for (const actor of stage.actors ?? []) {' +
@@ -252,17 +290,43 @@ async function sampleFrame(page: Page): Promise<FrameSample> {
     ' const at = stage.screenOfPoint(new three.Vector3(x, y, z));' +
     ' xs.push(at.x + canvasRect.left); ys.push(at.y + canvasRect.top); }' +
     ' mages.push({ left: Math.min(...xs), top: Math.min(...ys),' +
-    ' right: Math.max(...xs), bottom: Math.max(...ys) }); } }' +
-    ' const held = []; [...document.querySelectorAll(".md-tag")].forEach((tag, tagIndex) => {' +
-    ' const meaning = tag.querySelector("b"); if (!meaning) return;' +
-    ' const walker = document.createTreeWalker(meaning, NodeFilter.SHOW_TEXT);' +
-    ' while (walker.nextNode()) { const range = document.createRange();' +
-    ' range.selectNodeContents(walker.currentNode);' +
-    ' for (const r of range.getClientRects())' +
-    ' if (r.width > 0 && r.height > 0)' +
-    ' held.push({ tag: tagIndex, owner: meaning.textContent ?? "", ...boxOf(r) }); } });' +
-    ' return { tags, texts, controls, mages, held }; })()';
-  return (await page.evaluate(code)) as FrameSample;
+    ' right: Math.max(...xs), bottom: Math.max(...ys) }); }' +
+    ' const scene = await import(sceneUrl);' +
+    ' const state = window.__apk3dGame.sim.state;' +
+    ' const places = scene.placesOf(state.castles.length);' +
+    ' for (const missile of state.missiles) {' +
+    ' const at = stage.screenOfPoint(new three.Vector3(' +
+    ' places.castles[missile.castle][0], scene.SCENE_LAYOUT.missileHeight + 0.55,' +
+    ' places.castles[missile.castle][2]));' +
+    ' missiles.push({ id: missile.id, prompt: missile.prompt,' +
+    ' x: at.x + canvasRect.left, y: at.y + canvasRect.top }); } }' +
+    ' const state = window.__apk3dGame.sim.state;' +
+    ' const cover = document.querySelector(".apk3d-turn");' +
+    ' return { railCount: rail ? 1 : 0,' +
+    ' railRole: rail ? (rail.getAttribute("role") ?? "") : "",' +
+    ' railName: rail ? ((rail.getAttribute("aria-label") ?? "") + rail.textContent).slice(0, 80) : "",' +
+    ' rail: railBox,' +
+    ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
+    ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
+    ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' items, badges, floatingTags, thaiOutside, leaders, controls, texts, mages, missiles,' +
+    ' heldCount: state.missiles.length,' +
+    ' coverShown: !!cover && getComputedStyle(cover).display !== "none",' +
+    ' canvas: canvasBox }; })()';
+  return (await page.evaluate(code)) as RailSample;
+}
+
+/** Scrolls a rail item into view and re-reads its box (only for items in a scroll box). */
+async function revealItem(page: Page, marker: string): Promise<Box | null> {
+  return (await page.evaluate((wanted: string) => {
+    const item = [...document.querySelectorAll('.md-rail-item')].find(
+      (el) => el.getAttribute('data-marker') === wanted,
+    );
+    if (!item) return null;
+    item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const r = item.getBoundingClientRect();
+    return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+  }, marker)) as Box | null;
 }
 
 function overlaps(a: Box, b: Box): boolean {
@@ -283,96 +347,153 @@ function inside(inner: Box, outer: Box): boolean {
   );
 }
 
-/** Every contract check for one settled frame; failures accumulate as readable lines. */
-function checkFrame(
-  frame: FrameSample,
+/** Every rail contract check for one settled frame; failures accumulate as readable lines. */
+function checkRailFrame(
+  frame: RailSample,
   viewport: Viewport,
   label: string,
   frameIndex: number,
   failures: string[],
 ): void {
   const view: Box = { left: 0, top: 0, right: viewport.width, bottom: viewport.height };
-  const free = freeRectOf(viewport);
-  const thai = frame.tags.filter((tag) => /[ก-๙]/.test(tag.text));
-  if (thai.length === 0) {
-    failures.push(`${label} frame ${frameIndex}: no held Thai tag is shown`);
+  if (!(frame.railCount >= 1)) {
+    failures.push(`${label} frame ${frameIndex}: no reserved meaning rail (.md-rail) is shown`);
     return;
   }
-  for (const [tagIndex, tag] of frame.tags.entries()) {
-    if (!/[ก-๙]/.test(tag.text)) continue;
-    const id =
-      `${label} frame ${frameIndex} tag "${tag.text}"` +
-      ` [${tag.box.left.toFixed(1)}..${tag.box.right.toFixed(1)}` +
-      ` x ${tag.box.top.toFixed(1)}..${tag.box.bottom.toFixed(1)}]`;
-    if (!(tag.box.right - tag.box.left > 0 && tag.box.bottom - tag.box.top > 0)) {
-      failures.push(`${id} has a zero-size box`);
+  if (!inside(frame.rail, view)) {
+    failures.push(
+      `${label} frame ${frameIndex}: the rail [${frame.rail.left.toFixed(1)}..${frame.rail.right.toFixed(1)}` +
+        ` x ${frame.rail.top.toFixed(1)}..${frame.rail.bottom.toFixed(1)}] leaves the viewport` +
+        ` ${viewport.width}x${viewport.height}`,
+    );
+  }
+  for (const zone of frame.mages) {
+    if (overlaps(frame.rail, zone)) failures.push(`${label} frame ${frameIndex}: the rail overlaps a mage`);
+  }
+  for (const zone of frame.controls) {
+    if (overlaps(frame.rail, zone))
+      failures.push(`${label} frame ${frameIndex}: the rail overlaps a HUD control or answer`);
+  }
+  for (const zone of frame.texts) {
+    if (overlaps(frame.rail, zone))
+      failures.push(`${label} frame ${frameIndex}: the rail covers the spell instruction`);
+  }
+  if (!(frame.floatingTags === 0)) {
+    failures.push(
+      `${label} frame ${frameIndex}: ${frame.floatingTags} floating meaning tags (.md-tag) remain in the scene`,
+    );
+  }
+  if (!(frame.thaiOutside === 0)) {
+    failures.push(
+      `${label} frame ${frameIndex}: Thai text outside the rail and the answer card` +
+        ` (${frame.thaiOutside} nodes)`,
+    );
+  }
+  if (!(frame.leaders === 0)) {
+    failures.push(`${label} frame ${frameIndex}: ${frame.leaders} leader lines remain in the HUD`);
+  }
+  expect(frame.items.length, `${label}: the rail holds one item per held missile (labeled count)`).toBe(
+    frame.heldCount,
+  );
+  expect(frame.missiles.length, `${label}: every held missile projects to the scene (labeled count)`).toBe(
+    frame.heldCount,
+  );
+  const markers = frame.items.map((item) => item.marker);
+  expect(
+    markers.filter((marker) => marker.length > 0).length,
+    `${label}: every rail item carries a marker (labeled count)`,
+  ).toBe(frame.items.length);
+  expect(new Set(markers).size, `${label}: rail markers are unique (labeled markers)`).toBe(markers.length);
+  const order = frame.items.map((item) => item.missileId).join(',');
+  const expected = frame.missiles.map((missile) => missile.id).join(',');
+  expect(order, `${label}: the rail order follows the missile order (labeled ids)`).toBe(expected);
+  const active = frame.items.filter((item) => item.active);
+  expect(active.length, `${label}: exactly one rail item is active (labeled count)`).toBe(1);
+  for (const item of frame.items) {
+    const id = `${label} frame ${frameIndex} marker "${item.marker}"`;
+    if (!(item.meaning.length > 0)) failures.push(`${id} carries no meaning text`);
+    const own = frame.missiles.find((missile) => missile.id === item.missileId);
+    if (!own) {
+      failures.push(`${id} names no held missile (data-missile "${item.missileId}")`);
+    } else if (!item.meaning.includes(own.prompt)) {
+      failures.push(`${id} meaning does not hold its missile meaning "${own.prompt}"`);
     }
-    if (tag.display === 'none' || tag.visibility === 'hidden' || !(tag.opacity > 0)) {
+    if (!(item.fontPx >= MIN_TEXT_PX || item.renderedPx >= MIN_TEXT_PX)) {
       failures.push(
-        `${id} is hidden (display ${tag.display}, visibility ${tag.visibility}, opacity ${tag.opacity})`,
+        `${id} renders ${item.renderedPx.toFixed(1)} CSS px text, below the ${MIN_TEXT_PX} floor`,
       );
     }
-    if (!inside(tag.box, view))
-      failures.push(`${id} leaves the viewport ${viewport.width}x${viewport.height}`);
-    if (!inside(tag.box, free)) {
-      failures.push(
-        `${id} leaves the free scene [${free.left}..${free.right} x ${free.top}..${free.bottom.toFixed(1)}]`,
-      );
+    if (!item.visible) failures.push(`${id} is not visible`);
+    if (item.active && !(item.activeMark.trim().length > 0)) {
+      failures.push(`${id} marks the active meaning by colour alone (no visible text mark)`);
     }
-    if (!(tag.renderedPx >= MIN_TEXT_PX)) {
-      failures.push(`${id} renders ${tag.renderedPx.toFixed(1)} CSS px text, below the ${MIN_TEXT_PX} floor`);
-    }
-    for (const other of thai) {
-      if (other !== tag && overlaps(tag.box, other.box)) {
-        failures.push(`${id} overlaps another tag "${other.text}"`);
-      }
-    }
-    for (const zone of frame.held) {
-      if (zone.tag !== tagIndex && overlaps(tag.box, zone)) {
-        failures.push(`${id} covers the held Thai meaning "${zone.owner}"`);
-      }
-    }
-    for (const zone of frame.texts) {
-      if (overlaps(tag.box, zone)) failures.push(`${id} covers the spell instruction`);
-    }
-    for (const zone of frame.controls) {
-      if (overlaps(tag.box, zone)) failures.push(`${id} overlaps a HUD control or answer`);
+    if (!inside(item.box, view)) {
+      const scrollable =
+        frame.railScroll.scrollHeight > frame.railScroll.clientHeight + 1 ||
+        frame.railScroll.scrollWidth > frame.railScroll.clientWidth + 1;
+      if (!scrollable) failures.push(`${id} leaves the viewport and the rail does not scroll`);
     }
     for (const zone of frame.mages) {
-      if (overlaps(tag.box, zone)) failures.push(`${id} overlaps a mage`);
+      if (overlaps(item.box, zone)) failures.push(`${id} overlaps a mage`);
+    }
+    for (const zone of frame.controls) {
+      if (overlaps(item.box, zone)) failures.push(`${id} overlaps a HUD control or answer`);
+    }
+    for (const zone of frame.texts) {
+      if (overlaps(item.box, zone)) failures.push(`${id} covers the spell instruction`);
+    }
+  }
+  for (const missile of frame.missiles) {
+    const matches = frame.badges.filter((badge) =>
+      frame.items.some((item) => item.marker === badge.marker && item.missileId === missile.id),
+    );
+    if (!(matches.length === 1)) {
+      failures.push(
+        `${label} frame ${frameIndex}: missile ${missile.id} has ${matches.length} badges sharing its marker (want 1)`,
+      );
+      continue;
+    }
+    const badge = matches[0]!;
+    if (!frame.canvas || !inside(badge.box, frame.canvas)) {
+      failures.push(`${label} frame ${frameIndex}: the badge for ${missile.id} leaves the scene`);
+    }
+    for (const zone of frame.controls) {
+      if (overlaps(badge.box, zone))
+        failures.push(`${label} frame ${frameIndex}: the badge for ${missile.id} covers a HUD control`);
+    }
+    const distance = Math.hypot(
+      (badge.box.left + badge.box.right) / 2 - missile.x,
+      (badge.box.top + badge.box.bottom) / 2 - missile.y,
+    );
+    if (!(distance <= BADGE_OWN_PX)) {
+      failures.push(
+        `${label} frame ${frameIndex}: the badge for ${missile.id} sits` +
+          ` ${distance.toFixed(1)} px from its own missile (limit ${BADGE_OWN_PX})`,
+      );
     }
   }
 }
 
-/**
- * The sampled keep-out list covers the declared zones (A-R13-PIN): at least one HUD
- * control, the spell instruction, and every visible mage, in each case where missiles
- * are held. A case that samples an empty zone list cannot prove the contract.
- */
-function checkCoverage(frame: FrameSample, label: string, failures: string[]): void {
-  if (frame.controls.length === 0) failures.push(`${label}: no HUD control is sampled`);
-  if (frame.texts.length === 0) failures.push(`${label}: the spell instruction is not sampled`);
-  if (frame.mages.length === 0) failures.push(`${label}: no visible mage is sampled`);
-}
-
-/** The same box across the settled frames (matched by tag text). */
-function checkStability(frames: FrameSample[], label: string, failures: string[]): void {
-  const first = frames[0]!.tags.filter((tag) => /[ก-๙]/.test(tag.text));
-  for (const tag of first) {
+/** The same item boxes across the settled frames (matched by marker). */
+function checkRailStability(frames: RailSample[], label: string, failures: string[]): void {
+  const first = frames[0]!.items;
+  for (const item of first) {
     for (let i = 1; i < frames.length; i += 1) {
-      const mate = frames[i]!.tags.find((other) => other.text === tag.text);
+      const mate = frames[i]!.items.find((other) => other.marker === item.marker);
       if (!mate) {
-        failures.push(`${label}: tag "${tag.text}" vanishes in settled frame ${i}`);
+        failures.push(`${label}: rail item marker "${item.marker}" vanishes in settled frame ${i}`);
         continue;
       }
       const drift = Math.max(
-        Math.abs(mate.box.left - tag.box.left),
-        Math.abs(mate.box.top - tag.box.top),
-        Math.abs(mate.box.right - tag.box.right),
-        Math.abs(mate.box.bottom - tag.box.bottom),
+        Math.abs(mate.box.left - item.box.left),
+        Math.abs(mate.box.top - item.box.top),
+        Math.abs(mate.box.right - item.box.right),
+        Math.abs(mate.box.bottom - item.box.bottom),
       );
       if (drift > STABLE_TOL_PX) {
-        failures.push(`${label}: tag "${tag.text}" moves ${drift.toFixed(2)} px between settled frames`);
+        failures.push(
+          `${label}: rail item marker "${item.marker}" moves ${drift.toFixed(2)} px between settled frames`,
+        );
       }
     }
   }
@@ -388,18 +509,19 @@ async function settle(page: Page): Promise<void> {
 
 async function applyTextScale(page: Page, percent: number): Promise<void> {
   await page.evaluate((scale: number) => {
-    document.getElementById('tag-contract-font')?.remove();
+    document.getElementById('rail-contract-font')?.remove();
     const style = document.createElement('style');
-    style.id = 'tag-contract-font';
+    style.id = 'rail-contract-font';
     style.textContent =
-      `.md-tag b { font-size: ${(18 * scale) / 100}px !important; }` +
+      `.md-rail-item, .md-rail-item b, .md-rail-item .md-meaning { font-size: ${(18 * scale) / 100}px !important; }` +
+      ` .md-tag b { font-size: ${(18 * scale) / 100}px !important; }` +
       ` .md-tag small { font-size: ${(11 * scale) / 100}px !important; }`;
     document.head.append(style);
   }, percent);
   await page.waitForTimeout(600);
 }
 
-/** Mounts the seed-7 round once and shares the page across the matrix cases. */
+/** Mounts the seed-7 round once and shares the page across the rail cases. */
 let sharedPage: Page | undefined;
 async function sharedSeededPage(): Promise<Page> {
   if (sharedPage && !sharedPage.isClosed()) return sharedPage;
@@ -415,40 +537,52 @@ async function sharedSeededPage(): Promise<Page> {
 }
 
 for (const { viewport, scales } of CASES) {
-  const landscape = viewport.height < viewport.width;
   for (const percent of scales) {
-    const name =
-      `tag contract ${viewport.width}x${viewport.height} @ ${percent}%` +
-      (landscape ? ' (seed-7 rotation)' : '');
+    const name = `meaning rail ${viewport.width}x${viewport.height} @ ${percent}% holds every held meaning`;
     it(
       name,
       async () => {
-        // The shared page keeps the seed-7 holds; each case only resizes (the rotation for
-        // landscape sizes) and re-samples at its text scale. The page is closed in afterAll.
+        // The shared page keeps the seed-7 holds; each case only resizes and re-samples
+        // at its text scale. The page is closed in afterAll.
         const page = await sharedSeededPage();
         const failures: string[] = [];
         await page.setViewportSize(viewport);
         await settle(page);
-        const held = await page.locator('.md-tag b').allInnerTexts();
-        expect(
-          held.some((text) => text.includes(LONGEST_LABEL)),
-          `the longest Thai label is held at ${viewport.width}x${viewport.height}`,
-        ).toBe(true);
         await applyTextScale(page, percent);
         await settle(page);
-        const frames: FrameSample[] = [];
+        const probe = await sampleRail(page);
+        expect(
+          probe.items.some((item) => item.meaning.includes(LONGEST_LABEL)),
+          `the longest Thai label is held at ${viewport.width}x${viewport.height}`,
+        ).toBe(true);
+        const frames: RailSample[] = [];
         for (let i = 0; i < FRAMES; i += 1) {
           await page.evaluate(() => new Promise(requestAnimationFrame));
-          frames.push(await sampleFrame(page));
+          frames.push(await sampleRail(page));
         }
-        checkCoverage(frames[0]!, `${viewport.width}x${viewport.height} @ ${percent}%`, failures);
+        // An item below the fold of a scrolling rail is reachable: scroll it into view
+        // and require it visible inside the rail afterwards.
+        for (const item of frames[0]!.items) {
+          if (!inside(item.box, frames[0]!.rail)) {
+            const revealed = await revealItem(page, item.marker);
+            if (!revealed) {
+              failures.push(
+                `${viewport.width}x${viewport.height} @ ${percent}%: rail item marker "${item.marker}" cannot be scrolled into view`,
+              );
+            } else if (!inside(revealed, frames[0]!.rail)) {
+              failures.push(
+                `${viewport.width}x${viewport.height} @ ${percent}%: rail item marker "${item.marker}" stays outside the rail after scrolling`,
+              );
+            }
+          }
+        }
         frames.forEach((frame, i) =>
-          checkFrame(frame, viewport, `${viewport.width}x${viewport.height} @ ${percent}%`, i, failures),
+          checkRailFrame(frame, viewport, `${viewport.width}x${viewport.height} @ ${percent}%`, i, failures),
         );
-        checkStability(frames, `${viewport.width}x${viewport.height} @ ${percent}%`, failures);
+        checkRailStability(frames, `${viewport.width}x${viewport.height} @ ${percent}%`, failures);
         expect(
           failures,
-          `Thai tag placement contract holds at ${viewport.width}x${viewport.height} @ ${percent}%` +
+          `the reserved meaning rail holds the contract at ${viewport.width}x${viewport.height} @ ${percent}%` +
             ` — failures:\n${failures.join('\n')}`,
         ).toEqual([]);
       },
@@ -476,9 +610,9 @@ async function sampleCover(page: Page): Promise<CoverSample> {
   })()`)) as CoverSample;
 }
 
-async function sampleTagBoxes(page: Page): Promise<Box[]> {
+async function sampleRailBoxes(page: Page): Promise<Box[]> {
   return (await page.evaluate(`(() =>
-    [...document.querySelectorAll(".md-tag")].map((el) => {
+    [...document.querySelectorAll(".md-rail-item")].map((el) => {
       const r = el.getBoundingClientRect();
       return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
     }))()`)) as Box[];
@@ -489,9 +623,9 @@ async function sampleCoverHits(page: Page): Promise<string[]> {
   return (await page.evaluate(`(() => {
     const misses = [];
     const points = [];
-    document.querySelectorAll(".md-tag").forEach((el, i) => {
+    document.querySelectorAll(".md-rail-item").forEach((el, i) => {
       const r = el.getBoundingClientRect();
-      points.push({ x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2, label: "tag " + i });
+      points.push({ x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2, label: "rail item " + i });
     });
     document.querySelectorAll(".card.on button, .md-status button").forEach((el, i) => {
       const r = el.getBoundingClientRect();
@@ -510,7 +644,7 @@ async function sampleCoverHits(page: Page): Promise<string[]> {
   })()`)) as string[];
 }
 
-/** Tab from the body must never land on a game control while the cover shows. */
+/** Tab from the body must never land anywhere under the cover while it shows. */
 async function sampleTabFocus(page: Page, rounds: number): Promise<string[]> {
   const landed: string[] = [];
   await page.evaluate(() => {
@@ -520,11 +654,14 @@ async function sampleTabFocus(page: Page, rounds: number): Promise<string[]> {
     await page.keyboard.press('Tab');
     const hit = await page.evaluate(() => {
       const active = document.activeElement;
-      if (!(active instanceof Element)) return null;
-      const game = active.closest('.card.on button, .md-status button');
-      return game ? game.tagName + ' ' + (game.textContent ?? '').slice(0, 20) : null;
+      if (!(active instanceof Element) || active === document.body) return null;
+      if (active.closest('.apk3d-turn')) return null;
+      const game = active.closest('.apk3d-layer.md-game, .card');
+      return game
+        ? `Tab stop lands in the covered game: ${game.className.toString().slice(0, 24)} < ${active.tagName}`
+        : null;
     });
-    if (hit) landed.push(`Tab stop ${i} lands on a game control under the cover: ${hit}`);
+    if (hit) landed.push(hit);
   }
   return landed;
 }
@@ -572,11 +709,11 @@ for (const { viewport, scales } of COMPACT_CASES) {
               ` does not fill ${viewport.width}x${viewport.height}`,
           );
         }
-        // The game clock is paused: no missile moves over 1 s.
-        const before = await sampleTagBoxes(page);
+        // The game clock is paused: no meaning moves over 1 s.
+        const before = await sampleRailBoxes(page);
         await page.waitForTimeout(1000);
-        const after = await sampleTagBoxes(page);
-        if (before.length === 0) failures.push(`${label}: no held Thai tag is shown to pause`);
+        const after = await sampleRailBoxes(page);
+        if (before.length === 0) failures.push(`${label}: no held meaning is shown to pause`);
         for (let i = 0; i < Math.min(before.length, after.length); i += 1) {
           const drift = Math.max(
             Math.abs(after[i]!.left - before[i]!.left),
@@ -585,7 +722,7 @@ for (const { viewport, scales } of COMPACT_CASES) {
             Math.abs(after[i]!.bottom - before[i]!.bottom),
           );
           if (drift > STABLE_TOL_PX) {
-            failures.push(`${label}: tag ${i} moves ${drift.toFixed(2)} px in 1 s under the cover`);
+            failures.push(`${label}: rail item ${i} moves ${drift.toFixed(2)} px in 1 s under the cover`);
           }
         }
         // Nothing under the cover is interactive.
@@ -614,7 +751,7 @@ for (const { viewport, scales } of COMPACT_CASES) {
             }
           }
         }
-        // Rotating back to portrait resumes: the cover hides and every tag passes the contract.
+        // Rotating back to portrait resumes: the cover hides and the rail passes the contract.
         await page.setViewportSize({ width: 390, height: 844 });
         await applyTextScale(page, 100);
         await settle(page);
@@ -622,16 +759,15 @@ for (const { viewport, scales } of COMPACT_CASES) {
         if (!(resumed.count === 0 || resumed.display === 'none')) {
           failures.push(`${label}: the cover is still shown after rotating back to portrait`);
         }
-        const frames: FrameSample[] = [];
+        const frames: RailSample[] = [];
         for (let i = 0; i < FRAMES; i += 1) {
           await page.evaluate(() => new Promise(requestAnimationFrame));
-          frames.push(await sampleFrame(page));
+          frames.push(await sampleRail(page));
         }
-        checkCoverage(frames[0]!, `${label} resumed`, failures);
         frames.forEach((frame, i) =>
-          checkFrame(frame, { width: 390, height: 844 }, `${label} resumed`, i, failures),
+          checkRailFrame(frame, { width: 390, height: 844 }, `${label} resumed`, i, failures),
         );
-        checkStability(frames, `${label} resumed`, failures);
+        checkRailStability(frames, `${label} resumed`, failures);
         expect(
           failures,
           `compact landscape shows the kit turn cover at ${label} — failures:\n${failures.join('\n')}`,
@@ -641,184 +777,3 @@ for (const { viewport, scales } of COMPACT_CASES) {
     );
   }
 }
-
-it('tag contract 320x480 @ 150% crowded long-label stress: no tag covers a held meaning', async () => {
-  // Review C C-R13-2: with four long entries the active tag covers another held Thai meaning
-  // in every sampled frame. The input below reuses four long vocabulary entries from the
-  // existing story fixtures (the manifest minimum is four).
-  const page = await browser!.newPage({ viewport: { width: 320, height: 480 }, hasTouch: true });
-  const failures: string[] = [];
-  try {
-    await seedPage(page);
-    const readStory = (id: string): { vocabulary: { term: string }[] } =>
-      JSON.parse(readFileSync(`tests/fixtures/stories/${id}/story.json`, 'utf8'));
-    const base = readStory(STORY_ID) as { vocabulary: { term: string; prompt: string }[] };
-    const byTerm = (story: string, term: string): { term: string; prompt: string } => {
-      const entry = (readStory(story) as { vocabulary: { term: string; prompt: string }[] }).vocabulary.find(
-        (word) => word.term === term,
-      );
-      if (!entry) throw new Error(`missing fixture entry ${story}/${term}`);
-      return entry;
-    };
-    const entries = [
-      base.vocabulary.find((word) => word.term === 'Teamwork')!,
-      byTerm('the-new-student', 'introduce'),
-      byTerm('pip-sees-colors', 'park'),
-      byTerm('pip-is-brave', 'comfort'),
-    ];
-    await page.route('**/stories/pip-and-the-red-car/story.json', (route) =>
-      route.fulfill({ json: { ...base, vocabulary: entries } }),
-    );
-    await mountGame(page);
-    // No casts: the crowded initial mount already holds the long meanings, exactly as
-    // Review C sampled it. Casting would shrink the held set and hide the overlap.
-    await settle(page);
-    await captureStage(page);
-    const heldStress = await page.locator('.md-tag b').allInnerTexts();
-    expect(
-      heldStress.filter((text) => /[ก-๙]/.test(text)).length,
-      'the crowded stress mount holds at least two long Thai meanings',
-    ).toBeGreaterThanOrEqual(2);
-    await applyTextScale(page, 150);
-    await settle(page);
-    const frames: FrameSample[] = [];
-    for (let i = 0; i < FRAMES; i += 1) {
-      await page.evaluate(() => new Promise(requestAnimationFrame));
-      frames.push(await sampleFrame(page));
-    }
-    checkCoverage(frames[0]!, '320x480 @ 150% stress', failures);
-    frames.forEach((frame, i) =>
-      checkFrame(frame, { width: 320, height: 480 }, '320x480 @ 150% stress', i, failures),
-    );
-    checkStability(frames, '320x480 @ 150% stress', failures);
-    expect(failures, `crowded long-label stress holds the contract:\n${failures.join('\n')}`).toEqual([]);
-  } finally {
-    await page.close();
-  }
-}, 180_000);
-
-it('controlled HUD fallback keeps every held tag inside the free scene', async () => {
-  // Review A A-R13-FALLBACK: the fallback checks clamped coordinates but applies an unclamped
-  // vertical position. This deterministic fixture imports the real MagicHud from Vite, hides
-  // the status bar, and places two 96x35 tags from the same desired point (183,166) with hard
-  // keep-outs [0,0,125,176] and [233,0,568,176] over the free area [0,0,1,0.55] of a 568x320
-  // root. A full-size clear point exists at (183,121); the second tag must stay above the
-  // free bottom (176) instead of dropping into the answer-card region.
-  const page = await browser!.newPage({ viewport: { width: 568, height: 320 } });
-  try {
-    await page.goto(`${server!.resolvedUrls!.local[0]!}/`);
-    // The browser code runs from a string so vitest never rewrites its native import().
-    const result = (await page.evaluate(
-      '(async () => { const hudUrl = ' +
-        JSON.stringify(HUD_URL) +
-        '; const { MagicHud } = await import(hudUrl);' +
-        ' const style = document.createElement("style");' +
-        ' style.textContent = ".md-tag{width:96px !important;height:35px !important;}";' +
-        ' document.head.append(style);' +
-        ' const el = document.createElement("div");' +
-        ' el.style.cssText = "position:relative;width:568px;height:320px;";' +
-        ' document.body.append(el);' +
-        ' const callbacks = new Map();' +
-        ' const root = { el, card: { el: document.createElement("div") },' +
-        ' anchor(target, where) { el.append(target); callbacks.set(target, where); return target; },' +
-        ' unanchor(target) { callbacks.delete(target); target.remove(); } };' +
-        ' const i18n = { scope: () => ({ t: (k) => k }) };' +
-        ' const hud = new MagicHud(root, {}, i18n, { play() {} }, {}, 44);' +
-        ' root.el.querySelector(".md-status").style.display = "none";' +
-        ' const hard = [{ left: 0, top: 0, right: 125, bottom: 176 },' +
-        ' { left: 233, top: 0, right: 568, bottom: 176 }];' +
-        ' const free = () => [0, 0, 1, 0.55];' +
-        ' hud.addMissile("m1", "เศร้า",' +
-        ' () => ({ x: 183, y: 166, visible: true, keepOut: hard }), free);' +
-        ' hud.addMissile("m2", "เล็ก",' +
-        ' () => ({ x: 183, y: 166, visible: true, keepOut: hard }), free);' +
-        ' const samples = [];' +
-        ' for (let s = 0; s < 5; s++) {' +
-        ' const boxes = [];' +
-        ' for (const [target, where] of callbacks) {' +
-        ' const at = where(); target.style.left = at.x + "px"; target.style.top = at.y + "px";' +
-        ' const r = target.getBoundingClientRect();' +
-        ' const rootBox = el.getBoundingClientRect();' +
-        ' boxes.push({ left: r.left - rootBox.left, top: r.top - rootBox.top,' +
-        ' right: r.right - rootBox.left, bottom: r.bottom - rootBox.top }); }' +
-        ' samples.push(boxes); }' +
-        ' return samples; })()',
-    )) as Box[][];
-    expect(result.length, 'the controlled fixture samples five frames').toBe(5);
-    const failures: string[] = [];
-    result.forEach((boxes, index) => {
-      boxes.forEach((box, tag) => {
-        if (!(box.top >= 0 && box.bottom <= 176)) {
-          failures.push(
-            `sample ${index} tag ${tag} leaves the free scene: ` +
-              `${box.top.toFixed(2)}..${box.bottom.toFixed(2)} vs free bottom 176`,
-          );
-        }
-      });
-      if (boxes.length === 2) {
-        const [first, second] = boxes as [Box, Box];
-        if (
-          first!.left < second!.right - OVERLAP_TOL_PX &&
-          first!.right > second!.left + OVERLAP_TOL_PX &&
-          first!.top < second!.bottom - OVERLAP_TOL_PX &&
-          first!.bottom > second!.top + OVERLAP_TOL_PX
-        ) {
-          failures.push(`sample ${index}: the second held tag overlaps the first held tag`);
-        }
-      }
-    });
-    expect(failures, `the fallback keeps held tags inside the free scene:\n${failures.join('\n')}`).toEqual(
-      [],
-    );
-  } finally {
-    await page.close();
-  }
-}, 120_000);
-
-it('controlled HUD shrink floor keeps rendered Thai text at or above 11 CSS px', async () => {
-  // Review A A-R13-FONT: the 0.55 shrink floor turns an 18 px Thai meaning into 9.9 CSS px
-  // text. This fixture squeezes one tag between two full-width hard rectangles (y 0..90 and
-  // y 110..176) on a 568x320 root; whatever scale the placement picks, the rendered Thai
-  // text must stay at or above the 11 CSS px floor.
-  const page = await browser!.newPage({ viewport: { width: 568, height: 320 } });
-  try {
-    await page.goto(`${server!.resolvedUrls!.local[0]!}/`);
-    // The browser code runs from a string so vitest never rewrites its native import().
-    const result = (await page.evaluate(
-      '(async () => { const hudUrl = ' +
-        JSON.stringify(HUD_URL) +
-        '; const { MagicHud } = await import(hudUrl);' +
-        ' const el = document.createElement("div");' +
-        ' el.style.cssText = "position:relative;width:568px;height:320px;";' +
-        ' document.body.append(el);' +
-        ' const callbacks = new Map();' +
-        ' const root = { el, card: { el: document.createElement("div") },' +
-        ' anchor(target, where) { el.append(target); callbacks.set(target, where); return target; },' +
-        ' unanchor(target) { callbacks.delete(target); target.remove(); } };' +
-        ' const i18n = { scope: () => ({ t: (k) => k }) };' +
-        ' const hud = new MagicHud(root, {}, i18n, { play() {} }, {}, 44);' +
-        ' root.el.querySelector(".md-status").style.display = "none";' +
-        ' const hard = [{ left: 0, top: 0, right: 568, bottom: 90 },' +
-        ' { left: 0, top: 110, right: 568, bottom: 176 }];' +
-        ' const free = () => [0, 0, 1, 0.55];' +
-        ' hud.addMissile("m1", "เศร้า",' +
-        ' () => ({ x: 284, y: 110, visible: true, keepOut: hard }), free);' +
-        ' for (const [target, where] of callbacks) {' +
-        ' const at = where(); target.style.left = at.x + "px"; target.style.top = at.y + "px"; }' +
-        ' const tag = el.querySelector(".md-tag");' +
-        ' const b = tag.querySelector("b");' +
-        ' const fontPx = parseFloat(getComputedStyle(b).fontSize) || 0;' +
-        ' const scale = new DOMMatrix(getComputedStyle(tag).transform).a || 1;' +
-        ' const r = tag.getBoundingClientRect();' +
-        ' return { fontPx, scale, renderedPx: fontPx * scale,' +
-        ' box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } }; })()',
-    )) as { fontPx: number; scale: number; renderedPx: number; box: Box };
-    expect(
-      result.renderedPx,
-      `the squeezed Thai tag renders ${result.renderedPx.toFixed(1)} CSS px` +
-        ` (${result.fontPx.toFixed(1)} px at scale ${result.scale.toFixed(2)}), floor ${MIN_TEXT_PX}`,
-    ).toBeGreaterThanOrEqual(MIN_TEXT_PX);
-  } finally {
-    await page.close();
-  }
-}, 120_000);

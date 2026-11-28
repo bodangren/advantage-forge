@@ -750,7 +750,9 @@ describe('UX F2: 2D answers are native DOM buttons with a 44 CSS px minimum', ()
 });
 
 describe('UX F3: long Thai labels wrap without mid-word breaks and clear the mage', () => {
-  const tagBlock = /\.md-tag\s*\{[^}]*\}/s.exec(tagCss)?.[0] ?? '';
+  // The rail decision moves meanings into `.md-rail-item` rows; the wrap contract
+  // covers both selectors so the rail keeps it.
+  const tagBlock = /(?:\.md-tag|\.md-rail-item)\s*\{[^}]*\}/s.exec(tagCss)?.[0] ?? '';
 
   it('held tags never break mid-word', () => {
     const arbitraryBreak =
