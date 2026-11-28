@@ -105,4 +105,8 @@ adds artifacts. The delivery gate costs 0.2 s and the review sheet 28.4 s.
 T7 record commit: the branch `asset-blender-t7`, final commit named in the build
 report. Raw run record `t7-scenario-loop.json`, sheets `t7-review-sheet.png` and
 `t7-review-sheet-noculling.png`, driver `scripts/t7-scenario-loop.py`.
+
+The card was shelved on 2026-11-28. The PM board holds at most 2 tracks In progress,
+and the Storytime l2u2 card goes first. The T7 task stays open, and the work above
+stays on master. The PM reopens the card after the Storytime delivery.
 Facts changed (company-facing): none.

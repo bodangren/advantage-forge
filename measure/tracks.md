@@ -15,15 +15,13 @@ This registry gives each historical, current, and planned work item one Measure 
 
 Shelved 2026-11-27 by the PM board rule (at most 2 tracks In progress). The shelved tracks are under "## Shelved Tracks" and reopen by moving the line back in tracks.md order.
 
+The Blender trial card moved to "## Shelved Tracks" on 2026-11-28. The Storytime l2u2 card goes first.
+
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
-
-- [x] **Track: Trial: Blender in the asset loop**
-  *Link: [./tracks/asset_blender_trial_20261127/](./tracks/asset_blender_trial_20261127/)*
-  *PM task of 2026-11-27 (Daniel, Google Task Z2JLNEp4NEM4QnEwdzNXUQ): one light trial of Blender in the asset loop. T1 to T6 are done and merged. T7 vendored the Scenario Blender expert family and kept it with a narrowed use: run its delivery gate on a GLB before it ships.*
 
 ## Foundation and history
 
@@ -318,6 +316,11 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
 - [~] **Track: Rewrite Village Guardian as a dual renderer game**
   *Link: [./tracks/game_village_guardian_20260928/](./tracks/game_village_guardian_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
+
+- [~] **Track: Trial: Blender in the asset loop**
+  *Link: [./tracks/asset_blender_trial_20261127/](./tracks/asset_blender_trial_20261127/)*
+  *Status: shelved, not done (Storytime first, 2026-11-28); reopen by moving it back.*
+  *PM task of 2026-11-27 (Daniel, Google Task Z2JLNEp4NEM4QnEwdzNXUQ): one light trial of Blender in the asset loop. T1 to T6 are done and merged. T7 vendored the Scenario Blender expert family and kept it with a narrowed use: run its delivery gate on a GLB before it ships. T7 stays open.*
 
 ## Archived Tracks
 
