@@ -22,49 +22,49 @@ judge agrees.
 
 ## Phase 1: the 9 headroom pictures
 
-- [~] Task 1: Headroom for `quest-5-headroom` (Quest 5, zoom-out, sky 292 px, sides 219 px, scale 0.8142).
+- [x] Task 1: Headroom for `quest-5-headroom` (Quest 5, zoom-out, sky 292 px, sides 219 px, scale 0.8142).
   - Done-when: `results/cover-wide-Quest-5-r3-1920x1280.png` holds the picture, the script passes,
     the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 2: Headroom for `quest-6.1-headroom` (Quest 6.1, zoom-out, sky 243 px, sides 182 px, scale 0.8404).
+  - Evidence: The file is `results/cover-wide-Quest-5-r3-1920x1280.png`, 1920 x 1280 px, sha256 239594bebde7099d. The operation: zoom-out, sky 292 px, sides 219 px, scale 0.8142. The old picture sits at (178, 238). The fox moved up 9 px. The mean absolute difference over the old area is 0.0982 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 2: Headroom for `quest-6.1-headroom` (Quest 6.1, zoom-out, sky 243 px, sides 182 px, scale 0.8404).
   - Done-when: `results/cover-wide-Quest-6.1-r3-1920x1280.png` holds the picture, the script passes,
     the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 3: Headroom for `quest-6.2-headroom` (Quest 6.2, zoom-out, sky 220 px, sides 165 px, scale 0.8533).
+  - Evidence: The file is `results/cover-wide-Quest-6.1-r3-1920x1280.png`, 1920 x 1280 px, sha256 48db28fa00874b2a. The operation: zoom-out, sky 243 px, sides 182 px, scale 0.8404. The old picture sits at (153, 204). The fox moved up 70 px. The mean absolute difference over the old area is 1.0878 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 3: Headroom for `quest-6.2-headroom` (Quest 6.2, zoom-out, sky 220 px, sides 165 px, scale 0.8533).
   - Done-when: `results/cover-wide-Quest-6.2-r3-1920x1280.png` holds the picture, the script passes,
     the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 4: Headroom for `adventure-7.1-headroom` (Adventure 7.1, zoom-out, sky 126 px, sides 94 px, scale 0.9104).
+  - Evidence: The file is `results/cover-wide-Quest-6.2-r3-1920x1280.png`, 1920 x 1280 px, sha256 5525154eff563385. The operation: zoom-out, sky 220 px, sides 165 px, scale 0.8533. The old picture sits at (141, 188). The fox moved up 27 px. The mean absolute difference over the old area is 0.7016 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 4: Headroom for `adventure-7.1-headroom` (Adventure 7.1, zoom-out, sky 126 px, sides 94 px, scale 0.9104).
   - Done-when: `results/cover-wide-Adventure-7.1-r3-1920x1280.png` holds the picture, the script
     passes, the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 5: Headroom for `adventure-8.1-headroom` (Adventure 8.1, zoom-out, sky 175 px, sides 131 px, scale 0.8797).
+  - Evidence: The file is `results/cover-wide-Adventure-7.1-r3-1920x1280.png`, 1920 x 1280 px, sha256 33eb7678e002a2c6. The operation: zoom-out, sky 126 px, sides 94 px, scale 0.9104. The old picture sits at (86, 115). The fox moved up 23 px. The mean absolute difference over the old area is 0.1348 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 5: Headroom for `adventure-8.1-headroom` (Adventure 8.1, zoom-out, sky 175 px, sides 131 px, scale 0.8797).
   - Done-when: `results/cover-wide-Adventure-8.1-r3-1920x1280.png` holds the picture, the script
     passes, the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 6: Headroom for `adventure-8.2-headroom` (Adventure 8.2, zoom-out, sky 241 px, sides 181 px, scale 0.8416).
+  - Evidence: The file is `results/cover-wide-Adventure-8.1-r3-1920x1280.png`, 1920 x 1280 px, sha256 d83aa738f4c3b175. The operation: zoom-out, sky 175 px, sides 131 px, scale 0.8797. The old picture sits at (115, 154). The fox moved up 69 px. The mean absolute difference over the old area is 1.1348 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 6: Headroom for `adventure-8.2-headroom` (Adventure 8.2, zoom-out, sky 241 px, sides 181 px, scale 0.8416).
   - Done-when: `results/cover-wide-Adventure-8.2-r3-1920x1280.png` holds the picture, the script
     passes, the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 7: Headroom for `adventure-8.3-headroom` (Adventure 8.3, crop 21 px from the bottom, scale 1).
+  - Evidence: The file is `results/cover-wide-Adventure-8.2-r3-1920x1280.png`, 1920 x 1280 px, sha256 7701e4216f29a559. The operation: zoom-out, sky 241 px, sides 181 px, scale 0.8416. The old picture sits at (152, 203). The fox moved up 73 px. The mean absolute difference over the old area is 1.0093 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 7: Headroom for `adventure-8.3-headroom` (Adventure 8.3, crop 21 px from the bottom, scale 1).
   - Done-when: `results/cover-wide-Adventure-8.3-r3-1920x1280.png` holds the picture, the script
     passes, the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 8: Headroom for `adventure-9.1-headroom` (Adventure 9.1, zoom-out, sky 247 px, sides 185 px, scale 0.8382).
+  - Evidence: The file is `results/cover-wide-Adventure-8.3-r3-1920x1280.png`, 1920 x 1280 px, sha256 35bcd9fd34427022. The operation: crop, sky 21 px, sides 0 px, scale 1. The old picture sits at (0, 21). The fox moved up 0 px. The mean absolute difference over the old area is 0 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 8: Headroom for `adventure-9.1-headroom` (Adventure 9.1, zoom-out, sky 247 px, sides 185 px, scale 0.8382).
   - Done-when: `results/cover-wide-Adventure-9.1-r3-1920x1280.png` holds the picture, the script
     passes, the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 9: Headroom for `adventure-9.2-headroom` (Adventure 9.2, zoom-out, sky 144 px, sides 108 px, scale 0.8989).
+  - Evidence: The file is `results/cover-wide-Adventure-9.1-r3-1920x1280.png`, 1920 x 1280 px, sha256 87e103fcee97198c. The operation: zoom-out, sky 247 px, sides 185 px, scale 0.8382. The old picture sits at (155, 207). The fox moved up 50 px. The mean absolute difference over the old area is 1.1431 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 9: Headroom for `adventure-9.2-headroom` (Adventure 9.2, zoom-out, sky 144 px, sides 108 px, scale 0.8989).
   - Done-when: `results/cover-wide-Adventure-9.2-r3-1920x1280.png` holds the picture, the script
     passes, the judge agrees, and the spend stays at or under 0.40 USD.
-  - Evidence:
-- [ ] Task 10: Write the delivery: the results folder, `check-table.md`, `spend-log.tsv`, and `manifest.json`.
+  - Evidence: The file is `results/cover-wide-Adventure-9.2-r3-1920x1280.png`, 1920 x 1280 px, sha256 cb122cb25e678251. The operation: zoom-out, sky 144 px, sides 108 px, scale 0.8989. The old picture sits at (97, 129). The fox moved up 80 px. The mean absolute difference over the old area is 0.9969 of 255, the limit is 3. The script passes every check and the look judge passes every check. The spend of this picture is 0.00 USD: the old picture is scaled and placed, the bands are filled locally, and the fox is moved with its own pixels.
+- [x] Task 10: Write the delivery: the results folder, `check-table.md`, `spend-log.tsv`, and `manifest.json`.
   - Done-when: `results/` holds the 9 files under the output names of `requests.json`, the check
     table holds one row per picture with the script output, the kept region difference, and the
     judge score, the spend log holds every call, and the manifest holds the sha256 of every file
     and the measured numbers. The old folders stay unchanged.
-  - Evidence:
-- [ ] Task 11: Report to the PM.
+  - Evidence: The folder `~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/results/` holds the 9 files under the output names of `requests.json`, `manifest.json` with the sha256 and the measured numbers of every file, and `check-table.md` with the script output, the kept region difference, and the judge score of every picture. The spend log of the request folder holds the 2 calls of the route test.
+- [~] Task 11: Report to the PM.
   - Done-when: the report names the results path, the passed count, every failure with its cause,
     the total spend against the 0.40 USD stop, the commit shas, and the facts that changed.
   - Evidence:
