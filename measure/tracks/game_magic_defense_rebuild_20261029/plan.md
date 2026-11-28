@@ -1355,6 +1355,19 @@ frames, updates the design, and sends the report.
     its pre-existing drift, also failing at HEAD). Type check: exit 2, 51 total
     diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or
     `tests/games/magic-defense/`.
+- [x] Task: Tighten checkRailFrame for the A4 gaps (Red retry, unblocks Green r17).
+  Owned paths: `tests/games/magic-defense/rail-frame-check.ts` (the two rules below) and
+  this plan. No file in `src/`, `scripts/`, or `assets/` changes. The unit file
+  `views-rail-frame-unit.test.ts` pins the helper itself, so no product change can
+  satisfy it — the gap was in this test-owned helper.
+  - Rule 1: `heldCount > 0` with empty controls, texts, and mages reports a failure
+    (live keep-outs always exist when missiles are held; an empty sample is vacuous).
+  - Rule 2: badge-to-item parity runs both ways — every badge matches exactly one
+    rail item, and every rail item carries exactly one badge.
+  - Proofs: unit file 3/3 pass (shared tree); tag-contract 18/18 pass in a temp
+    worktree at 5bc69c89 with the fixed helper overlaid (old src; no invented
+    failures, Red state preserved by the scroll/2D pins); tag-contract 18/18 plus
+    unit 3/3 pass in the shared tree (Green's code). Prettier passes on the helper.
 - [~] Task: Attach the 2D missile badges, keep a manual rail scroll, keep the active meaning visible (Green).
   Routed from A-R16-2D-MARKERS, A-R16-RAIL-SCROLL, C-R16-1, C-R16-2. Owned paths:
   `src/games/magic-defense/view2d/game.ts` (append the badge the rail returns),

@@ -143,6 +143,21 @@ export function checkRailFrame(
   expect(order, `${label}: the rail order follows the missile order (labeled ids)`).toBe(expected);
   const active = frame.items.filter((item) => item.active);
   expect(active.length, `${label}: exactly one rail item is active (labeled count)`).toBe(1);
+  // A keep-out sample is only meaningful when it is nonempty: controls, the
+  // spell instruction, and every visible mage must be present, or the overlap
+  // loops above pass vacuously. A firing run always holds missiles, so a live
+  // sample with no keep-outs at all is a broken probe, not a passing frame.
+  if (
+    frame.heldCount > 0 &&
+    frame.controls.length === 0 &&
+    frame.texts.length === 0 &&
+    frame.mages.length === 0
+  ) {
+    failures.push(
+      `${label} frame ${frameIndex}: the keep-out sample is empty (no controls, spell instruction, or mages)` +
+        ` with ${frame.heldCount} held missiles; the overlap checks pass vacuously`,
+    );
+  }
   for (const item of frame.items) {
     const id = `${label} frame ${frameIndex} marker "${item.marker}"`;
     if (!(item.meaning.length > 0)) failures.push(`${id} carries no meaning text`);
@@ -203,6 +218,26 @@ export function checkRailFrame(
       failures.push(
         `${label} frame ${frameIndex}: the badge for ${missile.id} sits` +
           ` ${distance.toFixed(1)} px from its own missile (limit ${BADGE_OWN_PX})`,
+      );
+    }
+  }
+  // Parity runs both ways. The missile loop above walks from missiles to
+  // badges, so an extra badge whose marker matches no rail item would pass
+  // silently; every badge must belong to exactly one rail item, and every
+  // rail item must carry exactly one badge.
+  for (const badge of frame.badges) {
+    const owners = frame.items.filter((item) => item.marker === badge.marker);
+    if (!(owners.length === 1)) {
+      failures.push(
+        `${label} frame ${frameIndex}: badge marker "${badge.marker}" matches ${owners.length} rail items (want 1)`,
+      );
+    }
+  }
+  for (const item of frame.items) {
+    const owned = frame.badges.filter((badge) => badge.marker === item.marker);
+    if (!(owned.length === 1)) {
+      failures.push(
+        `${label} frame ${frameIndex}: rail item marker "${item.marker}" matches ${owned.length} badges (want 1)`,
       );
     }
   }
