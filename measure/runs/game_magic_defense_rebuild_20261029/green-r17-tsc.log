@@ -68,4 +68,3 @@ tests/storytime-faces-r2-guards.test.ts(76,26): error TS2551: Property 'isFacesR
 tests/storytime-faces-r2-guards.test.ts(144,51): error TS2353: Object literal may only specify known properties, and 'facesR2CapUsd' does not exist in type 'GuardOptions'.
 tests/storytime-faces-r2-guards.test.ts(148,71): error TS2551: Property 'FACES_R2_CAP_MESSAGE' does not exist on type 'typeof import("/home/daniebo/Desktop/forge-worktrees/md-views/scripts/storytime-muse-guards")'. Did you mean 'COVER_CAP_MESSAGE'?
 tests/storytime-faces-r2-guards.test.ts(150,21): error TS2339: Property 'FACES_R2_RUN' does not exist on type 'typeof import("/home/daniebo/Desktop/forge-worktrees/md-views/scripts/storytime-muse-guards")'.
-exit 2
