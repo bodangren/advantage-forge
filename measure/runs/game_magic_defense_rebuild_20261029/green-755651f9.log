@@ -1,0 +1,119 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 755651f9ad4f79d3f282f035e6baf971ec38c9a3 (implementation); the plan evidence and this log commit follow
+tests_run: targeted views-thai-resize.test.ts exit 1 before the fix (3 failed) and exit 0 after the fix (3 passed); VIEW_TEST_COMMAND exit 0 (Test Files 17 passed, Tests 327 passed); the wider suite tests/apk3d tests/games tests/old-browser tests/host exit 0 (184 passed, 1 skipped; 2847 passed, 3 skipped); prettier --check on both changed files exit 0; tsc --noEmit exit 2 with the 51 baseline diagnostics and 0 owned; QC bot 3D exit 0 and QC bot 2D exit 0 (diagnostics none, errors none at portrait, landscape and touch-landscape); the live probe probe-thai-resize-r15.mjs exit 0; the role gate exit 1 with the one expected failure, the open PM-report task
+files_changed: src/games/magic-defense/view/hud.ts; src/games/magic-defense/view/game.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; measure/runs/game_magic_defense_rebuild_20261029/green-755651f9.log, green-755651f9.json, probe-thai-resize-r15.mjs, green-r15-qc-3d.log and green-r15-qc-2d.log
+plan_updates: the open [~] Green task "Re-place the Thai HUD tags after every resize and rotation so they stay inside the viewport" is now [x] with the implementation commit 755651f9 and the three causes of the defect. The task now owns src/games/magic-defense/view/game.ts as well, because the keep-out of the mages lives there. The PM-report task stays [ ].
+known_failures: none for the routed finding. The role gate reports one expected failure, the open PM-report task.
+handoff: DEBT-R10-THAI-RESIZE is fixed. The Thai tag of a held missile is re-placed from the layout of the screen as it is, so after every resize or rotation the tag is fully inside the viewport, clear of the HUD controls and of every mage, and equal to the box a fresh mount gives. Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506, role base 1d3e59950af361367ba56492a85ab698a134860a, Green implementation commit 755651f9ad4f79d3f282f035e6baf971ec38c9a3. Two production files changed: src/games/magic-defense/view/hud.ts and src/games/magic-defense/view/game.ts. Both files were committed with lines wider than the printWidth of 110 in the repo prettier config, so prettier --check failed on them at HEAD; this round reformats both with the repo config, so the diff of the two files is larger than the behavioural change. The Phase 1 core, src/apk3d/hud/hud.css, the shared battle stage, the other games, the breakpoint and clip rules of magic-defense.css and every committed Red test are unchanged. New files this round: the probe probe-thai-resize-r15.mjs and the logs green-r15-qc-3d.log and green-r15-qc-2d.log.
+dispositions: DEBT-R10-THAI-RESIZE=FIX
+END_MEASURE_AGENT_RESULT
+Green log for the Thai tag resize round (DEBT-R10-THAI-RESIZE, FR-10).
+
+Role base 1d3e59950af361367ba56492a85ab698a134860a (the Red commit) and phase base
+8e5e893dba276cd65b2294eaaeb61e96314bc506 both resolve. The Red commit 1d3e5995 holds only
+tests/games/magic-defense/views-thai-resize.test.ts and the track plan note, and it lies inside
+the phase range. The implementation commit 755651f9 holds the two production files only.
+
+## The three causes
+
+The brief expected a stale placement after a resize. A live probe showed that the placement
+runs on every frame, and that three coupled defects kept it wrong.
+
+1. The tag measured itself where it stood. The tag is an absolute box, and an absolute box
+   without a width of its own shrinks to the space left to the right of its left edge. The HUD
+   measured the tag with el.offsetWidth at its current place and then moved it, so a tag near
+   the right edge was measured narrower than it was drawn. The narrower half width then moved
+   the tag to the raw screen point, which put the drawn box off the left edge, and the element
+   grew again at its new place. The box therefore alternated every frame between a narrow box
+   at the right edge and a wide box that hung off the left edge.
+2. The tag avoided rectangles of an older layout. A tag kept clear of the other tags through
+   the rectangles they had in the frame before. After a resize or a rotation those rectangles
+   described a layout the screen no longer had, so the placement held a tag in a spot that a
+   fresh mount would never pick.
+3. The keep-out held one mage. A held meaning kept clear of the mage that threw it, so a
+   meaning of one lane could sit on the body of another lane's mage. The Red contract asks for
+   clearance from every mage.
+
+## The fix
+
+1. src/games/magic-defense/view/hud.ts: the tag takes the width of its text
+   (el.style.width = 'max-content'), the same rule the kit uses for the sentence bar in
+   src/apk3d/hud/hud.css. Its size no longer depends on where it stands.
+2. src/games/magic-defense/view/hud.ts: a new screen size starts a fresh placement, so the
+   rectangles of the other tags are dropped and the tags are placed from the layout of the
+   screen as it is. The HUD holds no listener and no callback: the check reads the size of the
+   HUD root, which the placement already reads.
+3. src/games/magic-defense/view/game.ts: a held meaning keeps clear of every mage. The screen
+   rectangles of the mages are measured once per frame and shared by every tag; before the
+   first frame they are measured on demand, so a host without a frame loop still keeps the
+   meanings clear of the mages. The cost per frame stays at three measured rectangles, the same
+   as before this round.
+
+src/games/magic-defense/view/game.ts changed as well as src/games/magic-defense/view/hud.ts,
+because the keep-out of the mages lives in the game view. The task in the plan now owns both
+files.
+
+Both files were committed with lines wider than the printWidth of 110 in the repo prettier
+config, so prettier --check failed on them at HEAD. This round reformats both with the repo
+config, so the diff of the two files is larger than the behavioural change.
+
+## The evidence
+
+The live probe measure/runs/game_magic_defense_rebuild_20261029/probe-thai-resize-r15.mjs
+drives the real 3D HUD in Playwright with seed 7 (raw 14, Helper off, pip-and-the-red-car,
+eight correct casts). Before the fix, the longest Thai label (การทำงานเป็นทีม) alternated
+between style.left 59.2561px with a drawn box of -20.25..138.75 and style.left 300.5px with a
+drawn box of 252.50..348.50, while the tag element measured 159 px and 96 px in alternating
+frames at the same viewport of 390x844. After the fix, the resized page and a fresh mount at
+390x844 give the same boxes: the longest label at style.left 89.5px, drawn box 10.00..169.00;
+the active label at style.left 195px, drawn box 147.00..243.00; the third label at style.left
+330.744px, drawn box 282.73..378.73. The values hold 700 ms later, so the box no longer
+alternates.
+
+The targeted pin. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense/views-thai-resize.test.ts
+--maxWorkers=1'. Exit 0 after the fix: Test Files 1 passed (1), Tests 3 passed (3). The same
+command at the Red commit exits 1 with 3 failed (3); the failures are recorded in
+measure/runs/game_magic_defense_rebuild_20261029/red-1d3e5995.log.
+
+The selected suite. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+tests/apk3d/budget.test.ts --maxWorkers=1'. Exit 0: Test Files 17 passed (17), Tests 327
+passed (327).
+
+The wider suite. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900
+node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host
+--maxWorkers=1'. Exit 0: Test Files 184 passed, 1 skipped (185), Tests 2847 passed, 3 skipped
+(2850).
+
+The type check. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node
+node_modules/typescript/bin/tsc --noEmit'. Exit 2 with 51 diagnostics, the Red baseline, and 0
+diagnostics in src/games/magic-defense/ or tests/games/magic-defense/.
+
+Prettier. node_modules/.bin/prettier --check src/games/magic-defense/view/hud.ts
+src/games/magic-defense/view/game.ts. Exit 0.
+
+The QC bot. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node
+--import tsx scripts/apk3d-shot.ts both --game magic-defense' exits 0, and the same command with
+--2d exits 0. Each run ends with "diagnostics none" and "errors none" at portrait, landscape and
+touch-landscape. The raw logs are green-r15-qc-3d.log and green-r15-qc-2d.log.
+
+The role gate. The command and its output are appended at the end of this log.
+
+## The role gate
+
+GREEN_TEST_COMMAND="HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'" python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role jr-green --track game_magic_defense_rebuild_20261029 --phase "Phase 2: Views" --baseline 1d3e59950af361367ba56492a85ab698a134860a --result-file measure/runs/game_magic_defense_rebuild_20261029/green-755651f9.json --log-file measure/runs/game_magic_defense_rebuild_20261029/green-755651f9.log
+
+```
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: current phase still has 1 non-deferred incomplete tasks
+```
