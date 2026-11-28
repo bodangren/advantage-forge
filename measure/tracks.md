@@ -23,10 +23,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-- [x] **Track: Trial: Blender in the asset loop**
-  *Link: [./tracks/asset_blender_trial_20261127/](./tracks/asset_blender_trial_20261127/)*
-  *PM task of 2026-11-27 (Daniel, Google Task Z2JLNEp4NEM4QnEwdzNXUQ): one light trial of Blender in the asset loop. T1 to T6 are done and merged. T7 vendored the Scenario Blender expert family and kept it with a narrowed use: run its delivery gate on a GLB before it ships. The card resumed on 2026-11-28 after the Storytime l2u2 card was delivered, and T7 closed the same day.*
-
 ## Foundation and history
 
 The two tracks of this section are under "## Shelved Tracks".
@@ -322,6 +318,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Trial: Blender in the asset loop, completed 2026-11-28; the blind look judge gave both arms a mean of 6.67, and the readout recommends a Blender pass as a delivery optimizer only, not for authoring and not for re-unwrap plus re-bake. T7 vendored the Scenario Blender expert family from github.com/scenario-labs/skills at commit 3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b (MIT) and kept it with a narrowed use: run bx_audit.deliverable() as a pre-delivery mesh check next to ./forge inspect. The scenario-blender-blockout skill was dropped, because it needs the Scenario plugin and Creative Units. The three arm A sources stay in assets/ under the bt- prefix.
+  *Link: [./archive/asset_blender_trial_20261127/](./archive/asset_blender_trial_20261127/)*
 
 - [x] Adopt Lumina SFX v1.5 as the second sound source, completed 2026-11-28; the skill from github.com/LuminaBench/lumina-sfx at commit 81939e56b880532b2cb094954a50c5aa7a2ea302 installs at project level with `scripts/lumina-setup.sh` and stays out of git, because the Lumina Open Game Audio License 1.0 forbids redistributing the recipes or a set of rendered sounds. The code is MIT. The earshot Chibi set stays the default; Lumina is for Magic Defense spell, impact and shield sounds and for events the earshot set misses. One recipe rendered to a WAV to prove the install.
   *Link: [./archive/adopt_lumina_sfx_20261128/](./archive/adopt_lumina_sfx_20261128/)*

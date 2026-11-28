@@ -1,0 +1,32 @@
+{
+  "track_id": "asset_blender_trial_20261127",
+  "type": "chore",
+  "status": "done",
+  "created_at": "2026-11-27T13:55:00Z",
+  "updated_at": "2026-11-28T16:35:00Z",
+  "description": "Trial: Blender in the asset loop. One light trial of a Blender pass beside the current code-first pipeline",
+  "estimated_tasks": 7,
+  "actual_tasks": 7,
+  "deviation_notes": "Created 2026-11-27 from Daniel's Google Task Z2JLNEp4NEM4QnEwdzNXUQ: the repository does not use Blender now, and the PM asks whether that choice still holds. The card is a light trial. No review role and no gate run. It started after the Chibi Sprouts cast art track closed. The first six tasks ran on branch asset-blender-trial, final commit d9b71e86, and that branch was merged into master on 2026-11-28 with merge commit 81dc711e. On 2026-11-28 the PM added a seventh task, T7, on the Scenario Blender expert family from github.com/scenario-labs/skills, so the card stayed open. T7 vendored scenario-blender-expert and scenario-blender-animation at project level, pinned to commit 3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b, and dropped scenario-blender-blockout because its own required background needs an account and Creative Units. T7 ran on branch asset-blender-t7. The card was briefly archived and moved back. The three arm A sources stay in assets/ under the bt- prefix; the generated asset inventory counts them as three off-catalog asset sources, and the doctor does not flag them. On 2026-11-28 the PM shelved this card: the board holds at most 2 tracks In progress and the Storytime l2u2 card goes first. The folder stays in measure/tracks/ and the card is not archived. The T7 task stays open with a pause line. The vendoring, the run and the evidence are done and stay on master: the vendoring commit f54bef54, the T7 record commit c958abb and the merge commit 7c721e80. The doctor accepts only new, in_progress and completed for an active track, so a shelved card keeps the status in_progress and the registry marker [~], the same as the three cards shelved on 2026-11-27. The card resumed on 2026-11-28 after the Storytime l2u2 card was delivered, and T7 closed the same day with the verdict keep, with a narrowed use: run bx_audit.deliverable() on a GLB as a pre-delivery mesh check next to ./forge inspect, use bx_review.review() as the look sheet, and keep the authoring code-first. The branch asset-blender-t7 held no commit that master did not have, so no merge was needed; its 54 output files were already in the main checkout with 0 byte differences, and the worktree and the branch were removed. The card moved to measure/archive/ on 2026-11-28 with the status done. The branch asset-blender-t7 held no commit that master did not have, so no merge was needed; its 54 output files were already in the main checkout out/ tree with 0 byte differences, and the worktree and the branch were removed.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/asset_blender_trial_20261127/plan.md",
+    "measure/tracks/asset_blender_trial_20261127/readout.md",
+    "measure/tracks/asset_blender_trial_20261127/t1-install.md",
+    "measure/tracks/asset_blender_trial_20261127/t5-judge-brief.md",
+    "measure/tracks/asset_blender_trial_20261127/t7-scenario-loop.json",
+    "measure/tracks/asset_blender_trial_20261127/t7-review-sheet.png",
+    "measure/tracks/asset_blender_trial_20261127/t7-review-sheet-noculling.png",
+    "measure/tracks/asset_blender_trial_20261127/briefs/",
+    "measure/tracks/asset_blender_trial_20261127/scripts/",
+    ".claude/skills/scenario-blender-expert/",
+    ".claude/skills/scenario-blender-animation/",
+    "assets/bt-towel-stack.ts",
+    "assets/bt-wash-basin.ts",
+    "assets/bt-towel-rack.ts"
+  ],
+  "dependencies": [
+    "chibi_sprouts_cast_art_20261127"
+  ]
+}
