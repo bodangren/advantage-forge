@@ -1,0 +1,29 @@
+{
+  "track_id": "asset_covers_l5_9_headroom_20261128",
+  "type": "chore",
+  "status": "done",
+  "created_at": "2026-11-28T09:05:00Z",
+  "updated_at": "2026-11-29T03:20:00Z",
+  "description": "Primary Advantage covers, levels 5 to 9: the headroom for the heroes on 9 wide pictures, and the repair of the bands and the fox scars",
+  "estimated_tasks": 22,
+  "actual_tasks": 22,
+  "deviation_notes": "Created 2026-11-28 from the PM GO relayed at 20:40. Daniel's cover Go of 2026-11-27 covers the run. The hard stop of the headroom job and of the repair together is 0.40 USD, and every call counts, a failed call too. The card is a light card: 22 tasks, no spec review, no review role, and no gate. The headroom job scaled the old picture by the request and filled the bands at the top and at the sides with a blurred reflection. The script passed and the look judge passed all 9 pictures, with 0.27 USD of the 0.75 USD stop of the headroom job. Workbooks then measured the 11 fronts and found 9 failures: the bands read as a smeared band with a hard vertical edge (D1, 8 books) and the moved fox left a stair-step fringe and a flat blob (D2, 9 books). The repair request of 2026-11-28 23:35 came inside the same card and the same 0.40 USD stop. The repair rebuilds the bands from the edge of the picture itself, with a sharp reflection and a slow walk, so the edge energy of every band is 1.17 to 1.68 of the painting next to it, the limit is 0.8, and the judge passes the band on all 9 books. The fox keeps its place, as the orchestrator decided; the place where it was takes the texture of the scene around it. The fox still reads as a flat smudge on 5 books and the fringe is still there, so the D2 repair is not complete. The mirrored band repeats the deer of Quest 6.2, so that picture shows a second animal. The spend of both jobs is 0.237 USD of the 0.40 USD stop, in 12 calls. The track moves to the archive.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "scripts/cover-headroom.mjs",
+    "scripts/cover-headroom-local.mjs",
+    "scripts/cover-headroom-build.mjs",
+    "scripts/cover-headroom-annotate.mjs",
+    "scripts/cover-headroom-repair.mjs",
+    "scripts/cover-headroom-repair-zoom.mjs",
+    "scripts/cover-headroom-repair-local.mjs",
+    "scripts/cover-headroom-repair-build.mjs",
+    "scripts/cover-headroom-repair-check.py",
+    "scripts/cover-placement-check.py",
+    "measure/archive/asset_covers_l5_9_headroom_20261128/plan.md",
+    "~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/results/check-table.md",
+    "~/Desktop/handoff/levels-5-9-cover-art-headroom-r2-2026-11-28/results/check-table.md"
+  ],
+  "dependencies": []
+}

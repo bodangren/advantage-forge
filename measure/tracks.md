@@ -23,10 +23,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/asset_storytime_l2u2_lineart_r2_20261129/](./tracks/asset_storytime_l2u2_lineart_r2_20261129/)*
   *PM GO 2026-11-29 00:40, unit 2 fix stop 0.75 USD (0.27 spent).*
 
-- [~] **Track: Primary Advantage covers, levels 5 to 9: the headroom for the heroes**
-  *Link: [./tracks/asset_covers_l5_9_headroom_20261128/](./tracks/asset_covers_l5_9_headroom_20261128/)*
-  *PM GO 2026-11-28 20:40, Daniel's cover Go of 2026-11-27; hard stop 0.40 USD.*
-
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
@@ -341,6 +337,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
 
 - [x] Primary Advantage covers, levels 7 to 9: the 5 re-render pictures, completed 2026-11-28; 5 new pictures for Adventure 7.1, 7.2, 8.1, 8.3, and 9.3 with 15 calls at 0.15 USD of the 0.25 USD stop, no hero face in the title banner zone in any of them, 0 of the 5 passing the head top window of the rule, and the check table and the spend log in `~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/`.
   *Link: [./archive/asset_covers_l5_9_rerender_20261128/](./archive/asset_covers_l5_9_rerender_20261128/)*
+
+- [x] Primary Advantage covers, levels 5 to 9: the headroom for the heroes and its repair, completed 2026-11-29; 9 wide pictures with the hero heads below the title banner at 0.27 USD of the 0.75 USD stop, then the repair of the outer bands and the fox scars at 0.237 USD of the 0.40 USD stop for both jobs, the edge energy of every repaired band now 1.17 to 1.68 of the painting next to it, and the results in `~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/results/` and `~/Desktop/handoff/levels-5-9-cover-art-headroom-r2-2026-11-28/results/`.
+  *Link: [./archive/asset_covers_l5_9_headroom_20261128/](./archive/asset_covers_l5_9_headroom_20261128/)*
 
 - [x] Storytime Level 2 unit 2: the audit fix pictures, completed 2026-11-28; 27 accepted files of 21 rows for the M-2, M-3, M-4, M-5 and n-3 findings of the print audit, 27 paid calls at 0.27 USD of the 0.75 USD stop, and the manifest, the check table, and the spend log in `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/`.
   *Link: [./archive/asset_storytime_l2u2_audit_fix_20261128/](./archive/asset_storytime_l2u2_audit_fix_20261128/)*
