@@ -41,7 +41,168 @@ def die(message):
     return 1
 
 
+
+try:
+    from PIL import Image
+except ImportError:  # the size check needs PIL, the rest does not
+    Image = None
+
+
+def mean_abs_difference(source_path, result_path, place):
+    """The mean absolute difference over the area of the old picture, 0 to 255."""
+    with Image.open(source_path) as source:
+        scaled = source.convert("RGB").resize((place["width"], place["height"]), Image.LANCZOS)
+        old = list(scaled.getdata())
+    with Image.open(result_path) as result:
+        area = result.convert("RGB").crop(
+            (place["x"], place["y"], place["x"] + place["width"], place["y"] + place["height"])
+        )
+        new = list(area.getdata())
+    if not old or len(old) != len(new):
+        return 255.0
+    total = 0
+    count = 0
+    for a, b in zip(old, new):
+        total += abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2])
+        count += 3
+    return total / count if count else 255.0
+
+
+def headroom(argv):
+    """The check of the cover headroom request of 2026-11-28."""
+    if len(argv) != 5:
+        print(__doc__)
+        return 2
+    requests_path, row_id, picture_path, measurements_path = argv[1:]
+    try:
+        with open(requests_path, "r", encoding="utf-8") as handle:
+            spec = json.load(handle)
+    except OSError as error:
+        print("FAIL: cannot read the request file: " + str(error))
+        return 1
+    row = next((r for r in spec.get("rows", []) if r.get("id") == row_id), None)
+    if row is None:
+        print("FAIL: no row " + row_id + " in the request file")
+        return 1
+    try:
+        with open(measurements_path, "r", encoding="utf-8") as handle:
+            measurements = json.load(handle)
+    except OSError as error:
+        print("FAIL: cannot read the measurements file: " + str(error))
+        return 1
+
+    rule = spec["rule"]
+    checks = row["machineChecks"]
+    failures = 0
+
+    width, height = checks["size_px"]
+    if Image is None:
+        print("FAIL: PIL is not available, the size check cannot run")
+        return 1
+    with Image.open(picture_path) as picture:
+        size = picture.size
+        mode = picture.mode
+    if size != (width, height):
+        failures += 1
+        print("FAIL size: the picture is " + str(size[0]) + "x" + str(size[1]) + " px, the rule asks for "
+              + str(width) + "x" + str(height) + " px")
+    else:
+        print("PASS size: " + str(width) + "x" + str(height) + " px")
+    if mode not in ("RGB", "RGBA", "L"):
+        failures += 1
+        print("FAIL mode: the picture is " + mode + ", the rule asks for RGB")
+    else:
+        print("PASS mode: " + mode)
+
+    head_target = rule["head_target_wide_y"]
+    head_rule = rule["head_rule_wide_y"]
+    geometry = measurements.get("head_top_from_geometry") or {}
+    # The head top of the picture is exact: the old picture is scaled and placed, so the head top
+    # of the source lands at a known row. The judge reads the same row from the picture, with a
+    # reading error of about 40 px on a full-size picture.
+    for name in ("boy", "girl"):
+        exact = geometry.get(name)
+        if exact is None:
+            failures += 1
+            print("FAIL " + name + ": no geometric head top")
+            continue
+        if exact < head_target:
+            failures += 1
+            print("FAIL " + name + ": the head top is y " + ("%.1f" % exact)
+                  + ", the target is " + str(head_target))
+        else:
+            print("PASS " + name + ": the head top is y " + ("%.1f" % exact)
+                  + ", the target is " + str(head_target))
+    for name in ("boy_head_top_y", "girl_head_top_y"):
+        value = measurements.get(name)
+        if value is None:
+            failures += 1
+            print("FAIL " + name.replace("_y", "") + ": the judge gave no head top")
+            continue
+        if value < head_rule:
+            failures += 1
+            print("FAIL " + name.replace("_y", "") + ": the judge read the head top at y " + str(value)
+                  + ", the rule line is " + str(head_rule))
+        else:
+            print("PASS " + name.replace("_y", "") + ": the judge read the head top at y " + str(value)
+                  + ", the rule line is " + str(head_rule))
+
+    chin = measurements.get("fox_chin_y")
+    fox_limit = rule["fox_head_bottom_max_wide_y"]
+    if chin is None:
+        failures += 1
+        print("FAIL fox: the judge gave no chin")
+    elif chin > fox_limit:
+        failures += 1
+        print("FAIL fox: the chin is at y " + str(chin) + ", the limit is " + str(fox_limit))
+    else:
+        print("PASS fox: the chin is at y " + str(chin) + ", the limit is " + str(fox_limit))
+
+    if measurements.get("anything_in_banner_zone"):
+        failures += 1
+        print("FAIL banner zone: the judge saw a hero part inside the banner zone")
+    else:
+        print("PASS banner zone: the judge saw no hero part inside the banner zone")
+
+    place = checks["unchanged_area"]["old_picture_placed_at"]
+    scale = place["scale"]
+    if row["operation"] == "crop":
+        area = {"x": 0, "y": row["sky_extension_D_wide_px"], "width": width,
+                "height": height - row["sky_extension_D_wide_px"]}
+    else:
+        area = {"x": place["x"], "y": place["y"], "width": round(width * scale),
+                "height": round(height * scale)}
+    source_path = requests_path.replace("/requests.json", "/" + row["source"])
+    diff = mean_abs_difference(source_path, picture_path, area)
+    limit = checks["unchanged_area"]["max_mean_abs_diff_0_255"]
+    if diff > limit:
+        failures += 1
+        print("FAIL old picture: the mean absolute difference over the old area is "
+              + ("%.3f" % diff) + ", the limit is " + str(limit))
+    else:
+        print("PASS old picture: the mean absolute difference over the old area is "
+              + ("%.3f" % diff) + ", the limit is " + str(limit))
+
+    feet = measurements.get("feet_y")
+    if feet is None:
+        failures += 1
+        print("FAIL feet: the judge gave no feet")
+    elif feet >= height:
+        failures += 1
+        print("FAIL feet: the feet are at y " + str(feet) + ", the picture is " + str(height) + " px")
+    else:
+        print("PASS feet: the feet are at y " + str(feet) + ", the picture is " + str(height) + " px")
+
+    if failures:
+        print("RESULT: FAIL, " + str(failures) + " failed check(s)")
+        return 1
+    print("RESULT: PASS")
+    return 0
+
+
 def main(argv):
+    if argv[1:2] == ["--headroom"]:
+        return headroom(argv[2:])
     if len(argv) != 5:
         print(__doc__)
         return 2
