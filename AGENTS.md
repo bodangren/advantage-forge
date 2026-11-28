@@ -24,6 +24,7 @@ The owning track plan records execution status. Existing design documents retain
 - [Recipes that work](#recipes-that-work)
 - [Performance](#performance)
 - [Checks before you call an asset done](#checks-before-you-call-an-asset-done)
+- [Tests](#tests)
 
 ## What this repository is now
 
@@ -340,3 +341,10 @@ textures (UV unwrap and bake); a render adds about 1 s; an animation strip about
   ends with `result ok`.
 - No `warning:` lines in the build output.
 - `pnpm test` and `pnpm typecheck` pass if you changed `src/`.
+
+## Tests
+
+Vitest 5.1 is the test runner. The full suite is `pnpm test`.
+
+- Red and Green inner loops: run `vitest run --changed HEAD~1` (or `--since-last-run`) while you iterate.
+- Gates (phase checks, review, acceptance, the pre-push check): run the full suite.
