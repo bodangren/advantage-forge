@@ -1,13 +1,14 @@
 # Measure status
 
-Tracks: 74.
-Tracks by status: new: 29; in_progress: 45; completed: 0.
-Tracks by workstream: assets: 30; games: 41; foundation: 3.
+Tracks: 75.
+Tracks by status: new: 29; in_progress: 46; completed: 0.
+Tracks by workstream: assets: 31; games: 41; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
 | [asset_chibi_sprouts_r1_20261022](../tracks/asset_chibi_sprouts_r1_20261022/) | in_progress | assets | 29/39 | 22 | 12 |
 | [asset_companion_backlog_20260928](../tracks/asset_companion_backlog_20260928/) | new | assets | 0/5 | 5 | — |
+| [asset_covers_l5_9_layers_r5_20261129](../tracks/asset_covers_l5_9_layers_r5_20261129/) | in_progress | assets | 0/9 | 9 | — |
 | [asset_delivery_20260928](../tracks/asset_delivery_20260928/) | new | assets | 0/7 | 7 | — |
 | [asset_engine_backlog_20260928](../tracks/asset_engine_backlog_20260928/) | new | assets | 0/5 | 5 | — |
 | [asset_p2_npcs_20260928](../tracks/asset_p2_npcs_20260928/) | in_progress | assets | 3/9 | 9 | — |
