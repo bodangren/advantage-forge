@@ -2,6 +2,7 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { checkRailFrame, inside, type Box, type RailSample, type Viewport } from './rail-frame-check.js';
 
 /**
  * Meaning rail contract for the Magic Defense 3D HUD (FR-10).
@@ -38,61 +39,9 @@ const STORY_ID = 'pip-and-the-red-car';
 const LONGEST_LABEL = 'การทำงานเป็นทีม';
 const CORRECT_CASTS = 8;
 const FRAMES = 8;
-const MIN_TEXT_PX = 11;
 const STABLE_TOL_PX = 0.5;
-const OVERLAP_TOL_PX = 0.5;
-const BADGE_OWN_PX = 64;
 /** Compact landscape is out of play below this CSS px viewport height. */
 const COMPACT_MAX_HEIGHT = 380;
-
-interface Viewport {
-  width: number;
-  height: number;
-}
-
-interface Box {
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-}
-
-interface RailItem {
-  marker: string;
-  missileId: string;
-  meaning: string;
-  active: boolean;
-  activeMark: string;
-  box: Box;
-  fontPx: number;
-  renderedPx: number;
-  visible: boolean;
-}
-
-interface Badge {
-  marker: string;
-  box: Box;
-}
-
-interface RailSample {
-  railCount: number;
-  railRole: string;
-  railName: string;
-  rail: Box;
-  railScroll: { scrollWidth: number; scrollHeight: number; clientWidth: number; clientHeight: number };
-  items: RailItem[];
-  badges: Badge[];
-  floatingTags: number;
-  thaiOutside: number;
-  leaders: number;
-  controls: Box[];
-  texts: Box[];
-  mages: Box[];
-  missiles: { id: string; prompt: string; x: number; y: number }[];
-  heldCount: number;
-  coverShown: boolean;
-  canvas: Box | null;
-}
 
 const CASES: { viewport: Viewport; scales: number[] }[] = [
   { viewport: { width: 320, height: 480 }, scales: [100, 125, 150] },
@@ -327,151 +276,6 @@ async function revealItem(page: Page, marker: string): Promise<Box | null> {
     const r = item.getBoundingClientRect();
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
   }, marker)) as Box | null;
-}
-
-function overlaps(a: Box, b: Box): boolean {
-  return (
-    a.left < b.right - OVERLAP_TOL_PX &&
-    a.right > b.left + OVERLAP_TOL_PX &&
-    a.top < b.bottom - OVERLAP_TOL_PX &&
-    a.bottom > b.top + OVERLAP_TOL_PX
-  );
-}
-
-function inside(inner: Box, outer: Box): boolean {
-  return (
-    inner.left >= outer.left - OVERLAP_TOL_PX &&
-    inner.top >= outer.top - OVERLAP_TOL_PX &&
-    inner.right <= outer.right + OVERLAP_TOL_PX &&
-    inner.bottom <= outer.bottom + OVERLAP_TOL_PX
-  );
-}
-
-/** Every rail contract check for one settled frame; failures accumulate as readable lines. */
-function checkRailFrame(
-  frame: RailSample,
-  viewport: Viewport,
-  label: string,
-  frameIndex: number,
-  failures: string[],
-): void {
-  const view: Box = { left: 0, top: 0, right: viewport.width, bottom: viewport.height };
-  if (!(frame.railCount >= 1)) {
-    failures.push(`${label} frame ${frameIndex}: no reserved meaning rail (.md-rail) is shown`);
-    return;
-  }
-  if (!inside(frame.rail, view)) {
-    failures.push(
-      `${label} frame ${frameIndex}: the rail [${frame.rail.left.toFixed(1)}..${frame.rail.right.toFixed(1)}` +
-        ` x ${frame.rail.top.toFixed(1)}..${frame.rail.bottom.toFixed(1)}] leaves the viewport` +
-        ` ${viewport.width}x${viewport.height}`,
-    );
-  }
-  for (const zone of frame.mages) {
-    if (overlaps(frame.rail, zone)) failures.push(`${label} frame ${frameIndex}: the rail overlaps a mage`);
-  }
-  for (const zone of frame.controls) {
-    if (overlaps(frame.rail, zone))
-      failures.push(`${label} frame ${frameIndex}: the rail overlaps a HUD control or answer`);
-  }
-  for (const zone of frame.texts) {
-    if (overlaps(frame.rail, zone))
-      failures.push(`${label} frame ${frameIndex}: the rail covers the spell instruction`);
-  }
-  if (!(frame.floatingTags === 0)) {
-    failures.push(
-      `${label} frame ${frameIndex}: ${frame.floatingTags} floating meaning tags (.md-tag) remain in the scene`,
-    );
-  }
-  if (!(frame.thaiOutside === 0)) {
-    failures.push(
-      `${label} frame ${frameIndex}: Thai text outside the rail and the answer card` +
-        ` (${frame.thaiOutside} nodes)`,
-    );
-  }
-  if (!(frame.leaders === 0)) {
-    failures.push(`${label} frame ${frameIndex}: ${frame.leaders} leader lines remain in the HUD`);
-  }
-  expect(frame.items.length, `${label}: the rail holds one item per held missile (labeled count)`).toBe(
-    frame.heldCount,
-  );
-  expect(frame.missiles.length, `${label}: every held missile projects to the scene (labeled count)`).toBe(
-    frame.heldCount,
-  );
-  const markers = frame.items.map((item) => item.marker);
-  expect(
-    markers.filter((marker) => marker.length > 0).length,
-    `${label}: every rail item carries a marker (labeled count)`,
-  ).toBe(frame.items.length);
-  expect(new Set(markers).size, `${label}: rail markers are unique (labeled markers)`).toBe(markers.length);
-  const order = frame.items.map((item) => item.missileId).join(',');
-  const expected = frame.missiles.map((missile) => missile.id).join(',');
-  expect(order, `${label}: the rail order follows the missile order (labeled ids)`).toBe(expected);
-  const active = frame.items.filter((item) => item.active);
-  expect(active.length, `${label}: exactly one rail item is active (labeled count)`).toBe(1);
-  for (const item of frame.items) {
-    const id = `${label} frame ${frameIndex} marker "${item.marker}"`;
-    if (!(item.meaning.length > 0)) failures.push(`${id} carries no meaning text`);
-    const own = frame.missiles.find((missile) => missile.id === item.missileId);
-    if (!own) {
-      failures.push(`${id} names no held missile (data-missile "${item.missileId}")`);
-    } else if (!item.meaning.includes(own.prompt)) {
-      failures.push(`${id} meaning does not hold its missile meaning "${own.prompt}"`);
-    }
-    if (!(item.fontPx >= MIN_TEXT_PX || item.renderedPx >= MIN_TEXT_PX)) {
-      failures.push(
-        `${id} renders ${item.renderedPx.toFixed(1)} CSS px text, below the ${MIN_TEXT_PX} floor`,
-      );
-    }
-    if (!item.visible) failures.push(`${id} is not visible`);
-    if (item.active && !(item.activeMark.trim().length > 0)) {
-      failures.push(`${id} marks the active meaning by colour alone (no visible text mark)`);
-    }
-    if (!inside(item.box, view)) {
-      const scrollable =
-        frame.railScroll.scrollHeight > frame.railScroll.clientHeight + 1 ||
-        frame.railScroll.scrollWidth > frame.railScroll.clientWidth + 1;
-      if (!scrollable) failures.push(`${id} leaves the viewport and the rail does not scroll`);
-    }
-    for (const zone of frame.mages) {
-      if (overlaps(item.box, zone)) failures.push(`${id} overlaps a mage`);
-    }
-    for (const zone of frame.controls) {
-      if (overlaps(item.box, zone)) failures.push(`${id} overlaps a HUD control or answer`);
-    }
-    for (const zone of frame.texts) {
-      if (overlaps(item.box, zone)) failures.push(`${id} covers the spell instruction`);
-    }
-  }
-  for (const missile of frame.missiles) {
-    const matches = frame.badges.filter((badge) =>
-      frame.items.some((item) => item.marker === badge.marker && item.missileId === missile.id),
-    );
-    if (!(matches.length === 1)) {
-      failures.push(
-        `${label} frame ${frameIndex}: missile ${missile.id} has ${matches.length} badges sharing its marker (want 1)`,
-      );
-      continue;
-    }
-    const badge = matches[0]!;
-    if (!frame.canvas || !inside(badge.box, frame.canvas)) {
-      failures.push(`${label} frame ${frameIndex}: the badge for ${missile.id} leaves the scene`);
-    }
-    for (const zone of frame.controls) {
-      if (overlaps(badge.box, zone))
-        failures.push(`${label} frame ${frameIndex}: the badge for ${missile.id} covers a HUD control`);
-    }
-    const distance = Math.hypot(
-      (badge.box.left + badge.box.right) / 2 - missile.x,
-      (badge.box.top + badge.box.bottom) / 2 - missile.y,
-    );
-    if (!(distance <= BADGE_OWN_PX)) {
-      failures.push(
-        `${label} frame ${frameIndex}: the badge for ${missile.id} sits` +
-          ` ${distance.toFixed(1)} px from its own missile (limit ${BADGE_OWN_PX})`,
-      );
-    }
-  }
 }
 
 /** The same item boxes across the settled frames (matched by marker). */

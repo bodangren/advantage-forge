@@ -1303,6 +1303,65 @@ frames, updates the design, and sends the report.
   - State changes and why (no weakening on controls, viewport, pause, focus): `views-compact-boundary.test.ts`, `views-adversarial-compact.test.ts`, and `views-thai-resize.test.ts` read `.md-rail-item` instead of `.md-tag b` (the rail decision moves meanings out of floating tags; control/viewport/focus assertions byte-identical otherwise); the boundary file additionally shares one mount across widths (speed: 10 fresh mounts timed out the file) and never waits on the answer card after victory; `views-access.test.ts` and `views-adversarial.test.ts` accept `.md-rail-item` in two CSS wrap selectors (the wrap contract moves to rail rows; thresholds unchanged); the compact cover cases in `views-tag-contract.test.ts` now sample rail boxes and assert game-layer-wide Tab inertness (stronger than the old button-only check, which passed vacuously under `setPaused`); `views-regress.test.ts` F20/F21, `views-review.test.ts` F6, and `views-access.test.ts` F5/F6 source-pattern rows are untouched — they assert placement-clears-mages/card-width source contracts that the rail layout must keep satisfying (Green keeps the anchor API or routes back).
   - Raw logs are local (`/tmp/opencode/red-*.log`); the committed Red log below summarizes commands, exit codes, and counts.
   - Retry (2026-11-28, role `measure-mid-red`, same round): `tests/games/magic-defense/views-adversarial-tag-overlap.test.ts` still required three `.md-tag b` nodes while the rail contract requires zero `.md-tag` nodes, which blocked Green r16. Fixed by moving its meaning and font probes to `.md-rail-item`/`.md-meaning` (same selectors as the other rail tests); cover, pause, resume, and viewport assertions unchanged. Grep of the whole `tests/games/magic-defense/` folder shows no other `.md-tag` dependency that contradicts the rail contract: the remaining hits are absence assertions (`floatingTags === 0`), harmless text-scale rules, rail-tolerant patterns, a comment, and the dead FakeElement size branch in `views-regress.test.ts` (F20/F21 drive badges sized `24px` by the implementation, so they keep passing). Proof: (1) temp tree at committed `852c7856` (old src) + the fixed file exits 1 with one `AssertionError` (`the rail holds three held meanings: expected 0 to be 3`); temp tree removed afterwards. (2) the same file in this worktree with Green's uncommitted implementation exits 0 (1 passed).
+- [x] Task: Pin the R16 rail findings (Red). Test-only round after Review A and Review C
+  both FAILED at 38976fdd. Owned paths: `tests/games/magic-defense/views-rail-2d.test.ts` (new),
+  `tests/games/magic-defense/views-rail-scroll.test.ts` (new),
+  `tests/games/magic-defense/rail-frame-check.ts` (new, extracted `checkRailFrame`),
+  `tests/games/magic-defense/views-rail-frame-unit.test.ts` (new),
+  `tests/games/magic-defense/views-tag-contract.test.ts` (import-only edit), and this plan.
+  No file in `src/`, `scripts/`, or `assets/` changes. Role base `38976fdd9917d9546272c50269998dffac43c2d8`;
+  phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506` (both resolve; HEAD equals the role base;
+  `git status --short` shows only untracked `measure/runs/` artifacts, no tracked dirty paths).
+  - Contamination note (2026-11-29): from about 19:11 UTC an uncommitted Green edit grew in
+    `src/games/magic-defense/view/meaning-rail.ts` (badge append), then in `view/game.ts`
+    and `view/hud.ts` (scroll-on-active-change: `scrolledActive`, reserve bottom). None of
+    it is this role's work; this role never wrote, staged, or committed any `src/` file.
+    One `git stash push -- src/.../meaning-rail.ts` + `git stash pop` round-trip ran before
+    the orchestrator's no-touch order; the stash list is empty and the restored diff was
+    verified byte-identical (the same 2-line hunk before and after), so no Green content
+    was lost or altered. All failing-first proof below comes from a temporary pristine
+    worktree at the role base (`/tmp/opencode/md-red-base`, node_modules symlinked,
+    only the 5 owned test files copied in, removed afterwards) — the shared worktree's
+    `src/` was never reverted, stashed, or edited again.
+  - Harness observations, unpinned (no failing test left; routed to Green/PM): (1) a DOM tap
+    while the driver is busy is dropped silently (`driver.ts` `cast` returns early when
+    `busy`), so live-cast harnesses must wait for the `busy() === false` hook; the 2D
+    answers stay enabled while busy. (2) After wave transitions under DOM-cast driving, the
+    2D rail once showed 1 item for 3 held missiles (enemy-map skip suspect); the committed
+    2D test therefore samples the initial round only (3 held, no casts, no transitions),
+    matching Review C's own observation (3 ids, 3 items, 0 badges).
+  - Red evidence (pristine worktree at role base, full command through the heavy runner):
+    `timeout -k 30 900 node_modules/.bin/vitest run
+    tests/games/magic-defense/views-rail-frame-unit.test.ts
+    tests/games/magic-defense/views-rail-2d.test.ts
+    tests/games/magic-defense/views-rail-scroll.test.ts
+    tests/games/magic-defense/views-tag-contract.test.ts --maxWorkers=1`.
+    Exit code 1. `Test Files: 3 failed, 1 passed (4)`.
+    `Tests: 6 failed, 20 passed (26)`. All 6 failures are `AssertionError`; no `TypeError`,
+    timeout, or collection error. Raw log: `/tmp/opencode/md-red-proof.log`, copied to
+    `measure/runs/game_magic_defense_rebuild_20261029/red-38976fd-pristine.log` (untracked).
+  - The 6 failing cases: `views-rail-2d` 390x844 + 360x640 (`marker "N" for m-N matches 0
+    attached badges`; A-R16-2D-MARKERS, C-R16-2); `views-rail-scroll` manual persistence
+    (66 px reverts to 0 px over 10 measures; A-R16-RAIL-SCROLL) and 320x480 @ 150% active
+    visibility (active meaning clips 93/155/31 px of text into a 26 px box; C-R16-1);
+    `views-rail-frame-unit` empty keep-outs and extra badge (A4 fixture gaps). Passing
+    guards in the same files: scroll active-change reveal, unit complete-sample parity,
+    all 18 `views-tag-contract` cases (extraction behavior-preserving; the live contract
+    file itself passes in the pristine tree too).
+  - `VIEW_TEST_COMMAND` in the shared tree is Green-contaminated (their session edits
+    `src/` there) and no longer the Red record; an early background run covered only the
+    two fast Red files before the 600 s inner timeout. The pristine four-file run above
+    is the failing-first record. Prettier passes on all five test files (`plan.md` keeps
+    its pre-existing drift, also failing at HEAD). Type check: exit 2, 51 total
+    diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or
+    `tests/games/magic-defense/`.
+- [~] Task: Attach the 2D missile badges, keep a manual rail scroll, keep the active meaning visible (Green).
+  Routed from A-R16-2D-MARKERS, A-R16-RAIL-SCROLL, C-R16-1, C-R16-2. Owned paths:
+  `src/games/magic-defense/view2d/game.ts` (append the badge the rail returns),
+  `src/games/magic-defense/view/meaning-rail.ts` (scroll only on active/layout change),
+  `src/games/magic-defense/view/magic-defense.css` (active meaning fully visible at 320x480 @150).
+  Keep every committed Red test unchanged. C-R16-3 (frame hashes) is a Green evidence
+  requirement: take frames after the last source change and write the SHA256 file last.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
