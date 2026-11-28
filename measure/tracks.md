@@ -19,10 +19,6 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Storytime Level 2 unit 2, line art for the 14 card pictures (r2) and 3 v4 audit pictures (r3)**
-  *Link: [./tracks/asset_storytime_l2u2_lineart_r2_20261129/](./tracks/asset_storytime_l2u2_lineart_r2_20261129/)*
-  *PM GO 2026-11-29 00:40, unit 2 fix stop 0.75 USD (0.27 spent).*
-
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
@@ -571,3 +567,6 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
 - [x] Bring P0 and P1 world assets to their bars, completed 2026-10-01
   *Link: [./archive/asset_world_catchup_20261001/](./archive/asset_world_catchup_20261001/)*
   *Bring P0 and P1 world assets to their bars, game-used first*
+
+- [x] Storytime Level 2 unit 2: line art for the 14 card pictures (r2) and 3 v4 audit pictures (r3), completed 2026-11-29; 14 of 14 line files accepted on attempt 1 and 6 of 6 r3 files accepted (skirt color on attempt 2 after a mirror fix), 21 paid calls at 0.21 USD (r2 0.14, r3 0.07) of the 0.48 USD combined stop, family total 0.48 USD of the 0.75 USD stop, and the manifests, the check tables, and the spend logs in `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r2-2026-11-28/` and `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r3-2026-11-29/`.
+  *Link: [./archive/asset_storytime_l2u2_lineart_r2_20261129/](./archive/asset_storytime_l2u2_lineart_r2_20261129/)*
