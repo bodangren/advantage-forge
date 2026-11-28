@@ -9625,9 +9625,9 @@
     }
   ],
   "asset_source_coverage": {
-    "listed": 1087,
+    "listed": 1090,
     "catalog_matched": 809,
-    "off_catalog": 278
+    "off_catalog": 281
   },
   "asset_sources": [
     {
@@ -10370,6 +10370,21 @@
     {
       "id": "brush",
       "source_path": "assets/brush.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "bt-towel-rack",
+      "source_path": "assets/bt-towel-rack.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "bt-towel-stack",
+      "source_path": "assets/bt-towel-stack.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "bt-wash-basin",
+      "source_path": "assets/bt-wash-basin.ts",
       "catalog_source_ids": []
     },
     {
