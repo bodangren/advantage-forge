@@ -127,3 +127,21 @@ inputs before, then another family is used and named).
 - [x] Task 20: Report to the PM.
   - Done-when: the report names both results paths, the accepted counts, every row that failed after 3 attempts, the spend per request and the running unit 2 total against the 0.75 USD stop, the commit shas, and the facts that changed.
   - Evidence: results `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r2-2026-11-28/results/` (14 of 14 line files accepted, no row failed) and `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r3-2026-11-29/results/` (6 of 6 files accepted, no row failed). Spend: r2 0.14 USD in 14 calls, r3 0.07 USD in 7 calls; running unit 2 family total 0.27 + 0.14 + 0.07 = 0.48 USD of the 0.75 USD stop. Judge: nvidia route refused the inputs, so this session judged all 20 with its own reads (Muse Spark family vs Muse render family). Facts changed: none.
+
+## Phase 2: request r4 (PM 2026-11-29 04:15, kit re-audit of proof v5: elbow and tag)
+
+The request folder is `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r4-2026-11-29/`. No new card: this phase runs on the archived card. The hard stop of the family is still 0.75 USD (0.48 spent before r4); r4 holds its own stop of 0.10 USD and at most 3 attempts per picture, and every call counts, a failed call too. Same route, look, rules and checks as r2/r3 (Muse, color first, then the line art from the passing color).
+
+- [x] Task 21: Render `l2-w11-card-elbow-fix4` (r4, card, 1:1, 1500 x 1500 px): color, then the line art from the passing color.
+  - Row checks: one L-shaped bent arm seen from the side, elbow as the rounded bend in the middle (largest, nearest), small closed fist with no finger lines, short orange sleeve; not a ball, not a foot, reads as elbow at thumb size. Pure white background, no gray square. Line art keeps the same shapes in the same places.
+  - Done-when: `results/l2-w11-card-elbow-v3.png` and `results/l2-w11-card-elbow-line-v3.png` sit in the r4 request folder at 1500 x 1500 px, and pass the row checks and the README rules.
+  - Evidence: l2-w11-card-elbow-fix4. 3 calls in `spend-log.tsv`, 0.03 USD (color try 1, line try 1 with the sleeve floating off the arm, line try 2 with the sleeve-closure fix clause stands). `results/l2-w11-card-elbow-v3.png` and `results/l2-w11-card-elbow-line-v3.png` (1500x1500, line 1-bit, gray 0, 0 loose parts, IoU 0.81). Accepted. Commit COMMIT_SHA.
+
+- [x] Task 22: Render `u2fix-card-tag-fix4` (r4, card, 1:1, 1500 x 1500 px): color, then the line art from the passing color.
+  - Row checks: one plain sky-blue luggage rectangle with rounded corners, hole with darker ring, red string loop with knot, blank; not a disc, not a medal, no gold. Pure white background, no gray square. Line art keeps the same shapes in the same places.
+  - Done-when: `results/u2fix-card-tag-v2.png` and `results/u2fix-card-tag-line-v2.png` sit in the r4 request folder at 1500 x 1500 px, and pass the row checks and the README rules.
+  - Evidence: u2fix-card-tag-fix4. 2 calls in `spend-log.tsv`, 0.02 USD (color try 1, line try 1 from the passing color). `results/u2fix-card-tag-v2.png` and `results/u2fix-card-tag-line-v2.png` (1500x1500, line 1-bit, gray 0, 0 loose parts, IoU 0.90). Accepted. Commit COMMIT_SHA.
+
+- [x] Task 23: Write the r4 delivery: the results folder, `manifest.json`, `check-table.md`, and `spend-log.tsv`.
+  - Done-when: `results/` holds the 4 accepted files under the output names of `requests.json`, `manifest.json` holds one entry per file with its sha256 and size, and `check-table.md` holds one row per file with every check, the overlap score, the judge score, and the judge note. The old files stay unchanged.
+  - Evidence: the folder `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r4-2026-11-29/results/` holds the 4 files, `manifest.json` (4 entries, all sha256 match), `check-table.md`, and the spend log `spend-log.tsv` (5 calls, 0.05 USD) in the request folder. R4 began 10 minutes after the PM order when requests.json appeared, so no 2-hour wait was needed. Commit COMMIT_SHA.
