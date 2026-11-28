@@ -321,6 +321,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
 
 ## Archived Tracks
 
+- [x] Adopt Lumina SFX v1.5 as the second sound source, completed 2026-11-28; the skill from github.com/LuminaBench/lumina-sfx at commit 81939e56b880532b2cb094954a50c5aa7a2ea302 installs at project level with `scripts/lumina-setup.sh` and stays out of git, because the Lumina Open Game Audio License 1.0 forbids redistributing the recipes or a set of rendered sounds. The code is MIT. The earshot Chibi set stays the default; Lumina is for Magic Defense spell, impact and shield sounds and for events the earshot set misses. One recipe rendered to a WAV to prove the install.
+  *Link: [./archive/adopt_lumina_sfx_20261128/](./archive/adopt_lumina_sfx_20261128/)*
+
 - [x] Chibi Sprouts cast art: the five cut-outs and the 128 px idle sprites, completed 2026-11-28; the cut-outs and the idle sprite sets of Dad, Grandma, Grandpa, Tom and Lily passed the look judge at 7.5 or more, the PM accepted the delivery on the T8 gate record, and the ten delivery files sit in the main checkout out/ tree. The branch chibi-sprouts-cast-art was merged into master and the track moves to the archive.
   *Link: [./archive/chibi_sprouts_cast_art_20261127/](./archive/chibi_sprouts_cast_art_20261127/)*
 
