@@ -69,6 +69,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   ]);
   const portrait = (): boolean => ctx.composition.profile === 'compact';
   let free = portrait() ? FREE_PORTRAIT : FREE_WIDE;
+  /**
+   * The part of the free scene a held meaning may use. A landscape screen keeps the meanings in
+   * the left part of the scene, so the right part stays free for the answer card and its slide.
+   */
+  const tagArea = (): readonly [number, number, number, number] => {
+    const { width, height } = stage.size;
+    return width > height ? [free[0], free[1], Math.min(free[2], FREE_WIDE[2]), free[3]] : free;
+  };
 
   const sim = createMagicDefense(story as MagicDefenseInput, { seed: ctx.seed, helper: ctx.options.helper });
   const places = placesOf(sim.state.castles.length);
@@ -279,7 +287,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       actor.root.scale.setScalar(1);
       actor.root.position.copy(home);
       view.state = 'held';
-      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), () => free);
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), tagArea);
     },
     showRound(r, cast) {
       hud.showRound(r, cast);

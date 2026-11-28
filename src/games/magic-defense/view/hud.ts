@@ -9,22 +9,15 @@ import type { HostServices } from '../../../apk3d/factory/index.js';
 import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk3d/hud/index.js';
 import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
+import { layoutTags, type Box, type TagPlacement, type TagRequest } from './tag-layout.js';
 import './magic-defense.css';
-
-/** A screen rectangle to keep a held tag clear of (a projected mage actor). */
-interface KeepOut {
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-}
 
 /** A screen point of a held missile tag, with the actors the tag must avoid. */
 interface TagPoint {
   x: number;
   y: number;
   visible: boolean;
-  keepOut?: readonly KeepOut[];
+  keepOut?: readonly Box[];
 }
 
 /** The free scene rectangle as fractions of the HUD: left, top, right, bottom. */
@@ -51,10 +44,23 @@ function markedText(value: string): string {
 export class MagicHud {
   private readonly status: HTMLElement;
   private readonly tags = new Map<string, HTMLElement>();
-  /** The last placed rectangle of every tag, so one tag never covers another one. */
-  private readonly placedTags = new Map<string, KeepOut>();
+  /** Where each held tag is measured from, and the free scene they share. */
+  private readonly points = new Map<string, () => TagPoint>();
+  private freeArea: () => FreeRect = () => [0, 0, 1, 1];
+  /** The last placement of every tag, with the size it was placed at (see tag-layout.ts). */
+  private placements = new Map<string, TagPlacement & { width: number; height: number; fontPx: number }>();
+  /** The screen point of every tag in the last pass. */
+  private readonly wanted = new Map<string, TagPoint>();
+  /** The tags that read their place in this pass: a second read of one starts the next pass. */
+  private readonly served = new Set<string>();
+  private dirty = true;
   /** The size of the HUD when the tags were last placed. */
   private placedSize = '';
+  /** The tags went into the tray: they stay there until the layout changes. */
+  private tray = false;
+  private tagMaxWidth = '';
+  /** The union of every rectangle each mage had since the layout started, per tag. */
+  private readonly swept = new Map<string, Box[]>();
   private paused = false;
   private answerLocked = false;
   private stormReady = false;
@@ -157,167 +163,150 @@ export class MagicHud {
     // tag near the right edge would be measured smaller than it is drawn.
     el.style.width = 'max-content';
     this.tags.set(key, el);
-    /** The displayed status controls and progress panel are excluded tag zones. */
-    const statusRects = (): KeepOut[] => {
-      const root = this.root.el.getBoundingClientRect();
-      const zones: KeepOut[] = [];
-      for (const selector of ['.place', '.md-castles', '[data-storm]', '[data-story]', '[data-mute]']) {
-        for (const control of this.status.querySelectorAll(selector)) {
-          const r = control.getBoundingClientRect();
-          if (r.width <= 0 || r.height <= 0) continue;
-          zones.push({
-            left: r.left - root.left,
-            top: r.top - root.top,
-            right: r.right - root.left,
-            bottom: r.bottom - root.top,
-          });
-        }
-      }
-      return zones;
+    // `where().keepOut` lists the mage rectangles: arrange() keeps every tag clear of each one.
+    this.points.set(key, where);
+    this.freeArea = freeArea;
+    this.dirty = true;
+    this.tray = false;
+    this.root.anchor(el, () => this.spotOf(key), { spread: false });
+  }
+
+  /** The screen point of one tag this frame; the first read of a pass places every tag. */
+  private spotOf(key: string): TagPoint {
+    if (this.dirty || this.served.has(key)) {
+      this.arrange();
+      this.served.clear();
+      this.dirty = false;
+    }
+    this.served.add(key);
+    const spot = this.placements.get(key);
+    const at = this.wanted.get(key) ?? { x: 0, y: 0, visible: false };
+    return spot ? { x: spot.x, y: spot.y, visible: true } : { x: at.x, y: at.y, visible: false };
+  }
+
+  /**
+   * One pass for every tag of the frame: all measures first, then one layout, then the writes.
+   * The keep-out list is the status controls, the answer card, the mages, and the tags placed
+   * before (see tag-layout.ts).
+   */
+  private arrange(): void {
+    const rootEl = this.root.el;
+    const width = rootEl.clientWidth;
+    const height = rootEl.clientHeight;
+    // A new screen size starts a fresh placement: the boxes of the old layout describe a screen
+    // the player no longer has.
+    const size = `${width}x${height}`;
+    if (size !== this.placedSize) {
+      this.placedSize = size;
+      this.placements = new Map();
+      this.swept.clear();
+      this.tray = false;
+    }
+    const [leftF, topF, rightF, bottomF] = this.freeArea();
+    const free: Box = {
+      left: width * leftF,
+      top: height * topF,
+      right: width * rightF,
+      bottom: height * bottomF,
     };
-    /** Clamp the tag to the free scene, not the whole root or the answer card. */
-    const freePoint = (): TagPoint => {
-      const p = where();
-      const box = this.root.el.getBoundingClientRect();
-      const [leftF, topF, rightF, bottomF] = freeArea();
-      const freeRect = {
-        left: box.width * leftF,
-        top: box.height * topF,
-        right: box.width * rightF,
-        bottom: box.height * bottomF,
-      };
-      const freeWidth = freeRect.right - freeRect.left;
-      const freeHeight = freeRect.bottom - freeRect.top;
-      // The card margin keeps the whole tag clear of the answer card at either orientation.
-      const cardMargin = 10;
-      const halfWidth = el.offsetWidth / 2;
-      const minX = freeRect.left + halfWidth + cardMargin;
-      const maxX = freeRect.right - halfWidth - cardMargin;
-      const height = el.offsetHeight;
-      const minY = freeRect.top + height + cardMargin;
-      const maxY = freeRect.bottom - cardMargin;
-      let tagX = minX <= maxX ? Math.max(minX, Math.min(maxX, p.x)) : freeRect.left + freeWidth / 2;
-      let tagY =
-        minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
-      // A tag never covers a status control, a projected mage, or another tag.
-      const hard = [...statusRects(), ...(p.keepOut ?? [])];
-      const rootWidth = this.root.el.clientWidth;
-      const rootHeight = this.root.el.clientHeight;
-      // A new screen size starts a fresh placement: the rectangles of the other tags describe
-      // a layout the screen no longer has, so after a resize or a rotation they would hold a
-      // tag in a spot a fresh mount would not pick.
-      const size = `${rootWidth}x${rootHeight}`;
-      if (size !== this.placedSize) {
-        this.placedSize = size;
-        this.placedTags.clear();
-      }
-      const soft = [...this.placedTags.entries()].filter(([other]) => other !== key).map(([, rect]) => rect);
-      const clampX = (x: number): number => (minX <= maxX ? Math.max(minX, Math.min(maxX, x)) : tagX);
-      const edge = Math.min(rootWidth / 2, el.offsetWidth / 2 + 8);
-      const finalX = (x: number): number => Math.min(rootWidth - edge, Math.max(edge, x));
-      /** A zone hit by a tag box `drawn` tall (a scale shrinks the drawn height, not the kept x span). */
-      const hits = (rx: number, ry: number, drawn: number, keep: KeepOut): boolean =>
-        rx - halfWidth < keep.right &&
-        rx + halfWidth > keep.left &&
-        ry - drawn < keep.bottom &&
-        ry > keep.top;
-      /**
-       * The clear-spot search at one drawn height: `scale` renders the tag smaller when no spot
-       * fits at its own size. The kept x span stays the full width, so a scaled tag is kept
-       * clearer than it is drawn, never the other way round.
-       */
-      const search = (
-        scale: number,
-      ): { spot: { x: number; y: number } | null; hardOnly: { x: number; y: number } | null } => {
-        const drawn = height * scale;
-        const clampY = (y: number): number => {
-          const minY = freeRect.top + drawn + cardMargin;
-          const maxY = freeRect.bottom - cardMargin;
-          return minY <= maxY ? Math.max(minY, Math.min(maxY, y)) : freeRect.top + freeHeight / 2 + drawn / 2;
-        };
-        const clear = (x: number, y: number, zones: readonly KeepOut[]): boolean =>
-          zones.every((zone) => !hits(finalX(x), y, drawn, zone));
-        const zones = [...hard, ...soft];
-        const wanted = clampY(tagY);
-        if (clear(tagX, wanted, zones)) return { spot: { x: tagX, y: wanted }, hardOnly: null };
-        const belowAll = Math.max(0, ...hard.map((zone) => zone.bottom)) + drawn + cardMargin;
-        const guesses = [
-          { x: tagX, y: belowAll },
-          { x: tagX, y: freeRect.top + drawn + cardMargin },
-          { x: freeRect.left + halfWidth + cardMargin, y: wanted },
-          { x: freeRect.right - halfWidth - cardMargin, y: wanted },
-        ];
-        for (const zone of zones) {
-          guesses.push(
-            { x: tagX, y: zone.top - cardMargin },
-            { x: tagX, y: zone.bottom + drawn + cardMargin },
-            { x: zone.left - halfWidth - cardMargin, y: wanted },
-            { x: zone.right + halfWidth + cardMargin, y: wanted },
-          );
-        }
-        for (const fy of [0.25, 0.5, 0.75])
-          for (const fx of [0.2, 0.5, 0.8])
-            guesses.push({ x: freeRect.left + freeWidth * fx, y: freeRect.top + freeHeight * fy });
-        // A dense grid over the free rect, bottom rows first: when the guessed spots are all
-        // taken at this text size, a systematic scan must still find a free spot before the
-        // tag renders smaller.
-        const gridMinY = freeRect.top + drawn + cardMargin;
-        const gridMaxY = freeRect.bottom - cardMargin;
-        if (gridMinY <= gridMaxY && minX <= maxX) {
-          for (let row = 0; row < 6; row++) {
-            const y = gridMaxY - ((gridMaxY - gridMinY) * row) / 5;
-            for (let col = 0; col <= 8; col++) {
-              const x = minX + ((maxX - minX) * col) / 8;
-              if (clear(x, y, zones)) return { spot: { x, y }, hardOnly: null };
-            }
-          }
-        }
-        return {
-          spot: null,
-          hardOnly: guesses.find((guess) => clear(clampX(guess.x), clampY(guess.y), hard)) ?? null,
-        };
-      };
-      // Another held meaning is a hard keep-out at every drawn size: the search first steps
-      // through a dense grid of spots, then renders the tag smaller (the meaning stays whole
-      // and readable down to 0.55, about 15 px at 150% text), and only when no drawn size fits
-      // anywhere does the old last resort apply (a spot clear of the controls and the mages).
-      let spot: { x: number; y: number } | null = null;
-      let hardOnly: { x: number; y: number } | null = null;
-      let scale = 1;
-      for (const step of [1, 0.85, 0.7, 0.55]) {
-        const found = search(step);
-        if (step === 1) hardOnly = found.hardOnly;
-        if (found.spot) {
-          spot = found.spot;
-          scale = step;
-          break;
-        }
-      }
-      if (spot) {
-        tagX = finalX(clampX(spot.x));
-        tagY = spot.y;
-      } else if (hardOnly) {
-        tagX = finalX(clampX(hardOnly.x));
-        tagY = hardOnly.y;
-        scale = 1;
-      }
-      // The drawn size lives on the element. The origin moves to the bottom edge, so the box
-      // still hangs above its anchor point when it is scaled.
-      const transform = scale === 1 ? '' : `translate(-50%, -100%) scale(${scale})`;
-      if (el.style.transform !== transform) el.style.transform = transform;
-      const origin = scale === 1 ? '' : '50% 100%';
-      if (el.style.transformOrigin !== origin) el.style.transformOrigin = origin;
-      el.style.maxWidth = `${Math.max(80, freeWidth - 2 * cardMargin)}px`;
-      // The next tag avoids this one.
-      this.placedTags.set(key, {
-        left: tagX - halfWidth,
-        top: tagY - height,
-        right: tagX + halfWidth,
-        bottom: tagY,
+    const maxWidth = `${Math.max(80, free.right - free.left - 20)}px`;
+    if (maxWidth !== this.tagMaxWidth) {
+      this.tagMaxWidth = maxWidth;
+      for (const el of this.tags.values()) el.style.maxWidth = maxWidth;
+    }
+    // Reads: the screen rectangles, then the size and the font of every tag.
+    const rootBox = rootEl.getBoundingClientRect();
+    const controls = this.statusRects(rootBox);
+    const card = this.cardRect();
+    const requests: TagRequest[] = [];
+    this.wanted.clear();
+    for (const [key, el] of this.tags) {
+      const at = this.points.get(key)!();
+      this.wanted.set(key, at);
+      if (!at.visible) continue;
+      const meaning = el.querySelector('b');
+      requests.push({
+        key,
+        x: at.x,
+        y: at.y,
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+        fontPx: meaning ? parseFloat(getComputedStyle(meaning).fontSize) || 0 : 0,
+        keepOut: this.sweep(key, at.keepOut ?? []),
       });
-      return { x: tagX, y: tagY, visible: p.visible };
+    }
+    const layout = layoutTags({ requests, free, controls, card, previous: this.placements, tray: this.tray });
+    this.tray = layout.tray;
+    this.placements = new Map();
+    // Writes: the drawn size lives on the element. The origin is the bottom edge, so the box
+    // still hangs above its anchor point when it is scaled.
+    for (const request of requests) {
+      const spot = layout.placements.get(request.key);
+      const el = this.tags.get(request.key);
+      if (!spot || !el) continue;
+      this.placements.set(request.key, {
+        ...spot,
+        width: request.width,
+        height: request.height,
+        fontPx: request.fontPx,
+      });
+      const transform = spot.scale === 1 ? '' : `translate(-50%, -100%) scale(${spot.scale})`;
+      if (el.style.transform !== transform) el.style.transform = transform;
+      const origin = spot.scale === 1 ? '' : '50% 100%';
+      if (el.style.transformOrigin !== origin) el.style.transformOrigin = origin;
+    }
+  }
+
+  /**
+   * The area each mage has covered so far. A mage moves with its animation, and a tag that
+   * followed every move would jump: the union only grows, so a settled tag keeps its spot.
+   * A new mage count starts the union again.
+   */
+  private sweep(key: string, rects: readonly Box[]): Box[] {
+    const before = this.swept.get(key);
+    const next = rects.map((rect, i) => {
+      const old = before && before.length === rects.length ? before[i] : undefined;
+      return old
+        ? {
+            left: Math.min(old.left, rect.left),
+            top: Math.min(old.top, rect.top),
+            right: Math.max(old.right, rect.right),
+            bottom: Math.max(old.bottom, rect.bottom),
+          }
+        : { ...rect };
+    });
+    this.swept.set(key, next);
+    return next;
+  }
+
+  /** The displayed status controls and progress panel are excluded tag zones. */
+  private statusRects(rootBox: DOMRect): Box[] {
+    const zones: Box[] = [];
+    for (const selector of ['.place', '.md-castles', '[data-storm]', '[data-story]', '[data-mute]']) {
+      for (const control of this.status.querySelectorAll(selector)) {
+        const r = control.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        zones.push({
+          left: r.left - rootBox.left,
+          top: r.top - rootBox.top,
+          right: r.right - rootBox.left,
+          bottom: r.bottom - rootBox.top,
+        });
+      }
+    }
+    return zones;
+  }
+
+  /** The layout box of the answer card (its slide transform does not move it), or null. */
+  private cardRect(): Box | null {
+    const card = this.root.card.el;
+    if (card.offsetParent !== this.root.el || card.offsetWidth <= 0 || card.offsetHeight <= 0) return null;
+    return {
+      left: card.offsetLeft,
+      top: card.offsetTop,
+      right: card.offsetLeft + card.offsetWidth,
+      bottom: card.offsetTop + card.offsetHeight,
     };
-    this.root.anchor(el, freePoint, { spread: false, keepX: true });
   }
 
   removeMissile(key: string): void {
@@ -325,7 +314,11 @@ export class MagicHud {
     if (!el) return;
     this.root.unanchor(el);
     this.tags.delete(key);
-    this.placedTags.delete(key);
+    this.points.delete(key);
+    this.placements.delete(key);
+    this.swept.delete(key);
+    this.dirty = true;
+    this.tray = false;
   }
 
   /** The tag of the active missile (the one the card asks about) shows its label and a bright frame. */
@@ -340,7 +333,11 @@ export class MagicHud {
   clearMissiles(): void {
     for (const el of this.tags.values()) this.root.unanchor(el);
     this.tags.clear();
-    this.placedTags.clear();
+    this.points.clear();
+    this.placements.clear();
+    this.swept.clear();
+    this.dirty = true;
+    this.tray = false;
   }
 
   // ---------------------------------------------------------------- the card
