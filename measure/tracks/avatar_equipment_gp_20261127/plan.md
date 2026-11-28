@@ -1,6 +1,6 @@
 # Implementation plan: avatar equipment fit and GP prices
 
-Status: shelved, not done (PM 2026-11-27); reopen by moving it back.
+Status: shelved, not done (paused 2026-11-28 for the cover headroom card; resumes after it).
 
 Track: `avatar_equipment_gp_20261127`. Lane: light. One phase.
 The brief is open item 6 of the retired `QUEUE.md` of 2026-11-27.
@@ -13,6 +13,10 @@ composer. This card holds the two results that remain.
 - [ ] Task: Close the 28 `later` rows of `docs/avatar-catalog.tsv`. Each row passes
   `./forge check <piece>` on `avatar-base` with `result ok`, or it moves to `excluded` with its
   reason in `docs/equipment-fit.md`.
+  Progress 2026-11-28: no rows checked yet (paused before the first check). Finding so far: none
+  of the 28 rows declares an `equip` block, and their catalog slots (`robe`, `accessory`, `tool`)
+  are not `equip` slots; `docs/avatar-system.md` names these later-phase slots (robes skinned,
+  `neck` anchor, back-mounted tools).
 - [x] Task: Measure the median weekly GP per active Primary student. (PM 2026-11-27)
   Definition: an active Primary student is a `STUDENT` who has a school and who earned XP in at
   least one of the last 4 full weeks. A student-week is one ISO week of one active student.

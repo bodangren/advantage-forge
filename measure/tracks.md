@@ -154,7 +154,7 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
 
 - [~] **Track: Avatar system: fit the remaining equipment and set the GP price of the shop items**
   *Link: [./tracks/avatar_equipment_gp_20261127/](./tracks/avatar_equipment_gp_20261127/)*
-  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
+  *Status: shelved, not done (paused 2026-11-28 for the cover headroom card; resumes after it).*
   *QUEUE item 6: equipment fit and the GP-price shop items for Primary Advantage.*
 
 - [~] **Track: Port Devourer Slime to the monorepo**
