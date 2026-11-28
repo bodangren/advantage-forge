@@ -1,0 +1,47 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tray.test.ts (10 tests | 10 failed) 66138ms
+   × forced tray 320x480 @ 100% keeps every meaning clear 45846ms
+   × forced tray 320x480 @ 150% keeps every meaning clear 2215ms
+   × forced tray 360x640 @ 100% keeps every meaning clear 2215ms
+   × forced tray 360x640 @ 150% keeps every meaning clear 2214ms
+   × forced tray 390x844 @ 100% keeps every meaning clear 2216ms
+   × forced tray 390x844 @ 150% keeps every meaning clear 2211ms
+   × forced tray 844x390 @ 100% keeps every meaning clear 2224ms
+   × forced tray 844x390 @ 150% keeps every meaning clear 2215ms
+   × forced tray 1280x720 @ 100% keeps every meaning clear 2216ms
+   × forced tray 1280x720 @ 150% keeps every meaning clear 2212ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 320x480 @ 100% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 320x480 @ 150% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 360x640 @ 100% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 360x640 @ 150% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 390x844 @ 100% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 390x844 @ 150% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 844x390 @ 100% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 844x390 @ 150% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 1280x720 @ 100% keeps every meaning clear
+ FAIL  tests/games/magic-defense/views-tray.test.ts > forced tray 1280x720 @ 150% keeps every meaning clear
+Error: page.evaluate: TypeError: stage.actors.filter is not a function
+    at eval (eval at evaluate (:370:30), <anonymous>:1:1059)
+    at async <anonymous>:381:23
+ ❯ sampleForcedTray tests/games/magic-defense/views-tray.test.ts:322:30
+    320|     ' renderedPx: request.fontPx * spot.scale, scale: spot.scale }; })…
+    321|     ' return { tray: out.tray, tags: tagsOut, free, controls, card, ma…
+    322|   const result = (await page.evaluate(code)) as TrayResult & { missing…
+       |                              ^
+    323|   if (result.missing) throw new Error(`no tag shows the held meaning "…
+    324|   return result;
+ ❯ tests/games/magic-defense/views-tray.test.ts:363:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 21 passed (22)
+      Tests  10 failed | 368 passed (378)
+   Start at  16:10:16
+   Duration  973.57s (tests 99%)
+
