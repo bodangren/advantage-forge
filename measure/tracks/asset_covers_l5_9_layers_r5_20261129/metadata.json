@@ -3,20 +3,21 @@
   "type": "chore",
   "status": "in_progress",
   "created_at": "2026-11-29T02:05:00Z",
-  "updated_at": "2026-11-29T02:05:00Z",
-  "description": "Primary Advantage covers, levels 5 to 9: the layer repair of the fox scar on the 7 books that still fail, with a clean background plate per book",
-  "estimated_tasks": 9,
-  "actual_tasks": null,
-  "deviation_notes": "Created 2026-11-29 from the PM order of 2026-11-29 01:40. Daniel's cover Go of 2026-11-27 covers the run. The stop of the cover fix is 1.00 USD in total, and the headroom job with the first repair spent 0.237 USD of it, so 0.763 USD is left. The card is a light card: 9 tasks, no spec review, no review role, and no gate. The method is layers: the boy, the girl, and the fox are cut out of the r3 picture with a local alpha matte, one clean background plate per book holds the scene with no characters, and the three characters go back onto the plate at the r3 places and the r3 scale. A book that fails twice with this method stops.",
+  "updated_at": "2026-11-29T22:45:00Z",
+  "description": "Primary Advantage covers, levels 5 to 9: the r3 layer repair of all 9 books",
+  "estimated_tasks": 11,
+  "actual_tasks": 1,
+  "deviation_notes": "The PM order of 2026-11-29 03:40 expands the card from 7 books to all 9 books under request r3. The r2 spend log totals 0.3842 USD. Quest 5 used one Seedream plate call and four judge calls. The final automated check passes, but the independent look judge fails twice on the fox matte edge and outer bands. The stop rule applies. The other 8 books were not started. Total spend is 0.44447296 USD of the 1.00 USD cap. The card stays open and blocked for the PM.",
   "workstream": "assets",
   "retrospective": false,
   "evidence": [
     "measure/tracks/asset_covers_l5_9_layers_r5_20261129/plan.md",
-    "scripts/cover-layers-matte.py",
-    "scripts/cover-layers-plate.mjs",
-    "scripts/cover-layers-build.mjs",
-    "scripts/cover-headroom-repair-check.py",
-    "~/Desktop/handoff/levels-5-9-cover-art-headroom-r2-2026-11-28/results/check-table.md"
+    "scripts/cover-layers-r3.py",
+    "scripts/cover-layers-r3-plate.mjs",
+    "scripts/cover-layers-r3-check.py",
+    "scripts/cover-layers-r3-judge.mjs",
+    "~/Desktop/handoff/levels-5-9-cover-art-headroom-r3-2026-11-29/results/check-table.md",
+    "~/Desktop/handoff/levels-5-9-cover-art-headroom-r3-2026-11-29/results/manifest.json"
   ],
   "dependencies": []
 }
