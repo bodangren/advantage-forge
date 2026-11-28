@@ -1,6 +1,6 @@
 # Implementation plan: avatar equipment fit and GP prices
 
-Status: shelved, not done (paused 2026-11-28 for the cover headroom card; resumes after it).
+Status: in progress (resumed 2026-11-29; fit task only, price tasks wait for Daniel).
 
 Track: `avatar_equipment_gp_20261127`. Lane: light. One phase.
 The brief is open item 6 of the retired `QUEUE.md` of 2026-11-27.
@@ -10,7 +10,7 @@ composer. This card holds the two results that remain.
 
 ## Phase 1: Fit and price
 
-- [ ] Task: Close the 28 `later` rows of `docs/avatar-catalog.tsv`. Each row passes
+- [~] Task: Close the 28 `later` rows of `docs/avatar-catalog.tsv`. Each row passes
   `./forge check <piece>` on `avatar-base` with `result ok`, or it moves to `excluded` with its
   reason in `docs/equipment-fit.md`.
   Progress 2026-11-28: no rows checked yet (paused before the first check). Finding so far: none
