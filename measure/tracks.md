@@ -19,6 +19,10 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
+- [~] **Track: Primary Advantage covers, levels 5 to 9: the headroom for the heroes**
+  *Link: [./tracks/asset_covers_l5_9_headroom_20261128/](./tracks/asset_covers_l5_9_headroom_20261128/)*
+  *PM GO 2026-11-28 20:40, Daniel's cover Go of 2026-11-27; hard stop 0.40 USD.*
+
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
