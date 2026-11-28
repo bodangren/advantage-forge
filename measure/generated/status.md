@@ -1,7 +1,7 @@
 # Measure status
 
 Tracks: 75.
-Tracks by status: new: 29; in_progress: 46; completed: 0.
+Tracks by status: new: 29; in_progress: 45; completed: 0.
 Tracks by workstream: assets: 31; games: 41; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
@@ -19,7 +19,7 @@ Tracks by workstream: assets: 31; games: 41; foundation: 3.
 | [asset_scenes_adventure_20260928](../tracks/asset_scenes_adventure_20260928/) | new | assets | 0/9 | 9 | — |
 | [asset_scenes_settlements_20260928](../tracks/asset_scenes_settlements_20260928/) | new | assets | 0/9 | 9 | — |
 | [asset_scenes_wilderness_20260928](../tracks/asset_scenes_wilderness_20260928/) | new | assets | 0/9 | 9 | — |
-| [asset_storytime_l2u2_lineart_r2_20261129](../tracks/asset_storytime_l2u2_lineart_r2_20261129/) | in_progress | assets | 14/20 | 20 | — |
+| [asset_storytime_l2u2_lineart_r2_20261129](../tracks/asset_storytime_l2u2_lineart_r2_20261129/) | done | assets | 20/20 | 20 | 20 |
 | [audio_sources_expand_20261014](../tracks/audio_sources_expand_20261014/) | in_progress | assets | 8/11 | 10 | — |
 | [avatar_equipment_gp_20261127](../tracks/avatar_equipment_gp_20261127/) | in_progress | games | 1/4 | 3 | — |
 | [game_2d_parity_20260928](../tracks/game_2d_parity_20260928/) | new | games | 0/5 | 5 | — |
