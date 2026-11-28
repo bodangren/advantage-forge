@@ -212,45 +212,101 @@ export class MagicHud {
         this.placedTags.clear();
       }
       const soft = [...this.placedTags.entries()].filter(([other]) => other !== key).map(([, rect]) => rect);
-      const hits = (rx: number, ry: number, keep: KeepOut): boolean =>
-        rx - halfWidth < keep.right &&
-        rx + halfWidth > keep.left &&
-        ry - height < keep.bottom &&
-        ry > keep.top;
       const clampX = (x: number): number => (minX <= maxX ? Math.max(minX, Math.min(maxX, x)) : tagX);
-      const clampY = (y: number): number => (minY <= maxY ? Math.max(minY, Math.min(maxY, y)) : tagY);
       const edge = Math.min(rootWidth / 2, el.offsetWidth / 2 + 8);
       const finalX = (x: number): number => Math.min(rootWidth - edge, Math.max(edge, x));
-      const clear = (x: number, y: number, zones: readonly KeepOut[]): boolean =>
-        zones.every((zone) => !hits(finalX(x), y, zone));
-      if (!clear(tagX, tagY, [...hard, ...soft])) {
-        const belowAll = Math.max(0, ...hard.map((zone) => zone.bottom)) + height + cardMargin;
+      /** A zone hit by a tag box `drawn` tall (a scale shrinks the drawn height, not the kept x span). */
+      const hits = (rx: number, ry: number, drawn: number, keep: KeepOut): boolean =>
+        rx - halfWidth < keep.right &&
+        rx + halfWidth > keep.left &&
+        ry - drawn < keep.bottom &&
+        ry > keep.top;
+      /**
+       * The clear-spot search at one drawn height: `scale` renders the tag smaller when no spot
+       * fits at its own size. The kept x span stays the full width, so a scaled tag is kept
+       * clearer than it is drawn, never the other way round.
+       */
+      const search = (
+        scale: number,
+      ): { spot: { x: number; y: number } | null; hardOnly: { x: number; y: number } | null } => {
+        const drawn = height * scale;
+        const clampY = (y: number): number => {
+          const minY = freeRect.top + drawn + cardMargin;
+          const maxY = freeRect.bottom - cardMargin;
+          return minY <= maxY ? Math.max(minY, Math.min(maxY, y)) : freeRect.top + freeHeight / 2 + drawn / 2;
+        };
+        const clear = (x: number, y: number, zones: readonly KeepOut[]): boolean =>
+          zones.every((zone) => !hits(finalX(x), y, drawn, zone));
+        const zones = [...hard, ...soft];
+        const wanted = clampY(tagY);
+        if (clear(tagX, wanted, zones)) return { spot: { x: tagX, y: wanted }, hardOnly: null };
+        const belowAll = Math.max(0, ...hard.map((zone) => zone.bottom)) + drawn + cardMargin;
         const guesses = [
           { x: tagX, y: belowAll },
-          { x: tagX, y: freeRect.top + height + cardMargin },
-          { x: freeRect.left + halfWidth + cardMargin, y: tagY },
-          { x: freeRect.right - halfWidth - cardMargin, y: tagY },
+          { x: tagX, y: freeRect.top + drawn + cardMargin },
+          { x: freeRect.left + halfWidth + cardMargin, y: wanted },
+          { x: freeRect.right - halfWidth - cardMargin, y: wanted },
         ];
-        for (const zone of [...hard, ...soft]) {
+        for (const zone of zones) {
           guesses.push(
             { x: tagX, y: zone.top - cardMargin },
-            { x: tagX, y: zone.bottom + height + cardMargin },
-            { x: zone.left - halfWidth - cardMargin, y: tagY },
-            { x: zone.right + halfWidth + cardMargin, y: tagY },
+            { x: tagX, y: zone.bottom + drawn + cardMargin },
+            { x: zone.left - halfWidth - cardMargin, y: wanted },
+            { x: zone.right + halfWidth + cardMargin, y: wanted },
           );
         }
         for (const fy of [0.25, 0.5, 0.75])
           for (const fx of [0.2, 0.5, 0.8])
             guesses.push({ x: freeRect.left + freeWidth * fx, y: freeRect.top + freeHeight * fy });
-        // The status controls and the mages come first; another tag is the second choice.
-        const open =
-          guesses.find((guess) => clear(clampX(guess.x), clampY(guess.y), [...hard, ...soft])) ??
-          guesses.find((guess) => clear(clampX(guess.x), clampY(guess.y), hard));
-        if (open) {
-          tagX = finalX(clampX(open.x));
-          tagY = clampY(open.y);
+        // A dense grid over the free rect, bottom rows first: when the guessed spots are all
+        // taken at this text size, a systematic scan must still find a free spot before the
+        // tag renders smaller.
+        const gridMinY = freeRect.top + drawn + cardMargin;
+        const gridMaxY = freeRect.bottom - cardMargin;
+        if (gridMinY <= gridMaxY && minX <= maxX) {
+          for (let row = 0; row < 6; row++) {
+            const y = gridMaxY - ((gridMaxY - gridMinY) * row) / 5;
+            for (let col = 0; col <= 8; col++) {
+              const x = minX + ((maxX - minX) * col) / 8;
+              if (clear(x, y, zones)) return { spot: { x, y }, hardOnly: null };
+            }
+          }
+        }
+        return {
+          spot: null,
+          hardOnly: guesses.find((guess) => clear(clampX(guess.x), clampY(guess.y), hard)) ?? null,
+        };
+      };
+      // Another held meaning is a hard keep-out at every drawn size: the search first steps
+      // through a dense grid of spots, then renders the tag smaller (the meaning stays whole
+      // and readable down to 0.55, about 15 px at 150% text), and only when no drawn size fits
+      // anywhere does the old last resort apply (a spot clear of the controls and the mages).
+      let spot: { x: number; y: number } | null = null;
+      let hardOnly: { x: number; y: number } | null = null;
+      let scale = 1;
+      for (const step of [1, 0.85, 0.7, 0.55]) {
+        const found = search(step);
+        if (step === 1) hardOnly = found.hardOnly;
+        if (found.spot) {
+          spot = found.spot;
+          scale = step;
+          break;
         }
       }
+      if (spot) {
+        tagX = finalX(clampX(spot.x));
+        tagY = spot.y;
+      } else if (hardOnly) {
+        tagX = finalX(clampX(hardOnly.x));
+        tagY = hardOnly.y;
+        scale = 1;
+      }
+      // The drawn size lives on the element. The origin moves to the bottom edge, so the box
+      // still hangs above its anchor point when it is scaled.
+      const transform = scale === 1 ? '' : `translate(-50%, -100%) scale(${scale})`;
+      if (el.style.transform !== transform) el.style.transform = transform;
+      const origin = scale === 1 ? '' : '50% 100%';
+      if (el.style.transformOrigin !== origin) el.style.transformOrigin = origin;
       el.style.maxWidth = `${Math.max(80, freeWidth - 2 * cardMargin)}px`;
       // The next tag avoids this one.
       this.placedTags.set(key, {
