@@ -50,6 +50,9 @@ def main() -> None:
         if me.uv_layers:
             me.uv_layers[0].name = "UVMap_source"
         me.uv_layers.new(name="UVMap_bake")
+        # The unwrap must write into the NEW layer: active_render selects the
+        # bake target, but the unwrap operators follow the ACTIVE layer.
+        me.uv_layers["UVMap_bake"].active = True
         me.uv_layers["UVMap_bake"].active_render = True
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
