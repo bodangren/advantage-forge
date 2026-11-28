@@ -64,7 +64,7 @@ worktree at `out/blender-trial/`, git-ignored by the repo's `out/` rule).
 This readout lands in the close commit named in the build report.
 Facts changed (company-facing): none.
 
-## T7: the Scenario Blender expert family (2026-11-28)
+## T7: Scenario Blender expert (2026-11-28)
 
 The PM added T7 on 2026-11-28: install the `scenario-blender-expert` family from
 github.com/scenario-labs/skills and run one asset through its review and mesh-audit
@@ -95,11 +95,12 @@ gap: the water is a cylinder of radius 0.16 m while the inner wall stands at abo
 0.169 m. The fix is a water radius of 0.172 m, left open because the trial record
 holds the judged file.
 
-**Verdict: keep, with a narrowed use.** Run `bx_audit.deliverable()` on a GLB before it ships, and
-use `bx_review.review()` as the look sheet. Do not read the audit's topology numbers as defects for
-a code-first mesh: every part is all-triangle with 0 % quads, and those thresholds are written for
-hand-authored Blender retopology. Do not adopt an authoring step. T4 already showed that a re-unwrap
-plus re-bake pass adds artifacts. The delivery gate costs 0.2 s and the review sheet 28.4 s.
+**Verdict: keep, with a narrowed use.** Run `bx_audit.deliverable()` on a GLB as a pre-delivery
+mesh check next to `./forge inspect`, and use `bx_review.review()` as the look sheet. Do not read
+the audit's topology numbers as defects for a code-first mesh: every part is all-triangle with
+0 % quads, and those thresholds are written for hand-authored Blender retopology. Keep the
+authoring code-first. Do not adopt an authoring step. T4 already showed that a re-unwrap plus
+re-bake pass adds artifacts. The delivery gate costs 0.2 s and the review sheet 28.4 s.
 
 T7 record commit: the branch `asset-blender-t7`, final commit named in the build
 report. Raw run record `t7-scenario-loop.json`, sheets `t7-review-sheet.png` and

@@ -23,9 +23,9 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-- [~] **Track: Trial: Blender in the asset loop**
+- [x] **Track: Trial: Blender in the asset loop**
   *Link: [./tracks/asset_blender_trial_20261127/](./tracks/asset_blender_trial_20261127/)*
-  *PM task of 2026-11-27 (Daniel, Google Task Z2JLNEp4NEM4QnEwdzNXUQ): one light trial of Blender in the asset loop. T1 to T6 are done and merged. T7 vendored the Scenario Blender expert family and kept it with a narrowed use: run its delivery gate on a GLB before it ships. The card resumed on 2026-11-28 after the Storytime l2u2 card was delivered.*
+  *PM task of 2026-11-27 (Daniel, Google Task Z2JLNEp4NEM4QnEwdzNXUQ): one light trial of Blender in the asset loop. T1 to T6 are done and merged. T7 vendored the Scenario Blender expert family and kept it with a narrowed use: run its delivery gate on a GLB before it ships. The card resumed on 2026-11-28 after the Storytime l2u2 card was delivered, and T7 closed the same day.*
 
 ## Foundation and history
 
