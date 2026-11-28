@@ -102,9 +102,10 @@ the audit's topology numbers as defects for a code-first mesh: every part is all
 authoring code-first. Do not adopt an authoring step. T4 already showed that a re-unwrap plus
 re-bake pass adds artifacts. The delivery gate costs 0.2 s and the review sheet 28.4 s.
 
-T7 record commit: the branch `asset-blender-t7`, final commit named in the build
-report. Raw run record `t7-scenario-loop.json`, sheets `t7-review-sheet.png` and
-`t7-review-sheet-noculling.png`, driver `scripts/t7-scenario-loop.py`.
+T7 record commit `c958abb5` on the branch `asset-blender-t7`, merged into master with
+`7c721e80`. The branch held no commit that master did not have, and it is removed. Raw run
+record `t7-scenario-loop.json`, sheets `t7-review-sheet.png` and `t7-review-sheet-noculling.png`,
+driver `scripts/t7-scenario-loop.py`. The vendoring commit is `f54bef54`.
 
 The card was shelved on 2026-11-28 and resumed the same day, after the Storytime l2u2 card was
 delivered. T7 holds the verdict above, and the card closes on the result.
