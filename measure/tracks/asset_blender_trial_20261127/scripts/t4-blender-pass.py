@@ -41,21 +41,8 @@ def main() -> None:
     bpy.ops.mesh.normals_make_consistent(inside=False)
     bpy.ops.mesh.delete_loose()
     bpy.ops.object.mode_set(mode="OBJECT")
-    tris_before = sum(len(p.polygons) for p in meshes)
+    tris_before = sum(len(p.data.polygons) for p in meshes)
 
-    # ---- retopology (decimate-based, background-asset default) -------------
-    for o in meshes:
-        bpy.context.view_layer.objects.active = o
-        mod = o.modifiers.new("BT_Planar", "DECIMATE")
-        mod.decimate_type = "DISSOLVE"
-        mod.angle_limit = math.radians(3)
-        bpy.ops.object.modifier_apply(modifier=mod.name)
-        mod2 = o.modifiers.new("BT_Collapse", "DECIMATE")
-        mod2.decimate_type = "COLLAPSE"
-        mod2.ratio = 0.55
-        mod2.use_collapse_triangulate = True
-        bpy.ops.object.modifier_apply(modifier=mod2.name)
-    tris_after = sum(len(o.data.polygons) for o in meshes)
 
     # ---- uv-workflow: fresh unwrap, keep source UVs for the bake -----------
     for o in meshes:
@@ -74,13 +61,22 @@ def main() -> None:
     # ---- texture-workflow: bake diffuse color to one 1024 image ------------
     bake_img = bpy.data.images.new("BT_Bake", 1024, 1024)
     bake_img.file_format = "PNG"
+    bake_img.generated_color = (0, 0, 0, 1)
     for mat in bpy.data.materials:
         if not mat.use_nodes:
             continue
         bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if bsdf is None:
             continue
-        tex = mat.node_tree.nodes.new("TEX_IMAGE")
+        # Pin every source texture to the original UV layout: without an
+        # explicit UV Map node the lookup follows the active-render UV layer,
+        # which is now the fresh bake layout, and the transfer bake reads
+        # atlas patches from the wrong place.
+        for node in [n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE"]:
+            uvmap = mat.node_tree.nodes.new("ShaderNodeUVMap")
+            uvmap.uv_map = "UVMap_source"
+            mat.node_tree.links.new(uvmap.outputs["UV"], node.inputs["Vector"])
+        tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
         tex.image = bake_img
         mat.node_tree.nodes.active = tex
     bpy.context.scene.render.engine = "CYCLES"
@@ -89,6 +85,10 @@ def main() -> None:
     bpy.context.scene.render.bake.use_pass_direct = False
     bpy.context.scene.render.bake.use_pass_indirect = False
     bpy.context.scene.render.bake.use_pass_color = True
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in meshes:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.object.bake(type="DIFFUSE", save_mode="INTERNAL")
 
     # ---- keep only the baked texture on each material ----------------------
@@ -101,12 +101,30 @@ def main() -> None:
         for node in list(mat.node_tree.nodes):
             if node.type == "TEX_IMAGE" and node.image is not bake_img:
                 mat.node_tree.nodes.remove(node)
+            elif node.type == "UVMAP":
+                mat.node_tree.nodes.remove(node)
         link = next((l for l in mat.node_tree.links if l.to_node is bsdf and l.to_socket.name == "Base Color"), None)
         if link is None:
-            tex = mat.node_tree.nodes.new("TEX_IMAGE")
+            tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
             tex.image = bake_img
             mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
 
+    # ---- retopology AFTER the bake (decimate preserves UV layers, so the ----
+    # ---- transfer bake samples undistorted source UVs; baking after -------
+    # ---- decimation reads smeared attributes. Background-asset default: ----
+    # ---- Planar dissolve + Collapse to ~55 percent, then triangle cleanup. -
+    for o in meshes:
+        bpy.context.view_layer.objects.active = o
+        mod = o.modifiers.new("BT_Planar", "DECIMATE")
+        mod.decimate_type = "DISSOLVE"
+        mod.angle_limit = math.radians(3)
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        mod2 = o.modifiers.new("BT_Collapse", "DECIMATE")
+        mod2.decimate_type = "COLLAPSE"
+        mod2.ratio = 0.55
+        mod2.use_collapse_triangulate = True
+        bpy.ops.object.modifier_apply(modifier=mod2.name)
+    tris_after = sum(len(o.data.polygons) for o in meshes)
     # ---- rig check: static props carry no armature -------------------------
     armatures = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
     vgroups = sum(len(o.vertex_groups) for o in meshes)
