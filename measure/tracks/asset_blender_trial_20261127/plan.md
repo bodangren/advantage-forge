@@ -17,8 +17,6 @@ Rules for this trial:
 
 ## Phase 1: The trial
 
-- [~] Task: T1. Install Blender headless (apt or the official tarball, no cost), install blender-mcp, and read github.com/arjun988/blender-skills (MIT, 94 skills). Record the versions and the install path.
-  - Done when: `blender --background --version` prints a version, the versions and the install path are recorded, and one skill runs a headless export.
 - [x] Task: T1. Install Blender headless (apt or the official tarball, no cost), install blender-mcp, and read github.com/arjun988/blender-skills (MIT, 94 skills). Record the versions and the install path.
   - Done when: `blender --background --version` prints a version, the versions and the install path are recorded, and one skill runs a headless export.
   - Evidence: `measure/tracks/asset_blender_trial_20261127/t1-install.md`. Blender 5.3.0 at `~/opt/blender-5.3.0-linux-x64` (sha OK); blender-mcp 2.0.0 in `~/opt/blender-mcp-venv`; blender-skills v1.3.0 commit 904f095 at `~/blender-skills-src`; skill export prints `T1-EXPORT-OK bytes=1828` (`out/blender-trial/t1/t1-cube.glb`).
@@ -31,9 +29,9 @@ Rules for this trial:
 - [x] Task: T4. Arm B: the same 3 assets from the same brief: the current pipeline plus a Blender pass (retopology, UV unwrap, bake, rig check, GLB export) driven by the blender-skills. Record time, tokens, route, file sizes.
   - Done when: the same 3 assets exist with the Blender pass, and the time, tokens, route, and file sizes are recorded for each of them.
   - Evidence: script `scripts/t4-blender-pass.py` (optimize gate, smart-UV re-unwrap with explicit source-UV pin, diffuse transfer bake, UV-preserving planar+collapse decimate, rig check static, export-pipeline GLB). Outputs `out/blender-trial/{towel-stack,wash-basin,towel-rack}-armb/`: stack 1004->382 tris 327 KB, basin 7387->3751 tris 769 KB, rack 7914->3122 tris 610 KB; all rig checks `armatures=0 vertex_groups=0`. Bake debug record: 3 failed variants (unpinned source UVs; Blender 5.x node names; post-decimate distortion; use-after-remove) before the working order. Numbers go to readout.md (T6).
-- [~] Task: T5. Blind look judge with vision, as in the Hy4 3D trial (completed 2026-11-18): the judge sees renders of arm A and arm B with the labels hidden and in random order; record scores per asset and arm.
+- [x] Task: T5. Blind look judge with vision, as in the Hy4 3D trial (completed 2026-11-18): the judge sees renders of arm A and arm B with the labels hidden and in random order; record scores per asset and arm.
   - Done when: the judge file holds one score for each of the 6 cards (3 assets, 2 arms), the labels were hidden, and the card order was random.
-  - Evidence: in progress. 6 cards `out/blender-trial/t5/judge-card-<CODE>.png` (shared camera/lights both arms, no arm labels, random codes Z4 K7 D2 W8 Q3 M9, key in `arm-key.json` which the judge must not read). Brief `t5-judge-brief.md`. Judge model: plan's NVIDIA route left the table 2026-11-16 and the Hy4 judge route is my own family, so the judge is the repo-evidenced other-family vision judge `claude-code/claude-sonnet-5-5#high` (storytime look-judge).
-- [ ] Task: T6. One-page readout with the numbers and a recommendation (adopt, adopt for some steps, or no), to the PM: write it to measure/tracks/asset_blender_trial_20261127/readout.md and report the commit sha.
+  - Evidence: `out/blender-trial/t5/judge-scores.json`, 6 cards scored blind by `opencode/hy4-flash-free#high` (other family, vision verified pre-judge; plan's NVIDIA route gone, Hy4 judge route is maker's family, Sonnet route dead). Unblinded via `arm-key.json`: Z4 stack-A 7, K7 stack-B 5, D2 basin-A 6, W8 basin-B 8, Q3 rack-A 7, M9 rack-B 7. Means: A 6.67, B 6.67.
+- [~] Task: T6. One-page readout with the numbers and a recommendation (adopt, adopt for some steps, or no), to the PM: write it to measure/tracks/asset_blender_trial_20261127/readout.md and report the commit sha.
   - Done when: `measure/tracks/asset_blender_trial_20261127/readout.md` holds the numbers and one recommendation, and the readout names the commit sha.
-  - Evidence: pending.
+  - Evidence: in progress. `readout.md` written (scores, sizes, costs, recommendation: adopt for some steps). Naming the outputs commit after it lands.
