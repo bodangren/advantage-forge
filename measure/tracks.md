@@ -19,10 +19,6 @@ The Blender trial card moved to "## Shelved Tracks" on 2026-11-28. The Storytime
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Storytime Level 2 unit 2: the audit fix pictures**
-  *Link: [./tracks/asset_storytime_l2u2_audit_fix_20261128/](./tracks/asset_storytime_l2u2_audit_fix_20261128/)*
-  *PM GO 2026-11-28 14:40, Daniel's unit 2 paid-media Go of 2026-11-08; hard stop 0.75 USD.*
-
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
@@ -336,6 +332,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
 
 - [x] Vendor the three.js VFX builder and debug profiler skills, completed 2026-11-28; the two skills from github.com/majidmanzarpour/threejs-game-skills at commit 8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2 sit under `.claude/skills/`, each with the MIT licence and a `VENDORED.md` source line, and the Forge device floor. The two generator skills stayed out because they call paid generation services. The safety scan found no network call, no key, no paid service, no install script, and no binary file.
   *Link: [./archive/vendor_threejs_vfx_skills_20261128/](./archive/vendor_threejs_vfx_skills_20261128/)*
+
+- [x] Storytime Level 2 unit 2: the audit fix pictures, completed 2026-11-28; 27 accepted files of 21 rows for the M-2, M-3, M-4, M-5 and n-3 findings of the print audit, 27 paid calls at 0.27 USD of the 0.75 USD stop, and the manifest, the check table, and the spend log in `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/`.
+  *Link: [./archive/asset_storytime_l2u2_audit_fix_20261128/](./archive/asset_storytime_l2u2_audit_fix_20261128/)*
 
 - [x] Primary Advantage covers, levels 5 to 9: the 11 wide pictures, completed 2026-11-28; the 11 pictures of Quest 5 to Adventure 9.3 came from Muse at 1920 x 1280 px, 36 calls at 0.35 USD of the 0.40 USD stop, all 11 pictures pass the 7 checks of the request, and the results, the spend log, and the check table sit in `~/Desktop/handoff/levels-5-9-cover-art-results-2026-11-27/results/`.
   *Link: [./archive/workbooks_covers_l5_9_20261127/](./archive/workbooks_covers_l5_9_20261127/)*
