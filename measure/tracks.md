@@ -160,7 +160,7 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 5: finish the dual renderer port.*
 
-- [ ] **Track: Port Devourer Slime to the monorepo**
+- [~] **Track: Port Devourer Slime to the monorepo**
   *Link: [./tracks/game_devourer_slime_port_20260928/](./tracks/game_devourer_slime_port_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 8: one of the remaining P0 game ports.*
