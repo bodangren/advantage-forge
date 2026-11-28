@@ -1,0 +1,385 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (21 tests | 7 failed) 100471ms
+   × tag contract 480x320 @ 100% (seed-7 rotation) 2354ms
+   × tag contract 480x320 @ 150% (seed-7 rotation) 2346ms
+   × tag contract 568x320 @ 100% (seed-7 rotation) 2350ms
+   × tag contract 568x320 @ 125% (seed-7 rotation) 2350ms
+   × tag contract 568x320 @ 150% (seed-7 rotation) 2350ms
+   × tag contract 640x360 @ 100% (seed-7 rotation) 2349ms
+   × tag contract 640x360 @ 150% (seed-7 rotation) 2350ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 480x320 @ 100% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 480x320 @ 100% — failures:
+480x320 @ 100% frame 0 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 0 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 1 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 1 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 2 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 2 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 3 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 3 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 4 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 4 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 5 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 5 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 6 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 6 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 7 tag "☄ Missileเศร้า" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 7 tag "เล็ก" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100% frame 0 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 0 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 1 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 1 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 2 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 2 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 3 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 3 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 4 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 4 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 5 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 5 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 6 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 6 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 7 tag \"☄ Missileเศร้า\" [209.7..305.7 x 59.3..108.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 7 tag \"เล็ก\" [320.9..416.9 x 57.3..92.0] leaves the free scene [0..268.8 x 0..320.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 480x320 @ 150% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 480x320 @ 150% — failures:
+480x320 @ 150% frame 0 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 0 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 1 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 1 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 2 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 2 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 3 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 3 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 4 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 4 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 5 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 5 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 6 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 6 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 7 tag "☄ Missileเศร้า" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 7 tag "เล็ก" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 150% frame 0 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 0 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 1 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 1 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 2 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 2 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 3 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 3 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 4 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 4 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 5 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 5 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 6 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 6 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 7 tag \"☄ Missileเศร้า\" [243.2..344.2 x 63.0..128.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 7 tag \"เล็ก\" [347.2..443.2 x 57.0..102.0] leaves the free scene [0..268.8 x 0..320.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 568x320 @ 100% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 568x320 @ 100% — failures:
+568x320 @ 100% frame 0 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 0 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 1 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 1 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 2 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 2 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 3 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 3 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 4 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 4 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 5 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 5 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 6 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 6 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 7 tag "☄ Missileเศร้า" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 7 tag "เล็ก" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 100% frame 0 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 0 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 1 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 1 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 2 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 2 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 3 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 3 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 4 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 4 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 5 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 5 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 6 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 6 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 7 tag \"☄ Missileเศร้า\" [253.7..349.7 x 59.3..108.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 7 tag \"เล็ก\" [364.9..460.9 x 57.3..92.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 568x320 @ 125% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 568x320 @ 125% — failures:
+568x320 @ 125% frame 0 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 0 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 1 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 1 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 2 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 2 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 3 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 3 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 4 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 4 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 5 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 5 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 6 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 6 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 7 tag "☄ Missileเศร้า" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 7 tag "เล็ก" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 125% frame 0 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 0 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 1 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 1 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 2 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 2 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 3 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 3 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 4 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 4 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 5 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 5 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 6 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 6 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 7 tag \"☄ Missileเศร้า\" [269.7..365.7 x 59.1..115.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 7 tag \"เล็ก\" [368.7..464.7 x 57.1..97.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 568x320 @ 150% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 568x320 @ 150% — failures:
+568x320 @ 150% frame 0 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 0 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 1 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 1 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 2 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 2 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 3 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 3 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 4 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 4 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 5 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 5 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 6 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 6 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 7 tag "☄ Missileเศร้า" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 7 tag "เล็ก" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 150% frame 0 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 0 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 1 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 1 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 2 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 2 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 3 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 3 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 4 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 4 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 5 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 5 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 6 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 6 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 7 tag \"☄ Missileเศร้า\" [287.2..388.2 x 58.9..124.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 7 tag \"เล็ก\" [391.2..487.2 x 57.0..102.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 640x360 @ 100% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 640x360 @ 100% — failures:
+640x360 @ 100% frame 0 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 0 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 1 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 1 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 2 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 2 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 3 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 3 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 4 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 4 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 5 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 5 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 6 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 6 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 7 tag "☄ Missileเศร้า" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 7 tag "เล็ก" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 100% frame 0 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 0 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 1 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 1 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 2 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 2 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 3 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 3 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 4 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 4 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 5 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 5 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 6 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 6 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 7 tag \"☄ Missileเศร้า\" [272.0..368.0 x 74.8..123.5] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 7 tag \"เล็ก\" [410.6..506.6 x 57.3..92.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 640x360 @ 150% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 640x360 @ 150% — failures:
+640x360 @ 150% frame 0 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 0 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 1 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 1 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 2 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 2 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 3 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 3 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 4 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 4 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 5 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 5 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 6 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 6 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 7 tag "☄ Missileเศร้า" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 7 tag "เล็ก" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 150% frame 0 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 0 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 1 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 1 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 2 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 2 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 3 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 3 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 4 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 4 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 5 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 5 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 6 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 6 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 7 tag \"☄ Missileเศร้า\" [309.1..410.1 x 65.9..131.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 7 tag \"เล็ก\" [413.1..509.1 x 57.0..102.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 14 passed (21)
+   Start at  12:44:20
+   Duration  100.85s (tests 100%)
+
+exit 1
