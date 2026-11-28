@@ -1303,7 +1303,7 @@ frames, updates the design, and sends the report.
   - State changes and why (no weakening on controls, viewport, pause, focus): `views-compact-boundary.test.ts`, `views-adversarial-compact.test.ts`, and `views-thai-resize.test.ts` read `.md-rail-item` instead of `.md-tag b` (the rail decision moves meanings out of floating tags; control/viewport/focus assertions byte-identical otherwise); the boundary file additionally shares one mount across widths (speed: 10 fresh mounts timed out the file) and never waits on the answer card after victory; `views-access.test.ts` and `views-adversarial.test.ts` accept `.md-rail-item` in two CSS wrap selectors (the wrap contract moves to rail rows; thresholds unchanged); the compact cover cases in `views-tag-contract.test.ts` now sample rail boxes and assert game-layer-wide Tab inertness (stronger than the old button-only check, which passed vacuously under `setPaused`); `views-regress.test.ts` F20/F21, `views-review.test.ts` F6, and `views-access.test.ts` F5/F6 source-pattern rows are untouched — they assert placement-clears-mages/card-width source contracts that the rail layout must keep satisfying (Green keeps the anchor API or routes back).
   - Raw logs are local (`/tmp/opencode/red-*.log`); the committed Red log below summarizes commands, exit codes, and counts.
   - Retry (2026-11-28, role `measure-mid-red`, same round): `tests/games/magic-defense/views-adversarial-tag-overlap.test.ts` still required three `.md-tag b` nodes while the rail contract requires zero `.md-tag` nodes, which blocked Green r16. Fixed by moving its meaning and font probes to `.md-rail-item`/`.md-meaning` (same selectors as the other rail tests); cover, pause, resume, and viewport assertions unchanged. Grep of the whole `tests/games/magic-defense/` folder shows no other `.md-tag` dependency that contradicts the rail contract: the remaining hits are absence assertions (`floatingTags === 0`), harmless text-scale rules, rail-tolerant patterns, a comment, and the dead FakeElement size branch in `views-regress.test.ts` (F20/F21 drive badges sized `24px` by the implementation, so they keep passing). Proof: (1) temp tree at committed `852c7856` (old src) + the fixed file exits 1 with one `AssertionError` (`the rail holds three held meanings: expected 0 to be 3`); temp tree removed afterwards. (2) the same file in this worktree with Green's uncommitted implementation exits 0 (1 passed).
-- [x] Task: Pin the R16 rail findings (Red). Test-only round after Review A and Review C
+- [x] Task: Pin the R16 rail findings (Red). Test-only round after Review A and Review C. Test commit `5bc69c89`.
   both FAILED at 38976fdd. Owned paths: `tests/games/magic-defense/views-rail-2d.test.ts` (new),
   `tests/games/magic-defense/views-rail-scroll.test.ts` (new),
   `tests/games/magic-defense/rail-frame-check.ts` (new, extracted `checkRailFrame`),
@@ -1355,7 +1355,7 @@ frames, updates the design, and sends the report.
     its pre-existing drift, also failing at HEAD). Type check: exit 2, 51 total
     diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or
     `tests/games/magic-defense/`.
-- [x] Task: Tighten checkRailFrame for the A4 gaps (Red retry, unblocks Green r17).
+- [x] Task: Tighten checkRailFrame for the A4 gaps (Red retry, unblocks Green r17). Test commit `211f7a4a`.
   Owned paths: `tests/games/magic-defense/rail-frame-check.ts` (the two rules below) and
   this plan. No file in `src/`, `scripts/`, or `assets/` changes. The unit file
   `views-rail-frame-unit.test.ts` pins the helper itself, so no product change can
@@ -1368,13 +1368,19 @@ frames, updates the design, and sends the report.
     worktree at 5bc69c89 with the fixed helper overlaid (old src; no invented
     failures, Red state preserved by the scroll/2D pins); tag-contract 18/18 plus
     unit 3/3 pass in the shared tree (Green's code). Prettier passes on the helper.
-- [~] Task: Attach the 2D missile badges, keep a manual rail scroll, keep the active meaning visible (Green).
+- [x] Task: Attach the 2D missile badges, keep a manual rail scroll, keep the active meaning visible (Green). Implementation commit `c7fba2e`.
   Routed from A-R16-2D-MARKERS, A-R16-RAIL-SCROLL, C-R16-1, C-R16-2. Owned paths:
   `src/games/magic-defense/view2d/game.ts` (append the badge the rail returns),
   `src/games/magic-defense/view/meaning-rail.ts` (scroll only on active/layout change),
   `src/games/magic-defense/view/magic-defense.css` (active meaning fully visible at 320x480 @150).
   Keep every committed Red test unchanged. C-R16-3 (frame hashes) is a Green evidence
   requirement: take frames after the last source change and write the SHA256 file last.
+  - Green evidence (2026-11-29, role `measure-jr-green`, role base `211f7a4a3d83ddd59d827391f045f27bd364bfa1`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Implementation commit `c7fba2e`.
+  - The shared rail attaches badges in both renderers. Badge placement avoids other badges. Manual rail scroll persists until the active item or layout changes.
+  - The r20 rail files, `VIEW_TEST_COMMAND`, and the wide suite exited 0. Raw logs: `green-r17-red-files.log`, `green-r17-view-tests.log`, and `green-r17-wide-tests.log`.
+  - Prettier exited 0. The type check exited 2 with 51 baseline diagnostics and 0 owned diagnostics. Both Magic Defense QC routes exited 0 with no diagnostics or page errors.
+  - Six final frames were viewed after the last source change. `views/SHA256-green-r17.txt` was written last and verifies all six hashes. The compatibility probe kept Rune Match's legacy cover and added no cover to Monster Encounters.
+  - The structural doctor still reports the unrelated broken archive link and stale generated facts. The documented Green gates pass. No task changed to `[b]`. The PM-report task stays `[ ]`.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
