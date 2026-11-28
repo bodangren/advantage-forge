@@ -36,7 +36,7 @@ const DEFAULT_REQUESTS = join(
   'Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/requests.json',
 );
 const DEFAULT_WORK = 'out/storytime/l2u2-audit-fix';
-const TSV_HEAD = 'time\trow_id\tkind\tattempt\tmodel\tcost_usd\tfile\tresult\n';
+const TSV_HEAD = 'time\trow_id\tkind\tattempt\tmodel\tcost_usd\tfile\tresult\tnote\n';
 
 /** The hard stop of this request, the margin before a call, and the try cap of one row and kind. */
 export const CAP_USD = 0.75;
@@ -95,6 +95,7 @@ export const REUSE_SOURCES = {
     {
       source: join(homedir(), 'Desktop/handoff/storytime-l2u2-picture-prep/renders/chair-three-quarter.png'),
       key: 'warm',
+      deliver: 'u2fix-card-chair-v1-forge-view.png',
     },
   ],
   'l2-w10-check-row-ten-numeral': [
@@ -140,6 +141,7 @@ export const parseArgs = (argv) => {
     colorAttempt: 0,
     concurrency: 4,
     suffix: '',
+    promptFile: '',
     plan: '',
   };
   for (let i = 1; i < argv.length; i++) {
@@ -159,6 +161,7 @@ export const parseArgs = (argv) => {
     else if (arg === '--color-attempt') opts.colorAttempt = Number(argv[++i]);
     else if (arg === '--concurrency') opts.concurrency = Number(argv[++i]);
     else if (arg === '--suffix') opts.suffix = argv[++i];
+    else if (arg === '--prompt-file') opts.promptFile = argv[++i];
     else if (arg === '--plan') opts.plan = argv[++i];
     else throw new Error(`unknown option ${arg}`);
   }
@@ -188,6 +191,7 @@ export const readSpendRows = (path) => {
       cost: costIdx >= 0 ? Number(c[costIdx]) || 0 : 0,
       file: c[6] ?? '',
       result: c[7] ?? '',
+      note: c[8] ?? '',
     });
   }
   return rows;
@@ -198,7 +202,7 @@ export const spendOf = (rows) => rows.reduce((s, r) => s + (Number(r.cost) || 0)
 
 /** The number of calls of one row and kind, a failed call too. */
 export const attemptsOf = (rows, rowId, kind) =>
-  rows.filter((r) => r.row_id === rowId && r.kind === kind).length;
+  rows.filter((r) => r.row_id === rowId && r.kind === kind && r.result !== 'reuse').length;
 
 /** The number of successful calls of one row and kind. */
 export const passesOf = (rows, rowId, kind) =>
@@ -341,13 +345,21 @@ const printLine = async (buf, mode, dims) => {
   return toOneBit(big);
 };
 
-const logCall = (logPath, rowId, kind, attempt, cost, file, result) => {
+const logCall = (logPath, rowId, kind, attempt, cost, file, result, note = '') => {
   if (!existsSync(logPath)) writeFileSync(logPath, TSV_HEAD);
   appendFileSync(
     logPath,
-    [new Date().toISOString(), rowId, kind, String(attempt), MODEL, String(cost ?? 0), file, result].join(
-      '\t',
-    ) + '\n',
+    [
+      new Date().toISOString(),
+      rowId,
+      kind,
+      String(attempt),
+      MODEL,
+      String(cost ?? 0),
+      file,
+      result,
+      note,
+    ].join('\t') + '\n',
   );
 };
 
@@ -356,12 +368,12 @@ const writeFileSafe = (path, buf) => {
   writeFileSync(path, buf);
 };
 
-const runColor = async (key, row, attempt, work, logPath, suffix = '') => {
+const runColor = async (key, row, attempt, work, logPath, prompt, note) => {
   const dims = row.printSize ?? [4000, 3000];
   const refs = row.references ?? [];
-  const r = await callMuse(key, row.colorPrompt + suffix, refs, row.aspect ?? '4:3');
+  const r = await callMuse(key, prompt, refs, row.aspect ?? '4:3');
   if (r.error) {
-    logCall(logPath, row.id, 'color', attempt, r.cost, 'none', `failed: ${r.error}`);
+    logCall(logPath, row.id, 'color', attempt, r.cost, 'none', `failed: ${r.error}`, note);
     console.log(`${row.id} color attempt ${attempt} FAILED ${r.error}`);
     return;
   }
@@ -372,11 +384,11 @@ const runColor = async (key, row, attempt, work, logPath, suffix = '') => {
   writeFileSafe(colorPath, png);
   const pp = await printColor(png, 'crop', dims);
   writeFileSafe(printPath, pp);
-  logCall(logPath, row.id, 'color', attempt, r.cost, basename(printPath), 'ok');
+  logCall(logPath, row.id, 'color', attempt, r.cost, basename(printPath), 'ok', note);
   console.log(`${row.id} color attempt ${attempt} ok ${m.width}x${m.height} cost ${r.cost}`);
 };
 
-const runLine = async (key, row, attempt, work, logPath, colorAttempt, suffix = '') => {
+const runLine = async (key, row, attempt, work, logPath, colorAttempt, prompt, note) => {
   const dims = row.printSize ?? [4000, 3000];
   let refs;
   if (row.lineOnly) refs = row.references ?? [];
@@ -385,9 +397,9 @@ const runLine = async (key, row, attempt, work, logPath, colorAttempt, suffix = 
     if (!existsSync(src)) throw new Error(`${row.id}: no color picture of attempt ${colorAttempt}`);
     refs = [src];
   }
-  const r = await callMuse(key, row.linePrompt + suffix, refs, row.aspect ?? '4:3');
+  const r = await callMuse(key, prompt, refs, row.aspect ?? '4:3');
   if (r.error) {
-    logCall(logPath, row.id, 'line', attempt, r.cost, 'none', `failed: ${r.error}`);
+    logCall(logPath, row.id, 'line', attempt, r.cost, 'none', `failed: ${r.error}`, note);
     console.log(`${row.id} line attempt ${attempt} FAILED ${r.error}`);
     return;
   }
@@ -408,6 +420,7 @@ const runLine = async (key, row, attempt, work, logPath, colorAttempt, suffix = 
     r.cost,
     basename(join(work, `${row.id}-a${attempt}-line-print.png`)),
     'ok',
+    note,
   );
   console.log(
     `${row.id} line attempt ${attempt} ok ${m.width}x${m.height} cost ${r.cost} specks ${ds.removed}`,
@@ -440,11 +453,12 @@ const render = async (opts) => {
         console.log(`${id}: no such row in the request file`);
         continue;
       }
-      if (opts.kind === 'color' && !row.colorPrompt) {
+      const override = opts.promptFile ? readFileSync(resolve(ROOT, opts.promptFile), 'utf8') : '';
+      if (opts.kind === 'color' && !row.colorPrompt && !override) {
         console.log(`${id}: no color prompt`);
         continue;
       }
-      if (opts.kind === 'line' && !row.linePrompt) {
+      if (opts.kind === 'line' && !row.linePrompt && !override) {
         console.log(`${id}: no line prompt`);
         continue;
       }
@@ -460,15 +474,23 @@ const render = async (opts) => {
         process.exit(3);
       }
       const attempt = attempts + 1;
-      if (opts.kind === 'color') await runColor(key, row, attempt, work, logPath, opts.suffix);
-      else {
+      const note = override
+        ? `prompt file ${opts.promptFile}`
+        : opts.suffix
+          ? 'requests.json + fix clause'
+          : 'requests.json';
+      if (opts.kind === 'color') {
+        const prompt = override ? override : row.colorPrompt + opts.suffix;
+        await runColor(key, row, attempt, work, logPath, prompt, note);
+      } else {
         const colorAttempt =
           opts.colorAttempt || lastPassOf(readSpendRows(logPath), id, 'color')?.attempt || 0;
         if (!colorAttempt && !row.lineOnly) {
           console.log(`${id}: no passing color yet`);
           continue;
         }
-        await runLine(key, row, attempt, work, logPath, colorAttempt, opts.suffix);
+        const prompt = override ? override : row.linePrompt + opts.suffix;
+        await runLine(key, row, attempt, work, logPath, colorAttempt, prompt, note);
       }
     }
   });
@@ -515,11 +537,23 @@ export const warmKeyOnWhite = async (path, dims) => {
 /** Write one row of the log and drop the earlier rows of the same row id and kind. */
 const logReuse = (logPath, rowId, kind, name, source) => {
   const rows = readSpendRows(logPath).filter((r) => !(r.row_id === rowId && r.kind === kind));
-  const head = 'time\trow_id\tkind\tattempt\tmodel\tcost_usd\tfile\tresult\n';
+  const head = 'time\trow_id\tkind\tattempt\tmodel\tcost_usd\tfile\tresult\tnote\n';
   const body = rows.map((r) =>
-    [r.time, r.row_id, r.kind, String(r.attempt), r.model, String(r.cost), r.file, r.result].join('\t'),
+    [
+      r.time,
+      r.row_id,
+      r.kind,
+      String(r.attempt),
+      r.model,
+      String(r.cost),
+      r.file,
+      r.result,
+      r.note ?? '',
+    ].join('\t'),
   );
-  body.push([new Date().toISOString(), rowId, kind, '0', 'none', '0', name, `reuse: ${source}`].join('\t'));
+  body.push(
+    [new Date().toISOString(), rowId, kind, '0', 'none', '0', name, 'reuse', `reuse: ${source}`].join('\t'),
+  );
   writeFileSync(logPath, head + body.join('\n') + '\n');
 };
 
@@ -538,7 +572,7 @@ const reuse = async (opts) => {
         continue;
       }
       const isLine = entry.line === true;
-      const name = isLine ? names.line : names.color;
+      const name = entry.deliver ?? (isLine ? names.line : names.color);
       if (!name) {
         console.log(`${id}: no delivery name for ${basename(source)}`);
         continue;
@@ -623,13 +657,38 @@ const accept = async (opts) => {
       });
       console.log(`${id} ${kind}: ${name} attempt ${attempt} ${meta.width}x${meta.height}`);
     }
+    // A reuse file that sits beside an accepted render, such as the Forge chair view.
+    for (const extra of choice.reuseFiles ?? []) {
+      const file = join(out, extra.file);
+      if (!existsSync(file)) throw new Error(`${file}: not found`);
+      const buf = readFileSync(file);
+      const meta = await sharp(buf).metadata();
+      const source =
+        REUSE_SOURCES[id]?.find((s) => (s.line === true) === (extra.kind === 'line'))?.source ?? '';
+      entries.push({
+        rowId: id,
+        kind: extra.kind,
+        file: extra.file,
+        sha256: sha256(buf),
+        size: buf.length,
+        width: meta.width,
+        height: meta.height,
+        attempt: 0,
+        source,
+        sourceSha256: source ? sha256(readFileSync(source)) : '',
+        replacesRowId: choice.replacesRowId ?? '',
+        alsoServes: choice.alsoServes ?? '',
+        note: extra.note ?? 'the reuse source of the row, 0 USD',
+      });
+      console.log(`${id} ${extra.kind}: ${extra.file} reuse source ${source}`);
+    }
   }
   const manifest = {
     version: 1,
     request: 'storytime-l2u2-audit-fix-pictures-2026-11-27',
     model: MODEL,
     stopUsd: opts.cap,
-    spendUsd: spendOf(readSpendRows(join(requestDir, 'spend-log.tsv'))),
+    spendUsd: Number(spendOf(readSpendRows(join(requestDir, 'spend-log.tsv'))).toFixed(4)),
     entries,
   };
   writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
