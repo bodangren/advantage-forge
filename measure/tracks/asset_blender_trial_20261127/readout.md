@@ -95,18 +95,16 @@ gap: the water is a cylinder of radius 0.16 m while the inner wall stands at abo
 0.169 m. The fix is a water radius of 0.172 m, left open because the trial record
 holds the judged file.
 
-**Verdict: keep, with a narrowed use.** Run `bx_audit.deliverable()` on a GLB before it
-ships, and use `bx_review.review()` as the look sheet. Do not read the audit's
-topology numbers as defects for a code-first mesh: every part is all-triangle with
-0 % quads, and those thresholds are written for hand-authored Blender retopology.
-Do not adopt an authoring step. T4 already showed that a re-unwrap plus re-bake pass
-adds artifacts. The delivery gate costs 0.2 s and the review sheet 28.4 s.
+**Verdict: keep, with a narrowed use.** Run `bx_audit.deliverable()` on a GLB before it ships, and
+use `bx_review.review()` as the look sheet. Do not read the audit's topology numbers as defects for
+a code-first mesh: every part is all-triangle with 0 % quads, and those thresholds are written for
+hand-authored Blender retopology. Do not adopt an authoring step. T4 already showed that a re-unwrap
+plus re-bake pass adds artifacts. The delivery gate costs 0.2 s and the review sheet 28.4 s.
 
 T7 record commit: the branch `asset-blender-t7`, final commit named in the build
 report. Raw run record `t7-scenario-loop.json`, sheets `t7-review-sheet.png` and
 `t7-review-sheet-noculling.png`, driver `scripts/t7-scenario-loop.py`.
 
-The card was shelved on 2026-11-28. The PM board holds at most 2 tracks In progress,
-and the Storytime l2u2 card goes first. The T7 task stays open, and the work above
-stays on master. The PM reopens the card after the Storytime delivery.
+The card was shelved on 2026-11-28 and resumed the same day, after the Storytime l2u2 card was
+delivered. T7 holds the verdict above, and the card closes on the result.
 Facts changed (company-facing): none.
