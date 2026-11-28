@@ -51,7 +51,7 @@ Every task brief carries these lines:
 
 ## Phase 1: The worktree and the three adults [checkpoint: 1fe69b50]
 
-- [x] T0 Measure: Create the worktree and prove the five baseline builds.
+- [x] T0 Measure: Create the worktree and prove the five baseline builds. Commit `b391e00`
   - Command: `git worktree add /home/daniebo/Desktop/forge-worktrees/sprouts-cast-art -b
 chibi-sprouts-cast-art master`, run from the main checkout. Record the base commit and
     `git worktree list`.
@@ -115,7 +115,7 @@ chibi-sprouts-cast-art master`, run from the main checkout. Record the base comm
     `measure/runs/chibi_sprouts_cast_art_20261127/t0-baseline.json` and the log is
     `measure/runs/chibi_sprouts_cast_art_20261127/t0-log.txt`.
 
-- [x] T1 Measure: Dad, the cut-out and the idle sprite.
+- [x] T1 Measure: Dad, the cut-out and the idle sprite. Commits `69f50e8`, `9e01563`
   - Asset: `sprout-dad-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
   - Commands, through the heavy runner, in this order:
 
@@ -225,7 +225,7 @@ sprout-dad-kim: size 128 clip "idle" directions 8 frames 8 pivot [64,111]` and `
     `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-dad-kim.json`, verdict `pass`,
     scores 9, 8, 8.5, 8, 7.5; close commit `9e0156320ee4812da74560935c01042a3509018b`.
 
-- [x] T2 Measure: Grandma, the cut-out and the idle sprite.
+- [x] T2 Measure: Grandma, the cut-out and the idle sprite. Commits `da6658d`, `9e01563`
   - Asset: `sprout-grandma-kim` on `assets/parts/humanoid-kim.ts`. Adult table. Her bun sits above
     the projected crown; the cut-out canvas must hold it.
   - The commands, checks, done-when, and record are those of T1, with `sprout-grandma-kim`.
@@ -313,7 +313,7 @@ frames 8 pivot [64,111]` and `result ok`.
     `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-grandma-kim.json`, verdict `pass`,
     scores 9, 8.5, 9, 8.5, 8; close commit `9e0156320ee4812da74560935c01042a3509018b`.
 
-- [x] T3 Measure: Grandpa, the cut-out and the idle sprite.
+- [x] T3 Measure: Grandpa, the cut-out and the idle sprite. Commits `dc1bd0b`, `9e01563`
   - Asset: `sprout-grandpa-kim` on `assets/parts/humanoid-kim.ts`. Adult table.
   - The commands, checks, done-when, and record are those of T1, with `sprout-grandpa-kim`.
   - Note: his lowest point is -0.007 m, which is 6 px at 900 px per metre. The foot-row line is
@@ -403,7 +403,7 @@ frames 8 pivot [64,111]` and `result ok`.
     `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-grandpa-kim.json`, verdict `pass`,
     scores 9, 8.5, 9, 8.5, 8; close commit `9e0156320ee4812da74560935c01042a3509018b`.
 
-- [x] T4 Measure: The Phase 1 gate.
+- [x] T4 Measure: The Phase 1 gate. Commits `291f54e`, `1fe69b5`
   - Done-when: the T0 baseline holds; the three cut-outs and the three sprite sets pass decision (e),
     decision (h), and decision (j); each judge input of spec "The gate check of the judge inputs" is
     verified at the gate HEAD; the three records hold no open blocking finding; the three records sit
@@ -445,7 +445,7 @@ row 1484` and `FAIL sprout-grandpa-kim/front.png ... lowest opaque row 1490, foo
 
 ## Phase 2: The two children [checkpoint: 6a51a9ad]
 
-- [x] T5 Measure: Tom, the cut-out and the idle sprite.
+- [x] T5 Measure: Tom, the cut-out and the idle sprite. Commits `d93f043`, `c087f1b`
   - Asset: `sprout-tom-kim` on `assets/parts/humanoid-kim-child.ts`. Child table.
   - The commands, checks, done-when, and record are those of T1, with `sprout-tom-kim`.
   - Note: his height is 1.090 m, which is 981 px at 900 px per metre. His lowest point is -0.002 m,
@@ -532,7 +532,7 @@ sprout-tom-kim: size 128 clip "idle" directions 8 frames 8 pivot [64,109]` and `
     `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-tom-kim.json`, verdict `pass`,
     scores 9, 8.5, 8.5, 8, 8.
 
-- [x] T6 Measure: Lily, the cut-out and the idle sprite.
+- [x] T6 Measure: Lily, the cut-out and the idle sprite. Commits `489fa5d`, `c087f1b`
   - Asset: `sprout-lily-kim` on `assets/parts/humanoid-kim-child.ts`. Child table, hair slot.
   - The commands, checks, done-when, and record are those of T1, with `sprout-lily-kim`.
   - Note: her height is 1.067 m, which is 960 px at 900 px per metre. Her lowest point is -0.010 m,
@@ -622,7 +622,7 @@ sprout-lily-kim: size 128 clip "idle" directions 8 frames 8 pivot [64,108]` and 
     `measure/runs/chibi_sprouts_cast_art_20261127/judge-sprout-lily-kim.json`, verdict `pass`,
     scores 9, 9, 9, 8.5, 7.5.
 
-- [x] T7 Measure: The Phase 2 gate.
+- [x] T7 Measure: The Phase 2 gate. Commits `c087f1b`, `6a51a9a`
   - Done-when: the two cut-outs and the two sprite sets pass decision (e), decision (h), and
     decision (j); each judge input is verified at the gate HEAD, including the shared child base
     commit and hash; the two records hold no open blocking finding; `./measure/generate.sh` exits 0.
@@ -663,7 +663,7 @@ frames 8 pivot [64,109]` and `metrics sprout-lily-kim: size 128 clip "idle" dire
 
 ## Phase 3: The final gate and the handoff
 
-- [x] T8 Measure: The final gate and the project gate.
+- [x] T8 Measure: The final gate and the project gate. Commits `20194ec`, `0c90182`
   - Done-when: all five cut-outs and all five sprite sets exist at the decision (a) paths; the five
     judge inputs re-verify at the gate HEAD; the five verdicts are `pass`; the ten files sit inside
     the worktree `out/` tree; `PROJECT_TESTS` with the TD-40 exclusion exits 0; `PROJECT_LINT` exits
@@ -742,7 +742,7 @@ tests/storytime-book-pictures.test.ts`, through the heavy runner, exits 0. The r
   - Evidence: gate commit `20194ecdc98a55fb6a5eefdbb9c5134ac056ffa6`; five judge records under
     `measure/runs/chibi_sprouts_cast_art_20261127/`, each with verdict `pass`.
 
-- [x] T9 Measure: Record the PM's answer.
+- [x] T9 Measure: Record the PM's answer. Commit `0c90182`
   - PM decision 2026-11-27 (owner PM): the PM accepts the delivery on the T8 record. The look judge
     pass at 7.5 or more accepts each character. When T8 passes with its recorded gates, this task
     closes `[x]` with the line `Evidence: PM accepted on the T8 gate record, 2026-11-27` and the T8
