@@ -3,8 +3,8 @@
  * The same core decides everything (../core) and the same driver plays the events (../view/driver.ts);
  * this view gives the driver a Phaser presentation on the same scene as the 3D view (../view/scene.ts,
  * the picked look "c2"): the baked plain and ridge, the castles, the skeleton mages with their
- * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. Each held fireball has
- * a tag with its Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
+ * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. A reserved DOM rail
+ * holds each Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
  * buttons. Nothing is timed. On a phone the scene is above the card; on a wide screen, beside it.
  */
 import type * as Phaser from 'phaser';
@@ -13,8 +13,23 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, textureKeyOf, type FigureSource, type Rect } from '../../../apk3d/view2d/index.js';
-import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
+import {
+  banner,
+  Card2D,
+  fitGameSize,
+  popup,
+  registerSheetAnimations,
+  StatusBar2D,
+  textureKeyOf,
+  type FigureSource,
+  type Rect,
+} from '../../../apk3d/view2d/index.js';
+import {
+  createMagicDefense,
+  type MagicDefenseCommand,
+  type MagicDefenseInput,
+  type Round,
+} from '../core/index.js';
 import { AVATAR_CLIPS_2D, FILES_2D } from '../manifest.js';
 import strings from '../strings.en.js';
 import { MagicDefensePlayer, type Presentation, type Sfx } from '../view/driver.js';
@@ -22,9 +37,19 @@ import { SCENE_LAYOUT } from '../view/scene.js';
 import { nextCommand } from '../qc/bot.js';
 import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
 import { MissileStage2D } from './scene2d.js';
+import { MeaningRail } from '../view/meaning-rail.js';
+import '../view/magic-defense.css';
 import './magic-defense-2d.css';
 
-const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
+const SFX: Record<Sfx, string> = {
+  pick: 'tap',
+  correct: 'correct',
+  wrong: 'wrong',
+  hit: 'hit',
+  defeat: 'defeat',
+  victory: 'victory',
+  storm: 'spawn',
+};
 
 export interface MagicDefense2DTest {
   state(): unknown;
@@ -52,7 +77,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const needed = FILES_2D.filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
   const audio = ctx.audio ?? new AudioBus();
-  wireChibiSounds(audio, ctx.soundBase, ['tap', 'correct', 'wrong', 'hit', 'defeat', 'victory', 'spawn', 'whoosh']);
+  wireChibiSounds(audio, ctx.soundBase, [
+    'tap',
+    'correct',
+    'wrong',
+    'hit',
+    'defeat',
+    'victory',
+    'spawn',
+    'whoosh',
+  ]);
   const unlock = ctx.audio ? null : installAudioUnlock(audio);
   let frame: ((time: number) => void) | null = null;
 
@@ -68,7 +102,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
 
     // ---------------------------------------------------------------- layout: the battle and the card
     const top = 66;
-    const battle: Rect = portrait ? { x: 0, y: top, width: W, height: H * 0.6 - top } : { x: 0, y: top, width: W * 0.56, height: H - top };
+    const battle: Rect = portrait
+      ? { x: 0, y: top, width: W, height: Math.max(1, H * 0.5 - top - 6) }
+      : { x: 0, y: top, width: W * 0.56, height: H - top };
     const cardArea = (): Rect => {
       const { width, height } = scene.scale;
       return height > width
@@ -81,16 +117,30 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const file = edition.pack.files[`avatar-base.${clip}`];
       return Boolean(file) && scene.textures.exists(textureKeyOf(edition, file!.id)) === true;
     });
-    const figure: FigureSource | null = launchFigure ?? (avatarReady ? null : {
-      image: null,
-      ready: Promise.resolve(false),
-      size: 64,
-      ppm: 64,
-      origin: { x: 0.5, y: 0.85 },
-      facing: 1,
-    });
+    const figure: FigureSource | null =
+      launchFigure ??
+      (avatarReady
+        ? null
+        : {
+            image: null,
+            ready: Promise.resolve(false),
+            size: 64,
+            ppm: 64,
+            origin: { x: 0.5, y: 0.85 },
+            facing: 1,
+          });
     const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
-    const stage = new MissileStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, sim.state.castles.length, figure);
+    const railReserve = Math.ceil(battle.height * 0.48);
+    const sceneBattle = { ...battle, height: Math.max(1, battle.height - railReserve) };
+    const stage = new MissileStage2D(
+      scene,
+      edition,
+      PROJECTION,
+      BACKGROUND_FILE,
+      sceneBattle,
+      sim.state.castles.length,
+      figure,
+    );
 
     // ---------------------------------------------------------------- HUD
     const status = new StatusBar2D(scene, t('place'));
@@ -98,6 +148,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     // and sized in CSS pixels so the FIT scale cannot shrink them on a phone.
     const canvasParent = scene.game.canvas.parentElement ?? document.body;
     if (getComputedStyle(canvasParent).position === 'static') canvasParent.style.position = 'relative';
+    const rail = new MeaningRail(canvasParent, canvasParent, t('missile'));
     const controls = document.createElement('div');
     controls.className = 'md2d-controls';
     canvasParent.append(controls);
@@ -123,15 +174,13 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         })
       : null;
     if (muteButton) muteButton.setAttribute('aria-pressed', String(muted));
-    const stormButton = control(
-      t('stormButton'),
-      '⚡0/100',
-      () => {
-        if (stormReady) void player?.storm();
-      },
-    );
+    const stormButton = control(t('stormButton'), '⚡0/100', () => {
+      if (stormReady) void player?.storm();
+    });
     const storyButton = ctx.host?.openStory ? control(t('story'), '📖', () => ctx.host?.openStory?.()) : null;
-    const controlButtons = [muteButton, stormButton, storyButton].filter((b): b is HTMLButtonElement => Boolean(b));
+    const controlButtons = [muteButton, stormButton, storyButton].filter((b): b is HTMLButtonElement =>
+      Boolean(b),
+    );
     let scenePaused = false;
     let gamePaused = false;
     let controlsBlocked = false;
@@ -140,6 +189,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const syncControls = (): void => {
       controlsBlocked = scenePaused || gamePaused || Boolean(document.querySelector('.reader.over-game'));
       controls.inert = controlsBlocked;
+      rail.el.style.pointerEvents = controlsBlocked ? 'none' : '';
       cardRef?.setAnswersPaused(controlsBlocked);
       for (const button of controlButtons) {
         button.disabled = controlsBlocked || (button === stormButton && !stormReady); // pause/reader-open suppress; resume/close restore
@@ -169,47 +219,34 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     scene.game.events.on('pause', onGamePause);
     scene.game.events.on('resume', onGameResume);
     const readerObserver = new MutationObserver(() => syncControls()); // reader open suppresses, reader close restores
-    readerObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    readerObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class'],
+    });
     let place = '';
     let hearts = '';
     const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
-    const card = new Card2D(scene, cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top', 18_000, { nativeAnswers: true });
+    const card = new Card2D(scene, cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top', 18_000, {
+      nativeAnswers: true,
+    });
     cardRef = card;
     card.setAnswersPaused(controlsBlocked);
     let awaiting: 'round' | null = null;
     audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
 
-    // The Thai meaning of each held missile, kept over its fireball every frame.
-    const labels = new Map<string, Phaser.GameObjects.Container>();
+    // Numbered badges stay on their missiles; meanings stay in the reserved rail.
+    const labels = new Map<string, HTMLElement>();
     const clearLabels = (): void => {
-      for (const s of labels.values()) s.destroy();
+      rail.clear();
       labels.clear();
     };
     let round: Round | null = null;
     const markActive = (): void => {
-      for (const [id, label] of labels) {
-        const active = Boolean(round && id === round.enemyId);
-        // A dark fill, a contrasting frame, and a named badge: the active cue is not color alone.
-        recolorTag(label, active ? 0x2b1d3a : COLORS.tagFill, active ? 0xffd84a : 0xb88cff);
-        const badge = label.list.find((o) => o.name === 'md-active') as Phaser.GameObjects.Text | undefined;
-        if (active && !badge) {
-          const made = scene.add
-            .text(0, -label.height / 2 - 8, t('missile'), {
-              fontFamily: 'Fredoka, Mitr, system-ui, sans-serif',
-              fontSize: '13px',
-              color: '#2b1d3a',
-              backgroundColor: '#ffd84a',
-              padding: { x: 6, y: 2 },
-            })
-            .setOrigin(0.5)
-            .setName('md-active');
-          label.add(made);
-        } else if (active) {
-          badge!.setText(t('missile'));
-        } else if (badge) {
-          badge.destroy();
-        }
-      }
+      rail.setActive(round?.enemyId ?? null);
+      for (const [id, badge] of labels)
+        badge.classList.toggle('active', Boolean(round && id === round.enemyId));
     };
 
     // ---------------------------------------------------------------- the game
@@ -229,7 +266,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         stormButton.disabled = !stormReady || controlsBlocked; // pause or the open reader keeps the storm disabled
         stormButton.setAttribute('aria-disabled', String(stormButton.disabled));
         stormButton.classList.toggle('ready', stormReady);
-        stormButton.setAttribute('aria-label', `${t('stormButton')}, ${stormReady ? t('stormReady') : t('stormCharging')}`);
+        stormButton.setAttribute(
+          'aria-label',
+          `${t('stormButton')}, ${stormReady ? t('stormReady') : t('stormCharging')}`,
+        );
         drawStatus();
       },
       setProgress: (wave, count, done, size) => {
@@ -245,10 +285,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       async throwMissile(missile, enemy) {
         audio.play('whoosh');
         // Remove the old meaning at the replacement boundary, before the new missile flies.
-        labels.get(enemy.id)?.destroy();
+        rail.remove(enemy.id);
         labels.delete(enemy.id);
         await stage.throwMissile(enemy.id, missile.castle);
-        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff, true, battle.width - 24).setDepth(17_000));
+        labels.set(enemy.id, rail.add(enemy.id, missile.prompt, missile.id));
         markActive();
       },
       showRound(r, cast) {
@@ -258,29 +298,31 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
         card.line(r.prompt, 30);
         awaiting = 'round';
-        void card.choose(r.choices.map((c) => ({ id: String(c.index), text: c.term, disabled: c.blocked }))).then((id) => {
-          awaiting = null;
-          cast(Number(id));
-        });
+        void card
+          .choose(r.choices.map((c) => ({ id: String(c.index), text: c.term, disabled: c.blocked })))
+          .then((id) => {
+            awaiting = null;
+            cast(Number(id));
+          });
       },
       hideRound: () => card.hide(),
       async markCast(choice, correct) {
         const active = round;
-        const rightTerm = active ? active.choices.find((c) => c.wordId === active.wordId)?.term ?? '' : '';
+        const rightTerm = active ? (active.choices.find((c) => c.wordId === active.wordId)?.term ?? '') : '';
         card.markChoice(String(choice), correct, rightTerm);
         const label = round ? labels.get(round.enemyId) : undefined;
-        if (label) recolorTag(label, correct ? COLORS.green : 0x5a2a2a, correct ? 0xffffff : COLORS.red);
+        label?.classList.add(correct ? 'right' : 'failed');
         if (correct) await card.feedback(true, `<b>${t('right')}</b>`);
         else await card.feedback(false, t('blocked'));
         await stage.wait(correct ? 0.5 : 0.8);
-        if (!correct && label) recolorTag(label, COLORS.tagFill, 0xb88cff);
+        if (!correct) label?.classList.remove('failed');
       },
       async castSpell(enemy, correct) {
         audio.play('whoosh');
         await stage.castSpell(enemy.id, correct);
         if (correct) {
           audio.play('hit');
-          labels.get(enemy.id)?.destroy();
+          rail.remove(enemy.id);
           labels.delete(enemy.id);
         }
       },
@@ -290,7 +332,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         const at = stage.castlePoint(castle, 1.9);
         popup(scene, at.x, at.y, t('castleHit'), '', 17_800);
         if (health <= 0) {
-          labels.get(enemy.id)?.destroy();
+          rail.remove(enemy.id);
           labels.delete(enemy.id);
         }
       },
@@ -314,7 +356,13 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       },
       settle: () => pending,
     };
-    player = new MagicDefensePlayer({ sim, story, seed, presentation, complete: (r, o, e) => ctx.complete(r, o, e) });
+    player = new MagicDefensePlayer({
+      sim,
+      story,
+      seed,
+      presentation,
+      complete: (r, o, e) => ctx.complete(r, o, e),
+    });
 
     // ---------------------------------------------------------------- frames and the QC hook
     let last = 0;
@@ -322,15 +370,47 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
       last = time;
       stage.update(dt);
+      const canvasRect = scene.game.canvas.getBoundingClientRect();
+      const parentRect = canvasParent.getBoundingClientRect();
+      const scaleX = canvasRect.width / Math.max(1, W);
+      const scaleY = canvasRect.height / Math.max(1, H);
+      const cssRect = (area: Rect): Rect => ({
+        ...area,
+        x: canvasRect.left - parentRect.left + area.x * scaleX,
+        y: canvasRect.top - parentRect.top + area.y * scaleY,
+        width: area.width * scaleX,
+        height: area.height * scaleY,
+      });
+      const railRect = cssRect(battle);
+      rail.measure(
+        {
+          left: railRect.x,
+          top: railRect.y,
+          right: railRect.x + railRect.width,
+          bottom: railRect.y + railRect.height,
+        },
+        parentRect.height,
+      );
+      const sceneRect = cssRect(sceneBattle);
       for (const [id, label] of labels) {
         const at = stage.missilePoint(id);
         if (at) {
-          // Keep a long Thai tag inside the battle rect, clear of the card and the screen edge.
-          const half = (label.width * label.scaleX) / 2;
-          const minX = battle.x + half + 2;
-          const maxX = battle.x + battle.width - half - 2;
-          const x = minX <= maxX ? Math.max(minX, Math.min(maxX, at.x)) : battle.x + battle.width / 2;
-          label.setPosition(x, at.y);
+          // Keep each numbered badge inside the battle rect, clear of the card and screen edge.
+          const half = 12;
+          const minX = sceneRect.x + half + 2;
+          const maxX = sceneRect.x + sceneRect.width - half - 2;
+          const minY = sceneRect.y + half + 2;
+          const maxY = sceneRect.y + sceneRect.height - half - 2;
+          const x =
+            minX <= maxX
+              ? Math.max(minX, Math.min(maxX, canvasRect.left - parentRect.left + at.x * scaleX))
+              : sceneRect.x + sceneRect.width / 2;
+          const y =
+            minY <= maxY
+              ? Math.max(minY, Math.min(maxY, canvasRect.top - parentRect.top + at.y * scaleY))
+              : sceneRect.y + sceneRect.height / 2;
+          label.style.left = `${x}px`;
+          label.style.top = `${y}px`;
         }
       }
     };
@@ -358,6 +438,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       player?.destroy();
       frame = null;
       clearLabels();
+      rail.dispose();
       card.hide();
       readerObserver.disconnect();
       scene.events.off('pause', onPause);

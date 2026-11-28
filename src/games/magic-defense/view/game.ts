@@ -1,7 +1,7 @@
 /**
  * Magic Defense as a 3D cartridge game on its own scene (./scene.ts, the picked look "c2"): the
  * core decides everything; the driver (./driver.ts) plays each event in order. Skeleton mages on a
- * far ridge throw fireballs that stop above the castles; each held fireball shows its Thai meaning;
+ * far ridge throw fireballs that stop above the castles; a reserved HTML rail holds each Thai meaning;
  * the student's avatar answers with a counter spell. The HTML card holds the meaning and the spell
  * buttons, and the run is reported once to the host (results, outcome, evidence).
  */
@@ -30,8 +30,8 @@ const SFX: Record<Sfx, string> = {
   storm: 'spawn',
 };
 /** The part of the screen the card leaves free for the scene. */
-const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0, 1, 0.55];
-const FREE_WIDE: readonly [number, number, number, number] = [0, 0, 0.56, 1];
+const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0.22, 1, 0.42];
+const FREE_WIDE: readonly [number, number, number, number] = [0, 0.17, 0.56, 1];
 const FIREBALL = 0xff8a2a;
 
 interface CastleView {
@@ -70,15 +70,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const portrait = (): boolean => ctx.composition.profile === 'compact';
   let free = portrait() ? FREE_PORTRAIT : FREE_WIDE;
   /**
-   * The strip at the bottom of the free scene that the tray of held meanings may use (px). The
-   * scene (camera and mages) is placed in the free rect without the strip, so a mage never stands
-   * in the tray. The meanings themselves use the whole free rect.
+   * The strip at the bottom of the free scene that the meaning rail uses (px). The scene
+   * camera and mages stay above it, so no mage stands in the reserved strip.
    */
-  let trayStrip = 0;
+  let railStrip = 0;
   const sceneFree = (): readonly [number, number, number, number] => {
     const height = Math.max(1, stage.size.height);
     const room = free[3] - free[1];
-    const bottom = Math.max(free[1] + room * 0.5, free[3] - trayStrip / height);
+    const bottom = Math.max(free[1] + room * 0.45, free[3] - railStrip / height);
     return [free[0], free[1], free[2], bottom];
   };
   const placeScene = (): void => stage.setFreeArea(sceneFree());
@@ -187,7 +186,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     const ys = points.map((p) => p.y);
     return { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
   };
-  /** The screen rectangles of the mages: a held meaning must clear every one of them. */
+  /** The screen rectangles of the mages, measured once for every held badge. */
   let mageRects: { left: number; top: number; right: number; bottom: number }[] = [];
   let mageRectsReady = false;
   stage.onFrame((_dt, time) => {
@@ -196,9 +195,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       if (m.state !== 'held') continue;
       m.actor.root.position.y = m.home.y + Math.sin(time * 2.2 + m.phase) * 0.07;
     }
-    // The zones of the mages, measured once per frame for every held meaning.
-    mageRects = missiles.size > 0 ? [...mages.values()].map((mage) => actorRect(mage)) : [];
-    mageRectsReady = true;
   });
 
   /** Grows an actor from nothing to its size (the root scale is a factor on the model scale). */
@@ -218,14 +214,15 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     hud.clearMissiles();
   };
 
-  /** Screen point and actor rectangles the held meaning must avoid. */
+  /** Screen point and actor rectangles the numbered badge must avoid. */
   const tagPoint = (m: MissileView) => () => {
     const at = stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
-    // Every mage is a zone: a meaning over the body of another lane's mage is unreadable.
-    // Before the first frame the zones are measured here, so a host without a frame loop
-    // still keeps the meanings clear of the mages.
-    const zones = mageRectsReady ? mageRects : [...mages.values()].map((mage) => actorRect(mage));
-    return { ...at, keepOut: zones };
+    // The HUD calls freeArea once per frame. The first badge then measures every mage once.
+    if (!mageRectsReady) {
+      mageRects = missiles.size > 0 ? [...mages.values()].map((mage) => actorRect(mage)) : [];
+      mageRectsReady = true;
+    }
+    return { ...at, keepOut: mageRects };
   };
 
   let pending: Promise<void> = Promise.resolve();
@@ -293,7 +290,16 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       actor.root.scale.setScalar(1);
       actor.root.position.copy(home);
       view.state = 'held';
-      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), () => free);
+      hud.addMissile(
+        enemy.id,
+        missile.prompt,
+        tagPoint(view),
+        () => {
+          mageRectsReady = false;
+          return free;
+        },
+        missile.id,
+      );
     },
     showRound(r, cast) {
       hud.showRound(r, cast);
@@ -394,7 +400,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   });
   hud.onStorm = () => void player?.storm();
   hud.onReserve = (px) => {
-    trayStrip = px;
+    railStrip = px;
     placeScene();
   };
   (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story };

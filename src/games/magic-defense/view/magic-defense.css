@@ -1,42 +1,129 @@
-/* Magic Defense 3D: the Thai meaning over each held missile, the spell buttons of the kit card, the storm button. */
-.md-tag {
+/* Magic Defense: one reserved meaning rail, numbered missile badges, and the spell card. */
+.md-rail {
   position: absolute;
-  transform: translate(-50%, -100%);
-  max-width: 34vw;
-  padding: 4px 12px;
-  border: 3px solid #b88cff;
-  border-radius: 14px;
-  background: rgba(30, 18, 52, 0.9);
-  color: #fff;
-  text-align: center;
-  /* Thai breaks at word spaces only; a stable width keeps a long meaning readable. */
+  z-index: 8;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid rgba(184, 140, 255, 0.8);
+  border-radius: 12px;
+  background: rgba(24, 16, 40, 0.94);
+  list-style: none;
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+.md-rail-item {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
   min-width: 96px;
-  overflow-wrap: normal;
-  word-break: keep-all;
-  pointer-events: none;
-}
-.md-tag small {
-  display: block;
-  font-size: 11px;
-  color: #d9c4ff;
-}
-.md-tag b {
-  display: block;
+  max-width: 100%;
+  padding: 3px 6px;
+  overflow: hidden;
+  border: 2px solid #8f74c9;
+  border-radius: 9px;
+  background: #201631;
+  color: #fff;
   font-size: 18px;
   line-height: 1.15;
   white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
 }
-.md-tag.active {
+.md-rail-item .md-meaning {
+  min-width: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  font-weight: 700;
+  scrollbar-width: thin;
+}
+.md-marker,
+.md-badge-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--md-marker, #66d9ff);
+  color: #111;
+  font:
+    700 13px/1 system-ui,
+    sans-serif;
+}
+.md-active-mark {
+  display: none;
+  flex: none;
+  color: #ffd84a;
+  font-size: 13px;
+}
+.md-rail-item.active {
   border-color: #ffd84a;
-  background: rgba(60, 30, 20, 0.95);
-  box-shadow: 0 0 14px rgba(255, 170, 60, 0.7);
+  box-shadow: 0 0 0 2px rgba(255, 216, 74, 0.45);
 }
-.md-tag.failed {
+.md-rail-item.active .md-active-mark {
+  display: inline-block;
+}
+.md-rail-item.failed {
   border-color: #e0452f;
 }
-.md-tag.right {
+.md-rail-item.right {
   border-color: #2fa84f;
-  background: rgba(31, 107, 53, 0.92);
+}
+/* Crowded meanings scroll across the reserved strip instead of entering the card. */
+.md-rail.compact {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.md-rail.compact .md-rail-item {
+  flex: 0 0 46%;
+  min-width: 96px;
+  max-width: none;
+  min-height: 0;
+  height: 100%;
+  padding: 2px 3px;
+  gap: 3px;
+}
+.md-rail.compact.many .md-rail-item {
+  flex-basis: 30%;
+}
+.md-badge {
+  position: absolute;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--md-marker, #66d9ff);
+  color: #111;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+.md-game .md-badge {
+  transform: translate(-50%, -100%);
+}
+.md-badge-number {
+  border: 0;
+  background: transparent;
+}
+.md-badge-meaning {
+  display: none;
 }
 .card .md-spells {
   margin-top: 10px;
