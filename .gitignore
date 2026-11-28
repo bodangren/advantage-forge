@@ -9,3 +9,9 @@ bench/trials/*/scheduler.log
 bench/trials/*/scheduler.pid
 dist-demo/
 .venv-earshot/
+# The Lumina SFX skill and its venv stay on this machine: the Lumina Open Game
+# Audio License 1.0 forbids redistributing the recipes or a set of rendered sounds.
+.claude/skills/lumina-sfx/
+.claude/skills/lumina-sfx.staging/
+.claude/skills/lumina-sfx.previous.*/
+.venv-lumina/
