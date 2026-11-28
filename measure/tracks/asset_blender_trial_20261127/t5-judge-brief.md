@@ -15,7 +15,7 @@ picture-book style, clay-toy look, warm palette. They must read at 128 px.
 - 6 cards: `out/blender-trial/t5/judge-card-<CODE>.png`. Row 1: the mockup
   (target image, top left) and the front, three-quarter, side, back views of the
   built model. Row 2: the same 4 views at 128 px (small-size read check).
-- The 3 briefs: `measure/archive/asset_blender_trial_20261127/briefs/*.md`.
+- The 3 briefs: `measure/tracks/asset_blender_trial_20261127/briefs/*.md`.
   The brief is the design contract. The mockup is a style idea, not a trace.
 
 ## Files you do not read

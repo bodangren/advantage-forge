@@ -1,6 +1,6 @@
 # Trial: Blender in the asset loop
 
-Status: closed (2026-11-28). The plan records the trial state. The PM task and these six tasks are the whole scope.
+Status: in progress (2026-11-28). The plan records the trial state. The PM task and the seven tasks are the whole scope.
 
 Lane: light. One phase. The PM card is Daniel's Google Task `Z2JLNEp4NEM4QnEwdzNXUQ` of 2026-11-27:
 "We do not use blender now. That choice was made when we were developing in a very constrained system.
@@ -19,10 +19,10 @@ Rules for this trial:
 
 - [x] Task: T1. Install Blender headless (apt or the official tarball, no cost), install blender-mcp, and read github.com/arjun988/blender-skills (MIT, 94 skills). Record the versions and the install path. Commit `a4636c1`
   - Done when: `blender --background --version` prints a version, the versions and the install path are recorded, and one skill runs a headless export.
-  - Evidence: `measure/archive/asset_blender_trial_20261127/t1-install.md`. Blender 5.3.0 at `~/opt/blender-5.3.0-linux-x64` (sha OK); blender-mcp 2.0.0 in `~/opt/blender-mcp-venv`; blender-skills v1.3.0 commit 904f095 at `~/blender-skills-src`; skill export prints `T1-EXPORT-OK bytes=1828` (`out/blender-trial/t1/t1-cube.glb`).
+  - Evidence: `measure/tracks/asset_blender_trial_20261127/t1-install.md`. Blender 5.3.0 at `~/opt/blender-5.3.0-linux-x64` (sha OK); blender-mcp 2.0.0 in `~/opt/blender-mcp-venv`; blender-skills v1.3.0 commit 904f095 at `~/blender-skills-src`; skill export prints `T1-EXPORT-OK bytes=1828` (`out/blender-trial/t1/t1-cube.glb`).
 - [x] Task: T2. Pick 3 assets that the look judges faulted before (read the judge records under measure/runs and bench/ for the lowest-scored assets with a code-first source in assets/), and write one brief each. Commit `a4636c1`
   - Done when: the 3 assets are named, the judge record that faulted each one is named, and one brief exists for each asset.
-  - Evidence: picks (all from `measure/runs/asset_hy4_maker_trial_20261116/judge-r1.json`, all with code-first sources in `assets/`): towel-stack (card a, 6.0 fail), wash-basin (card b, 7.0), towel-rack (card a, 7.5). One brief each, shared byte-for-byte by both arms: `measure/archive/asset_blender_trial_20261127/briefs/{towel-stack,wash-basin,towel-rack}.md`.
+  - Evidence: picks (all from `measure/runs/asset_hy4_maker_trial_20261116/judge-r1.json`, all with code-first sources in `assets/`): towel-stack (card a, 6.0 fail), wash-basin (card b, 7.0), towel-rack (card a, 7.5). One brief each, shared byte-for-byte by both arms: `measure/tracks/asset_blender_trial_20261127/briefs/{towel-stack,wash-basin,towel-rack}.md`.
 - [x] Task: T3. Arm A: make the 3 assets from the brief with the current code-first pipeline (./forge, as in AGENTS.md). Record time, tokens, route, file sizes. Commits `8600b21`, `d6b1896`
   - Done when: the 3 assets exist as code-first sources from the brief, and the time, tokens, route, and file sizes are recorded for each of them.
   - Evidence: arm A sources `assets/bt-{towel-stack,wash-basin,towel-rack}.ts` (commits `8600b211` + fixes); textured finals in `out/blender-trial/{towel-stack,wash-basin,towel-rack}-arma/` (GLB + atlas + render + sprites + views). Typecheck ok x3; inspect warnings none x3, bottoms at y=0. Numbers go to readout.md (T6).
@@ -32,22 +32,29 @@ Rules for this trial:
 - [x] Task: T5. Blind look judge with vision, as in the Hy4 3D trial (completed 2026-11-18): the judge sees renders of arm A and arm B with the labels hidden and in random order; record scores per asset and arm. Commits `6d1d32f`, `f82ef82`
   - Done when: the judge file holds one score for each of the 6 cards (3 assets, 2 arms), the labels were hidden, and the card order was random.
   - Evidence: `out/blender-trial/t5/judge-scores.json`, 6 cards scored blind by `opencode/hy4-flash-free#high` (other family, vision verified pre-judge; plan's NVIDIA route gone, Hy4 judge route is maker's family, Sonnet route dead). Unblinded via `arm-key.json`: Z4 stack-A 7, K7 stack-B 5, D2 basin-A 6, W8 basin-B 8, Q3 rack-A 7, M9 rack-B 7. Means: A 6.67, B 6.67.
-- [x] Task: T6. One-page readout with the numbers and a recommendation (adopt, adopt for some steps, or no), to the PM: write it to measure/archive/asset_blender_trial_20261127/readout.md and report the commit sha. Commit `d9b71e8`
-  - Done when: `measure/archive/asset_blender_trial_20261127/readout.md` holds the numbers and one recommendation, and the readout names the commit sha.
+- [x] Task: T6. One-page readout with the numbers and a recommendation (adopt, adopt for some steps, or no), to the PM: write it to measure/tracks/asset_blender_trial_20261127/readout.md and report the commit sha. Commit `d9b71e8`
+  - Done when: `measure/tracks/asset_blender_trial_20261127/readout.md` holds the numbers and one recommendation, and the readout names the commit sha.
   - Evidence: `readout.md` (scores, sizes, costs, recommendation: adopt for some steps) names trial record commit `f82ef829`; close commit in report.
+- [~] Task: T7. Scenario Blender expert family (PM 2026-11-28, Daniel's links): install only the scenario-blender-expert family from github.com/scenario-labs/skills (MIT) at project level, pinned to a commit; run one asset through its review and mesh-audit loop next to the current loop; record keep or drop with the result.
+  - Done when: the family is pinned and vendored at project level, one trial asset ran through the expert mesh-audit and review loop next to the Forge loop, and the plan records keep or drop with the numbers.
+  - Evidence: pending.
 
-## Closeout
+## State so far
 
 The branch `asset-blender-trial` was merged into master on 2026-11-28 with merge commit `81dc711e`.
-The six tasks are done, and the card moves to `measure/archive/asset_blender_trial_20261127/`.
+The first six tasks are done.
 
 The three arm A sources stay in `assets/` under the `bt-` prefix: `assets/bt-towel-stack.ts`,
 `assets/bt-wash-basin.ts` and `assets/bt-towel-rack.ts`. The generated asset inventory counts them as
 three off-catalog asset sources. The catalog coverage does not change, and the doctor does not flag
 them.
 
-The trial outputs live in the main checkout at `out/blender-trial/`. The folder is git-ignored, so the
-worktree can be removed after the copy.
+The trial outputs live in the main checkout at `out/blender-trial/`. The folder is git-ignored. The
+worktree `asset-blender-trial` and its 109 output files were copied there, and the worktree and the
+branch were removed.
 
-The recommendation is a Blender pass as a delivery optimizer only. No Blender tool enters the
-authoring loop.
+The recommendation from the first six tasks is a Blender pass as a delivery optimizer only. No
+Blender tool enters the authoring loop.
+
+T7 opens a second line: the Scenario Blender expert family from github.com/scenario-labs/skills.
+T7 runs in the worktree `asset-blender-t7`, never in the main checkout `out/`.
