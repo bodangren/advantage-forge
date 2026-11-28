@@ -179,7 +179,11 @@ export function createCartridgeMounter(
   return async (options) => {
     const owned = ownAnswerAudio(options);
     const game = owned.wrap(await mountOne(owned.options));
-    return options.cartridge.manifest.orientation === 'portrait' ? guardOrientation(options.container, game) : game;
+    // A portrait cartridge gets the cover on any short landscape screen. A cartridge that names
+    // its own `turnCoverBelow` gets it below that height only, whatever its manifest says.
+    const { manifest, turnCoverBelow } = options.cartridge;
+    if (turnCoverBelow !== undefined) return guardOrientation(options.container, game, turnCoverBelow - 0.02);
+    return manifest.orientation === 'portrait' ? guardOrientation(options.container, game) : game;
   };
 }
 
@@ -197,7 +201,12 @@ function ownAnswerAudio(options: MountOptions): {
   const audio = options.sessionMode === 'demo' ? undefined : given;
   if (!audio) return { options: rest, wrap: (game) => game };
   const warn = (code: string, message: string, error: unknown): void =>
-    options.diagnostic({ level: 'warning', code, message, details: { cause: error instanceof Error ? error.message : String(error) } });
+    options.diagnostic({
+      level: 'warning',
+      code,
+      message,
+      details: { cause: error instanceof Error ? error.message : String(error) },
+    });
   const complete: MountOptions['complete'] = (result, outcome, evidence) => {
     let answerEvidence: ReadToSelectAudioEvidence;
     try {
@@ -262,23 +271,30 @@ function ownAnswerAudio(options: MountOptions): {
   };
 }
 
-/** A phone on its side: too short for a game whose manifest says portrait. */
-const SHORT_LANDSCAPE = '(orientation: landscape) and (max-height: 500px)';
+/** A phone on its side: too short for a game whose manifest says portrait (max height in CSS px). */
+const SHORT_LANDSCAPE_HEIGHT = 500;
+const shortLandscape = (maxHeight: number): string =>
+  `(orientation: landscape) and (max-height: ${maxHeight}px)`;
 
 /**
  * A portrait game on a short landscape screen (a phone on its side) has no room for its layout:
  * a cover shows a phone and a turn arrow (no words, so it needs no strings), and the game pauses
  * until the student turns the device. A tablet or a computer in landscape is not short.
  */
-export function guardOrientation(container: HTMLElement, game: MountedGame): MountedGame {
+export function guardOrientation(
+  container: HTMLElement,
+  game: MountedGame,
+  maxHeight = SHORT_LANDSCAPE_HEIGHT,
+): MountedGame {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return game;
-  const query = window.matchMedia(SHORT_LANDSCAPE);
+  const query = window.matchMedia(shortLandscape(maxHeight));
   const cover = document.createElement('div');
   cover.className = 'apk3d-turn';
   cover.setAttribute('aria-hidden', 'true');
   cover.style.cssText =
     'position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(18,26,44,0.94);color:#fff;font-size:64px;line-height:1;touch-action:none';
-  cover.innerHTML = '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>';
+  cover.innerHTML =
+    '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>';
   if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
   container.append(cover);
   // Only a pause the cover made is resumed (the host may pause the game for its own reasons).

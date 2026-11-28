@@ -70,13 +70,18 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const portrait = (): boolean => ctx.composition.profile === 'compact';
   let free = portrait() ? FREE_PORTRAIT : FREE_WIDE;
   /**
-   * The part of the free scene a held meaning may use. A landscape screen keeps the meanings in
-   * the left part of the scene, so the right part stays free for the answer card and its slide.
+   * The strip at the bottom of the free scene that the tray of held meanings may use (px). The
+   * scene (camera and mages) is placed in the free rect without the strip, so a mage never stands
+   * in the tray. The meanings themselves use the whole free rect.
    */
-  const tagArea = (): readonly [number, number, number, number] => {
-    const { width, height } = stage.size;
-    return width > height ? [free[0], free[1], Math.min(free[2], FREE_WIDE[2]), free[3]] : free;
+  let trayStrip = 0;
+  const sceneFree = (): readonly [number, number, number, number] => {
+    const height = Math.max(1, stage.size.height);
+    const room = free[3] - free[1];
+    const bottom = Math.max(free[1] + room * 0.5, free[3] - trayStrip / height);
+    return [free[0], free[1], free[2], bottom];
   };
+  const placeScene = (): void => stage.setFreeArea(sceneFree());
 
   const sim = createMagicDefense(story as MagicDefenseInput, { seed: ctx.seed, helper: ctx.options.helper });
   const places = placesOf(sim.state.castles.length);
@@ -86,10 +91,11 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   stage.setRig(
     new SceneRig(() => {
       const { width, height } = stage.size;
-      return (width * (free[2] - free[0])) / Math.max(1, height * (free[3] - free[1]));
+      const scene = sceneFree();
+      return (width * (scene[2] - scene[0])) / Math.max(1, height * (scene[3] - scene[1]));
     }),
   );
-  stage.setFreeArea(free);
+  placeScene();
   const cam = SCENE_LAYOUT.camera;
   stage.pose.pos.set(cam.position[0], cam.position[1], cam.position[2] + 8);
   stage.pose.look.set(...cam.target);
@@ -287,7 +293,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       actor.root.scale.setScalar(1);
       actor.root.position.copy(home);
       view.state = 'held';
-      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), tagArea);
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), () => free);
     },
     showRound(r, cast) {
       hud.showRound(r, cast);
@@ -387,6 +393,10 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     complete: (r, o, e) => ctx.complete(r, o, e),
   });
   hud.onStorm = () => void player?.storm();
+  hud.onReserve = (px) => {
+    trayStrip = px;
+    placeScene();
+  };
   (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story };
 
   return {
@@ -402,7 +412,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     resize: () => undefined,
     recompose: (c) => {
       free = c.profile === 'compact' ? FREE_PORTRAIT : FREE_WIDE;
-      stage.setFreeArea(free);
+      placeScene();
     },
     captureResponsiveState: () => null,
     restoreResponsiveState: () => undefined,

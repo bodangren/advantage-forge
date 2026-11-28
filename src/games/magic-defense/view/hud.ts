@@ -9,7 +9,7 @@ import type { HostServices } from '../../../apk3d/factory/index.js';
 import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk3d/hud/index.js';
 import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
-import { layoutTags, type Box, type TagPlacement, type TagRequest } from './tag-layout.js';
+import { layoutTags, trayStrip, type Box, type TagPlacement, type TagRequest } from './tag-layout.js';
 import './magic-defense.css';
 
 /** A screen point of a held missile tag, with the actors the tag must avoid. */
@@ -22,6 +22,9 @@ interface TagPoint {
 
 /** The free scene rectangle as fractions of the HUD: left, top, right, bottom. */
 type FreeRect = readonly [number, number, number, number];
+
+/** The grid (px) the mage rectangles snap to before a tag is placed. */
+const MAGE_GRID = 4;
 
 /** A Thai word iterator: break opportunities fall between words, never inside one. */
 type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
@@ -61,12 +64,22 @@ export class MagicHud {
   private tagMaxWidth = '';
   /** The union of every rectangle each mage had since the layout started, per tag. */
   private readonly swept = new Map<string, Box[]>();
+  /** The height of the tray strip the scene keeps free (px), and the last height the game was told. */
+  private reserved = 0;
+  private announced = 0;
+  /**
+   * The passes that place every tag afresh after the camera moved: the first pass measures the mages
+   * while the camera still moves, so the second one starts from the settled scene.
+   */
+  private refresh = 0;
   private paused = false;
   private answerLocked = false;
   private stormReady = false;
   readonly t: ScopedI18n['t'];
   /** Called when the student taps the storm button. */
   onStorm: (() => void) | null = null;
+  /** Called with the height (px) of the strip at the bottom of the free scene that the tray may use. */
+  onReserve: ((px: number) => void) | null = null;
 
   constructor(
     private readonly root: HudRoot,
@@ -134,6 +147,14 @@ export class MagicHud {
   setPaused = (paused: boolean): void => {
     this.paused = paused;
     if (!paused) this.answerLocked = false;
+    // The frame loop stops while paused, so the tags cannot follow a new screen size (the kit turn
+    // cover shows on a phone on its side). They hide under the pause and come back placed afresh,
+    // as on a new mount.
+    for (const el of this.tags.values()) el.style.display = paused ? 'none' : '';
+    if (!paused) {
+      this.placedSize = '';
+      this.dirty = true;
+    }
     const card = this.root.card;
     card.el.style.pointerEvents = paused ? 'none' : '';
     for (const b of card.el.querySelectorAll<HTMLButtonElement>('[data-choice]')) {
@@ -162,6 +183,7 @@ export class MagicHud {
     // the right of its left edge, so one meaning would change size with its placement, and a
     // tag near the right edge would be measured smaller than it is drawn.
     el.style.width = 'max-content';
+    if (this.paused) el.style.display = 'none';
     this.tags.set(key, el);
     // `where().keepOut` lists the mage rectangles: arrange() keeps every tag clear of each one.
     this.points.set(key, where);
@@ -201,6 +223,8 @@ export class MagicHud {
       this.placements = new Map();
       this.swept.clear();
       this.tray = false;
+      // The game holds the strip as a fraction of the screen height: tell it again on a new size.
+      this.announced = -1;
     }
     const [leftF, topF, rightF, bottomF] = this.freeArea();
     const free: Box = {
@@ -214,6 +238,14 @@ export class MagicHud {
       this.tagMaxWidth = maxWidth;
       for (const el of this.tags.values()) el.style.maxWidth = maxWidth;
     }
+    const settling = this.refresh > 0;
+    if (settling) {
+      this.refresh -= 1;
+      this.swept.clear();
+    }
+    const previous = settling
+      ? new Map<string, TagPlacement & { width: number; height: number; fontPx: number }>()
+      : this.placements;
     // Reads: the screen rectangles, then the size and the font of every tag.
     const rootBox = rootEl.getBoundingClientRect();
     const controls = this.statusRects(rootBox);
@@ -235,9 +267,21 @@ export class MagicHud {
         keepOut: this.sweep(key, at.keepOut ?? []),
       });
     }
-    const layout = layoutTags({ requests, free, controls, card, previous: this.placements, tray: this.tray });
+    // The tray strip is part of the free scene calculation: the game places the camera and the
+    // mages above it, so a mage never stands where the tray goes. The strip depends only on the
+    // tags held now, so a resized screen and a fresh mount hold the same scene.
+    const need = Math.min(
+      trayStrip(requests, free.right - free.left - 2 * 4),
+      (free.bottom - free.top) * 0.3,
+    );
+    this.reserved = Math.ceil(need);
+    // A new strip moves the camera, and with it every mage: the rectangles of this pass describe
+    // the scene as it was, so the next pass places the tags afresh, as a fresh mount does.
+    const moved = this.announceReserve();
+    const layout = layoutTags({ requests, free, controls, card, previous, tray: this.tray });
     this.tray = layout.tray;
     this.placements = new Map();
+    if (moved) this.refresh = 2;
     // Writes: the drawn size lives on the element. The origin is the bottom edge, so the box
     // still hangs above its anchor point when it is scaled.
     for (const request of requests) {
@@ -250,11 +294,45 @@ export class MagicHud {
         height: request.height,
         fontPx: request.fontPx,
       });
+      this.drawLeader(el, request, spot);
       const transform = spot.scale === 1 ? '' : `translate(-50%, -100%) scale(${spot.scale})`;
       if (el.style.transform !== transform) el.style.transform = transform;
       const origin = spot.scale === 1 ? '' : '50% 100%';
       if (el.style.transformOrigin !== origin) el.style.transformOrigin = origin;
     }
+  }
+
+  /** Tells the game the tray strip height once per change; true when the strip changed. */
+  private announceReserve(): boolean {
+    if (this.reserved === this.announced) return false;
+    this.announced = this.reserved;
+    this.onReserve?.(this.reserved);
+    return true;
+  }
+
+  /**
+   * A tag that cannot sit nearer its own missile than another carries a line to its own missile.
+   * The line lives in the tag, so it follows the tag and its drawn size.
+   */
+  private drawLeader(el: HTMLElement, request: TagRequest, spot: TagPlacement): void {
+    let line = el.querySelector<HTMLElement>('.md-leader');
+    if (!spot.leader) {
+      line?.remove();
+      return;
+    }
+    if (!line) {
+      line = document.createElement('span');
+      line.className = 'md-leader';
+      line.setAttribute('aria-hidden', 'true');
+      line.style.cssText =
+        'position:absolute;left:50%;top:100%;height:3px;margin-top:-1px;border-radius:2px;background:#d9c4ff;transform-origin:0 50%;pointer-events:none';
+      el.append(line);
+    }
+    const dx = request.x - spot.x;
+    const dy = request.y - spot.y;
+    const scale = spot.scale || 1;
+    line.style.width = `${Math.hypot(dx, dy) / scale}px`;
+    line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
   }
 
   /**
@@ -264,7 +342,15 @@ export class MagicHud {
    */
   private sweep(key: string, rects: readonly Box[]): Box[] {
     const before = this.swept.get(key);
-    const next = rects.map((rect, i) => {
+    const next = rects.map((raw, i) => {
+      // A mage idles by a pixel or two: the rectangle snaps outward to a 4 px grid, so a tag at
+      // the edge of the clearance gets the same answer in every frame and on every mount.
+      const rect = {
+        left: Math.floor(raw.left / MAGE_GRID) * MAGE_GRID,
+        top: Math.floor(raw.top / MAGE_GRID) * MAGE_GRID,
+        right: Math.ceil(raw.right / MAGE_GRID) * MAGE_GRID,
+        bottom: Math.ceil(raw.bottom / MAGE_GRID) * MAGE_GRID,
+      };
       const old = before && before.length === rects.length ? before[i] : undefined;
       return old
         ? {
@@ -338,6 +424,8 @@ export class MagicHud {
     this.swept.clear();
     this.dirty = true;
     this.tray = false;
+    this.reserved = 0;
+    this.announceReserve();
   }
 
   // ---------------------------------------------------------------- the card

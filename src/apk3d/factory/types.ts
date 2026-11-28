@@ -122,7 +122,10 @@ export interface Game3DInstance {
  * own `strings.en.ts` for `i18n`, `SESSION_OPTIONS_DEFAULT` for `options`, no host buttons.
  * `complete` takes the evidence as a third argument; the APK port adds that parameter.
  */
-export interface Game2DContext extends Omit<CartridgeGameConfigContext, 'input' | 'complete' | 'answerAudio'> {
+export interface Game2DContext extends Omit<
+  CartridgeGameConfigContext,
+  'input' | 'complete' | 'answerAudio'
+> {
   /** The Read to Select Audio controller of a playing session, as in `Game3DContext`. */
   answerAudio?: AnswerChoiceAudioController;
   /** The APK `GameInput`, or the whole story for `inputMode: 'story'` (the port adds it to `GameInput`). */
@@ -166,11 +169,21 @@ export interface Cartridge {
    * The start screen, from the game's catalog scope (the APK briefing contract). The host passes
    * `{ answerAudio: true }` when the run has an answer audio controller.
    */
-  briefing(i18n: ScopedI18n, input: GameInput | StoryInput | PracticeInput, mode?: BriefingMode): GameBriefing;
+  briefing(
+    i18n: ScopedI18n,
+    input: GameInput | StoryInput | PracticeInput,
+    mode?: BriefingMode,
+  ): GameBriefing;
   /** The three.js path ('three'). */
   createGame?(context: Game3DContext): Promise<Game3DInstance>;
   /** The Phaser path ('phaser'): the APK `RuntimeCartridge.createGameConfig` shape. */
   createGameConfig?(context: Game2DContext): Readonly<Record<string, unknown>>;
+  /**
+   * The kit turn cover shows in landscape below this viewport height (CSS px), pauses the game,
+   * and hides on rotation, for a cartridge whose manifest does not say portrait. A cartridge
+   * without it follows its manifest: only `portrait` gets the cover (below 500 px).
+   */
+  turnCoverBelow?: number;
 }
 
 /** A cartridge with the three.js path. */

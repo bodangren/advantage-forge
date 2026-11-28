@@ -283,6 +283,7 @@ name each source). `src/apk3d/factory/{phaser-factory,input}.ts` are deleted; th
 | f. The device gate: `guards/device-gate.ts` from `src/apk3d/device/gate.ts` | new | 0 |
 | g. `react/apk-game-host.tsx`: `factory ?? selectGameFactory(cartridge, checkDevice(...), props.renderer)`; a `renderer` prop; the briefing screen takes the game's `briefing(i18n, input)` (already the `gameBriefingSchema` shape) | `react/apk-game-host.tsx` | 14 files name `APKGameHost` (`advantage-play-kit` 4, `primary-advantage` 4, `advantage-games` 4, `reading-advantage` 2); the prop is optional, so the host pages change only when they opt in |
 | h. Model packs: no change to `PhysicalAssetKind` (12 files name it) or `validateEdition`; `modelPackSchema` and `RuntimeEdition3D` live in the 3D kit | none | 0 |
+| i. Turn cover below a height (Magic Defense, 2026-11-28): `RuntimeCartridge.turnCoverBelow?: number`; `mountCartridge` calls `guardOrientation(container, game, turnCoverBelow - 0.02)` for such a cartridge whatever its manifest orientation says, and the cover shows in landscape below that height (Magic Defense: 380 px). A cartridge without the field follows its manifest as before (portrait: cover below 500 px) | `runtime/types.ts`, `runtime/runtime.ts` (the demo copy is `src/apk3d/factory/types.ts` and `mount.ts`) | 0 other cartridges: optional field, no default |
 
 `repo-graph affected` (direct importers, graph of 2026-09-14): `runtime/types.ts` 4 files
 (`runtime.ts`, `apk-game-host.tsx`, and their tests), `runtime/runtime.ts` 2, `phaser-factory.ts`

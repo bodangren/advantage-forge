@@ -37,6 +37,8 @@ export interface TagPlacement {
   scale: number;
   /** The tag sits in the tray. */
   tray: boolean;
+  /** Another held missile is nearer than the own one: the HUD draws a line from the tag to its own missile. */
+  leader: boolean;
 }
 
 export interface TagLayoutInput {
@@ -84,6 +86,17 @@ const hit = (a: Box, b: Box, gap: number): boolean =>
 
 const lastOf = (values: readonly number[]): number => values[values.length - 1]!;
 
+/**
+ * The box centre is nearer to the own missile than to any other held missile. The other missiles
+ * are the points of the other requests of the same layout.
+ */
+function nearestOwn(box: Box, own: TagRequest, requests: readonly TagRequest[]): boolean {
+  const cx = (box.left + box.right) / 2;
+  const cy = (box.top + box.bottom) / 2;
+  const ownDistance = Math.hypot(cx - own.x, cy - own.y);
+  return requests.every((other) => other === own || Math.hypot(cx - other.x, cy - other.y) >= ownDistance);
+}
+
 const clamp = (value: number, low: number, high: number): number => Math.max(low, Math.min(high, value));
 
 /** The box of a tag drawn at `scale` with its bottom centre at (x, y). */
@@ -130,9 +143,27 @@ const insideFree = (box: Box, free: Box): boolean =>
 /** The floating search for one tag: the nearest accepted spot at the largest size that fits. */
 function floatingSpot(
   request: TagRequest,
+  requests: readonly TagRequest[],
   free: Box,
   solid: readonly Box[],
   mages: readonly Box[],
+): (TagPlacement & { box: Box }) | null {
+  // A spot that keeps the tag nearest its own missile wins at any readable size; only when none
+  // exists does the tag take the nearest clear spot and carry a leader line to its own missile.
+  for (const associated of [true, false]) {
+    const spot = floatingSpotAt(request, requests, free, solid, mages, associated);
+    if (spot) return spot;
+  }
+  return null;
+}
+
+function floatingSpotAt(
+  request: TagRequest,
+  requests: readonly TagRequest[],
+  free: Box,
+  solid: readonly Box[],
+  mages: readonly Box[],
+  associated: boolean,
 ): (TagPlacement & { box: Box }) | null {
   for (const scale of scalesOf(request.fontPx)) {
     const w = request.width * scale;
@@ -171,17 +202,25 @@ function floatingSpot(
       if (
         insideFree(box, free) &&
         solid.every((zone) => !hit(box, zone, GAP)) &&
-        mages.every((zone) => !hit(box, zone, MAGE_GAP))
+        mages.every((zone) => !hit(box, zone, MAGE_GAP)) &&
+        (!associated || nearestOwn(box, request, requests))
       ) {
-        return { x: spot.x, y: spot.y, scale, tray: false, box };
+        return {
+          x: spot.x,
+          y: spot.y,
+          scale,
+          tray: false,
+          leader: !associated && !nearestOwn(box, request, requests),
+          box,
+        };
       }
     }
   }
   return null;
 }
 
-/** The region the tray may use: the free scene above the answer card, below the status controls. */
-function trayRegion(free: Box, controls: readonly Box[], card: Box | null): Box {
+/** The region the tray may use: the free scene above the answer card, below the status controls and the mages. */
+function trayRegion(free: Box, controls: readonly Box[], card: Box | null, mages: readonly Box[]): Box {
   const room = inner(free);
   let { left, top, right, bottom } = room;
   const mid = free.top + (free.bottom - free.top) / 2;
@@ -191,13 +230,51 @@ function trayRegion(free: Box, controls: readonly Box[], card: Box | null): Box 
     if (card.right - card.left >= (free.right - free.left) * 0.9) bottom = Math.min(bottom, card.top - GAP);
     else right = Math.min(right, card.left - GAP);
   }
+  // The tray is a strip at the bottom: it starts under the lowest mage that reaches into it.
+  for (const mage of mages) {
+    if (mage.right > left && mage.left < right && mage.top < bottom && mage.bottom + MAGE_GAP > top)
+      top = Math.min(bottom, Math.max(top, mage.bottom + MAGE_GAP));
+  }
   return { left, top, right, bottom };
 }
 
+/** The rows the tags make at one size: left to right in the order of their castles. */
+function packRows(
+  order: readonly TagRequest[],
+  scale: number,
+  room: number,
+): { items: TagRequest[]; width: number; height: number }[] {
+  const own = (r: TagRequest): number => Math.max(lastOf(scalesOf(r.fontPx)), Math.min(scale, 1));
+  const rows: { items: TagRequest[]; width: number; height: number }[] = [];
+  for (const request of order) {
+    const w = request.width * own(request);
+    const h = request.height * own(request);
+    const row = rows[rows.length - 1];
+    if (row && row.width + GAP + w <= room) {
+      row.items.push(request);
+      row.width += GAP + w;
+      row.height = Math.max(row.height, h);
+    } else rows.push({ items: [request], width: w, height: h });
+  }
+  return rows;
+}
+
 /**
- * Packs the tags into rows at the bottom of the region, left to right in the order of their
- * castles, at the largest size where the whole tray fits. At the smallest readable size the tray
- * is used as it is.
+ * The height of the strip that holds every tag at the smallest readable size (rows, gaps, and
+ * the clearance to the edge and to the mages). The game reserves it before it places the camera,
+ * so the mages never stand in the strip.
+ */
+export function trayStrip(requests: readonly TagRequest[], roomWidth: number): number {
+  if (requests.length === 0) return 0;
+  const order = [...requests].sort((a, b) => a.x - b.x);
+  const floor = Math.min(...order.map((r) => lastOf(scalesOf(r.fontPx))));
+  const rows = packRows(order, floor, Math.max(0, roomWidth));
+  return rows.reduce((sum, row) => sum + row.height + GAP, 0) + EDGE + MAGE_GAP;
+}
+
+/**
+ * Packs the tags into rows at the bottom of the region, at the largest size where the whole tray
+ * fits. At the smallest readable size the tray is used as it is.
  */
 function trayPlacements(requests: readonly TagRequest[], region: Box): Map<string, TagPlacement> {
   const order = [...requests].sort((a, b) => a.x - b.x);
@@ -207,25 +284,14 @@ function trayPlacements(requests: readonly TagRequest[], region: Box): Map<strin
   let best = new Map<string, TagPlacement>();
   for (const scale of scales) {
     const own = (r: TagRequest): number => Math.max(lastOf(scalesOf(r.fontPx)), Math.min(scale, 1));
-    const rows: { items: TagRequest[]; width: number; height: number }[] = [];
-    for (const request of order) {
-      const w = request.width * own(request);
-      const h = request.height * own(request);
-      const row = rows[rows.length - 1];
-      if (row && row.width + GAP + w <= room) {
-        row.items.push(request);
-        row.width += GAP + w;
-        row.height = Math.max(row.height, h);
-      } else rows.push({ items: [request], width: w, height: h });
-    }
     const placements = new Map<string, TagPlacement>();
     let bottom = region.bottom;
-    for (const row of rows) {
+    for (const row of packRows(order, scale, room)) {
       let left = region.left + (room - row.width) / 2;
       for (const request of row.items) {
         const s = own(request);
         const w = request.width * s;
-        placements.set(request.key, { x: left + w / 2, y: bottom, scale: s, tray: true });
+        placements.set(request.key, { x: left + w / 2, y: bottom, scale: s, tray: true, leader: false });
         left += w + GAP;
       }
       bottom -= row.height + GAP;
@@ -262,20 +328,41 @@ export function layoutTags(input: TagLayoutInput): TagLayout {
         if (
           insideFree(box, free) &&
           solid.every((zone) => !hit(box, zone, STAY_GAP)) &&
-          request.keepOut.every((zone) => !hit(box, zone, STAY_GAP))
+          request.keepOut.every((zone) => !hit(box, zone, STAY_GAP)) &&
+          (before.leader || nearestOwn(box, request, requests))
         ) {
-          placed = { x: before.x, y: before.y, scale: before.scale, tray: false, box };
+          placed = { x: before.x, y: before.y, scale: before.scale, tray: false, leader: before.leader, box };
         }
       }
-      if (!placed) placed = floatingSpot(request, free, solid, request.keepOut);
+      if (!placed) placed = floatingSpot(request, requests, free, solid, request.keepOut);
       if (!placed) {
         fits = false;
         break;
       }
-      placements.set(request.key, { x: placed.x, y: placed.y, scale: placed.scale, tray: false });
+      placements.set(request.key, {
+        x: placed.x,
+        y: placed.y,
+        scale: placed.scale,
+        tray: false,
+        leader: placed.leader,
+      });
       taken.push(placed.box);
     }
     if (fits) return { placements, tray: false };
   }
-  return { placements: trayPlacements(requests, trayRegion(free, controls, card)), tray: true };
+  const mages = requests.flatMap((request) => request.keepOut);
+  const placements = trayPlacements(requests, trayRegion(free, controls, card, mages));
+  // A tray tag far from its own missile carries the leader line.
+  for (const request of requests) {
+    const spot = placements.get(request.key);
+    if (!spot) continue;
+    const w = request.width * spot.scale;
+    const h = request.height * spot.scale;
+    spot.leader = !nearestOwn(
+      { left: spot.x - w / 2, top: spot.y - h, right: spot.x + w / 2, bottom: spot.y },
+      request,
+      requests,
+    );
+  }
+  return { placements, tray: true };
 }
