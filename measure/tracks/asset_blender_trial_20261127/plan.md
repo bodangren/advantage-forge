@@ -25,9 +25,9 @@ Rules for this trial:
 - [x] Task: T2. Pick 3 assets that the look judges faulted before (read the judge records under measure/runs and bench/ for the lowest-scored assets with a code-first source in assets/), and write one brief each.
   - Done when: the 3 assets are named, the judge record that faulted each one is named, and one brief exists for each asset.
   - Evidence: picks (all from `measure/runs/asset_hy4_maker_trial_20261116/judge-r1.json`, all with code-first sources in `assets/`): towel-stack (card a, 6.0 fail), wash-basin (card b, 7.0), towel-rack (card a, 7.5). One brief each, shared byte-for-byte by both arms: `measure/tracks/asset_blender_trial_20261127/briefs/{towel-stack,wash-basin,towel-rack}.md`.
-- [ ] Task: T3. Arm A: make the 3 assets from the brief with the current code-first pipeline (./forge, as in AGENTS.md). Record time, tokens, route, file sizes.
+- [~] Task: T3. Arm A: make the 3 assets from the brief with the current code-first pipeline (./forge, as in AGENTS.md). Record time, tokens, route, file sizes.
   - Done when: the 3 assets exist as code-first sources from the brief, and the time, tokens, route, and file sizes are recorded for each of them.
-  - Evidence: pending.
+  - Evidence: in progress. Arm A sources `assets/bt-{towel-stack,wash-basin,towel-rack}.ts` build clean with `--fast`; shape loop done against the mockups (3/2/4 render iterations). Final textured builds pending.
 - [ ] Task: T4. Arm B: the same 3 assets from the same brief: the current pipeline plus a Blender pass (retopology, UV unwrap, bake, rig check, GLB export) driven by the blender-skills. Record time, tokens, route, file sizes.
   - Done when: the same 3 assets exist with the Blender pass, and the time, tokens, route, and file sizes are recorded for each of them.
   - Evidence: pending.
