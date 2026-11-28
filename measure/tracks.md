@@ -15,7 +15,7 @@ This registry gives each historical, current, and planned work item one Measure 
 
 Shelved 2026-11-27 by the PM board rule (at most 2 tracks In progress). The shelved tracks are under "## Shelved Tracks" and reopen by moving the line back in tracks.md order.
 
-The Blender trial card moved to "## Shelved Tracks" on 2026-11-28 and came back the same day, after the Storytime l2u2 card was delivered.
+The Blender trial card was shelved on 2026-11-28, resumed the same day after the Storytime l2u2 card was delivered, and closed the same day.
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
