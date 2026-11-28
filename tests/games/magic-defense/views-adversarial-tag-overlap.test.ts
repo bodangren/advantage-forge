@@ -2,7 +2,15 @@ import { chromium, type Browser } from 'playwright';
 import { createServer } from 'vite';
 import { expect, it } from 'vitest';
 
-it('keeps all held Thai meanings readable at 150% text size after rotation to 480x320', async () => {
+/**
+ * Compact landscape (480x320) is out of play for Magic Defense (orchestrator decision
+ * 2026-11-28): the game shows the kit turn cover (`.apk3d-turn`, as Rune Match does),
+ * pauses, and keeps nothing under the cover interactive. This file previously pinned
+ * tag readability at 150% text after rotation to 480x320; it now pins the turn cover
+ * at that size instead, and the resume back to portrait.
+ */
+
+it('shows the kit turn cover at 480x320 with 150% text and resumes on return to portrait', async () => {
   const server = await createServer({
     configFile: 'vite.demo.config.ts',
     logLevel: 'error',
@@ -84,33 +92,69 @@ it('keeps all held Thai meanings readable at 150% text size after rotation to 48
     await page.waitForTimeout(500);
     await page.setViewportSize({ width: 480, height: 320 });
     await page.waitForTimeout(1000);
-    const observation = await page.evaluate(() => {
-      const tags = [...document.querySelectorAll<HTMLElement>('.md-tag')];
-      const overlap = (a: DOMRect, b: DOMRect) =>
-        a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+    // The kit turn cover shows and fills the compact landscape viewport.
+    const cover = await page.evaluate(() => {
+      const el = document.querySelector('.apk3d-turn');
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
       return {
-        tags: tags.map((tag) => tag.querySelector('b')?.textContent),
-        occluded: tags.flatMap((tag, index) => {
-          const meaning = tag.querySelector('b')!;
-          const walker = document.createTreeWalker(meaning, NodeFilter.SHOW_TEXT);
-          const textRects: DOMRect[] = [];
-          while (walker.nextNode()) {
-            const range = document.createRange();
-            range.selectNodeContents(walker.currentNode!);
-            textRects.push(...range.getClientRects());
-          }
-          // The later tags paint over the earlier tags.
-          return tags.slice(index + 1).flatMap((other) => {
-            const box = other.getBoundingClientRect();
-            return textRects.some((r) => r.width > 0 && r.height > 0 && overlap(r, box))
-              ? [`${meaning.textContent} is covered by ${other.textContent}`]
-              : [];
-          });
-        }),
+        display: getComputedStyle(el).display,
+        box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
       };
     });
-    expect(observation.tags).toEqual(['การทำงานเป็นทีม', 'เศร้า', 'เล็ก']);
-    expect(observation.occluded, 'a later tag must not cover any held Thai text').toEqual([]);
+    expect(cover, 'the kit turn cover is shown at 480x320').not.toBeNull();
+    expect(cover!.display, 'the cover is visible').not.toBe('none');
+    expect(cover!.box.left, 'the cover fills the viewport from the left').toBeLessThanOrEqual(0);
+    expect(cover!.box.top, 'the cover fills the viewport from the top').toBeLessThanOrEqual(0);
+    expect(cover!.box.right, 'the cover fills the viewport to the right').toBeGreaterThanOrEqual(480);
+    expect(cover!.box.bottom, 'the cover fills the viewport to the bottom').toBeGreaterThanOrEqual(320);
+    // The game clock is paused: no missile moves over 1 s.
+    const drift = await page.evaluate(async () => {
+      const boxes = () =>
+        [...document.querySelectorAll('.md-tag')].map((el) => {
+          const r = el.getBoundingClientRect();
+          return [r.left, r.top, r.right, r.bottom];
+        });
+      const before = boxes();
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const after = boxes();
+      return Math.max(...before.flatMap((box, i) => box.map((v, k) => Math.abs(v - after[i]![k]!))));
+    });
+    expect(drift, 'no missile moves over 1 s under the cover').toBeLessThanOrEqual(0.5);
+    // Nothing under the cover is clickable: a tap on an answer casts no spell.
+    const casts = await page.evaluate(() => {
+      const sim = (window as unknown as { __apk3dGame: { sim: { state: { casts: number } } } }).__apk3dGame
+        .sim.state;
+      return sim.casts;
+    });
+    const center = await page.evaluate(() => {
+      const first = document.querySelector('.card.on button');
+      if (!first) return null;
+      const r = first.getBoundingClientRect();
+      return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
+    });
+    expect(center, 'an answer button is shown under the cover').not.toBeNull();
+    await page.mouse.click(center!.x, center!.y);
+    await page.waitForTimeout(500);
+    const castsAfter = await page.evaluate(
+      () =>
+        (window as unknown as { __apk3dGame: { sim: { state: { casts: number } } } }).__apk3dGame.sim.state
+          .casts,
+    );
+    expect(castsAfter, 'a tap under the cover casts no spell').toBe(casts);
+    // Rotating back to portrait resumes: the cover hides and the tags show again.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(1000);
+    const resumed = await page.evaluate(() => {
+      const el = document.querySelector('.apk3d-turn');
+      const tags = [...document.querySelectorAll('.md-tag')].map((tag) => tag.textContent);
+      return {
+        coverShown: !!el && getComputedStyle(el).display !== 'none',
+        tags,
+      };
+    });
+    expect(resumed.coverShown, 'the cover hides after rotating back to portrait').toBe(false);
+    expect(resumed.tags.length, 'the held tags show again after resume').toBeGreaterThanOrEqual(1);
   } finally {
     await browser?.close();
     await server.close();

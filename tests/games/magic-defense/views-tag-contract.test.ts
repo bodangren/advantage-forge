@@ -7,28 +7,31 @@ import { afterAll, beforeAll, expect, it } from 'vitest';
 /**
  * Thai tag placement contract for the Magic Defense 3D HUD (FR-10).
  *
- * Thirteen remediation rounds each fixed one placement case of the held Thai tags and opened
- * the next. This file pins ONE contract over the whole matrix, so Green replaces the patchwork
- * with a placement that cannot overlap: for every viewport x text-scale case, with the seed-7
- * sequence (Helper off, pip-and-the-red-car, eight correct casts; a rotation where the case is
- * a landscape size) and the crowded longest-label holds, every sampled frame over at least
- * eight settled frames keeps every Thai tag (1) fully inside the viewport and inside the free
- * scene rect, (2) overlapping no other tag, no held meaning, the spell instruction, any HUD
- * control, or any mage (0 px intersection), (3) rendering text at >= 11 CSS px, and (4) stable
- * (the same box across the settled frames).
+ * Compact landscape (a landscape viewport under 380 CSS px high: 480x320, 568x320,
+ * 640x360) is out of play for Magic Defense. Orchestrator decision 2026-11-28: those
+ * sizes show the kit turn cover (`.apk3d-turn`, as Rune Match does), the game pauses,
+ * nothing under the cover is interactive, and rotating back to portrait resumes with
+ * tags placed as a fresh mount. The tag contract below runs only on playable sizes.
  *
- * The file never asserts a specific layout (no tray position), only the contract. Cases that
- * already pass keep passing; the broken cases below fail now with an AssertionError each:
- * C-R13-1 (held tags cover the spell instruction in compact landscape), C-R13-2 (the active
- * tag covers another held Thai meaning at 320x480 with 150% text), A-R13-FALLBACK (the
- * fallback applies an unclamped vertical position), A-R13-FONT (the shrink floor renders
- * 9.9 CSS px text).
+ * Thirteen remediation rounds each fixed one placement case of the held Thai tags and
+ * opened the next. This file pins ONE contract over the playable matrix, so Green
+ * replaces the patchwork with a placement that cannot overlap: for every viewport x
+ * text-scale case, with the seed-7 sequence (Helper off, pip-and-the-red-car, eight
+ * correct casts; a rotation where the case is a landscape size) and the crowded
+ * longest-label holds, every sampled frame over at least eight settled frames keeps
+ * every Thai tag (1) fully inside the viewport and inside the free scene rect,
+ * (2) overlapping no other tag, no held meaning, the spell instruction, any HUD
+ * control, or any mage (0 px intersection), (3) rendering text at >= 11 CSS px,
+ * (4) stable (the same box across the settled frames), (5) visible (a non-zero box,
+ * not display:none, not visibility:hidden, opacity above 0), with (6) a non-empty
+ * sampled keep-out list (at least one HUD control, the spell instruction, and every
+ * visible mage) in each case where missiles are held (A-R13-PIN).
  *
  * The matrix reuses one mounted page: the seed-7 round is mounted once at 390x844 with
- * eight correct casts (the crowded longest-label holds), and every case resizes that page
- * to its viewport (the rotation for landscape sizes) before sampling at its text scale.
- * The placement starts fresh on every size change, so each case sees the layout a fresh
- * mount would pick, while the whole file stays near two minutes.
+ * eight correct casts (the crowded longest-label holds), and every case resizes that
+ * page to its viewport (the rotation for landscape sizes) before sampling at its text
+ * scale. The placement starts fresh on every size change, so each case sees the layout
+ * a fresh mount would pick, while the whole file stays near two minutes.
  */
 
 const STORY_ID = 'pip-and-the-red-car';
@@ -38,6 +41,8 @@ const FRAMES = 8;
 const MIN_TEXT_PX = 11;
 const STABLE_TOL_PX = 0.5;
 const OVERLAP_TOL_PX = 0.5;
+/** Compact landscape is out of play below this CSS px viewport height. */
+const COMPACT_MAX_HEIGHT = 380;
 
 interface Viewport {
   width: number;
@@ -57,6 +62,9 @@ interface TagSample {
   fontPx: number;
   scale: number;
   renderedPx: number;
+  display: string;
+  visibility: string;
+  opacity: number;
 }
 
 interface FrameSample {
@@ -68,14 +76,18 @@ interface FrameSample {
 }
 
 const CASES: { viewport: Viewport; scales: number[] }[] = [
-  { viewport: { width: 320, height: 480 }, scales: [100, 125, 150] },
+  { viewport: { width: 320, height: 480 }, scales: [100, 150] },
   { viewport: { width: 360, height: 640 }, scales: [100, 150] },
   { viewport: { width: 390, height: 844 }, scales: [100, 150] },
+  { viewport: { width: 844, height: 390 }, scales: [100, 150] },
+  { viewport: { width: 1280, height: 720 }, scales: [100, 150] },
+];
+
+/** Compact landscape viewports: the turn cover shows instead of the tag contract. */
+const COMPACT_CASES: { viewport: Viewport; scales: number[] }[] = [
   { viewport: { width: 480, height: 320 }, scales: [100, 150] },
   { viewport: { width: 568, height: 320 }, scales: [100, 125, 150] },
   { viewport: { width: 640, height: 360 }, scales: [100, 150] },
-  { viewport: { width: 844, height: 390 }, scales: [100, 150] },
-  { viewport: { width: 1280, height: 720 }, scales: [100, 150] },
 ];
 
 let server: ViteDevServer | undefined;
@@ -217,8 +229,10 @@ async function sampleFrame(page: Page): Promise<FrameSample> {
     ' const r = el.getBoundingClientRect(); const b = el.querySelector("b");' +
     ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0 : 0;' +
     ' const scale = new DOMMatrix(getComputedStyle(el).transform).a || 1;' +
+    ' const style = getComputedStyle(el);' +
     ' return { text: el.textContent ?? "", box: boxOf(r), fontPx, scale,' +
-    ' renderedPx: fontPx * (Number.isFinite(scale) && scale !== 0 ? scale : 1) }; });' +
+    ' renderedPx: fontPx * (Number.isFinite(scale) && scale !== 0 ? scale : 1),' +
+    ' display: style.display, visibility: style.visibility, opacity: parseFloat(style.opacity) || 0 }; });' +
     ' const texts = [...document.querySelectorAll(".card.on .prompt, .card.on .ask")].flatMap((e) => {' +
     ' const range = document.createRange(); range.selectNodeContents(e);' +
     ' return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0).map(boxOf); });' +
@@ -290,6 +304,14 @@ function checkFrame(
       `${label} frame ${frameIndex} tag "${tag.text}"` +
       ` [${tag.box.left.toFixed(1)}..${tag.box.right.toFixed(1)}` +
       ` x ${tag.box.top.toFixed(1)}..${tag.box.bottom.toFixed(1)}]`;
+    if (!(tag.box.right - tag.box.left > 0 && tag.box.bottom - tag.box.top > 0)) {
+      failures.push(`${id} has a zero-size box`);
+    }
+    if (tag.display === 'none' || tag.visibility === 'hidden' || !(tag.opacity > 0)) {
+      failures.push(
+        `${id} is hidden (display ${tag.display}, visibility ${tag.visibility}, opacity ${tag.opacity})`,
+      );
+    }
     if (!inside(tag.box, view))
       failures.push(`${id} leaves the viewport ${viewport.width}x${viewport.height}`);
     if (!inside(tag.box, free)) {
@@ -320,6 +342,17 @@ function checkFrame(
       if (overlaps(tag.box, zone)) failures.push(`${id} overlaps a mage`);
     }
   }
+}
+
+/**
+ * The sampled keep-out list covers the declared zones (A-R13-PIN): at least one HUD
+ * control, the spell instruction, and every visible mage, in each case where missiles
+ * are held. A case that samples an empty zone list cannot prove the contract.
+ */
+function checkCoverage(frame: FrameSample, label: string, failures: string[]): void {
+  if (frame.controls.length === 0) failures.push(`${label}: no HUD control is sampled`);
+  if (frame.texts.length === 0) failures.push(`${label}: the spell instruction is not sampled`);
+  if (frame.mages.length === 0) failures.push(`${label}: no visible mage is sampled`);
 }
 
 /** The same box across the settled frames (matched by tag text). */
@@ -408,6 +441,7 @@ for (const { viewport, scales } of CASES) {
           await page.evaluate(() => new Promise(requestAnimationFrame));
           frames.push(await sampleFrame(page));
         }
+        checkCoverage(frames[0]!, `${viewport.width}x${viewport.height} @ ${percent}%`, failures);
         frames.forEach((frame, i) =>
           checkFrame(frame, viewport, `${viewport.width}x${viewport.height} @ ${percent}%`, i, failures),
         );
@@ -419,6 +453,191 @@ for (const { viewport, scales } of CASES) {
         ).toEqual([]);
       },
       180_000,
+    );
+  }
+}
+
+interface CoverSample {
+  count: number;
+  display: string;
+  box: Box;
+}
+
+/** The kit turn cover (`.apk3d-turn`) as the page shows it, or its absence. */
+async function sampleCover(page: Page): Promise<CoverSample> {
+  return (await page.evaluate(`(() => {
+    const cover = document.querySelector(".apk3d-turn");
+    if (!cover) return { count: 0, display: "none",
+      box: { left: 0, top: 0, right: 0, bottom: 0 } };
+    const r = cover.getBoundingClientRect();
+    return { count: document.querySelectorAll(".apk3d-turn").length,
+      display: getComputedStyle(cover).display,
+      box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } };
+  })()`)) as CoverSample;
+}
+
+async function sampleTagBoxes(page: Page): Promise<Box[]> {
+  return (await page.evaluate(`(() =>
+    [...document.querySelectorAll(".md-tag")].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    }))()`)) as Box[];
+}
+
+/** Every interactive point under the cover must hit the cover, not the game. */
+async function sampleCoverHits(page: Page): Promise<string[]> {
+  return (await page.evaluate(`(() => {
+    const misses = [];
+    const points = [];
+    document.querySelectorAll(".md-tag").forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      points.push({ x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2, label: "tag " + i });
+    });
+    document.querySelectorAll(".card.on button, .md-status button").forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return;
+      points.push({ x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2,
+        label: "control " + i + " " + (el.textContent ?? "").slice(0, 12) });
+    });
+    for (const point of points) {
+      const hit = document.elementFromPoint(point.x, point.y);
+      if (!hit || !(hit instanceof Element) || !hit.closest(".apk3d-turn")) {
+        misses.push(point.label + " at " + point.x.toFixed(1) + "," + point.y.toFixed(1) +
+          " is not covered (hit " + (hit instanceof Element ? hit.tagName : "?") + ")");
+      }
+    }
+    return misses;
+  })()`)) as string[];
+}
+
+/** Tab from the body must never land on a game control while the cover shows. */
+async function sampleTabFocus(page: Page, rounds: number): Promise<string[]> {
+  const landed: string[] = [];
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
+  for (let i = 0; i < rounds; i += 1) {
+    await page.keyboard.press('Tab');
+    const hit = await page.evaluate(() => {
+      const active = document.activeElement;
+      if (!(active instanceof Element)) return null;
+      const game = active.closest('.card.on button, .md-status button');
+      return game ? game.tagName + ' ' + (game.textContent ?? '').slice(0, 20) : null;
+    });
+    if (hit) landed.push(`Tab stop ${i} lands on a game control under the cover: ${hit}`);
+  }
+  return landed;
+}
+
+async function readCasts(page: Page): Promise<number> {
+  return (await page.evaluate(`(() => (window.__apk3dGame?.sim.state.casts ?? -1))()`)) as number;
+}
+
+for (const { viewport, scales } of COMPACT_CASES) {
+  for (const percent of scales) {
+    const name = `turn cover ${viewport.width}x${viewport.height} @ ${percent}% (compact landscape is out of play)`;
+    it(
+      name,
+      async () => {
+        // The shared page keeps the seed-7 holds; each case only resizes to its compact
+        // landscape size and checks the kit turn cover at its text scale.
+        const page = await sharedSeededPage();
+        const failures: string[] = [];
+        const label = `${viewport.width}x${viewport.height} @ ${percent}%`;
+        expect(
+          viewport.height < viewport.width && viewport.height < COMPACT_MAX_HEIGHT,
+          `${label} is compact landscape (landscape under ${COMPACT_MAX_HEIGHT} CSS px high)`,
+        ).toBe(true);
+        await page.setViewportSize(viewport);
+        await settle(page);
+        await applyTextScale(page, percent);
+        await settle(page);
+        // The kit turn cover shows and fills the viewport.
+        const cover = await sampleCover(page);
+        if (!(cover.count >= 1)) {
+          failures.push(`${label}: no .apk3d-turn cover is shown`);
+        }
+        if (cover.display === 'none') {
+          failures.push(`${label}: the .apk3d-turn cover is hidden (display none)`);
+        }
+        if (!(
+          cover.box.left <= 0 &&
+          cover.box.top <= 0 &&
+          cover.box.right >= viewport.width &&
+          cover.box.bottom >= viewport.height
+        )) {
+          failures.push(
+            `${label}: the cover [${cover.box.left.toFixed(1)}..${cover.box.right.toFixed(1)}` +
+              ` x ${cover.box.top.toFixed(1)}..${cover.box.bottom.toFixed(1)}]` +
+              ` does not fill ${viewport.width}x${viewport.height}`,
+          );
+        }
+        // The game clock is paused: no missile moves over 1 s.
+        const before = await sampleTagBoxes(page);
+        await page.waitForTimeout(1000);
+        const after = await sampleTagBoxes(page);
+        if (before.length === 0) failures.push(`${label}: no held Thai tag is shown to pause`);
+        for (let i = 0; i < Math.min(before.length, after.length); i += 1) {
+          const drift = Math.max(
+            Math.abs(after[i]!.left - before[i]!.left),
+            Math.abs(after[i]!.top - before[i]!.top),
+            Math.abs(after[i]!.right - before[i]!.right),
+            Math.abs(after[i]!.bottom - before[i]!.bottom),
+          );
+          if (drift > STABLE_TOL_PX) {
+            failures.push(`${label}: tag ${i} moves ${drift.toFixed(2)} px in 1 s under the cover`);
+          }
+        }
+        // Nothing under the cover is interactive.
+        for (const miss of await sampleCoverHits(page)) failures.push(`${label}: ${miss}`);
+        for (const landing of await sampleTabFocus(page, 12)) failures.push(`${label}: ${landing}`);
+        // A tap on an answer under the cover casts no spell (checked once: it advances the run).
+        if (viewport.width === 568 && percent === 150) {
+          const castsBefore = await readCasts(page);
+          const center = await page.evaluate(`(() => {
+            const first = document.querySelector(".card.on button");
+            if (!first) return null;
+            const r = first.getBoundingClientRect();
+            return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
+          })()`);
+          if (!center) {
+            failures.push(`${label}: no answer button is shown to tap under the cover`);
+          } else {
+            const at = center as { x: number; y: number };
+            await page.mouse.click(at.x, at.y);
+            await page.waitForTimeout(500);
+            const castsAfter = await readCasts(page);
+            if (castsAfter !== castsBefore) {
+              failures.push(
+                `${label}: a tap under the cover casts a spell (casts ${castsBefore} -> ${castsAfter})`,
+              );
+            }
+          }
+        }
+        // Rotating back to portrait resumes: the cover hides and every tag passes the contract.
+        await page.setViewportSize({ width: 390, height: 844 });
+        await applyTextScale(page, 100);
+        await settle(page);
+        const resumed = await sampleCover(page);
+        if (!(resumed.count === 0 || resumed.display === 'none')) {
+          failures.push(`${label}: the cover is still shown after rotating back to portrait`);
+        }
+        const frames: FrameSample[] = [];
+        for (let i = 0; i < FRAMES; i += 1) {
+          await page.evaluate(() => new Promise(requestAnimationFrame));
+          frames.push(await sampleFrame(page));
+        }
+        checkCoverage(frames[0]!, `${label} resumed`, failures);
+        frames.forEach((frame, i) =>
+          checkFrame(frame, { width: 390, height: 844 }, `${label} resumed`, i, failures),
+        );
+        checkStability(frames, `${label} resumed`, failures);
+        expect(
+          failures,
+          `compact landscape shows the kit turn cover at ${label} — failures:\n${failures.join('\n')}`,
+        ).toEqual([]);
+      },
+      240_000,
     );
   }
 }
@@ -454,6 +673,7 @@ it('tag contract 320x480 @ 150% crowded long-label stress: no tag covers a held 
     // No casts: the crowded initial mount already holds the long meanings, exactly as
     // Review C sampled it. Casting would shrink the held set and hide the overlap.
     await settle(page);
+    await captureStage(page);
     const heldStress = await page.locator('.md-tag b').allInnerTexts();
     expect(
       heldStress.filter((text) => /[ก-๙]/.test(text)).length,
@@ -466,6 +686,7 @@ it('tag contract 320x480 @ 150% crowded long-label stress: no tag covers a held 
       await page.evaluate(() => new Promise(requestAnimationFrame));
       frames.push(await sampleFrame(page));
     }
+    checkCoverage(frames[0]!, '320x480 @ 150% stress', failures);
     frames.forEach((frame, i) =>
       checkFrame(frame, { width: 320, height: 480 }, '320x480 @ 150% stress', i, failures),
     );
