@@ -32,6 +32,6 @@ Rules for this trial:
 - [x] Task: T5. Blind look judge with vision, as in the Hy4 3D trial (completed 2026-11-18): the judge sees renders of arm A and arm B with the labels hidden and in random order; record scores per asset and arm.
   - Done when: the judge file holds one score for each of the 6 cards (3 assets, 2 arms), the labels were hidden, and the card order was random.
   - Evidence: `out/blender-trial/t5/judge-scores.json`, 6 cards scored blind by `opencode/hy4-flash-free#high` (other family, vision verified pre-judge; plan's NVIDIA route gone, Hy4 judge route is maker's family, Sonnet route dead). Unblinded via `arm-key.json`: Z4 stack-A 7, K7 stack-B 5, D2 basin-A 6, W8 basin-B 8, Q3 rack-A 7, M9 rack-B 7. Means: A 6.67, B 6.67.
-- [~] Task: T6. One-page readout with the numbers and a recommendation (adopt, adopt for some steps, or no), to the PM: write it to measure/tracks/asset_blender_trial_20261127/readout.md and report the commit sha.
+- [x] Task: T6. One-page readout with the numbers and a recommendation (adopt, adopt for some steps, or no), to the PM: write it to measure/tracks/asset_blender_trial_20261127/readout.md and report the commit sha.
   - Done when: `measure/tracks/asset_blender_trial_20261127/readout.md` holds the numbers and one recommendation, and the readout names the commit sha.
-  - Evidence: in progress. `readout.md` written (scores, sizes, costs, recommendation: adopt for some steps). Naming the outputs commit after it lands.
+  - Evidence: `readout.md` (scores, sizes, costs, recommendation: adopt for some steps) names trial record commit `f82ef829`; close commit in report.
