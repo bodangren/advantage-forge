@@ -1,0 +1,124 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 9c1f61ed756cae80aa86ddc5a11599a7d550ecc2 (implementation); f82450ed (plan evidence); the final log commit follows
+tests_run: targeted views-adversarial-tag-overlap.test.ts exit 1 before the fix (one AssertionError, the held Thai meaning covered by the active tag) and exit 0 after the fix; views-thai-resize, views-compact-boundary and views-adversarial-compact pass (15 tests in the batch); the adversarial probe green-r16-probe.mjs exit 0 with 0 overlapping frames at 568x320 and 480x320 at 150% text; VIEW_TEST_COMMAND exit 0 (Test Files 18 passed, Tests 328 passed); the wider suite tests/apk3d tests/games tests/old-browser tests/host exit 0 (2848 passed, 3 skipped); prettier --check on hud.ts exit 0; tsc --noEmit exit 2 with the 51 baseline diagnostics and 0 owned; QC bot 3D exit 0 and QC bot 2D exit 0 (errors none, diagnostics none at portrait, landscape and touch-landscape); the role gate exit 1 with the one expected failure, the open PM-report task
+files_changed: src/games/magic-defense/view/hud.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.log, green-9c1f61ed.json, green-r16-red-rerun.log, green-r16-targeted.log, green-r16-probe.mjs, green-r16-probe.log, green-r16-view-tests.log, green-r16-wide-tests.log, green-r16-qc-3d.log and green-r16-qc-2d.log
+plan_updates: the new Phase 2 remediation task "Keep Thai tags from overlapping held meanings at 150% text on small landscape screens (ADV-V11)" is [x] with the implementation commit 9c1f61ed and the Red, cause, fix and gate evidence. The PM-report task stays [ ]. No other task changed.
+known_failures: none for the routed finding. The role gate reports one expected failure, the open PM-report task.
+handoff: ADV-V11 is fixed. The held Thai tag placement search now treats every other held meaning and tag as a hard keep-out at every drawn size: the existing guessed spots stand, a dense scan of the free rect (six rows, nine columns, bottom rows first) runs before the search gives up, and when no drawn size fits the tag renders smaller in steps (scale 1, 0.85, 0.7, 0.55, about 15 px of text at 150%) with the scan rerun at each step, so a held meaning never covers another held meaning or tag. The scale keeps the anchor at the visual bottom center, keeps the kept-out x span at the full width, and resets when a size change frees a full-size spot; the old hard-only fallback stays only as the last resort when no drawn size fits anywhere. The earlier fixes stand untouched (A-R8-CSS clip scope, A-R10-1 breakpoint, DEBT-R10-THAI-RESIZE fresh placement, listener cleanup, ADV-V7). Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506, role base 18421067d2bff1681f7f3a77d57fa89faa99ccfc (the adversarial test-only commit), Green implementation commit 9c1f61ed756cae80aa86ddc5a11599a7d550ecc2, plan evidence commit f82450ed. One production file changed: src/games/magic-defense/view/hud.ts; the tracked diff holds no other file. The Phase 1 core, game.ts, magic-defense.css, the shared battle stage, the other games and every committed Red test are unchanged. New files this round: the probe green-r16-probe.mjs and the logs green-r16-red-rerun.log, green-r16-targeted.log, green-r16-probe.log, green-r16-view-tests.log, green-r16-wide-tests.log, green-r16-qc-3d.log and green-r16-qc-2d.log. No task was flipped to [b].
+dispositions: ADV-V11=FIX
+END_MEASURE_AGENT_RESULT
+Green log for the ADV-V11 tag-overlap round (r16).
+
+Role base 18421067d2bff1681f7f3a77d57fa89faa99ccfc (the adversarial test-only commit) and phase
+base 8e5e893dba276cd65b2294eaaeb61e96314bc506 both resolve. The committed Red change
+(tests/games/magic-defense/views-adversarial-tag-overlap.test.ts) lies inside
+phase_base_sha..HEAD. The implementation commit 9c1f61ed holds the one production file only.
+
+## The cause
+
+When the placement search found no guessed spot clear of the status controls, the mages, and the
+other tags, it fell back to a spot clear of the hard zones only, so the tag could sit on another
+held tag; when even that failed it kept the natural point of the missile, so the tag covered
+whatever was there. At 150% label text the three wide Thai tags leave no guessed spot free on a
+small landscape screen, so the fallback fired in every frame. The geometry of the defect at
+568x320: the long tag (การทำงานเป็นทีม) at x 58.16..284.16 and the third tag (เล็ก) at
+348.83..444.83 leave a 64.7 px gap, narrower than the active tag (101 px), and the rows above and
+below are taken by the status bar and the free-rect edge, so every guessed spot hits a zone.
+
+## The fix
+
+src/games/magic-defense/view/hud.ts, one production file (commit 9c1f61ed):
+
+1. Another held meaning or tag is a hard keep-out at every drawn size. The first preference is
+   unchanged: the guessed spots (zone edges and the nine grid points) win when one is clear.
+2. A dense scan of the free rect runs before the search gives up: six rows from the bottom of the
+   free rect upward, nine columns across, first clear spot wins. This is what fixes the defect:
+   at 568x320 and 480x320 at 150% the scan finds full-size bottom-row spots for all three tags,
+   so no shrink is needed there.
+3. When no clear spot exists at the tag's own size, the tag renders smaller in steps (a scale of
+   1, 0.85, 0.7, then 0.55, about 15 px of text at 150% — the readable floor) and the scan reruns
+   at each step, so the tag still never overlaps another held meaning or tag. The scale keeps the
+   anchor point at the visual bottom center (transform origin at the bottom edge), keeps the
+   kept-out x span at the full width (a scaled tag is kept clearer than it is drawn, never the
+   other way round), and resets when a size change frees a full-size spot.
+4. The old hard-only fallback stays only as the last resort when no drawn size fits anywhere, so
+   the r12 behaviour is preserved in the impossible case.
+
+The search adds no layout read per frame: offsetWidth and offsetHeight are read once per frame as
+before, and every new candidate check is arithmetic over the already measured zones. The choice of
+"step through more candidate spots first, shrink last" is the smallest correct change: the two
+failing device-floor cases resolve at full size through the scan alone, and every previously
+passing case keeps its exact spot because the first preference is unchanged.
+
+## The evidence
+
+The targeted pin. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts
+--maxWorkers=1'. Exit 1 at the role base (before the fix): Test Files 1 failed (1), Tests 1
+failed (1), one AssertionError, "การทำงานเป็นทีม is covered by ☄ Missileเศร้า"
+(green-r16-red-rerun.log). The same test passes after the fix inside the selected suite
+(green-r16-view-tests.log).
+
+The earlier view gates. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900
+node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts
+tests/games/magic-defense/views-thai-resize.test.ts
+tests/games/magic-defense/views-compact-boundary.test.ts
+tests/games/magic-defense/views-adversarial-compact.test.ts --maxWorkers=1'. Exit 0: Test Files 4
+passed (4), Tests 15 passed (15) (green-r16-targeted.log).
+
+The adversarial probe. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node
+measure/runs/game_magic_defense_rebuild_20261029/green-r16-probe.mjs'. Exit 0. Seed 7 (raw 14),
+Helper off, pip-and-the-red-car, eight correct casts, eight settled frames per case, with a hard
+zero-overlap assertion. 568x320 at 150%: box overlap 0, covered text 0 in 8 of 8 frames.
+480x320 at 150%: the same, 8 of 8 frames clean. The held tags sit in the bottom rows of the free
+rect at full size (active tag การทำงานเป็นทีม's neighbour เศร้า at 289.38..390.38 x
+100.95..166, no transform), identical boxes in every frame, no page errors
+(green-r16-probe.log).
+
+The selected suite. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+tests/apk3d/budget.test.ts --maxWorkers=1'. Exit 0: Test Files 18 passed (18), Tests 328 passed
+(328) (green-r16-view-tests.log). One earlier run of the same command hit the 600 s timeout under
+load from other sessions' heavy jobs (exit 124); the rerun above passed, so the timeout was
+contention, not a test failure.
+
+The wider suite. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900
+node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host
+--maxWorkers=1'. Exit 0: Test Files 185 passed, 1 skipped (186), Tests 2848 passed, 3 skipped
+(2851) (green-r16-wide-tests.log).
+
+The type check. timeout 300 node node_modules/typescript/bin/tsc --noEmit. Exit 2 with 51
+diagnostics, the Red baseline, and 0 diagnostics in src/games/magic-defense/ or
+tests/games/magic-defense/.
+
+Prettier. node_modules/.bin/prettier --check src/games/magic-defense/view/hud.ts. Exit 0.
+
+The QC bot. HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node --import
+tsx scripts/apk3d-shot.ts both --game magic-defense' exits 0, and the same command with --2d
+exits 0. Each run ends with "diagnostics none" and "errors none" at portrait, landscape and
+touch-landscape. The raw logs are green-r16-qc-3d.log and green-r16-qc-2d.log. Every server and
+browser of the probe and the QC runs was closed.
+
+## The role gate
+
+GREEN_TEST_COMMAND="HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'" python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role jr-green --track game_magic_defense_rebuild_20261029 --phase "Phase 2: Views" --baseline 18421067d2bff1681f7f3a77d57fa89faa99ccfc --result-file measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.json --log-file measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.log
+
+The output is appended at the end of this file.
+
+```text
+GREEN_TEST_COMMAND=... python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role jr-green --track game_magic_defense_rebuild_20261029 --phase "Phase 2: Views" --baseline 18421067d2bff1681f7f3a77d57fa89faa99ccfc --result-file measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.json --log-file measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+INFO: heavy-run wrapper resolved from --runner
+FAIL: current phase still has 1 non-deferred incomplete tasks
+```
+
+The one failure is the open PM-report task, which this round leaves [ ] per the round brief.
