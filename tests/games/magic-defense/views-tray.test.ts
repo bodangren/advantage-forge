@@ -263,7 +263,7 @@ async function sampleForcedTray(page: Page, viewport: Viewport): Promise<TrayRes
     ' const at = stage.screenOfPoint(new three.Vector3(' +
     ' places.castles[castle][0], scene.SCENE_LAYOUT.missileHeight + 0.55, places.castles[castle][2]));' +
     ' return { x: at.x + canvasRect.left, y: at.y + canvasRect.top }; };' +
-    ' const mageCount = stage.actors.filter((a) => a.kind === "skeleton-mage").length;' +
+    ' const mageCount = [...stage.actors].filter((a) => a.kind === "skeleton-mage").length;' +
     ' const mages = [];' +
     ' for (let f = 0; f < 8; f++) {' +
     ' await new Promise(requestAnimationFrame);' +
