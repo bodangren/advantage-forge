@@ -1,6 +1,6 @@
 # Implementation plan: avatar equipment fit and GP prices
 
-Status: in progress (resumed 2026-11-29; fit task only, price tasks wait for Daniel).
+Status: shelved, not done (paused 2026-11-29 for the cover r5 card; resumes after it).
 
 Track: `avatar_equipment_gp_20261127`. Lane: light. One phase.
 The brief is open item 6 of the retired `QUEUE.md` of 2026-11-27.
@@ -10,10 +10,11 @@ composer. This card holds the two results that remain.
 
 ## Phase 1: Fit and price
 
-- [~] Task: Close the 28 `later` rows of `docs/avatar-catalog.tsv`. Each row passes
+- [ ] Task: Close the 28 `later` rows of `docs/avatar-catalog.tsv`. Each row passes
   `./forge check <piece>` on `avatar-base` with `result ok`, or it moves to `excluded` with its
   reason in `docs/equipment-fit.md`.
-  Progress 2026-11-28: no rows checked yet (paused before the first check). Finding so far: none
+  Progress 2026-11-29: no rows checked yet (paused before the first check; resumed and re-paused
+  the same night). Finding so far: none
   of the 28 rows declares an `equip` block, and their catalog slots (`robe`, `accessory`, `tool`)
   are not `equip` slots; `docs/avatar-system.md` names these later-phase slots (robes skinned,
   `neck` anchor, back-mounted tools).
