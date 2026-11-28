@@ -18550,11 +18550,19 @@
       "source_present": true
     },
     {
+      "source_path": "src/games/magic-defense/view/scene.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/games/magic-defense/view2d/game.ts",
       "source_present": true
     },
     {
       "source_path": "src/games/magic-defense/view2d/projection.gen.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/magic-defense/view2d/scene2d.ts",
       "source_present": true
     },
     {
@@ -19564,6 +19572,11 @@
     {
       "id": "1.0",
       "source_path": "demo/public/packs/library-furniture/1.0.1/pack.json",
+      "source_present": true
+    },
+    {
+      "id": "1.0",
+      "source_path": "demo/public/packs/missile-defense/1.0.0/pack.json",
       "source_present": true
     },
     {
