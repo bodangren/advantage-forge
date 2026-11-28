@@ -101,6 +101,11 @@
 .md-rail.compact.many .md-rail-item {
   flex-basis: 30%;
 }
+@media (orientation: portrait) {
+  .md-rail.compact .md-rail-item.active {
+    flex-basis: 100%;
+  }
+}
 .md-badge {
   position: absolute;
   z-index: 9;

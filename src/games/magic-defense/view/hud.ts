@@ -30,7 +30,9 @@ export class MagicHud {
   private readonly wanted = new Map<string, TagPoint>();
   private dirty = true;
   private reserved = 0;
+  private reservedBottom = 0;
   private announced = 0;
+  private announcedBottom = -1;
   private paused = false;
   private answerLocked = false;
   private stormReady = false;
@@ -38,7 +40,7 @@ export class MagicHud {
   readonly t: ScopedI18n['t'];
   onStorm: (() => void) | null = null;
   /** The game reserves this strip before it places the camera and mages. */
-  onReserve: ((px: number) => void) | null = null;
+  onReserve: ((px: number, bottom?: number | null) => void) | null = null;
 
   constructor(
     private readonly root: HudRoot,
@@ -61,7 +63,7 @@ export class MagicHud {
       ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}, ${esc(t('unmuted'))}" aria-pressed="false">🔊</button>` : ''}`;
     root.el.classList.add('md-game');
     root.el.prepend(this.status);
-    this.rail = new MeaningRail(root.el, root.el, t('missile'));
+    this.rail = new MeaningRail(root.el, root.el, t('missile'), 0.8, 40);
     this.resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? null
@@ -180,9 +182,9 @@ export class MagicHud {
       else railFree.right = Math.max(free.left + 44, Math.min(free.right, card.left - 4));
     }
     this.reserved = this.rail.measure(railFree, height);
+    this.reservedBottom = railFree.bottom;
     this.announceReserve();
-    const room = Math.max(1, free.bottom - free.top);
-    const sceneBottom = Math.max(free.top + room * 0.45, railFree.bottom - this.reserved);
+    const sceneBottom = Math.max(railFree.top + 32, railFree.bottom - this.reserved);
     const scene: Box = { ...free, bottom: sceneBottom };
     const solid = [...controls, ...(card ? [card] : [])];
     const requests: BadgeRequest[] = [];
@@ -203,13 +205,27 @@ export class MagicHud {
         keepOut: at.keepOut ?? [],
       });
     }
-    for (const request of requests) this.placements.set(request.key, layoutBadge(request, scene, solid));
+    const placed: Box[] = [];
+    for (const request of requests) {
+      const placement = layoutBadge(request, scene, [...solid, ...placed]);
+      this.placements.set(request.key, placement);
+      placed.push({
+        left: placement.x - request.width / 2,
+        top: placement.y - request.height,
+        right: placement.x + request.width / 2,
+        bottom: placement.y,
+      });
+    }
   }
 
   private announceReserve(): void {
-    if (this.reserved === this.announced) return;
+    if (this.reserved === this.announced && this.reservedBottom === this.announcedBottom) return;
     this.announced = this.reserved;
-    this.onReserve?.(this.reserved);
+    this.announcedBottom = this.reservedBottom;
+    this.onReserve?.(
+      this.reserved,
+      this.reserved > 0 ? this.reservedBottom / Math.max(1, this.root.el.clientHeight) : null,
+    );
   }
 
   /** The displayed status controls are solid badge zones. */

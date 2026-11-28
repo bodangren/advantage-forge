@@ -44,11 +44,14 @@ export class MeaningRail {
   private readonly items = new Map<string, RailItem>();
   private active: string | null = null;
   private layoutSignature = '';
+  private scrolledActive: string | null = null;
 
   constructor(
     parent: HTMLElement,
-    badgeParent: HTMLElement,
+    private readonly badgeParent: HTMLElement,
     private readonly activeLabel: string,
+    private readonly maxFraction = 0.48,
+    private readonly minScene = 0,
   ) {
     this.el = document.createElement('ul');
     this.el.className = 'md-rail';
@@ -84,7 +87,7 @@ export class MeaningRail {
     badge.style.height = '24px';
     badge.innerHTML = `<span class="md-badge-number"></span><span class="md-badge-meaning" hidden>${esc(prompt)}</span>`;
     const badgeNumber = badge.querySelector<HTMLSpanElement>('.md-badge-number')!;
-
+    this.badgeParent.append(badge);
     this.el.append(el);
     this.items.set(key, {
       el,
@@ -120,6 +123,7 @@ export class MeaningRail {
 
   /** Marks the active meaning with a frame, a text symbol, and aria-current. */
   setActive(key: string | null): void {
+    const changed = this.active !== key;
     this.active = key;
     for (const [id, item] of this.items) {
       const active = id === key;
@@ -134,7 +138,10 @@ export class MeaningRail {
         item.activeMark.removeAttribute('aria-label');
       }
     }
-    if (key) this.items.get(key)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (key && changed) {
+      this.items.get(key)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      this.scrolledActive = key;
+    }
   }
 
   /** Numbers stay unique and match the badge attached to each missile. */
@@ -166,7 +173,8 @@ export class MeaningRail {
     }
     this.el.style.display = 'flex';
     const width = Math.max(0, free.right - free.left - 8);
-    const maxHeight = Math.max(44, (free.bottom - free.top) * 0.48);
+    const available = Math.max(0, free.bottom - free.top);
+    const maxHeight = Math.max(44, Math.min(available * this.maxFraction, available - this.minScene));
     this.el.style.left = `${free.left + 4}px`;
     this.el.style.width = `${width}px`;
     this.el.style.bottom = `${Math.max(0, viewportHeight - free.bottom + 4)}px`;
@@ -174,11 +182,12 @@ export class MeaningRail {
     const fonts = [...this.items.values()].map(
       (item) => Number.parseFloat(getComputedStyle(item.meaning).fontSize) || 0,
     );
-    const signature = `${width}|${maxHeight}|${fonts.join(',')}|${this.active}|${[...this.items]
+    const signature = `${width}|${maxHeight}|${fonts.join(',')}|${[...this.items]
       .map(([key, item]) => `${key}:${item.missileId}:${item.prompt}`)
       .join('|')}`;
     if (signature !== this.layoutSignature) {
       this.layoutSignature = signature;
+      this.scrolledActive = null;
       this.el.scrollTop = 0;
       this.el.scrollLeft = 0;
       for (const item of this.items.values()) item.meaning.scrollTop = 0;
@@ -190,8 +199,11 @@ export class MeaningRail {
         this.el.classList.toggle('many', this.items.size > 2);
         this.el.style.height = `${maxHeight}px`;
       }
+      if (this.active && this.scrolledActive !== this.active) {
+        this.items.get(this.active)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        this.scrolledActive = this.active;
+      }
     }
-    if (this.active) this.items.get(this.active)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const height = Number(this.el.offsetHeight) || 0;
     return height > 0 ? Math.ceil(height + 8) : 0;
   }
@@ -204,6 +216,7 @@ export class MeaningRail {
     this.items.clear();
     this.active = null;
     this.layoutSignature = '';
+    this.scrolledActive = null;
     this.el.style.display = 'none';
   }
 

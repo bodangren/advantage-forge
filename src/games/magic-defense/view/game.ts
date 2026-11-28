@@ -30,7 +30,7 @@ const SFX: Record<Sfx, string> = {
   storm: 'spawn',
 };
 /** The part of the screen the card leaves free for the scene. */
-const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0.22, 1, 0.42];
+const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0.22, 1, 0.55];
 const FREE_WIDE: readonly [number, number, number, number] = [0, 0.17, 0.56, 1];
 const FIREBALL = 0xff8a2a;
 
@@ -74,10 +74,10 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
    * camera and mages stay above it, so no mage stands in the reserved strip.
    */
   let railStrip = 0;
+  let railBottom: number | null = null;
   const sceneFree = (): readonly [number, number, number, number] => {
     const height = Math.max(1, stage.size.height);
-    const room = free[3] - free[1];
-    const bottom = Math.max(free[1] + room * 0.45, free[3] - railStrip / height);
+    const bottom = Math.max(free[1] + 32 / height, (railBottom ?? free[3]) - railStrip / height);
     return [free[0], free[1], free[2], bottom];
   };
   const placeScene = (): void => stage.setFreeArea(sceneFree());
@@ -399,8 +399,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     complete: (r, o, e) => ctx.complete(r, o, e),
   });
   hud.onStorm = () => void player?.storm();
-  hud.onReserve = (px) => {
+  hud.onReserve = (px, bottom) => {
     railStrip = px;
+    railBottom = bottom ?? null;
     placeScene();
   };
   (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story };
