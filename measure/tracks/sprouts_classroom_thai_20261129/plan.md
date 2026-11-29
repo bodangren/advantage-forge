@@ -92,5 +92,5 @@ Phase 1 gates:
 
 ## Phase 4: The report
 
-- [ ] Task: Report to the PM which song videos use the set, and which one changes. The re-render
+- [~] Task: Report to the PM which song videos use the set, and which one changes. The re-render
   belongs to the Verbal card or the Workbooks card. (`docs/storytime-settings.md`, classroom count.)
