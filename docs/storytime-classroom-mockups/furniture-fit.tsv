@@ -1,0 +1,11 @@
+item	measurement_m	source	fit_rule
+November child Tom height	1.090	out/sprout-tom-kim/stats.json bounds.max[1]	cast reference
+November child Lily height	1.067	out/sprout-lily-kim/stats.json bounds.max[1]	cast reference
+November leg share	0.39	docs/chibi-sprouts/redesign-2026-11-23.md line 114	leg fraction of height
+November child knee	0.213	derived: 1.090 x 0.39 / 2	chair seat at or below knee plus shoe
+storytime-low-chair seat top	0.260	out/storytime-low-chair build log; box y 0.23 + 0.03	within 0.05 m of knee
+November seated elbow	0.490	derived: 0.260 seat + 0.230 seated torso to elbow	desk top at elbow
+storytime-low-desk top	0.500	out/storytime-low-desk build log; box y 0.4675 + 0.0325	within 0.01 m of elbow
+November child reach	1.200	handoff/forge-scene-review-2026-11-29/fable-review.md Chibi Sprouts item 5	shelf top below reach
+storytime-low-shelf top	1.050	out/storytime-low-shelf build log; top board y 1.02 + 0.025	below 1.200 m reach
+bookshelf or bookcase top	2.020	out/bookcase/stats.json bounds.max[1]	close-shot furniture only; kept as a wall landmark

@@ -527,7 +527,7 @@ function diffCaseCounts(name: string, got: CaseCounts, want: CaseCounts): string
 }
 
 function classroomBookcaseCount(rows: P[]): number {
-  return rows.filter((r) => r.asset === 'bookcase').length;
+  return rows.filter((r) => r.asset === 'bookcase' || r.asset === 'bookcase-lite').length;
 }
 
 function restingKinds(a: Audit): Set<string> {
@@ -613,8 +613,9 @@ describe('filled-shelves check (Red)', () => {
     const frozenShelf: Record<string, number> = {
       'alchemy-lab': 2, apothecary: 3, bakery: 1, bathhouse: 4, 'general-store': 5, inn: 1, warehouse: 3,
     };
+    // The Sprouts classroom now uses its own low shelf and lite bookcase (sprouts_classroom_thai_20261129).
     const frozenBookshelf: Record<string, number> = {
-      apothecary: 2, archive: 11, bank: 2, classroom: 2, courthouse: 2, 'guild-hall': 5, library: 6,
+      apothecary: 2, archive: 11, bank: 2, courthouse: 2, 'guild-hall': 5, library: 6,
       observatory: 3, prison: 1, school: 3, warehouse: 1, 'wizard-tower': 6,
     };
     expect(Object.fromEntries(shelfCountByMap()), 'shelf count table by map').toEqual(frozenShelf);
@@ -649,8 +650,8 @@ describe('filled-shelves check (Red)', () => {
     expect(elProblems, 'enchanted-library freeze must fail when its bookcases are removed').not.toEqual([]);
 
     const classroom = MAPS.find((m) => m.name === 'classroom')!;
-    const cmGone = classroom.rows.filter((r) => r.asset !== 'bookcase');
-    expect(classroomBookcaseCount(cmGone), 'classroom bookcase freeze must fail when the bookcase is removed').not.toBe(1);
+    const cmGone = classroom.rows.filter((r) => r.asset !== 'bookcase' && r.asset !== 'bookcase-lite');
+    expect(classroomBookcaseCount(cmGone), 'classroom case freeze must fail when the case is removed').not.toBe(1);
   });
 
   it('every item on an in-scope shelf clears the board above (RA-FS-7)', () => {

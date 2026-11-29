@@ -1,0 +1,50 @@
+{
+  "scene": "classroom",
+  "notes": "Phone book-page view. One low desk and one lesson object in the central field. No cast, no face, no text. The portrait camera leaves room above for LINE controls and below for the book line.",
+  "sets": {
+    "classroom": {
+      "map": "classroom",
+      "camera": [
+        {
+          "at": 0,
+          "az": 0,
+          "el": 12,
+          "dist": 4.5,
+          "tx": -1.2,
+          "ty": 0.45,
+          "tz": -2.4,
+          "fov": 32
+        }
+      ],
+      "cameraPortrait": [
+        {
+          "at": 0,
+          "az": 0,
+          "el": 10,
+          "dist": 4.5,
+          "tx": -1.2,
+          "ty": 0.45,
+          "tz": -2.4,
+          "fov": 32
+        }
+      ],
+      "props": [
+        {
+          "asset": "ball",
+          "x": -1.2,
+          "y": 0.50,
+          "z": -2.6,
+          "scale": 1.6,
+          "from": 0,
+          "to": 10
+        }
+      ]
+    }
+  },
+  "cuts": [
+    {
+      "at": 0,
+      "set": "classroom"
+    }
+  ]
+}

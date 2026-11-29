@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Chibi Sprouts week 1 classroom. Room x -6..6, z -4..4, back wall north (z=-4) and two side walls;
-// the camera looks north from the open south side at child eye height. The middle floor is open for
-// the compositor's children. No people, no writing. Writes scenes/maps/classroom.ts.
+// Chibi Sprouts classroom. Room x -6..6, back wall north (z=-4) and two side walls;
+// the camera looks north from the open south side at child eye height. The middle floor is
+// open for the compositor's children. No people, no writing, no royal image.
+// The 3 m walls follow rank 3 of docs/storytime-settings.md and the candidate mockup
+// out/a25-mockups/3-thai-classroom-c1.png. Writes scenes/maps/classroom.ts.
 import { writeFileSync } from 'node:fs';
 
 const places = [];
@@ -12,58 +14,42 @@ const put = (asset, x, z, o = {}) => {
   places.push(p);
 };
 
-// Floor: 6 x 6 tiles of 2 m, z -3 to 7 (the near rows fill the lower frame)
+// Floor: 6 x 6 tiles of 2 m, z -3 to 7 (the near rows fill the lower frame).
 for (let x = -5; x <= 5; x += 2) for (let z = -3; z <= 7; z += 2) put('wood-floor', x, z);
 
-// Back wall: three rows of wall (4.5 m), a window at x -3 and x 3 in the lower row
+// Back wall: six 2 m pastel modules at one tier (3 m), two with louvre windows.
 for (const x of [-5, -3, -1, 1, 3, 5]) {
-  put(x === -3 || x === 3 ? 'storytime-day-window' : 'plaster-wall', x, -4);
-  put('plaster-wall', x, -4, { y: 1.5 });
-  put('plaster-wall', x, -4, { y: 3.0 });
-}
-// Side walls (three rows), z -3 to 5
-for (const z of [-3, -1, 1, 3, 5]) {
-  put('plaster-wall', -6, z, { yaw: 90 });
-  put('plaster-wall', -6, z, { yaw: 90, y: 1.5 });
-  put('plaster-wall', 6, z, { yaw: -90 });
-  put('plaster-wall', 6, z, { yaw: -90, y: 1.5 });
-  put('plaster-wall', -6, z, { yaw: 90, y: 3.0 });
-  put('plaster-wall', 6, z, { yaw: -90, y: 3.0 });
+  put(x === -3 || x === 3 ? 'storytime-louvre-window' : 'storytime-pastel-wall', x, -4);
 }
 
-// Back wall: bookshelves in the corners, a full bookcase between the windows.
-// The bookcase spans z -0.215..0.235 around its origin, so z -3.68 puts its back
-// panel at z -3.895, the same depth as the corner bookshelves.
-put('bookshelf', -5.1, -3.72);
-put('bookshelf', 5.1, -3.72);
-put('bookcase', -1.2, -3.68);
-put('basket', 1.3, -3.6, { scale: 0.9 });
-put('crate', 0.6, -3.65, { scale: 0.9 });
+// Side walls: one 3 m tier each. The south side stays open for the camera.
+for (const z of [-3, -1, 1, 3]) {
+  put('storytime-pastel-wall', -6, z, { yaw: 90 });
+  put('storytime-pastel-wall', 6, z, { yaw: -90 });
+}
 
-// Left side: low table with two stools, a toy crate and a toy basket
-put('table', -4.6, -1.2, { scale: 1.3 });
-put('stool', -3.6, -1.7);
-put('stool', -3.6, -0.7, { yaw: 180 });
-put('crate', -5.5, 1.3, { yaw: 90 });
-put('basket', -5.4, 2.1, { yaw: 90 });
-put('basket', -5.4, 0.6, { yaw: 90, scale: 0.8 });
+// Back-wall teaching furniture. The lite bookcase serves the live scene; the full
+// close-shot mesh stays in assets/bookcase.ts. The low shelf and every book sit
+// below a child's reach (top 1.05 m).
+put('bookcase-lite', -1.9, -3.68);
+put('storytime-whiteboard', 0, -3.85, { y: 0.95 });
+put('storytime-cork-board', -4.7, -3.72);
+put('storytime-flag-pole', 4.35, -3.7);
+put('storytime-low-shelf', 5.45, -3.72);
 
-// Right side: cupboard on the wall, a low table with two chairs, a potted plant
-put('cupboard', 5.6, -1.9, { yaw: -90 });
-put('table', 4.6, 0.2, { scale: 1.3 });
-put('chair', 3.7, -0.3, { yaw: 90 });
-put('chair', 3.7, 0.7, { yaw: 90 });
-put('pot', 5.5, 1.9, { scale: 1.4 });
-put('fern', 5.5, 1.9, { y: 0.5, scale: 1.1 });
-put('pot', -5.5, -3.2, { scale: 1.4 });
-put('fern', -5.5, -3.2, { y: 0.5, scale: 1.1 });
-put('cupboard', -5.6, 3.6, { yaw: 90 });
+// Two ceiling fans hang above the open middle aisle.
+put('storytime-ceiling-fan', -2.2, -0.5, { y: 2.508 });
+put('storytime-ceiling-fan', 2.2, -0.5, { y: 2.508 });
+
+// Four low desks and chairs, sized to the November cast. The centre gap is the
+// song and movement aisle; no desk or chair stands inside x -0.6..0.6.
+for (const x of [-3.6, -1.2, 1.2, 3.6]) {
+  put('storytime-low-desk', x, 0.4);
+  put('storytime-low-chair', x, 1.05, { yaw: 180 });
+}
 
 // One warm sun patch falls from the left windows. It stays left of the open song floor.
 put('storytime-sun-patch', -3.25, 0.35, { yaw: -16 });
-
-// The rug in the middle of the open floor
-put('rug', 0, 3.0, { scale: 2 });
 
 const num = (n) => Number(n.toFixed(2));
 const lines = places.map((p) => `  { asset: '${p.asset}', at: [${p.at.map(num).join(', ')}]${p.yaw ? `, yaw: ${p.yaw}` : ''}${p.scale ? `, scale: ${p.scale}` : ''} },`);

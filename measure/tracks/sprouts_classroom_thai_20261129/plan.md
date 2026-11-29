@@ -53,25 +53,53 @@ Phase 1 gates:
 
 ## Phase 2: The Thai primary classroom
 
-- [~] Task: Build the classroom shell from rank 3 of `docs/storytime-settings.md` and the candidate
+- [x] Task: Build the classroom shell from rank 3 of `docs/storytime-settings.md` and the candidate
   mockup `out/a25-mockups/3-thai-classroom-c1.png`. The kit holds a louvre window wall, ceiling fans,
   a whiteboard, a low desk with a chair, a cork board, a flag on a pole, and a low open shelf.
   `scripts/design-classroom.mjs` uses the kit. (Fable, Chibi Sprouts item 1.)
-- [ ] Task: Size every desk and chair to the November cast. A chair fits a child's knee. A desk fits a
+  *Commit: `9eed3000`.*
+  *Before: `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom/out/sprouts-classroom-review/phase1/final/classroom-final.png`.*
+  *After: `out/sprouts-classroom-review/phase2/task1/classroom-shell.png`; three-quarter view `classroom-3q.png`.*
+  *Check: 66 placements load; louvres, two fans, whiteboard, cork board, Thai tricolor flag, desks and low shelf read at 1920x1080.*
+  *Flag note: the flag uses the national five-band order only. Daniel must check stripe order and proportion before a customer-facing render.*
+- [x] Task: Size every desk and chair to the November cast. A chair fits a child's knee. A desk fits a
   seated elbow. The shelves stay below a child's reach. (Astra, Chibi Sprouts item 4.)
-- [ ] Task: Keep the middle aisle open in every song shot. The song videos need the floor. (Astra,
+  *Commit: `205baa02`; kit dimensions landed in `9eed3000`.*
+  *Renders: `out/sprouts-classroom-review/phase2/task2/still-005.00.png`, `still-011.40.png`, `still-020.00.png`.*
+  *Check: `docs/storytime-classroom-mockups/furniture-fit.tsv`. Tom 1.090 m and Lily 1.067 m; knee 0.213 m; chair seat 0.260 m; seated elbow 0.490 m; desk top 0.500 m; shelf top 1.050 m below 1.200 m reach.*
+- [x] Task: Keep the middle aisle open in every song shot. The song videos need the floor. (Astra,
   Chibi Sprouts item 1.)
-- [ ] Task: Add a phone-sized book-page view. The view holds one desk and the lesson object in the
+  *Commit: `a6c21f91`.*
+  *Before: `out/sprouts-classroom-review/phase2/task3/before/still-016.00.png` (a notice-board prop stands in the aisle).*
+  *After: `out/sprouts-classroom-review/phase2/task3/after/still-016.00.png`, `still-040.00.png`, `still-064.00.png`, `still-010.00.png`, `still-030.00.png`, `still-050.00.png`.*
+  *Check: 7 focused tests passed; the map has no desk or chair inside x -1..1 at z -0.5..2; standing props in the stage aisle are removed while held lesson props stay.*
+- [x] Task: Add a phone-sized book-page view. The view holds one desk and the lesson object in the
   central field. Space stays below for text and above for the LINE controls. (Astra, Chibi Sprouts
   item 3.)
+  *Commit: `4beb1e7d`.*
+  *Phone render: `out/sprouts-classroom-review/phase2/task4/book-page-phone.png`; 1080x1920 master `still-002.00.png`.*
+  *Check: `docs/storytime-classroom-mockups/book-page-view.md`. One desk, one chair and the built `ball` prop fill the central field. The wall stays above for LINE controls and the floor stays below for text. No cast, face, text or royal image.*
 
 ## Phase 3: The bookcase
 
-- [ ] Task: Reduce the `bookcase` asset for real-time use. It holds 139,036 triangles now. Beveled box
+- [x] Task: Reduce the `bookcase` asset for real-time use. It holds 139,036 triangles now. Beveled box
   shelves and books grouped by row cut the count. The spine colours bake into one strip. The
   close-shot mesh stays. (Fable, quick win 10; Astra, 3D asset notes.)
+  *Commit: `1078ad47`.*
+  *Before: `out/sprouts-classroom-review/phase3/before/classroom-full-bookcase.png`; asset `out/bookcase/render.png` at 139,036 triangles.*
+  *After: `out/sprouts-classroom-review/phase3/after/classroom-lite.png`, `still-005.00.png`; asset `out/bookcase-lite/render.png` at 2,020 triangles.*
+  *Check: 98.5 % fewer triangles (139,036 to 2,020). One 512 px strip carries the spine colours; six protruding books per row keep the silhouette. The close-shot `bookcase` source is unchanged.*
 
 ## Phase 4: The report
 
-- [ ] Task: Report to the PM which song videos use the set, and which one changes. The re-render
+- [x] Task: Report to the PM which song videos use the set, and which one changes. The re-render
   belongs to the Verbal card or the Workbooks card. (`docs/storytime-settings.md`, classroom count.)
+  *Commit: `4efe682e`.*
+  *Report: `measure/tracks/sprouts_classroom_thai_20261129/song-video-report.md`.*
+  *Check: 12 videos in six weeks (w01 to w05 and w07) times two cuts. Week 1 "Hello, I Am Pip" changes in both cuts and is the public video. Eight videos carry Forge classroom footage; four use placeholder art. The re-render goes to Verbal or Workbooks.*
+
+Phase 2 and 3 gates:
+- Focused tests: 23 passed across `tests/song-room-filter.test.ts` and `tests/games/filled-shelves.test.ts` after commit `46209a77`.
+- `pnpm test`: 3,675 passed, 30 skipped, 39 failed. All 39 failures are baseline drift outside this card: the Workbooks picture-list SHA and row count, the missing cover handoff README, missing Muse reference files, and TD-54. No test of the classroom, the song room filter, the bookcase, or the book page failed.
+- `pnpm typecheck`: 53 baseline errors in 15 files that were already in debt. No changed file has a type error.
+- All renders and builds ran inside `heavy-run.sh` with a 900 s cap. No dev server or browser stays open.
