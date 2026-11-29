@@ -25,7 +25,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 The three scene review cards of 2026-11-29 wait in this order. Each card holds no task, so none of them counts as In progress.
 
-- [ ] **Track: Sprouts classroom: the Thai primary classroom and the quick wins**
+- [~] **Track: Sprouts classroom: the Thai primary classroom and the quick wins**
   *Link: [./tracks/sprouts_classroom_thai_20261129/](./tracks/sprouts_classroom_thai_20261129/)*
   *Source: the Fable and Astra scene reviews of 2026-11-29. Storytime is live and 12 song videos use this set.*
 

@@ -1,6 +1,6 @@
 # Sprouts classroom: the Thai primary classroom and the quick wins
 
-Status: new. The card is a record of the PM order of 2026-11-29. No task has started.
+Status: in progress. Phase 1 task 1 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -10,7 +10,7 @@ execution status.
 
 ## Phase 1: Quick wins
 
-- [ ] Task: Make the classroom window panes a light sky blue, and add one warm sun patch on the floor
+- [~] Task: Make the classroom window panes a light sky blue, and add one warm sun patch on the floor
   from the left. No night pane remains. (Fable, Chibi Sprouts item 2.)
 - [ ] Task: Replace the fantasy quest board with a flat cork board of child drawings. The drawings
   show a sun, a house, a flower, and a fish. No face and no text. (Fable, Chibi Sprouts item 4.)

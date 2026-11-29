@@ -1,13 +1,13 @@
 {
   "track_id": "sprouts_classroom_thai_20261129",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-11-29T00:00:00Z",
-  "updated_at": "2026-11-29T00:00:00Z",
+  "updated_at": "2026-11-29T08:35:00Z",
   "description": "Chibi Sprouts classroom: the Thai primary classroom shell, the quick wins, and the light bookcase",
   "estimated_tasks": 11,
   "actual_tasks": null,
-  "deviation_notes": "None. The card is a record of the PM order of 2026-11-29. The scope comes from the Fable and Astra scene reviews of 2026-11-29 and from docs/storytime-settings.md. No task has started, so the status is new.",
+  "deviation_notes": "None. Phase 1 task 1 is active in the sprouts-classroom worktree. The scope comes from the Fable and Astra scene reviews of 2026-11-29 and from docs/storytime-settings.md.",
   "workstream": "assets",
   "retrospective": false,
   "evidence": [
