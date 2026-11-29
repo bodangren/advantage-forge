@@ -1479,8 +1479,18 @@ frames, updates the design, and sends the report.
   - Prettier check exit 0 on all seven touched test files. Type check exit 2 with 51 total
     diagnostics (the Red baseline) and 0 owned in `src/games/magic-defense/` or
     `tests/games/magic-defense/`.
-- [~] Task: Keep the rail off the spell card, show every rail meaning whole, and hold the scene share when the card grows (A-R18-2D-CARD, A-R18-TIGHT-RAIL, A-R17-SCENE, C-R18-1, C-R18-2) (Green). Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, and this plan. Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
+- [x] Task: Keep the rail off the spell card, show every rail meaning whole, and hold the scene share when the card grows (A-R18-2D-CARD, A-R18-TIGHT-RAIL, A-R17-SCENE, C-R18-1, C-R18-2) (Green). Implementation commit `e09dbe5d`. Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, and this plan. Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
   Orchestrator decision 2026-11-29: portrait floor for 150% text is 320x568; 320x480 at 100% only.
+  - Green evidence (2026-11-30, role `measure-jr-green`, role base `3c5ca32`, phase base `8e5e893d`).
+    A wrapped side-by-side item taller than the strip's usable content height becomes one
+    full-width item, so bottom alignment cannot push it above the rail and no scroll is needed
+    to reveal it. The 2D keep-out uses the full rendered card bounds, so the rail stops above
+    the spell instruction. The 2D scene keeps the free-height share when the card grows.
+    Gate logs: `measure/runs/game_magic_defense_rebuild_20261029/green-3c5ca32-*.log`.
+    Six frames were viewed after the last source change. `views/SHA256-green-3c5ca32.txt`
+    was written last and verifies all six hashes.
+    The structural doctor keeps the unrelated broken archive link and stale generated facts.
+    No task changed to `[b]`. The PM-report task stays `[ ]`.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
