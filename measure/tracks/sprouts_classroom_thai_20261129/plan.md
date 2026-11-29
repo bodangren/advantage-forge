@@ -1,6 +1,6 @@
 # Sprouts classroom: the Thai primary classroom and the quick wins
 
-Status: in progress. Phase 1 task 2 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
+Status: in progress. Phase 1 task 3 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -16,9 +16,13 @@ execution status.
   *Before: `out/sprouts-classroom-review/phase1/task1/classroom-before.png`.*
   *After: `out/sprouts-classroom-review/phase1/task1/classroom-after-2.png`.*
   *Check: 106 pieces; focused tests 37 passed; no night pane remains.*
-- [~] Task: Replace the fantasy quest board with a flat cork board of child drawings. The drawings
+- [x] Task: Replace the fantasy quest board with a flat cork board of child drawings. The drawings
   show a sun, a house, a flower, and a fish. No face and no text. (Fable, Chibi Sprouts item 4.)
-- [ ] Task: Set the key light to warm white from the left, and set the fill light to neutral. The
+  *Commit: `73aca1e4`.*
+  *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week2/song/v2/still-016.00.png`.*
+  *After: `out/sprouts-classroom-review/phase1/task2/still-016.00.png`.*
+  *Check: 21 timeline tests passed; the board has four object drawings and no face or text.*
+- [~] Task: Set the key light to warm white from the left, and set the fill light to neutral. The
   amber cast goes. Lily's white collar stays white. (Astra, Chibi Sprouts item 2.)
 - [ ] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
   grey picture cards. (Fable, Chibi Sprouts items 8 and 9.)
