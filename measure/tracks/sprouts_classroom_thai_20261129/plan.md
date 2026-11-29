@@ -53,11 +53,16 @@ Phase 1 gates:
 
 ## Phase 2: The Thai primary classroom
 
-- [~] Task: Build the classroom shell from rank 3 of `docs/storytime-settings.md` and the candidate
+- [x] Task: Build the classroom shell from rank 3 of `docs/storytime-settings.md` and the candidate
   mockup `out/a25-mockups/3-thai-classroom-c1.png`. The kit holds a louvre window wall, ceiling fans,
   a whiteboard, a low desk with a chair, a cork board, a flag on a pole, and a low open shelf.
   `scripts/design-classroom.mjs` uses the kit. (Fable, Chibi Sprouts item 1.)
-- [ ] Task: Size every desk and chair to the November cast. A chair fits a child's knee. A desk fits a
+  *Commit: `9eed3000`.*
+  *Before: `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom/out/sprouts-classroom-review/phase1/final/classroom-final.png`.*
+  *After: `out/sprouts-classroom-review/phase2/task1/classroom-shell.png`; three-quarter view `classroom-3q.png`.*
+  *Check: 66 placements load; louvres, two fans, whiteboard, cork board, Thai tricolor flag, desks and low shelf read at 1920x1080.*
+  *Flag note: the flag uses the national five-band order only. Daniel must check stripe order and proportion before a customer-facing render.*
+- [~] Task: Size every desk and chair to the November cast. A chair fits a child's knee. A desk fits a
   seated elbow. The shelves stay below a child's reach. (Astra, Chibi Sprouts item 4.)
 - [ ] Task: Keep the middle aisle open in every song shot. The song videos need the floor. (Astra,
   Chibi Sprouts item 1.)
