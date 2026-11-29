@@ -23,11 +23,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-The three scene review cards of 2026-11-29 wait in this order. Each card holds no task, so none of them counts as In progress.
-
-- [~] **Track: Sprouts classroom: the Thai primary classroom and the quick wins**
-  *Link: [./tracks/sprouts_classroom_thai_20261129/](./tracks/sprouts_classroom_thai_20261129/)*
-  *Source: the Fable and Astra scene reviews of 2026-11-29. Storytime is live and 12 song videos use this set.*
+The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom card closed on 2026-11-29 and moved to the archive.
 
 - [ ] **Track: Quest phone light and performance: the quick wins, the low-end preset, and the measure**
   *Link: [./tracks/quest_phone_light_perf_20261129/](./tracks/quest_phone_light_perf_20261129/)*
@@ -340,6 +336,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Sprouts classroom: the Thai primary classroom and the quick wins, completed 2026-11-29; Phase 1 merged at 9840bbb9 and Phases 2 to 4 at 7087a6b1. The shell kit gives the set louvre windows, two ceiling fans, a whiteboard, child-height desks and chairs, a cork board, the Thai national flag on a pole, and a low shelf. The live bookcase holds 2,020 triangles against 139,036 in the close-shot mesh. The middle aisle stays clear, the phone book-page view frames one desk and a lesson ball, and the report names the 12 song videos; week 1 changes in both cuts and goes to Verbal or Workbooks for re-render. The Thai flag stripe order and proportion still need Daniel's look before a customer-facing render.
+  *Link: [./archive/sprouts_classroom_thai_20261129/](./archive/sprouts_classroom_thai_20261129/)*
 
 - [x] Trial: Blender in the asset loop, completed 2026-11-28; the blind look judge gave both arms a mean of 6.67, and the readout recommends a Blender pass as a delivery optimizer only, not for authoring and not for re-unwrap plus re-bake. T7 vendored the Scenario Blender expert family from github.com/scenario-labs/skills at commit 3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b (MIT) and kept it with a narrowed use: run bx_audit.deliverable() as a pre-delivery mesh check next to ./forge inspect. The scenario-blender-blockout skill was dropped, because it needs the Scenario plugin and Creative Units. The three arm A sources stay in assets/ under the bt- prefix.
   *Link: [./archive/asset_blender_trial_20261127/](./archive/asset_blender_trial_20261127/)*

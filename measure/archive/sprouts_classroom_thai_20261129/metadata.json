@@ -1,0 +1,29 @@
+{
+  "track_id": "sprouts_classroom_thai_20261129",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-11-29T00:00:00Z",
+  "updated_at": "2026-11-29T11:00:00Z",
+  "description": "Chibi Sprouts classroom: the Thai primary classroom shell, the quick wins, the child-sized furniture, the phone book-page view, and the light bookcase",
+  "estimated_tasks": 11,
+  "actual_tasks": 11,
+  "deviation_notes": "Phase 1 closed at 9840bbb9 with commits 17d01962, 73aca1e4, 796b6b4a, 9e55fb8e, 6679bb7e, and 5d29d5f7. Phase 2 landed the shell kit at 9eed3000, the fit table at 205baa02, the aisle clear at a6c21f91, and the phone view at 4beb1e7d. Phase 3 landed the 2,020-triangle bookcase at 1078ad47. Phase 4 named the 12 song videos at 4efe682e. The re-render belongs to the Verbal card or the Workbooks card. Daniel must check the Thai flag stripe order and proportion before a customer-facing render.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/sprouts_classroom_thai_20261129/plan.md",
+    "measure/tracks/sprouts_classroom_thai_20261129/spec.md",
+    "measure/tracks/sprouts_classroom_thai_20261129/song-video-report.md",
+    "docs/storytime-settings.md",
+    "docs/storytime-classroom-mockups/book-page-view.md",
+    "docs/storytime-classroom-mockups/furniture-fit.tsv",
+    "out/a25-mockups/3-thai-classroom-c1.png",
+    "out/sprouts-classroom-review/phase2/task1/classroom-shell.png",
+    "out/sprouts-classroom-review/phase2/task3/after/still-016.00.png",
+    "out/sprouts-classroom-review/phase2/task4/book-page-phone.png",
+    "out/sprouts-classroom-review/phase3/after/classroom-lite.png",
+    "~/Desktop/handoff/forge-scene-review-2026-11-29/fable-review.md",
+    "~/Desktop/handoff/forge-scene-review-2026-11-29/astra-review.md"
+  ],
+  "dependencies": []
+}

@@ -9625,9 +9625,9 @@
     }
   ],
   "asset_source_coverage": {
-    "listed": 1090,
+    "listed": 1102,
     "catalog_matched": 809,
-    "off_catalog": 281
+    "off_catalog": 293
   },
   "asset_sources": [
     {
@@ -10239,6 +10239,11 @@
     {
       "id": "bone-pile",
       "source_path": "assets/bone-pile.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "bookcase-lite",
+      "source_path": "assets/bookcase-lite.ts",
       "catalog_source_ids": []
     },
     {
@@ -15790,8 +15795,18 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-ceiling-fan",
+      "source_path": "assets/storytime-ceiling-fan.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-child-cup",
       "source_path": "assets/storytime-child-cup.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-cork-board",
+      "source_path": "assets/storytime-cork-board.ts",
       "catalog_source_ids": []
     },
     {
@@ -15800,8 +15815,18 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-day-window",
+      "source_path": "assets/storytime-day-window.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-first-aid-box",
       "source_path": "assets/storytime-first-aid-box.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-flag-pole",
+      "source_path": "assets/storytime-flag-pole.ts",
       "catalog_source_ids": []
     },
     {
@@ -15810,8 +15835,28 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-louvre-window",
+      "source_path": "assets/storytime-louvre-window.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-low-branch",
       "source_path": "assets/storytime-low-branch.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-low-chair",
+      "source_path": "assets/storytime-low-chair.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-low-desk",
+      "source_path": "assets/storytime-low-desk.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-low-shelf",
+      "source_path": "assets/storytime-low-shelf.ts",
       "catalog_source_ids": []
     },
     {
@@ -15832,6 +15877,11 @@
     {
       "id": "storytime-nut",
       "source_path": "assets/storytime-nut.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-pastel-wall",
+      "source_path": "assets/storytime-pastel-wall.ts",
       "catalog_source_ids": []
     },
     {
@@ -15860,8 +15910,18 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-sun-patch",
+      "source_path": "assets/storytime-sun-patch.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-wall-hook",
       "source_path": "assets/storytime-wall-hook.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-whiteboard",
+      "source_path": "assets/storytime-whiteboard.ts",
       "catalog_source_ids": []
     },
     {
@@ -19478,6 +19538,10 @@
     },
     {
       "source_path": "src/song/main.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/song/room-filter.ts",
       "source_present": true
     },
     {
