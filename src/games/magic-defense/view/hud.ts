@@ -6,7 +6,8 @@ import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk
 import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
 import { layoutBadge, type BadgeRequest, type BadgePlacement, type Box } from './tag-layout.js';
-import { MeaningRail, MIN_SCENE_SHARE } from './meaning-rail.js';
+import { computeLayout, type LayoutInput, type LayoutResult } from './layout.js';
+import { MeaningRail } from './meaning-rail.js';
 import './magic-defense.css';
 
 /** A missile screen point and the actor rectangles its badge must avoid. */
@@ -25,22 +26,23 @@ export class MagicHud {
   private readonly resizeObserver: ResizeObserver | null;
   private readonly badges = new Map<string, HTMLElement>();
   private readonly points = new Map<string, () => TagPoint>();
-  private freeArea: () => FreeRect = () => [0, 0, 1, 1];
   private readonly placements = new Map<string, BadgePlacement>();
   private readonly wanted = new Map<string, TagPoint>();
   private dirty = true;
-  private reserved = 0;
-  private reservedBottom = 0;
-  private announced = 0;
-  private announcedBottom = -1;
+  private latest: LayoutResult | null = null;
+  private layoutSignature = '';
   private paused = false;
   private answerLocked = false;
   private stormReady = false;
   private activeKey: string | null = null;
   readonly t: ScopedI18n['t'];
   onStorm: (() => void) | null = null;
-  /** The game reserves this strip before it places the camera and mages. */
-  onReserve: ((px: number, bottom?: number | null) => void) | null = null;
+  /** The game frames the camera and mages from the one shared layout. */
+  onLayout: ((layout: LayoutResult) => void) | null = null;
+  /** The last layout this HUD computed, for callers that place the scene first. */
+  get layout(): LayoutResult | null {
+    return this.latest;
+  }
 
   constructor(
     private readonly root: HudRoot,
@@ -138,9 +140,9 @@ export class MagicHud {
     if (this.paused) badge.style.display = 'none';
     this.badges.set(key, badge);
     this.points.set(key, where);
-    this.freeArea = freeArea;
+    void freeArea; // the shared layout now frames the scene; the hook stays for callers
     this.dirty = true;
-    // where().keepOut lists mage rectangles. The freeArea keeps badges over the scene.
+    // where().keepOut lists mage rectangles. The shared layout keeps badges over the scene.
     this.arrange();
     this.root.anchor(badge, () => this.spotOf(key), { spread: false });
   }
@@ -157,37 +159,51 @@ export class MagicHud {
     return spot ? { x: spot.x, y: spot.y, visible: true } : { x: at.x, y: at.y, visible: false };
   }
 
-  /** Measures the rail and every badge, then writes one placement per badge. */
+  /** Measures the shared layout once, places the rail, then writes one placement per badge. */
   private arrange(): void {
     const rootEl = this.root.el;
-    const width = rootEl.clientWidth;
-    const height = rootEl.clientHeight;
-    const [leftF, topF, rightF, bottomF] = this.freeArea();
-    const free: Box = {
-      left: width * leftF,
-      top: height * topF,
-      right: width * rightF,
-      bottom: height * bottomF,
-    };
     const rootBox = rootEl.getBoundingClientRect();
+    const viewport = { width: rootEl.clientWidth, height: rootEl.clientHeight };
+    const status = this.status.getBoundingClientRect();
+    const hudBottom = Math.max(0, status.bottom - rootBox.top);
+    const cardViewport = this.cardViewportRect(rootBox);
+    const meaningNodes =
+      typeof document !== 'undefined' && typeof document.querySelectorAll === 'function'
+        ? document.querySelectorAll<HTMLElement>('.md-rail-item .md-meaning')
+        : [];
+    const fonts = [...meaningNodes]
+      .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) || 0)
+      .filter((px) => px > 0);
+    const textScale = fonts.length > 0 ? Math.max(1, Math.min(2, fonts[0]! / 18)) : 1;
+    const input: LayoutInput = {
+      viewport,
+      hud: { left: 0, top: 0, right: viewport.width, bottom: hudBottom },
+      card: cardViewport,
+      content: this.rail.contentHeights(),
+      textScale,
+    };
+    const layout = computeLayout(input);
+    this.latest = layout;
+    this.rail.place(layout, { left: rootBox.left, top: rootBox.top });
+    // The camera and mage fit only need to move when the rectangles move.
+    // Recomputing them every frame would cancel the pending mage-fit frame.
+    const signature = `${layout.screenClass}|${Math.round(layout.scene.top)}|${Math.round(
+      layout.scene.bottom,
+    )}|${Math.round(layout.scene.left)}|${Math.round(layout.scene.right)}|${Math.round(
+      layout.rail.top,
+    )}|${Math.round(layout.rail.bottom)}`;
+    if (signature !== this.layoutSignature) {
+      this.layoutSignature = signature;
+      this.onLayout?.(layout);
+    }
+    const scene: Box = {
+      left: layout.scene.left - rootBox.left,
+      top: layout.scene.top - rootBox.top,
+      right: layout.scene.right - rootBox.left,
+      bottom: layout.scene.bottom - rootBox.top,
+    };
     const controls = this.statusRects(rootBox);
     const card = this.cardRect();
-    const railFree: Box = {
-      ...free,
-      top: Math.max(free.top, ...controls.map((zone) => zone.bottom + 4)),
-    };
-    if (card && card.right > free.left && card.left < free.right && card.bottom > free.top) {
-      if (card.right - card.left >= (free.right - free.left) * 0.9)
-        railFree.bottom = Math.max(free.top + 44, Math.min(free.bottom, card.top - 4));
-      else railFree.right = Math.max(free.left + 44, Math.min(free.right, card.left - 4));
-    }
-    const available = Math.max(0, railFree.bottom - railFree.top);
-    const minimumScene = available * MIN_SCENE_SHARE;
-    this.reserved = this.rail.measure(railFree, height, minimumScene);
-    this.reservedBottom = railFree.bottom;
-    this.announceReserve();
-    const sceneBottom = Math.max(railFree.top + 32, railFree.bottom - this.reserved);
-    const scene: Box = { ...free, bottom: sceneBottom };
     const solid = [...controls, ...(card ? [card] : [])];
     const requests: BadgeRequest[] = [];
     this.wanted.clear();
@@ -228,14 +244,13 @@ export class MagicHud {
     this.arrange();
   }
 
-  private announceReserve(): void {
-    if (this.reserved === this.announced && this.reservedBottom === this.announcedBottom) return;
-    this.announced = this.reserved;
-    this.announcedBottom = this.reservedBottom;
-    this.onReserve?.(
-      this.reserved,
-      this.reserved > 0 ? this.reservedBottom / Math.max(1, this.root.el.clientHeight) : null,
-    );
+  /** The rendered card in viewport CSS px, for the shared layout input. */
+  private cardViewportRect(rootBox: DOMRect): Box | null {
+    const card = this.root.card.el;
+    if (card.offsetParent !== this.root.el || card.offsetWidth <= 0 || card.offsetHeight <= 0) return null;
+    const r = card.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return null;
+    return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
   }
 
   /** The displayed status controls are solid badge zones. */
@@ -299,8 +314,8 @@ export class MagicHud {
     this.rail.clear();
     this.activeKey = null;
     this.dirty = true;
-    this.reserved = 0;
-    this.announceReserve();
+    this.latest = null;
+    this.layoutSignature = '';
   }
 
   // ---------------------------------------------------------------- card

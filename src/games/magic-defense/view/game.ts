@@ -18,6 +18,7 @@ import {
 import { nextCommand } from '../qc/bot.js';
 import { MagicDefensePlayer, type EnemyShown, type Presentation, type Sfx } from './driver.js';
 import { MagicHud } from './hud.js';
+import { computeLayout, type LayoutResult } from './layout.js';
 import { buildScene, placesOf, SCALES, SCENE_LAYOUT, SCENE_MODELS, SceneRig } from './scene.js';
 
 const SFX: Record<Sfx, string> = {
@@ -29,9 +30,6 @@ const SFX: Record<Sfx, string> = {
   victory: 'victory',
   storm: 'spawn',
 };
-/** The part of the screen the card leaves free for the scene. */
-const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0.22, 1, 0.55];
-const FREE_WIDE: readonly [number, number, number, number] = [0, 0.17, 0.56, 1];
 const FIREBALL = 0xff8a2a;
 const MAGE_FIT_PX = 30;
 
@@ -69,13 +67,22 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     playerBody(stage.loader, ctx.options.avatar, avatarId, ctx.diagnostic),
   ]);
   const portrait = (): boolean => ctx.composition.profile === 'compact';
-  let free = portrait() ? FREE_PORTRAIT : FREE_WIDE;
-  /**
-   * The strip at the bottom of the free scene that the meaning rail uses (px). The scene
-   * camera and mages stay above it, so no mage stands in the reserved strip.
-   */
-  let railStrip = 0;
-  let railBottom: number | null = null;
+  const initialViewport = {
+    width: Math.max(1, stage.size.width),
+    height: Math.max(1, stage.size.height),
+  };
+  let layout: LayoutResult = computeLayout({
+    viewport: initialViewport,
+    hud: {
+      left: 0,
+      top: 0,
+      right: initialViewport.width,
+      bottom: initialViewport.height * (portrait() ? 0.22 : 0.17),
+    },
+    card: null,
+    content: { maxItemHeight: 0, totalHeight: 0, count: 0 },
+    textScale: 1,
+  });
   const mages = new Map<string, Actor>();
   let mageFit = 1;
   let mageFrame: number | null = null;
@@ -89,13 +96,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     if (mages.size > 0 && typeof requestAnimationFrame === 'function')
       mageFrame = requestAnimationFrame(fitMages);
   };
-  const sceneFree = (): readonly [number, number, number, number] => {
+  const sceneRegion = (): readonly [number, number, number, number] => {
+    const width = Math.max(1, stage.size.width);
     const height = Math.max(1, stage.size.height);
-    const bottom = Math.max(free[1] + 32 / height, (railBottom ?? free[3]) - railStrip / height);
-    return [free[0], free[1], free[2], bottom];
+    const scene = layout.scene;
+    return [scene.left / width, scene.top / height, scene.right / width, scene.bottom / height];
   };
   const placeScene = (): void => {
-    stage.setFreeArea(sceneFree());
+    stage.setFreeArea(sceneRegion());
     resetMageFit();
   };
 
@@ -105,9 +113,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
 
   // ---------------------------------------------------------------- camera: the row of castles, side-on
   const rig = new SceneRig(() => {
-    const { width, height } = stage.size;
-    const scene = sceneFree();
-    return (width * (scene[2] - scene[0])) / Math.max(1, height * (scene[3] - scene[1]));
+    const scene = layout.scene;
+    return (scene.right - scene.left) / Math.max(1, scene.bottom - scene.top);
   });
   stage.setRig(rig);
   placeScene();
@@ -325,7 +332,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
         tagPoint(view),
         () => {
           mageRectsReady = false;
-          return free;
+          return sceneRegion();
         },
         missile.id,
       );
@@ -428,9 +435,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     complete: (r, o, e) => ctx.complete(r, o, e),
   });
   hud.onStorm = () => void player?.storm();
-  hud.onReserve = (px, bottom) => {
-    railStrip = px;
-    railBottom = bottom ?? null;
+  hud.onLayout = (next) => {
+    layout = next;
     placeScene();
   };
   (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story };
@@ -445,11 +451,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       paused = false;
       hud.setPaused(false);
     },
-    resize: () => undefined,
-    recompose: (c) => {
-      free = c.profile === 'compact' ? FREE_PORTRAIT : FREE_WIDE;
-      placeScene();
-    },
+    resize: () => placeScene(),
+    recompose: () => placeScene(),
     captureResponsiveState: () => null,
     restoreResponsiveState: () => undefined,
     setMuted: () => undefined,

@@ -1,5 +1,6 @@
 /** One reserved meaning list and one numbered badge for each held missile. */
 import { esc } from '../../../apk3d/hud/dom.js';
+import { computeLayout, type LayoutInput, type LayoutResult, type RailContent } from './layout.js';
 
 export interface RailRect {
   left: number;
@@ -20,13 +21,6 @@ interface RailItem {
 }
 
 const MARKER_COLORS = ['#66d9ff', '#ffd84a', '#ff8fc7', '#8cff9a', '#c7a2ff', '#ff9f66'];
-
-/** The scene keeps this share before the rail can grow. */
-export const MIN_SCENE_SHARE = 0.55;
-/** A numbered marker and its padding stay readable in the smallest rail. */
-export const MIN_RAIL_HEIGHT = 56;
-/** The rail keeps a gutter from the controls at both ends of the free area. */
-const RAIL_GUTTER = 8;
 
 type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
 const SegmenterCtor = (
@@ -169,36 +163,66 @@ export class MeaningRail {
     this.setActive(this.active);
   }
 
+  /** Whole item heights at the current font and width, for the shared layout. */
+  contentHeights(): RailContent {
+    let maxItemHeight = 0;
+    let totalHeight = 0;
+    for (const item of this.items.values()) {
+      const height = item.el.offsetHeight;
+      maxItemHeight = Math.max(maxItemHeight, height);
+      totalHeight += height;
+    }
+    return { maxItemHeight, totalHeight, count: this.items.size };
+  }
+
   /**
-   * Places the strip at the free-scene bottom and returns the height to reserve.
-   * The scene keeps its share of the free height first. The rail takes the rest
-   * and scrolls horizontally to reach every whole meaning; it never covers the
-   * card below it.
+   * Each meaning grows to its full wrapped text. Chrome counts a few px of Thai
+   * glyph ink past the line box, so give the text box its scroll height. The
+   * student reads a whole line without a scroll inside the item.
    */
-  measure(free: RailRect, viewportHeight: number, minimumScene = this.minScene): number {
-    if (this.items.size === 0) {
+  private sizeMeanings(): void {
+    for (const item of this.items.values()) {
+      item.meaning.style.minHeight = '';
+      item.meaning.style.minHeight = `${item.meaning.scrollHeight}px`;
+    }
+  }
+
+  /**
+   * Game path: write the rail rectangle from the one shared layout. Every item is
+   * one full-width row in a vertical scroll box, so no meaning is clipped by an
+   * ancestor and a vertical scroll reaches every item.
+   */
+  place(layout: LayoutResult, parent: { left: number; top: number }): number {
+    if (this.items.size === 0 || layout.railHeight <= 0 || layout.screenClass === 'cover') {
+      this.el.style.display = 'none';
+      return 0;
+    }
+    const rail = layout.rail;
+    const width = Math.max(0, rail.right - rail.left);
+    const height = Math.max(0, rail.bottom - rail.top);
+    if (width <= 0 || height <= 0) {
       this.el.style.display = 'none';
       return 0;
     }
     this.el.style.display = 'flex';
-    const width = Math.max(0, free.right - free.left - 8);
-    const available = Math.max(0, free.bottom - free.top);
-    const sceneFloor = Math.max(minimumScene, available * MIN_SCENE_SHARE);
-    // A hard rail minimum may not take the scene's guaranteed share. At the
-    // portrait floor the taller card leaves less free height, so the rail
-    // shrinks and scrolls instead of growing into the card.
-    const maxHeight = Math.max(
-      0,
-      Math.min(available * this.maxFraction, available - sceneFloor - RAIL_GUTTER),
-    );
-    this.el.style.left = `${free.left + 4}px`;
+    this.el.style.left = `${rail.left - parent.left}px`;
+    this.el.style.top = `${rail.top - parent.top}px`;
+    this.el.style.right = 'auto';
+    this.el.style.bottom = 'auto';
     this.el.style.width = `${width}px`;
-    this.el.style.bottom = `${Math.max(0, viewportHeight - free.bottom + 4)}px`;
-    this.el.style.maxHeight = `${maxHeight}px`;
+    this.el.style.height = `${height}px`;
+    this.el.style.maxHeight = 'none';
+    this.el.style.flexDirection = 'column';
+    this.el.style.alignItems = 'stretch';
+    this.el.style.justifyContent = 'flex-start';
+    this.el.style.overflowX = 'hidden';
+    this.el.style.overflowY = 'auto';
+    this.el.classList.remove('compact', 'many', 'side-by-side', 'horizontal');
+
     const fonts = [...this.items.values()].map(
       (item) => Number.parseFloat(getComputedStyle(item.meaning).fontSize) || 0,
     );
-    const signature = `${width}|${maxHeight}|${fonts.join(',')}|${[...this.items]
+    const signature = `${width}|${height}|${fonts.join(',')}|${[...this.items]
       .map(([key, item]) => `${key}:${item.missileId}:${item.prompt}`)
       .join('|')}`;
     if (signature !== this.layoutSignature) {
@@ -206,57 +230,77 @@ export class MeaningRail {
       this.scrolledActive = null;
       this.el.scrollTop = 0;
       this.el.scrollLeft = 0;
-      this.el.classList.remove('compact', 'many', 'tight');
-      // Each meaning grows to its full wrapped text. Chrome counts a few px of
-      // Thai glyph ink past the line box, so give the box its scroll height.
-      // The student then reads a complete line without scrolling inside it.
-      const sizeMeanings = (): void => {
-        for (const item of this.items.values()) {
-          item.meaning.style.minHeight = '';
-          item.meaning.style.minHeight = `${item.meaning.scrollHeight}px`;
-        }
-      };
-      this.el.classList.remove('compact', 'many', 'tight');
-      // Side-by-side items must fit inside the rail. When a wrapped meaning
-      // would be taller than the capped strip, give one whole item the rail's
-      // width and scroll to the next item instead.
-      const docWidth = document?.documentElement?.clientWidth || width;
-      const docHeight = document?.documentElement?.clientHeight || viewportHeight;
-      const landscape = docWidth > docHeight;
-      const smallText = fonts.length > 0 && fonts.every((font) => font <= 20);
-      let sideBySide = smallText || docWidth >= 390 || landscape;
-      this.el.classList.toggle('side-by-side', sideBySide);
-      sizeMeanings();
-      // A wrapped side-by-side item can outgrow the strip's content box. An
-      // item taller than that box is pushed above the rail by flex-end, where
-      // no scroll can reveal it. Give one whole item the rail width instead.
-      // A landscape scene keeps side-by-side items so they stay off the card.
-      const railStyle = getComputedStyle(this.el);
-      const padding =
-        (Number.parseFloat(railStyle.paddingTop) || 0) + (Number.parseFloat(railStyle.paddingBottom) || 0);
-      const railHeight = this.el.clientHeight > 0 ? this.el.clientHeight : maxHeight;
-      const usableHeight = Math.max(0, railHeight - padding);
-      const tallest = Math.max(0, ...[...this.items.values()].map((item) => item.el.offsetHeight));
-      if (sideBySide && !landscape && tallest > usableHeight) {
-        sideBySide = false;
-        this.el.classList.remove('side-by-side');
-        sizeMeanings();
-      }
-      this.el.style.flexDirection = 'row';
-      this.el.style.justifyContent = '';
-      // max-height caps the strip; natural item height sizes it. No explicit
-      // height is written, so a fake DOM keeps the same reserve as before.
-      if (this.items.size > 1) {
-        this.el.classList.add('compact');
-        this.el.classList.toggle('many', this.items.size > 2);
-      }
-      if (this.active && this.scrolledActive !== this.active) {
-        this.items.get(this.active)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        this.scrolledActive = this.active;
-      }
     }
-    const height = Number(this.el.offsetHeight) || 0;
-    return height > 0 ? Math.ceil(height + 8) : 0;
+    this.sizeMeanings();
+    if (this.active && this.scrolledActive !== this.active) {
+      this.items.get(this.active)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      this.scrolledActive = this.active;
+    }
+    return Math.ceil(height);
+  }
+
+  /**
+   * Standalone entry used by the rail-scroll pin. It derives a strip layout from
+   * the free rectangle and keeps the horizontal layout only when a whole item
+   * cannot fit the strip. The game renderers call `place` with the shared layout;
+   * this method is not used by either game.
+   */
+  measure(free: RailRect, viewportHeight: number, minimumScene = this.minScene): number {
+    void minimumScene;
+    void this.maxFraction;
+    if (this.items.size === 0) {
+      this.el.style.display = 'none';
+      return 0;
+    }
+    const input: LayoutInput = {
+      viewport: { width: Math.max(1, free.right - free.left), height: Math.max(1, viewportHeight) },
+      hud: { left: free.left, top: 0, right: free.right, bottom: Math.max(0, free.top) },
+      card: {
+        left: free.left,
+        top: Math.max(0, free.bottom),
+        right: free.right,
+        bottom: Math.max(1, viewportHeight),
+      },
+      content: this.contentHeights(),
+      textScale: 1,
+    };
+    const layout = computeLayout(input);
+    const width = Math.max(0, layout.rail.right - layout.rail.left);
+    const height = Math.max(0, layout.rail.bottom - layout.rail.top);
+    if (width <= 0 || height <= 0) {
+      this.el.style.display = 'none';
+      return 0;
+    }
+    this.el.style.display = 'flex';
+    this.el.style.left = `${layout.rail.left - free.left}px`;
+    this.el.style.top = `${layout.rail.top}px`;
+    this.el.style.right = 'auto';
+    this.el.style.bottom = 'auto';
+    this.el.style.width = `${width}px`;
+    this.el.style.height = `${height}px`;
+    this.el.style.maxHeight = 'none';
+    this.el.style.alignItems = 'flex-start';
+    this.el.style.justifyContent = 'flex-start';
+    const horizontal = this.contentHeights().maxItemHeight > Math.max(0, height - 12);
+    this.el.style.flexDirection = horizontal ? 'row' : 'column';
+    this.el.style.overflowX = horizontal ? 'auto' : 'hidden';
+    this.el.style.overflowY = horizontal ? 'hidden' : 'auto';
+    this.el.classList.remove('compact', 'many', 'side-by-side');
+    this.el.classList.toggle('horizontal', horizontal);
+    const fonts = [...this.items.values()].map(
+      (item) => Number.parseFloat(getComputedStyle(item.meaning).fontSize) || 0,
+    );
+    const signature = `${width}|${height}|${horizontal}|${fonts.join(',')}|${[...this.items]
+      .map(([key, item]) => `${key}:${item.missileId}:${item.prompt}`)
+      .join('|')}`;
+    if (signature !== this.layoutSignature) {
+      this.layoutSignature = signature;
+      this.scrolledActive = null;
+      this.el.scrollTop = 0;
+      this.el.scrollLeft = 0;
+    }
+    this.sizeMeanings();
+    return Math.ceil(height);
   }
 
   clear(): void {

@@ -37,12 +37,11 @@ import { SCENE_LAYOUT } from '../view/scene.js';
 import { nextCommand } from '../qc/bot.js';
 import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
 import { MissileStage2D } from './scene2d.js';
-import { MeaningRail, MIN_SCENE_SHARE } from '../view/meaning-rail.js';
+import { MeaningRail } from '../view/meaning-rail.js';
+import { computeLayout, MIN_MAGE_PX } from '../view/layout.js';
 import { layoutBadge, type Box } from '../view/tag-layout.js';
 import '../view/magic-defense.css';
 import './magic-defense-2d.css';
-
-const MIN_MAGE_PX = 24;
 
 const SFX: Record<Sfx, string> = {
   pick: 'tap',
@@ -107,12 +106,34 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const top = 66;
     const battle: Rect = portrait
       ? { x: 0, y: top, width: W, height: Math.max(1, H - top - 6) }
-      : { x: 0, y: top, width: W * 0.56, height: H - top };
+      : { x: 0, y: top, width: W * 0.5, height: H - top };
     const cardArea = (): Rect => {
       const { width, height } = scene.scale;
-      return height > width
-        ? { x: 10, y: height * 0.5, width: width - 20, height: height * 0.5 - 10 }
-        : { x: width * 0.56 + 6, y: 66, width: width * 0.44 - 16, height: height - 74 };
+      /*
+       * Phaser keeps a portrait drawing buffer and fits it inside the display layer.
+       * The displayed aspect, not the buffer aspect, decides where the paper sits.
+       * Read the layer canvas (the same box the view uses to map game units to CSS
+       * px), with the window as a fallback for a fake DOM.
+       */
+      const shown =
+        typeof document !== 'undefined' && typeof document.querySelector === 'function'
+          ? document.querySelector('canvas')?.getBoundingClientRect()
+          : undefined;
+      const cssW =
+        shown && shown.width > 0 ? shown.width : typeof window !== 'undefined' ? window.innerWidth : width;
+      const cssH =
+        shown && shown.height > 0
+          ? shown.height
+          : typeof window !== 'undefined'
+            ? window.innerHeight
+            : height;
+      if (cssH >= cssW) return { x: 10, y: height * 0.5, width: width - 20, height: height * 0.5 - 10 };
+      /*
+       * Landscape: the rail is the right column of the displayed viewport. Keep
+       * the paper inside the left half of the buffer so its rendered box and its
+       * native answers clear the column at every landscape width.
+       */
+      return { x: 6, y: height * 0.5, width: Math.min(width * 0.52, 250), height: height * 0.5 - 10 };
     };
     scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.sunset.skyHorizon);
     // A missing avatar sheet selects a neutral silhouette; healthy sheets keep the real texture.
@@ -229,7 +250,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     let place = '';
     let hearts = '';
     const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
-    const card = new Card2D(scene, cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top', 18_000, {
+    const card = new Card2D(scene, cardArea, () => audio.play('tap'), 'bottom', 18_000, {
       nativeAnswers: true,
     });
     cardRef = card;
@@ -367,12 +388,15 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
 
     // ---------------------------------------------------------------- frames and the QC hook
     let last = 0;
-    let sceneHeightGame = battle.height;
     frame = (time: number) => {
       const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
       last = time;
       stage.update(dt);
-      const canvasRect = scene.game.canvas.getBoundingClientRect();
+      // The game canvas is FIT-letterboxed; the DOM rail and badges live in the
+      // full game layer. Use the layer's canvas rect (the first canvas in the
+      // demo) so CSS px map to the same viewport the player and the tests see.
+      const viewCanvas = document.querySelector('canvas') ?? scene.game.canvas;
+      const canvasRect = viewCanvas.getBoundingClientRect();
       const parentRect = canvasParent.getBoundingClientRect();
       const offsetX = canvasRect.left - parentRect.left;
       const offsetY = canvasRect.top - parentRect.top;
@@ -391,54 +415,66 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         right: rect.right - parentRect.left,
         bottom: rect.bottom - parentRect.top,
       });
-      const railRect = cssRect(battle);
       const controlBoxes = [...document.querySelectorAll('.md2d-controls, .apk2d-answer')]
         .filter((element) => {
           const rect = element.getBoundingClientRect();
           return rect.width > 0 && rect.height > 0;
         })
         .map((element) => boxOf(element.getBoundingClientRect()));
-      // The paper card is drawn on the canvas, so its instruction and prompt
-      // have no DOM box. The full rendered card bounds are the bottom keep-out:
-      // the rail must stop above the whole card, not only above its buttons.
-      const cardCss = cssRect(cardArea());
-      const cardBox: Box = {
-        left: cardCss.x,
-        top: cardCss.y,
-        right: cardCss.x + cardCss.width,
-        bottom: cardCss.y + cardCss.height,
-      };
-      const overlapsWidth = (box: Box): boolean =>
-        box.left < railRect.x + railRect.width && box.right > railRect.x;
-      const topBoxes = controlBoxes.filter((box) => overlapsWidth(box) && box.bottom <= railRect.y + 32);
-      const bottomBoxes = [
-        ...controlBoxes.filter((box) => overlapsWidth(box) && box.top >= railRect.y + 32),
-        cardBox,
-      ];
-      const freeTop = Math.max(railRect.y, ...topBoxes.map((box) => box.bottom + 4));
-      const freeBottom = Math.min(railRect.y + railRect.height, ...bottomBoxes.map((box) => box.top - 4));
-      const free: Box = {
-        left: railRect.x,
-        top: freeTop,
-        right: railRect.x + railRect.width,
-        bottom: Math.max(freeTop + 32, freeBottom),
-      };
-      const available = Math.max(0, free.bottom - free.top);
-      const mageHeights = stage.mageRects().map((rect) => rect.height * scaleY);
-      const smallestMage = Math.min(...mageHeights);
-      const mageScene = smallestMage > 0 ? (sceneHeightGame * scaleY * MIN_MAGE_PX) / smallestMage : 0;
-      const minimumScene = Math.max(available * MIN_SCENE_SHARE, mageScene);
-      const reserved = rail.measure(free, parentRect.height, minimumScene);
-      const sceneCss: Box = { ...free, bottom: Math.max(free.top + 32, free.bottom - reserved) };
+
+      // Inputs to the one layout function. All rectangles are canvas-relative CSS px.
+      const controlsRect = document.querySelector('.md2d-controls')?.getBoundingClientRect();
+      const hudBottom = controlsRect ? Math.max(0, controlsRect.bottom - canvasRect.top) : top;
+      // The paper is drawn on the canvas. Card2D.fit() moves its container to the
+      // actual top and draws it `y` (content height) tall. Read that rendered box,
+      // never the nominal half-screen area.
+      const paper = card as unknown as { box: { x: number; y: number } | null; y: number };
+      const nominal = cardArea();
+      const paperHeight = typeof paper.y === 'number' && paper.y > 0 ? paper.y : nominal.height;
+      const cardBox: Box | null = paper.box
+        ? {
+            left: paper.box.x * scaleX,
+            top: paper.box.y * scaleY,
+            right: (paper.box.x + nominal.width) * scaleX,
+            bottom: (paper.box.y + paperHeight) * scaleY,
+          }
+        : null;
+      // The native answers are part of the rendered paper keep-out. A FIT canvas
+      // can leave them wider than the paper after a resize, so use their real box
+      // when the shared layout places the side rail column.
+      const answerNodes =
+        typeof document !== 'undefined' && typeof document.querySelectorAll === 'function'
+          ? document.querySelectorAll<HTMLElement>('.apk2d-answer')
+          : [];
+      const answerRights = [...answerNodes]
+        .filter((button) => {
+          const r = button.getBoundingClientRect();
+          return r.width > 0 && r.height > 0 && getComputedStyle(button).display !== 'none';
+        })
+        .map((button) => button.getBoundingClientRect().right);
+      const keepOut: Box | null = cardBox
+        ? { ...cardBox, right: Math.max(cardBox.right, ...answerRights) }
+        : null;
+      const fonts = [...document.querySelectorAll<HTMLElement>('.md-rail-item .md-meaning')]
+        .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) || 0)
+        .filter((px) => px > 0);
+      const textScale = fonts.length > 0 ? Math.max(1, Math.min(2, fonts[0]! / 18)) : 1;
+      const layout = computeLayout({
+        viewport: { width: canvasRect.width, height: canvasRect.height },
+        hud: { left: 0, top: 0, right: canvasRect.width, bottom: hudBottom },
+        card: keepOut,
+        content: rail.contentHeights(),
+        textScale,
+      });
+      rail.place(layout, { left: parentRect.left, top: parentRect.top });
       const sceneGame: Rect = {
-        x: (sceneCss.left - offsetX) / Math.max(0.0001, scaleX),
-        y: (sceneCss.top - offsetY) / Math.max(0.0001, scaleY),
-        width: (sceneCss.right - sceneCss.left) / Math.max(0.0001, scaleX),
-        height: (sceneCss.bottom - sceneCss.top) / Math.max(0.0001, scaleY),
+        x: layout.scene.left / Math.max(0.0001, scaleX),
+        y: layout.scene.top / Math.max(0.0001, scaleY),
+        width: (layout.scene.right - layout.scene.left) / Math.max(0.0001, scaleX),
+        height: (layout.scene.bottom - layout.scene.top) / Math.max(0.0001, scaleY),
       };
       stage.setArea(sceneGame);
       stage.fitMages(MIN_MAGE_PX / Math.max(0.0001, scaleY));
-      sceneHeightGame = sceneGame.height;
       const sceneRect = cssRect(sceneGame);
       const sceneBox: Box = {
         left: sceneRect.x,

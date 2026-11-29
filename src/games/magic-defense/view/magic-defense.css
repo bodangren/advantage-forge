@@ -3,13 +3,16 @@
   position: absolute;
   z-index: 8;
   display: flex;
+  flex-direction: column;
   flex-wrap: nowrap;
-  align-items: flex-end;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 4px;
   box-sizing: border-box;
   margin: 0;
   padding: 4px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior: contain;
   border: 2px solid rgba(184, 140, 255, 0.8);
   border-radius: 12px;
@@ -19,19 +22,19 @@
   scrollbar-width: thin;
 }
 /*
- * One item fills the rail's width. The rail scrolls horizontally to reach the
- * other meanings, so no item clips its own text. Items align to the bottom: a
- * long meaning grows upward instead of into the answer card below the rail.
+ * One item is one full-width row. A meaning wraps inside its own box and the
+ * rail scrolls vertically, so every meaning stays whole and reachable. Items
+ * align to the top: no tall item can be pushed above the rail by flex-end.
  */
 .md-rail-item {
   position: relative;
   display: flex;
   flex: 0 0 auto;
-  width: calc(100% - 2px);
+  width: 100%;
   align-items: flex-start;
   gap: 5px;
   box-sizing: border-box;
-  min-width: 96px;
+  min-width: 0;
   max-width: none;
   min-height: 0;
   padding: 1px 3px;
@@ -87,40 +90,13 @@
 .md-rail-item.right {
   border-color: #2fa84f;
 }
-/* A crowded rail scrolls to the next whole meaning; items never clip inside. */
-.md-rail.compact {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-}
-.md-rail.compact .md-rail-item,
-.md-rail.compact.many .md-rail-item {
+/* The standalone rail-scroll pin keeps a horizontal row when a whole item
+   cannot fit its strip; the game rail always uses the vertical layout above. */
+.md-rail.horizontal .md-rail-item {
   flex: 0 0 auto;
   width: calc(100% - 2px);
-  min-width: 0;
-  max-width: none;
-  min-height: 0;
   height: auto;
-  padding: 1px 3px;
   gap: 3px;
-}
-/* A roomy viewport fits every whole meaning at once; a tight phone scrolls. */
-.md-rail.side-by-side .md-rail-item,
-.md-rail.compact.side-by-side .md-rail-item {
-  flex: 1 1 0;
-  width: auto;
-  min-width: 96px;
-}
-.md-rail.compact .md-marker {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 2px;
-  font-size: 11px;
-}
-.md-rail.compact .md-active-mark {
-  position: absolute;
-  top: 1px;
-  right: 2px;
-  font-size: 11px;
 }
 .md-badge {
   position: absolute;
@@ -170,6 +146,36 @@
 .apk3d-layer.md-game {
   overflow: hidden;
   overflow: clip;
+}
+/*
+ * The paper stays compact in portrait. A short card leaves enough free height
+ * for the 55% scene share and a rail tall enough to hold a whole wrapped
+ * meaning at the 150% text floor. The card scrolls inside when text is long.
+ */
+.apk3d-layer.md-game .card {
+  min-height: 30%;
+  max-height: 38%;
+}
+/*
+ * In a playable landscape viewport the rail is the right side column, so the
+ * answer card moves to the bottom-left. It never overlaps the rail column and
+ * the scene keeps the left region above it.
+ */
+@media (orientation: landscape) {
+  .apk3d-layer.md-game .card {
+    left: 8px;
+    right: auto;
+    top: auto;
+    bottom: 8px;
+    width: min(44vw, 460px);
+    min-height: 0;
+    max-height: 52%;
+    border-radius: 24px;
+    transform: translateX(-110%);
+  }
+  .apk3d-layer.md-game .card.on {
+    transform: translateX(0);
+  }
 }
 .status .md-castles b {
   white-space: nowrap;
