@@ -53,7 +53,7 @@ Phase 1 gates:
 
 ## Phase 2: The Thai primary classroom
 
-- [ ] Task: Build the classroom shell from rank 3 of `docs/storytime-settings.md` and the candidate
+- [~] Task: Build the classroom shell from rank 3 of `docs/storytime-settings.md` and the candidate
   mockup `out/a25-mockups/3-thai-classroom-c1.png`. The kit holds a louvre window wall, ceiling fans,
   a whiteboard, a low desk with a chair, a cork board, a flag on a pole, and a low open shelf.
   `scripts/design-classroom.mjs` uses the kit. (Fable, Chibi Sprouts item 1.)
