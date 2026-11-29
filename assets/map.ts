@@ -100,6 +100,7 @@ export default defineAsset({
   detail: 0.003,
   reference: 'docs/item-mockups/map-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'offhand', frame: 'body', origin: [0, 0.02, 0], rotate: [0, 90, 0], fitScale: 2.2222, offset: [0.05, 0, 0] },
 
   build(k) {
     const sheet = sdf

@@ -21,6 +21,7 @@ export default defineAsset({
   detail: 0.003,
   reference: 'docs/item-mockups/horn-mock.jpg',
   texture: { size: 512 },
+  equip: { slot: 'mainhand', frame: 'body', fitScale: 2.2222, origin: [0, 0.09, 0] },
 
   build(k) {
     const body = sdf.chain(

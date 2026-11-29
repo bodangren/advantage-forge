@@ -47,6 +47,7 @@ export default defineAsset({
   detail: 0.005,
   reference: 'docs/item-mockups/belt-pouch-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'waist', fitScale: 2, origin: [0, 0.16, 0], offset: [0, -0.02, 0.14] },
 
   build(k) {
     const body = sdf.extrude(profile.rect([W, H], 0.07), D, 0.016).at(0, H / 2, 0);

@@ -19,6 +19,7 @@ export default defineAsset({
   detail: 0.005,
   reference: 'docs/hero-mockups/bard_001.jpg',
   texture: { size: 512 },
+  equip: { slot: 'offhand', frame: 'body', origin: [0, 0.144, 0], rotate: [0, 90, 0], fitScale: 2.2222, offset: [0.03, 0, 0], displayOnly: ['strings'] },
 
   build(k) {
     addPart(k, bardLute(), { pose: (s) => s.rotateZ(90).at(0, BOWL_BACK, 0), bones: null });

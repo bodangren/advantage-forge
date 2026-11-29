@@ -41,6 +41,7 @@ export default defineAsset({
   detail: 0.005,
   reference: 'docs/item-mockups/backpack-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'back', fitScale: 2, origin: [0, 0.5, -0.122], rotate: [0, 180, 0], offset: [0, -0.05, -0.12] },
 
   build(k) {
     // ------------------------------------------------------------------ canvas body

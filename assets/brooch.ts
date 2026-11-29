@@ -15,6 +15,7 @@ export default defineAsset({
   detail: 0.004,
   reference: 'docs/item-mockups/brooch-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'chest', fitScale: 2, origin: [0, 0.01, 0], offset: [0, 0.25, 0.105] },
   build(k) {
     // Gold base: flat disc + small clasp bump on the back.
     const disc = sdf.cylinder(0.04, 0.007, 0.0035).at(0, 0.0035, 0);

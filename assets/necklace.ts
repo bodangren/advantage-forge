@@ -12,6 +12,7 @@ export default defineAsset({
   detail: 0.0025,
   reference: 'docs/item-mockups/necklace-mock.jpg',
   texture: { size: 512 },
+  equip: { slot: 'chest', fitScale: 1, origin: [0, 0.01, 0], rotate: [90, 0, 0], offset: [0, 0.2, 0.12] },
 
   build(k) {
     const beads = [];
