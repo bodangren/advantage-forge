@@ -82,9 +82,13 @@ Phase 1 gates:
 
 ## Phase 3: The bookcase
 
-- [~] Task: Reduce the `bookcase` asset for real-time use. It holds 139,036 triangles now. Beveled box
+- [x] Task: Reduce the `bookcase` asset for real-time use. It holds 139,036 triangles now. Beveled box
   shelves and books grouped by row cut the count. The spine colours bake into one strip. The
   close-shot mesh stays. (Fable, quick win 10; Astra, 3D asset notes.)
+  *Commit: `1078ad47`.*
+  *Before: `out/sprouts-classroom-review/phase3/before/classroom-full-bookcase.png`; asset `out/bookcase/render.png` at 139,036 triangles.*
+  *After: `out/sprouts-classroom-review/phase3/after/classroom-lite.png`, `still-005.00.png`; asset `out/bookcase-lite/render.png` at 2,020 triangles.*
+  *Check: 98.5 % fewer triangles (139,036 to 2,020). One 512 px strip carries the spine colours; six protruding books per row keep the silhouette. The close-shot `bookcase` source is unchanged.*
 
 ## Phase 4: The report
 
