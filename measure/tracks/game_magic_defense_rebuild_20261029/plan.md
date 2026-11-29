@@ -1491,6 +1491,61 @@ frames, updates the design, and sends the report.
     was written last and verifies all six hashes.
     The structural doctor keeps the unrelated broken archive link and stale generated facts.
     No task changed to `[b]`. The PM-report task stays `[ ]`.
+- [~] Task: Build the layout spec in 3D and 2D (A-R18-2D-CARD, A-R18-TIGHT-RAIL, A-R19-2D-LANDSCAPE, A-R17-SCENE, C-R17-1, C-R18-1, C-R19-1) (Green). Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, and this plan. Build the one layout spec below in both renderers so one layout replaces the round-by-round patches. Keep every committed Red test unchanged, including the new `views-layout-spec.test.ts`. The Phase 1 core stays unchanged. Run `VIEW_TEST_COMMAND`, the wider command, the type check, and live checks at every spec size; record the evidence here.
+  - Red evidence (2026-11-30, role `measure-mid-red`, role base `28b148dd`, phase base `8e5e893d`). Test commit follows; it holds only the owned test paths and this plan. No file in `src/`, `scripts/`, or `assets/` changes.
+  - New pin `tests/games/magic-defense/views-layout-spec.test.ts`: one layout-spec case per renderer walking every screen class on one mounted longest-card crowded page (320x480 @100, 320x568 @150, 390x844 @150, 844x390 @100, 1280x720 @100, cover 568x320 with resume): scene share >= 55% of the free height, mages >= 24 px fully below the HUD and above the rail (portrait) or left of the rail column (wide), rail and items 0 px overlap with the rendered card, HUD controls, and mages, every meaning fully visible inside its item and reachable inside the rail visible box by vertical rail scroll, Thai >= 11 px, 2D landscape scene not collapsed, cover fills/inert/resumes.
+  - Fixed the nominal-card oracle in `views-rail-scene.test.ts` and `views-rail-tall-card.test.ts` (2D samplers read the drawn paper box now: container position plus paper width and content height through the FIT scale) and added the rail-visible-box reveal to the tall-card contract (an item taller than the rail viewport fails, since no vertical scroll can reveal it).
+  - Failing-first runs (each through the heavy runner, `--maxWorkers=1`; every failure an `AssertionError`, no `TypeError`/timeout/collection error; only the listed files fail):
+  - `views-layout-spec.test.ts` exit 1, 2 failed (3D: longest active item stands above the portrait rail / rail not a side column in wide; 2D: 12 px rail and collapsed scene in landscape, clipped meanings in portrait).
+  - `views-rail-tall-card.test.ts` exit 1, 2 failed (3D and 2D longest active items leave the rail visible box after a vertical scroll).
+  - `views-rail-scene.test.ts` exit 1, 1 failed 3 passed (2D crowded 320x568 @150: scene 43.1% of 357.4 px free, below the 55% floor with the rendered card; the three 3D guards hold).
+  - `VIEW_TEST_COMMAND` exit 1: `Test Files 3 failed, 25 passed (28)`, `Tests 5 failed, 409 passed (414)`. Raw log: `measure/runs/game_magic_defense_rebuild_20261029/red-layout-view.log` (untracked).
+  - Prettier check exit 0 on all touched test files. Type check exit 2 with 51 total diagnostics (the Red baseline) and 0 owned diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`. Raw log: `measure/runs/game_magic_defense_rebuild_20261029/red-layout-tsc.log` (untracked).
+
+### Layout spec (orchestrator decision 2026-11-30)
+
+One layout for all screen classes and both renderers (3D three.js, 2D Phaser). Sizes name CSS px viewports; text scales 100% and 150% apply where listed. Kept decisions: scene >= 55% of the free height, mages >= 24 CSS px, Thai >= 11 CSS px, 320x568 floor for 150% text (320x480 at 100% only), turn cover below 380 px height. The rendered card is always a hard keep-out: the 3D `.card.on` border box from `getBoundingClientRect`, the 2D paper box (paper container position plus paper width and content height, mapped with the same FIT scale the view uses for its badges). A rail, item, mage, or badge that overlaps the rendered card by more than 0.5 px fails the contract.
+
+Portrait phone: 320x480 @100 only; 320x568, 360x640, 390x844 @100 and @150.
+
+| Zone | 3D | 2D |
+| --- | --- | --- |
+| Top HUD band | Status row (place, castles, storm, Story, Sound), full width, ~50 px tall. | Control row (`.md2d-controls`), full width, ~50 px tall. |
+| Scene rect | HUD bottom to rail top. Height >= 55% of the free height (free = viewport height minus HUD height minus rendered card height). | Same rows; the battle canvas fills the same scene rect. |
+| Mages | Every mage >= 24 px tall, fully below the HUD bottom and fully above the rail top. | Same, measured from the sprite bounds in CSS px. |
+| Rail rect | Bottom strip: rail top to rendered card top. Max rail height = free height minus the 55% scene floor. | Same strip above the rendered paper top. |
+| Card rect | Rendered `.card.on` border box. 0 px overlap with rail, items, mages, badges. | Rendered paper box. 0 px overlap with rail, items, mages, badges. |
+| Long meaning | The item wraps to more lines inside itself (no mid-word break); the item height never exceeds the rail content height; the rail scrolls vertically so every meaning reaches the visible box; never clip inside an item. | Same. |
+
+Landscape phone above the cover: 844x390 @100 and @150.
+
+| Zone | 3D | 2D |
+| --- | --- | --- |
+| Top HUD band | Status row, full width, ~50 px tall. | Control row, full width, ~50 px tall. |
+| Scene rect | Left region from HUD bottom to viewport bottom (full free height >= 55% of viewport minus HUD). | Same; the battle canvas keeps the full free height, never the 32 px fallback. |
+| Mages | Every mage >= 24 px tall, fully below the HUD bottom, right edge left of the rail column. | Same, measured from the sprite bounds in CSS px. |
+| Rail rect | Side column on the right (rail left edge at or right of 56% viewport width), HUD bottom to viewport bottom. A bottom strip would starve the scene, so the rail never spans the bottom here. | Same column; the column keeps clear of the right-side answer card. |
+| Card rect | Rendered `.card.on` border box, 0 px keep-out as above. | Rendered paper box, 0 px keep-out as above. |
+| Long meaning | Same wrap-and-vertical-scroll contract inside the column. | Same. |
+
+Desktop/tablet: 1280x720 @100 and @150.
+
+| Zone | 3D | 2D |
+| --- | --- | --- |
+| Top HUD band | Status row, full width, ~50 px tall. | Control row, full width, ~50 px tall. |
+| Scene rect | Left region, full free height. | Same; battle canvas keeps the free height. |
+| Mages | >= 24 px, below HUD, left of the rail column. | Same in CSS px. |
+| Rail rect | Side column on the right (rail left edge at or right of 56% viewport width), HUD bottom to viewport bottom. | Same column, clear of the answer card. |
+| Card rect | Rendered `.card.on` border box, 0 px keep-out. | Rendered paper box, 0 px keep-out. |
+| Long meaning | Same wrap-and-vertical-scroll contract inside the column. | Same. |
+
+Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any text scale).
+
+| Zone | 3D | 2D |
+| --- | --- | --- |
+| Cover | The kit turn cover fills the viewport, names the turn for screen readers, pauses the game, and keeps every control under it inert. | Same. |
+| Resume | Rotating back to a playable size hides the cover, restores input, and places tags as a fresh mount. | Same. |
+
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.

@@ -24,9 +24,10 @@ import { checkRailFrame, type Box, type RailSample } from './rail-frame-check.js
  * Portrait 150% text starts at 320x568 (smallest iOS 15 phone); 320x480 stays
  * at 100% only.
  *
- * A-R18-2D-CARD: the 2D sampler reads the full rendered card bounds through
- * the live Card2D `area()` (game px mapped with the same FIT scale the view
- * uses for its badges), so the rail-to-card checks cannot pass vacuously.
+ * A-R18-2D-CARD: the 2D sampler reads the full rendered paper bounds (the
+ * paper container position plus paper width and content height, mapped with
+ * the same FIT scale the view uses for its badges), so the rail-to-card
+ * checks cannot pass vacuously.
  * Whole meanings (b) stay with views-rail-scroll.test.ts; the tallest card
  * (c) stays with views-rail-tall-card.test.ts.
  *
@@ -435,19 +436,25 @@ async function sampleScene2D(page: Page): Promise<ScenePin> {
     ' const topHud = [...document.querySelectorAll(".md2d-controls")].filter(visible)' +
     ' .map((e) => boxOf(e.getBoundingClientRect()));' +
     ' const card2d = window.__mdScenePinCard;' +
-    ' const cardArea = card2d && typeof card2d.area === "function" ? card2d.area() : null;' +
+    ' const cardNominal = card2d && typeof card2d.area === "function" ? card2d.area() : null;' +
     ' const canvas = document.querySelector("canvas");' +
     ' const canvasBox = canvas ? boxOf(canvas.getBoundingClientRect()) : null;' +
     ' const hook0 = window.__apk3dView2d;' +
     ' let cardBox = null;' +
-    ' if (cardArea && canvas && hook0 && typeof hook0.size === "function") {' +
+    ' if (cardNominal && card2d && card2d.box && canvas && hook0 && typeof hook0.size === "function") {' +
     ' const canvasRect0 = canvas.getBoundingClientRect();' +
     ' const size0 = hook0.size();' +
     ' const sx = canvasRect0.width / Math.max(1, size0.width);' +
     ' const sy = canvasRect0.height / Math.max(1, size0.height);' +
-    ' cardBox = { left: canvasRect0.left + cardArea.x * sx, top: canvasRect0.top + cardArea.y * sy,' +
-    ' right: canvasRect0.left + (cardArea.x + cardArea.width) * sx,' +
-    ' bottom: canvasRect0.top + (cardArea.y + cardArea.height) * sy }; }' +
+    // The rendered paper: fit() moves the paper container to its actual top
+    // and draws it contentHeight tall, so the nominal half-screen area
+    // overstates the keep-out. Read the drawn box, not the nominal area.
+    ' const renderedW = cardNominal.width;' +
+    ' const renderedH = typeof card2d.y === "number" ? card2d.y : cardNominal.height;' +
+    ' const bx = card2d.box.x; const by = card2d.box.y;' +
+    ' cardBox = { left: canvasRect0.left + bx * sx, top: canvasRect0.top + by * sy,' +
+    ' right: canvasRect0.left + (bx + renderedW) * sx,' +
+    ' bottom: canvasRect0.top + (by + renderedH) * sy }; }' +
     ' const answers = [...document.querySelectorAll(".apk2d-answer")].filter(visible)' +
     ' .map((e) => boxOf(e.getBoundingClientRect()));' +
     ' const texts = cardBox ? [cardBox] : [];' +

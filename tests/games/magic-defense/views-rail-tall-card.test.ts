@@ -15,9 +15,12 @@ import { checkRailFrame, type Box, type RailSample } from './rail-frame-check.js
  * area keeps at least 55% of the free height and every mage still draws at
  * least 24 CSS px, at 320x568 @ 150% and 360x640 @ 150%, crowded, in 3D and
  * in 2D. The rail and every rail item keep 0 px overlap with the full
- * rendered card, and every rail item shows its whole meaning
+ * rendered card (the 2D sampler reads the drawn paper box, not the nominal
+ * half-screen area), and every rail item shows its whole meaning
  * (scrollHeight <= clientHeight + 1, scrollWidth <= clientWidth + 1,
- * Thai >= 11 px).
+ * Thai >= 11 px). Whole-meaning reachability inside the rail's own visible
+ * box is pinned by views-layout-spec.test.ts; this file keeps the scene
+ * share and the card keep-out against the rendered bounds.
  *
  * At the role base these cases fail below with an AssertionError: in 3D every
  * rail item clips its meaning inside a short grid row (105-233 px of text
@@ -511,19 +514,25 @@ async function sampleTall2D(page: Page): Promise<TallPin> {
     ' const topHud = [...document.querySelectorAll(".md2d-controls")].filter(visible)' +
     ' .map((e) => boxOf(e.getBoundingClientRect()));' +
     ' const card2d = window.__mdTallPinCard;' +
-    ' const cardArea = card2d && typeof card2d.area === "function" ? card2d.area() : null;' +
+    ' const cardNominal = card2d && typeof card2d.area === "function" ? card2d.area() : null;' +
     ' const canvas = document.querySelector("canvas");' +
     ' const canvasBox = canvas ? boxOf(canvas.getBoundingClientRect()) : null;' +
     ' const hook0 = window.__apk3dView2d;' +
     ' let cardBox = null;' +
-    ' if (cardArea && canvas && hook0 && typeof hook0.size === "function") {' +
+    ' if (cardNominal && card2d && card2d.box && canvas && hook0 && typeof hook0.size === "function") {' +
     ' const canvasRect0 = canvas.getBoundingClientRect();' +
     ' const size0 = hook0.size();' +
     ' const sx = canvasRect0.width / Math.max(1, size0.width);' +
     ' const sy = canvasRect0.height / Math.max(1, size0.height);' +
-    ' cardBox = { left: canvasRect0.left + cardArea.x * sx, top: canvasRect0.top + cardArea.y * sy,' +
-    ' right: canvasRect0.left + (cardArea.x + cardArea.width) * sx,' +
-    ' bottom: canvasRect0.top + (cardArea.y + cardArea.height) * sy }; }' +
+    // The rendered paper: fit() moves the paper container to its actual top
+    // and draws it contentHeight tall, so the nominal half-screen area
+    // overstates the keep-out. Read the drawn box, not the nominal area.
+    ' const renderedW = cardNominal.width;' +
+    ' const renderedH = typeof card2d.y === "number" ? card2d.y : cardNominal.height;' +
+    ' const bx = card2d.box.x; const by = card2d.box.y;' +
+    ' cardBox = { left: canvasRect0.left + bx * sx, top: canvasRect0.top + by * sy,' +
+    ' right: canvasRect0.left + (bx + renderedW) * sx,' +
+    ' bottom: canvasRect0.top + (by + renderedH) * sy }; }' +
     ' const answers = [...document.querySelectorAll(".apk2d-answer")].filter(visible)' +
     ' .map((e) => boxOf(e.getBoundingClientRect()));' +
     ' const texts = cardBox ? [cardBox] : [];' +
@@ -702,6 +711,60 @@ async function runTallSize(
   ).toBe(true);
   const pin = renderer === 'three' ? await sampleTall3D(page) : await sampleTall2D(page);
   checkTallCard(pin, viewport, label, failures);
+  // A-R18-TIGHT-RAIL / C-R18-1: an internal scrollHeight check passes while
+  // the item itself stands above the rail (flex-end pushes a tall whole-width
+  // item past the rail top, where no scroll reveals it). Scroll each item to
+  // the rail top with a vertical rail scroll and require its rendered box to
+  // sit fully inside the rail visible box. A rail that only scrolls
+  // horizontally fails here, which is the defect this pin keeps failing.
+  for (const item of pin.items) {
+    const id = `${label} marker "${item.marker}"`;
+    const after = await page
+      .evaluate((wanted: string) => {
+        const rail = document.querySelector('.md-rail') as HTMLElement | null;
+        const el = [...document.querySelectorAll('.md-rail-item')].find(
+          (node) => node.getAttribute('data-marker') === wanted,
+        ) as HTMLElement | undefined;
+        if (!rail || !el) return null;
+        const boxOf = (r: DOMRect) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+        rail.scrollTop += el.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+        const railBox = boxOf(rail.getBoundingClientRect());
+        const itemBox = boxOf(el.getBoundingClientRect());
+        return {
+          railBox,
+          itemBox,
+          railClientHeight: rail.clientHeight,
+          railClientWidth: rail.clientWidth,
+          itemHeight: el.getBoundingClientRect().height,
+        };
+      }, item.marker)
+      .catch(() => null);
+    expect(after, `${id}: the rail item is gone after the vertical scroll (labeled flag)`).not.toBeNull();
+    if (!after) continue;
+    const height = after.itemBox.bottom - after.itemBox.top;
+    if (!(height <= after.railClientHeight + 1)) {
+      failures.push(
+        `${id} stands ${height.toFixed(1)} px tall in a ${after.railClientHeight.toFixed(1)} px rail viewport,` +
+          ` so a vertical rail scroll can never reveal the whole meaning (A-R18-TIGHT-RAIL, C-R18-1)`,
+      );
+      continue;
+    }
+    for (const [edge, got, want] of [
+      ['top', after.itemBox.top, after.railBox.top],
+      ['bottom', after.itemBox.bottom, after.railBox.bottom],
+      ['left', after.itemBox.left, after.railBox.left],
+      ['right', after.itemBox.right, after.railBox.right],
+    ] as const) {
+      const ok = edge === 'top' || edge === 'left' ? got >= want - 1 : got <= want + 1;
+      if (!ok) {
+        failures.push(
+          `${id} still leaves the rail visible box after a vertical scroll` +
+            ` (${edge} ${got.toFixed(1)} vs rail ${want.toFixed(1)}; A-R18-TIGHT-RAIL, C-R18-1)`,
+        );
+        break;
+      }
+    }
+  }
 }
 
 it('the tallest card keeps the scene share in 3D', async () => {
