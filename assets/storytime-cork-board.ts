@@ -88,9 +88,9 @@ export default defineAsset({
       sdf.box([0.018, 0.16, 0.012], 0.003).at(-0.3, 0.7, FRONT + 0.014),
       ...Array.from({ length: 5 }, (_, i) => {
         const a = (i * Math.PI * 2) / 5;
-        return sdf.sphere(0.045).scale(1, 0.55, 0.3).at(-0.3 + Math.cos(a) * 0.055, 0.81 + Math.sin(a) * 0.055, FRONT + 0.014);
+        return sdf.sphere(0.045).scale([1, 0.55, 0.3]).at(-0.3 + Math.cos(a) * 0.055, 0.81 + Math.sin(a) * 0.055, FRONT + 0.014);
       }),
-      sdf.sphere(0.035).scale(1, 1, 0.3).at(-0.3, 0.81, FRONT + 0.02),
+      sdf.sphere(0.035).scale([1, 1, 0.3]).at(-0.3, 0.81, FRONT + 0.02),
     );
     k.body('flower-drawing', flower, { color: GREEN, roughness: 0.9, detail: 0.006, maxTriangles: 500 });
 
