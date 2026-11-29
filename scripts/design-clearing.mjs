@@ -32,7 +32,7 @@ put('fallen-log', -2.0, -1.8, { yaw: 85, scale: 0.9 });
 put('tree-stump', -0.4, 1.9, { yaw: 20 });
 put('tree-stump', -3.6, 2.9, { yaw: 200, scale: 0.9 });
 put('stump', -0.2, -0.8, { yaw: 120 });
-put('hunter', -4.2, -0.2, { yaw: 140, scale: 1.6 });
+put('hunter', -4.2, -0.2, { yaw: 140 });
 put('log', -6.2, 0.2, { yaw: 70 });
 put('log', -6.0, 0.9, { yaw: 80, scale: 0.9 });
 for (const [x, z, a] of [[-1.2, 0.0, 30], [-3.3, 0.5, 70], [-2.1, 1.8, 150]]) put('rock-cluster', x * 1.0 - 0.0, z, { yaw: a, scale: 0.35 });
@@ -41,7 +41,7 @@ for (const [x, z, a] of [[-1.2, 0.0, 30], [-3.3, 0.5, 70], [-2.1, 1.8, 150]]) pu
 put('tent', -6.4, -3.6, { yaw: 35, scale: 1.4 });
 put('log', -4.6, -4.6, { yaw: 10 });
 put('log', -4.5, -4.2, { yaw: 15, scale: 0.9 });
-put('bush', -8.0, -2.0, { yaw: 40 });
+put('bush-lite', -8.0, -2.0, { yaw: 40 });
 put('fern', -7.8, -5.4, { yaw: 100 });
 put('fern', -4.4, -3.0, { yaw: 60 });
 put('boulder', -8.2, -4.6, { yaw: 30, scale: 0.8 });
@@ -66,10 +66,10 @@ put('boulder', 6.4, -5.2, { yaw: 120, scale: 0.7 });
 
 // --- flower patch and deer (SW of the stream) ---
 const FL = [[1.2,5.0],[2.2,4.2],[3.0,5.6],[0.8,6.4],[2.0,6.8],[3.2,3.0],[1.6,3.0],[0.0,5.2],[-0.8,6.8],[3.4,7.0]];
-FL.forEach(([x, z], i) => put('wildflowers', x, z, { yaw: i * 47, scale: 1.1 }));
-put('deer', 2.0, 5.4, { yaw: 215, scale: 1.7 });
-put('deer', 7.4, 4.6, { yaw: 120, scale: 1.2 });
-put('bush', 0.2, 4.0, { yaw: 100, scale: 0.8 });
+FL.forEach(([x, z], i) => put('wildflowers-lite', x, z, { yaw: i * 47, scale: 1.1 }));
+put('deer', 2.0, 5.4, { yaw: 215 });
+put('deer', 7.4, 4.6, { yaw: 120 });
+put('bush-lite', 0.2, 4.0, { yaw: 100, scale: 0.8 });
 
 // --- east bank: mushrooms, grass, boulders ---
 put('mushroom-cluster', 7.0, -3.4, { yaw: 30 });
@@ -104,7 +104,7 @@ for (let x = -8; x <= 8; x += 4) if (x < -4) tree(x, 6.6, 0.8);
 tree(-9.0, -7.2, 0.9); tree(9.0, -7.2, 0.9); tree(-9.0, 7.2, 0.9); tree(9.0, 7.2, 0.55);
 // inner edge dressing
 for (const [x, z] of [[-8.6,-6.8],[-3,-7.2],[2.4,-7.0],[8.6,-6.0],[8.6,6.6],[-3.8,7.0],[3.0,7.4],[-8.6,6.6],[-8.8,-1.0],[8.8,-3.0]])
-  put(rnd() < 0.5 ? 'bush' : 'bramble', x, z, { yaw: Math.floor(rnd() * 360) });
+  put(rnd() < 0.5 ? 'bush-lite' : 'bramble', x, z, { yaw: Math.floor(rnd() * 360) });
 
 // --- emit ---
 const num = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));

@@ -54,7 +54,7 @@ const camera = new THREE.PerspectiveCamera(32, 1, 0.2, 120);
  */
 const LIGHT = {
   interior: { backdrop: '#f4f1ea', sky: 0xf2f5ff, ground: 0xd9d9d2, hemi: 1.35, sun: 0xfff1dc, power: 2.2, high: [-14, 26, 19], side: [-18, 24, 14] },
-  outdoor: { backdrop: '#cfe6f4', sky: 0xd7ecff, ground: 0x6d8f45, hemi: 0.62, sun: 0xfff3df, power: 2.7, high: [-18, 32, 16], side: [-18, 32, 16] },
+  outdoor: { backdrop: '#cfe6f4', sky: 0xd7ecff, ground: 0xb49a72, hemi: 1.2, sun: 0xfff3df, power: 2.0, high: [-18, 32, 16], side: [-18, 32, 16] },
 } as const;
 const hemi = new THREE.HemisphereLight(0xf2f5ff, 0xd9d9d2, 1.35);
 scene.add(hemi);
@@ -70,6 +70,7 @@ sun.shadow.camera.near = 8;
 sun.shadow.camera.far = 80;
 sun.shadow.bias = -0.0003;
 sun.shadow.normalBias = 0.03;
+sun.shadow.radius = 2;
 scene.add(sun, sun.target);
 sun.target.position.set(0, 0, 2);
 

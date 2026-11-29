@@ -38,7 +38,7 @@ put('guard', -1.2, -1.2, 0); put('guard', 1.2, -1.2, 0);
 put('throne', 5.8, -6.6); put('rug', 5.8, -5.0, 90); put('banner', 7.0, -7.4);
 
 // Well square (NW)
-put('well', -5.6, -3.6);
+put('well-lite', -5.6, -3.6);
 put('bench', -5.6, -1.6, 90); put('lantern', -4.4, -5.6); put('lantern', -6.8, -5.6);
 put('bucket', -4.8, -3.0, 40);
 
@@ -47,7 +47,7 @@ put('longhouse', 5.6, 0, 270);
 put('barrel', 3.2, -4.2); put('crate', 3.2, 4.2, 10);
 
 // Stable corner (SE)
-put('fence', 4.5, 4.9); put('fence', 6.3, 4.9); put('fence', 3.6, 6.4, 90); put('fence', 3.6, 8.0, 90);
+put('fence-lite', 4.5, 4.9); put('fence-lite', 6.3, 4.9); put('fence-lite', 3.6, 6.4, 90); put('fence-lite', 3.6, 8.0, 90);
 put('horse', 5.0, 6.4, 270); put('horse', 6.6, 6.4, 90);
 put('water-trough', 6.0, 7.7); put('hay-bale', 4.6, 7.7); put('hay-bale', 7.0, 5.6, 90);
 
@@ -65,7 +65,7 @@ put('flag', -3.8, 8.4); put('flag', 3.8, 8.4);
 
 // Bushes outside corner towers
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-  put('bush', sx * 11.7, sz * 11.3); put('bush', sx * 10.4, sz * 11.8);
+  put('bush-lite', sx * 11.7, sz * 11.3); put('bush-lite', sx * 10.4, sz * 11.8);
 }
 
 const fmt = (p) => `  { asset: '${p.asset}', at: [${p.at.join(', ')}]${p.yaw ? `, yaw: ${p.yaw}` : ''}${p.scale ? `, scale: ${p.scale}` : ''} },`;

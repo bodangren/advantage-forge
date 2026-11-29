@@ -62,7 +62,7 @@ put('wood-log', 6.8, -2.2, { yaw: 95 }); put('wood-log', 6.9, -2.7, { yaw: 100 }
 put('bone-pile', -7.0, 0.3, { yaw: 200 });
 
 // dressing along the inside of the walls
-for (const [x, z] of [[-6, -6.4], [0.4, -6.5], [6, 6.5], [-5.5, 6.4], [7.4, -0.6]]) put('bush', x, z);
+for (const [x, z] of [[-6, -6.4], [0.4, -6.5], [6, 6.5], [-5.5, 6.4], [7.4, -0.6]]) put('bush-lite', x, z);
 
 
 // treeline outside the palisade

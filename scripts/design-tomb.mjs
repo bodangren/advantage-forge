@@ -43,9 +43,9 @@ put('torch-sconce', -6.7, -3.6, { yaw: 90 }); put('torch-sconce', 6.7, -3.6, { y
 // south entry doorway
 put('wood-door', -4, 6.9, { scale: 1.6, yaw: 180 });
 // mummy group A (east) and group B (south-centre)
-[[4.4, 0.8, 250], [5.5, 1.9, 260], [4.2, 2.6, 280]].forEach(([x, z, y]) => put('mummy', x, z, { yaw: y, scale: 1.2 }));
+[[4.4, 0.8, 250], [5.5, 1.9, 260], [4.2, 2.6, 280]].forEach(([x, z, y]) => put('mummy', x, z, { yaw: y }));
 put('urn', 5.6, 0.2); put('urn', 3.5, 1.6, { yaw: 40 }); put('jar', 5.8, 3.2);
-[[1.4, 3.6, 200], [2.6, 4.4, 160]].forEach(([x, z, y]) => put('mummy', x, z, { yaw: y, scale: 1.2 }));
+[[1.4, 3.6, 200], [2.6, 4.4, 160]].forEach(([x, z, y]) => put('mummy', x, z, { yaw: y }));
 put('urn', 0.6, 4.6); put('urn', 3.5, 3.4, { yaw: 70 }); put('jar', 1.5, 4.9);
 put('treasure-chest', 5.6, 4.6, { yaw: 240 }); put('gold-pile', 4.6, 4.9, { scale: 0.9 });
 // west vigil

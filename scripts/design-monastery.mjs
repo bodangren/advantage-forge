@@ -40,22 +40,22 @@ for (const x of [-3, 3]) { put('column', x, 4); put('column', x, -4); }
 put('column', -1, 4); put('column', 1, 4);
 
 // --- focal well on the path crossing, beds in the grass quadrants
-put('well', 0, -1);
+put('well-lite', 0, -1);
 for (const [x, z] of [[-3, -3], [3, -3], [-3, 2], [3, 2]]) put('garden-bed', x, z);
 for (const [x, z] of [[-3, -2.1], [3, -2.1], [-3, 3.1], [3, 3.1]]) put('garden-bed', x, z);
-for (const [x, z] of [[-1.5, 2.6], [1.5, 2.6]]) put('bush', x, z, { scale: 0.8 });
+for (const [x, z] of [[-1.5, 2.6], [1.5, 2.6]]) put('bush-lite', x, z, { scale: 0.8 });
 
 // --- chapel with bell tower on the north side
 put('cottage', 0, -6.2, { scale: 1.8 });
 put('tower', 5.3, -6.2);
 put('lantern', -1.6, -3.7);
 put('lantern', 1.6, -3.7);
-put('monk', 0, -3.6, { yaw: 180, scale: 1.3 });
+put('monk', 0, -3.6, { yaw: 180 });
 
 // --- herb garden (NW)
 for (const [x, z] of [[-7.5, -7], [-5.5, -7], [-7.5, -5.3], [-5.5, -5.3]]) put('garden-bed', x, z);
-put('monk', -6.5, -4.4, { yaw: 20, scale: 1.3 });
-put('bush', -8.4, -4.3, { scale: 0.7 });
+put('monk', -6.5, -4.4, { yaw: 20 });
+put('bush-lite', -8.4, -4.3, { scale: 0.7 });
 
 // --- walks: benches, statue, lanterns, monks
 put('bench', -6.6, -1.5, { yaw: 90 });
@@ -66,17 +66,17 @@ put('lantern', -1.2, 4.6);
 put('lantern', 1.2, 4.6);
 put('lantern', 6.4, -3.2);
 put('lantern', -6.4, 3.2);
-put('monk', 0, 1.8, { yaw: 180, scale: 1.3 });
-put('monk', 2.6, -1, { yaw: 270, scale: 1.3 });
-put('monk', 7.2, 3.2, { yaw: 200, scale: 1.3 });
-put('monk', -3.2, 5.8, { yaw: 90, scale: 1.3 });
-put('monk', -6.6, 0, { yaw: 270, scale: 1.3 });
+put('monk', 0, 1.8, { yaw: 180 });
+put('monk', 2.6, -1, { yaw: 270 });
+put('monk', 7.2, 3.2, { yaw: 200 });
+put('monk', -3.2, 5.8, { yaw: 90 });
+put('monk', -6.6, 0, { yaw: 270 });
 
 // --- corner lawns with oaks
 put('oak-tree', -8, 6.6, { scale: 0.8 });
 put('oak-tree', 8, 6.6, { scale: 0.8, yaw: 120 });
-put('bush', -8.3, 5.2, { scale: 0.8 });
-put('bush', 8.3, 5.2, { scale: 0.8 });
+put('bush-lite', -8.3, 5.2, { scale: 0.8 });
+put('bush-lite', 8.3, 5.2, { scale: 0.8 });
 
 // --- low outer wall: south gate gap at x=-1..1, north gap behind chapel
 for (const x of [-8, -6, -4, -2, 2, 4, 6, 8]) put('wall', x, 7.85);

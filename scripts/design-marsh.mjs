@@ -83,9 +83,9 @@ put('dead-tree', -9.6, -1.0, { yaw: 250 });
 put('dead-tree', 1.8, 7.6, { yaw: 90, scale: 0.9 });
 
 // --- crooked fence: north edge and west edge
-for (let i = 0; i < 11; i++) put('fence', -9.6 + i * 1.9 + (rnd() - 0.5) * 0.15, -8.6 + (rnd() - 0.5) * 0.25, { yaw: (rnd() - 0.5) * 14 });
-for (let i = 0; i < 7; i++) put('fence', -10.6 + (rnd() - 0.5) * 0.2, -7.4 + i * 1.9, { yaw: 90 + (rnd() - 0.5) * 14 });
-for (let i = 0; i < 2; i++) put('fence', 6.4 + i * 1.9, 8.7 + (rnd() - 0.5) * 0.2, { yaw: (rnd() - 0.5) * 12 });
+for (let i = 0; i < 11; i++) put('fence-lite', -9.6 + i * 1.9 + (rnd() - 0.5) * 0.15, -8.6 + (rnd() - 0.5) * 0.25, { yaw: (rnd() - 0.5) * 14 });
+for (let i = 0; i < 7; i++) put('fence-lite', -10.6 + (rnd() - 0.5) * 0.2, -7.4 + i * 1.9, { yaw: 90 + (rnd() - 0.5) * 14 });
+for (let i = 0; i < 2; i++) put('fence-lite', 6.4 + i * 1.9, 8.7 + (rnd() - 0.5) * 0.2, { yaw: (rnd() - 0.5) * 12 });
 
 // --- reed beds: [cx, cz, radius, n]
 const BEDS = [[-5.0, 6.0, 1.4, 16], [-8.4, 0.6, 1.3, 13], [-1.2, 7.0, 1.3, 13], [7.4, 4.6, 1.3, 13], [9.0, -6.0, 1.2, 11], [-4.6, -3.4, 1.2, 11]];
@@ -115,7 +115,7 @@ for (let z = -6; z <= 6; z += 2.8) edge.push([-9.8, z], [9.9, z]);
 edge.forEach(([x, z], i) => {
   x += (rnd() - 0.5) * 0.8; z += (rnd() - 0.5) * 0.6;
   if (!free(x, z, 0.3) || nearPath(x, z, 1.2)) return;
-  put(i % 3 === 0 ? 'boulder' : 'bush', x, z, { yaw: rnd() * 360, scale: 0.8 + rnd() * 0.3 });
+  put(i % 3 === 0 ? 'boulder' : 'bush-lite', x, z, { yaw: rnd() * 360, scale: 0.8 + rnd() * 0.3 });
 });
 
 // --- ASCII + tally

@@ -43,7 +43,7 @@ for (const sx of [-0.5, 0.5]) for (let k = 0; k < 3; k++) put('stairs-stone', sx
 // ---- hill: hut, palms, bushes, flowers
 put('hut', -0.6, -5.4, { yaw: 10, y: HY });
 for (const [x, z, s, y] of [[-3.8, -4.4, 1.15, 200], [-5.6, -5.6, 1.0, 30], [3.2, -5.4, 1.05, 140], [-5.8, -1.8, 0.95, 90], [1.8, -2.4, 0.9, 260], [6.0, -6.0, 1.0, 20]]) put('palm-tree', x, z, { yaw: y, scale: s, y: HY });
-for (let i = 0; i < 16; i++) { const x = r2(-6.6, 4.6), z = r2(-6.8, -1.6); if (H(Math.round(x / 2) * 2, Math.round(z / 2) * 2) && !(Math.abs(x + 0.6) < 1.4 && Math.abs(z + 5.4) < 1.4) && !(Math.abs(x) < 1.4 && z > -2.6)) put(i % 3 ? 'bush' : 'wildflowers', x, z, { yaw: yawr(), scale: r2(0.7, 1.0), y: HY }); }
+for (let i = 0; i < 16; i++) { const x = r2(-6.6, 4.6), z = r2(-6.8, -1.6); if (H(Math.round(x / 2) * 2, Math.round(z / 2) * 2) && !(Math.abs(x + 0.6) < 1.4 && Math.abs(z + 5.4) < 1.4) && !(Math.abs(x) < 1.4 && z > -2.6)) put(i % 3 ? 'bush-lite' : 'wildflowers-lite', x, z, { yaw: yawr(), scale: r2(0.7, 1.0), y: HY }); }
 put('rock-cluster', 4.2, -6.6, { yaw: 40, y: HY }); put('boulder', -6.8, -3.4, { yaw: 70, y: HY, scale: 0.9 });
 put('torch', 0.6, -3.2, { y: HY }); put('barrel', 1.4, -6.4, { y: HY, yaw: 20 }); put('crate', 2.2, -6.6, { y: HY, yaw: 50, scale: 0.8 });
 put('villager', -1.8, -3.4, { yaw: 160, y: HY });
@@ -80,8 +80,8 @@ for (let i = 0; i < 90; i++) {
   else if (k === 4) put('sand-dune', xi, zi, { yaw: yawr(), scale: r2(0.5, 0.7) });
   else put('river-rock', x, z, { yaw: yawr(), y: -0.03 });
 }
-for (let i = 0; i < 18; i++) { const a = r2(0, 6.283), rd = r2(0.5, 0.88); const x = Math.cos(a) * 10 * rd, z = Math.sin(a) * 8 * rd; if (land(x, z) && !inHill(x, z) && !lagoon(Math.round(x / 2) * 2, Math.round(z / 2) * 2) && Math.hypot(x - 4.4, z - 1.2) > 2) put(i % 3 ? 'sand-dune' : 'bush', x, z, { yaw: yawr(), scale: i % 3 ? r2(0.5, 0.8) : 0.7 }); }
-for (let i = 0; i < 16; i++) { const a = r2(0, 6.283), rd = r2(0.5, 0.85); const x = Math.cos(a) * 9.6 * rd, z = Math.sin(a) * 7.6 * rd; if (land(x, z) && !inHill(x, z) && !lagoon(Math.round(x / 2) * 2, Math.round(z / 2) * 2)) put('wildflowers', x, z, { yaw: yawr() }); }
+for (let i = 0; i < 18; i++) { const a = r2(0, 6.283), rd = r2(0.5, 0.88); const x = Math.cos(a) * 10 * rd, z = Math.sin(a) * 8 * rd; if (land(x, z) && !inHill(x, z) && !lagoon(Math.round(x / 2) * 2, Math.round(z / 2) * 2) && Math.hypot(x - 4.4, z - 1.2) > 2) put(i % 3 ? 'sand-dune' : 'bush-lite', x, z, { yaw: yawr(), scale: i % 3 ? r2(0.5, 0.8) : 0.7 }); }
+for (let i = 0; i < 16; i++) { const a = r2(0, 6.283), rd = r2(0.5, 0.85); const x = Math.cos(a) * 9.6 * rd, z = Math.sin(a) * 7.6 * rd; if (land(x, z) && !inHill(x, z) && !lagoon(Math.round(x / 2) * 2, Math.round(z / 2) * 2)) put('wildflowers-lite', x, z, { yaw: yawr() }); }
 for (let i = 0; i < 12; i++) { const x = r2(-7, 8), z = r2(0.2, 6); if (land(x, z) && !lagoon(Math.round(x / 2) * 2, Math.round(z / 2) * 2) && !(x > -6.4 && x < 0.4 && z > 1.6 && z < 4.4)) put('shell', x, z, { yaw: yawr(), scale: 0.8 }); }
 const ok = (p) => land(p.at[0], p.at[2]) || ['boulder', 'rock-cluster', 'river-rock', 'coral-reef-cluster', 'sea-water', 'rowboat', 'shipwreck-hull', 'lighthouse', 'rock-wall'].includes(p.asset);
 

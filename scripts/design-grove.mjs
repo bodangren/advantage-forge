@@ -48,10 +48,10 @@ for (let i = 0; i < N; i++) {
 }
 
 // druid circle (west side) and shaman (east side)
-put('druid', -4.2, 3.6, { scale: 1.6, yaw: 130 });
-put('druid', -5.0, 1.0, { scale: 1.6, yaw: 100 });
-put('druid', 4.4, 3.4, { scale: 1.6, yaw: 230 });
-put('shaman', 5.0, 0.8, { scale: 1.6, yaw: 260 });
+put('druid', -4.2, 3.6, { yaw: 130 });
+put('druid', -5.0, 1.0, { yaw: 100 });
+put('druid', 4.4, 3.4, { yaw: 230 });
+put('shaman', 5.0, 0.8, { yaw: 260 });
 
 
 // crystal patches (NW and NE, inside the ring and beyond)
@@ -87,8 +87,8 @@ edge.forEach(([x, z], i) => {
   if (Math.abs(x) < 1.4 && z > 7) return; // approach stays open
   if (i % 2) return;
   const k = (i / 2) % 3;
-  const a = k === 0 ? 'bush' : k === 1 ? 'moss' : 'fern';
-  put(a, x + (rnd() - 0.5) * 0.4, z + (rnd() - 0.5) * 0.3, { yaw: rnd() * 360, scale: a === 'bush' ? 1.5 : a === 'boulder' ? 0.8 : a === 'moss' ? 1.6 : 1.7 });
+  const a = k === 0 ? 'bush-lite' : k === 1 ? 'moss' : 'fern';
+  put(a, x + (rnd() - 0.5) * 0.4, z + (rnd() - 0.5) * 0.3, { yaw: rnd() * 360, scale: a === 'bush-lite' ? 1.5 : a === 'boulder' ? 0.8 : a === 'moss' ? 1.6 : 1.7 });
 });
 // second fern row, inside
 for (let x = -8; x <= 8; x += 4) { if (Math.abs(x) > 1.4) { put('fern', x + rnd() * 0.5, -7.2 + rnd() * 0.4, { yaw: rnd() * 360, scale: 1.8 }); put('fern', x + rnd() * 0.5, 7.0 + rnd() * 0.4, { yaw: rnd() * 360, scale: 1.8 }); } }

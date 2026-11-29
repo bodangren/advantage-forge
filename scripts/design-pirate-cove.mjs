@@ -43,9 +43,9 @@ for (const [x, z, s, yaw] of [[-3.2, -7.0, 1.0, 30], [-1.2, -7.4, 0.95, 200], [7
   put('palm-tree', x, z, { scale: s, yaw });
 
 // Treasure: half-buried chests and a plank landing
-put('treasure-chest', 5.2, 1.6, { y: -0.14, yaw: 200, scale: 1.1 });
+put('treasure-chest', 5.2, 1.6, { y: -0.14, yaw: 200 });
 put('treasure-chest', 8.0, 3.4, { y: -0.12, yaw: 150 });
-put('treasure-chest', 3.2, -0.4, { y: -0.18, yaw: 40, scale: 0.9 });
+put('treasure-chest', 3.2, -0.4, { y: -0.18, yaw: 40 });
 put('plank', 7.0, 2.6, { yaw: 20 });
 put('plank', 8.4, 2.8, { yaw: 100 });
 put('plank', 7.6, 3.8, { yaw: 160 });

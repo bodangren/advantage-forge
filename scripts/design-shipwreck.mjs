@@ -83,8 +83,8 @@ for (let i = 0; i < 14; i++) {
 }
 // Edge: flags marking the safe route, a lantern at camp.
 put('flag', -3.6, 0.2, { yaw: 20 }); put('flag', 7.8, 4.6, { yaw: 200 });
-put('lantern', 3.5, -2.9); put('bush', 8.6, -6.2, { yaw: 70 }); put('bush', -9.2, -6.8, { yaw: 10 });
-put('fern', 7.2, 0.6); put('fern', -7.6, -3.6); put('bush', 9.0, 6.6);
+put('lantern', 3.5, -2.9); put('bush-lite', 8.6, -6.2, { yaw: 70 }); put('bush-lite', -9.2, -6.8, { yaw: 10 });
+put('fern', 7.2, 0.6); put('fern', -7.6, -3.6); put('bush-lite', 9.0, 6.6);
 
 const idx = places.findIndex((p) => p.asset === 'treasure-chest');
 places.splice(idx, 1); // chest only; treasure-chest scale hack removed

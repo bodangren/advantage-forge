@@ -257,7 +257,7 @@ export function places(): Place[] {
   {asset:'rug',at:[-8.4,0,1.4]},
   {asset:'rug',at:[-3.9,0,9.8]},
   {asset:'sand-dune',at:[4,0,9],yaw:20,scale:0.8},
-  {asset:'well',at:[7.6,0,2.6],scale:0.8},
+  {asset:'well-lite',at:[7.6,0,2.6],scale:0.8},
   {asset:'barrel',at:[8.6,0,3.4]},
   {asset:'palm-tree',at:[-12.6,0,-3.6],yaw:90},
   {asset:'palm-tree',at:[12.4,0,11.2],yaw:300},
