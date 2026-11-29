@@ -25,6 +25,7 @@ for (const spec of specs) {
     status: document.querySelector('.status')?.textContent?.trim() ?? '',
     lights: window.__hamletLights ?? null,
     render: window.__hamletStats ?? null,
+    instanced: window.__hamletInstanced ?? null,
     missing: window.__hamletMissing ?? [],
   }));
   await page.screenshot({ path: `${outdir}/${name}.png` });

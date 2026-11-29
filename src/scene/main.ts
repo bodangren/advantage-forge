@@ -8,6 +8,8 @@ import { dungeonCheckPlaces } from '../../scenes/dungeon-check.js';
 import { sunkenVaultPlaces } from '../../scenes/sunken-vault.js';
 
 import { LIVE_FLAME_LIMIT, pickFlameLights, type FlamePlacement } from './flame-lights.js';
+import { DEFAULT_SHADOW_MAP_SIZE, PHONE_PRESET, isLowEndPhone } from './phone-preset.js';
+import { InstancedSet } from '../apk3d/stage/instanced.js';
 import { oldOakClearingPlaces } from '../../scenes/old-oak-clearing.js';
 import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
 import { villagePlaces } from '../../scenes/village.js';
@@ -57,6 +59,8 @@ const interior = sceneName === 'tavern' || sceneName === 'blacksmith' || NEW_INT
 // Bright daylight rooms: light backdrop, no fog, stronger fill.
 const bright = sceneName === 'classroom' || BRIGHT_ROOMS.has(sceneName);
 const clean = params.has('clean');
+const lowEnd = isLowEndPhone(params);
+const useInstancing = params.get('instanced') !== '0';
 
 const root = document.createElement('div');
 root.className = 'hamlet';
@@ -84,7 +88,7 @@ const renderer = new THREE.WebGLRenderer({
   antialias: true,
   preserveDrawingBuffer: true,
 });
-renderer.setPixelRatio(clean ? 1 : Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(lowEnd ? PHONE_PRESET.pixelRatio : clean ? 1 : Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -113,7 +117,7 @@ scene.add(
 const sun = new THREE.DirectionalLight(dark ? 0xffe2b8 : bright ? 0xfff1dc : interior ? 0xffd9a8 : 0xfff3df, dark ? 2.2 : bright ? 2.2 : interior ? 2.6 : 2.0);
 sun.position.set(...((dark ? [-5, 46, -3] : bright ? [-14, 26, 19] : interior ? [14, 30, 20] : [-22, 32, -14]) as [number, number, number]));
 sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.mapSize.set(lowEnd ? PHONE_PRESET.shadowMapSize : DEFAULT_SHADOW_MAP_SIZE, lowEnd ? PHONE_PRESET.shadowMapSize : DEFAULT_SHADOW_MAP_SIZE);
 sun.shadow.camera.left = -26;
 sun.shadow.camera.right = 26;
 sun.shadow.camera.top = 24;
@@ -128,6 +132,9 @@ sun.target.position.set(0, 0, 2);
 
 const loader = new GLTFLoader();
 const cache = new Map<string, THREE.Object3D | null>();
+/** Skinned rigs and pieces with per-instance edits stay as separate objects. */
+const skinnedAssets = new Set<string>();
+const SEPARATE_ASSETS = new Set(['stepping-stone']);
 
 /** Hide small mesh gaps beneath the separate terrain tiles. */
 function addTerrainUnderlays(places: readonly Place[]): void {
@@ -157,6 +164,9 @@ async function loadAsset(name: string): Promise<THREE.Object3D | null> {
     return null;
   }
   const gltf = await loader.parseAsync(await res.arrayBuffer(), '');
+  gltf.scene.traverse((node) => {
+    if ((node as THREE.SkinnedMesh).isSkinnedMesh) skinnedAssets.add(name);
+  });
   cache.set(name, gltf.scene);
   return gltf.scene;
 }
@@ -288,6 +298,30 @@ async function build(): Promise<void> {
                 : chibiQuestPlaces();
   const names = [...new Set(places.map((place) => place.asset))];
   await Promise.all(names.map((name) => loadAsset(name)));
+  // Repeated static scenery is instanced by geometry and material. Skinned figures,
+  // stepping stones with per-instance edits and ?instanced=0 stay as separate objects.
+  const staticPlaces = new Set(
+    useInstancing ? places.filter((place) => !skinnedAssets.has(place.asset) && !SEPARATE_ASSETS.has(place.asset)) : [],
+  );
+  let instancedMeshes = 0;
+  if (staticPlaces.size > 0) {
+    const set = new InstancedSet(
+      [...staticPlaces],
+      (asset) => {
+        const source = cache.get(asset);
+        return source ? ({ scene: source } as unknown as import('three/addons/loaders/GLTFLoader.js').GLTF) : undefined;
+      },
+      FLAT,
+    );
+    set.group.traverse((node) => {
+      if (node instanceof THREE.InstancedMesh) {
+        node.computeBoundingSphere();
+        node.frustumCulled = true;
+      }
+    });
+    scene.add(set.group);
+    instancedMeshes = set.group.children.length;
+  }
   const missing = new Set<string>();
   const flames: FlamePlacement[] = [];
   let shown = 0;
@@ -297,7 +331,7 @@ async function build(): Promise<void> {
       if (place.optional) missing.add(place.asset);
       continue;
     }
-    addPlace(source, place);
+    if (!staticPlaces.has(place)) addPlace(source, place);
     if (dark && FLAMES[place.asset]) {
       const top = new THREE.Box3().setFromObject(source).max.y * (place.scale ?? 1);
       flames.push({ place, top });
@@ -305,6 +339,11 @@ async function build(): Promise<void> {
     shown += 1;
   }
   if (dark) addFlame(flames);
+  window.__hamletInstanced = {
+    staticPieces: staticPlaces.size,
+    separatePieces: places.length - staticPlaces.size,
+    instancedMeshes,
+  };
   if (sceneName === 'hamlet' || sceneName === 'village') addTerrainUnderlays(places);
   const waiting = [...missing].sort();
   statusEl.textContent =
@@ -332,6 +371,12 @@ function tick(): void {
   resize();
   controls.update();
   renderer.render(scene, camera);
+  window.__hamletStats = {
+    calls: renderer.info.render.calls,
+    triangles: renderer.info.render.triangles,
+    pixelRatio: renderer.getPixelRatio(),
+    shadowMap: sun.shadow.mapSize.x,
+  };
   requestAnimationFrame(tick);
 }
 
@@ -347,5 +392,7 @@ declare global {
     __hamletReady?: boolean;
     __hamletMissing?: string[];
     __hamletLights?: { point: number; sprites: number };
+    __hamletInstanced?: { staticPieces: number; separatePieces: number; instancedMeshes: number };
+    __hamletStats?: { calls: number; triangles: number; pixelRatio: number; shadowMap: number };
   }
 }
