@@ -171,20 +171,24 @@ export class MeaningRail {
 
   /**
    * Places the strip at the free-scene bottom and returns the height to reserve.
-   * Crowded text scrolls inside its item so every item box stays clear of the card.
+   * The scene keeps its share of the free height first. The rail takes the rest
+   * and scrolls horizontally to reach every whole meaning; it never covers the
+   * card below it.
    */
   measure(free: RailRect, viewportHeight: number, minimumScene = this.minScene): number {
     if (this.items.size === 0) {
       this.el.style.display = 'none';
       return 0;
     }
-    this.el.style.display =
-      this.el.classList.contains('tight') && this.el.classList.contains('many') ? 'grid' : 'flex';
+    this.el.style.display = 'flex';
     const width = Math.max(0, free.right - free.left - 8);
     const available = Math.max(0, free.bottom - free.top);
     const sceneFloor = Math.max(minimumScene, available * MIN_SCENE_SHARE);
+    // A hard rail minimum may not take the scene's guaranteed share. At the
+    // portrait floor the taller card leaves less free height, so the rail
+    // shrinks and scrolls instead of growing into the card.
     const maxHeight = Math.max(
-      MIN_RAIL_HEIGHT,
+      0,
       Math.min(available * this.maxFraction, available - sceneFloor - RAIL_GUTTER),
     );
     this.el.style.left = `${free.left + 4}px`;
@@ -202,18 +206,50 @@ export class MeaningRail {
       this.scrolledActive = null;
       this.el.scrollTop = 0;
       this.el.scrollLeft = 0;
-      for (const item of this.items.values()) item.meaning.scrollTop = 0;
-      this.el.classList.remove('compact', 'many');
-      this.el.classList.toggle('tight', maxHeight <= 64);
-      this.el.style.display = 'flex';
-      this.el.style.height = '';
-      const natural = Number(this.el.scrollHeight) || 0;
-      if (natural > maxHeight + 1) {
+      this.el.classList.remove('compact', 'many', 'tight');
+      // Each meaning grows to its full wrapped text. Chrome counts a few px of
+      // Thai glyph ink past the line box, so give the box its scroll height.
+      // The student then reads a complete line without scrolling inside it.
+      const sizeMeanings = (): void => {
+        for (const item of this.items.values()) {
+          item.meaning.style.minHeight = '';
+          item.meaning.style.minHeight = `${item.meaning.scrollHeight}px`;
+        }
+      };
+      this.el.classList.remove('compact', 'many', 'tight');
+      // Side-by-side items must fit inside the rail. When a wrapped meaning
+      // would be taller than the capped strip, give one whole item the rail's
+      // width and scroll to the next item instead.
+      const docWidth = document?.documentElement?.clientWidth || width;
+      const docHeight = document?.documentElement?.clientHeight || viewportHeight;
+      const landscape = docWidth > docHeight;
+      const smallText = fonts.length > 0 && fonts.every((font) => font <= 20);
+      let sideBySide = smallText || docWidth >= 390 || landscape;
+      this.el.classList.toggle('side-by-side', sideBySide);
+      sizeMeanings();
+      // A wrapped side-by-side item can outgrow the strip's content box. An
+      // item taller than that box is pushed above the rail by flex-end, where
+      // no scroll can reveal it. Give one whole item the rail width instead.
+      // A landscape scene keeps side-by-side items so they stay off the card.
+      const railStyle = getComputedStyle(this.el);
+      const padding =
+        (Number.parseFloat(railStyle.paddingTop) || 0) + (Number.parseFloat(railStyle.paddingBottom) || 0);
+      const railHeight = this.el.clientHeight > 0 ? this.el.clientHeight : maxHeight;
+      const usableHeight = Math.max(0, railHeight - padding);
+      const tallest = Math.max(0, ...[...this.items.values()].map((item) => item.el.offsetHeight));
+      if (sideBySide && !landscape && tallest > usableHeight) {
+        sideBySide = false;
+        this.el.classList.remove('side-by-side');
+        sizeMeanings();
+      }
+      this.el.style.flexDirection = 'row';
+      this.el.style.justifyContent = '';
+      // max-height caps the strip; natural item height sizes it. No explicit
+      // height is written, so a fake DOM keeps the same reserve as before.
+      if (this.items.size > 1) {
         this.el.classList.add('compact');
         this.el.classList.toggle('many', this.items.size > 2);
-        this.el.style.height = `${maxHeight}px`;
-        this.el.style.display = this.el.classList.contains('tight') && this.items.size > 2 ? 'grid' : 'flex';
-      } else this.el.style.display = 'flex';
+      }
       if (this.active && this.scrolledActive !== this.active) {
         this.items.get(this.active)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         this.scrolledActive = this.active;

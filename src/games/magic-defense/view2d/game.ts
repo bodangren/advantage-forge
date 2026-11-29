@@ -398,10 +398,23 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           return rect.width > 0 && rect.height > 0;
         })
         .map((element) => boxOf(element.getBoundingClientRect()));
+      // The paper card is drawn on the canvas, so its instruction and prompt
+      // have no DOM box. The full rendered card bounds are the bottom keep-out:
+      // the rail must stop above the whole card, not only above its buttons.
+      const cardCss = cssRect(cardArea());
+      const cardBox: Box = {
+        left: cardCss.x,
+        top: cardCss.y,
+        right: cardCss.x + cardCss.width,
+        bottom: cardCss.y + cardCss.height,
+      };
       const overlapsWidth = (box: Box): boolean =>
         box.left < railRect.x + railRect.width && box.right > railRect.x;
       const topBoxes = controlBoxes.filter((box) => overlapsWidth(box) && box.bottom <= railRect.y + 32);
-      const bottomBoxes = controlBoxes.filter((box) => overlapsWidth(box) && box.top >= railRect.y + 32);
+      const bottomBoxes = [
+        ...controlBoxes.filter((box) => overlapsWidth(box) && box.top >= railRect.y + 32),
+        cardBox,
+      ];
       const freeTop = Math.max(railRect.y, ...topBoxes.map((box) => box.bottom + 4));
       const freeBottom = Math.min(railRect.y + railRect.height, ...bottomBoxes.map((box) => box.top - 4));
       const free: Box = {

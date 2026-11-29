@@ -3,8 +3,8 @@
   position: absolute;
   z-index: 8;
   display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
+  flex-wrap: nowrap;
+  align-items: flex-end;
   gap: 4px;
   box-sizing: border-box;
   margin: 0;
@@ -18,33 +18,38 @@
   pointer-events: auto;
   scrollbar-width: thin;
 }
+/*
+ * One item fills the rail's width. The rail scrolls horizontally to reach the
+ * other meanings, so no item clips its own text. Items align to the bottom: a
+ * long meaning grows upward instead of into the answer card below the rail.
+ */
 .md-rail-item {
   position: relative;
   display: flex;
-  flex: 0 1 auto;
-  align-items: center;
+  flex: 0 0 auto;
+  width: calc(100% - 2px);
+  align-items: flex-start;
   gap: 5px;
   box-sizing: border-box;
   min-width: 96px;
-  max-width: 100%;
-  padding: 3px 6px;
-  overflow: hidden;
-  border: 2px solid #8f74c9;
+  max-width: none;
+  min-height: 0;
+  padding: 1px 3px;
+  border: 1px solid #8f74c9;
   border-radius: 9px;
   background: #201631;
   color: #fff;
   font-size: 18px;
-  line-height: 1.15;
+  line-height: 1;
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
 .md-rail-item .md-meaning {
+  flex: 1;
   min-width: 0;
-  max-height: 100%;
-  overflow-y: auto;
   font-weight: 700;
-  scrollbar-width: thin;
+  line-height: 1;
 }
 .md-marker,
 .md-badge-number {
@@ -82,65 +87,40 @@
 .md-rail-item.right {
   border-color: #2fa84f;
 }
-/* Crowded meanings scroll across the reserved strip instead of entering the card. */
+/* A crowded rail scrolls to the next whole meaning; items never clip inside. */
 .md-rail.compact {
   flex-wrap: nowrap;
-  align-items: stretch;
   overflow-x: auto;
-  overflow-y: hidden;
 }
-.md-rail.compact .md-rail-item {
-  flex: 0 0 46%;
-  min-width: 96px;
+.md-rail.compact .md-rail-item,
+.md-rail.compact.many .md-rail-item {
+  flex: 0 0 auto;
+  width: calc(100% - 2px);
+  min-width: 0;
   max-width: none;
   min-height: 0;
-  height: 100%;
-  padding: 2px 3px;
+  height: auto;
+  padding: 1px 3px;
   gap: 3px;
 }
-.md-rail.compact.many .md-rail-item {
-  flex-basis: 30%;
+/* A roomy viewport fits every whole meaning at once; a tight phone scrolls. */
+.md-rail.side-by-side .md-rail-item,
+.md-rail.compact.side-by-side .md-rail-item {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 96px;
 }
-/* Three meanings fit a 56 px rail without hiding an item in a horizontal scroll box. */
-.md-rail.compact.many.tight {
-  display: grid;
-  grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  overflow: hidden;
-}
-.md-rail.compact.many.tight .md-rail-item {
-  flex: none;
-  min-width: 0;
-  height: auto;
-  min-height: 0;
-  padding: 1px 2px;
-  gap: 1px;
-}
-.md-rail.compact.many.tight .md-rail-item.active {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-}
-.md-rail.compact.many.tight .md-marker {
-  min-width: 16px;
-  height: 16px;
+.md-rail.compact .md-marker {
+  min-width: 18px;
+  height: 18px;
   padding: 0 2px;
-  font-size: 10px;
+  font-size: 11px;
 }
-.md-rail.compact.many.tight .md-active-mark {
+.md-rail.compact .md-active-mark {
   position: absolute;
   top: 1px;
-  right: 1px;
-  font-size: 10px;
-}
-.md-rail.compact.many.tight .md-meaning {
-  flex: 1;
-  height: 100%;
-  line-height: 0.95;
-}
-@media (orientation: portrait) {
-  .md-rail.compact .md-rail-item.active {
-    flex-basis: 100%;
-  }
+  right: 2px;
+  font-size: 11px;
 }
 .md-badge {
   position: absolute;
