@@ -158,6 +158,15 @@ export function checkRailFrame(
         ` with ${frame.heldCount} held missiles; the overlap checks pass vacuously`,
     );
   }
+  // A mage keep-out sample is only meaningful when it is nonempty: every
+  // visible mage must be present, or the mage overlap loops above pass
+  // vacuously while a live probe silently drops the projection.
+  if (frame.heldCount > 0 && frame.mages.length === 0) {
+    failures.push(
+      `${label} frame ${frameIndex}: the mage keep-out sample is empty` +
+        ` with ${frame.heldCount} held missiles; the rail-to-mage overlap checks pass vacuously`,
+    );
+  }
   for (const item of frame.items) {
     const id = `${label} frame ${frameIndex} marker "${item.marker}"`;
     if (!(item.meaning.length > 0)) failures.push(`${id} carries no meaning text`);
@@ -219,6 +228,34 @@ export function checkRailFrame(
         `${label} frame ${frameIndex}: the badge for ${missile.id} sits` +
           ` ${distance.toFixed(1)} px from its own missile (limit ${BADGE_OWN_PX})`,
       );
+    }
+    // Nearest-own: the badge must read as its own missile's number, not a
+    // neighbour's. A badge inside the outer limit but nearer another held
+    // missile still sends the student to the wrong missile (C-R17-1).
+    const ownX = (badge.box.left + badge.box.right) / 2;
+    const ownY = (badge.box.top + badge.box.bottom) / 2;
+    for (const other of frame.missiles) {
+      if (other.id === missile.id) continue;
+      const rival = Math.hypot(ownX - other.x, ownY - other.y);
+      if (!(distance < rival)) {
+        failures.push(
+          `${label} frame ${frameIndex}: the badge for ${missile.id} sits` +
+            ` ${distance.toFixed(1)} px from its own missile but ${rival.toFixed(1)} px` +
+            ` from ${other.id}, so it reads as the wrong missile`,
+        );
+      }
+    }
+  }
+  // No two badges may overlap: stacked numbers are unreadable even when each
+  // badge stays inside the outer distance of its own missile.
+  for (let a = 0; a < frame.badges.length; a += 1) {
+    for (let b = a + 1; b < frame.badges.length; b += 1) {
+      if (overlaps(frame.badges[a]!.box, frame.badges[b]!.box)) {
+        failures.push(
+          `${label} frame ${frameIndex}: the badges for "${frame.badges[a]!.marker}"` +
+            ` and "${frame.badges[b]!.marker}" overlap`,
+        );
+      }
     }
   }
   // Parity runs both ways. The missile loop above walks from missiles to

@@ -1381,6 +1381,45 @@ frames, updates the design, and sends the report.
   - Prettier exited 0. The type check exited 2 with 51 baseline diagnostics and 0 owned diagnostics. Both Magic Defense QC routes exited 0 with no diagnostics or page errors.
   - Six final frames were viewed after the last source change. `views/SHA256-green-r17.txt` was written last and verifies all six hashes. The compatibility probe kept Rune Match's legacy cover and added no cover to Monster Encounters.
   - The structural doctor still reports the unrelated broken archive link and stale generated facts. The documented Green gates pass. No task changed to `[b]`. The PM-report task stays `[ ]`.
+- [~] Task: Guarantee the scene share and mage size, cap the rail to the rest, keep each badge on its own missile (A-R17-SCENE, C-R17-1) (Green).
+  Orchestrator decision 2026-11-29: scene >= 55% of the free height, mages >= 24 px, the rail scrolls in the rest.
+  Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, and this plan.
+  Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
+  Pin: `tests/games/magic-defense/views-rail-scene.test.ts` (Red, this round), plus the `rail-frame-check.ts`
+  nearest-own, badge-overlap, and mage keep-out rules.
+  - Red evidence (2026-11-29, role `measure-mid-red`, role base `30f36880`, phase base `8e5e893d`).
+    Test commit follows; it holds only the owned test paths and this plan. No file in `src/`,
+    `scripts/`, or `assets/` changes.
+  - Targeted: `HEAVY_MIN_AVAIL_MB=1500 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300
+    node_modules/.bin/vitest run tests/games/magic-defense/views-rail-scene.test.ts --maxWorkers=1'`.
+    Exit code: 1. `Test Files: 1 failed (1)`. `Tests: 3 failed, 1 passed (4)`. Duration 250.90 s.
+    Every failure is an `AssertionError` (3 occurrences). No `TypeError`, timeout, or collection error.
+    Raw log: `/tmp/opencode/rail-scene-red4.log` (local; the committed log below summarizes).
+  - Failing: three crowded Helper off (scene 26.3% at 320x480 with 40.0 px of 152.2 px free;
+    mages 6.3/6.4/6.3 px; badge m-2 reads as m-3 at 15.2 vs 32.0 px; scene 39.5% at 360x640 with
+    98.9 px of 250.0 px free; mages 11.0 px); three crowded Helper on (scene 34.5% with 55.9 px
+    of 162.0 px free; mages 9.5/9.4 px); two crowded Helper off (scene 26.6% with 85.1 px of
+    320.0 px free). Passing guards kept: three seed-7 390x844 @ 100% passes, and badge removal
+    passes in both renderers (no removal failure in either crowded file).
+  - Helper consumers: `views-rail-frame-unit.test.ts` 5/5 pass (3 old plus the new badge-overlap
+    and empty-mage keep-out pins). `views-tag-contract.test.ts` 18 passed, 1 failed: the
+    320x480 @ 150% case now fails only on the new nearest-own rule (badge m-10 nearer m-11 at
+    14.1 vs 34.2 px, all 8 frames), the same defect class as C-R17-1.
+  - Hang post-mortem (PM load watch 07:25/07:53): the first version kept 8 live WebGL pages
+    (42 cases, never a page close) with unbounded 60-90 s waits and ran 30 min to the timeout
+    at machine load 40+. Fixed in the test only: 4 its with one fresh page each (closed in
+    `finally` plus an `afterEach` sweep, at most one game loop alive), bounded settles that
+    report instead of timing out, and 5 combos + 2 removals. The file completes in 160-290 s
+    (attempts: 262 s with 4 mount timeouts on a saturated machine, 163 s, 251 s, 287 s).
+  - Test bugs fixed before the record run (no src/ change): an invalid `:not([disabled)]`
+    selector in the 3D cast wait; 2D missile points sampled by missile id instead of the
+    enemy id the 2D stage map is keyed by; the removal now breaks the active missile instead
+    of the first held missile; a `Badge`-vs-`Box` type error in the overlap rule (caught by
+    the type check, proven by the new overlap unit case).
+  - Prettier check exit 0 on all three touched test files. Type check: exit 2, 51 total
+    diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or
+    `tests/games/magic-defense/`.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.

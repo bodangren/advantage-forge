@@ -100,6 +100,34 @@ it('an extra badge makes checkRailFrame report failures', () => {
   ).not.toEqual([]);
 });
 
+it('overlapping badges make checkRailFrame report failures', () => {
+  const frame = validFrame();
+  frame.badges = [
+    { marker: '1', box: box(88, 188, 112, 212) },
+    { marker: '2', box: box(100, 190, 124, 214) },
+  ];
+  const failures: string[] = [];
+  checkRailFrame(frame, VIEWPORT, '320x480 @ 150% unit', 0, failures);
+  expect(
+    failures.some((line) => line.includes('overlap')),
+    'two badges share the same screen area, so checkRailFrame must report the badge overlap' +
+      ` — failures:\n${failures.join('\n')}`,
+  ).toBe(true);
+});
+
+it('an empty mage sample makes checkRailFrame report failures', () => {
+  const frame = validFrame();
+  frame.mages = [];
+  const failures: string[] = [];
+  checkRailFrame(frame, VIEWPORT, '320x480 @ 150% unit', 0, failures);
+  expect(
+    failures.some((line) => line.includes('mage keep-out sample is empty')),
+    'with 2 held missiles and no mage boxes, the rail-to-mage overlap checks pass' +
+      ' vacuously, so checkRailFrame must report the empty mage sample' +
+      ` — failures:\n${failures.join('\n')}`,
+  ).toBe(true);
+});
+
 it('a complete sample with exact badge parity reports no failures', () => {
   const frame = validFrame();
   const failures: string[] = [];
