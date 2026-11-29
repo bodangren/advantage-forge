@@ -28,9 +28,10 @@ for (const z of [-3, -1, 1, 3]) {
   put('storytime-pastel-wall', 6, z, { yaw: -90 });
 }
 
-// Back-wall teaching furniture. The full bookcase stays for close shots.
-// The low shelf and every book sit below a child's reach (top 1.05 m).
-put('bookcase', -1.9, -3.68);
+// Back-wall teaching furniture. The lite bookcase serves the live scene; the full
+// close-shot mesh stays in assets/bookcase.ts. The low shelf and every book sit
+// below a child's reach (top 1.05 m).
+put('bookcase-lite', -1.9, -3.68);
 put('storytime-whiteboard', 0, -3.85, { y: 0.95 });
 put('storytime-cork-board', -4.7, -3.72);
 put('storytime-flag-pole', 4.35, -3.7);

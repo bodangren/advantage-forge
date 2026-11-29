@@ -9,6 +9,6 @@ storytime-low-chair	4	same x values; z 1.1; yaw 180	new from measured child knee
 storytime-cork-board	1	back wall x -4.7, z -3.72	reuse Phase 1 asset
 storytime-flag-pole	1	back wall x 4.7, z -3.7; plain flag pending Daniel's Thai flag check	new from settings rank 3
 storytime-low-shelf	1	back wall x 5.55, z -3.72; top 1.05 m	new from settings rank 3
-bookcase	1	back wall x -1.9, z -3.68	reuse catalog props/furniture/bookcase
+bookcase-lite	1	back wall x -1.9, z -3.68	real-time variant of catalog props/furniture/bookcase; close-shot mesh unchanged
 rug	1	centre x 0, z 3; scale 2	reuse existing asset
 storytime-sun-patch	1	left floor x -3.25, z 0.35; yaw -16	reuse Phase 1 asset

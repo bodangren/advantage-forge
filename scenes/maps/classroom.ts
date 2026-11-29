@@ -52,7 +52,7 @@ export function places(): Place[] {
   { asset: 'storytime-pastel-wall', at: [6, 0, 1], yaw: -90 },
   { asset: 'storytime-pastel-wall', at: [-6, 0, 3], yaw: 90 },
   { asset: 'storytime-pastel-wall', at: [6, 0, 3], yaw: -90 },
-  { asset: 'bookcase', at: [-1.9, 0, -3.68] },
+  { asset: 'bookcase-lite', at: [-1.9, 0, -3.68] },
   { asset: 'storytime-whiteboard', at: [0, 0.95, -3.85] },
   { asset: 'storytime-cork-board', at: [-4.7, 0, -3.72] },
   { asset: 'storytime-flag-pole', at: [4.35, 0, -3.7] },
