@@ -21,6 +21,7 @@ export default defineAsset({
   detail: 0.0025,
   reference: 'docs/item-mockups/flute-mock.jpg',
   texture: { size: 512 },
+  equip: { slot: 'mainhand', frame: 'body', fitScale: 2.2222, origin: [0, 0.018, 0] },
 
   build(k) {
     const tube = sdf.cylinder(R, L, 0.004).rotateZ(90).at(0, R, 0);

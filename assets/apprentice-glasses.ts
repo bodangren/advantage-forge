@@ -20,6 +20,7 @@ export default defineAsset({
   detail: 0.005,
   reference: 'docs/hero-mockups/apprentice_001.jpg',
   texture: { size: 512 },
+  equip: { slot: 'head', fitScale: 1, origin: [0, 0.0375, 0], rotate: [-25, 0, 0] },
 
   build(k) {
     addPart(k, apprenticeGlasses(), { pose: (s) => s.at(0, 0, 0).rotateX(TILT).at(0, LIFT, 0), bones: null });

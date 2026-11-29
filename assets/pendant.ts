@@ -29,6 +29,7 @@ export default defineAsset({
   detail: 0.005,
   reference: 'docs/item-mockups/pendant-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'chest', fitScale: 2, origin: [0, 0.415, 0], offset: [0, 0.3, 0.12] },
 
   build(k) {
     const rim = sdf.extrude(TEARDROP, 0.08, 0.02).at(0, 0, 0);

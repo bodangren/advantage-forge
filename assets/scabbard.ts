@@ -21,6 +21,7 @@ export default defineAsset({
   detail: 0.005,
   reference: 'docs/item-mockups/scabbard-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'waist', fitScale: 2, origin: [0, 0.5, 0], rotate: [0, 0, -8], offset: [0.14, 0, -0.09] },
 
   build(k) {
     // Scabbard: tapered rounded slab, narrow at the tip.

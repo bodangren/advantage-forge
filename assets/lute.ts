@@ -57,6 +57,7 @@ export default defineAsset({
   reference: 'docs/item-mockups/lute-mock.jpg',
   detail: 0.005,
   texture: { size: 1024 },
+  equip: { slot: 'mainhand', origin: [0, 0.05, 0], fitScale: 2.2222, offset: [0, 0, 0.035] },
 
   build(k) {
     // ---------------------------------------------------------------- soundboard and bowl

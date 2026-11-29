@@ -13,6 +13,7 @@ export default defineAsset({
   detail: 0.0015,
   reference: 'docs/item-mockups/lockpick-mock.jpg',
   texture: { size: 512 },
+  equip: { slot: 'offhand', frame: 'body', origin: [0, 0.014, 0] },
 
   build(k) {
     const wrap = sdf.union(
