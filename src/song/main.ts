@@ -16,6 +16,7 @@ import { clone as skeletonClone } from 'three/addons/utils/SkeletonUtils.js';
 import type { Place } from '../../scenes/chibi-quest.js';
 import { blinkAt, cameraAt, cameraWorld, mixAt, mouthAt, placeAt, shotAt, SING_OUT, toWorld, type ActorTrack, type PictureTrack, type PropTrack, type Shot, type Timeline } from './timeline.js';
 import { clearBookStill, publishBookStill } from './still-hook.js';
+import { songRoomPlaces } from './room-filter.js';
 import '../scene/hamlet.css';
 
 const MAPS = import.meta.glob('../../scenes/maps/*.ts') as Record<string, () => Promise<{ places: () => Place[] }>>;
@@ -136,7 +137,7 @@ async function buildRoom(name: string): Promise<string[]> {
   rooms.set(name, group);
   const map = MAPS[`../../scenes/maps/${name}.ts`];
   if (!map) throw new Error(`song: no scene map "${name}"`);
-  const places = (await map()).places();
+  const places = songRoomPlaces(name, (await map()).places());
   const names = [...new Set(places.map((p) => p.asset))];
   const loaded = await Promise.all(names.map(async (n) => [n, await loadAsset(n)] as const));
   const sources = new Map(loaded);
