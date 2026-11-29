@@ -33,6 +33,10 @@ The three scene review cards of 2026-11-29 wait in this order. Each card holds n
   *Link: [./tracks/quest_phone_light_perf_20261129/](./tracks/quest_phone_light_perf_20261129/)*
   *Source: the Fable and Astra scene reviews of 2026-11-29. The Quest maps get a lighter phone scene.*
 
+- [ ] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
+  *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
+  *Source: Daniel's Google Task dUprWVhyOUhSVk1XTFRjXw. Status new; no task has started.*
+
 - [ ] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
   *Link: [./tracks/scene_additions_20261129/](./tracks/scene_additions_20261129/)*
   *Source: the Fable and Astra scene reviews of 2026-11-29. Upcoming, after the two cards above.*

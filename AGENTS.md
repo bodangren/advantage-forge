@@ -191,6 +191,7 @@ Outputs in `out/<name>/`: `<name>.glb`, `stats.json`, `render.png`, `views/`, `t
 - A chibi character is about 1 m tall; a barrel about 0.9 m; a door about 2 m. Detail is in
   meters, so keep real-world-ish sizes.
 - `+X` is the character's left. Build one side and `.mirror('x')` it. Name left bones `*.L`.
+- Write state as an explicit machine: a discriminated union of states and one transition function; no parallel boolean flags for one flow.
 
 ## API
 
