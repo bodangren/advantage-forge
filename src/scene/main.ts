@@ -18,6 +18,8 @@ import './hamlet.css';
 const NEW_MAPS = import.meta.glob('../../scenes/maps/*.ts') as Record<string, () => Promise<{ places: () => Place[] }>>;
 const NEW_DARK = new Set(['crypt', 'crystal-cave', 'labyrinth', 'mine', 'boss-arena', 'treasure-vault', 'catacombs', 'tomb', 'sewer', 'ice-cave', 'lava-cave', 'mausoleum', 'prison', 'cave', 'underground-city']);
 const NEW_INTERIOR = new Set(['library', 'alchemy-lab', 'inn', 'arcane-sanctum', 'wizard-tower', 'throne-room', 'portal-chamber', 'apothecary', 'armory', 'temple', 'guild-hall', 'bakery', 'general-store', 'warehouse', 'school', 'cathedral', 'archive', 'bank', 'bathhouse', 'courthouse', 'theater', 'classroom']);
+// Day rooms use the bright backdrop. The sanctum, the wizard tower and the portal chamber stay dark.
+const BRIGHT_ROOMS = new Set(['school', 'bakery', 'general-store', 'library', 'inn', 'bank', 'guild-hall', 'theater', 'courthouse', 'bathhouse', 'archive', 'warehouse']);
 
 const FLAT = new Set([
   'grass-ground',
@@ -34,6 +36,15 @@ const FLAT = new Set([
   'floor',
   'floor-cracked',
   'storytime-sun-patch',
+  'stone-floor',
+  'wood-floor',
+  'marble-floor',
+  'cobble-floor',
+  'stone-ground',
+  'desert-ground',
+  'meadow-ground',
+  'snow-ground',
+  'marsh-ground',
 ]);
 
 const params = new URLSearchParams(location.search);
@@ -43,7 +54,7 @@ const dark = sceneName === 'dungeon' || sceneName === 'vault' || NEW_DARK.has(sc
 // side, so the standing walls face the light, on a dark backdrop as in the mockups.
 const interior = sceneName === 'tavern' || sceneName === 'blacksmith' || NEW_INTERIOR.has(sceneName);
 // Bright daylight rooms: light backdrop, no fog, stronger fill.
-const bright = sceneName === 'classroom';
+const bright = sceneName === 'classroom' || BRIGHT_ROOMS.has(sceneName);
 const clean = params.has('clean');
 
 const root = document.createElement('div');
@@ -96,9 +107,9 @@ scene.add(
     ? new THREE.HemisphereLight(0xa9c2ec, 0x1a2433, 0.9)
     : interior
       ? new THREE.HemisphereLight(bright ? 0xf2f5ff : 0xfff0dc, bright ? 0xd9d9d2 : 0x4a3524, bright ? 1.35 : 0.9)
-      : new THREE.HemisphereLight(0xd7ecff, 0x6d8f45, 0.62),
+      : new THREE.HemisphereLight(0xd7ecff, 0xb49a72, 1.2),
 );
-const sun = new THREE.DirectionalLight(dark ? 0xffe2b8 : bright ? 0xfff1dc : interior ? 0xffd9a8 : 0xfff3df, dark ? 2.2 : bright ? 2.2 : interior ? 2.6 : 2.7);
+const sun = new THREE.DirectionalLight(dark ? 0xffe2b8 : bright ? 0xfff1dc : interior ? 0xffd9a8 : 0xfff3df, dark ? 2.2 : bright ? 2.2 : interior ? 2.6 : 2.0);
 sun.position.set(...((dark ? [-5, 46, -3] : bright ? [-14, 26, 19] : interior ? [14, 30, 20] : [-22, 32, -14]) as [number, number, number]));
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
@@ -110,6 +121,7 @@ sun.shadow.camera.near = 8;
 sun.shadow.camera.far = 80;
 sun.shadow.bias = -0.0003;
 sun.shadow.normalBias = 0.03;
+sun.shadow.radius = 2;
 scene.add(sun, sun.target);
 sun.target.position.set(0, 0, 2);
 
