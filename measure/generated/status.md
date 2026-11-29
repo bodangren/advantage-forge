@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 78.
-Tracks by status: new: 32; in_progress: 46; completed: 0.
-Tracks by workstream: assets: 33; games: 41; foundation: 4.
+Tracks: 77.
+Tracks by status: new: 31; in_progress: 46; completed: 0.
+Tracks by workstream: assets: 32; games: 41; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -64,7 +64,6 @@ Tracks by workstream: assets: 33; games: 41; foundation: 4.
 | [map_variants_randomized_20261003](../tracks/map_variants_randomized_20261003/) | new | assets | 0/15 | 12 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | new | games | 0/16 | 16 | — |
-| [quest_phone_light_perf_20261129](../tracks/quest_phone_light_perf_20261129/) | new | assets | 0/15 | 15 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | in_progress | foundation | 14/17 | 17 | 14 |
 | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_base_character_20261009](../tracks/riven_base_character_20261009/) | new | assets | 0/15 | 15 | — |

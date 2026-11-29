@@ -23,11 +23,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom card closed on 2026-11-29 and moved to the archive.
-
-- [~] **Track: Quest phone light and performance: the quick wins, the low-end preset, and the measure**
-  *Link: [./tracks/quest_phone_light_perf_20261129/](./tracks/quest_phone_light_perf_20261129/)*
-  *Source: the Fable and Astra scene reviews of 2026-11-29. The Quest maps get a lighter phone scene.*
+The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom and Quest phone light cards closed on 2026-11-29 and moved to the archive.
 
 - [ ] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
   *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
@@ -35,7 +31,7 @@ The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom c
 
 - [ ] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
   *Link: [./tracks/scene_additions_20261129/](./tracks/scene_additions_20261129/)*
-  *Source: the Fable and Astra scene reviews of 2026-11-29. Upcoming, after the two cards above.*
+  *Source: the Fable and Astra scene reviews of 2026-11-29. Upcoming, after the card above.*
 
 ## Foundation and history
 
@@ -336,6 +332,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Quest phone light and performance: the quick wins, the low-end preset, and the measure, completed 2026-11-29; all four phases merged at bb541e45. With one measure script, the median map falls from 1,189,984 to 1,062,180 triangles; draws, textures and placements hold at 593, 75 and 213. Runtime draw calls fall from 976 to 355 on market-square and from 1820 to 320 on hamlet. The sky light rises to 1.2 and the sun falls to 2.0 in both light files; 12 day rooms turn bright; flames hold four live lights; rigged character scale is 1.0 in 16 generators; the hamlet apron, arrival, and market vendor are fixed; the dungeon check has no outside figure. The bush, wildflowers, well ring and fence gain 512 px baked atlases at 3,746, 2,442, 3,682 and 1,200 triangles while close-shot meshes stay. Coral-reef, arena, palace and watchtower hold 282, 320, 320 and 320 pieces. The Sprouts classroom result stays unchanged; outdoor songs change. `pnpm test` and `pnpm typecheck` keep unrelated baseline failures.
+  *Link: [./archive/quest_phone_light_perf_20261129/](./archive/quest_phone_light_perf_20261129/)*
 
 - [x] Sprouts classroom: the Thai primary classroom and the quick wins, completed 2026-11-29; Phase 1 merged at 9840bbb9 and Phases 2 to 4 at 7087a6b1. The shell kit gives the set louvre windows, two ceiling fans, a whiteboard, child-height desks and chairs, a cork board, the Thai national flag on a pole, and a low shelf. The live bookcase holds 2,020 triangles against 139,036 in the close-shot mesh. The middle aisle stays clear, the phone book-page view frames one desk and a lesson ball, and the report names the 12 song videos; week 1 changes in both cuts and goes to Verbal or Workbooks for re-render. The Thai flag stripe order and proportion still need Daniel's look before a customer-facing render.
   *Link: [./archive/sprouts_classroom_thai_20261129/](./archive/sprouts_classroom_thai_20261129/)*

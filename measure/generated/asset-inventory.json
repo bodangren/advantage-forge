@@ -9625,9 +9625,9 @@
     }
   ],
   "asset_source_coverage": {
-    "listed": 1102,
+    "listed": 1106,
     "catalog_matched": 809,
-    "off_catalog": 293
+    "off_catalog": 297
   },
   "asset_sources": [
     {
@@ -10412,6 +10412,11 @@
       "catalog_source_ids": [
         "props/furniture/bunk-bed"
       ]
+    },
+    {
+      "id": "bush-lite",
+      "source_path": "assets/bush-lite.ts",
+      "catalog_source_ids": []
     },
     {
       "id": "bush",
@@ -11719,6 +11724,11 @@
       "catalog_source_ids": [
         "items/crafting/feather"
       ]
+    },
+    {
+      "id": "fence-lite",
+      "source_path": "assets/fence-lite.ts",
+      "catalog_source_ids": []
     },
     {
       "id": "fence",
@@ -16548,6 +16558,11 @@
       "catalog_source_ids": []
     },
     {
+      "id": "well-lite",
+      "source_path": "assets/well-lite.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "well",
       "source_path": "assets/well.ts",
       "catalog_source_ids": [
@@ -16595,6 +16610,11 @@
       "catalog_source_ids": [
         "enemies/undead/wight"
       ]
+    },
+    {
+      "id": "wildflowers-lite",
+      "source_path": "assets/wildflowers-lite.ts",
+      "catalog_source_ids": []
     },
     {
       "id": "wildflowers",
@@ -19469,7 +19489,15 @@
       "source_present": true
     },
     {
+      "source_path": "src/scene/flame-lights.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/scene/main.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/scene/phone-preset.ts",
       "source_present": true
     },
     {
