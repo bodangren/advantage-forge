@@ -1,0 +1,47 @@
+# Sprouts classroom: the Thai primary classroom and the quick wins
+
+Status: new. The card is a record of the PM order of 2026-11-29. No task has started.
+
+Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
+Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
+
+The [specification](./spec.md) owns the goal, the scope, and the acceptance list. This plan owns the
+execution status.
+
+## Phase 1: Quick wins
+
+- [ ] Task: Make the classroom window panes a light sky blue, and add one warm sun patch on the floor
+  from the left. No night pane remains. (Fable, Chibi Sprouts item 2.)
+- [ ] Task: Replace the fantasy quest board with a flat cork board of child drawings. The drawings
+  show a sun, a house, a flower, and a fish. No face and no text. (Fable, Chibi Sprouts item 4.)
+- [ ] Task: Set the key light to warm white from the left, and set the fill light to neutral. The
+  amber cast goes. Lily's white collar stays white. (Astra, Chibi Sprouts item 2.)
+- [ ] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
+  grey picture cards. (Fable, Chibi Sprouts items 8 and 9.)
+- [ ] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
+  cast. The cast fills at least 45 % of the frame height. (Fable, Chibi Sprouts item 10.)
+
+## Phase 2: The Thai primary classroom
+
+- [ ] Task: Build the classroom shell from rank 3 of `docs/storytime-settings.md` and the candidate
+  mockup `out/a25-mockups/3-thai-classroom-c1.png`. The kit holds a louvre window wall, ceiling fans,
+  a whiteboard, a low desk with a chair, a cork board, a flag on a pole, and a low open shelf.
+  `scripts/design-classroom.mjs` uses the kit. (Fable, Chibi Sprouts item 1.)
+- [ ] Task: Size every desk and chair to the November cast. A chair fits a child's knee. A desk fits a
+  seated elbow. The shelves stay below a child's reach. (Astra, Chibi Sprouts item 4.)
+- [ ] Task: Keep the middle aisle open in every song shot. The song videos need the floor. (Astra,
+  Chibi Sprouts item 1.)
+- [ ] Task: Add a phone-sized book-page view. The view holds one desk and the lesson object in the
+  central field. Space stays below for text and above for the LINE controls. (Astra, Chibi Sprouts
+  item 3.)
+
+## Phase 3: The bookcase
+
+- [ ] Task: Reduce the `bookcase` asset for real-time use. It holds 139,036 triangles now. Beveled box
+  shelves and books grouped by row cut the count. The spine colours bake into one strip. The
+  close-shot mesh stays. (Fable, quick win 10; Astra, 3D asset notes.)
+
+## Phase 4: The report
+
+- [ ] Task: Report to the PM which song videos use the set, and which one changes. The re-render
+  belongs to the Verbal card or the Workbooks card. (`docs/storytime-settings.md`, classroom count.)

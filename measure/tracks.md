@@ -27,6 +27,20 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/avatar_equipment_gp_20261127/](./tracks/avatar_equipment_gp_20261127/)*
   *QUEUE item 6: equipment fit and the GP-price shop items for Primary Advantage.*
 
+The three scene review cards of 2026-11-29 wait in this order. Each card holds no task, so none of them counts as In progress.
+
+- [ ] **Track: Sprouts classroom: the Thai primary classroom and the quick wins**
+  *Link: [./tracks/sprouts_classroom_thai_20261129/](./tracks/sprouts_classroom_thai_20261129/)*
+  *Source: the Fable and Astra scene reviews of 2026-11-29. Storytime is live and 12 song videos use this set.*
+
+- [ ] **Track: Quest phone light and performance: the quick wins, the low-end preset, and the measure**
+  *Link: [./tracks/quest_phone_light_perf_20261129/](./tracks/quest_phone_light_perf_20261129/)*
+  *Source: the Fable and Astra scene reviews of 2026-11-29. The Quest maps get a lighter phone scene.*
+
+- [ ] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
+  *Link: [./tracks/scene_additions_20261129/](./tracks/scene_additions_20261129/)*
+  *Source: the Fable and Astra scene reviews of 2026-11-29. Upcoming, after the two cards above.*
+
 ## Foundation and history
 
 The two tracks of this section are under "## Shelved Tracks".

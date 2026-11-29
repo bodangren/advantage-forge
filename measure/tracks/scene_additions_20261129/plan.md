@@ -1,0 +1,48 @@
+# Scene additions: the Sprouts and Quest places the two reviews name
+
+Status: new. The card is a record of the PM order of 2026-11-29. No task has started. The card is
+upcoming, after `sprouts_classroom_thai_20261129` and after `quest_phone_light_perf_20261129`.
+
+Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
+Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
+
+The [specification](./spec.md) owns the goal, the scope, and the acceptance list. This plan owns the
+execution status.
+
+## Phase 1: The Sprouts places
+
+- [ ] Task: Build the sky and weather set. The set holds the sun, the cloud, the rain, and the night
+  with a moon and stars. (Fable, Chibi Sprouts top 5 addition 1.)
+- [ ] Task: Build the school gate and the bus stop. The set holds a gate, a footpath, a shelter, and
+  the built `storytime-school-bus`. The bus scales to about 3 for a street shot. (Fable, Chibi Sprouts
+  top 5 addition 3; Astra, Chibi Sprouts top 5 addition 1.)
+- [ ] Task: Build the school health room. The room holds a bed, a wash basin, the built
+  `storytime-nurse-cap`, and the built `storytime-first-aid-box`. (Fable, Chibi Sprouts top 5
+  addition 4; Astra, Chibi Sprouts top 5 addition 2.)
+- [ ] Task: Build the kindergarten zones. The zones hold a lunch table and a dress-up corner with a
+  mirror. (Fable, Chibi Sprouts top 5 addition 2.)
+- [ ] Task: Build the hand-washing area. The area holds a child-height basin, a tap, soap, and a
+  towel. (Astra, Chibi Sprouts top 5 addition 4.)
+
+## Phase 2: The Quest places
+
+- [ ] Task: Build the world map hub. The hub holds 8 to 10 landmark nodes and the paths between them.
+  (Fable, Chibi Quest top 5 addition 1.)
+- [ ] Task: Build the hero's home. The home holds a bedroom, a kitchen corner, and a sitting corner.
+  It is the start area and the avatar room. (Fable, Chibi Quest top 5 addition 2.)
+- [ ] Task: Build the farmyard. The yard holds pens, a vegetable garden, and a pond. It holds the
+  built farm animals. (Fable, Chibi Quest top 5 addition 3.)
+- [ ] Task: Build the healer's clinic. The clinic holds beds, a wash basin, and the `healer`
+  character. (Fable, Chibi Quest top 5 addition 4.)
+- [ ] Task: Build the village green. The green holds a bandstand, benches, a kite field, a ball game
+  corner, and festival stalls. (Fable, Chibi Quest top 5 addition 5.)
+
+## Phase 3: The navigation fixes
+
+- [ ] Task: Use one sign language in every map. A signpost marks a road exit. A lit arch or a door
+  marks a room exit. Each map holds one tall landmark. 34 maps now hold no signpost, and 11 room and
+  cave maps hold no door. (Fable, Chibi Quest item 7.)
+- [ ] Task: Rotate the key light at the oak clearing in `scenes/old-oak-clearing.ts`. The tree shadow
+  falls beside the trail, not on it. (Astra, Chibi Quest item 6.)
+- [ ] Task: Frame the vault entrance and the arena floor. The vault entrance frames on entry. The
+  arena rubble and traps move to the perimeter. (Astra, Chibi Quest items 4 and 5.)
