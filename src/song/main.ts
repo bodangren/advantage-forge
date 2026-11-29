@@ -19,7 +19,7 @@ import { clearBookStill, publishBookStill } from './still-hook.js';
 import '../scene/hamlet.css';
 
 const MAPS = import.meta.glob('../../scenes/maps/*.ts') as Record<string, () => Promise<{ places: () => Place[] }>>;
-const FLAT = new Set(['floor', 'floor-cracked', 'wood-floor', 'rug', 'meadow-ground', 'dirt-ground', 'grass-ground', 'sand-ground']);
+const FLAT = new Set(['floor', 'floor-cracked', 'wood-floor', 'rug', 'meadow-ground', 'dirt-ground', 'grass-ground', 'sand-ground', 'storytime-sun-patch']);
 
 const params = new URLSearchParams(location.search);
 const portrait = params.has('portrait');

@@ -41,7 +41,7 @@ export function places(): Place[] {
   { asset: 'plaster-wall', at: [-5, 0, -4] },
   { asset: 'plaster-wall', at: [-5, 1.5, -4] },
   { asset: 'plaster-wall', at: [-5, 3, -4] },
-  { asset: 'plaster-wall-window', at: [-3, 0, -4] },
+  { asset: 'storytime-day-window', at: [-3, 0, -4] },
   { asset: 'plaster-wall', at: [-3, 1.5, -4] },
   { asset: 'plaster-wall', at: [-3, 3, -4] },
   { asset: 'plaster-wall', at: [-1, 0, -4] },
@@ -50,7 +50,7 @@ export function places(): Place[] {
   { asset: 'plaster-wall', at: [1, 0, -4] },
   { asset: 'plaster-wall', at: [1, 1.5, -4] },
   { asset: 'plaster-wall', at: [1, 3, -4] },
-  { asset: 'plaster-wall-window', at: [3, 0, -4] },
+  { asset: 'storytime-day-window', at: [3, 0, -4] },
   { asset: 'plaster-wall', at: [3, 1.5, -4] },
   { asset: 'plaster-wall', at: [3, 3, -4] },
   { asset: 'plaster-wall', at: [5, 0, -4] },
@@ -106,6 +106,7 @@ export function places(): Place[] {
   { asset: 'pot', at: [-5.5, 0, -3.2], scale: 1.4 },
   { asset: 'fern', at: [-5.5, 0.5, -3.2], scale: 1.1 },
   { asset: 'cupboard', at: [-5.6, 0, 3.6], yaw: 90 },
+  { asset: 'storytime-sun-patch', at: [-3.25, 0, 0.35], yaw: -16 },
   { asset: 'rug', at: [0, 0, 3], scale: 2 },
   ];
 }

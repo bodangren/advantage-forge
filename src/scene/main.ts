@@ -33,6 +33,7 @@ const FLAT = new Set([
   'river-bank',
   'floor',
   'floor-cracked',
+  'storytime-sun-patch',
 ]);
 
 const params = new URLSearchParams(location.search);
