@@ -1,6 +1,6 @@
 # Sprouts classroom: the Thai primary classroom and the quick wins
 
-Status: in progress. Phase 1 task 4 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
+Status: in progress. Phase 1 task 5 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -29,9 +29,13 @@ execution status.
   *After: `out/sprouts-classroom-review/phase1/task3/still-022.86.png`.*
   *Room: `out/sprouts-classroom-review/phase1/task3/classroom-after.png`.*
   *Check: the amber cast is gone; Lily's collar reads white; the key light comes from the left.*
-- [~] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
+- [x] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
   grey picture cards. (Fable, Chibi Sprouts items 8 and 9.)
-- [ ] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
+  *Commit: `6679bb7e`.*
+  *Renders: `out/sprouts-classroom-review/phase1/task4/still-005.50.png`, `still-011.00.png`,
+  `still-012.00.png`, `still-025.50.png`, and `still-049.00.png`.*
+  *Check: 22 timeline tests passed; all five named props render in 3D; classroom cards stay flat.*
+- [~] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
   cast. The cast fills at least 45 % of the frame height. (Fable, Chibi Sprouts item 10.)
 
 ## Phase 2: The Thai primary classroom
