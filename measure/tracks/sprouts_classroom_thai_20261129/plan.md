@@ -92,5 +92,8 @@ Phase 1 gates:
 
 ## Phase 4: The report
 
-- [~] Task: Report to the PM which song videos use the set, and which one changes. The re-render
+- [x] Task: Report to the PM which song videos use the set, and which one changes. The re-render
   belongs to the Verbal card or the Workbooks card. (`docs/storytime-settings.md`, classroom count.)
+  *Commit: `4efe682e`.*
+  *Report: `measure/tracks/sprouts_classroom_thai_20261129/song-video-report.md`.*
+  *Check: 12 videos in six weeks (w01 to w05 and w07) times two cuts. Week 1 "Hello, I Am Pip" changes in both cuts and is the public video. Eight videos carry Forge classroom footage; four use placeholder art. The re-render goes to Verbal or Workbooks.*
