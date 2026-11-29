@@ -80,19 +80,41 @@ execution status.
 
 ## Phase 3: The low-end phone preset
 
-- [ ] Task: Add the low-end phone preset to `src/scene/main.ts`. The preset uses a 1,024 square shadow
+- [x] Task: Add the low-end phone preset to `src/scene/main.ts`. The preset uses a 1,024 square shadow
   map and a pixel ratio of 1. The viewer uses 4,096 and 2 now. (Astra, Chibi Quest item 3.)
-- [ ] Task: Instance the repeated static scenery in `src/scene/main.ts`. The viewer clones every piece
+  *Commit: `0d14223e`.*
+  *Render: `out/quest-perf-review/after/final/market-low.png`; counters `after/final/report.json`.*
+  *Check: `?phone=low` gives shadowMap 1024 and pixelRatio 1 in the browser; the default stays 4096. Two focused tests passed (`tests/phone-preset.test.ts`).*
+- [x] Task: Instance the repeated static scenery in `src/scene/main.ts`. The viewer clones every piece
   now. Use `src/apk3d/stage/instanced.ts`. The animated characters stay separate. (Astra, Chibi
   Quest item 2.)
-- [ ] Task: Rebuild the `bush`, the `wildflowers` patch, the well ring, and the `fence` with baked
+  *Commit: `0d14223e`.*
+  *Renders: `out/quest-perf-review/after/final/market-low.png`, `hamlet-low.png`; clones `market-clone.png`, `hamlet-clone.png`.*
+  *Check: market 976 to 355 runtime calls, hamlet 1820 to 320; 208 and 635 static pieces instanced; skinned figures, stepping stones and `?instanced=0` stay separate. The four pictures match by eye.*
+- [x] Task: Rebuild the `bush`, the `wildflowers` patch, the well ring, and the `fence` with baked
   detail. The bush holds 25,618 triangles and the wildflower patch holds 28,780. The close-shot
   meshes stay. (Fable, Chibi Quest item 1; Astra, 3D asset notes.)
-- [ ] Task: Bring the `coral-reef`, `arena`, `palace`, and `watchtower` maps under the 320-piece cap.
+  *Commits: `c2a56cf8` (four sources and 90 map/generator swaps), `7d06bd21` (three remaining generators).*
+  *Renders: `out/bush-lite/render.png`, `out/wildflowers-lite/render.png`, `out/fence-lite/render.png`, `out/well-lite/render.png`; in-scene `out/quest-perf-review/after/lite/meadow.png`, `after/lite/hamlet.png`.*
+  *Check: bush 25,618 to 3,746 triangles; wildflowers 28,780 to 2,442; well 19,366 to 3,682 (ring rebuilt with baked joints); fence 5,072 to 1,200. Each uses a 512 px baked atlas. The close-shot sources stay in `assets/`. 25 focused tests passed.*
+- [x] Task: Bring the `coral-reef`, `arena`, `palace`, and `watchtower` maps under the 320-piece cap.
   The counts now are 362, 351, 323, and 323. (Fable, Chibi Quest item 8.)
+  *Commit: `0efeeb8e`.*
+  *Renders: `out/quest-perf-review/after/cap/coral-reef.png`, `arena.png`, `palace.png`, `watchtower.png`.*
+  *Check: 282, 320, 320, and 320 placements. The trim removes edge clutter, crowd dots and three small props; focal objects stay.*
 
 ## Phase 4: The measure after
 
-- [ ] Task: Measure the Quest maps again with the method of the baseline. Record the triangle count,
+- [x] Task: Measure the Quest maps again with the method of the baseline. Record the triangle count,
   the mesh draw count, the texture count, and the placement count for each map. The plan records the
   change from the baseline. (Fable, Chibi Quest item 1.)
+  *Measure: `out/quest-perf-review/after/map-cost.json`; method `scripts/measure-map-cost.ts` (`33fa2cb4`).*
+  *Check: median 1,189,984 to 1,062,180 triangles (-10.7 %); draws 593, textures 75 and placements 213 unchanged in the static method. Hamlet 2,871,486 to 1,801,088 triangles; village 2,841,770 to 2,100,430; forest 1,012,114 to 801,868. Runtime calls fall from 976 to 355 on market-square and 1820 to 320 on hamlet with instancing and the low preset.*
+  *Sprouts: `LIGHT.interior` in `src/song/main.ts` is byte-for-byte the value of merge `7087a6b1`, and `scenes/maps/classroom.ts` uses none of the four replaced assets, so the Sprouts classroom result is unchanged. Outdoor Sprouts songs (meadow, grassland, lake-shore) do change with the new outdoor preset and lite nature pieces.*
+
+## Gates
+
+- `vitest run --changed HEAD~1`: exit 0. Three focused runs: flame lights 3 passed, phone preset 2 passed, and the lite asset swap 25 passed across 3 files.
+- `pnpm test` (heavy-run, 22:00): exit 1; 13 files and 31 tests fail, 244 files and 3,688 tests pass, 30 skipped. The failures are in the Kim cast sheets, cast proportions, render options, the Workbooks picture list and a missing storytime cover brief. No changed file of this card appears in a failing test.
+- `pnpm typecheck` (heavy-run): exit 2; 53 errors in pre-existing asset and test files, none in `src/scene/`, the four `*-lite` assets, the changed scene maps, or the two new test files. The baseline debt stays open.
+- Renders and builds ran only through `heavy-run.sh`. The dev server ran on port 5317 inside this worktree and is stopped before the merge. No paid generation, no Thai text, no student face and no royal image was added.
