@@ -1,6 +1,6 @@
 # Sprouts classroom: the Thai primary classroom and the quick wins
 
-Status: in progress. Phase 1 task 1 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
+Status: in progress. Phase 1 is complete and ready to merge. Phase 2 starts after the Phase 1 merge.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -10,16 +10,46 @@ execution status.
 
 ## Phase 1: Quick wins
 
-- [~] Task: Make the classroom window panes a light sky blue, and add one warm sun patch on the floor
+- [x] Task: Make the classroom window panes a light sky blue, and add one warm sun patch on the floor
   from the left. No night pane remains. (Fable, Chibi Sprouts item 2.)
-- [ ] Task: Replace the fantasy quest board with a flat cork board of child drawings. The drawings
+  *Commit: `17d01962`.*
+  *Before: `out/sprouts-classroom-review/phase1/task1/classroom-before.png`.*
+  *After: `out/sprouts-classroom-review/phase1/task1/classroom-after-2.png`.*
+  *Check: 106 pieces; focused tests 37 passed; no night pane remains.*
+- [x] Task: Replace the fantasy quest board with a flat cork board of child drawings. The drawings
   show a sun, a house, a flower, and a fish. No face and no text. (Fable, Chibi Sprouts item 4.)
-- [ ] Task: Set the key light to warm white from the left, and set the fill light to neutral. The
+  *Commit: `73aca1e4`; type fix `796b6b4a`.*
+  *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week2/song/v2/still-016.00.png`.*
+  *After: `out/sprouts-classroom-review/phase1/task2/still-016.00.png`.*
+  *Check: 21 timeline tests passed; the board has four object drawings and no face or text.*
+- [x] Task: Set the key light to warm white from the left, and set the fill light to neutral. The
   amber cast goes. Lily's white collar stays white. (Astra, Chibi Sprouts item 2.)
-- [ ] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
+  *Commit: `9e55fb8e`.*
+  *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week1/song/still-022.86.png`.*
+  *After: `out/sprouts-classroom-review/phase1/task3/still-022.86.png`.*
+  *Room: `out/sprouts-classroom-review/phase1/task3/classroom-after.png`.*
+  *Check: the amber cast is gone; Lily's collar reads white; the key light comes from the left.*
+- [x] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
   grey picture cards. (Fable, Chibi Sprouts items 8 and 9.)
-- [ ] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
+  *Commit: `6679bb7e`.*
+  *Renders: `out/sprouts-classroom-review/phase1/task4/still-005.50.png`, `still-011.00.png`,
+  `still-012.00.png`, `still-025.50.png`, and `still-049.00.png`.*
+  *Check: 22 timeline tests passed; all five named props render in 3D; classroom cards stay flat.*
+- [x] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
   cast. The cast fills at least 45 % of the frame height. (Fable, Chibi Sprouts item 10.)
+  *Commit: `5d29d5f7`.*
+  *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week6/song/v2/still-059.00.png`.*
+  *After: `out/sprouts-classroom-review/phase1/final/still-059.00.png`.*
+  *Check: 26 focused tests passed; the boulder and bush leave the camera corridor; the cast exceeds 45 %.*
+
+Phase 1 final renders: `out/sprouts-classroom-review/phase1/final/classroom-final.png`,
+`still-022.86.png`, `still-016.00.png`, `still-025.50.png`, `still-049.00.png`, and `still-059.00.png`.
+
+Phase 1 gates:
+- Focused tests: 26 passed.
+- `pnpm test`: 3,701 passed, 30 skipped, 10 failed. Eight failures are the Workbooks picture-list drift,
+  one is a missing handoff README, and one is the TD-54 timeout.
+- `pnpm typecheck`: baseline debt only. No changed file has a type error.
 
 ## Phase 2: The Thai primary classroom
 

@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { places as classroom } from '../scenes/maps/classroom.js';
+import { places as lake } from '../scenes/maps/lake-shore.js';
+import { places as meadow } from '../scenes/maps/meadow.js';
+import { songRoomPlaces } from '../src/song/room-filter.js';
+
+describe('songRoomPlaces', () => {
+  it('removes the lake boulder and bush from the Sprouts camera corridor', () => {
+    const kept = songRoomPlaces('lake-shore', lake());
+    expect(kept.some((p) => p.asset === 'boulder' && p.at[0] === -3.4 && p.at[2] === 6.2)).toBe(false);
+    expect(kept.some((p) => p.asset === 'bush' && p.at[0] === -1.8 && p.at[2] === 7.9)).toBe(false);
+    expect(kept.some((p) => p.asset === 'sea-water')).toBe(true);
+    expect(kept.some((p) => p.asset === 'dock')).toBe(true);
+  });
+
+  it('keeps a blocker outside the corridor', () => {
+    const places = [{ asset: 'boulder', at: [-8.6, 0, -4.6] as const }];
+    expect(songRoomPlaces('lake-shore', places)).toEqual(places);
+  });
+
+  it('keeps fantasy map characters out of Sprouts songs', () => {
+    const kept = songRoomPlaces('meadow', meadow());
+    expect(kept.some((p) => p.asset === 'farmer')).toBe(false);
+    expect(kept.some((p) => p.asset === 'villager')).toBe(false);
+    expect(kept.some((p) => p.asset === 'apple-tree')).toBe(true);
+  });
+
+  it('leaves the classroom furniture in place', () => {
+    expect(songRoomPlaces('classroom', classroom())).toEqual(classroom());
+  });
+});

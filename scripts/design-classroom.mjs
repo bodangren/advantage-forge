@@ -17,7 +17,7 @@ for (let x = -5; x <= 5; x += 2) for (let z = -3; z <= 7; z += 2) put('wood-floo
 
 // Back wall: three rows of wall (4.5 m), a window at x -3 and x 3 in the lower row
 for (const x of [-5, -3, -1, 1, 3, 5]) {
-  put(x === -3 || x === 3 ? 'plaster-wall-window' : 'plaster-wall', x, -4);
+  put(x === -3 || x === 3 ? 'storytime-day-window' : 'plaster-wall', x, -4);
   put('plaster-wall', x, -4, { y: 1.5 });
   put('plaster-wall', x, -4, { y: 3.0 });
 }
@@ -58,6 +58,9 @@ put('fern', 5.5, 1.9, { y: 0.5, scale: 1.1 });
 put('pot', -5.5, -3.2, { scale: 1.4 });
 put('fern', -5.5, -3.2, { y: 0.5, scale: 1.1 });
 put('cupboard', -5.6, 3.6, { yaw: 90 });
+
+// One warm sun patch falls from the left windows. It stays left of the open song floor.
+put('storytime-sun-patch', -3.25, 0.35, { yaw: -16 });
 
 // The rug in the middle of the open floor
 put('rug', 0, 3.0, { scale: 2 });

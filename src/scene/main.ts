@@ -33,6 +33,7 @@ const FLAT = new Set([
   'river-bank',
   'floor',
   'floor-cracked',
+  'storytime-sun-patch',
 ]);
 
 const params = new URLSearchParams(location.search);
@@ -79,7 +80,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-const backdrop = dark ? '#0e141d' : bright ? '#f4ead8' : interior ? '#16110d' : '#cfe6f4';
+const backdrop = dark ? '#0e141d' : bright ? '#f4f1ea' : interior ? '#16110d' : '#cfe6f4';
 scene.background = new THREE.Color(backdrop);
 if (!bright) scene.fog = new THREE.Fog(backdrop, dark ? 34 : 42, dark ? 80 : 78);
 
@@ -94,11 +95,11 @@ scene.add(
   dark
     ? new THREE.HemisphereLight(0xa9c2ec, 0x1a2433, 0.9)
     : interior
-      ? new THREE.HemisphereLight(0xfff0dc, bright ? 0xc9a77c : 0x4a3524, bright ? 1.6 : 0.9)
+      ? new THREE.HemisphereLight(bright ? 0xf2f5ff : 0xfff0dc, bright ? 0xd9d9d2 : 0x4a3524, bright ? 1.35 : 0.9)
       : new THREE.HemisphereLight(0xd7ecff, 0x6d8f45, 0.62),
 );
-const sun = new THREE.DirectionalLight(dark ? 0xffe2b8 : interior ? 0xffd9a8 : 0xfff3df, dark ? 2.2 : interior ? 2.6 : 2.7);
-sun.position.set(...((dark ? [-5, 46, -3] : bright ? [0, 30, 22] : interior ? [14, 30, 20] : [-22, 32, -14]) as [number, number, number]));
+const sun = new THREE.DirectionalLight(dark ? 0xffe2b8 : bright ? 0xfff1dc : interior ? 0xffd9a8 : 0xfff3df, dark ? 2.2 : bright ? 2.2 : interior ? 2.6 : 2.7);
+sun.position.set(...((dark ? [-5, 46, -3] : bright ? [-14, 26, 19] : interior ? [14, 30, 20] : [-22, 32, -14]) as [number, number, number]));
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
 sun.shadow.camera.left = -26;
