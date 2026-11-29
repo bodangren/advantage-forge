@@ -49,7 +49,8 @@ for (const x of [-4.6, 4.6]) put('banner', x, 8.9, { yaw: 180 });
 put('flag', -10, 9.3); put('flag', 10, 9.3); put('flag', -10, -9.3); put('flag', 10, -9.3);
 put('urn', -8.5, 7.2); put('urn', 8.5, 7.2); put('urn', 3.6, -9.2); put('urn', -4.4, -9.2);
 // people
-put('shopkeeper', -5.5, -2.2, { yaw: 0 }); put('shopkeeper', 5.4, -2.4);
+// The active stall's vendor stands on the lit aisle edge, in one view with the fountain.
+put('shopkeeper', -4.1, -3.4, { yaw: 270 }); put('shopkeeper', 5.4, -2.4);
 put('villager', -2, 3, { yaw: 40 }); put('villager', 2.2, -3, { yaw: 220 }); put('villager', 1.5, 8, { yaw: 180 });
 
 const num = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));

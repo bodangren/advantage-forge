@@ -210,7 +210,7 @@ export function places(): Place[] {
   { asset: 'urn', at: [8.5, 0, 7.2] },
   { asset: 'urn', at: [3.6, 0, -9.2] },
   { asset: 'urn', at: [-4.4, 0, -9.2] },
-  { asset: 'shopkeeper', at: [-5.5, 0, -2.2] },
+  { asset: 'shopkeeper', at: [-4.1, 0, -3.4], yaw: 270 },
   { asset: 'shopkeeper', at: [5.4, 0, -2.4] },
   { asset: 'villager', at: [-2, 0, 3], yaw: 40 },
   { asset: 'villager', at: [2.2, 0, -3], yaw: 220 },
