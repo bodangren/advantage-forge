@@ -82,7 +82,7 @@ Phase 1 gates:
 
 ## Phase 3: The bookcase
 
-- [ ] Task: Reduce the `bookcase` asset for real-time use. It holds 139,036 triangles now. Beveled box
+- [~] Task: Reduce the `bookcase` asset for real-time use. It holds 139,036 triangles now. Beveled box
   shelves and books grouped by row cut the count. The spine colours bake into one strip. The
   close-shot mesh stays. (Fable, quick win 10; Astra, 3D asset notes.)
 
