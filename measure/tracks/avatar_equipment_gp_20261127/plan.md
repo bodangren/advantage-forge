@@ -1,6 +1,6 @@
 # Implementation plan: avatar equipment fit and GP prices
 
-Status: in progress (resumed 2026-11-29; fit task only, price tasks wait for Daniel).
+Status: shelved, not done (fit task done 2026-11-28; price tasks wait for Daniel's price approval).
 
 Track: `avatar_equipment_gp_20261127`. Lane: light. One phase.
 The brief is open item 6 of the retired `QUEUE.md` of 2026-11-27.
@@ -10,14 +10,23 @@ composer. This card holds the two results that remain.
 
 ## Phase 1: Fit and price
 
-- [~] Task: Close the 28 `later` rows of `docs/avatar-catalog.tsv`. Each row passes
+- [x] Task: Close the 28 `later` rows of `docs/avatar-catalog.tsv`. Each row passes
   `./forge check <piece>` on `avatar-base` with `result ok`, or it moves to `excluded` with its
   reason in `docs/equipment-fit.md`.
-  Progress 2026-11-29: no rows checked yet (paused before the first check; resumed and re-paused
-  the same night). Finding so far: none
-  of the 28 rows declares an `equip` block, and their catalog slots (`robe`, `accessory`, `tool`)
-  are not `equip` slots; `docs/avatar-system.md` names these later-phase slots (robes skinned,
-  `neck` anchor, back-mounted tools).
+  Done 2026-11-29: 23 rows `ready`, 5 `excluded`. Merge `ca4a7a06` (work `2e76f343`).
+  Ready: backpack, belt-pouch, satchel, scabbard (back/waist); amulet, bracelet, brooch,
+  necklace, pendant (chest); compass, drum, lockpick, map, scroll (offhand grip);
+  fishing-pole, flute, horn, mining-pick, spyglass, lute (mainhand); quiver (back);
+  apprentice-glasses (head); bard-lute (offhand). Each: `forge check` ok plus a worn
+  render look (`out/avatar-base+<piece>/render.png`, copied into the main checkout).
+  Excluded with reasons in `docs/equipment-fit.md`: cloth-robe, mage-robe (need the later
+  skinned robe slot), earring (needs a per-ear split), ring (no finger socket), lantern
+  (street lamp; `lantern-handheld` covers the avatar use). Equip-only changes except
+  `fishing-pole` and `bard-lute`, which wear dangling tackle / strings `displayOnly`
+  (clip clearance / sub-grid mesh). `tests/equip.test.ts` 13/13 pass; no new tsc errors
+  in the touched pieces.
+  Sanity note: `forge check` and the worn render mesh at different resolutions; worn
+  strings below the 3 mm mesh floor pass the check but fail the build (caught on bard-lute).
 - [x] Task: Measure the median weekly GP per active Primary student. (PM 2026-11-27)
   Definition: an active Primary student is a `STUDENT` who has a school and who earned XP in at
   least one of the last 4 full weeks. A student-week is one ISO week of one active student.

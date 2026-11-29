@@ -23,10 +23,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-- [~] **Track: Avatar system: fit the remaining equipment and set the GP price of the shop items**
-  *Link: [./tracks/avatar_equipment_gp_20261127/](./tracks/avatar_equipment_gp_20261127/)*
-  *QUEUE item 6: equipment fit and the GP-price shop items for Primary Advantage.*
-
 The three scene review cards of 2026-11-29 wait in this order. Each card holds no task, so none of them counts as In progress.
 
 - [ ] **Track: Sprouts classroom: the Thai primary classroom and the quick wins**
@@ -173,6 +169,11 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`. Each l
   *Link: [./tracks/game_labyrinth_goblin_king_20260928/](./tracks/game_labyrinth_goblin_king_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 5: finish the dual renderer port.*
+
+- [~] **Track: Avatar system: fit the remaining equipment and set the GP price of the shop items**
+  *Link: [./tracks/avatar_equipment_gp_20261127/](./tracks/avatar_equipment_gp_20261127/)*
+  *Status: shelved, not done (fit task done 2026-11-28; price tasks wait for Daniel's price approval).*
+  *QUEUE item 6: equipment fit and the GP-price shop items for Primary Advantage.*
 
 - [~] **Track: Port Devourer Slime to the monorepo**
   *Link: [./tracks/game_devourer_slime_port_20260928/](./tracks/game_devourer_slime_port_20260928/)*
