@@ -1,13 +1,13 @@
 {
   "track_id": "explicit_state_machines_20261129",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-11-29T00:00:00Z",
   "updated_at": "2026-11-29T00:00:00Z",
   "description": "Forge product code: audit implicit state machines, then replace the top three with explicit transitions",
   "estimated_tasks": 5,
   "actual_tasks": null,
-  "deviation_notes": "None. The card records Daniel's Google Task dUprWVhyOUhSVk1XTFRjXw. No task has started, so the status is new.",
+  "deviation_notes": "Phase 1 audit in progress. The card records Daniel's Google Task dUprWVhyOUhSVk1XTFRjXw.",
   "workstream": "foundation",
   "retrospective": false,
   "evidence": [

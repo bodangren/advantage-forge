@@ -23,11 +23,11 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom and Quest phone light cards closed on 2026-11-29 and moved to the archive.
-
-- [ ] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
+- [~] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
   *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
-  *Source: Daniel's Google Task dUprWVhyOUhSVk1XTFRjXw. Status new; no task has started.*
+  *Source: Daniel's Google Task dUprWVhyOUhSVk1XTFRjXw. Phase 1 audit in progress.*
+
+The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom and Quest phone light cards closed on 2026-11-29 and moved to the archive.
 
 - [ ] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
   *Link: [./tracks/scene_additions_20261129/](./tracks/scene_additions_20261129/)*
