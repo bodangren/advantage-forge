@@ -18,7 +18,7 @@ execution status.
   *Check: 106 pieces; focused tests 37 passed; no night pane remains.*
 - [x] Task: Replace the fantasy quest board with a flat cork board of child drawings. The drawings
   show a sun, a house, a flower, and a fish. No face and no text. (Fable, Chibi Sprouts item 4.)
-  *Commit: `73aca1e4`.*
+  *Commit: `73aca1e4`; type fix `796b6b4a`.*
   *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week2/song/v2/still-016.00.png`.*
   *After: `out/sprouts-classroom-review/phase1/task2/still-016.00.png`.*
   *Check: 21 timeline tests passed; the board has four object drawings and no face or text.*
@@ -44,6 +44,12 @@ execution status.
 
 Phase 1 final renders: `out/sprouts-classroom-review/phase1/final/classroom-final.png`,
 `still-022.86.png`, `still-016.00.png`, `still-025.50.png`, `still-049.00.png`, and `still-059.00.png`.
+
+Phase 1 gates:
+- Focused tests: 26 passed.
+- `pnpm test`: 3,701 passed, 30 skipped, 10 failed. Eight failures are the Workbooks picture-list drift,
+  one is a missing handoff README, and one is the TD-54 timeout.
+- `pnpm typecheck`: baseline debt only. No changed file has a type error.
 
 ## Phase 2: The Thai primary classroom
 
