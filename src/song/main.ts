@@ -52,12 +52,12 @@ const camera = new THREE.PerspectiveCamera(32, 1, 0.2, 120);
  * backdrop, a cool hemisphere, the sun from the front left so the faces stay lit).
  */
 const LIGHT = {
-  interior: { backdrop: '#f4ead8', sky: 0xfff0dc, ground: 0xc9a77c, hemi: 1.6, sun: 0xffd9a8, power: 2.6, high: [0, 30, 22], side: [-14, 26, 19] },
+  interior: { backdrop: '#f4f1ea', sky: 0xf2f5ff, ground: 0xd9d9d2, hemi: 1.35, sun: 0xfff1dc, power: 2.2, high: [-14, 26, 19], side: [-18, 24, 14] },
   outdoor: { backdrop: '#cfe6f4', sky: 0xd7ecff, ground: 0x6d8f45, hemi: 0.62, sun: 0xfff3df, power: 2.7, high: [-18, 32, 16], side: [-18, 32, 16] },
 } as const;
-const hemi = new THREE.HemisphereLight(0xfff0dc, 0xc9a77c, 1.6);
+const hemi = new THREE.HemisphereLight(0xf2f5ff, 0xd9d9d2, 1.35);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffd9a8, 2.6);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
 sun.position.set(0, 30, 22);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
