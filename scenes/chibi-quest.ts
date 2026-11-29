@@ -167,6 +167,7 @@ const DIRT: readonly (readonly [number, number])[] = [
 export function chibiQuestPlaces(): Place[] {
   const places: Place[] = [...ground()];
 
+  places.push(prop('well-apron', 0, 0, 0));
   places.push(prop('well', 0, 0, 0));
   for (const [x, z] of [
     [1.7, -1.7],
@@ -201,7 +202,12 @@ export function chibiQuestPlaces(): Place[] {
 
   for (const house of HOUSES) {
     places.push(prop('cottage', house.x, house.z, house.yaw));
-    places.push(...fenceRect(house.x, house.z, house.yardW, house.yardD, house.gate));
+    let fence = fenceRect(house.x, house.z, house.yardW, house.yardD, house.gate);
+    if (house.x === -4.6 && house.z === 5.8) {
+      // The inner side of this yard reached the bridge approach and hid the turn at the well.
+      fence = fence.filter((p) => p.asset !== 'fence' || p.at[0] < -2 || p.at[2] > 5.2);
+    }
+    places.push(...fence);
     const [dx, dz] = offset(house.yaw, 1.45);
     const gate = gateCenter(house);
     const out = beyond(house.x, house.z, gate, 1.35);

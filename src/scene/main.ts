@@ -252,7 +252,13 @@ function frame(azimuth: number, elevation: number, distance: number, target: THR
   controls.update();
 }
 
-const target = new THREE.Vector3(0, 0.2, 1);
+// The arrival looks past the well toward the stalls. A small target offset keeps the route clear.
+const hamletArrival = sceneName === 'hamlet';
+const target = new THREE.Vector3(
+  Number(params.get('tx') ?? (hamletArrival ? -1.2 : 0)),
+  0.2,
+  Number(params.get('tz') ?? (hamletArrival ? 3 : 1)),
+);
 const views: Record<string, () => void> = {
   map: () => frame(32, 50, 46, target),
   top: () => frame(0, 88, 42, target),
@@ -329,10 +335,10 @@ function tick(): void {
   requestAnimationFrame(tick);
 }
 
-const az = Number(params.get('az') ?? 32);
+const az = Number(params.get('az') ?? (hamletArrival ? 22 : 32));
 const el = Number(params.get('el') ?? 50);
 const dist = Number(params.get('dist') ?? 46);
-frame(az, el, dist, new THREE.Vector3(Number(params.get('tx') ?? 0), 0.2, Number(params.get('tz') ?? 1)));
+frame(az, el, dist, target);
 void build();
 tick();
 
