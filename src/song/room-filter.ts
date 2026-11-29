@@ -1,5 +1,5 @@
 import type { Place } from '../../scenes/chibi-quest.js';
-import { MAP_ORIGINS } from './timeline.js';
+import { MAP_ORIGINS, type Prop } from './timeline.js';
 
 const OUTDOOR_SETS = new Set(['meadow', 'grassland', 'lake-shore']);
 const FANTASY_CAST = new Set(['farmer', 'villager', 'guard', 'student', 'teacher']);
@@ -7,6 +7,22 @@ const CORRIDOR_BLOCKERS = new Set([
   'boulder', 'bush', 'rock-cluster', 'tree-stump', 'stump', 'barrel', 'crate',
   'campfire', 'fallen-log', 'fence', 'tall-grass',
 ]);
+
+// Standing props that would block the classroom song aisle or double the built kit.
+const CLASSROOM_FLOOR_BLOCKERS = new Set([
+  'notice-board', 'storytime-cork-board', 'table', 'desk', 'chair', 'bookcase', 'bookshelf', 'cupboard', 'rug',
+]);
+
+/** Keep the classroom middle aisle open. Held lesson props stay with the child. */
+export function songStageProps(map: string, props: readonly Prop[]): Prop[] {
+  if (map !== 'classroom') return [...props];
+  return props.filter((p) => {
+    if (p.held || !CLASSROOM_FLOOR_BLOCKERS.has(p.asset)) return true;
+    const x = p.x ?? 0;
+    const z = p.z ?? 0;
+    return !(Math.abs(x) < 0.9 && z > -3 && z < 0.8);
+  });
+}
 
 /** Keep the Sprouts camera corridor clear without changing the shared Quest maps. */
 export function songRoomPlaces(map: string, places: readonly Place[]): Place[] {
