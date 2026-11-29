@@ -7,6 +7,7 @@ import { chibiQuestPlaces, type Place } from '../../scenes/chibi-quest.js';
 import { dungeonCheckPlaces } from '../../scenes/dungeon-check.js';
 import { sunkenVaultPlaces } from '../../scenes/sunken-vault.js';
 
+import { LIVE_FLAME_LIMIT, pickFlameLights, type FlamePlacement } from './flame-lights.js';
 import { oldOakClearingPlaces } from '../../scenes/old-oak-clearing.js';
 import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
 import { villagePlaces } from '../../scenes/village.js';
@@ -167,13 +168,51 @@ const FLAMES: Record<string, { intensity: number; range: number }> = {
   'candle-cluster': { intensity: 2, range: 3 },
 };
 
-function addFlame(source: THREE.Object3D, place: Place): void {
-  const flame = FLAMES[place.asset];
-  if (!flame) return;
-  const top = new THREE.Box3().setFromObject(source).max.y * (place.scale ?? 1);
-  const light = new THREE.PointLight(0xffa04a, flame.intensity, flame.range, 2);
-  light.position.set(place.at[0], place.at[1] + top * 0.9, place.at[2]);
-  scene.add(light);
+let glowTexture: THREE.CanvasTexture | undefined;
+function flameGlow(): THREE.CanvasTexture {
+  if (glowTexture) return glowTexture;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext('2d')!;
+  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gradient.addColorStop(0, 'rgba(255,196,122,0.95)');
+  gradient.addColorStop(0.4, 'rgba(255,142,64,0.42)');
+  gradient.addColorStop(1, 'rgba(255,120,40,0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 64, 64);
+  glowTexture = new THREE.CanvasTexture(canvas);
+  glowTexture.colorSpace = THREE.SRGBColorSpace;
+  return glowTexture;
+}
+
+/** Four live lights at most, nearest the hero. The other flames keep a sprite and a floor pool. */
+function addFlame(flames: readonly FlamePlacement[]): void {
+  const live = new Set(pickFlameLights(flames, [target.x, target.y, target.z], LIVE_FLAME_LIMIT));
+  for (const flame of flames) {
+    const { place, top } = flame;
+    const warm = FLAMES[place.asset]!;
+    const x = place.at[0];
+    const y = place.at[1];
+    const z = place.at[2];
+    if (live.has(flame)) {
+      const light = new THREE.PointLight(0xffa04a, warm.intensity, warm.range, 2);
+      light.position.set(x, y + top * 0.9, z);
+      scene.add(light);
+      continue;
+    }
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameGlow(), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+    sprite.position.set(x, y + top * 0.9, z);
+    sprite.scale.set(0.8, 0.8, 1);
+    scene.add(sprite);
+    const poolSize = Math.min(warm.range * 0.45, 2.4);
+    const pool = new THREE.Mesh(
+      new THREE.PlaneGeometry(poolSize, poolSize),
+      new THREE.MeshBasicMaterial({ map: flameGlow(), transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }),
+    );
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(x, y + 0.02, z);
+    scene.add(pool);
+  }
 }
 
 function addPlace(source: THREE.Object3D, place: Place): void {
@@ -244,6 +283,7 @@ async function build(): Promise<void> {
   const names = [...new Set(places.map((place) => place.asset))];
   await Promise.all(names.map((name) => loadAsset(name)));
   const missing = new Set<string>();
+  const flames: FlamePlacement[] = [];
   let shown = 0;
   for (const place of places) {
     const source = cache.get(place.asset);
@@ -252,9 +292,13 @@ async function build(): Promise<void> {
       continue;
     }
     addPlace(source, place);
-    if (dark) addFlame(source, place);
+    if (dark && FLAMES[place.asset]) {
+      const top = new THREE.Box3().setFromObject(source).max.y * (place.scale ?? 1);
+      flames.push({ place, top });
+    }
     shown += 1;
   }
+  if (dark) addFlame(flames);
   if (sceneName === 'hamlet' || sceneName === 'village') addTerrainUnderlays(places);
   const waiting = [...missing].sort();
   statusEl.textContent =
@@ -262,6 +306,10 @@ async function build(): Promise<void> {
       ? `${shown} pieces. Waiting for ${waiting.join(', ')}.`
       : `${shown} pieces.`;
   window.__hamletMissing = waiting;
+  window.__hamletLights = {
+    point: scene.children.filter((child) => child instanceof THREE.PointLight).length,
+    sprites: scene.children.filter((child) => child instanceof THREE.Sprite).length,
+  };
   window.__hamletReady = true;
 }
 
@@ -292,5 +340,6 @@ declare global {
   interface Window {
     __hamletReady?: boolean;
     __hamletMissing?: string[];
+    __hamletLights?: { point: number; sprites: number };
   }
 }
