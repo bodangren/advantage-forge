@@ -1,6 +1,6 @@
 # Sprouts classroom: the Thai primary classroom and the quick wins
 
-Status: in progress. Phase 1 task 3 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
+Status: in progress. Phase 1 task 4 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -22,9 +22,14 @@ execution status.
   *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week2/song/v2/still-016.00.png`.*
   *After: `out/sprouts-classroom-review/phase1/task2/still-016.00.png`.*
   *Check: 21 timeline tests passed; the board has four object drawings and no face or text.*
-- [~] Task: Set the key light to warm white from the left, and set the fill light to neutral. The
+- [x] Task: Set the key light to warm white from the left, and set the fill light to neutral. The
   amber cast goes. Lily's white collar stays white. (Astra, Chibi Sprouts item 2.)
-- [ ] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
+  *Commit: `9e55fb8e`.*
+  *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week1/song/still-022.86.png`.*
+  *After: `out/sprouts-classroom-review/phase1/task3/still-022.86.png`.*
+  *Room: `out/sprouts-classroom-review/phase1/task3/classroom-after.png`.*
+  *Check: the amber cast is gone; Lily's collar reads white; the key light comes from the left.*
+- [~] Task: Place the built 3D `sun`, `cloud`, `kite`, `duck`, and `ball` props in place of the flat
   grey picture cards. (Fable, Chibi Sprouts items 8 and 9.)
 - [ ] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
   cast. The cast fills at least 45 % of the frame height. (Fable, Chibi Sprouts item 10.)
