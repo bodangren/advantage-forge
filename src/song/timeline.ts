@@ -364,9 +364,10 @@ export function buildTimeline(spec: Spec, stage: Stage): Timeline {
     const props: PropTrack[] = (def.props ?? []).flatMap((p) => {
       const { from: f, to: e } = span(p);
       if (e <= f) return [];
-      const base: PropTrack = { asset: p.asset, x: p.x ?? 0, z: p.z ?? 0, y: p.y ?? 0, yaw: p.yaw ?? 0, scale: p.scale ?? 1, from: f, to: e, ...(p.clip ? { clip: p.clip } : {}) };
+      const asset = map === 'classroom' && p.asset === 'notice-board' ? 'storytime-cork-board' : p.asset;
+      const base: PropTrack = { asset, x: p.x ?? 0, z: p.z ?? 0, y: p.y ?? 0, yaw: p.yaw ?? 0, scale: p.scale ?? 1, from: f, to: e, ...(p.clip ? { clip: p.clip } : {}) };
       if (p.held) {
-        if (!ids.includes(p.held)) warnings.push(`prop ${p.asset}: no actor "${p.held}" holds it; placed on the ground`);
+        if (!ids.includes(p.held)) warnings.push(`prop ${asset}: no actor "${p.held}" holds it; placed on the ground`);
         else base.held = { actor: p.held, hand: p.hand ?? 'R', ...(p.bone ? { bone: p.bone } : {}), offset: p.offset ?? [0, 0, 0], rotate: p.rotate ?? [0, 0, 0] };
       }
       const n = Math.max(1, Math.round(p.count ?? 1));

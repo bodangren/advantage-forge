@@ -160,6 +160,13 @@ describe('sets and cuts', () => {
     expect(pip.cues.filter((c) => c.clip === 'walk')).toEqual([{ t: 22, clip: 'walk' }]);
   });
 
+  it('uses the flat cork board in the classroom and keeps the Quest board elsewhere', () => {
+    const room = buildTimeline(scenes, { scene: 'classroom', props: [{ asset: 'notice-board', x: 0, z: -2 }] });
+    const park = buildTimeline(scenes, { scene: 'meadow', props: [{ asset: 'notice-board', x: 0, z: -2 }] });
+    expect(room.shots[0]!.props[0]!.asset).toBe('storytime-cork-board');
+    expect(park.shots[0]!.props[0]!.asset).toBe('notice-board');
+  });
+
   it('expands props by count, clamps them to the shot, and binds a held prop', () => {
     const tl = buildTimeline(scenes, sets);
     const park = tl.shots[2]!;
