@@ -97,3 +97,9 @@ Phase 1 gates:
   *Commit: `4efe682e`.*
   *Report: `measure/tracks/sprouts_classroom_thai_20261129/song-video-report.md`.*
   *Check: 12 videos in six weeks (w01 to w05 and w07) times two cuts. Week 1 "Hello, I Am Pip" changes in both cuts and is the public video. Eight videos carry Forge classroom footage; four use placeholder art. The re-render goes to Verbal or Workbooks.*
+
+Phase 2 and 3 gates:
+- Focused tests: 23 passed across `tests/song-room-filter.test.ts` and `tests/games/filled-shelves.test.ts` after commit `46209a77`.
+- `pnpm test`: 3,675 passed, 30 skipped, 39 failed. All 39 failures are baseline drift outside this card: the Workbooks picture-list SHA and row count, the missing cover handoff README, missing Muse reference files, and TD-54. No test of the classroom, the song room filter, the bookcase, or the book page failed.
+- `pnpm typecheck`: 53 baseline errors in 15 files that were already in debt. No changed file has a type error.
+- All renders and builds ran inside `heavy-run.sh` with a 900 s cap. No dev server or browser stays open.
