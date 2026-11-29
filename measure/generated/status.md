@@ -84,7 +84,7 @@ Tracks by workstream: assets: 34; games: 41; foundation: 4.
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
 | [scene_additions_20261129](../tracks/scene_additions_20261129/) | new | assets | 0/13 | 13 | — |
-| [sprouts_classroom_thai_20261129](../tracks/sprouts_classroom_thai_20261129/) | in_progress | assets | 4/11 | 11 | 4 |
+| [sprouts_classroom_thai_20261129](../tracks/sprouts_classroom_thai_20261129/) | in_progress | assets | 5/11 | 11 | 5 |
 
 ## Project health
 

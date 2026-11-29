@@ -1,6 +1,6 @@
 # Sprouts classroom: the Thai primary classroom and the quick wins
 
-Status: in progress. Phase 1 task 5 is active in `/home/daniebo/Desktop/forge-worktrees/sprouts-classroom`.
+Status: in progress. Phase 1 is complete and ready to merge. Phase 2 starts after the Phase 1 merge.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -35,8 +35,15 @@ execution status.
   *Renders: `out/sprouts-classroom-review/phase1/task4/still-005.50.png`, `still-011.00.png`,
   `still-012.00.png`, `still-025.50.png`, and `still-049.00.png`.*
   *Check: 22 timeline tests passed; all five named props render in 3D; classroom cards stay flat.*
-- [~] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
+- [x] Task: Move the blockers out of the wide shot. No object stands in the lower third in front of the
   cast. The cast fills at least 45 % of the frame height. (Fable, Chibi Sprouts item 10.)
+  *Commit: `5d29d5f7`.*
+  *Before: `/home/daniebo/Desktop/advantage-forge/out/chibi-sprouts/r1/week6/song/v2/still-059.00.png`.*
+  *After: `out/sprouts-classroom-review/phase1/final/still-059.00.png`.*
+  *Check: 26 focused tests passed; the boulder and bush leave the camera corridor; the cast exceeds 45 %.*
+
+Phase 1 final renders: `out/sprouts-classroom-review/phase1/final/classroom-final.png`,
+`still-022.86.png`, `still-016.00.png`, `still-025.50.png`, `still-049.00.png`, and `still-059.00.png`.
 
 ## Phase 2: The Thai primary classroom
 
