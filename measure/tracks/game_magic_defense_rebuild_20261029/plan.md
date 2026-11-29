@@ -1381,7 +1381,7 @@ frames, updates the design, and sends the report.
   - Prettier exited 0. The type check exited 2 with 51 baseline diagnostics and 0 owned diagnostics. Both Magic Defense QC routes exited 0 with no diagnostics or page errors.
   - Six final frames were viewed after the last source change. `views/SHA256-green-r17.txt` was written last and verifies all six hashes. The compatibility probe kept Rune Match's legacy cover and added no cover to Monster Encounters.
   - The structural doctor still reports the unrelated broken archive link and stale generated facts. The documented Green gates pass. No task changed to `[b]`. The PM-report task stays `[ ]`.
-- [~] Task: Guarantee the scene share and mage size, cap the rail to the rest, keep each badge on its own missile (A-R17-SCENE, C-R17-1) (Green).
+- [x] Task: Guarantee the scene share and mage size, cap the rail to the rest, keep each badge on its own missile (A-R17-SCENE, C-R17-1) (Green). Implementation commit `0857c070`.
   Orchestrator decision 2026-11-29: scene >= 55% of the free height, mages >= 24 px, the rail scrolls in the rest.
   Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, and this plan.
   Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
@@ -1420,6 +1420,27 @@ frames, updates the design, and sends the report.
   - Prettier check exit 0 on all three touched test files. Type check: exit 2, 51 total
     diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or
     `tests/games/magic-defense/`.
+  - Green evidence (2026-11-29, role `measure-jr-green`, role base `cf56198d`, phase base
+    `8e5e893d`). Implementation commit `0857c070`. Raw gate logs, frame probe, and six frames
+    live under `measure/runs/game_magic_defense_rebuild_20261029/`.
+  - The rail keeps the scene at least 55 percent of the free height and scrolls crowded meanings
+    inside its own boxes. Both views fit mages above the 24 px floor after the entrance animation
+    settles. A badge stays nearest its own missile, clear of other badges, controls, and mages.
+  - Targeted `views-rail-scene.test.ts` through heavy-run: exit 0, 4 passed. `views-tag-contract`
+    through heavy-run: exit 0, 18 passed. `VIEW_TEST_COMMAND` through heavy-run: exit 0, 26 files
+    and 405 tests passed. Wide suite through heavy-run: exit 0, 193 files passed and 1 skipped,
+    2925 tests passed and 3 skipped.
+  - Prettier check exit 0 on the seven owned source files. Type check exit 2 with 51 baseline
+    diagnostics and 0 owned. Structural doctor exit 1 with only the unrelated broken archive
+    link and stale generated facts.
+  - Magic Defense QC bot exit 0 in 3D and 2D: `diagnostics none`, `errors none`.
+  - Six frames viewed after the last source change: `green-r22-3d-320x480-150-crowded.png`
+    (scene 57.3 percent, mages about 30.8 px), `green-r22-3d-360x640-150-crowded.png`
+    (scene 62.7 percent, mages about 30.3 px), `green-r22-2d-320x480-150-crowded.png`
+    (scene 56.1 percent, mages about 44.1 px), `green-r22-3d-390x844.png`,
+    `green-r22-3d-844x390.png`, and `green-r22-3d-568x320-cover.png`. The SHA-256 file
+    `views/SHA256-green-r22.txt` was written last and verifies all six hashes.
+  - No task changed to `[b]`. The PM-report task stays `[ ]`.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
