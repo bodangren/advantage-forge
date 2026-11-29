@@ -19,10 +19,6 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Primary Advantage covers, levels 5 to 9: the layer repair of the fox (r5)**
-  *Link: [./tracks/asset_covers_l5_9_layers_r5_20261129/](./tracks/asset_covers_l5_9_layers_r5_20261129/)*
-  *deferred:pm: Quest 5 failed the look judge twice under request r3. The other 8 books were not started. Spend 0.44447296 USD of 1.00 USD.*
-
 - [~] **Track: Rebuild Magic Defense as a missile defense game**
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
@@ -129,6 +125,10 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 ## Shelved Tracks
 
 These tracks are not worked now. Their folders stay in `measure/tracks/`. Each line reopens its track by moving it back to the priority order in tracks.md order.
+
+- [~] **Track: Primary Advantage covers, levels 5 to 9: the layer repair of the fox (r5)**
+  *Link: [./tracks/asset_covers_l5_9_layers_r5_20261129/](./tracks/asset_covers_l5_9_layers_r5_20261129/)*
+  *Status: shelved, not done (stopped 2026-11-29 by the two-failure rule on Quest 5; 0.444 USD of 1.00 USD spent; reopens on a new method from the PM)*
 
 - [~] **Track: Chibi Sprouts, release 1 art**
   *Link: [./tracks/asset_chibi_sprouts_r1_20261022/](./tracks/asset_chibi_sprouts_r1_20261022/)*

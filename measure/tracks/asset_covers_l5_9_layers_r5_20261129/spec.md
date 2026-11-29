@@ -12,4 +12,5 @@ repainted. The required sky and outer bands are new scenery.
 
 The stop of the cover fix is 1.00 USD in total. The r2 log totals 0.3842 USD. Every call counts,
 and a failed call counts too. A book that fails twice with this method stops. Quest 5 failed the
-independent look judge twice, so the run stopped. The other 8 books were not started.
+independent look judge twice, so the run stopped. The card is shelved, not done.
+The other 8 books were not started.
