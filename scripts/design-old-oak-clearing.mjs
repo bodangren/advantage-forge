@@ -107,15 +107,15 @@ put('fern', 1.4, 6.6, { yaw: 340 });
 put('bramble', -7.6, -6.6, { yaw: 10 }); // treeline thickets
 put('bramble', 8.0, 6.4, { yaw: 190 });
 put('bramble', 8.2, -4.2, { yaw: 100 });
-put('bush', -6.0, -6.8, { yaw: 60 });
-put('bush', 6.4, -6.6, { yaw: 150 });
-put('bush', -6.6, 6.8, { yaw: 320 });
-put('bush', 8.2, 1.8, { yaw: 230 });
-put('bush', -2.8, 6.8, { yaw: 25 });
-put('bush', 0.8, -6.8, { yaw: 275 });
-put('wildflowers', -2.2, 3.4);
-put('wildflowers', 4.4, 5.4, { yaw: 140 });
-put('wildflowers', -5.6, 0.4, { yaw: 220 });
+put('bush-lite', -6.0, -6.8, { yaw: 60 });
+put('bush-lite', 6.4, -6.6, { yaw: 150 });
+put('bush-lite', -6.6, 6.8, { yaw: 320 });
+put('bush-lite', 8.2, 1.8, { yaw: 230 });
+put('bush-lite', -2.8, 6.8, { yaw: 25 });
+put('bush-lite', 0.8, -6.8, { yaw: 275 });
+put('wildflowers-lite', -2.2, 3.4);
+put('wildflowers-lite', 4.4, 5.4, { yaw: 140 });
+put('wildflowers-lite', -5.6, 0.4, { yaw: 220 });
 
 // --- treeline (clearing boundary on the outer ring + far bank) --------------
 // [x, z, asset, yaw, scale]
