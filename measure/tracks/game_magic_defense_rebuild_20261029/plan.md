@@ -1083,9 +1083,343 @@ frames, updates the design, and sends the report.
     rotation geometry already passes per A-R7-3. No mid-slide resize case fails now for the
     right reason with these helpers. Mid-slide timing stays with the live browser probe that
     Review C already ran at 887394d1.
-- [~] Task: Scope the Magic Defense scroll-clip rule to the Magic Defense layer (Green).
+- [x] Task: Scope the Magic Defense scroll-clip rule to the Magic Defense layer (Green). Implementation commit `030fd0bd972a29fea82e5b9ea8a374c5017ebd2e`.
   Routed from Review A A-R8-CSS. Owned paths: `src/games/magic-defense/view/` and this plan.
   Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
+  - The fix. The HUD root of the Magic Defense view is the factory layer element:
+    `src/apk3d/factory/three-factory.ts` creates the layer and passes it to
+    `new HudRoot(layer, stage)`, and `HudRoot` keeps that element as `el`. The view adds the
+    class `md-game` to that element (`src/games/magic-defense/view/hud.ts`), and the clip rule
+    names the class: `.apk3d-layer.md-game { overflow: hidden; }`.
+    The rule is a compound selector because the marker and the layer are the same element.
+    A descendant form such as `.md-game .apk3d-layer` never matches, so it would bring the
+    320 px host-shell scroll back.
+  - The 4 Red cases of commit `bfafce98` pass, and the selected suite exits 0. The raw logs
+    are `measure/runs/game_magic_defense_rebuild_20261029/green-r12-targeted.log` and
+    `green-r12-view-tests.log`. The Red rerun before the fix failed those 4 cases:
+    `green-r12-red-rerun.log`.
+  - The wider suite `tests/apk3d tests/games tests/old-browser tests/host` exits 0:
+    `green-r12-wide-tests.log`. The type check exits 2 with the Red baseline of 51 total
+    diagnostics and 0 owned: `green-r12-tsc.log`.
+  - Prettier: `magic-defense.css` exits 0. `hud.ts` exits 1 with the drift it already had at
+    the phase base `8e5e893d` and at HEAD; the added lines add no drift. The raw log is
+    `green-r12-prettier.log`.
+  - The clip stays in force inside Magic Defense. The live trace at 1280x720 samples the
+    slide-in every 50 ms: every sample has `app.scrollLeft` 0, `scrollX` 0 and
+    `documentElement.scrollLeft` 0, and the HUD root stays at [0, 1280]. Raw log:
+    `green-r12-hud-trace.log`.
+  - The clip stays out of every other 3D game. The live isolation probe loads Magic Defense,
+    then mounts Monster Encounters in the same document with the Magic Defense stylesheet
+    still loaded. The Magic Defense layer reads `apk3d-layer apk3d-hud md-game` with the
+    computed overflow `hidden`. The Monster Encounters layer reads `apk3d-layer apk3d-hud`
+    with the computed overflow `visible`. The only rule in the document that names the layer
+    class is `.apk3d-layer.md-game { overflow: hidden }`. Raw log:
+    `green-r12-isolation-probe.log`; the probe is `probe-isolation-r12.mjs`.
+  - The live probe reports no scroll and no collision at 390x844, 844x390 and 1280x720, and
+    no page error: `green-r12-live-probe.log`.
+  - The QC bot exits 0 for the 3D and the 2D view at 390x844, 844x390 and 1280x720, with
+    `diagnostics none` and `errors none`: `green-r12-qc-3d.log`, `green-r12-qc-2d.log`.
+  - The frames of this round are the 22 `green-r12-*.png` files under
+    `measure/runs/game_magic_defense_rebuild_20261029/views/`, with their SHA-256 in
+    `views/SHA256-r12.txt`. The `green-r11-*.png` frames of the earlier round stay as they
+    were, with `views/SHA256-r11.txt`. Every server and browser of the probes and the QC run
+    was closed.
+  - Dispositions of the routed findings: A-R8-CSS FIX. A-R8-PROBE DECLINE, because the
+    mid-slide resize case has no fake-scene failure and stays with the live browser probe.
+  - No committed Red test changed. The Phase 1 core and every other game source stayed as
+    they were. The shared kit CSS `src/apk3d/hud/hud.css` was not touched.
+  - Round 13, adversarial blocker ADV-V7 (the plan held no open Green task for this round, so
+    the evidence sits under this remediation task). Implementation commit
+    `b48474b4b635b91fa9f5fd0eb9b1c0d558750cc8`, owned path
+    `src/games/magic-defense/view/magic-defense.css`. Red: the adversarial commit `67f9791c`
+    pins `tests/games/magic-defense/views-adversarial-compact.test.ts`; it failed five
+    assertions before the fix (`green-r13-red-rerun.log`). At 320x480 the five status controls
+    needed 365 px, so the Sound button ended outside the layer, and keyboard focus on it scrolled
+    the layer by 45 px (`overflow: hidden` still allows script and focus scrolling).
+  - The fix. The layer rule gains `overflow: clip` after `overflow: hidden`, which blocks every
+    scroll of the layer, so focus cannot move the card, the held meanings, or the status bar.
+    A `max-width: 359px` rule lays the status bar in a two-row grid: the place with Story and
+    Sound, then the castles with the storm button. The selectors carry the layer marker to
+    outrank the kit rule `.apk3d-hud .status`; `src/apk3d/hud/hud.css` is unchanged. The DOM and
+    tab order are unchanged; only the storm button sits one row lower than its tab position.
+    A viewport of 360 px and wider keeps the one-row layout.
+  - The regression passes (`green-r13-targeted.log`). The selected suite exits 0
+    (`green-r13-view-tests.log`). The wider suite exits 0 (`green-r13-wide-tests.log`). Prettier
+    on `magic-defense.css` exits 0 (`green-r13-prettier.log`). The type check shows the 51
+    baseline diagnostics and 0 owned (`green-r13-tsc.log`). The QC bot exits 0 for the 3D and the
+    2D view at 390x844, 844x390 and 1280x720 with `errors none` (`green-r13-qc-3d.log`,
+    `green-r13-qc-2d.log`). The live probes `probe-regress-r11.mjs` and `probe-isolation-r12.mjs`
+    exit 0: the host stays unscrolled and the Monster Encounters layer keeps `overflow: visible`
+    (`green-r13-live-probe.log`, `green-r13-isolation-probe.log`). The 320 px status layout is
+    measured by `green-r13-status-probe.mjs`. The 15 frames `views/green-r13-*.png`, with
+    `views/SHA256-r13.txt`, include 320x480 before and after Tab, 3D and 2D. Every server and
+    browser started in this round was closed.
+  - Dispositions: ADV-V7 FIX. ADV-V8 (2x font with safe-area overflow) DECLINE to tech debt,
+    nonblocking. ADV-V9 (native answers enabled during feedback) DECLINE to tech debt, a nit
+    that needs a core change. ADV-V10 (2D mount and destroy cycles leave resize listeners)
+    DECLINE to tech debt, nonblocking. No committed Red test changed.
+- [x] Task: Move the compact breakpoint so every width keeps all controls inside the viewport (Green). Implementation commit `b15a36ba1079f21c0571e8052f129cd99aeecffa`. Routed from Review A A-R10-1 and Review C C-R10-1. Owned paths: `src/games/magic-defense/view/magic-defense.css` and this plan.
+  Keep the one-row layout where it fits. Move the two-row breakpoint (it was `max-width: 359px`)
+  so the full 44 px Sound target fits at 360-361 px without layer scroll. Owned test pin:
+  `tests/games/magic-defense/views-compact-boundary.test.ts` (Red, this round).
+  - The pin plays right casts until the longest Thai label (`การทำงานเป็นทีม`) is held,
+    then asserts at each width in {320, 336, 344, 352, 359, 360, 361, 375, 390, 400} (480 px
+    high up to 361 px wide, 640 px above): every status control (Story, Sound, storm button,
+    place chip, castles meter) stays fully inside the viewport, touch targets keep 44 px,
+    Tab through every control leaves the layer scroll at 0, and no two controls overlap.
+    The pin never asserts which layout the CSS picks, so the fix may move the breakpoint.
+  - Red evidence (role `measure-mid-red`, role base `c9dcb292`, phase base `8e5e893d`).
+    Targeted: `HEAVY_MIN_AVAIL_MB=1500 bash
+    ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+    node_modules/.bin/vitest run tests/games/magic-defense/views-compact-boundary.test.ts
+    --maxWorkers=1'` exits 1: 8 passed, 2 failed. Both failures are `AssertionError`: `sound
+    stays inside the right edge at 360px: expected 365 to be less than or equal to 360` and
+    the same at 361 px. No collection or timeout error.
+    Full `VIEW_TEST_COMMAND` exits 1: 16 files (15 passed, 1 failed), 322 passed and 2 failed
+    (324). The 314 existing selected tests pass, including the ADV-V7 regression
+    `views-adversarial-compact.test.ts`; the only failures are the two new boundary cases.
+    `node_modules/.bin/prettier --check` on the new test exits 0. The type check exits 2 with
+    the Red baseline of 51 total diagnostics and 0 owned (`src/games/magic-defense/` and
+    `tests/games/magic-defense/` clean).
+  - A first version of the pin waited for the sim round to change after each cast. The sim
+    advances synchronously at dispatch but the card re-renders only after the cast
+    presentation, so the next click landed on the stale card while answers were locked and
+    every width timed out. The pin now waits for the card prompt text to change instead.
+  - The measurement. The live probe `green-r14-status-probe.mjs` measures the one-row status
+    bar of the 3D view at the start of a round and in the settled play state with the longest
+    Thai label held. Both states give the same row: the place chip from x=10 to x=72, the
+    castles meter to x=209, the storm button to x=261, the Story button to x=313, and the
+    Sound button to x=365. The row therefore needs 355 px of content. The bar keeps a 10 px
+    inset on each side, so the one-row layout needs 365 px of viewport for the Sound button
+    and 375 px for the button to sit inside the bar. Raw logs: `green-r14-status-probe-before.log`
+    and `green-r14-status-probe-after.log`.
+  - The fix. The two-row rule moves from `max-width: 359px` to `max-width: 374px`. Every width
+    where the one-row bar does not fit now uses the two-row grid, and the one-row layout stays
+    from 375 px up. The rule keeps the layer marker, so the shared kit CSS and every other game
+    stay unchanged. The layer keeps `overflow: hidden` with the `overflow: clip` fallback.
+    Implementation commit `b15a36ba1079f21c0571e8052f129cd99aeecffa`.
+  - The gates. The targeted pin `views-compact-boundary.test.ts` exits 0
+    (`green-r14-targeted.log`). The Red rerun before the fix exits 1 with the same two failures
+    (`green-r14-red-rerun.log`). The ADV-V7 regression `views-adversarial-compact.test.ts`
+    exits 0 (`green-r14-adv-v7.log`). The selected `VIEW_TEST_COMMAND` exits 0
+    (`green-r14-view-tests.log`). The wider command `vitest run tests/apk3d tests/games
+    tests/old-browser tests/host --maxWorkers=1` exits 0 (`green-r14-wide-tests.log`).
+    Prettier on `magic-defense.css` exits 0 (`green-r14-prettier.log`). The type check exits 2
+    with the Red baseline of 51 total diagnostics and 0 owned (`green-r14-tsc.log`).
+  - The QC bot. `scripts/apk3d-shot.ts both --game magic-defense` exits 0 for the 3D view, and
+    the same command with `--2d` exits 0 for the 2D view. Each run ends with `diagnostics none`
+    and `errors none` at 390x844, 844x390 and 1280x720 (`green-r14-qc-3d.log`,
+    `green-r14-qc-2d.log`). The probe `green-r14-qc-probe.mjs` exits 0 at 360x640 and 320x480
+    in both views, with the wrong spell and the storm in every run (`green-r14-qc-probe.log`).
+  - The live probes. `probe-regress-r11.mjs` exits 0: the host and the layer keep the scroll at
+    zero, and no control, mage, or tag collides at 390x844, 844x390 and 1280x720
+    (`green-r14-live-probe.log`). `probe-isolation-r12.mjs` exits 0: the Magic Defense layer
+    reads `overflow: clip` and the Monster Encounters layer reads `overflow: visible`
+    (`green-r14-isolation-probe.log`).
+  - The frames. The probe `green-r14-frames.mjs` saves the status bar at 320x480, 359x480,
+    360x480, 361x480, 374x640, 375x640 and 390x640, and the QC frames at 360x640 and 320x480
+    in both views. The files are the `views/green-r14-*.png` frames, with their SHA-256 in
+    `views/SHA256-r14.txt`. The two-row layout runs from 320 px to 374 px, and the one-row
+    layout from 375 px up. Every server and browser of the probes and the QC runs was closed.
+  - New debt, not fixed in this round. DEBT-R10-THAI-RESIZE: one live resize from 360x640 to
+    390x844 places the longest Thai tag at x=-20.25..138.75, while a fresh 390x844 mount places
+    it at x=10..169. Review C C-R10-3 found it. The tag placement is outside this breakpoint
+    change, so it stays as tech debt for the owner of the tag placement. The 320 px DOM order
+    against the row order (Review C C-R10-2) stays tech debt as well.
+  - Dispositions. A-R10-1 FIX. C-R10-1 FIX, the same visible control contract as A-R10-1.
+    C-R10-2 DECLINE: the 320 px tab order keeps the DOM order, and every control stays inside
+    the viewport, so the nit stays as tech debt. C-R10-3 DECLINE: it is recorded above as
+    DEBT-R10-THAI-RESIZE.
+  - No committed Red test changed. The Phase 1 core, the shared kit CSS `src/apk3d/hud/hud.css`,
+    and every other game source stayed as they were.
+- [x] Task: Re-place the Thai HUD tags after every resize and rotation so they stay inside the viewport (Green). Routed from Review A DEBT-R10-THAI-RESIZE (FR-10). Implementation commit `755651f9`. Owned paths: `src/games/magic-defense/view/hud.ts`, `src/games/magic-defense/view/game.ts` and this plan. Keep every committed Red test unchanged.
+  - Red evidence (2026-11-28, role `measure-mid-red`, role base `e912decac4488c00944ae5ff98d8c6b618b31ee3`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Test commit follows; it holds only `tests/games/magic-defense/views-thai-resize.test.ts` and this plan.
+  - Targeted: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-thai-resize.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed (1)`. `Tests: 3 failed (3)`. Every failure is an `AssertionError`. No `TypeError`, timeout, or collection error occurred.
+  - The 3 failing cases: live resize 360x640 -> 390x844 keeps every Thai tag inside and matches a fresh mount (stale box 252.50..348.50 vs fresh 10.00..169.00); seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps every tag inside with no overlap (tag at -20.25..138.75, offscreen left edge); resize storm across five sizes ending at 390x844 (tag at -20.25..138.75, offscreen left edge). The storm path mounts at 320x480 and ends with the 360x640 -> 390x844 step; the earlier 1280x720 -> 390x844 ending passed at this HEAD, so the storm keeps the failing last step.
+  - `VIEW_TEST_COMMAND` exit code: 1. `Test Files: 1 failed, 16 passed (17)`. `Tests: 3 failed, 324 passed (327)`. Only `views-thai-resize.test.ts` fails; every pre-existing selected test passes.
+  - Prettier check exit 0 on the new test file. Type check exit 2 with 51 total diagnostics (the Red baseline) and 0 owned diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`.
+  - Green evidence (2026-11-28, role `measure-jr-green`, role base `1d3e59950af361367ba56492a85ab698a134860a`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Implementation commit `755651f9ad4f79d3f282f035e6baf971ec38c9a3`.
+  - The three causes, found with the live probe `probe-thai-resize-r15.mjs` on the real 3D HUD. First, the tag measured itself where it stood: an absolute box without a width of its own shrinks to the space left to the right of its left edge, so a tag near the right edge was measured 96 px wide while it was drawn 159 px wide, and the narrower half width moved it to the raw screen point, which put the drawn box off the left edge. Second, a tag kept clear of the other tags through the rectangles they had in the frame before, and after a resize those rectangles described a layout the screen no longer had, so the placement held a tag in a spot a fresh mount would never pick. Third, the keep-out held only the mage that threw the missile, so a meaning of one lane could sit on the body of another lane's mage.
+  - The fix. The tag takes the width of its text (`el.style.width = 'max-content'`), the same rule the kit uses for the sentence bar. A new screen size starts a fresh placement, so the rectangles of the other tags are dropped and the tags are placed from the layout of the screen as it is; the HUD holds no listener and no callback. A held meaning keeps clear of every mage; the rectangles of the mages are measured once per frame and shared by every tag, so the cost per frame stays at three measured rectangles.
+  - Two production files changed: `src/games/magic-defense/view/hud.ts` and `src/games/magic-defense/view/game.ts`, because the keep-out of the mages lives in the game view. Both files were committed with lines wider than the printWidth of 110 in the repo prettier config, so `prettier --check` failed on them at HEAD; this round reformats both with the repo config, so the diff of the two files is larger than the behavioural change.
+  - The gates. The targeted pin `views-thai-resize.test.ts` exits 0 with 3 passed after the fix and exited 1 with 3 failed at the Red commit. `VIEW_TEST_COMMAND` exits 0 with 17 files passed and 327 tests passed. The wider suite `tests/apk3d tests/games tests/old-browser tests/host` exits 0 with 2847 tests passed and 3 skipped. Prettier on both changed files exits 0. The type check exits 2 with the Red baseline of 51 total diagnostics and 0 owned. The QC bot `scripts/apk3d-shot.ts both --game magic-defense` exits 0, and the same command with `--2d` exits 0; each ends with `diagnostics none` and `errors none` at portrait, landscape and touch-landscape (`green-r15-qc-3d.log`, `green-r15-qc-2d.log`). The live probe `probe-thai-resize-r15.mjs` exits 0: after the fix the resized page and a fresh mount at 390x844 give the same boxes (the longest Thai label at style.left 89.5px, drawn box 10.00..169.00; the active label at 195px, 147.00..243.00; the third label at 330.744px, 282.73..378.73), and the values hold 700 ms later.
+  - Disposition. DEBT-R10-THAI-RESIZE FIX.
+  - The Phase 1 core, `src/apk3d/hud/hud.css`, the shared battle stage, the other games, the breakpoint and clip rules of `magic-defense.css` and every committed Red test are unchanged.
+- [x] Task: Show the kit turn cover in compact landscape, reserve the tray strip, and keep each meaning next to its own missile (A-R14-TRAY, C-R14-1, C-R14-2) (Green). Implementation commit `27a3872`.
+  Orchestrator decision 2026-11-28: compact landscape (height under 380 CSS px) shows the kit turn cover, as Rune Match does.
+  Owned paths: `src/games/magic-defense/manifest.ts` (or the game mount guard), `src/games/magic-defense/view/`, and this plan.
+  Keep every committed Red test unchanged. When the viewport is landscape with height under 380 CSS px: show the kit turn cover (`.apk3d-turn`, the same cover the kit shows for portrait games), pause the game, keep nothing under the cover interactive, and resume on rotate with tags placed as a fresh mount. 844x390 and larger landscape stay playable. Reserve the tray strip against the same keep-outs and containment as floating tags. Keep each floating tag nearer its own missile than any other held missile (or carry a visible leader line).
+  - Red evidence (2026-11-28, role `measure-mid-red`, role base `3406b487c788f2033678370c74df8254673f9cc1`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Test commit follows; it holds only the owned test paths and this plan.
+  - `views-tag-contract.test.ts` (owned, updated): the matrix keeps only playable sizes (320x480, 360x640, 390x844, 844x390, 1280x720 at 100%/150%). Compact landscape (480x320, 568x320, 640x360, all prior scales) now asserts the kit turn cover: cover shown and filling the viewport, tag boxes frozen over 1 s, every tag/answer point hit-testing to `.apk3d-turn`, Tab never landing on a game control, one tap casting no spell; rotate back to portrait hides the cover and every tag passes the contract. A-R13-PIN closed: each Thai tag needs a non-zero visible box, and each held case needs a non-empty keep-out sample (controls, spell instruction, every visible mage; the stress page now captures the stage).
+  - `views-adversarial-tag-overlap.test.ts` (updated, reason: 480x320 landscape is out of play): the same turn-cover contract at 480x320 with 150% text, plus resume.
+  - `views-tray.test.ts` (new): forced tray pin. Live crowded geometry (every translation repeated 3x) per playable size and scale is fed to the real `layoutTags` with `tray: true`; the tray must stay inside the viewport and free scene, render Thai at >= 11 px, and keep 0 px overlap with mages, controls, card, and spell instruction.
+  - `views-association.test.ts` (new): nearest-own-missile pin. Per playable size and scale, each floating tag's box centre must be nearer its own missile's projected screen point (matched by meaning text) than any other held missile's, or carry a visible leader line (the UI draws none, so the nearest rule applies); the turn cover must not show on playable sizes.
+  - Targeted Red results at HEAD: contract file 7 failed / 13 passed (all 7 compact cover cases fail with AssertionError: no `.apk3d-turn`, game controls uncovered and reachable by Tab); overlap file 1 failed (no cover); tray file 1 failed / 9 passed (360x640 @ 150%: tray tag overlaps a mage, A-R14-TRAY reproduced in a playable size); association file 4 failed / 6 passed (320x480 @ 100%/@150%, 360x640 @ 150%, 390x844 @ 150%: tags nearer another missile, C-R14-1 reproduced in playable sizes). No timeout or collection error. Every other selected test passes in each targeted run.
+  - Prettier check exits 0 on all four test files. Type check exits 2 with 51 total diagnostics (the Red baseline) and 0 owned diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`.
+  - Test-defect fix (Red retry): `views-tray.test.ts` sampled mage counts with `stage.actors.filter`, but `Stage3D.actors` is a `Set`, so all 10 cases threw `TypeError`. The committed Red evidence (1 failed / 9 passed, AssertionError) came from the pre-union version of the file, which used only Set-safe `for...of`; the union-hardening edit added the `.filter` line after that run and was never re-run before commit. Fix: `[...stage.actors].filter(` (no other Set/Map array-method misuse in the file; no assertion change; no `src/` edit). Proven: fixed file against `dc6069df` sources fails only 360x640 @ 150% with the same tray-mage-overlap AssertionError; at Green HEAD it passes 10 of 10.
+  - Initial Green evidence (2026-11-28, role `measure-jr-green`, role base `dc6069df9c9094c8e42b89963f07dcc1870a4904`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Implementation commit `27a3872`. The task stayed `[~]` because the committed Red file `views-tray.test.ts` could not pass.
+  - Initial Red defect, fixed by Mid Red retry `fe865205`. `views-tray.test.ts` called `stage.actors.filter(...)`, but `Stage3D.actors` is a `Set`. All 10 tray cases threw `TypeError: stage.actors.filter is not a function` at `dc6069df`, so the recorded Red result (1 failed, 9 passed) could not be reproduced. The retry changed the call to `[...stage.actors].filter(...)` without an assertion change. The untracked `green-r18-tray-fixed-copy.test.ts.txt` remains outside Vitest collection.
+  - The trigger. The kit mechanism (`guardOrientation` in `src/apk3d/factory/mount.ts`) wrapped only portrait manifests below 500 px. A new optional field `Cartridge.turnCoverBelow` makes the mounter call `guardOrientation` below a given height for any manifest. Magic Defense sets 380. A cartridge without the field behaves as before, so Rune Match and every other game keep the old behavior (`docs/apk-port.md` row i). Under the cover the game is paused, the HUD hides the tags, and a resume places the tags afresh.
+  - The tray and the association. The tag layout reserves a strip for the tray at the bottom of the free scene before the camera and the mages are placed (`trayStrip`, announced through `hud.onReserve`), starts the tray below the lowest mage, snaps the mage rectangles to a 4 px grid, and keeps each floating tag nearer its own missile than any other held missile. When no such spot exists the tag draws a leader line (`.md-leader`). The 56 percent landscape confinement is removed.
+  - Initial gates before the Red retry. The three runnable Red files and the fixed tray copy pass together (41 passed, `green-r18-targeted-3.log`). `VIEW_TEST_COMMAND` fails only on the 10 tray cases (368 passed, `green-r18-view-tests.log`). The wide suite fails only on the same 10 cases (2878 passed, 3 skipped, `green-r18-wide-tests.log`). Prettier on the changed files exits 0. The type check exits 2 with 51 diagnostics and 0 owned (`green-r18-tsc.log`). The QC bot `both` and `--2d` for `magic-defense`, and `both` for `dungeon-liberator` and `devourer-slime`, exit 0 with `diagnostics none` and `errors none`. `potion-rush` (portrait manifest) exits 1 in touch landscape in the same way at the base commit (`green-r18-qc-potion-rush-base.log`).
+  - Continuation gates (2026-11-28, role base `fe865205f3ff145123b736342d80961483abfb8a`): the targeted four-file command, `VIEW_TEST_COMMAND`, and the wide suite each exit 0. Logs: `green-fe865205-targeted.log`, `green-fe865205-view-tests.log`, and `green-fe865205-wide-tests.log`. The task is `[x]` on implementation commit `27a3872`. No implementation or committed test changed in this continuation.
+  - Frames: `measure/runs/game_magic_defense_rebuild_20261029/views/green-r18-*.png` with `green-r18.sha256`.
+- [x] Task: Keep Thai tags from overlapping held meanings at 150% text on small landscape screens (ADV-V11). Routed from adversarial testing ADV-V11. Implementation commit `9c1f61ed`. Owned paths: `src/games/magic-defense/view/hud.ts` and this plan. Keep every committed Red test unchanged.
+  - Red evidence (2026-11-28, role `measure-adversarial-testing`, audited HEAD `5188cb3c`, test-only commit `18421067d2bff1681f7f3a77d57fa89faa99ccfc`). At 480x320 after rotation with 150% label text, the active tag covers the end of another held Thai meaning in every sampled frame; at the device floor 568x320 and 150% the same defect shows in 8 of 8 frames (tag overlap 50.66x45.05 CSS px, covered text 34x32 px). 100% and 125% pass at both sizes; 640x360 and 667x375 pass at 150%. Evidence: `measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3.json`.
+  - Targeted rerun at role base `18421067` (2026-11-28, role `measure-jr-green`): the regression `tests/games/magic-defense/views-adversarial-tag-overlap.test.ts` exits 1 with exactly one `AssertionError` (the held Thai meaning covered by the active tag). Evidence: `green-r16-red-rerun.log` in the same runs folder.
+  - The cause. When no guessed spot was clear of the status controls, the mages, and the other tags, the placement search fell back to a spot clear of the hard zones only (so it could sit on another held tag), and when even that failed it kept the natural point of the missile (so the tag covered whatever was there). At 150% text the three wide tags leave no guessed spot free on a small landscape screen, so the fallback fired every frame.
+  - The fix (`src/games/magic-defense/view/hud.ts`, commit `9c1f61ed`). Another held meaning or tag is a hard keep-out at every drawn size. The per-frame search keeps its first preference (the guessed spots, unchanged) and adds a dense scan of the free rect (six rows, nine columns, bottom rows first) before it gives up; when the scan finds no clear spot at the tag's own size, the tag renders smaller in steps (a scale of 1, 0.85, 0.7, then 0.55 — about 15 px of text at 150%, the readable floor) and the scan reruns at each step, so the tag never overlaps another held meaning or tag. The scale keeps the anchor point at the visual bottom center (transform origin at the bottom edge), keeps the kept-out x span at the full width, and resets when a size change frees a full-size spot. The old hard-only fallback stays only as the last resort when no drawn size fits anywhere. The search adds no layout read per frame: the tag sizes are read once per frame as before.
+  - Green evidence (2026-11-28, role `measure-jr-green`, role base `18421067d2bff1681f7f3a77d57fa89faa99ccfc`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Implementation commit `9c1f61ed756cae80aa86ddc5a11599a7d550ecc2`.
+  - The targeted regression exits 0 after the fix (inside the selected-suite run, `green-r16-view-tests.log`). The three earlier view gates `views-thai-resize.test.ts`, `views-compact-boundary.test.ts` and `views-adversarial-compact.test.ts` pass with it (`green-r16-targeted.log`).
+  - The adversarial probe `green-r16-probe.mjs` (seed 7, Helper off, pip-and-the-red-car, eight correct casts, eight settled frames per case) exits 0 with zero overlapping frames at 568x320 at 150% and at 480x320 at 150%; the three held tags sit in the bottom rows of the free rect at full size (no scale needed), identical boxes in all eight frames of each case, no page errors (`green-r16-probe.log`).
+  - `VIEW_TEST_COMMAND` exits 0: 18 test files, 328 tests passed (`green-r16-view-tests.log`). The wider command `vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1` exits 0: 2848 passed, 3 skipped (`green-r16-wide-tests.log`). Prettier on `hud.ts` exits 0. The type check exits 2 with the 51 baseline diagnostics and 0 owned diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`.
+  - The QC bot `scripts/apk3d-shot.ts both --game magic-defense` exits 0 for the 3D view, and the same command with `--2d` exits 0; each ends with `errors none` and `diagnostics none` at portrait, landscape and touch-landscape (`green-r16-qc-3d.log`, `green-r16-qc-2d.log`). Every server and browser of the probe and the QC runs was closed.
+  - The Phase 1 core, `game.ts`, `magic-defense.css`, the shared battle stage, the other games, and every committed Red test are unchanged; the tracked diff of this round is `src/games/magic-defense/view/hud.ts` only.
+  - Disposition. ADV-V11 FIX.
+- [x] Task: Replace the Thai tag placement patchwork with a contract-safe placement and a fixed-row fallback (C-R13-1, C-R13-2, A-R13-FALLBACK, A-R13-FONT) (Green). Routed from Review A and Review C at cc114e99. Owned paths: `src/games/magic-defense/view/hud.ts` (and `view/game.ts` only for the free-rect wiring the contract needs) plus live evidence. Pin: `tests/games/magic-defense/views-tag-contract.test.ts` (Red, this round). When no free full-size (or allowed-scale) spot exists, the held meanings go into a fixed row/tray inside the viewport (reserved, never overlapping), not a floating tag. The contract asserts no specific layout, so Green may place the row where it fits. Keep every other committed Red test unchanged. The Phase 1 core stays unchanged.
+  - Red evidence (2026-11-28, role `measure-mid-red`, role base `cc114e99601da58011fd82bd84d440a22c517293`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Test commit follows; it holds only the new contract test and this plan.
+  - Targeted: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-tag-contract.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed (1)`. `Tests: 10 failed, 11 passed (21)`. Every failure is an `AssertionError` (10 occurrences). No `TypeError`, timeout, or collection error occurred. The file mounts the seed-7 round once at 390x844 (eight correct casts, longest Thai label held) and walks one page across the matrix, so the whole file runs in about 100 s. Raw log: `measure/runs/game_magic_defense_rebuild_20261029/red-cc114e99-targeted.log` (not committed).
+  - `VIEW_TEST_COMMAND` exit code: 1. `Test Files: 1 failed, 18 passed (19)`. `Tests: 10 failed, 339 passed (349)`. Only `views-tag-contract.test.ts` fails; the 328 pre-existing selected tests pass (339 passed = 328 + the 11 new passing cases). Raw log: `measure/runs/game_magic_defense_rebuild_20261029/red-cc114e99-view.log` (not committed).
+  - Prettier check on the new test file exits 0. Type check through the heavy runner exits 2 with 51 baseline diagnostics and 0 owned diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`. Raw log: `measure/runs/game_magic_defense_rebuild_20261029/red-cc114e99-tsc.log` (not committed).
+  - Failing cases (each named by viewport and scale): `480x320 @ 100%`, `480x320 @ 150%`, `568x320 @ 100%`, `568x320 @ 125%`, `568x320 @ 150%`, `640x360 @ 100%`, `640x360 @ 150%` (each: held tags cover the spell instruction, C-R13-1; the active tag also leaves the free scene at 640x360); `320x480 @ 150% crowded long-label stress` (two long held tags overlap each other and cover each other's meanings, C-R13-2); `controlled HUD fallback` (second tag at 186.00..221.00 vs free bottom 176 in all five samples, A-R13-FALLBACK); `controlled HUD shrink floor` (9.9 CSS px at scale 0.55, floor 11, A-R13-FONT). Passing cases keep passing: all portrait sizes at both scales, 844x390 and 1280x720 at both scales, and 320x480 @ 100%/125% with the standard holds.
+  - Green evidence (2026-11-28, role `measure-jr-green`, role base `78b5508281a17c4c28304291d91848d40faa7085`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Implementation commit `a845e20`. The new module `src/games/magic-defense/view/tag-layout.ts` is a pure function. It takes one keep-out list for each frame (status controls, answer card, every mage, every tag placed before). It accepts a candidate only when the clamped box that the HUD draws is inside the free scene and clear of the list. The scale floor is 11 CSS px of rendered Thai text (computed from the measured font size). When no floating spot fits, every held meaning goes into one tray at the bottom of the free scene. `hud.ts` makes one measurement pass for each frame and removes the old search, the soft rectangle list, and the 0.55 step. `game.ts` passes a tag area (a landscape screen keeps the tags in the left 56% of the free scene).
+  - Targeted Red command before the change: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-tag-contract.test.ts --maxWorkers=1'` exits 1 with 10 failed and 11 passed. Log: `measure/runs/game_magic_defense_rebuild_20261029/green-r17-red-rerun.log`. After the change it exits 0 (every case passes). Log: `measure/runs/game_magic_defense_rebuild_20261029/green-r17-targeted-2.log`.
+  - `VIEW_TEST_COMMAND` exits 0. Log: `measure/runs/game_magic_defense_rebuild_20261029/green-r17-view-tests.log`. The wider command (`tests/apk3d tests/games tests/old-browser tests/host`) exits 0. Log: `measure/runs/game_magic_defense_rebuild_20261029/green-r17-wide-tests.log`. Prettier check exits 0. The type check exits 2 with the baseline diagnostics only and 0 in owned paths. Log: `measure/runs/game_magic_defense_rebuild_20261029/green-r17-tsc.log`. The QC bot exits 0 in 3D and in 2D with no diagnostics and no errors. Logs: `green-r17-qc-3d.log`, `green-r17-qc-2d.log`.
+  - Frames (viewed with the Read tool, SHA-256 in `measure/runs/game_magic_defense_rebuild_20261029/views/green-r17.sha256`): `green-r17-568x320-150.png`, `green-r17-390x844.png`, `green-r17-844x390.png`, `green-r17-320x480-150-crowded.png`. No tag covers the spell instruction, a control, a mage, or another tag in any of them. Probe log: `green-r17-frames.log`.
+  - Hysteresis: a placed tag keeps its spot until a keep-out comes closer than 1 px; a new spot keeps 8 px from a mage; the mage rectangles are the union of all rectangles since the layout started. This keeps a tag still while a mage animates.
+- [x] Task: Replace floating Thai tags with a reserved meaning rail and missile markers; make the cover accessible and inert; keep the pause state across the cover (A-R15-PAUSE, A-R14-TRAY, C-R14-1, C-R14-2, C-R15-1, C-R15-2) (Green). Orchestrator decision 2026-11-28: meanings move into a reserved rail with missile markers; no floating tags. Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, `src/apk3d/factory/mount.ts` (cover only), and this plan. Keep every committed Red test unchanged. The Phase 1 core stays unchanged. Pin: `tests/games/magic-defense/views-tag-contract.test.ts`, `views-tray.test.ts`, `views-association.test.ts` (rewritten to the rail), `views-cover.test.ts` (new), `views-thai-resize.test.ts`, `views-compact-boundary.test.ts`, `views-adversarial-compact.test.ts` (moved to the rail), plus widened rail-tolerant source patterns in `views-access.test.ts` and `views-adversarial.test.ts` (Red, this round). The rail contract: one reserved meaning rail (a DOM list in a strip the layout reserves before the scene, camera, and mages are placed) at every playable size; every held meaning in the rail; rail and items inside the viewport (items may live in the rail scroll box, reachable by scrolling); 0 px overlap with mages, HUD controls, and the spell instruction; Thai >= 11 CSS px; item boxes stable across 8 settled frames; no floating meaning tag in the scene; no leader lines; the rail wraps and scrolls inside its own strip; stable order by missile id/arrival; the active meaning visibly marked (not colour alone); every held missile carries a badge with the same marker as exactly one rail item (marker = number plus colour, never colour alone; markers unique); each badge on its own missile only, inside the scene, not over HUD controls. The cover: an accessible instruction (role dialog/alert/status with a name a screen reader announces); everything under the cover inert (Tab never reaches the spell card or covered controls; clicks do nothing); A-R15-PAUSE (reader-open rotation keeps the pause, no missile advance over 1 s, until the reader closes; rotation back without the reader resumes). Implementation commit `7879cdf`.
+  - Green evidence (2026-11-29, role jr-green, role base `1c130264cfba5eb89e6e5f19d99fa216415e7903`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). The committed Red change is inside phase_base_sha..HEAD. Targeted 11-file run exit 0 (114 passed) on stable source after the last edit. VIEW_TEST_COMMAND exit 0 (391 passed in 22 files). Wide suite exit 0 (2911 passed, 3 skipped in 190 files). Legacy source and unit guards exit 0 (71 passed). Prettier --check exit 0 on the seven changed source files. tsc --noEmit exit 2 with the 51-error baseline and 0 owned diagnostics. Frames viewed with SHA-256 in `measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-r19.txt`. `measure/doctor.sh --structural-only` exits 1 on pre-existing unrelated items (another track's broken link and stale generated facts); the documented Green gate passes. The PM-report task stays [ ].
+  - Red evidence (2026-11-28, role `measure-mid-red`, role base `353b2f0f5293550cbdfec745828fbea5c85ee46b`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Test commit follows; it holds only the owned test paths and this plan. No file in `src/`, `scripts/`, or `assets/` changes.
+  - Targeted Red results (each through the heavy runner, `timeout -k 30 1200`, `--maxWorkers=1`; every failure an `AssertionError`, no `TypeError`/timeout/collection error; all other selected tests pass in each run):
+    - `views-cover.test.ts`: exit 1, 4 failed / 1 passed. Failing: accessible instruction (C-R15-1: cover has no announcement role or name), inert Tab+click (C-R15-2: Tab reaches the covered game), reader-open pause (A-R15-PAUSE: no rail item shown to pause against), resume without reader (no rail items after resume). Passing (kept): the cover shows and fills every compact viewport.
+    - `views-tag-contract.test.ts`: exit 1, 18 failed. All 11 rail cases fail (no `.md-rail`: "no reserved meaning rail is shown"); all 7 compact cover cases fail on the missing rail pause sample (covers themselves show and fill).
+    - `views-association.test.ts`: exit 1, 20 failed. Every marker case fails at the longest-label rail hold (no `.md-rail-item`).
+    - `views-tray.test.ts`: exit 1, 20 failed, 116 s. Every crowded case fails at the longest-label rail hold; mages sampled via projected actor rectangles (non-vacuous).
+    - `views-thai-resize.test.ts`: exit 1, 3 failed. Each resize case fails at the longest-label rail hold (rail equals fresh mount after Green).
+    - `views-compact-boundary.test.ts` + `views-adversarial-compact.test.ts`: exit 1, 11 failed, 69 s. Each boundary case fails at the longest-label rail hold (covers were restructured to one shared mount: the old per-width mounts played to victory and hung on the card wait with a `TimeoutError`, so the Red loop now breaks at run end and the per-width settle is a fixed 800 ms with no card wait).
+    - `views-access.test.ts` + `views-adversarial.test.ts`: exit 0, 27 passed. Rail-tolerant widening only (`.md-rail-item` accepted beside `.md-tag` in two wrap selectors; no assertion weakened on controls, viewport, pause, or focus).
+  - `VIEW_TEST_COMMAND`: exit 1, `Test Files 7 failed, 15 passed (22)`, `Tests 76 failed, 315 passed (391)`. The 7 failing files are exactly the rewritten/new rail files above; every pre-existing selected test passes.
+  - Prettier check exit 0 on all nine touched test files. Type check exit 2 with the Red baseline of 51 total diagnostics and 0 owned diagnostics in `src/games/magic-defense/` or `tests/games/magic-defense/`.
+  - State changes and why (no weakening on controls, viewport, pause, focus): `views-compact-boundary.test.ts`, `views-adversarial-compact.test.ts`, and `views-thai-resize.test.ts` read `.md-rail-item` instead of `.md-tag b` (the rail decision moves meanings out of floating tags; control/viewport/focus assertions byte-identical otherwise); the boundary file additionally shares one mount across widths (speed: 10 fresh mounts timed out the file) and never waits on the answer card after victory; `views-access.test.ts` and `views-adversarial.test.ts` accept `.md-rail-item` in two CSS wrap selectors (the wrap contract moves to rail rows; thresholds unchanged); the compact cover cases in `views-tag-contract.test.ts` now sample rail boxes and assert game-layer-wide Tab inertness (stronger than the old button-only check, which passed vacuously under `setPaused`); `views-regress.test.ts` F20/F21, `views-review.test.ts` F6, and `views-access.test.ts` F5/F6 source-pattern rows are untouched — they assert placement-clears-mages/card-width source contracts that the rail layout must keep satisfying (Green keeps the anchor API or routes back).
+  - Raw logs are local (`/tmp/opencode/red-*.log`); the committed Red log below summarizes commands, exit codes, and counts.
+  - Retry (2026-11-28, role `measure-mid-red`, same round): `tests/games/magic-defense/views-adversarial-tag-overlap.test.ts` still required three `.md-tag b` nodes while the rail contract requires zero `.md-tag` nodes, which blocked Green r16. Fixed by moving its meaning and font probes to `.md-rail-item`/`.md-meaning` (same selectors as the other rail tests); cover, pause, resume, and viewport assertions unchanged. Grep of the whole `tests/games/magic-defense/` folder shows no other `.md-tag` dependency that contradicts the rail contract: the remaining hits are absence assertions (`floatingTags === 0`), harmless text-scale rules, rail-tolerant patterns, a comment, and the dead FakeElement size branch in `views-regress.test.ts` (F20/F21 drive badges sized `24px` by the implementation, so they keep passing). Proof: (1) temp tree at committed `852c7856` (old src) + the fixed file exits 1 with one `AssertionError` (`the rail holds three held meanings: expected 0 to be 3`); temp tree removed afterwards. (2) the same file in this worktree with Green's uncommitted implementation exits 0 (1 passed).
+- [x] Task: Pin the R16 rail findings (Red). Test-only round after Review A and Review C. Test commit `5bc69c89`.
+  both FAILED at 38976fdd. Owned paths: `tests/games/magic-defense/views-rail-2d.test.ts` (new),
+  `tests/games/magic-defense/views-rail-scroll.test.ts` (new),
+  `tests/games/magic-defense/rail-frame-check.ts` (new, extracted `checkRailFrame`),
+  `tests/games/magic-defense/views-rail-frame-unit.test.ts` (new),
+  `tests/games/magic-defense/views-tag-contract.test.ts` (import-only edit), and this plan.
+  No file in `src/`, `scripts/`, or `assets/` changes. Role base `38976fdd9917d9546272c50269998dffac43c2d8`;
+  phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506` (both resolve; HEAD equals the role base;
+  `git status --short` shows only untracked `measure/runs/` artifacts, no tracked dirty paths).
+  - Contamination note (2026-11-29): from about 19:11 UTC an uncommitted Green edit grew in
+    `src/games/magic-defense/view/meaning-rail.ts` (badge append), then in `view/game.ts`
+    and `view/hud.ts` (scroll-on-active-change: `scrolledActive`, reserve bottom). None of
+    it is this role's work; this role never wrote, staged, or committed any `src/` file.
+    One `git stash push -- src/.../meaning-rail.ts` + `git stash pop` round-trip ran before
+    the orchestrator's no-touch order; the stash list is empty and the restored diff was
+    verified byte-identical (the same 2-line hunk before and after), so no Green content
+    was lost or altered. All failing-first proof below comes from a temporary pristine
+    worktree at the role base (`/tmp/opencode/md-red-base`, node_modules symlinked,
+    only the 5 owned test files copied in, removed afterwards) — the shared worktree's
+    `src/` was never reverted, stashed, or edited again.
+  - Harness observations, unpinned (no failing test left; routed to Green/PM): (1) a DOM tap
+    while the driver is busy is dropped silently (`driver.ts` `cast` returns early when
+    `busy`), so live-cast harnesses must wait for the `busy() === false` hook; the 2D
+    answers stay enabled while busy. (2) After wave transitions under DOM-cast driving, the
+    2D rail once showed 1 item for 3 held missiles (enemy-map skip suspect); the committed
+    2D test therefore samples the initial round only (3 held, no casts, no transitions),
+    matching Review C's own observation (3 ids, 3 items, 0 badges).
+  - Red evidence (pristine worktree at role base, full command through the heavy runner):
+    `timeout -k 30 900 node_modules/.bin/vitest run
+    tests/games/magic-defense/views-rail-frame-unit.test.ts
+    tests/games/magic-defense/views-rail-2d.test.ts
+    tests/games/magic-defense/views-rail-scroll.test.ts
+    tests/games/magic-defense/views-tag-contract.test.ts --maxWorkers=1`.
+    Exit code 1. `Test Files: 3 failed, 1 passed (4)`.
+    `Tests: 6 failed, 20 passed (26)`. All 6 failures are `AssertionError`; no `TypeError`,
+    timeout, or collection error. Raw log: `/tmp/opencode/md-red-proof.log`, copied to
+    `measure/runs/game_magic_defense_rebuild_20261029/red-38976fd-pristine.log` (untracked).
+  - The 6 failing cases: `views-rail-2d` 390x844 + 360x640 (`marker "N" for m-N matches 0
+    attached badges`; A-R16-2D-MARKERS, C-R16-2); `views-rail-scroll` manual persistence
+    (66 px reverts to 0 px over 10 measures; A-R16-RAIL-SCROLL) and 320x480 @ 150% active
+    visibility (active meaning clips 93/155/31 px of text into a 26 px box; C-R16-1);
+    `views-rail-frame-unit` empty keep-outs and extra badge (A4 fixture gaps). Passing
+    guards in the same files: scroll active-change reveal, unit complete-sample parity,
+    all 18 `views-tag-contract` cases (extraction behavior-preserving; the live contract
+    file itself passes in the pristine tree too).
+  - `VIEW_TEST_COMMAND` in the shared tree is Green-contaminated (their session edits
+    `src/` there) and no longer the Red record; an early background run covered only the
+    two fast Red files before the 600 s inner timeout. The pristine four-file run above
+    is the failing-first record. Prettier passes on all five test files (`plan.md` keeps
+    its pre-existing drift, also failing at HEAD). Type check: exit 2, 51 total
+    diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or
+    `tests/games/magic-defense/`.
+- [x] Task: Tighten checkRailFrame for the A4 gaps (Red retry, unblocks Green r17). Test commit `211f7a4a`.
+  Owned paths: `tests/games/magic-defense/rail-frame-check.ts` (the two rules below) and
+  this plan. No file in `src/`, `scripts/`, or `assets/` changes. The unit file
+  `views-rail-frame-unit.test.ts` pins the helper itself, so no product change can
+  satisfy it — the gap was in this test-owned helper.
+  - Rule 1: `heldCount > 0` with empty controls, texts, and mages reports a failure
+    (live keep-outs always exist when missiles are held; an empty sample is vacuous).
+  - Rule 2: badge-to-item parity runs both ways — every badge matches exactly one
+    rail item, and every rail item carries exactly one badge.
+  - Proofs: unit file 3/3 pass (shared tree); tag-contract 18/18 pass in a temp
+    worktree at 5bc69c89 with the fixed helper overlaid (old src; no invented
+    failures, Red state preserved by the scroll/2D pins); tag-contract 18/18 plus
+    unit 3/3 pass in the shared tree (Green's code). Prettier passes on the helper.
+- [x] Task: Attach the 2D missile badges, keep a manual rail scroll, keep the active meaning visible (Green). Implementation commit `c7fba2e`.
+  Routed from A-R16-2D-MARKERS, A-R16-RAIL-SCROLL, C-R16-1, C-R16-2. Owned paths:
+  `src/games/magic-defense/view2d/game.ts` (append the badge the rail returns),
+  `src/games/magic-defense/view/meaning-rail.ts` (scroll only on active/layout change),
+  `src/games/magic-defense/view/magic-defense.css` (active meaning fully visible at 320x480 @150).
+  Keep every committed Red test unchanged. C-R16-3 (frame hashes) is a Green evidence
+  requirement: take frames after the last source change and write the SHA256 file last.
+  - Green evidence (2026-11-29, role `measure-jr-green`, role base `211f7a4a3d83ddd59d827391f045f27bd364bfa1`, phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`). Implementation commit `c7fba2e`.
+  - The shared rail attaches badges in both renderers. Badge placement avoids other badges. Manual rail scroll persists until the active item or layout changes.
+  - The r20 rail files, `VIEW_TEST_COMMAND`, and the wide suite exited 0. Raw logs: `green-r17-red-files.log`, `green-r17-view-tests.log`, and `green-r17-wide-tests.log`.
+  - Prettier exited 0. The type check exited 2 with 51 baseline diagnostics and 0 owned diagnostics. Both Magic Defense QC routes exited 0 with no diagnostics or page errors.
+  - Six final frames were viewed after the last source change. `views/SHA256-green-r17.txt` was written last and verifies all six hashes. The compatibility probe kept Rune Match's legacy cover and added no cover to Monster Encounters.
+  - The structural doctor still reports the unrelated broken archive link and stale generated facts. The documented Green gates pass. No task changed to `[b]`. The PM-report task stays `[ ]`.
+- [~] Task: Guarantee the scene share and mage size, cap the rail to the rest, keep each badge on its own missile (A-R17-SCENE, C-R17-1) (Green).
+  Orchestrator decision 2026-11-29: scene >= 55% of the free height, mages >= 24 px, the rail scrolls in the rest.
+  Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, and this plan.
+  Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
+  Pin: `tests/games/magic-defense/views-rail-scene.test.ts` (Red, this round), plus the `rail-frame-check.ts`
+  nearest-own, badge-overlap, and mage keep-out rules.
+  - Red evidence (2026-11-29, role `measure-mid-red`, role base `30f36880`, phase base `8e5e893d`).
+    Test commit follows; it holds only the owned test paths and this plan. No file in `src/`,
+    `scripts/`, or `assets/` changes.
+  - Targeted: `HEAVY_MIN_AVAIL_MB=1500 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300
+    node_modules/.bin/vitest run tests/games/magic-defense/views-rail-scene.test.ts --maxWorkers=1'`.
+    Exit code: 1. `Test Files: 1 failed (1)`. `Tests: 3 failed, 1 passed (4)`. Duration 250.90 s.
+    Every failure is an `AssertionError` (3 occurrences). No `TypeError`, timeout, or collection error.
+    Raw log: `/tmp/opencode/rail-scene-red4.log` (local; the committed log below summarizes).
+  - Failing: three crowded Helper off (scene 26.3% at 320x480 with 40.0 px of 152.2 px free;
+    mages 6.3/6.4/6.3 px; badge m-2 reads as m-3 at 15.2 vs 32.0 px; scene 39.5% at 360x640 with
+    98.9 px of 250.0 px free; mages 11.0 px); three crowded Helper on (scene 34.5% with 55.9 px
+    of 162.0 px free; mages 9.5/9.4 px); two crowded Helper off (scene 26.6% with 85.1 px of
+    320.0 px free). Passing guards kept: three seed-7 390x844 @ 100% passes, and badge removal
+    passes in both renderers (no removal failure in either crowded file).
+  - Helper consumers: `views-rail-frame-unit.test.ts` 5/5 pass (3 old plus the new badge-overlap
+    and empty-mage keep-out pins). `views-tag-contract.test.ts` 18 passed, 1 failed: the
+    320x480 @ 150% case now fails only on the new nearest-own rule (badge m-10 nearer m-11 at
+    14.1 vs 34.2 px, all 8 frames), the same defect class as C-R17-1.
+  - Hang post-mortem (PM load watch 07:25/07:53): the first version kept 8 live WebGL pages
+    (42 cases, never a page close) with unbounded 60-90 s waits and ran 30 min to the timeout
+    at machine load 40+. Fixed in the test only: 4 its with one fresh page each (closed in
+    `finally` plus an `afterEach` sweep, at most one game loop alive), bounded settles that
+    report instead of timing out, and 5 combos + 2 removals. The file completes in 160-290 s
+    (attempts: 262 s with 4 mount timeouts on a saturated machine, 163 s, 251 s, 287 s).
+  - Test bugs fixed before the record run (no src/ change): an invalid `:not([disabled)]`
+    selector in the 3D cast wait; 2D missile points sampled by missile id instead of the
+    enemy id the 2D stage map is keyed by; the removal now breaks the active missile instead
+    of the first held missile; a `Badge`-vs-`Box` type error in the overlap rule (caught by
+    the type check, proven by the new overlap unit case).
+  - Prettier check exit 0 on all three touched test files. Type check: exit 2, 51 total
+    diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or
+    `tests/games/magic-defense/`.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
