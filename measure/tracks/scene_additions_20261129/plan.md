@@ -1,7 +1,7 @@
 # Scene additions: the Sprouts and Quest places the two reviews name
 
-Status: new. The card is a record of the PM order of 2026-11-29. No task has started. The card is
-upcoming, after `sprouts_classroom_thai_20261129` and after `quest_phone_light_perf_20261129`.
+Status: in progress. The card is a record of the PM order of 2026-11-29. Phase 1 task 1 is active.
+The card is after `sprouts_classroom_thai_20261129` and after `quest_phone_light_perf_20261129`.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -11,7 +11,7 @@ execution status.
 
 ## Phase 1: The Sprouts places
 
-- [ ] Task: Build the sky and weather set. The set holds the sun, the cloud, the rain, and the night
+- [~] Task: Build the sky and weather set. The set holds the sun, the cloud, the rain, and the night
   with a moon and stars. (Fable, Chibi Sprouts top 5 addition 1.)
 - [ ] Task: Build the school gate and the bus stop. The set holds a gate, a footpath, a shelter, and
   the built `storytime-school-bus`. The bus scales to about 3 for a street shot. (Fable, Chibi Sprouts

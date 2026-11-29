@@ -25,7 +25,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom and Quest phone light cards closed on 2026-11-29 and moved to the archive.
 
-- [ ] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
+- [~] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
   *Link: [./tracks/scene_additions_20261129/](./tracks/scene_additions_20261129/)*
   *Source: the Fable and Astra scene reviews of 2026-11-29.*
 
