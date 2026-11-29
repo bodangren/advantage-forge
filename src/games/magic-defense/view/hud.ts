@@ -6,7 +6,7 @@ import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk
 import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
 import { layoutBadge, type BadgeRequest, type BadgePlacement, type Box } from './tag-layout.js';
-import { MeaningRail } from './meaning-rail.js';
+import { MeaningRail, MIN_SCENE_SHARE } from './meaning-rail.js';
 import './magic-defense.css';
 
 /** A missile screen point and the actor rectangles its badge must avoid. */
@@ -181,7 +181,9 @@ export class MagicHud {
         railFree.bottom = Math.max(free.top + 44, Math.min(free.bottom, card.top - 4));
       else railFree.right = Math.max(free.left + 44, Math.min(free.right, card.left - 4));
     }
-    this.reserved = this.rail.measure(railFree, height);
+    const available = Math.max(0, railFree.bottom - railFree.top);
+    const minimumScene = available * MIN_SCENE_SHARE;
+    this.reserved = this.rail.measure(railFree, height, minimumScene);
     this.reservedBottom = railFree.bottom;
     this.announceReserve();
     const sceneBottom = Math.max(railFree.top + 32, railFree.bottom - this.reserved);
@@ -193,7 +195,9 @@ export class MagicHud {
     for (const [key, where] of this.points) {
       const at = where();
       this.wanted.set(key, at);
-      if (!at.visible) continue;
+    }
+    const anchors = [...this.wanted.entries()].filter(([, at]) => at.visible);
+    for (const [key, at] of anchors) {
       const badge = this.badges.get(key);
       if (!badge) continue;
       requests.push({
@@ -203,6 +207,7 @@ export class MagicHud {
         width: badge.offsetWidth,
         height: badge.offsetHeight,
         keepOut: at.keepOut ?? [],
+        rivals: anchors.filter(([other]) => other !== key).map(([, point]) => point),
       });
     }
     const placed: Box[] = [];
@@ -216,6 +221,11 @@ export class MagicHud {
         bottom: placement.y,
       });
     }
+  }
+
+  /** Recomputes the reserve after the game measures its projected actors. */
+  refresh(): void {
+    this.arrange();
   }
 
   private announceReserve(): void {

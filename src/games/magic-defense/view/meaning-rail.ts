@@ -21,6 +21,13 @@ interface RailItem {
 
 const MARKER_COLORS = ['#66d9ff', '#ffd84a', '#ff8fc7', '#8cff9a', '#c7a2ff', '#ff9f66'];
 
+/** The scene keeps this share before the rail can grow. */
+export const MIN_SCENE_SHARE = 0.55;
+/** A numbered marker and its padding stay readable in the smallest rail. */
+export const MIN_RAIL_HEIGHT = 56;
+/** The rail keeps a gutter from the controls at both ends of the free area. */
+const RAIL_GUTTER = 8;
+
 type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
 const SegmenterCtor = (
   Intl as unknown as {
@@ -166,15 +173,20 @@ export class MeaningRail {
    * Places the strip at the free-scene bottom and returns the height to reserve.
    * Crowded text scrolls inside its item so every item box stays clear of the card.
    */
-  measure(free: RailRect, viewportHeight: number): number {
+  measure(free: RailRect, viewportHeight: number, minimumScene = this.minScene): number {
     if (this.items.size === 0) {
       this.el.style.display = 'none';
       return 0;
     }
-    this.el.style.display = 'flex';
+    this.el.style.display =
+      this.el.classList.contains('tight') && this.el.classList.contains('many') ? 'grid' : 'flex';
     const width = Math.max(0, free.right - free.left - 8);
     const available = Math.max(0, free.bottom - free.top);
-    const maxHeight = Math.max(44, Math.min(available * this.maxFraction, available - this.minScene));
+    const sceneFloor = Math.max(minimumScene, available * MIN_SCENE_SHARE);
+    const maxHeight = Math.max(
+      MIN_RAIL_HEIGHT,
+      Math.min(available * this.maxFraction, available - sceneFloor - RAIL_GUTTER),
+    );
     this.el.style.left = `${free.left + 4}px`;
     this.el.style.width = `${width}px`;
     this.el.style.bottom = `${Math.max(0, viewportHeight - free.bottom + 4)}px`;
@@ -192,13 +204,16 @@ export class MeaningRail {
       this.el.scrollLeft = 0;
       for (const item of this.items.values()) item.meaning.scrollTop = 0;
       this.el.classList.remove('compact', 'many');
+      this.el.classList.toggle('tight', maxHeight <= 64);
+      this.el.style.display = 'flex';
       this.el.style.height = '';
       const natural = Number(this.el.scrollHeight) || 0;
       if (natural > maxHeight + 1) {
         this.el.classList.add('compact');
         this.el.classList.toggle('many', this.items.size > 2);
         this.el.style.height = `${maxHeight}px`;
-      }
+        this.el.style.display = this.el.classList.contains('tight') && this.items.size > 2 ? 'grid' : 'flex';
+      } else this.el.style.display = 'flex';
       if (this.active && this.scrolledActive !== this.active) {
         this.items.get(this.active)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         this.scrolledActive = this.active;

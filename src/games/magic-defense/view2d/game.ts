@@ -37,9 +37,12 @@ import { SCENE_LAYOUT } from '../view/scene.js';
 import { nextCommand } from '../qc/bot.js';
 import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
 import { MissileStage2D } from './scene2d.js';
-import { MeaningRail } from '../view/meaning-rail.js';
+import { MeaningRail, MIN_SCENE_SHARE } from '../view/meaning-rail.js';
+import { layoutBadge, type Box } from '../view/tag-layout.js';
 import '../view/magic-defense.css';
 import './magic-defense-2d.css';
+
+const MIN_MAGE_PX = 24;
 
 const SFX: Record<Sfx, string> = {
   pick: 'tap',
@@ -103,7 +106,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     // ---------------------------------------------------------------- layout: the battle and the card
     const top = 66;
     const battle: Rect = portrait
-      ? { x: 0, y: top, width: W, height: Math.max(1, H * 0.5 - top - 6) }
+      ? { x: 0, y: top, width: W, height: Math.max(1, H - top - 6) }
       : { x: 0, y: top, width: W * 0.56, height: H - top };
     const cardArea = (): Rect => {
       const { width, height } = scene.scale;
@@ -130,14 +133,12 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
             facing: 1,
           });
     const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
-    const railReserve = Math.ceil(battle.height * 0.48);
-    const sceneBattle = { ...battle, height: Math.max(1, battle.height - railReserve) };
     const stage = new MissileStage2D(
       scene,
       edition,
       PROJECTION,
       BACKGROUND_FILE,
-      sceneBattle,
+      battle,
       sim.state.castles.length,
       figure,
     );
@@ -366,35 +367,119 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
 
     // ---------------------------------------------------------------- frames and the QC hook
     let last = 0;
+    let sceneHeightGame = battle.height;
     frame = (time: number) => {
       const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
       last = time;
       stage.update(dt);
       const canvasRect = scene.game.canvas.getBoundingClientRect();
       const parentRect = canvasParent.getBoundingClientRect();
+      const offsetX = canvasRect.left - parentRect.left;
+      const offsetY = canvasRect.top - parentRect.top;
       const scaleX = canvasRect.width / Math.max(1, W);
       const scaleY = canvasRect.height / Math.max(1, H);
       const cssRect = (area: Rect): Rect => ({
         ...area,
-        x: canvasRect.left - parentRect.left + area.x * scaleX,
-        y: canvasRect.top - parentRect.top + area.y * scaleY,
+        x: offsetX + area.x * scaleX,
+        y: offsetY + area.y * scaleY,
         width: area.width * scaleX,
         height: area.height * scaleY,
       });
+      const boxOf = (rect: DOMRect): Box => ({
+        left: rect.left - parentRect.left,
+        top: rect.top - parentRect.top,
+        right: rect.right - parentRect.left,
+        bottom: rect.bottom - parentRect.top,
+      });
       const railRect = cssRect(battle);
-      rail.measure(
-        {
-          left: railRect.x,
-          top: railRect.y,
-          right: railRect.x + railRect.width,
-          bottom: railRect.y + railRect.height,
-        },
-        parentRect.height,
-      );
-      const sceneRect = cssRect(sceneBattle);
+      const controlBoxes = [...document.querySelectorAll('.md2d-controls, .apk2d-answer')]
+        .filter((element) => {
+          const rect = element.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0;
+        })
+        .map((element) => boxOf(element.getBoundingClientRect()));
+      const overlapsWidth = (box: Box): boolean =>
+        box.left < railRect.x + railRect.width && box.right > railRect.x;
+      const topBoxes = controlBoxes.filter((box) => overlapsWidth(box) && box.bottom <= railRect.y + 32);
+      const bottomBoxes = controlBoxes.filter((box) => overlapsWidth(box) && box.top >= railRect.y + 32);
+      const freeTop = Math.max(railRect.y, ...topBoxes.map((box) => box.bottom + 4));
+      const freeBottom = Math.min(railRect.y + railRect.height, ...bottomBoxes.map((box) => box.top - 4));
+      const free: Box = {
+        left: railRect.x,
+        top: freeTop,
+        right: railRect.x + railRect.width,
+        bottom: Math.max(freeTop + 32, freeBottom),
+      };
+      const available = Math.max(0, free.bottom - free.top);
+      const mageHeights = stage.mageRects().map((rect) => rect.height * scaleY);
+      const smallestMage = Math.min(...mageHeights);
+      const mageScene = smallestMage > 0 ? (sceneHeightGame * scaleY * MIN_MAGE_PX) / smallestMage : 0;
+      const minimumScene = Math.max(available * MIN_SCENE_SHARE, mageScene);
+      const reserved = rail.measure(free, parentRect.height, minimumScene);
+      const sceneCss: Box = { ...free, bottom: Math.max(free.top + 32, free.bottom - reserved) };
+      const sceneGame: Rect = {
+        x: (sceneCss.left - offsetX) / Math.max(0.0001, scaleX),
+        y: (sceneCss.top - offsetY) / Math.max(0.0001, scaleY),
+        width: (sceneCss.right - sceneCss.left) / Math.max(0.0001, scaleX),
+        height: (sceneCss.bottom - sceneCss.top) / Math.max(0.0001, scaleY),
+      };
+      stage.setArea(sceneGame);
+      stage.fitMages(MIN_MAGE_PX / Math.max(0.0001, scaleY));
+      sceneHeightGame = sceneGame.height;
+      const sceneRect = cssRect(sceneGame);
+      const sceneBox: Box = {
+        left: sceneRect.x,
+        top: sceneRect.y,
+        right: sceneRect.x + sceneRect.width,
+        bottom: sceneRect.y + sceneRect.height,
+      };
+      const anchors = new Map<string, { x: number; y: number }>();
       for (const [id, label] of labels) {
         const at = stage.missilePoint(id);
         if (at) {
+          const x = Math.max(sceneBox.left + 14, Math.min(sceneBox.right - 14, offsetX + at.x * scaleX));
+          const y = Math.max(sceneBox.top + 14, Math.min(sceneBox.bottom - 14, offsetY + at.y * scaleY));
+          anchors.set(id, { x, y });
+        }
+      }
+      const mageBoxes = stage.mageRects().map((rect) => {
+        const css = cssRect(rect);
+        return { left: css.x, top: css.y, right: css.x + css.width, bottom: css.y + css.height };
+      });
+      const placements = new Map<string, { x: number; y: number }>();
+      const placed: Box[] = [];
+      for (const [id, at] of anchors) {
+        const label = labels.get(id)!;
+        const width = label.offsetWidth || 24;
+        const height = label.offsetHeight || 24;
+        const placement = layoutBadge(
+          {
+            key: id,
+            ...at,
+            width,
+            height,
+            keepOut: mageBoxes,
+            rivals: [...anchors].filter(([other]) => other !== id).map(([, point]) => point),
+          },
+          sceneBox,
+          [...controlBoxes, ...placed],
+        );
+        placements.set(id, placement);
+        placed.push({
+          left: placement.x - width / 2,
+          top: placement.y - height,
+          right: placement.x + width / 2,
+          bottom: placement.y,
+        });
+      }
+      for (const [id, label] of labels) {
+        const at = stage.missilePoint(id);
+        const placement = placements.get(id);
+        if (placement) {
+          label.style.left = `${placement.x}px`;
+          label.style.top = `${placement.y - label.offsetHeight / 2}px`;
+          label.style.visibility = '';
+        } else if (at) {
           // Keep each numbered badge inside the battle rect, clear of the card and screen edge.
           const half = 12;
           const minX = sceneRect.x + half + 2;
@@ -403,15 +488,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           const maxY = sceneRect.y + sceneRect.height - half - 2;
           const x =
             minX <= maxX
-              ? Math.max(minX, Math.min(maxX, canvasRect.left - parentRect.left + at.x * scaleX))
+              ? Math.max(minX, Math.min(maxX, offsetX + at.x * scaleX))
               : sceneRect.x + sceneRect.width / 2;
           const y =
             minY <= maxY
-              ? Math.max(minY, Math.min(maxY, canvasRect.top - parentRect.top + at.y * scaleY))
+              ? Math.max(minY, Math.min(maxY, offsetY + at.y * scaleY))
               : sceneRect.y + sceneRect.height / 2;
           label.style.left = `${x}px`;
           label.style.top = `${y}px`;
-        }
+          label.style.visibility = '';
+        } else label.style.visibility = 'hidden';
       }
     };
     const hook: MagicDefense2DTest = {

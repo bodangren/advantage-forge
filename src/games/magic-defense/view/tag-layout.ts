@@ -16,6 +16,8 @@ export interface BadgeRequest {
   width: number;
   height: number;
   keepOut: readonly Box[];
+  /** Every other held missile point. A badge must stay nearest its own point. */
+  rivals?: readonly { x: number; y: number }[];
 }
 
 /** The bottom centre used by the HUD anchor. */
@@ -59,27 +61,45 @@ function candidates(
   free: Box,
 ): { center: { x: number; y: number }; distance: number }[] {
   const out: { center: { x: number; y: number }; distance: number }[] = [];
-  for (const radius of [0, 16, 32, 48, OWN_RADIUS]) {
+  const add = (x: number, y: number): void => {
+    const center = centerAt(request, free, x, y);
+    out.push({ center, distance: Math.hypot(center.x - request.x, center.y - request.y) });
+  };
+  const outward = {
+    x: request.x - (free.left + free.right) / 2,
+    y: request.y - (free.top + free.bottom) / 2,
+  };
+  const outwardLength = Math.hypot(outward.x, outward.y) || 1;
+  for (const radius of [0, 8, 16, 24, 32, 40, 48, 56, OWN_RADIUS]) {
     for (let step = 0; step < 16; step += 1) {
       const angle = -Math.PI / 2 + (step * Math.PI * 2) / 16;
-      const center = centerAt(
-        request,
-        free,
-        request.x + Math.cos(angle) * radius,
-        request.y - 10 + Math.sin(angle) * radius,
-      );
-      out.push({ center, distance: Math.hypot(center.x - request.x, center.y - request.y) });
+      add(request.x + Math.cos(angle) * radius, request.y - 10 + Math.sin(angle) * radius);
     }
+    add(
+      request.x + (outward.x / outwardLength) * radius,
+      request.y - 10 + (outward.y / outwardLength) * radius,
+    );
   }
   out.sort((a, b) => a.distance - b.distance);
   return out;
 }
 
+/** A candidate is valid only while its own missile is the nearest held missile. */
+function nearestOwn(request: BadgeRequest, center: { x: number; y: number }): boolean {
+  const own = Math.hypot(center.x - request.x, center.y - request.y);
+  return (request.rivals ?? []).every((rival) => {
+    const other = Math.hypot(center.x - rival.x, center.y - rival.y);
+    return own + 0.01 < other;
+  });
+}
+
 /** Places one numbered badge. Controls are solid; mages are a preferred keep-out. */
 export function layoutBadge(request: BadgeRequest, free: Box, solid: readonly Box[]): BadgePlacement {
+  const ownCandidates = candidates(request, free).filter(
+    (candidate) => candidate.distance <= OWN_RADIUS + 0.01 && nearestOwn(request, candidate.center),
+  );
   let nearestSolid: { center: { x: number; y: number }; distance: number } | undefined;
-  for (const candidate of candidates(request, free)) {
-    if (candidate.distance > OWN_RADIUS + 0.01) continue;
+  for (const candidate of ownCandidates) {
     const box = boxAt(request, candidate.center);
     if (!solid.every((zone) => !hit(box, zone))) continue;
     if (!nearestSolid) nearestSolid = candidate;
@@ -87,16 +107,26 @@ export function layoutBadge(request: BadgeRequest, free: Box, solid: readonly Bo
       return { x: candidate.center.x, y: candidate.center.y + request.height / 2 };
   }
   if (nearestSolid) return { x: nearestSolid.center.x, y: nearestSolid.center.y + request.height / 2 };
-  // A very crowded scene gets the nearest point that stays clear of controls and the card.
-  let best: { center: { x: number; y: number }; distance: number } | undefined;
-  for (let y = free.top + EDGE + request.height / 2; y <= free.bottom - EDGE - request.height / 2; y += 24) {
-    for (let x = free.left + EDGE + request.width / 2; x <= free.right - EDGE - request.width / 2; x += 24) {
+
+  // Close missiles need a finer outward offset than the radial candidates provide.
+  let bestKeepOut: { center: { x: number; y: number }; distance: number } | undefined;
+  let bestSolid: { center: { x: number; y: number }; distance: number } | undefined;
+  const top = free.top + EDGE + request.height / 2;
+  const bottom = free.bottom - EDGE - request.height / 2;
+  const left = free.left + EDGE + request.width / 2;
+  const right = free.right - EDGE - request.width / 2;
+  for (let y = top; y <= bottom; y += 6) {
+    for (let x = left; x <= right; x += 6) {
       const center = { x, y };
-      if (!solid.every((zone) => !hit(boxAt(request, center), zone))) continue;
       const distance = Math.hypot(x - request.x, y - request.y);
-      if (!best || distance < best.distance) best = { center, distance };
+      if (distance > OWN_RADIUS + 0.01 || !nearestOwn(request, center)) continue;
+      if (!solid.every((zone) => !hit(boxAt(request, center), zone))) continue;
+      if (!bestSolid || distance < bestSolid.distance) bestSolid = { center, distance };
+      if (request.keepOut.every((zone) => !hit(boxAt(request, center), zone))) {
+        if (!bestKeepOut || distance < bestKeepOut.distance) bestKeepOut = { center, distance };
+      }
     }
   }
-  const center = best?.center ?? centerAt(request, free, request.x, request.y - 10);
+  const center = (bestKeepOut ?? bestSolid)?.center ?? centerAt(request, free, request.x, request.y - 10);
   return { x: center.x, y: center.y + request.height / 2 };
 }

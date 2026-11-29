@@ -45,7 +45,8 @@ interface Missile2D {
 
 export class MissileStage2D {
   private readonly world: Phaser.GameObjects.Container;
-  readonly scale: number;
+  scale: number;
+  private area: Rect;
   private readonly places: ReturnType<typeof placesOf>;
   private readonly castles: Castle2D[] = [];
   private readonly mages = new Map<string, Actor2D>();
@@ -63,6 +64,7 @@ export class MissileStage2D {
     player: FigureSource | null,
   ) {
     const ppm = projection.ppm;
+    this.area = { ...area };
     this.scale = Math.min(area.width / EXTENT.width, area.height / (EXTENT.vTop - EXTENT.vBottom)) / ppm;
     const vMid = (EXTENT.vTop + EXTENT.vBottom) / 2;
     this.world = scene.add
@@ -99,6 +101,51 @@ export class MissileStage2D {
     this.avatar.placeAt(ax, az);
     this.avatar.face(0, 1);
     this.avatar.tint(SUNSET_TINT);
+  }
+
+  /** Reframes the same world after the meaning rail changes the scene height. */
+  setArea(area: Rect): void {
+    if (
+      Math.abs(this.area.x - area.x) < 0.01 &&
+      Math.abs(this.area.y - area.y) < 0.01 &&
+      Math.abs(this.area.width - area.width) < 0.01 &&
+      Math.abs(this.area.height - area.height) < 0.01
+    )
+      return;
+    this.area = { ...area };
+    const ppm = this.projection.ppm;
+    this.scale = Math.min(area.width / EXTENT.width, area.height / (EXTENT.vTop - EXTENT.vBottom)) / ppm;
+    const vMid = (EXTENT.vTop + EXTENT.vBottom) / 2;
+    this.world.setPosition(
+      area.x + area.width / 2 + this.projection.uMin * ppm * this.scale,
+      area.y + area.height / 2 - (this.projection.vMax - vMid) * ppm * this.scale,
+    );
+    this.world.setScale(this.scale);
+    for (const mage of this.mages.values()) mage.sprite.setScale(SCALES.mage);
+  }
+
+  /** Mage rectangles in game pixels, from the displayed sprite bounds. */
+  mageRects(): Rect[] {
+    const rects: Rect[] = [];
+    for (const mage of this.mages.values()) {
+      const sprite = mage.sprite;
+      const width = sprite.displayWidth;
+      const height = sprite.displayHeight;
+      if (!(width > 0 && height > 0)) continue;
+      const left = this.world.x + (sprite.x - width * sprite.originX) * this.scale;
+      const top = this.world.y + (sprite.y - height * sprite.originY) * this.scale;
+      rects.push({ x: left, y: top, width: width * this.scale, height: height * this.scale });
+    }
+    return rects;
+  }
+
+  /** Grows only undersized mages; the scene keeps its shared camera frame. */
+  fitMages(minHeight: number): void {
+    const heights = this.mageRects().map((rect) => rect.height);
+    const smallest = Math.min(...heights);
+    if (!(smallest > 0) || smallest >= minHeight) return;
+    const fit = (minHeight + 1) / smallest;
+    for (const mage of this.mages.values()) mage.sprite.setScale(SCALES.mage * fit);
   }
 
   private clips(model: string, list: readonly string[]): string[] {

@@ -33,6 +33,7 @@ const SFX: Record<Sfx, string> = {
 const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0.22, 1, 0.55];
 const FREE_WIDE: readonly [number, number, number, number] = [0, 0.17, 0.56, 1];
 const FIREBALL = 0xff8a2a;
+const MAGE_FIT_PX = 30;
 
 interface CastleView {
   root: THREE.Group;
@@ -75,25 +76,40 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
    */
   let railStrip = 0;
   let railBottom: number | null = null;
+  const mages = new Map<string, Actor>();
+  let mageFit = 1;
+  let mageFrame: number | null = null;
+  let mageRectsReady = false;
+  const resetMageFit = (): void => {
+    if (mageFrame !== null) cancelAnimationFrame(mageFrame);
+    mageFrame = null;
+    mageFit = 1;
+    mageRectsReady = false;
+    for (const mage of mages.values()) mage.model.scale.setScalar(SCALES.mage);
+    if (mages.size > 0 && typeof requestAnimationFrame === 'function')
+      mageFrame = requestAnimationFrame(fitMages);
+  };
   const sceneFree = (): readonly [number, number, number, number] => {
     const height = Math.max(1, stage.size.height);
     const bottom = Math.max(free[1] + 32 / height, (railBottom ?? free[3]) - railStrip / height);
     return [free[0], free[1], free[2], bottom];
   };
-  const placeScene = (): void => stage.setFreeArea(sceneFree());
+  const placeScene = (): void => {
+    stage.setFreeArea(sceneFree());
+    resetMageFit();
+  };
 
   const sim = createMagicDefense(story as MagicDefenseInput, { seed: ctx.seed, helper: ctx.options.helper });
   const places = placesOf(sim.state.castles.length);
   buildScene(stage);
 
   // ---------------------------------------------------------------- camera: the row of castles, side-on
-  stage.setRig(
-    new SceneRig(() => {
-      const { width, height } = stage.size;
-      const scene = sceneFree();
-      return (width * (scene[2] - scene[0])) / Math.max(1, height * (scene[3] - scene[1]));
-    }),
-  );
+  const rig = new SceneRig(() => {
+    const { width, height } = stage.size;
+    const scene = sceneFree();
+    return (width * (scene[2] - scene[0])) / Math.max(1, height * (scene[3] - scene[1]));
+  });
+  stage.setRig(rig);
   placeScene();
   const cam = SCENE_LAYOUT.camera;
   stage.pose.pos.set(cam.position[0], cam.position[1], cam.position[2] + 8);
@@ -170,11 +186,10 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   // ---------------------------------------------------------------- the mages and the missiles
   const mageGltf = stage.loader.get(stage.loader.modelPath('skeleton-mage'))!;
   const fireGltf = stage.loader.get(stage.loader.modelPath('fireball'))!;
-  const mages = new Map<string, Actor>();
   const missiles = new Map<string, MissileView>();
   const vec = (v: readonly [number, number, number]): THREE.Vector3 => new THREE.Vector3(v[0], v[1], v[2]);
   const mageHand = (lane: number): THREE.Vector3 =>
-    vec(places.mages[lane]!).add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0.3));
+    vec(places.mages[lane]!).add(new THREE.Vector3(0, 0.9 * SCALES.mage * mageFit, 0.3));
   /** Screen rectangle of a projected actor, from its real model bounds. */
   const actorRect = (actor: Actor): { left: number; top: number; right: number; bottom: number } => {
     const box = new THREE.Box3().setFromObject(actor.root, true);
@@ -188,7 +203,20 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   };
   /** The screen rectangles of the mages, measured once for every held badge. */
   let mageRects: { left: number; top: number; right: number; bottom: number }[] = [];
-  let mageRectsReady = false;
+  /** Fits mages after the camera renders, so the measurement cannot refit itself. */
+  function fitMages(): void {
+    mageFrame = null;
+    if (mages.size === 0 || [...mages.values()].some((mage) => mage.root.scale.x < 0.999)) return;
+    const heights = [...mages.values()].map((mage) => {
+      const rect = actorRect(mage);
+      return rect.bottom - rect.top;
+    });
+    const smallest = Math.min(...heights);
+    if (!(smallest > 0)) return;
+    mageFit = Math.max(1, MAGE_FIT_PX / smallest);
+    for (const mage of mages.values()) mage.model.scale.setScalar(SCALES.mage * mageFit);
+    mageRectsReady = false;
+  }
   stage.onFrame((_dt, time) => {
     for (const m of missiles.values()) {
       // Only a held missile bobs. A throw or an impact owns its height until the tween ends.
@@ -255,6 +283,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
         await grow(mage, 0.45);
       });
       await Promise.all([hud.banner(null, hud.label('intro'), '', 2.2), ...entrances]);
+      resetMageFit();
     },
     async throwMissile(missile: HeldMissile, enemy: EnemyShown) {
       const mage = mages.get(enemy.id);
@@ -425,6 +454,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     restoreResponsiveState: () => undefined,
     setMuted: () => undefined,
     destroy: async () => {
+      if (mageFrame !== null) cancelAnimationFrame(mageFrame);
+      mageFrame = null;
       player?.destroy();
       clearMissiles();
       hud.dispose();
