@@ -29,8 +29,7 @@ const level = (x, z) => {
   const n = nrm(x, z);
   if (n < 0.55 || n > 0.97) return 0;
   if (n < 0.7) return 1;
-  if (n < 0.83) return 2;
-  return 3;
+  return 2;
 };
 const tiers = [];
 for (let c = 1; c <= COLS; c++)
@@ -73,9 +72,8 @@ for (const s of [-1, 1]) {
   }
   put('weapon-rack', s * 9.6, 0, -1.95, { yaw: 0 });
   put('weapon-rack', s * 9.6, 0, 1.95, { yaw: 180 });
-  for (const dz of [-1.6, 1.6]) put('torch', gx - s * 0.9, 0, dz * 1.15);
+  put('torch', gx - s * 0.9, 0, 1.84);
   put('banner', gx + s * 0.9, 0, -4.6, { yaw: s > 0 ? 90 : 270 });
-  put('banner', gx + s * 0.9, 0, 4.6, { yaw: s > 0 ? 90 : 270 });
   put('guard', s * 7.4, 0, -0.8, { yaw: s > 0 ? 270 : 90 });
   put('guard', s * 7.4, 0, 0.8, { yaw: s > 0 ? 270 : 90 });
 }
@@ -90,7 +88,7 @@ for (let i = 0; i < 12; i++) {
 for (const [fx, fz] of [[-12.6, -9.4], [12.6, -9.4], [-12.6, 9.4], [12.6, 9.4]]) put('flag', fx, 0, fz);
 // crowds on the tiers
 for (const [x, z, L] of tiers) {
-  const n = rnd() < 0.62 ? 1 : 0;
+  const n = rnd() < 0.42 ? 1 : 0;
   for (let i = 0; i < n + (L === 3 && rnd() < 0.4 ? 1 : 0); i++) {
     const px = x + (rnd() - 0.5) * 1.2, pz = z + (rnd() - 0.5) * 1.2;
     put(rnd() < 0.8 ? 'villager' : 'guard', px, 0.3 * L, pz, { yaw: faceCenter(px, pz) });

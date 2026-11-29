@@ -88,8 +88,6 @@ put('bench', 6.0, 6.9);
 put('bench', 4.4, 5.2, { yaw: 90 });
 put('bench', 7.6, 5.2, { yaw: 270 });
 put('barrel', 8.2, 3.8, { yaw: 20 });
-put('barrel', 8.9, 4.5, { yaw: 100 });
-put('crate', 8.6, 7.2, { yaw: 15 });
 put('hay-bale', 4.2, 7.8, { yaw: 30 });
 put('tent', 6.8, 8.8, { yaw: 200 });
 put('tent', 3.4, 9.2, { yaw: 160, scale: 0.9 });
@@ -103,7 +101,6 @@ put('lantern', 2.6, 8.0);
 // west dressing: deer, logs, stumps, flowers, rocks
 put('deer', -7.0, 5.8, { yaw: 60 });
 put('fallen-log', -6.6, 8.0, { yaw: 70 });
-put('tree-stump', -5.0, 6.4, { yaw: 20 });
 put('stump', -8.2, 3.2, { yaw: 100 });
 put('wildflowers-lite', -5.6, 4.6); put('wildflowers-lite', 9, 1); put('wildflowers-lite', -8.6, 7); put('wildflowers-lite', 3.5, 6.2);
 put('torch', 5.0, 2.4);
