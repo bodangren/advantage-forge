@@ -3,6 +3,7 @@ import { createServer, type ViteDevServer } from 'vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { visibleItemBox, type RailClip } from './rail-frame-check.js';
 
 /**
  * Crowded meaning rail pin (A-R14-TRAY, C-R14-2).
@@ -48,6 +49,7 @@ interface RailItem {
 
 interface CrowdedSample {
   rail: Box;
+  railClip: RailClip | null;
   scrollable: boolean;
   items: RailItem[];
   floatingTags: number;
@@ -234,6 +236,14 @@ async function sampleCrowded(page: Page): Promise<CrowdedSample> {
     JSON.stringify(THREE_URL) +
     '; const boxOf = (r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });' +
     ' const rail = document.querySelector(".md-rail");' +
+    ' const railBox = rail ? boxOf(rail.getBoundingClientRect()) : { left: 0, top: 0, right: 0, bottom: 0 };' +
+    ' const railStyle = rail ? getComputedStyle(rail) : null;' +
+    ' const railClip = rail && railStyle' +
+    ' ? { contentBox: { left: railBox.left + rail.clientLeft,' +
+    ' top: railBox.top + rail.clientTop,' +
+    ' right: railBox.left + rail.clientLeft + rail.clientWidth,' +
+    ' bottom: railBox.top + rail.clientTop + rail.clientHeight },' +
+    ' overflowX: railStyle.overflowX, overflowY: railStyle.overflowY } : null;' +
     ' const items = [...document.querySelectorAll(".md-rail-item")].map((el) => {' +
     ' const r = el.getBoundingClientRect(); const b = el.querySelector("b, .md-meaning");' +
     ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0' +
@@ -273,7 +283,8 @@ async function sampleCrowded(page: Page): Promise<CrowdedSample> {
     ' xs.push(at.x + canvasRect.left); ys.push(at.y + canvasRect.top); }' +
     ' mages.push({ left: Math.min(...xs), top: Math.min(...ys),' +
     ' right: Math.max(...xs), bottom: Math.max(...ys) }); } }' +
-    ' return { rail: rail ? boxOf(rail.getBoundingClientRect()) : { left: 0, top: 0, right: 0, bottom: 0 },' +
+    ' return { rail: railBox,' +
+    ' railClip,' +
     ' scrollable: rail ? (rail.scrollHeight > rail.clientHeight + 1 || rail.scrollWidth > rail.clientWidth + 1) : false,' +
     ' items, floatingTags: document.querySelectorAll(".md-tag").length, thaiOutside,' +
     ' leaders: document.querySelectorAll(".md-leader").length,' +
@@ -398,17 +409,62 @@ for (const { viewport, scales } of CASES) {
                   failures.push(`${id} overlaps rail item marker "${other.marker}"`);
                 }
               }
-              for (const zone of frame.controls) {
-                if (overlaps(item.box, zone)) failures.push(`${id} overlaps a HUD control or answer`);
-              }
-              if (frame.card && overlaps(item.box, frame.card)) {
-                failures.push(`${id} overlaps the answer card`);
-              }
-              for (const zone of frame.texts) {
-                if (overlaps(item.box, zone)) failures.push(`${id} covers the spell instruction`);
-              }
-              for (const zone of frame.mages) {
-                if (overlaps(item.box, zone)) failures.push(`${id} overlaps a mage`);
+              // Option A: an offscreen scroll child renders no pixel outside
+              // the rail's clipping viewport, so the keep-out loops test the
+              // visible portion. Without clip data the strict raw-box behavior
+              // stands. Overflow must be clipped and each item must fit the
+              // rail viewport so a scroll can reveal it whole.
+              if (frame.railClip) {
+                const clip = frame.railClip;
+                if (clip.overflowX === 'visible' || clip.overflowY === 'visible') {
+                  failures.push(`${id} the rail overflow is not clipped`);
+                }
+                const itemHeight = item.box.bottom - item.box.top;
+                const itemWidth = item.box.right - item.box.left;
+                const clipHeight = clip.contentBox.bottom - clip.contentBox.top;
+                const clipWidth = clip.contentBox.right - clip.contentBox.left;
+                if (!(itemHeight <= clipHeight + 1)) {
+                  failures.push(
+                    `${id} stands ${itemHeight.toFixed(1)} px tall in a` +
+                      ` ${clipHeight.toFixed(1)} px rail viewport,` +
+                      ` so no scroll can reveal the whole meaning`,
+                  );
+                }
+                if (!(itemWidth <= clipWidth + 1)) {
+                  failures.push(
+                    `${id} stands ${itemWidth.toFixed(1)} px wide in a` +
+                      ` ${clipWidth.toFixed(1)} px rail viewport,` +
+                      ` so no scroll can reveal the whole meaning`,
+                  );
+                }
+                const seen = visibleItemBox(item.box, clip);
+                if (seen) {
+                  for (const zone of frame.controls) {
+                    if (overlaps(seen, zone)) failures.push(`${id} overlaps a HUD control or answer`);
+                  }
+                  if (frame.card && overlaps(seen, frame.card)) {
+                    failures.push(`${id} overlaps the answer card`);
+                  }
+                  for (const zone of frame.texts) {
+                    if (overlaps(seen, zone)) failures.push(`${id} covers the spell instruction`);
+                  }
+                  for (const zone of frame.mages) {
+                    if (overlaps(seen, zone)) failures.push(`${id} overlaps a mage`);
+                  }
+                }
+              } else {
+                for (const zone of frame.controls) {
+                  if (overlaps(item.box, zone)) failures.push(`${id} overlaps a HUD control or answer`);
+                }
+                if (frame.card && overlaps(item.box, frame.card)) {
+                  failures.push(`${id} overlaps the answer card`);
+                }
+                for (const zone of frame.texts) {
+                  if (overlaps(item.box, zone)) failures.push(`${id} covers the spell instruction`);
+                }
+                for (const zone of frame.mages) {
+                  if (overlaps(item.box, zone)) failures.push(`${id} overlaps a mage`);
+                }
               }
             }
           });

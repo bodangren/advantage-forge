@@ -3,7 +3,7 @@ import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { afterAll, afterEach, beforeAll, expect, it } from 'vitest';
-import { checkRailFrame, type Box, type RailSample } from './rail-frame-check.js';
+import { checkRailFrame, type Box, type RailClip, type RailSample } from './rail-frame-check.js';
 
 /**
  * Tallest-card scene share for the Magic Defense meaning rail
@@ -360,6 +360,7 @@ interface TallItem {
 interface TallPin {
   rail: Box | null;
   railScroll: { scrollWidth: number; scrollHeight: number; clientWidth: number; clientHeight: number };
+  railClip: RailClip | null;
   items: TallItem[];
   badges: { marker: string; box: Box }[];
   missiles: { id: string; prompt: string; x: number; y: number }[];
@@ -392,6 +393,13 @@ async function sampleTall3D(page: Page): Promise<TallPin> {
     ' && getComputedStyle(el).visibility !== "hidden"; };' +
     ' const rail = document.querySelector(".md-rail");' +
     ' const railBox = rail ? boxOf(rail.getBoundingClientRect()) : null;' +
+    ' const railStyle = rail ? getComputedStyle(rail) : null;' +
+    ' const railClip = rail && railBox && railStyle' +
+    ' ? { contentBox: { left: railBox.left + rail.clientLeft,' +
+    ' top: railBox.top + rail.clientTop,' +
+    ' right: railBox.left + rail.clientLeft + rail.clientWidth,' +
+    ' bottom: railBox.top + rail.clientTop + rail.clientHeight },' +
+    ' overflowX: railStyle.overflowX, overflowY: railStyle.overflowY } : null;' +
     ' const items = [...document.querySelectorAll(".md-rail-item")].map((el) => {' +
     ' const r = el.getBoundingClientRect(); const b = el.querySelector("b, .md-meaning");' +
     ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0' +
@@ -464,6 +472,7 @@ async function sampleTall3D(page: Page): Promise<TallPin> {
     ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' railClip,' +
     ' items, badges, missiles, mages, mageHeights, floatingTags, thaiOutside, leaders,' +
     ' controls, texts, topHud, bottom,' +
     ' heldCount: state.missiles.length,' +
@@ -482,6 +491,13 @@ async function sampleTall2D(page: Page): Promise<TallPin> {
     ' && getComputedStyle(el).visibility !== "hidden"; };' +
     ' const rail = document.querySelector(".md-rail");' +
     ' const railBox = rail ? boxOf(rail.getBoundingClientRect()) : null;' +
+    ' const railStyle = rail ? getComputedStyle(rail) : null;' +
+    ' const railClip = rail && railBox && railStyle' +
+    ' ? { contentBox: { left: railBox.left + rail.clientLeft,' +
+    ' top: railBox.top + rail.clientTop,' +
+    ' right: railBox.left + rail.clientLeft + rail.clientWidth,' +
+    ' bottom: railBox.top + rail.clientTop + rail.clientHeight },' +
+    ' overflowX: railStyle.overflowX, overflowY: railStyle.overflowY } : null;' +
     ' const items = [...document.querySelectorAll(".md-rail-item")].map((el) => {' +
     ' const r = el.getBoundingClientRect(); const b = el.querySelector("b, .md-meaning");' +
     ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0' +
@@ -568,6 +584,7 @@ async function sampleTall2D(page: Page): Promise<TallPin> {
     ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' railClip,' +
     ' items, badges, missiles, mages, mageHeights, floatingTags, thaiOutside, leaders,' +
     ' controls, texts, topHud, bottom,' +
     ' heldCount: held,' +
@@ -659,6 +676,7 @@ function checkTallCard(pin: TallPin, viewport: Viewport, label: string, failures
     railName: 'tall card pin',
     rail,
     railScroll: pin.railScroll,
+    ...(pin.railClip ? { railClip: pin.railClip } : {}),
     items: pin.items.map((item) => ({
       marker: item.marker,
       missileId: item.missileId,

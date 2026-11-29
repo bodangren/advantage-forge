@@ -192,6 +192,13 @@ async function sampleRail(page: Page): Promise<RailSample> {
     ' const rail = document.querySelector(".md-rail");' +
     ' const railBox = rail ? boxOf(rail.getBoundingClientRect())' +
     ' : { left: 0, top: 0, right: 0, bottom: 0 };' +
+    ' const railStyle = rail ? getComputedStyle(rail) : null;' +
+    ' const railClip = rail && railStyle' +
+    ' ? { contentBox: { left: railBox.left + rail.clientLeft,' +
+    ' top: railBox.top + rail.clientTop,' +
+    ' right: railBox.left + rail.clientLeft + rail.clientWidth,' +
+    ' bottom: railBox.top + rail.clientTop + rail.clientHeight },' +
+    ' overflowX: railStyle.overflowX, overflowY: railStyle.overflowY } : null;' +
     ' const items = [...document.querySelectorAll(".md-rail-item")].map((el) => {' +
     ' const r = el.getBoundingClientRect(); const b = el.querySelector("b, .md-meaning");' +
     ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0' +
@@ -262,6 +269,7 @@ async function sampleRail(page: Page): Promise<RailSample> {
     ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' railClip,' +
     ' items, badges, floatingTags, thaiOutside, leaders, controls, texts, mages, missiles,' +
     ' heldCount: state.missiles.length,' +
     ' coverShown: !!cover && getComputedStyle(cover).display !== "none",' +
@@ -442,6 +450,13 @@ async function sampleCoverHits(page: Page): Promise<string[]> {
         label: "control " + i + " " + (el.textContent ?? "").slice(0, 12) });
     });
     for (const point of points) {
+      // Points outside the viewport can never receive a pointer event and
+      // elementFromPoint cannot resolve them by construction (it clamps to
+      // the viewport), so only test points the user could actually tap.
+      // Tab reachability and tap casting are pinned separately below.
+      if (point.x < 0 || point.y < 0 || point.x > window.innerWidth || point.y > window.innerHeight) {
+        continue;
+      }
       const hit = document.elementFromPoint(point.x, point.y);
       if (!hit || !(hit instanceof Element) || !hit.closest(".apk3d-turn")) {
         misses.push(point.label + " at " + point.x.toFixed(1) + "," + point.y.toFixed(1) +

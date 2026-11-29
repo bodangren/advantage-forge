@@ -3,7 +3,7 @@ import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { afterAll, afterEach, beforeAll, expect, it } from 'vitest';
-import { checkRailFrame, type Box, type RailSample } from './rail-frame-check.js';
+import { checkRailFrame, type Box, type RailClip, type RailSample } from './rail-frame-check.js';
 
 /**
  * Scene share, mage size, and badge ownership for the Magic Defense meaning rail
@@ -277,6 +277,7 @@ interface MissilePoint {
 interface ScenePin {
   rail: Box | null;
   railScroll: { scrollWidth: number; scrollHeight: number; clientWidth: number; clientHeight: number };
+  railClip: RailClip | null;
   items: {
     marker: string;
     missileId: string;
@@ -318,6 +319,13 @@ async function sampleScene3D(page: Page): Promise<ScenePin> {
     ' && getComputedStyle(el).visibility !== "hidden"; };' +
     ' const rail = document.querySelector(".md-rail");' +
     ' const railBox = rail ? boxOf(rail.getBoundingClientRect()) : null;' +
+    ' const railStyle = rail ? getComputedStyle(rail) : null;' +
+    ' const railClip = rail && railBox && railStyle' +
+    ' ? { contentBox: { left: railBox.left + rail.clientLeft,' +
+    ' top: railBox.top + rail.clientTop,' +
+    ' right: railBox.left + rail.clientLeft + rail.clientWidth,' +
+    ' bottom: railBox.top + rail.clientTop + rail.clientHeight },' +
+    ' overflowX: railStyle.overflowX, overflowY: railStyle.overflowY } : null;' +
     ' const items = [...document.querySelectorAll(".md-rail-item")].map((el) => {' +
     ' const r = el.getBoundingClientRect(); const b = el.querySelector("b, .md-meaning");' +
     ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0' +
@@ -388,6 +396,7 @@ async function sampleScene3D(page: Page): Promise<ScenePin> {
     ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' railClip,' +
     ' items, badges, missiles, mages, mageHeights, floatingTags, thaiOutside, leaders,' +
     ' controls, texts, topHud, bottom,' +
     ' heldCount: state.missiles.length,' +
@@ -406,6 +415,13 @@ async function sampleScene2D(page: Page): Promise<ScenePin> {
     ' && getComputedStyle(el).visibility !== "hidden"; };' +
     ' const rail = document.querySelector(".md-rail");' +
     ' const railBox = rail ? boxOf(rail.getBoundingClientRect()) : null;' +
+    ' const railStyle = rail ? getComputedStyle(rail) : null;' +
+    ' const railClip = rail && railBox && railStyle' +
+    ' ? { contentBox: { left: railBox.left + rail.clientLeft,' +
+    ' top: railBox.top + rail.clientTop,' +
+    ' right: railBox.left + rail.clientLeft + rail.clientWidth,' +
+    ' bottom: railBox.top + rail.clientTop + rail.clientHeight },' +
+    ' overflowX: railStyle.overflowX, overflowY: railStyle.overflowY } : null;' +
     ' const items = [...document.querySelectorAll(".md-rail-item")].map((el) => {' +
     ' const r = el.getBoundingClientRect(); const b = el.querySelector("b, .md-meaning");' +
     ' const fontPx = b ? parseFloat(getComputedStyle(b).fontSize) || 0' +
@@ -490,6 +506,7 @@ async function sampleScene2D(page: Page): Promise<ScenePin> {
     ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' railClip,' +
     ' items, badges, missiles, mages, mageHeights, floatingTags, thaiOutside, leaders,' +
     ' controls, texts, topHud, bottom,' +
     ' heldCount: held,' +
@@ -699,6 +716,7 @@ function checkScenePin(pin: ScenePin, viewport: Viewport, label: string, failure
     railName: 'scene pin',
     rail,
     railScroll: pin.railScroll,
+    ...(pin.railClip ? { railClip: pin.railClip } : {}),
     items: pin.items.map((item) => ({
       marker: item.marker,
       missileId: item.missileId,

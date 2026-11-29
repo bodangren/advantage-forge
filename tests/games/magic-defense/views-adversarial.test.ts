@@ -35,6 +35,7 @@ const readSrc = (rel: string): string => readFileSync(join(ROOT, rel), 'utf8');
 
 const game3d = readSrc('src/games/magic-defense/view/game.ts');
 const hud3d = readSrc('src/games/magic-defense/view/hud.ts');
+const rail3d = readSrc('src/games/magic-defense/view/meaning-rail.ts');
 const game2d = readSrc('src/games/magic-defense/view2d/game.ts');
 const tagCss = readSrc('src/games/magic-defense/view/magic-defense.css');
 const avatarSrc = readSrc('src/apk3d/stage/avatar.ts');
@@ -758,8 +759,11 @@ describe('UX F3: long Thai labels wrap without mid-word breaks and clear the mag
     const arbitraryBreak =
       /overflow-wrap\s*:\s*(anywhere|break-word)/.test(tagBlock) ||
       /word-break\s*:\s*break-all/.test(tagBlock);
+    // The Thai segmentation moved with the rail refactor: meaning-rail.ts
+    // now owns the Intl Segmenter and <wbr> insertion, so the evidence
+    // search covers it alongside the HUD and game sources.
     const segmented =
-      /Intl\.Segmenter|segment\(|<wbr|\\u200b|wordBreak/i.test(game3d + hud3d + tagCss) ||
+      /Intl\.Segmenter|segment\(|<wbr|\\u200b|wordBreak/i.test(game3d + hud3d + rail3d + tagCss) ||
       /min-width\s*:\s*\d+px/i.test(tagBlock);
     expect(!arbitraryBreak || segmented, 'Thai labels wrap at word boundaries or size up front').toBe(true);
   });
