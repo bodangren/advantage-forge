@@ -68,11 +68,11 @@ export function dungeonCheckPlaces(): Place[] {
   places.push({ asset: 'pillar', at: [1.2, 0.09, 2] });
   places.push({ asset: 'torch-sconce', at: [-3.75, 0, 3], yaw: 90 });
 
-  // Scale figures: one in the hall, one in the sanctum arch, one outside
-  // the SW corner on bare ground.
+  // Scale figures: one in the hall, one in the sanctum arch, one in the west cell.
+  // No figure stands outside the walls: the old SW scale figure read as a teal slab.
   places.push({ asset: 'adventurer', at: [0, 0.09, 2.6] });
   places.push({ asset: 'skeleton', at: [-1, 0.09, -3], yaw: 180 });
-  places.push({ asset: 'adventurer', at: [-13.4, 0, 9.6], yaw: 45 });
+  places.push({ asset: 'adventurer', at: [-9, 0.09, 5], yaw: 45 });
 
   return places;
 }
