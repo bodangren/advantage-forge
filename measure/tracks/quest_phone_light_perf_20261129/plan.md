@@ -1,6 +1,6 @@
 # Quest phone light and performance: the quick wins, the low-end preset, and the measure
 
-Status: new. The card is a record of the PM order of 2026-11-29. No task has started.
+Status: in progress. The card is a record of the PM order of 2026-11-29. Phase 1 starts.
 
 Gates: light; every role model from ra-quota pick; renders and builds inside heavy-run.sh
 Rules: no Thai text in scenes without Daniel's check; no student faces; no royal images
@@ -10,7 +10,7 @@ execution status.
 
 ## Phase 1: The baseline
 
-- [ ] Task: Measure the baseline of the Quest maps. Record the triangle count, the mesh draw count,
+- [~] Task: Measure the baseline of the Quest maps. Record the triangle count, the mesh draw count,
   the texture count, and the placement count for each map. The median map now holds 1.19 million
   triangles, 593 mesh draws, and 75 textures. (Fable, Chibi Quest item 1.)
 

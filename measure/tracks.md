@@ -25,7 +25,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
 
 The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom card closed on 2026-11-29 and moved to the archive.
 
-- [ ] **Track: Quest phone light and performance: the quick wins, the low-end preset, and the measure**
+- [~] **Track: Quest phone light and performance: the quick wins, the low-end preset, and the measure**
   *Link: [./tracks/quest_phone_light_perf_20261129/](./tracks/quest_phone_light_perf_20261129/)*
   *Source: the Fable and Astra scene reviews of 2026-11-29. The Quest maps get a lighter phone scene.*
 
