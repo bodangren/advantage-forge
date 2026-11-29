@@ -73,9 +73,12 @@ Phase 1 gates:
   *Before: `out/sprouts-classroom-review/phase2/task3/before/still-016.00.png` (a notice-board prop stands in the aisle).*
   *After: `out/sprouts-classroom-review/phase2/task3/after/still-016.00.png`, `still-040.00.png`, `still-064.00.png`, `still-010.00.png`, `still-030.00.png`, `still-050.00.png`.*
   *Check: 7 focused tests passed; the map has no desk or chair inside x -1..1 at z -0.5..2; standing props in the stage aisle are removed while held lesson props stay.*
-- [~] Task: Add a phone-sized book-page view. The view holds one desk and the lesson object in the
+- [x] Task: Add a phone-sized book-page view. The view holds one desk and the lesson object in the
   central field. Space stays below for text and above for the LINE controls. (Astra, Chibi Sprouts
   item 3.)
+  *Commit: `4beb1e7d`.*
+  *Phone render: `out/sprouts-classroom-review/phase2/task4/book-page-phone.png`; 1080x1920 master `still-002.00.png`.*
+  *Check: `docs/storytime-classroom-mockups/book-page-view.md`. One desk, one chair and the built `ball` prop fill the central field. The wall stays above for LINE controls and the floor stays below for text. No cast, face, text or royal image.*
 
 ## Phase 3: The bookcase
 
