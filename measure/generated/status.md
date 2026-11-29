@@ -1,7 +1,7 @@
 # Measure status
 
 Tracks: 77.
-Tracks by status: new: 31; in_progress: 46; completed: 0.
+Tracks by status: new: 30; in_progress: 47; completed: 0.
 Tracks by workstream: assets: 32; games: 41; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
@@ -22,7 +22,7 @@ Tracks by workstream: assets: 32; games: 41; foundation: 4.
 | [asset_scenes_wilderness_20260928](../tracks/asset_scenes_wilderness_20260928/) | new | assets | 0/9 | 9 | — |
 | [audio_sources_expand_20261014](../tracks/audio_sources_expand_20261014/) | in_progress | assets | 8/11 | 10 | — |
 | [avatar_equipment_gp_20261127](../tracks/avatar_equipment_gp_20261127/) | in_progress | games | 2/4 | 3 | — |
-| [explicit_state_machines_20261129](../tracks/explicit_state_machines_20261129/) | new | foundation | 0/3 | 5 | — |
+| [explicit_state_machines_20261129](../tracks/explicit_state_machines_20261129/) | in_progress | foundation | 2/5 | 5 | 2 |
 | [game_2d_parity_20260928](../tracks/game_2d_parity_20260928/) | new | games | 0/5 | 5 | — |
 | [game_abyssal_well_20260928](../tracks/game_abyssal_well_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_alchemists_synthesis_20260928](../tracks/game_alchemists_synthesis_20260928/) | in_progress | games | 7/8 | 8 | — |
