@@ -48,13 +48,13 @@ put('torch', -5.6, 0, -3.6);
 // SW wagon camp
 put('wagon', -6.4, 0, 4.6, { yaw: 60 }); put('crate', -4.8, 0, 3.6, { yaw: 20 }); put('crate', -4.4, 0, 4.4, { yaw: 70, scale: 0.8 });
 put('barrel', -7.8, 0, 2.6); put('barrel', -8.1, 0, 3.4, { yaw: 40 }); put('bone-pile', -4.2, 0, 6.6, { yaw: 120 });
-put('bandit', -5.2, 0, 2.2, { yaw: 200, scale: 1.6 }); put('dead-tree', -7.6, 0, 6.8, { yaw: 210 });
+put('bandit', -5.2, 0, 2.2, { yaw: 200 }); put('dead-tree', -7.6, 0, 6.8, { yaw: 210 });
 put('rock-cluster', -2.6, 0, 6.8, { yaw: 50, scale: 1.4 }); put('boulder', -8.2, 0, 0.6, { yaw: 80 });
 // floor dressing
 put('dead-tree', 1.6, 0, 6.0, { yaw: 100 }); put('dead-tree', 7.4, 0, 1.6, { yaw: 300 }); put('dead-tree', -6.6, 0, -1.8, { yaw: 40 });
 for (const [x, z, s] of [[2, 4, 1], [7, 4.4, 0.9], [-1.5, 4.4, 1], [-8, -0.6, 0.8], [1.5, -2.6, 1], [7.8, 7.4, 1.1], [-3, 0.4, 0.9]]) put('cactus', x, 0, z, { scale: s });
 for (const [x, z, y] of [[-2, -3, 10], [2.4, -1.4, 100], [6, 0, 40], [3, 7.4, 150], [-1, 1.4, 200], [0.4, -0.6, 270], [-2.4, 3.6, 250], [6.6, 3.2, 20]]) put(rnd() > 0.5 ? 'boulder' : 'rock-cluster', x, 0, z, { yaw: y, scale: 0.9 + rnd() * 0.4 });
-put('adventurer', 4, 0, 7.4, { yaw: 180, scale: 1.6 }); put('ranger', 6.2, 0, 2.8, { yaw: 220, scale: 1.6 });
+put('adventurer', 4, 0, 7.4, { yaw: 180 }); put('ranger', 6.2, 0, 2.8, { yaw: 220 });
 put('bone-pile', 2.4, 0, -3.4, { yaw: 40 });
 // plateau dressing (west, east, north, back cliff)
 for (const [a, x, y, z, yaw, s] of [

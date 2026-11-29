@@ -49,8 +49,8 @@ add('lever', 2.4, -2.3, 0); add('lever', 5.4, 1.5, 0);
 for (const [x, z, s] of [[-6.8, 1.0], [-6.2, 1.7], [-6.5, 5.5], [6.6, 6.0], [-6.8, 2.2]]) add('barrel', x, z, x * 40, s);
 for (const [x, z] of [[-5.5, 5.6], [-4.6, 5.9], [5.2, 2.4], [-6.6, -5.6], [6.6, -6.0]]) add('crate', x, z, x * 31);
 // rats
-add('giant-rat', -4.5, 1.2, 40, 0.8); add('giant-rat', -1.5, 2.8, -120, 0.8); add('giant-rat', 4.5, 2.6, 160, 0.8);
-add('giant-rat', -5.5, -4.6, 20, 0.8);
+add('giant-rat', -4.5, 1.2, 40); add('giant-rat', -1.5, 2.8, -120); add('giant-rat', 4.5, 2.6, 160);
+add('giant-rat', -5.5, -4.6, 20);
 // bones
 add('bone-pile', -6.2, -1.2, 30); add('bone-pile', 3.6, -5.4, 100); add('bone-pile', 3.6, 5.8, 0);
 // moss on edges

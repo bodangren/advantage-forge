@@ -2909,8 +2909,7 @@ export function places(): Place[] {
         0,
         2.2
       ],
-      "yaw": 25,
-      "scale": 1.2
+      "yaw": 25
     },
     {
       "asset": "chest",

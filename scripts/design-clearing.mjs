@@ -32,7 +32,7 @@ put('fallen-log', -2.0, -1.8, { yaw: 85, scale: 0.9 });
 put('tree-stump', -0.4, 1.9, { yaw: 20 });
 put('tree-stump', -3.6, 2.9, { yaw: 200, scale: 0.9 });
 put('stump', -0.2, -0.8, { yaw: 120 });
-put('hunter', -4.2, -0.2, { yaw: 140, scale: 1.6 });
+put('hunter', -4.2, -0.2, { yaw: 140 });
 put('log', -6.2, 0.2, { yaw: 70 });
 put('log', -6.0, 0.9, { yaw: 80, scale: 0.9 });
 for (const [x, z, a] of [[-1.2, 0.0, 30], [-3.3, 0.5, 70], [-2.1, 1.8, 150]]) put('rock-cluster', x * 1.0 - 0.0, z, { yaw: a, scale: 0.35 });
@@ -67,8 +67,8 @@ put('boulder', 6.4, -5.2, { yaw: 120, scale: 0.7 });
 // --- flower patch and deer (SW of the stream) ---
 const FL = [[1.2,5.0],[2.2,4.2],[3.0,5.6],[0.8,6.4],[2.0,6.8],[3.2,3.0],[1.6,3.0],[0.0,5.2],[-0.8,6.8],[3.4,7.0]];
 FL.forEach(([x, z], i) => put('wildflowers', x, z, { yaw: i * 47, scale: 1.1 }));
-put('deer', 2.0, 5.4, { yaw: 215, scale: 1.7 });
-put('deer', 7.4, 4.6, { yaw: 120, scale: 1.2 });
+put('deer', 2.0, 5.4, { yaw: 215 });
+put('deer', 7.4, 4.6, { yaw: 120 });
 put('bush', 0.2, 4.0, { yaw: 100, scale: 0.8 });
 
 // --- east bank: mushrooms, grass, boulders ---

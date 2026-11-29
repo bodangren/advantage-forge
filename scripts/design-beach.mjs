@@ -64,7 +64,7 @@ put('rowboat', shore(-1.2) + 3.4, -1.2, { yaw: 25, y: -0.03 });
 put('rowboat', shore(-5) + 3.8, -5, { yaw: 160, y: -0.03, scale: 0.9 });
 put('fishing-net', 1.0, 4.9, { yaw: 180 });
 put('fishing-net', sh(-4.4, 1.2), -4.4, { yaw: 90, scale: 0.7 });
-put('treasure-chest', -2.0, 6.0, { yaw: 160, scale: 0.7 });
+put('treasure-chest', -2.0, 6.0, { yaw: 160 });
 // dunes, rocks, driftwood
 put('sand-dune', -7.4, -7.4, { yaw: 10 });
 put('sand-dune', sh(-7.3, 2.2), -7.3, { yaw: 350 });

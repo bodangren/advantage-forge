@@ -82,8 +82,8 @@ for (const x of [3.0, 4.94, 6.88]) put('fence', x, 4.0, { yaw: 0 });
 for (const z of [-2.0, 0.0, 2.0]) put('fence', 7.95, z, { yaw: 90 });
 put('fence', 7.95, 3.94, { yaw: 90 });
 // cage and bone corner (south-west)
-put('cage', -6.2, 4.4, { yaw: 15, scale: 0.6 });
-put('cage', -4.4, 5.4, { yaw: 340, scale: 0.6 });
+put('cage', -6.2, 4.4, { yaw: 15 });
+put('cage', -4.4, 5.4, { yaw: 340 });
 put('bone-pile', -5.4, 3.4, { yaw: 40 });
 put('bone-pile', -3.4, 3.9, { yaw: 200, scale: 1.2 });
 put('bone-pile', -7.0, 5.9, { yaw: 120 });

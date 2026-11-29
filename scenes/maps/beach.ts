@@ -129,7 +129,7 @@ export function places(): Place[] {
     {"asset":"rowboat","at":[5.96,-0.03,-5],"yaw":160,"scale":0.9},
     {"asset":"fishing-net","at":[1,0,4.9],"yaw":180},
     {"asset":"fishing-net","at":[0.95,0,-4.4],"yaw":90,"scale":0.7},
-    {"asset":"treasure-chest","at":[-2,0,6],"yaw":160,"scale":0.7},
+    {"asset":"treasure-chest","at":[-2,0,6],"yaw":160},
     {"asset":"sand-dune","at":[-7.4,0,-7.4],"yaw":10},
     {"asset":"sand-dune","at":[0.25,0,-7.3],"yaw":350},
     {"asset":"sand-dune","at":[-9.2,0,7.3],"yaw":190},

@@ -51,7 +51,7 @@ put('banner', -1.9, 11.2); put('banner', 1.9, 11.2);
 put('lantern', -1.6, 9); put('lantern', 1.6, 9);
 // archers on the ramparts (the stair walkway sits behind each wall)
 for (const [x, z] of [[-10, 10], [10, 10], [-10, -10], [10, -10], [14, -4], [-14, 4]])
-  put('guard', x, z, { y: 3.0, yaw: Math.abs(x) === 14 ? (x > 0 ? 90 : 270) : z > 0 ? 0 : 180, scale: 0.9 });
+  put('guard', x, z, { y: 3.0, yaw: Math.abs(x) === 14 ? (x > 0 ? 90 : 270) : z > 0 ? 0 : 180 });
 
 // --- keep on a rise (north centre)
 for (let x = -3; x <= 3; x += 2) for (let z = -6; z <= 0; z += 2) put('stone-floor', x, z, { y: 0.3 });

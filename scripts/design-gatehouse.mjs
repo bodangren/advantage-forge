@@ -50,7 +50,7 @@ put('guard', -1.3, 0.9, { yaw: 0 });
 put('guard', 1.3, 0.9, { yaw: 0 });
 put('guard', 1.2, -4.9, { yaw: 180 });
 put('guard', -1.2, -4.9, { yaw: 180 });
-put('knight', 0, -5.8, { yaw: 180, scale: 0.9 });
+put('knight', 0, -5.8, { yaw: 180 });
 // guard post story (east bank)
 put('guard-post', 5.5, 2.5, { yaw: 0 });
 put('barrel', 4.3, 1.5);

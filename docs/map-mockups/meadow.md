@@ -26,4 +26,4 @@ Zones: NW barn yard (barn, hay, fence, farmer), NE windmill and flower field, SW
 - crate: 1
 - sack: 3
 
-Notes: scale 1.3-1.6 on flowers, grass, people, bushes so they read at map distance.
+Notes: flowers, grass and bushes keep a 1.3-1.6 scale at map distance. Characters hold 1.0; the camera sets their size.

@@ -48,10 +48,10 @@ for (let i = 0; i < N; i++) {
 }
 
 // druid circle (west side) and shaman (east side)
-put('druid', -4.2, 3.6, { scale: 1.6, yaw: 130 });
-put('druid', -5.0, 1.0, { scale: 1.6, yaw: 100 });
-put('druid', 4.4, 3.4, { scale: 1.6, yaw: 230 });
-put('shaman', 5.0, 0.8, { scale: 1.6, yaw: 260 });
+put('druid', -4.2, 3.6, { yaw: 130 });
+put('druid', -5.0, 1.0, { yaw: 100 });
+put('druid', 4.4, 3.4, { yaw: 230 });
+put('shaman', 5.0, 0.8, { yaw: 260 });
 
 
 // crystal patches (NW and NE, inside the ring and beyond)

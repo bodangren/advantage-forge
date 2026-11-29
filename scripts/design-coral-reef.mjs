@@ -67,7 +67,7 @@ for (const [gx, gz] of drifts) {
 }
 // ---- wreck on the east shelf, chest, clam
 put('shipwreck-hull', 6.6, -1.6, { yaw: 215, scale: 0.8 });
-put('treasure-chest', 3.8, 2.2, { yaw: 25, scale: 1.2 });
+put('treasure-chest', 3.8, 2.2, { yaw: 25 });
 put('chest', -5.2, 0.9, { yaw: 300 });
 put('shell', 8.0, 2.0, { yaw: 160, scale: 4.5 }); // giant clam
 put('giant-crystal', 8.0, 2.0, { scale: 0.12, y: 0.4 }); // the pearl

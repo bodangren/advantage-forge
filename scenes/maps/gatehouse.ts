@@ -123,7 +123,7 @@ export function places(): Place[] {
     { asset: 'guard', at: [1.3, 0, 0.9] },
     { asset: 'guard', at: [1.2, 0, -4.9], yaw: 180 },
     { asset: 'guard', at: [-1.2, 0, -4.9], yaw: 180 },
-    { asset: 'knight', at: [0, 0, -5.8], yaw: 180, scale: 0.9 },
+    { asset: 'knight', at: [0, 0, -5.8], yaw: 180 },
     { asset: 'guard-post', at: [5.5, 0, 2.5] },
     { asset: 'barrel', at: [4.3, 0, 1.5] },
     { asset: 'guard-post', at: [-5.5, 0, 2.5] },

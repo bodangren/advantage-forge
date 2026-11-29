@@ -61,11 +61,11 @@ for (let a = 0; a < 360; a += 15) {
   ringCount++;
 }
 // trap ring: three pressure plates close to the pedestal
-for (const [x, z] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5]]) put('pressure-plate', x, z, { scale: 0.8 });
+for (const [x, z] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5]]) put('pressure-plate', x, z);
 
 // --- trap corridor south --------------------------------------------------
 const cx = SOUTH_DOOR;
-['spike-trap', 'pressure-plate', 'spike-trap', 'pressure-plate'].forEach((a, i) => put(a, cx, 3.9 - i * 1.05, { scale: 0.95 }));
+['spike-trap', 'pressure-plate', 'spike-trap', 'pressure-plate'].forEach((a, i) => put(a, cx, 3.9 - i * 1.05, a === 'pressure-plate' ? {} : { scale: 0.95 }));
 put('statue', cx - 1.5, 4.1, { yaw: faceYaw(cx - 1.5, 4.1, cx, 2) , scale: 0.75 });
 put('statue', cx + 1.5, 4.1, { yaw: faceYaw(cx + 1.5, 4.1, cx, 2), scale: 0.75 });
 
@@ -89,7 +89,7 @@ function hoard(cxh, czh, rx, rz, chests, nPiles) {
   }
   chests.forEach(([asset, dx, dz]) => {
     const x = cxh + dx, z = czh + dz;
-    put(asset, x, z, { yaw: faceYaw(x, z, 0, 0) + (rnd() - 0.5) * 30, scale: 1.3 });
+    put(asset, x, z, { yaw: faceYaw(x, z, 0, 0) + (rnd() - 0.5) * 30, scale: asset === 'treasure-chest' ? 1 : 1.3 });
   });
   for (let i = 0; i < 4; i++) {
     const a = rnd() * Math.PI * 2, r = 0.8 + rnd() * 0.5;
