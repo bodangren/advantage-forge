@@ -167,6 +167,30 @@ describe('sets and cuts', () => {
     expect(park.shots[0]!.props[0]!.asset).toBe('notice-board');
   });
 
+  it('replaces five outdoor lesson cards with built 3D props and keeps classroom cards flat', () => {
+    const pictures = [
+      { file: 'pictures/sun.png', x: 0, y: 3.2, z: -3, w: 0.9 },
+      { file: 'pictures/cloud.png', x: 1.1, y: 3.6, z: -3.4, w: 0.8 },
+      { file: 'pictures/kite.png', x: -0.9, y: 3, z: -3, w: 0.7 },
+      { file: 'pictures/duck.png', x: 1.5, y: 0.35, z: 0.9, w: 0.5 },
+      { file: 'pictures/ball.png', x: -1.7, y: 0.25, z: 1, w: 0.45 },
+    ];
+    const outdoor = buildTimeline(scenes, { scene: 'meadow', pictures }).shots[0]!;
+    expect(outdoor.props.map((p) => p.asset)).toEqual(['sun', 'cloud', 'kite', 'duck', 'ball']);
+    expect(outdoor.props.map((p) => p.y)).toEqual([
+      3.2 - 0.35 * (0.9 / 0.666),
+      3.6 - 0.125 * (0.8 / 0.56),
+      3 - 0.4645 * (0.7 / 0.359),
+      0,
+      0,
+    ]);
+    expect(outdoor.props[3]!.clip).toBe('walk');
+    expect(outdoor.pictures).toEqual([]);
+    const room = buildTimeline(scenes, { scene: 'classroom', pictures }).shots[0]!;
+    expect(room.props).toEqual([]);
+    expect(room.pictures).toHaveLength(5);
+  });
+
   it('expands props by count, clamps them to the shot, and binds a held prop', () => {
     const tl = buildTimeline(scenes, sets);
     const park = tl.shots[2]!;
@@ -176,9 +200,12 @@ describe('sets and cuts', () => {
       ['pigeon', 0.8, 20, 23],
       ['pigeon', 1.1, 20, 23],
       ['apple', 0, 21, 40],
+      ['sun', 1, 20, 40],
     ]);
     expect(park.props[4]!.held).toEqual({ actor: 'Pip', hand: 'R', offset: [0, 0, 0], rotate: [0, 0, 0] });
-    expect(park.pictures).toEqual([{ file: 'pictures/sun.png', x: 1, y: 3, z: -3, w: 0.9, yaw: 0, from: 20, to: 40, card: false, unlit: false }]);
+    expect(park.props[5]!.y).toBeCloseTo(3 - 0.35 * (0.9 / 0.666));
+    expect(park.props[5]!.scale).toBeCloseTo(0.9 / 0.666);
+    expect(park.pictures).toEqual([]);
     expect(tl.shots[0]!.props).toEqual([]);
   });
 });
