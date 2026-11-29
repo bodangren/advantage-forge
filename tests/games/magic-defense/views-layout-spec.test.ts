@@ -3,7 +3,7 @@ import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { afterAll, afterEach, beforeAll, expect, it } from 'vitest';
-import { checkRailFrame, type Box, type RailSample } from './rail-frame-check.js';
+import { checkRailFrame, type Box, type RailClip, type RailSample } from './rail-frame-check.js';
 
 /**
  * One layout spec for every screen class and both renderers
@@ -382,6 +382,7 @@ interface SpecItem {
 interface SpecPin {
   rail: Box | null;
   railScroll: { scrollWidth: number; scrollHeight: number; clientWidth: number; clientHeight: number };
+  railClip: RailClip | null;
   items: SpecItem[];
   badges: { marker: string; box: Box }[];
   missiles: { id: string; prompt: string; x: number; y: number }[];
@@ -418,6 +419,19 @@ const ITEM_PROJECTION =
   ' const badges = [...document.querySelectorAll(".md-badge")].map((el) => ({' +
   ' marker: el.getAttribute("data-marker") ?? "", box: boxOf(el.getBoundingClientRect()) }));';
 
+/**
+ * The rail's actual clipping viewport (content box plus computed overflow on
+ * each axis). Offscreen scroll children render no pixel outside it, so the
+ * helper tests the visible portion of each item, not the raw DOM box.
+ */
+const CLIP_PROJECTION =
+  ' const railStyle = rail ? getComputedStyle(rail) : null;' +
+  ' const railClip = rail && railStyle ? { contentBox: { left: railBox.left + rail.clientLeft,' +
+  ' top: railBox.top + rail.clientTop,' +
+  ' right: railBox.left + rail.clientLeft + rail.clientWidth,' +
+  ' bottom: railBox.top + rail.clientTop + rail.clientHeight },' +
+  ' overflowX: railStyle.overflowX, overflowY: railStyle.overflowY } : null;';
+
 /** Reads the rail, its items, the missile badges, and every keep-out of one 3D frame. */
 async function sampleLayout3D(page: Page): Promise<SpecPin> {
   // The browser code runs from a string so vitest never rewrites its native import().
@@ -433,6 +447,7 @@ async function sampleLayout3D(page: Page): Promise<SpecPin> {
     ' const rail = document.querySelector(".md-rail");' +
     ' const railBox = rail ? boxOf(rail.getBoundingClientRect()) : null;' +
     ITEM_PROJECTION +
+    CLIP_PROJECTION +
     ' const floatingTags = document.querySelectorAll(".md-tag").length;' +
     ' const leaders = document.querySelectorAll(".md-leader").length' +
     ' + document.querySelectorAll(".apk3d-layer.md-game svg line, .apk3d-layer.md-game svg path").length;' +
@@ -490,6 +505,7 @@ async function sampleLayout3D(page: Page): Promise<SpecPin> {
     ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' railClip,' +
     ' items, badges, missiles, mages, mageHeights, floatingTags, thaiOutside, leaders,' +
     ' controls, texts, topHud, bottom,' +
     ' heldCount: state.missiles.length,' +
@@ -509,6 +525,7 @@ async function sampleLayout2D(page: Page): Promise<SpecPin> {
     ' const rail = document.querySelector(".md-rail");' +
     ' const railBox = rail ? boxOf(rail.getBoundingClientRect()) : null;' +
     ITEM_PROJECTION +
+    CLIP_PROJECTION +
     ' const floatingTags = document.querySelectorAll(".md-tag").length;' +
     ' const leaders = document.querySelectorAll(".md-leader").length;' +
     ' let thaiOutside = 0;' +
@@ -579,6 +596,7 @@ async function sampleLayout2D(page: Page): Promise<SpecPin> {
     ' railScroll: rail ? { scrollWidth: rail.scrollWidth, scrollHeight: rail.scrollHeight,' +
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
+    ' railClip,' +
     ' items, badges, missiles, mages, mageHeights, floatingTags, thaiOutside, leaders,' +
     ' controls, texts, topHud, bottom,' +
     ' heldCount: held,' +
@@ -753,6 +771,7 @@ function checkLayout(
     railName: 'layout spec pin',
     rail,
     railScroll: pin.railScroll,
+    ...(pin.railClip ? { railClip: pin.railClip } : {}),
     items: pin.items.map((item) => ({
       marker: item.marker,
       missileId: item.missileId,

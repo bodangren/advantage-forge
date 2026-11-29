@@ -49,6 +49,15 @@ export interface RailSample {
   railName: string;
   rail: Box;
   railScroll: { scrollWidth: number; scrollHeight: number; clientWidth: number; clientHeight: number };
+  /**
+   * The rail's actual clipping viewport. DOM getBoundingClientRect of an
+   * offscreen scroll child may extend behind the card while CSS clipping
+   * prevents any pixel there from rendering, so the overlap loops below test
+   * the visible portion (the item box intersected with this content box), not
+   * the raw box. Absent for legacy samplers, which keep the strict raw-box
+   * behavior. The rail box itself stays a hard keep-out either way.
+   */
+  railClip?: RailClip;
   items: RailItem[];
   badges: Badge[];
   floatingTags: number;
@@ -61,6 +70,13 @@ export interface RailSample {
   heldCount: number;
   coverShown: boolean;
   canvas: Box | null;
+}
+
+/** The rail's clipping viewport: its content box plus the computed overflow on each axis. */
+export interface RailClip {
+  contentBox: Box;
+  overflowX: string;
+  overflowY: string;
 }
 
 export function overlaps(a: Box, b: Box): boolean {
@@ -79,6 +95,33 @@ export function inside(inner: Box, outer: Box): boolean {
     inner.right <= outer.right + OVERLAP_TOL_PX &&
     inner.bottom <= outer.bottom + OVERLAP_TOL_PX
   );
+}
+
+/** The intersection of two boxes, or null when they share no area. */
+export function intersect(a: Box, b: Box): Box | null {
+  const left = Math.max(a.left, b.left);
+  const top = Math.max(a.top, b.top);
+  const right = Math.min(a.right, b.right);
+  const bottom = Math.min(a.bottom, b.bottom);
+  if (right <= left + OVERLAP_TOL_PX || bottom <= top + OVERLAP_TOL_PX) return null;
+  return { left, top, right, bottom };
+}
+
+/**
+ * The rendered portion of one rail item: the raw DOM box intersected with the
+ * rail's clipping viewport on each axis that actually clips. An axis with
+ * `overflow: visible` clips nothing, so the raw extent stands there.
+ */
+export function visibleItemBox(item: Box, clip: RailClip): Box | null {
+  const c = clip.contentBox;
+  const box: Box = {
+    left: clip.overflowX === 'visible' ? item.left : Math.max(item.left, c.left),
+    top: clip.overflowY === 'visible' ? item.top : Math.max(item.top, c.top),
+    right: clip.overflowX === 'visible' ? item.right : Math.min(item.right, c.right),
+    bottom: clip.overflowY === 'visible' ? item.bottom : Math.min(item.bottom, c.bottom),
+  };
+  if (box.right <= box.left + OVERLAP_TOL_PX || box.bottom <= box.top + OVERLAP_TOL_PX) return null;
+  return box;
 }
 
 /** Every rail contract check for one settled frame; failures accumulate as readable lines. */
@@ -191,14 +234,60 @@ export function checkRailFrame(
         frame.railScroll.scrollWidth > frame.railScroll.clientWidth + 1;
       if (!scrollable) failures.push(`${id} leaves the viewport and the rail does not scroll`);
     }
-    for (const zone of frame.mages) {
-      if (overlaps(item.box, zone)) failures.push(`${id} overlaps a mage`);
-    }
-    for (const zone of frame.controls) {
-      if (overlaps(item.box, zone)) failures.push(`${id} overlaps a HUD control or answer`);
-    }
-    for (const zone of frame.texts) {
-      if (overlaps(item.box, zone)) failures.push(`${id} covers the spell instruction`);
+    // Option A correction: an offscreen scroll child renders no pixel outside
+    // the rail's clipping viewport, so the keep-out loops test the visible
+    // portion, not the raw DOM box. The rail box itself stays a hard keep-out
+    // (checked above). Without clip data the strict raw-box behavior stands.
+    if (frame.railClip) {
+      const clip = frame.railClip;
+      const c = clip.contentBox;
+      if (clip.overflowX === 'visible' || clip.overflowY === 'visible') {
+        failures.push(
+          `${id} the rail overflow is not clipped` +
+            ` (overflow-x: ${clip.overflowX}, overflow-y: ${clip.overflowY});` +
+            ` offscreen item pixels can render over the card`,
+        );
+      }
+      const itemHeight = item.box.bottom - item.box.top;
+      const itemWidth = item.box.right - item.box.left;
+      const clipHeight = c.bottom - c.top;
+      const clipWidth = c.right - c.left;
+      if (!(itemHeight <= clipHeight + 1)) {
+        failures.push(
+          `${id} stands ${itemHeight.toFixed(1)} px tall in a` +
+            ` ${clipHeight.toFixed(1)} px rail viewport,` +
+            ` so no scroll can reveal the whole meaning`,
+        );
+      }
+      if (!(itemWidth <= clipWidth + 1)) {
+        failures.push(
+          `${id} stands ${itemWidth.toFixed(1)} px wide in a` +
+            ` ${clipWidth.toFixed(1)} px rail viewport,` +
+            ` so no scroll can reveal the whole meaning`,
+        );
+      }
+      const seen = visibleItemBox(item.box, clip);
+      if (seen) {
+        for (const zone of frame.mages) {
+          if (overlaps(seen, zone)) failures.push(`${id} overlaps a mage`);
+        }
+        for (const zone of frame.controls) {
+          if (overlaps(seen, zone)) failures.push(`${id} overlaps a HUD control or answer`);
+        }
+        for (const zone of frame.texts) {
+          if (overlaps(seen, zone)) failures.push(`${id} covers the spell instruction`);
+        }
+      }
+    } else {
+      for (const zone of frame.mages) {
+        if (overlaps(item.box, zone)) failures.push(`${id} overlaps a mage`);
+      }
+      for (const zone of frame.controls) {
+        if (overlaps(item.box, zone)) failures.push(`${id} overlaps a HUD control or answer`);
+      }
+      for (const zone of frame.texts) {
+        if (overlaps(item.box, zone)) failures.push(`${id} covers the spell instruction`);
+      }
     }
   }
   for (const missile of frame.missiles) {

@@ -137,3 +137,123 @@ it('a complete sample with exact badge parity reports no failures', () => {
     `the complete fixture itself is sound — unexpected failures:\n${failures.join('\n')}`,
   ).toEqual([]);
 });
+
+/**
+ * Option A correction (Green blocked at 764eef63): DOM getBoundingClientRect
+ * of an offscreen scroll child may extend behind the card while CSS clipping
+ * prevents any pixel there from rendering. The helper measures the
+ * intersection of each item box with the rail's clipping viewport and tests
+ * the visible portion against the card, HUD, and mage keep-outs. The rail box
+ * itself stays a hard keep-out; scene, mage, count, card-size, and badge pins
+ * do not move. Active-into-view, manual-scroll persistence, and internal
+ * meaning overflow stay pinned by views-rail-scroll.test.ts and the live
+ * reveal loops, not by this helper.
+ */
+
+function clippedFrame(): RailSample {
+  const frame = validFrame();
+  // Rail viewport 600..692 px; the card starts at 710 px. Item 2's raw box
+  // runs past the rail bottom into the card area, but only clipped pixels
+  // render, so the visible portion (660..692 px) overlaps no keep-out.
+  frame.rail = box(8, 600, 382, 692);
+  frame.railScroll = { scrollWidth: 374, scrollHeight: 200, clientWidth: 374, clientHeight: 88 };
+  frame.railClip = {
+    contentBox: box(10, 602, 380, 690),
+    overflowX: 'hidden',
+    overflowY: 'auto',
+  };
+  frame.items = [
+    {
+      marker: '1',
+      missileId: 'm-1',
+      meaning: '1 ความหมายหนึ่ง',
+      active: true,
+      activeMark: '★',
+      box: box(12, 604, 378, 640),
+      fontPx: 18,
+      renderedPx: 18,
+      visible: true,
+    },
+    {
+      marker: '2',
+      missileId: 'm-2',
+      meaning: '2 ความหมายสอง',
+      active: false,
+      activeMark: '',
+      box: box(12, 644, 378, 732),
+      fontPx: 18,
+      renderedPx: 18,
+      visible: true,
+    },
+  ];
+  frame.texts = [box(8, 710, 382, 760)];
+  frame.mages = [box(8, 100, 382, 300)];
+  frame.controls = [box(8, 8, 382, 60)];
+  return frame;
+}
+
+it('an offscreen clipped item is accepted when its visible portion overlaps no keep-out', () => {
+  const frame = clippedFrame();
+  const failures: string[] = [];
+  checkRailFrame(frame, VIEWPORT, '320x568 @ 150% unit', 0, failures);
+  expect(
+    failures,
+    `the clipped item renders no pixel over a keep-out — unexpected failures:\n${failures.join('\n')}`,
+  ).toEqual([]);
+});
+
+it('a visible overlap with the card still fails under clipping', () => {
+  const frame = clippedFrame();
+  // Item 1 sits fully inside the clipping viewport and covers the card,
+  // so its visible portion is a real product defect.
+  frame.items[0]!.box = box(12, 640, 378, 730);
+  frame.texts = [box(8, 670, 382, 760)];
+  const failures: string[] = [];
+  checkRailFrame(frame, VIEWPORT, '320x568 @ 150% unit', 0, failures);
+  expect(
+    failures.some((line) => line.includes('covers the spell instruction')),
+    'a clipped-but-visible card overlap must still fail' + ` — failures:\n${failures.join('\n')}`,
+  ).toBe(true);
+});
+
+it('unclipped overflow fails even when nothing overlaps yet', () => {
+  const frame = clippedFrame();
+  frame.railClip = {
+    contentBox: box(10, 602, 380, 690),
+    overflowX: 'visible',
+    overflowY: 'visible',
+  };
+  const failures: string[] = [];
+  checkRailFrame(frame, VIEWPORT, '320x568 @ 150% unit', 0, failures);
+  expect(
+    failures.some((line) => line.includes('overflow is not clipped')),
+    'unclipped rail overflow must fail' + ` — failures:\n${failures.join('\n')}`,
+  ).toBe(true);
+});
+
+it('an item taller than the rail viewport fails as unreachable', () => {
+  const frame = clippedFrame();
+  // Item 2 is 140 px tall in an 88 px viewport: no scroll reveals it whole.
+  frame.items[1]!.box = box(12, 604, 378, 744);
+  const failures: string[] = [];
+  checkRailFrame(frame, VIEWPORT, '320x568 @ 150% unit', 0, failures);
+  expect(
+    failures.some((line) => line.includes('no scroll can reveal')),
+    'an item taller than the rail viewport must fail' + ` — failures:\n${failures.join('\n')}`,
+  ).toBe(true);
+});
+
+it('without clip data the strict raw-box behavior stands', () => {
+  // Legacy samplers pass no railClip, so the same offscreen raw box that the
+  // clipped fixture accepts must still fail here. This pins that the
+  // correction weakens nothing silently: only samplers that prove clipping
+  // get the visible-portion rule.
+  const frame = clippedFrame();
+  delete frame.railClip;
+  const failures: string[] = [];
+  checkRailFrame(frame, VIEWPORT, '320x568 @ 150% unit', 0, failures);
+  expect(
+    failures.some((line) => line.includes('covers the spell instruction')),
+    'without clip data the raw-box overlap must still fail' + ` — failures:\n${failures.join('\n')}`,
+  ).toBe(true);
+});
