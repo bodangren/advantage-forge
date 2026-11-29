@@ -1,7 +1,5 @@
 # Explicit state machines: audit the highest-risk flows and fix the top three
 
-Status: shelved, not done. Phase 1 audit done 2026-11-29. Phase 2 fixes the top 3 next.
-
 Gates: light; one review pass; every role model from ra-quota pick.
 
 Order: Primary Advantage code stays last (Daniel's rule for platform changes).
@@ -16,6 +14,7 @@ Order: Primary Advantage code stays last (Daniel's rule for platform changes).
 
 ## Phase 2: Fix the top 3 (Red/Green)
 
+- [~] Task: Write the failing tests for the three machines (Red).
 - [ ] Task: Storytime paid calls. First test two delayed calls against one remaining reservation. Then make reservation and settlement explicit.
 - [ ] Task: Standalone host route and mount. First test a delayed mount that resolves after navigation to select. Then make the route and run lifecycle explicit.
 - [ ] Task: Dragon Flight pause and input. First test a keyboard answer during look-back. Then make the input lifecycle explicit.

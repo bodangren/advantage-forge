@@ -7,7 +7,7 @@
   "description": "Forge product code: audit implicit state machines, then replace the top three with explicit transitions",
   "estimated_tasks": 5,
   "actual_tasks": 2,
-  "deviation_notes": "Shelved, not done. Phase 1 audit done 2026-11-29. Phase 2 fixes the top three next. No product code changed. The card records Daniel's Google Task dUprWVhyOUhSVk1XTFRjXw.",
+  "deviation_notes": "Phase 1 audit done 2026-11-29. Phase 2 fixes the top three next. No product code changed. The card records Daniel's Google Task dUprWVhyOUhSVk1XTFRjXw.",
   "workstream": "foundation",
   "retrospective": false,
   "evidence": [

@@ -23,6 +23,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
+- [~] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
+  *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
+  *Evidence: [ranked audit](./reports/state-machines-2026-11-29.md), d084d825.*
+
 The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom and Quest phone light cards closed on 2026-11-29 and moved to the archive.
 
 - [ ] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
@@ -126,12 +130,7 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 
 ## Shelved Tracks
 
-These tracks are not worked now. Their folders stay in `measure/tracks/`. Each line reopens its track by moving it back to the priority order in tracks.md order.
-
-- [~] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
-  *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
-  *Status: shelved, not done (Phase 1 audit done 2026-11-29; Phase 2 fixes the top 3 next)*
-  *Evidence: [ranked audit](./reports/state-machines-2026-11-29.md), d084d825.*
+These tracks are not worked now. Their folders stay in `measure/tracks/`.
 
 - [~] **Track: Primary Advantage covers, levels 5 to 9: the layer repair of the fox (r5)**
   *Link: [./tracks/asset_covers_l5_9_layers_r5_20261129/](./tracks/asset_covers_l5_9_layers_r5_20261129/)*
