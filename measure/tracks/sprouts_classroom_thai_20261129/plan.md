@@ -62,11 +62,18 @@ Phase 1 gates:
   *After: `out/sprouts-classroom-review/phase2/task1/classroom-shell.png`; three-quarter view `classroom-3q.png`.*
   *Check: 66 placements load; louvres, two fans, whiteboard, cork board, Thai tricolor flag, desks and low shelf read at 1920x1080.*
   *Flag note: the flag uses the national five-band order only. Daniel must check stripe order and proportion before a customer-facing render.*
-- [~] Task: Size every desk and chair to the November cast. A chair fits a child's knee. A desk fits a
+- [x] Task: Size every desk and chair to the November cast. A chair fits a child's knee. A desk fits a
   seated elbow. The shelves stay below a child's reach. (Astra, Chibi Sprouts item 4.)
-- [ ] Task: Keep the middle aisle open in every song shot. The song videos need the floor. (Astra,
+  *Commit: `205baa02`; kit dimensions landed in `9eed3000`.*
+  *Renders: `out/sprouts-classroom-review/phase2/task2/still-005.00.png`, `still-011.40.png`, `still-020.00.png`.*
+  *Check: `docs/storytime-classroom-mockups/furniture-fit.tsv`. Tom 1.090 m and Lily 1.067 m; knee 0.213 m; chair seat 0.260 m; seated elbow 0.490 m; desk top 0.500 m; shelf top 1.050 m below 1.200 m reach.*
+- [x] Task: Keep the middle aisle open in every song shot. The song videos need the floor. (Astra,
   Chibi Sprouts item 1.)
-- [ ] Task: Add a phone-sized book-page view. The view holds one desk and the lesson object in the
+  *Commit: `a6c21f91`.*
+  *Before: `out/sprouts-classroom-review/phase2/task3/before/still-016.00.png` (a notice-board prop stands in the aisle).*
+  *After: `out/sprouts-classroom-review/phase2/task3/after/still-016.00.png`, `still-040.00.png`, `still-064.00.png`, `still-010.00.png`, `still-030.00.png`, `still-050.00.png`.*
+  *Check: 7 focused tests passed; the map has no desk or chair inside x -1..1 at z -0.5..2; standing props in the stage aisle are removed while held lesson props stay.*
+- [~] Task: Add a phone-sized book-page view. The view holds one desk and the lesson object in the
   central field. Space stays below for text and above for the LINE controls. (Astra, Chibi Sprouts
   item 3.)
 
