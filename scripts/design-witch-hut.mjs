@@ -74,13 +74,13 @@ put('herb-drying-rack', 7.0, -3.4, { yaw: 0 });
 put('pumpkin', 5.5, 2.5, { yaw: 40 });
 put('pumpkin', 6.3, 2.7, { yaw: 120, scale: 0.8 });
 put('herb-root', 3.2, 2.0, { yaw: 10 });
-put('wildflowers', 7.6, 2.0);
-put('wildflowers', 3.1, -1.8, { yaw: 70 });
+put('wildflowers-lite', 7.6, 2.0);
+put('wildflowers-lite', 3.1, -1.8, { yaw: 70 });
 put('pumpkin', 7.4, 3.4, { yaw: 200 });
 // garden fence: south side and east side, with gap near the path
-for (const x of [3.0, 4.94, 6.88]) put('fence', x, 4.0, { yaw: 0 });
-for (const z of [-2.0, 0.0, 2.0]) put('fence', 7.95, z, { yaw: 90 });
-put('fence', 7.95, 3.94, { yaw: 90 });
+for (const x of [3.0, 4.94, 6.88]) put('fence-lite', x, 4.0, { yaw: 0 });
+for (const z of [-2.0, 0.0, 2.0]) put('fence-lite', 7.95, z, { yaw: 90 });
+put('fence-lite', 7.95, 3.94, { yaw: 90 });
 // cage and bone corner (south-west)
 put('cage', -6.2, 4.4, { yaw: 15 });
 put('cage', -4.4, 5.4, { yaw: 340 });
@@ -109,18 +109,18 @@ put('dead-tree', 3.8, 7.6, { yaw: 100, scale: 0.9 });
 put('dead-tree', -2.0, -6.7, { yaw: 30, scale: 0.8 });
 for (const [x,z,y] of [[-8,-3,40],[-8.2,2,130],[0.5,7.4,250],[8,-1,10],[-5.5,6.8,300]]) put('dead-tree', x, z, { yaw: y, scale: 1.0 });
 for (const [x,z] of [[-5.6,0.6],[-1.6,6.2],[1.6,-5.0],[5.0,3.6],[-0.6,-3.4]]) put('mushroom-cluster', x, z, { yaw: x * 40 });
-put('bush', 1.2, -6.8, { yaw: 40 });
+put('bush-lite', 1.2, -6.8, { yaw: 40 });
 put('fern', 2.0, -1.6, { yaw: 40 });
 put('fern', -2.4, -2.0, { yaw: 120 });
 put('fern', 0.4, -1.8, { yaw: 220 });
 put('fern', 2.4, 4.4, { yaw: 300 });
-put('wildflowers', -0.4, 1.4, { yaw: 30 });
+put('wildflowers-lite', -0.4, 1.4, { yaw: 30 });
 put('red-mushroom', 1.8, -2.6, { yaw: 70 });
 put('red-mushroom', -3.0, -5.2, { yaw: 10 });
 // outer ring dressing (the 1 m rim of each side) — fence on the north and west rims, scattered reeds/ferns
-for (let i = 0; i < 9; i++) put('fence', -7.7 + i * 1.94, -7.7, { yaw: 0 });
-for (let i = 0; i < 3; i++) put('fence', -7.95, -5.8 + i * 1.94 + 2.5, { yaw: 90 });
-const ring = ['fern', 'reeds', 'cattails', 'bush', 'tall-grass', 'mushroom-cluster'];
+for (let i = 0; i < 9; i++) put('fence-lite', -7.7 + i * 1.94, -7.7, { yaw: 0 });
+for (let i = 0; i < 3; i++) put('fence-lite', -7.95, -5.8 + i * 1.94 + 2.5, { yaw: 90 });
+const ring = ['fern', 'reeds', 'cattails', 'bush-lite', 'tall-grass', 'mushroom-cluster'];
 const near = (x, z) => places.some((p) => !p.asset.includes('ground') && !p.asset.startsWith('footpath') && Math.hypot(p.at[0] - x, p.at[2] - z) < 0.9)
   || (x > -4.6 && x < 2.6 && z > -7.4 && z < -1.8) || (x > 3 && x < 9.1 && z > 4.8) || (x < -7.2 && z > -4.6 && z < 0.8)
   || (Math.abs(x - 0) < 2.6 && z > -2.2 && z < 8) ;

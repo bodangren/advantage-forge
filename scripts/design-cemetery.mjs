@@ -29,8 +29,8 @@ for (let c = 0; c <= 10; c++)
 // Iron fence boundary. Pieces are 1.8 m apart; the south row is offset so a gate sits at x = 4.
 const FX = [-8.6, -6.8, -5, -3.2, -1.4, 0.4, 2.2, 5.8, 7.6];
 for (const x of FX) {
-  put('fence', x, -8);
-  if (x !== 2.2 && x !== 5.8) put('fence', x, 8); else put('fence', x === 2.2 ? 2.2 : 5.8, 8);
+  put('fence-lite', x, -8);
+  if (x !== 2.2 && x !== 5.8) put('fence-lite', x, 8); else put('fence-lite', x === 2.2 ? 2.2 : 5.8, 8);
 }
 // gap in the south row between 2.2 and 5.8 (3.6 m) holds the gate; remove the pieces that would close it
 // (they are kept: posts at 2.2+0.9 and 5.8-0.9 frame a 1.8 m opening at x = 3.1..4.9)
@@ -41,7 +41,7 @@ for (const x of [-7.7, -4.1, -0.5, 3.1, 6.7]) put('pillar', x, -8, { scale: 0.8 
 for (const x of [-7.7, -4.1, -0.5]) put('pillar', x, 8, { scale: 0.8 });
 for (const [x, z] of [[-9, -8], [9, -8], [-9, 8], [9, 8]]) put('pillar', x, z, { scale: 1.0 });
 for (const z of [-6.2, -2.6, 1.0, 4.6]) { put('pillar', -9, z, { scale: 0.8 }); put('pillar', 9, z, { scale: 0.8 }); }
-for (let z = -7.1; z <= 7.3; z += 1.8) { put('fence', -9, z, { yaw: 90 }); put('fence', 9, z, { yaw: 90 }); }
+for (let z = -7.1; z <= 7.3; z += 1.8) { put('fence-lite', -9, z, { yaw: 90 }); put('fence-lite', 9, z, { yaw: 90 }); }
 
 // Focal: crypt chapel at the end of the path (north), plus a west chapel and a small east one.
 put('crypt-chapel', 4, -5.9, { scale: 0.8 });
@@ -92,13 +92,13 @@ put('willow-tree', 5.5, 9.9, { yaw: 40, scale: 0.8 });
 put('willow-tree', -3, -9.9, { yaw: 220, scale: 0.9 });
 // Wilted flowers and bushes at fence feet, edge dressing in the ring.
 const FL = [[-8.2, -7.4], [-5.8, -7.4], [-2.2, -7.4], [2.8, -7.4], [-8.2, 2.2], [-8.2, 7.4], [-5.2, 7.4], [-2.6, 7.4], [-0.4, 7.4], [8.2, 3.2], [8.3, 5.4], [8.3, 7.4], [8.3, -6.8], [8.3, -0.6], [-1.2, 3.8], [1.2, -0.1], [3.1, -2.1]];
-FL.forEach(([x, z], i) => put('wildflowers', x, z, { yaw: i * 47, scale: 0.8 }));
+FL.forEach(([x, z], i) => put('wildflowers-lite', x, z, { yaw: i * 47, scale: 0.8 }));
 const OUT = [[-9.9, 8.4], [-6.5, 9.6], [-1.5, 9.8], [2, 9.9], [9.8, 9], [10, 0], [9.6, -9.6], [6, -9.9], [-9.9, -9.4], [-10, 1.2], [-10.2, 9.6], [10, 5.9]];
-OUT.forEach(([x, z], i) => put(i % 2 ? 'bush' : 'bramble', x, z, { yaw: i * 71 }));
+OUT.forEach(([x, z], i) => put(i % 2 ? 'bush-lite' : 'bramble', x, z, { yaw: i * 71 }));
 for (const [x, z] of [[-9.9, -6], [10.1, -2.8], [10, 7.6], [-4.5, 9.8]]) put('rock-cluster', x, z, { yaw: x * 13 });
 
 for (const [x, z] of [[-6.6, -1.8], [-3.0, -1.8], [-6.6, 7.3], [-2.6, 5.5], [7.1, 5.0], [1.4, 2.0]]) put('candle-cluster', x, z, { scale: 0.8 });
-for (const [x, z] of [[-5.9, -1.7], [-1.8, -1.7], [-4.2, 6.3], [-2.9, 4.6], [7.6, 6.3], [2.7, 2.1], [-7.0, -4.0]]) put('wildflowers', x, z, { scale: 0.55 });
+for (const [x, z] of [[-5.9, -1.7], [-1.8, -1.7], [-4.2, 6.3], [-2.9, 4.6], [7.6, 6.3], [2.7, 2.1], [-7.0, -4.0]]) put('wildflowers-lite', x, z, { scale: 0.55 });
 for (const [x, z] of [[-3.8, -2.2], [-7.4, 6.4], [7.6, 7.0]]) put('bone-pile', x, z, { yaw: x * 9 });
 const TG = [[-9.9, 4], [-10, -4.6], [9.9, 2], [10, -5], [-7, 9.9], [7.2, 9.9], [0.6, 9.9], [-9.9, 7], [9.9, 8], [-3.5, -9.9], [3, -9.9], [9.8, -8.6], [-9.8, -8.6]];
 TG.forEach(([x, z], i) => put('tall-grass', x, z, { yaw: i * 53, scale: 1.1 }));

@@ -22,7 +22,7 @@ for (let z = -8; z <= 8; z += 2) { put('stone-wall', -10.85, z, { yaw: 90 }); pu
 put('townhouse', -6.5, -7.6); put('cottage', -2.2, -8.2); put('townhouse', 2.8, -7.6); put('cottage', 7.4, -8.2);
 put('cottage', -9, -3.5, { yaw: 90 }); put('townhouse', -8.6, 2.6, { yaw: 90 });
 put('townhouse', 8.6, -2.6, { yaw: 270 }); put('cottage', 9, 3.4, { yaw: 270 });
-put('bush', -9.2, 7.6); put('bush', 9.2, 7.6); put('bush', -4.5, -9.3); put('bush', 5.2, -9.3);
+put('bush-lite', -9.2, 7.6); put('bush-lite', 9.2, 7.6); put('bush-lite', -4.5, -9.3); put('bush-lite', 5.2, -9.3);
 // focal fountain
 put('fountain', 0, 0, { scale: 1.3 });
 put('bench', -3.4, 0.2, { yaw: 90 }); put('bench', 3.4, -0.2, { yaw: 270 });
@@ -41,7 +41,7 @@ for (const [a, x, z, yaw, goods] of stalls) {
   const r = (yaw * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
   for (const [g, dx, dz] of goods) put(g, x + dx * c + dz * s, z - dx * s + dz * c, { yaw });
 }
-put('well', -5.6, 0.6);
+put('well-lite', -5.6, 0.6);
 put('hay-bale', -9.3, 6.2);
 // edge dressing: barrels and crates against the walls, banners and flags
 for (const [x, z, a] of [[-9.4, 9, 'barrel'], [-8.6, 9, 'crate'], [9.4, 9, 'barrel'], [8.6, 9, 'crate'], [-6.2, 9.1, 'sack'], [6.2, 9.1, 'sack'], [-3.6, 9.2, 'wicker-basket'], [3.6, 9.2, 'crate']]) put(a, x, z);

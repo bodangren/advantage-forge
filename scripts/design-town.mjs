@@ -32,9 +32,9 @@ put('farmhouse', 7.5, -5.5, { yaw: 270, scale: 0.8 });
 put('cottage', 7.5, -1, { yaw: 270 });
 put('townhouse', 7.5, 7.5, { yaw: 270 });
 for (const [x, z] of [[-5.2, -7.5], [-5.2, -2.2], [-5.2, 7], [5.2, -5.5], [5.2, -1], [5.2, 7.5]])
-  put('wildflowers', x, z, { yaw: x < 0 ? 90 : 270 });
+  put('wildflowers-lite', x, z, { yaw: x < 0 ? 90 : 270 });
 // square at the crossing: well in the middle, stalls around
-put('well', 0, 2, { scale: 1.1 });
+put('well-lite', 0, 2, { scale: 1.1 });
 put('bucket', 0.9, 2.8);
 put('shop-stall', -2.4, -0.4); put('shop-stall', 2.4, -0.4);
 put('shop-stall', 2.6, 4.6, { yaw: 180 });
@@ -48,10 +48,10 @@ put('villager', 0.8, 6, { yaw: 180 }); put('villager', -1.2, -2.8, { yaw: 160 })
 for (const s of [-1, 1]) {
   for (const z of [-7, -3, 5.5, 9]) put('garden-bed', s * 11.6, z, { yaw: 90 });
   for (const z of [-9.5, -5.5, -1.5, 2.5, 6.5, 10]) put('oak-tree', s * 12.2, z + (s > 0 ? 0.7 : -0.5), { yaw: z * 20, scale: 0.9 + ((z * 7) % 3) / 10 });
-  for (const z of [-8, -3, 6, 9]) put('wildflowers', s * 10.6, z + 1.2);
+  for (const z of [-8, -3, 6, 9]) put('wildflowers-lite', s * 10.6, z + 1.2);
 }
-for (const x of [-9, -5, 5, 9]) put('bush', x, -10.4, { yaw: x * 9 });
-for (const x of [-12, -8, 8, 12]) put('bush', x, 10.6, { yaw: x * 7 });
+for (const x of [-9, -5, 5, 9]) put('bush-lite', x, -10.4, { yaw: x * 9 });
+for (const x of [-12, -8, 8, 12]) put('bush-lite', x, 10.6, { yaw: x * 7 });
 for (const x of [-9, 9, 11]) put('barrel', x > 0 ? x + 0.3 : x, -10.2, {});
 put('crate', -9.5, 10.3); put('barrel', 9.5, 10.3);
 

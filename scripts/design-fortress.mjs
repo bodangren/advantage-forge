@@ -64,7 +64,7 @@ for (const x of [-6, -3, 3, 6]) put('brazier', x, 2.4);
 for (const x of [-1.6, 1.6]) put('guard', x, 3.0);
 for (const x of [-3, -1, 1, 3]) { put('knight', x, -0.2); }
 for (const x of [-2, 2]) { put('knight', x, 1.0); }
-put('well', -6.3, 0.8, { scale: 0.7 });
+put('well-lite', -6.3, 0.8, { scale: 0.7 });
 put('barrel', 7.2, 2.6); put('barrel', 6.6, 3.0); put('crate', 7.3, 1.8); put('crate', 7.3, 1.2, { yaw: 20 }); put('sack', 6.4, 2.2);
 put('barrel', -7.2, -0.8); put('crate', -7.2, 2.8); put('crate', -6.6, 3.1, { yaw: 30 }); put('hay-bale', 7.2, -0.8);
 for (const [x, z] of [[-7.2, -7], [7.2, -7], [-7.2, -5.3], [7.2, -5.3]]) put('torch', x, z);
@@ -73,14 +73,14 @@ for (const x of [-6.5, 6.5]) put('banner', x, -7.4, { yaw: 0 });
 // Siege camp outside, south of the moat and on the flanks
 put('tent', -9.6, 9.0, { yaw: 160 }); put('tent', -6.4, 9.2, { yaw: 200 }); put('tent', 9.8, 9, { yaw: 20 });
 put('campfire', -8.0, 9.2); put('campfire', 8.0, 9.0);
-for (const x of [-4.8, -3.5, 3.5, 4.8]) put('fence', x, 9.4, { scale: 0.7 });
-put('fence', -3, 5.6, { yaw: 90, scale: 0.7 }); put('fence', 3, 5.6, { yaw: 90, scale: 0.7 });
+for (const x of [-4.8, -3.5, 3.5, 4.8]) put('fence-lite', x, 9.4, { scale: 0.7 });
+put('fence-lite', -3, 5.6, { yaw: 90, scale: 0.7 }); put('fence-lite', 3, 5.6, { yaw: 90, scale: 0.7 });
 put('war-wagon', 6.2, 9.0, { yaw: 160, scale: 0.9 });
 put('hay-bale', -10.4, 5.6); put('barrel', 10.5, 5.7); put('crate', 10.2, 6.4); put('sack', -9.6, 6.0);
 put('spear', -2.4, 9.0, { yaw: 20 }); put('spear', 2.4, 9.2, { yaw: -15 });
 for (const [x, z] of [[-10.6, -8.5], [10.6, -8.5], [-10.4, -3], [10.5, -2.5], [-10.5, 2], [10.6, 2.5], [-3, -9.4], [4.5, -9.4]]) put('boulder', x, z, { scale: 0.7 });
-for (const [x, z] of [[-10.5, -6], [10.4, -5.5], [-10.6, 0], [10.3, 0.3], [-5.5, -9.5], [6.5, -9.5], [-11, 8], [11, 8]]) put('bush', x, z, { scale: 0.8 });
-for (const [x, z] of [[-10.2, -4.5], [10.2, -4], [-10.3, 4.4], [10.2, 4.5], [-1.5, -9.4], [1.5, -9.4]]) put('wildflowers', x, z);
+for (const [x, z] of [[-10.5, -6], [10.4, -5.5], [-10.6, 0], [10.3, 0.3], [-5.5, -9.5], [6.5, -9.5], [-11, 8], [11, 8]]) put('bush-lite', x, z, { scale: 0.8 });
+for (const [x, z] of [[-10.2, -4.5], [10.2, -4], [-10.3, 4.4], [10.2, 4.5], [-1.5, -9.4], [1.5, -9.4]]) put('wildflowers-lite', x, z);
 put('fallen-log', 10.2, -1.4, { yaw: 80 }); put('stump', -10.3, 1.2);
 for (const s of [-1, 1]) for (const z of [-3, 0, 3]) put('torch', s * 8.8, z);
 

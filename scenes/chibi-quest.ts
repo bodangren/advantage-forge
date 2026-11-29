@@ -168,7 +168,7 @@ export function chibiQuestPlaces(): Place[] {
   const places: Place[] = [...ground()];
 
   places.push(prop('well-apron', 0, 0, 0));
-  places.push(prop('well', 0, 0, 0));
+  places.push(prop('well-lite', 0, 0, 0));
   for (const [x, z] of [
     [1.7, -1.7],
     [1.7, 1.7],
@@ -205,7 +205,7 @@ export function chibiQuestPlaces(): Place[] {
     let fence = fenceRect(house.x, house.z, house.yardW, house.yardD, house.gate);
     if (house.x === -4.6 && house.z === 5.8) {
       // The inner side of this yard reached the bridge approach and hid the turn at the well.
-      fence = fence.filter((p) => p.asset !== 'fence' || p.at[0] < -2 || p.at[2] > 5.2);
+      fence = fence.filter((p) => p.asset !== 'fence-lite' || p.at[0] < -2 || p.at[2] > 5.2);
     }
     places.push(...fence);
     const [dx, dz] = offset(house.yaw, 1.45);
@@ -215,8 +215,8 @@ export function chibiQuestPlaces(): Place[] {
   }
 
   for (const [x, z, asset, yaw, scale] of TREES) places.push(prop(asset, x, z, yaw, 0, scale));
-  for (const [x, z, yaw] of BUSHES) places.push(prop('bush', x, z, yaw, 0, 1));
-  for (const [x, z] of FLOWERS) places.push(prop('wildflowers', x, z, (x * 40 + z * 20) % 360));
+  for (const [x, z, yaw] of BUSHES) places.push(prop('bush-lite', x, z, yaw, 0, 1));
+  for (const [x, z] of FLOWERS) places.push(prop('wildflowers-lite', x, z, (x * 40 + z * 20) % 360));
   for (const [x, z, yaw, scale] of BOULDERS) places.push(prop('boulder', x, z, yaw, 0, scale));
 
   // Props still being built. One name each. The viewer drops a missing file.
@@ -298,7 +298,7 @@ function fenceSide(x0: number, z0: number, x1: number, z1: number, open: boolean
     for (let i = 0; i < count; i++) {
       const dist = start + ((i + 0.5) / count) * run;
       const t = dist / len;
-      places.push(prop('fence', x0 + dx * t, z0 + dz * t, yaw));
+      places.push(prop('fence-lite', x0 + dx * t, z0 + dz * t, yaw));
     }
   }
   return places;

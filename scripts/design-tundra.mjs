@@ -66,10 +66,10 @@ put('stump', -7.6, -3.2, { yaw: 30 });
 put('log', -6.4, 1.2, { yaw: 80 });
 put('stump', 5.6, 3.2, { yaw: 200 });
 put('signpost', -9.0, 5.2, { yaw: 90 });
-put('fence', -10.0, 8.2, { yaw: 0 });
-put('fence', -8.2, 8.2, { yaw: 0 });
-put('fence', 10.0, 5.2, { yaw: 0 });
-put('fence', 11.2, 5.2, { yaw: 0 });
+put('fence-lite', -10.0, 8.2, { yaw: 0 });
+put('fence-lite', -8.2, 8.2, { yaw: 0 });
+put('fence-lite', 10.0, 5.2, { yaw: 0 });
+put('fence-lite', 11.2, 5.2, { yaw: 0 });
 put('ice-spire', 6.6, 5.4, { yaw: 40, scale: 0.7 });
 put('ice-spire', 7.8, 7.8, { yaw: 200, scale: 0.6 });
 

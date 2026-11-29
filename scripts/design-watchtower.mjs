@@ -60,8 +60,8 @@ put('banner', -3.4, -4.4, { y: L2, scale: 1.1 });
 put('banner', 3.4, -4.4, { y: L2, scale: 1.1 });
 
 // level 1: palisade ring on the rim, weapon racks, banners, guards
-for (let x = -5.6; x <= 5.6; x += 1.2) { if (Math.abs(x) > 0.9) put('fence', x, -0.5, { y: L1, scale: 0.8 }); }
-for (let z = -9.4; z <= -1.2; z += 1.2) { put('fence', -5.6, z, { y: L1, yaw: 90, scale: 0.8 }); put('fence', 5.6, z, { y: L1, yaw: 90, scale: 0.8 }); }
+for (let x = -5.6; x <= 5.6; x += 1.2) { if (Math.abs(x) > 0.9) put('fence-lite', x, -0.5, { y: L1, scale: 0.8 }); }
+for (let z = -9.4; z <= -1.2; z += 1.2) { put('fence-lite', -5.6, z, { y: L1, yaw: 90, scale: 0.8 }); put('fence-lite', 5.6, z, { y: L1, yaw: 90, scale: 0.8 }); }
 for (let z = -9.2; z <= -4.4; z += 1.2) { if (Math.abs(z + 7) > 0.1 || true) {} }
 put('weapon-rack', -4.6, -2.4, { y: L1, yaw: 0, scale: 0.9 });
 put('weapon-rack', 4.6, -2.4, { y: L1, yaw: 0, scale: 0.9 });
@@ -96,7 +96,7 @@ put('tent', 3.4, 9.2, { yaw: 160, scale: 0.9 });
 put('guard', 4.9, 3.8, { yaw: 220 });
 put('villager', 7.0, 6.0, { yaw: 150 });
 put('horse', -2.2, 8.2, { yaw: 120 });
-put('fence', -3.4, 7.2, { yaw: 90 }); put('fence', -3.4, 9.0, { yaw: 90 });
+put('fence-lite', -3.4, 7.2, { yaw: 90 }); put('fence-lite', -3.4, 9.0, { yaw: 90 });
 put('lantern', 2.6, 4.0);
 put('lantern', 2.6, 8.0);
 
@@ -105,14 +105,14 @@ put('deer', -7.0, 5.8, { yaw: 60 });
 put('fallen-log', -6.6, 8.0, { yaw: 70 });
 put('tree-stump', -5.0, 6.4, { yaw: 20 });
 put('stump', -8.2, 3.2, { yaw: 100 });
-put('wildflowers', -5.6, 4.6); put('wildflowers', 9, 1); put('wildflowers', -8.6, 7); put('wildflowers', 3.5, 6.2);
+put('wildflowers-lite', -5.6, 4.6); put('wildflowers-lite', 9, 1); put('wildflowers-lite', -8.6, 7); put('wildflowers-lite', 3.5, 6.2);
 put('torch', 5.0, 2.4);
 for (let i = 0; i < 19; i++) {
   const x = -9.6 + rnd() * 19.2, z = -9.6 + rnd() * 19.2;
   if (x > -7.6 && x < 7.6 && z < 0.6 && z > -11.2) continue;
   if (x > 2.2 && x < 9.8 && z > 2.8 && z < 9.8) continue;
   if (Math.abs(x - 1) < 1.4 && z > 0) continue;
-  put(i % 3 === 0 ? 'boulder' : i % 3 === 1 ? 'bush' : 'rock-cluster', x, z, { yaw: Math.floor(rnd() * 360), scale: 0.6 + rnd() * 0.4 });
+  put(i % 3 === 0 ? 'boulder' : i % 3 === 1 ? 'bush-lite' : 'rock-cluster', x, z, { yaw: Math.floor(rnd() * 360), scale: 0.6 + rnd() * 0.4 });
 }
 
 // stone fence ring on the outer edge, gap at the south path and east camp

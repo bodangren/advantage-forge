@@ -55,8 +55,8 @@ const PATH = [['footpath-straight', -3, 4, 0], ['footpath-straight', -3, 2, 0], 
 for (const [a, x, z, yaw] of PATH) put(a, x, z, { yaw, y: 0.02 });
 
 // --- cottage yard and coast dressing ---
-put('fence', -6.0, -0.8, { yaw: 90, scale: 0.9 }); put('fence', -5.0, -0.6, { yaw: 5, scale: 0.9 });
-put('fence', -2.6, -0.8, { yaw: 0, scale: 0.9 });
+put('fence-lite', -6.0, -0.8, { yaw: 90, scale: 0.9 }); put('fence-lite', -5.0, -0.6, { yaw: 5, scale: 0.9 });
+put('fence-lite', -2.6, -0.8, { yaw: 0, scale: 0.9 });
 put('lantern', -1.8, -1.1, { scale: 0.8 }); put('lantern', -3.9, 2.9, { scale: 0.8 });
 put('signpost', -1.2, 4.4, { yaw: 160, scale: 0.9 });
 put('barrel', -5.9, -2.4, { yaw: 20 }); put('barrel', -5.5, -1.6, { yaw: 100, scale: 0.9 });
@@ -64,7 +64,7 @@ put('crate', -5.3, -2.3, { yaw: 30 }); put('crate', -4.8, -1.4, { yaw: 70, scale
 put('rope-coil', -2.2, -1.6, { yaw: 40 });
 put('fishing-net', -4.6, -5.4, { yaw: 180 });
 put('bench', 3.8, -0.8, { yaw: 270 });
-put('well', 4.6, 3.4, { scale: 0.8 });
+put('well-lite', 4.6, 3.4, { scale: 0.8 });
 put('hay-bale', -5.2, 3.6, { yaw: 30, scale: 0.7 });
 put('rowboat', -8.4, 4.6, { yaw: 20, y: -0.02 });
 put('dock', -8.6, -3.6, { yaw: 270 });
@@ -79,10 +79,10 @@ for (let k = 0; k < 40; k++) {
   if (Math.abs(x + 3) < 1.1 && z > -0.8 && z < 5) continue; // stair path
   if (Math.abs(z) < 1.1 && x > -3.8 && x < 1.9) continue; // east-west path
   if (Math.abs(x - 1) < 1.1 && z < 0.5 && z > -2.6) continue;
-  G.push([x, z, ['tall-grass', 'wildflowers', 'bush', 'tall-grass', 'wildflowers'][k % 5], (k * 41) % 360]);
+  G.push([x, z, ['tall-grass', 'wildflowers-lite', 'bush-lite', 'tall-grass', 'wildflowers-lite'][k % 5], (k * 41) % 360]);
 }
 for (const [x, z, a, yaw] of G) put(a, x, z, { yaw });
-[[-5.4, 4.4], [5.2, 5.0], [5.4, -3.6], [4.8, 2.0]].forEach(([x, z], k) => put('bush', x, z, { yaw: k * 90, scale: 1.1 }));
+[[-5.4, 4.4], [5.2, 5.0], [5.4, -3.6], [4.8, 2.0]].forEach(([x, z], k) => put('bush-lite', x, z, { yaw: k * 90, scale: 1.1 }));
 // tufts on the beach
 for (let k = 0; k < 14; k++) {
   const a = k * 0.45;

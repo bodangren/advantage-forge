@@ -56,11 +56,11 @@ for (let i = 0; i < 9; i++) put('stepping-stone', 0.4 + Math.sin(i * 0.9) * 0.5,
 // --- figure ---
 put('farmer', 1.2, 0.8, { yaw: 200 });
 // --- fences: south, west, east rims (gap at the path) ---
-for (let i = 0; i < 8; i++) { const x = -7.2 + i * 1.93; if (Math.abs(x - 0.4) > 1.8) put('fence', x, 5.5); }
-put('fence', 6.8, 5.5);
-for (let i = 0; i < 6; i++) { put('fence', -7.6, 4.8 - i * 1.93, { yaw: 90 }); put('fence', 7.6, 4.8 - i * 1.93, { yaw: 90 }); }
+for (let i = 0; i < 8; i++) { const x = -7.2 + i * 1.93; if (Math.abs(x - 0.4) > 1.8) put('fence-lite', x, 5.5); }
+put('fence-lite', 6.8, 5.5);
+for (let i = 0; i < 6; i++) { put('fence-lite', -7.6, 4.8 - i * 1.93, { yaw: 90 }); put('fence-lite', 7.6, 4.8 - i * 1.93, { yaw: 90 }); }
 // north fence (behind barn plinth only at the corners)
-for (const x of [-7.2, -5.3, 4.6, 6.5]) put('fence', x, -5.7);
+for (const x of [-7.2, -5.3, 4.6, 6.5]) put('fence-lite', x, -5.7);
 // --- trees at corners (golden oaks) ---
 for (const [x, z, a, s] of [[-7, -5, 'apple-tree', 1], [7, -5, 'oak-tree', 1], [7.2, -3.3, 'apple-tree', 0.9], [-7.2, 5, 'oak-tree', 0.8], [7, 4.4, 'apple-tree', 0.8]].map(([x, z, a, s]) => [x, z, a, s])) put(a, x, z, { yaw: Math.round(rnd() * 360), scale: s });
 // --- wheat edge rows & grass dressing ---
@@ -70,9 +70,9 @@ for (let i = 0; i < 22; i++) {
   const edge = i % 4, t = rnd();
   const x = edge < 2 ? -7.4 + t * 14.8 : (edge === 2 ? -7.3 : 7.3), z = edge === 0 ? -5.6 : edge === 1 ? 5.3 : -5 + t * 10;
   if (Math.abs(x - -2) < 3.4 && z < -0.3 && z > -5) continue;
-  put(i % 3 === 0 ? 'wildflowers' : 'tall-grass', x, z, { yaw: Math.round(rnd() * 360) });
+  put(i % 3 === 0 ? 'wildflowers-lite' : 'tall-grass', x, z, { yaw: Math.round(rnd() * 360) });
 }
-put('bush', -7.4, -2.8, { yaw: 40 }); put('bush', 7.4, 1.9, { yaw: 220 });
+put('bush-lite', -7.4, -2.8, { yaw: 40 }); put('bush-lite', 7.4, 1.9, { yaw: 220 });
 put('signpost', 1.4, 5.0, { yaw: 160 });
 
 // --- emit ---

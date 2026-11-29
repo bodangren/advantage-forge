@@ -34,7 +34,7 @@ for (let c = 1; c <= 12; c++)
 // --- landmarks ---
 put('pond', -5, -3.4, { yaw: 10, scale: 1.4 }); // NW pond (focal)
 put('oak-tree', -9.2, -6.2, { yaw: 30, scale: 1.4 }); // big oak beside the pond, as in the mockup
-for (let k = 0; k < 4; k++) put('fence', -7.4 + k * 1.9, -8.8); // fence run on the north edge
+for (let k = 0; k < 4; k++) put('fence-lite', -7.4 + k * 1.9, -8.8); // fence run on the north edge
 put('signpost', -10.2, 1.4, { yaw: 150 }); // at the road entry
 put('hay-bale', -7.6, 8.2, { yaw: 20 });
 put('hay-bale', -6.2, 8.5, { yaw: 100 });
@@ -43,18 +43,18 @@ put('stump', -8.6, 6.8, { yaw: 60 });
 // --- pond zone: rocks and grass ---
 put('boulder', -2.9, -4.6, { yaw: 40 });
 put('boulder', -7.4, -2.5, { yaw: 120, scale: 0.8 });
-put('bush', -2.0, -6.8, { yaw: 60 });
+put('bush-lite', -2.0, -6.8, { yaw: 60 });
 
 // --- orchard / flower zone (east) ---
 const ORCH = [[8.8, -6.4], [10.6, -4.2], [9.4, -1.0], [10.8, 1.6], [10.2, 5.8]];
 ORCH.forEach(([x, z], i) => put(i % 2 ? 'apple-tree' : 'birch-tree', x, z, { yaw: i * 70, scale: 0.95 + 0.05 * i }));
-[[7.4, -6.6], [8.8, -3.2], [10.8, -0.4], [9.0, 3.2], [10.6, 3.8], [8.2, 8.2]].forEach(([x, z], i) => put('wildflowers', x, z, { yaw: i * 55 }));
+[[7.4, -6.6], [8.8, -3.2], [10.8, -0.4], [9.0, 3.2], [10.6, 3.8], [8.2, 8.2]].forEach(([x, z], i) => put('wildflowers-lite', x, z, { yaw: i * 55 }));
 put('boulder', 10.9, -7.2, { yaw: 200 });
 put('boulder', 8.6, 6.2, { yaw: 300, scale: 0.8 });
 put('hay-bale', 9.8, 8.2, { yaw: 160 });
 
 // --- west meadow (flowers off the tower slots) ---
-[[-9.4, -0.4], [-4.0, 1.0], [-1.2, -7.6]].forEach(([x, z], i) => put('wildflowers', x, z, { yaw: i * 80 }));
+[[-9.4, -0.4], [-4.0, 1.0], [-1.2, -7.6]].forEach(([x, z], i) => put('wildflowers-lite', x, z, { yaw: i * 80 }));
 [[-4.2, 4.8], [0.6, 8.6]].forEach(([x, z], i) => put('tall-grass', x, z, { yaw: i * 70 }));
 
 // --- edge dressing: trees and bushes on the border, gaps at the road mouths ---
@@ -73,10 +73,10 @@ for (const [x0, z0] of edge) {
   if (!clear(x, z)) continue;
   if (x > 4.4 && x < 10 && z > -8 && z < 8) continue;
   t++;
-  put(t % 3 === 0 ? 'bush' : treeTypes[t % 3], x, z, { yaw: Math.round(rnd() * 360), scale: 0.85 + rnd() * 0.3 });
+  put(t % 3 === 0 ? 'bush-lite' : treeTypes[t % 3], x, z, { yaw: Math.round(rnd() * 360), scale: 0.85 + rnd() * 0.3 });
 }
 // bushes tucked between border trees
-for (let x = -9.4; x <= 10; x += 4.8) for (const z of [-9.6, 9.6]) if (clear(x, z)) put('bush', x, z, { yaw: Math.round(rnd() * 360), scale: 0.8 });
+for (let x = -9.4; x <= 10; x += 4.8) for (const z of [-9.6, 9.6]) if (clear(x, z)) put('bush-lite', x, z, { yaw: Math.round(rnd() * 360), scale: 0.8 });
 
 // --- emit ---
 const num = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));

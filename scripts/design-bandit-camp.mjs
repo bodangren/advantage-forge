@@ -64,12 +64,12 @@ put('brazier', 2.4, -0.6);
 put('guard-post', -7.4, 2.4, { yaw: 90 });
 put('bandit-archer', -6.0, 1.8, { yaw: 90 });
 put('torch', -8.4, 3.6); put('torch', -6.2, 3.6);
-put('fence', -8.7, 0.6, { yaw: 90 }); put('fence', -8.7, -1.3, { yaw: 90 });
+put('fence-lite', -8.7, 0.6, { yaw: 90 }); put('fence-lite', -8.7, -1.3, { yaw: 90 });
 put('barrel', -5.2, 3.2);
 
 // Zone 4: road barricade (SE, across the road at x = 5)
-put('fence', 5.0, 4.1, { yaw: 90 }); put('fence', 5.0, 5.9, { yaw: 90 });
-put('fence', 5.0, 3.0, { yaw: 90 }); put('fence', 5.0, 7.0, { yaw: 90 });
+put('fence-lite', 5.0, 4.1, { yaw: 90 }); put('fence-lite', 5.0, 5.9, { yaw: 90 });
+put('fence-lite', 5.0, 3.0, { yaw: 90 }); put('fence-lite', 5.0, 7.0, { yaw: 90 });
 put('crate', 4.2, 3.7, { yaw: 15 }); put('crate', 4.2, 6.4, { yaw: -10 });
 put('crate', 4.2, 6.9, { yaw: 10 }); put('barrel', 4.1, 4.2); put('barrel', 4.2, 5.6);
 put('spike-trap', 6.8, 4.6); put('spike-trap', 6.8, 5.6);
@@ -84,8 +84,8 @@ put('sack', -1.2, 5.4); put('sack', -1.6, 4.7, { yaw: 50 });
 for (const [a, x, z, yaw, s] of [
   ['boulder', -8.6, -6.6, 30, 1.2], ['boulder', 8.6, 1.9, 200, 1.1], ['boulder', -2.0, 7.4, 100, 1.0], ['boulder', 8.8, 7.0, 10, 1.3],
   ['rock-cluster', 6.5, 7.4, 20, 1], ['rock-cluster', -8.5, 6.4, 120, 1], ['rock-cluster', 9, -7.8, 60, 1],
-  ['bush', -8.7, 5.9, 0, 1], ['bush', -6.0, 7.4, 40, 1], ['bush', 1.6, 7.6, 90, 1], ['bush', 8.7, 3.6, 0, 1],
-  ['bush', 0.3, -7.6, 0, 1], ['bush', 5.5, -7.7, 70, 1], ['bush', -8.6, -4.6, 200, 1], ['bush', 3.6, 7.5, 5, 0.9],
+  ['bush-lite', -8.7, 5.9, 0, 1], ['bush-lite', -6.0, 7.4, 40, 1], ['bush-lite', 1.6, 7.6, 90, 1], ['bush-lite', 8.7, 3.6, 0, 1],
+  ['bush-lite', 0.3, -7.6, 0, 1], ['bush-lite', 5.5, -7.7, 70, 1], ['bush-lite', -8.6, -4.6, 200, 1], ['bush-lite', 3.6, 7.5, 5, 0.9],
   ['tall-grass', -8.8, 1.8, 0, 1], ['tall-grass', 8.6, -3.8, 30, 1], ['tall-grass', -4.2, 7.3, 10, 1], ['tall-grass', 7.6, 7.5, 80, 1],
   ['tall-grass', 2.2, -7.4, 90, 1], ['tall-grass', -5.6, -7.6, 150, 1], ['tall-grass', 8.8, 5.0, 40, 1], ['tall-grass', -9, 4.2, 0, 1],
   ['tree-stump', -4.7, 6.3, 10, 1], ['tree-stump', 1.3, -7.2, 100, 1], ['dead-tree', 9.2, 1.0, 120, 1],
