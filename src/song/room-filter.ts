@@ -1,5 +1,5 @@
 import type { Place } from '../../scenes/chibi-quest.js';
-import { MAP_ORIGINS, type Prop } from './timeline.js';
+import { MAP_ORIGINS } from './timeline.js';
 
 const OUTDOOR_SETS = new Set(['meadow', 'grassland', 'lake-shore']);
 const FANTASY_CAST = new Set(['farmer', 'villager', 'guard', 'student', 'teacher']);
@@ -13,11 +13,19 @@ const CLASSROOM_FLOOR_BLOCKERS = new Set([
   'notice-board', 'storytime-cork-board', 'table', 'desk', 'chair', 'bookcase', 'bookshelf', 'cupboard', 'rug',
 ]);
 
+/** The prop fields the aisle check reads. The caller's prop type is preserved. */
+interface StagePropShape {
+  asset: string;
+  x?: number;
+  z?: number;
+  held?: unknown;
+}
+
 /** Keep the classroom middle aisle open. Held lesson props stay with the child. */
-export function songStageProps(map: string, props: readonly Prop[]): Prop[] {
+export function songStageProps<T extends StagePropShape>(map: string, props: readonly T[]): T[] {
   if (map !== 'classroom') return [...props];
   return props.filter((p) => {
-    if (p.held || !CLASSROOM_FLOOR_BLOCKERS.has(p.asset)) return true;
+    if (p.held !== undefined || !CLASSROOM_FLOOR_BLOCKERS.has(p.asset)) return true;
     const x = p.x ?? 0;
     const z = p.z ?? 0;
     return !(Math.abs(x) < 0.9 && z > -3 && z < 0.8);
