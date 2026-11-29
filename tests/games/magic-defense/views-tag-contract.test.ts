@@ -19,8 +19,8 @@ import { checkRailFrame, inside, type Box, type RailSample, type Viewport } from
  * badge sits on its own missile only (allowed to overlap its missile; must stay inside
  * the scene and not over HUD controls).
  *
- * This file pins the rail over the playable matrix (320x480, 360x640, 390x844, 844x390,
- * 1280x720 at 100% and 150%, plus 125% at 320x480; seed-7 play, eight correct casts, the
+ * This file pins the rail over the playable matrix (320x480 at 100%; 320x568,
+ * 360x640, 390x844, 844x390, 1280x720 at 100% and 150%, plus 125% at 320x568;
  * longest Thai label held; Helper off): for every case, over eight settled frames, every
  * held meaning is in the rail; the rail and every item are inside the viewport (an item
  * may live in the rail's scroll box, reachable by scrolling, with the rail itself inside
@@ -44,7 +44,8 @@ const STABLE_TOL_PX = 0.5;
 const COMPACT_MAX_HEIGHT = 380;
 
 const CASES: { viewport: Viewport; scales: number[] }[] = [
-  { viewport: { width: 320, height: 480 }, scales: [100, 125, 150] },
+  { viewport: { width: 320, height: 480 }, scales: [100] },
+  { viewport: { width: 320, height: 568 }, scales: [100, 125, 150] },
   { viewport: { width: 360, height: 640 }, scales: [100, 150] },
   { viewport: { width: 390, height: 844 }, scales: [100, 150] },
   { viewport: { width: 844, height: 390 }, scales: [100, 150] },
@@ -221,6 +222,9 @@ async function sampleRail(page: Page): Promise<RailSample> {
     ' const texts = [...document.querySelectorAll(".card.on .prompt, .card.on .ask")].flatMap((e) => {' +
     ' const range = document.createRange(); range.selectNodeContents(e);' +
     ' return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0).map(boxOf); });' +
+    ' const card = document.querySelector(".card.on");' +
+    ' if (card) { const r = card.getBoundingClientRect();' +
+    ' if (r.width > 0 && r.height > 0) texts.push(boxOf(r)); }' +
     ' const controls = [...document.querySelectorAll(".md-status .place, .md-status .md-castles,' +
     ' .md-status button, .card.on button")].filter((e) => {' +
     ' const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map((e) => boxOf(e.getBoundingClientRect()));' +

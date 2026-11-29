@@ -9,7 +9,7 @@ import { checkRailFrame, type Box, type RailSample } from './rail-frame-check.js
  * Scene share, mage size, and badge ownership for the Magic Defense meaning rail
  * (A-R17-SCENE, C-R17-1).
  *
- * Orchestrator decision 2026-11-29: over 320x480, 360x640, and 390x844 at 100%
+ * Orchestrator decision 2026-11-29: over 320x568, 360x640, and 390x844 at 100%
  * and 150% (crowded and seed 7, Helper off and on), in 3D and in 2D, (1) the
  * scene area (the free area above the rail) keeps at least 55% of the free
  * height between the top HUD and the bottom controls, and every mage's drawn
@@ -21,14 +21,23 @@ import { checkRailFrame, type Box, type RailSample } from './rail-frame-check.js
  * use), no two badges overlap, and a badge disappears within 2 frames after
  * its missile is destroyed; (4) every earlier rail/cover/scroll pin still
  * holds (covered by the existing files, which this round does not weaken).
+ * Portrait 150% text starts at 320x568 (smallest iOS 15 phone); 320x480 stays
+ * at 100% only.
  *
- * At the role base the 3D scene keeps about 38 CSS px at 320x480 with 150%
- * text: mages draw about 6 px tall and badge 2 sits on missile 3 instead of
- * its own. The 320x480 and 360x640 crowded cases fail below with an
- * AssertionError on the scene share, on the mage size, and on the nearest-own
- * badge rule; the 2D cases pin the same contract through the shared
- * MeaningRail and the 2D stage projection. Cases the current code already
- * satisfies stay as passing guards.
+ * A-R18-2D-CARD: the 2D sampler reads the full rendered card bounds through
+ * the live Card2D `area()` (game px mapped with the same FIT scale the view
+ * uses for its badges), so the rail-to-card checks cannot pass vacuously.
+ * Whole meanings (b) stay with views-rail-scroll.test.ts; the tallest card
+ * (c) stays with views-rail-tall-card.test.ts.
+ *
+ * At the role base the 2D crowded case at 320x568 with 150% text fails below
+ * with an AssertionError: the rail runs past the answer card top and covers
+ * the spell instruction (A-R18-2D-CARD, C-R18-2). The 3D crowded cases at
+ * 320x568 and 360x640 hold the share, the mage size, and the rail-to-card
+ * keep-out, so they stay as passing guards at the new floor; the
+ * tight-meaning clipping at these sizes is pinned by
+ * views-rail-scroll.test.ts and views-rail-tall-card.test.ts. Cases the
+ * current code already satisfies stay as passing guards.
  *
  * Sampling: one fresh mounted page per case group (four mounts: three
  * crowded with Helper off, three crowded with Helper on, three seed-7 with
@@ -64,6 +73,7 @@ const STAGE_URL = `/@fs${resolve(process.cwd(), 'src/apk3d/stage/stage.ts')}`;
 const THREE_URL = `/@fs${resolve(process.cwd(), 'node_modules/three/build/three.module.js')}`;
 const SCENE_URL = `/@fs${resolve(process.cwd(), 'src/games/magic-defense/view/scene.ts')}`;
 const SCENE2D_URL = `/@fs${resolve(process.cwd(), 'src/games/magic-defense/view2d/scene2d.ts')}`;
+const CARD2D_URL = `/@fs${resolve(process.cwd(), 'src/apk3d/view2d/card2d.ts')}`;
 
 beforeAll(async () => {
   server = await createServer({
@@ -136,6 +146,7 @@ async function mountGame(
   const base = server!.resolvedUrls!.local[0]!;
   await page.goto(`${base}?qc=1&renderer=${renderer}&stories=fixtures`);
   await page.waitForFunction('window.__apk3dReady === true', undefined, { timeout: 90_000 });
+  if (renderer === 'phaser') await captureCard2D(page);
   if (helperOn) await page.locator('[data-helper]').check();
   else await page.locator('[data-helper]').uncheck();
   await page.click(`[data-story="${STORY_ID}"]`);
@@ -234,6 +245,27 @@ async function captureStage2D(page: Page): Promise<void> {
   await page.evaluate(code);
 }
 
+/**
+ * Patches Card2D once so the live card instance is reachable. The 2D answer
+ * card is canvas-drawn, so its DOM footprint is only the native answer
+ * buttons; the card's own `area()` (the same rect the view lays out) gives
+ * the full rendered card bounds for the rail-to-card keep-out. No src/ file
+ * changes.
+ */
+async function captureCard2D(page: Page): Promise<void> {
+  // The browser code runs from a string so vitest never rewrites its native import().
+  const code =
+    '(async () => { const cardUrl = ' +
+    JSON.stringify(CARD2D_URL) +
+    '; const mod = await import(cardUrl);' +
+    ' const proto = mod.Card2D.prototype;' +
+    ' if (!proto.__scenePinPatched) { proto.__scenePinPatched = true;' +
+    ' const original = proto.begin;' +
+    ' proto.begin = function (...args) {' +
+    ' window.__mdScenePinCard = this; return original.apply(this, args); }; } return true; })()';
+  await page.evaluate(code);
+}
+
 interface MissilePoint {
   id: string;
   prompt: string;
@@ -268,6 +300,7 @@ interface ScenePin {
   heldCount: number;
   coverShown: boolean;
   canvas: Box | null;
+  cardCaptured: boolean;
 }
 
 /** Reads the rail, its items, the missile badges, and every keep-out of one 3D frame. */
@@ -313,6 +346,9 @@ async function sampleScene3D(page: Page): Promise<ScenePin> {
     ' const texts = [...document.querySelectorAll(".card.on .prompt, .card.on .ask")].flatMap((e) => {' +
     ' const range = document.createRange(); range.selectNodeContents(e);' +
     ' return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0).map(boxOf); });' +
+    ' const card = document.querySelector(".card.on");' +
+    ' if (card) { const r = card.getBoundingClientRect();' +
+    ' if (r.width > 0 && r.height > 0) texts.push(boxOf(r)); }' +
     ' const controls = [...document.querySelectorAll(".md-status .place, .md-status .md-castles,' +
     ' .md-status button, .card.on button")].filter(visible).map((e) => boxOf(e.getBoundingClientRect()));' +
     ' const topHud = [...document.querySelectorAll(".md-status")].filter(visible)' +
@@ -355,7 +391,7 @@ async function sampleScene3D(page: Page): Promise<ScenePin> {
     ' controls, texts, topHud, bottom,' +
     ' heldCount: state.missiles.length,' +
     ' coverShown: !!cover && getComputedStyle(cover).display !== "none",' +
-    ' canvas: canvasBox }; })()';
+    ' canvas: canvasBox, cardCaptured: true }; })()';
   return (await page.evaluate(code)) as ScenePin;
 }
 
@@ -398,10 +434,24 @@ async function sampleScene2D(page: Page): Promise<ScenePin> {
     ' .apk2d-answer")].filter(visible).map((e) => boxOf(e.getBoundingClientRect()));' +
     ' const topHud = [...document.querySelectorAll(".md2d-controls")].filter(visible)' +
     ' .map((e) => boxOf(e.getBoundingClientRect()));' +
-    ' const bottom = [...document.querySelectorAll(".apk2d-answer")].filter(visible)' +
-    ' .map((e) => boxOf(e.getBoundingClientRect()));' +
+    ' const card2d = window.__mdScenePinCard;' +
+    ' const cardArea = card2d && typeof card2d.area === "function" ? card2d.area() : null;' +
     ' const canvas = document.querySelector("canvas");' +
     ' const canvasBox = canvas ? boxOf(canvas.getBoundingClientRect()) : null;' +
+    ' const hook0 = window.__apk3dView2d;' +
+    ' let cardBox = null;' +
+    ' if (cardArea && canvas && hook0 && typeof hook0.size === "function") {' +
+    ' const canvasRect0 = canvas.getBoundingClientRect();' +
+    ' const size0 = hook0.size();' +
+    ' const sx = canvasRect0.width / Math.max(1, size0.width);' +
+    ' const sy = canvasRect0.height / Math.max(1, size0.height);' +
+    ' cardBox = { left: canvasRect0.left + cardArea.x * sx, top: canvasRect0.top + cardArea.y * sy,' +
+    ' right: canvasRect0.left + (cardArea.x + cardArea.width) * sx,' +
+    ' bottom: canvasRect0.top + (cardArea.y + cardArea.height) * sy }; }' +
+    ' const answers = [...document.querySelectorAll(".apk2d-answer")].filter(visible)' +
+    ' .map((e) => boxOf(e.getBoundingClientRect()));' +
+    ' const texts = cardBox ? [cardBox] : [];' +
+    ' const bottom = cardBox ? [cardBox] : answers;' +
     ' const mages = []; const missiles = []; const mageHeights = []; ' +
     ' const stage = window.__mdScenePinStage2d;' +
     ' const hook = window.__apk3dView2d;' +
@@ -434,10 +484,10 @@ async function sampleScene2D(page: Page): Promise<ScenePin> {
     ' clientWidth: rail.clientWidth, clientHeight: rail.clientHeight }' +
     ' : { scrollWidth: 0, scrollHeight: 0, clientWidth: 0, clientHeight: 0 },' +
     ' items, badges, missiles, mages, mageHeights, floatingTags, thaiOutside, leaders,' +
-    ' controls, texts: [], topHud, bottom,' +
+    ' controls, texts, topHud, bottom,' +
     ' heldCount: held,' +
     ' coverShown: !!cover && getComputedStyle(cover).display !== "none",' +
-    ' canvas: canvasBox }; })()';
+    ' canvas: canvasBox, cardCaptured: !!cardBox }; })()';
   return (await page.evaluate(code)) as ScenePin;
 }
 
@@ -567,6 +617,10 @@ function checkScenePin(pin: ScenePin, viewport: Viewport, label: string, failure
     `${label}: the rail holds at least two meanings, or the rail checks pass vacuously (labeled count)`,
   ).toBeGreaterThanOrEqual(2);
   expect(pin.coverShown, `${label}: the turn cover shows on a playable size (labeled flag)`).toBe(false);
+  expect(
+    pin.cardCaptured,
+    `${label}: the full rendered card bounds are not sampled, so the rail-to-card checks pass vacuously (labeled flag)`,
+  ).toBe(true);
   expect(pin.rail, `${label}: no reserved meaning rail (.md-rail) is shown`).not.toBeNull();
   expect(
     pin.topHud.length,
@@ -760,6 +814,8 @@ async function runCombo(
  */
 async function runRemoval(page: Page, renderer: 'three' | 'phaser', failures: string[]): Promise<void> {
   const label = `${renderer} crowded Helper off badge removal`;
+  // The removal pin applies no text scale (effectively 100%), and 320x480
+  // stays in the matrix at 100%, so this viewport does not move to 320x568.
   await page.setViewportSize({ width: 320, height: 480 });
   expect(await settledRound(page, renderer), `${label}: the opening round never settles (labeled flag)`).toBe(
     true,
@@ -839,7 +895,7 @@ it('scene share three crowded keeps the scene and drops badges', async () => {
       await stageCaptured(page, 'three'),
       'three crowded: the stage is never captured (labeled flag)',
     ).toBe(true);
-    await runCombo(page, 'three', { width: 320, height: 480 }, 150, 'crowded', 'Helper off', failures);
+    await runCombo(page, 'three', { width: 320, height: 568 }, 150, 'crowded', 'Helper off', failures);
     await runCombo(page, 'three', { width: 360, height: 640 }, 150, 'crowded', 'Helper off', failures);
     await runRemoval(page, 'three', failures);
   } finally {
@@ -852,7 +908,7 @@ it('scene share three crowded keeps the scene and drops badges', async () => {
   ).toEqual([]);
 }, 240_000);
 
-it('scene share three crowded Helper on keeps the scene at 320x480 @ 150%', async () => {
+it('scene share three crowded Helper on keeps the scene at 320x568 @ 150%', async () => {
   const failures: string[] = [];
   const page = await mountFreshPage('three', 'crowded', true);
   try {
@@ -860,7 +916,7 @@ it('scene share three crowded Helper on keeps the scene at 320x480 @ 150%', asyn
       await stageCaptured(page, 'three'),
       'three crowded Helper on: the stage is never captured (labeled flag)',
     ).toBe(true);
-    await runCombo(page, 'three', { width: 320, height: 480 }, 150, 'crowded', 'Helper on', failures);
+    await runCombo(page, 'three', { width: 320, height: 568 }, 150, 'crowded', 'Helper on', failures);
   } finally {
     await page.close().catch(() => undefined);
     openPages.delete(page);
@@ -902,7 +958,7 @@ it('scene share two crowded keeps the scene and drops badges', async () => {
       await stageCaptured(page, 'phaser'),
       'two crowded: the stage is never captured (labeled flag)',
     ).toBe(true);
-    await runCombo(page, 'phaser', { width: 320, height: 480 }, 150, 'crowded', 'Helper off', failures);
+    await runCombo(page, 'phaser', { width: 320, height: 568 }, 150, 'crowded', 'Helper off', failures);
     await runRemoval(page, 'phaser', failures);
   } finally {
     await page.close().catch(() => undefined);

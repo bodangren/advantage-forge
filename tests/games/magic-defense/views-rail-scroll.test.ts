@@ -21,10 +21,12 @@ import { afterAll, beforeAll, expect, it } from 'vitest';
  *   manual scrollLeft 66, ten more measures. It fails now (66 reverts to 4).
  * - `an active change scrolls the new active item into view` is the passing
  *   guard Green must keep: hiding an item then activating it reveals it.
- * - `the active meaning stays visible at 320x480 with 150% text` is the live
- *   C-R16-1 pin: after every observed active change, the active item is
- *   inside the rail's visible box, its text is >= 11 px, and its meaning
- *   fits without internal scrolling (scrollHeight <= clientHeight).
+ * - `every rail meaning stays whole at 320x568 with 150% text` is the live
+ *   C-R18-1 pin: after every observed active change, every held item (active
+ *   and inactive) sits reachable in the rail, its meaning text is >= 11 px,
+ *   and its meaning fits without internal scrolling (scrollHeight <=
+ *   clientHeight, scrollWidth <= clientWidth). Portrait 150% text starts at
+ *   320x568 (smallest iOS 15 phone); 320x480 stays at 100% only.
  */
 
 const STORY_ID = 'pip-and-the-red-car';
@@ -255,20 +257,23 @@ it('an active change scrolls the new active item into view', async () => {
   ).toBe(true);
 }, 180_000);
 
-interface ActiveSample {
+interface MeaningSample {
   marker: string;
+  active: boolean;
   meaning: string;
   fontPx: number;
   scrollHeight: number;
   clientHeight: number;
+  scrollWidth: number;
+  clientWidth: number;
   overlapsRail: boolean;
 }
 
-it('the active meaning stays visible at 320x480 with 150% text', async () => {
+it('every rail meaning stays whole at 320x568 with 150% text', async () => {
   const page = await sharedSeededPage();
   const failures: string[] = [];
-  const label = '320x480 @ 150% active';
-  await page.setViewportSize({ width: 320, height: 480 });
+  const label = '320x568 @ 150% meanings';
+  await page.setViewportSize({ width: 320, height: 568 });
   await settle(page);
   for (let step = 0; step < CORRECT_CASTS; step += 1) {
     if (!(await playOneCorrectCast(page))) break;
@@ -282,48 +287,65 @@ it('the active meaning stays visible at 320x480 with 150% text', async () => {
   ).toBe(true);
   const seen = new Set<string>();
   for (let step = 0; step < SAMPLED_CASTS; step += 1) {
-    const sample = (await page.evaluate(`(() => {
+    const samples = (await page.evaluate(`(() => {
         const rail = document.querySelector('.md-rail');
-        const active = document.querySelector('.md-rail-item.active');
-        if (!rail || !active) return null;
-        const meaning = active.querySelector('b, .md-meaning');
+        if (!rail) return null;
         const railBox = rail.getBoundingClientRect();
-        const itemBox = active.getBoundingClientRect();
-        return {
-          marker: active.getAttribute('data-marker') ?? '',
-          meaning: meaning ? (meaning.textContent ?? '') : '',
-          fontPx: meaning ? parseFloat(getComputedStyle(meaning).fontSize) || 0 : 0,
-          scrollHeight: meaning ? meaning.scrollHeight : 0,
-          clientHeight: meaning ? meaning.clientHeight : 0,
-          overlapsRail:
-            itemBox.left < railBox.right - 0.5 &&
-            itemBox.right > railBox.left + 0.5 &&
-            itemBox.top < railBox.bottom - 0.5 &&
-            itemBox.bottom > railBox.top + 0.5,
-        };
-      })()`)) as ActiveSample | null;
-    if (!sample) {
-      failures.push(`${label} sample ${step}: no active rail item is shown`);
+        const out = [];
+        for (const item of [...document.querySelectorAll('.md-rail-item')]) {
+          item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          const meaning = item.querySelector('b, .md-meaning');
+          const itemBox = item.getBoundingClientRect();
+          out.push({
+            marker: item.getAttribute('data-marker') ?? '',
+            active: item.classList.contains('active'),
+            meaning: meaning ? (meaning.textContent ?? '') : '',
+            fontPx: meaning ? parseFloat(getComputedStyle(meaning).fontSize) || 0 : 0,
+            scrollHeight: meaning ? meaning.scrollHeight : 0,
+            clientHeight: meaning ? meaning.clientHeight : 0,
+            scrollWidth: meaning ? meaning.scrollWidth : 0,
+            clientWidth: meaning ? meaning.clientWidth : 0,
+            overlapsRail:
+              itemBox.left < railBox.right - 0.5 &&
+              itemBox.right > railBox.left + 0.5 &&
+              itemBox.top < railBox.bottom - 0.5 &&
+              itemBox.bottom > railBox.top + 0.5,
+          });
+        }
+        return out;
+      })()`)) as MeaningSample[] | null;
+    if (!samples || samples.length === 0) {
+      failures.push(`${label} sample ${step}: no rail items are shown`);
       break;
     }
-    seen.add(sample.marker);
-    if (!sample.overlapsRail) {
-      failures.push(
-        `${label} sample ${step}: the active item (marker "${sample.marker}") is outside the rail's visible box`,
-      );
-    }
-    if (!(sample.fontPx >= MIN_TEXT_PX)) {
-      failures.push(
-        `${label} sample ${step}: the active meaning renders ${sample.fontPx.toFixed(1)} CSS px text,` +
-          ` below the ${MIN_TEXT_PX} floor`,
-      );
-    }
-    if (!(sample.scrollHeight <= sample.clientHeight + 1)) {
-      failures.push(
-        `${label} sample ${step}: the active meaning (marker "${sample.marker}") clips` +
-          ` ${sample.scrollHeight.toFixed(0)} px of text into a ${sample.clientHeight.toFixed(0)} px box` +
-          ` — the student cannot read "${sample.meaning.slice(0, 24)}…" without scrolling inside the item`,
-      );
+    for (const sample of samples) {
+      if (sample.active) seen.add(sample.marker);
+      if (!sample.overlapsRail) {
+        failures.push(
+          `${label} sample ${step}: rail item marker "${sample.marker}" stays outside the rail` +
+            ` after scrolling it into view`,
+        );
+      }
+      if (!(sample.fontPx >= MIN_TEXT_PX)) {
+        failures.push(
+          `${label} sample ${step}: rail item marker "${sample.marker}" renders` +
+            ` ${sample.fontPx.toFixed(1)} CSS px text, below the ${MIN_TEXT_PX} floor`,
+        );
+      }
+      if (!(sample.scrollHeight <= sample.clientHeight + 1)) {
+        failures.push(
+          `${label} sample ${step}: rail item marker "${sample.marker}" clips` +
+            ` ${sample.scrollHeight.toFixed(0)} px of text into a ${sample.clientHeight.toFixed(0)} px box` +
+            ` — the student cannot read "${sample.meaning.slice(0, 24)}…" without scrolling inside the item`,
+        );
+      }
+      if (!(sample.scrollWidth <= sample.clientWidth + 1)) {
+        failures.push(
+          `${label} sample ${step}: rail item marker "${sample.marker}" clips` +
+            ` ${sample.scrollWidth.toFixed(0)} px of text into a ${sample.clientWidth.toFixed(0)} px wide box` +
+            ` — the student cannot read "${sample.meaning.slice(0, 24)}…" without scrolling inside the item`,
+        );
+      }
     }
     if (!(await playOneCorrectCast(page))) break;
     await settle(page);
@@ -334,6 +356,6 @@ it('the active meaning stays visible at 320x480 with 150% text', async () => {
   ).toBeGreaterThan(1);
   expect(
     failures,
-    `the active meaning stays visible whenever the active item changes at ${label} — failures:\n${failures.join('\n')}`,
+    `every rail meaning stays whole whenever the active item changes at ${label} — failures:\n${failures.join('\n')}`,
   ).toEqual([]);
 }, 240_000);

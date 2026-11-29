@@ -44,7 +44,8 @@ interface AssociationSample {
 }
 
 const CASES: { viewport: Viewport; scales: number[]; helper: boolean[] }[] = [
-  { viewport: { width: 320, height: 480 }, scales: [100, 150], helper: [false, true] },
+  { viewport: { width: 320, height: 480 }, scales: [100], helper: [false, true] },
+  { viewport: { width: 320, height: 568 }, scales: [100, 150], helper: [false, true] },
   { viewport: { width: 360, height: 640 }, scales: [100, 150], helper: [false, true] },
   { viewport: { width: 390, height: 844 }, scales: [100, 150], helper: [false, true] },
   { viewport: { width: 844, height: 390 }, scales: [100, 150], helper: [false, true] },

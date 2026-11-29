@@ -7,14 +7,15 @@ import { afterAll, beforeAll, expect, it } from 'vitest';
 /**
  * Crowded meaning rail pin (A-R14-TRAY, C-R14-2).
  *
- * Orchestrator decision 2026-11-28: held meanings live in one reserved meaning rail, not
+ * Orchestrator decision 2026-11-29: held meanings live in one reserved meaning rail, not
  * in floating tags. The crowded holds (every fixture translation repeated three times, as
  * Review A sampled it) must fit that rail: with Helper off and on, at every playable
  * size and scale, the rail stays inside the viewport, every rail item stays inside the
  * rail's scroll box (reachable by scrolling when the rail scrolls), Thai text renders at
  * >= 11 CSS px, and the rail and every item keep 0 px overlap with every mage, every HUD
  * control, the answer card, and the spell instruction. Item boxes stay stable across
- * eight settled frames, and no floating tag or leader line appears.
+ * eight settled frames, and no floating tag or leader line appears. Portrait 150% text
+ * starts at 320x568 (smallest iOS 15 phone); 320x480 stays at 100% only.
  */
 
 const STORY_ID = 'pip-and-the-red-car';
@@ -60,7 +61,8 @@ interface CrowdedSample {
 }
 
 const CASES: { viewport: Viewport; scales: number[] }[] = [
-  { viewport: { width: 320, height: 480 }, scales: [100, 150] },
+  { viewport: { width: 320, height: 480 }, scales: [100] },
+  { viewport: { width: 320, height: 568 }, scales: [100, 150] },
   { viewport: { width: 360, height: 640 }, scales: [100, 150] },
   { viewport: { width: 390, height: 844 }, scales: [100, 150] },
   { viewport: { width: 844, height: 390 }, scales: [100, 150] },

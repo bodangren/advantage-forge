@@ -1441,6 +1441,46 @@ frames, updates the design, and sends the report.
     `green-r22-3d-844x390.png`, and `green-r22-3d-568x320-cover.png`. The SHA-256 file
     `views/SHA256-green-r22.txt` was written last and verifies all six hashes.
   - No task changed to `[b]`. The PM-report task stays `[ ]`.
+- [x] Task: Pin the R18 rail floor: portrait 150% moves to 320x568, rail off the card, whole meanings, tall-card scene share (Red). The test change is committed here with this plan; it holds only the owned test paths and this plan. No file in `src/`, `scripts/`, or `assets/` changes. Role base `ab0a664e`, phase base `8e5e893d`.
+  Orchestrator decision 2026-11-29: portrait floor for 150% text is 320x568 (smallest iOS 15 phone, iPhone SE 1st gen, matches the 568x320 landscape floor already used for the cover); 320x480 stays in the matrix at 100% only. No assertion is weakened at or above the floor.
+  - Red evidence (2026-11-29, role `measure-mid-red`, role base `ab0a664e`, phase base `8e5e893d`).
+    Test commit follows; it holds only the owned test paths and this plan. No file in `src/`,
+    `scripts/`, or `assets/` changes.
+  - Matrix move (150% cases to the new floor; 320x480 kept at 100%): `views-tag-contract.test.ts`
+    `{320,480} [100,125,150]` becomes `{320,480} [100]` plus `{320,568} [100,125,150]` (the 125%
+    coverage moves to the floor instead of being dropped); `views-tray.test.ts` and
+    `views-association.test.ts` `{320,480} [100,150]` become `{320,480} [100]` plus
+    `{320,568} [100,150]`; `views-rail-scene.test.ts` three crowded combos and
+    `views-rail-scroll.test.ts` the active-meaning case move `320x480 @ 150%` to `320x568 @ 150%`;
+    `views-rail-frame-unit.test.ts` label strings move to `320x568 @ 150% unit` (cosmetic; the
+    fixtures already use a 390x844 viewport). The scale-less badge-removal viewport in
+    `views-rail-scene.test.ts` stays at 320x480 (effectively 100%; the size stays in the matrix).
+  - New pins: (a) `views-rail-scene.test.ts` 3D sampler adds the full `.card.on` box to the
+    spell-instruction keep-out, and the 2D sampler reads the full rendered card bounds through
+    the live Card2D `area()` (prototype-patched after navigation so the module specifier
+    resolves, before any card begins; mapped with the same FIT scale the view uses for its
+    badges) with a `cardCaptured` flag that fails loudly instead of passing vacuously;
+    (b) `views-rail-scroll.test.ts` checks every rail item (scrollHeight/Width <= client + 1,
+    Thai >= 11 px) instead of only the active one; (c) `views-rail-tall-card.test.ts` (new)
+    plays correct casts until the longest fixture prompt is active (bounded: 12 casts) and
+    samples 320x568 @ 150% and 360x640 @ 150%, crowded, in 3D and in 2D.
+  - Failing-first runs (each through the heavy runner with `timeout -k 10 300`, `--maxWorkers=1`;
+    every failure an `AssertionError`, no `TypeError`/timeout/collection error):
+    `views-rail-tall-card.test.ts` exit 1, 2 failed (3D: markers 1-3 clip 105-233 px of text into
+    14-61 px boxes with the longest prompt active at both sizes; 2D: the rail and all three
+    items cover the answer card at both sizes, plus one clipped item; share/mages hold as
+    guards); `views-rail-scroll.test.ts` exit 1, 1 failed 2 passed (markers 1 and 3 clip 124 px
+    and 62 px into 54 px boxes at 320x568 @ 150%); `views-rail-scene.test.ts` exit 1, 1 failed
+    3 passed (2D: rail bottom 449.1 px passes the card top 284.0 px and covers the instruction;
+    the three 3D floor combos hold as guards). Passing guards: `views-rail-frame-unit.test.ts`
+    5 passed; `views-tag-contract.test.ts` 19 passed (incl. the new 320x568 cases and the
+    strengthened 3D card keep-out); `views-tray.test.ts` 22 passed; `views-association.test.ts`
+    22 passed.
+  - Prettier check exit 0 on all seven touched test files. Type check exit 2 with 51 total
+    diagnostics (the Red baseline) and 0 owned in `src/games/magic-defense/` or
+    `tests/games/magic-defense/`.
+- [~] Task: Keep the rail off the spell card, show every rail meaning whole, and hold the scene share when the card grows (A-R18-2D-CARD, A-R18-TIGHT-RAIL, A-R17-SCENE, C-R18-1, C-R18-2) (Green). Owned paths: `src/games/magic-defense/view/`, `src/games/magic-defense/view2d/`, and this plan. Keep every committed Red test unchanged. The Phase 1 core stays unchanged.
+  Orchestrator decision 2026-11-29: portrait floor for 150% text is 320x568; 320x480 at 100% only.
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
