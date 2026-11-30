@@ -86,6 +86,7 @@ beforeAll(async () => {
     configFile: 'vite.demo.config.ts',
     logLevel: 'error',
     server: { port: 0, hmr: false, watch: null },
+    optimizeDeps: { include: ['phaser'] },
   });
   await server.listen();
   browser = await chromium.launch({
@@ -160,7 +161,9 @@ async function mountGame(page: Page, renderer: 'three' | 'phaser'): Promise<void
       return !!card && card.getBoundingClientRect().bottom <= window.innerHeight + 0.5;
     });
   } else {
-    await page.waitForSelector('.apk2d-answer:not(:disabled)', { timeout: 120_000 });
+    expect(await settledRound(page, renderer), 'the opening 2D round never settles (labeled flag)').toBe(
+      true,
+    );
   }
 }
 
@@ -546,13 +549,15 @@ async function sampleLayout2D(page: Page): Promise<SpecPin> {
     // overstates the keep-out. Read the drawn box, not the nominal area.
     ' const card2d = window.__mdSpecPinCard;' +
     ' const cardNominal = card2d && typeof card2d.area === "function" ? card2d.area() : null;' +
-    ' const canvas = document.querySelector("canvas");' +
+    ' const stage = window.__mdSpecPinStage2d;' +
+    ' const game = stage && stage.scene ? stage.scene.game : null;' +
+    ' const canvas = game ? game.canvas : null;' +
     ' const canvasBox = canvas ? boxOf(canvas.getBoundingClientRect()) : null;' +
-    ' const hook0 = window.__apk3dView2d;' +
+    ' const hook = window.__apk3dView2d;' +
     ' let cardBox = null;' +
-    ' if (cardNominal && card2d && card2d.box && canvas && hook0 && typeof hook0.size === "function") {' +
+    ' if (cardNominal && card2d && card2d.box && canvas && game && game.scale) {' +
     ' const canvasRect0 = canvas.getBoundingClientRect();' +
-    ' const size0 = hook0.size();' +
+    ' const size0 = { width: game.scale.width, height: game.scale.height };' +
     ' const sx = canvasRect0.width / Math.max(1, size0.width);' +
     ' const sy = canvasRect0.height / Math.max(1, size0.height);' +
     ' const renderedW = cardNominal.width;' +
@@ -566,11 +571,9 @@ async function sampleLayout2D(page: Page): Promise<SpecPin> {
     ' const texts = cardBox ? [cardBox] : [];' +
     ' const bottom = cardBox ? [cardBox] : answers;' +
     ' const mages = []; const missiles = []; const mageHeights = []; ' +
-    ' const stage = window.__mdSpecPinStage2d;' +
-    ' const hook = window.__apk3dView2d;' +
-    ' if (stage && canvas && hook) {' +
+    ' if (stage && canvas && game && hook) {' +
     ' const canvasRect = canvas.getBoundingClientRect();' +
-    ' const size = hook.size();' +
+    ' const size = { width: game.scale.width, height: game.scale.height };' +
     ' const scaleX = canvasRect.width / Math.max(1, size.width);' +
     ' const scaleY = canvasRect.height / Math.max(1, size.height);' +
     ' const toCss = (gx, gy) => ({ x: canvasRect.left + gx * scaleX, y: canvasRect.top + gy * scaleY });' +
