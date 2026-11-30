@@ -46,11 +46,12 @@ add('banner', 2.7, -7.2, 0, undefined, 1);
 add('brazier', -1.6, -6.4, 0, undefined, 1);
 add('brazier', 1.6, -6.4, 0, undefined, 1);
 add('brazier', -2.3, -4.6, 0); add('brazier', 2.3, -4.6, 0);
-// central ritual focal: circle ringed by bones and rubble
+// central ritual focal: a quiet sand disc. Decorative debris sits at the perimeter so the rune
+// reads as the only focal object in a 360 px view.
 add('ritual-circle', 0, 1, 0, 2);
-for (let k = 0; k < 6; k++) { const [x, z] = [3.1 * Math.cos(k * Math.PI / 3 + 0.3), 1 + 3.1 * Math.sin(k * Math.PI / 3 + 0.3)]; add(k % 2 ? 'rubble' : 'bone-pile', x, z, k * 60); }
-// two fallen-pillar groups (rubble + bones)
-for (const [cx, cz] of [[-4.5, -2], [4.7, 3.2]]) { add('rubble', cx, cz, 30); add('rubble', cx + 0.9, cz + 0.5, 100); add('pillar', cx - 0.6, cz + 0.8, 70); add('bone-pile', cx + 0.2, cz - 0.9, 0); }
+for (let k = 0; k < 6; k++) { const [x, z] = [6.6 * Math.cos(k * Math.PI / 3 + 0.3), 1 + 6.6 * Math.sin(k * Math.PI / 3 + 0.3)]; add(k % 2 ? 'rubble' : 'bone-pile', x, z, k * 60); }
+// two fallen-pillar groups (rubble + bones) at the perimeter, clear of the rune and the gate lane
+for (const [cx, cz] of [[-6.0, -3.0], [6.0, 3.5]]) { add('rubble', cx, cz, 30); add('rubble', cx + 0.9, cz + 0.5, 100); add('pillar', cx - 0.6, cz + 0.8, 70); add('bone-pile', cx + 0.2, cz - 0.9, 0); }
 // weapon scatter leaning on the wall
 for (const th of [S + 2.5, S + 3.4, N + 1.05, S - 2.5]) {
   const [x, z] = pol(7.8, th), y = faceIn(th);
@@ -74,9 +75,9 @@ for (const th of colAngles) {
 }
 // traps flanking the gate lane, tucked at the wall
 for (const s of [-1, 1]) {
-  const [x, z] = pol(6.4, S + s * 0.5);
+  const [x, z] = pol(7.0, S + s * 0.5);
   add('spike-trap', x, z, 0);
-  const [x2, z2] = pol(6.0, S + s * 0.85);
+  const [x2, z2] = pol(6.6, S + s * 0.85);
   add('bear-trap', x2, z2, s * 40);
 }
 // outside: braziers and 5 pike barricade clusters on the one-tile rim

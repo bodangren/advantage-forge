@@ -12,6 +12,7 @@ import { DEFAULT_SHADOW_MAP_SIZE, PHONE_PRESET, isLowEndPhone } from './phone-pr
 import { InstancedSet } from '../apk3d/stage/instanced.js';
 import { withSignLanguage } from './sign-language.js';
 import { keyLightPosition, type LightGroup } from './key-light.js';
+import { arrivalDressing, arrivalFor } from './arrival.js';
 import { oldOakClearingPlaces } from '../../scenes/old-oak-clearing.js';
 import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
 import { villagePlaces } from '../../scenes/village.js';
@@ -279,10 +280,11 @@ function frame(azimuth: number, elevation: number, distance: number, target: THR
 
 // The arrival looks past the well toward the stalls. A small target offset keeps the route clear.
 const hamletArrival = sceneName === 'hamlet';
+const arrival = arrivalFor(sceneName, hamletArrival);
 const target = new THREE.Vector3(
-  Number(params.get('tx') ?? (hamletArrival ? -1.2 : 0)),
-  Number(params.get('ty') ?? 0.2),
-  Number(params.get('tz') ?? (hamletArrival ? 3 : 1)),
+  Number(params.get('tx') ?? arrival.target[0]),
+  Number(params.get('ty') ?? arrival.target[1]),
+  Number(params.get('tz') ?? arrival.target[2]),
 );
 const views: Record<string, () => void> = {
   map: () => frame(32, 50, 46, target),
@@ -311,7 +313,7 @@ async function build(): Promise<void> {
               : sceneName === 'blacksmith'
                 ? blacksmithShopPlaces()
                 : chibiQuestPlaces();
-  const places = withSignLanguage(sceneName, rawPlaces);
+  const places = arrivalDressing(sceneName, withSignLanguage(sceneName, rawPlaces));
   const names = [...new Set(places.map((place) => place.asset))];
   // A sky shot is a still backdrop: nothing in it should cast a hard shadow onto the ridge.
   activeFlat = sceneName.startsWith('storytime-') ? new Set([...FLAT, ...names]) : FLAT;
@@ -398,9 +400,9 @@ function tick(): void {
   requestAnimationFrame(tick);
 }
 
-const az = Number(params.get('az') ?? (hamletArrival ? 22 : 32));
-const el = Number(params.get('el') ?? 50);
-const dist = Number(params.get('dist') ?? 46);
+const az = Number(params.get('az') ?? arrival.az);
+const el = Number(params.get('el') ?? arrival.el);
+const dist = Number(params.get('dist') ?? arrival.dist);
 frame(az, el, dist, target);
 void build();
 tick();
