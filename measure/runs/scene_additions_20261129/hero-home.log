@@ -1,0 +1,34 @@
+# Hero's home — Phase 2 task 2 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Fable Chibi Quest top 5 addition 2.
+- Rules held: no Thai text, no avatar face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Bedroom | Fable Chibi Quest addition 2 | reuse built bed, rug, window, cupboard |
+| Kitchen corner | Fable addition 2 | reuse built counter, cooking-pot, shelf, basket |
+| Sitting corner | Fable addition 2 | reuse built fireplace, table, two chairs, rug |
+| House shell | built Quest kit | reuse wood-floor, plaster-wall, wood-door |
+| New assets | none | every component was already built |
+
+Generator: `scripts/design-quest-home.mjs` writes `scenes/maps/quest-hero-home.ts` and
+`docs/quest-hero-home.md`. `src/scene/main.ts` names the new room in the bright light group; no
+existing scene name was changed.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-quest-home.mjs` | 0 | 61 places |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/home/home.png` (1200x800, az 0, el 18, dist 12).
+  The bedroom, kitchen corner, and sitting corner all read in one cutaway. No avatar, face, text,
+  or royal image.

@@ -24,7 +24,8 @@ const NEW_INTERIOR = new Set(['library', 'alchemy-lab', 'inn', 'arcane-sanctum',
 // Day rooms use the bright backdrop. The sanctum, the wizard tower and the portal chamber stay dark.
 const BRIGHT_ROOMS = new Set(['school', 'bakery', 'general-store', 'library', 'inn', 'bank', 'guild-hall', 'theater', 'courthouse', 'bathhouse', 'archive', 'warehouse',
   // New Sprouts rooms use the same bright interior light as the Thai classroom.
-  'storytime-school-health', 'storytime-kindergarten', 'storytime-handwash']);
+  'storytime-school-health', 'storytime-kindergarten', 'storytime-handwash',
+  'quest-hero-home', 'quest-healer-clinic']);
 
 const FLAT = new Set([
   'grass-ground',
