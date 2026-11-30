@@ -170,6 +170,27 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     // and sized in CSS pixels so the FIT scale cannot shrink them on a phone.
     const canvasParent = scene.game.canvas.parentElement ?? document.body;
     if (getComputedStyle(canvasParent).position === 'static') canvasParent.style.position = 'relative';
+    /*
+     * The live Phaser canvas is FIT-centered inside the game layer. Rotation can leave it
+     * small and off to the side, while the hidden 3D stage canvas still spans the layer.
+     * Stretch the Phaser canvas over the whole layer so its box is the one the rail, the
+     * card, and the badges share. Reapply after each Phaser scale refresh.
+     */
+    const gameCanvas = scene.game.canvas;
+    const fillGameCanvas = (): void => {
+      // A structural fake DOM supplies a canvas with no style; there is nothing to stretch.
+      const style = (gameCanvas as { style?: CSSStyleDeclaration }).style;
+      if (!style) return;
+      if (style.position === 'absolute' && style.width === '100%' && style.height === '100%') return;
+      style.position = 'absolute';
+      style.left = '0';
+      style.top = '0';
+      style.width = '100%';
+      style.height = '100%';
+      style.display = 'block';
+      style.margin = '0';
+    };
+    fillGameCanvas();
     const rail = new MeaningRail(canvasParent, canvasParent, t('missile'));
     const controls = document.createElement('div');
     controls.className = 'md2d-controls';
@@ -392,16 +413,18 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
       last = time;
       stage.update(dt);
-      // The game canvas is FIT-letterboxed; the DOM rail and badges live in the
-      // full game layer. Use the layer's canvas rect (the first canvas in the
-      // demo) so CSS px map to the same viewport the player and the tests see.
-      const viewCanvas = document.querySelector('canvas') ?? scene.game.canvas;
+      // Read the live Phaser canvas and its current rendering size on every frame.
+      // Rotation resizes the scale manager, so the initial W/H and the first canvas
+      // in the document no longer describe where this scene actually draws.
+      fillGameCanvas();
+      const viewCanvas = scene.game.canvas;
       const canvasRect = viewCanvas.getBoundingClientRect();
       const parentRect = canvasParent.getBoundingClientRect();
       const offsetX = canvasRect.left - parentRect.left;
       const offsetY = canvasRect.top - parentRect.top;
-      const scaleX = canvasRect.width / Math.max(1, W);
-      const scaleY = canvasRect.height / Math.max(1, H);
+      const { width: renderW, height: renderH } = scene.scale;
+      const scaleX = canvasRect.width / Math.max(1, renderW);
+      const scaleY = canvasRect.height / Math.max(1, renderH);
       const cssRect = (area: Rect): Rect => ({
         ...area,
         x: offsetX + area.x * scaleX,
