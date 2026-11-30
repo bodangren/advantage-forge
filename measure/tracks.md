@@ -23,6 +23,10 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
+- [~] **Track: Test drift on master: name every failure and stop the gate that always fails**
+  *Link: [./tracks/test_drift_master_20261130/](./tracks/test_drift_master_20261130/)*
+  *Opened 2026-11-30. One baseline full-suite run and one final run; other owners recorded in baseline.md.*
+
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
