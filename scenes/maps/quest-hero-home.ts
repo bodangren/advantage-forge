@@ -57,6 +57,7 @@ export function places(): Place[] {
     {asset: 'counter', at: [2.4, 0, -3.1]},
     {asset: 'cooking-pot', at: [2.4, 0.75, -3.1]},
     {asset: 'shelf', at: [3.6, 0, -2.6], yaw: -90},
+    {asset: 'scroll', at: [3.6, 0.8025, -2.6]},
     {asset: 'basket', at: [2.7, 0.75, -2.4]},
     {asset: 'fireplace', at: [2.6, 0, 0.6], yaw: 180},
     {asset: 'rug', at: [2.2, 0, 2.2], scale: 0.8},

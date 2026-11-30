@@ -612,6 +612,8 @@ describe('filled-shelves check (Red)', () => {
     // double-quoted JSON). The table freezes every pre-existing placement by map.
     const frozenShelf: Record<string, number> = {
       'alchemy-lab': 2, apothecary: 3, bakery: 1, bathhouse: 4, 'general-store': 5, inn: 1, warehouse: 3,
+      // The two Quest shelves came from scene_additions (1a7c2a52 and 3b29b765).
+      'quest-healer-clinic': 1, 'quest-hero-home': 1,
     };
     // The Sprouts classroom now uses its own low shelf and lite bookcase (sprouts_classroom_thai_20261129).
     const frozenBookshelf: Record<string, number> = {

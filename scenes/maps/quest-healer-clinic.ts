@@ -57,9 +57,9 @@ export function places(): Place[] {
     {asset: 'counter', at: [2.6, 0, -2.8]},
     {asset: 'wash-basin', at: [2.6, 0.75, -2.8], scale: 2},
     {asset: 'shelf', at: [3.7, 0, -2.4], yaw: -90},
-    {asset: 'vial', at: [3.5, 1, -2.4]},
-    {asset: 'vial', at: [3.5, 1.35, -2.4]},
-    {asset: 'vial', at: [3.85, 1, -2.4]},
+    {asset: 'vial', at: [3.5, 0.8025, -2.4]},
+    {asset: 'vial', at: [3.5, 1.1125, -2.4]},
+    {asset: 'vial', at: [3.85, 0.8025, -2.4]},
     {asset: 'healer', at: [0.8, 0, 1.4]},
     {asset: 'signpost', at: [2.8, 0, 2.6], yaw: 15},
   ];
