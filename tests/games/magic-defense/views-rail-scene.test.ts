@@ -2,8 +2,9 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { afterAll, afterEach, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it } from 'vitest';
 import { checkRailFrame, type Box, type RailClip, type RailSample } from './rail-frame-check.js';
+import { closePage, closeTrackedPages, prepareBrowserTeardown, trackPage } from './browser-teardown.js';
 
 /**
  * Scene share, mage size, and badge ownership for the Magic Defense meaning rail
@@ -89,16 +90,9 @@ beforeAll(async () => {
 }, 120_000);
 
 afterAll(async () => {
-  for (const page of openPages) await page.close().catch(() => undefined);
-  openPages.clear();
+  await closeTrackedPages();
   await browser?.close();
   await server?.close();
-});
-
-/** No game loop survives its case: every open page is destroyed after each case. */
-afterEach(async () => {
-  for (const page of openPages) await page.close().catch(() => undefined);
-  openPages.clear();
 });
 
 /** Forces seed 7: the host shifts the raw value right one bit (14 >>> 1 === 7). */
@@ -147,6 +141,7 @@ async function mountGame(
   const base = server!.resolvedUrls!.local[0]!;
   await page.goto(`${base}?qc=1&renderer=${renderer}&stories=fixtures`);
   await page.waitForFunction('window.__apk3dReady === true', undefined, { timeout: 90_000 });
+  await prepareBrowserTeardown(page);
   if (renderer === 'phaser') await captureCard2D(page);
   if (helperOn) await page.locator('[data-helper]').check();
   else await page.locator('[data-helper]').uncheck();
@@ -542,9 +537,6 @@ async function applyTextScale(page: Page, percent: number): Promise<void> {
   await page.waitForTimeout(600);
 }
 
-/** Pages open right now. afterEach closes every one, so no game loop survives its case. */
-const openPages = new Set<Page>();
-
 /**
  * Mounts one fresh page and registers it for teardown. The caller closes its
  * page in a finally block; afterEach sweeps whatever remains. At most one
@@ -556,19 +548,19 @@ async function mountFreshPage(
   fixture: 'crowded' | 'seed7',
   helperOn: boolean,
 ): Promise<Page> {
-  const page = await browser!.newPage({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-  });
-  openPages.add(page);
+  const page = trackPage(
+    await browser!.newPage({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+    }),
+  );
   try {
     await seedPage(page);
     await mountGame(page, renderer, fixture, helperOn);
     if (renderer === 'three') await captureStage3D(page);
     else await captureStage2D(page);
   } catch (error) {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
     throw error;
   }
   return page;
@@ -924,8 +916,7 @@ it('scene share three crowded keeps the scene and drops badges', async () => {
     await runCombo(page, 'three', { width: 360, height: 640 }, 150, 'crowded', 'Helper off', failures);
     await runRemoval(page, 'three', failures);
   } finally {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
   }
   expect(
     failures,
@@ -943,8 +934,7 @@ it('scene share three crowded Helper on keeps the scene at 320x568 @ 150%', asyn
     ).toBe(true);
     await runCombo(page, 'three', { width: 320, height: 568 }, 150, 'crowded', 'Helper on', failures);
   } finally {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
   }
   expect(
     failures,
@@ -967,8 +957,7 @@ it('scene share three seed-7 keeps the scene at 390x844 @ 100%', async () => {
     await playCorrectCasts3D(page, CORRECT_CASTS);
     await runCombo(page, 'three', { width: 390, height: 844 }, 100, 'longest', 'Helper off', failures);
   } finally {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
   }
   expect(failures, `the scene keeps its share (three seed-7) — failures:\n${failures.join('\n')}`).toEqual(
     [],
@@ -986,8 +975,7 @@ it('scene share two crowded keeps the scene and drops badges', async () => {
     await runCombo(page, 'phaser', { width: 320, height: 568 }, 150, 'crowded', 'Helper off', failures);
     await runRemoval(page, 'phaser', failures);
   } finally {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
   }
   expect(
     failures,

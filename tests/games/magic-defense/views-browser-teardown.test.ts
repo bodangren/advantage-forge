@@ -15,7 +15,13 @@ function sourceOf(name: string): ts.SourceFile {
 function importsFrom(source: ts.SourceFile, moduleName: string): Set<string> {
   const names = new Set<string>();
   for (const statement of source.statements) {
-    if (!ts.isImportDeclaration(statement) || statement.moduleSpecifier.text !== moduleName) continue;
+    if (
+      !ts.isImportDeclaration(statement) ||
+      !ts.isStringLiteral(statement.moduleSpecifier) ||
+      statement.moduleSpecifier.text !== moduleName
+    ) {
+      continue;
+    }
     const bindings = statement.importClause?.namedBindings;
     if (!bindings || !ts.isNamedImports(bindings)) continue;
     for (const element of bindings.elements) names.add(element.name.text);

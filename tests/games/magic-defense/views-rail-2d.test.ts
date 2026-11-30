@@ -1,6 +1,7 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { closePage, closeTrackedPages, prepareBrowserTeardown, trackPage } from './browser-teardown.js';
 
 /**
  * Missile-to-meaning parity on the 2D Phaser route (A-R16-2D-MARKERS,
@@ -81,7 +82,7 @@ beforeAll(async () => {
 }, 120_000);
 
 afterAll(async () => {
-  await sharedPage?.close().catch(() => undefined);
+  await closeTrackedPages();
   await browser?.close();
   await server?.close();
 });
@@ -108,6 +109,7 @@ async function mountGame2D(page: Page): Promise<void> {
   const base = server!.resolvedUrls!.local[0]!;
   await page.goto(`${base}?qc=1&renderer=phaser&stories=fixtures`);
   await page.waitForFunction('window.__apk3dReady === true', undefined, { timeout: 90_000 });
+  await prepareBrowserTeardown(page);
   await page.locator('[data-helper]').uncheck();
   await page.click(`[data-story="${STORY_ID}"]`);
   await page.click('[data-game="magic-defense"]');
@@ -190,12 +192,17 @@ let sharedPage: Page | undefined;
 async function sharedSeededPage(): Promise<Page> {
   if (sharedPage && !sharedPage.isClosed()) return sharedPage;
   sharedPage = undefined;
-  const page = await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
-  await seedPage(page);
-  await mountGame2D(page);
-  await waitSettled(page);
-  sharedPage = page;
-  return page;
+  const page = trackPage(await browser!.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true }));
+  try {
+    await seedPage(page);
+    await mountGame2D(page);
+    await waitSettled(page);
+    sharedPage = page;
+    return page;
+  } catch (error) {
+    await closePage(page);
+    throw error;
+  }
 }
 
 for (const viewport of CASES) {

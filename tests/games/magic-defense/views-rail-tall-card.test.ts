@@ -2,8 +2,9 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { afterAll, afterEach, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it } from 'vitest';
 import { checkRailFrame, type Box, type RailClip, type RailSample } from './rail-frame-check.js';
+import { closePage, closeTrackedPages, prepareBrowserTeardown, trackPage } from './browser-teardown.js';
 
 /**
  * Tallest-card scene share for the Magic Defense meaning rail
@@ -73,16 +74,9 @@ beforeAll(async () => {
 }, 120_000);
 
 afterAll(async () => {
-  for (const page of openPages) await page.close().catch(() => undefined);
-  openPages.clear();
+  await closeTrackedPages();
   await browser?.close();
   await server?.close();
-});
-
-/** No game loop survives its case: every open page is destroyed after each case. */
-afterEach(async () => {
-  for (const page of openPages) await page.close().catch(() => undefined);
-  openPages.clear();
 });
 
 /** Forces seed 7: the host shifts the raw value right one bit (14 >>> 1 === 7). */
@@ -124,6 +118,7 @@ async function mountGame(page: Page, renderer: 'three' | 'phaser'): Promise<void
   const base = server!.resolvedUrls!.local[0]!;
   await page.goto(`${base}?qc=1&renderer=${renderer}&stories=fixtures`);
   await page.waitForFunction('window.__apk3dReady === true', undefined, { timeout: 90_000 });
+  await prepareBrowserTeardown(page);
   if (renderer === 'phaser') await captureCard2D(page);
   await page.locator('[data-helper]').uncheck();
   await page.click(`[data-story="${STORY_ID}"]`);
@@ -188,23 +183,20 @@ async function captureCard2D(page: Page): Promise<void> {
   await page.evaluate(code);
 }
 
-/** Pages open right now. afterEach closes every one, so no game loop survives its case. */
-const openPages = new Set<Page>();
-
 async function mountFreshPage(renderer: 'three' | 'phaser'): Promise<Page> {
-  const page = await browser!.newPage({
-    viewport: { width: 320, height: 568 },
-    hasTouch: true,
-  });
-  openPages.add(page);
+  const page = trackPage(
+    await browser!.newPage({
+      viewport: { width: 320, height: 568 },
+      hasTouch: true,
+    }),
+  );
   try {
     await seedPage(page);
     await mountGame(page, renderer);
     if (renderer === 'three') await captureStage3D(page);
     else await captureStage2D(page);
   } catch (error) {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
     throw error;
   }
   return page;
@@ -799,8 +791,7 @@ it('the tallest card keeps the scene share in 3D', async () => {
     ).toBe(true);
     for (const viewport of SIZES) await runTallSize(page, 'three', viewport, failures);
   } finally {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
   }
   expect(
     failures,
@@ -822,8 +813,7 @@ it('the tallest card keeps the scene share in 2D', async () => {
     ).toBe(true);
     for (const viewport of SIZES) await runTallSize(page, 'phaser', viewport, failures);
   } finally {
-    await page.close().catch(() => undefined);
-    openPages.delete(page);
+    await closePage(page);
   }
   expect(
     failures,

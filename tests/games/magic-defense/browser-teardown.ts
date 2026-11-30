@@ -14,20 +14,18 @@ export function trackPage<T extends Page>(page: T): T {
 
 /** Captures the shared Stage3D instance before a game mount starts. */
 export async function prepareBrowserTeardown(page: Page): Promise<void> {
-  await page.evaluate(
-    async ({ url, key }) => {
-      const module = await import(url);
-      const prototype = module.Stage3D.prototype;
-      if (prototype.__measureTeardownPatched) return;
-      prototype.__measureTeardownPatched = true;
-      const original = prototype.frame;
-      prototype.frame = function (...args: unknown[]): unknown {
-        (window as unknown as Record<string, unknown>)[key] = this;
-        return original.apply(this, args);
-      };
-    },
-    { url: STAGE_URL, key: STAGE_GLOBAL },
-  );
+  // Keep native import() inside a string so Vitest does not rewrite it for SSR.
+  const code =
+    '(async () => { const module = await import(' +
+    JSON.stringify(STAGE_URL) +
+    '); const prototype = module.Stage3D.prototype;' +
+    ' if (prototype.__measureTeardownPatched) return;' +
+    ' prototype.__measureTeardownPatched = true;' +
+    ' const original = prototype.frame;' +
+    ' prototype.frame = function (...args) {' +
+    ' window.__measureBrowserStage = this; return original.apply(this, args); };' +
+    ' return true; })()';
+  await page.evaluate(code);
 }
 
 async function bounded<T>(operation: Promise<T>, timeoutMs: number, label: string): Promise<T> {
