@@ -10,6 +10,7 @@ import { sunkenVaultPlaces } from '../../scenes/sunken-vault.js';
 import { LIVE_FLAME_LIMIT, pickFlameLights, type FlamePlacement } from './flame-lights.js';
 import { DEFAULT_SHADOW_MAP_SIZE, PHONE_PRESET, isLowEndPhone } from './phone-preset.js';
 import { InstancedSet } from '../apk3d/stage/instanced.js';
+import { withSignLanguage } from './sign-language.js';
 import { oldOakClearingPlaces } from '../../scenes/old-oak-clearing.js';
 import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
 import { villagePlaces } from '../../scenes/village.js';
@@ -293,7 +294,7 @@ root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((button) => {
 
 async function build(): Promise<void> {
   const newMap = NEW_MAPS[`../../scenes/maps/${sceneName}.ts`];
-  const places = newMap
+  const rawPlaces = newMap
     ? (await newMap()).places()
     : sceneName === 'dungeon'
       ? dungeonCheckPlaces()
@@ -308,6 +309,7 @@ async function build(): Promise<void> {
               : sceneName === 'blacksmith'
                 ? blacksmithShopPlaces()
                 : chibiQuestPlaces();
+  const places = withSignLanguage(sceneName, rawPlaces);
   const names = [...new Set(places.map((place) => place.asset))];
   // A sky shot is a still backdrop: nothing in it should cast a hard shadow onto the ridge.
   activeFlat = sceneName.startsWith('storytime-') ? new Set([...FLAT, ...names]) : FLAT;
