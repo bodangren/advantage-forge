@@ -38,8 +38,13 @@ execution status.
     `out/<asset>/render.png` plus `out/<asset>/sprites/preview.png` for each new asset.
   - Evidence: `measure/runs/scene_additions_20261129/health-room.log`; focused tests pass and the
     typecheck shows no new error against the baseline.
-- [ ] Task: Build the kindergarten zones. The zones hold a lunch table and a dress-up corner with a
+- [x] Task: Build the kindergarten zones. The zones hold a lunch table and a dress-up corner with a
   mirror. (Fable, Chibi Sprouts top 5 addition 2.)
+  - Commit: `bd85536` on `scene-additions`.
+  - Render: `measure/runs/scene_additions_20261129/kindergarten/kind.png` and
+    `out/storytime-dressup-corner/render.png` plus its 128 px sprite preview.
+  - Evidence: `measure/runs/scene_additions_20261129/kindergarten.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 - [ ] Task: Build the hand-washing area. The area holds a child-height basin, a tap, soap, and a
   towel. (Astra, Chibi Sprouts top 5 addition 4.)
 
