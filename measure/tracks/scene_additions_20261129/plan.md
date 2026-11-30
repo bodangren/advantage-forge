@@ -67,8 +67,12 @@ execution status.
   - Render: `measure/runs/scene_additions_20261129/home/home.png`.
   - Evidence: `measure/runs/scene_additions_20261129/hero-home.log`; focused tests pass and the
     typecheck shows no new error against the baseline.
-- [ ] Task: Build the farmyard. The yard holds pens, a vegetable garden, and a pond. It holds the
+- [x] Task: Build the farmyard. The yard holds pens, a vegetable garden, and a pond. It holds the
   built farm animals. (Fable, Chibi Quest top 5 addition 3.)
+  - Commit: `174a57e` on `scene-additions`. No new asset was needed.
+  - Render: `measure/runs/scene_additions_20261129/farm/farm.png`.
+  - Evidence: `measure/runs/scene_additions_20261129/farmyard.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 - [ ] Task: Build the healer's clinic. The clinic holds beds, a wash basin, and the `healer`
   character. (Fable, Chibi Quest top 5 addition 4.)
 - [ ] Task: Build the village green. The green holds a bandstand, benches, a kite field, a ball game
