@@ -89,9 +89,15 @@ execution status.
 
 ## Phase 3: The navigation fixes
 
-- [ ] Task: Use one sign language in every map. A signpost marks a road exit. A lit arch or a door
+- [x] Task: Use one sign language in every map. A signpost marks a road exit. A lit arch or a door
   marks a room exit. Each map holds one tall landmark. 34 maps now hold no signpost, and 11 room and
   cave maps hold no door. (Fable, Chibi Quest item 7.)
+  - Commit: `5b4c647` on `scene-additions`. No new asset was needed.
+  - Render: `measure/runs/scene_additions_20261129/sign-language/abandoned-fort.png`,
+    `alchemy-lab.png`, and `beach.png`.
+  - Evidence: `measure/runs/scene_additions_20261129/sign-language.log`; the map sources stay
+    untouched and the transform runs in `src/scene/main.ts`. Focused tests pass and the typecheck
+    shows no new error against the baseline.
 - [ ] Task: Rotate the key light at the oak clearing in `scenes/old-oak-clearing.ts`. The tree shadow
   falls beside the trail, not on it. (Astra, Chibi Quest item 6.)
 - [ ] Task: Frame the vault entrance and the arena floor. The vault entrance frames on entry. The
