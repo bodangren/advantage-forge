@@ -73,8 +73,12 @@ execution status.
   - Render: `measure/runs/scene_additions_20261129/farm/farm.png`.
   - Evidence: `measure/runs/scene_additions_20261129/farmyard.log`; focused tests pass and the
     typecheck shows no new error against the baseline.
-- [ ] Task: Build the healer's clinic. The clinic holds beds, a wash basin, and the `healer`
+- [x] Task: Build the healer's clinic. The clinic holds beds, a wash basin, and the `healer`
   character. (Fable, Chibi Quest top 5 addition 4.)
+  - Commit: `3b29b76` on `scene-additions`. No new asset was needed.
+  - Render: `measure/runs/scene_additions_20261129/clinic/clinic.png`.
+  - Evidence: `measure/runs/scene_additions_20261129/healer-clinic.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 - [ ] Task: Build the village green. The green holds a bandstand, benches, a kite field, a ball game
   corner, and festival stalls. (Fable, Chibi Quest top 5 addition 5.)
 
