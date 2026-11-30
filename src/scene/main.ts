@@ -11,6 +11,7 @@ import { LIVE_FLAME_LIMIT, pickFlameLights, type FlamePlacement } from './flame-
 import { DEFAULT_SHADOW_MAP_SIZE, PHONE_PRESET, isLowEndPhone } from './phone-preset.js';
 import { InstancedSet } from '../apk3d/stage/instanced.js';
 import { withSignLanguage } from './sign-language.js';
+import { keyLightPosition, type LightGroup } from './key-light.js';
 import { oldOakClearingPlaces } from '../../scenes/old-oak-clearing.js';
 import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
 import { villagePlaces } from '../../scenes/village.js';
@@ -128,7 +129,8 @@ scene.add(
       : new THREE.HemisphereLight(0xd7ecff, 0xb49a72, 1.2),
 );
 const sun = new THREE.DirectionalLight(dark ? 0xffe2b8 : bright ? 0xfff1dc : interior ? 0xffd9a8 : 0xfff3df, dark ? 2.2 : bright ? 2.2 : interior ? 2.6 : 2.0);
-sun.position.set(...((dark ? [-5, 46, -3] : bright ? [-14, 26, 19] : interior ? [14, 30, 20] : [-22, 32, -14]) as [number, number, number]));
+const lightGroup: LightGroup = dark ? 'dark' : bright ? 'bright' : interior ? 'interior' : 'outdoor';
+sun.position.set(...keyLightPosition(sceneName, lightGroup));
 sun.castShadow = true;
 sun.shadow.mapSize.set(lowEnd ? PHONE_PRESET.shadowMapSize : DEFAULT_SHADOW_MAP_SIZE, lowEnd ? PHONE_PRESET.shadowMapSize : DEFAULT_SHADOW_MAP_SIZE);
 sun.shadow.camera.left = -26;

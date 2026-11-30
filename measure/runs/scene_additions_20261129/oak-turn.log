@@ -1,0 +1,35 @@
+# Oak clearing key light — Phase 3 task 2 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Astra Chibi Quest item 6.
+- Rules held: no paid generation, no new public claim, no map source edit.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Key light for `forest` | Astra Chibi Quest item 6 | new `src/scene/key-light.ts` with one per-scene override |
+| Other light groups | existing viewer | unchanged: dark, bright, interior, and outdoor |
+| New assets | none | the change is a light position only |
+
+The old oak stands at (-2.5, -3.5), west of the trail bend near (-1, -1) and (3, -1). The old
+outdoor key at [-22, 32, -14] cast the crown shadow south-east across the bend. The new key at
+[22, 32, -14] casts it south-west, beside the trail.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| heavy-run vite + `shoot-map.mjs` before the change | 0 | one browser job, `timeout -k 10 300`, trap kill |
+| heavy-run vite + `shoot-map.mjs` after the change | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Render evidence
+
+- Before: `measure/runs/scene_additions_20261129/oak/oak-before.png` — the crown shadow lies across
+  the lighter trail bend.
+- After: `measure/runs/scene_additions_20261129/oak/oak-after.png` — the crown shadow falls to the
+  south-west of the oak, clear of the tan trail; the trunk stays dark against the lighter path.
+- Both shots use `scene=forest&clean&az=0&el=45&dist=34&tx=0&ty=0&tz=0` at 1200x800.
+- `tests/key-light.test.ts` checks the new key and the unchanged group keys.
