@@ -1,0 +1,45 @@
+# Hand-washing area — Phase 1 task 5 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Astra Chibi Sprouts top 5 addition 4.
+- Rules held: no Thai text, no student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Child-height basin | Astra addition 4 | new `storytime-handwash-basin`; built `wash-basin` is a 0.2 m tub |
+| Tap | Astra addition 4 | new `storytime-tap`, a separate countable prop |
+| Soap | Astra addition 4 | new `storytime-soap`, a separate countable prop with no label |
+| Towel | Astra addition 4 | reused built `towel-rack` and `towel-stack` |
+| Room shell and step | built Sprouts kit | reused `storytime-room-floor`, `storytime-pastel-wall`, `storytime-green-door`, `storytime-low-chair` |
+
+Generator: `scripts/design-storytime-handwash.mjs` writes `scenes/maps/storytime-handwash.ts`
+and `docs/storytime-handwash.md`.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-storytime-handwash.mjs` | 0 | 19 places |
+| `./forge render <name> --fast` for the three new assets | 0 | shape iteration |
+| `./forge all <name>` for the three new assets | 0 | final GLB, render, sprite preview |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+All heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Iterations and the largest differences
+
+1. The first soap placement put the bottle in mid-air beside the basin. Moved it onto the basin rim.
+2. The tap handle floated just above the post. Lowered it onto the post.
+3. The first camera left the four named objects small in a large empty room. Moved the camera closer
+   and aimed it at the basin and the towel rack.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/handwash/handwash.png` (1200x800, az 0, el 10,
+  dist 6, tx -0.5, ty 1.0, tz -2.6). Basin, tap, soap, and towel read as four separate objects.
+  No actor, face, text, flag, or royal image.
+- Asset renders: `out/storytime-handwash-basin/render.png`, `out/storytime-tap/render.png`,
+  `out/storytime-soap/render.png`.
+- 128 px sprite previews read for all three new assets.
