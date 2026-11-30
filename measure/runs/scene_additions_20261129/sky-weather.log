@@ -1,0 +1,70 @@
+# Sky and weather set — Phase 1 task 1 evidence
+
+- Date: 2026-11-30.
+- Worktree: /home/daniebo/Desktop/forge-worktrees/scene-additions, branch `scene-additions`, base db9d528.
+- Board commit on master: db9d528 (card and task set to [~], explicit paths).
+- Source: Fable and Astra reviews of 2026-11-29; `docs/storytime-settings.md`; `docs/storytime-song.md`;
+  `docs/fantasy-world-asset-catalog.tsv` (rain-drop P3 effect); catalog hill-slope and built sun,
+  cloud, kite, puddle.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Gradient sky dome | Fable Chibi Sprouts item 8 | three new domes, one shared builder |
+| Low hill line | Fable Chibi Sprouts item 8 | one new soft green ridge (hill-slope has a soil band) |
+| Sun, cloud, kite, puddle | built props named in the reviews and `storytime-song.md` | reused, not rebuilt |
+| Rain | catalog `fx-geometry/environment/rain-drop`, not built | new `storytime-rain` |
+| Moon, stars | lessons named in the two reviews, not built | new `storytime-moon`, `storytime-stars` |
+
+No paid image call. No Thai text, student face, or royal image in any set.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `git commit -m "docs(scene_additions_20261129): start Phase 1 sky and weather task" -- measure/tracks.md measure/tracks/scene_additions_20261129/plan.md` | 0 | db9d528 on master |
+| `git worktree add -b scene-additions /home/daniebo/Desktop/forge-worktrees/scene-additions master` | 0 | isolated branch |
+| baseline `tsc --noEmit` | 2 | 53 errors, all pre-existing (TD-35 to TD-39) |
+| baseline `vitest run tests/song-room-filter.test.ts` | 0 | 1 file, 7 tests |
+| `./forge render <name> --fast` for the seven new assets | 0 | shape iteration, output below |
+| `node scripts/design-storytime-sky.mjs` | 0 | four generated maps plus `docs/storytime-sky-set.md` |
+| `heavy-run.sh -c 'bash /tmp/opencode/scene-additions-shots.sh'` | 0 | one job: vite, four scene shots, trap kill |
+| `./forge all <name>` for the seven new assets | 0 | final GLB, render, sprites |
+| `vitest run tests/storytime-sky-set.test.ts tests/song-room-filter.test.ts` | 0 | 2 files, 16 tests |
+| final `tsc --noEmit` | 2 | 53 errors, new errors 0 (same set as baseline) |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` with `timeout -k 10 900`; the browser shot used `timeout -k 10 300`.
+
+## Iterations and the largest differences
+
+1. The first domes went brown at the horizon under the warm hemisphere light. Added an emissive lift
+   to the shared dome body; the vertex-colour gradient now reads as pastel.
+2. The first moon had craters that stuck out as beads. Replaced them with `paintWhere` stencils.
+3. The first hill line reused `hill-slope` tiles and showed a dark soil band. Built one soft green
+   ridge instead.
+4. Stars and clouds vanished behind the dome's outer surface, which reaches z = -6. Moved the ridge
+   and every prop in front of it and scaled the ridge down to a horizon line.
+5. The sunny shot showed a hard shadow blotch on the ridge. Added the sky assets to the viewer's flat
+   set and made every piece of a `storytime-sky-*` map flat, in both `src/scene/main.ts` and
+   `src/song/main.ts`. Added `ty` to the scene camera query so the song sky key can be reviewed.
+
+## Render evidence
+
+- Asset renders: `out/storytime-sky-day/render.png`, `out/storytime-sky-overcast/render.png`,
+  `out/storytime-sky-night/render.png`, `out/storytime-hill-line/render.png`,
+  `out/storytime-rain/render.png`, `out/storytime-moon/render.png`, `out/storytime-stars/render.png`.
+- Sprite previews read at 128 px: `out/storytime-moon/sprites/preview.png`,
+  `out/storytime-stars/sprites/preview.png`, `out/storytime-rain/sprites/preview.png`.
+- Final scene shots (1200x800, camera az 0, el -25, dist 3, ty 2.2):
+  `measure/runs/scene_additions_20261129/sky/sunny.png`,
+  `measure/runs/scene_additions_20261129/sky/cloudy.png`,
+  `measure/runs/scene_additions_20261129/sky/rainy.png`,
+  `measure/runs/scene_additions_20261129/sky/night.png`.
+- Visual verdict: sunny sun and night moon with stars fill about a third of the frame; the three
+  clouds, the rain shafts, and the low green ridge read at 1200x800. The ridge and sky use no text,
+  face, or royal image.
+
+Logs: `/tmp/opencode/scene-additions-baseline-tsc.log`,
+`/tmp/opencode/scene-additions-final-tsc.log`,
+`/tmp/opencode/scene-additions-final-tests.log`.

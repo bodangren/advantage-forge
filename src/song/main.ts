@@ -20,7 +20,8 @@ import { songRoomPlaces, songStageProps } from './room-filter.js';
 import '../scene/hamlet.css';
 
 const MAPS = import.meta.glob('../../scenes/maps/*.ts') as Record<string, () => Promise<{ places: () => Place[] }>>;
-const FLAT = new Set(['floor', 'floor-cracked', 'wood-floor', 'rug', 'meadow-ground', 'dirt-ground', 'grass-ground', 'sand-ground', 'storytime-sun-patch']);
+const FLAT = new Set(['floor', 'floor-cracked', 'wood-floor', 'rug', 'meadow-ground', 'dirt-ground', 'grass-ground', 'sand-ground', 'storytime-sun-patch',
+  'storytime-sky-day', 'storytime-sky-overcast', 'storytime-sky-night', 'storytime-hill-line', 'storytime-rain', 'storytime-moon', 'storytime-stars']);
 
 const params = new URLSearchParams(location.search);
 const portrait = params.has('portrait');
@@ -149,7 +150,7 @@ async function buildRoom(name: string): Promise<string[]> {
       missing.add(place.asset);
       continue;
     }
-    const object = instance(source.scene, FLAT.has(place.asset));
+    const object = instance(source.scene, FLAT.has(place.asset) || name.startsWith('storytime-sky-'));
     object.position.set(place.at[0], place.at[1], place.at[2]);
     object.rotation.y = THREE.MathUtils.degToRad(place.yaw ?? 0);
     if (place.scale !== undefined && place.scale !== 1) object.scale.setScalar(place.scale);

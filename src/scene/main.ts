@@ -48,7 +48,16 @@ const FLAT = new Set([
   'meadow-ground',
   'snow-ground',
   'marsh-ground',
+  // The weather set is a backdrop: it must not cast hard shadows onto itself or the cast.
+  'storytime-sky-day',
+  'storytime-sky-overcast',
+  'storytime-sky-night',
+  'storytime-hill-line',
+  'storytime-rain',
+  'storytime-moon',
+  'storytime-stars',
 ]);
+let activeFlat: ReadonlySet<string> = FLAT;
 
 const params = new URLSearchParams(location.search);
 const sceneName = params.get('scene') ?? 'hamlet';
@@ -241,7 +250,7 @@ function addPlace(source: THREE.Object3D, place: Place): void {
       if (node instanceof THREE.Mesh && node.name === 'grass') node.visible = false;
     });
   }
-  const flat = FLAT.has(place.asset);
+  const flat = activeFlat.has(place.asset);
   object.traverse((node) => {
     if (!(node instanceof THREE.Mesh)) return;
     node.castShadow = !flat;
@@ -266,7 +275,7 @@ function frame(azimuth: number, elevation: number, distance: number, target: THR
 const hamletArrival = sceneName === 'hamlet';
 const target = new THREE.Vector3(
   Number(params.get('tx') ?? (hamletArrival ? -1.2 : 0)),
-  0.2,
+  Number(params.get('ty') ?? 0.2),
   Number(params.get('tz') ?? (hamletArrival ? 3 : 1)),
 );
 const views: Record<string, () => void> = {
@@ -297,6 +306,8 @@ async function build(): Promise<void> {
                 ? blacksmithShopPlaces()
                 : chibiQuestPlaces();
   const names = [...new Set(places.map((place) => place.asset))];
+  // A sky shot is a still backdrop: nothing in it should cast a hard shadow onto the ridge.
+  activeFlat = sceneName.startsWith('storytime-sky-') ? new Set([...FLAT, ...names]) : FLAT;
   await Promise.all(names.map((name) => loadAsset(name)));
   // Repeated static scenery is instanced by geometry and material. Skinned figures,
   // stepping stones with per-instance edits and ?instanced=0 stay as separate objects.
@@ -311,7 +322,7 @@ async function build(): Promise<void> {
         const source = cache.get(asset);
         return source ? ({ scene: source } as unknown as import('three/addons/loaders/GLTFLoader.js').GLTF) : undefined;
       },
-      FLAT,
+      activeFlat,
     );
     set.group.traverse((node) => {
       if (node instanceof THREE.InstancedMesh) {
