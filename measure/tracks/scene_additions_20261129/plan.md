@@ -55,8 +55,12 @@ execution status.
 
 ## Phase 2: The Quest places
 
-- [ ] Task: Build the world map hub. The hub holds 8 to 10 landmark nodes and the paths between them.
+- [x] Task: Build the world map hub. The hub holds 8 to 10 landmark nodes and the paths between them.
   (Fable, Chibi Quest top 5 addition 1.)
+  - Commit: `147b36d` on `scene-additions`. No new asset was needed; every component was built.
+  - Render: `measure/runs/scene_additions_20261129/hub/hub.png`.
+  - Evidence: `measure/runs/scene_additions_20261129/world-hub.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 - [ ] Task: Build the hero's home. The home holds a bedroom, a kitchen corner, and a sitting corner.
   It is the start area and the avatar room. (Fable, Chibi Quest top 5 addition 2.)
 - [ ] Task: Build the farmyard. The yard holds pens, a vegetable garden, and a pond. It holds the
