@@ -30,9 +30,14 @@ execution status.
     plus `out/<asset>/sprites/preview.png` for each new asset.
   - Evidence: `measure/runs/scene_additions_20261129/school-gate.log`; focused tests pass and the
     typecheck shows no new error against the baseline.
-- [ ] Task: Build the school health room. The room holds a bed, a wash basin, the built
+- [x] Task: Build the school health room. The room holds a bed, a wash basin, the built
   `storytime-nurse-cap`, and the built `storytime-first-aid-box`. (Fable, Chibi Sprouts top 5
   addition 4; Astra, Chibi Sprouts top 5 addition 2.)
+  - Commit: `1b0c27a` on `scene-additions`.
+  - Render: `measure/runs/scene_additions_20261129/health/health.png` and
+    `out/<asset>/render.png` plus `out/<asset>/sprites/preview.png` for each new asset.
+  - Evidence: `measure/runs/scene_additions_20261129/health-room.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 - [ ] Task: Build the kindergarten zones. The zones hold a lunch table and a dress-up corner with a
   mirror. (Fable, Chibi Sprouts top 5 addition 2.)
 - [ ] Task: Build the hand-washing area. The area holds a child-height basin, a tap, soap, and a
