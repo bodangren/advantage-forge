@@ -79,8 +79,13 @@ execution status.
   - Render: `measure/runs/scene_additions_20261129/clinic/clinic.png`.
   - Evidence: `measure/runs/scene_additions_20261129/healer-clinic.log`; focused tests pass and the
     typecheck shows no new error against the baseline.
-- [ ] Task: Build the village green. The green holds a bandstand, benches, a kite field, a ball game
+- [x] Task: Build the village green. The green holds a bandstand, benches, a kite field, a ball game
   corner, and festival stalls. (Fable, Chibi Quest top 5 addition 5.)
+  - Commit: `d03d127` on `scene-additions`.
+  - Render: `measure/runs/scene_additions_20261129/green/green.png` and
+    `out/quest-bandstand/render.png` plus its 128 px sprite preview.
+  - Evidence: `measure/runs/scene_additions_20261129/village-green.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 
 ## Phase 3: The navigation fixes
 
