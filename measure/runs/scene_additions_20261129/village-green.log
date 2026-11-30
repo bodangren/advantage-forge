@@ -1,0 +1,47 @@
+# Village green — Phase 2 task 5 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Fable Chibi Quest top 5 addition 5.
+- Rules held: no Thai text, no avatar or student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Bandstand | Fable Chibi Quest addition 5 | new simple `quest-bandstand`; built `dome-pavilion` is a palace landmark |
+| Benches | Fable addition 5 | reuse built `bench` at the bandstand and the kite field |
+| Kite field | Fable addition 5 | reuse built `kite` props at scale 1.4 |
+| Ball corner | Fable addition 5 | reuse built `ball` props at scale 2 with a `banner` marker |
+| Festival stalls | Fable addition 5 | reuse built `shop-stall` props |
+| Paths and sign | built kit | reuse grass-ground, footpath-straight, signpost |
+| New assets | one | `quest-bandstand`; everything else was already built |
+
+Generator: `scripts/design-quest-green.mjs` writes `scenes/maps/quest-village-green.ts` and
+`docs/quest-village-green.md`.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-quest-green.mjs` | 0 | 236 places |
+| `./forge render quest-bandstand --fast` (three iterations) | 0 | final mesh 5,248 triangles |
+| `./forge all quest-bandstand` | 0 | final GLB, render, sprite preview |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Iterations and the largest differences
+
+1. The first bandstand deck used detail 0.008 and produced a 1.0 million triangle mesh and a 30 MB
+   GLB. Raised the detail to 0.03; the deck is now 390 triangles.
+2. The first pitched roof used a revolved profile that meshed with surface artefacts. Replaced it
+   with a soft domed roof; the render is clean.
+3. The overview camera at el 52 reads all four zones and the stall row in one frame.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/green/green.png` (1200x800, az 0, el 52, dist 40).
+  The bandstand, benches, kites, balls, banner, and four stalls all read. No avatar, face, text, or
+  royal image.
+- Asset render: `out/quest-bandstand/render.png`.
+- 128 px sprite preview read: `out/quest-bandstand/sprites/preview.png`.
