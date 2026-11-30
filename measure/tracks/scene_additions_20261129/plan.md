@@ -45,8 +45,13 @@ execution status.
     `out/storytime-dressup-corner/render.png` plus its 128 px sprite preview.
   - Evidence: `measure/runs/scene_additions_20261129/kindergarten.log`; focused tests pass and the
     typecheck shows no new error against the baseline.
-- [ ] Task: Build the hand-washing area. The area holds a child-height basin, a tap, soap, and a
+- [x] Task: Build the hand-washing area. The area holds a child-height basin, a tap, soap, and a
   towel. (Astra, Chibi Sprouts top 5 addition 4.)
+  - Commit: `251edf8` on `scene-additions`.
+  - Render: `measure/runs/scene_additions_20261129/handwash/handwash.png` and `out/<asset>/render.png`
+    plus 128 px sprite previews for the three new assets.
+  - Evidence: `measure/runs/scene_additions_20261129/handwash.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 
 ## Phase 2: The Quest places
 
