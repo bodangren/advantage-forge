@@ -1558,6 +1558,12 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
 | Cover | The kit turn cover fills the viewport, names the turn for screen readers, pauses the game, and keeps every control under it inert. | Same. |
 | Resume | Rotating back to a playable size hides the cover, restores input, and places tags as a fresh mount. | Same. |
 
+- [~] Task: Stop mounted browser games before view-test page close (Red). Test-only remediation after the PM load stop on 2026-11-30. Owned paths: the Playwright view tests under `tests/games/magic-defense/`, their test-owned teardown helper, and this plan. No production file changes. Role base `45ad06a78a353b4067cf72be3fd5c0fceabe8967`; phase base `8e5e893dba276cd65b2294eaaeb61e96314bc506`.
+  Inventory the rail browser harnesses and `views-regress.test.ts`. Use the host's supported navigation to destroy each mounted game. Stop the shared three.js stage through `Stage3D.pause()`, which calls `renderer.setAnimationLoop(null)`. Close every page in `finally` or `afterEach`. Keep one live mount and bounded waits. Prove the cleanup contract with a static test before any browser run.
+  - Static inventory (2026-11-30): `views-rail-tall-card.test.ts`, `views-rail-scene.test.ts`, `views-rail-scroll.test.ts`, and `views-rail-2d.test.ts` open Playwright pages. The first three close pages without first unmounting the game. The scroll and 2D files keep a shared page until `afterAll`. `views-rail-frame-unit.test.ts` and `views-regress.test.ts` use no browser and need no browser-loop change.
+  - Animation owner: the host owns the mounted game and calls `MountedGame.destroy()`. The three.js factory then clears the shared stage and resumes it for the lobby. The Phaser factory destroys the Phaser game. `Stage3D.pause()` is the supported call that executes `renderer.setAnimationLoop(null)`.
+  - Red command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1'`. Exit code: 1. `Test Files: 1 failed (1)`. `Tests: 4 failed, 2 passed (6)`. Every failure is an `AssertionError` in the static teardown contract. No browser run occurred.
+
 - [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
