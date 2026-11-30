@@ -22,9 +22,14 @@ execution status.
     `out/<asset>/sprites/preview.png` for each new asset.
   - Evidence: `measure/runs/scene_additions_20261129/sky-weather.log`; focused tests pass and the
     typecheck shows no new error against the baseline recorded there.
-- [ ] Task: Build the school gate and the bus stop. The set holds a gate, a footpath, a shelter, and
+- [x] Task: Build the school gate and the bus stop. The set holds a gate, a footpath, a shelter, and
   the built `storytime-school-bus`. The bus scales to about 3 for a street shot. (Fable, Chibi Sprouts
   top 5 addition 3; Astra, Chibi Sprouts top 5 addition 1.)
+  - Commit: `fdba6c8` on `scene-additions`.
+  - Render: `measure/runs/scene_additions_20261129/school/street.png` and `out/<asset>/render.png`
+    plus `out/<asset>/sprites/preview.png` for each new asset.
+  - Evidence: `measure/runs/scene_additions_20261129/school-gate.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 - [ ] Task: Build the school health room. The room holds a bed, a wash basin, the built
   `storytime-nurse-cap`, and the built `storytime-first-aid-box`. (Fable, Chibi Sprouts top 5
   addition 4; Astra, Chibi Sprouts top 5 addition 2.)
