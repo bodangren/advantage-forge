@@ -98,7 +98,12 @@ execution status.
   - Evidence: `measure/runs/scene_additions_20261129/sign-language.log`; the map sources stay
     untouched and the transform runs in `src/scene/main.ts`. Focused tests pass and the typecheck
     shows no new error against the baseline.
-- [ ] Task: Rotate the key light at the oak clearing in `scenes/old-oak-clearing.ts`. The tree shadow
+- [x] Task: Rotate the key light at the oak clearing in `scenes/old-oak-clearing.ts`. The tree shadow
   falls beside the trail, not on it. (Astra, Chibi Quest item 6.)
+  - Commit: `e3f841e` on `scene-additions`. No new asset was needed.
+  - Render: `measure/runs/scene_additions_20261129/oak/oak-before.png` and `oak-after.png`.
+  - Evidence: `measure/runs/scene_additions_20261129/oak-turn.log`; the map source stays untouched
+    and the key position comes from `src/scene/key-light.ts`. Focused tests pass and the typecheck
+    shows no new error against the baseline.
 - [ ] Task: Frame the vault entrance and the arena floor. The vault entrance frames on entry. The
   arena rubble and traps move to the perimeter. (Astra, Chibi Quest items 4 and 5.)
