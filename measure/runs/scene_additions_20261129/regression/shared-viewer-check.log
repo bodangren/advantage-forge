@@ -1,0 +1,28 @@
+# Shared viewer regression check for task 1
+
+Date: 2026-11-30. Question: do the task 1 edits to `src/scene/main.ts` and `src/song/main.ts`
+change any existing Sprouts song still or Quest map render?
+
+## Method
+
+Four heavy-run jobs, one browser at a time, each with `HEAVY_MIN_AVAIL_MB=1500` and
+`timeout -k 10 900`; the browser step used `timeout -k 10 300`. For the "before" renders the two
+source files were replaced with the versions at `db9d528` (the board start commit, before task 1).
+A shell trap restored the committed task 1 files after every job. Both source files were verified
+restored (`activeFlat` present) after each job. The worktree is clean.
+
+| Render | Before | After | Result |
+| --- | --- | --- | --- |
+| Quest `meadow` map, `hamlet.html?scene=meadow&clean&az=0&el=18&dist=28&tx=0&tz=1`, 1200x800 | `meadow-before.png` | `meadow-after.png` | byte identical |
+| Sprouts week 1 classroom song still at t=0, `song-record.ts stills` | `song-classroom-before.png` | `song-classroom-after.png` | byte identical |
+
+## Hashes (sha256)
+
+- `meadow-before.png` = `f2344bc0038e99b221f15ede95ae803887375d2e38feacf3cb2d024b93f6c1e0`
+- `meadow-after.png`  = `f2344bc0038e99b221f15ede95ae803887375d2e38feacf3cb2d024b93f6c1e0`
+- `song-classroom-before.png` = `f7934ed043b85027e26cd2a067c5c9b2b17a96da00bcdba89d0e065687df03a1`
+- `song-classroom-after.png`  = `f7934ed043b85027e26cd2a067c5c9b2b17a96da00bcdba89d0e065687df03a1`
+
+`cmp -s` returned 0 for both pairs. No existing song or map render changes. No fix or opt-in is
+needed: for non-sky scenes `activeFlat` equals the original `FLAT`, `ty` defaults to the original
+0.2, and the added flat-set names belong only to the new sky assets.
