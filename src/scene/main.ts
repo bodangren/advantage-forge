@@ -22,7 +22,9 @@ const NEW_MAPS = import.meta.glob('../../scenes/maps/*.ts') as Record<string, ()
 const NEW_DARK = new Set(['crypt', 'crystal-cave', 'labyrinth', 'mine', 'boss-arena', 'treasure-vault', 'catacombs', 'tomb', 'sewer', 'ice-cave', 'lava-cave', 'mausoleum', 'prison', 'cave', 'underground-city']);
 const NEW_INTERIOR = new Set(['library', 'alchemy-lab', 'inn', 'arcane-sanctum', 'wizard-tower', 'throne-room', 'portal-chamber', 'apothecary', 'armory', 'temple', 'guild-hall', 'bakery', 'general-store', 'warehouse', 'school', 'cathedral', 'archive', 'bank', 'bathhouse', 'courthouse', 'theater', 'classroom']);
 // Day rooms use the bright backdrop. The sanctum, the wizard tower and the portal chamber stay dark.
-const BRIGHT_ROOMS = new Set(['school', 'bakery', 'general-store', 'library', 'inn', 'bank', 'guild-hall', 'theater', 'courthouse', 'bathhouse', 'archive', 'warehouse']);
+const BRIGHT_ROOMS = new Set(['school', 'bakery', 'general-store', 'library', 'inn', 'bank', 'guild-hall', 'theater', 'courthouse', 'bathhouse', 'archive', 'warehouse',
+  // New Sprouts rooms use the same bright interior light as the Thai classroom.
+  'storytime-school-health', 'storytime-kindergarten', 'storytime-handwash']);
 
 const FLAT = new Set([
   'grass-ground',
