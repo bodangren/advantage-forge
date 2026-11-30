@@ -150,7 +150,7 @@ async function buildRoom(name: string): Promise<string[]> {
       missing.add(place.asset);
       continue;
     }
-    const object = instance(source.scene, FLAT.has(place.asset) || name.startsWith('storytime-sky-'));
+    const object = instance(source.scene, FLAT.has(place.asset) || name.startsWith('storytime-'));
     object.position.set(place.at[0], place.at[1], place.at[2]);
     object.rotation.y = THREE.MathUtils.degToRad(place.yaw ?? 0);
     if (place.scale !== undefined && place.scale !== 1) object.scale.setScalar(place.scale);

@@ -1,0 +1,54 @@
+# School gate and bus stop — Phase 1 task 2 evidence
+
+- Date: 2026-11-30. Branch `scene-additions` at the base commit after task 1.
+- Source: Fable Chibi Sprouts top 5 addition 3; Astra Chibi Sprouts top 5 addition 1;
+  `docs/storytime-settings.md` (street reserved for a second batch).
+- Rules held: no Thai text, no student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| School gate | Fable addition 3 | new pastel open gate `storytime-school-gate`; built `gate` is a dungeon portcullis |
+| Bus shelter | Fable addition 3, Astra addition 1 | new pastel `storytime-bus-shelter`; no built shelter exists |
+| Raised curb | Astra addition 1 | new pale block `storytime-curb` |
+| Yellow school bus | built `storytime-school-bus` | reused at scale 3 |
+| Bench, bush | built `bench`, `bush-lite` | reused |
+| Ridge | built `storytime-hill-line` | reused |
+| Ground and sky | new this task | `storytime-street-ground` and `storytime-backdrop-day`; tiled ground and the curved dome showed seams and an edge in the first render |
+
+Generator: `scripts/design-storytime-school.mjs` writes `scenes/maps/storytime-school-street.ts`
+and `docs/storytime-school-street.md`. Edit the generator, not the map.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-storytime-school.mjs` | 0 | 18 places |
+| `./forge render <name> --fast` for the five new assets | 0 | shape iteration |
+| `./forge all <name>` for the five new assets | 0 | final GLB, render, sprite preview |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+All heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Iterations and the largest differences
+
+1. The first camera put the viewer below the street: the bus filled the frame and the gate was hidden.
+   Raised the camera (positive elevation) and moved the gate and shelter apart.
+2. Tiled `meadow-ground` and `footpath-straight` pieces showed dark seams and a soil edge. Replaced
+   the whole grid with one pastel `storytime-street-ground` with painted sand strips as geometry.
+3. The curved sky dome showed a bright arc in the wide shot. Replaced it with one flat
+   `storytime-backdrop-day` panel. Its bottom edge then showed as a pale band; the panel now reaches
+   below the ground and above the frame, and the seam is gone.
+4. A stray kite floated in the upper left of the first street render. Removed it.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/school/street.png` (1200x800, az 15, el 22,
+  dist 26, tx 0, ty 1.2, tz 0). The gate, the bus at scale 3, the open door side, the shelter with
+  its bench, the curb, and the pale path all read in one frame. No text, face, or royal image.
+- Asset renders: `out/storytime-school-gate/render.png`, `out/storytime-bus-shelter/render.png`,
+  `out/storytime-curb/render.png`, `out/storytime-backdrop-day/render.png`,
+  `out/storytime-street-ground/render.png`.
+- Sprite previews read at 128 px: `out/storytime-school-gate/sprites/preview.png`,
+  `out/storytime-bus-shelter/sprites/preview.png`.

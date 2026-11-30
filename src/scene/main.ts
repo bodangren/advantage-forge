@@ -307,7 +307,7 @@ async function build(): Promise<void> {
                 : chibiQuestPlaces();
   const names = [...new Set(places.map((place) => place.asset))];
   // A sky shot is a still backdrop: nothing in it should cast a hard shadow onto the ridge.
-  activeFlat = sceneName.startsWith('storytime-sky-') ? new Set([...FLAT, ...names]) : FLAT;
+  activeFlat = sceneName.startsWith('storytime-') ? new Set([...FLAT, ...names]) : FLAT;
   await Promise.all(names.map((name) => loadAsset(name)));
   // Repeated static scenery is instanced by geometry and material. Skinned figures,
   // stepping stones with per-instance edits and ?instanced=0 stay as separate objects.
