@@ -61,9 +61,14 @@ Commit by explicit path. Other sessions share this checkout and the git index.
   Result: exit 0; 0 failed files, 270 passed files, 4 skipped files; 0 failed tests, 3761 passed,
   38 skipped, 3799 total; 284.36 s. No new failure. The suite is green with nine visible skips
   that name TD-40 and TD-69.
-- [~] Task: Close the card. Move it to `measure/archive/`. Add its line under
+- [x] Task: Close the card. Move it to `measure/archive/`. Add its line under
   `## Archived Tracks` in `measure/tracks.md`. Run `./measure/generate.sh` and
   `./measure/doctor.sh`. Commit by explicit path.
+  Commits: `af17b879` (archive move, registry line, debt links) and `64916504` (old path removed).
+  Paths: `measure/archive/test_drift_master_20261130/`, `measure/tracks.md`, `measure/tech-debt.md`.
+  `./measure/generate.sh` exits 0 and prints "Generated 4 Measure facts"; `./measure/doctor.sh`
+  exits 0 and prints "Measure doctor found no structural errors". The generated files have no
+  diff from this card.
 
 ## Evidence
 
