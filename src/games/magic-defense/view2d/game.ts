@@ -18,9 +18,11 @@ import {
   Card2D,
   fitGameSize,
   popup,
+  readCanvasGeometry,
   registerSheetAnimations,
   StatusBar2D,
   textureKeyOf,
+  type CanvasGeometry,
   type FigureSource,
   type Rect,
 } from '../../../apk3d/view2d/index.js';
@@ -98,6 +100,39 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
 
   function create(this: Phaser.Scene): void {
     const scene = this;
+    const canvasParent = scene.game.canvas.parentElement ?? document.body;
+    if (getComputedStyle(canvasParent).position === 'static') canvasParent.style.position = 'relative';
+    /**
+     * The Phaser scene fills its live layer. Resize the rendering buffer to that
+     * CSS rect instead of stretching a fixed buffer over it.
+     */
+    const resizeCanvas = (): CanvasGeometry => {
+      const parentRect =
+        typeof canvasParent.getBoundingClientRect === 'function'
+          ? canvasParent.getBoundingClientRect()
+          : null;
+      const width = Math.max(1, Math.round(parentRect?.width || scene.scale.width));
+      const height = Math.max(1, Math.round(parentRect?.height || scene.scale.height));
+      if (
+        typeof scene.scale.resize === 'function' &&
+        (scene.scale.width !== width || scene.scale.height !== height)
+      )
+        scene.scale.resize(width, height);
+      const style = (scene.game.canvas as { style?: CSSStyleDeclaration }).style;
+      if (style) {
+        style.position = 'absolute';
+        style.left = '0';
+        style.top = '0';
+        style.width = `${width}px`;
+        style.height = `${height}px`;
+        style.margin = '0';
+        style.marginLeft = '0';
+        style.marginTop = '0';
+        style.display = 'block';
+      }
+      return readCanvasGeometry(scene);
+    };
+    resizeCanvas();
     const { width: W, height: H } = scene.scale;
     const portrait = H > W;
     for (const id of needed) registerSheetAnimations(scene.anims, edition, id);
@@ -109,24 +144,11 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       : { x: 0, y: top, width: W * 0.5, height: H - top };
     const cardArea = (): Rect => {
       const { width, height } = scene.scale;
-      /*
-       * Phaser keeps a portrait drawing buffer and fits it inside the display layer.
-       * The displayed aspect, not the buffer aspect, decides where the paper sits.
-       * Read the layer canvas (the same box the view uses to map game units to CSS
-       * px), with the window as a fallback for a fake DOM.
-       */
-      const shown =
-        typeof document !== 'undefined' && typeof document.querySelector === 'function'
-          ? document.querySelector('canvas')?.getBoundingClientRect()
-          : undefined;
-      const cssW =
-        shown && shown.width > 0 ? shown.width : typeof window !== 'undefined' ? window.innerWidth : width;
-      const cssH =
-        shown && shown.height > 0
-          ? shown.height
-          : typeof window !== 'undefined'
-            ? window.innerHeight
-            : height;
+      // The live canvas aspect decides where the paper sits. The same mapping
+      // reads the drawn chips, native buttons, stage, and missile badges.
+      const geometry = readCanvasGeometry(scene);
+      const cssW = geometry.width;
+      const cssH = geometry.height;
       if (cssH >= cssW) return { x: 10, y: height * 0.5, width: width - 20, height: height * 0.5 - 10 };
       /*
        * Landscape: the rail is the right column of the displayed viewport. Keep
@@ -166,31 +188,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
 
     // ---------------------------------------------------------------- HUD
     const status = new StatusBar2D(scene, t('place'));
-    // Native DOM buttons over the canvas: keyboard-focusable, named from the game catalog,
-    // and sized in CSS pixels so the FIT scale cannot shrink them on a phone.
-    const canvasParent = scene.game.canvas.parentElement ?? document.body;
-    if (getComputedStyle(canvasParent).position === 'static') canvasParent.style.position = 'relative';
-    /*
-     * The live Phaser canvas is FIT-centered inside the game layer. Rotation can leave it
-     * small and off to the side, while the hidden 3D stage canvas still spans the layer.
-     * Stretch the Phaser canvas over the whole layer so its box is the one the rail, the
-     * card, and the badges share. Reapply after each Phaser scale refresh.
-     */
-    const gameCanvas = scene.game.canvas;
-    const fillGameCanvas = (): void => {
-      // A structural fake DOM supplies a canvas with no style; there is nothing to stretch.
-      const style = (gameCanvas as { style?: CSSStyleDeclaration }).style;
-      if (!style) return;
-      if (style.position === 'absolute' && style.width === '100%' && style.height === '100%') return;
-      style.position = 'absolute';
-      style.left = '0';
-      style.top = '0';
-      style.width = '100%';
-      style.height = '100%';
-      style.display = 'block';
-      style.margin = '0';
-    };
-    fillGameCanvas();
+    // Native DOM buttons overlay the live canvas: keyboard-focusable, named from
+    // the game catalog, and sized in CSS pixels.
     const rail = new MeaningRail(canvasParent, canvasParent, t('missile'));
     const controls = document.createElement('div');
     controls.className = 'md2d-controls';
@@ -413,25 +412,23 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
       last = time;
       stage.update(dt);
-      // Read the live Phaser canvas and its current rendering size on every frame.
-      // Rotation resizes the scale manager, so the initial W/H and the first canvas
-      // in the document no longer describe where this scene actually draws.
-      fillGameCanvas();
-      const viewCanvas = scene.game.canvas;
-      const canvasRect = viewCanvas.getBoundingClientRect();
-      const parentRect = canvasParent.getBoundingClientRect();
-      const offsetX = canvasRect.left - parentRect.left;
-      const offsetY = canvasRect.top - parentRect.top;
-      const { width: renderW, height: renderH } = scene.scale;
-      const scaleX = canvasRect.width / Math.max(1, renderW);
-      const scaleY = canvasRect.height / Math.max(1, renderH);
-      const cssRect = (area: Rect): Rect => ({
-        ...area,
-        x: offsetX + area.x * scaleX,
-        y: offsetY + area.y * scaleY,
-        width: area.width * scaleX,
-        height: area.height * scaleY,
-      });
+      // Resize the buffer to the live layer, then use one mapping for the stage,
+      // drawn answer chips, native buttons, rail, and missile badges.
+      const geometry = resizeCanvas();
+      const canvasRect = geometry.rect;
+      if (!canvasRect) return;
+      const parentRect = geometry.parentRect ?? canvasParent.getBoundingClientRect();
+      const { offsetX, offsetY, scaleX, scaleY } = geometry;
+      const cssRect = (area: Rect): Rect => {
+        const at = geometry.toCss(area.x, area.y);
+        return {
+          ...area,
+          x: at.x,
+          y: at.y,
+          width: area.width * scaleX,
+          height: area.height * scaleY,
+        };
+      };
       const boxOf = (rect: DOMRect): Box => ({
         left: rect.left - parentRect.left,
         top: rect.top - parentRect.top,
@@ -462,9 +459,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
             bottom: (paper.box.y + paperHeight) * scaleY,
           }
         : null;
-      // The native answers are part of the rendered paper keep-out. A FIT canvas
-      // can leave them wider than the paper after a resize, so use their real box
-      // when the shared layout places the side rail column.
+      // The native answers are part of the rendered paper keep-out. Use their
+      // real box when the shared layout places the side rail column.
       const answerNodes =
         typeof document !== 'undefined' && typeof document.querySelectorAll === 'function'
           ? document.querySelectorAll<HTMLElement>('.apk2d-answer')
@@ -474,7 +470,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           const r = button.getBoundingClientRect();
           return r.width > 0 && r.height > 0 && getComputedStyle(button).display !== 'none';
         })
-        .map((button) => button.getBoundingClientRect().right);
+        .map((button) => button.getBoundingClientRect().right - canvasRect.left);
       const keepOut: Box | null = cardBox
         ? { ...cardBox, right: Math.max(cardBox.right, ...answerRights) }
         : null;
@@ -509,8 +505,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       for (const [id, label] of labels) {
         const at = stage.missilePoint(id);
         if (at) {
-          const x = Math.max(sceneBox.left + 14, Math.min(sceneBox.right - 14, offsetX + at.x * scaleX));
-          const y = Math.max(sceneBox.top + 14, Math.min(sceneBox.bottom - 14, offsetY + at.y * scaleY));
+          const css = geometry.toCss(at.x, at.y);
+          const x = Math.max(sceneBox.left + 14, Math.min(sceneBox.right - 14, css.x));
+          const y = Math.max(sceneBox.top + 14, Math.min(sceneBox.bottom - 14, css.y));
           anchors.set(id, { x, y });
         }
       }
@@ -558,14 +555,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           const maxX = sceneRect.x + sceneRect.width - half - 2;
           const minY = sceneRect.y + half + 2;
           const maxY = sceneRect.y + sceneRect.height - half - 2;
-          const x =
-            minX <= maxX
-              ? Math.max(minX, Math.min(maxX, offsetX + at.x * scaleX))
-              : sceneRect.x + sceneRect.width / 2;
-          const y =
-            minY <= maxY
-              ? Math.max(minY, Math.min(maxY, offsetY + at.y * scaleY))
-              : sceneRect.y + sceneRect.height / 2;
+          const css = geometry.toCss(at.x, at.y);
+          const x = minX <= maxX ? Math.max(minX, Math.min(maxX, css.x)) : sceneRect.x + sceneRect.width / 2;
+          const y = minY <= maxY ? Math.max(minY, Math.min(maxY, css.y)) : sceneRect.y + sceneRect.height / 2;
           label.style.left = `${x}px`;
           label.style.top = `${y}px`;
           label.style.visibility = '';
@@ -575,7 +567,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const hook: MagicDefense2DTest = {
       state: () => sim.state,
       card: () => ({ awaiting, targets: card.targets }),
-      size: () => ({ width: W, height: H }),
+      size: () => ({ width: scene.scale.width, height: scene.scale.height }),
       busy: () => player?.isBusy ?? false,
       dispatch: (command) => {
         if (!command || typeof command !== 'object' || !player || player.isBusy) return;

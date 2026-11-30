@@ -18,6 +18,55 @@ export interface Rect {
   height: number;
 }
 
+/** One live mapping from Phaser game coordinates to CSS pixels. */
+export interface CanvasGeometry {
+  rect: DOMRect | null;
+  parentRect: DOMRect | null;
+  width: number;
+  height: number;
+  renderWidth: number;
+  renderHeight: number;
+  scaleX: number;
+  scaleY: number;
+  offsetX: number;
+  offsetY: number;
+  toCss(x: number, y: number): { x: number; y: number };
+}
+
+/**
+ * Reads the current canvas box and rendering size. The 2D view, its drawn chips,
+ * and its native answer buttons all use this one mapping.
+ */
+export function readCanvasGeometry(scene: Phaser.Scene): CanvasGeometry {
+  const canvas = scene.game.canvas as
+    (HTMLCanvasElement & { getBoundingClientRect?: () => DOMRect }) | undefined;
+  const parent = canvas?.parentElement ?? (typeof document === 'undefined' ? null : document.body);
+  const rect = typeof canvas?.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : null;
+  const parentRect =
+    typeof parent?.getBoundingClientRect === 'function' ? parent.getBoundingClientRect() : null;
+  const renderWidth = Math.max(1, scene.scale.width || 1);
+  const renderHeight = Math.max(1, scene.scale.height || 1);
+  const width = rect && rect.width > 0 ? rect.width : (scene.scale.displaySize?.width ?? renderWidth);
+  const height = rect && rect.height > 0 ? rect.height : (scene.scale.displaySize?.height ?? renderHeight);
+  const scaleX = rect && rect.width > 0 ? rect.width / renderWidth : 1;
+  const scaleY = rect && rect.height > 0 ? rect.height / renderHeight : 1;
+  const offsetX = rect && parentRect ? rect.left - parentRect.left : 0;
+  const offsetY = rect && parentRect ? rect.top - parentRect.top : 0;
+  return {
+    rect,
+    parentRect,
+    width,
+    height,
+    renderWidth,
+    renderHeight,
+    scaleX,
+    scaleY,
+    offsetX,
+    offsetY,
+    toCss: (x, y) => ({ x: offsetX + x * scaleX, y: offsetY + y * scaleY }),
+  };
+}
+
 export interface CardOption {
   id: string;
   text: string;
@@ -101,31 +150,39 @@ export class Card2D {
     options: { nativeAnswers?: boolean } = {},
   ) {
     this.nativeAnswers = options.nativeAnswers === true;
-    if (this.nativeAnswers && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    if (
+      this.nativeAnswers &&
+      typeof window !== 'undefined' &&
+      typeof window.addEventListener === 'function'
+    ) {
       window.addEventListener('resize', this.onResize);
-      (this.scene.scale as unknown as { on?: (e: string, fn: () => void) => void }).on?.('resize', this.onResize);
-      (this.scene.events as unknown as { once?: (e: string, fn: () => void) => void } | undefined)?.once?.('shutdown', () => {
-        window.removeEventListener?.('resize', this.onResize);
-        (this.scene.scale as unknown as { off?: (e: string, fn: () => void) => void }).off?.('resize', this.onResize);
-        this.answerLayer?.remove();
-      });
+      (this.scene.scale as unknown as { on?: (e: string, fn: () => void) => void }).on?.(
+        'resize',
+        this.onResize,
+      );
+      (this.scene.events as unknown as { once?: (e: string, fn: () => void) => void } | undefined)?.once?.(
+        'shutdown',
+        () => {
+          window.removeEventListener?.('resize', this.onResize);
+          (this.scene.scale as unknown as { off?: (e: string, fn: () => void) => void }).off?.(
+            'resize',
+            this.onResize,
+          );
+          this.answerLayer?.remove();
+        },
+      );
     }
   }
 
   /** CSS-pixel geometry of the canvas, used only by the opt-in native layer. */
   private answerScale(): { scale: number; ox: number; oy: number; cssW: number; cssH: number } {
-    const canvas = this.scene.game.canvas as (HTMLCanvasElement & { getBoundingClientRect?: () => DOMRect }) | undefined;
-    const parent = canvas?.parentElement ?? document.body;
-    const display = this.scene.scale.displaySize?.width;
-    const scale = display && this.scene.scale.width ? display / this.scene.scale.width : 1;
-    const canvasRect = typeof canvas?.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : null;
-    const parentRect = typeof parent.getBoundingClientRect === 'function' ? parent.getBoundingClientRect() : null;
+    const geometry = readCanvasGeometry(this.scene);
     return {
-      scale,
-      ox: canvasRect && parentRect ? canvasRect.left - parentRect.left : 0,
-      oy: canvasRect && parentRect ? canvasRect.top - parentRect.top : 0,
-      cssW: parentRect?.width ?? this.scene.scale.displaySize?.width ?? 0,
-      cssH: parentRect?.height ?? this.scene.scale.displaySize?.height ?? 0,
+      scale: geometry.scaleX,
+      ox: geometry.offsetX,
+      oy: geometry.offsetY,
+      cssW: geometry.width,
+      cssH: geometry.height,
     };
   }
 
@@ -206,8 +263,8 @@ export class Card2D {
       const top = oy + (boxY + chip.y) * scale - height / 2;
       button.style.width = `${width}px`;
       button.style.height = `${height}px`;
-      button.style.left = `${Math.max(0, Math.min(cssW - width, left))}px`;
-      button.style.top = `${Math.max(0, Math.min(cssH - height, top))}px`;
+      button.style.left = `${Math.max(ox, Math.min(ox + cssW - width, left))}px`;
+      button.style.top = `${Math.max(oy, Math.min(oy + cssH - height, top))}px`;
     });
   }
 
@@ -308,7 +365,10 @@ export class Card2D {
       const parts = row.split(/(<b>.*?<\/b>)/u).filter(Boolean);
       for (const part of parts) {
         const bold = part.startsWith('<b>');
-        for (const word of part.replace(/<\/?b>/gu, '').split(/\s+/u).filter(Boolean)) {
+        for (const word of part
+          .replace(/<\/?b>/gu, '')
+          .split(/\s+/u)
+          .filter(Boolean)) {
           const t = text(this.scene, 0, 0, word, size, bold ? '#1f7a3a' : color, bold).setOrigin(0, 0);
           if (x + t.width > this.width - PAD && x > PAD) {
             x = PAD;
@@ -346,7 +406,8 @@ export class Card2D {
         resolve(id);
       };
       // The native layer sits over the canvas: keyboard and assistive technology reach every choice.
-      const canvas = this.scene.game.canvas as (HTMLCanvasElement & { parentElement?: HTMLElement }) | undefined;
+      const canvas = this.scene.game.canvas as
+        (HTMLCanvasElement & { parentElement?: HTMLElement }) | undefined;
       const parent = canvas?.parentElement ?? document.body;
       if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
       const layer = document.createElement('div');
@@ -480,7 +541,9 @@ export class Card2D {
       const redraw = (): void => {
         parts.forEach((p) => p.destroy());
         parts = [];
-        this.local = this.local.filter((t) => t.kind !== 'token' && t.kind !== 'tray' && t.kind !== 'clear' && t.kind !== 'check');
+        this.local = this.local.filter(
+          (t) => t.kind !== 'token' && t.kind !== 'tray' && t.kind !== 'clear' && t.kind !== 'check',
+        );
         this.y = top;
         // The tray: the words in the order the student tapped them.
         const trayTop = this.y;
@@ -489,28 +552,52 @@ export class Card2D {
         parts.push(trayBg);
         this.y += 8;
         if (!chosen.length) {
-          const hint = text(this.scene, this.width / 2, this.y + 16, labels.empty, 15, '#8a7fa6', false).setOrigin(0.5);
+          const hint = text(
+            this.scene,
+            this.width / 2,
+            this.y + 16,
+            labels.empty,
+            15,
+            '#8a7fa6',
+            false,
+          ).setOrigin(0.5);
           this.add(hint);
           parts.push(hint);
           this.y += 40;
         } else {
-          const placed = this.flow(chosen.map((id) => tokens.find((t) => t.id === id)!), 0xffffff, (t) => {
-            chosen.splice(chosen.indexOf(t.id), 1);
-            this.tap();
-            redraw();
-          }, 'tray');
+          const placed = this.flow(
+            chosen.map((id) => tokens.find((t) => t.id === id)!),
+            0xffffff,
+            (t) => {
+              chosen.splice(chosen.indexOf(t.id), 1);
+              this.tap();
+              redraw();
+            },
+            'tray',
+          );
           parts.push(...placed);
         }
-        trayBg.fillStyle(0xf3eee0, 1).fillRoundedRect(PAD - 4, trayTop, this.width - 2 * PAD + 8, this.y - trayTop + 2, 12);
-        trayBg.lineStyle(2, 0xd8cfb8, 1).strokeRoundedRect(PAD - 4, trayTop, this.width - 2 * PAD + 8, this.y - trayTop + 2, 12);
+        trayBg
+          .fillStyle(0xf3eee0, 1)
+          .fillRoundedRect(PAD - 4, trayTop, this.width - 2 * PAD + 8, this.y - trayTop + 2, 12);
+        trayBg
+          .lineStyle(2, 0xd8cfb8, 1)
+          .strokeRoundedRect(PAD - 4, trayTop, this.width - 2 * PAD + 8, this.y - trayTop + 2, 12);
         this.y += GAP + 4;
         // The words still to place.
         const left = tokens.filter((t) => !chosen.includes(t.id));
-        parts.push(...this.flow(left, 0xffffff, (t) => {
-          chosen.push(t.id);
-          this.tap();
-          redraw();
-        }, 'token'));
+        parts.push(
+          ...this.flow(
+            left,
+            0xffffff,
+            (t) => {
+              chosen.push(t.id);
+              this.tap();
+              redraw();
+            },
+            'token',
+          ),
+        );
         this.y += 4;
         // Clear and Check.
         const half = (this.width - 2 * PAD - GAP) / 2;
@@ -552,7 +639,9 @@ export class Card2D {
     this.y += 10;
     this.rich(markup, 17, good ? '#1f6b35' : '#8a2a1c');
     const bottom = this.y;
-    back.fillStyle(good ? 0xe3f6e8 : 0xfbe7e2, 1).fillRoundedRect(PAD - 4, top, this.width - 2 * PAD + 8, bottom - top, 12);
+    back
+      .fillStyle(good ? 0xe3f6e8 : 0xfbe7e2, 1)
+      .fillRoundedRect(PAD - 4, top, this.width - 2 * PAD + 8, bottom - top, 12);
     this.y += GAP;
     if (!actions.length) {
       this.fit();
@@ -568,7 +657,13 @@ export class Card2D {
       const top = this.y;
       const w = (this.width - 2 * PAD - GAP * (actions.length - 1)) / actions.length;
       const chips = actions.map((a, i) => {
-        const chip = this.chip(a.label, 17, a.soft ? 0xe9e4f5 : COLORS.gold, a.soft ? COLORS.purple : COLORS.tagFill, w);
+        const chip = this.chip(
+          a.label,
+          17,
+          a.soft ? 0xe9e4f5 : COLORS.gold,
+          a.soft ? COLORS.purple : COLORS.tagFill,
+          w,
+        );
         chip.setPosition(PAD + i * (w + GAP) + w / 2, this.y + chip.height / 2);
         this.add(chip);
         this.target('action', a.id, chip);
@@ -587,7 +682,12 @@ export class Card2D {
   }
 
   /** Word chips that flow and wrap from the cursor; returns the chips. */
-  private flow(list: readonly CardOption[], fill: number, onTap: (t: CardOption) => void, kind: 'token' | 'tray'): Chip[] {
+  private flow(
+    list: readonly CardOption[],
+    fill: number,
+    onTap: (t: CardOption) => void,
+    kind: 'token' | 'tray',
+  ): Chip[] {
     let x = PAD;
     let rowH = 0;
     const chips = list.map((t) => {
@@ -610,7 +710,14 @@ export class Card2D {
   }
 
   /** A rounded, tappable box with a label (wrapped to `width` when given). */
-  private chip(value: string, size: number, fill: number, color: number | string, width?: number, border?: number): Chip {
+  private chip(
+    value: string,
+    size: number,
+    fill: number,
+    color: number | string,
+    width?: number,
+    border?: number,
+  ): Chip {
     const label = this.scene.add
       .text(0, 0, value, {
         fontFamily: FONT,
@@ -656,7 +763,10 @@ export class Card2D {
     const a = this.area();
     const h = this.y;
     const screenH = this.scene.scale.height;
-    const top = this.anchor === 'bottom' ? Math.max(8, a.y + a.height - h) : Math.max(8, Math.min(a.y, screenH - 8 - h));
+    const top =
+      this.anchor === 'bottom'
+        ? Math.max(8, a.y + a.height - h)
+        : Math.max(8, Math.min(a.y, screenH - 8 - h));
     this.box.setPosition(a.x, top);
     this.bg.clear();
     this.bg.fillStyle(0x000000, 0.3).fillRoundedRect(0, 5, this.width, h, 18);

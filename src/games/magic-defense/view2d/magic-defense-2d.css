@@ -1,5 +1,5 @@
-/* Magic Defense 2D: native controls over the FIT canvas. Sizes are CSS pixels, so a phone's
-   FIT scale cannot shrink a 44 px touch target below the composition minimum. */
+/* Magic Defense 2D: native controls over the live canvas. Sizes are CSS pixels,
+   so a 44 px touch target stays at the composition minimum. */
 .md2d-controls {
   position: absolute;
   top: 6px;
@@ -19,7 +19,12 @@
   border-radius: 22px;
   background: rgba(18, 26, 44, 0.88);
   color: #fff;
-  font: 700 18px/1 'Fredoka', 'Mitr', 'Noto Sans Thai', system-ui, sans-serif;
+  font:
+    700 18px/1 'Fredoka',
+    'Mitr',
+    'Noto Sans Thai',
+    system-ui,
+    sans-serif;
   cursor: pointer;
 }
 .md2d-control:focus-visible {
@@ -34,7 +39,7 @@
   border-color: #ffd84a;
   background: #2b1d3a;
 }
-/* Native answer choices: CSS pixels survive the FIT canvas scale at both phone sizes. */
+/* Native answer choices use the same live canvas mapping as the drawn chips. */
 .apk2d-answer {
   position: absolute;
   pointer-events: auto;
@@ -45,7 +50,11 @@
   border-radius: 12px;
   background: #f1ebff;
   color: #2b1d3a;
-  font: 700 18px 'Fredoka', 'Mitr', system-ui, sans-serif;
+  font:
+    700 18px 'Fredoka',
+    'Mitr',
+    system-ui,
+    sans-serif;
   cursor: pointer;
 }
 .apk2d-answer:focus-visible {
