@@ -1,0 +1,43 @@
+# Kindergarten zones — Phase 1 task 4 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Fable Chibi Sprouts top 5 addition 2.
+- Rules held: no Thai text, no student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Lunch table | Fable addition 2 | built `storytime-low-table` at scale 1.4, four built low chairs, two built child cups |
+| Dress-up corner | Fable addition 2 | new pastel `storytime-dressup-corner` with the built `mirror` inside |
+| Animal pictures, blocks, crayons, hook | built, unused | reused on the back wall, shelf, and side wall |
+| Room shell | built Sprouts kit | reused `storytime-room-floor`, `storytime-pastel-wall`, `storytime-green-door`, `storytime-ceiling-fan` |
+
+Generator: `scripts/design-storytime-kindergarten.mjs` writes `scenes/maps/storytime-kindergarten.ts`
+and `docs/storytime-kindergarten.md`.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-storytime-kindergarten.mjs` | 0 | 28 places |
+| `./forge render storytime-dressup-corner --fast` | 0 | shape iteration |
+| `./forge all storytime-dressup-corner` | 0 | final GLB, render, sprite preview |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+All heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Iterations and the largest differences
+
+1. The first dress-up rail sat behind the posts and floated in the side view. Moved it onto the
+   post plane so it joins the frame.
+2. The table and the corner read clearly in one frame after the camera was set to az 0, el 12,
+   dist 10. The shelf partly overlaps the mirror but both stay identifiable.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/kindergarten/kind.png` (1200x800). The lunch
+  table with four chairs and cups, the dress-up frame with the mirror, the animal pictures, and the
+  toy shelf all read. No actor, face, text, flag, or royal image.
+- Asset render: `out/storytime-dressup-corner/render.png`.
+- 128 px sprite preview read: `out/storytime-dressup-corner/sprites/preview.png`.

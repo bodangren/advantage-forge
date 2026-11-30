@@ -10,6 +10,9 @@ import { sunkenVaultPlaces } from '../../scenes/sunken-vault.js';
 import { LIVE_FLAME_LIMIT, pickFlameLights, type FlamePlacement } from './flame-lights.js';
 import { DEFAULT_SHADOW_MAP_SIZE, PHONE_PRESET, isLowEndPhone } from './phone-preset.js';
 import { InstancedSet } from '../apk3d/stage/instanced.js';
+import { withSignLanguage } from './sign-language.js';
+import { keyLightPosition, type LightGroup } from './key-light.js';
+import { arrivalDressing, arrivalFor } from './arrival.js';
 import { oldOakClearingPlaces } from '../../scenes/old-oak-clearing.js';
 import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
 import { villagePlaces } from '../../scenes/village.js';
@@ -22,7 +25,10 @@ const NEW_MAPS = import.meta.glob('../../scenes/maps/*.ts') as Record<string, ()
 const NEW_DARK = new Set(['crypt', 'crystal-cave', 'labyrinth', 'mine', 'boss-arena', 'treasure-vault', 'catacombs', 'tomb', 'sewer', 'ice-cave', 'lava-cave', 'mausoleum', 'prison', 'cave', 'underground-city']);
 const NEW_INTERIOR = new Set(['library', 'alchemy-lab', 'inn', 'arcane-sanctum', 'wizard-tower', 'throne-room', 'portal-chamber', 'apothecary', 'armory', 'temple', 'guild-hall', 'bakery', 'general-store', 'warehouse', 'school', 'cathedral', 'archive', 'bank', 'bathhouse', 'courthouse', 'theater', 'classroom']);
 // Day rooms use the bright backdrop. The sanctum, the wizard tower and the portal chamber stay dark.
-const BRIGHT_ROOMS = new Set(['school', 'bakery', 'general-store', 'library', 'inn', 'bank', 'guild-hall', 'theater', 'courthouse', 'bathhouse', 'archive', 'warehouse']);
+const BRIGHT_ROOMS = new Set(['school', 'bakery', 'general-store', 'library', 'inn', 'bank', 'guild-hall', 'theater', 'courthouse', 'bathhouse', 'archive', 'warehouse',
+  // New Sprouts rooms use the same bright interior light as the Thai classroom.
+  'storytime-school-health', 'storytime-kindergarten', 'storytime-handwash',
+  'quest-hero-home', 'quest-healer-clinic']);
 
 const FLAT = new Set([
   'grass-ground',
@@ -48,7 +54,16 @@ const FLAT = new Set([
   'meadow-ground',
   'snow-ground',
   'marsh-ground',
+  // The weather set is a backdrop: it must not cast hard shadows onto itself or the cast.
+  'storytime-sky-day',
+  'storytime-sky-overcast',
+  'storytime-sky-night',
+  'storytime-hill-line',
+  'storytime-rain',
+  'storytime-moon',
+  'storytime-stars',
 ]);
+let activeFlat: ReadonlySet<string> = FLAT;
 
 const params = new URLSearchParams(location.search);
 const sceneName = params.get('scene') ?? 'hamlet';
@@ -115,7 +130,8 @@ scene.add(
       : new THREE.HemisphereLight(0xd7ecff, 0xb49a72, 1.2),
 );
 const sun = new THREE.DirectionalLight(dark ? 0xffe2b8 : bright ? 0xfff1dc : interior ? 0xffd9a8 : 0xfff3df, dark ? 2.2 : bright ? 2.2 : interior ? 2.6 : 2.0);
-sun.position.set(...((dark ? [-5, 46, -3] : bright ? [-14, 26, 19] : interior ? [14, 30, 20] : [-22, 32, -14]) as [number, number, number]));
+const lightGroup: LightGroup = dark ? 'dark' : bright ? 'bright' : interior ? 'interior' : 'outdoor';
+sun.position.set(...keyLightPosition(sceneName, lightGroup));
 sun.castShadow = true;
 sun.shadow.mapSize.set(lowEnd ? PHONE_PRESET.shadowMapSize : DEFAULT_SHADOW_MAP_SIZE, lowEnd ? PHONE_PRESET.shadowMapSize : DEFAULT_SHADOW_MAP_SIZE);
 sun.shadow.camera.left = -26;
@@ -241,7 +257,7 @@ function addPlace(source: THREE.Object3D, place: Place): void {
       if (node instanceof THREE.Mesh && node.name === 'grass') node.visible = false;
     });
   }
-  const flat = FLAT.has(place.asset);
+  const flat = activeFlat.has(place.asset);
   object.traverse((node) => {
     if (!(node instanceof THREE.Mesh)) return;
     node.castShadow = !flat;
@@ -264,10 +280,11 @@ function frame(azimuth: number, elevation: number, distance: number, target: THR
 
 // The arrival looks past the well toward the stalls. A small target offset keeps the route clear.
 const hamletArrival = sceneName === 'hamlet';
+const arrival = arrivalFor(sceneName, hamletArrival);
 const target = new THREE.Vector3(
-  Number(params.get('tx') ?? (hamletArrival ? -1.2 : 0)),
-  0.2,
-  Number(params.get('tz') ?? (hamletArrival ? 3 : 1)),
+  Number(params.get('tx') ?? arrival.target[0]),
+  Number(params.get('ty') ?? arrival.target[1]),
+  Number(params.get('tz') ?? arrival.target[2]),
 );
 const views: Record<string, () => void> = {
   map: () => frame(32, 50, 46, target),
@@ -281,7 +298,7 @@ root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((button) => {
 
 async function build(): Promise<void> {
   const newMap = NEW_MAPS[`../../scenes/maps/${sceneName}.ts`];
-  const places = newMap
+  const rawPlaces = newMap
     ? (await newMap()).places()
     : sceneName === 'dungeon'
       ? dungeonCheckPlaces()
@@ -296,7 +313,10 @@ async function build(): Promise<void> {
               : sceneName === 'blacksmith'
                 ? blacksmithShopPlaces()
                 : chibiQuestPlaces();
+  const places = arrivalDressing(sceneName, withSignLanguage(sceneName, rawPlaces));
   const names = [...new Set(places.map((place) => place.asset))];
+  // A sky shot is a still backdrop: nothing in it should cast a hard shadow onto the ridge.
+  activeFlat = sceneName.startsWith('storytime-') ? new Set([...FLAT, ...names]) : FLAT;
   await Promise.all(names.map((name) => loadAsset(name)));
   // Repeated static scenery is instanced by geometry and material. Skinned figures,
   // stepping stones with per-instance edits and ?instanced=0 stay as separate objects.
@@ -311,7 +331,7 @@ async function build(): Promise<void> {
         const source = cache.get(asset);
         return source ? ({ scene: source } as unknown as import('three/addons/loaders/GLTFLoader.js').GLTF) : undefined;
       },
-      FLAT,
+      activeFlat,
     );
     set.group.traverse((node) => {
       if (node instanceof THREE.InstancedMesh) {
@@ -380,9 +400,9 @@ function tick(): void {
   requestAnimationFrame(tick);
 }
 
-const az = Number(params.get('az') ?? (hamletArrival ? 22 : 32));
-const el = Number(params.get('el') ?? 50);
-const dist = Number(params.get('dist') ?? 46);
+const az = Number(params.get('az') ?? arrival.az);
+const el = Number(params.get('el') ?? arrival.el);
+const dist = Number(params.get('dist') ?? arrival.dist);
 frame(az, el, dist, target);
 void build();
 tick();

@@ -1,0 +1,45 @@
+# One sign language in every map — Phase 3 task 1 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Fable Chibi Quest item 7.
+- Rules held: no Thai text, no student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Road sign | Fable Chibi Quest item 7 | built `signpost`, added to outdoor maps that have none |
+| Room exit | Fable item 7 | built `wood-door`, added to room and cave maps with no door, gate, or arch |
+| Tall landmark | Fable item 7 | built `banner` for rooms, `obelisk` for outdoor maps where no tall landmark exists |
+| New assets | none | every component was already built |
+
+## Approach
+
+`src/scene/sign-language.ts` exports `withSignLanguage(sceneName, places)`. `src/scene/main.ts` passes
+the map places through it before instancing. The generated map sources and their generators stay
+untouched, so a rebuild cannot drop the signs. Sprouts sets from this card are exempt: they already
+carry doors, ridges, and signs of their own, and the song renders stay unchanged.
+
+The scan of 108 maps before the change found 80 without `signpost` by name and 92 without a door,
+gate, or arch by name. The room and cave sets are the same named groups the viewer already uses for
+dark and interior light, so the change follows the existing map categories.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| heavy-run vite + `shoot-map.mjs` for `abandoned-fort` | 0 | 191 pieces, one browser job, `timeout -k 10 300`, trap kill |
+| heavy-run vite + `shoot-map.mjs` for `alchemy-lab` | 0 | 169 pieces, one browser job, `timeout -k 10 300`, trap kill |
+| heavy-run vite + `shoot-map.mjs` for `beach` | 0 | 213 pieces; an outdoor map that already had a signpost stays unchanged |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Render evidence
+
+- `measure/runs/scene_additions_20261129/sign-language/abandoned-fort.png` — an outdoor map with the
+  added signpost visible near the courtyard well. `beach.png` shows a map that already carried its
+  own signpost; no second sign was added.
+- `measure/runs/scene_additions_20261129/sign-language/alchemy-lab.png` — a room map with its
+  room-exit sign language added; the map keeps its dark interior light.
+- Unit tests in `tests/sign-language.test.ts` cover an outdoor add, a room add, no duplication,
+  the Sprouts exemption, and the no-student-face rule.

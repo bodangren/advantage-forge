@@ -1,0 +1,44 @@
+# Vault entrance and arena floor — Phase 3 task 3 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Astra Chibi Quest items 4 and 5.
+- Rules held: no paid generation, no new public claim, no student face, no royal image.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Vault arrival camera | Astra Chibi Quest item 4 | new `src/scene/arrival.ts` with one per-scene default camera |
+| Vault pale threshold | Astra item 4 | three built `stone-ground` tiles in front of the gate at (1, 0, 8) |
+| Arena floor | Astra item 5 | move built rubble and bone-pile props to the perimeter in `scripts/design-boss-arena.mjs` |
+| Active hazards | Astra item 5 | keep spike and bear traps distinct at the wall; move them slightly outward |
+| New assets | none | every component was already built |
+
+Only the `vault` arrival changes. The hamlet and every other scene keep the previous camera defaults.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-boss-arena.mjs` | 0 | regenerated `scenes/maps/boss-arena.ts` |
+| heavy-run vite + `shoot-map.mjs` (four shots) | 0 | four separate one-browser jobs, `timeout -k 10 300`, trap kill |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Iterations and the largest differences
+
+1. The old vault arrival used the full-map camera, so the gate was a floor tile. The new arrival
+   stands at (1, 0, 5), 14 m out, facing the gate; the threshold and the warm room beyond read.
+2. The arena ring of rubble and bones sat 3.1 m from the rune. Moved the ring to 6.6 m and the two
+   fallen-pillar groups to the perimeter, leaving a continuous sand disc around the rune.
+
+## Render evidence
+
+- `measure/runs/scene_additions_20261129/framing/vault-before-default.png` — the old full-map arrival.
+- `measure/runs/scene_additions_20261129/framing/vault-after.png` — the gate framed on entry with the
+  pale sill and the warm destination behind it.
+- `measure/runs/scene_additions_20261129/framing/arena-before.png` — debris around the central rune.
+- `measure/runs/scene_additions_20261129/framing/arena-after.png` — a quiet central sand disc with
+  debris and traps at the perimeter.
+- `tests/arrival-framing.test.ts` checks the vault camera, unchanged arrivals, the sill, and the
+  clear rune.
