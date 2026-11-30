@@ -18,7 +18,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HEAVY_RUN =
-  process.env.HEAVY_RUN_PATH ?? resolve(ROOT, '..', '..', 'advantage-pr', 'scripts', 'jobs', 'heavy-run.sh');
+  process.env.HEAVY_RUN_PATH ?? resolve(ROOT, '..', 'advantage-pr', 'scripts', 'jobs', 'heavy-run.sh');
 const RUNS_DIR = join(ROOT, 'measure', 'runs', 'chibi_sprouts_redesign_20261123');
 const ASSET_NAME = `_flat-symlink-adversarial-${process.pid}`;
 const FIXTURE = join(ROOT, 'assets', `${ASSET_NAME}.ts`);
