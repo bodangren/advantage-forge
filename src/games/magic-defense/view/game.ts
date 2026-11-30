@@ -86,12 +86,10 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const mages = new Map<string, Actor>();
   let mageFit = 1;
   let mageFrame: number | null = null;
-  let mageRectsReady = false;
   const resetMageFit = (): void => {
     if (mageFrame !== null) cancelAnimationFrame(mageFrame);
     mageFrame = null;
     mageFit = 1;
-    mageRectsReady = false;
     for (const mage of mages.values()) mage.model.scale.setScalar(SCALES.mage);
     if (mages.size > 0 && typeof requestAnimationFrame === 'function')
       mageFrame = requestAnimationFrame(fitMages);
@@ -222,7 +220,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     if (!(smallest > 0)) return;
     mageFit = Math.max(1, MAGE_FIT_PX / smallest);
     for (const mage of mages.values()) mage.model.scale.setScalar(SCALES.mage * mageFit);
-    mageRectsReady = false;
   }
   stage.onFrame((_dt, time) => {
     for (const m of missiles.values()) {
@@ -252,11 +249,10 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   /** Screen point and actor rectangles the numbered badge must avoid. */
   const tagPoint = (m: MissileView) => () => {
     const at = stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
-    // The HUD calls freeArea once per frame. The first badge then measures every mage once.
-    if (!mageRectsReady) {
-      mageRects = missiles.size > 0 ? [...mages.values()].map((mage) => actorRect(mage)) : [];
-      mageRectsReady = true;
-    }
+    // Measure from the current camera every time the HUD arranges. A cached
+    // rectangle goes stale on resize or refit, so an enlarged badge can land on
+    // a mage that has moved on screen.
+    mageRects = mages.size > 0 ? [...mages.values()].map((mage) => actorRect(mage)) : [];
     return { ...at, keepOut: mageRects };
   };
 
@@ -326,16 +322,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       actor.root.scale.setScalar(1);
       actor.root.position.copy(home);
       view.state = 'held';
-      hud.addMissile(
-        enemy.id,
-        missile.prompt,
-        tagPoint(view),
-        () => {
-          mageRectsReady = false;
-          return sceneRegion();
-        },
-        missile.id,
-      );
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), () => sceneRegion(), missile.id);
     },
     showRound(r, cast) {
       hud.showRound(r, cast);

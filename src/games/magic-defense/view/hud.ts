@@ -6,7 +6,7 @@ import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk
 import type { Stage3D } from '../../../apk3d/stage/index.js';
 import type { Round } from '../core/index.js';
 import { layoutBadge, type BadgeRequest, type BadgePlacement, type Box } from './tag-layout.js';
-import { computeLayout, type LayoutInput, type LayoutResult } from './layout.js';
+import { computeLayout, type LayoutInput, type LayoutResult, type RailContent } from './layout.js';
 import { MeaningRail } from './meaning-rail.js';
 import './magic-defense.css';
 
@@ -30,6 +30,9 @@ export class MagicHud {
   private readonly wanted = new Map<string, TagPoint>();
   private dirty = true;
   private latest: LayoutResult | null = null;
+  /** Last measured rail content. A hidden rail (the cover) reads zero; reuse the last real size. */
+  private lastContent: RailContent | null = null;
+  private badgeSizeSignature = '';
   private layoutSignature = '';
   private paused = false;
   private answerLocked = false;
@@ -149,6 +152,16 @@ export class MagicHud {
 
   /** The first badge of a frame measures once for every held missile. */
   private spotOf(key: string): TagPoint {
+    // A badge can grow after text scaling or a font load. Its old placement then
+    // clears the mages at the old size but overlaps them at the new one, so a
+    // size change must re-measure before the frame writes the anchor.
+    const sizeSignature = [...this.badges]
+      .map(([id, el]) => `${id}:${el.offsetWidth}x${el.offsetHeight}`)
+      .join('|');
+    if (sizeSignature !== this.badgeSizeSignature) {
+      this.badgeSizeSignature = sizeSignature;
+      this.dirty = true;
+    }
     const first = this.points.keys().next().value as string | undefined;
     if (this.dirty || key === first) {
       this.arrange();
@@ -175,11 +188,18 @@ export class MagicHud {
       .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) || 0)
       .filter((px) => px > 0);
     const textScale = fonts.length > 0 ? Math.max(1, Math.min(2, fonts[0]! / 18)) : 1;
+    const measured = this.rail.contentHeights();
+    if (measured.maxItemHeight > 0) this.lastContent = measured;
+    // The cover hides the rail, so offsetHeight reads zero on the first frame back.
+    // Reuse the last real content: a zero here would allocate the maximum rail
+    // height and move every held meaning up until the next arrange.
+    const content =
+      measured.maxItemHeight > 0 || measured.count === 0 ? measured : (this.lastContent ?? measured);
     const input: LayoutInput = {
       viewport,
       hud: { left: 0, top: 0, right: viewport.width, bottom: hudBottom },
       card: cardViewport,
-      content: this.rail.contentHeights(),
+      content,
       textScale,
     };
     const layout = computeLayout(input);
@@ -228,7 +248,9 @@ export class MagicHud {
     }
     const placed: Box[] = [];
     for (const request of requests) {
-      const placement = layoutBadge(request, scene, [...solid, ...placed]);
+      // Mage rectangles are a hard keep-out, not a preference: a fallback that
+      // only clears controls can still land an enlarged Thai tag on a mage.
+      const placement = layoutBadge(request, scene, [...solid, ...placed, ...request.keepOut]);
       this.placements.set(request.key, placement);
       placed.push({
         left: placement.x - request.width / 2,
