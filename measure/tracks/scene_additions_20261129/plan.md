@@ -61,8 +61,12 @@ execution status.
   - Render: `measure/runs/scene_additions_20261129/hub/hub.png`.
   - Evidence: `measure/runs/scene_additions_20261129/world-hub.log`; focused tests pass and the
     typecheck shows no new error against the baseline.
-- [ ] Task: Build the hero's home. The home holds a bedroom, a kitchen corner, and a sitting corner.
+- [x] Task: Build the hero's home. The home holds a bedroom, a kitchen corner, and a sitting corner.
   It is the start area and the avatar room. (Fable, Chibi Quest top 5 addition 2.)
+  - Commit: `1a7c2a5` on `scene-additions`. No new asset was needed.
+  - Render: `measure/runs/scene_additions_20261129/home/home.png`.
+  - Evidence: `measure/runs/scene_additions_20261129/hero-home.log`; focused tests pass and the
+    typecheck shows no new error against the baseline.
 - [ ] Task: Build the farmyard. The yard holds pens, a vegetable garden, and a pond. It holds the
   built farm animals. (Fable, Chibi Quest top 5 addition 3.)
 - [ ] Task: Build the healer's clinic. The clinic holds beds, a wash basin, and the `healer`
