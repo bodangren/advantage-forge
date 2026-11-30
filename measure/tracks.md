@@ -23,11 +23,7 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-The scene review cards of 2026-11-29 wait in this order. The Sprouts classroom and Quest phone light cards closed on 2026-11-29 and moved to the archive.
-
-- [~] **Track: Scene additions: the Sprouts and Quest places the scene reviews name**
-  *Link: [./tracks/scene_additions_20261129/](./tracks/scene_additions_20261129/)*
-  *Source: the Fable and Astra scene reviews of 2026-11-29.*
+The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
 
@@ -333,6 +329,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Scene additions: the Sprouts and Quest places the two scene reviews name, completed 2026-11-30; all three phases merged at 601c1ab3. The Sprouts set gains a pastel sky and weather set, a school gate and bus stop with the built bus at street scale, a school health room, kindergarten zones, and a hand-washing area. The Quest set gains a world map hub, a hero home, a farmyard with the built animals, a healer clinic, and a village green. One sign language now marks entries, exits, and landmarks in every scene; the oak key light turns the crown shadow off the trail; the vault gate frames on entry and the arena rune sits on a quiet sand disc. The shared viewer edits were checked against a before/after Sprouts song still and Quest map render, and neither changed. Focused tests and the typecheck hold at the recorded baseline.
+  *Link: [./archive/scene_additions_20261129/](./archive/scene_additions_20261129/)*
 
 - [x] Quest phone light and performance: the quick wins, the low-end preset, and the measure, completed 2026-11-29; all four phases merged at bb541e45. With one measure script, the median map falls from 1,189,984 to 1,062,180 triangles; draws, textures and placements hold at 593, 75 and 213. Runtime draw calls fall from 976 to 355 on market-square and from 1820 to 320 on hamlet. The sky light rises to 1.2 and the sun falls to 2.0 in both light files; 12 day rooms turn bright; flames hold four live lights; rigged character scale is 1.0 in 16 generators; the hamlet apron, arrival, and market vendor are fixed; the dungeon check has no outside figure. The bush, wildflowers, well ring and fence gain 512 px baked atlases at 3,746, 2,442, 3,682 and 1,200 triangles while close-shot meshes stay. Coral-reef, arena, palace and watchtower hold 282, 320, 320 and 320 pieces. The Sprouts classroom result stays unchanged; outdoor songs change. `pnpm test` and `pnpm typecheck` keep unrelated baseline failures.
   *Link: [./archive/quest_phone_light_perf_20261129/](./archive/quest_phone_light_perf_20261129/)*
