@@ -105,5 +105,11 @@ execution status.
   - Evidence: `measure/runs/scene_additions_20261129/oak-turn.log`; the map source stays untouched
     and the key position comes from `src/scene/key-light.ts`. Focused tests pass and the typecheck
     shows no new error against the baseline.
-- [ ] Task: Frame the vault entrance and the arena floor. The vault entrance frames on entry. The
+- [x] Task: Frame the vault entrance and the arena floor. The vault entrance frames on entry. The
   arena rubble and traps move to the perimeter. (Astra, Chibi Quest items 4 and 5.)
+  - Commit: `555c902` on `scene-additions`. No new asset was needed.
+  - Render: `measure/runs/scene_additions_20261129/framing/vault-before-default.png`, `vault-after.png`,
+    `arena-before.png`, and `arena-after.png`.
+  - Evidence: `measure/runs/scene_additions_20261129/framing.log`; only the vault arrival changes and
+    the arena generator is the source of the floor layout. Focused tests pass and the typecheck
+    shows no new error against the baseline.
