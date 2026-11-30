@@ -23,10 +23,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-- [~] **Track: Test drift on master: name every failure and stop the gate that always fails**
-  *Link: [./tracks/test_drift_master_20261130/](./tracks/test_drift_master_20261130/)*
-  *Opened 2026-11-30. One baseline full-suite run and one final run; other owners recorded in baseline.md.*
-
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
@@ -333,6 +329,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Test drift on master: every failure named, Forge causes fixed, and other owners recorded, completed 2026-11-30. The baseline held 9 failed files and 27 failed tests; the final full suite had 0 failed tests, 3761 passed and 38 skipped of 3799. The fix commits are 4b1b7337 (runner path), 762650a8 (tree hash scope and the two new Quest shelves), and 23d08a5f (named skips and debt rows). Workbooks owns TD-40 (picture list v7, commit 95043edc); the handoff owner owns TD-69 (cover brief moved to _old). TD-54 stays open with an inspection note. No final acceptance role ran (light lane).
+  *Link: [./archive/test_drift_master_20261130/](./archive/test_drift_master_20261130/)*
 
 - [x] Scene additions: the Sprouts and Quest places the two scene reviews name, completed 2026-11-30; all three phases merged at 601c1ab3. The Sprouts set gains a pastel sky and weather set, a school gate and bus stop with the built bus at street scale, a school health room, kindergarten zones, and a hand-washing area. The Quest set gains a world map hub, a hero home, a farmyard with the built animals, a healer clinic, and a village green. One sign language now marks entries, exits, and landmarks in every scene; the oak key light turns the crown shadow off the trail; the vault gate frames on entry and the arena rune sits on a quiet sand disc. The shared viewer edits were checked against a before/after Sprouts song still and Quest map render, and neither changed. Focused tests and the typecheck hold at the recorded baseline.
   *Link: [./archive/scene_additions_20261129/](./archive/scene_additions_20261129/)*
