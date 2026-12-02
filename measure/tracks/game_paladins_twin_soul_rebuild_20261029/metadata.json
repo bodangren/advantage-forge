@@ -15,5 +15,11 @@
     "docs/apk-2d3d-program.md",
     "docs/apk-port.md"
   ],
-  "dependencies": []
+  "dependencies": [],
+  "escalation": {
+    "date": "2026-12-03",
+    "by": "orchestrator",
+    "reason": "Phase 2 fix round 3 under the wrong-result exception: A-F12/C-F3 card overlap",
+    "rounds": 3
+  }
 }

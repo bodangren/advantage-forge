@@ -411,6 +411,7 @@ meaning repeated three times with slashes. (3) The story with the largest vocabu
 only when it names a product file that Phase 2 delivers and states the wrong output a user sees.
 The plan records each call in the exact line form
 `- Late finding <id>: <tech-debt|one-fix-round> (<reason>)`.
+- Late finding A-F12/C-F3: one-fix-round (the question card hides the 3D paladin's legs and shoes in view/game.ts placement; students see a figure cut at the belt at 390x844)
 
 **Spec freeze.** A finding that needs a size, a text scale, a device, or a state outside the layout
 spec above is not a defect. It is a spec amendment. The orchestrator alone decides an amendment
@@ -918,3 +919,19 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   The handoff names the changed TwinSoulEvent set (gained `boltFired`, `shadeFaded`, `shadeDived`,
   `soulFreed`, `shadesScattered`; lost the monster events) and the removed monster fields
   (`monster`, `monsterIndex`, `heroTurn`, `MONSTER_KINDS`).
+- [x] Task: Pin the 3D paladin clear of the question card (Red, fix round 3 of 1, wrong-result exception for A-F12/C-F3). Test commit: `d70b52ef`. Plan commit: (this commit).
+  Owned paths: `tests/games/paladins-twin-soul/` (new `views-fix3-card.test.ts`, new `views-fix3-card.browser.test.ts`, edits `layout-spec.ts` and `live-geometry.ts`) and this plan. No file in `src/`, `scripts/`, or `assets/` changes.
+  Findings pinned: Review A F12 = Review C F3 remainder (the blocker; the 4 px margin in `view/game.ts` places the feet at the scene band bottom at the box centre depth, and the projected box check samples four corners at that one depth, so the near side of the shoes projects lower than the test sees; the frames show the shoe bottoms cut flat at the card top at 1280x720 and the figure cut at the belt at 390x844). A-F5, A-F6, A-F10, A-F11, C-F6, C-F7 stay debt as directed and are not pinned here.
+  Spec amendment (Reviews A and C round 3): `CARD_CLEARANCE_PX = 4` in `layout-spec.ts`. The projected paladin bottom stays above the live question card top by at least this clearance, in CSS px, at every playable size in the 3D renderer. The card overlap check uses the full-box extent, not the center-depth box.
+  - Red evidence (2026-12-03, measure-mid-red, model `muse-spark-1.3-contributor`). Phase base: `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base: `ea6f6971e0d518e62a3a21dd39945b2805682747` (HEAD confirmed at role start). Test commit: `d70b52ef`. No file in `src/`, `scripts/`, or `assets/` changed.
+  - Dirty path classification at the start of the role: owned test paths, `plan.md`, and the harness/layout helpers relevant and owned; `measure/runs/` generated and ignored by the commit. No unrelated user work was found. `plan.md` held this task `[~]` during the gate.
+  - Failing-first table. Every new failure is an `AssertionError` naming the overlap in px. No suite failed to load. No `TypeError` occurred. No run timed out (`timeout -k 10 300` for the browser file).
+    | Command | Exit code | Counts | Duration | Log |
+    | --- | --- | --- | --- | --- |
+    | Unit-only (section 18, browser files excluded) | 0 | 13 files passed, 289 passed | ~3 s | `red-p2-fix3-unit.log` |
+    | `views-fix3-card.browser.test.ts` alone | 1 | 3 failed, 3 total | 60.46 s | `red-p2-fix3-card-browser.log` |
+  - The browser failures (all at the clearance assertion, line 137): 1280x720 overlap 23.3 px (bottom 667.3 px against card top 644.0 px); 390x844 overlap 23.1 px (bottom 791.1 px against card top 768.0 px); 320x568 overlap 20.0 px (bottom 512.0 px against card top 492.0 px). Each names the overlap in px against the 4 px floor.
+  - The kept checks all hold at every size: feet on `FLOOR_SURFACE_Y` within `FLOOR_TOL_M` (world and projected line), `PALADIN_MIN_PX`, and the scene band on the center-depth extent. The three hold at 320x568 too, so no stop-and-report was needed.
+  - Pass at Red, with the mutation each row catches: the full-box unit rows (affine equality, perspective widening; catch a helper that still samples one depth); the teardown count 13 to 14 and the bounded card-mount poll (catch a browser file that skips the V15 contract).
+  - Prettier passes on each new or edited test file. This role's browsers are stopped (0 stray Chromium profiles after the run).
+  - The Red commit holds test files only. The plan and metadata lines are a second commit.
