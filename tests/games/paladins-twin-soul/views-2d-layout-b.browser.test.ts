@@ -1,5 +1,5 @@
 /**
- * Live layout conformance of the 3D chapel view (rows V6, V7, V8).
+ * Live layout conformance of the 2D chapel view, part B (chains C to E and row V8).
  *
  * V6: on one mounted page, the walk visits every playable size of the matrix
  * (`PLAYABLE_SIZES`, 12 sizes). At each size the zone contract of
@@ -42,7 +42,6 @@ import {
   checkResizeKeptWave,
   dispatchCommand,
   fadeTwoShades,
-  labelOf,
   readHookScene,
   readHookState,
   requireScene,
@@ -63,126 +62,50 @@ afterEach(async () => {
 afterAll(async () => {
   await closeTrackedPages();
   const pages = (browser?.contexts() ?? []).flatMap((context) => context.pages());
-  expect(pages.length, 'labeled open pages after the 3D layout file').toBe(0);
+  expect(pages.length, 'labeled open pages after the 2D layout-b file').toBe(0);
   await closeHarness(browser, server);
 });
 
-describe('V6: the 3D view meets the layout on the live DOM', () => {
-  it('walks every playable size on one mounted page', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
-    const visited: string[] = [];
-    for (const size of PLAYABLE_SIZES) {
-      const caseLabel = { size, textScale: size.textScale, renderer: 'three' as const, extra: 'sizes=12' };
-      await setViewport(page, size, labelOf(caseLabel));
-      await setTextScale(page, size.textScale);
-      await checkPlaySize(page, caseLabel);
-      visited.push(labelOf(caseLabel));
-    }
-    expect(visited.length, 'labeled visited playable sizes').toBe(PLAYABLE_SIZES.length);
-  }, 150_000);
-});
-
-describe('V7: the 3D view survives resize and rotation chains', () => {
-  it('chain A: 390x844, 320x568, 390x844 keeps the wave', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
-    await requireScene(page, 'case=390x844@100 renderer=three chain=A step=0 shades=n sizes=n');
-    await fadeTwoShades(page, 'case=390x844@100 renderer=three chain=A setup shades=n sizes=n');
-    const before = await requireScene(page, 'case=390x844@100 renderer=three chain=A faded shades=n sizes=n');
-    const beforeIds = before.shades.map((shade) => shade.id).join(',');
-    const beforeWords = before.shades.map((shade) => shade.term).join(',');
-    await checkResizeKeptWave(
-      page,
-      { size: { width: 320, height: 568 }, textScale: 100, renderer: 'three', extra: 'chain=A step=1' },
-      beforeIds,
-      beforeWords,
-    );
-    await checkResizeKeptWave(
-      page,
-      { size: { width: 390, height: 844 }, textScale: 100, renderer: 'three', extra: 'chain=A step=2' },
-      beforeIds,
-      beforeWords,
-    );
-  }, 150_000);
-
-  it('chain B: portrait, cover, portrait, wide, portrait keeps the wave', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
-    await requireScene(page, 'case=390x844@100 renderer=three chain=B step=0 shades=n sizes=n');
-    await fadeTwoShades(page, 'case=390x844@100 renderer=three chain=B setup shades=n sizes=n');
-    const before = await requireScene(page, 'case=390x844@100 renderer=three chain=B faded shades=n sizes=n');
-    const beforeIds = before.shades.map((shade) => shade.id).join(',');
-    const beforeWords = before.shades.map((shade) => shade.term).join(',');
-    await checkResizeKeptWave(
-      page,
-      { size: { width: 390, height: 844 }, textScale: 100, renderer: 'three', extra: 'chain=B step=1' },
-      beforeIds,
-      beforeWords,
-    );
-    await setViewport(
-      page,
-      { width: 844, height: 390 },
-      'case=844x390@100 renderer=three chain=B step=2 cover',
-    );
-    await expect.poll(() => domBox(page, '.apk3d-turn'), { timeout: 15_000 }).not.toBeNull();
-    await checkResizeKeptWave(
-      page,
-      { size: { width: 390, height: 844 }, textScale: 100, renderer: 'three', extra: 'chain=B step=3' },
-      beforeIds,
-      beforeWords,
-    );
-    await checkResizeKeptWave(
-      page,
-      { size: { width: 1280, height: 720 }, textScale: 100, renderer: 'three', extra: 'chain=B step=4' },
-      beforeIds,
-      beforeWords,
-    );
-    await checkResizeKeptWave(
-      page,
-      { size: { width: 390, height: 844 }, textScale: 100, renderer: 'three', extra: 'chain=B step=5' },
-      beforeIds,
-      beforeWords,
-    );
-  }, 150_000);
-
+describe('V7: the 2D view survives resize and rotation chains', () => {
   it('chain C: 1280x720 at 150, 1024x768, 800x480, 800x479 cover, 800x480', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
+    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
     await setTextScale(page, 150);
-    await requireScene(page, 'case=1280x720@150 renderer=three chain=C step=0 shades=n sizes=n');
-    await fadeTwoShades(page, 'case=1280x720@150 renderer=three chain=C setup shades=n sizes=n');
+    await requireScene(page, 'case=1280x720@150 renderer=phaser chain=C step=0 shades=n sizes=n');
+    await fadeTwoShades(page, 'case=1280x720@150 renderer=phaser chain=C setup shades=n sizes=n');
     const before = await requireScene(
       page,
-      'case=1280x720@150 renderer=three chain=C faded shades=n sizes=n',
+      'case=1280x720@150 renderer=phaser chain=C faded shades=n sizes=n',
     );
     const beforeIds = before.shades.map((shade) => shade.id).join(',');
     const beforeWords = before.shades.map((shade) => shade.term).join(',');
     await checkResizeKeptWave(
       page,
-      { size: { width: 1024, height: 768 }, textScale: 100, renderer: 'three', extra: 'chain=C step=1' },
+      { size: { width: 1024, height: 768 }, textScale: 100, renderer: 'phaser', extra: 'chain=C step=1' },
       beforeIds,
       beforeWords,
     );
     await checkResizeKeptWave(
       page,
-      { size: { width: 800, height: 480 }, textScale: 100, renderer: 'three', extra: 'chain=C step=2' },
+      { size: { width: 800, height: 480 }, textScale: 100, renderer: 'phaser', extra: 'chain=C step=2' },
       beforeIds,
       beforeWords,
     );
     await setViewport(
       page,
       { width: 800, height: 479 },
-      'case=800x479@100 renderer=three chain=C step=3 cover',
+      'case=800x479@100 renderer=phaser chain=C step=3 cover',
     );
     await expect.poll(() => domBox(page, '.apk3d-turn'), { timeout: 15_000 }).not.toBeNull();
     await checkResizeKeptWave(
       page,
-      { size: { width: 800, height: 480 }, textScale: 100, renderer: 'three', extra: 'chain=C step=4' },
+      { size: { width: 800, height: 480 }, textScale: 100, renderer: 'phaser', extra: 'chain=C step=4' },
       beforeIds,
       beforeWords,
     );
   }, 150_000);
-
   it('chain D: a resize during a bolt in flight and during a dive settles clean', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
-    const label = 'case=390x844@100 renderer=three chain=D shades=n sizes=n';
+    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
+    const label = 'case=390x844@100 renderer=phaser chain=D shades=n sizes=n';
     const before = await requireScene(page, label);
     const state = await readHookState(page);
     const wrong = state?.shades.find((shade) => shade.wordId !== state?.target?.itemId && !shade.fallen);
@@ -205,53 +128,54 @@ describe('V7: the 3D view survives resize and rotation chains', () => {
     expect(later, `labeled later strike still works at ${label}`).toBe('ok');
     void before;
   }, 150_000);
-
   it('chain E: text scale 100, 150, 100 keeps the wave', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
-    await requireScene(page, 'case=390x844@100 renderer=three chain=E step=0 shades=n sizes=n');
-    await fadeTwoShades(page, 'case=390x844@100 renderer=three chain=E setup shades=n sizes=n');
-    const before = await requireScene(page, 'case=390x844@100 renderer=three chain=E faded shades=n sizes=n');
+    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
+    await requireScene(page, 'case=390x844@100 renderer=phaser chain=E step=0 shades=n sizes=n');
+    await fadeTwoShades(page, 'case=390x844@100 renderer=phaser chain=E setup shades=n sizes=n');
+    const before = await requireScene(
+      page,
+      'case=390x844@100 renderer=phaser chain=E faded shades=n sizes=n',
+    );
     const beforeIds = before.shades.map((shade) => shade.id).join(',');
     const beforeWords = before.shades.map((shade) => shade.term).join(',');
     await setTextScale(page, 150);
-    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@150 renderer=three chain=E step=1');
+    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@150 renderer=phaser chain=E step=1');
     await checkPlaySize(page, {
       size: { width: 390, height: 844 },
       textScale: 150,
-      renderer: 'three',
+      renderer: 'phaser',
       extra: 'chain=E step=1',
     });
     await setTextScale(page, 100);
     await checkResizeKeptWave(
       page,
-      { size: { width: 390, height: 844 }, textScale: 100, renderer: 'three', extra: 'chain=E step=2' },
+      { size: { width: 390, height: 844 }, textScale: 100, renderer: 'phaser', extra: 'chain=E step=2' },
       beforeIds,
       beforeWords,
     );
   }, 150_000);
 });
 
-describe('V8: the 3D cover', () => {
+describe('V8: the 2D cover', () => {
   it('boundary 800x479 shows the cover and 800x480 plays', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
-    await requireScene(page, 'case=800x480@100 renderer=three cover=boundary play shades=n sizes=n');
+    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
+    await requireScene(page, 'case=800x480@100 renderer=phaser cover=boundary play shades=n sizes=n');
     await setViewport(
       page,
       { width: 800, height: 479 },
-      'case=800x479@100 renderer=three cover=boundary cover',
+      'case=800x479@100 renderer=phaser cover=boundary cover',
     );
     await expect.poll(() => domBox(page, '.apk3d-turn'), { timeout: 15_000 }).not.toBeNull();
     await setViewport(
       page,
       { width: 800, height: 480 },
-      'case=800x480@100 renderer=three cover=boundary back',
+      'case=800x480@100 renderer=phaser cover=boundary back',
     );
-    await requireScene(page, 'case=800x480@100 renderer=three cover=boundary resumed shades=n sizes=n');
+    await requireScene(page, 'case=800x480@100 renderer=phaser cover=boundary resumed shades=n sizes=n');
   }, 150_000);
-
   it('the cover has a name, is inert, and a tap sends no command', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
-    const label = 'case=844x390@100 renderer=three cover=tap shades=n sizes=n';
+    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
+    const label = 'case=844x390@100 renderer=phaser cover=tap shades=n sizes=n';
     const before = await requireScene(page, label);
     const beforeIds = before.shades.map((shade) => shade.id).join(',');
     const beforeState = await readHookState(page);
@@ -306,7 +230,7 @@ describe('V8: the 3D cover', () => {
     ];
     const seen: string[] = [];
     for (const coverSize of coverSizes) {
-      const coverLabel = `case=${coverSize.width}x${coverSize.height}@100 renderer=three cover=sizes shades=n sizes=3`;
+      const coverLabel = `case=${coverSize.width}x${coverSize.height}@100 renderer=phaser cover=sizes shades=n sizes=3`;
       await setViewport(page, coverSize, coverLabel);
       await expect.poll(() => domBox(page, '.apk3d-turn'), { timeout: 15_000 }).not.toBeNull();
       seen.push(coverLabel);

@@ -64,6 +64,14 @@ export async function mountPaladin(
     prepare?: (page: Page) => Promise<void>;
     /** Runs right after the briefing Start click, before the game mount loads its models. */
     onStarted?: (page: Page) => Promise<void>;
+    /**
+     * QC opt-in (fix round 1, Review B F1): the URL query flag `qc=1`. True by
+     * default, so every existing browser test keeps the hooks. Pass false to
+     * prove the hooks stay absent without the opt-in.
+     */
+    qc?: boolean;
+    /** `?avatar=<class>`: that class's starter set as the student's avatar. */
+    avatar?: string;
   } = {},
 ): Promise<Page> {
   const story = options.story ?? 'pip-is-brave';
@@ -72,7 +80,10 @@ export async function mountPaladin(
   await seedPage(page);
   if (options.prepare) await options.prepare(page);
   const base = server.resolvedUrls!.local[0]!;
-  await page.goto(`${base}?qc=1&renderer=${renderer}&stories=fixtures`);
+  const params = new URLSearchParams({ renderer, stories: 'fixtures' });
+  if (options.qc ?? true) params.set('qc', '1');
+  if (options.avatar) params.set('avatar', options.avatar);
+  await page.goto(`${base}?${params.toString()}`);
   // Patch after navigation: a blank page cannot resolve the /@fs module URL.
   await prepareBrowserTeardown(page);
   await expect

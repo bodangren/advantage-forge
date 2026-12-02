@@ -90,6 +90,16 @@ export const ASPECT_DRIFT = 0.01;
 /** A landscape viewport (width above height) below 480 px high shows the cover. */
 export const COVER_BELOW = 480;
 
+/**
+ * Review A F2 spec amendment (fix round 1): at the soul capacity, every pair of
+ * soul boxes stays visibly separate by at least this gap, in CSS px, in both
+ * renderers at every playable size including 320 px wide.
+ */
+export const SOUL_MIN_GAP_PX = 4;
+
+/** Review C F3 tolerance: the paladin world-box bottom sits at or above the floor within this, in CSS px. */
+export const FLOOR_TOL_PX = 2;
+
 /** Rendered rect against the `computeLayout` rect: within 1 px. */
 export const RECT_TOL_PX = 1;
 

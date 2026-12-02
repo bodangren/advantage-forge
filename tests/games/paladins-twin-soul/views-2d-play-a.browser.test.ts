@@ -1,5 +1,5 @@
 /**
- * Live play conformance of the 2D chapel view (rows V9, V10, V11, V12).
+ * Live play conformance of the 2D chapel view, part A (rows V9 and V10).
  *
  * V9: answers and association. Each shade has exactly one native button. The
  * name is the English word. The box meets 44 px. The button is nearer its own
@@ -42,7 +42,6 @@ import {
   closeHarness,
   launchBrowser,
   mountPaladin,
-  setTextScale,
   setViewport,
   startServer,
 } from './browser-harness.js';
@@ -52,15 +51,11 @@ import {
   captorOf,
   checkPlaySize,
   dispatchCommand,
-  dispatchThenBusy,
-  readBusy,
   readHookScene,
   readHookState,
   requireScene,
   settleEvents,
-  shadeButtons,
   wrongOf,
-  type HookScene,
 } from './views-zone.js';
 
 let server: ViteDevServer | undefined;
@@ -78,7 +73,7 @@ afterEach(async () => {
 afterAll(async () => {
   await closeTrackedPages();
   const pages = (browser?.contexts() ?? []).flatMap((context) => context.pages());
-  expect(pages.length, 'labeled open pages after the 2D play file').toBe(0);
+  expect(pages.length, 'labeled open pages after the 2D play-a file').toBe(0);
   await closeHarness(browser, server);
 });
 
@@ -166,7 +161,6 @@ describe('V10: the 2D events as visible state', () => {
       `labeled new wave ids at ${label}`,
     ).not.toBe(waveIds);
   }, 150_000);
-
   it('the bot run ends in victory with no bolt and no diver left', async () => {
     const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
     const label = 'case=390x844@100 renderer=phaser V10 victory shades=n sizes=n';
@@ -185,174 +179,5 @@ describe('V10: the 2D events as visible state', () => {
     const snapshot = await readHookScene(page);
     expect(snapshot?.bolt, `labeled 0 bolt actors at victory at ${label}`).toBeNull();
     expect(snapshot?.diver, `labeled 0 diver actors at victory at ${label}`).toBeNull();
-  }, 150_000);
-});
-
-describe('V11: the 2D input and access', () => {
-  it('Tab order, Enter and Space, controls, and the text sink', async () => {
-    const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
-    const label = 'case=390x844@100 renderer=phaser V11 input shades=n sizes=n';
-    const snapshot = await requireScene(page, label);
-    const story = loadStory('pip-is-brave');
-    const controls = await page.evaluate(() =>
-      [...document.querySelectorAll('[data-control]')].map((el) => ({
-        name: (el.getAttribute('aria-label') ?? el.textContent ?? '').trim(),
-        width: el.getBoundingClientRect().width,
-        height: el.getBoundingClientRect().height,
-      })),
-    );
-    expect(controls.length, `labeled HUD control count above 0 at ${label}`).toBeGreaterThan(0);
-    expect(controls.length, `labeled Story and Sound controls at ${label}`).toBeGreaterThanOrEqual(2);
-    for (const [index, control] of controls.entries()) {
-      expect(control.name.length, `labeled control ${index} name above 0 at ${label}`).toBeGreaterThan(0);
-      expect(control.width, `labeled control ${index} width at ${label}`).toBeGreaterThanOrEqual(44);
-      expect(control.height, `labeled control ${index} height at ${label}`).toBeGreaterThanOrEqual(44);
-    }
-    const sink = await page.evaluate(() => {
-      const rows: { id: string; text: string; elements: number; handlers: number }[] = [];
-      for (const button of document.querySelectorAll('button[data-shade-id]')) {
-        const tags = button.querySelectorAll('img, script, iframe, object, embed').length;
-        let handlers = 0;
-        for (const attr of button.attributes) {
-          if (attr.name.startsWith('on')) handlers += 1;
-        }
-        rows.push({
-          id: button.getAttribute('data-shade-id') ?? '',
-          text: (button.textContent ?? '').trim(),
-          elements: tags,
-          handlers,
-        });
-      }
-      const card = document.querySelector('[data-prompt]');
-      return {
-        rows,
-        card: card
-          ? {
-              text: (card.textContent ?? '').trim(),
-              elements: card.querySelectorAll('img, script, iframe, object, embed').length,
-            }
-          : null,
-      };
-    });
-    expect(sink.rows.length, `labeled tag row count above 0 at ${label}`).toBeGreaterThan(0);
-    for (const row of sink.rows) {
-      const shade = snapshot.shades.find((item) => item.id === row.id);
-      expect(row.text, `labeled button text is the English word at ${label}`).toBe(shade?.term);
-      expect(row.elements, `labeled no element sink in the tag at ${label}`).toBe(0);
-      expect(row.handlers, `labeled no inline handler in the tag at ${label}`).toBe(0);
-    }
-    expect(sink.card, `labeled card present at ${label}`).not.toBeNull();
-    expect(sink.card?.elements, `labeled no element sink in the card at ${label}`).toBe(0);
-    const hookTarget = (await readHookState(page))?.target?.itemId;
-    const targetWord = story.vocabulary.find((word) => word.id === hookTarget);
-    if (targetWord) {
-      expect(
-        sink.card?.text.includes(targetWord.translation),
-        `labeled card shows the Thai meaning at ${label}`,
-      ).toBe(true);
-    }
-    const order = snapshot.shades.map((shade) => shade.id);
-    expect(order.length, `labeled formation order above 0 at ${label}`).toBeGreaterThan(0);
-    await page.evaluate(() => {
-      (document.activeElement as HTMLElement | null)?.blur?.();
-    });
-    const tabbed: string[] = [];
-    // The briefing Start button left the DOM, so the first Tab lands on <body>
-    // (an empty id). Skip body entries: the sequence starts at the first
-    // focusable game control and must follow the formation order.
-    for (let step = 0; step < order.length + 1 && tabbed.length < order.length; step += 1) {
-      await page.keyboard.press('Tab');
-      const id = await page.evaluate(() => document.activeElement?.getAttribute('data-shade-id') ?? '');
-      if (id !== '') tabbed.push(id);
-    }
-    expect(tabbed, `labeled Tab order follows the formation at ${label}`).toEqual(order);
-    const stateBefore = await readHookState(page);
-    await page.locator('button[data-shade-id]').first().focus();
-    await page.keyboard.press('Enter');
-    await settleEvents(page, `${label} enter`);
-    const stateEnter = await readHookState(page);
-    const fallenBefore = (stateBefore?.shades ?? []).filter((shade) => shade.fallen).length;
-    const fallenEnter = (stateEnter?.shades ?? []).filter((shade) => shade.fallen).length;
-    const entered = fallenEnter !== fallenBefore || (stateEnter?.twins ?? 0) !== (stateBefore?.twins ?? 0);
-    expect(entered, `labeled Enter strikes at ${label}`).toBe(true);
-    await page.locator('button[data-shade-id]').nth(1).focus();
-    await page.keyboard.press('Space');
-    await settleEvents(page, `${label} space`);
-    const stateSpace = await readHookState(page);
-    const fallenSpace = (stateSpace?.shades ?? []).filter((shade) => shade.fallen).length;
-    const spaced = fallenSpace !== fallenEnter || (stateSpace?.twins ?? 0) !== (stateEnter?.twins ?? 0);
-    expect(spaced, `labeled Space strikes at ${label}`).toBe(true);
-    const wrong = wrongOf(stateEnter);
-    if (wrong) {
-      const busyResult = await dispatchThenBusy(page, { type: 'strike', shade: wrong });
-      expect(busyResult, `labeled busy during the event play at ${label}`).toBe('busy');
-      const busyNow = await readBusy(page);
-      expect(typeof busyNow, `labeled busy readable at ${label}`).toBe('boolean');
-    }
-    const nullResult = await dispatchCommand(page, null);
-    expect(nullResult, `labeled dispatch(null) throws no TypeError at ${label}`).toBe('ok');
-    await setTextScale(page, 150);
-    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@150 renderer=phaser V11 scaled');
-    await checkPlaySize(page, {
-      size: { width: 390, height: 844 },
-      textScale: 150,
-      renderer: 'phaser',
-      extra: 'V11 scaled',
-    });
-  }, 150_000);
-});
-
-describe('V12: the 2D avatar', () => {
-  it('the student avatar is the paladin and no preset hero loads', async () => {
-    const requested: string[] = [];
-    const page = await mountPaladin(server!, browser!, {
-      story: 'pip-is-brave',
-      renderer: 'phaser',
-      // After the briefing Start click: the lobby (knight, wizard, cleric) loads
-      // at boot, so only the game mount window counts here.
-      onStarted: async (mountPage) => {
-        mountPage.on('request', (request) => {
-          requested.push(request.url());
-        });
-      },
-    });
-    const label = 'case=390x844@100 renderer=phaser V12 avatar shades=n sizes=n';
-    const snapshot: HookScene = await requireScene(page, label);
-    // The 2D view loads sprite .png (and pack .json), never .glb.
-    const sprites = requested
-      .filter((url) => /\.png(\?|$)/iu.test(url) || /\.json(\?|$)/iu.test(url))
-      .join('\n');
-    expect(/knight|wizard|cleric/iu.test(sprites), `labeled no preset hero sprite requested at ${label}`).toBe(
-      false,
-    );
-    expect(
-      /monster-encounters|dragon-fire|mimic|skeleton|giant-bat/iu.test(sprites),
-      `labeled no monster-encounters or old battle sprite requested at ${label}`,
-    ).toBe(false);
-    expect(
-      /avatar-base/iu.test(sprites) || snapshot.paladin.fallback,
-      `labeled avatar-base requested or the silhouette fallback at ${label}`,
-    ).toBe(true);
-  }, 150_000);
-
-  it('a blocked avatar-base falls back to a silhouette and the run completes', async () => {
-    const page = await mountPaladin(server!, browser!, {
-      story: 'pip-is-brave',
-      renderer: 'phaser',
-      prepare: async (mountPage) => {
-        // Matches sprites/avatar-base/idle.png: the last path segment is the
-        // file name, so **/*avatar-base* never matches it.
-        await mountPage.route('**/avatar-base/**', (route) => route.abort());
-      },
-    });
-    const label = 'case=390x844@100 renderer=phaser V12 fallback shades=n sizes=n';
-    const snapshot: HookScene = await requireScene(page, label);
-    expect(snapshot.paladin.fallback, `labeled neutral silhouette fallback at ${label}`).toBe(true);
-    const buttons = await shadeButtons(page);
-    expect(buttons.length, `labeled run continues with buttons above 0 at ${label}`).toBeGreaterThan(0);
-    const state = await readHookState(page);
-    const captor = captorOf(state);
-    const result = await dispatchCommand(page, { type: 'strike', shade: captor });
-    expect(result, `labeled strike still works in fallback at ${label}`).toBe('ok');
   }, 150_000);
 });
