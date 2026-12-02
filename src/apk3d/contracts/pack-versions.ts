@@ -11,11 +11,11 @@ export const PACK_VERSIONS: Readonly<Record<string, string>> = {
   'flight-land': '1.0.0',
   folk: '1.0.1',
   heroes: '1.0.1',
-  'library-furniture': '1.0.1',
+  'library-furniture': '1.0.2',
   'missile-defense': '1.0.0',
   mounts: '1.0.2',
   'outdoor-props': '1.0.0',
   'potion-shop': '1.1.0',
-  'primary-chibi-2d': '1.4.1',
+  'primary-chibi-2d': '1.4.2',
   'sunken-vault': '1.0.0',
 };

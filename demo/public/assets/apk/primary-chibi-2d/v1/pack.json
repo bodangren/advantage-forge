@@ -1,6 +1,6 @@
 {
  "id": "primary-chibi-2d",
- "version": "1.4.1",
+ "version": "1.4.2",
  "root": "/assets/apk/primary-chibi-2d/v1",
  "files": {
   "adventurer.attack": {
@@ -27111,8 +27111,8 @@
    "height": 176,
    "format": "png",
    "alpha": true,
-   "byteSize": 6033,
-   "sha256": "21d9b64c17c83d8f4a91764675611c9dc6abca3b28af7f07ee9cbfda769284d6",
+   "byteSize": 6391,
+   "sha256": "3bb11dae6d9ae968b4aac66b4a98d3d3a5b43d3eb8697adc5a3ddc10da4d9aa3",
    "grid": {
     "frameWidth": 176,
     "frameHeight": 176,
