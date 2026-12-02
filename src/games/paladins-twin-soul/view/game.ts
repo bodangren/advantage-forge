@@ -48,6 +48,8 @@ const SOUL_PITCH_PX = 31;
 const SOUL_EDGE_PX = 12;
 /** The feet stand this far above the bottom of the scene band, in CSS px. */
 const FLOOR_MARGIN_PX = 4;
+/** The whole figure, near side included, stands this far above the card, in CSS px. */
+const CARD_CLEARANCE_PX = 4;
 
 /** The input flow of the view as one machine: the player asks, the student answers, the events play. */
 type Flow =
@@ -254,25 +256,47 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   let bolt: { view: View; box: HookBox } | null = null;
   let diver: { id: string; view: ShadeView } | null = null;
 
-  /** The paladin stands on the rendered floor surface: the feet are on the point of that plane under the bottom of the scene band. */
+  /**
+   * The paladin stands on the rendered floor surface: the feet are on the point of that plane under a
+   * screen target, and the root is placed so the world box bottom is on the plane. The near side of the
+   * figure is deeper than its center, so its bottom corners project lower; the target moves up until the
+   * whole figure clears the card (the band bottom) by `CARD_CLEARANCE_PX`.
+   */
   const placePaladin = (): void => {
     const [fx] = SCENE_LAYOUT.paladin;
     const targetH = THREE.MathUtils.clamp(sceneRect.height * 0.3, 64, 150);
+    const bandBottom = sceneRect.y + sceneRect.height;
     // The feet stand on the rendered surface plane, the same plane the screen point is unprojected onto.
     const floorY = FLOOR_SURFACE_Y;
-    const feet = unprojectSurface(
-      sceneRect.x + sceneRect.width * fx,
-      sceneRect.y + sceneRect.height - FLOOR_MARGIN_PX,
-    );
-    const ppm = pxPerMeter(feet);
-    paladin.scale = targetH / (paladin.fit.height * ppm);
-    paladin.actor.root.scale.setScalar(paladin.scale);
-    paladin.home.set(
-      feet.x - paladin.fit.offset.x * paladin.scale,
-      floorY - (paladin.fit.offset.y - paladin.fit.height / 2) * paladin.scale,
-      feet.z - paladin.fit.offset.z * paladin.scale,
-    );
-    paladin.actor.root.position.copy(paladin.home);
+    const place = (targetY: number): void => {
+      const feet = unprojectSurface(sceneRect.x + sceneRect.width * fx, targetY);
+      const ppm = pxPerMeter(feet);
+      paladin.scale = targetH / (paladin.fit.height * ppm);
+      paladin.actor.root.scale.setScalar(paladin.scale);
+      paladin.home.set(
+        feet.x - paladin.fit.offset.x * paladin.scale,
+        floorY - (paladin.fit.offset.y - paladin.fit.height / 2) * paladin.scale,
+        feet.z - paladin.fit.offset.z * paladin.scale,
+      );
+      paladin.actor.root.position.copy(paladin.home);
+    };
+    /** The lowest screen y of the figure: its near-side bottom corners, half a width in front of the center. */
+    const nearBottom = (): number => {
+      const b = boxOf(paladin);
+      const y = b.cy - b.h / 2;
+      return Math.max(
+        toCss(new THREE.Vector3(b.cx - b.w / 2, y, b.cz + b.w / 2)).y,
+        toCss(new THREE.Vector3(b.cx + b.w / 2, y, b.cz + b.w / 2)).y,
+      );
+    };
+    const limit = bandBottom - CARD_CLEARANCE_PX - 1;
+    let targetY = bandBottom - FLOOR_MARGIN_PX;
+    for (let pass = 0; pass < 4; pass += 1) {
+      place(targetY);
+      const over = nearBottom() - limit;
+      if (over <= 0) break;
+      targetY -= over + 0.5;
+    }
   };
 
   const shadeMinPx = (): number =>
