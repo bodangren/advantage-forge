@@ -697,6 +697,67 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   - Green r3 evidence (2026-12-03). `docs/game-paladins-twin-soul-3d.md` rewritten in commit `5ac4b3f5`:
     the scene, the rules, the commands, the events, the layout, the models and packs, the hooks, the QC
     commands, the evidence, and the screens.
+- [x] Task: Pin the review fix round 1 rows (Red, fix round 1 of 2, plan round plan).
+  Owned paths: `tests/games/paladins-twin-soul/` (new `views-review-fix1.test.ts` and
+  `views-review-fix1.browser.test.ts`, edits `layout-spec.ts` and `browser-harness.ts`) and this plan.
+  No file in `src/`, `scripts/`, or `assets/` changes.
+  Findings pinned: Review A F1-F6, Review B F1, Review C F1-F3 (F4 is a contract gap, F5 goes to the
+  PM-report task text below).
+  Spec amendment (orchestrator decision recorded here before Red, from Review A F2):
+  souls at the 15-soul capacity stay visibly separate in both renderers at every playable size
+  including 320 px wide: the minimum pairwise soul-box gap is `SOUL_MIN_GAP_PX = 4` CSS px
+  (`layout-spec.ts`). The 800x479/800x480 boundary, every size floor, oracle, and teardown rule stay.
+  QC opt-in (named here for Green): the URL query flag `qc=1`. Without it, `window.__apk3dGame.test`
+  (3D) and `window.__apk3dView2d` (2D) stay absent after mount; with it, both exist. The shared
+  browser harness (`browser-harness.ts`) opts in by default (`qc: true`), so every existing browser
+  test keeps the hooks; the new pin tests pass `qc: false` to prove absence. `scripts/apk3d-shot.ts`
+  QC keeps the flag on.
+  Hook shape named for Green (A-F5): the 3D hook reports the paladin/shade/soul boxes from the live
+  projected world box each check (no cached fit dimensions); the 2D hook reports each sprite's
+  displayed bounds (`displayWidth`/`displayHeight` or `getBounds`), not stored center/scale estimates.
+  - Red evidence (2026-12-03, measure-mid-red, model
+    `opencode-go/muse-spark-1.3-contributor#high`). Phase base:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base:
+    `8153347b7d1525445df1031df99624d66a311d17`. Test commit: `882d4c38`.
+    No file in `src/`, `scripts/`, or `assets/` changed.
+  - Dirty path classification at the start of the role: owned test paths, `plan.md`, and the
+    harness/layout helpers relevant and owned; `measure/runs/` generated and ignored by the commit.
+    No unrelated user work was found.
+  - Failing-first table. Every new failure is an `AssertionError` for the intended reason. No suite
+    failed to load. No `TypeError` occurred. No run timed out (`timeout -k 10 300` per browser file).
+    | Command | Exit code | Counts | Duration |
+    | --- | --- | --- | --- |
+    | Unit-only (section 18) | 1 | 1 file failed, 10 passed; 9 failed, 271 passed, 280 total | 2.7 s |
+    | `views-fix1-qc.browser.test.ts` alone | 1 | 2 failed, 1 passed | 101.54 s |
+    | `views-fix1-avatar.browser.test.ts` alone | 1 | 2 failed | 32.57 s |
+    | `views-fix1-flight.browser.test.ts` alone | 1 | 2 failed, 2 passed | 110.85 s |
+    | `views-fix1-capacity-3d.browser.test.ts` alone | 1 | 2 failed, 2 passed | 127.34 s |
+    | `views-fix1-capacity-2d.browser.test.ts` alone | 1 | 1 failed, 2 passed | 81.73 s |
+    | `TYPE_CHECK_COMMAND` | 2 | Total errors: 53. Owned errors: 0 | ~25 s |
+  - The unit failures by row: soul-gap cap (both views), 2D launch avatar, ellipse fallback, QC
+    opt-in guard (both views), driver soul-release order, live-extent hooks (both views), floor
+    placement. The `SOUL_MIN_GAP_PX`/`FLOOR_TOL_PX` amendment row passes (contract record).
+  - The browser failures: QC absent (3D+2D hooks install unconditionally); avatar names
+    `avatar-base` for `?avatar=knight` with no avatar-pack request; fallback names `neutral`;
+    first soul box ~340 px from the captor (3D) and ~335 px (2D) against the 150 px start bound;
+    worst soul pair gap -29.2 px (3D) and -26 px (2D) against the 4 px floor; 3D paladin bottom
+    614.1 px against floor line 589.3 px at 1280x720.
+  - Pass at Red, with the mutation each row catches: qc-present (hooks exist with the opt-in;
+    catches a guard that hides hooks even when opted in); diver oracles 3D+2D (the actual diver
+    returns to its pre-dive box; catches P2-M21, the diver staying at the paladin); chain D
+    dive-wait 3D+2D (settles clean, later strike works; catches P2-M23, a resize stranding the
+    diver); extent checks (catch P2-M9/M11 layout regressions through projected floors).
+  - A-F6 split: the four browser files became eight (`-a`: V6 walk + chains A-B / V9 + V10;
+    `-b`: chains C-E + V8 / V11 + V12). Every case kept; no oracle, floor, or teardown rule
+    changed. V15 passes on all 13 files (count updated 4 to 13). The eight split files are not
+    individually run in this role; their cases passed as four files at Green HEAD (`green-gateb-*`
+    logs in this plan) and the split regroups them verbatim. Timing proof of each split file
+    alone is pending for Gate B.
+  - Prettier passes on each new or edited test file. This role's browsers are stopped (no stray
+    Chromium profiles of this role; the remaining Chrome processes belong to the
+    advantage-mmorpg session).
+  - The Red commit holds test files only (`browser-harness.ts`, `layout-spec.ts`, split files,
+    new pin files, V15 count). The plan lines are a second commit.
 - [ ] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
@@ -704,3 +765,6 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   scripts/monorepo-handoff.ts --target <branch>'`. The PM names the branch.
   Send one status line to the PM. It names the Forge commit, the frames with SHA-256, and the
   handoff file. The PR session then rebuilds the game video, and the PM routes the cartridge sync.
+  The handoff names the changed TwinSoulEvent set (gained `boltFired`, `shadeFaded`, `shadeDived`,
+  `soulFreed`, `shadesScattered`; lost the monster events) and the removed monster fields
+  (`monster`, `monsterIndex`, `heroTurn`, `MONSTER_KINDS`).
