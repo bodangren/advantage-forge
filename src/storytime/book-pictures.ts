@@ -4813,7 +4813,7 @@ export async function runStorytimeCli(
     return 0;
   }
   if ((command === 'render' || command === 'verify') && options.row !== undefined) {
-    // The list is read only; a changed list file stops the run (specification v1, list v4).
+    // The list is read only; a changed list file stops the run (specification v1, list v7).
     const list = loadPictureList({
       printRoot: pictureListPrintRoot(workbooksRoot),
       workbooksRoot,

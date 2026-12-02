@@ -136,7 +136,7 @@ Do not reinstall dependencies during concurrent work without coordination.
 | --- | --- | --- |
 | `PROJECT_LINT` | `./measure/doctor.sh --structural-only` | It is the read-only structural check of the project records, and the Measure CI workflow runs it. |
 | `PROJECT_CHECKS` | `node measure/tools/generate.mjs --check` | It checks that the generated facts match their sources. |
-| `PROJECT_TESTS` | `node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/storytime-book-pictures.test.ts` | It runs the full application suite. |
+| `PROJECT_TESTS` | `node node_modules/vitest/vitest.mjs run --maxWorkers=1` | It runs the full application suite. |
 
 Run a long gate through the heavy runner:
 
@@ -144,7 +144,7 @@ Run a long gate through the heavy runner:
 HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
 ```
 
-- `PROJECT_TESTS` gave 211 files and 3,233 tests with exit 0 on 2026-11-21. The command excludes `tests/storytime-book-pictures.test.ts` while TD-40 is open.
+- `PROJECT_TESTS` gave 211 files and 3,233 tests with exit 0 on 2026-11-21. The command excluded `tests/storytime-book-pictures.test.ts` while TD-40 was open; TD-40 closed 2026-12-02 (`17c955ce`), the file passes 142 of 142, and the exclusion is removed.
 - `PROJECT_LINT` gave exit 0, and `PROJECT_CHECKS` printed `Measure facts are current (4 files)` with exit 0, on 2026-11-21.
 - `prettier --check .` is not the lint. It reports 3,317 files on 2026-11-21, including 441 in `src/` and 464 in `measure/`. No formatting track owns that work.
 - `tsc --noEmit` is not a gate while TD-35 to TD-39 are open. It reports 38 errors in 13 files.
