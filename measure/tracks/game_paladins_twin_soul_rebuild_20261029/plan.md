@@ -585,6 +585,49 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     C7 V12 in 2D: the first case filters `.glb` requests, and 2D loads `.png`, so it can pass only with
     `paladin.fallback` true. The second case aborts `**/*avatar-base*`, which does not match
     `sprites/avatar-base/idle.png` (the glob needs the last path segment to match).
+- [x] Task: Fix the four Red helper defects that block Gate B (Red r3, test-correction round C4-C7). Test commit: `c88cea35`.
+  Owned paths: `tests/games/paladins-twin-soul/views-zone.ts` (C4 Node-side oracle),
+  `tests/games/paladins-twin-soul/views-3d-play.browser.test.ts` and
+  `tests/games/paladins-twin-soul/views-2d-play.browser.test.ts` (C5 viewports, C6 Tab start, C7 request filter),
+  `tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts` and
+  `tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts` (C5 chain E viewport).
+  No file in `src/` changes.
+  - Red evidence (2026-12-03, measure-mid-red, model
+    `opencode-go/muse-spark-1.3-contributor#high`). Phase base:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base:
+    `8283053423077cc58f97b258c4d8d28b80ba8cb6`. Test commit: `c88cea35`.
+    Proved against the Green implementation at HEAD (`c1aa437a`). No file in
+    `src/` changed.
+  - C4 (layout oracle): `layoutRects` in `views-zone.ts` no longer calls
+    `import()` inside `page.evaluate`. It imports `view/layout.js` in Node and
+    computes the expected rects there; only data crosses into the page. The
+    oracle stays independent of the drawn boxes: it reads the viewport size,
+    the text scale, and the measured card height, never a product-placed box.
+  - C5 (viewports): `setViewport` (with its settle) now runs before every
+    `checkPlaySize` at 390x844: the V9 phone check and the V11 scaled check in
+    both play files, and chain E step 1 in both layout files.
+  - C6 (Tab start): the V11 Tab loop in both play files skips body entries and
+    collects from the first focusable game control; the order assertion and the
+    44 px rule are unchanged.
+  - C7 (2D request filter): the 2D V12 avatar case filters sprite `.png` and
+    pack `.json` requests instead of `.glb`, with the same no-preset-hero and
+    no-old-battle-model rules; the 2D fallback case aborts
+    `**/avatar-base/**`, which matches `sprites/avatar-base/idle.png`.
+  - Per-file results against the Green implementation (each file alone through
+    heavy-run, `--maxWorkers=1`):
+    | File | Exit code | Counts |
+    | --- | --- | --- |
+    | Unit-only (section 18) | 0 | 10 files passed, 243 passed |
+    | `views-3d-layout.browser.test.ts` alone | 0 | 8 passed (270.21 s) |
+    | `views-2d-layout.browser.test.ts` alone | 0 | 8 passed (201.45 s) |
+    | `views-3d-play.browser.test.ts` alone | 0 | 6 passed (292.04 s) |
+    | `views-2d-play.browser.test.ts` alone | 0 | 6 passed (171.47 s) |
+  - No remaining failure: every C4-C7 defect is fixed in the tests, and no real
+    implementation defect surfaced. No implementation defect is left for Green.
+    This role's browsers are stopped (0 stray Chromium profiles).
+  - Gate: skipped. Every browser file exits 0, so no file still fails for an
+    implementation reason and the mid-red gate (which needs RED_TEST_COMMAND to
+    fail) has nothing to run on. Reported as instructed instead of gating.
 - [ ] Task: Run the QC bot in 3D and in 2D (Green).
   Add a QC player for this game to `scripts/apk3d-shot.ts` when it has none.
   Run the QC run command in 3D and in 2D. Record the exit codes, the page errors, and the
