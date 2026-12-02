@@ -1,0 +1,50 @@
+Green r18 continuation log. Phase 2: Views.
+Role base: fe865205f3ff145123b736342d80961483abfb8a.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+Implementation: 27a3872156baa9dcc4c0fd574a621c10d7dc9399.
+Plan evidence: 7e0c1ab2e840045c0959c8963da401600df7c9b8.
+Prior log commit: 7bc16ea88a83868793e14704e5f5c868ebd6eedf.
+Continuation plan commit: 26aaf7d346f4b8f345a32a8d67810cfa2ab0e100.
+
+The committed Red retry fe865205 fixes Set iteration in views-tray.test.ts.
+The targeted command no longer fails because implementation 27a3872 supplies the behavior and the retry supplies runnable test bytes.
+Vitest includes only tests/**/*.test.ts.
+The untracked green-r18-tray-fixed-copy.test.ts.txt file does not match that pattern and remains in place.
+
+## Gate table
+
+| Gate | Command | Exit | Result |
+| --- | --- | ---: | --- |
+| TXT collection | vitest.config.ts include check | 0 | green-r18-tray-fixed-copy.test.ts.txt is NOT_MATCH |
+| Targeted | HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-tag-contract.test.ts tests/games/magic-defense/views-adversarial-tag-overlap.test.ts tests/games/magic-defense/views-tray.test.ts tests/games/magic-defense/views-association.test.ts --maxWorkers=1' | 0 | 4 files passed; 41 tests passed; 300.11 s |
+| VIEW_TEST_COMMAND | HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' | 0 | 21 files passed; 368 tests passed; 760.92 s |
+| Wide | HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1200 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' | 0 | 188 files passed, 1 skipped; 2888 tests passed, 3 skipped; 789.56 s |
+| Role gate | measure_interphase_checks.py role-gate --role jr-green | 1 | Only failure: current phase still has 1 non-deferred incomplete tasks (PM report) |
+
+Raw gate logs: green-fe865205-targeted.log, green-fe865205-view-tests.log, and green-fe865205-wide-tests.log.
+
+## Reviewer notes carried forward
+
+1. The tray strip height follows the held tags, so the camera shifts by a few pixels when the tallest held tag leaves.
+2. A visible .md-leader line appears when no nearer spot exists for a floating tag.
+3. Later-wave tags still lack an inline max-width because tagMaxWidth is cached across waves.
+4. The kit cover keeps its 0.94 alpha, so the card remains faintly visible behind it.
+5. The potion-rush touch-landscape QC timeout also occurs at the base commit.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: implementation 27a3872156baa9dcc4c0fd574a621c10d7dc9399; plan evidence 7e0c1ab2e840045c0959c8963da401600df7c9b8; prior log 7bc16ea88a83868793e14704e5f5c868ebd6eedf; continuation plan 26aaf7d346f4b8f345a32a8d67810cfa2ab0e100; final log commit follows
+tests_run: Targeted four-file command exit 0 (41 passed); VIEW_TEST_COMMAND exit 0 (368 passed); wide suite exit 0 (2888 passed, 3 skipped); TXT collection check exit 0 (not collected); role gate exit 1 only for the incomplete PM-report task
+files_changed: src/apk3d/factory/mount.ts, src/apk3d/factory/types.ts, src/games/magic-defense/index.ts, src/games/magic-defense/view/game.ts, src/games/magic-defense/view/hud.ts, src/games/magic-defense/view/tag-layout.ts, docs/apk-port.md, measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: Flipped the kit turn cover, tray strip, and missile association task to [x] with implementation SHA 27a3872. No task flipped to [b]. The PM-report task stays [ ].
+known_failures: The PM-report task remains incomplete by instruction. The role gate should report only that incomplete task.
+handoff: Review the committed implementation 27a3872 and plan evidence 26aaf7d3. The Red retry fe865205 is inside the phase range. No implementation or committed test changed in this continuation. New files are green-fe865205.log, green-fe865205.json, and the three gate logs. phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; Green HEAD before the artifact commit 26aaf7d346f4b8f345a32a8d67810cfa2ab0e100. Carry the five reviewer notes above. Facts changed: none.
+dispositions: A-R14-TRAY=FIX; C-R14-1=FIX; C-R14-2=FIX
+END_MEASURE_AGENT_RESULT
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: current phase still has 1 non-deferred incomplete tasks
+
+ROLE_GATE_EXIT_CODE=1

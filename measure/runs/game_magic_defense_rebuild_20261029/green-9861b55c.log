@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 2352f657 (implementation), 9861b55c (plan evidence), f70564ac (role gate), plus this log commit
+tests_run: VIEW_TEST_COMMAND exit 0 (13 files, 291 tests); wider vitest exit 0 (180 files passed, 1 skipped; 2811 tests passed, 3 skipped); TYPE_CHECK_COMMAND exit 2 at the 51-diagnostic baseline with 0 owned; QC bot exit 0 in 3D and 2D at 390x844, 844x390 and 1280x720; live fallback, reader-key, answer-target and Thai-label probes passed; Green role-gate exit 1 on the PM-ordered [ ] task
+files_changed: src/games/magic-defense/view/{game.ts,hud.ts,magic-defense.css}, src/games/magic-defense/view2d/{game.ts,magic-defense-2d.css}, src/apk3d/stage/avatar.ts, src/apk3d/view2d/card2d.ts, scripts/apk3d-shot.ts; plan, eleven run logs, ten frames and SHA256-r7.txt
+plan_updates: routed Green task marked [x] with implementation SHA; recorded avatar fallback, 3D pause suppression, DOM answers, Thai wrap, live results, QC state assertions and the remaining tech debt; PM report task stays [ ] by PM order
+known_failures: the Green role-gate exits 1 with "current phase still has 1 non-deferred incomplete tasks". The remaining task is "Send the report to the PM", left [ ] by PM order for the orchestrator. No test gate fails. ADV-V3 rotation recompose, UX F4-F7 and shared QC fail-on-errors remain as recorded tech debt.
+handoff: phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha 7ac2ae6caaa4c334eb9e944226640557a5ee972d; Red commit d102c1b0 is inside the phase range. Both renderers reach a round with blocked avatar assets; 3D reader keys cannot cast; 2D answers are native 44 CSS-px buttons with keyboard activation; Thai tags break at word boundaries and clear the mage. No committed Red test or Phase 1 core changed. Frames and SHA-256 are in views/SHA256-r7.txt. Final Green HEAD is this log commit.
+dispositions: ADV-V1=FIX; ADV-V2=FIX; UX-F1=FIX; UX-F2=FIX; UX-F3=FIX; ADV-V3=DECLINE; ADV-V5=FIX; UX-F4=DECLINE; UX-F5=DECLINE; UX-F6=DECLINE; UX-F7=DECLINE
+END_MEASURE_AGENT_RESULT

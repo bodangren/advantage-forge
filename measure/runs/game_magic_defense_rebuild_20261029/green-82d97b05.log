@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 780d611f (implementation), 82d97b05 (plan evidence), d7a2edf7 (Red SHA evidence and role gate), plus this log commit
+tests_run: VIEW_TEST_COMMAND exit 0 (12 files, 270 tests); wider vitest exit 0 (179 files passed, 1 skipped; 2790 tests passed, 3 skipped); TYPE_CHECK_COMMAND exit 2 at the 51-diagnostic baseline with 0 owned; QC bot exit 0 in 3D and 2D at 390x844, 844x390 and 1280x720; live 390x844 reader hit test passed; Green role-gate exit 1 on the PM-ordered [ ] task
+files_changed: src/games/magic-defense/view2d/game.ts and magic-defense-2d.css; plan, eight run logs, two live frames and SHA256-r5.txt
+plan_updates: the routed Green task is [x] with implementation SHA; the Red task carries its test SHA; recorded the z-index, suppression, restore, live hit-test and QC evidence
+known_failures: the Green role-gate exits 1 with "current phase still has 1 non-deferred incomplete tasks". The remaining task is "Send the report to the PM", left [ ] by PM order for the orchestrator. No test gate fails. Helper-mode settled captures remain for the UX browser auditor (nonblocking, unchanged).
+handoff: phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha 6d5489ae45c2cc453181b0668b02cacab425a8f2; Red commit 76c3bbfc is inside the phase range. The control layer has z 10 below reader z 20; pause and reader-open set disabled, aria-disabled and inert; resume and reader close restore them. Live hit test at 390x844 returned reader elements for all three control centers while open, and control buttons after close; 44 CSS-px sizes stayed intact. Frames: views/green-r5-reader-open-390x844.png (0e9f2479c666de95f1bd2d3fb2bfdc2a1d1c0617a5debed04e23228dc33d8343) and views/green-r5-controls-restored-390x844.png (373f1ded92d0bff7a1fa0bb007ba7cd69f4f9793e1bd5532d930cdea0f9560ff). No test file or Phase 1 core changed. Final Green HEAD is this log commit.
+dispositions: A-R3-1=FIX
+END_MEASURE_AGENT_RESULT

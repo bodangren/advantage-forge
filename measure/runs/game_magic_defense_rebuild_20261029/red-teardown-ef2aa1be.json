@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+  "audited_head_sha": "ef2aa1bece61afbdc204f823030d84a6a07cae69",
+  "status": "pass",
+  "summary": "Strict test-owned teardown now destroys the mounted game, pauses the shared Stage3D, verifies Phaser canvas removal, reports cleanup failures, and closes every page within bounds. Pure unit tests and four single-file browser runs pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Pure teardown tests: 12 passed.",
+    "views-rail-2d.test.ts: 2 passed with strict Phaser destroy verification.",
+    "views-rail-scroll.test.ts: 3 passed with strict Stage3D pause verification.",
+    "views-rail-tall-card.test.ts: 2 passed with strict Stage3D pause verification.",
+    "views-rail-scene.test.ts: 4 passed with strict Stage3D pause verification.",
+    "Old isolated helper revision 05367cb3 fails all six new cleanup execution tests.",
+    "Type check: 51 baseline diagnostics, 0 owned diagnostics.",
+    "No browser command ran before the static teardown contract passed.",
+    "No file is skipped."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1' -> exit 0, 12 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-2d.test.ts --maxWorkers=1' -> exit 0, 2 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-scroll.test.ts --maxWorkers=1' -> exit 0, 3 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-tall-card.test.ts --maxWorkers=1' -> exit 0, 2 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-scene.test.ts --maxWorkers=1' -> exit 0, 4 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 600 node node_modules/typescript/bin/tsc --noEmit' -> exit 2, 51 baseline diagnostics, 0 owned"
+  ],
+  "changed_files": [
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/red-teardown-ef2aa1be.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/red-teardown-ef2aa1be.json",
+    "tests/games/magic-defense/browser-teardown.ts",
+    "tests/games/magic-defense/views-browser-teardown.test.ts",
+    "tests/games/magic-defense/views-rail-2d.test.ts",
+    "tests/games/magic-defense/views-rail-scene.test.ts",
+    "tests/games/magic-defense/views-rail-scroll.test.ts",
+    "tests/games/magic-defense/views-rail-tall-card.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "red_kind": "gap_closing",
+  "gaps": [
+    "Suppressed unmount and pause failures",
+    "Silent missing host go and Stage3D APIs",
+    "No cleanup order and error-reporting unit tests",
+    "No Phaser destroy verification",
+    "Unbounded page close"
+  ],
+  "breakage_proof": [
+    {
+      "revision": "05367cb35d933442ab53a907b605c7743f155fb2",
+      "command": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1'",
+      "exit_code": 1,
+      "result": "6 failed, 6 passed; all six execution tests failed because the old helper had no structured runCleanup."
+    }
+  ],
+  "mechanical_gate": {
+    "command": "RED_TEST_COMMAND=\"timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1\" MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh HEAVY_MIN_AVAIL_MB=1500 python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role mid-red --track game_magic_defense_rebuild_20261029 --phase \"Phase 2: Views\" --baseline 45ad06a78a353b4067cf72be3fd5c0fceabe8967 --log-file measure/runs/game_magic_defense_rebuild_20261029/red-teardown-ef2aa1be.log",
+    "exit_code": 0,
+    "output": "PASS: mid-red gate passed"
+  },
+  "skipped_files": [],
+  "production_files_changed": [],
+  "integration": {
+    "branch": "game-md-views",
+    "method": "fast-forward",
+    "from": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+    "to": "ef2aa1bece61afbdc204f823030d84a6a07cae69"
+  }
+}

@@ -1,0 +1,8 @@
+FRAME 320x480 {"layout":"grid","barRight":310,"soundLeft":266,"soundRight":310,"inside":true} measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-status-320x480.png
+FRAME 359x480 {"layout":"grid","barRight":349,"soundLeft":305,"soundRight":349,"inside":true} measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-status-359x480.png
+FRAME 360x480 {"layout":"grid","barRight":350,"soundLeft":306,"soundRight":350,"inside":true} measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-status-360x480.png
+FRAME 361x480 {"layout":"grid","barRight":351,"soundLeft":307,"soundRight":351,"inside":true} measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-status-361x480.png
+FRAME 374x640 {"layout":"grid","barRight":364,"soundLeft":320,"soundRight":364,"inside":true} measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-status-374x640.png
+FRAME 375x640 {"layout":"flex","barRight":365,"soundLeft":321,"soundRight":365,"inside":true} measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-status-375x640.png
+FRAME 390x640 {"layout":"flex","barRight":380,"soundLeft":336,"soundRight":380,"inside":true} measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-status-390x640.png
+PAGE_ERRORS []

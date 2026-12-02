@@ -52,6 +52,10 @@ const CHARACTERS: Record<string, number> = {
   zombie: 8000,
   // The Enchanted Library spirits: a simple, smooth form.
   ghost: 8000,
+  // Magic Defense (the c2 look): the mages on the far ridge, the missile, and the avatar base (the student's fallback).
+  'skeleton-mage': 10000,
+  fireball: 4000,
+  'avatar-base': 14000,
 };
 /**
  * Map pieces repeat many times (the vault has about a hundred floor tiles), so they get small
@@ -67,6 +71,7 @@ function propBudget(name: string): number {
   if (TREES.includes(name)) return 2500;
   if (/^(grass-ground|forest-ground|dirt-ground)$/.test(name)) return 300;
   if (name === 'farm-field') return 900;
+  if (name === 'rampart') return 2000;
   if (/^(floor|floor-cracked|walkway|wood-floor)$/.test(name)) return 300;
   if (/^(wall|wall-corner|arch|door|gate|cell-bars|stairs)$/.test(name)) return 900;
   return 1500;

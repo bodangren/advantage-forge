@@ -45,6 +45,8 @@ export const MODEL_PACKS: Readonly<Record<string, readonly string[]>> = {
   ],
   mounts: ['griffin'],
   'flight-land': ['grass-ground', 'forest-ground', 'dirt-ground', 'river-straight', 'cottage', 'barn', 'well', 'fence', 'farm-field', 'hay-bale'],
+  // Magic Defense (the c2 look): the castle, the far ridge, the skeleton mage, the missile, and the student's avatar base.
+  'missile-defense': ['rampart', 'hill-slope', 'skeleton-mage', 'fireball', 'avatar-base'],
 };
 
 /** The pack that the generator fills from the vault scene. */
@@ -94,7 +96,8 @@ export const GAME_LOADS: Readonly<Record<string, GameModelLoad>> = {
   'alchemists-synthesis': { models: ['wood-floor', 'plaster-wall', 'plaster-wall-window', 'shelf', 'bottle', 'vial', 'fireplace', 'candle-cluster', 'cauldron', 'barrel', 'crate', 'sack', 'lantern', 'counter', 'mushroom', 'apple', 'pumpkin', 'crystal-cluster', 'bread'], hero: true },
   'enchanted-library': { packs: ['library-furniture'], models: ['candle-cluster', 'chandelier', 'ghost', 'lantern', 'plaster-wall', 'plaster-wall-window', 'wood-floor'], hero: true },
   'gryphon-patrol': { models: ['griffin', 'giant-bat', 'oak-tree', 'pine-tree', 'ancient-oak', 'bush', 'fern', 'wildflowers', 'boulder', 'rock-cluster', 'cottage', 'barn', 'well', 'hay-bale'], hero: true },
-  'magic-defense': { models: ['altar', 'arch', 'barrel', 'bone-pile', 'brazier', 'candle-cluster', 'cauldron', 'cell-bars', 'chains', 'crate', 'crystal-cluster', 'door', 'dragon-fire', 'floor', 'floor-cracked', 'gate', 'giant-bat', 'gold-pile', 'hanging-cage', 'mimic', 'moss-tuft', 'mushroom-cluster', 'pillar', 'rubble', 'sarcophagus', 'skeleton', 'stairs', 'torch-sconce', 'treasure-chest', 'walkway', 'wall', 'wall-corner'], hero: true },
+  // The student's avatar-base replaces a preset hero; load every model the c2 scene names.
+  'magic-defense': { models: ['avatar-base', 'fireball', 'grass-ground', 'hill-slope', 'rampart', 'skeleton-mage'], hero: false },
   'griffin-sky-joust': { models: ['griffin', 'giant-bat', 'oak-tree', 'pine-tree', 'rock-cluster', 'bush'], hero: true },
   'abyssal-well': { models: ['boulder', 'candle-cluster', 'crystal-cluster', 'dead-tree', 'dirt-ground', 'goblin-warrior', 'lantern', 'mushroom-cluster', 'rock-cluster', 'skeleton', 'slime', 'well'], hero: true },
   'rune-forge-chamber': { models: ['wood-floor', 'plaster-wall', 'plaster-wall-window', 'shelf', 'fireplace', 'workbench', 'crystal-cluster', 'candle-cluster', 'barrel', 'crate', 'sack', 'lantern'], hero: true },

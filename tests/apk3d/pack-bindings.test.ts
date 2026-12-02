@@ -41,6 +41,7 @@ import { HALL_MODELS } from '../../src/games/enchanted-library/view/hall.js';
 import { manifest as gryphonPatrol } from '../../src/games/gryphon-patrol/manifest.js';
 import { SKY_MODELS } from '../../src/games/gryphon-patrol/view/sky.js';
 import { manifest as magicDefense } from '../../src/games/magic-defense/manifest.js';
+import { SCENE_MODELS as MAGIC_DEFENSE_MODELS } from '../../src/games/magic-defense/view/scene.js';
 import { manifest as griffinSkyJoust } from '../../src/games/griffin-sky-joust/manifest.js';
 import { SCENE_MODELS } from '../../src/games/griffin-sky-joust/view/scene.js';
 import { manifest as abyssalWell } from '../../src/games/abyssal-well/manifest.js';
@@ -85,7 +86,7 @@ const GAMES = {
   'alchemists-synthesis': { manifest: alchemistsSynthesis, named: LAB_MODELS },
   'enchanted-library': { manifest: enchantedLibrary, named: HALL_MODELS },
   'gryphon-patrol': { manifest: gryphonPatrol, named: SKY_MODELS },
-  'magic-defense': { manifest: magicDefense, named: vaultModels() },
+  'magic-defense': { manifest: magicDefense, named: MAGIC_DEFENSE_MODELS },
   'griffin-sky-joust': { manifest: griffinSkyJoust, named: SCENE_MODELS },
   'abyssal-well': { manifest: abyssalWell, named: WELL_MODELS },
   'rune-forge-chamber': { manifest: runeForgeChamber, named: FORGE_MODELS },
@@ -101,7 +102,9 @@ const GAMES = {
 describe('3D editions', () => {
   it.each(Object.entries(GAMES))('%s: the manifest lists every model the game names', (game, { manifest, named }) => {
     const load = GAME_LOADS[game]!;
-    const wanted = new Set([...named, ...(load.models ?? []), ...(load.hero ? HEROES : [])]);
+    // A game with hero:true binds the preset heroes. Magic Defense uses the student's avatar and sets hero:false.
+    const heroes = load.hero ? HEROES : [];
+    const wanted = new Set([...named, ...(load.models ?? []), ...heroes]);
     expect([...wanted].filter((n) => !manifest.requiredModelBindings.includes(n))).toEqual([]);
   });
 

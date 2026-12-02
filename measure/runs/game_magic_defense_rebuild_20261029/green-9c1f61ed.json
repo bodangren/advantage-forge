@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "role_base_sha": "18421067d2bff1681f7f3a77d57fa89faa99ccfc",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "implementation_sha": "9c1f61ed756cae80aa86ddc5a11599a7d550ecc2",
+  "plan_evidence_sha": "f82450ed",
+  "status": "pass",
+  "summary": "ADV-V11 fixed in src/games/magic-defense/view/hud.ts: every held meaning and tag is a hard keep-out at every drawn size; a dense scan of the free rect runs before the search gives up and the tag renders smaller in steps (scale 1 to 0.55) when no drawn size fits, so a held meaning never covers another held meaning or tag. Zero overlapping frames at 568x320 and 480x320 at 150% text; every gate passes.",
+  "routed_findings": ["ADV-V11"],
+  "dispositions": ["ADV-V11=FIX"],
+  "evidence": [
+    "Red rerun at role base 18421067: the regression views-adversarial-tag-overlap.test.ts exits 1 with exactly one AssertionError ('การทำงานเป็นทีม is covered by ☄ Missileเศร้า') before the fix (green-r16-red-rerun.log).",
+    "Cause: the placement search fell back to a spot clear of the hard zones only (so it could sit on another held tag) and kept the natural missile point when even that failed; at 150% text no guessed spot is free on a small landscape screen.",
+    "Fix (commit 9c1f61ed, hud.ts only): other held meanings/tags are hard keep-outs at every drawn size; the guessed spots stand; a dense scan (6 rows x 9 columns, bottom rows first) runs before the search gives up; the tag renders smaller in steps (1, 0.85, 0.7, 0.55, about 15 px of text at 150%) with the scan rerun per step; the scale keeps the anchor at the visual bottom center, keeps the kept-out x span full width, and resets on a freed full-size spot; the old hard-only fallback stays only as the last resort.",
+    "Targeted batch after the fix: views-adversarial-tag-overlap, views-thai-resize, views-compact-boundary, views-adversarial-compact exit 0, 4 files and 15 tests passed (green-r16-targeted.log).",
+    "Adversarial probe green-r16-probe.mjs exits 0: seed 7, Helper off, pip-and-the-red-car, eight correct casts, eight settled frames per case, hard zero-overlap assertion; 568x320 at 150% and 480x320 at 150% both 8 of 8 frames clean, tags at full size in the bottom rows, identical boxes every frame, no page errors (green-r16-probe.log).",
+    "VIEW_TEST_COMMAND exits 0: Test Files 18 passed, Tests 328 passed (green-r16-view-tests.log). One earlier identical run hit the 600 s timeout under load from other sessions (exit 124); the rerun passed, so the timeout was contention, not a test failure.",
+    "Wider suite tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1 exits 0: 2848 passed, 3 skipped (green-r16-wide-tests.log).",
+    "Prettier --check on hud.ts exits 0. tsc --noEmit exits 2 with the 51 baseline diagnostics and 0 owned diagnostics in src/games/magic-defense/ or tests/games/magic-defense/.",
+    "QC bot 3D (scripts/apk3d-shot.ts both --game magic-defense) exits 0 and QC bot 2D (the same with --2d) exits 0; each ends with errors none and diagnostics none at portrait, landscape and touch-landscape (green-r16-qc-3d.log, green-r16-qc-2d.log). Every server and browser of the probe and the QC runs was closed.",
+    "Scope: the tracked diff of the implementation commit holds src/games/magic-defense/view/hud.ts only. The Phase 1 core, game.ts, magic-defense.css, the shared battle stage, the other games and every committed Red test are unchanged. Plan evidence commit f82450ed adds the [x] ADV-V11 remediation task; the PM-report task stays [ ]."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts --maxWorkers=1' (exit 1 before the fix, the expected Red failure)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts tests/games/magic-defense/views-thai-resize.test.ts tests/games/magic-defense/views-compact-boundary.test.ts tests/games/magic-defense/views-adversarial-compact.test.ts --maxWorkers=1' (exit 0, 15 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/green-r16-probe.mjs' (exit 0, 0 overlapping frames)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0, 328 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' (exit 0, 2848 passed, 3 skipped)",
+    "node_modules/.bin/prettier --check src/games/magic-defense/view/hud.ts (exit 0)",
+    "timeout 300 node node_modules/typescript/bin/tsc --noEmit (exit 2, 51 baseline diagnostics, 0 owned)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node --import tsx scripts/apk3d-shot.ts both --game magic-defense' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node --import tsx scripts/apk3d-shot.ts both --game magic-defense --2d' (exit 0)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/hud.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-9c1f61ed.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-red-rerun.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-targeted.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-probe.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-view-tests.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-wide-tests.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-qc-3d.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-qc-2d.log"
+  ],
+  "new_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-probe.mjs"
+  ],
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash#high"
+}

@@ -2,7 +2,7 @@
  * QC for the standalone host and its 3D games: plays the whole flow in headless Chromium and
  * saves screenshots of each step, in portrait (a 390 x 844 phone) and landscape (1280 x 720).
  *
- *   node --import tsx scripts/apk3d-shot.ts [portrait|landscape|both] [--game <id>] [--story <id>] [--dist] [--2d] [--avatar <class>]
+ *   node --import tsx scripts/apk3d-shot.ts [portrait|landscape|touch-landscape|both] [--game <id>] [--story <id>] [--dist] [--2d] [--avatar <class>]
  *
  * The page opens with `?qc=1` (the device gate then accepts headless Chromium's software
  * renderer). The game bot answers from the story data, with one wrong answer on purpose.
@@ -650,6 +650,90 @@ async function playJoust(page: Page, shot: (name: string) => Promise<void>): Pro
   console.log(`tags   ${samples} samples, ${overlapped} with two word tags touching or overlapping`);
 }
 
+/**
+ * Magic Defense, in 3D and in 2D: the game's own bot plays through the test hook (`auto` casts the
+ * right word of the active missile). The run takes one wrong spell on purpose (a castle takes a
+ * hit), calls the storm when the mana is full, and shoots the held missiles, the hit, and each wave.
+ * No timer runs: the bot waits for the game, and the run ends at the results screen.
+ */
+async function playMagicDefense(page: Page, shot: (name: string) => Promise<void>): Promise<void> {
+  await page.waitForFunction(
+    () => {
+      const s = (window as any).__apk3d.game()?.state();
+      return Boolean(s?.round) && s.missiles.length >= 2;
+    },
+    undefined,
+    { timeout: 180_000, polling: 250 },
+  );
+  await page.waitForTimeout(2500);
+  await shot('missiles');
+  let wrongDone = false;
+  let stormDone = false;
+  let wave = 1;
+  const started = Date.now();
+  for (;;) {
+    const s = await page.evaluate(() => {
+      if (document.querySelector('.results.on')) return null;
+      const st = (window as any).__apk3d.game()?.state();
+      return st ? { casts: st.casts as number, mana: st.mana as number, max: st.maxMana as number, wave: st.wave as number, phase: st.phase as string } : null;
+    });
+    if (!s) break;
+    if (s.wave !== wave && s.wave <= 3) {
+      wave = s.wave;
+      await page.waitForTimeout(2500);
+      await shot(`wave-${wave}`);
+    }
+    wave = s.wave;
+    if (!wrongDone && s.casts >= 2) {
+      // One wrong spell on purpose: the first open choice that is not the missile's word.
+      const heartsBefore = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        const st = g.state();
+        const missile = st.missiles.find((m: any) => m.id === st.activeMissileId);
+        const wrong = st.round?.choices.find((c: any) => c.wordId !== missile?.wordId && !c.blocked);
+        if (!wrong) return false;
+        const before = st.casts;
+        g.dispatch({ type: 'cast', choice: wrong.index });
+        return g.state().casts > before;
+      });
+      if (done) {
+        wrongDone = true;
+        await page.waitForTimeout(900);
+        const heartsAfter = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+        if (heartsAfter.reduce((a, b) => a + b, 0) >= heartsBefore.reduce((a, b) => a + b, 0))
+          throw new Error('Magic Defense QC: the wrong spell did not cost a heart');
+        await shot('castle-hit');
+        console.log('wrong  one wrong spell cast on purpose');
+        await page.waitForTimeout(1500);
+      }
+    } else if (!stormDone && s.mana >= s.max) {
+      const heartsBefore = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        g.dispatch({ type: 'storm' });
+        return g.state().mana === 0;
+      });
+      if (done) {
+        stormDone = true;
+        await page.waitForTimeout(900);
+        const heartsAfter = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+        if (!heartsAfter.every((h) => h > 0) || heartsAfter.reduce((a, b) => a + b, 0) < heartsBefore.reduce((a, b) => a + b, 0))
+          throw new Error('Magic Defense QC: the storm did not mend the castles');
+        await shot('storm');
+      }
+    } else {
+      await page.evaluate(() => (window as any).__apk3d.game()?.auto());
+    }
+    if (Date.now() - started > 8 * 60_000) throw new Error('Magic Defense did not end in 8 minutes');
+    await page.waitForTimeout(300);
+  }
+  // The QC gate fails when a deliberate wrong cast or the storm never happened.
+  if (!wrongDone || !stormDone)
+    throw new Error(`Magic Defense QC: missing actions (wrong ${wrongDone}, storm ${stormDone})`);
+  console.log(`bot    wrong spell ${wrongDone ? 'cast' : 'not cast'}, storm ${stormDone ? 'called' : 'not called'}`);
+}
+
 const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) => Promise<void>> = {
   'dungeon-liberator': playArena,
   'devourer-slime': playArena,
@@ -660,6 +744,7 @@ const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) =
   'potion-rush': playPotionRush,
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
+  'magic-defense': playMagicDefense,
 };
 
 /** The 2D (Phaser) players, for `--2d`. */
@@ -673,16 +758,17 @@ const BOTS_2D: Record<string, (page: Page, shot: (name: string) => Promise<void>
   'monster-encounters': playMonsterEncounters2D,
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
+  'magic-defense': playMagicDefense,
 };
 
-async function play(layout: 'portrait' | 'landscape'): Promise<void> {
+async function play(layout: 'portrait' | 'landscape' | 'touch-landscape'): Promise<void> {
   const dir = join(ROOT, 'out', 'apk3d-shots', GAME, `${layout}${TWO_D ? '-2d' : ''}${AUDIO ? '-audio' : ''}${AVATAR ? `-avatar-${AVATAR}` : ''}${NO_PACK ? '-no-pack' : ''}`);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const { s, url } = await server();
   const browser = await chromium.launch({ args: ['--use-angle=gl', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
-  const size = layout === 'portrait' ? { width: 390, height: 844 } : { width: 1280, height: 720 };
-  const page = await browser.newPage({ viewport: size, deviceScaleFactor: layout === 'portrait' ? 2 : 1, isMobile: layout === 'portrait', hasTouch: layout === 'portrait' });
+  const size = layout === 'portrait' ? { width: 390, height: 844 } : layout === 'touch-landscape' ? { width: 844, height: 390 } : { width: 1280, height: 720 };
+  const page = await browser.newPage({ viewport: size, deviceScaleFactor: layout === 'portrait' ? 2 : 1, isMobile: layout !== 'landscape', hasTouch: layout !== 'landscape' });
   if (NO_PACK) await page.route('**/avatar-pack/**', (route) => route.abort());
   page.setDefaultTimeout(180_000);
   const errors: string[] = [];
@@ -765,5 +851,5 @@ async function play(layout: 'portrait' | 'landscape'): Promise<void> {
   }
 }
 
-const which = process.argv.slice(2).find((a) => a === 'portrait' || a === 'landscape' || a === 'both') ?? 'both';
-for (const layout of ['portrait', 'landscape'] as const) if (which === 'both' || which === layout) await play(layout);
+const which = process.argv.slice(2).find((a) => a === 'portrait' || a === 'landscape' || a === 'touch-landscape' || a === 'both') ?? 'both';
+for (const layout of ['portrait', 'landscape', 'touch-landscape'] as const) if (which === 'both' || which === layout) await play(layout);

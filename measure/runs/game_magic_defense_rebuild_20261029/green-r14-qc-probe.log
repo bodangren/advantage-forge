@@ -1,0 +1,4 @@
+QC 3d 360x640 wrong=true storm=true diagnostics=none errors=none frame=measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-qc-3d-360x640.png
+QC 3d 320x480 wrong=true storm=true diagnostics=none errors=none frame=measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-qc-3d-320x480.png
+QC 2d 360x640 wrong=true storm=true diagnostics=none errors=none frame=measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-qc-2d-360x640.png
+QC 2d 320x480 wrong=true storm=true diagnostics=none errors=none frame=measure/runs/game_magic_defense_rebuild_20261029/views/green-r14-qc-2d-320x480.png

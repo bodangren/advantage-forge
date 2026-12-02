@@ -12,9 +12,15 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
 const ROOT = process.cwd();
-const GAMES = ['potion-rush', 'dungeon-liberator', 'devourer-slime', 'hero-vs-zombie', 'monster-encounters', 'labyrinth-1', 'labyrinth-2', 'labyrinth-3'];
+const GAMES = ['potion-rush', 'dungeon-liberator', 'devourer-slime', 'hero-vs-zombie', 'monster-encounters', 'magic-defense', 'labyrinth-1', 'labyrinth-2', 'labyrinth-3'];
 export const ELEVATION = 45;
 export const PPM = 64;
+/**
+ * Magic Defense is a side view: the c2 look puts the sunset sky and the far ridge above a thin
+ * strip of grass. A 45-degree downward camera hides that sky, so its bake looks along the plain.
+ * Other games keep the shared 45-degree camera.
+ */
+const ELEVATIONS: Readonly<Record<string, number>> = { 'magic-defense': 12 };
 
 const games = process.argv.slice(2).length ? process.argv.slice(2) : GAMES;
 const server = await createServer({ configFile: join(ROOT, 'vite.demo.config.ts'), logLevel: 'error', server: { port: 5190 + Math.floor(Math.random() * 200), strictPort: false, hmr: false } });
@@ -24,7 +30,8 @@ const browser = await chromium.launch({ args: ['--use-angle=gl', '--enable-unsaf
 for (const game of games) {
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error(`${game}: ${e.message}`));
-  await page.goto(`${url}bake.html?game=${game}&el=${ELEVATION}&ppm=${PPM}`, { timeout: 180_000 });
+  const elevation = ELEVATIONS[game] ?? ELEVATION;
+  await page.goto(`${url}bake.html?game=${game}&el=${elevation}&ppm=${PPM}`, { timeout: 180_000 });
   await page.waitForFunction(() => (window as any).__bake || (window as any).__bakeError, undefined, { timeout: 300_000, polling: 500 });
   const result = await page.evaluate(() => (window as any).__bake ?? { error: (window as any).__bakeError });
   if (result.error) throw new Error(`${game}: ${result.error}`);

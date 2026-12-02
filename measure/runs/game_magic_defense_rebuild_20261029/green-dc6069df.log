@@ -1,0 +1,33 @@
+Green r18 log. Phase 2: Views. Role base dc6069df. Implementation 27a3872. Plan evidence 7e0c1ab. Final log commit follows.
+
+Targeted Red command, before the change (green-r18-red-rerun.log): 4 failed files, 22 failed, 19 passed.
+Contract 7 and overlap 1 and association 4 fail with AssertionError. The 10 tray cases fail with
+TypeError: stage.actors.filter is not a function (Stage3D.actors is a Set). After the change the
+contract, overlap and association files exit 0. A copy of the tray file with [...stage.actors] passes 10 of 10
+(fails 1 of 10 at dc6069df, 360x640 @150, as the Red log says). The committed tray file cannot pass.
+
+Evidence on the final code: green-r18-view-tests.log ran VIEW_TEST_COMMAND with the fixed tray copy placed in the
+tests folder for that run only (removed after; never committed): 22 files, the copy passed, only the 10 committed tray
+cases failed. green-r18-targeted-3.log is an earlier run of the same four files. green-r18-qc-rune-match.log and
+green-r18-qc-castle-defense.log show that the QC bot has no player for those two games (exit 1 before and after).
+
+Kit trigger decision: the kit guardOrientation wrapped only portrait manifests below 500 px. The change adds
+the optional field Cartridge.turnCoverBelow (src/apk3d/factory/types.ts); createCartridgeMounter calls
+guardOrientation(container, game, turnCoverBelow - 0.02) when it is set. Magic Defense sets 380. Without the field
+nothing changes, so Rune Match and every other game keep the old behavior (docs/apk-port.md row i).
+Under the cover the HUD hides the tags (the frame loop stops, so tags cannot follow a new size) and a resume places
+them afresh. Frames: views/green-r18-*.png, SHA-256 in views/green-r18.sha256.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: implementation 27a3872156baa9dcc4c0fd574a621c10d7dc9399; plan evidence 7e0c1ab2e840045c0959c8963da401600df7c9b8; final log commit follows
+tests_run: Red command before: exit 1 (22 failed, 19 passed over four files; tray cases TypeError). After: contract, overlap, association exit 0 (31 passed) and a fixed copy of the tray file 10 of 10 pass (41 passed together). VIEW_TEST_COMMAND exit 1, only the 10 views-tray cases fail (368 passed). Wide suite exit 1, only the same 10 cases (2878 passed, 3 skipped). Prettier on changed files exit 0. tsc exit 2 with 51 baseline diagnostics and 0 owned. QC bot both and --2d for magic-defense exit 0; both for dungeon-liberator and devourer-slime exit 0. potion-rush (portrait) touch-landscape times out the same at the base commit.
+files_changed: src/apk3d/factory/mount.ts, src/apk3d/factory/types.ts, src/games/magic-defense/index.ts, src/games/magic-defense/view/game.ts, src/games/magic-defense/view/hud.ts, src/games/magic-defense/view/tag-layout.ts, docs/apk-port.md, measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: Task "Show the kit turn cover in compact landscape, reserve the tray strip, and keep each meaning next to its own missile" stays [~] with Green evidence lines; it is not flipped to [x] because the committed views-tray.test.ts cannot pass. No task flipped to [b]. The PM-report task stays [ ].
+known_failures: tests/games/magic-defense/views-tray.test.ts, all 10 cases: TypeError stage.actors.filter is not a function (Red defect; Stage3D.actors is a Set).
+handoff: BLOCKED for a Mid Red retry of tests/games/magic-defense/views-tray.test.ts only. The one-token fix is line 266: replace stage.actors.filter( with [...stage.actors].filter( (a Set has no filter; the contract test iterates it with for-of). Green made no edit to any committed test. Verified fix: green-r18-tray-fixed-copy.test.ts.txt fails 1 of 10 at dc6069df and passes 10 of 10 after 27a3872. After the retry commit, a Green run needs no further src change unless the new run finds one; then flip the task to [x] with sha 27a3872. phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha dc6069df9c9094c8e42b89963f07dcc1870a4904; Green HEAD before the log commit 7e0c1ab2e840045c0959c8963da401600df7c9b8. New file for scoping: none. Reviewer notes: (1) the tray strip height follows the held tags (hud.onReserve), so the camera shifts by a few px when the tallest held tag leaves; (2) a leader line (.md-leader in the tag) shows when no spot is nearer its own missile; (3) pre-existing and untouched: tags of a later wave get no inline max-width because tagMaxWidth is cached across waves; (4) the kit cover keeps its 0.94 alpha, so the card shows faintly behind it (existing kit design); (5) potion-rush QC touch-landscape fails at the base commit too (portrait manifest cover). Facts changed: none. Dispositions: A-R14-TRAY=FIX; C-R14-1=FIX; C-R14-2=FIX.
+dispositions: A-R14-TRAY=FIX; C-R14-1=FIX; C-R14-2=FIX
+END_MEASURE_AGENT_RESULT

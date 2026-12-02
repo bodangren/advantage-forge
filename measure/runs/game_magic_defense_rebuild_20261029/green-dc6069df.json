@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "role_base_sha": "dc6069df9c9094c8e42b89963f07dcc1870a4904",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "implementation_sha": "27a3872156baa9dcc4c0fd574a621c10d7dc9399",
+  "plan_evidence_sha": "7e0c1ab2e840045c0959c8963da401600df7c9b8",
+  "status": "blocked",
+  "summary": "Implementation committed: kit turn cover below 380 px (Cartridge.turnCoverBelow), tray strip reserved before the scene, tags nearest their own missile with a leader fallback. Three of four Red files pass; views-tray.test.ts cannot pass because it calls stage.actors.filter on a Set (TypeError in all 10 cases). Mid Red retry needed for that one file.",
+  "routed_findings": ["A-R14-TRAY", "C-R14-1", "C-R14-2"],
+  "dispositions": ["A-R14-TRAY=FIX", "C-R14-1=FIX", "C-R14-2=FIX"],
+  "evidence": [
+    "green-r18-red-rerun.log: four Red files before the change exit 1 (22 failed, 19 passed; tray cases are TypeError, the rest AssertionError)",
+    "green-r18-temp-tray-before.log: tray copy with [...stage.actors] fails 1 of 10 at dc6069df (360x640 @150)",
+    "green-r18-targeted-3.log: contract, overlap, association and the fixed tray copy exit 0 (41 passed)",
+    "green-r18-view-tests.log: VIEW_TEST_COMMAND fails only on the 10 views-tray cases (368 passed)",
+    "green-r18-wide-tests.log: wide suite fails only on the same 10 cases (2878 passed, 3 skipped)",
+    "green-r18-tsc.log: 51 baseline diagnostics, 0 owned",
+    "green-r18-qc-3d.log, green-r18-qc-2d.log, green-r18-qc-dungeon-liberator.log, green-r18-qc-devourer-slime.log: exit 0, diagnostics none, errors none",
+    "green-r18-qc-potion-rush.log and green-r18-qc-potion-rush-base.log: portrait manifest, touch landscape times out in the same way at the base commit",
+    "views/green-r18-*.png with views/green-r18.sha256"
+  ],
+  "changed_files": [
+    "src/apk3d/factory/mount.ts",
+    "src/apk3d/factory/types.ts",
+    "src/games/magic-defense/index.ts",
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/tag-layout.ts",
+    "docs/apk-port.md",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "confidence": "medium",
+  "route": "claude-agent/sonnet#high"
+}

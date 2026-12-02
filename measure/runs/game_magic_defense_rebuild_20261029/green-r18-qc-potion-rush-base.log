@@ -1,0 +1,23 @@
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/01-selector.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/02-reader.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/03-reader-gloss.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/04-briefing.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/05-failed.png
+errors none
+state  {"renderer":"three","diagnostics":[]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 120000ms exceeded.
+Call log:
+  - waiting for locator('.order-bubble.on') to be visible
+
+    at playPotionRush (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:229:14)
+    at play (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:824:11)
+    at async <anonymous> (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:855:119) {
+  log: [ "  - waiting for locator('.order-bubble.on') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0
