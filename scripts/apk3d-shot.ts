@@ -749,6 +749,21 @@ async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<
     { timeout: 180_000, polling: 250 },
   );
   await page.waitForTimeout(1500);
+  // A landscape viewport under 480 px high shows the turn cover: record it, then turn the phone upright.
+  const covered = await page.evaluate(() => {
+    const cover = document.querySelector('.apk3d-turn') as HTMLElement | null;
+    return Boolean(cover && getComputedStyle(cover).display !== 'none');
+  });
+  if (covered) {
+    await shot('turn-cover');
+    console.log('cover  the turn cover shows below 480 px high; the phone turns upright');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => {
+      const cover = document.querySelector('.apk3d-turn') as HTMLElement | null;
+      return !cover || getComputedStyle(cover).display === 'none';
+    }, undefined, { timeout: 30_000, polling: 250 });
+    await page.waitForTimeout(1500);
+  }
   await shot('chapel');
   let wrongDone = false;
   let captorDone = false;
@@ -786,22 +801,19 @@ async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<
         continue;
       }
     }
-    const done = await page.evaluate(() => {
+    // `dispatch` hands the strike to the player; the core state moves on the next turn, so the loop
+    // reads the twins at its next pass.
+    if (s.twins > 0 && !captorDone) {
+      captorDone = true;
+      await page.waitForTimeout(1200);
+      await shot('soul-free');
+    }
+    await page.evaluate(() => {
       const g = (window as any).__apk3d.game();
       const st = g.state();
       const captor = st.shades.find((x: any) => x.wordId === st.target?.itemId && !x.fallen);
-      if (!captor) return false;
-      const before = st.twins;
-      g.dispatch({ type: 'strike', shade: captor.id });
-      return g.state().twins > before;
+      if (captor) g.dispatch({ type: 'strike', shade: captor.id });
     });
-    if (done) {
-      captorDone = true;
-      if (s.twins === 0) {
-        await page.waitForTimeout(1200);
-        await shot('soul-free');
-      }
-    }
     if (Date.now() - started > 8 * 60_000) throw new Error('Paladin QC: the run did not end in 8 minutes');
     await page.waitForTimeout(300);
   }
