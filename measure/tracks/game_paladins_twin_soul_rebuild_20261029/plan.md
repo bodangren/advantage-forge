@@ -494,6 +494,61 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     rule 8, and under the 300 s hard stop. The cause is the mount: the current manifest still
     lists five packs, so every case loads them. Green re-measures with the chapel manifest.
   - The Red commit holds test files only. The plan lines are a second commit.
+- [x] Task: Correct the Red view tests that cannot pass as written (Red r2, test-correction round C1-C3).
+  Owned paths: `tests/games/paladins-twin-soul/views-layout.test.ts` (C1),
+  `tests/games/paladins-twin-soul/browser-harness.ts` (C2 start hook, C3 canvas rect),
+  `tests/games/paladins-twin-soul/views-3d-play.browser.test.ts` and
+  `tests/games/paladins-twin-soul/views-2d-play.browser.test.ts` (C2 request window),
+  `tests/games/paladins-twin-soul/views-zone.ts`,
+  `tests/games/paladins-twin-soul/browser-teardown.ts`,
+  `tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts`, and
+  `tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts` (C3 selectors).
+  No file in `src/` changes.
+  - Red evidence (2026-12-03, measure-mid-red, model
+    `opencode-go/muse-spark-1.3-contributor#high`). Phase base:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base:
+    `11c8569220673b656128d8e84ed2671a113bfb92`. Test commit: `b316eb91`.
+    No file in `src/` changed.
+  - C1 (layout tiling): `views-layout.test.ts` no longer asserts the area tile.
+    The HUD, scene, and card bands stack vertically: the scene starts where the
+    HUD ends, the card starts where the scene ends and ends at the viewport
+    bottom within 1 px, the card stays centered, and the three heights sum to
+    the viewport height within 1 px. The CARD_MAX_WIDTH cap test and every size
+    floor are unchanged. plan.md's layout spec already describes vertical bands
+    (HUD band on top, scene below the HUD and above the card, card as the
+    bottom strip), so no spec wording change was needed. The "tile" wording
+    lived only in the test (fixed here) and in test-strategy.md section 16 row
+    V4, which this round does not edit.
+  - C2 (hero models): both V12 avatar tests now attach the `.glb` request
+    listener in a new `onStarted` hook of `mountPaladin`, which runs right after
+    the briefing Start click. The host lobby loads knight, wizard, and cleric at
+    boot (`src/host/main.ts`, `src/host/lobby.ts`), so the old window recorded
+    them. The game-loads rule stays: the tests also assert no request names
+    `monster-encounters`, `dragon-fire`, `mimic`, `skeleton`, or `giant-bat`.
+  - C3 (selectors): the host mounts the game on `.game-layer` (`src/host/main.ts`:
+    `canvas.stage` outside it, the Phaser canvas inside it) and has no `.game`
+    class. Fixed: `canvasRect` in `browser-harness.ts` reads
+    `.game-layer canvas` with a `canvas.stage` fallback; the 2D geometry check in
+    `views-zone.ts` and the Phaser-destroy check in `browser-teardown.ts` read
+    `.game-layer canvas`; the mount checks in `browser-teardown.ts` and the Tab
+    checks in both layout files read `.game-layer.on`. Magic Defense browser
+    tests also select a bare `canvas`, matching this fix.
+  - Failing-first table. Every failure in every run is an `AssertionError` for
+    missing implementation (the scene hook, `view/layout.ts`, `view/scene.ts`,
+    `view2d/scene2d.ts`). No selector or tiling contradiction remains. No
+    `TypeError` occurred. No suite failed to load. No run timed out.
+    | Command | Exit code | Counts |
+    | --- | --- | --- |
+    | Unit-only (section 18) | 1 | 4 files failed, 6 passed; 21 failed, 222 passed, 243 total |
+    | `views-3d-layout.browser.test.ts` alone | 1 | 8 failed, 8 total |
+    | `views-2d-layout.browser.test.ts` alone | 1 | 8 failed, 8 total |
+    | `views-3d-play.browser.test.ts` alone | 1 | 6 failed, 6 total |
+    | `views-2d-play.browser.test.ts` alone | 1 | 6 failed, 6 total |
+  - The V12 avatar tests still fail at `requireScene` (the scene hook is
+    missing), before the request-window assertions. That is the intended Red
+    failure. The remaining Chrome processes belong to other sessions (dashboard,
+    advantage-mmorpg); this role's browsers closed (each `afterAll` asserts 0
+    open pages and none failed).
 - [ ] Task: Build the 3D view on the picked look (Green).
   Owned paths: `src/games/paladins-twin-soul/view/`, `manifest.ts`, `briefing.ts`, and
   `strings.en.ts`.
