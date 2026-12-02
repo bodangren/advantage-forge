@@ -550,7 +550,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     advantage-mmorpg); this role's browsers closed (each `afterAll` asserts 0
     open pages and none failed).
   - Role gate (mid-red, baseline `11c85692`): `PASS: mid-red gate passed`.
-- [x] Task: Build the 3D view on the picked look (Green).
+- [x] Task: Build the 3D view on the picked look (Green). Implementation commit `c1aa437a`.
   Owned paths: `src/games/paladins-twin-soul/view/`, `manifest.ts`, `briefing.ts`, and
   `strings.en.ts`.
   Show the chapel and the shades with their words.
@@ -569,7 +569,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     Unit-only exit 0 (243 passed, `green-r3-unit.log`). Packs, budget, imports, battle, sprite-parity,
     model-pack, and the Magic Defense guard exit 0 (247 passed, `green-r3-packs2.log`). `tsc`: Total errors
     53, Owned errors 0 (`green-r3-tsc2.log`). The shared kit is unchanged, so no Magic Defense path moved.
-- [x] Task: Build the Phaser 2D view on the same core (Green).
+- [x] Task: Build the Phaser 2D view on the same core (Green). Implementation commit `c1aa437a`.
   Owned path: `src/games/paladins-twin-soul/view2d/`.
   Show the same scene from the same core. Add the 2D sprites and the baked background of the picked
   look to the 2D pack.
@@ -649,7 +649,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   - Gate: skipped. Every browser file exits 0, so no file still fails for an
     implementation reason and the mid-red gate (which needs RED_TEST_COMMAND to
     fail) has nothing to run on. Reported as instructed instead of gating.
-- [x] Task: Run the QC bot in 3D and in 2D (Green).
+- [x] Task: Run the QC bot in 3D and in 2D (Green). Commit `b0eb7d40`.
   Add a QC player for this game to `scripts/apk3d-shot.ts` when it has none.
   Run the QC run command in 3D and in 2D. Record the exit codes, the page errors, and the
   diagnostics. Run `VIEW_TEST_COMMAND` and `TYPE_CHECK_COMMAND` again and record the results.
@@ -664,7 +664,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     | `apk3d-shot.ts both --game paladins-twin-soul --2d` | 0 | none | none | `green-qc-2d.log` |
     Each layout logs `wrong strike done, captor strike done`. `VIEW_TEST_COMMAND` parts and `TYPE_CHECK_COMMAND`
     are in the evidence of the 3D view task above.
-- [x] Task: Render one frame of the game and compare it across games (Green).
+- [x] Task: Render one frame of the game and compare it across games (Green). Commit `063b91b1`.
   Run the frame command in 3D and in 2D. Look at each frame.
   Put each frame beside one frame of each other rebuild game and of Monster Encounters. Record that
   the scenes differ, the three largest differences from the picked mockup, and each path with its
@@ -691,7 +691,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     (3) the shades and the paladin: the mockup has pale translucent bubble creatures and one large face at the
     top center, and an armored paladin with a sword; the frame has hooded shades with ring buttons and word
     tags, and the student's avatar without armor.
-- [x] Task: Update the design document (Green).
+- [x] Task: Update the design document (Green). Commit `5ac4b3f5`.
   Owned path: `docs/game-paladins-twin-soul-3d.md`.
   Describe the rebuilt scene, the rules, the commands, the events, the evidence, and the screens.
   - Green r3 evidence (2026-12-03). `docs/game-paladins-twin-soul-3d.md` rewritten in commit `5ac4b3f5`:
