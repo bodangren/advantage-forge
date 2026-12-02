@@ -41,14 +41,15 @@ export function worldToCss(
   const m5 = m[5] ?? 0;
   const m6 = m[6] ?? 0;
   const m7 = m[7] ?? 0;
-  const m8 = m[8] ?? 0;
-  const m9 = m[9] ?? 0;
-  const m10 = m[10] ?? 0;
-  const m11 = m[11] ?? 0;
+  const m12 = m[12] ?? 0;
+  const m13 = m[13] ?? 0;
+  const m14 = m[14] ?? 0;
+  const m15 = m[15] ?? 0;
   const [x, y, z] = point;
   const cx = m0 * x + m1 * y + m2 * z + m3;
   const cy = m4 * x + m5 * y + m6 * z + m7;
-  const cw = m8 * x + m9 * y + m10 * z + m11;
+  // Row-major 4x4 (`view/game.ts` `rowMajor`): w is the fourth row, m12..m15.
+  const cw = m12 * x + m13 * y + m14 * z + m15;
   const w = cw === 0 ? 1e-9 : cw;
   const ndcX = cx / w;
   const ndcY = cy / w;

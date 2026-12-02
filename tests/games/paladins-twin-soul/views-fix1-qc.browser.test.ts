@@ -48,8 +48,11 @@ afterAll(async () => {
 
 describe('fix1: the hooks stay absent without the QC opt-in', () => {
   it('3D mount without qc=1 has no test hook', async () => {
+    // The fixture story `pip-is-brave` is listed only with `qc=1`
+    // (`src/host/main.ts`), so the qc-off mount uses the demo story
+    // `mia-is-a-big-bear`, which the host lists without qc.
     const page = await mountPaladin(server!, browser!, {
-      story: 'pip-is-brave',
+      story: 'mia-is-a-big-bear',
       renderer: 'three',
       qc: false,
     });
@@ -63,8 +66,9 @@ describe('fix1: the hooks stay absent without the QC opt-in', () => {
   }, 150_000);
 
   it('2D mount without qc=1 has no test hook', async () => {
+    // Same qc-off demo story as the 3D case above.
     const page = await mountPaladin(server!, browser!, {
-      story: 'pip-is-brave',
+      story: 'mia-is-a-big-bear',
       renderer: 'phaser',
       qc: false,
     });
