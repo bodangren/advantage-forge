@@ -20,6 +20,7 @@ import { type Layout } from './layout.js';
 import { ChapelOverlay } from './overlay.js';
 import {
   buildScene,
+  FLOOR_SURFACE_Y,
   formationOf,
   SCENE_LAYOUT,
   SCENE_MODELS,
@@ -45,8 +46,8 @@ const SOUL_PX = 26;
 /** Soul slots: the pitch keeps a gap of at least 4 px between two boxes of the soul size. */
 const SOUL_PITCH_PX = 31;
 const SOUL_EDGE_PX = 12;
-/** The feet stand above the bottom of the scene band by this share of its height (10 to 40 px): a strip of floor shows before the card. */
-const floorMargin = (sceneHeight: number): number => Math.min(40, Math.max(10, sceneHeight * 0.06));
+/** The feet stand this far above the bottom of the scene band, in CSS px. */
+const FLOOR_MARGIN_PX = 4;
 
 /** The input flow of the view as one machine: the player asks, the student answers, the events play. */
 type Flow =
@@ -164,12 +165,12 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     const k = (z - camera.position.z) / dir.z;
     return new THREE.Vector3().copy(camera.position).addScaledVector(dir, k);
   };
-  /** The world point on the ground (y = 0) that projects to the CSS px point (x, y) of the canvas. */
-  const unprojectGround = (x: number, y: number): THREE.Vector3 => {
+  /** The world point on the floor surface (y = FLOOR_SURFACE_Y) that projects to the CSS px point (x, y) of the canvas. */
+  const unprojectSurface = (x: number, y: number): THREE.Vector3 => {
     const { width, height } = canvasSize();
     tmp.set((x / width) * 2 - 1, -((y / height) * 2 - 1), 0.5).unproject(camera);
     const dir = tmp.sub(camera.position).normalize();
-    const k = -camera.position.y / dir.y;
+    const k = (FLOOR_SURFACE_Y - camera.position.y) / dir.y;
     return new THREE.Vector3().copy(camera.position).addScaledVector(dir, k);
   };
   /** CSS px per meter, up the screen, at the depth of a world point. */
@@ -253,18 +254,19 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   let bolt: { view: View; box: HookBox } | null = null;
   let diver: { id: string; view: ShadeView } | null = null;
 
-  /** The paladin stands on the floor: the feet are on the ground point under the bottom of the scene band. */
+  /** The paladin stands on the rendered floor surface: the feet are on the point of that plane under the bottom of the scene band. */
   const placePaladin = (): void => {
     const [fx] = SCENE_LAYOUT.paladin;
     const targetH = THREE.MathUtils.clamp(sceneRect.height * 0.3, 64, 150);
-    const feet = unprojectGround(
+    // The feet stand on the rendered surface plane, the same plane the screen point is unprojected onto.
+    const floorY = FLOOR_SURFACE_Y;
+    const feet = unprojectSurface(
       sceneRect.x + sceneRect.width * fx,
-      sceneRect.y + sceneRect.height - floorMargin(sceneRect.height),
+      sceneRect.y + sceneRect.height - FLOOR_MARGIN_PX,
     );
     const ppm = pxPerMeter(feet);
     paladin.scale = targetH / (paladin.fit.height * ppm);
     paladin.actor.root.scale.setScalar(paladin.scale);
-    const floorY = 0;
     paladin.home.set(
       feet.x - paladin.fit.offset.x * paladin.scale,
       floorY - (paladin.fit.offset.y - paladin.fit.height / 2) * paladin.scale,

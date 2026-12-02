@@ -88,6 +88,16 @@ export const CHAPEL_PIECES: readonly Piece[] = [
   ),
 ];
 
+/** The walking surface of a floor tile (`TOP` in assets/floor.ts), in meters at tile scale 1. */
+const FLOOR_TOP_M = 0.08;
+
+/**
+ * The rendered walking surface of the chapel floor, in world meters: the tile top times the scale of
+ * the floor pieces above. The paladin stands on this plane, and the 3D view unprojects the feet onto it.
+ */
+export const FLOOR_SURFACE_Y: number =
+  FLOOR_TOP_M * (CHAPEL_PIECES.find((piece) => piece.model === 'floor')?.scale ?? 1);
+
 /** Builds the static chapel on the stage: the pieces, the candle-lit light, and the night behind. */
 export function buildScene(stage: Stage3D): void {
   const scene = stage.scene;
