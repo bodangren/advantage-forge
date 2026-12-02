@@ -608,7 +608,7 @@ export async function checkPlaySize(page: Page, caseLabel: CaseLabel): Promise<v
   // 2D only: the buffer equals the rendering size and the aspect holds.
   if (caseLabel.renderer === 'phaser') {
     const geometry = await page.evaluate(() => {
-      const canvasEl = document.querySelector('.game canvas') as HTMLCanvasElement | null;
+      const canvasEl = document.querySelector('.game-layer canvas') as HTMLCanvasElement | null;
       const hook = (window as unknown as { __apk3dView2d?: { scene?: () => HookScene } }).__apk3dView2d;
       const sceneData = hook?.scene?.() as HookScene | undefined;
       if (!canvasEl || !sceneData?.rendering) return null;

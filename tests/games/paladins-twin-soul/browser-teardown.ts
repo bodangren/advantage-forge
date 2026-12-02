@@ -188,7 +188,7 @@ export async function closePage(page: Page): Promise<CleanupResult> {
           const stage = (window as unknown as Record<string, { pause?: () => void } | undefined>)[key];
           return {
             mounted: !!(
-              document.querySelector('.game.on') ||
+              document.querySelector('.game-layer.on') ||
               renderer ||
               (window as unknown as { __apk3dGame?: unknown }).__apk3dGame ||
               (window as unknown as { __apk3dView2d?: unknown }).__apk3dView2d
@@ -230,13 +230,13 @@ export async function closePage(page: Page): Promise<CleanupResult> {
             const stage = (window as unknown as Record<string, { paused?: boolean } | undefined>)[key];
             return {
               rendererStopped: rendererAfter === null,
-              gameUnmounted: !document.querySelector('.game.on'),
+              gameUnmounted: !document.querySelector('.game-layer.on'),
               hooksRemoved: !(
                 (window as unknown as { __apk3dGame?: unknown }).__apk3dGame ||
                 (window as unknown as { __apk3dView2d?: unknown }).__apk3dView2d
               ),
               stagePaused: !!stage && stage.paused === true,
-              phaserDestroyed: before !== 'phaser' || !document.querySelector('.game canvas'),
+              phaserDestroyed: before !== 'phaser' || !document.querySelector('.game-layer canvas'),
             };
           },
           { before: renderer, key: STAGE_GLOBAL },

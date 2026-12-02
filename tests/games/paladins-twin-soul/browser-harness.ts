@@ -58,7 +58,13 @@ async function seedPage(page: Page): Promise<void> {
 export async function mountPaladin(
   server: ViteDevServer,
   browser: Browser,
-  options: { story?: string; renderer?: Renderer; prepare?: (page: Page) => Promise<void> } = {},
+  options: {
+    story?: string;
+    renderer?: Renderer;
+    prepare?: (page: Page) => Promise<void>;
+    /** Runs right after the briefing Start click, before the game mount loads its models. */
+    onStarted?: (page: Page) => Promise<void>;
+  } = {},
 ): Promise<Page> {
   const story = options.story ?? 'pip-is-brave';
   const renderer = options.renderer ?? 'three';
@@ -97,6 +103,9 @@ export async function mountPaladin(
     })
     .toBeGreaterThan(0);
   await page.click('.briefing-screen.on [data-start]');
+  // The lobby (knight, wizard, cleric) loads at boot; the game mounts after this
+  // click. A listener attached here sees only the game mount requests.
+  if (options.onStarted) await options.onStarted(page);
   return page;
 }
 
@@ -156,7 +165,14 @@ export async function canvasRect(page: Page): Promise<{
   width: number;
   height: number;
 } | null> {
-  return domBox(page, '.game canvas');
+  // The host (src/host/main.ts) mounts the 3D stage on `canvas.stage` outside the
+  // game layer and the Phaser canvas inside `.game-layer`.
+  return page.evaluate(() => {
+    const el = document.querySelector('.game-layer canvas') ?? document.querySelector('canvas.stage');
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+  });
 }
 
 /** Closes every page this file still tracks. Call in `afterAll`, then close the browser. */

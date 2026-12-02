@@ -304,7 +304,9 @@ describe('V12: the 3D avatar', () => {
     const page = await mountPaladin(server!, browser!, {
       story: 'pip-is-brave',
       renderer: 'three',
-      prepare: async (mountPage) => {
+      // After the briefing Start click: the lobby (knight, wizard, cleric) loads
+      // at boot, so only the game mount window counts here.
+      onStarted: async (mountPage) => {
         mountPage.on('request', (request) => {
           requested.push(request.url());
         });
@@ -316,6 +318,10 @@ describe('V12: the 3D avatar', () => {
     expect(/knight|wizard|cleric/iu.test(models), `labeled no preset hero model requested at ${label}`).toBe(
       false,
     );
+    expect(
+      /monster-encounters|dragon-fire|mimic|skeleton|giant-bat/iu.test(models),
+      `labeled no monster-encounters or old battle model requested at ${label}`,
+    ).toBe(false);
     expect(
       /avatar-base/iu.test(models) || snapshot.paladin.fallback,
       `labeled avatar-base requested or the silhouette fallback at ${label}`,

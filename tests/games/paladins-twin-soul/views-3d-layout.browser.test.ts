@@ -270,7 +270,7 @@ describe('V8: the 3D cover', () => {
     await page.keyboard.press('Tab');
     const focusInsideGame = await page.evaluate(() => {
       const active = document.activeElement;
-      const game = document.querySelector('.game.on');
+      const game = document.querySelector('.game-layer.on');
       return !!active && !!game && game.contains(active);
     });
     expect(focusInsideGame, `labeled Tab never reaches the covered game at ${label}`).toBe(false);

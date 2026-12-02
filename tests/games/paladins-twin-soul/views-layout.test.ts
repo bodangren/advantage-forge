@@ -2,8 +2,9 @@
  * The pure `computeLayout` contract of Paladin's Twin Soul (row V4).
  *
  * Covers the whole section 13 size matrix and both Helper cases, in Node, with
- * no browser. The HUD, scene, and card rects tile the viewport with 0 px squared
- * overlap. The scene share, the card cap, and the HUD cap hold. The cover shows
+ * no browser. The HUD, scene, and card form stacked vertical bands with 0 px
+ * squared overlap: HUD on top, scene in the middle, card at the bottom. The
+ * scene share, the card cap, and the HUD cap hold. The cover shows
  * below 480 px high in landscape only, with the boundary at 479 and 480. Text
  * scale 150 changes the HUD and card caps. A walk that sees 0 sizes fails.
  */
@@ -65,10 +66,6 @@ async function loadLayout(): Promise<LayoutModule | null> {
   return (await import(path).catch(() => null)) as LayoutModule | null;
 }
 
-function area(rect: PxRect): number {
-  return rect.width * rect.height;
-}
-
 function overlap(a: PxRect, b: PxRect): number {
   const width = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
   const height = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
@@ -111,7 +108,7 @@ describe('V4: computeLayout tiles every matrix size', () => {
     expect(sizes, 'labeled largest demo vocabulary').toBe(15);
   });
 
-  it('the HUD, scene, and card tile the viewport with 0 px squared overlap', async () => {
+  it('the HUD, scene, and card stack as vertical bands with 0 px squared overlap', async () => {
     const mod = await loadLayout();
     expect(mod, 'view/layout.ts exists').not.toBeNull();
     for (const size of PLAYABLE_SIZES) {
@@ -136,9 +133,24 @@ describe('V4: computeLayout tiles every matrix size', () => {
       expect(overlap(hud, card), `labeled HUD and card overlap at ${label}`).toBe(0);
       expect(overlap(scene, card), `labeled scene and card overlap at ${label}`).toBe(0);
       expect(
-        Math.abs(area(hud) + area(scene) + area(card) - size.width * size.height) <=
-          size.width * RECT_TOL_PX * 2,
-        `labeled three rects tile the viewport at ${label}`,
+        Math.abs(scene.y - (hud.y + hud.height)) <= RECT_TOL_PX,
+        `labeled scene band starts where the HUD band ends at ${label}`,
+      ).toBe(true);
+      expect(
+        Math.abs(card.y - (scene.y + scene.height)) <= RECT_TOL_PX,
+        `labeled card band starts where the scene band ends at ${label}`,
+      ).toBe(true);
+      expect(
+        Math.abs(card.y + card.height - size.height) <= RECT_TOL_PX,
+        `labeled card band ends at the viewport bottom at ${label}`,
+      ).toBe(true);
+      expect(
+        Math.abs(card.x * 2 + card.width - size.width) <= RECT_TOL_PX * 2,
+        `labeled card band centered at ${label}`,
+      ).toBe(true);
+      expect(
+        Math.abs(hud.height + scene.height + card.height - size.height) <= RECT_TOL_PX,
+        `labeled three bands span the viewport height at ${label}`,
       ).toBe(true);
     }
   });
