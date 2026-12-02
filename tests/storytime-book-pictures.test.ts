@@ -4074,10 +4074,10 @@ describe('Review A remediation', () => {
 const PRINT_ROOT = path.join(WORKBOOKS, 'content/storytime/l2/print');
 const LIST_FILE = path.join(PRINT_ROOT, 'pictures.json');
 const LIST_MARKDOWN_FILE = path.join(PRINT_ROOT, 'pictures.md');
-// Picture list version 4 (Workbooks commit `87ecc6aa`). The version 3 hash stays only as the
+// Picture list version 7 (Workbooks commit `95043edc`). The version 3 hash stays only as the
 // labeled negative control of T173.
-const LIST_SHA256 = '6d05dfc596c7f1891577a800a9375228136acc332c7c8b975c9df0bf6c062a58';
-const LIST_MARKDOWN_SHA256 = '7cc4c20178abbddae3ae0904b9e0e08ced09c6e95d6f9e365fcce932cf81ad56';
+const LIST_SHA256 = 'ba3956fc10de8f0c37ccdbd6cd70b1c11d35a1a67608e0aa3d0fe3d410078ddf';
+const LIST_MARKDOWN_SHA256 = '3232a33bbc6a49aa651f7eeb544caef6b4ba8430ebdd1295dbb3e66e5cc2c8be';
 const LIST_V3_SHA256 = 'c3e23cfdace136c7ed602b3aefee83383241833537ba56f0257668eb1e2c686b';
 const LIST_V3_SHADOW_FILE = path.resolve(import.meta.dirname, 'fixtures/storytime/pictures-v3.json');
 const LIST_FILE_PATTERN = /^l2-w\d{2}-[a-z-]+-v\d+\.png$/;
@@ -4183,6 +4183,8 @@ function useCounts(rows: PictureListRow[]) {
     'cover': rows.filter((row) => row.use === 'cover').length,
     'check-row': rows.filter((row) => row.use === 'check-row').length,
     'practice-line': rows.filter((row) => row.use === 'practice-line').length,
+    'card': rows.filter((row) => row.use === 'card').length,
+    'd4-prompt': rows.filter((row) => row.use === 'd4-prompt').length,
   };
 }
 
@@ -4215,19 +4217,18 @@ async function mixedLineFixture(width = 400, height = 400) {
 }
 
 describe('Phase 3 picture specification v1', () => {
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T142: the picture list loader reads pictures.json read-only and records its SHA-256', async () => {
+  it('T142: the picture list loader reads pictures.json read-only and records its SHA-256', async () => {
     const list = await loadList({ printRoot: PRINT_ROOT, workbooksRoot: WORKBOOKS });
     if (!list) return;
-    expect.soft({ 'List rows': list.rows.length }).toEqual({ 'List rows': 196 });
+    expect.soft({ 'List rows': list.rows.length }).toEqual({ 'List rows': 227 });
     const week1 = list.rows.filter((row) => row.week === 1);
-    expect.soft({ 'Week 1 rows': week1.length }).toEqual({ 'Week 1 rows': 30 });
+    expect.soft({ 'Week 1 rows': week1.length }).toEqual({ 'Week 1 rows': 34 });
     expect.soft({ 'Week 1 class A rows': week1.filter((row) => row.sizeClass === 'A').length })
       .toEqual({ 'Week 1 class A rows': 16 });
     expect.soft({ 'Week 1 class B rows': week1.filter((row) => row.sizeClass === 'B').length })
       .toEqual({ 'Week 1 class B rows': 2 });
     expect.soft({ 'Week 1 class C rows': week1.filter((row) => row.sizeClass === 'C').length })
-      .toEqual({ 'Week 1 class C rows': 12 });
+      .toEqual({ 'Week 1 class C rows': 16 });
     expect.soft({ 'List SHA-256': list.sha256 }).toEqual({ 'List SHA-256': LIST_SHA256 });
     expect.soft({ 'List file': path.basename(list.file) }).toEqual({ 'List file': 'pictures.json' });
   }, 60000);
@@ -4278,13 +4279,12 @@ describe('Phase 3 picture specification v1', () => {
       .toEqual({ 'Rows whose line-art file sits in a lineart directory': [] });
   }, 60000);
 
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T145: every week 1 row of the list gets a color file and a line-art twin', async () => {
+  it('T145: every week 1 row of the list gets a color file and a line-art twin', async () => {
     const list = await loadList({ printRoot: PRINT_ROOT, workbooksRoot: WORKBOOKS });
     const pipelineRows = (list?.rows ?? []).filter((row) => row.week === 1);
-    expect.soft({ 'Week 1 pipeline rows': pipelineRows.length }).toEqual({ 'Week 1 pipeline rows': 30 });
+    expect.soft({ 'Week 1 pipeline rows': pipelineRows.length }).toEqual({ 'Week 1 pipeline rows': 34 });
     expect.soft({ 'Week 1 use counts': useCounts(pipelineRows) }).toEqual({
-      'Week 1 use counts': { 'story-page': 16, 'cover': 2, 'check-row': 9, 'practice-line': 3 },
+      'Week 1 use counts': { 'story-page': 16, 'cover': 2, 'check-row': 9, 'practice-line': 2, 'card': 5, 'd4-prompt': 0 },
     });
     const withoutColor: string[] = [];
     const withoutTwin: string[] = [];
@@ -4337,8 +4337,7 @@ describe('Phase 3 picture specification v1', () => {
     }
   }, 120000);
 
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T147: the pipeline never writes to the Workbooks tree', async () => {
+  it('T147: the pipeline never writes to the Workbooks tree', async () => {
     const before = {
       list: digest(readFileSync(LIST_FILE)),
       markdown: digest(readFileSync(LIST_MARKDOWN_FILE)),
@@ -4426,11 +4425,10 @@ describe('Phase 3 picture specification v1', () => {
     }
   }, 120000);
 
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T150: the week 1 selection holds 30 rows and the two batch hashes move apart', async () => {
+  it('T150: the week 1 selection holds 34 rows and the two batch hashes move apart', async () => {
     const list = await loadList({ printRoot: PRINT_ROOT, workbooksRoot: WORKBOOKS });
     const rows = (list?.rows ?? []).filter((row) => row.week === 1);
-    expect.soft({ 'Week 1 rows': rows.length }).toEqual({ 'Week 1 rows': 30 });
+    expect.soft({ 'Week 1 rows': rows.length }).toEqual({ 'Week 1 rows': 34 });
     const colorFiles = rows.map((row) => {
       const plan = plannedRow(row);
       return { file: plan.colorFile, sha256: digest(`${row.id}-color`) };
@@ -4440,9 +4438,9 @@ describe('Phase 3 picture specification v1', () => {
       return { file: plan.lineArtFile, sha256: digest(`${row.id}-line`) };
     });
     expect.soft({ 'Week 1 color files': new Set(colorFiles.map((file) => file.file)).size })
-      .toEqual({ 'Week 1 color files': 30 });
+      .toEqual({ 'Week 1 color files': 34 });
     expect.soft({ 'Week 1 line-art files': new Set(lineFiles.map((file) => file.file)).size })
-      .toEqual({ 'Week 1 line-art files': 30 });
+      .toEqual({ 'Week 1 line-art files': 34 });
     const colorHash = batchSha256(colorFiles);
     const lineHash = batchSha256(lineFiles);
     expect.soft(colorHash === lineHash, 'The color batch hash equals the line-art batch hash.').toBe(false);
@@ -4516,20 +4514,20 @@ describe('Phase 3 picture specification v1', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Phase 4: picture list version 4 (Muse path, strategy section 7, 4.2)
+// Phase 4: picture list version 7 (Muse path, strategy section 7, 4.2)
 //
 // The contract that Green must implement for these rows:
-//   - The list pin constant is `PICTURE_LIST_SHA256` and holds the version 4 value.
+//   - The list pin constant is `PICTURE_LIST_SHA256` and holds the version 7 value.
 //     `PICTURE_LIST_V3_SHA256` is removed from the module exports.
 //   - The `render --dry-run` and `verify` row commands use the new pin, so they accept the
-//     live version 4 list and refuse the version 3 bytes with
-//     `The picture list changed: expected SHA-256 6d05dfc5...`.
+//     live version 7 list and refuse the version 3 bytes with
+//     `The picture list changed: expected SHA-256 ba3956fc...`.
 //   - `parseWeek` accepts 8 and still refuses 0 and 9.
-//   - `weeksTwoToSevenRows(rows)` returns the rows with week 2 to 7 (162) and no week 8 row.
+//   - `weeksTwoToSevenRows(rows)` returns the rows with week 2 to 7 (190) and no week 8 row.
 // The v3 hash appears in this file only as the labeled negative control of T173.
 // ---------------------------------------------------------------------------
-describe('Phase 4 picture list version 4', () => {
-  const V4_SHA256 = '6d05dfc596c7f1891577a800a9375228136acc332c7c8b975c9df0bf6c062a58';
+describe('Phase 4 picture list version 7', () => {
+  const V7_SHA256 = 'ba3956fc10de8f0c37ccdbd6cd70b1c11d35a1a67608e0aa3d0fe3d410078ddf';
   const RENAMED_IDS = [
     'l2-w02-story-page-nan-can-b',
     'l2-w02-story-page-can-i-b',
@@ -4571,22 +4569,31 @@ describe('Phase 4 picture list version 4', () => {
 
   function expectedCounts(): Record<string, number> {
     const counts: Record<string, number> = {
-      'List rows': 196,
-      'Week 1 rows': 30,
+      'List rows': 227,
+      'Week 1 rows': 34,
       'Week 1 class A': 16,
       'Week 1 class B': 2,
-      'Week 1 class C': 12,
-      'Week 8 rows': 4,
-      'Weeks 2 to 7 rows': 162,
+      'Week 1 class C': 16,
+      'Week 8 rows': 3,
+      'Weeks 2 to 7 rows': 190,
       'Weeks 2 to 7 class A': 96,
       'Weeks 2 to 7 class B': 12,
-      'Weeks 2 to 7 class C': 54,
+      'Weeks 2 to 7 class C': 82,
+    };
+    const weekRows: Record<number, { rows: number; A: number; B: number; C: number }> = {
+      2: { rows: 29, A: 16, B: 2, C: 11 },
+      3: { rows: 30, A: 16, B: 2, C: 12 },
+      4: { rows: 36, A: 16, B: 2, C: 18 },
+      5: { rows: 31, A: 16, B: 2, C: 13 },
+      6: { rows: 29, A: 16, B: 2, C: 11 },
+      7: { rows: 35, A: 16, B: 2, C: 17 },
     };
     for (let week = 2; week <= 7; week += 1) {
-      counts[`Week ${week} rows`] = 27;
-      counts[`Week ${week} class A`] = 16;
-      counts[`Week ${week} class B`] = 2;
-      counts[`Week ${week} class C`] = 9;
+      const expected = weekRows[week]!;
+      counts[`Week ${week} rows`] = expected.rows;
+      counts[`Week ${week} class A`] = expected.A;
+      counts[`Week ${week} class B`] = expected.B;
+      counts[`Week ${week} class C`] = expected.C;
     }
     return counts;
   }
@@ -4623,17 +4630,16 @@ describe('Phase 4 picture list version 4', () => {
     return workbooksRoot;
   }
 
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T173: the pipeline pins picture list version 4 and refuses the version 3 bytes', async () => {
+  it('T173: the pipeline pins picture list version 7 and refuses the version 3 bytes', async () => {
     const exported = pictureSeams as unknown as Record<string, unknown>;
     expect.soft({ 'PICTURE_LIST_SHA256': exported.PICTURE_LIST_SHA256 })
-      .toEqual({ 'PICTURE_LIST_SHA256': V4_SHA256 });
+      .toEqual({ 'PICTURE_LIST_SHA256': V7_SHA256 });
     expect.soft({ 'PICTURE_LIST_V3_SHA256 exported': 'PICTURE_LIST_V3_SHA256' in exported })
       .toEqual({ 'PICTURE_LIST_V3_SHA256 exported': false });
     expect.soft({ 'Version 3 shadow SHA-256': digest(readFileSync(LIST_V3_SHADOW_FILE)) })
       .toEqual({ 'Version 3 shadow SHA-256': LIST_V3_SHA256 });
 
-    const directory = await mkdtemp(path.join(root, 'list-v4-'));
+    const directory = await mkdtemp(path.join(root, 'list-v7-'));
     try {
       const rowId = 'l2-w02-story-page-nan-can-b';
       const v3Root = await version3Checkout(directory);
@@ -4663,20 +4669,19 @@ describe('Phase 4 picture list version 4', () => {
         if (command === 'render') args.push('--dry-run');
         const error = await rowCommandError(args, { repoRoot: directory, log: () => {} });
         expect.soft(error ?? 'accepted', `The ${command} row command refuses the version 3 bytes`)
-          .toMatch(/The picture list changed: expected SHA-256 6d05dfc5/);
+          .toMatch(/The picture list changed: expected SHA-256 ba3956fc/);
       }
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
   }, 120000);
 
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T174: the labeled counts of the live picture list match version 4', async () => {
+  it('T174: the labeled counts of the live picture list match version 7', async () => {
     const rows = rawRows();
     expect.soft(rowCounts(rows)).toEqual(expectedCounts());
     const list = await loadList({ printRoot: PRINT_ROOT, workbooksRoot: WORKBOOKS });
-    expect.soft({ 'Loader rows': list?.rows.length ?? -1 }).toEqual({ 'Loader rows': 196 });
-    expect.soft({ 'Loader SHA-256': list?.sha256 ?? 'missing' }).toEqual({ 'Loader SHA-256': V4_SHA256 });
+    expect.soft({ 'Loader rows': list?.rows.length ?? -1 }).toEqual({ 'Loader rows': 227 });
+    expect.soft({ 'Loader SHA-256': list?.sha256 ?? 'missing' }).toEqual({ 'Loader SHA-256': V7_SHA256 });
   }, 60000);
 
   it('T175: the four renamed ids are in the list and their file names come from the list', async () => {
@@ -4702,8 +4707,7 @@ describe('Phase 4 picture list version 4', () => {
       .toEqual({ 'Renamed rows with a derived file name': [] });
   }, 60000);
 
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T176: every row of the list holds the pixel size of its class', async () => {
+  it('T176: every row of the list holds the pixel size of its class', async () => {
     const rows = rawRows();
     const wrong = rows
       .filter((row) => {
@@ -4712,13 +4716,12 @@ describe('Phase 4 picture list version 4', () => {
       })
       .map((row) => `${row.id} (${row.sizeClass}): ${row.width} x ${row.height}`);
     expect.soft({ 'Rows with a wrong pixel size': wrong }).toEqual({ 'Rows with a wrong pixel size': [] });
-    expect.soft({ 'Rows checked': rows.length }).toEqual({ 'Rows checked': 196 });
+    expect.soft({ 'Rows checked': rows.length }).toEqual({ 'Rows checked': 227 });
     expect.soft({ 'Size classes covered': [...new Set(rows.map((row) => row.sizeClass))].sort() })
       .toEqual({ 'Size classes covered': ['A', 'B', 'C'] });
   }, 60000);
 
-  // TD-40: Workbooks list v7 moved the SHA and the counts; owner request in baseline.md.
-  it.skip('TD-40: T177: the week parser accepts week 8 and the week 2 to 7 helper returns 162 rows', async () => {
+  it('T177: the week parser accepts week 8 and the week 2 to 7 helper returns 190 rows', async () => {
     const directory = await mkdtemp(path.join(root, 'week-8-'));
     try {
       const rows = rawRows();
@@ -4738,11 +4741,11 @@ describe('Phase 4 picture list version 4', () => {
       const week8 = await dryRun('8');
       expect.soft(week8.error ?? 'accepted', 'The week parser accepts week 8.').toEqual('accepted');
       expect.soft({ 'Week 8 rows rendered in a dry run': week8.count })
-        .toEqual({ 'Week 8 rows rendered in a dry run': 4 });
+        .toEqual({ 'Week 8 rows rendered in a dry run': 3 });
       const allWeeks = await dryRun();
       expect.soft(allWeeks.error ?? 'accepted', 'A run with no --week reads the live list.').toEqual('accepted');
       expect.soft({ 'Rows rendered in a dry run with no --week': allWeeks.count })
-        .toEqual({ 'Rows rendered in a dry run with no --week': 196 });
+        .toEqual({ 'Rows rendered in a dry run with no --week': 227 });
 
       for (const value of ['0', '9']) {
         const error = await rowCommandError(
@@ -4757,7 +4760,7 @@ describe('Phase 4 picture list version 4', () => {
       if (typeof seam === 'function') {
         const middle = (seam as (list: PictureListRow[]) => PictureListRow[])(rows);
         expect.soft({ 'Weeks 2 to 7 helper rows': middle.length })
-          .toEqual({ 'Weeks 2 to 7 helper rows': 162 });
+          .toEqual({ 'Weeks 2 to 7 helper rows': 190 });
         expect.soft({ 'Week 8 rows in the weeks 2 to 7 selection': middle.filter((row) => row.week === 8).length })
           .toEqual({ 'Week 8 rows in the weeks 2 to 7 selection': 0 });
         expect.soft({ 'Week 1 rows in the weeks 2 to 7 selection': middle.filter((row) => row.week === 1).length })

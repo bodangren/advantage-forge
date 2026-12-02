@@ -19,8 +19,8 @@ import { createHash } from 'node:crypto';
 import { lstat, open, readdir, readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
-/** SHA-256 of picture list version 4 (Workbooks commit `87ecc6aa`). */
-const PICTURE_LIST_PIN = '6d05dfc596c7f1891577a800a9375228136acc332c7c8b975c9df0bf6c062a58';
+/** SHA-256 of picture list version 7 (Workbooks commit `95043edc`). */
+const PICTURE_LIST_PIN = 'ba3956fc10de8f0c37ccdbd6cd70b1c11d35a1a67608e0aa3d0fe3d410078ddf';
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
