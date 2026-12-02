@@ -909,6 +909,33 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     `paladin-3d-390x844.png` `3f612bddbf6918ae956e7316f7d7a29e575dc0208c79756edcf7f5b48b00508f`;
     `paladin-souls-3d-1280x720.png` `2588b88800de3215e440a3463e90de4407b8c79bf1a009bb0c2b6fcc50e18ffe`;
     `paladin-souls-3d-390x844.png` `7e78499d655227381f2b5591ade6aa1399a6af58c4d5735d6cac56b3634c5600`;
+- [x] Task: Fix the escalated round 3 finding, the paladin against the question card (Green, fix round 3). Commit `d5548c91`.
+  Owned path: `src/games/paladins-twin-soul/view/game.ts` (`placePaladin`). No Red test, 2D file, kit file, or host file
+  changed. Base `4df1dad0`. Log: `green-p2-fix3.log`.
+  - Fixed: `placePaladin` places the feet on `FLOOR_SURFACE_Y`, projects the near-side bottom corners of the live world
+    box (half a width in front of the center), and moves the screen target up until the whole figure clears the card top
+    (the scene band bottom) by `CARD_CLEARANCE_PX` plus 1 px. It runs on every layout refresh, so a resize or a card
+    relayout re-places it. The floor, `PALADIN_MIN_PX`, and the scene band checks hold at the same time (all pass).
+  - Per-file results (each alone, `timeout -k 10 300`, `--maxWorkers=1`, through `heavy-run.sh`; budget 150 s; the load
+    average was above 18 during the later files, one load hold in the log):
+    | File | Exit | Counts | Seconds |
+    | --- | --- | --- | --- |
+    | `views-fix3-card` | 0 | 3 passed | 53.53 |
+    | `views-fix1-capacity-3d` | 0 | 4 passed | 129.03 |
+    | `views-3d-layout-a` | 0 | 3 passed | 159.08 (over budget under load) |
+    | `views-3d-layout-b` | 0 | 5 passed | 160.82 (over budget under load) |
+    | `views-3d-play-a` | 0 | 3 passed | 191.55 (over budget under load) |
+    | `views-3d-play-b` | 0 | 3 passed | 118.17 |
+    | `views-fix1-flight` | 0 | 4 passed | 114.78 |
+    | `views-fix1-qc` | 0 | 3 passed | 64.04 |
+  - Other gates: unit-only exit 0 (289 passed); `tsc` Total errors 53, Owned errors 0; prettier clean; QC 3D exit 0 over
+    three layouts, `errors none`, `diagnostics none` (`green-fix3-qc-3d.log`).
+  - Frames (looked at: shoes whole, tile between the feet and the card, seven souls separate), `frames-fix3/SHA256.txt`
+    written last:
+    `paladin-3d-1280x720.png` `18906c75c2642d66ba0e8885487058f4dba2ec1d51bd7e8bfe3090a06c4ddbbc`;
+    `paladin-3d-390x844.png` `ebf437bec3466f91147b64c93dc2def63a2fb5a97caa55fa24a8ba9eb008d1a4`;
+    `paladin-souls-3d-1280x720.png` `7334bbccc4a5a82bf7b94839d5b4aa5088ef161dd34eaf4860f3e7a27490ccba`;
+    `paladin-souls-3d-390x844.png` `47cd4d023ad5d1f75fd849bea17db94213bc7f51b5b87e6a92c19cbfb9ec7491`;
 - [ ] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
