@@ -187,6 +187,35 @@ export class Card2D {
   }
 
   /**
+   * The width one answer chip asks for at the current card width and fit scale (game px).
+   * The columns share the card width; the gap between them stays 8.5 CSS px.
+   */
+  private chipWidth(scale: number, columns: number): number {
+    return (this.width - 2 * PAD - (ANSWER_GAP_CSS / scale) * (columns - 1)) / columns;
+  }
+
+  /**
+   * Rebuilds the drawn chips for the current card width. A resize moves the chips, but the
+   * chips keep the width they were built with: they leave the card, and the native buttons
+   * over them overlap. The labels re-wrap and every chip takes the new width.
+   */
+  private reflowChips(scale: number, columns: number): void {
+    const width = this.chipWidth(scale, columns);
+    if (!(width > 0)) return;
+    for (const chip of this.answerChips) {
+      if (Math.abs(chip.width - width) <= 0.5) continue;
+      const label = chip.list[1] as Phaser.GameObjects.Text;
+      label.setWordWrapWidth(width - 24, true);
+      chip.setSize(width, Math.max(42, label.height + 16));
+      // The tap area follows the new size.
+      const hit = chip.input?.hitArea as
+        { setTo?: (x: number, y: number, w: number, h: number) => void } | undefined;
+      hit?.setTo?.(0, 0, chip.width, chip.height);
+      this.paint(chip, chip.getData('fill') as number, chip.getData('border') as number);
+    }
+  }
+
+  /**
    * Lays the native answer rows out for the current fit scale. The canvas chips and the DOM
    * buttons over them share one geometry, so every answer keeps 44 CSS px and an 8.5 CSS px gap
    * whatever the fit scale is. The card grows with the rows; the content under them keeps its
@@ -197,6 +226,8 @@ export class Card2D {
     const { scale } = this.answerScale();
     const columns = Math.max(1, this.answerColumns);
     const rows = Math.ceil(this.answerChips.length / columns);
+    // The chips follow the card width: a resize rebuilds them for the new width.
+    this.reflowChips(scale, columns);
     // The DOM target of an answer: at least 44 CSS px, and as wide as its chip.
     const chipW = Math.max(...this.answerChips.map((chip) => chip.width));
     const buttonW = Math.max(ANSWER_MIN_CSS, chipW * scale);
@@ -427,7 +458,7 @@ export class Card2D {
       this.answerStartY = this.y;
       this.answerEndY = this.y;
       const { scale } = this.answerScale();
-      const w = (this.width - 2 * PAD - (ANSWER_GAP_CSS / scale) * (columns - 1)) / columns;
+      const w = this.chipWidth(scale, columns);
       options.forEach((o) => {
         const chip = this.chip(o.text, 20, 0xf1ebff, COLORS.purple, w);
         this.answerChips.push(chip);
@@ -512,6 +543,8 @@ export class Card2D {
         continue;
       }
       this.paint(chip, color, color);
+      // The chip keeps its mark: a later reflow repaints it with the same colour.
+      chip.setData('fill', color).setData('border', color);
       label.setColor('#ffffff');
     }
     for (const button of this.answerButtons) {

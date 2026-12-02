@@ -42,6 +42,7 @@ import { MissileStage2D } from './scene2d.js';
 import { MeaningRail } from '../view/meaning-rail.js';
 import { computeLayout, MIN_MAGE_PX } from '../view/layout.js';
 import { layoutBadge, type Box } from '../view/tag-layout.js';
+import { TurnCover2D, nextTurnCover, type TurnCoverState } from './turn-cover.js';
 import '../view/magic-defense.css';
 import './magic-defense-2d.css';
 
@@ -225,16 +226,24 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     );
     let scenePaused = false;
     let gamePaused = false;
-    let controlsBlocked = false;
     let cardRef: Card2D | null = null;
-    /** The reader, a paused scene, or a paused game suppress pointer and keyboard input. */
+    // The turn cover of the 2D view: every landscape viewport under 480 CSS px high is out
+    // of play. The 3D view keeps its own landscape contract, so the rule lives here.
+    const turnCover = new TurnCover2D(canvasParent);
+    let coverState: TurnCoverState = { kind: 'hidden' };
+    /** The reader, a paused scene, a paused game, or the turn cover suppress pointer and keyboard input. */
+    const controlsBlocked = (): boolean =>
+      scenePaused ||
+      gamePaused ||
+      coverState.kind === 'shown' ||
+      Boolean(document.querySelector('.reader.over-game'));
     const syncControls = (): void => {
-      controlsBlocked = scenePaused || gamePaused || Boolean(document.querySelector('.reader.over-game'));
-      controls.inert = controlsBlocked;
-      rail.el.style.pointerEvents = controlsBlocked ? 'none' : '';
-      cardRef?.setAnswersPaused(controlsBlocked);
+      const blocked = controlsBlocked();
+      controls.inert = blocked;
+      rail.el.style.pointerEvents = blocked ? 'none' : '';
+      cardRef?.setAnswersPaused(blocked);
       for (const button of controlButtons) {
-        button.disabled = controlsBlocked || (button === stormButton && !stormReady); // pause/reader-open suppress; resume/close restore
+        button.disabled = blocked || (button === stormButton && !stormReady); // pause/reader-open/cover suppress; resume/close restore
         button.setAttribute('aria-disabled', String(button.disabled));
       }
     };
@@ -274,7 +283,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       nativeAnswers: true,
     });
     cardRef = card;
-    card.setAnswersPaused(controlsBlocked);
+    card.setAnswersPaused(controlsBlocked());
     let awaiting: 'round' | null = null;
     audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
 
@@ -305,7 +314,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       setMana: (v, max) => {
         stormReady = v >= max;
         stormButton.textContent = `⚡${v}/${max}`;
-        stormButton.disabled = !stormReady || controlsBlocked; // pause or the open reader keeps the storm disabled
+        stormButton.disabled = !stormReady || controlsBlocked(); // pause, the open reader, or the turn cover keeps the storm disabled
         stormButton.setAttribute('aria-disabled', String(stormButton.disabled));
         stormButton.classList.toggle('ready', stormReady);
         stormButton.setAttribute(
@@ -412,6 +421,17 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
       last = time;
       stage.update(dt);
+      // The turn cover follows the live viewport: a narrow landscape is out of play.
+      const nextCover = nextTurnCover(coverState, {
+        kind: 'viewport',
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+      if (nextCover.kind !== coverState.kind) {
+        coverState = nextCover;
+        syncControls(); // the cover takes the answer input off and gives it back
+      }
+      turnCover.apply(coverState);
       // Resize the buffer to the live layer, then use one mapping for the stage,
       // drawn answer chips, native buttons, rail, and missile badges.
       const geometry = resizeCanvas();
@@ -590,6 +610,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       clearLabels();
       rail.dispose();
       card.hide();
+      turnCover.dispose();
       readerObserver.disconnect();
       scene.events.off('pause', onPause);
       scene.events.off('resume', onResume);
