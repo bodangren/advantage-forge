@@ -1638,7 +1638,12 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   - Prettier check exit 0 on all three files. Type check: exit 2 with 51 total diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or `tests/games/magic-defense/`.
   - Green keeps every committed Red test unchanged with no exception.
 
-- [ ] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance
+- [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance (deferred:pm) Task: handoff blocked by the PM deny list; the apk-release check and commit are done (dd84dec6)
+  - apk-release: `--check` exit 0 listed one stale model (bookcase, 3D and 2D). `--commit` exit 0 rebuilt 1 3D model and committed dd84dec6 (library-furniture 1.0.1 to 1.0.2, primary-chibi-2d 1.4.1 to 1.4.2). Logs: green-pm-apk-release-check.log, green-pm-apk-release-commit.log.
+  - handoff: `monorepo-handoff.ts --target apk3d-port` through heavy-run.sh exited 65: "refused: PM rule 11-10 03:20: no local Primary Next build on this machine (tower)". The deny list `~/.config/ra-slots/heavy-deny.txt` matched the script text. No handoff file exists. Green did not bypass the rule. Log: green-pm-handoff.log.
+  - branch: `apk3d-port`, orchestrator default; PM did not name a branch.
+  - frames: `views/SHA256-green-r26.txt` lists 6 PNGs (1024x768, 1280x720, 320x568-resized, 390x844, 844x390-cover, 932x430-cover). `sha256sum -c` in views/ exits 0, all 6 OK. 3D QC log `green-r26-qc-3d.log` ends `diagnostics none`, `errors none`.
+  - Next: the PM or the orchestrator decides how to produce the handoff (deny-list exception or another host). The orchestrator sends the PM status line after phase acceptance.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
