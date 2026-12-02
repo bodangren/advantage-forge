@@ -494,7 +494,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     rule 8, and under the 300 s hard stop. The cause is the mount: the current manifest still
     lists five packs, so every case loads them. Green re-measures with the chapel manifest.
   - The Red commit holds test files only. The plan lines are a second commit.
-- [x] Task: Correct the Red view tests that cannot pass as written (Red r2, test-correction round C1-C3).
+- [x] Task: Correct the Red view tests that cannot pass as written (Red r2, test-correction round C1-C3). Test commit: `b316eb91`. Plan commit: `c6cd2e19`.
   Owned paths: `tests/games/paladins-twin-soul/views-layout.test.ts` (C1),
   `tests/games/paladins-twin-soul/browser-harness.ts` (C2 start hook, C3 canvas rect),
   `tests/games/paladins-twin-soul/views-3d-play.browser.test.ts` and
@@ -549,6 +549,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     failure. The remaining Chrome processes belong to other sessions (dashboard,
     advantage-mmorpg); this role's browsers closed (each `afterAll` asserts 0
     open pages and none failed).
+  - Role gate (mid-red, baseline `11c85692`): `PASS: mid-red gate passed`.
 - [ ] Task: Build the 3D view on the picked look (Green).
   Owned paths: `src/games/paladins-twin-soul/view/`, `manifest.ts`, `briefing.ts`, and
   `strings.en.ts`.
