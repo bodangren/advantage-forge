@@ -804,6 +804,40 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     `paladin-2d-390x844.png` `b755732c079884bdcbbfa53007b53411b953db08fa9662e92465b4168a797817`;
     with souls: `paladin-souls-3d-1280x720.png` `781e7e05...1856`, `paladin-souls-3d-390x844.png` `b4410902...1b94`,
     `paladin-souls-2d-1280x720.png` `97937035...3733`, `paladin-souls-2d-390x844.png` `557b3e40...0ca4`.
+- [x] Task: Correct the Red fix round 1 tests C8 and C9 (Red correction, no Green fix round consumed).
+  Owned paths: `tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts` (C8),
+  `tests/games/paladins-twin-soul/live-geometry.ts` (C9), and this plan. No file in
+  `src/`, `scripts/`, or `assets/` changes.
+  - Red evidence (2026-12-03, measure-mid-red, model
+    `opencode-go/muse-spark-1.3-contributor#high`). Phase base:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base:
+    `03ecf84ee3f699ea6939e29fb08ced952b27b085`. Test commit: `925a1d31`.
+    No file in `src/` changed.
+  - C8 (qc-off mount): the two `qc: false` cases now mount the demo story
+    `mia-is-a-big-bear`, which the host lists without qc (demo index holds four
+    stories; fixture stories need `?qc=1&stories=fixtures` in `src/host/main.ts`).
+    The oracle is unchanged: hooks absent without qc, and the mount is proved by
+    the shade buttons (`expect.poll` above 0). The qc-on case is unchanged.
+  - C9 (projection w row): `worldToCss` in `live-geometry.ts` now reads w from
+    the fourth row (`m12..m15`), matching the hook's row-major 4x4
+    (`view/game.ts` `rowMajor`, line 90). The unused `m8..m11` bindings are gone.
+    `FLOOR_TOL_PX` stays 2; no floor was loosened.
+  - Per-file results, each alone through `heavy-run.sh` (`--maxWorkers=1`):
+    | Command | Exit | Counts | Duration |
+    | --- | --- | --- | --- |
+    | Unit-only (section 18) | 0 | 11 files, 280 passed | 2.53 s |
+    | `views-fix1-qc` | 0 | 3 passed | 61.09 s |
+    | `views-fix1-capacity-3d` | 0 | 4 passed | 131.01 s |
+    | `views-3d-layout-a` | 0 | 3 passed | 131.55 s |
+    | `views-3d-layout-b` | 0 | 5 passed | 126.85 s |
+    | `views-3d-play-a` attempt 1 | 1 | 2 passed, 1 failed (V10 victory, `TestTimeoutError` at 150 s; load average 22 to 24; that test uses no projection code) | 241.11 s |
+    | `views-3d-play-a` retry | 0 | 3 passed | 198.95 s |
+    | `views-3d-play-b` | 0 | 3 passed | 112.65 s |
+  - The corrected floor check passes: no paladin float above the floor, so no
+    Red failure is left for Green. Every browser this role started is stopped
+    (the remaining Chrome processes are the desktop session's).
+  - Prettier passes on both edited test files. The test commit holds test files
+    only. This plan line is a second commit.
 - [ ] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
