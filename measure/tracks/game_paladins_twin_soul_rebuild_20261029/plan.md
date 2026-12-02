@@ -838,7 +838,8 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     (the remaining Chrome processes are the desktop session's).
   - Prettier passes on both edited test files. The test commit holds test files
     only. This plan line is a second commit.
-- [~] Task: Pin the paladin on the rendered chapel floor surface (Red, fix round 2 of 2, last).
+- [x] Task: Pin the paladin on the rendered chapel floor surface (Red, fix round 2 of 2, last). Test commit: `637f7d80`. Plan commit: `69c00233`.
+  Gate: `PASS: mid-red gate passed` (role base `91736c5c`).
   Owned paths: `tests/games/paladins-twin-soul/` (new `views-fix2-floor.test.ts`,
   edits `layout-spec.ts` and `views-fix1-capacity-3d.browser.test.ts`) and this plan.
   No file in `src/`, `scripts/`, or `assets/` changes.
