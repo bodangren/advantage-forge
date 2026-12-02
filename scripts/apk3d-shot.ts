@@ -734,6 +734,82 @@ async function playMagicDefense(page: Page, shot: (name: string) => Promise<void
   console.log(`bot    wrong spell ${wrongDone ? 'cast' : 'not cast'}, storm ${stormDone ? 'called' : 'not called'}`);
 }
 
+/**
+ * Paladin's Twin Soul bot (3D and 2D): reads the core state through the hook and plays by `dispatch`,
+ * which plays the events through the view. It strikes one wrong shade on purpose (the shade fades and
+ * a courage heart falls), then the captor of each wave, and waits while `busy()` is true.
+ */
+async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<void>): Promise<void> {
+  await page.waitForFunction(
+    () => {
+      const g = (window as any).__apk3d.game();
+      return Boolean(g?.state()?.target) && (g.scene()?.shades.length ?? 0) > 0;
+    },
+    undefined,
+    { timeout: 180_000, polling: 250 },
+  );
+  await page.waitForTimeout(1500);
+  await shot('chapel');
+  let wrongDone = false;
+  let captorDone = false;
+  const started = Date.now();
+  for (;;) {
+    const s = await page.evaluate(() => {
+      if (document.querySelector('.results.on')) return null;
+      const g = (window as any).__apk3d.game();
+      const st = g?.state();
+      return st ? { phase: st.phase as string, busy: Boolean(g.busy()), twins: st.twins as number, courage: st.courage as number } : null;
+    });
+    if (!s) break;
+    if (s.busy) {
+      await page.waitForTimeout(250);
+      continue;
+    }
+    if (!wrongDone && s.twins >= 1) {
+      // One wrong strike on purpose: a standing shade that does not hold the target word.
+      const courageBefore = s.courage;
+      const struck = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        const st = g.state();
+        const wrong = st.shades.find((x: any) => x.wordId !== st.target?.itemId && !x.fallen);
+        if (!wrong) return false;
+        g.dispatch({ type: 'strike', shade: wrong.id });
+        return true;
+      });
+      if (struck) {
+        await page.waitForFunction(() => !(window as any).__apk3d.game()?.busy(), undefined, { timeout: 30_000, polling: 250 });
+        const courageAfter = await page.evaluate(() => (window as any).__apk3d.game().state().courage as number);
+        if (courageAfter >= courageBefore && courageBefore > 1) throw new Error('Paladin QC: the wrong strike did not cost courage');
+        wrongDone = true;
+        await shot('wrong-strike');
+        console.log('wrong  one wrong shade struck on purpose');
+        continue;
+      }
+    }
+    const done = await page.evaluate(() => {
+      const g = (window as any).__apk3d.game();
+      const st = g.state();
+      const captor = st.shades.find((x: any) => x.wordId === st.target?.itemId && !x.fallen);
+      if (!captor) return false;
+      const before = st.twins;
+      g.dispatch({ type: 'strike', shade: captor.id });
+      return g.state().twins > before;
+    });
+    if (done) {
+      captorDone = true;
+      if (s.twins === 0) {
+        await page.waitForTimeout(1200);
+        await shot('soul-free');
+      }
+    }
+    if (Date.now() - started > 8 * 60_000) throw new Error('Paladin QC: the run did not end in 8 minutes');
+    await page.waitForTimeout(300);
+  }
+  // The QC gate fails when the deliberate wrong strike or the captor strike never happened.
+  if (!wrongDone || !captorDone) throw new Error(`Paladin QC: missing actions (wrong ${wrongDone}, captor ${captorDone})`);
+  console.log(`bot    wrong strike ${wrongDone ? 'done' : 'missing'}, captor strike ${captorDone ? 'done' : 'missing'}`);
+}
+
 const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) => Promise<void>> = {
   'dungeon-liberator': playArena,
   'devourer-slime': playArena,
@@ -745,6 +821,7 @@ const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) =
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
   'magic-defense': playMagicDefense,
+  'paladins-twin-soul': playPaladinsTwinSoul,
 };
 
 /** The 2D (Phaser) players, for `--2d`. */
@@ -759,6 +836,7 @@ const BOTS_2D: Record<string, (page: Page, shot: (name: string) => Promise<void>
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
   'magic-defense': playMagicDefense,
+  'paladins-twin-soul': playPaladinsTwinSoul,
 };
 
 async function play(layout: 'portrait' | 'landscape' | 'touch-landscape'): Promise<void> {

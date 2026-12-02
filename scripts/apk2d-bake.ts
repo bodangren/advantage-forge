@@ -12,7 +12,7 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
 const ROOT = process.cwd();
-const GAMES = ['potion-rush', 'dungeon-liberator', 'devourer-slime', 'hero-vs-zombie', 'monster-encounters', 'magic-defense', 'labyrinth-1', 'labyrinth-2', 'labyrinth-3'];
+const GAMES = ['potion-rush', 'dungeon-liberator', 'devourer-slime', 'hero-vs-zombie', 'monster-encounters', 'magic-defense', 'paladins-twin-soul', 'labyrinth-1', 'labyrinth-2', 'labyrinth-3'];
 export const ELEVATION = 45;
 export const PPM = 64;
 /**
@@ -20,7 +20,7 @@ export const PPM = 64;
  * strip of grass. A 45-degree downward camera hides that sky, so its bake looks along the plain.
  * Other games keep the shared 45-degree camera.
  */
-const ELEVATIONS: Readonly<Record<string, number>> = { 'magic-defense': 12 };
+const ELEVATIONS: Readonly<Record<string, number>> = { 'magic-defense': 12, 'paladins-twin-soul': 25 };
 
 const games = process.argv.slice(2).length ? process.argv.slice(2) : GAMES;
 const server = await createServer({ configFile: join(ROOT, 'vite.demo.config.ts'), logLevel: 'error', server: { port: 5190 + Math.floor(Math.random() * 200), strictPort: false, hmr: false } });

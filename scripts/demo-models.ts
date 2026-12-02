@@ -56,6 +56,11 @@ const CHARACTERS: Record<string, number> = {
   'skeleton-mage': 10000,
   fireball: 4000,
   'avatar-base': 14000,
+  // Paladin's Twin Soul (the c2 look): the three shade kinds, the paladin's bolt, and the free soul.
+  specter: 8000,
+  wraith: 8000,
+  bolt: 2000,
+  soul: 2500,
 };
 /**
  * Map pieces repeat many times (the vault has about a hundred floor tiles), so they get small

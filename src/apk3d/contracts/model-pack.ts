@@ -47,6 +47,9 @@ export const MODEL_PACKS: Readonly<Record<string, readonly string[]>> = {
   'flight-land': ['grass-ground', 'forest-ground', 'dirt-ground', 'river-straight', 'cottage', 'barn', 'well', 'fence', 'farm-field', 'hay-bale'],
   // Magic Defense (the c2 look): the castle, the far ridge, the skeleton mage, the missile, and the student's avatar base.
   'missile-defense': ['rampart', 'hill-slope', 'skeleton-mage', 'fireball', 'avatar-base'],
+  // Paladin's Twin Soul (the c2 look): the shades, the stained-glass window, the bolt, and the free soul.
+  // The rest of the chapel set comes from the vault, potion-shop, dungeon-monsters, and missile-defense packs.
+  chapel: ['specter', 'wraith', 'stained-glass-window', 'bolt', 'soul'],
 };
 
 /** The pack that the generator fills from the vault scene. */
@@ -85,7 +88,8 @@ export interface GameModelLoad {
 export const GAME_LOADS: Readonly<Record<string, GameModelLoad>> = {
   'monster-encounters': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
   'rpg-battle': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
-  'paladins-twin-soul': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
+  // The student's avatar-base is the paladin, so no preset hero loads; the chapel set is named one by one.
+  'paladins-twin-soul': { models: ['altar', 'arch', 'avatar-base', 'bolt', 'candle-cluster', 'floor', 'ghost', 'pillar', 'soul', 'specter', 'stained-glass-window', 'torch-sconce', 'wall', 'wraith'], hero: false },
   'village-guardian': { models: ['ancient-oak', 'bandit', 'barn', 'bush', 'cottage', 'druid', 'farm-field', 'farmer', 'fence', 'goblin-warrior', 'grass-ground', 'guard', 'hay-bale', 'innkeeper', 'oak-tree', 'pine-tree', 'rock-cluster', 'villager', 'well', 'wildflowers'], hero: true },
   'archers-revenge': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
   'astral-mage': { models: ['crystal-cluster', 'candle-cluster', 'lantern', 'dirt-ground', 'boulder', 'rock-cluster', 'dead-tree', 'pine-tree', 'mushroom-cluster'], hero: true },

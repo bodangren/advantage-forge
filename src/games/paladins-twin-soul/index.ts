@@ -4,6 +4,18 @@ import { briefing } from './briefing.js';
 import { manifest } from './manifest.js';
 import strings from './strings.en.js';
 import { createGame } from './view/game.js';
+import { COVER_BELOW } from './view/layout.js';
 import { createGameConfig } from './view2d/game.js';
 
-export const cartridge: Cartridge = { manifest, strings, briefing, createGame, createGameConfig };
+/**
+ * A landscape viewport under 480 CSS px high shows the kit turn cover in both renderers: the layout
+ * (HUD, scene, card) needs the height of a portrait screen or a larger landscape one.
+ */
+export const cartridge: Cartridge = {
+  manifest,
+  strings,
+  briefing,
+  createGame,
+  createGameConfig,
+  turnCoverBelow: COVER_BELOW,
+};
