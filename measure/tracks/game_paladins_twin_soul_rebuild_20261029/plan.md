@@ -305,14 +305,194 @@ for Red.
 Roles: Red writes the failing view tests. Green builds both views, runs the QC bot, renders the
 frames, updates the design, and sends the report.
 
-- [ ] Task: Write the failing view tests (Red).
-  Owned paths: `tests/games/paladins-twin-soul/manifest.test.ts` and a new
-  `tests/games/paladins-twin-soul/scene.test.ts`.
-  Test these rows: no file in `src/games/paladins-twin-soul/` imports
+### Orchestrator decisions before Red (2026-12-02)
+
+- Phase base: `d724661f709a38c3c4cb6f61661a340e045cd5e8`. That commit stacks the Paladin branch
+  on the shared kit of `game-md-views`. It answers strategy finding P0-1. The role base of this
+  strategy is `4b73211c4fd376a5fe7c8a6637197848851b2ed3`. It predates the phase base.
+- The mockup read (Red, 2026-12-03, Read tool on
+  `out/a28-mockups/2-paladins-twin-soul-c2.png`, 1280 x 720): the inside of a gothic chapel.
+  Tall arched stained-glass windows in teal and gold fill the back wall. Stone columns stand
+  under arches between the windows. A dark ribbed vault closes the top. Wall sconces hold lit
+  candles. Dark wooden pews stand at the lower left and the lower right. The camera stands
+  raised above the hero's head and looks slightly down. The paladin stands at the bottom centre
+  in the foreground. The shades float above him, and one large face sits at the top centre.
+- The c2 model list (`C2_MODELS_3D` in `tests/games/paladins-twin-soul/layout-spec.ts`):
+  `avatar-base`, `specter`, `wraith`, `ghost`, `wall`, `floor`, `pillar`, `arch`,
+  `stained-glass-window`, `torch-sconce`, `candle-cluster`, `altar`.
+- The camera rule (Q-V6) stays the written one: above the head, looking down, 0 to 35 degrees.
+  `PALADIN_HEAD_M` is 1 world meter, the Red contract number for the head height.
+
+### Layout spec (test-strategy section 13, orchestrator decision 2026-12-02)
+
+Sizes are CSS px viewports. Text scale 100 and 150 percent apply where listed. One column serves
+every playable class: the HUD on top, the scene in the middle, the prompt card at the bottom.
+There is no side rail and no side column.
+
+**Constants.** One test module, `tests/games/paladins-twin-soul/layout-spec.ts`, exports every
+number below. Every test imports its numbers from this module. No test holds a private copy.
+
+| Name | Value |
+| --- | --- |
+| `PLAY_HEIGHT` | viewport height minus the rendered HUD height |
+| `SCENE_SHARE` | scene height is at least 0.55 of `PLAY_HEIGHT` |
+| `HUD_MAX_PX` | 56 at 100 percent; 100 at 150 percent (two rows allowed) |
+| `CARD_MAX_SHARE` | rendered card height is at most 0.45 of `PLAY_HEIGHT` |
+| `CARD_MAX_WIDTH` | min(viewport width minus 16, 560), centered |
+| `TARGET_PX` | 44 by 44 for every control and every shade button; tolerance 0.5 |
+| `SHADE_MIN_PX` | 40 on the short side of the visible shade sprite |
+| `PALADIN_MIN_PX` | 56 visible height |
+| `SOUL_MIN_PX` | 20 visible height; the capacity `N` is the largest vocabulary of the eight demo stories (Red computes it; about 15) |
+| `TAG_FONT_PX` | English word: at least 14 at 100 percent, never below 12 at any scale |
+| `THAI_FONT_PX` | Thai meaning: at least 16 at 100 percent, never below 11 at any scale |
+| `HUD_FONT_PX` | at least 12 |
+| `ASSOC_OVERLAP` | a shade button covers at least 0.70 of the smaller of its own button and sprite boxes |
+| `ASPECT_DRIFT` | 2D canvas CSS aspect equals the rendering aspect within 0.01 |
+| `COVER_BELOW` | a landscape viewport (width > height) with height below 480 shows the cover |
+| `RECT_TOL_PX` | 1 (rendered rect against the `computeLayout` rect) |
+
+**Zones (3D and 2D, every playable class).**
+
+| Zone | Rule |
+| --- | --- |
+| HUD band | Top, full width. Holds courage, twins, place, Story, and Sound. Each control meets `TARGET_PX`. Controls have 0 px² overlap with each other and stay inside the viewport. |
+| Scene rect | Below the HUD, above the card, full width. Height meets `SCENE_SHARE`. |
+| Prompt card | Bottom strip, `CARD_MAX_WIDTH`. Shows the find label and the Thai meaning. Height meets `CARD_MAX_SHARE`. The whole meaning shows: `scrollHeight` is at most `clientHeight` plus 1. The card has 0 px² overlap with the scene content, the HUD, and every shade button. |
+| Formation | Six shades (four in Helper mode) fully inside the scene rect and the viewport. Shade buttons have 0 px² overlap with each other. Tag boxes have 0 px² overlap with each other and with other shade buttons. |
+| Shade | Visible sprite meets `SHADE_MIN_PX`. One native button meets `TARGET_PX`, centered on its own shade. The button name is the English word. |
+| Tag | The whole English word shows: no ellipsis, no clip, no mid-word break. Font meets `TAG_FONT_PX`. |
+| Paladin | Visible height meets `PALADIN_MIN_PX`. Inside the scene rect. Center within the middle 40 percent of the scene width. Lower on screen than the center of every shade. |
+| Souls | One soul actor for each free soul, up to `N`. Visible height meets `SOUL_MIN_PX`. Inside the scene rect. Each soul center is within 0.45 of the scene width from the paladin center. 0 px² overlap with the HUD, the card, and every shade button. |
+| Bolt and dive | At every sampled frame, the bolt and the diver stay inside the scene rect. After the dive settles, the diver box returns to its pre-dive box within `RECT_TOL_PX`. |
+| Cover | Landscape and height below `COVER_BELOW`, in both renderers. See rule C below. |
+
+**Size matrix.** Every size is a case in the first Red round. No other size is in scope.
+
+| Class | Sizes (text scale) |
+| --- | --- |
+| Portrait phone | 320x568 (100, 150), 360x640 (100), 390x844 (100, 150) |
+| Portrait tablet | 768x1024 (100) |
+| Wide | 800x480 (100), 1024x768 (100), 1280x720 (100, 150) |
+| Cover | 568x320, 844x390, 932x430, 800x479 |
+| Helper mode (four shades) | 320x568 (150) and 1280x720 (100) |
+
+- The matrix drops 320x480. The orchestrator can add it as a documented case (Q-V3).
+- Boundary pair: 800x479 shows the cover and 800x480 plays. A square viewport is not landscape.
+- Rule C (cover). The cover fills the viewport within `RECT_TOL_PX`. It has an accessible name. The
+  game layers are inert: Tab never reaches a game control. A tap on the cover sends no command:
+  `courage`, `twins`, and the fallen set stay equal. On return to a playable size, the cover hides
+  and the same wave stays: the same shade ids, words, fallen flags, and prompt.
+- The 3D view and the 2D view use the same threshold. This game starts at 480 in both.
+
+**Stress fixtures.** Red builds three fixtures and states them in the header of the file that uses
+them. (1) The longest English term of the eight demo stories (`comes near`), and a 14 letter
+synthetic term. (2) The longest Thai meaning of the demo stories (`การทำงานเป็นทีม`), and the same
+meaning repeated three times with slashes. (3) The story with the largest vocabulary
+(`pip-sees-colors`, 15 words), played to the last soul, for the souls capacity.
+
+### Round plan, late-finding rule, spec freeze, and fallbacks (test-strategy section 20)
+
+**Round plan for Phase 2.**
+
+- Red r1 holds the full contract: rows V1 to V15, the live chains A to E, the teardown contract, and
+  the shared test edits. No later Red round adds coverage that r1 omitted by plan.
+- Green r1 builds both views and runs Gate B.
+- Round 1: Review A, Review B (narrow), Review C, and the UX browser review run in parallel on one
+  HEAD.
+- Round 2: adversarial testing (section 17) runs on the same HEAD, before any fix. All findings of
+  rounds 1 and 2 go to one remediation: one Red pin task, then one Green task. That is fix round 1.
+- Round 3: one re-review on the new HEAD (A, C, and the UX browser review). Its new findings are
+  late.
+- The contract Round limit stays: after the second remediation round for this base track, the open
+  findings go to the user. A third round needs an `escalation` key in `metadata.json`.
+
+**Late-finding rule (written now).** After round 2, each new finding goes to
+`measure/tech-debt.md`. The wrong-result exception allows exactly one fix round. A finding meets it
+only when it names a product file that Phase 2 delivers and states the wrong output a user sees.
+The plan records each call in the exact line form
+`- Late finding <id>: <tech-debt|one-fix-round> (<reason>)`.
+
+**Spec freeze.** A finding that needs a size, a text scale, a device, or a state outside the layout
+spec above is not a defect. It is a spec amendment. The orchestrator alone decides an amendment
+before Red r1. After that, the finding goes to `measure/tech-debt.md` with the cause class "outside
+the written spec".
+
+**Pre-agreed fallbacks.** The orchestrator may apply one of these without asking again. Each is
+recorded as a dated decision. Green and Red never apply one.
+
+- F1: raise `COVER_BELOW` from 480 to 520 in both renderers, when the wide class at 800x480 cannot
+  meet the zone rules after fix round 1.
+- F2: move the 150 percent floor from 320x568 to 360x640. The 100 percent cases at 320x568 stay.
+
+**Gap-closing rounds.** A Red round that only closes gaps declares `red_kind: gap_closing`, the
+gaps, and the breakage proof for each new test. It never edits a committed Red test.
+
+- [~] Task: Write the failing view tests (Red r1, full contract V1 to V15).
+  Owned paths: `tests/games/paladins-twin-soul/` (`manifest.test.ts` edit, new
+  `scene.test.ts`, `views-layout.test.ts`, `views-qc.test.ts`,
+  `views-browser-teardown.test.ts`, `views-3d-layout.browser.test.ts`,
+  `views-3d-play.browser.test.ts`, `views-2d-layout.browser.test.ts`,
+  `views-2d-play.browser.test.ts`, helpers `layout-spec.ts`, `live-geometry.ts`,
+  `browser-harness.ts`, `browser-teardown.ts`, `stress-stories.ts`, `views-zone.ts`),
+  shared edits `tests/games/shared/battle.test.ts` (Paladin entry only) and
+  `tests/apk3d/pack-bindings.test.ts` (Paladin entry and the V3 load row only).
+  Test these rows: V1 to V15 of test-strategy.md section 16, with the mutations of
+  section 17. No file in `src/games/paladins-twin-soul/` imports
   `src/games/shared/battle/stage3d.ts` or `src/games/shared/battle/stage2d.ts`; `MODELS_3D` and
   `FILES_2D` list the models and the sprites of the picked look; they do not list `dragon-fire`,
   `mimic`, `skeleton`, or `background.monster-encounters`.
-  Run `VIEW_TEST_COMMAND`. Record the failing result. Commit the tests alone, by explicit paths.
+  Run the unit-only command of test-strategy.md section 18 as `RED_TEST_COMMAND`, then each of
+  the four browser files alone as Gate B. Record exit codes and counts per file in this plan and
+  in `measure/runs/game_paladins_twin_soul_rebuild_20261029/red-p2.log`.
+  Record the expected-green guards that pass today. Commit the tests alone, by explicit paths.
+  - Red evidence (2026-12-03, measure-mid-red, model
+    `minimax-cn-coding-plan/MiniMax-M3.1-Flash`). Phase base:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`. HEAD at the start of the role:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`.
+    No file in `src/games/paladins-twin-soul/` changed. No file in `src/` changed.
+  - Dirty path classification at the start of the role: `plan.md` and the test paths below are
+    relevant and owned. `measure/runs/` is generated and ignored by the commit. No unrelated user
+    work was found.
+  - The six Phase 1 test files were reverted with `git restore`: `bot.test.ts`, `driver.test.ts`,
+    `helpers.ts`, `replay.test.ts`, `rules.adversarial.test.ts`, `rules.test.ts`. The earlier
+    uncommitted change in them was Prettier reflow only, with no assertion change. Section 16
+    allows a change to a Phase 1 file only in `manifest.test.ts`. Nothing was kept from the six.
+    `manifest.test.ts` was kept: it gained the V2 rows and lost its `ENEMY_CLIPS_2D` assertion, as
+    section 16 names.
+  - Failing-first table. Every failure in every run is an `AssertionError`. No suite failed to
+    load. No `TypeError` occurred. No collection error occurred. No run timed out.
+    | Command | Exit code | Counts | Duration |
+    | --- | --- | --- | --- |
+    | Unit-only (section 18) | 1 | 4 files failed, 6 passed; 21 failed, 222 passed, 243 total | 2.74 s |
+    | `views-3d-layout.browser.test.ts` alone | 1 | 8 failed, 8 total | 168.86 s |
+    | `views-2d-layout.browser.test.ts` alone | 1 | 8 failed, 8 total | 133.87 s |
+    | `views-3d-play.browser.test.ts` alone | 1 | 6 failed, 6 total | 109.99 s |
+    | `views-2d-play.browser.test.ts` alone | 1 | 6 failed, 6 total | 132.05 s |
+    | Packs and budget (section 18) | 1 | 2 failed, 116 passed, 118 total | 1.06 s |
+    | `TYPE_CHECK_COMMAND` | 2 | Total errors: 53. Owned errors: 0 | 23 s |
+  - The type-check total of 53 equals the baseline of test-strategy section 19. The errors sit in
+    `assets/airship.ts`, `assets/rowboat.ts`, `assets/plank.ts`, `assets/waterskin.ts`,
+    `assets/storytime-nut.ts`, `assets/mushroom-cap.ts`, `assets/wool.ts`,
+    `assets/merchant-cart.ts`, `assets/longship.ts`, `assets/storytime-picture-book.ts`,
+    `assets/storytime-crayon-box.ts`, `tests/storytime-faces-r2-guards.test.ts`,
+    `tests/primary-covers-muse.test.ts`,
+    `tests/games/castle-defense/rules.adversarial.test.ts`, and `tests/part.test.ts`. Their owners
+    hold them. Red changed none of them.
+  - The unit failures by row: V2 (4 rows in `manifest.test.ts`), V1 (1), V5 (5), V14 (1), V4 (4),
+    V13 (6). The browser failures are the 28 cases of V6, V7, V8, V9, V10, V11, and V12 in the two
+    renderers. Every one names the missing contract, such as "view/scene.ts exists" and "the chapel
+    scene hook is missing".
+  - Row V15 passes at Red. It checks the teardown helper and the source of the four browser files,
+    which Red wrote. Its mutation is P2-M24: a helper that skips `Stage3D.pause()` breaks the step
+    order test.
+  - The guards that pass today: the 198 Phase 1 tests of `tests/games/paladins-twin-soul/`, the
+    `budget.test.ts`, `imports.test.ts`, and `tests/games/shared/battle.test.ts` rows for the other
+    games, and the V15 teardown rows.
+  - The 3D layout browser file ran 168.86 s. That is above the 150 s soft budget of section 15
+    rule 8, and under the 300 s hard stop. The cause is the mount: the current manifest still
+    lists five packs, so every case loads them. Green re-measures with the chapel manifest.
+  - The Red commit holds test files only. The plan lines are a second commit.
 - [ ] Task: Build the 3D view on the picked look (Green).
   Owned paths: `src/games/paladins-twin-soul/view/`, `manifest.ts`, `briefing.ts`, and
   `strings.en.ts`.
