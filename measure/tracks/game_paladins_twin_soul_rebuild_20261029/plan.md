@@ -919,7 +919,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   The handoff names the changed TwinSoulEvent set (gained `boltFired`, `shadeFaded`, `shadeDived`,
   `soulFreed`, `shadesScattered`; lost the monster events) and the removed monster fields
   (`monster`, `monsterIndex`, `heroTurn`, `MONSTER_KINDS`).
-- [x] Task: Pin the 3D paladin clear of the question card (Red, fix round 3 of 1, wrong-result exception for A-F12/C-F3). Test commit: `d70b52ef`. Plan commit: (this commit).
+- [x] Task: Pin the 3D paladin clear of the question card (Red, fix round 3 of 1, wrong-result exception for A-F12/C-F3). Test commit: `d70b52ef`. Plan commit: (this commit, `0500fd06`).
   Owned paths: `tests/games/paladins-twin-soul/` (new `views-fix3-card.test.ts`, new `views-fix3-card.browser.test.ts`, edits `layout-spec.ts` and `live-geometry.ts`) and this plan. No file in `src/`, `scripts/`, or `assets/` changes.
   Findings pinned: Review A F12 = Review C F3 remainder (the blocker; the 4 px margin in `view/game.ts` places the feet at the scene band bottom at the box centre depth, and the projected box check samples four corners at that one depth, so the near side of the shoes projects lower than the test sees; the frames show the shoe bottoms cut flat at the card top at 1280x720 and the figure cut at the belt at 390x844). A-F5, A-F6, A-F10, A-F11, C-F6, C-F7 stay debt as directed and are not pinned here.
   Spec amendment (Reviews A and C round 3): `CARD_CLEARANCE_PX = 4` in `layout-spec.ts`. The projected paladin bottom stays above the live question card top by at least this clearance, in CSS px, at every playable size in the 3D renderer. The card overlap check uses the full-box extent, not the center-depth box.
