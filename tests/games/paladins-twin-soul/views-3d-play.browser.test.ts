@@ -85,6 +85,7 @@ afterAll(async () => {
 describe('V9: the 3D answers and association', () => {
   it('one named button per shade at phone and desktop sizes', async () => {
     const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
+    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@100 renderer=three V9 phone');
     await checkPlaySize(page, {
       size: { width: 390, height: 844 },
       textScale: 100,
@@ -257,10 +258,13 @@ describe('V11: the 3D input and access', () => {
       (document.activeElement as HTMLElement | null)?.blur?.();
     });
     const tabbed: string[] = [];
-    for (let step = 0; step < order.length; step += 1) {
+    // The briefing Start button left the DOM, so the first Tab lands on <body>
+    // (an empty id). Skip body entries: the sequence starts at the first
+    // focusable game control and must follow the formation order.
+    for (let step = 0; step < order.length + 1 && tabbed.length < order.length; step += 1) {
       await page.keyboard.press('Tab');
       const id = await page.evaluate(() => document.activeElement?.getAttribute('data-shade-id') ?? '');
-      tabbed.push(id);
+      if (id !== '') tabbed.push(id);
     }
     expect(tabbed, `labeled Tab order follows the formation at ${label}`).toEqual(order);
     const stateBefore = await readHookState(page);
@@ -289,6 +293,7 @@ describe('V11: the 3D input and access', () => {
     const nullResult = await dispatchCommand(page, null);
     expect(nullResult, `labeled dispatch(null) throws no TypeError at ${label}`).toBe('ok');
     await setTextScale(page, 150);
+    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@150 renderer=three V11 scaled');
     await checkPlaySize(page, {
       size: { width: 390, height: 844 },
       textScale: 150,

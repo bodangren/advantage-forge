@@ -214,6 +214,7 @@ describe('V7: the 3D view survives resize and rotation chains', () => {
     const beforeIds = before.shades.map((shade) => shade.id).join(',');
     const beforeWords = before.shades.map((shade) => shade.term).join(',');
     await setTextScale(page, 150);
+    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@150 renderer=three chain=E step=1');
     await checkPlaySize(page, {
       size: { width: 390, height: 844 },
       textScale: 150,

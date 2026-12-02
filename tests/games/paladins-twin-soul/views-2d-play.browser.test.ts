@@ -85,6 +85,7 @@ afterAll(async () => {
 describe('V9: the 2D answers and association', () => {
   it('one named button per shade at phone and desktop sizes', async () => {
     const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'phaser' });
+    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@100 renderer=phaser V9 phone');
     await checkPlaySize(page, {
       size: { width: 390, height: 844 },
       textScale: 100,
@@ -256,10 +257,13 @@ describe('V11: the 2D input and access', () => {
       (document.activeElement as HTMLElement | null)?.blur?.();
     });
     const tabbed: string[] = [];
-    for (let step = 0; step < order.length; step += 1) {
+    // The briefing Start button left the DOM, so the first Tab lands on <body>
+    // (an empty id). Skip body entries: the sequence starts at the first
+    // focusable game control and must follow the formation order.
+    for (let step = 0; step < order.length + 1 && tabbed.length < order.length; step += 1) {
       await page.keyboard.press('Tab');
       const id = await page.evaluate(() => document.activeElement?.getAttribute('data-shade-id') ?? '');
-      tabbed.push(id);
+      if (id !== '') tabbed.push(id);
     }
     expect(tabbed, `labeled Tab order follows the formation at ${label}`).toEqual(order);
     const stateBefore = await readHookState(page);
@@ -288,6 +292,7 @@ describe('V11: the 2D input and access', () => {
     const nullResult = await dispatchCommand(page, null);
     expect(nullResult, `labeled dispatch(null) throws no TypeError at ${label}`).toBe('ok');
     await setTextScale(page, 150);
+    await setViewport(page, { width: 390, height: 844 }, 'case=390x844@150 renderer=phaser V11 scaled');
     await checkPlaySize(page, {
       size: { width: 390, height: 844 },
       textScale: 150,
@@ -313,16 +318,19 @@ describe('V12: the 2D avatar', () => {
     });
     const label = 'case=390x844@100 renderer=phaser V12 avatar shades=n sizes=n';
     const snapshot: HookScene = await requireScene(page, label);
-    const models = requested.filter((url) => url.endsWith('.glb')).join('\n');
-    expect(/knight|wizard|cleric/iu.test(models), `labeled no preset hero model requested at ${label}`).toBe(
+    // The 2D view loads sprite .png (and pack .json), never .glb.
+    const sprites = requested
+      .filter((url) => /\.png(\?|$)/iu.test(url) || /\.json(\?|$)/iu.test(url))
+      .join('\n');
+    expect(/knight|wizard|cleric/iu.test(sprites), `labeled no preset hero sprite requested at ${label}`).toBe(
       false,
     );
     expect(
-      /monster-encounters|dragon-fire|mimic|skeleton|giant-bat/iu.test(models),
-      `labeled no monster-encounters or old battle model requested at ${label}`,
+      /monster-encounters|dragon-fire|mimic|skeleton|giant-bat/iu.test(sprites),
+      `labeled no monster-encounters or old battle sprite requested at ${label}`,
     ).toBe(false);
     expect(
-      /avatar-base/iu.test(models) || snapshot.paladin.fallback,
+      /avatar-base/iu.test(sprites) || snapshot.paladin.fallback,
       `labeled avatar-base requested or the silhouette fallback at ${label}`,
     ).toBe(true);
   }, 150_000);
@@ -332,7 +340,9 @@ describe('V12: the 2D avatar', () => {
       story: 'pip-is-brave',
       renderer: 'phaser',
       prepare: async (mountPage) => {
-        await mountPage.route('**/*avatar-base*', (route) => route.abort());
+        // Matches sprites/avatar-base/idle.png: the last path segment is the
+        // file name, so **/*avatar-base* never matches it.
+        await mountPage.route('**/avatar-base/**', (route) => route.abort());
       },
     });
     const label = 'case=390x844@100 renderer=phaser V12 fallback shades=n sizes=n';

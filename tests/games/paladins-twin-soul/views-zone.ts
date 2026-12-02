@@ -1,17 +1,15 @@
 /**
  * Shared live zone checks for the Paladin's Twin Soul browser files.
  *
- * Both layout files (V6, V7, V8) read the new scene hook, import the product
- * `computeLayout` inside the page (never trusting a product-computed DOM box),
- * project actor boxes with the test-side oracles of `live-geometry.ts`, and
- * read shade buttons, the HUD, the card, and the cover as DOM boxes. Every
- * message is labeled with the case, the renderer, and the counts; every loop
- * asserts `n > 0` first. A walk that sees 0 sizes fails.
+ * Both layout files (V6, V7, V8) read the new scene hook, compute the expected
+ * `computeLayout` rects in Node (never inside the page, where Vitest rewrites
+ * `import()`), project actor boxes with the test-side oracles of
+ * `live-geometry.ts`, and read shade buttons, the HUD, the card, and the cover
+ * as DOM boxes. Every message is labeled with the case, the renderer, and the
+ * counts; every loop asserts `n > 0` first. A walk that sees 0 sizes fails.
  */
-import { resolve } from 'node:path';
 import type { Page } from 'playwright';
-import { expect } from 'vitest';
-import type { Renderer } from './browser-harness.js';
+import { expect } from 'vitest';import type { Renderer } from './browser-harness.js';
 import { canvasRect, domBox, setViewport } from './browser-harness.js';
 import {
   ASPECT_DRIFT,
@@ -185,34 +183,36 @@ export function readBusy(page: Page): Promise<boolean | null> {
 }
 
 /**
- * Imports the product `computeLayout` inside the page and runs it over the
- * measured card height. Null when the module or the function is missing.
+ * Computes the expected `computeLayout` rects in Node over the measured card
+ * height. The module import runs in the test process: Vitest rewrites an
+ * `import()` inside `page.evaluate` to `__vite_ssr_dynamic_import__`, which the
+ * page cannot resolve. Null when the module or the function is missing. The
+ * oracle stays independent of the drawn boxes: it reads only the viewport size,
+ * the text scale, and the measured card height, never a product-placed box.
  */
 export async function layoutRects(
   page: Page,
   size: { width: number; height: number },
   textScale: 100 | 150,
 ): Promise<{ kind: 'cover' } | { kind: 'play'; hud: CssRect; scene: CssRect; card: CssRect } | null> {
-  const url = `/@fs${resolve(process.cwd(), 'src/games/paladins-twin-soul/view/layout.ts')}`;
   const card = await domBox(page, '.card.on');
-  return page.evaluate(
-    async ({ moduleUrl, input }) => {
-      try {
-        const mod = (await import(/* @vite-ignore */ moduleUrl)) as {
-          computeLayout?: (rect: unknown) => unknown;
-        };
-        if (typeof mod.computeLayout !== 'function') return null;
-        return mod.computeLayout(input) as
-          { kind: 'cover' } | { kind: 'play'; hud: CssRect; scene: CssRect; card: CssRect };
-      } catch {
-        return null;
-      }
-    },
-    {
-      moduleUrl: url,
-      input: { width: size.width, height: size.height, textScale, cardHeight: card?.height ?? 120 },
-    },
-  );
+  const mod = (await import(
+    '../../../src/games/paladins-twin-soul/view/layout.js'
+  ).catch(() => null)) as {
+    computeLayout?: (input: {
+      width: number;
+      height: number;
+      textScale: 100 | 150;
+      cardHeight: number;
+    }) => { kind: 'cover' } | { kind: 'play'; hud: CssRect; scene: CssRect; card: CssRect };
+  } | null;
+  if (!mod || typeof mod.computeLayout !== 'function') return null;
+  return mod.computeLayout({
+    width: size.width,
+    height: size.height,
+    textScale,
+    cardHeight: card?.height ?? 120,
+  });
 }
 
 /** Projects every actor of the hook snapshot to CSS px boxes. */
