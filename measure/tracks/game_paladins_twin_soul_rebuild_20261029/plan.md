@@ -838,6 +838,51 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     (the remaining Chrome processes are the desktop session's).
   - Prettier passes on both edited test files. The test commit holds test files
     only. This plan line is a second commit.
+- [~] Task: Pin the paladin on the rendered chapel floor surface (Red, fix round 2 of 2, last).
+  Owned paths: `tests/games/paladins-twin-soul/` (new `views-fix2-floor.test.ts`,
+  edits `layout-spec.ts` and `views-fix1-capacity-3d.browser.test.ts`) and this plan.
+  No file in `src/`, `scripts/`, or `assets/` changes.
+  Findings pinned: Review A F9 = Review C F3 (the blocker; the 3D paladin feet
+  sit at y = 0 under the visible floor, so the frames show head and torso
+  only). A-F5, A-F6, A-F10, A-F11, C-F6, C-F7 go to tech debt at closeout; not
+  pinned here.
+  Spec amendment (Reviews A and C round 2): `FLOOR_SURFACE_Y = 0.16` m in
+  `layout-spec.ts`. The floor tile tops are flush at TOP 0.08
+  (`assets/floor.ts:28`) and the chapel lays each tile at scale 2 at y = 0
+  (`view/scene.ts:87`), so the rendered walking surface is 0.08 x 2 = 0.16 m,
+  not y = 0. World tolerance `FLOOR_TOL_M = 0.02` m; `FLOOR_TOL_PX = 2` stays.
+  Only the paladin stands: spec.md floats the shades above him and the souls
+  "stay beside the paladin" with no standing claim, and the layout souls row
+  has no floor rule, so no other actor gets the surface pin.
+  - Red evidence (2026-12-03, measure-mid-red, model
+    `opencode-go/muse-spark-1.3-contributor#high`). Phase base:
+    `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base:
+    `91736c5c816b89ec06723ff0b3a2b4315e1cdfd7` (HEAD confirmed at role start).
+    Test commit: `637f7d80`. No file in `src/`, `scripts/`, or `assets/`
+    changed.
+  - Dirty path classification at the start of the role: owned test paths and
+    `plan.md` relevant and owned; `measure/runs/` generated and ignored by the
+    commit. No unrelated user work was found. `plan.md` still holds this task
+    `[~]` during the gate.
+  - Failing-first table. Every new failure is an `AssertionError` for the
+    intended reason. No suite failed to load. No `TypeError` occurred.
+    | Command | Exit code | Counts | Duration |
+    | --- | --- | --- | --- |
+    | Unit-only (section 18) | 1 | 1 file failed, 11 passed; 1 failed, 282 passed, 283 total | 4.14 s |
+    | `views-fix1-capacity-3d.browser.test.ts` alone | 1 | 1 failed, 3 passed, 4 total | 170.35 s |
+  - The unit failure: the new `const floorY = 0;` pin in
+    `views-fix2-floor.test.ts` (the 3D view still pins the feet below the
+    rendered surface). The two amendment rows pass as contract record
+    (FLOOR_SURFACE_Y 0.16, TOP 0.08 x scale 2).
+  - The browser failure: the floor case at 1280x720,
+    `labeled paladin feet on the 0.16 m surface: expected -0.16000000000000011
+    to be >= -0.02` (about 0.16 m too low). The soul-separation, capacity, and
+    chain-D cases pass. The frame `frames-fix1/paladin-3d-1280x720.png` shows
+    head and torso only, confirming the wrong result.
+  - Prettier passes on each new or edited test file. This role's browsers are
+    stopped (the remaining Chrome processes belong to the advantage-mmorpg
+    session).
+  - The Red commit holds test files only. The plan lines are a second commit.
 - [ ] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
