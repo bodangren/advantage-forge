@@ -884,6 +884,30 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     stopped (the remaining Chrome processes belong to the advantage-mmorpg
     session).
   - The Red commit holds test files only. The plan lines are a second commit.
+- [x] Task: Fix the review round 2 blocker, the paladin floor surface (Green, fix round 2 of 2). Commit `2aadf2ea`.
+  Owned paths: `src/games/paladins-twin-soul/view/scene.ts` and `view/game.ts`. No Red test, no 2D file, no kit or
+  host file changed. Base `e94f8ecb`. Log: `green-p2-fix2.log`.
+  - Fixed: `FLOOR_SURFACE_Y` in `view/scene.ts` is the floor tile top (0.08 m, `TOP` in `assets/floor.ts`) times the
+    scale of the floor pieces beside it (2): 0.16 m. `placePaladin` unprojects the feet onto that plane and places the
+    root so the world box bottom is on it. The `floorMargin` workaround is gone: with the corrected oracle a 4 px margin
+    (`FLOOR_MARGIN_PX`) keeps the whole figure in the scene band.
+  - Per-file results (each alone, `timeout -k 10 300`, `--maxWorkers=1`, through `heavy-run.sh`; budget 150 s):
+    | File | Exit | Counts | Seconds |
+    | --- | --- | --- | --- |
+    | `views-fix1-capacity-3d` | 0 | 4 passed | 109.67 |
+    | `views-3d-layout-a` | 0 | 3 passed | 120.06 |
+    | `views-3d-layout-b` | 0 | 5 passed | 117.87 |
+    | `views-3d-play-a` | 0 | 3 passed | 164.44 (over budget under load) |
+    | `views-3d-play-b` | 0 | 3 passed | 67.70 |
+    | `views-fix1-flight` | 0 | 4 passed | 70.58 |
+    | `views-fix1-qc` | 0 | 3 passed | 66.53 |
+  - Other gates: unit-only exit 0 (283 passed); `tsc` Total errors 53, Owned errors 0; prettier clean on the owned files;
+    QC 3D exit 0 over three layouts, `errors none`, `diagnostics none` (`green-fix2-qc-3d.log`). The 2D files did not change.
+  - Frames (looked at: legs and feet stand on the tiles, seven souls separate), `frames-fix2/SHA256.txt` written last:
+    `paladin-3d-1280x720.png` `fa09d27e4138ba12eb6da4c3008fbb26ae7db1ef2fda164c951b4f6f0f70f670`;
+    `paladin-3d-390x844.png` `3f612bddbf6918ae956e7316f7d7a29e575dc0208c79756edcf7f5b48b00508f`;
+    `paladin-souls-3d-1280x720.png` `2588b88800de3215e440a3463e90de4407b8c79bf1a009bb0c2b6fcc50e18ffe`;
+    `paladin-souls-3d-390x844.png` `7e78499d655227381f2b5591ade6aa1399a6af58c4d5735d6cac56b3634c5600`;
 - [ ] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
