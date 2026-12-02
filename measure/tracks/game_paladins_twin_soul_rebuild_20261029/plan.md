@@ -550,20 +550,32 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     advantage-mmorpg); this role's browsers closed (each `afterAll` asserts 0
     open pages and none failed).
   - Role gate (mid-red, baseline `11c85692`): `PASS: mid-red gate passed`.
-- [ ] Task: Build the 3D view on the picked look (Green).
+- [x] Task: Build the 3D view on the picked look (Green).
   Owned paths: `src/games/paladins-twin-soul/view/`, `manifest.ts`, `briefing.ts`, and
   `strings.en.ts`.
   Show the chapel and the shades with their words.
   Show the bolt, the dive, the free souls beside the paladin, and the student's avatar as the
   paladin. Do not mark the captor before a right strike. Register every new model in the manifest
   and in a pack.
-- [ ] Task: Build the Phaser 2D view on the same core (Green).
+  - Green r3 evidence (2026-12-03). Implementation commit `c1aa437a` (fixes `b0eb7d40`, `063b91b1`).
+    Gate B, each file alone, `timeout -k 10 300`, `--maxWorkers=1`, through `heavy-run.sh`:
+    | File | Exit | Counts | Duration | Log |
+    | --- | --- | --- | --- | --- |
+    | `views-3d-layout.browser.test.ts` | 0 | 8 passed | 275.60 s | `green-gateb-3d-layout.log` |
+    | `views-3d-play.browser.test.ts` | 0 | 6 passed | 253.97 s | `green-gateb-3d-play.log` |
+    The 3D layout file is over the 150 s soft budget of section 15 rule 8 and under the 300 s hard stop.
+    The machine load average was 8 to 14 (`uptime` in the log). The same file ran 148.3 s in round 2 on a
+    lighter machine, with 2 of 8 failing early. No file timed out, so no rerun of an unchanged command.
+    Unit-only exit 0 (243 passed, `green-r3-unit.log`). Packs, budget, imports, battle, sprite-parity,
+    model-pack, and the Magic Defense guard exit 0 (247 passed, `green-r3-packs2.log`). `tsc`: Total errors
+    53, Owned errors 0 (`green-r3-tsc2.log`). The shared kit is unchanged, so no Magic Defense path moved.
+- [x] Task: Build the Phaser 2D view on the same core (Green).
   Owned path: `src/games/paladins-twin-soul/view2d/`.
   Show the same scene from the same core. Add the 2D sprites and the baked background of the picked
   look to the 2D pack.
   - Green r2 evidence (2026-12-02, jr-green, `claude-agent/sonnet#high`). Implementation commit
     `c1aa437a`. Phase base `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base
-    `ec4371ca57cd59cdbfe42b05c61bee605094b336`. Both view tasks stay `[ ]`: Gate B is blocked by
+    `ec4371ca57cd59cdbfe42b05c61bee605094b336`. Both view tasks stayed `[ ]` in round 2 (closed by the round 3 evidence): Gate B was blocked by
     four defects in committed Red helper code (below). Log: `green-p2.log`.
   - Passing: unit-only exit 0 (10 files, 243 passed). Packs, budget, imports, battle, sprite parity and
     model-pack: exit 0. Magic Defense guard `views-live-2d-narrowing` exit 0 (3 passed). `tsc`: Total
@@ -585,6 +597,15 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     C7 V12 in 2D: the first case filters `.glb` requests, and 2D loads `.png`, so it can pass only with
     `paladin.fallback` true. The second case aborts `**/*avatar-base*`, which does not match
     `sprites/avatar-base/idle.png` (the glob needs the last path segment to match).
+  - Green r3 evidence (2026-12-03). Implementation commit `c1aa437a`; the baked chapel was rebaked in
+    `063b91b1` (2D pack 1.5.1). Gate B after that commit, each file alone:
+    | File | Exit | Counts | Duration | Log |
+    | --- | --- | --- | --- | --- |
+    | `views-2d-layout.browser.test.ts` | 0 | 8 passed | 194.60 s | `green-gateb-2d-layout-final.log` |
+    | `views-2d-play.browser.test.ts` | 0 | 6 passed | 151.16 s | `green-gateb-2d-play-final.log` |
+    The first pass (before the rebake) gave 176.29 s and 131.34 s, both exit 0. Authored 2D
+    files: `view2d/scene2d.ts`, `view2d/game.ts`; pack files for `specter`, `wraith`, `bolt`, `soul`,
+    `stained-glass-window`, and the baked background `background.paladins-twin-soul`.
 - [x] Task: Fix the four Red helper defects that block Gate B (Red r3, test-correction round C4-C7). Test commit: `c88cea35`.
   Owned paths: `tests/games/paladins-twin-soul/views-zone.ts` (C4 Node-side oracle),
   `tests/games/paladins-twin-soul/views-3d-play.browser.test.ts` and
@@ -628,18 +649,54 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   - Gate: skipped. Every browser file exits 0, so no file still fails for an
     implementation reason and the mid-red gate (which needs RED_TEST_COMMAND to
     fail) has nothing to run on. Reported as instructed instead of gating.
-- [ ] Task: Run the QC bot in 3D and in 2D (Green).
+- [x] Task: Run the QC bot in 3D and in 2D (Green).
   Add a QC player for this game to `scripts/apk3d-shot.ts` when it has none.
   Run the QC run command in 3D and in 2D. Record the exit codes, the page errors, and the
   diagnostics. Run `VIEW_TEST_COMMAND` and `TYPE_CHECK_COMMAND` again and record the results.
-- [ ] Task: Render one frame of the game and compare it across games (Green).
+  - Green r3 evidence (2026-12-03). The player `playPaladinsTwinSoul` is in `scripts/apk3d-shot.ts` (3D
+    and 2D tables). Two script defects showed in the first runs and were fixed: the player read the twins in
+    the same turn as `dispatch` (`green-qc-3d-r1-script-bug.log`, exit 1), and the 844x390 layout shows the
+    turn cover by design (`green-qc-3d-r2-cover.log`, exit 1). The player now records the cover and turns the
+    phone upright. Final runs, each with portrait, landscape, and touch-landscape:
+    | Command | Exit | Page errors | Diagnostics | Log |
+    | --- | --- | --- | --- | --- |
+    | `apk3d-shot.ts both --game paladins-twin-soul` | 0 | none | none | `green-qc-3d.log` |
+    | `apk3d-shot.ts both --game paladins-twin-soul --2d` | 0 | none | none | `green-qc-2d.log` |
+    Each layout logs `wrong strike done, captor strike done`. `VIEW_TEST_COMMAND` parts and `TYPE_CHECK_COMMAND`
+    are in the evidence of the 3D view task above.
+- [x] Task: Render one frame of the game and compare it across games (Green).
   Run the frame command in 3D and in 2D. Look at each frame.
   Put each frame beside one frame of each other rebuild game and of Monster Encounters. Record that
   the scenes differ, the three largest differences from the picked mockup, and each path with its
   SHA-256.
-- [ ] Task: Update the design document (Green).
+  - Green r3 evidence (2026-12-03). Frame command `apk3d-shot.ts both --game paladins-twin-soul --first`
+    with and without `--2d`, both exit 0, `diagnostics none`, `errors none` (`green-frame-3d.log`,
+    `green-frame-2d.log`). I looked at each frame with the Read tool. Files are in
+    `measure/runs/game_paladins_twin_soul_rebuild_20261029/frames/`, listed in `SHA256.txt` (written last):
+    `paladin-3d-1280x720.png` `4104c6b7981ee91da34e465f330a6807607373825670f9e21c79d57e3b36b854`;
+    `paladin-2d-1280x720.png` `bd8c50a2c92c590516cd51c399e5be8605632f4a8e9ceef152528ba1e4e0f89b`;
+    `paladin-3d-390x844.png` `1b0d7b432afbdc5fd7cbae5589db5ab8a4fbbb4e54dfb6277226e0073a6c79c2`;
+    `paladin-2d-390x844.png` `870771ee77d26692bacbb03c8efaf434ca657e0288dc5c9774813667526b684d`.
+    Beside them (same folder): `magic-defense-3d-1280x720.png` `cf5a8813...f4d208`, `magic-defense-2d-1280x720.png`
+    `077a35e4...b0d`, `monster-encounters-3d-1280x720.png` `382c5555...ce46`, `castle-defense-3d-1280x720.png`
+    `4db8befa...4df`, `archers-revenge-3d-1280x720.png` `55a92803...2d`, and the sheet `compare-games.png`
+    `bb10a584ca873caab573ada9d7ae64f9651e99d6eccf9f577032bc6665abba1b`. Full hashes are in `SHA256.txt`.
+    Castle Defense and Archer's Revenge are still `in_progress` rebuilds, so their frames show the shared
+    vault stage. The Paladin scenes differ from all five: a lit chapel with stained glass, against a sunset
+    plain (Magic Defense), a vault with party and monsters (Monster Encounters, and the two stage games).
+    The three largest differences from mockup c2: (1) light and color: the mockup is warm candle gold and red
+    with bright teal glass and soft depth; the frame is cool grey-blue and flat; (2) architecture: the mockup
+    has tall columns, tall arched windows, and a vault that fill the frame; the frame has a low wall, short
+    windows, and a stone floor grid that fills the lower half, with no vault and no pews or candelabra;
+    (3) the shades and the paladin: the mockup has pale translucent bubble creatures and one large face at the
+    top center, and an armored paladin with a sword; the frame has hooded shades with ring buttons and word
+    tags, and the student's avatar without armor.
+- [x] Task: Update the design document (Green).
   Owned path: `docs/game-paladins-twin-soul-3d.md`.
   Describe the rebuilt scene, the rules, the commands, the events, the evidence, and the screens.
+  - Green r3 evidence (2026-12-03). `docs/game-paladins-twin-soul-3d.md` rewritten in commit `5ac4b3f5`:
+    the scene, the rules, the commands, the events, the layout, the models and packs, the hooks, the QC
+    commands, the evidence, and the screens.
 - [ ] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
