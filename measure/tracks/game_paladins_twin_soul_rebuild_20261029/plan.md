@@ -804,7 +804,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     `paladin-2d-390x844.png` `b755732c079884bdcbbfa53007b53411b953db08fa9662e92465b4168a797817`;
     with souls: `paladin-souls-3d-1280x720.png` `781e7e05...1856`, `paladin-souls-3d-390x844.png` `b4410902...1b94`,
     `paladin-souls-2d-1280x720.png` `97937035...3733`, `paladin-souls-2d-390x844.png` `557b3e40...0ca4`.
-- [x] Task: Correct the Red fix round 1 tests C8 and C9 (Red correction, no Green fix round consumed).
+- [x] Task: Correct the Red fix round 1 tests C8 and C9 (Red correction, no Green fix round consumed). Test commit `925a1d31`.
   Owned paths: `tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts` (C8),
   `tests/games/paladins-twin-soul/live-geometry.ts` (C9), and this plan. No file in
   `src/`, `scripts/`, or `assets/` changes.
