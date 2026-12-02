@@ -1638,7 +1638,8 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   - Prettier check exit 0 on all three files. Type check: exit 2 with 51 total diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or `tests/games/magic-defense/`.
   - Green keeps every committed Red test unchanged with no exception.
 
-- [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance (deferred:pm) Task: handoff blocked by the PM deny list; the apk-release check and commit are done (dd84dec6)
+- [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance (deferred:advantage-pr) Task: handoff blocked by the PM deny list; the apk-release check and commit are done (dd84dec6)
+  - Wait: advantage-pr allows scripts/monorepo-handoff.ts in heavy-deny.txt (false positive on the text at line 323) or runs it; then run `monorepo-handoff.ts --target apk3d-port` and record the handoff file. The orchestrator sent the request to the PM on 2026-12-02.
   - apk-release: `--check` exit 0 listed one stale model (bookcase, 3D and 2D). `--commit` exit 0 rebuilt 1 3D model and committed dd84dec6 (library-furniture 1.0.1 to 1.0.2, primary-chibi-2d 1.4.1 to 1.4.2). Logs: green-pm-apk-release-check.log, green-pm-apk-release-commit.log.
   - handoff: `monorepo-handoff.ts --target apk3d-port` through heavy-run.sh exited 65: "refused: PM rule 11-10 03:20: no local Primary Next build on this machine (tower)". The deny list `~/.config/ra-slots/heavy-deny.txt` matched the script text. No handoff file exists. Green did not bypass the rule. Log: green-pm-handoff.log.
   - branch: `apk3d-port`, orchestrator default; PM did not name a branch.
