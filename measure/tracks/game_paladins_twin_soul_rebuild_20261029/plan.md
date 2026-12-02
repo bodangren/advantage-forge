@@ -427,7 +427,8 @@ recorded as a dated decision. Green and Red never apply one.
 **Gap-closing rounds.** A Red round that only closes gaps declares `red_kind: gap_closing`, the
 gaps, and the breakage proof for each new test. It never edits a committed Red test.
 
-- [~] Task: Write the failing view tests (Red r1, full contract V1 to V15).
+- [x] Task: Write the failing view tests (Red r1, full contract V1 to V15).
+  Test commit: `3ad090da`. Plan commit: `0888065b`.
   Owned paths: `tests/games/paladins-twin-soul/` (`manifest.test.ts` edit, new
   `scene.test.ts`, `views-layout.test.ts`, `views-qc.test.ts`,
   `views-browser-teardown.test.ts`, `views-3d-layout.browser.test.ts`,
