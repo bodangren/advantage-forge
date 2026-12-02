@@ -767,22 +767,44 @@ async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<
   await shot('chapel');
   let wrongDone = false;
   let captorDone = false;
+  let lastPhase = '';
+  let busySince = 0;
+  let endSince = 0;
   const started = Date.now();
   for (;;) {
     const s = await page.evaluate(() => {
-      if (document.querySelector('.results.on')) return null;
+      const results = Boolean(document.querySelector('.results.on'));
       const g = (window as any).__apk3d.game();
       const st = g?.state();
-      return st ? { phase: st.phase as string, busy: Boolean(g.busy()), twins: st.twins as number, courage: st.courage as number } : null;
+      return { results, state: st ? { phase: st.phase as string, busy: Boolean(g.busy()), twins: st.twins as number, courage: st.courage as number } : null };
     });
-    if (!s) break;
-    if (s.busy) {
+    // The run ends only on the results screen after the victory. Anything else is a failed run.
+    if (s.state) lastPhase = s.state.phase;
+    if (s.results) {
+      if (lastPhase !== 'victory') throw new Error(`Paladin QC: the results screen came before the victory (last phase ${lastPhase || 'none'})`);
+      break;
+    }
+    if (!s.state) {
+      // After the victory the host unmounts the game and shows the results; give it a moment.
+      if (lastPhase === 'victory') {
+        endSince ||= Date.now();
+        if (Date.now() - endSince > 20_000) throw new Error('Paladin QC: no results screen 20 seconds after the victory');
+        await page.waitForTimeout(250);
+        continue;
+      }
+      throw new Error('Paladin QC: the game hook went away before the results screen');
+    }
+    const st = s.state;
+    if (st.busy) {
+      busySince ||= Date.now();
+      if (Date.now() - busySince > 90_000) throw new Error('Paladin QC: the game stayed busy for 90 seconds (a stuck event play)');
       await page.waitForTimeout(250);
       continue;
     }
-    if (!wrongDone && s.twins >= 1) {
+    busySince = 0;
+    if (!wrongDone && st.twins >= 1) {
       // One wrong strike on purpose: a standing shade that does not hold the target word.
-      const courageBefore = s.courage;
+      const courageBefore = st.courage;
       const struck = await page.evaluate(() => {
         const g = (window as any).__apk3d.game();
         const st = g.state();
@@ -803,7 +825,7 @@ async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<
     }
     // `dispatch` hands the strike to the player; the core state moves on the next turn, so the loop
     // reads the twins at its next pass.
-    if (s.twins > 0 && !captorDone) {
+    if (st.twins > 0 && !captorDone) {
       captorDone = true;
       await page.waitForTimeout(1200);
       await shot('soul-free');
@@ -818,6 +840,7 @@ async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<
     await page.waitForTimeout(300);
   }
   // The QC gate fails when the deliberate wrong strike or the captor strike never happened.
+  if (lastPhase !== 'victory') throw new Error(`Paladin QC: the run ended before the victory (last phase ${lastPhase || 'none'})`);
   if (!wrongDone || !captorDone) throw new Error(`Paladin QC: missing actions (wrong ${wrongDone}, captor ${captorDone})`);
   console.log(`bot    wrong strike ${wrongDone ? 'done' : 'missing'}, captor strike ${captorDone ? 'done' : 'missing'}`);
 }
