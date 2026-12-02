@@ -23,6 +23,9 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
+- [~] **Track: Re-pin the Storytime L2 picture list to v7 and repoint the cover brief test**
+  *Link: [./tracks/storytime_picture_list_v7_20261202/](./tracks/storytime_picture_list_v7_20261202/)*
+
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
