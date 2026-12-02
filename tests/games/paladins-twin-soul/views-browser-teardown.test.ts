@@ -140,7 +140,7 @@ describe('V15: the helper runs the full teardown in order', () => {
 
 describe('V15: every browser file follows the browser rules', () => {
   it('covers every browser file without a vacuous file list', () => {
-    expect(browserFiles().length, 'labeled Playwright browser file count').toBe(14);
+    expect(browserFiles().length, 'labeled Playwright browser file count').toBe(15);
   });
 
   for (const name of browserFiles()) {
