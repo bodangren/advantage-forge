@@ -23,6 +23,11 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
+- [~] **Track: Rebuild Paladin's Twin Soul as a chapel shooter**
+  *Link: [./tracks/game_paladins_twin_soul_rebuild_20261029/](./tracks/game_paladins_twin_soul_rebuild_20261029/)*
+  *Reopened 2026-12-02 (PM order: after the Workbooks card); Phase 2 views open.*
+  *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; second.*
+
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
@@ -137,11 +142,6 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Link: [./tracks/asset_chibi_sprouts_r1_20261022/](./tracks/asset_chibi_sprouts_r1_20261022/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 1: finish the remaining characters of release 1.*
-
-- [~] **Track: Rebuild Paladin's Twin Soul as a chapel shooter**
-  *Link: [./tracks/game_paladins_twin_soul_rebuild_20261029/](./tracks/game_paladins_twin_soul_rebuild_20261029/)*
-  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
-  *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; second.*
 
 - [~] **Track: Rebuild Archer's Revenge as an aim and shoot game**
   *Link: [./tracks/game_archers_revenge_rebuild_20261029/](./tracks/game_archers_revenge_rebuild_20261029/)*
