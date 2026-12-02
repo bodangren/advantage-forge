@@ -100,6 +100,18 @@ export const SOUL_MIN_GAP_PX = 4;
 /** Review C F3 tolerance: the paladin world-box bottom sits at or above the floor within this, in CSS px. */
 export const FLOOR_TOL_PX = 2;
 
+/**
+ * Review A F9 = Review C F3 spec amendment (fix round 2): the rendered chapel
+ * walking surface in world meters. The floor tile tops are flush at TOP 0.08
+ * (`assets/floor.ts`) and the chapel lays each tile at scale 2 at y = 0
+ * (`src/games/paladins-twin-soul/view/scene.ts`), so the visible surface is
+ * 0.08 x 2 = 0.16 m, not y = 0.
+ */
+export const FLOOR_SURFACE_Y = 0.16;
+
+/** World-side tolerance for the paladin feet against the rendered surface, in meters. */
+export const FLOOR_TOL_M = 0.02;
+
 /** Rendered rect against the `computeLayout` rect: within 1 px. */
 export const RECT_TOL_PX = 1;
 

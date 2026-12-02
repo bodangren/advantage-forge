@@ -6,10 +6,12 @@
  *   last soul) every pair of projected 3D soul boxes keeps the
  *   `SOUL_MIN_GAP_PX` amendment gap at 320 px wide (fails at Red: capped
  *   offsets share centers).
- * - Floor: the projected paladin box bottom sits at or above the floor height
- *   within `FLOOR_TOL_PX`, and the whole figure stays inside the scene band,
- *   at 1280x720 and 390x844 (fails at Red: the figure stands partly below the
- *   floor).
+ * - Floor: the live world-box bottom sits on the rendered walking surface
+ *   `FLOOR_SURFACE_Y` (0.16 m = tile TOP 0.08 x scene scale 2), neither below
+ *   it nor floating above it, and the projected bottom sits at the projected
+ *   surface line within `FLOOR_TOL_PX`. The whole figure stays inside the
+ *   scene band, at 1280x720 and 390x844 (fails at Red: the feet sit at y = 0,
+ *   about 0.16 m below the visible floor).
  * - Chain D waits for the dive before the resize, then settles clean and a
  *   later strike still works.
  * - Visible extent at 320x568 runs the zone contract over live projected
@@ -42,7 +44,15 @@ import {
   wrongOf,
 } from './views-zone.js';
 import { worldToCss } from './live-geometry.js';
-import { FLOOR_TOL_PX, PALADIN_MIN_PX, RECT_TOL_PX, SOUL_MIN_GAP_PX, SOUL_MIN_PX } from './layout-spec.js';
+import {
+  FLOOR_SURFACE_Y,
+  FLOOR_TOL_M,
+  FLOOR_TOL_PX,
+  PALADIN_MIN_PX,
+  RECT_TOL_PX,
+  SOUL_MIN_GAP_PX,
+  SOUL_MIN_PX,
+} from './layout-spec.js';
 
 let server: ViteDevServer | undefined;
 let browser: Browser | undefined;
@@ -122,7 +132,7 @@ describe('fix1: the 3D souls stay separate at capacity', () => {
 });
 
 describe('fix1: the 3D paladin stands on the chapel floor', () => {
-  it('the figure bottom is at or above the floor at desktop and phone sizes', async () => {
+  it('the figure stands on the rendered surface at desktop and phone sizes', async () => {
     const page = await mountPaladin(server!, browser!, { story: 'pip-is-brave', renderer: 'three' });
     for (const size of [
       { width: 1280, height: 720 },
@@ -140,9 +150,29 @@ describe('fix1: the 3D paladin stands on the chapel floor', () => {
       expect(paladinCss.height, `labeled paladin visible height at ${label}`).toBeGreaterThanOrEqual(
         PALADIN_MIN_PX,
       );
-      const floorCss = worldToCss([snapshot.paladin.box.cx, 0, snapshot.paladin.box.cz], camera);
+      // World side: the live world-box bottom sits on the rendered walking
+      // surface (A-F9 = C-F3), neither below it nor floating above it.
+      const worldBottom = snapshot.paladin.box.cy - snapshot.paladin.box.h / 2;
+      const worldGap = worldBottom - FLOOR_SURFACE_Y;
+      expect(
+        worldGap,
+        `labeled paladin feet on the ${FLOOR_SURFACE_Y} m surface at ${label}`,
+      ).toBeGreaterThanOrEqual(-FLOOR_TOL_M);
+      expect(
+        worldGap,
+        `labeled paladin feet not floating above the ${FLOOR_SURFACE_Y} m surface at ${label}`,
+      ).toBeLessThanOrEqual(FLOOR_TOL_M);
+      // Screen side: the projected bottom sits at the projected surface line.
+      const floorCss = worldToCss(
+        [snapshot.paladin.box.cx, FLOOR_SURFACE_Y, snapshot.paladin.box.cz],
+        camera,
+      );
       const bottom = paladinCss.y + paladinCss.height;
-      expect(bottom, `labeled paladin bottom at or above the floor at ${label}`).toBeLessThanOrEqual(
+      expect(
+        bottom,
+        `labeled paladin bottom at the rendered surface line at ${label}`,
+      ).toBeGreaterThanOrEqual(floorCss.y - FLOOR_TOL_PX);
+      expect(bottom, `labeled paladin bottom at the rendered surface line at ${label}`).toBeLessThanOrEqual(
         floorCss.y + FLOOR_TOL_PX,
       );
       const layout = await layoutRects(page, size, 100);
