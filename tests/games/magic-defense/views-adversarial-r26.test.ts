@@ -261,13 +261,14 @@ it('keeps input off across the exact landscape boundary and an in-flight wrong c
 
 it('keeps a non-Magic Defense Card2D game on the canvas answer path', async () => {
   const page = await mount('monster-encounters');
+  type CanvasAnswerSample = { native: boolean; targets: unknown[]; widths: number[] };
   try {
     await page.waitForFunction(
       'window.__r26Card && window.__apk3dView2d.card().awaiting === "choice"',
       undefined,
       { timeout: 45_000 },
     );
-    const before = await page.evaluate(`(() => {
+    const before = await page.evaluate<CanvasAnswerSample>(`(() => {
       const c = window.__r26Card;
       return {native:c.nativeAnswers, targets:c.targets, widths:[...c.options.values()].map(v=>v.chip.width)};
     })()`);
@@ -277,7 +278,7 @@ it('keeps a non-Magic Defense Card2D game on the canvas answer path', async () =
     await page.setViewportSize({ width: 320, height: 568 });
     await page.waitForTimeout(500);
     expect(
-      await page.evaluate(`(() => {
+      await page.evaluate<CanvasAnswerSample>(`(() => {
       const c = window.__r26Card;
       return {native:c.nativeAnswers, targets:c.targets,widths:[...c.options.values()].map(v=>v.chip.width)};
     })()`),
