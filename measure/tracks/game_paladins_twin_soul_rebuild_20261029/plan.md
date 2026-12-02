@@ -653,7 +653,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   Add a QC player for this game to `scripts/apk3d-shot.ts` when it has none.
   Run the QC run command in 3D and in 2D. Record the exit codes, the page errors, and the
   diagnostics. Run `VIEW_TEST_COMMAND` and `TYPE_CHECK_COMMAND` again and record the results.
-  - Green r3 evidence (2026-12-03). The player `playPaladinsTwinSoul` is in `scripts/apk3d-shot.ts` (3D
+  - Green r3 evidence (2026-12-03), commit `b0eb7d40`. The player `playPaladinsTwinSoul` is in `scripts/apk3d-shot.ts` (3D
     and 2D tables). Two script defects showed in the first runs and were fixed: the player read the twins in
     the same turn as `dispatch` (`green-qc-3d-r1-script-bug.log`, exit 1), and the 844x390 layout shows the
     turn cover by design (`green-qc-3d-r2-cover.log`, exit 1). The player now records the cover and turns the
@@ -669,7 +669,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   Put each frame beside one frame of each other rebuild game and of Monster Encounters. Record that
   the scenes differ, the three largest differences from the picked mockup, and each path with its
   SHA-256.
-  - Green r3 evidence (2026-12-03). Frame command `apk3d-shot.ts both --game paladins-twin-soul --first`
+  - Green r3 evidence (2026-12-03), at commit `063b91b1`. Frame command `apk3d-shot.ts both --game paladins-twin-soul --first`
     with and without `--2d`, both exit 0, `diagnostics none`, `errors none` (`green-frame-3d.log`,
     `green-frame-2d.log`). I looked at each frame with the Read tool. Files are in
     `measure/runs/game_paladins_twin_soul_rebuild_20261029/frames/`, listed in `SHA256.txt` (written last):
