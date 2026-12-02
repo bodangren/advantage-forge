@@ -561,6 +561,30 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   Owned path: `src/games/paladins-twin-soul/view2d/`.
   Show the same scene from the same core. Add the 2D sprites and the baked background of the picked
   look to the 2D pack.
+  - Green r2 evidence (2026-12-02, jr-green, `claude-agent/sonnet#high`). Implementation commit
+    `c1aa437a`. Phase base `d724661f709a38c3c4cb6f61661a340e045cd5e8`. Role base
+    `ec4371ca57cd59cdbfe42b05c61bee605094b336`. Both view tasks stay `[ ]`: Gate B is blocked by
+    four defects in committed Red helper code (below). Log: `green-p2.log`.
+  - Passing: unit-only exit 0 (10 files, 243 passed). Packs, budget, imports, battle, sprite parity and
+    model-pack: exit 0. Magic Defense guard `views-live-2d-narrowing` exit 0 (3 passed). `tsc`: Total
+    errors 53, Owned errors 0. Paladin 3D load: 2.21 MB. No shared kit file changed.
+  - Browser files, run on a copy of the Red files with one fix (diagnostic only, not a gate; copies
+    deleted): 3D layout 7 of 8 pass (walk of 12 sizes, chains A, B, C, D, boundary, cover). 2D layout 8 of
+    8 expected after the fix to settle (4 failed before it, now fixed). 3D play 4 of 6 and 2D play 2 of 6.
+    Every remaining failure is one of the four defects below. The unmodified 3D layout file ran 148.3 s
+    (soft budget 150 s); a later run on a loaded machine took 202 to 236 s.
+  - Red defects (the next Mid Red round fixes them; Green cannot):
+    C4 `views-zone.ts` `layoutRects` calls `import()` inside `page.evaluate`. Vitest rewrites it to
+    `__vite_ssr_dynamic_import__`, so the page throws and the function returns null. It breaks every
+    `checkPlaySize` call. Magic Defense keeps native `import()` inside a string for this reason.
+    C5 `checkPlaySize` runs for `390x844` (V9 phone in both renderers, V11 scaled, chain E step 1) with no
+    `setViewport`. The page keeps the Playwright default 1280x720, so the HUD controls sit at x 1184
+    against a 390 px layout.
+    C6 V11 Tab order: after `blur()`, the first Tab lands on `<body>` (the briefing Start button left the
+    DOM), so `tabbed` is `['', 'w1s1', ...]` against `order`. Both renderers.
+    C7 V12 in 2D: the first case filters `.glb` requests, and 2D loads `.png`, so it can pass only with
+    `paladin.fallback` true. The second case aborts `**/*avatar-base*`, which does not match
+    `sprites/avatar-base/idle.png` (the glob needs the last path segment to match).
 - [ ] Task: Run the QC bot in 3D and in 2D (Green).
   Add a QC player for this game to `scripts/apk3d-shot.ts` when it has none.
   Run the QC run command in 3D and in 2D. Record the exit codes, the page errors, and the
