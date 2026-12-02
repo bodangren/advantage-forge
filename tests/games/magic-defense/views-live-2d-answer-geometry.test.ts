@@ -18,6 +18,10 @@ import { closePage, closeTrackedPages, prepareBrowserTeardown, trackPage } from 
  * Rotation chain: 390x844 -> 844x390 -> 1280x720 on one crowded longest-prompt
  * page, plus 320x568 -> 844x390 and fresh mounts at 320x568, 390x844, 844x390
  * and 1280x720.
+ *
+ * Round r26 narrowing: every 844x390 step expects the kit turn cover (landscape
+ * under 480 px high is out of play); the chain continues through the cover to
+ * the next playable size.
  */
 
 const STORY_ID = 'pip-and-the-red-car';
@@ -64,6 +68,7 @@ interface AnswerSample {
   buttons: AnswerNode[];
   rail: Box | null;
   items: RailItem[];
+  coverShown: boolean;
 }
 
 let server: ViteDevServer | undefined;
@@ -288,6 +293,27 @@ async function resizeAndSettle(page: Page, viewport: Viewport): Promise<boolean>
   return false;
 }
 
+/** Polls the kit turn cover and returns false instead of timing out. */
+async function settledCover(page: Page, viewport: Viewport): Promise<boolean> {
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    const shown = await page
+      .evaluate((wanted: { width: number; height: number }) => {
+        if (window.innerWidth !== wanted.width || window.innerHeight !== wanted.height) return false;
+        const cover = document.querySelector('.apk3d-turn');
+        if (!cover || getComputedStyle(cover).display === 'none') return false;
+        const rect = cover.getBoundingClientRect();
+        return rect.left <= 0 && rect.top <= 0 && rect.right >= wanted.width && rect.bottom >= wanted.height;
+      }, viewport)
+      .catch(() => false);
+    if (shown) {
+      await page.waitForTimeout(500);
+      return true;
+    }
+    await page.waitForTimeout(250);
+  }
+  return false;
+}
+
 /** Reads rendered answer geometry only from the live card, canvas and scale. */
 async function sampleAnswerGeometry(page: Page): Promise<AnswerSample> {
   return await page.evaluate((): AnswerSample => {
@@ -363,6 +389,7 @@ async function sampleAnswerGeometry(page: Page): Promise<AnswerSample> {
         box: boxOf(element.getBoundingClientRect()),
       }));
     const railElement = document.querySelector('.md-rail');
+    const cover = document.querySelector('.apk3d-turn');
     const items: RailItem[] = [...document.querySelectorAll('.md-rail-item')].map((element) => {
       const html = element as HTMLElement;
       return {
@@ -380,6 +407,7 @@ async function sampleAnswerGeometry(page: Page): Promise<AnswerSample> {
       buttons,
       rail: railElement ? boxOf(railElement.getBoundingClientRect()) : null,
       items,
+      coverShown: !!cover && getComputedStyle(cover).display !== 'none',
     };
   });
 }
@@ -545,13 +573,23 @@ it('keeps drawn answers and native buttons on one coordinate space through rotat
     ).toBe(true);
     expect(await settledRound(page, null), 'the longest 2D round never settles (labeled flag)').toBe(true);
 
-    const steps: { label: string; viewport: Viewport }[] = [
-      { label: 'first mount 390x844', viewport: { width: 390, height: 844 } },
-      { label: '390x844 -> 844x390', viewport: { width: 844, height: 390 } },
-      { label: '844x390 -> 1280x720', viewport: { width: 1280, height: 720 } },
+    const steps: { label: string; viewport: Viewport; cover: boolean }[] = [
+      { label: 'first mount 390x844', viewport: { width: 390, height: 844 }, cover: false },
+      { label: '390x844 -> 844x390', viewport: { width: 844, height: 390 }, cover: true },
+      { label: '844x390 -> 1280x720', viewport: { width: 1280, height: 720 }, cover: false },
     ];
     for (const step of steps) {
       const label = `${step.label} crowded longest 2D answers`;
+      if (step.cover) {
+        await page.setViewportSize(step.viewport);
+        const shown = await settledCover(page, step.viewport);
+        const coverSample = await sampleAnswerGeometry(page);
+        console.log('LIVE_ANSWER_GEOMETRY_COVER', label, JSON.stringify(coverSample));
+        if (!shown || !coverSample.coverShown) {
+          failures.push(`${label}: the kit turn cover never shows at 844x390 (labeled flag)`);
+        }
+        continue;
+      }
       expect(
         await resizeAndSettle(page, step.viewport),
         `${label}: the live round never settles after resize (labeled flag)`,
@@ -571,10 +609,10 @@ it('keeps drawn answers and native buttons on one coordinate space through rotat
 
 it('keeps the canvas aspect and the answer overlay on fresh mounts', async () => {
   const failures: string[] = [];
-  const mounts: { label: string; viewport: Viewport; crowded: boolean }[] = [
-    { label: 'fresh mount 320x568', viewport: { width: 320, height: 568 }, crowded: false },
-    { label: 'fresh mount 844x390', viewport: { width: 844, height: 390 }, crowded: false },
-    { label: 'fresh mount 1280x720', viewport: { width: 1280, height: 720 }, crowded: false },
+  const mounts: { label: string; viewport: Viewport; crowded: boolean; cover: boolean }[] = [
+    { label: 'fresh mount 320x568', viewport: { width: 320, height: 568 }, crowded: false, cover: false },
+    { label: 'fresh mount 844x390', viewport: { width: 844, height: 390 }, crowded: false, cover: true },
+    { label: 'fresh mount 1280x720', viewport: { width: 1280, height: 720 }, crowded: false, cover: false },
   ];
   for (const mount of mounts) {
     const page = trackPage(
@@ -587,6 +625,15 @@ it('keeps the canvas aspect and the answer overlay on fresh mounts', async () =>
       await seedPage(page);
       await mountGame2D(page, mount.crowded);
       const label = `${mount.label} opening 2D answers`;
+      if (mount.cover) {
+        const shown = await settledCover(page, mount.viewport);
+        const coverSample = await sampleAnswerGeometry(page);
+        console.log('LIVE_ANSWER_GEOMETRY_COVER', label, JSON.stringify(coverSample));
+        if (!shown || !coverSample.coverShown) {
+          failures.push(`${label}: the kit turn cover never shows at 844x390 (labeled flag)`);
+        }
+        continue;
+      }
       expect(
         await resizeAndSettle(page, mount.viewport),
         `${label}: the live round never settles after mount (labeled flag)`,
@@ -611,14 +658,14 @@ it('keeps the canvas aspect and the answer overlay on fresh mounts', async () =>
       await resizeAndSettle(rotated, { width: 320, height: 568 }),
       'fresh mount 320x568 opening 2D answers: the live round never settles after mount (labeled flag)',
     ).toBe(true);
-    const label = '320x568 -> 844x390 opening 2D answers';
-    expect(
-      await resizeAndSettle(rotated, { width: 844, height: 390 }),
-      `${label}: the live round never settles after resize (labeled flag)`,
-    ).toBe(true);
-    const sample = await sampleAnswerGeometry(rotated);
-    console.log('LIVE_ANSWER_GEOMETRY', label, JSON.stringify(sample));
-    checkAnswerGeometry(sample, label, failures);
+    const label = '320x568 -> 844x390 opening 2D cover';
+    await rotated.setViewportSize({ width: 844, height: 390 });
+    const rotatedShown = await settledCover(rotated, { width: 844, height: 390 });
+    const rotatedSample = await sampleAnswerGeometry(rotated);
+    console.log('LIVE_ANSWER_GEOMETRY_COVER', label, JSON.stringify(rotatedSample));
+    if (!rotatedShown || !rotatedSample.coverShown) {
+      failures.push(`${label}: the kit turn cover never shows at 844x390 (labeled flag)`);
+    }
   } finally {
     await closePage(rotated);
   }

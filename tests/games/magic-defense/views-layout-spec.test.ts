@@ -72,6 +72,9 @@ const WIDE_CASES: SizeCase[] = [
 
 const COVER_CASE: Viewport = { width: 568, height: 320 };
 
+/** Landscape under this CSS px height is out of play in 2D and shows the kit turn cover. */
+const NARROW_COVER_HEIGHT = 480;
+
 let server: ViteDevServer | undefined;
 let browser: Browser | undefined;
 
@@ -879,6 +882,52 @@ async function runSpecSize(
   }
 }
 
+/** Polls the kit turn cover at one narrowing size and returns false instead of timing out. */
+async function settledNarrowCover(page: Page, viewport: Viewport): Promise<boolean> {
+  for (let i = 0; i < 40; i += 1) {
+    const shown = await page
+      .evaluate((wanted: { width: number; height: number }) => {
+        if (window.innerWidth !== wanted.width || window.innerHeight !== wanted.height) return false;
+        const cover = document.querySelector('.apk3d-turn');
+        if (!cover || getComputedStyle(cover).display === 'none') return false;
+        const rect = cover.getBoundingClientRect();
+        return rect.left <= 0 && rect.top <= 0 && rect.right >= wanted.width && rect.bottom >= wanted.height;
+      }, viewport)
+      .catch(() => false);
+    if (shown) {
+      await page.waitForTimeout(500);
+      return true;
+    }
+    await page.waitForTimeout(250);
+  }
+  return false;
+}
+
+/**
+ * The 2D narrowing cover at one landscape size under 480 px high: the kit
+ * turn cover shows, then the chain continues to the next playable size.
+ * The shared runCoverSize helper and the 3D case keep their own contract.
+ */
+async function runNarrowCover(
+  page: Page,
+  renderer: 'phaser',
+  viewport: Viewport,
+  failures: string[],
+): Promise<void> {
+  const label = `${viewport.width}x${viewport.height} ${renderer} narrowing cover`;
+  await page.setViewportSize(viewport);
+  const shown = await settledNarrowCover(page, viewport);
+  const pin = await sampleLayout2D(page);
+  console.log(
+    'LAYOUT_NARROW_COVER',
+    label,
+    JSON.stringify({ coverShown: pin.coverShown, heldCount: pin.heldCount }),
+  );
+  if (!shown || !pin.coverShown) {
+    failures.push(`${label}: the kit turn cover never shows (labeled flag)`);
+  }
+}
+
 /** The cover contract at one compact landscape size, then resume. */
 async function runCoverSize(page: Page, renderer: 'three' | 'phaser', failures: string[]): Promise<void> {
   const label = `${COVER_CASE.width}x${COVER_CASE.height} ${renderer} cover`;
@@ -985,7 +1034,13 @@ it('the layout spec holds in 2D at every screen class', async () => {
       `two layout spec: the longest prompt never becomes active within ${MAX_CASTS} casts (labeled flag)`,
     ).toBe(true);
     for (const size of PORTRAIT_CASES) await runSpecSize(page, 'phaser', size, failures);
-    for (const size of WIDE_CASES) await runSpecSize(page, 'phaser', size, failures);
+    for (const size of WIDE_CASES) {
+      if (size.viewport.width > size.viewport.height && size.viewport.height < NARROW_COVER_HEIGHT) {
+        await runNarrowCover(page, 'phaser', size.viewport, failures);
+      } else {
+        await runSpecSize(page, 'phaser', size, failures);
+      }
+    }
     await runCoverSize(page, 'phaser', failures);
   } finally {
     await page.close().catch(() => undefined);

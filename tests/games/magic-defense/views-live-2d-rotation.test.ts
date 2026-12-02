@@ -11,6 +11,10 @@ import { closePage, closeTrackedPages, prepareBrowserTeardown, trackPage } from 
  * The oracle reads the actual Phaser canvas and the current Phaser rendering
  * size. It never reads the first canvas in the document or the initial hook
  * size. The crowded longest prompt stays active while one real page rotates.
+ *
+ * Round r26 narrowing: the two 844x390 arrivals expect the kit turn cover
+ * (landscape under 480 px high is out of play); the chain continues through
+ * the cover to the next playable size.
  */
 
 const STORY_ID = 'pip-and-the-red-car';
@@ -286,6 +290,27 @@ async function resizeAndSettle(page: Page, viewport: Viewport): Promise<boolean>
   return false;
 }
 
+/** Polls the kit turn cover and returns false instead of timing out. */
+async function settledCover(page: Page, viewport: Viewport): Promise<boolean> {
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    const shown = await page
+      .evaluate((wanted: { width: number; height: number }) => {
+        if (window.innerWidth !== wanted.width || window.innerHeight !== wanted.height) return false;
+        const cover = document.querySelector('.apk3d-turn');
+        if (!cover || getComputedStyle(cover).display === 'none') return false;
+        const rect = cover.getBoundingClientRect();
+        return rect.left <= 0 && rect.top <= 0 && rect.right >= wanted.width && rect.bottom >= wanted.height;
+      }, viewport)
+      .catch(() => false);
+    if (shown) {
+      await page.waitForTimeout(500);
+      return true;
+    }
+    await page.waitForTimeout(250);
+  }
+  return false;
+}
+
 /** Reads rendered geometry only from the live Phaser game and current scale. */
 async function sampleLive2D(page: Page): Promise<Live2DSample> {
   const code = `(() => {
@@ -501,14 +526,44 @@ it('keeps every crowded 2D badge on its missile through live rotations at 150% t
     ).toBe(true);
     expect(await settledRound(page, null), 'the longest 2D round never settles (labeled flag)').toBe(true);
 
-    const steps: { label: string; viewport: Viewport; orientation: 'portrait' | 'wide' }[] = [
-      { label: '320x568 -> 844x390', viewport: { width: 844, height: 390 }, orientation: 'wide' },
-      { label: '844x390 -> 390x844', viewport: { width: 390, height: 844 }, orientation: 'portrait' },
-      { label: '390x844 -> 844x390', viewport: { width: 844, height: 390 }, orientation: 'wide' },
-      { label: '844x390 -> 1280x720', viewport: { width: 1280, height: 720 }, orientation: 'wide' },
+    const steps: { label: string; viewport: Viewport; orientation: 'portrait' | 'wide'; cover: boolean }[] = [
+      {
+        label: '320x568 -> 844x390',
+        viewport: { width: 844, height: 390 },
+        orientation: 'wide',
+        cover: true,
+      },
+      {
+        label: '844x390 -> 390x844',
+        viewport: { width: 390, height: 844 },
+        orientation: 'portrait',
+        cover: false,
+      },
+      {
+        label: '390x844 -> 844x390',
+        viewport: { width: 844, height: 390 },
+        orientation: 'wide',
+        cover: true,
+      },
+      {
+        label: '844x390 -> 1280x720',
+        viewport: { width: 1280, height: 720 },
+        orientation: 'wide',
+        cover: false,
+      },
     ];
     for (const step of steps) {
       const label = `${step.label} @ 150% crowded longest 2D`;
+      if (step.cover) {
+        await page.setViewportSize(step.viewport);
+        const shown = await settledCover(page, step.viewport);
+        const coverSample = await sampleLive2D(page);
+        console.log('LIVE_2D_COVER', label, JSON.stringify(coverSample));
+        if (!shown || !coverSample.coverShown) {
+          failures.push(`${label}: the kit turn cover never shows at 844x390 (labeled flag)`);
+        }
+        continue;
+      }
       expect(
         await resizeAndSettle(page, step.viewport),
         `${label}: the live round never settles after resize (labeled flag)`,
