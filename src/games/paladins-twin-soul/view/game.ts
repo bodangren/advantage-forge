@@ -38,12 +38,15 @@ const SFX: Record<Sfx, string> = {
 
 /** The planes of the chapel the slots land on: the shades hang behind the paladin. */
 const SHADE_PLANE_Z = -0.6;
-const PALADIN_PLANE_Z = 1.6;
-const SOUL_PLANE_Z = 1.5;
 /** Fastest the shade rows may take of the scene height, and the px bounds of the shade short side. */
 const SHADE_MIN_PX = 46;
 const SHADE_MAX_PX = 80;
 const SOUL_PX = 26;
+/** Soul slots: the pitch keeps a gap of at least 4 px between two boxes of the soul size. */
+const SOUL_PITCH_PX = 31;
+const SOUL_EDGE_PX = 12;
+/** The feet stand above the bottom of the scene band by this share of its height (10 to 40 px): a strip of floor shows before the card. */
+const floorMargin = (sceneHeight: number): number => Math.min(40, Math.max(10, sceneHeight * 0.06));
 
 /** The input flow of the view as one machine: the player asks, the student answers, the events play. */
 type Flow =
@@ -61,6 +64,8 @@ interface Fit {
 
 interface View {
   actor: Actor;
+  /** True while the view flies to its slot: the layout leaves its place alone. */
+  flying?: boolean;
   fit: Fit;
   /** The world position of the root when the actor stands at its place. */
   home: THREE.Vector3;
@@ -146,9 +151,10 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   let sceneRect = { x: 0, y: 0, width: 1, height: 1 };
   const tmp = new THREE.Vector3();
   const forward = new THREE.Vector3();
+  /** The live canvas box in CSS px (the page canvas, not a cached stage size). */
   const canvasSize = (): { width: number; height: number } => {
-    const size = stage.size;
-    return { width: Math.max(1, size.width), height: Math.max(1, size.height) };
+    const rect = stage.renderer.domElement.getBoundingClientRect();
+    return { width: Math.max(1, rect.width), height: Math.max(1, rect.height) };
   };
   /** The world point on the plane `z` that projects to the CSS px point (x, y) of the canvas. */
   const unproject = (x: number, y: number, z: number): THREE.Vector3 => {
@@ -156,6 +162,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     tmp.set((x / width) * 2 - 1, -((y / height) * 2 - 1), 0.5).unproject(camera);
     const dir = tmp.sub(camera.position).normalize();
     const k = (z - camera.position.z) / dir.z;
+    return new THREE.Vector3().copy(camera.position).addScaledVector(dir, k);
+  };
+  /** The world point on the ground (y = 0) that projects to the CSS px point (x, y) of the canvas. */
+  const unprojectGround = (x: number, y: number): THREE.Vector3 => {
+    const { width, height } = canvasSize();
+    tmp.set((x / width) * 2 - 1, -((y / height) * 2 - 1), 0.5).unproject(camera);
+    const dir = tmp.sub(camera.position).normalize();
+    const k = -camera.position.y / dir.y;
     return new THREE.Vector3().copy(camera.position).addScaledVector(dir, k);
   };
   /** CSS px per meter, up the screen, at the depth of a world point. */
@@ -169,8 +183,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     tmp.copy(p).project(camera);
     return { x: (tmp.x * 0.5 + 0.5) * width, y: (-tmp.y * 0.5 + 0.5) * height };
   };
-  /** The CSS px box center of a hook box: the corners at the box depth, as the test projects them. */
-  const cssCenter = (box: HookBox): { x: number; y: number } => {
+  /** The CSS px bounds of a hook box: the corners at the box depth, as the test projects them. */
+  const cssBounds = (box: HookBox): { x: number; y: number; width: number; height: number } => {
     const xs: number[] = [];
     const ys: number[] = [];
     for (const sx of [-0.5, 0.5])
@@ -179,38 +193,50 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
         xs.push(p.x);
         ys.push(p.y);
       }
-    return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+    const x = Math.min(...xs);
+    const y = Math.min(...ys);
+    return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
+  };
+  const cssCenter = (box: HookBox): { x: number; y: number } => {
+    const b = cssBounds(box);
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
   };
 
   const measure = (actor: Actor): Fit => {
     actor.root.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(actor.root, true);
+    const box = new THREE.Box3().setFromObject(actor.root);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3()).sub(actor.root.position);
     return { offset: center, width: Math.max(0.05, size.x), height: Math.max(0.05, size.y) };
   };
+  const liveBox = new THREE.Box3();
+  const liveSize = new THREE.Vector3();
+  const liveCenter = new THREE.Vector3();
+  /** The live world box of an actor, measured from the actor meshes and the live root transform at every call (no cached fit size). */
   const boxOf = (view: View): HookBox => {
-    const root = view.actor.root.position;
-    const o = view.fit.offset;
-    return {
-      cx: root.x + o.x * view.scale,
-      cy: root.y + o.y * view.scale,
-      cz: root.z + o.z * view.scale,
-      w: view.fit.width * view.scale,
-      h: view.fit.height * view.scale,
-    };
+    view.actor.root.updateMatrixWorld(true);
+    liveBox.setFromObject(view.actor.root);
+    liveBox.getSize(liveSize);
+    liveBox.getCenter(liveCenter);
+    return { cx: liveCenter.x, cy: liveCenter.y, cz: liveCenter.z, w: liveSize.x, h: liveSize.y };
   };
-  /** Puts the root so the box center is at `center`, and scales so the short side is `minPx` tall on screen. */
-  const fitAt = (view: View, center: THREE.Vector3, minPx: number): void => {
-    const ppm = pxPerMeter(center);
-    view.scale = minPx / (Math.min(view.fit.width, view.fit.height) * ppm);
-    view.actor.root.scale.setScalar(view.scale);
+  /** Moves the root so the box center is at `center`, at the current scale. */
+  const placeCenter = (view: View, center: THREE.Vector3): void => {
     view.home.set(
       center.x - view.fit.offset.x * view.scale,
       center.y - view.fit.offset.y * view.scale,
       center.z - view.fit.offset.z * view.scale,
     );
     view.actor.root.position.copy(view.home);
+  };
+  /** Puts the box center at `center` and scales so the short (or long) side is `px` on screen. */
+  const fitAt = (view: View, center: THREE.Vector3, px: number, by: 'min' | 'max' = 'min'): void => {
+    const ppm = pxPerMeter(center);
+    const side =
+      by === 'min' ? Math.min(view.fit.width, view.fit.height) : Math.max(view.fit.width, view.fit.height);
+    view.scale = px / (side * ppm);
+    view.actor.root.scale.setScalar(view.scale);
+    placeCenter(view, center);
   };
 
   // ---------------------------------------------------------------- actors
@@ -227,24 +253,24 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   let bolt: { view: View; box: HookBox } | null = null;
   let diver: { id: string; view: ShadeView } | null = null;
 
-  const placePaladin = (): THREE.Vector3 => {
-    const [fx, fy] = SCENE_LAYOUT.paladin;
+  /** The paladin stands on the floor: the feet are on the ground point under the bottom of the scene band. */
+  const placePaladin = (): void => {
+    const [fx] = SCENE_LAYOUT.paladin;
     const targetH = THREE.MathUtils.clamp(sceneRect.height * 0.3, 64, 150);
-    const slotY = Math.min(
-      sceneRect.y + sceneRect.height * fy,
-      sceneRect.y + sceneRect.height - targetH / 2 - 4,
+    const feet = unprojectGround(
+      sceneRect.x + sceneRect.width * fx,
+      sceneRect.y + sceneRect.height - floorMargin(sceneRect.height),
     );
-    const center = unproject(sceneRect.x + sceneRect.width * fx, slotY, PALADIN_PLANE_Z);
-    const ppm = pxPerMeter(center);
+    const ppm = pxPerMeter(feet);
     paladin.scale = targetH / (paladin.fit.height * ppm);
     paladin.actor.root.scale.setScalar(paladin.scale);
+    const floorY = 0;
     paladin.home.set(
-      center.x - paladin.fit.offset.x * paladin.scale,
-      center.y - paladin.fit.offset.y * paladin.scale,
-      center.z - paladin.fit.offset.z * paladin.scale,
+      feet.x - paladin.fit.offset.x * paladin.scale,
+      floorY - (paladin.fit.offset.y - paladin.fit.height / 2) * paladin.scale,
+      feet.z - paladin.fit.offset.z * paladin.scale,
     );
     paladin.actor.root.position.copy(paladin.home);
-    return center;
   };
 
   const shadeMinPx = (): number =>
@@ -264,20 +290,26 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     view.actor.root.position.copy(view.home).add(view.lift);
   };
 
+  /** The world center of soul slot `i`: three columns and three rows on each side of the paladin. */
+  const soulCenter = (i: number): THREE.Vector3 => {
+    const bounds = cssBounds(boxOf(paladin));
+    const side = i % 2 === 0 ? -1 : 1;
+    const j = Math.floor(i / 2);
+    const column = j % 3;
+    const row = Math.floor(j / 3);
+    const x =
+      bounds.x +
+      bounds.width / 2 +
+      side * (bounds.width / 2 + SOUL_EDGE_PX + SOUL_PX / 2 + column * SOUL_PITCH_PX);
+    const y = bounds.y + bounds.height * 0.675 + (row - 1.5) * SOUL_PITCH_PX;
+    const bottom = sceneRect.y + sceneRect.height - SOUL_PX / 2 - 2;
+    return unproject(x, Math.min(y, bottom), paladinZ());
+  };
+  const paladinZ = (): number => boxOf(paladin).cz;
   const placeSouls = (): void => {
-    const paladinBox = boxOf(paladin);
-    const paladinCss = cssCenter(paladinBox);
-    const half = Math.min(sceneRect.width * 0.44, 150);
     souls.forEach((soul, i) => {
-      const side = i % 2 === 0 ? -1 : 1;
-      const k = Math.floor(i / 2);
-      const paladinHalfPx =
-        (paladinBox.w * pxPerMeter(unproject(paladinCss.x, paladinCss.y, PALADIN_PLANE_Z))) / 2;
-      const dx = Math.min(half, paladinHalfPx + SOUL_PX * 0.9 + k * SOUL_PX * 0.75);
-      const lift = (k % 2) * SOUL_PX * 0.7;
-      const y = Math.min(paladinCss.y + SOUL_PX * 0.2 - lift, sceneRect.y + sceneRect.height - SOUL_PX - 2);
-      const center = unproject(paladinCss.x + side * dx, y, SOUL_PLANE_Z);
-      fitAt(soul, center, SOUL_PX);
+      if (soul.flying) return;
+      fitAt(soul, soulCenter(i), SOUL_PX, 'max');
     });
   };
 
@@ -418,6 +450,26 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     placeSouls();
   };
 
+  /** The freed soul pops out at its captor, holds a moment, then flies to its slot beside the paladin. */
+  async function flySoul(from: THREE.Vector3): Promise<void> {
+    const soul = newView('soul', bodyOf('soul'), { idle: 'float' });
+    souls.push(soul);
+    const index = souls.length - 1;
+    soul.flying = true;
+    fitAt(soul, soulCenter(index), SOUL_PX, 'max');
+    const finalScale = soul.scale;
+    placeCenter(soul, from);
+    await stage.timeline.tween(0.2, (u) => soul.actor.root.scale.setScalar(Math.max(0.001, finalScale * u)));
+    await stage.timeline.wait(0.35);
+    const start = from.clone();
+    await stage.timeline.tween(0.4, (u) => {
+      const k = u * u * (3 - 2 * u);
+      placeCenter(soul, start.clone().lerp(soulCenter(index), k));
+    });
+    soul.flying = false;
+    placeSouls();
+  }
+
   const presentation: Presentation = {
     ask: (wave: WaveShown) => {
       overlay.setPrompt(wave.translation, wave.retry);
@@ -480,10 +532,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
       const view = viewOf(id);
       popupOver(t(firstTry ? 'freedFirst' : 'freed'), 'good');
       void paladin.actor.play('cheer', 0.5, 1.2);
+      // The soul starts at its captor and flies to its slot; the play stays busy until it lands.
+      const from = view ? shadeCenter(view) : paladinHand();
+      const flight = flySoul(from);
       if (view) {
         void view.actor.play('death', 0.5, 1.4);
-        await stage.timeline.tween(0.6, (u) => setOpacity(view, 1 - u));
+        await stage.timeline.tween(0.4, (u) => setOpacity(view, 1 - u));
       }
+      await flight;
     },
     async scatter() {
       const rest = shades.filter((v) => v.state !== 'faded');
@@ -571,7 +627,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     scene: hookScene,
   } as Game3DInstance['test'];
   // The test files and the QC player read the hook on `window.__apk3dGame.test`.
-  (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story, test };
+  // The window hook is a QC opt-in: only the URL flag `qc=1` installs it.
+  const qcEnabled = new URLSearchParams(window.location.search).get('qc') === '1';
+  if (qcEnabled) (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story, test };
 
   return {
     start: () => undefined,

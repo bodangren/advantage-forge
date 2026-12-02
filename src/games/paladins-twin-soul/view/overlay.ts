@@ -198,16 +198,23 @@ export class ChapelOverlay {
     return { width: Math.round(rect.width), height: Math.round(rect.height), textScale: textScaleOf(font) };
   }
 
-  /** True when the viewport, the text scale, or the prompt changed since the last `relayout()`. */
+  /** The height of the card content: it changes when a font loads, with no resize and no new prompt. */
+  private contentHeight(): number {
+    return Math.round(this.label.offsetHeight + this.note.offsetHeight + this.meaning.offsetHeight);
+  }
+
+  private signatureOf(v: Viewport): string {
+    return `${v.width}x${v.height}@${v.textScale}#${this.promptVersion}:${this.contentHeight()}`;
+  }
+
+  /** True when the viewport, the text scale, the prompt, or the card content changed since the last `relayout()`. */
   changed(): boolean {
-    const v = this.viewport();
-    return `${v.width}x${v.height}@${v.textScale}#${this.promptVersion}` !== this.signature;
+    return this.signatureOf(this.viewport()) !== this.signature;
   }
 
   /** Measures the viewport and the card, applies the HUD and card rects, and returns the layout. */
   relayout(): Layout {
     const v = this.viewport();
-    this.signature = `${v.width}x${v.height}@${v.textScale}#${this.promptVersion}`;
     if (v.width <= 0 || v.height <= 0) {
       this.layout = { kind: 'cover' };
       return this.layout;
@@ -216,6 +223,7 @@ export class ChapelOverlay {
     this.card.style.width = `${cardWidth}px`;
     this.card.style.height = 'auto';
     const natural = this.card.getBoundingClientRect().height;
+    this.signature = this.signatureOf(v);
     this.layout = computeLayout({
       width: v.width,
       height: v.height,

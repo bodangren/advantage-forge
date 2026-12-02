@@ -13,6 +13,7 @@ import { preloadAssetBindings, type PracticeInput } from '../../../apk3d/contrac
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
+import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
 import { banner, popup, readCanvasGeometry, registerSheetAnimations } from '../../../apk3d/view2d/index.js';
 import { createTwinSoul, type TwinSoulCommand, type TwinSoulInput } from '../core/index.js';
 import { FILES_2D } from '../manifest.js';
@@ -36,6 +37,11 @@ const SHADE_COLORS: Record<string, number> = { specter: 0x9ad8ff, wraith: 0xc9a8
 const SHADE_MIN_PX = 46;
 const SHADE_MAX_PX = 80;
 const SOUL_PX = 26;
+/** Soul slots: the pitch keeps a gap of at least 4 px between two boxes of the soul size. */
+const SOUL_PITCH_PX = 31;
+const SOUL_EDGE_PX = 12;
+/** The feet stand above the bottom of the scene band by this share of its height (10 to 40 px): a strip of floor shows before the card. */
+const floorMargin = (sceneHeight: number): number => Math.min(40, Math.max(10, sceneHeight * 0.06));
 
 /** The input flow of the view as one machine: the player asks, the student answers, the events play. */
 type Flow =
@@ -132,15 +138,31 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const overlay = new ChapelOverlay(canvasParent, { t, host: ctx.host, onPick: pick });
 
     // ---------------------------------------------------------------- actors
-    const paladin = new Piece2D(scene, edition, 'avatar-base', 'idle', 0xb8c4d6, 50);
-    const paladinFallback = !paladin.sheet;
-    if (paladinFallback)
+    // The student's launch avatar is the paladin (the kit's portrait figure); a session without one
+    // shows the `avatar-base` sheet. A missing sheet or figure shows the kit's neutral figure.
+    const launchFigure = playerFigure(ctx);
+    const paladin = new Piece2D(
+      scene,
+      edition,
+      launchFigure
+        ? { kind: 'figure', figure: launchFigure }
+        : { kind: 'sheet', model: 'avatar-base', clip: 'idle', color: 0xb8c4d6 },
+      50,
+      () => refresh(),
+    );
+    if (!launchFigure && paladin.source === 'neutral')
       ctx.diagnostic({
         level: 'warning',
         code: 'apk3d/avatar-fallback',
         message: 'The hero base did not load; the game shows a neutral figure in its place.',
         details: { hero: 'avatar-base' },
       });
+    const paladinModel = (): string =>
+      paladin.source === 'sheet'
+        ? 'avatar-base'
+        : paladin.source === 'figure'
+          ? `figure:${options.avatar?.classId ?? 'avatar'}`
+          : 'neutral-figure';
     let shades: ShadeView[] = [];
     const souls: Piece2D[] = [];
     let bolt: Piece2D | null = null;
@@ -168,14 +190,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         });
       });
 
-    const placePaladin = (): { x: number; y: number; h: number } => {
-      const [fx, fy] = SCENE_LAYOUT.paladin;
-      const targetMin = clamp(sceneRect.height * 0.3 * (0.5 / 0.765), 40, 98);
-      paladin.fit(0, 0, targetMin);
+    /** The paladin stands at the bottom center of the scene band, feet on the floor line. */
+    const placePaladin = (): void => {
+      const [fx] = SCENE_LAYOUT.paladin;
+      const targetH = clamp(sceneRect.height * 0.3, 64, 150);
+      paladin.fit(0, 0, targetH, 'height');
       const h = paladin.box().h;
-      const cy = Math.min(sceneRect.y + sceneRect.height * fy, sceneRect.y + sceneRect.height - h / 2 - 4);
-      paladin.moveTo(sceneRect.x + sceneRect.width * fx, cy);
-      return { x: paladin.center.x, y: paladin.center.y, h };
+      paladin.moveTo(
+        sceneRect.x + sceneRect.width * fx,
+        sceneRect.y + sceneRect.height - floorMargin(sceneRect.height) - h / 2,
+      );
     };
     const shadeMinPx = (): number =>
       clamp(Math.min(sceneRect.width * 0.2, sceneRect.height * 0.2), SHADE_MIN_PX, SHADE_MAX_PX);
@@ -183,16 +207,27 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       view.slot = { x: sceneRect.x + sceneRect.width * slot[0], y: sceneRect.y + sceneRect.height * slot[1] };
       view.piece.fit(view.slot.x + view.lift.x, view.slot.y + view.lift.y, shadeMinPx());
     };
-    const placeSouls = (): void => {
+    /** The center of soul slot `i`: three columns and three rows on each side of the paladin. */
+    const soulCenter = (i: number): { x: number; y: number } => {
       const p = paladin.box();
-      const half = Math.min(sceneRect.width * 0.44, 150);
+      const side = i % 2 === 0 ? -1 : 1;
+      const j = Math.floor(i / 2);
+      const column = j % 3;
+      const row = Math.floor(j / 3);
+      return {
+        x: p.cx + side * (p.w / 2 + SOUL_EDGE_PX + SOUL_PX / 2 + column * SOUL_PITCH_PX),
+        y: Math.min(
+          p.cy - p.h / 2 + p.h * 0.675 + (row - 1.5) * SOUL_PITCH_PX,
+          sceneRect.y + sceneRect.height - SOUL_PX / 2 - 2,
+        ),
+      };
+    };
+    const flying = new Set<Piece2D>();
+    const placeSouls = (): void => {
       souls.forEach((soul, i) => {
-        const side = i % 2 === 0 ? -1 : 1;
-        const k = Math.floor(i / 2);
-        const dx = Math.min(half, p.w / 2 + SOUL_PX * 0.9 + k * SOUL_PX * 0.75);
-        const lift = (k % 2) * SOUL_PX * 0.7;
-        const y = Math.min(p.cy + SOUL_PX * 0.2 - lift, sceneRect.y + sceneRect.height - SOUL_PX - 2);
-        soul.fit(p.cx + side * dx, y, SOUL_PX);
+        if (flying.has(soul)) return;
+        const c = soulCenter(i);
+        soul.fit(c.x, c.y, SOUL_PX, 'max');
       });
     };
     const geometry = () => readCanvasGeometry(scene);
@@ -233,7 +268,12 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         id: s.id,
         term: s.term,
         kind: s.kind,
-        piece: new Piece2D(scene, edition, s.kind, 'idle', SHADE_COLORS[s.kind] ?? 0xffffff, 20),
+        piece: new Piece2D(
+          scene,
+          edition,
+          { kind: 'sheet', model: s.kind, clip: 'idle', color: SHADE_COLORS[s.kind] ?? 0xffffff },
+          20,
+        ),
         state: 'standing',
         lift: { x: 0, y: 0 },
         slot: { x: 0, y: 0 },
@@ -254,15 +294,35 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       const css = geometry().toCss(p.cx, p.cy - p.h / 2);
       popup(scene, css.x, css.y, text, kind, 17_800);
     };
+    const newSoul = (): Piece2D =>
+      new Piece2D(scene, edition, { kind: 'sheet', model: 'soul', clip: 'float', color: 0xbff0ff }, 40);
     const setSouls = (count: number): void => {
       while (souls.length < count) {
-        const soul = new Piece2D(scene, edition, 'soul', 'float', 0xbff0ff, 40);
+        const soul = newSoul();
         souls.push(soul);
         placeSouls();
-        const k = soul.scale;
-        void tween(350, (u) => soul.object.setScale(Math.max(0.001, k * u)));
+        void tween(350, (u) => soul.setGrow(u));
       }
       while (souls.length > count) souls.pop()!.destroy();
+      placeSouls();
+    };
+    /** The freed soul pops out at its captor, holds a moment, then flies to its slot beside the paladin. */
+    const flySoul = async (from: { x: number; y: number }): Promise<void> => {
+      const soul = newSoul();
+      souls.push(soul);
+      const index = souls.length - 1;
+      flying.add(soul);
+      const slot = soulCenter(index);
+      soul.fit(from.x, from.y, SOUL_PX, 'max');
+      await tween(200, (u) => soul.setGrow(u));
+      await tween(350, () => undefined);
+      await tween(400, (u) => {
+        const k = u * u * (3 - 2 * u);
+        const to = soulCenter(index);
+        soul.moveTo(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k);
+      });
+      void slot;
+      flying.delete(soul);
       placeSouls();
     };
 
@@ -286,7 +346,12 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       captured: () => popupOver(t('captured'), ''),
       async bolt(id) {
         dropBolt();
-        const made = new Piece2D(scene, edition, 'bolt', 'fly', 0xbfe9ff, 60);
+        const made = new Piece2D(
+          scene,
+          edition,
+          { kind: 'sheet', model: 'bolt', clip: 'fly', color: 0xbfe9ff },
+          60,
+        );
         bolt = made;
         boltAt = { ...paladin.center };
         audio.play('whoosh');
@@ -296,7 +361,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           const to = target ? target.piece.center : from;
           const x = from.x + (to.x - from.x) * u;
           const y = from.y + (to.y - from.y) * u;
-          made.fit(x, y, 28);
+          made.fit(x, y, 28, 'max');
           boltAt = { x, y };
         });
         const target = viewOf(id);
@@ -332,7 +397,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       async soulFreed(id, _points, firstTry) {
         const view = viewOf(id);
         popupOver(t(firstTry ? 'freedFirst' : 'freed'), 'good');
+        // The soul starts at its captor and flies to its slot; the play stays busy until it lands.
+        const flight = flySoul(view ? view.piece.center : paladin.center);
         if (view) await tween(500, (u) => view.piece.setAlpha(1 - u));
+        await flight;
       },
       async scatter() {
         const rest = shades.filter((v) => v.state !== 'faded');
@@ -401,8 +469,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         shades: shades.map((v) => ({ id: v.id, term: v.term, state: v.state, box: boxOf(v.piece) })),
         paladin: {
           box: boxOf(paladin),
-          fallback: paladinFallback,
-          model: paladinFallback ? 'neutral' : 'avatar-base',
+          fallback: paladin.source === 'neutral',
+          model: paladinModel(),
         },
         souls: souls.map((s) => ({ box: boxOf(s) })),
         bolt: bolt && boltAt ? { cx: boltAt.x, cy: boltAt.y, cz: 0 } : null,
@@ -411,8 +479,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         rendering: { width: scene.scale.width, height: scene.scale.height },
       }),
     };
+    // The window hook is a QC opt-in: only the URL flag `qc=1` installs it.
     const qc = window as unknown as { __apk3dView2d?: TwinSoul2DTest };
-    qc.__apk3dView2d = hook;
+    const qcEnabled = new URLSearchParams(window.location.search).get('qc') === '1';
+    if (qcEnabled) qc.__apk3dView2d = hook;
     let cleaned = false;
     const cleanup = (): void => {
       if (cleaned) return;

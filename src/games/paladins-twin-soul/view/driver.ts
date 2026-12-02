@@ -4,12 +4,7 @@
  * Each view supplies its renderer. The tests supply a recorder. The driver imports neither three.js nor Phaser.
  */
 import type { GameResults, StoryGameEvidence, StoryGameOutcome } from '../../../apk3d/contracts/index.js';
-import {
-  resultsOf,
-  type ShadeKind,
-  type TwinSoulEvent,
-  type TwinSoulSimulation,
-} from '../core/index.js';
+import { resultsOf, type ShadeKind, type TwinSoulEvent, type TwinSoulSimulation } from '../core/index.js';
 
 export interface WaveShown {
   translation: string;
@@ -36,7 +31,7 @@ export interface Presentation {
   shadeFaded(shade: string): Promise<void>;
   /** A standing shade dives and returns to its place. */
   shadeDived(shade: string): Promise<void>;
-  /** The captor falls and the soul is free (marked on the card). */
+  /** The captor falls and the soul is free: it flies from its captor to its slot, then the count follows. */
   soulFreed(shade: string, points: number, firstTry: boolean): Promise<void>;
   /** The other shades scatter and the card goes. */
   scatter(): Promise<void>;
@@ -79,9 +74,7 @@ export class TwinSoulPlayer {
 
   /** Plays the opening events, then asks for a shade until the last soul is free. */
   async start(): Promise<void> {
-    const state = this.sim.state;
-    this.p.setCourage(state.courage, state.maxCourage);
-    this.p.setTwins(state.twins, state.targetCount);
+    this.announce();
     await this.play(this.sim.dispatch({ type: 'start' }));
     while (!this.done && !this.destroyed && this.sim.state.phase === 'playing') {
       const wave = this.sim.state;
@@ -131,8 +124,9 @@ export class TwinSoulPlayer {
         break;
       case 'soulFreed':
         p.sfx('freed');
-        p.setTwins(ev.twins, state.targetCount);
+        // The soul flies from its captor to its slot first; the count follows when it lands.
         await p.soulFreed(ev.shade, ev.points, ev.firstTry);
+        p.setTwins(ev.twins, state.targetCount);
         break;
       case 'shadesScattered':
         await p.scatter();
@@ -155,10 +149,22 @@ export class TwinSoulPlayer {
     }
   }
 
+  /** The opening counters: courage and twins before the first wave. */
+  private announce(): void {
+    const state = this.sim.state;
+    this.p.setCourage(state.courage, state.maxCourage);
+    this.p.setTwins(state.twins, state.targetCount);
+  }
+
   private finish(): void {
     if (this.done) return;
     this.done = true;
-    const { evidence, results, outcome } = resultsOf(this.sim.state, this.o.story, this.o.seed, this.now() - this.startedAt);
+    const { evidence, results, outcome } = resultsOf(
+      this.sim.state,
+      this.o.story,
+      this.o.seed,
+      this.now() - this.startedAt,
+    );
     this.o.complete(results, outcome, evidence);
   }
 }
