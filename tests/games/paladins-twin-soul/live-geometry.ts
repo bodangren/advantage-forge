@@ -146,6 +146,38 @@ export function projectActor3D(box: HookActorBox, camera: LiveCamera): CssRect {
   };
 }
 
+/**
+ * Projects one actor box to a conservative CSS px box through the 3D camera.
+ * The scene hook reports only the box center depth (`box.cz`), so
+ * `projectActor3D` samples four corners at that one depth and omits the near
+ * side of the shape (Review A F12 = Review C F3: the near side of the paladin
+ * shoes projects lower than the center-depth box). This variant projects all
+ * eight corners of the live world box: the four x/y corners at the near depth
+ * and the four at the far depth. The hook reports no depth extent, so the
+ * width stands in for the depth (a chibi figure is about as deep as it is
+ * wide). The union over both depths is conservative: the near corners can only
+ * widen the extent. Every other caller keeps `projectActor3D` unchanged.
+ */
+export function projectActor3DFull(box: HookActorBox, camera: LiveCamera): CssRect {
+  const points: { x: number; y: number }[] = [];
+  for (const dz of [-0.5, 0.5]) {
+    for (const sx of [-0.5, 0.5]) {
+      for (const sy of [-0.5, 0.5]) {
+        const projected = worldToCss([box.cx + sx * box.w, box.cy + sy * box.h, box.cz + dz * box.w], camera);
+        points.push({ x: projected.x, y: projected.y });
+      }
+    }
+  }
+  const xs = points.map((point) => point.x);
+  const ys = points.map((point) => point.y);
+  return {
+    x: Math.min(...xs),
+    y: Math.min(...ys),
+    width: Math.max(...xs) - Math.min(...xs),
+    height: Math.max(...ys) - Math.min(...ys),
+  };
+}
+
 /** Projects one actor box to a CSS px box through the 2D canvas mapping. */
 export function projectActor2D(
   box: HookActorBox,

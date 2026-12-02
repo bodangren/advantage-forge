@@ -112,6 +112,15 @@ export const FLOOR_SURFACE_Y = 0.16;
 /** World-side tolerance for the paladin feet against the rendered surface, in meters. */
 export const FLOOR_TOL_M = 0.02;
 
+/**
+ * Review A F12 = Review C F3 remainder spec amendment (fix round 3): the
+ * projected paladin bottom stays above the live question card top by at least
+ * this clearance, in CSS px, at every playable size in the 3D renderer. The
+ * center-depth projection in `live-geometry.ts` omits the near side of the
+ * shoes, so the clearance is measured on the full-box extent.
+ */
+export const CARD_CLEARANCE_PX = 4;
+
 /** Rendered rect against the `computeLayout` rect: within 1 px. */
 export const RECT_TOL_PX = 1;
 
