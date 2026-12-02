@@ -697,7 +697,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   - Green r3 evidence (2026-12-03). `docs/game-paladins-twin-soul-3d.md` rewritten in commit `5ac4b3f5`:
     the scene, the rules, the commands, the events, the layout, the models and packs, the hooks, the QC
     commands, the evidence, and the screens.
-- [x] Task: Pin the review fix round 1 rows (Red, fix round 1 of 2, plan round plan).
+- [x] Task: Pin the review fix round 1 rows (Red, fix round 1 of 2, plan round plan). Test commit `882d4c38`.
   Owned paths: `tests/games/paladins-twin-soul/` (new `views-review-fix1.test.ts` and
   `views-review-fix1.browser.test.ts`, edits `layout-spec.ts` and `browser-harness.ts`) and this plan.
   No file in `src/`, `scripts/`, or `assets/` changes.
