@@ -3593,8 +3593,8 @@ export interface RenderCandidateResult {
 // Picture list rows: render and verify under the specification v1 names (Phase 3)
 // ---------------------------------------------------------------------------
 
-/** The SHA-256 of picture list version 4 (Workbooks commit `87ecc6aa`). */
-export const PICTURE_LIST_SHA256 = '6d05dfc596c7f1891577a800a9375228136acc332c7c8b975c9df0bf6c062a58';
+/** The SHA-256 of picture list version 7 (Workbooks commit `95043edc`). */
+export const PICTURE_LIST_SHA256 = 'ba3956fc10de8f0c37ccdbd6cd70b1c11d35a1a67608e0aa3d0fe3d410078ddf';
 
 /** The rows of weeks 2 to 7, the production scope of Phase 4. The week 1 and week 8 rows stay out. */
 export function weeksTwoToSevenRows<Row extends { week: number }>(rows: readonly Row[]): Row[] {

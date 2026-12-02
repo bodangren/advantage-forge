@@ -11,7 +11,7 @@ Both SHAs verified with `sha256sum` before any edit. No picture is made and no m
 
 ## Phase 1
 
-- [~] T1: Diff v4 against v7 row by row and write `diff.md`.
-- [ ] T2: Re-pin the code and the tests to v7; close TD-40.
+- [x] T1: Diff v4 against v7 row by row and write `diff.md`. Done at `5e7f4671`.
+- [~] T2: Re-pin the code and the tests to v7; close TD-40.
 - [ ] T3: Repoint the cover brief test to `_old`; close TD-69.
 - [ ] T4: Review pass (owner: orchestrator).

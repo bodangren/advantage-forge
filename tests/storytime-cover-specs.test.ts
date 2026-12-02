@@ -20,7 +20,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const REPO = process.cwd();
-const BRIEF = '/home/daniebo/Desktop/handoff/storytime-cover-teacher-front-brief';
+const BRIEF = '/home/daniebo/Desktop/handoff/_old/storytime-cover-teacher-front-brief';
 const COVER_SPEC = 'docs/storytime/covers/teacher-front/l2-u1-cover-quest-teacher-front.json';
 const read = (p: string) => JSON.parse(readFileSync(resolve(REPO, p), 'utf8'));
 const cover = read(COVER_SPEC);
@@ -145,8 +145,11 @@ describe('the cover spec (CS4 to CS8)', () => {
     }
   });
 
-  // TD-69: the cover brief moved to handoff/_old; the handoff owner must restore or approve a repoint.
-  it.skip('TD-69: CS6 holds the style, the scene, and the cast notes of the brief, word for word', () => {
+  // TD-69: the brief moved to handoff/_old. This guard skips CS6 with that row named
+  // if the folder moves again; today the folder exists and CS6 runs.
+  const BRIEF_AVAILABLE = existsSync(BRIEF);
+  if (!BRIEF_AVAILABLE) console.warn(`CS6 skips: the brief folder is missing at ${BRIEF}; see TD-69.`);
+  it.skipIf(!BRIEF_AVAILABLE)('CS6 holds the style, the scene, and the cast notes of the brief, word for word', () => {
     expect(prompt).toContain(STYLE);
     expect(prompt).toContain(SCENE);
     expect(prompt).toContain(KIM);

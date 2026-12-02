@@ -7,7 +7,7 @@
 //
 // The script reads the list read only. It resolves every relative path against the process
 // working directory, so a fixture can run in a temporary repository root. Without
-// `--list-sha256` the pin is the version 4 value; a different list exits 2. `--list-sha256`
+// `--list-sha256` the pin is the version 7 value; a different list exits 2. `--list-sha256`
 // is the test seam that lets a small fixture week pass the pin; the live gate omits it.
 //
 // Exit codes: 0 all checks hold; 1 a check failed and the output names the row; 2 the list
@@ -37,7 +37,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const SCRIPT = path.resolve(import.meta.dirname, '../scripts/storytime-stage-check.mjs');
 const OUT_DIR = 'out/storytime/l2/unit1/w02/muse';
-const V4_SHA256 = '6d05dfc596c7f1891577a800a9375228136acc332c7c8b975c9df0bf6c062a58';
+const V7_SHA256 = 'ba3956fc10de8f0c37ccdbd6cd70b1c11d35a1a67608e0aa3d0fe3d410078ddf';
 const V3_SHADOW_FILE = path.resolve(import.meta.dirname, 'fixtures/storytime/pictures-v3.json');
 // A 1 x 1 PNG. The stage check reads the signature and the size only.
 const PNG = Buffer.from(
@@ -359,7 +359,7 @@ describe('Week staging check', () => {
     }
   }, 240000);
 
-  it('T180 exits 2 for a list whose SHA-256 is not the version 4 value', async () => {
+  it('T180 exits 2 for a list whose SHA-256 is not the version 7 value', async () => {
     expect.soft(existsSync(SCRIPT), 'The stage check script exists.').toBe(true);
 
     const fixtureRun = runCheck(fixture);
@@ -371,7 +371,7 @@ describe('Week staging check', () => {
     const version3 = runCheck(fixture);
     expect.soft({ 'The version 3 list exits 2': version3.status })
       .toEqual({ 'The version 3 list exits 2': 2 });
-    expect.soft({ 'The refusal names the version 4 SHA-256': version3.output.includes(V4_SHA256) })
-      .toEqual({ 'The refusal names the version 4 SHA-256': true });
+    expect.soft({ 'The refusal names the version 7 SHA-256': version3.output.includes(V7_SHA256) })
+      .toEqual({ 'The refusal names the version 7 SHA-256': true });
   }, 120000);
 });
