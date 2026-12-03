@@ -1638,7 +1638,9 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   - Prettier check exit 0 on all three files. Type check: exit 2 with 51 total diagnostics (the Red baseline), 0 owned in `src/games/magic-defense/` or `tests/games/magic-defense/`.
   - Green keeps every committed Red test unchanged with no exception.
 
-- [b] Task: Send the report to the PM (Green). The orchestrator sends it after review and acceptance (deferred:advantage-pr) Task: handoff blocked by the PM deny list; the apk-release check and commit are done (dd84dec6)
+- [x] Task: Send the report to the PM (Green). Handoff file: `out/monorepo-sync/handoff-eb3ab812.md`; command exited 0. Apk-release commit `dd84dec6` updated bookcase, library-furniture 1.0.2, and primary-chibi-2d 1.4.2. Status line for PM: Forge commit `eb3ab812`; frames and SHA-256 in `measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-r26.txt`; handoff file above; changed contract: 2D landscape cover below 480 px and live portrait answer reflow.
+  - Frame hashes: `green-r26-2d-1024x768.png` `ba74a60f32ce77498d9a99dcc66ce9e6f22d6e4feb7c626523d70b2301161f57`; `green-r26-2d-1280x720.png` `077a35e49a39ce25670254b209e6ce0de7cd506859c03c795e063dd492fb70d0`; `green-r26-2d-320x568-resized.png` `1eef04b80e645f3409235aceee6708c0645ddf4dda08b2e9e48188d149bdf78a`; `green-r26-2d-390x844.png` `32a1b025d8739c2d5af02bd9fa2af75021dc8d9d26015a83020ea970b3756a14`; `green-r26-2d-844x390-cover.png` `e77f090bc945c3c3fff0173d9c8576b81412c8819fd20bcb4e1d87efb525d717`; `green-r26-2d-932x430-cover.png` `452b2993cfec060b5f4a29c99f8dc1bb359117130018cdb4b3cdb9f94f62b680`.
+  - The handoff command output listed 94 synced-path commits and wrote `out/monorepo-sync/handoff-eb3ab812.md`. It exited 0. The generated handoff file is not tracked in this repository.
   - Wait: advantage-pr allows scripts/monorepo-handoff.ts in heavy-deny.txt (false positive on the text at line 323) or runs it; then run `monorepo-handoff.ts --target apk3d-port` and record the handoff file. The orchestrator sent the request to the PM on 2026-12-02.
   - apk-release: `--check` exit 0 listed one stale model (bookcase, 3D and 2D). `--commit` exit 0 rebuilt 1 3D model and committed dd84dec6 (library-furniture 1.0.1 to 1.0.2, primary-chibi-2d 1.4.1 to 1.4.2). Logs: green-pm-apk-release-check.log, green-pm-apk-release-commit.log.
   - handoff: `monorepo-handoff.ts --target apk3d-port` through heavy-run.sh exited 65: "refused: PM rule 11-10 03:20: no local Primary Next build on this machine (tower)". The deny list `~/.config/ra-slots/heavy-deny.txt` matched the script text. No handoff file exists. Green did not bypass the rule. Log: green-pm-handoff.log.
@@ -1651,3 +1653,12 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   scripts/monorepo-handoff.ts --target <branch>'`. The PM names the branch.
   Send one status line to the PM. It names the Forge commit, the frames with SHA-256, and the
   handoff file. The PR session then rebuilds the game video, and the PM routes the cartridge sync.
+
+- [x] Closeout prep (RA-MD-5): merge master, regenerate facts, doctor.
+  - Merge commit `e6333d9921f2d2ff8eddc640c51dfda294aa2769`; generated-facts commit `55ab9d232246b63ae29175aea296b8ab0dffbc29`.
+  - Conflicts: `measure/tracks/game_magic_defense_rebuild_20261029/plan.md` resolved to the branch; `measure/generated/status.md` resolved to master.
+  - `./measure/generate.sh` exited 0 and regenerated four facts. The generated-facts commit contains only `measure/generated/architecture.json`, `asset-inventory.json`, and `status.md`.
+  - `./measure/doctor.sh --structural-only` exited 1. Known tooling gap: this in-progress track has no unchecked task. Other error: broken link `measure/archive/chibi_sprouts_redesign_20261123/spec.md` to missing `out/storytime-review/muse-cast/teacher-kim-sheet.png`; owner is track `chibi_sprouts_redesign_20261123`.
+  - Magic Defense tests command exited 124 at the 600-second timeout. Per instruction, it was not rerun. No matching test or TypeScript process remained afterward.
+  - APK3D tests exited 0: 35 files passed; 547 passed, 2 skipped.
+  - `tsc --noEmit` exited 2 with 53 total errors, 0 in `src/games/magic-defense/` or `tests/games/magic-defense/`. The errors are in `assets/airship.ts`, `assets/longship.ts`, `assets/merchant-cart.ts`, `assets/mushroom-cap.ts`, `assets/plank.ts`, `assets/rowboat.ts`, `assets/storytime-crayon-box.ts`, `assets/storytime-nut.ts`, `assets/storytime-picture-book.ts`, `assets/waterskin.ts`, `assets/wool.ts`, `tests/games/castle-defense/rules.adversarial.test.ts`, `tests/part.test.ts`, `tests/primary-covers-muse.test.ts`, and `tests/storytime-faces-r2-guards.test.ts`.
