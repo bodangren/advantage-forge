@@ -936,6 +936,14 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     `paladin-3d-390x844.png` `ebf437bec3466f91147b64c93dc2def63a2fb5a97caa55fa24a8ba9eb008d1a4`;
     `paladin-souls-3d-1280x720.png` `7334bbccc4a5a82bf7b94839d5b4aa5088ef161dd34eaf4860f3e7a27490ccba`;
     `paladin-souls-3d-390x844.png` `47cd4d023ad5d1f75fd849bea17db94213bc7f51b5b87e6a92c19cbfb9ec7491`;
+- [x] Task: Acceptance remediation PA-1, the catalog scan of `tests/apk3d/i18n.test.ts` (Green). Commit `22e4d47d`.
+  Cause: the overlay took an already hud-scoped `t`, so the scanner saw no scope call in `overlay.ts` and resolved the keys
+  against the game root. Fix: `OverlayOptions` takes the game-scoped `i18n` and `overlay.ts` calls `i18n.scope('hud').t`
+  (the pattern of Magic Defense); both callers (`view/game.ts`, `view2d/game.ts`) pass it. No catalog key added, no test
+  changed, no student text changed. Base `2ad4922a`. Log: `green-p2-pa1.log`.
+  - Results (each alone through `heavy-run.sh`): `tests/apk3d/i18n.test.ts` exit 0, 12 passed; unit-only exit 0, 297 passed;
+    shared (pack-bindings, budget, imports, battle) exit 0, 120 passed; `views-3d-play-b` exit 0, 3 passed, 76.00 s;
+    `views-2d-play-b` exit 0, 3 passed, 54.71 s; `tsc` Total errors 53, Owned errors 0; prettier clean.
 - [ ] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
