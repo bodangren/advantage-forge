@@ -7,7 +7,10 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { isConnected, parseSeed } from './lib/map-seed.mjs';
+import { checkRules, parseSeed } from './lib/map-seed.mjs';
+
+// The rules live in lib/map-seed.mjs so that the seeded generators can import them without importing this CLI.
+export { checkRules };
 
 const ROOT = new URL('../', import.meta.url);
 const SEEDED_DIR = new URL('scenes/maps-seeded/', ROOT);
@@ -22,107 +25,8 @@ const TYPE_SLUG = {
 };
 const DEFAULT_SEEDS = 50;
 const COMMITTED_SEEDS = 3;
-const PIECE_LIMIT = 320;
-const TILE_M = 2;
-const FLOAT_TOLERANCE_M = 0.05;
-
-const FLOAT_EPSILON_M = 1e-9;
 const SEED_LIMIT_TEXT = '1 to 4294967295';
 const REPORT_PATH_TEXT = 'measure/runs/map_variants_randomized_20261003/check-';
-
-const cellOf = (cell) => ({ x: cell.x * TILE_M, z: cell.z * TILE_M });
-const distance = (a, b) => Math.hypot(a.at[0] - b.x, a.at[2] - b.z);
-const sameCell = (a, b) => a.x === b.x && a.z === b.z;
-const own = (table, name) => (Object.hasOwn(table, name) ? table[name] : undefined);
-
-// A piece scale is a number or [x, y, z]: x and z (the larger one) scale the footprint, y the height.
-function scaleOf(piece) {
-  const s = piece.scale ?? 1;
-  return Array.isArray(s) ? { h: Math.max(s[0], s[2]), v: s[1] } : { h: s, v: s };
-}
-
-/**
- * Check one seeded map against the rules. Returns { ok, failures: [{ rule, detail }] }, one
- * entry for each failed rule with the details of every violation joined in the detail text.
- * The rule ids are floating, outside, in-wall, dead-end, count, path-blocked, footprint, and
- * disconnected. The CLI adds the id `load` for a seed whose data cannot load.
- */
-export function checkRules(map, sidecar, footprints) {
-  const byRule = new Map();
-  const fail = (rule, detail) => {
-    if (!byRule.has(rule)) byRule.set(rule, []);
-    byRule.get(rule).push(detail);
-  };
-  const known = map.map((piece) => own(footprints, piece.asset));
-  const reach = (i) => known[i].radius * scaleOf(map[i]).h;
-  const floors = map.map((_, i) => i).filter((i) => known[i]?.kind === 'floor');
-
-  if (map.length > PIECE_LIMIT) fail('count', `${map.length} pieces, limit ${PIECE_LIMIT}`);
-
-  for (const asset of [...new Set(map.map((p) => p.asset))].sort()) {
-    if (!own(footprints, asset)) fail('footprint', `no footprint entry for ${asset}`);
-  }
-
-  const { minX, maxX, minZ, maxZ } = sidecar.bounds;
-  map.forEach((piece, i) => {
-    const [x, y, z] = piece.at;
-    if (x < minX || x > maxX || z < minZ || z > maxZ) {
-      fail('outside', `${piece.asset} at (${x}, ${z}) is outside the bounds`);
-    }
-    if (!known[i]) return;
-    let support = 0;
-    for (const f of floors) {
-      if (f === i) continue;
-      const r = reach(f);
-      if (Math.abs(x - map[f].at[0]) <= r && Math.abs(z - map[f].at[2]) <= r) {
-        support = Math.max(support, map[f].at[1] + known[f].restHeight * scaleOf(map[f]).v);
-      }
-    }
-    if (y > support + FLOAT_TOLERANCE_M + FLOAT_EPSILON_M) {
-      fail('floating', `${piece.asset} at (${x}, ${z}) y ${y} floats above its support at ${support}`);
-    }
-    if (known[i].kind === 'prop') {
-      const w = map.findIndex(
-        (m, j) => known[j]?.kind === 'wall' && Math.hypot(x - m.at[0], z - m.at[2]) < reach(j),
-      );
-      if (w >= 0) fail('in-wall', `${piece.asset} at (${x}, ${z}) is inside ${map[w].asset}`);
-    }
-  });
-
-  const key = (c) => `${c.x},${c.z}`;
-  const pathKeys = new Set(sidecar.path.map(key));
-  const ends = [sidecar.entry, sidecar.exit, ...sidecar.focal];
-  for (const cell of sidecar.path) {
-    const neighbors = [
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ].filter(([dx, dz]) => pathKeys.has(key({ x: cell.x + dx, z: cell.z + dz })));
-    if (neighbors.length <= 1 && !ends.some((end) => sameCell(end, cell))) {
-      fail('dead-end', `path cell (${cell.x}, ${cell.z}) is a dead end`);
-    }
-    const centre = cellOf(cell);
-    const b = map.findIndex(
-      (p, i) => known[i] && known[i].kind !== 'floor' && distance(p, centre) < reach(i),
-    );
-    if (b >= 0) fail('path-blocked', `${map[b].asset} covers path cell (${cell.x}, ${cell.z})`);
-  }
-
-  const unreachable = [sidecar.exit, ...sidecar.focal].filter(
-    (t) => !isConnected(sidecar.path, sidecar.entry, [t]),
-  );
-  if (unreachable.length > 0) {
-    const names = unreachable.map((t) => `(${t.x}, ${t.z})`).join(', ');
-    fail(
-      'disconnected',
-      `the path from the entry (${sidecar.entry.x}, ${sidecar.entry.z}) does not reach ${names}`,
-    );
-  }
-
-  const failures = [...byRule].map(([rule, details]) => ({ rule, detail: details.join('; ') }));
-  return { ok: failures.length === 0, failures };
-}
 
 const slugOf = (type) => {
   if (!Object.hasOwn(TYPE_SLUG, type)) throw new Error(`unknown map type: ${JSON.stringify(type)}`);
@@ -204,7 +108,7 @@ function main(argv) {
         `  --seeds N: check seeds 1 to N (N in ${SEED_LIMIT_TEXT}, default ${DEFAULT_SEEDS})`,
         `  report: ${REPORT_PATH_TEXT}<type>.json`,
         '  failure ids: floating, outside, in-wall, dead-end, count, path-blocked, footprint, disconnected,',
-        '    and load (a seed whose data cannot load)',
+        '    overlap, and load (a seed whose data cannot load)',
         error.message,
       ].join('\n'),
     );
@@ -248,9 +152,5 @@ function main(argv) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
-  // Run after this module has finished loading: a seeded generator that loadMapData requires
-  // imports this module (for checkRules), and a module still loading cannot be imported.
-  setImmediate(() => {
-    process.exitCode = main(process.argv.slice(2));
-  });
+  process.exitCode = main(process.argv.slice(2));
 }

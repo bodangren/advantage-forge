@@ -55,3 +55,122 @@ export function isConnected(cells, from, targets) {
   }
   return targets.every((t) => seen.has(cellKey(t)));
 }
+
+const PIECE_LIMIT = 320;
+const TILE_M = 2;
+const FLOAT_TOLERANCE_M = 0.05;
+const FLOAT_EPSILON_M = 1e-9;
+const OVERLAP_FACTOR = 0.85;
+const SOLID_MIN_RADIUS_M = 0.5;
+
+const cellOf = (cell) => ({ x: cell.x * TILE_M, z: cell.z * TILE_M });
+const distance = (a, b) => Math.hypot(a.at[0] - b.x, a.at[2] - b.z);
+const sameCell = (a, b) => a.x === b.x && a.z === b.z;
+const own = (table, name) => (Object.hasOwn(table, name) ? table[name] : undefined);
+
+// A piece scale is a number or [x, y, z]: x and z (the larger one) scale the footprint, y the height.
+function scaleOf(piece) {
+  const s = piece.scale ?? 1;
+  return Array.isArray(s) ? { h: Math.max(s[0], s[2]), v: s[1] } : { h: s, v: s };
+}
+
+/**
+ * Check one seeded map against the rules. Returns { ok, failures: [{ rule, detail }] }, one
+ * entry for each failed rule with the details of every violation joined in the detail text.
+ * The rule ids are floating, outside, in-wall, dead-end, count, path-blocked, footprint,
+ * disconnected, and overlap (two solid pieces closer than 0.85 times their summed scaled radii,
+ * a wall beside a wall excepted). The CLI adds the id `load` for a seed whose data cannot load.
+ */
+export function checkRules(map, sidecar, footprints) {
+  const byRule = new Map();
+  const fail = (rule, detail) => {
+    if (!byRule.has(rule)) byRule.set(rule, []);
+    byRule.get(rule).push(detail);
+  };
+  const known = map.map((piece) => own(footprints, piece.asset));
+  const reach = (i) => known[i].radius * scaleOf(map[i]).h;
+  const floors = map.map((_, i) => i).filter((i) => known[i]?.kind === 'floor');
+
+  if (map.length > PIECE_LIMIT) fail('count', `${map.length} pieces, limit ${PIECE_LIMIT}`);
+
+  for (const asset of [...new Set(map.map((p) => p.asset))].sort()) {
+    if (!own(footprints, asset)) fail('footprint', `no footprint entry for ${asset}`);
+  }
+
+  const { minX, maxX, minZ, maxZ } = sidecar.bounds;
+  map.forEach((piece, i) => {
+    const [x, y, z] = piece.at;
+    if (x < minX || x > maxX || z < minZ || z > maxZ) {
+      fail('outside', `${piece.asset} at (${x}, ${z}) is outside the bounds`);
+    }
+    if (!known[i]) return;
+    let support = 0;
+    for (const f of floors) {
+      if (f === i) continue;
+      const r = reach(f);
+      if (Math.abs(x - map[f].at[0]) <= r && Math.abs(z - map[f].at[2]) <= r) {
+        support = Math.max(support, map[f].at[1] + known[f].restHeight * scaleOf(map[f]).v);
+      }
+    }
+    if (y > support + FLOAT_TOLERANCE_M + FLOAT_EPSILON_M) {
+      fail('floating', `${piece.asset} at (${x}, ${z}) y ${y} floats above its support at ${support}`);
+    }
+    if (known[i].kind === 'prop') {
+      const w = map.findIndex(
+        (m, j) => known[j]?.kind === 'wall' && Math.hypot(x - m.at[0], z - m.at[2]) < reach(j),
+      );
+      if (w >= 0) fail('in-wall', `${piece.asset} at (${x}, ${z}) is inside ${map[w].asset}`);
+    }
+  });
+
+  const solid = map
+    .map((_, i) => i)
+    .filter((i) => known[i] && known[i].kind !== 'floor' && known[i].radius >= SOLID_MIN_RADIUS_M);
+  for (let a = 0; a < solid.length; a += 1) {
+    for (let b = a + 1; b < solid.length; b += 1) {
+      const [i, j] = [solid[a], solid[b]];
+      if (known[i].kind === 'wall' && known[j].kind === 'wall') continue;
+      const d = Math.hypot(map[i].at[0] - map[j].at[0], map[i].at[2] - map[j].at[2]);
+      if (d < OVERLAP_FACTOR * (reach(i) + reach(j))) {
+        fail(
+          'overlap',
+          `${map[i].asset} at (${map[i].at[0]}, ${map[i].at[2]}) overlaps ${map[j].asset} at (${map[j].at[0]}, ${map[j].at[2]})`,
+        );
+      }
+    }
+  }
+
+  const key = (c) => `${c.x},${c.z}`;
+  const pathKeys = new Set(sidecar.path.map(key));
+  const ends = [sidecar.entry, sidecar.exit, ...sidecar.focal];
+  for (const cell of sidecar.path) {
+    const neighbors = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ].filter(([dx, dz]) => pathKeys.has(key({ x: cell.x + dx, z: cell.z + dz })));
+    if (neighbors.length <= 1 && !ends.some((end) => sameCell(end, cell))) {
+      fail('dead-end', `path cell (${cell.x}, ${cell.z}) is a dead end`);
+    }
+    const centre = cellOf(cell);
+    const b = map.findIndex(
+      (p, i) => known[i] && known[i].kind !== 'floor' && distance(p, centre) < reach(i),
+    );
+    if (b >= 0) fail('path-blocked', `${map[b].asset} covers path cell (${cell.x}, ${cell.z})`);
+  }
+
+  const unreachable = [sidecar.exit, ...sidecar.focal].filter(
+    (t) => !isConnected(sidecar.path, sidecar.entry, [t]),
+  );
+  if (unreachable.length > 0) {
+    const names = unreachable.map((t) => `(${t.x}, ${t.z})`).join(', ');
+    fail(
+      'disconnected',
+      `the path from the entry (${sidecar.entry.x}, ${sidecar.entry.z}) does not reach ${names}`,
+    );
+  }
+
+  const failures = [...byRule].map(([rule, details]) => ({ rule, detail: details.join('; ') }));
+  return { ok: failures.length === 0, failures };
+}
