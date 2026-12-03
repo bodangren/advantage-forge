@@ -333,8 +333,8 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
 
 A seeded generator copies its layout rules (it never edits the authored script) and
 exports a pure `generate(seed): {map, sidecar}` plus a main guard that writes the `.ts`
-file and the sidecar JSON. It reads `scenes/maps-seeded/rejected.json` and still writes a
-listed seed; the check and the review skip it. Each Green task commits seeds 1 to 3. Red
+file and the sidecar JSON. A generator never reads `scenes/maps-seeded/rejected.json` (D-REJ);
+it still writes a listed seed, and the check and the review skip the listed seed. Each Green task commits seeds 1 to 3. Red
 cases per type: T0 the same seed gives the same places; T1 two seeds move at least 25
 percent of movable pieces; T2 one connected path runs from the entry to the exit and to
 each focal object; T3 the count stays at or under 320.
@@ -399,6 +399,66 @@ each focal object; T3 the count stays at or under 320.
   Evidence (Green a672a3b3): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 6 x 4 tile room; pieces stand on the floor because the rules give a table no support height; 90 pieces for each seed.
   Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `tavern` (50 seeds)
   exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-tavern.json`; tsc 53 total, 0 owned.
+
+## Phase 3 fix round 1 decisions (2026-12-04, orchestrator)
+
+- D-R10: a new check rule R10 "no overlapping solid pieces": two placed pieces of kind
+  `wall` or `prop`, each with footprint radius at least 0.5 m, overlap when their centre
+  distance is below 0.85 x (ra + rb) using the scaled radii from `footprints.json`; a wall
+  tile next to a wall tile is exempt (walls join). Green adds it to
+  `scripts/check-map-seeds.mjs` and every generator's fit test.
+- D-EXIT: the exit cell keeps at least 0.5 m clearance from every wall footprint edge and
+  is marked by an existing door or opening piece (or a landmark asset) in the placed list;
+  the tavern exit moves to such a place.
+- D-MOVE: T1 counts a movable piece as moved only when it moved at least 1.0 m (or its
+  asset changed); the 25 percent threshold stays.
+- D-REJ: generators do not read `rejected.json`; the check script skips rejected seeds (as
+  now). The Phase 3 introduction line that said the writer reads it is amended.
+- D-CAVE: every cave seed keeps a visible pool: at least 4 contiguous water tiles off the
+  reserved path, nothing standing on them.
+- D-LAB: the seeded labyrinth has a visible entrance opening on the south edge at the
+  entry, and the portal cell is reachable as a focal target on the guaranteed route.
+- D-TAV: tavern dressing uses floor-appropriate props (barrels, crates, stools), not bottles
+  on the floor; nothing stands on tables (R1 stays unchanged).
+- D-CLI: every generator CLI exits 2 with the usage text (accepted seed range) on a bad
+  seed, writes no file on a usage error, exits 0 on a valid seed.
+
+- [x] Task (Red, Phase 3 fix round 1, commits 7ce9aa7c, 43dccc09, d085cc99): review fix pins
+  and test fixes in tests only. New
+  files: `tests/maps/sidecar-isolation.test.ts` (A-F1 = C-F7, all five types),
+  `tests/maps/seeded-cli.test.ts` (A-F2 = C-F2, all five CLIs),
+  `tests/maps/overlap-rule.test.ts` (C-F1 R10 fixtures and the 50-seed scan),
+  `tests/maps/exit-clearance.test.ts` (A-F4 = C-F4, tavern D-EXIT plus the generic
+  clearance), `tests/maps/cave-pool.test.ts` (C-F3), `tests/maps/labyrinth-entrance.test.ts`
+  (C-F6), `tests/maps/tavern-dressing.test.ts` (C-F5),
+  `tests/maps/seeded-engine.test.ts` (A-F7). Strengthened rows in the five existing
+  `<type>-seed.test.ts` files: T1 to D-MOVE with a 1 mm jitter control (A-F3), T6 parses
+  the full header integer with a seed-10 control (A-F6), T8 scans the shared engine too
+  (A-F9).
+  Evidence (Red 7ce9aa7c/43dccc09/d085cc99): failing pins each fail at HEAD for the
+  product reason: `sidecar-isolation` 5 failed / 1 passed (each A-F1 mutation case fails;
+  pristine control passes); `seeded-cli` 1 failed / 2 passed (bad seeds exit 1, not 2);
+  `overlap-rule` 7 failed / 3 passed (2 checkRules R10 pins plus 5 type scans; the scan
+  names village seed 3 cottages 1.34 m and tavern seed 3 tables among the violations; the
+  geometric controls and separated checkRules pairs pass); `exit-clearance` 3 failed /
+  4 passed (dungeon and tavern exits at 0.00 wall-edge clearance, no tavern exit marker;
+  village/forest/cave clearances pass as guards); `cave-pool` 50 failed (seeds 1 and 3
+  waterless, seed 2 one tile under a stone); `labyrinth-entrance` 2 failed (stone wall at
+  (2,-9) closes the south edge; portal cell (0,0) neither focal nor on path);
+  `tavern-dressing` 1 failed / 1 passed (8 floor bottles per seed; 28 allowed floor props
+  as guard). Test fixes passing at HEAD: `seeded-engine` 4 passed; the five `<type>-seed`
+  files pass (dungeon 16, others 14; rewritten T1 pairs score 0.500 to 0.958 under the
+  1.0 m matcher, all above 0.25). Breakage proofs in an isolated worktree (added detached
+  at HEAD, restored clean, removed and pruned): MOVE_TOLERANCE_M 0.0005 fails only the
+  A-F3 jitter control (same-seed and real pairs still pass); exit/dressing/engine reruns
+  there give identical counts. tsc 54 headers: 53 baseline in untouched files, 1 named
+  Red-state error (TS7016 on the missing `scripts/lib/seeded-map.d.mts` in
+  `seeded-engine.test.ts`; Green adds the declaration).
+- [ ] Task (Green, Phase 3 fix round 1): implement the review fixes (isolated sidecars,
+  CLI exit 2 with usage, R10 in the checker and every fit test, tavern exit move, cave
+  pool, labyrinth entrance and portal route, tavern dressing, seeded-map declarations),
+  regenerate the affected seed files, rerun the fix-round gates. Gate: review asks.
+
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
