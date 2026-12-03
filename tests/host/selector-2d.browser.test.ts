@@ -71,11 +71,53 @@ const noWebGL2Script = `{
   };
 }`;
 
-async function context(saved: Record<string, unknown>, webgl2: boolean): Promise<BrowserContext> {
-  const ctx = await browser!.newContext();
+async function context(
+  saved: Record<string, unknown>,
+  webgl2: boolean,
+  viewport?: { width: number; height: number },
+): Promise<BrowserContext> {
+  const ctx = await browser!.newContext(viewport ? { viewport } : {});
   await ctx.addInitScript(seedScript(saved));
   if (!webgl2) await ctx.addInitScript(noWebGL2Script);
   return ctx;
+}
+
+/** Live level-row geometry of the selector: page and selector overflow plus each chip box. */
+async function levelRow(page: Page): Promise<{
+  pageOver: number;
+  selectorOver: number;
+  rowLeft: number;
+  rowRight: number;
+  viewWidth: number;
+  chips: { label: string; overLeft: number; overRight: number }[];
+}> {
+  return page.evaluate(() => {
+    const doc = document.scrollingElement!;
+    const selector = document.querySelector('.selector')!;
+    const row = document.querySelector('.levels')!;
+    const rowBox = row.getBoundingClientRect();
+    const chips = [...row.querySelectorAll('.lvl')].map((el) => {
+      const box = el.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rects = [...range.getClientRects()];
+      const left = Math.min(...rects.map((r) => r.left));
+      const right = Math.max(...rects.map((r) => r.right));
+      return {
+        label: (el.textContent ?? '').trim().slice(0, 24),
+        overLeft: box.left - left,
+        overRight: right - box.right,
+      };
+    });
+    return {
+      pageOver: doc.scrollWidth - doc.clientWidth,
+      selectorOver: selector.scrollWidth - selector.clientWidth,
+      rowLeft: rowBox.left,
+      rowRight: rowBox.right,
+      viewWidth: window.innerWidth,
+      chips,
+    };
+  });
 }
 
 async function open(
@@ -465,4 +507,59 @@ describe('2D presentation in Chromium (BR1-BR6)', () => {
       aborts.splice(aborts.indexOf(backdropAbort), 1);
     }
   });
+
+  it.each([
+    { name: 'still', webgl2: false },
+    { name: 'live', webgl2: true },
+  ])('UX1: at 320x568 the $name selector keeps the level row inside the viewport', async ({ webgl2 }) => {
+    const ctx = await context(savedSeed(null, false), webgl2, { width: 320, height: 568 });
+    try {
+      const { page } = await open(ctx, '?qc=1');
+      await page.waitForSelector('.selector .brand');
+      await page.waitForSelector('.levels .lvl');
+      const row = await levelRow(page);
+      expect(row.pageOver, `page sideways overflow ${row.pageOver}px at 320x568`).toBeLessThanOrEqual(1);
+      expect(row.selectorOver, `selector sideways overflow ${row.selectorOver}px at 320x568`).toBeLessThanOrEqual(1);
+      expect(row.rowLeft, `level row left ${row.rowLeft}px at 320x568`).toBeGreaterThanOrEqual(-1);
+      expect(
+        row.rowRight,
+        `level row right ${row.rowRight}px of ${row.viewWidth}px at 320x568`,
+      ).toBeLessThanOrEqual(row.viewWidth + 1);
+      for (const chip of row.chips) {
+        expect(chip.overLeft, `'${chip.label}' spills ${chip.overLeft}px left at 320x568`).toBeLessThanOrEqual(1);
+        expect(chip.overRight, `'${chip.label}' spills ${chip.overRight}px right at 320x568`).toBeLessThanOrEqual(1);
+      }
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  it.each([
+    { name: 'still', webgl2: false },
+    { name: 'live', webgl2: true },
+  ])(
+    'guard UX1: at 390x844 the $name selector keeps the level row inside the viewport',
+    async ({ webgl2 }) => {
+      const ctx = await context(savedSeed(null, false), webgl2, { width: 390, height: 844 });
+      try {
+        const { page } = await open(ctx, '?qc=1');
+        await page.waitForSelector('.selector .brand');
+        await page.waitForSelector('.levels .lvl');
+        const row = await levelRow(page);
+        expect(row.pageOver, `page sideways overflow ${row.pageOver}px at 390x844`).toBeLessThanOrEqual(1);
+        expect(row.selectorOver, `selector sideways overflow ${row.selectorOver}px at 390x844`).toBeLessThanOrEqual(1);
+        expect(row.rowLeft, `level row left ${row.rowLeft}px at 390x844`).toBeGreaterThanOrEqual(-1);
+        expect(
+          row.rowRight,
+          `level row right ${row.rowRight}px of ${row.viewWidth}px at 390x844`,
+        ).toBeLessThanOrEqual(row.viewWidth + 1);
+        for (const chip of row.chips) {
+          expect(chip.overLeft, `'${chip.label}' spills ${chip.overLeft}px left at 390x844`).toBeLessThanOrEqual(1);
+          expect(chip.overRight, `'${chip.label}' spills ${chip.overRight}px right at 390x844`).toBeLessThanOrEqual(1);
+        }
+      } finally {
+        await ctx.close();
+      }
+    },
+  );
 });
