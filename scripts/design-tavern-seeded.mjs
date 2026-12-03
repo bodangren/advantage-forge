@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Seeded tavern: a 12 x 8 m common room (6 x 4 tiles of 2 m) with a north and a west wall, the
 // hearth, the bar, and tables, seats, barrels, and bottles at random spots. The path from the
-// west entry to the hearth focal cell and the back corner by the bar (exit) is planned first. Pieces stand on
-// the floor, because the check rules give a table no support height.
+// west entry to the hearth focal cell and the back corner by the bar (exit) is planned first.
+// A portal frame in the north wall marks the exit. Pieces stand on the floor, because the check
+// rules give a table no support height; bottles and mugs stay at the bar.
 // Fixed: the fireplace, the hearth table, the counter, and the entry, the exit, and the focal cell.
 // Usage: node scripts/design-tavern-seeded.mjs [seed ...]  (default 1 2 3)
 import {
@@ -27,6 +28,7 @@ const TABLES = ['round-table', 'table'];
 
 const box = (x0, x1, z0, z1) => (r) => [between(r, x0, x1), between(r, z0, z1)];
 const room = box(-5.4, 5.4, -3.2, 3.6);
+const bar = box(1.8, 4.6, -3, -0.6);
 
 function build(rng, seed) {
   const layout = new Layout(BOUNDS);
@@ -37,7 +39,7 @@ function build(rng, seed) {
   layout.add('plaster-wall', -5, -4);
   layout.add('plaster-wall-window', -1, -4);
   layout.add('plaster-wall-window', 1, -4);
-  layout.add('plaster-wall', 5, -4);
+  layout.add('portal-frame', 5.4, -3.92);
   for (const z of [-3, -1, 1, 3])
     layout.add(z === 1 ? 'plaster-wall-door' : 'plaster-wall', -6, z, { yaw: 90 });
   layout.add('fireplace', -3, -3.92);
@@ -65,7 +67,8 @@ function build(rng, seed) {
   layout.scatter(rng, 'barrel', 6, box(1.5, 5.6, -3.5, 3.5));
   layout.scatter(rng, 'crate', 2, room);
   layout.scatter(rng, 'sack', 3, room);
-  layout.scatter(rng, 'bottle', 8, room);
+  layout.scatter(rng, 'bottle', 8, bar);
+  layout.scatter(rng, 'mug', 4, bar);
   if (layout.countOf(MOVABLE) < MIN_MOVABLE) return null;
 
   return {
