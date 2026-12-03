@@ -56,9 +56,9 @@ function movablePieces(map: Piece[]): Piece[] {
 }
 
 /**
- * Fraction of movable pieces that moved (D-MOVE): a piece counts as moved only
- * when no same-asset piece of the other map stands within MOVE_TOLERANCE_M, so
- * an asset change also counts as movement. Order-independent.
+ * Fraction of movable pieces that moved (D-MOVE2): an order-independent maximum
+ * matching of same-asset pieces within MOVE_TOLERANCE_M; unmatched pieces on
+ * either side (added, removed, or moved away) count as moved.
  */
 const MOVE_TOLERANCE_M = 1.0;
 
@@ -67,25 +67,35 @@ function movedFraction(aMap: Piece[], bMap: Piece[]): number {
   const b = movablePieces(bMap);
   const total = Math.max(a.length, b.length);
   if (total === 0) return 0;
-  const rest = [...b];
-  let same = 0;
-  for (const p of a) {
-    let best = -1;
-    let bestDist = MOVE_TOLERANCE_M;
-    for (let i = 0; i < rest.length; i += 1) {
-      if (rest[i]!.asset !== p.asset) continue;
-      const d = Math.hypot(rest[i]!.at[0] - p.at[0], rest[i]!.at[2] - p.at[2]);
-      if (d < bestDist) {
-        bestDist = d;
-        best = i;
+  let matched = 0;
+  const assets = [...new Set([...a, ...b].map((p) => p.asset))];
+  for (const asset of assets) {
+    const A = a.filter((p) => p.asset === asset);
+    const B = b.filter((p) => p.asset === asset);
+    const adj: number[][] = A.map((p) => {
+      const out: number[] = [];
+      for (let j = 0; j < B.length; j += 1) {
+        if (Math.hypot(B[j]!.at[0] - p.at[0], B[j]!.at[2] - p.at[2]) < MOVE_TOLERANCE_M) out.push(j);
       }
-    }
-    if (best >= 0) {
-      same += 1;
-      rest.splice(best, 1);
+      return out;
+    });
+    const matchB = new Array<number>(B.length).fill(-1);
+    const augment = (u: number, seen: boolean[]): boolean => {
+      for (const v of adj[u]!) {
+        if (seen[v]) continue;
+        seen[v] = true;
+        if (matchB[v] === -1 || augment(matchB[v]!, seen)) {
+          matchB[v] = u;
+          return true;
+        }
+      }
+      return false;
+    };
+    for (let u = 0; u < A.length; u += 1) {
+      if (augment(u, new Array<boolean>(B.length).fill(false))) matched += 1;
     }
   }
-  return (total - same) / total;
+  return (a.length + b.length - 2 * matched) / total;
 }
 
 function isPinnedEnd(cell: { x: number; z: number }): boolean {
@@ -119,6 +129,24 @@ describe('cave variety', () => {
   it('T1: the same seed against itself moves nothing', () => {
     const map = generate(1).map as Piece[];
     expect(movedFraction(map, map)).toBe(0);
+  });
+
+  it('A-F3: reordering one list gives the same moved fraction', () => {
+    const one: Piece[] = [
+      { asset: 'boulder', at: [0, 0, 0] },
+      { asset: 'boulder', at: [0.9, 0, 0] },
+    ];
+    const other: Piece[] = [
+      { asset: 'boulder', at: [0.4, 0, 0] },
+      { asset: 'boulder', at: [-0.6, 0, 0] },
+    ];
+    expect(movedFraction(one, other)).toBe(0);
+    expect(movedFraction([...one].reverse(), other)).toBe(0);
+  });
+
+  it('A-F3: a deletion-only change counts only the deleted piece as moved', () => {
+    const mk = (xs: number[]): Piece[] => xs.map((x) => ({ asset: 'boulder', at: [x, 0, 0] }));
+    expect(movedFraction(mk([0, 5, 10, 15]), mk([0, 5, 10]))).toBe(0.25);
   });
 
   it('A-F3: a 1 mm jitter of every movable piece still counts as unmoved', () => {

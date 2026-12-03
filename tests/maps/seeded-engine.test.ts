@@ -70,6 +70,27 @@ describe('shared engine retries', () => {
     expect(result.sidecar).toEqual(validPair(ENGINE_SEED).sidecar);
   });
 
+  it('A-F15: retries consume the deterministic rng stream per attempt', () => {
+    const heads: number[] = [];
+    let calls = 0;
+    generateSeeded(ENGINE_SEED, (rng: () => number) => {
+      calls += 1;
+      heads.push(rng());
+      return calls === 1 ? null : validPair(ENGINE_SEED);
+    });
+    expect(calls).toBe(2);
+    expect(heads.length).toBe(2);
+    expect(heads[0]).not.toBe(heads[1]);
+    const again: number[] = [];
+    let calls2 = 0;
+    generateSeeded(ENGINE_SEED, (rng: () => number) => {
+      calls2 += 1;
+      again.push(rng());
+      return calls2 === 1 ? null : validPair(ENGINE_SEED);
+    });
+    expect(again).toEqual(heads);
+  });
+
   it('A-F7: exhaustion after every attempt throws the documented error', () => {
     let calls = 0;
     expect(() =>

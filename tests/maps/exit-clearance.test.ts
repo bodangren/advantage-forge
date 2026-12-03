@@ -16,6 +16,7 @@ import { loadMapData } from '../../scripts/check-map-seeds.mjs';
 const EXIT_CLEARANCE_M = 0.5;
 const MARKER_RADIUS_M = 2.5;
 const REVIEW_SEEDS = [1, 2, 3];
+const SCAN_SEEDS = 50;
 const MARKER_RE = /door|gate|portal|arch|opening|stair/i;
 
 interface Piece {
@@ -52,9 +53,10 @@ describe('exit clearance', () => {
   });
 
   it.each(['dungeon', 'village', 'forest', 'cave', 'tavern'])(
-    'A-F4: the %s exit keeps 0.5 m from every wall edge for seeds 1 to 3',
+    'A-F12: the %s exit keeps 0.5 m from every wall edge for seeds 1 to 50',
     (type) => {
-      for (const seed of REVIEW_SEEDS) {
+      const seeds = Array.from({ length: SCAN_SEEDS }, (_, i) => i + 1);
+      for (const seed of seeds) {
         const { map, sidecar } = loadMapData(type, seed);
         const [x, z] = exitWorld(sidecar);
         expect(minWallEdge(map as Piece[], x, z), `${type} seed ${seed} clearance`).toBeGreaterThanOrEqual(

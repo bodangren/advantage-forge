@@ -1,12 +1,11 @@
 /**
- * Red fix 1 (C-F6): the seeded labyrinth keeps a visible entrance and a portal
- * goal.
+ * Red fix 2 (A-F13, D-SOUTH): the entrance is on the +Z edge in the entry column.
  *
  * D-LAB: the seeded labyrinth has a visible entrance opening on the south edge
  * at the entry, and the portal cell is reachable as a focal target on the
- * guaranteed route. At HEAD a stone wall closes the south edge exactly at the
- * entry column and the portal cell is neither focal nor on the path, so both
- * cases fail for the product reason.
+ * guaranteed route. South is +Z, so the test uses maxZ. At HEAD a stone wall
+ * closes the +Z edge exactly at the entry column, so the opening case fails for
+ * the product reason (the portal route case passes).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -28,7 +27,7 @@ describe('labyrinth entrance and portal', () => {
   it('C-F6: the south edge opens at the entry column for seeds 1 to 3', () => {
     for (const seed of REVIEW_SEEDS) {
       const { map, sidecar } = loadMapData('dungeon', seed);
-      const mouth: [number, number] = [sidecar.entry.x * 2, sidecar.bounds.minZ];
+      const mouth: [number, number] = [sidecar.entry.x * 2, sidecar.bounds.maxZ];
       const blocking = (map as Piece[]).filter((p) => {
         const fp = FOOTPRINTS[p.asset];
         return fp && fp.kind === 'wall' && Math.hypot(p.at[0] - mouth[0], p.at[2] - mouth[1]) < EDGE_OPEN_M;
