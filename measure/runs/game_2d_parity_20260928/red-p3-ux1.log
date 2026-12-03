@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+baseline_sha: ab06749fdc0b1c095a34f8c9b9aff6549c3554c1
+role_base_sha: a7ecbdeef8ada53e14f1ed6160d69276ba04fd0b
+head_sha: 86a2666d70fbae5dbb9c98f3a04b97f362a22c40
+commits: a35869fb tests alone; 86a2666d plan (UX1 Red [x], UX1 Green [ ] open) after gate PASS
+tests_run: tests/host/selector-2d.browser.test.ts alone: 2 failed (UX1 still and live at 320x568, selector sideways overflow 13px), 9 passed (BR1-BR6, BR3, BR5, both 390x844 guards)
+files_changed: tests/host/selector-2d.browser.test.ts
+plan_updates: UX1 Red pin task [~]; UX1 Green fit task [ ] open
+known_failures: UX1 at 320x568 still and live (selector sideways overflow 13px); 390x844 guards pass
+handoff: Green fits or wraps the level chips in src/host/host.css (.levels, .lvl) so the UX1 pin passes at 320x568 in both presentations
+END_MEASURE_AGENT_RESULT

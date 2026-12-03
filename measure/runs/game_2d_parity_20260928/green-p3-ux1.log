@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation (fix round 1, UX1)
+phase_base_sha: ab06749fdc0b1c095a34f8c9b9aff6549c3554c1
+role_base_sha: 86a2666d70fbae5dbb9c98f3a04b97f362a22c40
+head_sha: 0f892607bf4927f52d8b3a9cf9f18987152f751d
+commits: 465ae6de (CSS fix), plus the plan-evidence commit at head_sha
+tests_run: browser file alone exit 0, 11 passed, 69s; tests/host unit gate exit 0, 4 files, 24 passed, 2s; tsc 53 errors, 0 owned (21s)
+tasks_x: UX1: fit the level row at 320 px (Green) (465ae6de)
+tasks_b: none
+new_files: measure/runs/game_2d_parity_20260928/frames-ux1/ (2 png, shoot.mts, SHA256.txt)
+files_changed: src/host/host.css (.levels flex-wrap: wrap)
+frames: selector-still-320x568.png fee9e1f5e442bd367b8f1aee7ec2e12cdff56b178e58084c7aabe32cf5c2a9ca; selector-still-390x844.png 62700a8807131ed3e67e1db848d7373d95d4b7d2deb8f80649a05f47be41e044 (same hash as the Phase 3 frame: the 390 layout is unchanged)
+known_limits: at 320 px the A2 chip sits alone on a second row
+dispositions: none
+handoff: Review on HEAD 0f892607bf4927f52d8b3a9cf9f18987152f751d. No question.
+END_MEASURE_AGENT_RESULT

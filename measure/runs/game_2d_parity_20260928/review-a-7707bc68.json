@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "audited_head_sha": "7707bc681d1cac408a0db2a78d1a9a59800e7a37",
+  "status": "fail",
+  "summary": "The product wiring follows the implementation plan. All 99 unit tests pass, but the high-risk wiring rows accept regressions that remove preset loading or rendering.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: W1 and BR6b do not detect M10. tests/apk3d/hero-2d-wiring.test.ts:80 accepts any three-argument spriteSheetId call in Form B. In src/games/gryphon-patrol/view2d/game.ts:53 the preload mapping satisfies it independently of heroSheet at line 48. Returning the default sheet from heroSheet leaves both W1 and W2 green. BR6b at tests/host/selector-2d.browser.test.ts:228 checks requests only, so it also passes when the rider shows the default look. Check the rendered hero key and animation, or check the actual heroSheet call path rather than an unrelated call.",
+    "F2 [Blocker] review-a: W2 does not check the needed list. tests/apk3d/hero-2d-wiring.test.ts:96-103 checks three independent tokens anywhere in the source. Remove the presetIds spread from src/games/village-guardian/view2d/game.ts:39 and leave its declaration at line 38. All three assertions still hold, although the preset sheets never load. Check the actual needed initializer and the roster filter, and prove the M11 regression fails."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-a: The P6 trap fixture cannot detect M5 in the current constructor. tests/apk3d/preset-sprite-key.test.ts:249-260 checks the sprite key only; the trap file is absent from the pack. The constructor at src/apk3d/view2d/actor.ts:82 falls back to the default file even if fileOf returns the trap key. Assert the animation lookup or use a real trap file in the fixture.",
+    "F4 [Major] review-a: The B1 preset case at tests/apk3d/sprite-2d-budget.test.ts:242-253 excludes the shared game files. It can pass when the selected hero, its preset, and required background or enemy files together exceed the budget. The first B1 case checks the six defaults separately. Include shared files in the preset case.",
+    "F5 [Nit] review-a: BR4 cannot distinguish removal of showBackdrop(false) at src/host/main.ts:334. The test enters the read and play routes first, which already remove the class at line 278. Either change M15 to a meaningful mutation of the lifecycle or add a test that demonstrates why both removals are necessary.",
+    "F6 [Nit] review-a: The plan at measure/tracks/game_2d_parity_20260928/plan.md:111 records 64 type errors at 701fa75a. The correction log records 53 at the audited HEAD. Add the correction SHA and current type result to the plan before closeout. The Phase 3 PROJECT_TESTS closeout gate also has no result in the supplied logs."
+  ],
+  "evidence": [
+    "HEAD resolves to 7707bc681d1cac408a0db2a78d1a9a59800e7a37 before and after the inspection; the Phase 3 and role base both resolve to ab06749fdc0b1c095a34f8c9b9aff6549c3554c1.",
+    "The Phase 2 base resolves to 6340b8691ae3a64234b4792352f177debac40a31. Both exact diffs contain only the planned product, tests, harness, generated facts and records.",
+    "src/apk3d/view2d/actor.ts:82,135,158,194,206 all use fileOf; the figure branch remains first and an absent preset preserves the old default key.",
+    "src/host/edition-2d.ts:19-24 derives clips from required, filters missing pack files through sheetBindings, and rejects default. src/host/main.ts:168-171 merges the binding result and bypasses it for a page avatar.",
+    "All 20 views add presetIds to needed and strip @ before the roster check; all 15 Form A player actor calls pass preset: look. The five Form B views use heroSheet for initial sprites and animations.",
+    "The manifest diff contains exactly 20 six-hero roster changes; the existing default clip expansions remain. No shared battle file changed. src/games/shared/battle/stage2d.ts:19,88 retain three heroes and default sheets. The design contract and Phase 3 plan say default party looks, although spec decision 3 says looks[hero].",
+    "Caller searches show no HEROES_2D production consumer outside each game's manifest and view. Other Actor2D callers in the unchanged battle and Devourer Slime views omit the optional preset.",
+    "src/host/main.ts:95-99,278,334 and src/host/host.css:33-37 scope the backdrop to the selector when stage is null. A non-selector route or game start clears it. The gate returns without enabling it. The renderer setting remains unchanged.",
+    "The Red harness exception is explicitly accepted in the plan and follows spec decisions 4-5. The two config files preserve prior excludes and add the separate browser configuration.",
+    "The five unit files pass independently at audited HEAD: wiring 41, preset key 9, load rule 5, roster 41, budget 3. Total 99.",
+    "The Green log records 1159 game tests, 658 other tests with 2 skips, and seven browser tests passing at 701fa75a. The correction log records 99 unit tests passing and 53 compiler errors with none in tests/apk3d or tests/host at 7707bc68. I did not rerun the browser or compiler.",
+    "The correction commit changes only four test files, adds schema casts and narrow guards, and retains assertions.",
+    "SHA256.txt verifies all six screenshot files and shoot.mts. The other two viewports remain scheduled for Phase 4.",
+    "W0, R0 and B1 use numeric assertions, not bare digit matches. W0 fails when there are no views, but W1 and W2 do not prove the actual call path (F1-F2). The W scans strip comments. The phase did not change Measure orchestration scripts, framework contract tests or the registry; framework-wide anti-pattern checks do not apply.",
+    "No graph.db exists in the audit worktree. The audit-only rule prevents creation of a graph there, so caller and dependency checks use source searches. build-graph checkpoint: no-report-warranted; no utility failure was observed.",
+    "git diff --check 6340b869..7707bc68 reports no errors."
+  ],
+  "commands": [
+    "git rev-parse HEAD ab06749f 6340b869",
+    "git diff --stat ab06749f..7707bc68",
+    "git diff --stat 6340b869..ab06749f",
+    "git diff ab06749f..7707bc68 -- src/apk3d/view2d/actor.ts src/host 'src/games/*/view2d/game.ts' 'src/games/*/manifest.ts'",
+    "git diff 6340b869..ab06749f -- vitest.config.ts vitest.browser.config.ts",
+    "git diff 0ce06b0f..7707bc68",
+    "rg -n 'HEROES_2D|Actor2D' src/games/shared src/apk3d --glob '*.ts'",
+    "rg -n 'HEROES_2D|FILES_2D' src scripts tests",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/hero-2d-wiring.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/preset-sprite-key.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/host/edition-2d-preset.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/hero-2d-roster.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/sprite-2d-budget.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "sha256sum -c SHA256.txt (frames-p3)",
+    "git diff --check 6340b869..7707bc68",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/game_2d_parity_20260928/review-a-7707bc68.json",
+    "measure/runs/game_2d_parity_20260928/review-a-7707bc68.log"
+  ],
+  "test_strategy_violations": [
+    "F1: W1 Form B and BR6b cannot detect the named M10 mutation.",
+    "F2: W2 does not check the needed initializer, so it cannot detect the named M11 mutation."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "src/apk3d/view2d/actor.ts:194 resolves each bound preset clip with default fallback; all 20 views contain the planned wiring."},
+    {"axis": "test_meaning", "score": 2, "evidence": "tests/apk3d/hero-2d-wiring.test.ts:80-103 can pass when the delivered hero look does not load or render."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat of both exact ranges shows the planned code and test changes, with the recorded harness exception."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The five independent unit runs pass with 99 tests, but the Phase 3 plan has no PROJECT_TESTS result and predates the type correction."}
+  ]
+}

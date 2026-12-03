@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 4: Review",
+  "baseline_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "phase_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "role_base_sha": "d758bdcc778730ec57d225bdb85a8f046f173aa6",
+  "audited_head_sha": "d758bdcc778730ec57d225bdb85a8f046f173aa6",
+  "status": "pass",
+  "summary": "The documentation records the implemented behavior and UX findings. The host gate and generated facts pass. No product or test file changed. Minor documentation corrections and closeout gates remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-a: PROJECT_TESTS remains absent from the supplied logs. Record the full gate before acceptance; the Phase 4 plan does not claim it passed.",
+    "F7 [Major] review-a: docs/apk-2d3d-program.md:83-85 says every view passes preset to Actor2D. Five Form B views use heroSheet instead, as in src/games/spellweavers-run/view2d/game.ts:63,161-164. Describe both forms in the contract.",
+    "F8 [Nit] review-a: docs/apk-2d3d-program.md:116-121 overstates the visual limit. The champion preset in assets/knight.ts:164 changes skin, not the red clothing slot. The two cited images show subtle differences, but do not establish that only cape and plume color changes. Spellweavers Run is also a runner, not a mounted rider. Qualify the observation and distinguish the four mounted views from the runner.",
+    "F9 [Major] review-a: The current structural doctor gate exits 1 with two errors, not the one recorded at c114150c in plan.md:167-169. The newly completed task list leaves the track in_progress without an unchecked task. The orchestrator must resolve the lifecycle state and record the current doctor result before closeout. The unrelated archived asset link still fails."
+  ],
+  "evidence": [
+    "HEAD matches d758bdcc778730ec57d225bdb85a8f046f173aa6 at entry and after verification. The Phase 4 base is 0f892607bf4927f52d8b3a9cf9f18987152f751d.",
+    "git diff 0f892607..d758bdcc changes only docs/apk-2d3d-program.md, spec.md, plan.md and generated status. The product and test diff is empty; the previous product and adversarial verdicts carry forward.",
+    "The source scan finds 20 shownHero views and six hero entries in each corresponding manifest. src/apk3d/contracts/model-pack.ts:33 names the same six. The battle stage at src/games/shared/battle/stage2d.ts:19,88 retains three heroes without preset options; seven views use partyPlayer2D. Spec decision 3 now agrees with the code.",
+    "src/apk3d/view2d/actor.ts and src/host/edition-2d.ts implement the preset key, default fallback, and selected binding rule. src/host/main.ts:156-171 merges the binding result. The prior tests and adversarial records establish the behavior of both view forms.",
+    "src/host/main.ts:95-99,278,334 sets the backdrop only for the selector without a stage and clears it at game start. src/host/main.ts:336 retains the renderer setting. src/host/selector.ts:138 keeps an enabled checkbox, and renderer-setting.ts:10 names the chibi-quest key. The documentation paths exist, but its host line references at lines 82 and 104 are old.",
+    "ux-browser-0f892607.json records PASS at all four required touch viewports, both presentations, and zero horizontal overflow. It records the 48px row growth at 320px and unchanged box geometry at the other three widths. The prior UX report supplies the chosen-look, rotation, accessibility and missing-pack evidence.",
+    "All eight screenshot paths named in the fallback section exist under the declared run directory. The champion and default Potion Rush frames show a subtle difference at game scale. The warden and UX limits match the cited UX report; the wording issue is F8.",
+    "The missing-pack device message is confirmed at src/host/main.ts:344-348 and src/host/gate-screen.ts:13-18. src/host/selector.ts:164 gives look buttons a class and lock state, not a selected accessibility attribute. The previous screenshots and accessibility evidence remain valid with no product changes.",
+    "A5: green-p4.log records 24 passing host tests and an unsuccessful doctor run, not an all-pass claim. An independent host gate at audited HEAD passes four files and 24 tests. The current generated check reports four current files.",
+    "The current structural doctor run exits 1 and reports the track's in_progress status with no unchecked task plus the known archived broken link. The historical one-error claim does not describe the final audited state. The plan explicitly reserves acceptance for the orchestrator (F9).",
+    "The generated track row records 16/16 and in_progress, which matches the plan before closeout. All Phase 4 tasks carry a commit and specific evidence. No PROJECT_TESTS result is claimed or supplied (F6).",
+    "git diff --check 0f892607..d758bdcc reports no errors. No orchestration script, framework contract test or registry changed, so framework-wide anti-pattern checks do not apply."
+  ],
+  "commands": [
+    "git rev-parse HEAD 0f892607",
+    "git diff --stat 0f892607..d758bdcc",
+    "git diff --stat 0f892607..d758bdcc -- src tests scripts assets",
+    "git diff 0f892607..d758bdcc",
+    "cat measure/runs/game_2d_parity_20260928/green-p4.log",
+    "rg -n 'shownHero\\(' src/games/*/view2d/game.ts",
+    "rg -n 'HEROES_2D|const HEROES|partyPlayer2D|new Actor2D' src/games/shared/battle/stage2d.ts src/games/*/manifest.ts",
+    "rg -n 'champion|warden' assets/knight.ts src/host",
+    "rg -n 'edition2dOf|presetBindings|FORCE_2D|BACKDROP_FILE|showBackdrop' src/host/main.ts",
+    "rg -n 'status|summary|UX[1-4]|320|390|844|1280' measure/runs/game_2d_parity_20260928/ux-browser-0f892607.json",
+    "ls (all eight cited screenshot files under measure/runs/game_2d_parity_20260928)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/host --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 0, 24 passed)",
+    "node measure/tools/generate.mjs --check (exit 0, 4 files current)",
+    "./measure/doctor.sh --structural-only (exit 1, two errors)",
+    "git diff --check 0f892607..d758bdcc",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "docs/apk-2d3d-program.md",
+    "measure/tracks/game_2d_parity_20260928/spec.md",
+    "measure/tracks/game_2d_parity_20260928/plan.md",
+    "measure/generated/status.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Spec decision 3 now agrees with stage2d.ts:19,88, although docs/apk-2d3d-program.md:83-85 overlooks Form B."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 24 host tests pass, and the earlier adversarial and UX reports retain their evidence because no product or test changed."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact Phase 4 diff contains four records and no product or test files."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "All cited frame paths exist and generated facts pass, but the final structural doctor has an additional lifecycle error and PROJECT_TESTS remains pending."}
+  ]
+}

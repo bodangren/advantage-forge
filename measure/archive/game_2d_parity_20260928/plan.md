@@ -1,6 +1,7 @@
 # Complete 2D look and lobby parity
 
-Status: in_progress. The plan records execution state. Linked documents retain design detail.
+Status: done. The plan records execution state. Linked documents retain design detail. The track
+moved to the archive on 2026-12-03 after the final acceptance at `c8c02e62`.
 
 ## Light gates (PM 2026-12-03, fixed 2026-12-03 after the failed spec review)
 
@@ -28,25 +29,25 @@ Type gate: tsc reports no new owned errors.
 
 ## Phase 2: Tests
 
-- [x] Task: Red harness first: exclude `**/*.browser.test.ts` in `vitest.config.ts` and add
+- [x] Task (`1ff6f34`): Red harness first: exclude `**/*.browser.test.ts` in `vitest.config.ts` and add
   `vitest.browser.config.ts` (node environment, includes only `**/*.browser.test.ts`, long
   test timeout). Owner: Red's harness. Guard before and after: `node_modules/.bin/vitest list
   --config vitest.config.ts` lists no `.browser.test.ts` file. Done in `1ff6f34`: H1 holds
   (0 `.browser.test.ts` listed, `sprite-parity` listed).
-- [x] Task: Red preset unit tests in `tests/apk3d/preset-sprite-key.test.ts`: the fallback to
+- [x] Task (`1ff6f34`): Red preset unit tests in `tests/apk3d/preset-sprite-key.test.ts`: the fallback to
   the default sheet, never a blank figure, an avatar session (the figure replaces sheets), the
   look `default`, a look the pack lacks, a look of another hero, and a hero outside the six.
   Unit gate with `<files>` = `tests/apk3d/preset-sprite-key.test.ts`. Done in `1ff6f34`:
   P1 and P4 fail for the intended reason; guards P2, P3, P4-unbound, P5, P6, P7 pass.
-- [x] Task: Red view-wiring test in `tests/apk3d/hero-2d-wiring.test.ts`: one parametrised unit
+- [x] Task (`1ff6f34`): Red view-wiring test in `tests/apk3d/hero-2d-wiring.test.ts`: one parametrised unit
   test over the 20 `shownHero` games checks each `src/games/*/view2d/game.ts` for the `preset`
   option and the stripped filter. Unit gate with `<files>` = `tests/apk3d/hero-2d-wiring.test.ts`.
   Done in `1ff6f34`: W0 passes (20 views: 15 Form A, 5 Form B); W1 and W2 fail on all 20 games.
-- [x] Task: Red roster test in `tests/apk3d/hero-2d-roster.test.ts`: `HEROES_2D` of each of the
+- [x] Task (`1ff6f34`): Red roster test in `tests/apk3d/hero-2d-roster.test.ts`: `HEROES_2D` of each of the
   20 `shownHero` games equals `MODEL_PACKS.heroes`, and each hero clip file is in the 2D pack.
   Unit gate with `<files>` = `tests/apk3d/hero-2d-roster.test.ts`. Done in `1ff6f34`: R0 passes
   (20 manifests); R1 and R2 fail on all 20 games (three heroes, not six).
-- [x] Task: Red load-rule test in `tests/host/edition-2d-preset.test.ts`: it imports
+- [x] Task (`1ff6f34`): Red load-rule test in `tests/host/edition-2d-preset.test.ts`: it imports
   `presetBindings` from `src/host/edition-2d.ts` and checks that the 2D edition binds the
   required files plus only the chosen hero's chosen preset files. Unit gate with `<files>`
   = `tests/host/edition-2d-preset.test.ts`. Done in `1ff6f34`: the suite fails at the
@@ -58,7 +59,7 @@ Type gate: tsc reports no new owned errors.
   Breakage proofs (each restored, `git diff --stat -- src` empty): constructor `__MISSING`
   breaks P2, P3, P6, P7; `animName` `-broken` breaks P4-unbound; skipping the figure branch
   breaks P5; one view without `shownHero(` breaks W0 and R0.
-- [x] Task: Red budget test in `tests/apk3d/sprite-2d-budget.test.ts`: the whole `FILES_2D`
+- [x] Task (`03c1f47`): Red budget test in `tests/apk3d/sprite-2d-budget.test.ts`: the whole `FILES_2D`
   of each `shownHero` game with six default heroes stays under
   `manifest.budget.firstLoadBytes` (Potion Rush: 2.54 MB against 4 MB). Breakage proof: the
   test fails when `FILES_2D` carries every preset. Unit gate with `<files>` =
@@ -66,7 +67,7 @@ Type gate: tsc reports no new owned errors.
   Breakage proof: `FILES_2D` with the knight preset sheets fails B1
   (`potion-rush bytes: expected 4241808 to be less than or equal to 4000000`), restored with
   `git checkout`, `git diff --stat -- src` empty.
-- [x] Task: Red browser tests in `tests/host/selector-2d.browser.test.ts` (node environment:
+- [x] Task (`11f0a34`): Red browser tests in `tests/host/selector-2d.browser.test.ts` (node environment:
   starts vite with `vite.demo.config.ts`, drives Chromium with playwright, removes WebGL2 with
   an init script that makes `getContext('webgl2')` return null): forced `?renderer=phaser`
   plays 2D, the no-WebGL2 selector keeps its full DOM over the still backdrop, and the saved
@@ -152,7 +153,7 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
   1280x720 (`ux-browser-0f892607.json`, screenshots in `ux-a7ecbdee/` and `ux-0f892607/`; frames
   in `frames-p3/` and `frames-ux1/`). Fallback limits recorded in `docs/apk-2d3d-program.md`
   ("Fallback limits (2026-12-03)"): (a) the `champion` look differs from the default only in
-  the cape and plume, `warden` is clear, and the Form B rider is small (Review C F1); (b) the
+  the skin colour, `warden` is clear, and the Form B rider is small (Review C F1); (b) the
   battle party keeps the default looks, and `spec.md` decision 3 now says so (Review C F3);
   (c) UX2: Potion Rush keeps a small landscape frame after a rotation to portrait (before this
   track); (d) UX3: the chosen look is not exposed as selected and the Phaser canvas has no name

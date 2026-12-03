@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "game_2d_parity_20260928",
+  "phase": "final acceptance",
+  "baseline_sha": "4b73211c4fd376a5fe7c8a6637197848851b2ed3",
+  "audited_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "status": "pass",
+  "summary": "Final acceptance passes. HEAD confirmed at c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 before and after the checks; track base 4b73211c4fd376a5fe7c8a6637197848851b2ed3 is an ancestor; all 39 commits of the range carry (track_id: game_2d_parity_20260928). Exactly one passing phase-acceptance result exists per phase (p1-512ff9e5, p2-512ff9e5, p3-c8c02e62, p4-c8c02e62; the two 512ff9e5 p3/p4 results failed on the shared old-browser F1 blocker, fixed by the test-only commit c8c02e62). Every plan task is [x] with a commit SHA and a result. All four spec acceptance criteria are met with unit, live-browser, mutation, and visual evidence; all six spec decisions match the code. Fresh gates: track unit files 7 files/105 passed exit 0; browser file alone 11 passed exit 0; tsc 53 errors, 0 in a track-owned file; generate --check exit 0; doctor --structural-only exit 1 with exactly the two pre-recorded structural errors, both closeout items. Role gate exit 1: it ran PROJECT_TESTS as one call (190 s) and failed on the same two known conditions (doctor lifecycle error, unrelated worktree-only suite failures: 23 failed files, 55 failed tests, 3814 passed; no track-owned file among them); per the brief the acceptance verdict comes from the checks. Anti-patterns A5, A6, A9 hold. Closeout carries the recorded debt list; no blocking finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F8 [Nit] phase-acceptance (carried): plan.md:153-155 retains the obsolete champion cape/plume and all-riders wording as a historical summary; docs/apk-2d3d-program.md:120-127 matches the source (champion differs only in the skin slot). Closeout corrects the plan summary.",
+    "UX2 [Nit] ux-browser-review (carried): Potion Rush keeps a small landscape frame after a rotation to portrait; pre-existing, recorded in plan.md item (c) and docs/apk-2d3d-program.md fallback limits.",
+    "UX3 [Nit] ux-browser-review (carried): the chosen look is not exposed as selected and the Phaser canvas has no name; pre-existing, recorded in plan.md item (d).",
+    "UX4 [Nit] ux-browser-review (carried): the no-WebGL2 missing-pack gate shows a device compatibility message instead of an asset-delivery error; pre-existing, recorded in plan.md item (e).",
+    "A2 chip [Nit] (carried): at 320 px the A2 level chip sits alone on a second row after the flex-wrap fix; recorded in plan.md item (f).",
+    "Champion look [recorded limit]: the champion preset differs from the default only in the skin colour; recorded in plan.md item (a) and the delivery document.",
+    "M15 [recorded substitution]: M15 as written (removing startGame line 334) is vacuous, proven in an isolated worktree; the approved M15-prime (removing go() line 278) is killed by BR4; recorded in plan.md Red fix round 1 (F5).",
+    "Mid-red gate exception [recorded decision]: the mid-red gate flags vitest.config.ts and vitest.browser.config.ts as non-test files; the harness belongs to Red per plan.md:80, spec decision 5, and the strategy; exception accepted 2026-12-03.",
+    "Role-gate checker crash [tooling gap, carried]: the role-gate checker crashed on a timed-out PROJECT_TESTS run (reported by Paladin). Not recorded in this repo's measure artifacts; closeout must add it to measure/tech-debt.md.",
+    "57 worktree-only suite failures [carried]: PROJECT_TESTS part c keeps 57 unrelated failures: missing out/ render fixtures (storytime/sprout/preset-colour/proportion files) and sibling heavy-runner paths in render-options tests; full classification in phase-acceptance-p3-512ff9e5.json; outside this track. The role-gate one-call run observed the same class live (23 failed files, 55 failed tests; the 2-test delta against the classified 57 is reporter accounting, all files outside the track).",
+    "Doctor lifecycle error [closeout item]: ./measure/doctor.sh --structural-only exits 1 with 'in_progress track has no unchecked task'; the archive move at closeout clears it.",
+    "Out/ archive link [pre-existing, unrelated]: doctor also reports the broken ../../../out/ link in measure/archive/chibi_sprouts_redesign_20261123/spec.md; another track's archive, absent output in this worktree."
+  ],
+  "evidence": [
+    "Path diff, no later commits: git diff --name-only c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 HEAD -> empty output (DIFF_C8_TO_HEAD_DONE); audited HEAD equals current HEAD for the latest results and for this audit, so every later commit is trivially covered.",
+    "Path diff, exact track scope: git diff --name-status 4b73211c..HEAD lists 66 paths: 20 src/games/*/manifest.ts + 20 view2d/game.ts, src/apk3d/view2d/actor.ts, new src/host/edition-2d.ts, src/host/main.ts, src/host/host.css, 7 new test files, tests/old-browser/index-math.test.ts, vitest.config.ts, vitest.browser.config.ts, docs/apk-2d3d-program.md, measure/tracks.md, metadata.json, plan.md, spec.md, test-strategy.md, 2 frames dirs, 4 generated files. Every path matches the plan's task file lists; no unrelated path.",
+    "Ancestry: 4b73211c -> ancestor of 512ff9e5 (P1/P2 baseline rule), 6340b869 -> ancestor of 512ff9e5, ab06749f -> ancestor of c8c02e62 (P3), 0f892607 -> ancestor of c8c02e62 (P4), 512ff9e5 -> ancestor of HEAD; fd2463c3^ = 4b73211c; git rev-list --count 4b73211c..HEAD = 39; all 39 commit subjects carry (track_id: game_2d_parity_20260928), so no other-track commit sits in the range.",
+    "Phase acceptances: p1-512ff9e5 pass, p2-512ff9e5 pass, p3-c8c02e62 pass, p4-c8c02e62 pass; the earlier p3-512ff9e5 and p4-512ff9e5 failed with F1 (two track-caused line-pin failures in tests/old-browser/index-math.test.ts), fixed by c8c02e62 (test-only move of three guard sites), so exactly one passing result per phase stands.",
+    "Reviews at 512ff9e5: review-a pass (F6 PROJECT_TESTS and F8 closeout items only), review-c pass (F4/F5 withdrawn with docs evidence), ux-browser-512ff9e5 pass (UX2-UX4 carried Nits), adversarial-512ff9e5 pass (M1-M19 with recorded kill evidence, M15-prime substitution); the only later commit c8c02e62 changes one test file, so these results carry forward. Spec review passed at 4a2c7e88. Review B not applicable per plan.md:5-12 (no new input, network, or storage surface).",
+    "Spec criterion 1 (agreed look behaviour): Actor2D preset option with fileOf fallback (src/apk3d/view2d/actor.ts:33-36,59,76,192-195); presetBindings(pack, required, hero, look) (src/host/edition-2d.ts:13-25); edition2dOf merges it, avatar session binds nothing (src/host/main.ts:156-169); proven by P1-P7, L1-L5, W0-W2, R0-R2, B1-B2 unit rows and live BR6a/BR6b; adversarial mutations M1-M13 each killed by a named test.",
+    "Spec criterion 2 (deliberate no-WebGL2 presentation): --selector-backdrop set once when the stage is null (src/host/main.ts:95-96), .app.classList.toggle('selector-backdrop', on && !stage) (main.ts:98), host.css covers and centers; live BR2, BR4, BR5 with mutations M14-M18 killed; selector DOM stays complete over the still backdrop.",
+    "Spec criterion 3 (small and narrow screens): UX browser review passed on 390x844, 320x568, 844x390, 1280x720 (ux-browser-0f892607 and ux-browser-512ff9e5 pass); 23 screenshots, 8 ax snapshots, 4 interaction files under ux-0f892607/, ux-a7ecbdee/, frames-p3/, frames-ux1/; the 320 px UX1 Red pin (a35869fb) fixed by the .levels flex-wrap (465ae6de); browser file passes 11 tests fresh.",
+    "Spec criterion 4 (stable renderer setting): BR3 asserts the saved flat setting stays stable in both presentations (mutation M17 killed), and tests/apk3d/renderer-setting.test.ts passes inside suite part a (659 passed, exit 0); no renderer file changed after.",
+    "Decisions match code: decision 2/6 (Actor2D preset + presetBindings module, exact signature) verified in source; decision 3 (six heroes, 20 shownHero games, battle party default) verified in src/games/potion-rush/manifest.ts:14 and stage2d untouched; decisions 4/5 (node-env browser file through vitest.browser.config.ts, exclude in vitest.config.ts, includes only **/*.browser.test.ts, 120000 ms timeouts) verified in both configs; decision 1 scope: PAGE_AVATAR branch and demo-only selector confirmed.",
+    "A5 anti-pattern: every current gate claim in plan.md reproduces: unit gate (fresh: 7 files, 105 passed, exit 0 = 100 six-file rows + 5 index-math), browser gate (fresh: 11 passed, exit 0), tsc (fresh: 53 total, 0 owned), doctor (fresh: exactly the two recorded errors). Historical Red claims (exit 1, named failing rows) match red logs as confirmed by the adversarial result.",
+    "A6 anti-pattern: measure/tracks.md:59-60 holds only the [~] track line and link; no registry note claims any finding resolved or any adversarial state other than the recorded pass.",
+    "A9 anti-pattern: no tests/*.sh file exists; grep of tests/ finds only comment citations (tests/games/magic-defense/*) and one string-literal parser input (tests/apk3d/monorepo-handoff.test.ts:45); no test reads measure/tracks/** or measure/archive/**.",
+    "Closeout readiness: no non-deferred plan task remains (13 [x] tasks with SHAs); plan text honest (A5 fresh-run check); doctor exit 1 holds only the two pre-recorded closeout items; configured gates: GENERATED_CHECK/PROJECT_CHECKS exit 0, PROJECT_LINT exit 1 with the two recorded structural errors, PROJECT_TESTS covered by the reuse rule below.",
+    "Role gate exit 1 [recorded, verdict from the checks per the brief]: the gate ran PROJECT_LINT (doctor, exit 1: the two recorded structural errors) and PROJECT_TESTS as one call (node node_modules/vitest/vitest.mjs run --maxWorkers=1, 190 s): 280 files, 3814 passed, 55 failed, 30 skipped, 23 failed files, all in the classified unrelated classes (absent out/ render fixtures: storytime-*, sprout-*, mom-kim-*, preset-colour, proportion-cast-options, out/fish, out/frog; sibling heavy-runner paths: render-options). No file this track owns failed. The checker did not crash; the Paladin tooling gap did not reproduce this run. The role gate also confirmed the result JSON schema and the result block markers (no message about them).",
+    "PROJECT_TESTS reuse rule: suite-512ff9e5-a.json (tests/apk3d + tests/host, exit 0, 659 passed, 2 skipped), -b.json (tests/games, exit 0, 2169 passed), -c.json (other tests, exit 1, 59 failed: 2 track-caused in index-math, both verified fixed by the fresh isolated run (5/5) and the folder run (13 passed, 1 skipped) at c8c02e62; 57 unrelated, classified). The role-gate one-call run corroborates the reuse evidence: the same 23 unrelated files fail and the 2 former track-caused failures are gone; no full-suite rerun was performed by this audit, per the brief."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git branch --show-current && git rev-parse 4b73211c^{commit} && git merge-base --is-ancestor 4b73211c HEAD && git rev-list --count 4b73211c..HEAD (c8c02e62...; game-2d-parity; 4b73211c4fd376a5fe7c8a6637197848851b2ed3; OK; 39)",
+    "git merge-base --is-ancestor for each of 4b73211c/6340b869 -> 512ff9e5 and ab06749f/0f892607 -> c8c02e62, and 512ff9e5 -> HEAD (all OK); git rev-parse fd2463c3^ = 4b73211c4fd376a5fe7c8a6637197848851b2ed3",
+    "git diff --name-only c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 HEAD (empty)",
+    "git diff --name-status 4b73211c4fd376a5fe7c8a6637197848851b2ed3..HEAD (66 track paths)",
+    "git log --format='%h|%an|%s' fd2463c3~1..HEAD (39 commits, all with track_id tag)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/preset-sprite-key.test.ts tests/apk3d/hero-2d-wiring.test.ts tests/apk3d/hero-2d-roster.test.ts tests/host/edition-2d-preset.test.ts tests/apk3d/sprite-2d-budget.test.ts tests/apk3d/vitest-harness.test.ts tests/old-browser/index-math.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 0; 7 files, 105 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/selector-2d.browser.test.ts --maxWorkers=1' (exit 0; 1 file, 11 passed, 81s)",
+    "pgrep -fa 'forge-worktrees/2d-parity' (no match, exit 1: no leftover process)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node node_modules/typescript/bin/tsc --noEmit' (exit 2; 53 errors, all in assets/, tests/games/castle-defense, tests/part, tests/primary-covers-muse, tests/storytime-faces-r2-guards; 0 in a track-owned file)",
+    "./measure/doctor.sh --structural-only (exit 1; exactly the two recorded errors: this track's in_progress lifecycle item and the chibi_sprouts archive out/ link)",
+    "node measure/tools/generate.mjs --check (exit 0; 'Measure facts are current (4 files)'); git rev-parse HEAD after (unchanged c8c02e62)",
+    "PROJECT_GATE_TIMEOUT_SECONDS=10800 MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/2d-parity --role final-acceptance --track game_2d_parity_20260928 --baseline 4b73211c4fd376a5fe7c8a6637197848851b2ed3 --result-file measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.json --log-file measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.log (exit 1; PROJECT_LINT failed on the two recorded structural errors; PROJECT_TESTS ran as one call, 190 s: 3814 passed, 55 failed in the 23 classified unrelated files, 30 skipped; no track-owned file failed; result schema and result-block markers accepted)",
+    "Read of spec.md, plan.md, test-strategy.md, metadata.json, measure/gates.json, measure/tracks.md, measure/tech-debt.md, and the 9 prior result JSONs (4 phase acceptances + 2 superseded fails, review-a, review-c, ux-browser, adversarial, spec-review)"
+  ],
+  "changed_files": [
+    "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.json",
+    "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All four spec criteria hold with unit, live-browser, mutation and visual evidence; all six spec decisions match the code (verified in actor.ts:76,192-195, edition-2d.ts:13-25, main.ts:95-98,156-169, potion-rush/manifest.ts:14, and both vitest configs)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Adversarial-512ff9e5 records every mutation M1-M19 killed by a named test with command output, including the M15-prime substitution proven in an isolated worktree and the BR6a live-texture probe added after its own harness failure."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 4b73211c..HEAD lists exactly the 66 paths the plan's tasks name; all 39 commits carry the track id; the audit wrote only under measure/runs/game_2d_parity_20260928/."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Fresh heavy-run gate results (105 unit, 11 browser, tsc 53/0 owned, doctor 2 errors, generate --check exit 0) match every plan claim; path-diff commands and outputs are recorded in this evidence list."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Verdict pass is right; I re-checked its F8 (stale plan.md:153-155 wording still present, delivery doc corrected) and F6 (PROJECT_TESTS run by the phase acceptance) against the sources."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Verdict pass is right; the F4/F5 withdrawals cite docs/apk-2d3d-program.md:120-127 and the mounted-rider distinction, which matches the source scan and screenshots."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Verdict pass is right; the M1-M19 kill log includes exact assertion failures, the M2-no-check and M19 variants, and the base runs, which I cross-checked against the strategy's mutation table."
+    }
+  ]
+}

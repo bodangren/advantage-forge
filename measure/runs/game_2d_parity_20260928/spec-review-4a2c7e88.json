@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "game_2d_parity_20260928",
+  "phase": "track",
+  "baseline_sha": "4a2c7e8864fc21c9ab040f9f5b5d0b4a31fb9efb",
+  "audited_head_sha": "4a2c7e8864fc21c9ab040f9f5b5d0b4a31fb9efb",
+  "status": "pass",
+  "summary": "Narrow check of the F11 to F16 and F4 fixes. Each fix lets the plan be built and tested as written. The dedicated vitest.browser.config.ts collects the browser file with --config while the default config still excludes it, and presetBindings in src/host/edition-2d.ts is importable in a node test. No Blocker remains. Three Nits go to the plan notes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F17 [Nit] plan.md Phase 2 task 'Red harness first': The guard `vitest list --config vitest.config.ts` has two small gaps. Without `--filesOnly` (it exists in vitest 5.1.1) the command collects every test case of the suite, which is heavy. The guard also holds before and after the harness task because no `.browser.test.ts` file exists until the browser Red task. Rationale: Add `--filesOnly`, and run the guard again after the browser Red task, so it proves the exclude.",
+    "F18 [Nit] plan.md Phase 2 task 'Red view-wiring test in tests/apk3d/hero-2d-wiring.test.ts': The test scans source text of 20 files, so a comment with the word `preset` passes it. Rationale: Match the `preset` key inside the `new Actor2D(` options and the `@` split in the `id.split('.')` filter, so the scan checks the code and not a word.",
+    "F19 [Nit] plan.md Phase 3 backdrop task and design contract 'Selector without WebGL2': The contract says the class on `.app` is 'removed on other screens'. `startGame` hides screens with `screens.hideAll()` and no route change (`src/host/main.ts:336`), and the gate screen shows through `screens.show`. Rationale: Put the class removal in `Screens` (`src/host/router.ts:43` and `:64`) or at the start of `startGame`, not only in `go()`, so the class does not stay during a 2D game or on the gate screen."
+  ],
+  "evidence": [
+    "HEAD is 4a2c7e8864fc21c9ab040f9f5b5d0b4a31fb9efb and equals audited_head_sha. Commits since 105341ac: 6e9c4650, 2a3d72e0, 4a2c7e88. The diff touches spec.md, plan.md, and docs/apk-2d3d-program.md only. The only untracked path is measure/runs/game_2d_parity_20260928/.",
+    "F11 withdrawn: the Browser gate is now `vitest run --config vitest.browser.config.ts <one file> --maxWorkers=1`. Vitest finds a config on its own only under the names vitest.config and vite.config (CONFIG_NAMES, node_modules/vitest/dist/chunks/constants.DLYM6cZY.js:6), so vitest.browser.config.ts is loaded only through `-c, --config <path>` (chunks/cac.BK306qhQ.js:654). A config that sets only `include` keeps defaultExclude `**/node_modules/**` and `**/.git/**` (chunks/defaults.B1FCaFfh.js:5), so `**/*.browser.test.ts` is not excluded there. `globTestFiles` globs include and exclude first and then applies the file filter (chunks/index.ER9afepi.js:6727), so the named file is collected. The default `vitest.config.ts` (include `tests/**/*.test.ts` matches the file name) gets the browser glob in its exclude list, so `vitest run` and PROJECT_TESTS skip the file. The Unit gate still appends its CLI `--exclude` (index.ER9afepi.js:9122).",
+    "F12 withdrawn: the contract and spec decision 6 name `src/host/edition-2d.ts` and `presetBindings(pack, required, hero, look)` (pack `AssetPackManifest`, returns `Record<string, SemanticBinding>`). The module can import only `spriteSheetId` (`model-pack.ts:60`, pure imports) and `sheetBindings` or the `SemanticBinding` type (`src/apk3d/view2d/sheets.ts`, which imports Phaser as a type only). `AssetPackManifest` comes from the contracts index, as `main.ts` imports it. `src/host/classBoss.ts` is a precedent for a node-tested host module. The Red test and the Phase 3 file list both name the module.",
+    "F13 withdrawn: the contract says `presetBindings` reads the clips from the `<hero>.<clip>` ids in `requiredAssetBindings`, so no manifest field is needed.",
+    "F14 withdrawn: the party sentence is gone from the contract. The contract and the Phase 3 task 1 both say the battle party keeps the default looks, and the nine manifests keep their current behavior.",
+    "F15 withdrawn: the contract and the Phase 3 backdrop task scope the image to the selector with a class on `.app`. The mechanism is buildable (`Screens.show` and `hideAll` in `src/host/router.ts`). The removal path is F19.",
+    "F16 withdrawn: the harness task now has a command, the budget test sums the whole `FILES_2D` with the 2.54 MB figure (matches my round 2 sum for Potion Rush), and it has a breakage proof (the test fails when `FILES_2D` carries every preset; the presets are about 5 MB for Potion Rush's four clips, over its 4 MB budget). The remaining guard detail is F17.",
+    "F4 withdrawn: the wiring test now covers all 20 `shownHero` games in one parametrised unit test. The weakness of a text scan is F18.",
+    "Review B 'not applicable' claim: unchanged and still holds.",
+    "Secret scan: the review quotes no secret value."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 105341ac..HEAD; git diff --stat and git diff 105341ac..HEAD of spec.md, plan.md, and docs/apk-2d3d-program.md (read-only)",
+    "rg and sed -n (read-only inspection of /home/daniebo/Desktop/advantage-forge/node_modules/vitest/dist and of src/host, src/apk3d)",
+    "Read tool on the three diffs"
+  ],
+  "changed_files": [
+    "measure/runs/game_2d_parity_20260928/spec-review-4a2c7e88.json",
+    "measure/runs/game_2d_parity_20260928/spec-review-4a2c7e88.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "paraphrase": {
+    "proposes": "This track makes the 2D fallback of the Forge demo match 3D for hero looks and for devices without WebGL2. The 20 hero games list six heroes in 2D, and `Actor2D` gets a `preset` option that builds keys with `spriteSheetId` and falls back to the default sheet. A new pure module `src/host/edition-2d.ts` exports `presetBindings`, which binds only the chosen hero's chosen preset files, and each view adds those keys to its `needed` list. A device without WebGL2 keeps the full selector over a still backdrop that shows behind the selector only. Unit tests, a budget test, and a browser test with its own vitest config prove the work.",
+    "current_system": "Per the spec and contract, the 2D pack holds six heroes and every preset, but 20 manifests list three heroes and no 2D view reads the chosen look. `edition2dOf` binds only `requiredAssetBindings`. The battle party stays at three heroes with default looks, and two games have no hero. Without WebGL2, `stage` and `lobby` are null and the selector shows over a top scrim above the `--night` background. The host already forces 2D for `FORCE_2D || choice.flat` and writes `flat` under `chibi-quest` only from the 2D-mode checkbox."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 4: Review",
+  "baseline_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "phase_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "role_base_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "audited_head_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "status": "pass",
+  "summary": "The corrected delivery document matches the code. The plan now records both structural doctor errors. There is no product or test change. The plan retains one stale visual description and the closeout gates remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-a: PROJECT_TESTS remains absent from the supplied records. Run and record the full gate before acceptance.",
+    "F8 [Nit] review-a: The delivery document is correct, but plan.md:154-155 still says champion differs only in cape and plume. It also refers to Form B as riders. Correct this historical summary to match the new document at closeout."
+  ],
+  "evidence": [
+    "HEAD matches 512ff9e5d1c87ba0e25c6cb2effe752ad745e682 before and after the checks. The Phase 4 base remains 0f892607bf4927f52d8b3a9cf9f18987152f751d. The only commit after d758bdcc is 512ff9e5.",
+    "The delta changes only docs/apk-2d3d-program.md and plan.md. The exact Phase 4 diff contains four records and no files in src, tests, scripts or assets. The prior product and test verdicts carry forward.",
+    "F7 closed: docs/apk-2d3d-program.md:83-91 distinguishes the 15 Actor2D calls and five direct sprite views. The source scan finds the five heroSheet definitions and 15 preset: look actor calls. Spellweavers Run uses heroSheet at lines 63 and 161-164.",
+    "F8 delivery-document correction verified: docs/apk-2d3d-program.md:120-127 now states the actual preset slots. assets/knight.ts:155-164 lists brown eyes, black hair, fair skin and red clothing first. Champion keeps three slots and changes skin to brown; warden changes all four. The text now distinguishes four mounted views and Spellweavers Run on foot. The plan summary still needs the same correction.",
+    "Review C F4 and F5 are addressed in the document: the mounted views are distinct from the runner, the Phase B historical sentence is split, and the accessibility description uses active voice.",
+    "F9 closed as a record issue: plan.md:167-173 now states both errors from the audited doctor result at d758bdcc. The same command at 512ff9e5 exits 1 with exactly those two errors, including the current track lifecycle state. The remaining doctor failure is not a product defect and still requires closeout handling.",
+    "The previous independent host gate (24 passed) and generated facts check remain valid because no product or test file changed. No new tests were run.",
+    "The previous UX debt (UX2-UX4), approved M15-prime substitution and existing closeout requirements carry forward. No new student-visible wrong result was found.",
+    "git diff --check 0f892607..512ff9e5 reports no errors."
+  ],
+  "commands": [
+    "git rev-parse HEAD 0f892607 d758bdcc",
+    "git diff --stat d758bdcc..512ff9e5",
+    "git diff --stat 0f892607..512ff9e5 -- src tests scripts assets",
+    "git diff d758bdcc..512ff9e5",
+    "git diff --stat 0f892607..512ff9e5",
+    "git diff --check 0f892607..512ff9e5",
+    "rg -n 'champion|variants:|eyes:|hair:|skin:|clothing:' assets/knight.ts",
+    "rg -n 'const heroSheet|const heroFile|heroKey|preset: look' src/games/*/view2d/game.ts",
+    "rg -n 'champion|cape|plume|doctor.sh|PROJECT_TESTS' measure/tracks/game_2d_parity_20260928/plan.md docs/apk-2d3d-program.md",
+    "./measure/doctor.sh --structural-only (exit 1; two recorded errors)",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "docs/apk-2d3d-program.md",
+    "measure/tracks/game_2d_parity_20260928/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "docs/apk-2d3d-program.md:83-91,120-127 now matches the product, but plan.md:154-155 retains an obsolete description."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The exact Phase 4 product and test diff is empty, so the prior test and mutation evidence remains applicable."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat d758bdcc..512ff9e5 lists only the two assigned records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent doctor run reproduces both errors recorded at plan.md:167-173; PROJECT_TESTS remains pending."}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 4: Review",
+  "baseline_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "phase_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "role_base_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "audited_head_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "F4 and F5 are closed. The documentation distinguishes the mounted riders from the wizard on foot and corrects the two style issues. All earlier Review C closures remain valid.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD 0f892607 confirms the assigned revisions. git log --oneline d758bdcc..HEAD lists only 512ff9e5. The delta changes the program documentation and the plan.",
+    "F4 withdrawn: docs/apk-2d3d-program.md, Fallback limits, now says five games draw the hero directly, four show small mounted riders, and Spellweavers Run shows a wizard on foot. The preset section also distinguishes 15 Actor2D views from five direct sprite views. This matches the previously reviewed source.",
+    "F5 withdrawn: docs/apk-2d3d-program.md:54-57 splits the historical limits into two sentences. The accessibility bullet now uses two short active sentences: 'The accessibility tree does not identify the chosen look as selected. The Phaser canvas has no name.'",
+    "F1, F2 and F3 remain closed. The documentation now also identifies the champion preset's skin slot change instead of attributing it to the cape and plume. The previously reviewed visual limit remains accurate.",
+    "git diff --stat 0f892607..512ff9e5 -- src tests returns no paths. The previously reviewed source, tests, and UX evidence remain valid. No tests or browser sessions were run for this delta check.",
+    "The supplied role gate returns PASS: review-c gate passed. The subsequent HEAD check matches 512ff9e5d1c87ba0e25c6cb2effe752ad745e682."
+  ],
+  "commands": [
+    "git rev-parse HEAD 0f892607",
+    "git diff --stat d758bdcc..HEAD",
+    "git log --oneline d758bdcc..HEAD",
+    "git diff d758bdcc..512ff9e5 -- docs/apk-2d3d-program.md measure/tracks/game_2d_parity_20260928/plan.md",
+    "git diff --stat 0f892607..512ff9e5 -- src tests (empty)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/2d-parity --role review-c --track game_2d_parity_20260928 --phase \"Phase 4: Review\" --baseline 0f892607bf4927f52d8b3a9cf9f18987152f751d --result-file measure/runs/game_2d_parity_20260928/review-c-512ff9e5.json --log-file measure/runs/game_2d_parity_20260928/review-c-512ff9e5.log (PASS)",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "docs/apk-2d3d-program.md",
+    "measure/tracks/game_2d_parity_20260928/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "docs/apk-2d3d-program.md, Fallback limits, now distinguishes the four mounted riders from Spellweavers Run."},
+    {"axis": "test_meaning", "score": 5, "evidence": "ux-browser-a7ecbdee.json:23-31 records the fixed-seed look comparison and preset request results that remain valid."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 0f892607..512ff9e5 -- src tests returns no paths."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The documentation diff cites the source and the prior screenshot evidence for the fallback limits."}
+  ]
+}

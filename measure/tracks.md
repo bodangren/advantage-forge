@@ -56,9 +56,6 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Make monorepo master CI green before the cutover**
   *Link: [./tracks/monorepo_master_ci_20261006/](./tracks/monorepo_master_ci_20261006/)*
 
-- [~] **Track: Complete 2D look and lobby parity**
-  *Link: [./tracks/game_2d_parity_20260928/](./tracks/game_2d_parity_20260928/)*
-
 - [ ] **Track: Map variants and randomized maps**
   *Link: [./tracks/map_variants_randomized_20261003/](./tracks/map_variants_randomized_20261003/)*
 
@@ -329,6 +326,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] 2D look and lobby parity: the six heroes, the chosen look, and the still selector backdrop, completed 2026-12-03. The twenty `shownHero` games list six heroes and their preset sheets, the 2D views wear the chosen look, and the no-WebGL2 selector shows a still pack backdrop behind the complete selector DOM. The final acceptance at `c8c02e62` passed all four spec criteria, and the adversarial round killed the mutations M1 to M19 with M15 recorded as a substitution. The plan holds 16 done tasks, each with a commit SHA. The open limits are TD-70 to TD-77: the Potion Rush portrait frame, the accessibility tree, the missing-pack gate, the skin-colour-only champion look, the mid-red gate exception, the role-gate timeout crash, the doctor lifecycle error, and the worktree-only suite failures. The track moves to the archive.
+  *Link: [./archive/game_2d_parity_20260928/](./archive/game_2d_parity_20260928/)*
+  *Complete 2D look and lobby parity*
 
 - [x] Test drift on master: every failure named, Forge causes fixed, and other owners recorded, completed 2026-11-30. The baseline held 9 failed files and 27 failed tests; the final full suite had 0 failed tests, 3761 passed and 38 skipped of 3799. The fix commits are 4b1b7337 (runner path), 762650a8 (tree hash scope and the two new Quest shelves), and 23d08a5f (named skips and debt rows). Workbooks owns TD-40 (picture list v7, commit 95043edc); the handoff owner owns TD-69 (cover brief moved to _old). TD-54 stays open with an inspection note. No final acceptance role ran (light lane).
   *Link: [./archive/test_drift_master_20261130/](./archive/test_drift_master_20261130/)*

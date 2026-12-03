@@ -1,0 +1,23 @@
+HEAD confirmed at start: a7ecbdeef8ada53e14f1ed6160d69276ba04fd0b
+Audit in progress.
+Read the spec, plan, strategy, prior review results, and product diff. PROJECT_DEV_URL was unset in the environment. The harness served the real demo at http://127.0.0.1:5584/.
+First browser run stopped due to harness serialization of a local function. Corrected the audit script only.
+Portrait runs: exit 0. Touch navigation, saved setting, preset asset requests and backdrop scope pass. The 320px selector has a clipped level row.
+Landscape run: Potion Rush uses the existing short-landscape rotation guard. The final four-viewport run captured the guard and rotated to portrait before game capture. Final exit 0.
+Read the selector and game screenshots and AX evidence. The warden preset contrasts green against default red. The mount rider's small size reduces the visible contrast.
+All four viewport flows preserve the setting, and the still disappears before the game starts. The missing-image and missing-pack cases keep the DOM usable and the gate clear of the backdrop.
+UX1: The 320px level row overflows; Pre-A1 and A2 Coming soon are not fully contained. This is visible in both selector presentations. Route to Green.
+HEAD confirmed after browser runs: a7ecbdeef8ada53e14f1ed6160d69276ba04fd0b. No remaining browser or vite process.
+Role gate: FAIL, audit status and UX1. Set PROJECT_DEV_URL to the audit URL for the gate. HEAD remains unchanged. Another Chromium worker belongs to lending-desk-bench, not this audit.
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+commits: none
+tests_run: heavy-run Chromium touch harness on all four viewports, exit 0; UX criterion fail at 320x568
+files_changed: measure/runs/game_2d_parity_20260928/ux-browser-a7ecbdee.json and .log; ux-a7ecbdee.mts and ux-a7ecbdee/ evidence
+plan_updates: none
+known_failures: UX1 clipped level labels and 13px sideways overflow at 320x568
+handoff: Green fixes the level row in src/host/host.css at 320px. Preset and backdrop behavior pass. Record portrait rotation and mounted rider limits in Phase 4.
+END_MEASURE_AGENT_RESULT

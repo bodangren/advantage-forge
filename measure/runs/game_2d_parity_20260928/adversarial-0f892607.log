@@ -1,0 +1,37 @@
+Refresh in progress. HEAD confirmed 0f892607bf4927f52d8b3a9cf9f18987152f751d. Previous mutation result: adversarial-a7ecbdee.json and .log.
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/2d-parity
+
+
+ Test Files  6 passed (6)
+      Tests  100 passed (100)
+   Start at  19:33:04
+   Duration  1.14s (import 70%, tests 19%, transform 8%, worker 3%)
+
+    Isolate  6 workers spawned · ~74ms startup each (spawn + environment, per file)
+             at least ~368ms faster with isolate: false — reuses workers across files instead of one per file
+
+Gate exit 0; wall seconds 2
+
+Refresh only from a7ecbdeef8ada53e14f1ed6160d69276ba04fd0b to 0f892607bf4927f52d8b3a9cf9f18987152f751d. HEAD matches at entry and after the gate. The phase base remains ab06749fdc0b1c095a34f8c9b9aff6549c3554c1.
+The exact delta has four commits: a35869fb adds four UX1 cases, 86a2666d and 0f892607 update plan/evidence/frames, and 465ae6de adds flex-wrap: wrap to .levels at src/host/host.css:607.
+M1-M13 and M19 mutation sites remain unchanged. M14-M18 also remain unchanged: src/host/main.ts has no delta, and .app.selector-backdrop at src/host/host.css:34-38 has no delta. The .levels rule addresses the layout of level chips, not the backdrop, gate, renderer or persistence.
+The browser diff adds viewport support to context() while preserving its old default, adds levelRow(), and adds four UX1 tests. No BR1-BR6 assertion or probe changed. Thus the prior mutation evidence remains applicable.
+The requested combined unit gate ran once: exit 0, 6 files, 100 tests passed, Vitest duration 1.14s, wall 2s.
+green-p3-ux1.log records the browser gate at this exact HEAD: exit 0, 11 passed, 69s. This role did not rerun it.
+git diff --check a7ecbdee..HEAD exit 0. No mutation, production edit, commit, browser run or role gate took place in this refresh.
+
+Prior mutation evidence: adversarial-a7ecbdee.json and .log (carried forward in the refreshed JSON).
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+commits: none
+tests_run: combined unit gate exit 0 (6 files, 100 tests, 2s wall); Green browser evidence exit 0 (11 passed, 69s); earlier M1-M19 proofs carried forward
+files_changed: adversarial-0f892607.json and .log only
+plan_updates: none
+known_failures: none
+handoff: Use the refreshed audit at 0f892607. All mutation sites are unchanged; no Green defect.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

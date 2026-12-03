@@ -1,0 +1,2651 @@
+[
+  {
+    "role": "RootWebArea",
+    "name": "Chibi Quest: Monster Encounters",
+    "properties": [
+      [
+        "focusable",
+        true
+      ],
+      [
+        "focused",
+        true
+      ],
+      [
+        "url",
+        "http://127.0.0.1:5584/?qc=1"
+      ]
+    ]
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "Canvas",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "banner",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "radiogroup",
+    "name": "Hero",
+    "properties": [
+      [
+        "required",
+        false
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "default",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🔒 royal",
+    "properties": [
+      [
+        "disabled",
+        true
+      ],
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🔒 champion",
+    "properties": [
+      [
+        "disabled",
+        true
+      ],
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "warden",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "⭐ 3 stars unlock a new look",
+    "properties": []
+  },
+  {
+    "role": "radiogroup",
+    "name": "Level",
+    "properties": [
+      [
+        "required",
+        false
+      ]
+    ]
+  },
+  {
+    "role": "heading",
+    "name": "Choose a story",
+    "properties": [
+      [
+        "level",
+        2
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "Mia's Balloon Animals A0",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "Mia Is a Big Bear A0+",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "heading",
+    "name": "Choose a game",
+    "properties": [
+      [
+        "level",
+        2
+      ]
+    ]
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "checkbox",
+    "name": "Helper mode (easier)",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "true"
+      ],
+      [
+        "labelledby",
+        null
+      ]
+    ]
+  },
+  {
+    "role": "checkbox",
+    "name": "2D mode (older phones)",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ],
+      [
+        "labelledby",
+        null
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "📖 Read the story",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hero",
+    "properties": []
+  },
+  {
+    "role": "radio",
+    "name": "🛡️ Knight",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "true"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "🔥 Wizard",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "✨ Cleric",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "🧭 Adventurer",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "🏹 Ranger",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "⚜️ Paladin",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "default",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔒 royal",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔒 champion",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "warden",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "⭐ 3 stars unlock a new look",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Level",
+    "properties": []
+  },
+  {
+    "role": "radio",
+    "name": "Pre-A1",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "A0",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "true"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "A1",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "radio",
+    "name": "A2 Coming soon",
+    "properties": [
+      [
+        "disabled",
+        true
+      ],
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "checked",
+        "false"
+      ]
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Choose a story",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Choose a game",
+    "properties": []
+  },
+  {
+    "role": "button",
+    "name": "⚔️ Monster Encounters Use the story’s words to beat the monsters.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🔮 Rune Match Swap the runes to match the word in English and Thai.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🏰 Labyrinth of the Goblin King Walk the maze and collect the words in order.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🧪 Potion Rush Brew sentences for busy customers.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🐉 Dragon Flight Fly through the gate with the right meaning.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🗝️ Dungeon Liberator Free the prisoners in word order.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🟢 Devourer Slime Eat the words in order and grow.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🧟 Hero vs. Zombie Find the right light orbs and blast the zombies.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🗡️ RPG Battle Pick a word card, know its meaning, and strike.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "👻 Paladin’s Twin Soul Find the shade that holds the word and free the twin soul.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🛡️ Village Guardian Guard the villagers in word order.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🏹 Archer’s Revenge Read the meaning and shoot the enemy with the right word.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🔮 Astral Mage Cast spells at word crystals in order.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🪄 Spellweaver's Run Run the spell road and pick the next word of the sentence.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "📚 Haunted Library Open the doors in word order.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🔮 Shadow Gate Dungeon Collect word crystals to open the gate.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🗺️ Realm Carver Carve the sentence out of the wild.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🧪 Alchemist's Synthesis Pick the ingredient that matches the meaning.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "📖 Enchanted Library Find the book for each word.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🦅 Gryphon Patrol Fly the gryphon and shoot the bat that carries the next word.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🏰 Magic Defense Cast the right word to break the missiles before they hit the castles.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🦅 Griffin Sky-Joust Dive on the rider with the next word of the sentence.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🕳️ Abyssal Well Shoot the creatures in the well in the order of the sentence.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🔨 Rune Forge Chamber Strike the glowing runes in sentence order.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🐲 Dragon Rider Ride between two gates and pick the right meaning.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🦅 Griffin Riders Escape Steer the griffin through the gate with the next word.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🏯 Castle Defense Build each sentence word by word to raise towers that guard the castle.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🔮 Sorcerer's Ziggurat Climb the rune cubes in word order.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "button",
+    "name": "🏰 Storm Castle Tower Climb the tower, word by word.",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "📖 Read the story",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "A demo of Reading Advantage · primary stories · no sign-in",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chibi Quest",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Read a story, then play it!",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hero",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🛡️ Knight",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔥 Wizard",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "✨ Cleric",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🧭 Adventurer",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🏹 Ranger",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "⚜️ Paladin",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "default",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔒 royal",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔒 champion",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "warden",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Level",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Pre-A1",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "A0",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "A1",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "A2",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Choose a story",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mia's Balloon Animals",
+    "properties": []
+  },
+  {
+    "role": "LineBreak",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mia Is a Big Bear",
+    "properties": []
+  },
+  {
+    "role": "LineBreak",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Choose a game",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "⚔️",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🏰",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🧪",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🐉",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🗝️",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🟢",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🧟",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🗡️",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "👻",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🛡️",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🏹",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🪄",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "📚",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🗺️",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🧪",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "📖",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🦅",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🏰",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🦅",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🕳️",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔨",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🐲",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🦅",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🏯",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "🏰",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "📖 Read the story",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "A demo of Reading Advantage · primary stories · no ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "sign-in",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chibi Quest",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Read a story, then play it!",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🛡️ Knight",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔥 Wizard",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "✨ Cleric",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🧭 Adventurer",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🏹 Ranger",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "⚜️ Paladin",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Pre-A1",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "A0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "A1",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "A2",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Coming soon",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mia's Balloon ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Animals",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "A0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mia Is a Big Bear",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "A0+",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "⚔️",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Monster Encounters",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Use the story’s words to beat the monsters.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Rune Match",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Swap the runes to match the word in English and Thai.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🏰",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Labyrinth of the Goblin King",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Walk the maze and collect the words in order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🧪",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Potion Rush",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Brew sentences for busy customers.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🐉",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dragon Flight",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Fly through the gate with the right meaning.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🗝️",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dungeon Liberator",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Free the prisoners in word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🟢",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Devourer Slime",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Eat the words in order and grow.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🧟",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hero vs. Zombie",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Find the right light orbs and blast the zombies.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🗡️",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "RPG Battle",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Pick a word card, know its meaning, and strike.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "👻",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Paladin’s Twin Soul",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Find the shade that holds the word and free the twin soul.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🛡️",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Village Guardian",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Guard the villagers in word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🏹",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Archer’s Revenge",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Read the meaning and shoot the enemy with the right word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Astral Mage",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Cast spells at word crystals in order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🪄",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Spellweaver's Run",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Run the spell road and pick the next word of the sentence.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "📚",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Haunted Library",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Open the doors in word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Shadow Gate Dungeon",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Collect word crystals to open the gate.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🗺️",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Realm Carver",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Carve the sentence out of the wild.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🧪",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Alchemist's Synthesis",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Pick the ingredient that matches the meaning.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "📖",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Enchanted Library",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Find the book for each word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🦅",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gryphon Patrol",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Fly the gryphon and shoot the bat that carries the next word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🏰",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Magic Defense",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Cast the right word to break the missiles before they hit the castles.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🦅",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Griffin Sky-Joust",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dive on the rider with the next word of the sentence.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🕳️",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Abyssal Well",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Shoot the creatures in the well in the order of the sentence.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔨",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Rune Forge Chamber",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Strike the glowing runes in sentence order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🐲",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dragon Rider",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Ride between two gates and pick the right meaning.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🦅",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Griffin Riders Escape",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Steer the griffin through the gate with the next word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🏯",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Castle Defense",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Build each sentence word by word to raise towers that guard the castle.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🔮",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Sorcerer's Ziggurat",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Climb the rune cubes in word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "🏰",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Storm Castle Tower",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Climb the tower, word by word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Coming soon",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "A0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "A0+",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Monster ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Encounters",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Use the story’s words ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "to beat the monsters.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Rune Match",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Swap the runes to ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "match the word in ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "English and Thai.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Labyrinth of the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Goblin King",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Walk the maze and ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "collect the words in ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Potion Rush",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Brew sentences for ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "busy customers.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dragon Flight",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Fly through the gate ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "with the right ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "meaning.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dungeon ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Liberator",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Free the prisoners in ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Devourer Slime",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Eat the words in ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "order and grow.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hero vs. Zombie",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Find the right light ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "orbs and blast the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "zombies.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "RPG Battle",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Pick a word card, ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "know its meaning, and ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "strike.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Paladin’s Twin ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Soul",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Find the shade that ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "holds the word and ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "free the twin soul.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Village ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Guardian",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Guard the villagers in ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Archer’s ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Revenge",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Read the meaning ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "and shoot the enemy ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "with the right word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Astral Mage",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cast spells at word ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "crystals in order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Spellweaver's ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Run",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Run the spell road ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "and pick the next ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "word of the sentence.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Haunted Library",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Open the doors in ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Shadow Gate ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dungeon",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Collect word crystals ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "to open the gate.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Realm Carver",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Carve the sentence ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "out of the wild.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Alchemist's ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Synthesis",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Pick the ingredient ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "that matches the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "meaning.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Enchanted ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Library",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Find the book for ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "each word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gryphon Patrol",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Fly the gryphon and ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "shoot the bat that ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "carries the next word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Magic Defense",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cast the right word to ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "break the missiles ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "before they hit the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "castles.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Griffin Sky-",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Joust",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dive on the rider with ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "the next word of the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "sentence.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Abyssal Well",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Shoot the creatures ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "in the well in the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "order of the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "sentence.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Rune Forge ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chamber",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Strike the glowing ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "runes in sentence ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dragon Rider",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ride between two ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "gates and pick the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "right meaning.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Griffin Riders ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Escape",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Steer the griffin ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "through the gate with ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "the next word.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Castle Defense",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Build each sentence ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "word by word to raise ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "towers that guard the ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "castle.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Sorcerer's ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ziggurat",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Climb the rune cubes ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "in word order.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Storm Castle ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tower",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Climb the tower, word ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "by word.",
+    "properties": []
+  }
+]

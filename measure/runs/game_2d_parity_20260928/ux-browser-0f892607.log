@@ -1,0 +1,21 @@
+Delta UX review in progress.
+HEAD confirmed at start: 0f892607bf4927f52d8b3a9cf9f18987152f751d.
+Product delta: one CSS declaration, flex-wrap: wrap on .levels. Read the previous audit and routed evidence.
+Vite URL: http://127.0.0.1:5584/. Chromium selector script through heavy-run: exit 0.
+All eight runs: 0px page and selector sideways overflow. All level label ranges stay within the chips. Pre-A1, A0 and A1 select on touch. A2 is disabled and does not select.
+320px: the row wraps A2 and moves the content below it down 48px. No new clipping occurs. The other three viewports have unchanged box geometry. All screenshots are readable and the action stays reachable by scrolling.
+UX1 withdrawn. UX2 through UX4 carry forward as nonblocking findings. No test of unchanged game behavior was repeated.
+Closed the audit browser and server. No remaining audit process. HEAD confirmed: 0f892607bf4927f52d8b3a9cf9f18987152f751d.
+Role gate: PASS. HEAD unchanged after gate.
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+commits: none
+tests_run: heavy-run Chromium delta selector review, 8 touch contexts at 4 viewports, exit 0; role gate PASS
+files_changed: ux-browser-0f892607.json and .log; ux-0f892607.mts and ux-0f892607/ evidence under measure/runs/game_2d_parity_20260928/
+plan_updates: none
+known_failures: none blocking; UX2 through UX4 remain nonblocking
+handoff: UX1 fixed. All enabled levels select. A2 is intentionally disabled. Phase acceptance can proceed.
+END_MEASURE_AGENT_RESULT

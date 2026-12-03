@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 4: Review",
+  "baseline_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "phase_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "role_base_sha": "d758bdcc778730ec57d225bdb85a8f046f173aa6",
+  "audited_head_sha": "d758bdcc778730ec57d225bdb85a8f046f173aa6",
+  "status": "pass",
+  "summary": "The UX pass at 0f892607 remains valid. The new commits change only documentation and Measure records. The fallback limits cite the correct screenshots.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "UX2 [Nit] ux-browser-review: Potion Rush is a portrait game. At 844x390 it correctly shows the existing rotation guard. After rotation to 390x844, the game loads but retains the landscape aspect ratio in a small central rectangle. See 844x390-potion-warden-orientation.png and 844x390-potion-warden.png. Rotation and resize are outside the preset and selector change.",
+    "UX3 [Nit] ux-browser-review: The selected look is not exposed as pressed or selected in the accessibility tree. The Phaser play screen exposes only an unnamed canvas. These are existing accessibility limits outside the changed look binding and backdrop logic.",
+    "UX4 [Nit] ux-browser-review: The no-WebGL2 missing-pack gate shows a device compatibility message rather than an asset delivery error. The selector and Back control remain usable. The gate message is outside the backdrop and preset change."
+  ],
+  "evidence": [
+    "HEAD is d758bdcc778730ec57d225bdb85a8f046f173aa6. Only c114150c and d758bdcc follow the passing UX review at 0f892607.",
+    "git diff --stat 0f892607..d758bdcc -- src tests scripts assets returns no paths. The full delta lists docs/apk-2d3d-program.md, spec.md, plan.md and generated status.md only. No unstaged change exists under src, tests, scripts, assets or docs.",
+    "Read the prior result ux-browser-0f892607.json, the spec and plan delta, and the Phase 4 strategy. No new browser run was requested. The prior browser URL was http://127.0.0.1:5584/; the server is stopped.",
+    "The previous review used eight touch contexts at four viewports. It found 0px page and selector horizontal overflow and 0px chip text overflow. Pre-A1, A0 and A1 selected correctly. A2 remained disabled. UX1 stays withdrawn.",
+    "docs/apk-2d3d-program.md:112-135 records the fallback limits. All eight named screenshot paths exist under measure/runs/game_2d_parity_20260928/. The champion and default frames support the cape and plume comparison. The warden and default frames show the stronger green and red contrast.",
+    "The Gryphon Patrol frame shows a small rider. The landscape-to-portrait Potion Rush frame shows the small central rectangle. The two 320px selector frames show the wrapped A2 chip. These citations match the earlier screenshot review.",
+    "The document records UX2 through UX4 as existing limits. The spec now states that the battle party keeps default looks, consistent with the implementation and prior Review C finding F3.",
+    "The previous evidence lists remain valid. This refresh adds no browser evidence and does not change the implementation. git diff --check 0f892607..d758bdcc passes.",
+    "The supplied Phase 4 UX role gate passed. HEAD remained d758bdcc778730ec57d225bdb85a8f046f173aa6 after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline 0f892607..d758bdcc",
+    "git diff --stat 0f892607..d758bdcc -- src tests scripts assets (empty)",
+    "git diff --stat 0f892607..d758bdcc",
+    "git diff 0f892607..d758bdcc -- docs/apk-2d3d-program.md measure/tracks/game_2d_parity_20260928/spec.md measure/tracks/game_2d_parity_20260928/plan.md",
+    "ls -l (the eight screenshot citations, all present)",
+    "git status --short -- src tests scripts assets docs (empty)",
+    "git diff --check 0f892607..d758bdcc (pass)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/2d-parity --role ux-browser-review --track game_2d_parity_20260928 --phase 'Phase 4: Review' --baseline 0f892607bf4927f52d8b3a9cf9f18987152f751d --result-file measure/runs/game_2d_parity_20260928/ux-browser-d758bdcc.json --log-file measure/runs/game_2d_parity_20260928/ux-browser-d758bdcc.log (PASS)",
+    "git rev-parse HEAD (unchanged)"
+  ],
+  "changed_files": [
+    "measure/runs/game_2d_parity_20260928/ux-browser-d758bdcc.json",
+    "measure/runs/game_2d_parity_20260928/ux-browser-d758bdcc.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-live-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-live-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-live-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-live-bottom.png",
+      "measure/runs/game_2d_parity_20260928/frames-p3/potion-rush-look-1280x720.png",
+      "measure/runs/game_2d_parity_20260928/frames-p3/potion-rush-default-1280x720.png",
+      "measure/runs/game_2d_parity_20260928/ux-a7ecbdee/390x844-potion-warden.png",
+      "measure/runs/game_2d_parity_20260928/ux-a7ecbdee/390x844-potion-default.png",
+      "measure/runs/game_2d_parity_20260928/ux-a7ecbdee/390x844-gryphon-warden.png",
+      "measure/runs/game_2d_parity_20260928/ux-a7ecbdee/844x390-potion-warden.png",
+      "measure/runs/game_2d_parity_20260928/frames-ux1/selector-still-320x568.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-live-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-live-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-live-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-live-ax.json"
+    ],
+    "interactions": [
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-interactions.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-interactions.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-interactions.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-interactions.json"
+    ]
+  }
+}

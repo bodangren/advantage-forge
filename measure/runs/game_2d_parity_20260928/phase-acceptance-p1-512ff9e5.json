@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 1: Design contract",
+  "baseline_sha": "4b73211c4fd376a5fe7c8a6637197848851b2ed3",
+  "phase_base_sha": "4b73211c4fd376a5fe7c8a6637197848851b2ed3",
+  "role_base_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "audited_head_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "status": "pass",
+  "summary": "The design contract task is complete. The records specify the scope, APIs, budgets, browser gate and fallback limits. Phase 3 and 4 have a separate regression gate failure.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matches the assigned SHA at entry and after the tests. Review A, Review C, adversarial and UX browser results all pass at that exact SHA. Review B is not applicable per plan.md:5-12.",
+    "git log and git diff 4b73211c..6340b869 show the design work, spec-review fixes and strategy. No product or test change is in this range.",
+    "plan.md:26-27 cites dc4de2f2 and eeb1e7e2. Both commits exist and change docs/apk-2d3d-program.md. The last spec review at 4a2c7e88 passes after the separate configuration and pure module fixes.",
+    "spec.md:24-59 and docs/apk-2d3d-program.md:62-113 agree at audited HEAD: Forge demo, 20 shownHero games, default battle party, host preset bindings, selector only, separate browser config and stable saved setting. The Phase 4 spec correction resolves the former party inconsistency.",
+    "A5: no Phase 1 test-pass claim. A6: the registry diff only sets the track to in_progress. It does not claim any finding is resolved.",
+    "The shared current-HEAD unit gate passes 100 tests. The browser gate passes 11 tests. These confirm the design can be tested as specified; Phase 1 itself has no PROJECT_TESTS requirement.",
+    "The supplied phase-acceptance role gate returns PASS. The final HEAD is unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD 4b73211c",
+    "git log --oneline 4b73211c..HEAD",
+    "git diff --stat 4b73211c..6340b869",
+    "git diff 4b73211c..6340b869 -- measure/tracks.md",
+    "git diff --check 4b73211c..HEAD (exit 0)",
+    "measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 1: Design contract' with supplied paths, repo and baseline (exit 0)"
+  ],
+  "changed_files": ["measure/runs/game_2d_parity_20260928/phase-acceptance-p1-512ff9e5.json", "measure/runs/game_2d_parity_20260928/phase-acceptance-p1-512ff9e5.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "phase_base_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "role_base_sha": "11bd93a11d9b8e5be34965f610fd5b4613c74e7e",
+  "audited_head_sha": "11bd93a11d9b8e5be34965f610fd5b4613c74e7e",
+  "status": "pass",
+  "summary": "The remediation closes the two blockers and strengthens the fallback and budget tests. All 99 unit tests pass. The product is unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-a: The type result is now correct in plan.md:130-139. The Phase 3 PROJECT_TESTS result remains absent from the supplied logs. Run and record that closeout gate before acceptance."
+  ],
+  "evidence": [
+    "HEAD matches 11bd93a11d9b8e5be34965f610fd5b4613c74e7e at entry and after the unit tests. The Phase 3 base remains ab06749fdc0b1c095a34f8c9b9aff6549c3554c1.",
+    "The exact Phase 3 diff has 62 files. The remediation diff from 7707bc68 has four test files and plan.md only; git diff --stat 7707bc68..11bd93a1 -- src scripts assets is empty. The prior product and caller inspection remains valid.",
+    "F1 closed: tests/apk3d/hero-2d-wiring.test.ts:94-114 isolates heroSheet and requires its preset key, binding check, fallback, and texture and animation call sites. M10's default-only body fails the first body assertion. BR6b at tests/host/selector-2d.browser.test.ts:230-253 repeats the isolated check before its unchanged request assertions.",
+    "F2 closed: tests/apk3d/hero-2d-wiring.test.ts:127-142 isolates the presetIds and needed initializers. Removing the presetIds spread from the latter makes the named assertion fail, even when the declaration remains in the file.",
+    "F3 closed: tests/apk3d/preset-sprite-key.test.ts:249-281 adds an actual trap file and binding, retains the default texture check, and checks the animation queries. Removing the default guard now selects the trap file and fails.",
+    "F4 closed: tests/apk3d/sprite-2d-budget.test.ts:222-275 includes shared files, requires a nonempty preset set, checks missing ids, and reports the combined bytes and margin. The Red log records a negative margin of 655449 for the budget mutation. The plan lists positive margins for all 20 games.",
+    "F5 closed: plan.md:127-138 records that original M15 is vacuous and replaces it with M15-prime. Without the go() class toggle at src/host/main.ts:278, the first positive backdrop assertion in BR4 fails. The original mutation leaves that behavior intact.",
+    "F6 partly closed: plan.md:130-139 records correction 7707bc68 and the current compiler result of 53 errors, zero owned. The separate PROJECT_TESTS result remains a closeout item.",
+    "The Red log records isolated mutation failures for M10, M11, M5, the shared-inclusive budget case, and M15-prime. The strengthened assertions and the reported failure sites agree on inspection. The log also records the original M15 pass. No mutation was repeated or worktree changed by this role.",
+    "No required assertion was removed without a stronger replacement. The W1 checks now target the rendering path rather than unrelated calls; the other tests retain their prior checks or add checks.",
+    "Five independent unit runs at the audited HEAD pass: W 41, P 9, B 3, R 41, L 5, total 99. The Red log records seven browser tests passing, and tsc 53 total, zero owned. I did not rerun the browser or compiler.",
+    "git diff --check ab06749f..11bd93a1 reports no errors. No new framework scripts or registry changes require a framework-wide audit."
+  ],
+  "commands": [
+    "git rev-parse HEAD ab06749f 7707bc68 6340b869",
+    "git diff --stat 7707bc68..11bd93a1 -- src scripts assets",
+    "git diff 7707bc68..11bd93a1",
+    "git diff --stat ab06749f..11bd93a1",
+    "git log --oneline 7707bc68..11bd93a1",
+    "cat measure/runs/game_2d_parity_20260928/red-p3-fix1.log",
+    "rg -n 'PROJECT_TESTS|M15-prime|M15|Red fix round 1' measure/tracks/game_2d_parity_20260928/{plan.md,test-strategy.md} measure/runs/game_2d_parity_20260928/*.log",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/hero-2d-wiring.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/preset-sprite-key.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/sprite-2d-budget.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/hero-2d-roster.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/host/edition-2d-preset.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "git diff --check ab06749f..11bd93a1",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "tests/apk3d/hero-2d-wiring.test.ts",
+    "tests/apk3d/preset-sprite-key.test.ts",
+    "tests/apk3d/sprite-2d-budget.test.ts",
+    "tests/host/selector-2d.browser.test.ts",
+    "measure/tracks/game_2d_parity_20260928/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "git diff --stat 7707bc68..11bd93a1 -- src scripts assets is empty, so the reviewed product remains unchanged."},
+    {"axis": "test_meaning", "score": 4, "evidence": "W1 and W2 now isolate their relevant code, and the Red log records the named mutation failures."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 7707bc68..11bd93a1 lists only the four assigned tests and plan.md."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Five independent unit runs pass with 99 tests, but PROJECT_TESTS remains a separate closeout item."}
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "role": "RootWebArea",
+    "name": "Chibi Quest: Monster Encounters",
+    "properties": [
+      [
+        "focusable",
+        true
+      ],
+      [
+        "focused",
+        true
+      ],
+      [
+        "url",
+        "http://127.0.0.1:5584/?qc=1&renderer=phaser#/play/gryphon-patrol/mias-balloon-animals"
+      ]
+    ]
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "Canvas",
+    "name": "",
+    "properties": []
+  }
+]

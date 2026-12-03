@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "phase_base_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "role_base_sha": "11bd93a11d9b8e5be34965f610fd5b4613c74e7e",
+  "audited_head_sha": "11bd93a11d9b8e5be34965f610fd5b4613c74e7e",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The earlier API and UX verdict remains valid. The budget test now checks the combined load. F2 is closed; F1 and F3 remain Phase 4 items.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: The champion knight looks almost identical to the default knight at both sizes (src/games/potion-rush/view2d/game.ts:178; frames-p3/potion-rush-{default,look}-*.png). The cape and plume have a subtle color difference. A student may not notice it during play. Phase 4 should compare a more distinct preset with the same seed and record the limit.",
+    "F3 [Nit] review-c: spec.md:39-41 says the three party heroes wear looks[hero], but docs/apk-2d3d-program.md:66-69 and plan.md:84-87 specify default party looks. The implementation follows the Phase 3 plan and leaves stage2d.ts unchanged. Clarify the spec when Phase 4 documents fallback limits."
+  ],
+  "evidence": [
+    "git rev-parse HEAD ab06749f confirms the assigned revisions. git diff --stat 7707bc68..11bd93a1 -- src returns no paths. The full delta contains four test files and plan.md.",
+    "The full phase source diff still contains the same 44 files. test-strategy.md:168-176 makes Review C applicable. The source and frames reviewed in review-c-7707bc68.json remain unchanged.",
+    "F2 withdrawn: tests/apk3d/sprite-2d-budget.test.ts:220-239,252-270 now sums all shared files, the chosen hero's default clips, and the largest complete preset set. It checks each file resolves and each total stays within the budget. This bounds the actual load conservatively.",
+    "plan.md:137-147 records positive margins for all 20 games. The smallest recorded absolute margin is Sorcerer Ziggurat at 1,949,575 bytes of spare capacity under its 3 MB budget. Potion Rush has 2,094,047 bytes of spare capacity under its 4 MB budget. No selected-look case is close to its budget.",
+    "red-p3-fix1.log:10-13 records the budget breakage proof at 1,046,778 bytes and the passing 99 unit tests, 7 browser tests, and zero owned type errors. No independent test execution was requested.",
+    "F1 and F3 carry forward unchanged to Phase 4 per the brief. They do not prevent Phase 3 acceptance.",
+    "The supplied role gate returns PASS: review-c gate passed. The subsequent git rev-parse HEAD confirms 11bd93a11d9b8e5be34965f610fd5b4613c74e7e."
+  ],
+  "commands": [
+    "git rev-parse HEAD ab06749f",
+    "git diff --stat 7707bc68..11bd93a1 -- src (empty)",
+    "git diff --stat 7707bc68..11bd93a1",
+    "git log --oneline 7707bc68..11bd93a1",
+    "git diff 7707bc68..11bd93a1 -- tests/apk3d/sprite-2d-budget.test.ts measure/tracks/game_2d_parity_20260928/plan.md",
+    "git diff --stat ab06749f..11bd93a1 -- src",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/2d-parity --role review-c --track game_2d_parity_20260928 --phase \"Phase 3: Implementation\" --baseline ab06749fdc0b1c095a34f8c9b9aff6549c3554c1 --result-file measure/runs/game_2d_parity_20260928/review-c-11bd93a1.json --log-file measure/runs/game_2d_parity_20260928/review-c-11bd93a1.log (PASS)",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "measure/tracks/game_2d_parity_20260928/plan.md",
+    "tests/apk3d/hero-2d-wiring.test.ts",
+    "tests/apk3d/preset-sprite-key.test.ts",
+    "tests/apk3d/sprite-2d-budget.test.ts",
+    "tests/host/selector-2d.browser.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "git diff --stat 7707bc68..11bd93a1 -- src returns no paths, so the prior source verdict remains valid."},
+    {"axis": "test_meaning", "score": 5, "evidence": "red-p3-fix1.log:11 records a budget breakage proof that the old formula did not detect."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 7707bc68..11bd93a1 lists only four test files and the plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "plan.md:137-147 records the per-game margins and red-p3-fix1.log:13 records the gate results."}
+  ]
+}

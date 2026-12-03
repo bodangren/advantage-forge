@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 2: Tests",
+  "baseline_sha": "6340b8691ae3a64234b4792352f177debac40a31",
+  "phase_base_sha": "6340b8691ae3a64234b4792352f177debac40a31",
+  "role_base_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "audited_head_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "status": "pass",
+  "summary": "All seven test tasks have commits and proof. Current tests are green, including the browser tests in isolation. The later implementation regression is not a Phase 2 defect.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matches the assigned SHA. All four prerequisite results target it and pass. Review B is not applicable per plan.md:5-12.",
+    "Exact Red range 6340b869..ab06749f changes six tests, the two planned vitest configs, plan and generated status only. The harness exception is recorded at plan.md:80.",
+    "red-p2.log and plan.md:31-78 agree on the named intentional failure rows and exit codes: P1/P4, W1/W2, R1/R2 and unresolved L import at 1ff6f34; B1/B2 pass with a budget breakage proof at 03c1f47; five browser rows fail and BR1/BR3 pass at 11f0a34. All cited commits exist.",
+    "A5: historical Red gate claims match the logs. H1/H2 current behavior is confirmed by the aggregate JSON reports which contain no browser file, and the separate browser run that collects and passes exactly one file.",
+    "W0 and R0 assert labeled integer counts and use real files. L1 compares exact keys and counts; P tests compare actual texture and animation keys. W, R and B are artifact tests, not live proof. BR6a now measures actual cartridge bindings and the live Phaser sprite.",
+    "No skip, todo, intentional failure, or track-document dependency is in the new tests. The current 6-file unit gate exits 0 (100 passed); the browser file alone exits 0 (11 passed).",
+    "The later Red corrections and adversarial commit close the prior mutation gaps. The adversarial result at 512ff9e5 carries all M1-M19 checks with the recorded M15-prime substitution. The 320px Red pins fail before 465ae6de and pass now.",
+    "The strategy does not require PROJECT_TESTS in Phase 2, which intentionally held red tests. The later project regression is assigned to Phase 3 and Phase 4.",
+    "The supplied phase-acceptance role gate returns PASS. The final HEAD is unchanged."
+  ],
+  "commands": [
+    "git diff --stat 6340b869..ab06749f",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/preset-sprite-key.test.ts tests/apk3d/hero-2d-wiring.test.ts tests/apk3d/hero-2d-roster.test.ts tests/host/edition-2d-preset.test.ts tests/apk3d/sprite-2d-budget.test.ts tests/apk3d/vitest-harness.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/selector-2d.browser.test.ts --maxWorkers=1' (exit 0)",
+    "git rev-parse HEAD",
+    "measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 2: Tests' with supplied paths, repo and baseline (exit 0)"
+  ],
+  "changed_files": ["measure/runs/game_2d_parity_20260928/phase-acceptance-p2-512ff9e5.json", "measure/runs/game_2d_parity_20260928/phase-acceptance-p2-512ff9e5.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

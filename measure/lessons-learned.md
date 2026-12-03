@@ -39,7 +39,7 @@ Keep this working memory within 50 lines. Evidence links retain the detailed his
 - A blind a/b trial of maker routes on simple props found Hy4 Flash the winner of 2 of 3 assets at the 7.0 bar, with 2 of 3 passes at try 1. The miss was a floating slab in a stacked-cloth prop. Give stacked props an explicit contact rule.
 
 ## Planning practices
-- Start status discovery at the Measure index. Map existing plans and every catalog row to an owning track. Preserve historical delivery evidence without inventing past estimates, tests, or approvals. Update the plan, metadata, registry, debt, and lessons before closing a track. Keep generated facts separate from design intent and acceptance judgments.
+- Start status discovery at the Measure index. Map existing plans and every catalog row to an owning track. Preserve historical delivery evidence without inventing past estimates, tests, or approvals. Update the plan, metadata, registry, debt, and lessons before closing a track. Keep generated facts separate from design intent and acceptance judgments. After the archive move, repair every local link to the old track path; the doctor checks them.
 
 ## Evidence
 

@@ -1,0 +1,134 @@
+[
+  {
+    "role": "RootWebArea",
+    "name": "Chibi Quest: Monster Encounters",
+    "properties": [
+      [
+        "focusable",
+        true
+      ],
+      [
+        "focused",
+        true
+      ],
+      [
+        "url",
+        "http://127.0.0.1:5584/?qc=1#/play/potion-rush/mias-balloon-animals"
+      ]
+    ]
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "This device is not supported for this game",
+    "properties": [
+      [
+        "level",
+        2
+      ]
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "button",
+    "name": "Back",
+    "properties": [
+      [
+        "invalid",
+        "false"
+      ],
+      [
+        "focusable",
+        true
+      ]
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "This device is not supported for this game",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Try this game on a newer phone, a tablet, or a computer. You can still read the story here.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "The browser cannot draw 3D graphics (WebGL 2).",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Back",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "This device is not ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "supported for this ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "game",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Try this game on a newer phone, a tablet, ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "or a computer. You can still read the story ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "here.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "The browser cannot draw 3D graphics (WebGL ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "2).",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Back",
+    "properties": []
+  }
+]

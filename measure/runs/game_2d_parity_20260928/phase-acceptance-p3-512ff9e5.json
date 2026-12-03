@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "phase_base_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "role_base_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "audited_head_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "status": "fail",
+  "summary": "The delivered behavior passes its tests, but two project regression tests fail because the track moved three old-browser helper calls. The same file passes at the base commit.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: tests/old-browser/index-math.test.ts:247-302,315-317,348-373 pins three helper call lines that 49a8c146 moved. Dragon Rider 591 becomes 599; Spellweavers Run 311 and 429 become 319 and 437. The aggregate suite fails both the site check and its independent breakage proof. The exact same file passes 5/5 at 4b73211c. Rationale: the Phase 3 PROJECT_TESTS gate fails on files this track changed, not on unrelated worktree output. Red must update the guard to locate the intended calls without losing its independent breakage proof."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] phase-acceptance: The remaining 57 aggregate failures are outside the product change. They need the existing output fixtures and sibling heavy runner, or their own track's remediation. The project-wide gate is not green."
+  ],
+  "evidence": [
+    "HEAD matches the immutable SHA at entry and after commands. Review A/C, adversarial and UX review pass at that SHA. The earlier a7ecbdee test-only commit and later UX correction are included in the current prerequisite results.",
+    "plan.md:84-90 and 30bdde74 list six heroes in 20 manifests. R0/R1/R2 and budget pass. Shared battle stage is unchanged. The exact Phase 3 product diff plus later UX1 fix has no changes to assets, scripts or storytime code.",
+    "plan.md:91-102 and 49a8c146/701fa75a: Actor2D.fileOf checks edition.bindings for each clip; play, clipSeconds and refresh use it. The pure presetBindings selects required clips and sheetBindings filters missing files. edition2dOf merges extras only without PAGE_AVATAR. All 20 views add preset ids and strip @ before the roster check; 15 use preset: look and five use heroSheet. W/R/B are artifact checks; BR6a observes actual render texture and exact bindings.",
+    "plan.md:103-116 and ffbfa7c4/701fa75a: main.ts:92-98 resolves the static image URL and toggles only without stage. go() and startGame() remove it outside the selector. host.css:34-38 covers and centers the image. BR2/BR4/BR5 cover live, absent pack, and absent image behavior. BR1/BR3 and renderer-setting regression cover the setting.",
+    "Current track unit gate exit 0: 6 files, 100 tests. Browser gate exit 0: 1 file, 11 tests. tsc exit 2 with 53 total errors, none in a file changed by the track. No worktree browser process remained.",
+    "A5: green-p3.log records the historical gate counts at 701fa75a, and later red-p2-tsc.log restores 53 errors. Current plan does not claim PROJECT_TESTS passed.",
+    "PROJECT_TESTS split matches configured default collection: part a tests/apk3d tests/host exit 0 (44 files, 659 passed, 2 skipped); part b tests/games exit 0 (134 files, 2169 passed); part c all other paths under tests exit 1 (102 files, 982 passed, 59 failed, 28 skipped; 24 failing files). None collected a browser file. Exact reports: suite-512ff9e5-{a,b,c}.json.",
+    "Part c, track-caused: old-browser/index-math.test.ts (2). Exact diff proves line movement (+8) and helper contents unchanged. Detached 4b73211c same file exit 0, 5/5 tests. Base worktree removed and pruned.",
+    "Part c, unrelated missing out/ fixture or generated output: mom-kim-sheet.adversarial-r2 (2), mom-kim-sheet.adversarial-r3 (1), mom-kim-sheet.adversarial (5), mom-kim-sheet (8), preset-colour (1), proportion-cast-options (6), sprout-child-base (3), sprout-dad-kim (2), sprout-grandma-kim (2), sprout-grandpa-kim (2), sprout-lily-kim (1), sprout-mom-kim (2), sprout-tom-kim (1), storytime-card-specs (1), storytime-cover-specs (1), storytime-family-word-specs (1), storytime-u2-family-words (2), storytime-u2-specs (2). Each name denotes the tests/<name>.test.ts file. Reports show ENOENT, not-built output, or absent reference. The proportion-cast-options base run also fails with absent render files and absent base-local tsx; this run does not establish identical failure signatures. Its destination check uses the same unchanged script and absent asset.",
+    "Part c, unrelated sibling runner/output: render-options.adversarial-r2 (1), render-options.adversarial-r3 (2), render-options (8), render-options.validation-r2 (2), render-options.validation (1). The test files compute ../advantage-pr/scripts/jobs/heavy-run.sh relative to the worktree; this path does not exist. Their output and spawn checks therefore fail. No track diff changes the CLI, render scripts or those tests.",
+    "The UX review evidence at all four viewports is present. The current 320x568 still frame shows the complete wrapped level row, and the 390x844 warden and default Potion Rush frames visibly differ. This supports the acceptance criteria, independent of the failing old-browser gate.",
+    "The supplied role gate exits 1 with F1 as expected. The role gate checks the audit status and phase markers; it does not rerun PROJECT_TESTS. The final HEAD remains unchanged, and no tracked file is modified."
+  ],
+  "commands": [
+    "git diff --stat ab06749f..HEAD",
+    "git diff 4b73211c..HEAD -- src/apk3d/view2d/actor.ts src/host/main.ts src/host/edition-2d.ts src/host/host.css",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1100 node_modules/.bin/vitest run tests/apk3d tests/host --maxWorkers=1 --reporter=json --outputFile=measure/runs/game_2d_parity_20260928/suite-512ff9e5-a.json' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1100 node_modules/.bin/vitest run tests/games --maxWorkers=1 --reporter=json --outputFile=measure/runs/game_2d_parity_20260928/suite-512ff9e5-b.json' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1100 node_modules/.bin/vitest run tests --exclude \"tests/apk3d/**\" --exclude \"tests/host/**\" --exclude \"tests/games/**\" --exclude \"**/*.browser.test.ts\" --maxWorkers=1 --reporter=json --outputFile=measure/runs/game_2d_parity_20260928/suite-512ff9e5-c.json' (exit 1)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node node_modules/typescript/bin/tsc --noEmit' (exit 2; 53 unowned errors)",
+    "git worktree add --detach measure/runs/game_2d_parity_20260928/base-check 4b73211c",
+    "In base-check: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 /home/daniebo/Desktop/forge-worktrees/2d-parity/node_modules/.bin/vitest run tests/old-browser/index-math.test.ts --maxWorkers=1' (exit 0; 5 passed)",
+    "In base-check: same wrapper, tests/proportion-cast-options.test.ts alone (exit 1; 7 failed, 14 passed, missing base-local tsx and output)",
+    "git worktree remove measure/runs/game_2d_parity_20260928/base-check; git worktree prune",
+    "git diff --check 4b73211c..HEAD; git rev-parse HEAD",
+    "measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 3: Implementation' with supplied paths, repo and baseline (exit 1; F1)"
+  ],
+  "changed_files": ["measure/runs/game_2d_parity_20260928/phase-acceptance-p3-512ff9e5.json", "measure/runs/game_2d_parity_20260928/phase-acceptance-p3-512ff9e5.log", "measure/runs/game_2d_parity_20260928/suite-512ff9e5-a.json", "measure/runs/game_2d_parity_20260928/suite-512ff9e5-b.json", "measure/runs/game_2d_parity_20260928/suite-512ff9e5-c.json"],
+  "test_strategy_violations": ["PROJECT_TESTS has two track-caused failures in tests/old-browser/index-math.test.ts."],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The 100 unit and 11 browser tests pass, but the project regression guard is broken."},
+    {"axis":"test_meaning","score":4,"evidence":"BR6a observes actual sprite texture and bindings; old-browser/index-math.test.ts pins stale line numbers."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 4b73211c..HEAD changes the 20 planned manifests and views, actor, host, harness, tests and records."},
+    {"axis":"evidence_quality","score":4,"evidence":"Three suite reports and the detached base run establish the track-caused failure."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"Review A F6 explicitly identifies the missing full gate; the aggregate run now identifies its blocker."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"The UX1 320px pin passes and the current screenshot shows the wrapped row."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"The current 100 unit and 11 browser tests pass the strengthened mutation checks' positive cases."}
+  ]
+}

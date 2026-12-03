@@ -1,0 +1,755 @@
+{
+  "no-webgl2": {
+    "backdrop": "url(\"http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png\")",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "items": [
+      {
+        "s": ".selector",
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844,
+        "scroll": [
+          390,
+          898
+        ],
+        "client": [
+          390,
+          844
+        ],
+        "overflow": "auto"
+      },
+      {
+        "s": ".brand",
+        "x": 0,
+        "y": 14,
+        "w": 390,
+        "h": 66.75,
+        "right": 390,
+        "bottom": 80.75,
+        "scroll": [
+          390,
+          67
+        ],
+        "client": [
+          390,
+          67
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".sheet",
+        "x": 0,
+        "y": 92.75,
+        "w": 390,
+        "h": 805.359375,
+        "right": 390,
+        "bottom": 898.109375,
+        "scroll": [
+          384,
+          802
+        ],
+        "client": [
+          384,
+          802
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".levels",
+        "x": 19,
+        "y": 247.75,
+        "w": 352,
+        "h": 44,
+        "right": 371,
+        "bottom": 291.75,
+        "scroll": [
+          352,
+          44
+        ],
+        "client": [
+          352,
+          44
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".heroes",
+        "x": 19,
+        "y": 109.75,
+        "w": 352,
+        "h": 86,
+        "right": 371,
+        "bottom": 195.75,
+        "scroll": [
+          352,
+          86
+        ],
+        "client": [
+          352,
+          86
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".looks",
+        "x": 19,
+        "y": 201.75,
+        "w": 352,
+        "h": 46,
+        "right": 371,
+        "bottom": 247.75,
+        "scroll": [
+          352,
+          46
+        ],
+        "client": [
+          352,
+          46
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": "[data-stories]",
+        "x": 19,
+        "y": 332.75,
+        "w": 352,
+        "h": 180.015625,
+        "right": 371,
+        "bottom": 512.765625,
+        "scroll": [
+          352,
+          180
+        ],
+        "client": [
+          352,
+          180
+        ],
+        "overflow": "auto"
+      },
+      {
+        "s": "[data-games]",
+        "x": 19,
+        "y": 553.765625,
+        "w": 352,
+        "h": 171.34375,
+        "right": 371,
+        "bottom": 725.109375,
+        "scroll": [
+          3996,
+          171
+        ],
+        "client": [
+          352,
+          171
+        ],
+        "overflow": "auto"
+      },
+      {
+        "s": "[data-flat]",
+        "x": 101,
+        "y": 766.109375,
+        "w": 22,
+        "h": 22,
+        "right": 123,
+        "bottom": 788.109375,
+        "scroll": [
+          22,
+          22
+        ],
+        "client": [
+          22,
+          22
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": "[data-read]",
+        "x": 19,
+        "y": 801.109375,
+        "w": 352,
+        "h": 58,
+        "right": 371,
+        "bottom": 859.109375,
+        "scroll": [
+          346,
+          52
+        ],
+        "client": [
+          346,
+          52
+        ],
+        "overflow": "visible"
+      }
+    ],
+    "levelChips": [
+      {
+        "text": "Pre-A1",
+        "x": 63,
+        "y": 249.75,
+        "w": 80,
+        "h": 40,
+        "right": 143,
+        "bottom": 289.75
+      },
+      {
+        "text": "A0",
+        "x": 151,
+        "y": 249.75,
+        "w": 58,
+        "h": 40,
+        "right": 209,
+        "bottom": 289.75
+      },
+      {
+        "text": "A1",
+        "x": 217,
+        "y": 249.75,
+        "w": 58,
+        "h": 40,
+        "right": 275,
+        "bottom": 289.75
+      },
+      {
+        "text": "A2\nComing soon",
+        "x": 283,
+        "y": 247.75,
+        "w": 85,
+        "h": 44,
+        "right": 368,
+        "bottom": 291.75
+      }
+    ],
+    "selectedLook": "warden",
+    "selectedGame": "🧪\nPotion Rush\nBrew sentences for busy customers."
+  },
+  "keyboard-toggle": {
+    "backdrop": "url(\"http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png\")",
+    "flat": true,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "checked": true
+  },
+  "reload-after-toggle": {
+    "backdrop": "url(\"http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png\")",
+    "flat": true,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "checked": true
+  },
+  "touch-toggle": {
+    "backdrop": "url(\"http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png\")",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "checked": false
+  },
+  "forced-selector": {
+    "backdrop": "url(\"http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png\")",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "checked": false
+  },
+  "potion-warden-briefing": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "play",
+      "game": "potion-rush",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "potion-warden": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": "phaser",
+    "route": {
+      "name": "play",
+      "game": "potion-rush",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "no-webgl2-requests-errors": {
+    "requests": [
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/sprites/knight/presets/warden/idle.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/sprites/knight/presets/warden/walk.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/sprites/knight/presets/warden/attack2.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/sprites/knight/presets/warden/victory.png"
+      ]
+    ],
+    "errors": []
+  },
+  "webgl2": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": true,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "items": [
+      {
+        "s": ".selector",
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844,
+        "scroll": [
+          390,
+          898
+        ],
+        "client": [
+          390,
+          844
+        ],
+        "overflow": "auto"
+      },
+      {
+        "s": ".brand",
+        "x": 0,
+        "y": 14,
+        "w": 390,
+        "h": 66.75,
+        "right": 390,
+        "bottom": 80.75,
+        "scroll": [
+          390,
+          67
+        ],
+        "client": [
+          390,
+          67
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".sheet",
+        "x": 0,
+        "y": 92.75,
+        "w": 390,
+        "h": 805.359375,
+        "right": 390,
+        "bottom": 898.109375,
+        "scroll": [
+          384,
+          802
+        ],
+        "client": [
+          384,
+          802
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".levels",
+        "x": 19,
+        "y": 247.75,
+        "w": 352,
+        "h": 44,
+        "right": 371,
+        "bottom": 291.75,
+        "scroll": [
+          352,
+          44
+        ],
+        "client": [
+          352,
+          44
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".heroes",
+        "x": 19,
+        "y": 109.75,
+        "w": 352,
+        "h": 86,
+        "right": 371,
+        "bottom": 195.75,
+        "scroll": [
+          352,
+          86
+        ],
+        "client": [
+          352,
+          86
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": ".looks",
+        "x": 19,
+        "y": 201.75,
+        "w": 352,
+        "h": 46,
+        "right": 371,
+        "bottom": 247.75,
+        "scroll": [
+          352,
+          46
+        ],
+        "client": [
+          352,
+          46
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": "[data-stories]",
+        "x": 19,
+        "y": 332.75,
+        "w": 352,
+        "h": 180.015625,
+        "right": 371,
+        "bottom": 512.765625,
+        "scroll": [
+          352,
+          180
+        ],
+        "client": [
+          352,
+          180
+        ],
+        "overflow": "auto"
+      },
+      {
+        "s": "[data-games]",
+        "x": 19,
+        "y": 553.765625,
+        "w": 352,
+        "h": 171.34375,
+        "right": 371,
+        "bottom": 725.109375,
+        "scroll": [
+          3996,
+          171
+        ],
+        "client": [
+          352,
+          171
+        ],
+        "overflow": "auto"
+      },
+      {
+        "s": "[data-flat]",
+        "x": 101,
+        "y": 766.109375,
+        "w": 22,
+        "h": 22,
+        "right": 123,
+        "bottom": 788.109375,
+        "scroll": [
+          22,
+          22
+        ],
+        "client": [
+          22,
+          22
+        ],
+        "overflow": "visible"
+      },
+      {
+        "s": "[data-read]",
+        "x": 19,
+        "y": 801.109375,
+        "w": 352,
+        "h": 58,
+        "right": 371,
+        "bottom": 859.109375,
+        "scroll": [
+          346,
+          52
+        ],
+        "client": [
+          346,
+          52
+        ],
+        "overflow": "visible"
+      }
+    ],
+    "levelChips": [
+      {
+        "text": "Pre-A1",
+        "x": 63,
+        "y": 249.75,
+        "w": 80,
+        "h": 40,
+        "right": 143,
+        "bottom": 289.75
+      },
+      {
+        "text": "A0",
+        "x": 151,
+        "y": 249.75,
+        "w": 58,
+        "h": 40,
+        "right": 209,
+        "bottom": 289.75
+      },
+      {
+        "text": "A1",
+        "x": 217,
+        "y": 249.75,
+        "w": 58,
+        "h": 40,
+        "right": 275,
+        "bottom": 289.75
+      },
+      {
+        "text": "A2\nComing soon",
+        "x": 283,
+        "y": 247.75,
+        "w": 85,
+        "h": 44,
+        "right": 368,
+        "bottom": 291.75
+      }
+    ],
+    "selectedLook": "warden",
+    "selectedGame": "🧪\nPotion Rush\nBrew sentences for busy customers."
+  },
+  "live-touch-toggle": {
+    "backdrop": "none",
+    "flat": true,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": true,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "checked": true
+  },
+  "live-forced-selector": {
+    "backdrop": "none",
+    "flat": true,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": true,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "checked": true
+  },
+  "live-restored-selector": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": true,
+    "renderer": null,
+    "route": {
+      "name": "select"
+    },
+    "checked": false
+  },
+  "potion-default-briefing": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "default"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "play",
+      "game": "potion-rush",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "potion-default": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "default"
+    },
+    "stage": false,
+    "renderer": "phaser",
+    "route": {
+      "name": "play",
+      "game": "potion-rush",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "potion-default-requests-errors": {
+    "requests": [],
+    "errors": []
+  },
+  "gryphon-warden-briefing": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "play",
+      "game": "gryphon-patrol",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "gryphon-warden": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": "phaser",
+    "route": {
+      "name": "play",
+      "game": "gryphon-patrol",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "gryphon-warden-requests-errors": {
+    "requests": [
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/sprites/knight/presets/warden/idle.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/sprites/knight/presets/warden/victory.png"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/sprites/knight/presets/warden/hit.png"
+      ]
+    ],
+    "errors": []
+  },
+  "gryphon-default-briefing": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "default"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "play",
+      "game": "gryphon-patrol",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "gryphon-default": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "default"
+    },
+    "stage": false,
+    "renderer": "phaser",
+    "route": {
+      "name": "play",
+      "game": "gryphon-patrol",
+      "story": "mias-balloon-animals"
+    }
+  },
+  "gryphon-default-requests-errors": {
+    "requests": [],
+    "errors": []
+  },
+  "missing-assets": {
+    "backdrop": "none",
+    "flat": false,
+    "choice": {
+      "knight": "warden"
+    },
+    "stage": false,
+    "renderer": null,
+    "route": {
+      "name": "play",
+      "game": "potion-rush",
+      "story": "mias-balloon-animals"
+    },
+    "text": "📵\nThis device is not supported for this game\n\nTry this game on a newer phone, a tablet, or a computer. You can still read the story here.\n\nThe browser cannot draw 3D graphics (WebGL 2).\n\nBack",
+    "errors": []
+  }
+}

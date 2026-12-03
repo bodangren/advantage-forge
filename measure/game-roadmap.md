@@ -31,7 +31,7 @@ The 3D model pack generator was missing at the audit. Games loaded 87 simplified
 | Devourer Slime | [game_devourer_slime_port_20260928](./tracks/game_devourer_slime_port_20260928/) | Built locally and tested (audit 2026-10-03) | Ported (`e9d4e8f1b`, 2026-10-03); phone QC 2026-10-04. Open: real device check, pull request. |
 | Hero vs. Zombie | [game_hero_vs_zombie_port_20260928](./tracks/game_hero_vs_zombie_port_20260928/) | Built locally and tested (audit 2026-10-03) | Ported (`e9d4e8f1b`, 2026-10-03); phone QC 2026-10-04. Open: real device check, pull request. |
 
-[2D look and lobby parity](./tracks/game_2d_parity_20260928/) records fallback limits. [Thai content review](./tracks/game_thai_localization_20260928/) tracks generated gloss approval.
+[2D look and lobby parity](./archive/game_2d_parity_20260928/) records fallback limits. [Thai content review](./tracks/game_thai_localization_20260928/) tracks generated gloss approval.
 
 ## Legacy rewrites
 

@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: game_2d_parity_20260928
+phase: Phase 4: Review
+commits: none
+tests_run: shared current-HEAD unit, browser, tsc and split project gates; PROJECT_TESTS exits 1
+files_changed: phase-acceptance-p4-512ff9e5.json and .log
+plan_updates: none
+known_failures: shared old-browser regression blocker; 57 unrelated project failures; recorded structural doctor errors
+handoff: Route F1 once to Red. Correct stale plan wording at closeout. Rerun acceptance after the regression fix.
+END_MEASURE_AGENT_RESULT
+Role gate: FAIL (exit 1, F1). HEAD unchanged.

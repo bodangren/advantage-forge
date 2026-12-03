@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "phase_base_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "role_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "audited_head_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "status": "pass",
+  "summary": "UX1 is fixed in both presentations at all four touch viewports. All enabled level chips select correctly. No new clipping or sideways overflow occurs.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "UX2 [Nit] ux-browser-review: Potion Rush is a portrait game. At 844x390 it correctly shows the existing rotation guard. After rotation to 390x844, the game loads but retains the landscape aspect ratio in a small central rectangle. See 844x390-potion-warden-orientation.png and 844x390-potion-warden.png. Rotation and resize are outside the preset and selector change.",
+    "UX3 [Nit] ux-browser-review: The selected look is not exposed as pressed or selected in the accessibility tree. The Phaser play screen exposes only an unnamed canvas. These are existing accessibility limits outside the changed look binding and backdrop logic.",
+    "UX4 [Nit] ux-browser-review: The no-WebGL2 missing-pack gate shows a device compatibility message rather than an asset delivery error. The selector and Back control remain usable. The gate message is outside the backdrop and preset change."
+  ],
+  "evidence": [
+    "HEAD matches 0f892607bf4927f52d8b3a9cf9f18987152f751d at the start and after the browser check. Read the spec, strategy, plan delta, Green log, and previous audit.",
+    "The exact product delta from a7ecbdee is one line in src/host/host.css, flex-wrap: wrap on .levels. No game logic, preset binding, or renderer code changed.",
+    "PROJECT_DEV_URL was unset at entry. Vite served the real demo at http://127.0.0.1:5584/ with no watcher through heavy-run.",
+    "UX1 withdrawn: At each of the eight viewport and presentation combinations, page and selector horizontal overflow are both 0px. Text range overflow is 0px on all four sides of every chip, before and after taps.",
+    "320x568: The Pre-A1 chip is 80px wide instead of 58px. A2 Coming soon wraps to the second row. Every label fits. The sheet and row grow 48px. Stories, game strip, toggle and Read the story move down 48px without changing size or horizontal position. The bottom screenshots show the full action and toggles.",
+    "390x844, 844x390 and 1280x720: All ten measured selector boxes have zero position and size changes from the previous audit in both presentations. The level chips retain their original size and position.",
+    "The 844x390 and 1280x720 still screenshots and bottom screenshots have the same SHA256 hashes as the previous audit. The 390x844 screenshots match visually and in box geometry. The live lobby retains its animation and framing.",
+    "Real touch taps selected Pre-A1, A0 and A1 in each of the eight runs. Each selected chip reports aria-checked=true and the saved level matches. A2 is intentionally disabled because it has no stories. The physical tap did not change A1 in any run.",
+    "All AX snapshots expose the same four named radio controls. A0 is checked initially and A2 Coming soon is disabled. The stage is active only in live contexts. The still backdrop appears only in no-WebGL2 contexts. No page errors occurred.",
+    "No new permanent clipping occurred. Vertical scroll reaches the controls as before. The card strips retain their intended horizontal scrolling. The previous game and setting evidence remains applicable because their code did not change.",
+    "UX2 through UX4 carry forward as nonblocking findings from ux-browser-a7ecbdee.json; game screenshots and gate evidence remain under ux-a7ecbdee/.",
+    "The browser script exited 0. Vite and Chromium closed in finally. The final process check found no audit process. git diff --check passed.",
+    "The supplied role gate passed with PROJECT_DEV_URL set to the actual audit URL. HEAD remained at the assigned SHA after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff a7ecbdee..HEAD -- src",
+    "git diff a7ecbdee..HEAD -- measure/tracks/game_2d_parity_20260928/plan.md tests/host/selector-2d.browser.test.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/tsx measure/runs/game_2d_parity_20260928/ux-0f892607.mts' (exit 0)",
+    "sha256sum measure/runs/game_2d_parity_20260928/ux-{a7ecbdee,0f892607}/*-selector-still*.png",
+    "rg checks of textOver, pageOverflow and selectorOverflow in all interaction JSON files (no positive values)",
+    "git diff --check a7ecbdee..HEAD (pass)",
+    "ps -eo pid,ppid,comm,args (no audit process remains)",
+    "PROJECT_DEV_URL=http://127.0.0.1:5584/ python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/2d-parity --role ux-browser-review --track game_2d_parity_20260928 --phase 'Phase 3: Implementation' --baseline ab06749fdc0b1c095a34f8c9b9aff6549c3554c1 --result-file measure/runs/game_2d_parity_20260928/ux-browser-0f892607.json --log-file measure/runs/game_2d_parity_20260928/ux-browser-0f892607.log (PASS)",
+    "git rev-parse HEAD (unchanged)"
+  ],
+  "changed_files": [
+    "measure/runs/game_2d_parity_20260928/ux-browser-0f892607.json",
+    "measure/runs/game_2d_parity_20260928/ux-browser-0f892607.log",
+    "measure/runs/game_2d_parity_20260928/ux-0f892607.mts",
+    "measure/runs/game_2d_parity_20260928/ux-0f892607/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-live-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-live-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-live-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-still.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-live.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-still-bottom.png",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-live-bottom.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-selector-live-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-selector-live-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-selector-live-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-still-ax.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-selector-live-ax.json"
+    ],
+    "interactions": [
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/320x568-interactions.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/390x844-interactions.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/844x390-interactions.json",
+      "measure/runs/game_2d_parity_20260928/ux-0f892607/1280x720-interactions.json"
+    ]
+  }
+}
