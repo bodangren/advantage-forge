@@ -944,7 +944,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   - Results (each alone through `heavy-run.sh`): `tests/apk3d/i18n.test.ts` exit 0, 12 passed; unit-only exit 0, 297 passed;
     shared (pack-bindings, budget, imports, battle) exit 0, 120 passed; `views-3d-play-b` exit 0, 3 passed, 76.00 s;
     `views-2d-play-b` exit 0, 3 passed, 54.71 s; `tsc` Total errors 53, Owned errors 0; prettier clean.
-- [b] Task: Send the report to the PM (Green). deferred:advantage-pr
+- [~] Task: Send the report to the PM (Green).
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
