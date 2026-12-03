@@ -145,12 +145,29 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
   shadow-gate-dungeon 2623045, sorcerer-ziggurat 1949575 (3M budget), spellweavers-run
   2886845, storm-castle-tower 2937966, village-guardian 2239457.
 
-- [ ] Task: Compare screenshots at 390x844, 320x568, 844x390, and 1280x720 (the selector in
+- [x] Task (`c114150c`): Compare screenshots at 390x844, 320x568, 844x390, and 1280x720 (the selector in
   both presentations, one 2D game with a non-default look) and record the fallback limits. UX
   browser review on the four viewports.
-- [ ] Task: Update the game program (`docs/apk-2d3d-program.md`) and run the host checks
+  Done in `c114150c`. UX browser review passed at `0f892607` on 390x844, 320x568, 844x390, and
+  1280x720 (`ux-browser-0f892607.json`, screenshots in `ux-a7ecbdee/` and `ux-0f892607/`; frames
+  in `frames-p3/` and `frames-ux1/`). Fallback limits recorded in `docs/apk-2d3d-program.md`
+  ("Fallback limits (2026-12-03)"): (a) the `champion` look differs from the default only in
+  the cape and plume, `warden` is clear, and the Form B rider is small (Review C F1); (b) the
+  battle party keeps the default looks, and `spec.md` decision 3 now says so (Review C F3);
+  (c) UX2: Potion Rush keeps a small landscape frame after a rotation to portrait (before this
+  track); (d) UX3: the chosen look is not exposed as selected and the Phaser canvas has no name
+  (before this track); (e) UX4: the no-WebGL2 missing-pack gate shows a device message (before
+  this track); (f) at 320 px the A2 level chip sits alone on a second row.
+- [x] Task (`c114150c`): Update the game program (`docs/apk-2d3d-program.md`) and run the host checks
   (`tests/host/`). Unit gate with `<files>` = the touched `tests/host/` unit files. Phase
   acceptance at the end.
+  Done in `c114150c`: the Phase B limits sentence, the "to build" markers, a Tracker row, and the
+  fallback limits are updated in `docs/apk-2d3d-program.md`. Host unit gate (`tests/host`, no
+  browser file): exit 0, 4 files, 24 passed, 6s. `./measure/generate.sh`: 4 facts generated.
+  `./measure/doctor.sh --structural-only`: one error, the known `out/` link in
+  `measure/archive/chibi_sprouts_redesign_20261123/spec.md` (`out/storytime-review/muse-cast/` is
+  absent in this worktree); no error names this track. Phase acceptance stays with the
+  orchestrator.
 - [x] Task (UX1: pin the level row at 320 px (Red); `a35869fb`): add the failing pin in
   `tests/host/selector-2d.browser.test.ts` (tests only): at 320x568 in both presentations the
   selector has no horizontal overflow and every `.lvl` chip text stays inside its chip.
