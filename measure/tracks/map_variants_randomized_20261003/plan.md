@@ -276,6 +276,12 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   starts the run only from the CLI. Exit codes: 0 pass, 1 rule failure, 2 usage error.
   The JSON report goes to `measure/runs/map_variants_randomized_20261003/check-<type>.json`.
   An absent `rejected.json` counts as empty. Rerun the rule unit gate.
+
+- [x] Task (Red correction, commit 2c7bd664): correct `SEED_MAX_FIRST_THREE[0]` to
+  `0.8964226141106337` (strategy S1 and mulberry32 agree) and move the dungeon
+  `loadMapData` committed/generated-seed case from `tests/maps/check-map-seeds.test.ts` to
+  the Phase 3 dungeon Red task; Phase 2 keeps the bad-type and slug-throws assertions.
+  Evidence: `tests/maps` unit gate exit 0, 9 files, 83 passed.
   Evidence (Green e06fecd1): check-map-seeds.test.ts 18 of 19 pass (R0-R9, U0, U1 CLI usage);
   tsc 53 total, 0 owned. Blocked on one Red row: U1 "loadMapData reads committed seeds and
   generates later seeds" needs `scenes/maps-seeded/labyrinth-1.*` and
@@ -293,7 +299,9 @@ percent of movable pieces; T2 one connected path runs from the entry to the exit
 each focal object; T3 the count stays at or under 320.
 
 - [ ] Task (Red): dungeon seed contract in `tests/maps/dungeon-seed.test.ts` (cases T0 to
-  T3). Unit gate with `<files>` = `tests/maps/dungeon-seed.test.ts`.
+  T3, plus the moved U1 case: `loadMapData('dungeon', 1)` reads the committed seed with a
+  non-empty map and `sidecar.seed` 1, and `loadMapData('dungeon', 4)` generates seed 4 in
+  memory). Unit gate with `<files>` = `tests/maps/dungeon-seed.test.ts`.
 - [ ] Task (Green): `scripts/design-labyrinth-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/labyrinth-<seed>.ts` and its sidecar. Gates: rerun the dungeon unit
   gate, then the check-script gate with `<type>` = `dungeon`. Type gate.
