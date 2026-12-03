@@ -56,17 +56,15 @@ function movablePieces(map: Piece[]): Piece[] {
 }
 
 /**
- * Fraction of movable pieces that moved (D-MOVE2): an order-independent maximum
- * matching of same-asset pieces within MOVE_TOLERANCE_M; unmatched pieces on
- * either side (added, removed, or moved away) count as moved.
+ * Moved fractions from both sides (A-F3, one-fix-round): with a maximum matching
+ * of same-asset pieces within MOVE_TOLERANCE_M, fromA is the share of seed-A
+ * movable pieces left unmatched and fromB the share of seed-B movable pieces
+ * left unmatched. The test requires both sides to reach MOVE_FRACTION: a move
+ * counts once per side, never twice.
  */
 const MOVE_TOLERANCE_M = 1.0;
 
-function movedFraction(aMap: Piece[], bMap: Piece[]): number {
-  const a = movablePieces(aMap);
-  const b = movablePieces(bMap);
-  const total = Math.max(a.length, b.length);
-  if (total === 0) return 0;
+function matchedCount(a: Piece[], b: Piece[]): number {
   let matched = 0;
   const assets = [...new Set([...a, ...b].map((p) => p.asset))];
   for (const asset of assets) {
@@ -95,7 +93,19 @@ function movedFraction(aMap: Piece[], bMap: Piece[]): number {
       if (augment(u, new Array<boolean>(B.length).fill(false))) matched += 1;
     }
   }
-  return (a.length + b.length - 2 * matched) / total;
+  return matched;
+}
+
+/** Unmatched shares on each side: { fromA, fromB }. */
+function movedFractions(aMap: Piece[], bMap: Piece[]): { fromA: number; fromB: number } {
+  const a = movablePieces(aMap);
+  const b = movablePieces(bMap);
+  if (a.length === 0 && b.length === 0) return { fromA: 0, fromB: 0 };
+  const matched = matchedCount(a, b);
+  return {
+    fromA: a.length === 0 ? 0 : (a.length - matched) / a.length,
+    fromB: b.length === 0 ? 0 : (b.length - matched) / b.length,
+  };
 }
 
 function isPinnedEnd(cell: { x: number; z: number }): boolean {
@@ -121,14 +131,15 @@ describe('forest variety', () => {
       expect(movable.length, `movable count for seed ${seed}`).toBeGreaterThanOrEqual(MIN_MOVABLE_COUNT);
     }
     for (const [a, b] of MOVE_PAIRS) {
-      const fraction = movedFraction(generate(a).map as Piece[], generate(b).map as Piece[]);
-      expect(fraction, `moved fraction for seeds ${a} vs ${b}`).toBeGreaterThanOrEqual(MOVE_FRACTION);
+      const { fromA, fromB } = movedFractions(generate(a).map as Piece[], generate(b).map as Piece[]);
+      expect(fromA, `moved fraction of seed ${a} vs ${b}`).toBeGreaterThanOrEqual(MOVE_FRACTION);
+      expect(fromB, `moved fraction of seed ${b} vs ${a}`).toBeGreaterThanOrEqual(MOVE_FRACTION);
     }
   });
 
   it('T1: the same seed against itself moves nothing', () => {
     const map = generate(1).map as Piece[];
-    expect(movedFraction(map, map)).toBe(0);
+    expect(movedFractions(map, map)).toEqual({ fromA: 0, fromB: 0 });
   });
 
   it('A-F3: reordering one list gives the same moved fraction', () => {
@@ -140,13 +151,27 @@ describe('forest variety', () => {
       { asset: 'fern', at: [0.4, 0, 0] },
       { asset: 'fern', at: [-0.6, 0, 0] },
     ];
-    expect(movedFraction(one, other)).toBe(0);
-    expect(movedFraction([...one].reverse(), other)).toBe(0);
+    expect(movedFractions(one, other)).toEqual({ fromA: 0, fromB: 0 });
+    expect(movedFractions([...one].reverse(), other)).toEqual(movedFractions(one, other));
   });
 
   it('A-F3: a deletion-only change counts only the deleted piece as moved', () => {
     const mk = (xs: number[]): Piece[] => xs.map((x) => ({ asset: 'fern', at: [x, 0, 0] }));
-    expect(movedFraction(mk([0, 5, 10, 15]), mk([0, 5, 10]))).toBe(0.25);
+    expect(movedFractions(mk([0, 5, 10, 15]), mk([0, 5, 10]))).toEqual({ fromA: 0.25, fromB: 0 });
+  });
+
+  it('A-F3: exactly 25 percent moved passes the bar, 24 percent fails it', () => {
+    const line = (n: number, moved: number): Piece[] =>
+      Array.from({ length: n }, (_, i) => ({
+        asset: 'fern',
+        at: [i * 5 + (i < moved ? 2 : 0), 0, 0] as [number, number, number],
+      }));
+    expect(movedFractions(line(4, 1), line(4, 0,
+    ))).toEqual({ fromA: 0.25, fromB: 0.25 });
+    const below = movedFractions(line(25, 6), line(25, 0));
+    expect(below).toEqual({ fromA: 0.24, fromB: 0.24 });
+    expect(below.fromA).toBeLessThan(MOVE_FRACTION);
+    expect(below.fromB).toBeLessThan(MOVE_FRACTION);
   });
 
   it('A-F3: a 1 mm jitter of every movable piece still counts as unmoved', () => {
@@ -156,7 +181,7 @@ describe('forest variety', () => {
         ? { ...p, at: [p.at[0] + 0.001, p.at[1], p.at[2]] as [number, number, number] }
         : p,
     );
-    expect(movedFraction(map, jittered)).toBe(0);
+    expect(movedFractions(map, jittered)).toEqual({ fromA: 0, fromB: 0 });
   });
 });
 
