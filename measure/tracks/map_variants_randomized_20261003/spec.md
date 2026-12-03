@@ -79,41 +79,50 @@ The orchestrator set these after the round 1 spec review. The plan matches them.
   An authored shot uses `scene=<slug>` in place of the `map=` query.
 - D6: each rule reads committed data only. The seeded generator writes a sidecar
   `scenes/maps-seeded/<slug>-<seed>.json` with `seed`, `bounds`, `entry`, `exit`,
-  `focal`, and `path` cells. "Outside" means beyond `bounds`. "Floating" and "in a wall"
-  read the footprint table `scenes/maps-seeded/footprints.json` (per asset: radius,
-  rest height, wall kind; built from grid sizes in the design scripts, never from `out/`).
-  A dead end is a path cell with one neighbor that is not entry, exit, or focal.
-  "Different layouts" means at least 25 percent of movable pieces change position between
-  two seeds. The move/fixed split is a Red-owned contract task before Phase 3.
+  `focal`, and `path` cells (`cells` are `{x, z}` grid cells). "Outside" means beyond
+  `bounds`. "Floating" and "in a wall" read the footprint table
+  `scenes/maps-seeded/footprints.json`, one schema only:
+  `{[asset]: {radius, restHeight, kind}}`, with `kind` one of `floor`, `wall`, `prop`.
+  The `WALL` list is the entries with kind `wall`; the `FLOOR` list is the entries with
+  kind `floor`. A dead end is a path cell with one neighbor that is not entry, exit, or
+  focal. "Different layouts" means at least 25 percent of movable pieces change position
+  between two seeds. The move/fixed split is a Red-owned contract task before Phase 3.
 - D7: play-time use of a seed is a follow-up. The follow-up task records it.
 - D8: the review page shows 3 named seeds per type: 1, 2, 3. "Reject one seed" writes the
-  seed id to `scenes/maps-seeded/rejected.json` (`{<type>: <seed>}`), which the generators
-  read. A second rejection of the same type replaces the first. Card ids are
-  `seeded-<type>-<seed>`, so they never collide with existing review ids. A rejected
+  seed id to `scenes/maps-seeded/rejected.json` (`{<slug>: <seed>}`, keyed by slug), which
+  the generators read. A second rejection of the same slug replaces the first. Card ids are
+  `seeded-<slug>-<seed>`, so they never collide with existing review ids. A rejected
   unknown id is ignored with an error status; a repeated rejection is a no-op.
 - D9: render gates run in the main checkout after the merge. A worktree run first builds
   `out/` with `./forge all <asset>` for each placed asset. Every render gate carries
   `timeout -k 30 600`.
 - D10: the review page is static, so rejection is a download plus a CLI step. The page
-  offers a "Reject seed" control that downloads `{type, seed}`. Then
-  `node scripts/map-review-page.mjs --reject <type>-<seed>` validates the type against
-  the five types and the seed as uint32 (anything else exits 2) and writes
-  `scenes/maps-seeded/rejected.json`. A second rejection of the same type replaces the
-  first. Red tests the CLI in node (valid, invalid type, invalid seed, replace) and the
+  offers a "Reject seed" control that downloads `{slug, seed}`. Then
+  `node scripts/map-review-page.mjs --reject <slug>-<seed>` validates the slug against
+  the five slugs and the seed as uint32 (anything else exits 2) and writes
+  `scenes/maps-seeded/rejected.json`. A second rejection of the same slug replaces the
+  first. Red tests the CLI in node (valid, invalid slug, invalid seed, replace) and the
   download payload in a browser test. Review B applies narrowly: the `--reject` CLI
   argument validation and the file it writes; no network or new browser storage.
 - D11: a Green task owns the `main.ts` route edit (the second glob), with a Red test. The
   route resolver is pure (`resolveSeededRoute` in `src/scene/variant.ts`) so a unit test
   reaches it. Seeded files and the query both use the slug (D5).
 - D12: named signatures. `createRng(seed: number): () => number` takes a uint32 seed and
-  returns a mulberry32 stream. `isConnected(cells, from, targets): boolean` takes grid
-  cells, a start, and target cells. `checkRules(map, sidecar, footprints): RuleReport`
-  returns one entry per rule. Each seeded script exports `generate(seed): {map, sidecar}`.
-  `loadMapData` reads committed files for seeds 1 to 3 and calls `generate(seed)` in
-  memory for seeds 4 to 50.
-- D13: a Green task with a Red schema test first writes
-  `scenes/maps-seeded/footprints.json` from the design-note `Size:` lines and the grid
-  sizes in the design scripts. Schema: `{[asset]: {w, d, h}}` in meters. Coverage rule:
+  returns a mulberry32 stream. `parseSeed(raw)` throws on bad input (the CLIs exit 2).
+  `isConnected(cells, from, targets): boolean` takes `{x, z}` grid cells, a start, and
+  target cells. `checkRules(map, sidecar, footprints): RuleReport` returns
+  `RuleReport = {ok: boolean, failures: {rule, detail}[]}`, one entry per failed rule.
+  `loadMapData(type: string, seed: number): {map, sidecar}` reads committed files for
+  seeds 1 to 3 and calls `generate(seed)` in memory for seeds 4 to 50; an absent
+  `rejected.json` counts as empty. Each seeded script exports
+  `generate(seed): {map, sidecar}`. A generator still writes a seed that `rejected.json`
+  lists; the check script and the review page skip it. The Phase 3 Green tasks commit
+  seeds 1 to 3.
+- D13: `footprints.json` is a curated table. Green writes it by hand with the short
+  script `scripts/build-footprints.mjs`, which reads the grid sizes from the design
+  scripts where they exist. One schema only: `{[asset]: {radius, restHeight, kind}}`,
+  with `kind` one of `floor`, `wall`, `prop`. A missing dimension uses the asset's grid
+  cell size, and the entry carries `"estimated": true`. It agrees with D6. Coverage rule:
   every asset the five seeded generators place has an entry, else the check fails.
 - D14: the core variant case is option `red` on a one-slot asset with no presets
   (rock-wall), which resolves to the red tint. A Red case names it.
@@ -133,3 +142,23 @@ The orchestrator set these after the round 1 spec review. The plan matches them.
   per seeded card (top, three-quarter, side) to
   `docs/map-mockups/seeded-<slug>-<seed>-{top,3q,side}.png` and attaches all three to the
   card.
+- D19: one mapping table (in the plan) maps type to slug: dungeon = labyrinth,
+  village = village, forest = grove, cave = cave, tavern = tavern. The slug is used
+  everywhere: files, cards, queries, and the `--reject` argument.
+- D20: the move/fixed Red task declares `red_kind: gap_closing`. Its breakage proof runs
+  against its own data: a fixture where a fixed element moves fails the guard.
+- D21: a failing-first Red row proves the new grouping: two placements of one asset, one
+  with `variant: 'red'`, build two instanced meshes with two distinct materials, and only
+  the red one is tinted. No variant gives the old single mesh (N0 parity, with its own
+  breakage proof: grouping by asset only fails the new row).
+- D22: the page builder takes `--maps <dir>` for fixtures and real input. `--reject`
+  skips the build. The CLI test runs with cwd set to a temp copy, so it never touches the
+  real `rejected.json`.
+- D23: camera values for the three seeded views: top `az=0&el=88&dist=36` (the
+  `shoot-map.mjs` example), three-quarter `az=32&el=50&dist=46` (the page default
+  framing), side `az=90&el=10&dist=40`. A type's render command splits into one call per
+  seed when it holds more than 6 shots.
+- D24: the caller suites are `tests/apk3d/pack-bindings.test.ts`,
+  `tests/apk3d/imports.test.ts`, `tests/games/labyrinth/view.test.ts`, and the four
+  battle `tests/games/*/manifest.test.ts` files. R7 "covers" means the piece footprint
+  covers the path cell centre.
