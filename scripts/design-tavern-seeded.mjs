@@ -61,14 +61,19 @@ function build(rng, seed) {
   };
   layout.scatter(rng, 'chair', 6, seat);
   layout.scatter(rng, 'bench', 2, box(-5, 5, 0.5, 3.4));
-  // Stools stand on whole-metre points beside a table or the bar, so two seeds never put a stool
+  // Stools stand on whole-metre points beside a table (clear of its top) or the bar, so two seeds never put a stool
   // within 1 m of each other unless they pick the same point.
   const spots = [];
   for (let x = -5; x <= 5; x += 1) {
     for (let z = -3; z <= 3; z += 1) {
       const nearTable = tables.some((t) => Math.hypot(t.at[0] - x, t.at[2] - z) <= 2.6);
       const nearBar = z >= -1 && Math.hypot(x - 3, z + 1.6) <= 2.6;
-      if ((nearTable || nearBar) && layout.fits('stool', x, z)) spots.push([x, z]);
+      const clearOfTables = tables.every(
+        (t) =>
+          Math.hypot(t.at[0] - x, t.at[2] - z) >=
+          layout.fp(t.asset).radius * (t.scale ?? 1) + layout.fp('stool').radius,
+      );
+      if ((nearTable || nearBar) && clearOfTables && layout.fits('stool', x, z)) spots.push([x, z]);
     }
   }
   if (spots.length === 0) return null;
