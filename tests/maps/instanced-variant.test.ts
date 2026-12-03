@@ -164,60 +164,139 @@ describe('InstancedSet variants', () => {
     set.dispose();
   });
 
-  it('N3 guard: an unknown variant builds with no tint', () => {
-    const list = [{ asset: 'rock-wall', at: [0, 0, 0], variant: 'nope' } as Placement];
-    const { models } = modelMap([], false);
+  it('N3 guard: an unknown variant with a valid table and mask builds the untinted default', () => {
+    const textured = modelMap([], true);
+    const sourceMaterial = (textured.groups['rock-wall']!.children[0] as THREE.Mesh)
+      .material as THREE.Material;
+    const seam = { tables: { 'rock-wall': T_ROCK }, masks: { 'rock-wall': maskTexture() } };
     let set: InstancedSet | undefined;
     expect(() => {
-      set = new InstancedSet(list, models as never);
+      set = new InstancedSet(
+        [{ asset: 'rock-wall', at: [0, 0, 0], variant: 'nope' } as Placement],
+        textured.models as never,
+        new Set(),
+        seam as never,
+      );
     }).not.toThrow();
     const meshes = instancedMeshes(set!);
-    expect(meshes.reduce((n, m) => n + m.count, 0)).toBe(1);
-    for (const mesh of meshes) {
-      expect((mesh.material as THREE.Material).userData.tint).toBe(undefined);
-    }
+    expect(meshes.length).toBe(1);
+    expect(meshes[0]!.count).toBe(1);
+    expect(meshes[0]!.material as THREE.Material).toBe(sourceMaterial);
+    expect((meshes[0]!.material as THREE.Material).userData.tint).toBe(undefined);
     set!.dispose();
   });
 
-  it('N4 guard: cutaway hides the pieces inside a box and keeps the others', () => {
+  it('N3b guard: a valid variant on a model with no map builds the untinted default', () => {
+    const flat = modelMap([], false);
+    const sourceMaterial = (flat.groups['rock-wall']!.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial;
+    expect(sourceMaterial.map).toBe(null);
+    const seam = { tables: { 'rock-wall': T_ROCK }, masks: { 'rock-wall': maskTexture() } };
+    const set = new InstancedSet(
+      [{ asset: 'rock-wall', at: [0, 0, 0], variant: 'red' } as Placement],
+      flat.models as never,
+      new Set(),
+      seam as never,
+    );
+    const meshes = instancedMeshes(set);
+    expect(meshes.length).toBe(1);
+    expect(meshes[0]!.count).toBe(1);
+    expect((meshes[0]!.material as THREE.Material).userData.tint).toBe(undefined);
+    set.dispose();
+  });
+
+  it('N4 guard: cutaway hides and restores a tinted red placement and a default one', () => {
     const PIECE_COUNT = 3;
     const list = [
       { asset: 'rock-wall', at: [0, 0, 0] } as Placement,
       { asset: 'rock-wall', at: [4, 0, 0], variant: 'red' } as Placement,
       { asset: 'rock-wall', at: [8, 0, 0] } as Placement,
     ];
-    const { models } = modelMap([]);
-    const set = new InstancedSet(list, models as never);
+    const { models } = modelMap([], true);
+    const seam = { tables: { 'rock-wall': T_ROCK }, masks: { 'rock-wall': maskTexture() } };
+    const set = new InstancedSet(list, models as never, new Set(), seam as never);
     const meshes = instancedMeshes(set);
+    expect(meshes.length).toBe(2);
+    const red = meshes.find((m) => (m.material as THREE.Material).userData.tint !== undefined)!;
+    const plain = meshes.find((m) => (m.material as THREE.Material).userData.tint === undefined)!;
+    expect(red.count).toBe(1);
+    expect(plain.count).toBe(2);
     const tmp = new THREE.Matrix4();
-    const before = new Map<string, number[]>();
-    for (const mesh of meshes) {
+    const read = (mesh: THREE.InstancedMesh): number[][] => {
+      const out: number[][] = [];
       for (let i = 0; i < mesh.count; i++) {
         mesh.getMatrixAt(i, tmp);
-        before.set(`${meshes.indexOf(mesh)}:${i}`, [...tmp.elements]);
+        out.push([...tmp.elements]);
       }
-    }
-    set.cutaway([[7, -1, 9, 1]]);
-    const hidden: string[] = [];
-    for (const mesh of meshes) {
-      for (let i = 0; i < mesh.count; i++) {
-        mesh.getMatrixAt(i, tmp);
-        const key = `${meshes.indexOf(mesh)}:${i}`;
-        const was = before.get(key)!;
-        const x = was[12]!;
-        const z = was[14]!;
-        if (x >= 7 && x <= 9 && z >= -1 && z <= 1) {
-          hidden.push(key);
-          expect(tmp.elements[0]).toBe(0);
-          expect(tmp.elements[5]).toBe(0);
-          expect(tmp.elements[10]).toBe(0);
-        } else {
-          expect([...tmp.elements]).toEqual(was);
-        }
-      }
-    }
+      return out;
+    };
+    const beforeRed = read(red);
+    const beforePlain = read(plain);
+    set.cutaway([[3, -1, 5, 1]]);
+    const cutRed = read(red);
+    expect(cutRed[0]![0]).toBe(0);
+    expect(cutRed[0]![5]).toBe(0);
+    expect(cutRed[0]![10]).toBe(0);
+    expect(read(plain)).toEqual(beforePlain);
+    set.cutaway([]);
+    expect(read(red)).toEqual(beforeRed);
+    expect(read(plain)).toEqual(beforePlain);
     expect(meshes.reduce((n, m) => n + m.count, 0)).toBe(PIECE_COUNT);
-    expect(hidden.length).toBe(1);
     set.dispose();
+  });
+
+  it('A-F5: two red placements share one mesh and one material with the right matrices', () => {
+    const list = [
+      { asset: 'rock-wall', at: [0, 0, 0] } as Placement,
+      { asset: 'rock-wall', at: [2, 0, 0], yaw: 90, variant: 'red' } as Placement,
+      { asset: 'rock-wall', at: [4, 0, 0], scale: 2, variant: 'red' } as Placement,
+    ];
+    const { groups, models } = modelMap([], true);
+    const sourceMaterial = (groups['rock-wall']!.children[0] as THREE.Mesh).material as THREE.Material;
+    const seam = { tables: { 'rock-wall': T_ROCK }, masks: { 'rock-wall': maskTexture() } };
+    const set = new InstancedSet(list, models as never, new Set(), seam as never);
+    const meshes = instancedMeshes(set);
+    expect(meshes.length).toBe(2);
+    const red = meshes.find((m) => (m.material as THREE.Material).userData.tint !== undefined)!;
+    const plain = meshes.find((m) => (m.material as THREE.Material).userData.tint === undefined)!;
+    expect(red.count).toBe(2);
+    expect(plain.count).toBe(1);
+    expect(plain.material as THREE.Material).toBe(sourceMaterial);
+    const scales = tintScales(T_ROCK, { rock: 'red' });
+    const tintScale = (red.material as THREE.MeshStandardMaterial).userData.tint.tintScale as THREE.Vector3[];
+    expect(tintScale.map((v) => v.toArray())).toEqual(scales.map((s) => [...s]));
+    const tmp = new THREE.Matrix4();
+    const redSlice = set.placementsOf('rock-wall').filter((p) => p.variant === 'red');
+    for (let i = 0; i < red.count; i++) {
+      red.getMatrixAt(i, tmp);
+      expect(storedElements(tmp)).toEqual(storedElements(expectedMatrix(redSlice[i]!)));
+    }
+    plain.getMatrixAt(0, tmp);
+    expect(storedElements(tmp)).toEqual(storedElements(expectedMatrix(set.placementsOf('rock-wall')[0]!)));
+    set.dispose();
+  });
+
+  it('A-F4: dispose releases owned variant materials and keeps shared sources', () => {
+    const list = [
+      { asset: 'rock-wall', at: [0, 0, 0] } as Placement,
+      { asset: 'rock-wall', at: [2, 0, 0], variant: 'red' } as Placement,
+    ];
+    const { groups, models } = modelMap([], true);
+    const sourceMaterial = (groups['rock-wall']!.children[0] as THREE.Mesh).material as THREE.Material;
+    const seam = { tables: { 'rock-wall': T_ROCK }, masks: { 'rock-wall': maskTexture() } };
+    const set = new InstancedSet(list, models as never, new Set(), seam as never);
+    const meshes = instancedMeshes(set);
+    const owned = meshes.map((m) => m.material as THREE.Material).find((m) => m !== sourceMaterial)!;
+    expect(owned).toBeDefined();
+    let ownedDisposed = 0;
+    let sourceDisposed = 0;
+    owned.addEventListener('dispose', () => {
+      ownedDisposed += 1;
+    });
+    sourceMaterial.addEventListener('dispose', () => {
+      sourceDisposed += 1;
+    });
+    set.dispose();
+    expect(ownedDisposed).toBe(1);
+    expect(sourceDisposed).toBe(0);
   });
 });

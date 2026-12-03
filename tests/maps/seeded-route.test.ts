@@ -8,7 +8,7 @@
  * Every row fails first at the unresolved import of `src/scene/variant.ts`.
  */
 import { describe, expect, it } from 'vitest';
-import { resolveSeededRoute } from '../../src/scene/variant.js';
+import { resolveSeededRoute, seededStatus } from '../../src/scene/variant.js';
 
 const SLUGS = ['labyrinth', 'village', 'grove', 'cave', 'tavern'] as const;
 const SEEDS = [0, 1, 4294967295] as const;
@@ -75,5 +75,13 @@ describe('resolveSeededRoute', () => {
     expect(resolveSeededRoute('scene=labyrinth')).toBe(null);
     expect(resolveSeededRoute('map=labyrinth-1')).toBe(null);
     expect(resolveSeededRoute('')).toBe(null);
+  });
+
+  it('C-F2: a missing seed file reports an explicit missing-seed status', () => {
+    // Pure seam: `available` holds the built file keys of the maps-seeded glob
+    // (`/scenes/maps-seeded/<slug>-<seed>.ts`, as main.ts reads them).
+    const files = new Set(['/scenes/maps-seeded/cave-1.ts']);
+    expect(seededStatus('cave', 7, files)).toEqual({ status: 'missing-seed', slug: 'cave', seed: 7 });
+    expect(seededStatus('cave', 1, files)).toEqual({ status: 'ready' });
   });
 });

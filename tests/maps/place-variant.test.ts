@@ -144,6 +144,11 @@ describe('variantKey', () => {
       expect(variantKey(`a${sep}b`, 'c')).not.toBe(variantKey('a', `b${sep}c`));
     }
   });
+
+  it('K2: keys are disjoint for arbitrary asset names', async () => {
+    const { variantKey } = await import(VARIANT_URL);
+    expect(variantKey('a', 'b')).not.toBe(variantKey('1:a|1:b', undefined));
+  });
 });
 
 describe('variant guards', () => {
