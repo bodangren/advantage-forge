@@ -8,7 +8,7 @@
 import { APK3D_CAPABILITIES, CARTRIDGE_3D_RUNTIME_API_VERSION, validateCartridge3DManifest } from '../../apk3d/contracts/index.js';
 
 /** The heroes a student may play and the clips the 2D view plays (files of `primary-chibi-2d`). */
-export const HEROES_2D = ['knight', 'wizard', 'cleric'] as const;
+export const HEROES_2D = ['knight', 'wizard', 'cleric', 'adventurer', 'ranger', 'paladin'] as const;
 export const HERO_CLIPS_2D = ['idle', 'run', 'hit', 'victory'] as const;
 
 /** The falling oil (a cauldron), the falling rock, and the summit arch. The wall and the windows are drawn, not baked. */

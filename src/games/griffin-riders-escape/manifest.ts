@@ -8,7 +8,7 @@
 import { APK3D_CAPABILITIES, CARTRIDGE_3D_RUNTIME_API_VERSION, validateCartridge3DManifest } from '../../apk3d/contracts/index.js';
 
 /** The heroes a student may play (the rider) and the clips the 2D view plays (files of `primary-chibi-2d`). */
-export const HEROES_2D = ['knight', 'wizard', 'cleric'] as const;
+export const HEROES_2D = ['knight', 'wizard', 'cleric', 'adventurer', 'ranger', 'paladin'] as const;
 export const HERO_CLIPS_2D = ['idle', 'hit', 'victory'] as const;
 /** The griffin (the mount) and the storm bats with their 2D clips. */
 export const GRIFFIN_CLIPS_2D = ['fly', 'hit', 'roar'] as const;

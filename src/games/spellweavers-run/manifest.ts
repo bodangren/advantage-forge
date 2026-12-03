@@ -8,7 +8,7 @@
 import { APK3D_CAPABILITIES, CARTRIDGE_3D_RUNTIME_API_VERSION, validateCartridge3DManifest } from '../../apk3d/contracts/index.js';
 
 /** The heroes a student may play and the clips the 2D view plays (files of `primary-chibi-2d`). */
-export const HEROES_2D = ['knight', 'wizard', 'cleric'] as const;
+export const HEROES_2D = ['knight', 'wizard', 'cleric', 'adventurer', 'ranger', 'paladin'] as const;
 export const HERO_CLIPS_2D = ['idle', 'run', 'hit', 'victory'] as const;
 /** The props the 2D view places beside the road, and the arch of the portal. */
 export const ROAD_PROPS_2D = ['arch', 'oak-tree', 'pine-tree', 'bush', 'fern', 'wildflowers', 'boulder', 'rock-cluster'] as const;
