@@ -89,6 +89,13 @@ const stage = ((): Stage3D | null => {
 })();
 const lobby = stage ? new Lobby(stage) : null;
 /**
+ * Without WebGL2 the selector has no 3D lobby: a still of the 2D pack stands behind it (a class of `.app`,
+ * set only while the selector shows). The URL is set here because a CSS `url()` cannot use the `./` base.
+ */
+const BACKDROP_FILE = 'backgrounds/monster-encounters.png';
+if (!stage) app.style.setProperty('--selector-backdrop', `url("${new URL(`${BASE}${spritePackRoot(PACK_2D).slice(1)}/${BACKDROP_FILE}`, document.baseURI).href}")`);
+const showBackdrop = (on: boolean): void => app.classList.toggle('selector-backdrop', on && !stage);
+/**
  * `?qc=1&stories=fixtures` reads the workbook stories of the tests (tests/fixtures/stories) from
  * the dev server, for QC runs and recordings. They are not published with the demo.
  */
@@ -266,6 +273,7 @@ async function go(next: Route, push = true): Promise<void> {
   if (next.name === 'play' && !read.has(next.story)) next = { name: 'read', story: next.story };
   if ((next.name === 'results' || next.name === 'boss') && !lastRun) next = { name: 'select' };
   route = next;
+  showBackdrop(next.name === 'select');
   if (push && location.hash !== routeHash(next)) history.pushState(null, '', routeHash(next));
   if (next.name !== 'play' || mounted) await unmount();
   if (next.name !== 'play') {
@@ -321,6 +329,7 @@ async function go(next: Route, push = true): Promise<void> {
 
 async function startGame(): Promise<void> {
   if (!story || !cartridge || !entry) return;
+  showBackdrop(false);
   const verdict = checkDevice({ requirements: cartridge.manifest.device });
   const setting: RendererSetting = FORCE_2D || choice.flat ? 'phaser' : 'auto';
   const pick = selectRenderer(cartridge.manifest, stage ? verdict : { status: 'unsupported' }, setting);
