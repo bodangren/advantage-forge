@@ -66,11 +66,16 @@ Type gate: tsc reports no new owned errors.
   Breakage proof: `FILES_2D` with the knight preset sheets fails B1
   (`potion-rush bytes: expected 4241808 to be less than or equal to 4000000`), restored with
   `git checkout`, `git diff --stat -- src` empty.
-- [ ] Task: Red browser tests in `tests/host/selector-2d.browser.test.ts` (node environment:
+- [x] Task: Red browser tests in `tests/host/selector-2d.browser.test.ts` (node environment:
   starts vite with `vite.demo.config.ts`, drives Chromium with playwright, removes WebGL2 with
   an init script that makes `getContext('webgl2')` return null): forced `?renderer=phaser`
   plays 2D, the no-WebGL2 selector keeps its full DOM over the still backdrop, and the saved
-  flat setting stays stable. Browser gate, this file alone.
+  flat setting stays stable. Browser gate, this file alone. Done in `11f0a34`: exit 1, 5 failed
+  (BR6a, BR6b with zero preset requests; BR2, BR4, BR5 with no backdrop) and 2 passed
+  (guards BR1, BR3) in 56s. H1 holds after the browser commit (0 `.browser.test.ts` in the
+  default list; all 5 Red unit files plus `sprite-parity` listed). H2 lists only the browser
+  file. H1 breakage proof: dropping the `'**/*.browser.test.ts'` exclude lists the browser
+  file under the default config; restored.
 
 ## Phase 3: Implementation
 
