@@ -4,6 +4,9 @@
   "archived_at": "2026-12-03",
   "track_base_sha": "4b73211c4fd376a5fe7c8a6637197848851b2ed3",
   "pre_closeout_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "closeout_commit_sha": "05defac972eaa0e43d74133e716bf24cddf8b508",
+  "merge_commit_sha": "dc20bacf598c49924b49fdb4f2fb987a611d97d5",
+  "master_base_sha": "00e84502d44479f485b295e0ce1eb3ec402190fd",
   "audited_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
   "audited_head_is_pre_closeout_head": true,
   "audited_head_provenance_note": "The final acceptance is bound to c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7, which is the pre-closeout HEAD of the branch game-2d-parity. The audit also recorded that git diff --name-only c8c02e62 HEAD was empty, so no later commit sits between the audit and the closeout.",
@@ -29,11 +32,11 @@
   ],
   "task_markers": "pass: the archived plan holds 16 [x] tasks, each with a commit SHA on the task line, and holds 0 [~], 0 [ ], and 0 [b] lines. The closeout checker plan_closeout_feedback returns []. The closeout added the SHA to the seven Phase 2 task lines, where the SHA stood only in the body text, and corrected the champion summary (F8).",
   "gates": {
-    "closeout_checker": "python3 -I measure_interphase_checks.py closeout --repo <worktree> --track game_2d_parity_20260928 --runner <heavy-run> => exit 0 after the manifest, the plan SHA fixes, the metadata completion date, the registry description, and the regenerated facts",
-    "generated_facts": "./measure/generate.sh => exit 0; 4 facts generated; node measure/tools/generate.mjs --check => exit 0, 4 files current",
+    "closeout_checker": "python3 -I measure_interphase_checks.py closeout --repo <worktree> --track game_2d_parity_20260928 --runner <heavy-run> => exit 0, PASS: closeout checks passed",
+    "generated_facts": "./measure/generate.sh => exit 0; 4 facts generated; node measure/tools/generate.mjs --check => exit 0, 4 files current; the merge changed no generated fact, so no separate generated commit was needed",
     "doctor_structural_worktree": "./measure/doctor.sh --structural-only => exit 1 with one error that this track does not own: measure/archive/chibi_sprouts_redesign_20261123/spec.md holds a broken link to ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png, and the out/ tree is absent in the worktree",
-    "doctor_full_main": "run after the merge in the main checkout, which holds out/; the result is recorded in the follow-up closeout commit",
-    "project_test_gate": "run after the merge in the main checkout through heavy-run; the result is recorded in the follow-up closeout commit",
+    "doctor_full_main": "./measure/doctor.sh in the main checkout => exit 0, 'Measure doctor found no structural errors'; the boundary check tests/apk3d/imports.test.ts ran 4 tests and passed; the archive move cleared the in_progress lifecycle error of this track, and the out/ link of the other track resolves because the main checkout holds out/",
+    "project_test_gate": "HEAVY_MIN_AVAIL_MB=1500 bash <heavy-run> -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/preset-sprite-key.test.ts tests/apk3d/hero-2d-wiring.test.ts tests/apk3d/hero-2d-roster.test.ts tests/host/edition-2d-preset.test.ts tests/apk3d/sprite-2d-budget.test.ts tests/apk3d/vitest-harness.test.ts tests/old-browser/index-math.test.ts --maxWorkers=1' => exit 0; 7 files passed, 105 tests passed, 1.88 s",
     "final_acceptance_unit_gate": "7 files, 105 passed, exit 0, recorded in the final acceptance",
     "final_acceptance_browser_gate": "tests/host/selector-2d.browser.test.ts alone, 11 passed, exit 0, recorded in the final acceptance",
     "final_acceptance_type_gate": "tsc reports 53 errors, 0 in a file of this track, recorded in the final acceptance"
@@ -108,7 +111,10 @@
     "grep -nE 'API-key encryption (was )?resolved|encryption.*resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md => one hit in the archived chore_earshot_sounds_20261121 entry, none for this track (A6)",
     "./measure/generate.sh => exit 0; 4 facts generated",
     "./measure/doctor.sh --structural-only in the worktree => exit 1 with one error of another track",
-    "python3 -I measure_interphase_checks.py closeout --repo <worktree> --track game_2d_parity_20260928 => exit 0 after the closeout fixes"
+    "python3 -I measure_interphase_checks.py closeout --repo <worktree> --track game_2d_parity_20260928 => exit 0, PASS: closeout checks passed",
+    "git merge --no-ff game-2d-parity -m 'merge: 2D look and lobby parity (track_id: game_2d_parity_20260928)' in the main checkout => exit 0, no conflict, merge commit dc20bacf",
+    "./measure/doctor.sh in the main checkout => exit 0, no structural errors",
+    "HEAVY_MIN_AVAIL_MB=1500 bash <heavy-run> -c '<the 7 track test files>' => exit 0; 7 files, 105 tests passed"
   ],
   "closeout_commit": "reported in the MEASURE_AGENT_RESULT block and by git log -1; a commit cannot record its own SHA",
   "evidence_classes": {
