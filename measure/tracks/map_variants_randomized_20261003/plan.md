@@ -339,37 +339,47 @@ cases per type: T0 the same seed gives the same places; T1 two seeds move at lea
 percent of movable pieces; T2 one connected path runs from the entry to the exit and to
 each focal object; T3 the count stays at or under 320.
 
-- [ ] Task (Red): dungeon seed contract in `tests/maps/dungeon-seed.test.ts` (cases T0 to
+- [x] Task (Red): dungeon seed contract in `tests/maps/dungeon-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces, plus the moved U1 case: `loadMapData('dungeon', 1)` reads the committed seed with a
   non-empty map and `sidecar.seed` 1, and `loadMapData('dungeon', 4)` generates seed 4 in
   memory, plus the missing-seed CLI control: in a temp fixture without committed seed files,
   `check-map-seeds.mjs dungeon --seeds 1` exits 1 and the fixture report holds one `load`
   failure for seed 1). Unit gate with `<files>` = `tests/maps/dungeon-seed.test.ts`.
+  Evidence (Red afb2a6ea): gate exit 1, fails at the unresolved import of
+  `scripts/design-labyrinth-seeded.mjs` (no tests collected).
 - [ ] Task (Green): `scripts/design-labyrinth-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/labyrinth-<seed>.ts` and its sidecar. Gates: rerun the dungeon unit
   gate, then the check-script gate with `<type>` = `dungeon`. Type gate.
-- [ ] Task (Red): village seed contract in `tests/maps/village-seed.test.ts` (cases T0 to
+- [x] Task (Red): village seed contract in `tests/maps/village-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/village-seed.test.ts`.
+  Evidence (Red dc7b8d1e): gate exit 1, fails at the unresolved import of
+  `scripts/design-village-seeded.mjs` (no tests collected).
 - [ ] Task (Green): `scripts/design-village-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/village-<seed>.ts` and its sidecar. Gates: rerun the village unit
   gate, then the check-script gate with `<type>` = `village`. Type gate.
-- [ ] Task (Red): forest seed contract in `tests/maps/forest-seed.test.ts` (cases T0 to
+- [x] Task (Red): forest seed contract in `tests/maps/forest-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/forest-seed.test.ts`.
+  Evidence (Red 43562b03): gate exit 1, fails at the unresolved import of
+  `scripts/design-grove-seeded.mjs` (no tests collected).
 - [ ] Task (Green): `scripts/design-grove-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/grove-<seed>.ts` and its sidecar. Gates: rerun the forest unit
   gate, then the check-script gate with `<type>` = `forest`. Type gate.
-- [ ] Task (Red): cave seed contract in `tests/maps/cave-seed.test.ts` (cases T0 to
+- [x] Task (Red): cave seed contract in `tests/maps/cave-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/cave-seed.test.ts`.
+  Evidence (Red 4edbf5a0): gate exit 1, fails at the unresolved import of
+  `scripts/design-cave-seeded.mjs` (no tests collected).
 - [ ] Task (Green): `scripts/design-cave-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/cave-<seed>.ts` and its sidecar. Gates: rerun the cave unit gate,
   then the check-script gate with `<type>` = `cave`. Type gate.
-- [ ] Task (Red): tavern seed contract in `tests/maps/tavern-seed.test.ts` (cases T0 to
+- [x] Task (Red): tavern seed contract in `tests/maps/tavern-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/tavern-seed.test.ts`.
+  Evidence (Red 38723706): gate exit 1, fails at the unresolved import of
+  `scripts/design-tavern-seeded.mjs` (no tests collected).
 - [ ] Task (Green): `scripts/design-tavern-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/tavern-<seed>.ts` and its sidecar. Gates: rerun the tavern unit
   gate, then the check-script gate with `<type>` = `tavern`. Type gate.
