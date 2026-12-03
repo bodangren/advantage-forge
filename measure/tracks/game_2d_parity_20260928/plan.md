@@ -154,6 +154,12 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
 - [x] Task (UX1: pin the level row at 320 px (Red); `a35869fb`): add the failing pin in
   `tests/host/selector-2d.browser.test.ts` (tests only): at 320x568 in both presentations the
   selector has no horizontal overflow and every `.lvl` chip text stays inside its chip.
-- [ ] Task (UX1: fit the level row at 320 px (Green)): fit or wrap the level chips in
+- [x] Task (UX1: fit the level row at 320 px (Green); `465ae6de`): fit or wrap the level chips in
   `src/host/host.css` (`.levels`, `.lvl`) so the Red pin passes at 320x568 in both
   presentations.
+  Done in `465ae6de`: `.levels` gets `flex-wrap: wrap` (the chips keep their size, the larger
+  layout does not change; at 320 px "A2 Coming soon" moves to a second row). Browser file alone:
+  exit 0, 11 passed in 69s (both UX1 320x568 cases and the 390x844 guards pass). `tests/host`
+  unit gate: exit 0, 4 files, 24 passed, 2s. tsc: 53 errors, 0 in a file this phase changed.
+  Frames: `measure/runs/game_2d_parity_20260928/frames-ux1/` (still selector at 320x568 and
+  390x844), hashes in `SHA256.txt`.
