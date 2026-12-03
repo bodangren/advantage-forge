@@ -512,12 +512,21 @@ each focal object; T3 the count stays at or under 320.
   above 0.25). Breakage proof in an isolated worktree (added detached at HEAD, restored
   clean, removed and pruned): the greedy matcher fails exactly the A-F3 reorder control;
   portal/labyrinth/dressing reruns there give identical counts. tsc 53 total, 0 owned.
-- [ ] Task (Green, Phase 3 fix round 2): implement the review fixes (portal back to prop
+- [x] Task (Green, Phase 3 fix round 2, commits 37e97edf, 16c3c297, 17921298, ba84190d): implement the review fixes (portal back to prop
   with cleared surroundings and the narrow R7 focal exception, R10 threshold 0.4 m in the
   checker and every fit test, exit clearance enforced in generation for all seeds,
   labyrinth entrance on the +Z edge, no bottles or mugs in tavern seeds, maximum-matching
   T1 stays green), regenerate the affected seed files, rerun the fix-round gates. Gate:
   review asks.
+  Evidence (Green ba84190d): tests/maps gate exit 0, 23 files, 285 tests; CHECK for all five
+  types (50 seeds) exit 0, 0 failures; tsc 53 total, 0 owned; A1 exit 0. Changes: rule
+  `overlap` counts a piece as solid when its table radius or its scaled radius is at least
+  0.4 m, in the checker and the engine fit; `portal` is kind prop again, and R7 exempts the
+  focal cell a goal landmark (`portal`) stands on; the labyrinth portal cell is open on four
+  sides so no wall lies in its footprint; the entrance gate and the exit opening are on the
+  +Z ring; the engine rejects a layout whose exit lies within 0.5 m of a wall footprint edge
+  (cave seed 22 retries); tavern seeds hold no bottle and no mug; seeds 1 to 3 regenerated for
+  labyrinth, tavern, village, and grove (cave seeds unchanged).
 
 ## Phase 4: Review and close
 
