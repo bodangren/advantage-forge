@@ -944,7 +944,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   - Results (each alone through `heavy-run.sh`): `tests/apk3d/i18n.test.ts` exit 0, 12 passed; unit-only exit 0, 297 passed;
     shared (pack-bindings, budget, imports, battle) exit 0, 120 passed; `views-3d-play-b` exit 0, 3 passed, 76.00 s;
     `views-2d-play-b` exit 0, 3 passed, 54.71 s; `tsc` Total errors 53, Owned errors 0; prettier clean.
-- [ ] Task: Send the report to the PM (Green).
+- [b] Task: Send the report to the PM (Green). deferred:advantage-pr
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
@@ -954,6 +954,16 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   The handoff names the changed TwinSoulEvent set (gained `boltFired`, `shadeFaded`, `shadeDived`,
   `soulFreed`, `shadesScattered`; lost the monster events) and the removed monster fields
   (`monster`, `monsterIndex`, `heroTurn`, `MONSTER_KINDS`).
+  - Green evidence (2026-12-03). HEAD `1e114727`. Logs: `green-pm-apk-release-check.log`,
+    `green-pm-apk-release-commit.log`, `green-pm-handoff.log`.
+  - Step 1, `apk-release.ts --check`: exit 0. It listed stale models "3D and 2D: bolt soul" and "2D only: (none)". Run with
+    `--commit`: exit 0, "release of 1e11472: rebuilt 2 3D models, rendered 0 more 2D models", "wrote 11 packs; no version
+    changed", `primary-chibi-2d` unchanged at 1.5.1, 0 changed output files, so the release committed nothing. The pack,
+    sprite-parity, pack-bindings, and loader tests in the release worktree passed (26 files, 338 tests). The check also
+    reported 72 stale RPG skin files (`rpg-skin.ts`, only built with `--skin`); this task did not build them.
+  - Step 2, `monorepo-handoff.ts --target apk3d-port`: refused, exit 65. Exact text: `heavy-run: refused: PM rule 11-10 03:20: no
+    local Primary Next build on this machine (tower)`. I did not work around it. No handoff file exists.
+  - Status line for the PM: Paladin's Twin Soul Phase 2 accepted. Forge commit 1e114727edcee879ace3635647ec4ca8b55f1981 (branch game-paladin-views). Frames (frames-fix3/): paladin-3d-1280x720.png sha256 18906c75c2642d66ba0e8885487058f4dba2ec1d51bd7e8bfe3090a06c4ddbbc; paladin-3d-390x844.png sha256 ebf437bec3466f91147b64c93dc2def63a2fb5a97caa55fa24a8ba9eb008d1a4; paladin-souls-3d-1280x720.png sha256 7334bbccc4a5a82bf7b94839d5b4aa5088ef161dd34eaf4860f3e7a27490ccba; paladin-souls-3d-390x844.png sha256 47cd4d023ad5d1f75fd849bea17db94213bc7f51b5b87e6a92c19cbfb9ec7491. Handoff file: none (monorepo-handoff.ts to apk3d-port was refused by heavy-run.sh). TwinSoulEvent set gained boltFired, shadeFaded, shadeDived, soulFreed, shadesScattered and lost the monster events; removed monster fields: monster, monsterIndex, heroTurn, MONSTER_KINDS. PR session: rebuild the game video; PM: route the cartridge sync.
 - [x] Task: Pin the 3D paladin clear of the question card (Red, fix round 3 of 1, wrong-result exception for A-F12/C-F3). Test commit: `d70b52ef`. Plan commit: (this commit, `0500fd06`).
   Owned paths: `tests/games/paladins-twin-soul/` (new `views-fix3-card.test.ts`, new `views-fix3-card.browser.test.ts`, edits `layout-spec.ts` and `live-geometry.ts`) and this plan. No file in `src/`, `scripts/`, or `assets/` changes.
   Findings pinned: Review A F12 = Review C F3 remainder (the blocker; the 4 px margin in `view/game.ts` places the feet at the scene band bottom at the box centre depth, and the projected box check samples four corners at that one depth, so the near side of the shoes projects lower than the test sees; the frames show the shoe bottoms cut flat at the card top at 1280x720 and the figure cut at the belt at 390x844). A-F5, A-F6, A-F10, A-F11, C-F6, C-F7 stay debt as directed and are not pinned here.
