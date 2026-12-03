@@ -1,0 +1,389 @@
+/**
+ * The 2D presentation in Chromium (track game_2d_parity_20260928, rows BR1-BR6, node
+ * environment: vite serves the demo, playwright drives real input, an init script removes
+ * WebGL2 where the row needs it).
+ *
+ * Guard rows (BR1, BR3) pass at Red and prove the harness is healthy. The other rows fail
+ * first: BR6a and BR6b see zero preset requests, BR2 and BR4 see no still backdrop, and BR5
+ * sees no backdrop request to abort.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import { createServer, type ViteDevServer } from 'vite';
+import { assetPackSchema } from '../../src/apk3d/contracts/index.js';
+import { SPRITE_PACK_ID } from '../../src/apk3d/contracts/model-pack.js';
+import { spritePackRoot } from '../../src/apk3d/contracts/sprite-asset.js';
+import { HERO_CLIPS_2D as GRYPHON_CLIPS } from '../../src/games/gryphon-patrol/manifest.js';
+import { HERO_CLIPS_2D as POTION_CLIPS } from '../../src/games/potion-rush/manifest.js';
+
+const ROOT = process.cwd();
+const STORY = 'mias-balloon-animals';
+const HERO = 'knight';
+const PACK = assetPackSchema.parse(
+  JSON.parse(
+    readFileSync(join(ROOT, 'demo', 'public', spritePackRoot(SPRITE_PACK_ID).slice(1), 'pack.json'), 'utf8'),
+  ),
+);
+const BACKDROP = 'backgrounds/monster-encounters.png';
+
+/** One look of the hero, taken from the pack (never hard-coded). */
+function lookOf(hero: string): string {
+  const key = Object.keys(PACK.files).find((id) => id.startsWith(`${hero}@`) && id.endsWith('.idle'));
+  if (!key) throw new Error(`pack has no preset sheet for ${hero}`);
+  return key.slice(hero.length + 1, -'.idle'.length);
+}
+
+const LOOK = lookOf(HERO);
+/** The requested URL pathnames of the chosen preset clips of a game. */
+function presetPathnames(clips: readonly string[]): string[] {
+  return [...clips].map((clip) => `${PACK.root}/${PACK.files[`${HERO}@${LOOK}.${clip}`]!.path}`).sort();
+}
+
+/** The URL pathnames of requests that load a color-preset sheet. */
+function presetRequests(urls: string[]): string[] {
+  return urls
+    .map((url) => new URL(url).pathname)
+    .filter((path) => path.includes('/presets/'))
+    .sort();
+}
+
+let server: ViteDevServer | undefined;
+let base = '';
+let browser: Browser | null = null;
+const pages: Page[] = [];
+/** Abort rules the catch-all route checks before it continues a local request. */
+const aborts: { pattern: RegExp; seen: number }[] = [];
+
+function seedScript(saved: Record<string, unknown>): string {
+  return `localStorage.setItem('chibi-quest', '${JSON.stringify(saved)}');`;
+}
+
+const noWebGL2Script = `{
+  const orig = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+    if (type === 'webgl2') return null;
+    return orig.call(this, type, ...args);
+  };
+}`;
+
+async function context(saved: Record<string, unknown>, webgl2: boolean): Promise<BrowserContext> {
+  const ctx = await browser!.newContext();
+  await ctx.addInitScript(seedScript(saved));
+  if (!webgl2) await ctx.addInitScript(noWebGL2Script);
+  return ctx;
+}
+
+async function open(
+  ctx: BrowserContext,
+  query: string,
+  onResponse?: (response: {
+    url: () => string;
+    status: () => number;
+    headerValue: (name: string) => Promise<string | null>;
+  }) => void,
+): Promise<{ page: Page; urls: string[]; errors: string[] }> {
+  const page = await ctx.newPage();
+  pages.push(page);
+  const urls: string[] = [];
+  const errors: string[] = [];
+  if (onResponse) page.on('response', onResponse);
+  page.on('request', (request) => urls.push(request.url()));
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    const host = new URL(url).hostname;
+    if (host !== 'localhost' && host !== '127.0.0.1') return route.abort();
+    const hit = aborts.find(({ pattern }) => pattern.test(url));
+    if (hit) {
+      hit.seen += 1;
+      return route.abort();
+    }
+    return route.continue();
+  });
+  await page.goto(`${base}${query}`);
+  await page.waitForFunction(
+    () => (window as unknown as { __apk3dReady?: boolean }).__apk3dReady === true,
+    undefined,
+    {
+      timeout: 120000,
+      polling: 250,
+    },
+  );
+  return { page, urls, errors };
+}
+
+/** Real input from the selector to a mounted 2D game: read, next, start. */
+async function start2DGame(page: Page, story: string, game: string): Promise<void> {
+  await page.evaluate(
+    ([storyId, gameId]: string[]) => {
+      const host = (window as unknown as { __apk3d: { go: (route: unknown) => void } }).__apk3d;
+      void host.go({ name: 'read', story: storyId, game: gameId });
+    },
+    [story, game],
+  );
+  await page.click('.reader [data-next]');
+  await page.click('[data-start]');
+  await page.waitForFunction(
+    () => (window as unknown as { __apk3d: { renderer: () => string } }).__apk3d.renderer() === 'phaser',
+    undefined,
+    {
+      timeout: 120000,
+      polling: 250,
+    },
+  );
+  await page.waitForSelector('.game-layer.on canvas');
+  await page.waitForTimeout(6000);
+}
+
+/** From the read screen to the gate screen when the sprite pack cannot load. */
+async function startGatedGame(page: Page, story: string): Promise<void> {
+  await page.evaluate(
+    ([storyId]: string[]) => {
+      void (window as unknown as { __apk3d: { go: (route: unknown) => void } }).__apk3d.go({
+        name: 'read',
+        story: storyId,
+      });
+    },
+    [story],
+  );
+  await page.click('.reader [data-next]');
+  await page.click('[data-start]');
+  await page.waitForSelector('.gate-screen.on');
+}
+
+function savedSeed(look: string | null, flat: boolean): Record<string, unknown> {
+  return {
+    level: 'A0',
+    story: STORY,
+    game: 'potion-rush',
+    helper: true,
+    flat,
+    hero: HERO,
+    looks: look ? { [HERO]: look } : {},
+    unlocked: {},
+  };
+}
+
+async function backdropOf(page: Page): Promise<string> {
+  return page.evaluate(() => getComputedStyle(document.querySelector('.app')!).backgroundImage);
+}
+
+beforeAll(async () => {
+  const port = 5290 + Math.floor(Math.random() * 200);
+  const noWatch = {
+    name: 'browse-no-watch',
+    config: (c: { server?: { watch?: unknown } }) => void ((c.server ??= {}).watch = null),
+  };
+  server = await createServer({
+    configFile: join(ROOT, 'vite.demo.config.ts'),
+    logLevel: 'error',
+    server: { port, strictPort: false, hmr: false },
+    plugins: [noWatch],
+  });
+  await server.listen();
+  base = server.resolvedUrls!.local[0]!;
+  browser = await chromium.launch();
+}, 120000);
+
+afterEach(async () => {
+  for (const page of pages.splice(0)) await page.close().catch(() => {});
+});
+
+afterAll(async () => {
+  for (const page of pages.splice(0)) await page.close().catch(() => {});
+  await browser?.close();
+  browser = null;
+  await server?.close();
+});
+
+describe('2D presentation in Chromium (BR1-BR6)', () => {
+  it('guard BR1: forced ?renderer=phaser plays 2D with no preset request', async () => {
+    const ctx = await context(savedSeed(null, false), true);
+    try {
+      const { page, urls } = await open(ctx, '?qc=1&renderer=phaser');
+      await start2DGame(page, STORY, 'potion-rush');
+      const renderer = await page.evaluate(() =>
+        (window as unknown as { __apk3d: { renderer: () => string } }).__apk3d.renderer(),
+      );
+      expect(renderer).toBe('phaser');
+      expect(presetRequests(urls)).toEqual([]);
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  it('BR6a: the requested preset files are exactly the chosen preset clips of potion-rush', async () => {
+    const ctx = await context({ ...savedSeed(LOOK, false), game: 'potion-rush' }, true);
+    try {
+      const { page, urls } = await open(ctx, '?qc=1&renderer=phaser');
+      await start2DGame(page, STORY, 'potion-rush');
+      expect(presetRequests(urls)).toEqual(presetPathnames(POTION_CLIPS));
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  it('BR6b: the requested preset files are exactly the chosen preset clips of gryphon-patrol', async () => {
+    const ctx = await context({ ...savedSeed(LOOK, false), game: 'gryphon-patrol' }, true);
+    try {
+      const { page, urls } = await open(ctx, '?qc=1&renderer=phaser');
+      await start2DGame(page, STORY, 'gryphon-patrol');
+      expect(presetRequests(urls)).toEqual(presetPathnames(GRYPHON_CLIPS));
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  it('BR2: without WebGL2 the selector keeps its full DOM over the still backdrop', async () => {
+    const ctx = await context(savedSeed(null, false), false);
+    const seen: { status: number; type: string }[] = [];
+    try {
+      const { page } = await open(ctx, '?qc=1', (response) => {
+        if (response.url().endsWith(BACKDROP)) {
+          void response
+            .headerValue('content-type')
+            .then((type) => seen.push({ status: response.status(), type: type ?? '' }));
+        }
+      });
+      await page.waitForSelector('.selector .brand');
+      for (const selector of [
+        '.selector .brand',
+        '.selector .sheet',
+        '.selector [data-flat]',
+        '.selector [data-read]',
+      ]) {
+        await page.waitForSelector(`${selector}:visible`);
+      }
+      const flat = await page.$eval('.selector [data-flat]', (el) => ({
+        visible: getComputedStyle(el).display !== 'none',
+        enabled: !(el as HTMLInputElement).disabled,
+      }));
+      expect(flat).toEqual({ visible: true, enabled: true });
+      expect(await backdropOf(page)).toContain(BACKDROP);
+      expect(seen.length).toBeGreaterThan(0);
+      expect(seen[0]).toEqual({ status: 200, type: 'image/png' });
+      const ctx2 = await context(savedSeed(null, false), true);
+      try {
+        const second = await open(ctx2, '?qc=1');
+        await second.page.waitForSelector('.selector .brand');
+        expect(await backdropOf(second.page)).toBe('none');
+      } finally {
+        await ctx2.close();
+      }
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  it('BR4: the backdrop shows behind the selector only, and the gate shows it never', async () => {
+    const ctx = await context({ ...savedSeed(null, false), game: 'potion-rush' }, false);
+    try {
+      const { page } = await open(ctx, '?qc=1');
+      await page.waitForSelector('.selector .brand');
+      expect(await backdropOf(page)).toContain(BACKDROP);
+      await page.evaluate(
+        ([storyId]: string[]) => {
+          void (window as unknown as { __apk3d: { go: (route: unknown) => void } }).__apk3d.go({
+            name: 'read',
+            story: storyId,
+          });
+        },
+        [STORY],
+      );
+      await page.waitForSelector('.reader.on');
+      expect(await backdropOf(page)).toBe('none');
+      await page.evaluate(() => {
+        void (window as unknown as { __apk3d: { go: (route: unknown) => void } }).__apk3d.go({
+          name: 'select',
+        });
+      });
+      await page.waitForSelector('.selector.on');
+      expect(await backdropOf(page)).toContain(BACKDROP);
+      await start2DGame(page, STORY, 'potion-rush');
+      expect(await page.$('.game-layer.on')).not.toBeNull();
+      expect(await backdropOf(page)).toBe('none');
+      const packAbort = { pattern: /pack\.json$/, seen: 0 };
+      aborts.push(packAbort);
+      try {
+        const blocked = await context({ ...savedSeed(null, false), game: 'potion-rush' }, false);
+        try {
+          const gate = await open(blocked, '?qc=1');
+          await startGatedGame(gate.page, STORY);
+          expect(packAbort.seen).toBeGreaterThan(0);
+          expect(await backdropOf(gate.page)).toBe('none');
+        } finally {
+          await blocked.close();
+        }
+      } finally {
+        aborts.splice(aborts.indexOf(packAbort), 1);
+      }
+    } finally {
+      await ctx.close();
+    }
+  });
+
+  it('guard BR3: the saved flat setting stays stable in both presentations', async () => {
+    const on = await context(savedSeed(null, true), false);
+    try {
+      const first = await open(on, '?qc=1');
+      const checked = await first.page.$eval('.selector [data-flat]', (el) => ({
+        visible: getComputedStyle(el).display !== 'none',
+        enabled: !(el as HTMLInputElement).disabled,
+        checked: (el as HTMLInputElement).checked,
+      }));
+      expect(checked).toEqual({ visible: true, enabled: true, checked: true });
+      const before = await first.page.evaluate(() => localStorage.getItem('chibi-quest'));
+      await first.page.reload();
+      await first.page.waitForFunction(
+        () => (window as unknown as { __apk3dReady?: boolean }).__apk3dReady === true,
+        undefined,
+        { timeout: 120000, polling: 250 },
+      );
+      const after = await first.page.evaluate(() => localStorage.getItem('chibi-quest'));
+      expect(after).toBe(before);
+      expect(JSON.parse(after!)?.flat).toBe(true);
+    } finally {
+      await on.close();
+    }
+    const off = await context(savedSeed(null, false), false);
+    try {
+      const second = await open(off, '?qc=1');
+      const checked = await second.page.$eval(
+        '.selector [data-flat]',
+        (el) => (el as HTMLInputElement).checked,
+      );
+      expect(checked).toBe(false);
+      const plain = await second.page.evaluate(() => localStorage.getItem('chibi-quest'));
+      const forced = await open(off, '?qc=1&renderer=phaser');
+      const stored = await forced.page.evaluate(() => localStorage.getItem('chibi-quest'));
+      expect(JSON.parse(stored!)?.flat).toBe(JSON.parse(plain!)?.flat);
+    } finally {
+      await off.close();
+    }
+  });
+
+  it('BR5: aborting the backdrop request keeps the selector complete with no page error', async () => {
+    const backdropAbort = { pattern: /backgrounds\/monster-encounters\.png$/, seen: 0 };
+    aborts.push(backdropAbort);
+    const ctx = await context(savedSeed(null, false), false);
+    try {
+      const { page, errors } = await open(ctx, '?qc=1');
+      await page.waitForSelector('.selector .brand');
+      expect(backdropAbort.seen).toBeGreaterThan(0);
+      for (const selector of [
+        '.selector .brand',
+        '.selector .sheet',
+        '.selector [data-flat]',
+        '.selector [data-read]',
+      ]) {
+        await page.waitForSelector(`${selector}:visible`);
+      }
+      expect(errors).toEqual([]);
+    } finally {
+      await ctx.close();
+      aborts.splice(aborts.indexOf(backdropAbort), 1);
+    }
+  });
+});
