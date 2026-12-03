@@ -696,16 +696,22 @@ each focal object; T3 the count stays at or under 320.
   B6 file/data/blob only and no download without a click, B7 storage keys, H1 vitest
   list split). tsc: 53 total, 0 owned. No chrome or vite process remains (`pgrep`
   names only itself).
-- [x] Task (Green, commit 640dcae9): seed display and the reject control in `scripts/map-review-page.mjs`
-  (rebuilds `docs/map-review.html`), plus `--reject <slug>-<seed>` in the same script
-  writing `scenes/maps-seeded/rejected.json` (`--reject` skips the build; `--maps <dir>`
+- [ ] Task (Green): seed display and the reject control in `scripts/map-review-page.mjs`
+  (reopened by fix round 1: the render and real page are not done). Rebuilds
+  `docs/map-review.html`, plus `--reject <slug>-<seed>` writing
+  `scenes/maps-seeded/rejected.json` (`--reject` skips the build; `--maps <dir>`
   points the builder at fixtures or real input). Copy three shots per seeded card (top,
   three-quarter, side) to `docs/map-mockups/seeded-<slug>-<seed>-{top,3q,side}.png` and
   attach all three to the card. Record review shots with the seeded render gate, one
   command per seed, to `measure/runs/map_variants_randomized_20261003/shots-p4/`. Rerun
   the CLI unit gate and the browser gate. The control is the human step; the owner's
   actual rejection is not a gate of this track (an open rejection becomes a follow-up,
-  not a blocking task).
+  not a blocking task). Prior evidence (commit 640dcae9) stands for the CLI and the
+  15-card page; the render and real-page proof below is still open.
+- [ ] Closeout (blocking): in the main checkout after the merge, render the 45 seeded
+  shots per D18 (`seeded-<slug>-<seed>-top.png`, `-3q.png`, `-side.png`) and rebuild
+  `docs/map-review.html` with the real seeded cards; verify each image loads. The track
+  does not close until this task passes.
   Evidence (Green 640dcae9): `scripts/map-review-page.mjs` shows one card for each seeded map
   (`seeded-<slug>-<seed>`, "Seed N", seeds 1 to 3 of the five slugs; `--maps <dir>` reads
   `cards.json`), a "Reject seed" control that downloads `{slug, seed}` once (a repeat is a no-op),
@@ -744,9 +750,8 @@ each focal object; T3 the count stays at or under 320.
       2.4 m rune-lit portal frame against the 1.5 m plaster wall kit at the tavern exit.
   11. Shots and page (D9, D18): render the 45 seeded shots in the main checkout after the merge
       (this worktree lacks 53 of the 74 assets the seeded maps place). The page reads
-      `seeded-<slug>-<seed>-3q.png`, `-top.png`, and `.jpg` (the side shot saved as `.jpg`; the
-      D18 name `-side.png` differs). Then run `node scripts/map-review-page.mjs` and commit
-      `docs/map-review.html` with the shots.
+      `seeded-<slug>-<seed>-3q.png`, `-top.png`, and `-side.png` (D18). Then run
+      `node scripts/map-review-page.mjs` and commit `docs/map-review.html` with the shots.
 - [x] Task (Green, commit 70531a1f): prove the five authored files show no diff against the base commit
   (`git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts
   scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts`), then run
@@ -758,6 +763,41 @@ each focal object; T3 the count stays at or under 320.
   `measure/archive/chibi_sprouts_redesign_20261123/spec.md: broken local link
   ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png` (this worktree has no
   `out/`), and no error for this track.
+
+- [x] Task (Phase 4 fix round 1, Red, commit d9b90175): review fix pins and test fixes in
+  tests only (A-F1 plan, A-F2 = C-F2, A-F3, A-F4 = B-F2 = C-F3, A-F5, B-F1, C-F1).
+  New fixtures: `tests/maps/fixtures-subset/` (two-card `cards.json` plus 6 images);
+  the 15 `seeded-*.jpg` placeholders are renamed to `seeded-*-side.png` (D18; old
+  `castle.jpg` stays). Failing pins, each failing at HEAD 166a8924 for the product
+  reason: unit A-F4 CLI/page/checker (exit 0 with rewrite, or exit 2 without the entry
+  name), A-F3 node (missing input exits 0 with defaults; malformed input crashes exit
+  1), B-F1 node (malicious entries exit 0); browser B0+A-F2 (third image is `.jpg`
+  with alt `mockup`), A-F3 subset (images 404 without docs staging), C-F1 (returned
+  card keeps class `card reject`), B-F1 browser (payload accepted and absent from the
+  text). Passing at HEAD: C0-C5, J0, B1-B3, guards B4/B6/B7/H1, and the test fixes
+  A-F5 (script-root write from another cwd) and B-F1's rejected-input branch shape.
+  Evidence (Red d9b90175): unit gate exit 1, 5 failed (A-F4 CLI, A-F4 page, A-F4
+  checker, A-F3 node, B-F1 node) | 8 passed; browser gate exit 1, 4 failed
+  (B0+A-F2, A-F3 subset, C-F1, B-F1) | 7 passed; tsc 53 total, 0 owned.
+  breakage_proof (isolated worktree at HEAD, restored clean, removed and pruned): a
+  cwd-relative `REJECTED_FILE` mutant fails A-F5 (`ENOENT` under the script root);
+  a names-only real-tree comparison is blind to a byte-only table change while the
+  byte guard catches it. No chrome or vite process remains.
+
+  | File | Rows | Red state |
+  | --- | --- | --- |
+  | `tests/maps/review-reject.test.ts` | C0-C5, J0 pass; A-F4 CLI/page/checker, A-F3 node, B-F1 node fail; A-F5 passes | pins fail first |
+  | `tests/maps/map-review.browser.test.ts` | B1-B3 pass; B0+A-F2, A-F3 subset, C-F1, B-F1 fail; B4/B6/B7/H1/A-F5 bytes pass | pins fail first |
+  | `tests/maps/fixtures/` | 15 placeholders renamed to `-side.png`; `castle.jpg` kept | renamed |
+  | `tests/maps/fixtures-subset/` | two-card `cards.json` + 6 images | new |
+- [ ] Task (Phase 4 fix round 1, Green): implement the review fixes without changing a
+  Red assertion: `-side.png` with a side-view label for seeded cards (old cards keep
+  `.jpg`); `--maps <dir>` supplies `cards.json` and the images (reject a missing or
+  malformed file with exit 2); validate every `rejected.json` entry (known slug, uint32
+  number) in the CLI, the page build, and the checker (exit 2 naming the entry, bytes
+  preserved); validate every `cards.json` entry (exit 2, or render inert text); clear
+  the stale local reject mark when a persisted rejection moves to another seed.
+  Gate: review asks.
 ## Open questions
 
 None. Past defaults resolved into spec.md Decisions (2026-12-03): dungeon `labyrinth`,
