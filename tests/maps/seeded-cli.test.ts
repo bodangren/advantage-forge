@@ -82,6 +82,26 @@ describe('generator CLI seed validation', () => {
     }
   });
 
+  it('D-CLI adversarial: a later invalid seed prevents all writes in the same invocation', () => {
+    const before = realSeededDir();
+    const dir = makeCliFixture();
+    try {
+      for (const slug of SLUGS) {
+        const run = spawnSync(process.execPath, [join(dir, 'scripts', `design-${slug}-seeded.mjs`), VALID_SEED, '007'], {
+          cwd: dir, encoding: 'utf8',
+        });
+        expect(run.status, `exit for ${slug}`).toBe(2);
+        expect(run.stderr, `usage for ${slug}`).toContain(SEED_MAX_TEXT);
+        expect(run.stdout, `stdout for ${slug}`).toBe('');
+        expect(seededFiles(dir, slug), `files for ${slug}`).toEqual([]);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+      expect(existsSync(dir), 'fixture is removed').toBe(false);
+      expect(realSeededDir()).toEqual(before);
+    }
+  });
+
   it('A-F2: a valid seed exits 0 and writes the seed files', () => {
     const before = realSeededDir();
     const dir = makeCliFixture();

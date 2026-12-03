@@ -12,7 +12,7 @@
  * adding the declaration.
  */
 import { describe, expect, it } from 'vitest';
-import { FOOTPRINTS, generateSeeded } from '../../scripts/lib/seeded-map.mjs';
+import { FOOTPRINTS, generateSeeded, Layout } from '../../scripts/lib/seeded-map.mjs';
 import { checkRules } from '../../scripts/check-map-seeds.mjs';
 
 const SIXTY_ATTEMPTS = 60;
@@ -100,5 +100,25 @@ describe('shared engine retries', () => {
       }),
     ).toThrow(`no valid layout for seed ${ENGINE_SEED} after ${SIXTY_ATTEMPTS} attempts`);
     expect(calls).toBe(SIXTY_ATTEMPTS);
+  });
+});
+
+
+describe('D-R10e engine fit', () => {
+  const bounds = { minX: -10, maxX: 10, minZ: -8, maxZ: 8 };
+
+  it('adversarial: small prop pairs use the full R10 factor', () => {
+    const layout = new Layout(bounds);
+    layout.add('stool', 0, 0);
+    expect(layout.fits('stool', 0.2, 0)).toBe(false);
+    expect(layout.fits('stool', 0.35, 0)).toBe(true);
+  });
+
+  it('adversarial: decor does not receive the prop-pair R10 clearance', () => {
+    const layout = new Layout(bounds);
+    layout.add('stool', 0, 0);
+    // Curated radii are 0.19 and 0.23 m. At 0.25 m the simpler decor spacing passes.
+    expect(layout.fits('torch', 0.25, 0)).toBe(true);
+    expect(layout.fits('torch', 0.1, 0)).toBe(false);
   });
 });

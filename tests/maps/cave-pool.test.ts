@@ -10,6 +10,7 @@
  * reason. Seeds 4 to 50 generate in memory.
  */
 import { describe, expect, it } from 'vitest';
+import { generate } from '../../scripts/design-cave-seeded.mjs';
 import { loadMapData } from '../../scripts/check-map-seeds.mjs';
 
 const MIN_POOL_TILES = 4;
@@ -68,4 +69,21 @@ describe('cave pool', () => {
       }
     },
   );
+});
+
+
+it('D-CAVE adversarial: generated pool tiles stay 1.9 m from reserved path centres', () => {
+  // The generator reserves 1.9 m to keep the water tile off the path.
+  const POOL_RESERVE_M = 1.9;
+  for (let seed = 1; seed <= SCAN_SEEDS; seed += 1) {
+    const { map, sidecar } = generate(seed);
+    const waters = waterTiles(map as Piece[]);
+    expect(waters.length, `pool tiles for seed ${seed}`).toBeGreaterThanOrEqual(MIN_POOL_TILES);
+    for (const tile of waters) {
+      for (const cell of sidecar.path) {
+        const d = Math.hypot(tile.at[0] - cell.x * 2, tile.at[2] - cell.z * 2);
+        expect(d, `reserved path clearance for seed ${seed}`).toBeGreaterThanOrEqual(POOL_RESERVE_M);
+      }
+    }
+  }
 });

@@ -117,6 +117,22 @@ function isPinnedEnd(cell: { x: number; z: number }): boolean {
 }
 
 describe('cave determinism', () => {
+  it('T0 adversarial: generation reads neither ambient randomness nor the clock', () => {
+    const expected = generate(1);
+    const random = Math.random;
+    const now = Date.now;
+    let actual: ReturnType<typeof generate> | undefined;
+    try {
+      Math.random = () => { throw new Error('generation read Math.random'); };
+      Date.now = () => { throw new Error('generation read Date.now'); };
+      actual = generate(1);
+    } finally {
+      Math.random = random;
+      Date.now = now;
+    }
+    expect(actual).toEqual(expected);
+  });
+
   it('T0: the same seed gives the same map and sidecar', () => {
     for (const seed of T0_SEEDS) {
       expect(generate(seed), `seed ${seed}`).toEqual(generate(seed));

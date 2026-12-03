@@ -99,6 +99,13 @@ describe('footprints.json schema', () => {
     expect(decorCount, 'decor entry count').toBeGreaterThanOrEqual(EXPECTED_MIN_KIND_ENTRIES);
   });
 
+
+  it('D-R10d adversarial: the approved decor set is exact', () => {
+    const table = loadFootprints();
+    const names = Object.entries(table).filter(([, entry]) => entry.kind === 'decor').map(([asset]) => asset);
+    expect(names.sort()).toEqual([...DECOR].sort());
+  });
+
   it('F1: each kind has entries, and the spot checks hold', () => {
     const table = loadFootprints();
     for (const kind of ['floor', 'wall', 'prop'] as const) {

@@ -9,6 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { generate } from '../../scripts/design-labyrinth-seeded.mjs';
 import { loadMapData } from '../../scripts/check-map-seeds.mjs';
 
 const EDGE_OPEN_M = 1.5;
@@ -46,4 +47,17 @@ describe('labyrinth entrance and portal', () => {
       expect(sidecar.path, `portal on path for seed ${seed}`).toContainEqual(cell);
     }
   });
+});
+
+
+it('D-SOUTH adversarial: generated seeds leave the south gate and both side hedges open', () => {
+  const SCAN_SEEDS = 50;
+  for (let seed = 1; seed <= SCAN_SEEDS; seed += 1) {
+    const { map, sidecar } = generate(seed);
+    const mouth: [number, number] = [sidecar.entry.x * 2, sidecar.bounds.maxZ];
+    const blockers = (map as Piece[]).filter((p) =>
+      FOOTPRINTS[p.asset]?.kind === 'wall' && Math.hypot(p.at[0] - mouth[0], p.at[2] - mouth[1]) < EDGE_OPEN_M,
+    );
+    expect(blockers, `generated south opening for seed ${seed}`).toEqual([]);
+  }
 });

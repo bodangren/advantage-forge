@@ -8,6 +8,7 @@
  * control passes, so the failure names the shared reference.
  */
 import { describe, expect, it } from 'vitest';
+import { generateSeeded } from '../../scripts/lib/seeded-map.mjs';
 import { generate as generateLabyrinth } from '../../scripts/design-labyrinth-seeded.mjs';
 import { generate as generateVillage } from '../../scripts/design-village-seeded.mjs';
 import { generate as generateGrove } from '../../scripts/design-grove-seeded.mjs';
@@ -67,4 +68,22 @@ describe('sidecar isolation', () => {
       }
     },
   );
+});
+
+
+it('A-F1 adversarial: a generated path shares neither the array nor its cells with the build result', () => {
+  const source = {
+    map: [{ asset: 'stone-floor', at: [0, 0, 0] as [number, number, number] }],
+    sidecar: {
+      seed: 1, bounds: { minX: -2, maxX: 4, minZ: -2, maxZ: 2 },
+      entry: { x: 0, z: 0 }, exit: { x: 1, z: 0 }, focal: [{ x: 0, z: 0 }],
+      path: [{ x: 0, z: 0 }, { x: 1, z: 0 }],
+    },
+  };
+  const pristine = snapshot(source.sidecar);
+  const first = generateSeeded(1, () => source);
+  first.sidecar.path[0]!.x = 9;
+  first.sidecar.path.push({ x: 9, z: 9 });
+  expect(source.sidecar).toEqual(pristine);
+  expect(generateSeeded(1, () => source).sidecar).toEqual(pristine);
 });

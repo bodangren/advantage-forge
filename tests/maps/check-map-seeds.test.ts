@@ -259,6 +259,11 @@ describe('count', () => {
 });
 
 describe('path-blocked', () => {
+  it('R7 adversarial: decor at a path centre does not block the path', () => {
+    const map = cleanMap().concat([piece('torch', 0, 0, 0)]);
+    expect(checkRules(map, cleanSidecar(), FOOTPRINTS)).toEqual({ ok: true, failures: [] });
+  });
+
   it('R7: a path cell centre covered by a prop or wall footprint fails', () => {
     const prop = cleanMap().concat([piece('barrel', 0, 0, 0)]);
     expect(checkRules(prop, cleanSidecar(), FOOTPRINTS).ok).toBe(false);
