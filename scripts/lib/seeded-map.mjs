@@ -3,14 +3,15 @@
 // other piece where the check-map-seeds rules hold, and returns { map, sidecar }.
 import { mkdirSync, realpathSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { checkRules } from '../check-map-seeds.mjs';
-import { createRng, parseSeed } from './map-seed.mjs';
+import { checkRules, createRng, parseSeed } from './map-seed.mjs';
 
 const SEEDED_DIR = new URL('../../scenes/maps-seeded/', import.meta.url);
 export const FOOTPRINTS = JSON.parse(readFileSync(new URL('footprints.json', SEEDED_DIR), 'utf8'));
 
 export const TILE_M = 2;
 const MARGIN_M = 0.05;
+const OVERLAP_FACTOR = 0.85;
+const SOLID_MIN_RADIUS_M = 0.5;
 const MAX_ATTEMPTS = 60;
 const DEFAULT_SEEDS = [1, 2, 3];
 
@@ -74,6 +75,14 @@ export class Layout {
       if (fp.kind === 'wall' && other.kind === 'prop' && d < reach) return false;
       if (fp.kind === 'prop' && other.kind === 'wall' && d < otherReach) return false;
       if (fp.kind === 'prop' && other.kind === 'prop' && d < 0.5 * (reach + otherReach)) return false;
+      if (
+        fp.radius >= SOLID_MIN_RADIUS_M &&
+        other.radius >= SOLID_MIN_RADIUS_M &&
+        !(fp.kind === 'wall' && other.kind === 'wall') &&
+        d < OVERLAP_FACTOR * (reach + otherReach)
+      ) {
+        return false;
+      }
     }
     return true;
   }
@@ -242,13 +251,26 @@ export function planPath(rng, layout, { range, entry, exit, focal }) {
   return routes;
 }
 
+const freshCell = (c) => ({ x: c.x, z: c.z });
+/** A copy of a sidecar that shares no object with the generator's constants. */
+const freshSidecar = (sc) => ({
+  seed: sc.seed,
+  bounds: { ...sc.bounds },
+  entry: freshCell(sc.entry),
+  exit: freshCell(sc.exit),
+  focal: sc.focal.map(freshCell),
+  path: sc.path.map(freshCell),
+});
+
 /** Run `build(rng, seed)` for attempts until its result passes every check rule. */
 export function generateSeeded(seed, build) {
   const id = parseSeed(seed);
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
     const rng = createRng(attempt === 0 ? id : (id ^ Math.imul(attempt, 0x9e3779b1)) >>> 0);
     const result = build(rng, id);
-    if (result && checkRules(result.map, result.sidecar, FOOTPRINTS).ok) return result;
+    if (result && checkRules(result.map, result.sidecar, FOOTPRINTS).ok) {
+      return { map: result.map, sidecar: freshSidecar(result.sidecar) };
+    }
   }
   throw new Error(`no valid layout for seed ${id} after ${MAX_ATTEMPTS} attempts`);
 }
@@ -269,10 +291,26 @@ ${map.map((p) => `    ${JSON.stringify(p)},`).join('\n')}
   writeFileSync(new URL(`${slug}-${seed}.json`, SEEDED_DIR), `${JSON.stringify(sidecar, null, 2)}\n`);
 }
 
+const SEED_RANGE_TEXT = '0 to 4294967295';
+
 /** The main guard of a generator: write the seeds named in argv (default 1 2 3) when run as a script. */
 export function runGeneratorCli(moduleUrl, slug, generate, argv = process.argv.slice(2)) {
   if (!process.argv[1] || moduleUrl !== pathToFileURL(realpathSync(process.argv[1])).href) return;
-  const seeds = argv.length > 0 ? argv.map(parseSeed) : DEFAULT_SEEDS;
+  let seeds;
+  try {
+    seeds = argv.length > 0 ? argv.map(parseSeed) : DEFAULT_SEEDS;
+  } catch (error) {
+    console.error(
+      [
+        `usage: node scripts/design-${slug}-seeded.mjs [seed ...]`,
+        `  seed: a whole number in ${SEED_RANGE_TEXT}, written without a sign, a fraction, or leading zeros`,
+        `  default seeds: ${DEFAULT_SEEDS.join(' ')}`,
+        error.message,
+      ].join('\n'),
+    );
+    process.exitCode = 2;
+    return;
+  }
   for (const seed of seeds) {
     writeSeeded(slug, seed, generate(seed));
     console.log(`wrote ${slug}-${seed}`);
