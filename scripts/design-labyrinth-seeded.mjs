@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Seeded labyrinth: a 9 x 9 maze of 2 m cells, stone outer ring, hedge inner walls, the portal
-// at the centre, a gate in the north ring at the entry column, an opening at the exit, and
+// at the centre, a gate in the south (+Z) ring at the entry column, an opening at the exit, and
 // dressing (torches, bone piles, moss) at random spots.
 // Cell (a, b) has its centre at (2a, 2b), so every sidecar cell is a walkable cell centre.
 // Fixed: the portal, the statue, and the chest, and the entry, the exit, and the focal cell. The
@@ -48,9 +48,26 @@ function buildMaze(rng) {
     open.add(edgeKey(a, b));
     return true;
   };
-  // The statue and the chest stand in a doorway each. The exit cell keeps its four walls open
-  // (the exit clears every wall by 0.5 m) and the south ring has an opening there.
+  // The portal cell is open on all four sides (no wall inside the portal footprint). The statue
+  // and the chest stand in a doorway each. The exit cell keeps its walls open (the exit clears
+  // every wall by 0.5 m) and the south ring has an opening there.
   const forced = [
+    [
+      { x: 0, z: 0 },
+      { x: 1, z: 0 },
+    ],
+    [
+      { x: 0, z: 0 },
+      { x: -1, z: 0 },
+    ],
+    [
+      { x: 0, z: 0 },
+      { x: 0, z: 1 },
+    ],
+    [
+      { x: 0, z: 0 },
+      { x: 0, z: -1 },
+    ],
     [
       { x: 3, z: -4 },
       { x: 4, z: -4 },
@@ -95,8 +112,8 @@ function build(rng, seed) {
     for (let x = -HALF; x <= HALF; x += 1) layout.add('stone-floor', x * 2, z * 2);
   }
   for (let i = -HALF; i <= HALF; i += 1) {
-    if (i * 2 !== ENTRY.x * 2) layout.add('stone-wall', i * 2, -9);
-    if (i * 2 !== EXIT.x * 2) layout.add('stone-wall', i * 2, 9);
+    layout.add('stone-wall', i * 2, -9);
+    if (i * 2 !== ENTRY.x * 2 && i * 2 !== EXIT.x * 2) layout.add('stone-wall', i * 2, 9);
     layout.add('stone-wall', -9, i * 2, { yaw: 90 });
     layout.add('stone-wall', 9, i * 2, { yaw: 90 });
   }
@@ -106,7 +123,7 @@ function build(rng, seed) {
     else layout.add('hedge', a.x * 2, a.z * 2 + 1);
   }
   layout.add('portal', 0, 0.3);
-  layout.add('portal-frame', ENTRY.x * 2, -9);
+  layout.add('portal-frame', ENTRY.x * 2, 9);
   layout.add('portal-frame', EXIT.x * 2, 9);
   layout.add('statue', 7, -7.55, { scale: 0.6 });
   layout.add('chest', 7, 7.55);
