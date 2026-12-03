@@ -2,52 +2,78 @@
 
 Status: in_progress. The plan records execution state. Linked documents retain design detail.
 
-## Light gates (PM 2026-12-03)
+## Light gates (PM 2026-12-03, fixed 2026-12-03 after the failed spec review)
 
 Red, Green, Review A and Review C, a UX browser review on the four screens, phase acceptance
 at the end. Review B is not applicable: the track adds no new input, network, or storage
 surface (the query key `renderer=phaser`, the storage key `chibi-quest`, and the pack fetch in
-`edition2dOf` already exist; the still backdrop reuses the same pack root). Adversarial testing
-is limited to the selector and preset-mapping mutations.
+`edition2dOf` already exist; the preset id is built from `options.looks`, which persistence
+already reads; the backdrop adds one static image request from the pack root). Adversarial
+testing is limited to the selector and preset-mapping mutations.
 
 Unit gate (each run names its files):
 
 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run <files> --exclude "**/*.browser.test.ts" --maxWorkers=1'
 
-Browser gate (each file alone, same wrapper, timeout -k 10 300 and --maxWorkers=1; never grouped).
+Browser gate (each file alone, never grouped; the config exclude below keeps the file out of
+the default run, so the command overrides the exclude list):
+
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 900 node_modules/.bin/vitest run <one-file> --exclude "bench/**" --exclude "out/**" --exclude "node_modules/**" --maxWorkers=1'
 
 Type gate: tsc reports no new owned errors.
 
 ## Phase 1: Design contract
 
-- [x] Task: Record how unlocked looks appear in the 2D view and selector. Done in `dc4de2f2`
-  (the design contract section of `docs/apk-2d3d-program.md`).
+- [x] Task: Record how unlocked looks appear in the 2D view and selector. Done in `dc4de2f2`,
+  fixed in `eeb1e7e2` after the failed spec review.
 
 ## Phase 2: Tests
 
-- [ ] Task: Red preset-key unit tests in `tests/apk3d/preset-sprite-key.test.ts`: the key form
-  `<hero>@<preset>.<clip>`, the fallback to `<hero>.<clip>`, and never a blank figure. Unit
-  gate with `<files>` = `tests/apk3d/preset-sprite-key.test.ts`.
-- [ ] Task: Red browser tests in `tests/host/selector-2d.browser.test.ts`: forced
-  `?renderer=phaser` plays 2D, the no-WebGL2 selector keeps its full DOM over the still
-  backdrop, and the saved flat setting stays stable. Browser gate, this file alone.
+- [ ] Task: Red harness first: exclude `**/*.browser.test.ts` in `vitest.config.ts` so the
+  browser file stays out of the default run and the full suite. Owner: Red's harness. Unit
+  gate: the default suite still collects zero browser files.
+- [ ] Task: Red preset unit tests in `tests/apk3d/preset-sprite-key.test.ts`: the fallback to
+  the default sheet, never a blank figure, an avatar session (the figure replaces sheets), the
+  look `default`, a look the pack lacks, a look of another hero, and a hero outside the six.
+  Unit gate with `<files>` = `tests/apk3d/preset-sprite-key.test.ts`.
+- [ ] Task: Red view-wiring test in `tests/games/potion-rush/look-2d.test.ts`: the view
+  requests the preset key for the chosen hero and look, and the default key otherwise. Unit
+  gate with `<files>` = `tests/games/potion-rush/look-2d.test.ts`.
+- [ ] Task: Red roster test in `tests/apk3d/hero-2d-roster.test.ts`: `HEROES_2D` of each of the
+  20 `shownHero` games equals `MODEL_PACKS.heroes`, and each hero clip file is in the 2D pack.
+  Unit gate with `<files>` = `tests/apk3d/hero-2d-roster.test.ts`.
+- [ ] Task: Red load-rule test in `tests/host/edition-2d-preset.test.ts`: the 2D edition binds
+  the required files plus only the chosen hero's chosen preset files. Unit gate with `<files>`
+  = `tests/host/edition-2d-preset.test.ts`.
+- [ ] Task: Red budget test in `tests/apk3d/sprite-2d-budget.test.ts`: the first 2D load of
+  each `shownHero` game with six default heroes stays under `manifest.budget.firstLoadBytes`.
+  Unit gate with `<files>` = `tests/apk3d/sprite-2d-budget.test.ts`.
+- [ ] Task: Red browser tests in `tests/host/selector-2d.browser.test.ts` (node environment:
+  starts vite with `vite.demo.config.ts`, drives Chromium with playwright, removes WebGL2 with
+  an init script that makes `getContext('webgl2')` return null): forced `?renderer=phaser`
+  plays 2D, the no-WebGL2 selector keeps its full DOM over the still backdrop, and the saved
+  flat setting stays stable. Browser gate, this file alone.
 
 ## Phase 3: Implementation
 
-- [ ] Task: List all six heroes in 2D. Files: `src/games/*/manifest.ts` (`HEROES_2D`,
-  `FILES_2D`), `src/games/shared/battle/stage2d.ts` (`HEROES`). Tests: rerun the Phase 2 unit
-  gate plus the touched games' `tests/games/<game>/` suites. Type gate: tsc reports no new
-  owned errors.
-- [ ] Task: Resolve the chosen preset in the 2D views and show the still selector backdrop
-  without WebGL2. Files: `src/apk3d/view2d/actor.ts` (the key helper), the `shownHero` call
-  sites in `src/games/*/view2d/game.ts`, `src/host/main.ts`, `src/host/host.css`. Tests: rerun
-  the Phase 2 browser gate file alone. Type gate: tsc reports no new owned errors.
+- [ ] Task: List six heroes in the 20 `shownHero` manifests. Files: the 20
+  `src/games/*/manifest.ts` (`HEROES_2D`, `FILES_2D` default clips only); the battle stage
+  (`src/games/shared/battle/stage2d.ts`) stays at three. Tests: rerun the roster, budget, and
+  touched `tests/games/<game>/` suites. Type gate: tsc reports no new owned errors.
+- [ ] Task: Resolve the chosen preset in the 2D views. Files: `src/apk3d/view2d/actor.ts` (the
+  `preset` option, built with `spriteSheetId`, with fallback), `src/host/main.ts`
+  (`edition2dOf` binds the chosen preset files), the `id.split('.')` filters and `needed`
+  lists in the 20 `src/games/*/view2d/game.ts`. Tests: rerun the preset, view-wiring, and
+  load-rule gates. Type gate: tsc reports no new owned errors.
+- [ ] Task: Show the still selector backdrop without WebGL2. Files: `src/host/main.ts`,
+  `src/host/host.css`. Tests: rerun the browser gate file alone. Type gate: tsc reports no
+  new owned errors.
 
 ## Phase 4: Review
 
 - [ ] Task: Compare screenshots at 390x844, 320x568, 844x390, and 1280x720 (the selector in
   both presentations, one 2D game with a non-default look) and record the fallback limits. UX
-  browser review on the four screens, then phase acceptance.
+  browser review on the four viewports.
 - [ ] Task: Update the game program (`docs/apk-2d3d-program.md`) and run the host checks
-  (`tests/host/`). Unit gate with `<files>` = the touched `tests/host/` files. Phase
+  (`tests/host/`). Unit gate with `<files>` = the touched `tests/host/` unit files. Phase
   acceptance at the end.
