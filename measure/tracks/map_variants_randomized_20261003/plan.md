@@ -222,10 +222,14 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   Evidence (Red f8e19182): gate exit 1, fails at the unresolved import of
   `scripts/lib/map-seed.mjs` (no tests collected). tsc: 1 owned Red-state error (TS2307
   on the missing module; the 53 baseline errors are unchanged).
-- [ ] Task (Green): shared helper `scripts/lib/map-seed.mjs` plus `scripts/lib/map-seed.d.mts`.
+- [~] Task (Green): shared helper `scripts/lib/map-seed.mjs` plus `scripts/lib/map-seed.d.mts`.
   Named exports: `createRng(seed: number): () => number` (mulberry32),
   `parseSeed(raw)` (usage error on bad input), `isConnected(cells, from, targets): boolean`.
   Rerun the helper unit gate. Type gate.
+  Evidence (Green b8bad7c2): map-seed.test.ts 13 of 14 pass; tsc 53 total, 0 owned. Blocked on
+  one Red row: S0+S1 `SEED_MAX_FIRST_THREE[0]` is `0.8964226142606337`, but mulberry32(4294967295)
+  gives `0.8964226141106337` (also the strategy S1 value; the other 5 digits of the stream match).
+  A Mid Red retry must fix that constant. Green cannot meet the typo.
 - [x] Task (Red, commit f8e19182): move/fixed guard in `tests/maps/move-fixed.test.ts` (data in
   `tests/maps/move-fixed-data.ts`). It pins the test
   input for Phase 3: per type, the fixed path ends, entry, exit, and focal objects, and
@@ -247,9 +251,11 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   `<files>` = `tests/maps/footprints-schema.test.ts`.
   Evidence (Red f8e19182): gate exit 1, 4 failed (F0-F3) on the existence assertion
   (`footprints.json exists: expected false to be true`); no owned tsc errors.
-- [ ] Task (Green): `scripts/build-footprints.mjs` writes the curated table
+- [x] Task (Green, commit 851842a5): `scripts/build-footprints.mjs` writes the curated table
   `scenes/maps-seeded/footprints.json`. It reads the grid sizes from the design scripts
   where they exist and fills the rest by hand. Rerun the schema unit gate.
+  Evidence: footprints-schema.test.ts 4 of 4 pass (110 entries: 12 floor, 7 wall, 91 prop; 5
+  entries carry `estimated: true`); tsc 53 total, 0 owned.
 - [x] Task (Red, commit f8e19182): rule contract in `tests/maps/check-map-seeds.test.ts`. It imports
   `checkRules(map, sidecar, footprints)` and `loadMapData(type, seed)` from
   `scripts/check-map-seeds.mjs`; `checkRules` returns
@@ -262,7 +268,7 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   Evidence (Red f8e19182): gate exit 1, fails at the unresolved import of
   `scripts/check-map-seeds.mjs` (no tests collected). tsc: 1 owned Red-state error
   (TS2307 on the missing module; the 53 baseline errors are unchanged).
-- [ ] Task (Green): check script `scripts/check-map-seeds.mjs` plus
+- [~] Task (Green): check script `scripts/check-map-seeds.mjs` plus
   `scripts/check-map-seeds.d.mts`. CLI `node scripts/check-map-seeds.mjs <type> [--seeds N]`,
   default 50, seeds 1 to N. `loadMapData(type, seed)` reads committed files for seeds 1
   to 3 and calls `generate(seed)` in memory for seeds 4 to 50. A generator still writes a
@@ -270,6 +276,11 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   starts the run only from the CLI. Exit codes: 0 pass, 1 rule failure, 2 usage error.
   The JSON report goes to `measure/runs/map_variants_randomized_20261003/check-<type>.json`.
   An absent `rejected.json` counts as empty. Rerun the rule unit gate.
+  Evidence (Green e06fecd1): check-map-seeds.test.ts 18 of 19 pass (R0-R9, U0, U1 CLI usage);
+  tsc 53 total, 0 owned. Blocked on one Red row: U1 "loadMapData reads committed seeds and
+  generates later seeds" needs `scenes/maps-seeded/labyrinth-1.*` and
+  `scripts/design-labyrinth-seeded.mjs`, which Phase 3 creates. It fails with `missing committed
+  seeded map labyrinth-1`. A Mid Red retry must move that assertion to the Phase 3 dungeon task.
 
 ## Phase 3: Map types
 
