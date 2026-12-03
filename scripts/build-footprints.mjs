@@ -154,12 +154,14 @@ const MEASURED = {
   'wood-floor': [1, 0],
 };
 
-// Hand-set entries: a canopy or a root spread is not a blocker, so the radius is the trunk (estimated).
+// Hand-set entries (estimated): a canopy or a root spread is not a blocker, so the radius is
+// the trunk base radius read from the asset source: pine-tree.ts 0.5, oak-tree.ts 0.46,
+// willow-tree.ts 0.32, ancient-tree.ts 0.9, and roots half the 2 m cell.
 const ESTIMATED = {
   'ancient-tree': [0.9, 5.59],
-  'oak-tree': [0.5, 4.49],
-  'pine-tree': [0.4, 5.03],
-  'willow-tree': [0.5, 3.25],
+  'oak-tree': [0.46, 4.49],
+  'pine-tree': [0.5, 5.03],
+  'willow-tree': [0.32, 3.25],
   roots: [CELL_M / 2, 0.98],
 };
 

@@ -326,7 +326,7 @@
     "kind": "prop"
   },
   "oak-tree": {
-    "radius": 0.5,
+    "radius": 0.46,
     "restHeight": 4.49,
     "kind": "prop",
     "estimated": true
@@ -337,7 +337,7 @@
     "kind": "prop"
   },
   "pine-tree": {
-    "radius": 0.4,
+    "radius": 0.5,
     "restHeight": 5.03,
     "kind": "prop",
     "estimated": true
@@ -544,7 +544,7 @@
     "kind": "prop"
   },
   "willow-tree": {
-    "radius": 0.5,
+    "radius": 0.32,
     "restHeight": 3.25,
     "kind": "prop",
     "estimated": true

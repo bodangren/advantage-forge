@@ -26,47 +26,66 @@ const PIECE_LIMIT = 320;
 const TILE_M = 2;
 const FLOAT_TOLERANCE_M = 0.05;
 
+const FLOAT_EPSILON_M = 1e-9;
+const SEED_LIMIT_TEXT = '1 to 4294967295';
+const REPORT_PATH_TEXT = 'measure/runs/map_variants_randomized_20261003/check-';
+
 const cellOf = (cell) => ({ x: cell.x * TILE_M, z: cell.z * TILE_M });
 const distance = (a, b) => Math.hypot(a.at[0] - b.x, a.at[2] - b.z);
 const sameCell = (a, b) => a.x === b.x && a.z === b.z;
+const own = (table, name) => (Object.hasOwn(table, name) ? table[name] : undefined);
 
-/** Check one seeded map against the rules. Returns { ok, failures: [{ rule, detail }] }. */
+// A piece scale is a number or [x, y, z]: x and z (the larger one) scale the footprint, y the height.
+function scaleOf(piece) {
+  const s = piece.scale ?? 1;
+  return Array.isArray(s) ? { h: Math.max(s[0], s[2]), v: s[1] } : { h: s, v: s };
+}
+
+/**
+ * Check one seeded map against the rules. Returns { ok, failures: [{ rule, detail }] }, one
+ * entry for each failed rule with the details of every violation joined in the detail text.
+ * The rule ids are floating, outside, in-wall, dead-end, count, path-blocked, footprint, and
+ * disconnected. The CLI adds the id `load` for a seed whose data cannot load.
+ */
 export function checkRules(map, sidecar, footprints) {
-  const failures = [];
-  const fail = (rule, detail) => failures.push({ rule, detail });
-  const known = map.map((piece) => footprints[piece.asset]);
-  const floors = map.filter((_, i) => known[i]?.kind === 'floor');
+  const byRule = new Map();
+  const fail = (rule, detail) => {
+    if (!byRule.has(rule)) byRule.set(rule, []);
+    byRule.get(rule).push(detail);
+  };
+  const known = map.map((piece) => own(footprints, piece.asset));
+  const reach = (i) => known[i].radius * scaleOf(map[i]).h;
+  const floors = map.map((_, i) => i).filter((i) => known[i]?.kind === 'floor');
 
   if (map.length > PIECE_LIMIT) fail('count', `${map.length} pieces, limit ${PIECE_LIMIT}`);
 
   for (const asset of [...new Set(map.map((p) => p.asset))].sort()) {
-    if (!footprints[asset]) fail('footprint', `no footprint entry for ${asset}`);
+    if (!own(footprints, asset)) fail('footprint', `no footprint entry for ${asset}`);
   }
 
   const { minX, maxX, minZ, maxZ } = sidecar.bounds;
   map.forEach((piece, i) => {
-    const fp = known[i];
     const [x, y, z] = piece.at;
     if (x < minX || x > maxX || z < minZ || z > maxZ) {
       fail('outside', `${piece.asset} at (${x}, ${z}) is outside the bounds`);
     }
-    if (!fp) return;
+    if (!known[i]) return;
     let support = 0;
-    for (const floor of floors) {
-      if (floor === piece) continue;
-      const r = footprints[floor.asset].radius;
-      if (Math.abs(x - floor.at[0]) <= r && Math.abs(z - floor.at[2]) <= r) {
-        support = Math.max(support, floor.at[1] + footprints[floor.asset].restHeight);
+    for (const f of floors) {
+      if (f === i) continue;
+      const r = reach(f);
+      if (Math.abs(x - map[f].at[0]) <= r && Math.abs(z - map[f].at[2]) <= r) {
+        support = Math.max(support, map[f].at[1] + known[f].restHeight * scaleOf(map[f]).v);
       }
     }
-    if (y - support > FLOAT_TOLERANCE_M) {
-      fail('floating', `${piece.asset} at y ${y} floats above its support at ${support}`);
+    if (y > support + FLOAT_TOLERANCE_M + FLOAT_EPSILON_M) {
+      fail('floating', `${piece.asset} at (${x}, ${z}) y ${y} floats above its support at ${support}`);
     }
-    if (fp.kind === 'prop') {
-      const wall = map.find(
-        (w, j) => known[j]?.kind === 'wall' && Math.hypot(x - w.at[0], z - w.at[2]) < known[j].radius,
+    if (known[i].kind === 'prop') {
+      const w = map.findIndex(
+        (m, j) => known[j]?.kind === 'wall' && Math.hypot(x - m.at[0], z - m.at[2]) < reach(j),
       );
-      if (wall) fail('in-wall', `${piece.asset} at (${x}, ${z}) is inside ${wall.asset}`);
+      if (w >= 0) fail('in-wall', `${piece.asset} at (${x}, ${z}) is inside ${map[w].asset}`);
     }
   });
 
@@ -84,16 +103,24 @@ export function checkRules(map, sidecar, footprints) {
       fail('dead-end', `path cell (${cell.x}, ${cell.z}) is a dead end`);
     }
     const centre = cellOf(cell);
-    const blocker = map.find(
-      (p, i) => known[i] && known[i].kind !== 'floor' && distance(p, centre) < known[i].radius,
+    const b = map.findIndex(
+      (p, i) => known[i] && known[i].kind !== 'floor' && distance(p, centre) < reach(i),
     );
-    if (blocker) fail('path-blocked', `${blocker.asset} covers path cell (${cell.x}, ${cell.z})`);
+    if (b >= 0) fail('path-blocked', `${map[b].asset} covers path cell (${cell.x}, ${cell.z})`);
   }
 
-  if (!isConnected(sidecar.path, sidecar.entry, [sidecar.exit, ...sidecar.focal])) {
-    fail('disconnected', 'the path does not join the entry to the exit and every focal cell');
+  const unreachable = [sidecar.exit, ...sidecar.focal].filter(
+    (t) => !isConnected(sidecar.path, sidecar.entry, [t]),
+  );
+  if (unreachable.length > 0) {
+    const names = unreachable.map((t) => `(${t.x}, ${t.z})`).join(', ');
+    fail(
+      'disconnected',
+      `the path from the entry (${sidecar.entry.x}, ${sidecar.entry.z}) does not reach ${names}`,
+    );
   }
 
+  const failures = [...byRule].map(([rule, details]) => ({ rule, detail: details.join('; ') }));
   return { ok: failures.length === 0, failures };
 }
 
@@ -139,6 +166,16 @@ function readJson(url, fallback) {
   return JSON.parse(readFileSync(url, 'utf8'));
 }
 
+// A table file is an object, never null or an array; rejected.json maps a slug to a seed.
+function readTable(url, fallback, isRejected) {
+  const table = readJson(url, fallback);
+  if (typeof table !== 'object' || table === null || Array.isArray(table)) {
+    throw new Error(`${fileURLToPath(url)} must hold a JSON object`);
+  }
+  if (isRejected) for (const seed of Object.values(table)) parseSeed(seed);
+  return table;
+}
+
 class UsageError extends Error {}
 
 function parseArgs(argv) {
@@ -162,7 +199,14 @@ function main(argv) {
     args = parseArgs(argv);
   } catch (error) {
     console.error(
-      `usage: node scripts/check-map-seeds.mjs <${Object.keys(TYPE_SLUG).join('|')}> [--seeds N]\n${error.message}`,
+      [
+        `usage: node scripts/check-map-seeds.mjs <${Object.keys(TYPE_SLUG).join('|')}> [--seeds N]`,
+        `  --seeds N: check seeds 1 to N (N in ${SEED_LIMIT_TEXT}, default ${DEFAULT_SEEDS})`,
+        `  report: ${REPORT_PATH_TEXT}<type>.json`,
+        '  failure ids: floating, outside, in-wall, dead-end, count, path-blocked, footprint, disconnected,',
+        '    and load (a seed whose data cannot load)',
+        error.message,
+      ].join('\n'),
     );
     return 2;
   }
@@ -170,8 +214,8 @@ function main(argv) {
   let footprints;
   let rejected;
   try {
-    footprints = JSON.parse(readFileSync(new URL('footprints.json', SEEDED_DIR), 'utf8'));
-    rejected = readJson(new URL('rejected.json', SEEDED_DIR), {});
+    footprints = readTable(new URL('footprints.json', SEEDED_DIR), undefined, false);
+    rejected = readTable(new URL('rejected.json', SEEDED_DIR), {}, true);
   } catch (error) {
     console.error(`cannot read the seeded data: ${error.message}`);
     return 2;
@@ -180,7 +224,7 @@ function main(argv) {
   const skipped = [];
   const failures = [];
   for (let seed = 1; seed <= args.seeds; seed += 1) {
-    if (rejected[slug] === seed) {
+    if (Object.hasOwn(rejected, slug) && rejected[slug] === seed) {
       skipped.push(seed);
       continue;
     }
@@ -198,6 +242,7 @@ function main(argv) {
   console.log(
     `check ${args.type}: ${checked.length} checked, ${skipped.length} skipped, ${failures.length} failures`,
   );
+  console.log(`report: ${REPORT_PATH_TEXT}${args.type}.json`);
   for (const f of failures) console.log(`  seed ${f.seed} ${f.rule}: ${f.detail}`);
   return failures.length === 0 ? 0 : 1;
 }

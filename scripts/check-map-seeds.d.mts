@@ -7,6 +7,7 @@ export interface PlacedPiece {
   asset: string;
   at: [number, number, number];
   yaw?: number;
+  /** A number, or [x, y, z]: the larger of x and z scales the footprint, y the height. */
   scale?: number | [number, number, number];
   variant?: string;
 }
@@ -27,6 +28,11 @@ export interface Footprint {
   estimated?: true;
 }
 
+/**
+ * One entry for each failed rule. `rule` is floating, outside, in-wall, dead-end, count,
+ * path-blocked, footprint, or disconnected. The CLI report adds `load` for a seed whose data
+ * cannot load. `detail` joins the details of every violation of that rule.
+ */
 export interface RuleFailure {
   rule: string;
   detail: string;
@@ -37,6 +43,7 @@ export interface RuleReport {
   failures: RuleFailure[];
 }
 
+/** One entry for each failed rule, with the details of every violation joined. */
 export function checkRules(
   map: readonly PlacedPiece[],
   sidecar: Sidecar,
