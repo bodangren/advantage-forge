@@ -11,7 +11,7 @@
 import type * as Phaser from 'phaser';
 import { shownHero } from '../../../apk3d/avatar/launch.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { preloadAssetBindings, toGameResults } from '../../../apk3d/contracts/index.js';
+import { preloadAssetBindings, toGameResults, spriteSheetId } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
@@ -41,8 +41,11 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const seed = ctx.seed ?? Date.now() >>> 1;
   const answer = ctx.answerAudio ? createAnswerAudioDriver(ctx.answerAudio, ctx.diagnostic) : null;
   const sim = createHeroVsZombie(input, { seed, helper: options.helper, answerAudio: !!answer });
-  const needed = FILES_2D.filter((id) => {
-    const model = id.split('.')[0]!;
+  const look = options.looks[heroId] ?? 'default';
+  /** The chosen look's sheets of the hero (the host binds them only when the look is not the default). */
+  const presetIds = FILES_2D.filter((id) => id.startsWith(`${heroId}.`)).map((id) => spriteSheetId(heroId, id.slice(heroId.length + 1), look));
+  const needed = [...FILES_2D, ...presetIds].filter((id) => {
+    const model = id.split('.')[0]!.split('@')[0]!;
     return !(HEROES_2D as readonly string[]).includes(model) || model === heroId;
   }).filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
@@ -67,7 +70,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const panel = new WordPanel2D(scene, 66);
     const arena = new Arena2D(scene, edition, PROJECTION, BACKGROUND_FILE, { scale: H > W ? 1.25 : 1.1, top: 66, bottom: 100 });
     const ppm = PROJECTION.ppm;
-    const hero = new Actor2D(scene, edition, heroId, PROJECTION, { dirs: 8, figure, clips: clips(heroId, HERO_CLIPS_2D), walk: 'run', stiffness: 18 }, arena.world);
+    const hero = new Actor2D(scene, edition, heroId, PROJECTION, { dirs: 8, figure, preset: look, clips: clips(heroId, HERO_CLIPS_2D), walk: 'run', stiffness: 18 }, arena.world);
     hero.placeAt(sim.state.hero.x, sim.state.hero.z);
     hero.sprite.setTint(NIGHT_TINT);
     arena.follow(sim.state.hero.x, sim.state.hero.z, 0, true);

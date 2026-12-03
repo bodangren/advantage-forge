@@ -19,6 +19,7 @@ import { renderBoss } from './boss-screen.js';
 import { renderBriefing } from './briefing.js';
 import { simulateClassBoss } from './classBoss.js';
 import { Content } from './content.js';
+import { presetBindings } from './edition-2d.js';
 import { renderGate } from './gate-screen.js';
 import { Lobby } from './lobby.js';
 import * as persistence from './persistence.js';
@@ -155,7 +156,9 @@ async function edition2dOf(c: Cartridge): Promise<RuntimeEdition> {
     throw err;
   });
   const required = c.manifest.requiredAssetBindings;
-  const edition = { id: 'standard', title: 'Primary Chibi 2D', runtimeApiVersion: CARTRIDGE_3D_RUNTIME_API_VERSION, pack, bindings: sheetBindings(pack, required), tuning: { speed: 1, targetScale: 1, collisionScale: 1, intensity: 1 } };
+  // The chosen hero's chosen look loads on top of the default sheets; a student with an avatar plays as the avatar.
+  const look = PAGE_AVATAR ? {} : presetBindings(pack, required, choice.hero, choice.look);
+  const edition = { id: 'standard', title: 'Primary Chibi 2D', runtimeApiVersion: CARTRIDGE_3D_RUNTIME_API_VERSION, pack, bindings: { ...sheetBindings(pack, required), ...look }, tuning: { speed: 1, targetScale: 1, collisionScale: 1, intensity: 1 } };
   return validateEdition(edition, required, CARTRIDGE_3D_RUNTIME_API_VERSION);
 }
 

@@ -9,7 +9,7 @@
 import type * as Phaser from 'phaser';
 import { shownHero } from '../../../apk3d/avatar/launch.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { preloadAssetBindings, toGameResults, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { preloadAssetBindings, toGameResults, spriteSheetId, type PracticeInput } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
@@ -60,8 +60,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const edition = ctx.edition;
   const seed = ctx.seed ?? Date.now() >>> 1;
   const sim = createGriffinSkyJoust(story, { seed, helper: options.helper });
-  const needed = FILES_2D.filter((id) => {
-    const model = id.split('.')[0]!;
+  const look = options.looks[heroId] ?? 'default';
+  /** The chosen look's sheet of a hero clip when the host bound it, else the default sheet. */
+  const heroSheet = (clip: string): string => {
+    const id = spriteSheetId(heroId, clip, look);
+    return edition.bindings[id] ? id : `${heroId}.${clip}`;
+  };
+  /** The chosen look's sheets of the hero (the host binds them only when the look is not the default). */
+  const presetIds = FILES_2D.filter((id) => id.startsWith(`${heroId}.`)).map((id) => spriteSheetId(heroId, id.slice(heroId.length + 1), look));
+  const needed = [...FILES_2D, ...presetIds].filter((id) => {
+    const model = id.split('.')[0]!.split('@')[0]!;
     return !(HEROES_2D as readonly string[]).includes(model) || model === heroId;
   }).filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
@@ -121,7 +129,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     };
     const griffin = spriteOf('griffin.fly', GRIFFIN_PX).setOrigin(GRIFFIN_ORIGIN.x, GRIFFIN_ORIGIN.y).setDepth(500);
     const heroFigure = figure ? new Figure2D(scene, figure, SPRITE_PPM) : null;
-    const hero = (heroFigure ? heroFigure.sprite.setScale((HERO_PX * s) / HERO_FRAME) : spriteOf(`${heroId}.idle`, HERO_PX)).setDepth(501);
+    const hero = (heroFigure ? heroFigure.sprite.setScale((HERO_PX * s) / HERO_FRAME) : spriteOf(heroSheet('idle'), HERO_PX)).setDepth(501);
     let facing: 'e' | 'w' = 'e';
     let heroBusyUntil = 0;
     let griffinBusyUntil = 0;
@@ -226,8 +234,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           if (heroFigure) {
             void heroFigure.play('victory');
             heroBusyUntil = performance.now() + 900;
-          } else if (has(`${heroId}.victory`)) {
-            hero.play(animationKeyOf(edition, `${heroId}.victory`, 'victory.s'));
+          } else if (has(heroSheet('victory'))) {
+            hero.play(animationKeyOf(edition, heroSheet('victory'), 'victory.s'));
             heroBusyUntil = performance.now() + 900;
           }
           const at = griffinTop();
@@ -244,8 +252,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
           if (heroFigure) {
             void heroFigure.play('hit');
             heroBusyUntil = performance.now() + 700;
-          } else if (has(`${heroId}.hit`)) {
-            hero.play(animationKeyOf(edition, `${heroId}.hit`, 'hit.s'));
+          } else if (has(heroSheet('hit'))) {
+            hero.play(animationKeyOf(edition, heroSheet('hit'), 'hit.s'));
             heroBusyUntil = performance.now() + 700;
           }
           const at = griffinTop();
@@ -305,7 +313,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       hero.setPosition(sx(shown.x + SEAT.x) + lift.x, sy(shown.y + SEAT.y + bob) + lift.y);
       const now = performance.now();
       if (now >= griffinBusyUntil) play(griffin, 'griffin.fly', 'fly', facing);
-      if (!heroFigure && now >= heroBusyUntil && has(`${heroId}.idle`)) play(hero, `${heroId}.idle`, 'idle', 's');
+      if (!heroFigure && now >= heroBusyUntil && has(heroSheet('idle'))) play(hero, heroSheet('idle'), 'idle', 's');
       const visible = st.restMs > 0 ? Math.floor(time / 200) % 2 === 0 : st.griffin.safeMs > 0 ? Math.floor(time / 120) % 2 === 0 : true;
       griffin.setVisible(visible);
       hero.setVisible(visible);
@@ -362,7 +370,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     drawHud();
     audio.music('joust');
     play(griffin, 'griffin.fly', 'fly', facing);
-    if (!heroFigure) play(hero, `${heroId}.idle`, 'idle', 's');
+    if (!heroFigure) play(hero, heroSheet('idle'), 'idle', 's');
     loop.start();
   }
 
