@@ -60,7 +60,7 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
 
 ## Phase 1: Variants
 
-- [x] Task (Red): `Place.variant` contract in `tests/maps/place-variant.test.ts`. Cases: V0
+- [x] Task (Red, commit e8cf62e5): `Place.variant` contract in `tests/maps/place-variant.test.ts`. Cases: V0
   an absent `variant` renders as before; V1 an unknown variant falls back to the default
   colors without an error; V2 a preset name on an asset with presets resolves; V3 option
   `red` on a one-slot asset with no presets resolves to the red tint (the core case);
@@ -81,7 +81,7 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   breakage_proof: removing `red` from `assets/rock-wall.ts` fails V3b; rebuilding
   pieces without `variant` in `sign-language.ts` fails PL0 (isolated worktree,
   restored clean).
-- [x] Task (Red): variant-in-two-maps and no-variant parity in
+- [x] Task (Red, commit e8cf62e5): variant-in-two-maps and no-variant parity in
   `tests/maps/rock-wall-variant.test.ts` and `tests/maps/instanced-variant.test.ts`. Cases:
   each rock-wall piece of `scenes/maps/crystal-cave.ts` and `scenes/maps/quarry.ts`
   carries `variant: 'red'`; dropping `variant` yields the old list read from
@@ -100,7 +100,7 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   `placementsOf` first-only fails N2; tint on every material fails N3; `cutaway`
   skipping the last part fails N4; `variant` on a non-rock-wall line fails VM1; a
   changed coordinate fails VM2 (isolated worktree, restored clean).
-- [ ] Task (Green): pure module `src/scene/variant.ts` with `resolveVariant(table, variant)`
+- [x] Task (Green, commit 4e04b015): pure module `src/scene/variant.ts` with `resolveVariant(table, variant)`
   (the tint choice, or null for the default colors), `variantKey(asset, variant)` (the
   instanced grouping key), and `resolveSeededRoute(query)` (the slug and seed, or null).
   Wire `src/scene/main.ts`: `loadAsset` keeps the slot table and the tint mask, a second
@@ -113,13 +113,49 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   `applyTint`). Rerun the Phase 1 unit gates plus `tests/apk3d/pack-bindings.test.ts`,
   `tests/apk3d/imports.test.ts`, `tests/games/labyrinth/view.test.ts`, and the four
   battle `tests/games/*/manifest.test.ts` files. Type gate.
-- [ ] Task (Green): variant `red` on rock-wall pieces of `crystal-cave` and `quarry` through
+  Evidence (Green 4e04b015): the unit gate on `tests/maps/place-variant.test.ts`,
+  `tests/maps/seeded-route.test.ts`, `tests/maps/instanced-variant.test.ts` exits 0
+  (25 passed: V0-V8, K0-K1, RQ0-RQ4, W1, Y0, PL0, V3b, N0-N4). The regression set
+  (`tests/apk3d/pack-bindings.test.ts`, `tests/apk3d/imports.test.ts`,
+  `tests/apk3d/avatar-compose.test.ts`, `tests/games/labyrinth/view.test.ts`, and the
+  four battle manifest files) exits 0 (104 passed). Type gate: 53 errors, 0 owned
+  (the 5 Red-state errors are gone; the 53 are the pre-existing TD-35 to TD-39).
+  `resolveVariant` and `variantKey` live in `src/apk3d/avatar/tint.ts` (the module
+  that owns the slot table) and `src/scene/variant.ts` re-exports them, because
+  `apk3d/stage` may import `apk3d/avatar` and never `src/scene` (the import rule of
+  `tests/apk3d/imports.test.ts`). Notes: the two map globs are root-relative
+  (`/scenes/maps/*.ts`, `/scenes/maps-seeded/*.ts`), because the W1 scan strips
+  block comments and a relative path does not survive the scan; the globs sit at the
+  bottom of `src/scene/main.ts`, below the last block comment, for the same reason.
+  `src/apk3d/avatar/compose.ts` keeps one shape of `userData.tint`: `{tintMask,
+  tintScale}`, with `tintScale` the `Vector3[]` of the four channel scales that
+  carries a hidden `value` (itself), so the committed read
+  `userData.tint.tintScale.value[1].x` in `tests/apk3d/avatar-compose.test.ts` and
+  the Red row N1 (`userData.tint.tintScale` as `Vector3[]`) both hold.
+- [x] Task (Green, commit 19d4a811): variant `red` on rock-wall pieces of `crystal-cave` and `quarry` through
   `scripts/design-crystal-cave.mjs` and `scripts/design-quarry.mjs` (extend `fmt` to print
   `variant`). Regenerate each file unmodified first and confirm an empty diff, then add
   only `variant`. Regenerate `scenes/maps/crystal-cave.ts` and `scenes/maps/quarry.ts`.
   Record shots with the authored render gate to
   `measure/runs/map_variants_randomized_20261003/shots-p1/`. Rerun the Phase 1 unit
   gates. Type gate.
+  Evidence (Green 19d4a811): both generators run unmodified first and the diff is
+  empty (`git status` names no map or mockup file); the change adds `variant:
+  'red'` to the rock-wall pieces only (24 in `crystal-cave`, 23 in `quarry`; no other
+  piece holds a variant key). The unit gate on the four Phase 1 files exits 0 (28
+  passed, so VM0 is green). Type gate: 53 errors, 0 owned. A1 guard
+  (`git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts
+  scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts
+  scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs
+  assets/rock-wall.ts`) exits 0. Shots (L1): `shots-p1/crystal-cave-before.png` and
+  `shots-p1/crystal-cave-after.png` differ in 136182 pixels, and the mean red over
+  blue of the changed pixels rises from 1.5544 to 11.3208;
+  `shots-p1/quarry-before.png` and `shots-p1/quarry-after.png` differ in 106621
+  pixels, and the mean red over blue rises from 1.3418 to 8.1474. Each render command
+  prints one `shot` line, no `fail` line, and no `page error:` line. The shots ran in
+  the worktree after `./forge build` of the 49 placed assets into `out/`, so they
+  show the worktree code; the same shots can run in the main checkout after the
+  merge (D9).
 
 ## Phase 2: Seeded generator core
 
