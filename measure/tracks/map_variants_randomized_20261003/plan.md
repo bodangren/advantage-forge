@@ -790,7 +790,7 @@ each focal object; T3 the count stays at or under 320.
   | `tests/maps/map-review.browser.test.ts` | B1-B3 pass; B0+A-F2, A-F3 subset, C-F1, B-F1 fail; B4/B6/B7/H1/A-F5 bytes pass | pins fail first |
   | `tests/maps/fixtures/` | 15 placeholders renamed to `-side.png`; `castle.jpg` kept | renamed |
   | `tests/maps/fixtures-subset/` | two-card `cards.json` + 6 images | new |
-- [ ] Task (Phase 4 fix round 1, Green): implement the review fixes without changing a
+- [x] Task (Phase 4 fix round 1, Green, commits c2c38f7c, be4b8551): implement the review fixes without changing a
   Red assertion: `-side.png` with a side-view label for seeded cards (old cards keep
   `.jpg`); `--maps <dir>` supplies `cards.json` and the images (reject a missing or
   malformed file with exit 2); validate every `rejected.json` entry (known slug, uint32
@@ -798,6 +798,21 @@ each focal object; T3 the count stays at or under 320.
   preserved); validate every `cards.json` entry (exit 2, or render inert text); clear
   the stale local reject mark when a persisted rejection moves to another seed.
   Gate: review asks.
+  Evidence (Green be4b8551): `scripts/map-review-page.mjs` validates every `rejected.json` entry (slug
+  one of the five; seed an integer in 0 to 2^32 - 1) and every `cards.json` card (allowed slug,
+  uint32 seed, optional title of letters, digits, and `. , ' ( ) _ -`), exits 2 with a message
+  naming the entry, and never writes on a bad table; `--maps <dir>` needs `cards.json`, copies
+  the shots `seeded-<slug>-<seed>-{3q,top,side}.png` into `docs/map-mockups`, and exits 2 on a
+  missing or malformed input; the page builds with DOM nodes and `textContent` (no `innerHTML`),
+  embeds its data as inline JSON with `<`, `>`, `&`, and the line separators escaped, shows the
+  side shot with a "side view" label, and drops a reject mark that `rejected.json` no longer
+  lists when it loads. `scripts/check-map-seeds.mjs` applies the same table rule through
+  `validateRejected` in `scripts/lib/map-seed.mjs` (the page script repeats the rule because the
+  tests copy it alone; both say so). Gates: tests/maps unit exit 0, 24 files, 325 tests; browser
+  `map-review.browser.test.ts` alone exit 0, 11 of 11; CHECK dungeon, village, forest, cave,
+  tavern exit 0 (50 seeds, 0 failures); tsc 53 total, 0 owned; A1 exit 0; no browser or server
+  left. The closeout render task (45 shots, page rebuild) stays open for the main checkout.
+
 ## Open questions
 
 None. Past defaults resolved into spec.md Decisions (2026-12-03): dungeon `labyrinth`,
