@@ -157,6 +157,28 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   show the worktree code; the same shots can run in the main checkout after the
   merge (D9).
 
+## Phase 1 fix round 1 (Red)
+
+- [x] Task (Red, commit 1cd3f56d): Phase 1 fix round 1 (Red). Failing pins, each
+  failing at HEAD a1b2143c for the product reason: F1
+  (`tests/maps/portrait-mask.test.ts`) pins the f1b34259 `userData.tint` shape
+  (`tintMask.value` is the mask texture; HEAD stores the raw texture); K2
+  (`variantKey('a','b')` disjoint from `variantKey('1:a|1:b', undefined)`) fails on
+  the key collision; C-F2 (`seededStatus` in `tests/maps/seeded-route.test.ts`)
+  fails at the missing pure helper; A-F4 (owned materials disposed, sources kept)
+  fails because `dispose` releases no materials. Strengthened guards, all passing at
+  HEAD with isolated-worktree breakage proofs: N3/N3b (untinted default with
+  table and mask; force-tint mutation), N4 (hide and restore the red placement;
+  M13-style skip-variant mutation), A-F5 (two reds share one mesh, one material,
+  and the right matrices; M9 group-by-asset mutation). Evidence: unit gate exit 1
+  (portrait-mask 1 failed; place-variant K2 1 failed; seeded-route C-F2 TypeError;
+  instanced-variant A-F4 1 failed, N3/N3b/N4/A-F5 pass). tsc: 54 errors, 1 new
+  owned (`seededStatus` TS2305, expected Red-state).
+- [ ] Task (Green): Phase 1 fix round 1 (Green). Restore the `userData.tint`
+  wrapper contract, make variant keys disjoint, dispose owned variant materials,
+  add the pure missing-seed helper and wire it in `src/scene/main.ts`. Rerun the
+  fix-round gates.
+
 ## Phase 2: Seeded generator core
 
 - [ ] Task (Red): helper contract in `tests/maps/map-seed.test.ts`. Cases: S0 seed 0 gives a
