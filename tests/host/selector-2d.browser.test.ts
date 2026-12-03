@@ -15,6 +15,7 @@ import { createServer, type ViteDevServer } from 'vite';
 import { assetPackSchema } from '../../src/apk3d/contracts/index.js';
 import { SPRITE_PACK_ID } from '../../src/apk3d/contracts/model-pack.js';
 import { spritePackRoot } from '../../src/apk3d/contracts/sprite-asset.js';
+import { stripComments } from '../apk3d/audio-wiring-parser.js';
 import { HERO_CLIPS_2D as GRYPHON_CLIPS } from '../../src/games/gryphon-patrol/manifest.js';
 import { HERO_CLIPS_2D as POTION_CLIPS } from '../../src/games/potion-rush/manifest.js';
 
@@ -226,6 +227,27 @@ describe('2D presentation in Chromium (BR1-BR6)', () => {
   });
 
   it('BR6b: the requested preset files are exactly the chosen preset clips of gryphon-patrol', async () => {
+    // The rendered rider must come from the `heroSheet` call path, not only the preload
+    // requests: under the M10 regression (heroSheet returns the default sheet) the preset
+    // requests still load while the rider shows the default look.
+    const src = stripComments(
+      readFileSync(join(ROOT, 'src', 'games', 'gryphon-patrol', 'view2d', 'game.ts'), 'utf8'),
+    );
+    const start = src.indexOf('const heroSheet');
+    expect(start, 'gryphon-patrol heroSheet').toBeGreaterThanOrEqual(0);
+    const arrow = src.indexOf('=>', start);
+    const after = src.slice(arrow + 2);
+    const body = after.trimStart().startsWith('{')
+      ? src.slice(start, src.indexOf('\n  };', start))
+      : src.slice(start, src.indexOf(';', arrow));
+    expect(body, 'heroSheet builds the preset sheet').toMatch(
+      /spriteSheetId\(\s*heroId\s*,[^,]+,\s*look\s*\)/,
+    );
+    expect(body, 'heroSheet checks the host bindings').toContain('bindings');
+    expect(src, 'rider renders the hero sheet texture').toMatch(/heroSheet\(\s*['"]idle['"]\)/);
+    expect(src, 'rider plays the hero sheet animation').toMatch(
+      /animationKeyOf\(edition,\s*heroSheet\(name\)/,
+    );
     const ctx = await context({ ...savedSeed(LOOK, false), game: 'gryphon-patrol' }, true);
     try {
       const { page, urls } = await open(ctx, '?qc=1&renderer=phaser');

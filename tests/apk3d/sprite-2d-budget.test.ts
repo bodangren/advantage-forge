@@ -218,14 +218,24 @@ function byteSize(ids: readonly string[]): number {
 }
 
 /** The byteSize sum of the largest preset set of a hero (0 when the pack names no preset). */
-function largestPresetSet(hero: string): number {
+function largestPresetIds(hero: string): string[] {
   const byPreset = new Map<string, string[]>();
   for (const id of Object.keys(PACK.files)) {
     if (!id.startsWith(`${hero}@`)) continue;
     const preset = id.slice(hero.length + 1).split('.')[0]!;
     byPreset.set(preset, [...(byPreset.get(preset) ?? []), id]);
   }
-  return Math.max(0, ...[...byPreset.values()].map((ids) => byteSize(ids)));
+  let largest: string[] = [];
+  for (const ids of byPreset.values()) {
+    if (byteSize(ids) > byteSize(largest)) largest = ids;
+  }
+  return largest;
+}
+
+/** The game files no hero owns (background, enemies, props): they load with every look. */
+function sharedFiles(game: (typeof GAMES)[number]): string[] {
+  const heroSet = new Set<string>(HEROES);
+  return [...game.files].filter((id) => !heroSet.has(id.split('.')[0]!));
 }
 
 describe('2D first-load budget (B1-B2)', () => {
@@ -239,18 +249,23 @@ describe('2D first-load budget (B1-B2)', () => {
     }
   });
 
-  it('guard B1: one hero plus its largest preset set stays under the budget', () => {
+  it('guard B1: one hero plus its largest preset set plus shared files stays under the budget', () => {
+    expect(GAMES.length).toBe(GAME_COUNT);
     for (const game of GAMES) {
+      const shared = sharedFiles(game);
       for (const hero of HEROES) {
         const defaults = [...game.clips].map((clip) => `${hero}.${clip}`);
+        const preset = largestPresetIds(hero);
+        expect(preset.length, `${game.id} ${hero} has a preset set`).toBeGreaterThan(0);
+        const ids = [...shared, ...defaults, ...preset];
+        const missing = ids.filter((id) => !PACK.files[id]);
+        expect(missing, `${game.id} ${hero} resolves`).toEqual([]);
+        const bytes = byteSize(ids);
+        const budget = game.manifest.budget.firstLoadBytes;
         expect(
-          defaults.every((id) => PACK.files[id]),
-          `${game.id} ${hero} defaults resolve`,
-        ).toBe(true);
-        expect(
-          byteSize(defaults) + largestPresetSet(hero),
-          `${game.id} ${hero} with preset`,
-        ).toBeLessThanOrEqual(game.manifest.budget.firstLoadBytes);
+          bytes,
+          `${game.id} ${hero} with preset and shared files: ${bytes} of ${budget} (margin ${budget - bytes})`,
+        ).toBeLessThanOrEqual(budget);
       }
     }
   });

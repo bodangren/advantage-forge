@@ -76,9 +76,8 @@ const HEROES = [...HEROES_SOURCE];
 const PROJECTION = { elevation: 45, ppm: 64, uMin: -5, vMax: 4, width: 640, height: 512 };
 const EDITION_ID = 'standard';
 
-function editionWith(keys: readonly string[], trap?: { key: string; file: string }): RuntimeEdition {
+function editionWith(keys: readonly string[]): RuntimeEdition {
   const bindings = sheetBindings(PACK, keys);
-  if (trap) bindings[trap.key] = sheetBinding(trap.key, PACK.files[trap.file]!);
   return {
     id: EDITION_ID,
     title: 'preset test',
@@ -250,11 +249,33 @@ describe('preset sprite key (P1-P7)', () => {
     const hero = 'knight';
     const trapKey = `${hero}@default.idle`;
     expect(PACK.files[trapKey]).toBeUndefined();
-    const edition = editionWith([`${hero}.idle`], { key: trapKey, file: `${hero}.idle` });
-    const { scene, sprites } = fakeScene();
-    new Actor2D(scene, edition, hero, PROJECTION, withPreset({ dirs: 1, clips: ['idle'] }, 'default'));
+    // A real trap file in the fixture pack: when the look is `default`, the actor must
+    // never resolve it, neither for the sprite nor for the animation lookup.
+    const trapFile = { ...PACK.files[`${hero}.idle`]!, id: trapKey };
+    const packWithTrap = { ...PACK, files: { ...PACK.files, [trapKey]: trapFile } };
+    const bindings = sheetBindings(packWithTrap, [`${hero}.idle`]);
+    bindings[trapKey] = sheetBinding(trapKey, trapFile);
+    const edition = {
+      ...editionWith([`${hero}.idle`]),
+      pack: packWithTrap,
+      bindings,
+    } as unknown as RuntimeEdition;
+    const { scene, sprites, asked, anims } = fakeScene();
+    anims.set(animationKeyOf(edition, `${hero}.idle`, 'idle.s'), { duration: 1000 });
+    const actor = new Actor2D(
+      scene,
+      edition,
+      hero,
+      PROJECTION,
+      withPreset({ dirs: 1, clips: ['idle'] }, 'default'),
+    );
     expect(sprites).not.toContain('__MISSING');
     expect(sprites[0]).toBe(textureKeyOf(edition, `${hero}.idle`));
+    asked.length = 0;
+    actor.loop('idle');
+    expect(actor.clipSeconds('idle')).toBe(1);
+    const def = animationKeyOf(edition, `${hero}.idle`, 'idle.s');
+    expect(asked).toEqual([def, def]);
     const { scene: scene2, sprites: sprites2 } = fakeScene();
     new Actor2D(scene2, edition, hero, PROJECTION, { dirs: 1, clips: ['idle'] });
     expect(sprites2[0]).toBe(textureKeyOf(edition, `${hero}.idle`));

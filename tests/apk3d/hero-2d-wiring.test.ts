@@ -61,6 +61,20 @@ function isFormB(text: string): boolean {
   return actorCalls(text).length === 0;
 }
 
+/** The `heroSheet` definition: a brace body ends at the closing `};`, a one-line
+ * expression body ends at its semicolon, so a regression that returns the default
+ * sheet cannot hide behind the `spriteSheetId` calls later in the file. */
+function afterArrow(text: string, start: number, arrow: number): string {
+  if (
+    text
+      .slice(arrow + 2)
+      .trimStart()
+      .startsWith('{')
+  )
+    return text.slice(start, text.indexOf('\n  };', start));
+  return text.slice(start, text.indexOf(';', arrow));
+}
+
 describe('2D view wiring of the shownHero games (W0-W2)', () => {
   it('guard W0: exactly 20 shownHero views: 15 Form A and 5 Form B', () => {
     const views = viewFiles();
@@ -76,12 +90,25 @@ describe('2D view wiring of the shownHero games (W0-W2)', () => {
     (game) => {
       const { text } = viewFiles().find((view) => view.game === game)!;
       if (isFormB(text)) {
-        const sheets = [...text.matchAll(/spriteSheetId\(\s*([^,]+?),([^,]+?),([^)]+?)\)/g)];
-        expect(sheets.length).toBeGreaterThan(0);
-        for (const [, heroArg, , lookArg] of sheets) {
-          expect(heroArg!.trim()).not.toMatch(/^['"`]/);
-          expect(lookArg!.trim()).not.toMatch(/^['"`]/);
-        }
+        // The shown hero sheet comes from `heroSheet`: it builds the preset sheet id with
+        // `spriteSheetId(hero, clip, look)`, keeps the bound sheet, and falls back to the
+        // default sheet. A preload mapping elsewhere in the file must not satisfy this row.
+        const start = text.indexOf('const heroSheet');
+        expect(start, `${game} heroSheet builds the shown hero sheet`).toBeGreaterThanOrEqual(0);
+        const arrow = text.indexOf('=>', start);
+        const body = afterArrow(text, start, arrow);
+        expect(body, `${game} heroSheet builds the preset sheet`).toMatch(
+          /spriteSheetId\(\s*(heroId|hero)\s*,[^,]+,\s*look\s*\)/,
+        );
+        expect(body, `${game} heroSheet checks the host bindings`).toContain('bindings');
+        expect(body, `${game} heroSheet falls back to the default sheet`).toMatch(/hero(Id)?\}\./);
+        // The rendered rider uses that path for its texture and its animation.
+        expect(text, `${game} rider renders the hero sheet texture`).toMatch(
+          /heroSheet\(\s*['"](idle|run)['"]\)/,
+        );
+        expect(text, `${game} rider plays the hero sheet animation`).toMatch(
+          /animationKeyOf\(edition,\s*heroSheet\(/,
+        );
         return;
       }
       const player = actorCalls(text).filter((call) => /[{,]\s*figure\s*[:,}]/.test(call));
@@ -97,9 +124,20 @@ describe('2D view wiring of the shownHero games (W0-W2)', () => {
     'W2 %s: needed strips @ before the roster check and adds preset keys',
     (game) => {
       const { text } = viewFiles().find((view) => view.game === game)!;
-      expect(text).toMatch(/\.split\(['"]@['"]\)/);
-      expect(text).toContain('HEROES_2D');
-      expect(text).toContain('spriteSheetId(');
+      // The `presetIds` list builds preset sheet ids with the chosen look.
+      const presetStart = text.indexOf('const presetIds');
+      expect(presetStart, `${game} presetIds list`).toBeGreaterThanOrEqual(0);
+      const presetBody = text.slice(presetStart, text.indexOf(';', presetStart));
+      expect(presetBody, `${game} presetIds builds preset sheets`).toContain('spriteSheetId(');
+      expect(presetBody, `${game} presetIds uses the chosen look`).toContain('look');
+      // The actual `needed` initializer spreads that list, strips `@` before the roster
+      // check, and keeps only bound files. Tokens elsewhere in the file do not count.
+      const neededStart = text.indexOf('const needed');
+      expect(neededStart, `${game} needed initializer`).toBeGreaterThanOrEqual(0);
+      const neededBody = text.slice(neededStart, text.indexOf('edition.bindings[id]', neededStart));
+      expect(neededBody, `${game} needed adds the preset keys`).toContain('presetIds');
+      expect(neededBody, `${game} needed strips @ before the roster check`).toMatch(/split\(['"]@['"]\)/);
+      expect(neededBody, `${game} needed checks the roster`).toContain('HEROES_2D');
     },
   );
 });
