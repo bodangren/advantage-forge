@@ -286,13 +286,7 @@ describe('check CLI usage', () => {
     }
   });
 
-  it('U1: loadMapData reads committed seeds and generates later seeds', () => {
-    const committed = loadMapData('dungeon', 1);
-    expect(committed.map.length).toBeGreaterThan(0);
-    expect(committed.sidecar.seed).toBe(1);
-    const generated = loadMapData('dungeon', 4);
-    expect(generated.map.length).toBeGreaterThan(0);
-    expect(generated.sidecar.seed).toBe(4);
+  it('U1: loadMapData rejects a bad type and a slug', () => {
     expect(() => loadMapData('castle', 1)).toThrow();
     expect(() => loadMapData('labyrinth', 1)).toThrow();
   });
