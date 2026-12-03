@@ -1080,3 +1080,21 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     the role (`git worktree remove`, then `git worktree prune`). No stray Chromium or Vite process
     remains.
   - The test commit holds test files only. This plan line is a second commit.
+- [x] Task: Closeout prep (RA-PT-3): merge game-md-views, regenerate facts, doctor. Merge `7da80a53`, facts `03a427b3`.
+  Base `1a6a0a9c`; `game-md-views` head `f5b30f32` (it holds master). Log: `green-closeout-prep.log`. Nothing merged into master.
+  - Merge conflicts: one, `measure/generated/status.md` (a shared generated file): resolved with the `game-md-views` side
+    (`git checkout --theirs`), then regenerated. `measure/generated/*` and the Magic Defense plan merged without a conflict.
+    No Paladin-owned path, kit file, product file, or test conflicted, and the merge changed no file under `src/`, `tests/`,
+    `assets/`, or `scripts/` of this branch. No product or test edit.
+  - `./measure/generate.sh` ("Generated 4 Measure facts"); `measure/generated/architecture.json`, `asset-inventory.json`,
+    `status.md` committed alone in `03a427b3`.
+  - `./measure/doctor.sh --structural-only` exit 1, three errors (`green-closeout-doctor.log`): (1)
+    `measure/tracks/game_magic_defense_rebuild_20261029/plan.md: in_progress track has no unchecked task` (owner: the Magic
+    Defense closeout); (2) the same for `game_paladins_twin_soul_rebuild_20261029/plan.md` (known; this track's closeout clears
+    it); (3) `measure/archive/chibi_sprouts_redesign_20261123/spec.md: broken local link ../../../out/storytime-review/muse-cast/
+    teacher-kim-sheet.png` (known; the file exists only in the main checkout, owner: the sprouts redesign track). The registry
+    link of this track raised no error.
+  - Checks after the merge (each once through `heavy-run.sh`): unit-only exit 0, 14 files, 297 passed, 3.14 s; `tests/apk3d`
+    (browser files excluded) exit 0, 35 files, 555 passed, 2 skipped, 6.09 s; `tsc` Total errors 53, Owned errors 0;
+    `views-fix3-card` exit 0, 3 passed, 53.86 s; `views-3d-play-b` exit 0, 3 passed, 85.01 s; `views-2d-play-b` exit 0, 3 passed,
+    52.15 s. No process of mine is left running.
