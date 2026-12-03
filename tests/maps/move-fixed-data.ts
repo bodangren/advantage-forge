@@ -134,12 +134,14 @@ function near(a: readonly [number, number, number], b: readonly [number, number,
  * Lists every pinned element the seeded output moved: the entry, the exit,
  * each missing focal cell (`focal:<index>`), each missing path end
  * (`path-end:<x>,<z>`), and each fixed piece absent from the placed list
- * (`fixed:<asset>`). An unchanged sidecar with the pinned pieces gives `[]`.
+ * (`fixed:<asset>`). The placed list is required: a caller must pass the
+ * generated map's fixed pieces, so the guard never passes without reading
+ * them. An unchanged sidecar with the pinned pieces gives `[]`.
  */
 export function fixedViolations(
   sidecar: PinnedSidecar,
   pinned: TypePin,
-  placed: readonly FixedPiece[] = pinned.fixed,
+  placed: readonly FixedPiece[],
 ): string[] {
   const out: string[] = [];
   if (!cellEq(sidecar.entry, pinned.entry)) out.push('entry');

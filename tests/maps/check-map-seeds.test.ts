@@ -386,8 +386,8 @@ describe('report aggregation', () => {
     expect(report.ok).toBe(false);
     const outside = report.failures.filter((f: { rule: string }) => f.rule === 'outside');
     expect(outside.length).toBe(1);
-    expect(outside[0]!.detail).toContain('-10.01');
-    expect(outside[0]!.detail).toContain('10.01');
+    expect(outside[0]!.detail).toContain('(-10.01, 0)');
+    expect(outside[0]!.detail).toContain('(10.01, 0)');
   });
 
   it('A-F4: two different rules give two entries, one per rule', () => {
@@ -447,12 +447,17 @@ function makeScriptFixture(options: { footprints?: string; rejected?: string } =
     fileURLToPath(new URL('../../scripts/lib/map-seed.mjs', import.meta.url)),
     join(dir, 'scripts', 'lib', 'map-seed.mjs'),
   );
-  if (options.footprints !== undefined || options.rejected !== undefined) {
-    mkdirSync(join(dir, 'scenes', 'maps-seeded'), { recursive: true });
-    writeFileSync(join(dir, 'scenes', 'maps-seeded', 'footprints.json'), options.footprints ?? '{}');
-    if (options.rejected !== undefined) {
-      writeFileSync(join(dir, 'scenes', 'maps-seeded', 'rejected.json'), options.rejected);
-    }
+  mkdirSync(join(dir, 'scenes', 'maps-seeded'), { recursive: true });
+  if (options.footprints === undefined) {
+    copyFileSync(
+      fileURLToPath(new URL('../../scenes/maps-seeded/footprints.json', import.meta.url)),
+      join(dir, 'scenes', 'maps-seeded', 'footprints.json'),
+    );
+  } else {
+    writeFileSync(join(dir, 'scenes', 'maps-seeded', 'footprints.json'), options.footprints);
+  }
+  if (options.rejected !== undefined) {
+    writeFileSync(join(dir, 'scenes', 'maps-seeded', 'rejected.json'), options.rejected);
   }
   return dir;
 }
@@ -489,7 +494,7 @@ describe('check CLI main guard', () => {
 });
 
 describe('check CLI usage', () => {
-  it('U1: bad invocations exit 2 with a usage error and no report', () => {
+  it('U1: bad invocations exit 2 with the usage error and no report', () => {
     const dir = makeScriptFixture();
     try {
       const seen = new Set<string>();
@@ -513,9 +518,46 @@ describe('check CLI usage', () => {
       for (const args of cases) {
         const run = runCopy(dir, args);
         expect(run.status, `exit for [${args.join(' ')}]`).toBe(2);
-        expect(run.stderr.length, `stderr for [${args.join(' ')}]`).toBeGreaterThan(0);
+        expect(
+          run.stderr,
+          `usage for [${args.join(' ')}]`,
+        ).toContain('usage: node scripts/check-map-seeds.mjs <dungeon|village|forest|cave|tavern> [--seeds N]');
+        expect(run.stderr, `seed range for [${args.join(' ')}]`).toContain(
+          '--seeds N: check seeds 1 to N (N in 1 to 4294967295, default 50)',
+        );
+        expect(run.stderr, `report path for [${args.join(' ')}]`).toContain(
+          'report: measure/runs/map_variants_randomized_20261003/check-<type>.json',
+        );
         expect(existsSync(join(dir, 'measure')), `no measure folder for [${args.join(' ')}]`).toBe(false);
       }
+    } finally {
+      removeFixture(dir);
+    }
+  });
+
+  it('F7: a valid invocation reaches the report path inside the fixture', () => {
+    const dir = makeScriptFixture();
+    try {
+      const run = runCopy(dir, ['dungeon', '--seeds', '1']);
+      expect(run.status).toBe(1);
+      const reportFile = join(dir, 'measure', 'runs', 'map_variants_randomized_20261003', 'check-dungeon.json');
+      expect(existsSync(reportFile), 'fixture report exists').toBe(true);
+      const report = JSON.parse(readFileSync(reportFile, 'utf8')) as {
+        type: string;
+        slug: string;
+        seeds: number;
+        checked: number[];
+        skipped: number[];
+        failures: { seed: number; rule: string }[];
+      };
+      expect(report.type).toBe('dungeon');
+      expect(report.slug).toBe('labyrinth');
+      expect(report.seeds).toBe(1);
+      expect(report.checked).toEqual([1]);
+      expect(report.skipped).toEqual([]);
+      expect(report.failures.length).toBe(1);
+      expect(report.failures[0]!.seed).toBe(1);
+      expect(report.failures[0]!.rule).toBe('load');
     } finally {
       removeFixture(dir);
     }

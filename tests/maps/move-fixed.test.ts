@@ -97,29 +97,32 @@ describe('move/fixed pins', () => {
 });
 
 describe('fixedViolations guard', () => {
+  const placedOf = (type: string) =>
+    MOVE_FIXED[type]!.fixed.map((p) => ({ asset: p.asset, at: [...p.at] as [number, number, number] }));
+
   it('M3: an unchanged sidecar gives no violations', () => {
     for (const type of Object.keys(MOVE_FIXED)) {
-      expect(fixedViolations(cleanSidecar(type), MOVE_FIXED[type]!)).toEqual([]);
+      expect(fixedViolations(cleanSidecar(type), MOVE_FIXED[type]!, placedOf(type))).toEqual([]);
     }
   });
 
   it('M3: a moved entry fails the guard', () => {
     const sidecar = cleanSidecar('dungeon');
     sidecar.entry = { x: sidecar.entry.x + 1, z: sidecar.entry.z };
-    expect(fixedViolations(sidecar, MOVE_FIXED['dungeon']!)).toContain('entry');
+    expect(fixedViolations(sidecar, MOVE_FIXED['dungeon']!, placedOf('dungeon'))).toContain('entry');
   });
 
   it('M3: a moved exit fails the guard', () => {
     const sidecar = cleanSidecar('cave');
     sidecar.exit = { x: sidecar.exit.x, z: sidecar.exit.z + 1 };
-    const violations = fixedViolations(sidecar, MOVE_FIXED['cave']!);
+    const violations = fixedViolations(sidecar, MOVE_FIXED['cave']!, placedOf('cave'));
     expect(violations).toEqual(['exit']);
   });
 
   it('M3: a moved focal fails the guard', () => {
     const sidecar = cleanSidecar('forest');
     sidecar.focal = [{ x: 99, z: 99 }];
-    const violations = fixedViolations(sidecar, MOVE_FIXED['forest']!);
+    const violations = fixedViolations(sidecar, MOVE_FIXED['forest']!, placedOf('forest'));
     expect(violations).toEqual(['focal:0']);
   });
 
@@ -128,8 +131,15 @@ describe('fixedViolations guard', () => {
     sidecar.path = sidecar.path.filter(
       (c) => !(c.x === MOVE_FIXED['tavern']!.exit.x && c.z === MOVE_FIXED['tavern']!.exit.z),
     );
-    expect(fixedViolations(sidecar, MOVE_FIXED['tavern']!)).toContain(
+    expect(fixedViolations(sidecar, MOVE_FIXED['tavern']!, placedOf('tavern'))).toContain(
       `path-end:${MOVE_FIXED['tavern']!.exit.x},${MOVE_FIXED['tavern']!.exit.z}`,
+    );
+  });
+
+  it('F1: an empty placed list reports every missing dungeon piece', () => {
+    const pinned = MOVE_FIXED['dungeon']!;
+    expect(fixedViolations(cleanSidecar('dungeon'), pinned, [])).toEqual(
+      pinned.fixed.map((p) => `fixed:${p.asset}`),
     );
   });
 
