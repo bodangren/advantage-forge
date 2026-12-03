@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { checkRules, loadMapData } from '../../scripts/check-map-seeds.mjs';
 
 const OVERLAP_FACTOR = 0.85;
-const SOLID_MIN_RADIUS_M = 0.4;
+/** D-R10c: R10 applies to every wall/prop pair, of any size (no radius threshold). */
 const PORTAL_SCAN_SEEDS = 52;
 const SEED_MAX = 4294967295;
 
@@ -87,7 +87,7 @@ describe('dungeon portal collisions', () => {
     const fpOf = (asset: string): Footprint => (asset === 'portal' ? propPortal : FOOTPRINTS[asset]!);
     const solid = map.filter((p) => {
       const fp = fpOf(p.asset);
-      return fp && (fp.kind === 'wall' || fp.kind === 'prop') && fp.radius * (p.scale ?? 1) >= SOLID_MIN_RADIUS_M;
+      return fp && (fp.kind === 'wall' || fp.kind === 'prop');
     });
     for (let a = 0; a < solid.length; a += 1) {
       for (let b = a + 1; b < solid.length; b += 1) {

@@ -1,26 +1,27 @@
 /**
- * Red fix 2 (C-F1, C-F8): the R10 "no overlapping solid pieces" fixtures and scan.
+ * Red fix 5 (C-F1, C-F8, C-F11): the R10 "no overlapping solid pieces" fixtures and scan.
  *
- * D-R10b: two placed pieces of kind `wall` or `prop`, each with footprint radius
- * at least 0.4 m (tables at 0.48 m are in), overlap when their centre distance is
- * below 0.85 x (ra + rb) using the scaled radii from `footprints.json`; a wall
- * tile next to a wall tile is exempt (walls join). The geometric helper below
- * states the decision literally. The cottage pair (1.34 m apart), the round-table
- * pair (0.77 m apart), and the tavern-1 square-table pair (0.67 m apart) are the
- * review-cited overlaps; a separated valid pair passes. At HEAD the checker keeps
- * the 0.5 m threshold, so the square-table `checkRules` pin fails, and the 50-seed
- * scan fails (it names village seed 3 cottages and tavern seed 1 square tables
- * among the violations).
+ * D-R10c: R10 applies to every pair of placed pieces of kind `wall` or `prop`, of any
+ * size: they overlap when the centre distance is below 0.85 x (ra + rb) with scaled
+ * radii from `footprints.json`; wall tile next to wall tile stays exempt; the portal
+ * focal exception of D-PORTAL stays; floor pieces stay out. This replaces the 0.4 m
+ * threshold (root cause of C-F11: small furniture skipped). The geometric helper below
+ * states the decision literally. The review-cited overlaps are the cottage pair
+ * (1.34 m), the round-table pair (0.77 m), the tavern-1 square-table pair (0.67 m),
+ * and the tavern-2 stool/barrel pair (0.328 m); a separated valid pair passes. At HEAD
+ * the checker keeps the 0.4 m threshold, so the small-prop `checkRules` pins fail, and
+ * the 50-seed scan fails for all five types (each clusters small props against walls,
+ * buildings, or tables).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkRules, loadMapData } from '../../scripts/check-map-seeds.mjs';
 
 const OVERLAP_FACTOR = 0.85;
-const MIN_SOLID_RADIUS_M = 0.4;
 const COTTAGE_GAP_M = 1.34;
 const TABLE_GAP_M = 0.77;
 const SQUARE_TABLE_GAP_M = 0.67;
+const STOOL_GAP_M = 0.2;
 const CLEAR_GAP_M = 3.0;
 const REVIEW_SEEDS = 50;
 
@@ -40,12 +41,12 @@ const FOOTPRINTS = JSON.parse(
   readFileSync(new URL('../../scenes/maps-seeded/footprints.json', import.meta.url), 'utf8'),
 ) as Record<string, Footprint>;
 
-/** The D-R10 overlap pairs of one map, stated literally from the decision. */
+/** The D-R10c overlap pairs of one map, stated literally from the decision. */
 function findOverlaps(map: Piece[]): string[] {
   const out: string[] = [];
   const solid = map.filter((p) => {
     const fp = FOOTPRINTS[p.asset];
-    return fp && (fp.kind === 'wall' || fp.kind === 'prop') && fp.radius >= MIN_SOLID_RADIUS_M;
+    return fp && (fp.kind === 'wall' || fp.kind === 'prop');
   });
   for (let a = 0; a < solid.length; a += 1) {
     for (let b = a + 1; b < solid.length; b += 1) {
@@ -92,6 +93,25 @@ function squareTableMap(gap: number): Piece[] {
   ];
 }
 
+function stoolMap(gap: number): Piece[] {
+  return [
+    { asset: 'stone-floor', at: [0, 0, 0] },
+    { asset: 'stone-floor', at: [gap, 0, 0] },
+    { asset: 'stool', at: [0, 0, 0] },
+    { asset: 'stool', at: [gap, 0, 0] },
+  ];
+}
+
+/** The real tavern-2 stool/barrel pair (stool seat penetrates the barrel body). */
+function tavernStoolBarrelMap(): Piece[] {
+  return [
+    { asset: 'stone-floor', at: [2, 0, -1] },
+    { asset: 'stone-floor', at: [2.07, 0, -1.32] },
+    { asset: 'stool', at: [2, 0, -1] },
+    { asset: 'barrel', at: [2.07, 0, -1.32] },
+  ];
+}
+
 function cleanSidecar() {
   return {
     seed: 1,
@@ -119,6 +139,15 @@ describe('R10 fixtures', () => {
     expect(findOverlaps(squareTableMap(SQUARE_TABLE_GAP_M))).toEqual([expect.stringContaining('table vs table')]);
   });
 
+  it('C-F11 control: the tavern-2 stool/barrel pair overlaps geometrically', () => {
+    expect(findOverlaps(tavernStoolBarrelMap())).toEqual([expect.stringContaining('stool vs barrel')]);
+  });
+
+  it('C-F11 control: two stools 0.2 m apart overlap geometrically, separated stools do not', () => {
+    expect(findOverlaps(stoolMap(STOOL_GAP_M))).toEqual([expect.stringContaining('stool vs stool')]);
+    expect(findOverlaps(stoolMap(CLEAR_GAP_M))).toEqual([]);
+  });
+
   it('C-F1: checkRules fails the cottage pair with one failure naming the cottage', () => {
     const report = checkRules(cottageMap(COTTAGE_GAP_M), cleanSidecar(), FOOTPRINTS);
     expect(report.ok).toBe(false);
@@ -140,16 +169,31 @@ describe('R10 fixtures', () => {
     expect(report.failures[0]!.detail).toContain('table');
   });
 
+  it('C-F11: checkRules fails the stool pair with one failure naming the stool', () => {
+    const report = checkRules(stoolMap(STOOL_GAP_M), cleanSidecar(), FOOTPRINTS);
+    expect(report.ok).toBe(false);
+    expect(report.failures.length).toBe(1);
+    expect(report.failures[0]!.detail).toContain('stool');
+  });
+
+  it('C-F11: checkRules fails the tavern-2 stool/barrel pair', () => {
+    const report = checkRules(tavernStoolBarrelMap(), cleanSidecar(), FOOTPRINTS);
+    expect(report.ok).toBe(false);
+    expect(report.failures.length).toBe(1);
+    expect(report.failures[0]!.detail).toMatch(/stool|barrel/);
+  });
+
   it('C-F1 control: checkRules passes the separated pairs', () => {
     expect(checkRules(cottageMap(CLEAR_GAP_M), cleanSidecar(), FOOTPRINTS).ok).toBe(true);
     expect(checkRules(tableMap(CLEAR_GAP_M), cleanSidecar(), FOOTPRINTS).ok).toBe(true);
     expect(checkRules(squareTableMap(CLEAR_GAP_M), cleanSidecar(), FOOTPRINTS).ok).toBe(true);
+    expect(checkRules(stoolMap(CLEAR_GAP_M), cleanSidecar(), FOOTPRINTS).ok).toBe(true);
   });
 });
 
 describe('R10 seed scan', () => {
   it.each(['dungeon', 'village', 'forest', 'cave', 'tavern'])(
-    'C-F1: all 50 %s seeds keep solid pieces apart',
+    'C-F11: all 50 %s seeds keep solid pieces of any size apart',
     (type) => {
       const bad: string[] = [];
       for (let seed = 1; seed <= REVIEW_SEEDS; seed += 1) {
