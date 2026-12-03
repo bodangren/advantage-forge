@@ -37,7 +37,7 @@ Resolve the documented 2D fallback limits for unlocked looks and the WebGL2-only
 3. Which games list six heroes in 2D?
 
    Decided 2026-12-03: only the 20 games whose 2D view calls `shownHero`. The battle stage party
-   stays at three heroes, and each party hero wears `looks[hero]`. The nine manifests without
+   stays at three heroes, and the three party heroes keep the default looks. The nine manifests without
    `HEROES_2D` keep their current behavior.
 
 4. How does the browser test run?
