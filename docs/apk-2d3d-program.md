@@ -64,8 +64,7 @@ Hero roster in 2D. Only the 20 games whose 2D view calls `shownHero` list six he
 To build: their manifests set `HEROES_2D` to all six heroes of `MODEL_PACKS.heroes`
 (`src/apk3d/contracts/model-pack.ts:33`), and `FILES_2D` carries the six heroes' default clips.
 The battle stage party stays at three heroes (`HEROES` in `src/games/shared/battle/stage2d.ts:19`,
-three places in `HALL.party`). Each party hero wears `looks[hero]` when that preset sheet is
-bound, as the 3D battle does (`src/games/monster-encounters/view/game.ts:42`). The nine
+three places in `HALL.party`), and the party keeps the default looks. The nine
 manifests without `HEROES_2D` keep their current behavior. Seven show the fixed three-hero
 party with the student figure (`partyPlayer2D`); devourer-slime and dragon-flight show fixed
 non-hero casts with no hero choice.
@@ -74,26 +73,30 @@ Preset to sprite key. Presets stay out of `FILES_2D`. `Actor2D` gains one option
 chosen look; absent or `default` means the default sheets). The option builds each key with
 `spriteSheetId` (`src/apk3d/contracts/model-pack.ts:60`) and uses `<hero>.<clip>` when the
 preset sheet is missing from `edition.bindings`. A missing sprite shows the default look. It
-never shows a blank figure. The host binds the extra files in `edition2dOf`
-(`src/host/main.ts:158`): `sheetBindings(pack, ...)` over the chosen hero's preset keys, one
-`spriteSheetId(choice.hero, clip, look)` per clip of that game's `HERO_CLIPS_2D`, only when the
-look is not `default`. Only the chosen preset files load. Each view adds those keys to its
+never shows a blank figure. A new module `src/host/edition-2d.ts` exports `presetBindings(pack, required, hero, look)`.
+It takes the 2D pack (`AssetPackManifest`), the required file ids, the chosen hero, and the
+chosen look. It returns the extra bindings (`Record<string, SemanticBinding>`). It reads the
+clips from the `<hero>.<clip>` ids in `requiredAssetBindings`. It binds
+`spriteSheetId(hero, clip, look)` for the chosen hero, only when the look is not `default`.
+`edition2dOf` (`src/host/main.ts:158`) calls it and merges the result over the required
+bindings. Only the chosen preset files load. Each view adds those keys to its
 `needed` list and passes `preset` to its player `Actor2D`. Its `id.split('.')` filter strips
 the `@preset` part before the `HEROES_2D` check, so `<hero>@<preset>` still counts as a hero
 model. New code is only the fallback and the host binding. Red tests target them, not the
 existing key form.
 
 2D load size. Only the chosen hero and its one preset load: `FILES_2D` holds default clips,
-and the host binds only the chosen preset files. A Red unit test sums the first 2D load of
+and the host binds only the chosen preset files. A Red unit test sums the whole `FILES_2D` of
 each `shownHero` game with six default heroes against `manifest.budget.firstLoadBytes` (Potion
-Rush: 1.68 MB against 4 MB). The guard protects old phones.
+Rush: 2.54 MB against 4 MB). The guard protects old phones.
 
 Selector without WebGL2. Today the selector shows its full DOM over a top scrim (22 percent)
 above the `--night` body background (`src/host/host.css`, `.selector`;
 `src/apk3d/hud/theme.css:50`). To build: when the stage is null, the host sets a still backdrop
 from the pack root, `spritePackRoot('primary-chibi-2d')` plus `backgrounds/monster-encounters.png`,
-and JavaScript sets the URL (a static CSS `url()` cannot use the `./` base). The image sits on
-the `.app` element, covered and centered, behind the selector. If the image fails to load, the
+and JavaScript sets the URL (a static CSS `url()` cannot use the `./` base). The image shows
+behind the selector only: a class on the `.app` element, set while the selector screen shows
+and removed on other screens, scopes it. It is covered and centered. If the image fails to load, the
 selector keeps its current scrim look.
 
 Renderer setting in both presentations. Existing behavior: the host already forces `phaser` for
