@@ -10,6 +10,7 @@ const put = (asset, x, z, o = {}) => {
   const p = { asset, at: [x, o.y ?? 0, z] };
   if (o.yaw) p.yaw = o.yaw;
   if (o.scale) p.scale = o.scale;
+  if (o.variant) p.variant = o.variant;
   places.push(p);
 };
 const hit = (x0, x1, z0, z1) => boxes.some((b) => x0 < b[1] && x1 > b[0] && z0 < b[3] && z1 > b[2]);
@@ -41,7 +42,8 @@ for (const k of pathCells) { const [x, z] = k.split(',').map(Number); boxes.push
 
 // Rock-wall cavern: north, west and east walls; south edge open with low rocks.
 let rim = 0;
-const wall = (x, z, yaw = 0) => { put('rock-wall', x, z, { yaw }); rim++; };
+// The rim walls carry the red look of the rock (spec.md D1, D2).
+const wall = (x, z, yaw = 0) => { put('rock-wall', x, z, { yaw, variant: 'red' }); rim++; };
 for (let x = -7; x <= 7; x += 2) wall(x, -7.45);
 for (let z = -6; z <= 6; z += 2) { wall(-8.45, z, 90); wall(8.45, z, 90); }
 wall(-8.45, 8, 90); wall(8.45, 8, 90);
@@ -102,7 +104,7 @@ export function places(): Place[] {
   return [
 ${places.map((p) => {
   const n = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));
-  return `    { asset: '${p.asset}', at: [${n(p.at[0])}, ${n(p.at[1])}, ${n(p.at[2])}]${p.yaw ? `, yaw: ${p.yaw}` : ''}${p.scale ? `, scale: ${p.scale}` : ''} },`;
+  return `    { asset: '${p.asset}', at: [${n(p.at[0])}, ${n(p.at[1])}, ${n(p.at[2])}]${p.yaw ? `, yaw: ${p.yaw}` : ''}${p.scale ? `, scale: ${p.scale}` : ''}${p.variant ? `, variant: '${p.variant}'` : ''} },`;
 }).join('\n')}
   ];
 }
