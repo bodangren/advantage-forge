@@ -12,8 +12,10 @@ import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { createServer, type ViteDevServer } from 'vite';
-import { assetPackSchema } from '../../src/apk3d/contracts/index.js';
-import { SPRITE_PACK_ID } from '../../src/apk3d/contracts/model-pack.js';
+import { assetPackSchema, createTextureKey } from '../../src/apk3d/contracts/index.js';
+import { SPRITE_PACK_ID, spriteSheetId } from '../../src/apk3d/contracts/model-pack.js';
+import type { Cartridge, Game2DContext } from '../../src/apk3d/factory/types.js';
+import type * as Phaser from 'phaser';
 import { spritePackRoot } from '../../src/apk3d/contracts/sprite-asset.js';
 import { stripComments } from '../apk3d/audio-wiring-parser.js';
 import { HERO_CLIPS_2D as GRYPHON_CLIPS } from '../../src/games/gryphon-patrol/manifest.js';
@@ -219,8 +221,63 @@ describe('2D presentation in Chromium (BR1-BR6)', () => {
     const ctx = await context({ ...savedSeed(LOOK, false), game: 'potion-rush' }, true);
     try {
       const { page, urls } = await open(ctx, '?qc=1&renderer=phaser');
+      // Observe the real cartridge call and scene. Forward the original context and
+      // scene create call. A preload request alone does not prove the hero wears the look.
+      await page.evaluate(async (path) => {
+        // Evaluate the import in Chromium, not in the Vitest SSR module runner.
+        const load = new Function('path', 'return import(path)') as
+          (path: string) => Promise<{ cartridge: Cartridge }>;
+        const { cartridge } = await load(path);
+        const original = cartridge.createGameConfig!;
+        cartridge.createGameConfig = (context: Game2DContext) => {
+          const config = original(context);
+          const scene = config.scene as { create: (this: Phaser.Scene) => void };
+          return {
+            ...config,
+            scene: {
+              ...scene,
+              create(this: Phaser.Scene) {
+                scene.create.call(this);
+                const textures: string[] = [];
+                const visit = (object: Phaser.GameObjects.GameObject) => {
+                  if (object.type === 'Sprite') {
+                    textures.push((object as Phaser.GameObjects.Sprite).texture.key);
+                  }
+                  if (object.type === 'Container') {
+                    (object as Phaser.GameObjects.Container).list.forEach(visit);
+                  }
+                };
+                this.children.list.forEach(visit);
+                Object.assign(window, {
+                  __presetProbe: {
+                    edition: context.edition.id,
+                    bindings: Object.keys(context.edition.bindings).filter((key) => key.includes('@')).sort(),
+                    textures,
+                  },
+                });
+              },
+            },
+          };
+        };
+      }, `/@fs${ROOT}/src/games/potion-rush/index.ts`);
       await start2DGame(page, STORY, 'potion-rush');
       expect(presetRequests(urls)).toEqual(presetPathnames(POTION_CLIPS));
+      const probe = await page.evaluate(() =>
+        (window as unknown as {
+          __presetProbe?: { edition: string; bindings: string[]; textures: string[] };
+        }).__presetProbe,
+      );
+      expect(probe, 'the host calls the real cartridge and Phaser creates its scene').toBeDefined();
+      expect(probe!.bindings, 'only the chosen preset is bound').toEqual(
+        POTION_CLIPS.map((clip) => spriteSheetId(HERO, clip, LOOK)).sort(),
+      );
+      const heroTextures = probe!.textures.filter((key) =>
+        key.startsWith(createTextureKey(probe!.edition, `${HERO}.`)) ||
+        key.startsWith(createTextureKey(probe!.edition, `${HERO}@`)),
+      );
+      expect(heroTextures, 'the player sprite uses the chosen preset, not the default sheet').toEqual([
+        createTextureKey(probe!.edition, spriteSheetId(HERO, 'idle', LOOK)),
+      ]);
     } finally {
       await ctx.close();
     }

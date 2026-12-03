@@ -161,10 +161,11 @@ describe('preset sprite key (P1-P7)', () => {
     expect(PACK.files[spriteSheetId(hero, 'idle', look)]).toBeDefined();
     const edition = editionWith([`${hero}.idle`]);
     expect(edition.bindings[spriteSheetId(hero, 'idle', look)]).toBeUndefined();
-    const { scene, sprites } = fakeScene();
+    const { scene, sprites, asked } = fakeScene();
     new Actor2D(scene, edition, hero, PROJECTION, withPreset({ dirs: 1, clips: ['idle'] }, look));
     expect(sprites).not.toContain('__MISSING');
     expect(sprites[0]).toBe(textureKeyOf(edition, `${hero}.idle`));
+    expect(asked).toEqual([animationKeyOf(edition, `${hero}.idle`, 'idle.s')]);
   });
 
   it('guard P3: a preset the pack lacks uses the default sheet', () => {
@@ -172,10 +173,11 @@ describe('preset sprite key (P1-P7)', () => {
     const look = 'no-such-look';
     expect(PACK.files[spriteSheetId(hero, 'idle', look)]).toBeUndefined();
     const edition = editionWith([`${hero}.idle`]);
-    const { scene, sprites } = fakeScene();
+    const { scene, sprites, asked } = fakeScene();
     new Actor2D(scene, edition, hero, PROJECTION, withPreset({ dirs: 1, clips: ['idle'] }, look));
     expect(sprites).not.toContain('__MISSING');
     expect(sprites[0]).toBe(textureKeyOf(edition, `${hero}.idle`));
+    expect(asked).toEqual([animationKeyOf(edition, `${hero}.idle`, 'idle.s')]);
   });
 
   it('P4: with the preset bound, play, clipSeconds, and the idle loop ask the preset key', async () => {
@@ -290,13 +292,15 @@ describe('preset sprite key (P1-P7)', () => {
     expect(PACK.files[`${outside}.idle`]).toBeDefined();
     expect(PACK.files[spriteSheetId(outside, 'idle', lookOf(hero))]).toBeUndefined();
     const edition = editionWith([`${hero}.idle`, `${outside}.idle`]);
-    const { scene, sprites } = fakeScene();
+    const { scene, sprites, asked } = fakeScene();
     new Actor2D(scene, edition, hero, PROJECTION, withPreset({ dirs: 1, clips: ['idle'] }, foreign));
     expect(sprites[0]).toBe(textureKeyOf(edition, `${hero}.idle`));
-    const { scene: scene2, sprites: sprites2 } = fakeScene();
+    expect(asked).toEqual([animationKeyOf(edition, `${hero}.idle`, 'idle.s')]);
+    const { scene: scene2, sprites: sprites2, asked: asked2 } = fakeScene();
     new Actor2D(scene2, edition, outside, PROJECTION, withPreset({ dirs: 1, clips: ['idle'] }, lookOf(hero)));
     expect(sprites2).not.toContain('__MISSING');
     expect(sprites2[0]).toBe(textureKeyOf(edition, `${outside}.idle`));
+    expect(asked2).toEqual([animationKeyOf(edition, `${outside}.idle`, 'idle.s')]);
     expect(HEROES.length).toBe(6);
   });
 
