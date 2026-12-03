@@ -696,7 +696,7 @@ each focal object; T3 the count stays at or under 320.
   B6 file/data/blob only and no download without a click, B7 storage keys, H1 vitest
   list split). tsc: 53 total, 0 owned. No chrome or vite process remains (`pgrep`
   names only itself).
-- [ ] Task (Green): seed display and the reject control in `scripts/map-review-page.mjs`
+- [x] Task (Green, commit 640dcae9): seed display and the reject control in `scripts/map-review-page.mjs`
   (rebuilds `docs/map-review.html`), plus `--reject <slug>-<seed>` in the same script
   writing `scenes/maps-seeded/rejected.json` (`--reject` skips the build; `--maps <dir>`
   points the builder at fixtures or real input). Copy three shots per seeded card (top,
@@ -706,7 +706,18 @@ each focal object; T3 the count stays at or under 320.
   the CLI unit gate and the browser gate. The control is the human step; the owner's
   actual rejection is not a gate of this track (an open rejection becomes a follow-up,
   not a blocking task).
-- [ ] Task (Green): record the follow-up list in this plan: the other map types, and
+  Evidence (Green 640dcae9): `scripts/map-review-page.mjs` shows one card for each seeded map
+  (`seeded-<slug>-<seed>`, "Seed N", seeds 1 to 3 of the five slugs; `--maps <dir>` reads
+  `cards.json`), a "Reject seed" control that downloads `{slug, seed}` once (a repeat is a no-op),
+  hides a seed listed in `scenes/maps-seeded/rejected.json`, and a `--reject <slug>-<seed>` CLI
+  that validates the slug and the uint32 seed, writes `rejected.json` under the repository root
+  (the parent of `scripts/`), replaces the slug's earlier rejection, reports a malformed file
+  (exit 2), and skips the build. Unit `tests/maps` exit 0, 24 files, 319 tests (review-reject
+  7 of 7); browser `map-review.browser.test.ts` exit 0, 8 of 8; tsc 53 total, 0 owned; A1 exit 0.
+  Render decision: the shots are a closeout item for the main checkout after the merge (D9),
+  because this worktree's `out/` lacks 53 of the 74 assets the seeded maps place. The page file
+  `docs/map-review.html` is rebuilt at that step (a build now would show broken seeded images).
+- [x] Task (Green, commit c955c501): record the follow-up list in this plan: the other map types, and
   play-time use of a seed (a game, host, or viewer option that picks a seed). Gate: Review C.
   Follow-up list (not blocking this track):
   1. The other map types: this track seeds five (dungeon `labyrinth`, village, forest `grove`,
@@ -736,12 +747,17 @@ each focal object; T3 the count stays at or under 320.
       `seeded-<slug>-<seed>-3q.png`, `-top.png`, and `.jpg` (the side shot saved as `.jpg`; the
       D18 name `-side.png` differs). Then run `node scripts/map-review-page.mjs` and commit
       `docs/map-review.html` with the shots.
-- [ ] Task (Green): prove the five authored files show no diff against the base commit
+- [x] Task (Green, commit 70531a1f): prove the five authored files show no diff against the base commit
   (`git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts
   scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts`), then run
   `./measure/generate.sh` and `./measure/doctor.sh`. Gate: doctor reports no new errors
   for this track.
-
+  Evidence (Green 70531a1f): `git diff --exit-code ae22b8e9 -- <five authored maps, three design
+  scripts, assets/rock-wall.ts>` exit 0; `./measure/generate.sh` wrote 4 facts (committed);
+  `./measure/doctor.sh --structural-only` reports one error, the known archive link
+  `measure/archive/chibi_sprouts_redesign_20261123/spec.md: broken local link
+  ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png` (this worktree has no
+  `out/`), and no error for this track.
 ## Open questions
 
 None. Past defaults resolved into spec.md Decisions (2026-12-03): dungeon `labyrinth`,
