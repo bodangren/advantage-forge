@@ -100,6 +100,15 @@ export class Layout {
     return this.pieces.filter((p) => assets.includes(p.asset)).length;
   }
 
+  /** Keep a disc free of later pieces: reserved points on a 0.8 m grid inside the radius. */
+  reserveDisc(x, z, radius) {
+    for (let dx = -radius; dx <= radius; dx += 0.8) {
+      for (let dz = -radius; dz <= radius; dz += 0.8) {
+        if (Math.hypot(dx, dz) <= radius) this.reserved.push([x + dx, z + dz]);
+      }
+    }
+  }
+
   /** Reserve the cells of a path and the midpoint of each step so later pieces keep clear. */
   reservePath(routes) {
     for (const route of routes) {
