@@ -1653,3 +1653,12 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   scripts/monorepo-handoff.ts --target <branch>'`. The PM names the branch.
   Send one status line to the PM. It names the Forge commit, the frames with SHA-256, and the
   handoff file. The PR session then rebuilds the game video, and the PM routes the cartridge sync.
+
+- [x] Closeout prep (RA-MD-5): merge master, regenerate facts, doctor.
+  - Merge commit `e6333d9921f2d2ff8eddc640c51dfda294aa2769`; generated-facts commit `55ab9d232246b63ae29175aea296b8ab0dffbc29`.
+  - Conflicts: `measure/tracks/game_magic_defense_rebuild_20261029/plan.md` resolved to the branch; `measure/generated/status.md` resolved to master.
+  - `./measure/generate.sh` exited 0 and regenerated four facts. The generated-facts commit contains only `measure/generated/architecture.json`, `asset-inventory.json`, and `status.md`.
+  - `./measure/doctor.sh --structural-only` exited 1. Known tooling gap: this in-progress track has no unchecked task. Other error: broken link `measure/archive/chibi_sprouts_redesign_20261123/spec.md` to missing `out/storytime-review/muse-cast/teacher-kim-sheet.png`; owner is track `chibi_sprouts_redesign_20261123`.
+  - Magic Defense tests command exited 124 at the 600-second timeout. Per instruction, it was not rerun. No matching test or TypeScript process remained afterward.
+  - APK3D tests exited 0: 35 files passed; 547 passed, 2 skipped.
+  - `tsc --noEmit` exited 2 with 53 baseline errors, 0 in `src/games/magic-defense/` or `tests/games/magic-defense/`. The 53 are in `assets/airship.ts`, `assets/longship.ts`, `assets/merchant-cart.ts`, `assets/mushroom-cap.ts`, `assets/plank.ts`, `assets/rowboat.ts`, `assets/storytime-crayon-box.ts`, `assets/storytime-nut.ts`, `assets/storytime-picture-book.ts`, `assets/waterskin.ts`, `assets/wool.ts`, `tests/games/castle-defense/rules.adversarial.test.ts`, `tests/part.test.ts`, `tests/primary-covers-muse.test.ts`, and `tests/storytime-faces-r2-guards.test.ts`.
