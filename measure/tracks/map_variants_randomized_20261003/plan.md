@@ -581,10 +581,21 @@ each focal object; T3 the count stays at or under 320.
 
 ## Fix round 5 decision (2026-12-04, orchestrator)
 
-- D-R10c: R10 applies to every pair of placed pieces of kind wall or prop, of any size:
-  they overlap when the centre distance < 0.85 x (ra + rb) with scaled radii from
-  footprints.json; wall tile next to wall tile stays exempt; the portal focal exception of
-  D-PORTAL stays; floor pieces stay out. This replaces the 0.4 m threshold.
+- D-R10c (superseded by D-R10d below): R10 applies to every pair of placed pieces of
+  kind wall or prop, of any size: they overlap when the centre distance < 0.85 x (ra + rb)
+  with scaled radii from footprints.json; wall tile next to wall tile stays exempt; the
+  portal focal exception of D-PORTAL stays; floor pieces stay out. This replaces the
+  0.4 m threshold.
+
+- D-R10d: `footprints.json` kind gains `decor` for small scatter and attached dressing
+  that never blocks (the `tests/maps/decor-list.ts` list: torch, torch-sconce,
+  candle-cluster, wildflowers-lite, mushroom, mushroom-cluster, glowing-mushroom,
+  river-rock, bone-pile, monster-bone, moss-tuft, moss, pumpkin, crystal-focus; each a
+  piece a person or another prop could stand over without a visible collision, or wall
+  mounted). R10 ignores decor. R10 applies at any size to every other pair of wall or
+  prop pieces (wall tile next to wall tile stays exempt; the portal exception stays;
+  floor and decor out). R7 path walkability ignores decor as well, R1 and R3 still apply
+  to decor.
 
 - [x] Task (Red, Phase 3 fix round 5, commit 4b3b5d97): C-F11 root-cause pins under the
   wrong-result exception. The tavern-2 stool/barrel pair (0.328 m apart) fails R10 under
@@ -600,6 +611,23 @@ each focal object; T3 the count stays at or under 320.
   isolated worktree (added detached at HEAD, restored clean, removed and pruned): the old
   0.4 m threshold helper reports no overlap on the tavern-2 stool/barrel pair. tsc 53
   total, 0 owned. The portal scan helper drops the threshold too, per D-R10c.
+- [x] Task (Red, Phase 3 fix round 5 refine, commit b96ef491): D-R10d decor refinement
+  (same round, before Green starts). The stool pair and the tavern-2 stool/barrel pair
+  still fail; a torch-against-wall and flowers-at-barn decor control passes; the 50-seed
+  scans use D-R10d with no size threshold and no decor. At HEAD the decor-kind pin fails
+  (no entry has kind `decor`), the two small-prop `checkRules` pins fail, and the scan
+  fails 50 of 50 seeds for all five types on real furniture overlaps (dungeon:
+  hedge/stone-wall vs chest; village: cottage vs barrel, shop-stall vs crate, oak-tree vs
+  stool; forest: obelisk/gravestone vs crystal-cluster, crystal-cluster vs giant-crystal;
+  cave: rock-wall/rock-cluster vs crystal-cluster; tavern: plaster-wall vs stool/chair,
+  counter vs barrel, table/stool pairs). The cottage, round-table, and square-table pins
+  and all separated-pair and decor controls pass.
+  Evidence (Red b96ef491): `overlap-rule` 7 failed / 10 passed; `footprints-schema` 1
+  failed / 6 passed (decor-kind pin); `portal-solid` 5 passed (portal is prop at HEAD and
+  the surroundings are clear). Breakage proof in an isolated worktree (added detached at
+  HEAD, restored clean, removed and pruned): the D-R10c helper flags the decor torch
+  while the D-R10d helper passes it and still flags the stool/barrel pair. tsc 53 total,
+  0 owned.
 - [ ] Task (Green, Phase 3 fix round 5): enforce D-R10c in the checker and every fit test
   (no size threshold), regenerate the affected seeds, rerun the fix-round gates. Gate:
   review asks.
