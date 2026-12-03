@@ -1,0 +1,557 @@
+{
+  "adventurer": {
+    "radius": 0.31,
+    "restHeight": 0.99,
+    "kind": "prop"
+  },
+  "altar": {
+    "radius": 0.6,
+    "restHeight": 1.03,
+    "kind": "prop"
+  },
+  "ancient-tree": {
+    "radius": 0.9,
+    "restHeight": 5.59,
+    "kind": "prop",
+    "estimated": true
+  },
+  "apple": {
+    "radius": 0.06,
+    "restHeight": 0.13,
+    "kind": "prop"
+  },
+  "bard": {
+    "radius": 0.36,
+    "restHeight": 1.16,
+    "kind": "prop"
+  },
+  "barn": {
+    "radius": 2.61,
+    "restHeight": 4.03,
+    "kind": "prop"
+  },
+  "barrel": {
+    "radius": 0.34,
+    "restHeight": 0.92,
+    "kind": "prop"
+  },
+  "bench": {
+    "radius": 0.75,
+    "restHeight": 0.36,
+    "kind": "prop"
+  },
+  "blacksmith": {
+    "radius": 0.36,
+    "restHeight": 0.9,
+    "kind": "prop"
+  },
+  "bone-pile": {
+    "radius": 0.27,
+    "restHeight": 0.36,
+    "kind": "prop"
+  },
+  "bookshelf": {
+    "radius": 0.5,
+    "restHeight": 1.67,
+    "kind": "prop"
+  },
+  "bottle": {
+    "radius": 0.04,
+    "restHeight": 0.22,
+    "kind": "prop"
+  },
+  "boulder": {
+    "radius": 0.61,
+    "restHeight": 0.79,
+    "kind": "prop"
+  },
+  "bowl": {
+    "radius": 0.09,
+    "restHeight": 0.1,
+    "kind": "prop"
+  },
+  "bread": {
+    "radius": 0.2,
+    "restHeight": 0.17,
+    "kind": "prop"
+  },
+  "bush-lite": {
+    "radius": 0.47,
+    "restHeight": 0.7,
+    "kind": "prop"
+  },
+  "campfire": {
+    "radius": 0.31,
+    "restHeight": 0.44,
+    "kind": "prop"
+  },
+  "candelabra": {
+    "radius": 0.16,
+    "restHeight": 0.44,
+    "kind": "prop"
+  },
+  "candle": {
+    "radius": 0.03,
+    "restHeight": 0.2,
+    "kind": "prop"
+  },
+  "candle-cluster": {
+    "radius": 0.13,
+    "restHeight": 0.27,
+    "kind": "prop"
+  },
+  "chair": {
+    "radius": 0.22,
+    "restHeight": 0.72,
+    "kind": "prop"
+  },
+  "chandelier": {
+    "radius": 0.31,
+    "restHeight": 0.54,
+    "kind": "prop"
+  },
+  "cheese": {
+    "radius": 0.21,
+    "restHeight": 0.18,
+    "kind": "prop"
+  },
+  "chest": {
+    "radius": 0.38,
+    "restHeight": 0.45,
+    "kind": "prop"
+  },
+  "cleric": {
+    "radius": 0.51,
+    "restHeight": 0.96,
+    "kind": "prop"
+  },
+  "clothesline": {
+    "radius": 1.08,
+    "restHeight": 1.8,
+    "kind": "prop"
+  },
+  "cobble-floor": {
+    "radius": 1,
+    "restHeight": 0,
+    "kind": "floor"
+  },
+  "cottage": {
+    "radius": 1.3,
+    "restHeight": 2.34,
+    "kind": "prop"
+  },
+  "counter": {
+    "radius": 1,
+    "restHeight": 0.75,
+    "kind": "prop"
+  },
+  "crate": {
+    "radius": 0.27,
+    "restHeight": 0.41,
+    "kind": "prop"
+  },
+  "crystal-cluster": {
+    "radius": 0.17,
+    "restHeight": 0.46,
+    "kind": "prop"
+  },
+  "crystal-focus": {
+    "radius": 0.08,
+    "restHeight": 0.3,
+    "kind": "prop"
+  },
+  "cupboard": {
+    "radius": 0.5,
+    "restHeight": 1.4,
+    "kind": "prop"
+  },
+  "desert-ground": {
+    "radius": 1,
+    "restHeight": 0.06,
+    "kind": "floor"
+  },
+  "desk": {
+    "radius": 0.55,
+    "restHeight": 1.13,
+    "kind": "prop"
+  },
+  "dirt-ground": {
+    "radius": 1,
+    "restHeight": 0.03,
+    "kind": "floor"
+  },
+  "druid": {
+    "radius": 0.51,
+    "restHeight": 1.11,
+    "kind": "prop"
+  },
+  "fallen-log": {
+    "radius": 1.01,
+    "restHeight": 0.56,
+    "kind": "prop"
+  },
+  "farm-field": {
+    "radius": 2.14,
+    "restHeight": 0.23,
+    "kind": "floor"
+  },
+  "farmer": {
+    "radius": 0.41,
+    "restHeight": 1.01,
+    "kind": "prop"
+  },
+  "fence-lite": {
+    "radius": 0.97,
+    "restHeight": 1.1,
+    "kind": "wall"
+  },
+  "fern": {
+    "radius": 0.33,
+    "restHeight": 0.33,
+    "kind": "prop"
+  },
+  "fireplace": {
+    "radius": 0.83,
+    "restHeight": 1.5,
+    "kind": "prop"
+  },
+  "forest-ground": {
+    "radius": 1,
+    "restHeight": 0.03,
+    "kind": "floor"
+  },
+  "giant-crystal": {
+    "radius": 1.08,
+    "restHeight": 1.98,
+    "kind": "prop"
+  },
+  "glowing-mushroom": {
+    "radius": 0.21,
+    "restHeight": 0.31,
+    "kind": "prop"
+  },
+  "goblet": {
+    "radius": 0.05,
+    "restHeight": 0.16,
+    "kind": "prop"
+  },
+  "grass-ground": {
+    "radius": 1,
+    "restHeight": 0,
+    "kind": "floor"
+  },
+  "gravestone": {
+    "radius": 0.4,
+    "restHeight": 0.8,
+    "kind": "prop"
+  },
+  "guard": {
+    "radius": 0.31,
+    "restHeight": 1.16,
+    "kind": "prop"
+  },
+  "haunch": {
+    "radius": 0.22,
+    "restHeight": 0.2,
+    "kind": "prop"
+  },
+  "hay-bale": {
+    "radius": 0.46,
+    "restHeight": 0.87,
+    "kind": "prop"
+  },
+  "hedge": {
+    "radius": 1,
+    "restHeight": 0.9,
+    "kind": "wall"
+  },
+  "innkeeper": {
+    "radius": 0.32,
+    "restHeight": 1.01,
+    "kind": "prop"
+  },
+  "lantern": {
+    "radius": 0.22,
+    "restHeight": 1.5,
+    "kind": "prop"
+  },
+  "loaf": {
+    "radius": 0.11,
+    "restHeight": 0.17,
+    "kind": "prop"
+  },
+  "log": {
+    "radius": 0.6,
+    "restHeight": 0.37,
+    "kind": "prop"
+  },
+  "lute": {
+    "radius": 0.21,
+    "restHeight": 0.84,
+    "kind": "prop"
+  },
+  "meat": {
+    "radius": 0.15,
+    "restHeight": 0.16,
+    "kind": "prop"
+  },
+  "monster-bone": {
+    "radius": 0.21,
+    "restHeight": 0.33,
+    "kind": "prop"
+  },
+  "moss": {
+    "radius": 0.39,
+    "restHeight": 0.22,
+    "kind": "prop"
+  },
+  "moss-tuft": {
+    "radius": 0.2,
+    "restHeight": 0.19,
+    "kind": "prop"
+  },
+  "mug": {
+    "radius": 0.07,
+    "restHeight": 0.12,
+    "kind": "prop"
+  },
+  "mushroom": {
+    "radius": 0.19,
+    "restHeight": 0.22,
+    "kind": "prop"
+  },
+  "mushroom-cluster": {
+    "radius": 0.17,
+    "restHeight": 0.21,
+    "kind": "prop"
+  },
+  "oak-tree": {
+    "radius": 0.5,
+    "restHeight": 4.49,
+    "kind": "prop",
+    "estimated": true
+  },
+  "obelisk": {
+    "radius": 0.49,
+    "restHeight": 2,
+    "kind": "prop"
+  },
+  "pine-tree": {
+    "radius": 0.4,
+    "restHeight": 5.03,
+    "kind": "prop",
+    "estimated": true
+  },
+  "plaster-wall": {
+    "radius": 1,
+    "restHeight": 1.5,
+    "kind": "wall"
+  },
+  "plaster-wall-door": {
+    "radius": 1.11,
+    "restHeight": 1.5,
+    "kind": "wall"
+  },
+  "plaster-wall-window": {
+    "radius": 1,
+    "restHeight": 1.5,
+    "kind": "wall"
+  },
+  "plate": {
+    "radius": 0.12,
+    "restHeight": 0.03,
+    "kind": "prop"
+  },
+  "portal": {
+    "radius": 1.05,
+    "restHeight": 2.28,
+    "kind": "prop"
+  },
+  "portal-frame": {
+    "radius": 1,
+    "restHeight": 2.45,
+    "kind": "prop"
+  },
+  "pumpkin": {
+    "radius": 0.22,
+    "restHeight": 0.36,
+    "kind": "prop"
+  },
+  "quest-giver": {
+    "radius": 0.31,
+    "restHeight": 0.97,
+    "kind": "prop"
+  },
+  "ranger": {
+    "radius": 0.32,
+    "restHeight": 1,
+    "kind": "prop"
+  },
+  "river-rock": {
+    "radius": 0.31,
+    "restHeight": 0.36,
+    "kind": "prop"
+  },
+  "rock-cluster": {
+    "radius": 0.55,
+    "restHeight": 0.31,
+    "kind": "prop"
+  },
+  "rock-wall": {
+    "radius": 1,
+    "restHeight": 2.6,
+    "kind": "wall"
+  },
+  "rogue": {
+    "radius": 0.36,
+    "restHeight": 1.02,
+    "kind": "prop"
+  },
+  "roots": {
+    "radius": 1,
+    "restHeight": 0.98,
+    "kind": "prop",
+    "estimated": true
+  },
+  "round-table": {
+    "radius": 0.53,
+    "restHeight": 0.6,
+    "kind": "prop"
+  },
+  "rug": {
+    "radius": 0.93,
+    "restHeight": 0.05,
+    "kind": "floor"
+  },
+  "sack": {
+    "radius": 0.18,
+    "restHeight": 0.44,
+    "kind": "prop"
+  },
+  "sea-water": {
+    "radius": 1,
+    "restHeight": 0,
+    "kind": "floor"
+  },
+  "shaman": {
+    "radius": 0.37,
+    "restHeight": 1.16,
+    "kind": "prop"
+  },
+  "shelf": {
+    "radius": 0.69,
+    "restHeight": 1.5,
+    "kind": "prop"
+  },
+  "shop-stall": {
+    "radius": 1.23,
+    "restHeight": 2.59,
+    "kind": "prop"
+  },
+  "shopkeeper": {
+    "radius": 0.29,
+    "restHeight": 0.99,
+    "kind": "prop"
+  },
+  "signpost": {
+    "radius": 0.63,
+    "restHeight": 2.15,
+    "kind": "prop"
+  },
+  "stalagmite": {
+    "radius": 0.54,
+    "restHeight": 1.2,
+    "kind": "prop"
+  },
+  "statue": {
+    "radius": 0.52,
+    "restHeight": 2.18,
+    "kind": "prop"
+  },
+  "stepping-stone": {
+    "radius": 1,
+    "restHeight": 0.08,
+    "kind": "floor"
+  },
+  "stone-floor": {
+    "radius": 1,
+    "restHeight": 0,
+    "kind": "floor"
+  },
+  "stone-ground": {
+    "radius": 1,
+    "restHeight": 0,
+    "kind": "floor"
+  },
+  "stone-wall": {
+    "radius": 1,
+    "restHeight": 1.5,
+    "kind": "wall"
+  },
+  "stool": {
+    "radius": 0.19,
+    "restHeight": 0.45,
+    "kind": "prop"
+  },
+  "table": {
+    "radius": 0.48,
+    "restHeight": 0.6,
+    "kind": "prop"
+  },
+  "tankard": {
+    "radius": 0.07,
+    "restHeight": 0.18,
+    "kind": "prop"
+  },
+  "tapestry": {
+    "radius": 0.61,
+    "restHeight": 1.42,
+    "kind": "prop"
+  },
+  "torch": {
+    "radius": 0.23,
+    "restHeight": 1.59,
+    "kind": "prop"
+  },
+  "torch-sconce": {
+    "radius": 0.22,
+    "restHeight": 1.2,
+    "kind": "prop"
+  },
+  "tree-stump": {
+    "radius": 0.46,
+    "restHeight": 0.5,
+    "kind": "prop"
+  },
+  "villager": {
+    "radius": 0.32,
+    "restHeight": 0.92,
+    "kind": "prop"
+  },
+  "wall-sconce": {
+    "radius": 0.1,
+    "restHeight": 0.37,
+    "kind": "prop"
+  },
+  "well-lite": {
+    "radius": 1,
+    "restHeight": 2.64,
+    "kind": "prop"
+  },
+  "wildflowers-lite": {
+    "radius": 0.33,
+    "restHeight": 0.49,
+    "kind": "prop"
+  },
+  "willow-tree": {
+    "radius": 0.5,
+    "restHeight": 3.25,
+    "kind": "prop",
+    "estimated": true
+  },
+  "wood-floor": {
+    "radius": 1,
+    "restHeight": 0,
+    "kind": "floor"
+  }
+}
