@@ -56,7 +56,7 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Make monorepo master CI green before the cutover**
   *Link: [./tracks/monorepo_master_ci_20261006/](./tracks/monorepo_master_ci_20261006/)*
 
-- [ ] **Track: Complete 2D look and lobby parity**
+- [~] **Track: Complete 2D look and lobby parity**
   *Link: [./tracks/game_2d_parity_20260928/](./tracks/game_2d_parity_20260928/)*
 
 - [ ] **Track: Map variants and randomized maps**
