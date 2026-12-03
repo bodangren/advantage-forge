@@ -60,36 +60,47 @@ behind the selector needs WebGL2 (a device without it gets the selector on a pla
 This section states the agreed behavior. Each item names the code it rests on. Items marked
 "to build" change behavior; the rest states what the code does today.
 
-Hero roster in 2D. Today every hero-game manifest lists three heroes in 2D
-(`HEROES_2D = ['knight', 'wizard', 'cleric']`, for example `src/games/potion-rush/manifest.ts:14`;
-the battle stage lists the same three in `src/games/shared/battle/stage2d.ts:19`). The selector
-lists six heroes (`src/host/selector.ts:12`: knight, wizard, cleric, adventurer, ranger, paladin).
-To build: every hero-game manifest lists all six heroes of `MODEL_PACKS.heroes`
+Hero roster in 2D. Only the 20 games whose 2D view calls `shownHero` list six heroes in 2D.
+To build: their manifests set `HEROES_2D` to all six heroes of `MODEL_PACKS.heroes`
 (`src/apk3d/contracts/model-pack.ts:33`), and `FILES_2D` carries the six heroes' default clips.
+The battle stage party stays at three heroes (`HEROES` in `src/games/shared/battle/stage2d.ts:19`,
+three places in `HALL.party`). Each party hero wears `looks[hero]` when that preset sheet is
+bound, as the 3D battle does (`src/games/monster-encounters/view/game.ts:42`). The nine
+manifests without `HEROES_2D` keep their current behavior. Seven show the fixed three-hero
+party with the student figure (`partyPlayer2D`); devourer-slime and dragon-flight show fixed
+non-hero casts with no hero choice.
 
-Preset to sprite key. Today no 2D view reads the chosen look. `Actor2D`
-(`src/apk3d/view2d/actor.ts:75-76`) starts from `<model>.<idle>` or the first bound clip, and
-views keep only clips the edition binds (for example `src/games/potion-rush/view2d/game.ts:174`).
-The 2D pack holds every hero preset as `<model>@<preset>.<clip>` (`docs/apk-port.md`). To build:
-a view resolves each hero clip as `<hero>@<preset>.<clip>` from `edition.bindings`, and uses
-`<hero>.<clip>` when the preset sheet is missing. A missing sprite shows the default look. It
-never shows a blank figure.
+Preset to sprite key. Presets stay out of `FILES_2D`. `Actor2D` gains one option, `preset` (the
+chosen look; absent or `default` means the default sheets). The option builds each key with
+`spriteSheetId` (`src/apk3d/contracts/model-pack.ts:60`) and uses `<hero>.<clip>` when the
+preset sheet is missing from `edition.bindings`. A missing sprite shows the default look. It
+never shows a blank figure. The host binds the extra files in `edition2dOf`
+(`src/host/main.ts:158`): `sheetBindings(pack, ...)` over the chosen hero's preset keys, one
+`spriteSheetId(choice.hero, clip, look)` per clip of that game's `HERO_CLIPS_2D`, only when the
+look is not `default`. Only the chosen preset files load. Each view adds those keys to its
+`needed` list and passes `preset` to its player `Actor2D`. Its `id.split('.')` filter strips
+the `@preset` part before the `HEROES_2D` check, so `<hero>@<preset>` still counts as a hero
+model. New code is only the fallback and the host binding. Red tests target them, not the
+existing key form.
 
-Selector without WebGL2. Today a device without WebGL2 gets no stage and no lobby
-(`src/host/main.ts:80-89`: `stage` and `lobby` are null), and the selector shows its full DOM
-over the plain dark gradient (`src/host/host.css`, `.selector`). To build: the selector keeps
-its full DOM (the logo, the six hero chips, the look chips with locked presets dimmed, the
-level, story, and game strips, the helper and 2D-mode toggles, and the Read button), and it
-shows the baked `background.monster-encounters` PNG of the `primary-chibi-2d` pack under the
-dark gradient instead of the plain background. It is a deliberate still backdrop, not the live
-3D lobby.
+2D load size. Only the chosen hero and its one preset load: `FILES_2D` holds default clips,
+and the host binds only the chosen preset files. A Red unit test sums the first 2D load of
+each `shownHero` game with six default heroes against `manifest.budget.firstLoadBytes` (Potion
+Rush: 1.68 MB against 4 MB). The guard protects old phones.
 
-Renderer setting in both presentations. `chooseRenderer`
-(`src/apk3d/factory/renderer-setting.ts:30-39`) forces 2D for the visit when the URL holds
-`?renderer=phaser`, uses the saved `flat` choice under the storage key `chibi-quest`, and uses
-2D when the device has no WebGL2. `?renderer=phaser` never writes storage. To build: both
-presentations honor this rule, and the saved setting stays stable (only the student's toggle
-changes it, through the existing 2D-mode checkbox in `src/host/selector.ts:70-74`).
+Selector without WebGL2. Today the selector shows its full DOM over a top scrim (22 percent)
+above the `--night` body background (`src/host/host.css`, `.selector`;
+`src/apk3d/hud/theme.css:50`). To build: when the stage is null, the host sets a still backdrop
+from the pack root, `spritePackRoot('primary-chibi-2d')` plus `backgrounds/monster-encounters.png`,
+and JavaScript sets the URL (a static CSS `url()` cannot use the `./` base). The image sits on
+the `.app` element, covered and centered, behind the selector. If the image fails to load, the
+selector keeps its current scrim look.
+
+Renderer setting in both presentations. Existing behavior: the host already forces `phaser` for
+`FORCE_2D || choice.flat` (`src/host/main.ts:322`) and saves `flat` under the `chibi-quest` key.
+The host never calls `chooseRenderer`. Only tests remain to build. The 2D-mode toggle stays in
+the no-WebGL2 selector and shows the saved value (checked when the student chose 2D, else
+unchecked). It is never disabled.
 
 Visual review (to build). Screenshots of the selector in both presentations and of one 2D game
 with a non-default look, at 390x844, 320x568, 844x390, and 1280x720.
