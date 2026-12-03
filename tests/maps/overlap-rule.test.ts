@@ -1,21 +1,25 @@
 /**
- * Red fix 5 (C-F1, C-F8, C-F11): the R10 "no overlapping solid pieces" fixtures and scan.
+ * Red fix 5 refine (C-F11, D-R10d): the R10 "no overlapping solid pieces" fixtures
+ * and scan.
  *
- * D-R10c: R10 applies to every pair of placed pieces of kind `wall` or `prop`, of any
- * size: they overlap when the centre distance is below 0.85 x (ra + rb) with scaled
- * radii from `footprints.json`; wall tile next to wall tile stays exempt; the portal
- * focal exception of D-PORTAL stays; floor pieces stay out. This replaces the 0.4 m
- * threshold (root cause of C-F11: small furniture skipped). The geometric helper below
- * states the decision literally. The review-cited overlaps are the cottage pair
- * (1.34 m), the round-table pair (0.77 m), the tavern-1 square-table pair (0.67 m),
- * and the tavern-2 stool/barrel pair (0.328 m); a separated valid pair passes. At HEAD
- * the checker keeps the 0.4 m threshold, so the small-prop `checkRules` pins fail, and
- * the 50-seed scan fails for all five types (each clusters small props against walls,
- * buildings, or tables).
+ * D-R10d: `footprints.json` kind gains `decor` for small scatter and attached
+ * dressing that never blocks (see `decor-list.ts`); R10 ignores decor, as does R7
+ * path walkability, while R1 and R3 still apply. R10 applies at any size to every
+ * other pair of wall or prop pieces (wall tile next to wall tile stays exempt;
+ * the portal exception stays; floor and decor out). This replaces D-R10c, which
+ * flagged intended contact (wall-mounted torches, candles by the altar, flowers
+ * at the barn, mushrooms by a boulder). The geometric helper below states the
+ * decision literally. The review-cited overlaps are the cottage pair (1.34 m),
+ * the round-table pair (0.77 m), the tavern-1 square-table pair (0.67 m), and
+ * the tavern-2 stool/barrel pair (0.328 m); a separated valid pair passes, and
+ * decor touching a wall, a building, or an altar passes. At HEAD no entry has
+ * kind `decor`, so the decor-kind pin fails, the small-prop `checkRules` pins
+ * fail, and the 50-seed scan fails for the types that still pile furniture.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkRules, loadMapData } from '../../scripts/check-map-seeds.mjs';
+import { DECOR } from './decor-list.js';
 
 const OVERLAP_FACTOR = 0.85;
 const COTTAGE_GAP_M = 1.34;
@@ -41,12 +45,12 @@ const FOOTPRINTS = JSON.parse(
   readFileSync(new URL('../../scenes/maps-seeded/footprints.json', import.meta.url), 'utf8'),
 ) as Record<string, Footprint>;
 
-/** The D-R10c overlap pairs of one map, stated literally from the decision. */
+/** The D-R10d overlap pairs of one map: wall or prop of any size except decor. */
 function findOverlaps(map: Piece[]): string[] {
   const out: string[] = [];
   const solid = map.filter((p) => {
     const fp = FOOTPRINTS[p.asset];
-    return fp && (fp.kind === 'wall' || fp.kind === 'prop');
+    return fp && (fp.kind === 'wall' || fp.kind === 'prop') && !DECOR.includes(p.asset);
   });
   for (let a = 0; a < solid.length; a += 1) {
     for (let b = a + 1; b < solid.length; b += 1) {
@@ -167,6 +171,21 @@ describe('R10 fixtures', () => {
     expect(report.ok).toBe(false);
     expect(report.failures.length).toBe(1);
     expect(report.failures[0]!.detail).toContain('table');
+  });
+
+  it('C-F11 control: a torch against a wall and flowers at a barn pass R10', () => {
+    const torchAtWall: Piece[] = [
+      { asset: 'stone-floor', at: [0, 0, 0] },
+      { asset: 'stone-wall', at: [0, 0, 0] },
+      { asset: 'torch', at: [0, 0, 0.5] },
+    ];
+    expect(findOverlaps(torchAtWall)).toEqual([]);
+    const flowersAtBarn: Piece[] = [
+      { asset: 'stone-floor', at: [0, 0, 0] },
+      { asset: 'barn', at: [0, 0, 0] },
+      { asset: 'wildflowers-lite', at: [2, 0, 0] },
+    ];
+    expect(findOverlaps(flowersAtBarn)).toEqual([]);
   });
 
   it('C-F11: checkRules fails the stool pair with one failure naming the stool', () => {

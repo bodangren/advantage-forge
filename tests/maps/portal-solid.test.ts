@@ -13,6 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkRules, loadMapData } from '../../scripts/check-map-seeds.mjs';
+import { DECOR } from './decor-list.js';
 
 const OVERLAP_FACTOR = 0.85;
 /** D-R10c: R10 applies to every wall/prop pair, of any size (no radius threshold). */
@@ -87,7 +88,7 @@ describe('dungeon portal collisions', () => {
     const fpOf = (asset: string): Footprint => (asset === 'portal' ? propPortal : FOOTPRINTS[asset]!);
     const solid = map.filter((p) => {
       const fp = fpOf(p.asset);
-      return fp && (fp.kind === 'wall' || fp.kind === 'prop');
+      return fp && (fp.kind === 'wall' || fp.kind === 'prop') && !DECOR.includes(p.asset);
     });
     for (let a = 0; a < solid.length; a += 1) {
       for (let b = a + 1; b < solid.length; b += 1) {

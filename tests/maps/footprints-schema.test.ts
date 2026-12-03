@@ -12,6 +12,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
+import { DECOR } from './decor-list.js';
 import { places as labyrinthPlaces } from '../../scenes/maps/labyrinth.js';
 import { villagePlaces } from '../../scenes/village.js';
 import { places as grovePlaces } from '../../scenes/maps/grove.js';
@@ -28,7 +29,7 @@ const FLOOR_SPOT_CHECKS = ['stone-floor', 'cobble-floor'];
 interface FootprintEntry {
   radius: number;
   restHeight: number;
-  kind: 'floor' | 'wall' | 'prop';
+  kind: 'floor' | 'wall' | 'prop' | 'decor';
   estimated?: true;
 }
 
@@ -78,12 +79,24 @@ describe('footprints.json schema', () => {
       expect(entry.radius, `${asset} radius`).toBeGreaterThan(0);
       expect(typeof entry.restHeight, `${asset} restHeight`).toBe('number');
       expect(entry.restHeight, `${asset} restHeight`).toBeGreaterThanOrEqual(0);
-      expect(['floor', 'wall', 'prop'], `${asset} kind`).toContain(entry.kind);
+      expect(['floor', 'wall', 'prop', 'decor'], `${asset} kind`).toContain(entry.kind);
       expect(entry.estimated === undefined || entry.estimated === true, `${asset} estimated`).toBe(true);
       expect(Object.keys(entry).sort(), `${asset} keys`).toEqual(
         entry.estimated === true ? ['estimated', 'kind', 'radius', 'restHeight'] : ['kind', 'radius', 'restHeight'],
       );
     }
+  });
+
+  it('C-F11 decor: every listed decor asset exists with kind decor', () => {
+    const table = loadFootprints();
+    expect(DECOR.length).toBeGreaterThan(0);
+    for (const asset of DECOR) {
+      expect(table[asset] !== undefined, `${asset} has a footprint entry`).toBe(true);
+      expect(table[asset]!.kind, `${asset} kind`).toBe('decor');
+      expect(existsSync(new URL(`../../assets/${asset}.ts`, import.meta.url)), `${asset} source`).toBe(true);
+    }
+    const decorCount = Object.values(table).filter((entry) => entry.kind === 'decor').length;
+    expect(decorCount, 'decor entry count').toBeGreaterThanOrEqual(EXPECTED_MIN_KIND_ENTRIES);
   });
 
   it('F1: each kind has entries, and the spot checks hold', () => {
