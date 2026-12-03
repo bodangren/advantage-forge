@@ -1,0 +1,57 @@
+// Shared helpers for the seeded map generators and the check script.
+
+const UINT32_LIMIT = 4294967296;
+const SEED_TEXT = /^(0|[1-9][0-9]*)$/;
+
+/** mulberry32 stream for a uint32 seed. Each call returns a number in [0, 1). */
+export function createRng(seed) {
+  let state = seed | 0;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / UINT32_LIMIT;
+  };
+}
+
+/** Parse a seed: canonical decimal text or an integer number in 0 to 2^32 - 1. Throws on bad input. */
+export function parseSeed(raw) {
+  let value;
+  if (typeof raw === 'string' && SEED_TEXT.test(raw)) value = Number(raw);
+  else if (typeof raw === 'number') value = raw;
+  else throw new Error(`invalid seed: ${JSON.stringify(raw)}`);
+  if (!Number.isInteger(value) || value < 0 || value >= UINT32_LIMIT) {
+    throw new Error(`invalid seed: ${JSON.stringify(raw)}`);
+  }
+  return value;
+}
+
+const cellKey = (c) => `${c.x},${c.z}`;
+const NEIGHBORS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+];
+
+/** True when every target cell is reachable from `from` through edge-adjacent cells of the list. */
+export function isConnected(cells, from, targets) {
+  if (targets.length === 0) return false;
+  const open = new Set(cells.map(cellKey));
+  if (!open.has(cellKey(from))) return false;
+  if (!targets.every((t) => open.has(cellKey(t)))) return false;
+  const seen = new Set([cellKey(from)]);
+  const queue = [from];
+  while (queue.length > 0) {
+    const cell = queue.shift();
+    for (const [dx, dz] of NEIGHBORS) {
+      const next = { x: cell.x + dx, z: cell.z + dz };
+      const key = cellKey(next);
+      if (open.has(key) && !seen.has(key)) {
+        seen.add(key);
+        queue.push(next);
+      }
+    }
+  }
+  return targets.every((t) => seen.has(cellKey(t)));
+}
