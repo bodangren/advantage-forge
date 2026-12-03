@@ -164,9 +164,13 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
   Done in `c114150c`: the Phase B limits sentence, the "to build" markers, a Tracker row, and the
   fallback limits are updated in `docs/apk-2d3d-program.md`. Host unit gate (`tests/host`, no
   browser file): exit 0, 4 files, 24 passed, 6s. `./measure/generate.sh`: 4 facts generated.
-  `./measure/doctor.sh --structural-only`: one error, the known `out/` link in
-  `measure/archive/chibi_sprouts_redesign_20261123/spec.md` (`out/storytime-review/muse-cast/` is
-  absent in this worktree); no error names this track. Phase acceptance stays with the
+  `./measure/doctor.sh --structural-only` (run at `d758bdcc`) reports two
+  errors, recorded exactly: (1) `measure/tracks/game_2d_parity_20260928/plan.md: in_progress
+  track has no unchecked task` (a tooling gap: the track stays `in_progress` until closeout,
+  and closeout clears it); (2) `measure/archive/chibi_sprouts_redesign_20261123/spec.md: broken
+  local link ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png` (the known `out/`
+  link in another track's archive; the path is absent in this worktree). The track status is
+  not changed. Phase acceptance stays with the
   orchestrator.
 - [x] Task (UX1: pin the level row at 320 px (Red); `a35869fb`): add the failing pin in
   `tests/host/selector-2d.browser.test.ts` (tests only): at 320x568 in both presentations the

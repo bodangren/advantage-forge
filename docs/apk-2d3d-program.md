@@ -52,9 +52,9 @@ either renderer through `createCartridgeMounter`: a "2D mode (older phones)" set
 Phase B is done (2026-09-28): all six games have a 2D view. Each QC run in 2D uses real input on
 the canvas: a touch drag (Potion Rush, the arena games), a tap on a gate tag (Dragon Flight), and
 taps on the challenge card for every answer (Monster Encounters). Known limits of Phase B: the
-2D sprites showed each hero's default look only, and a device without WebGL2 got the selector on a
+2D sprites showed each hero's default look only. A device without WebGL2 got the selector on a
 plain background. The track `game_2d_parity_20260928` (2026-12-03) removes both limits for the
-20 hero games and the selector. Its remaining limits are in "Fallback limits" below.
+20 hero games and the selector. The remaining limits are in "Fallback limits" below.
 
 ## 2D look and lobby parity (design contract, track `game_2d_parity_20260928`)
 
@@ -81,9 +81,13 @@ clips from the `<hero>.<clip>` ids in `requiredAssetBindings`. It binds
 `spriteSheetId(hero, clip, look)` for the chosen hero, only when the look is not `default`.
 `edition2dOf` (`src/host/main.ts:158`) calls it and merges the result over the required
 bindings. Only the chosen preset files load. Each view adds those keys to its
-`needed` list and passes `preset` to its player `Actor2D`. Its `id.split('.')` filter strips
-the `@preset` part before the `HEROES_2D` check, so `<hero>@<preset>` still counts as a hero
-model. New code is only the fallback and the host binding. Red tests target them, not the
+`needed` list. Its `id.split('.')` filter strips the `@preset` part before the `HEROES_2D` check,
+so `<hero>@<preset>` still counts as a hero model. The views use the look in two forms. In 15
+views, the hero is an `Actor2D`, and the view passes `preset` to it. In 5 views (dragon-rider,
+griffin-riders-escape, griffin-sky-joust, gryphon-patrol, and spellweavers-run), the view draws
+the hero sprite directly. These views build the sheet id with `spriteSheetId` in `heroSheet`, and
+`heroSheet` uses the default sheet when the preset sheet is not bound
+(`src/games/spellweavers-run/view2d/game.ts:63`, `:161-164`). New code is only the fallback and the host binding. Red tests target them, not the
 existing key form.
 
 2D load size. Only the chosen hero and its one preset load: `FILES_2D` holds default clips,
@@ -113,18 +117,20 @@ Fallback limits (2026-12-03). The review evidence is in `measure/runs/game_2d_pa
 `frames-p3/`, `frames-ux1/`, `ux-a7ecbdee/`, and `ux-0f892607/` (screenshots at 390x844, 320x568,
 844x390, and 1280x720). The track accepts these limits:
 
-- A look can differ only a little from the default. The `champion` knight differs from the
-  default knight only in the cape and the plume color (`frames-p3/potion-rush-look-1280x720.png`
-  and `frames-p3/potion-rush-default-1280x720.png`). The `warden` look is clearly different
-  (`ux-a7ecbdee/390x844-potion-warden.png` and `ux-a7ecbdee/390x844-potion-default.png`). The five
-  games that draw the rider by hand (Form B) show a small rider, so a look is harder to see
-  (`ux-a7ecbdee/390x844-gryphon-warden.png`).
+- A look can differ only a little from the default. In the `champion` knight preset, the eyes,
+  the hair, and the clothing use the default colors. Only the skin slot changes, from fair to
+  brown (`assets/knight.ts:155-165`). The frames show a slight difference from the default knight
+  (`frames-p3/potion-rush-look-1280x720.png` and `frames-p3/potion-rush-default-1280x720.png`).
+  The `warden` look changes all four slots and is clearly different
+  (`ux-a7ecbdee/390x844-potion-warden.png` and `ux-a7ecbdee/390x844-potion-default.png`). Five games
+  draw the hero directly. Four of them show a small mounted rider, so a look is harder to see
+  (`ux-a7ecbdee/390x844-gryphon-warden.png`). Spellweavers Run shows a wizard on foot.
 - The battle party keeps the default looks. The three party heroes of the battle stage do not wear
   the chosen look.
 - Potion Rush keeps a small landscape frame after a rotation to portrait
   (`ux-a7ecbdee/844x390-potion-warden.png`). This limit existed before the track.
-- The chosen look is not exposed as selected in the accessibility tree, and the Phaser canvas has
-  no name. These limits existed before the track.
+- The accessibility tree does not identify the chosen look as selected. The Phaser canvas has no
+  name. These limits existed before the track.
 - The missing-pack gate without WebGL2 shows a device message, not a delivery error. This limit
   existed before the track.
 - At 320 px the level row wraps. The "A2 Coming soon" chip sits alone on a second row
