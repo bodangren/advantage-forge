@@ -11,7 +11,8 @@ export const FOOTPRINTS = JSON.parse(readFileSync(new URL('footprints.json', SEE
 export const TILE_M = 2;
 const MARGIN_M = 0.05;
 const OVERLAP_FACTOR = 0.85;
-const SOLID_MIN_RADIUS_M = 0.5;
+const SOLID_MIN_RADIUS_M = 0.4;
+const EXIT_CLEARANCE_M = 0.5;
 const MAX_ATTEMPTS = 60;
 const DEFAULT_SEEDS = [1, 2, 3];
 
@@ -75,9 +76,11 @@ export class Layout {
       if (fp.kind === 'wall' && other.kind === 'prop' && d < reach) return false;
       if (fp.kind === 'prop' && other.kind === 'wall' && d < otherReach) return false;
       if (fp.kind === 'prop' && other.kind === 'prop' && d < 0.5 * (reach + otherReach)) return false;
+      const solidHere = fp.radius >= SOLID_MIN_RADIUS_M || reach >= SOLID_MIN_RADIUS_M;
+      const solidThere = other.radius >= SOLID_MIN_RADIUS_M || otherReach >= SOLID_MIN_RADIUS_M;
       if (
-        fp.radius >= SOLID_MIN_RADIUS_M &&
-        other.radius >= SOLID_MIN_RADIUS_M &&
+        solidHere &&
+        solidThere &&
         !(fp.kind === 'wall' && other.kind === 'wall') &&
         d < OVERLAP_FACTOR * (reach + otherReach)
       ) {
@@ -251,6 +254,18 @@ export function planPath(rng, layout, { range, entry, exit, focal }) {
   return routes;
 }
 
+/** The exit keeps 0.5 m from the edge of every wall footprint. */
+const exitIsClear = ({ map, sidecar }) => {
+  const [x, z] = world(sidecar.exit);
+  return map.every((p) => {
+    const f = FOOTPRINTS[p.asset];
+    return (
+      f.kind !== 'wall' ||
+      Math.hypot(x - p.at[0], z - p.at[2]) - f.radius * (p.scale ?? 1) >= EXIT_CLEARANCE_M
+    );
+  });
+};
+
 const freshCell = (c) => ({ x: c.x, z: c.z });
 /** A copy of a sidecar that shares no object with the generator's constants. */
 const freshSidecar = (sc) => ({
@@ -268,7 +283,7 @@ export function generateSeeded(seed, build) {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
     const rng = createRng(attempt === 0 ? id : (id ^ Math.imul(attempt, 0x9e3779b1)) >>> 0);
     const result = build(rng, id);
-    if (result && checkRules(result.map, result.sidecar, FOOTPRINTS).ok) {
+    if (result && exitIsClear(result) && checkRules(result.map, result.sidecar, FOOTPRINTS).ok) {
       return { map: result.map, sidecar: freshSidecar(result.sidecar) };
     }
   }

@@ -365,7 +365,7 @@
   "portal": {
     "radius": 1.05,
     "restHeight": 2.28,
-    "kind": "floor"
+    "kind": "prop"
   },
   "portal-frame": {
     "radius": 1,

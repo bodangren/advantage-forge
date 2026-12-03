@@ -61,7 +61,9 @@ const TILE_M = 2;
 const FLOAT_TOLERANCE_M = 0.05;
 const FLOAT_EPSILON_M = 1e-9;
 const OVERLAP_FACTOR = 0.85;
-const SOLID_MIN_RADIUS_M = 0.5;
+const SOLID_MIN_RADIUS_M = 0.4;
+// A goal landmark is walked into: it may cover the focal cell it stands on (rule path-blocked only).
+const GOAL_ASSETS = ['portal'];
 
 const cellOf = (cell) => ({ x: cell.x * TILE_M, z: cell.z * TILE_M });
 const distance = (a, b) => Math.hypot(a.at[0] - b.x, a.at[2] - b.z);
@@ -78,8 +80,8 @@ function scaleOf(piece) {
  * Check one seeded map against the rules. Returns { ok, failures: [{ rule, detail }] }, one
  * entry for each failed rule with the details of every violation joined in the detail text.
  * The rule ids are floating, outside, in-wall, dead-end, count, path-blocked, footprint,
- * disconnected, and overlap (two solid pieces closer than 0.85 times their summed scaled radii,
- * a wall beside a wall excepted). The CLI adds the id `load` for a seed whose data cannot load.
+ * disconnected, and overlap (two solid pieces closer than 0.85 times their summed scaled radii, a
+ * wall beside a wall excepted; a piece is solid at 0.4 m of table or scaled radius). The CLI adds the id `load` for a seed whose data cannot load.
  */
 export function checkRules(map, sidecar, footprints) {
   const byRule = new Map();
@@ -125,7 +127,12 @@ export function checkRules(map, sidecar, footprints) {
 
   const solid = map
     .map((_, i) => i)
-    .filter((i) => known[i] && known[i].kind !== 'floor' && known[i].radius >= SOLID_MIN_RADIUS_M);
+    .filter(
+      (i) =>
+        known[i] &&
+        known[i].kind !== 'floor' &&
+        (known[i].radius >= SOLID_MIN_RADIUS_M || reach(i) >= SOLID_MIN_RADIUS_M),
+    );
   for (let a = 0; a < solid.length; a += 1) {
     for (let b = a + 1; b < solid.length; b += 1) {
       const [i, j] = [solid[a], solid[b]];
@@ -154,8 +161,13 @@ export function checkRules(map, sidecar, footprints) {
       fail('dead-end', `path cell (${cell.x}, ${cell.z}) is a dead end`);
     }
     const centre = cellOf(cell);
+    const isFocal = sidecar.focal.some((f) => sameCell(f, cell));
     const b = map.findIndex(
-      (p, i) => known[i] && known[i].kind !== 'floor' && distance(p, centre) < reach(i),
+      (p, i) =>
+        known[i] &&
+        known[i].kind !== 'floor' &&
+        !(isFocal && GOAL_ASSETS.includes(p.asset)) &&
+        distance(p, centre) < reach(i),
     );
     if (b >= 0) fail('path-blocked', `${map[b].asset} covers path cell (${cell.x}, ${cell.z})`);
   }

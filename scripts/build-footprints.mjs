@@ -21,7 +21,6 @@ for (const name of DESIGN_SCRIPTS) {
   if (!/\b2 m\b/.test(head)) throw new Error(`${name} does not state a 2 m grid cell`);
 }
 
-// A portal is walked into, so it counts as a floor: it blocks no path cell and no prop stands "in" it.
 const FLOOR = [
   'cobble-floor',
   'desert-ground',
@@ -29,7 +28,6 @@ const FLOOR = [
   'farm-field',
   'forest-ground',
   'grass-ground',
-  'portal',
   'rug',
   'sea-water',
   'stepping-stone',
