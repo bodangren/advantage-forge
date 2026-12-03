@@ -53,7 +53,7 @@ const REAL_FOOTPRINTS = JSON.parse(
 );
 
 interface Footprints {
-  [asset: string]: { radius: number; restHeight: number; kind: 'floor' | 'wall' | 'prop' };
+  [asset: string]: { radius: number; restHeight: number; kind: 'floor' | 'wall' | 'prop' | 'decor' };
 }
 
 interface PlacedPiece {
@@ -78,7 +78,7 @@ const FOOTPRINTS: Footprints = {
   'step-floor-35': { radius: 1.2, restHeight: 0.35, kind: 'floor' },
   'stone-wall': { radius: 0.6, restHeight: 1.2, kind: 'wall' },
   barrel: { radius: 0.4, restHeight: 0.5, kind: 'prop' },
-  torch: { radius: 0.15, restHeight: 0, kind: 'prop' },
+  torch: { radius: 0.15, restHeight: 0, kind: 'decor' },
 };
 
 function piece(asset: string, x: number, y: number, z: number, scale?: number): PlacedPiece {
@@ -269,9 +269,9 @@ describe('path-blocked', () => {
 
   it('R7: a cell covered only by floor pieces passes, with the boundary at the radius', () => {
     expect(rulesOf(cleanMap(), cleanSidecar())).toEqual([]);
-    const inside = cleanMap().concat([piece('torch', 0.15 - 0.01, 0, 0)]);
+    const inside = cleanMap().concat([piece('barrel', 0.4 - 0.01, 0, 0)]);
     expect(rulesOf(inside, cleanSidecar())).toEqual(['path-blocked']);
-    const outside = cleanMap().concat([piece('torch', 0.15 + 0.01, 0, 0)]);
+    const outside = cleanMap().concat([piece('barrel', 0.4 + 0.01, 0, 0)]);
     expect(rulesOf(outside, cleanSidecar())).toEqual([]);
   });
 });
