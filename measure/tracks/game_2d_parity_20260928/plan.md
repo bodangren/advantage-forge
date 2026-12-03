@@ -81,14 +81,14 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
 
 ## Phase 3: Implementation
 
-- [x] Task: List six heroes in the 20 `shownHero` manifests. Files: the 20
+- [x] Task (`30bdde74`): List six heroes in the 20 `shownHero` manifests. Files: the 20
   `src/games/*/manifest.ts` (`HEROES_2D`, `FILES_2D` default clips only); the battle stage
   (`src/games/shared/battle/stage2d.ts`) stays at three, and the party keeps the default looks. Tests: rerun the roster, budget, and
   touched `tests/games/<game>/` suites. Type gate: tsc reports no new owned errors.
   Done in `30bdde74`: `HEROES_2D` lists the six heroes in the 20 `shownHero` manifests; `FILES_2D`
   grows with the default clips; `stage2d.ts` untouched. Roster and budget gates pass (R1, R2, B1,
   B2); 82 `tests/games/<game>/` files of the 20 games, 1159 tests, exit 0 in 26s.
-- [x] Task: Resolve the chosen preset in the 2D views. Files: `src/apk3d/view2d/actor.ts` (the
+- [x] Task (`49a8c146`, `701fa75a`): Resolve the chosen preset in the 2D views. Files: `src/apk3d/view2d/actor.ts` (the
   `preset` option, built with `spriteSheetId`, with fallback), new `src/host/edition-2d.ts`
   (`presetBindings`), `src/host/main.ts` (`edition2dOf` calls it), the `id.split('.')` filters
   and `needed` lists in the 20 `src/games/*/view2d/game.ts`. Tests: rerun the preset,
@@ -100,7 +100,7 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
   roster check. Unit gate on the 5 Red unit files at `701fa75a`: exit 0, 99 passed in 15s
   (P1, P4, W1, W2, L1-L5, R1, R2 pass; P2, P3, P5-P7, W0, R0, B1, B2 stay green). Regression:
   `tests/apk3d` and `tests/host` exit 0 (43 files, 658 passed, 2 skipped).
-- [x] Task: Show the still selector backdrop without WebGL2, behind the selector only (a class
+- [x] Task (`ffbfa7c4`, `701fa75a`): Show the still selector backdrop without WebGL2, behind the selector only (a class
   on `.app` set while the selector screen shows). Files: `src/host/main.ts`,
   `src/host/host.css`. Tests: rerun the browser gate file alone. Type gate: tsc reports no
   new owned errors.
