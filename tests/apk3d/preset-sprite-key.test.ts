@@ -14,6 +14,7 @@ import {
   assetPackSchema,
   CARTRIDGE_3D_RUNTIME_API_VERSION,
   spritePackRoot,
+  type AssetPackManifest,
   type RuntimeEdition,
 } from '../../src/apk3d/contracts/index.js';
 import {
@@ -68,8 +69,10 @@ const PACK = assetPackSchema.parse(
       'utf8',
     ),
   ),
-);
-const HEROES = [...MODEL_PACKS.heroes];
+) as AssetPackManifest;
+const HEROES_SOURCE = MODEL_PACKS.heroes;
+if (!HEROES_SOURCE) throw new Error('model packs list no heroes');
+const HEROES = [...HEROES_SOURCE];
 const PROJECTION = { elevation: 45, ppm: 64, uMin: -5, vMax: 4, width: 640, height: 512 };
 const EDITION_ID = 'standard';
 

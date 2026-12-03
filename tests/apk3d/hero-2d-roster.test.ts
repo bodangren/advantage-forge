@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { assetPackSchema } from '../../src/apk3d/contracts/index.js';
+import { assetPackSchema, type AssetPackManifest } from '../../src/apk3d/contracts/index.js';
 import { MODEL_PACKS, SPRITE_PACK_ID } from '../../src/apk3d/contracts/model-pack.js';
 import { spritePackRoot } from '../../src/apk3d/contracts/sprite-asset.js';
 import {
@@ -138,8 +138,10 @@ const PACK = assetPackSchema.parse(
       'utf8',
     ),
   ),
-);
-const SIX = [...MODEL_PACKS.heroes].sort();
+) as AssetPackManifest;
+const HEROES_SOURCE = MODEL_PACKS.heroes;
+if (!HEROES_SOURCE) throw new Error('model packs list no heroes');
+const SIX = [...HEROES_SOURCE].sort();
 const HERO_COUNT = 6;
 const GAME_COUNT = 20;
 
@@ -307,9 +309,7 @@ describe('2D hero roster (R0-R2)', () => {
 
   it.each(GAMES.map(({ id }) => id))('R2 %s: every hero clip file is in FILES_2D and in the pack', (id) => {
     const game = GAMES.find((entry) => entry.id === id)!;
-    const wanted = [...MODEL_PACKS.heroes].flatMap((hero) =>
-      [...game.clips].map((clip) => `${hero}.${clip}`),
-    );
+    const wanted = [...HEROES_SOURCE].flatMap((hero) => [...game.clips].map((clip) => `${hero}.${clip}`));
     const missing = wanted.filter((file) => !game.files.includes(file) || !PACK.files[file]);
     expect(missing).toEqual([]);
   });

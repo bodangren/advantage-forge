@@ -123,7 +123,9 @@ const PACK = assetPackSchema.parse(
     ),
   ),
 );
-const HEROES = [...MODEL_PACKS.heroes];
+const HEROES_SOURCE = MODEL_PACKS.heroes;
+if (!HEROES_SOURCE) throw new Error('model packs list no heroes');
+const HEROES = [...HEROES_SOURCE];
 const GAME_COUNT = 20;
 
 const GAMES = [

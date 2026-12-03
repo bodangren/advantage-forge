@@ -12,6 +12,7 @@ import {
   assetPackSchema,
   CARTRIDGE_3D_RUNTIME_API_VERSION,
   validateEdition,
+  type AssetPackManifest,
 } from '../../src/apk3d/contracts/index.js';
 import { SPRITE_PACK_ID, spriteSheetId } from '../../src/apk3d/contracts/model-pack.js';
 import { spritePackRoot } from '../../src/apk3d/contracts/sprite-asset.js';
@@ -26,7 +27,7 @@ const PACK = assetPackSchema.parse(
       'utf8',
     ),
   ),
-);
+) as AssetPackManifest;
 const HERO = 'wizard';
 
 /** One look of the hero, taken from the pack (never hard-coded). */
