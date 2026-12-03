@@ -652,20 +652,23 @@ each focal object; T3 the count stays at or under 320.
   stays as written; nothing is weakened.
   Evidence (Red 0df05e4f): `tests/maps` gate exit 0, 23 files, 299 passed; tsc 53 total,
   0 owned. This unblocks the fix round 5 Green gate.
-- [~] Task (Green, Phase 3 fix round 5, commits b25c4aa3, b8b053f8, ff7b306d): enforce D-R10c in the checker and every fit test
+- [x] Task (Green, Phase 3 fix round 5, commits b25c4aa3, b8b053f8, ff7b306d): enforce D-R10c in the checker and every fit test
   (no size threshold), regenerate the affected seeds, rerun the fix-round gates. Gate:
   review asks.
 
-  Evidence (Green ff7b306d): implementation done, blocked on 7 Red rows in
-  `tests/maps/check-map-seeds.test.ts`: the fixture table types `torch` as kind prop and the
-  rows R1, R5, A-F6, A-F4, C-F3, M30, and M31 place two torches at one point or 0.0625 m
-  apart, so rule overlap (kind prop of any size, D-R10e) reports `overlap` next to the
-  expected rule. Typing the fixture torch as decor clears them but fails R7 (a decor torch
-  covers no path cell), so Red must change the fixture asset, not its kind. Gates: tests/maps 9
-  failed in the first run, 7 after the labyrinth fix and the portal-wall pair (all in
-  check-map-seeds.test.ts); CHECK for all five types (50 seeds) exit 0; tsc 53 total, 0 owned;
-  A1 exit 0. Movement minimum over all pairs of seeds 1 to 50 (1.0 m maximum matching): dungeon
-  0.656, village 0.714, forest 0.323, cave 0.583, tavern 0.300.
+  Evidence (Green b25c4aa3, b8b053f8, ff7b306d; Red fixture correction 0df05e4f): tests/maps
+  gate exit 0, 23 files, 299 tests; CHECK dungeon, village, forest, cave, tavern (50 seeds each)
+  exit 0, 0 failures; tsc 53 total, 0 owned; A1 exit 0. Changes: kind `decor` for the 14 listed
+  assets in `footprints.json`; rule `overlap` compares pieces of kind prop only, of any size;
+  decor never blocks a path cell (R7) and keeps R1 and R3; the engine fit applies the same
+  prop-prop overlap; the labyrinth entrance column keeps its two side hedges open; seeds 1 to 3
+  of every type regenerated. Movement minimum over all 1225 pairs of seeds 1 to 50 (1.0 m
+  maximum matching, both sides): dungeon 0.656, village 0.714, forest 0.323, cave 0.583,
+  tavern 0.300. Portal-wall decision: D-R10e takes walls out of R10, and rule overlap keeps one
+  wall exception, a wall against a goal landmark (`portal`), because
+  `tests/maps/portal-solid.test.ts` ("a portal at a wall centre fails R3 and R10") needs it;
+  the labyrinth keeps every wall off the portal footprint.
+
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
