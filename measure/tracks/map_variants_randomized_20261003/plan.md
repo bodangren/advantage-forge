@@ -644,10 +644,20 @@ each focal object; T3 the count stays at or under 320.
   isolated worktree (added detached at HEAD, restored clean, removed and pruned): the
   D-R10d helper flags the stool-against-wall control while the D-R10e helper passes it
   and still flags the stool/barrel pair. tsc 53 total, 0 owned.
-- [ ] Task (Green, Phase 3 fix round 5): enforce D-R10c in the checker and every fit test
+- [~] Task (Green, Phase 3 fix round 5, commits b25c4aa3, b8b053f8, ff7b306d): enforce D-R10c in the checker and every fit test
   (no size threshold), regenerate the affected seeds, rerun the fix-round gates. Gate:
   review asks.
 
+  Evidence (Green ff7b306d): implementation done, blocked on 7 Red rows in
+  `tests/maps/check-map-seeds.test.ts`: the fixture table types `torch` as kind prop and the
+  rows R1, R5, A-F6, A-F4, C-F3, M30, and M31 place two torches at one point or 0.0625 m
+  apart, so rule overlap (kind prop of any size, D-R10e) reports `overlap` next to the
+  expected rule. Typing the fixture torch as decor clears them but fails R7 (a decor torch
+  covers no path cell), so Red must change the fixture asset, not its kind. Gates: tests/maps 9
+  failed in the first run, 7 after the labyrinth fix and the portal-wall pair (all in
+  check-map-seeds.test.ts); CHECK for all five types (50 seeds) exit 0; tsc 53 total, 0 owned;
+  A1 exit 0. Movement minimum over all pairs of seeds 1 to 50 (1.0 m maximum matching): dungeon
+  0.656, village 0.714, forest 0.323, cave 0.583, tavern 0.300.
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
