@@ -671,17 +671,31 @@ each focal object; T3 the count stays at or under 320.
 
 ## Phase 4: Review and close
 
-- [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
+- [x] Task (Red, commit 7f72a74a): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
   browser). It runs each case with cwd set to a temp copy, so it never touches the real
   `rejected.json`. Cases: a valid `--reject <slug>-<seed>` writes `rejected.json` and
   skips the build; an invalid slug exits 2; an invalid seed exits 2; a second rejection
   of the same slug replaces the first. Unit gate with
   `<files>` = `tests/maps/review-reject.test.ts`.
-- [ ] Task (Red): review-page contract in `tests/maps/map-review.browser.test.ts`. The page
+  Evidence (Red 7f72a74a): gate exit 1, 7 failed (C0, C1, C2, C3, C4, C5+F6, J0) at the
+  missing `--reject` contract (exit 1 crash on the bench log, never 0 or 2). tsc: 53
+  total, 0 owned (no error names the new file). The real seeded tree is byte-equal
+  before and after every case.
+
+  | File | Rows | Red state |
+  | --- | --- | --- |
+  | `tests/maps/review-reject.test.ts` | C0, C1, C2, C3, C4, C5+F6, J0 | fails first (exit 1, no `--reject`) |
+  | `tests/maps/fixtures/` | `cards.json`, 45 seeded placeholders, 3 `castle` images | new |
+- [x] Task (Red, commit 7f72a74a): review-page contract in `tests/maps/map-review.browser.test.ts`. The page
   builder takes `--maps <dir>`; fixtures live in `tests/maps/fixtures/` (card JSON plus
   3 placeholder PNGs per type). Cases: each card `seeded-<slug>-<seed>` for seeds 1, 2, 3
   shows its seed; the "Reject seed" control downloads `{slug, seed}`; a repeated
   rejection is a no-op in the page state. Browser gate, this file alone.
+  Evidence (Red 7f72a74a): gate exit 1, 4 failed (B0 no `Seed N` text, B1 no download,
+  B2 no first download, B3 15 cards, not 14) | 4 passed (guards B4 old-format card,
+  B6 file/data/blob only and no download without a click, B7 storage keys, H1 vitest
+  list split). tsc: 53 total, 0 owned. No chrome or vite process remains (`pgrep`
+  names only itself).
 - [ ] Task (Green): seed display and the reject control in `scripts/map-review-page.mjs`
   (rebuilds `docs/map-review.html`), plus `--reject <slug>-<seed>` in the same script
   writing `scenes/maps-seeded/rejected.json` (`--reject` skips the build; `--maps <dir>`
