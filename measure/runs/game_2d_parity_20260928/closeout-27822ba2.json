@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "game_2d_parity_20260928",
+  "status": "pass",
+  "summary": "Closeout passes. The final acceptance at c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 is bound to the pre-closeout HEAD of the branch game-2d-parity, and the two SHAs are equal. The archived plan holds 16 [x] tasks, each with a commit SHA on the task line, and holds 0 [~], 0 [ ], and 0 [b] lines. The closeout corrected the champion summary (F8), added the SHA to the seven Phase 2 task lines where the SHA stood only in the body text, and set the metadata status to done with the completion date 2026-12-03. The track moved to measure/archive/game_2d_parity_20260928, the registry line moved to the Archived Tracks section with the metadata description, and four local links to the old path were repaired. The closeout checker exits 0, the generator reports 4 current facts, the full doctor in the main checkout exits 0 with no structural error, and the light test gate passes 7 files and 105 tests. The merge into master took no conflict. Eight debt rows (TD-70 to TD-77) carry the open limits and the tooling gaps; TD-11 is resolved by this track and moved to the archive. No blocking finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "TD-70: Potion Rush keeps a small landscape frame after a rotation to portrait; the limit existed before the track.",
+    "TD-71: the chosen look is not exposed as selected in the accessibility tree and the Phaser canvas has no name; both limits existed before the track.",
+    "TD-72: the no-WebGL2 missing-pack gate shows a device message, not a delivery error; the limit existed before the track.",
+    "TD-73: the champion look changes only the skin colour (assets/knight.ts:155-165).",
+    "TD-74: the mid-red gate flags vitest.config.ts and vitest.browser.config.ts as non-test files; the checker gap.",
+    "TD-75: the role-gate checker crashes with an unhandled TimeoutExpired when PROJECT_TESTS hits its timeout; seen in the Paladin final acceptance.",
+    "TD-76: the doctor reports 'in_progress track has no unchecked task' for every finished track before closeout; the archive move clears it.",
+    "TD-77: 57 worktree-only suite failures; the tests read out/ renders or a sibling advantage-pr path, and a worktree holds neither.",
+    "A2 chip [Nit]: at 320 px the A2 level chip sits alone on a second row after the flex-wrap fix; recorded in the archived plan item (f)."
+  ],
+  "evidence": [
+    "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.json: status pass, audited_head_sha c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7, equal to the pre-closeout HEAD; git diff --name-only c8c02e62 HEAD was empty.",
+    "measure/archive/game_2d_parity_20260928/automation-supervisor-closeout-manifest.json: the audits, the commands, the SHAs, the retained evidence, and the artifact cleanup.",
+    "measure/archive/game_2d_parity_20260928/plan.md: 16 [x] tasks with a SHA on each task line, 0 [~], 0 [ ], 0 [b]; the champion summary now names the skin colour.",
+    "measure/archive/game_2d_parity_20260928/metadata.json: status done, completed 2026-12-03, actual_tasks 16.",
+    "measure/tracks.md: the Archived Tracks section holds the entry with the metadata description; the Games section no longer lists the track.",
+    "measure/tech-debt.md: 49 lines, under the 50-line limit; rows TD-70 to TD-77 are new.",
+    "measure/tech-debt-archive.md: TD-11, TD-40, and TD-69 moved there; TD-11 is resolved by this track.",
+    "A9: no test, script, or workflow file names measure/tracks/game_2d_parity_20260928; the only repository hit is the historical text of the archived plan.",
+    "A5: the plan holds no PASS=N, FAIL=0, or all-checks-pass claim.",
+    "A6: the registry entry states the recorded final acceptance pass, the recorded adversarial kill of the mutations M1 to M19 with the M15 substitution, and the open debt rows; it claims no owner acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD in the worktree => c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 (pre-closeout HEAD, equal to the audited head)",
+    "git merge-base HEAD master => 00e84502d44479f485b295e0ce1eb3ec402190fd (master is the branch base)",
+    "git rev-list --count 4b73211c..HEAD => 39 commits, all with the track id",
+    "python3 -I measure_interphase_checks.py closeout --repo <worktree> --track game_2d_parity_20260928 --runner <heavy-run> => exit 0, PASS: closeout checks passed",
+    "python3 -I measure_interphase_checks.py closeout --repo <main checkout> --track game_2d_parity_20260928 --runner <heavy-run> => exit 0, PASS: closeout checks passed",
+    "./measure/generate.sh => exit 0; 4 facts generated; node measure/tools/generate.mjs --check => exit 0, 4 files current",
+    "git merge --no-ff game-2d-parity -m 'merge: 2D look and lobby parity (track_id: game_2d_parity_20260928)' => exit 0, no conflict, merge commit dc20bacf",
+    "./measure/doctor.sh in the main checkout => exit 0, 'Measure doctor found no structural errors'; the boundary check tests/apk3d/imports.test.ts passed 4 tests",
+    "HEAVY_MIN_AVAIL_MB=1500 bash <heavy-run> -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/preset-sprite-key.test.ts tests/apk3d/hero-2d-wiring.test.ts tests/apk3d/hero-2d-roster.test.ts tests/host/edition-2d-preset.test.ts tests/apk3d/sprite-2d-budget.test.ts tests/apk3d/vitest-harness.test.ts tests/old-browser/index-math.test.ts --maxWorkers=1' => exit 0; 7 files passed, 105 tests passed",
+    "git worktree remove /home/daniebo/Desktop/forge-worktrees/2d-parity => exit 0; git worktree prune => exit 0; git branch -d game-2d-parity => exit 0, deleted 05defac9"
+  ],
+  "changed_files": [
+    "measure/archive/game_2d_parity_20260928/automation-supervisor-closeout-manifest.json",
+    "measure/archive/game_2d_parity_20260928/metadata.json",
+    "measure/archive/game_2d_parity_20260928/plan.md",
+    "measure/archive/game_2d_parity_20260928/index.md",
+    "measure/archive/game_2d_parity_20260928/spec.md",
+    "measure/archive/game_2d_parity_20260928/test-strategy.md",
+    "measure/runs/game_2d_parity_20260928/ (188 files: result JSON, logs, frames, and screenshots)",
+    "measure/runs/game_2d_parity_20260928/closeout-27822ba2.json",
+    "measure/tracks.md",
+    "measure/tech-debt.md",
+    "measure/tech-debt-archive.md",
+    "measure/status.md",
+    "measure/game-roadmap.md",
+    "measure/lessons-learned.md",
+    "measure/generated/status.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "commits": {
+    "closeout_commit": "05defac972eaa0e43d74133e716bf24cddf8b508",
+    "merge_commit": "dc20bacf598c49924b49fdb4f2fb987a611d97d5",
+    "closeout_gates_commit": "27822ba25ebe68c8c9cea65f19959b4caa2b28f3"
+  },
+  "artifact_cleanup": "No bulky run artifact was deleted. The orchestrator identified none. Every result JSON, log, frame, and screenshot under measure/runs/game_2d_parity_20260928/ is retained, about 22 MB.",
+  "model_routes": "This closeout ran on minimax-cn-coding-plan/MiniMax-M3.1-Flash. The final acceptance ran on volcengine-agent-plan/glm-5.3-flash."
+}
