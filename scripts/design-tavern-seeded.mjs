@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Seeded tavern: a 12 x 8 m common room (6 x 4 tiles of 2 m) with a north and a west wall, the
-// hearth, the bar, and tables, seats, barrels, and bottles at random spots. The path from the
-// west entry to the hearth focal cell and the back corner by the bar (exit) is planned first.
+// hearth, the bar, and tables, seats, barrels, crates, and sacks at random spots. The path from
+// the west entry to the hearth focal cell and the back corner by the bar (exit) is planned first.
 // A portal frame in the north wall marks the exit. Pieces stand on the floor, because the check
-// rules give a table no support height; bottles and mugs stay at the bar.
+// rules give a table no support height; no bottle or mug stands in a seed.
 // Fixed: the fireplace, the hearth table, the counter, and the entry, the exit, and the focal cell.
 // Usage: node scripts/design-tavern-seeded.mjs [seed ...]  (default 1 2 3)
 import {
@@ -23,12 +23,11 @@ const ENTRY = { x: -2, z: 1 };
 const EXIT = { x: 2, z: -2 };
 const FOCAL = [{ x: -1, z: -1 }];
 const MOVABLE = ['mug', 'bottle', 'stool'];
-const MIN_MOVABLE = 22;
+const MIN_MOVABLE = 20;
 const TABLES = ['round-table', 'table'];
 
 const box = (x0, x1, z0, z1) => (r) => [between(r, x0, x1), between(r, z0, z1)];
 const room = box(-5.4, 5.4, -3.2, 3.6);
-const bar = box(1.8, 4.6, -3, -0.6);
 
 function build(rng, seed) {
   const layout = new Layout(BOUNDS);
@@ -60,15 +59,13 @@ function build(rng, seed) {
     const d = between(r, 0.75, 1.05);
     return [t.at[0] + Math.cos(a) * d, t.at[2] + Math.sin(a) * d];
   };
-  layout.scatter(rng, 'stool', 16, seat);
+  layout.scatter(rng, 'stool', 18, seat);
   layout.scatter(rng, 'chair', 6, seat);
   layout.scatter(rng, 'bench', 2, box(-5, 5, 0.5, 3.4));
-  layout.scatter(rng, 'stool', 4, box(2, 4.6, -1, -0.4));
+  layout.scatter(rng, 'stool', 6, box(2, 4.6, -1, -0.4));
   layout.scatter(rng, 'barrel', 6, box(1.5, 5.6, -3.5, 3.5));
   layout.scatter(rng, 'crate', 2, room);
   layout.scatter(rng, 'sack', 3, room);
-  layout.scatter(rng, 'bottle', 8, bar);
-  layout.scatter(rng, 'mug', 4, bar);
   if (layout.countOf(MOVABLE) < MIN_MOVABLE) return null;
 
   return {
