@@ -59,10 +59,20 @@ function build(rng, seed) {
     const d = between(r, 0.75, 1.05);
     return [t.at[0] + Math.cos(a) * d, t.at[2] + Math.sin(a) * d];
   };
-  layout.scatter(rng, 'stool', 18, seat);
   layout.scatter(rng, 'chair', 6, seat);
   layout.scatter(rng, 'bench', 2, box(-5, 5, 0.5, 3.4));
-  layout.scatter(rng, 'stool', 6, box(2, 4.6, -1, -0.4));
+  // Stools stand on whole-metre points beside a table or the bar, so two seeds never put a stool
+  // within 1 m of each other unless they pick the same point.
+  const spots = [];
+  for (let x = -5; x <= 5; x += 1) {
+    for (let z = -3; z <= 3; z += 1) {
+      const nearTable = tables.some((t) => Math.hypot(t.at[0] - x, t.at[2] - z) <= 2.6);
+      const nearBar = z >= -1 && Math.hypot(x - 3, z + 1.6) <= 2.6;
+      if ((nearTable || nearBar) && layout.fits('stool', x, z)) spots.push([x, z]);
+    }
+  }
+  if (spots.length === 0) return null;
+  layout.scatter(rng, 'stool', MIN_MOVABLE, (r) => pick(r, spots), { tries: 40 });
   layout.scatter(rng, 'barrel', 6, box(1.5, 5.6, -3.5, 3.5));
   layout.scatter(rng, 'crate', 2, room);
   layout.scatter(rng, 'sack', 3, room);
