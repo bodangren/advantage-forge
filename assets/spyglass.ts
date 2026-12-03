@@ -24,6 +24,7 @@ export default defineAsset({
   detail: 0.01,
   reference: 'docs/item-mockups/spyglass-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'mainhand', frame: 'body', fitScale: 2.2222, origin: [0, 0.034, 0] },
 
   build(k) {
     // ---------------------------------------------------------------- brass tubes

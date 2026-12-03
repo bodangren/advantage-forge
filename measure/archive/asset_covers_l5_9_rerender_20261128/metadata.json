@@ -1,0 +1,22 @@
+{
+  "track_id": "asset_covers_l5_9_rerender_20261128",
+  "type": "chore",
+  "status": "done",
+  "created_at": "2026-11-28T09:05:00Z",
+  "updated_at": "2026-11-28T10:20:00Z",
+  "description": "Primary Advantage covers, levels 7 to 9: 5 re-render pictures for Adventure 7.1, 7.2, 8.1, 8.3, and 9.3, through Muse, hard stop 0.25 USD",
+  "estimated_tasks": 7,
+  "actual_tasks": 7,
+  "deviation_notes": "Created 2026-11-28 from the PM GO relayed at 15:35. Daniel's Go of 2026-11-27 for the covers covers the run. The hard stop of this request is 0.25 USD, and every call counts, a failed call too. The card is a light card: 7 tasks, no spec review, no review role, and no gate. The route is the same as the accepted covers of 2026-11-27: Muse (meta/muse-image) through the OpenRouter Image API with the 3 references in the order of the request. The tool scripts/primary-covers-muse.mjs holds the 0.25 USD stop and its own log. The request folder holds no placement check script, so Forge writes scripts/cover-placement-check.py from the placement_check block of requests.json and runs it with python3 -I, and scripts/cover-placement-annotate.mjs draws the banner zone, the limit line, and the head band on a copy of the picture for the judge. Closed 2026-11-28: 15 calls, 15 paid, 0 failed, a total of 0.15 USD of the 0.25 USD stop, 3 attempts per picture, the limit of the request. 0 of the 5 pictures pass the acceptance rule of the PM, and the check table gives the two reasons. First, the rule asks for the head top in the window from y 560 to y 575, and the model puts the heads between y 500 and y 690; every accepted picture has no hero part inside the banner zone, so the title banner hides no face, which was the fault of the first request. Second, the request gives the model 3 references and no picture of the approved cover, so the model draws a new scene and the background of every new picture differs from the approved one; a further round with the approved picture as a fourth reference would keep the scene. The track moves to the archive.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "scripts/cover-placement-check.py",
+    "scripts/cover-placement-annotate.mjs",
+    "tests/cover-placement-check.test.ts",
+    "measure/archive/asset_covers_l5_9_rerender_20261128/plan.md",
+    "~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/check-table.md",
+    "~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/spend-log.tsv"
+  ],
+  "dependencies": []
+}

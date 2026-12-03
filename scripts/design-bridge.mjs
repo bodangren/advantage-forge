@@ -44,7 +44,7 @@ put('lantern', 4.6, 1.0);
 
 // Zone 1 (west bank): the toll hut with a barrier across the road.
 put('hut', -6.4, -3.3, { yaw: 0, scale: 1.0 });
-put('fence', -5.0, 0.0, { yaw: 90 });
+put('fence-lite', -5.0, 0.0, { yaw: 90 });
 put('guard', -5.8, 1.2, { yaw: 180 });
 put('cash-box', -4.4, -1.8, { yaw: 0 });
 put('notice-board', -3.6, 2.4, { yaw: 160 });
@@ -64,8 +64,8 @@ put('log', 7.8, 3.9, { yaw: 80 });
 put('rowboat', 0.5, 3.8, { y: -0.05, yaw: 0 });
 put('rowboat', 1.8, -5.2, { y: -0.05, yaw: 200, scale: 0.9 });
 put('signpost', 6.8, 1.3, { yaw: 200 });
-put('fence', 7.0, -2.6, { yaw: 0 });
-put('fence', 8.6, -2.6, { yaw: 0 });
+put('fence-lite', 7.0, -2.6, { yaw: 0 });
+put('fence-lite', 8.6, -2.6, { yaw: 0 });
 put('guard-post', 8.4, -5.4, { yaw: 180, scale: 0.9 });
 put('barrel', 6.6, -5.6);
 
@@ -92,10 +92,10 @@ const TREES = [
 ];
 for (const [x, z, a, yaw, scale] of TREES) put(a, x, z, { yaw, scale: +(scale * 0.7).toFixed(2) });
 const EDGE = [
-  [-9.2, -5.2, 'bush'], [-6.0, -5.6, 'bush'], [-8.2, 2.2, 'bush'], [-9.5, 6.0, 'bush'], [-5.8, 6.4, 'bush'],
-  [4.6, 6.0, 'bush'], [5.4, 6.0, 'bush'], [8.4, 3.0, 'bush'], [9.2, -4.8, 'bush'], [7.4, -2.2, 'bush'], [4.6, -6.0, 'bush'],
+  [-9.2, -5.2, 'bush-lite'], [-6.0, -5.6, 'bush-lite'], [-8.2, 2.2, 'bush-lite'], [-9.5, 6.0, 'bush-lite'], [-5.8, 6.4, 'bush-lite'],
+  [4.6, 6.0, 'bush-lite'], [5.4, 6.0, 'bush-lite'], [8.4, 3.0, 'bush-lite'], [9.2, -4.8, 'bush-lite'], [7.4, -2.2, 'bush-lite'], [4.6, -6.0, 'bush-lite'],
   [-7.6, 1.8, 'boulder'], [-2.3, -5.5, 'boulder'], [8.0, 5.0, 'rock-cluster'], [4.2, 5.6, 'rock-cluster'], [9.6, -2.2, 'boulder'], [-9.6, -3.4, 'rock-cluster'],
-  [-4.2, 5.6, 'wildflowers'], [4.2, 2.6, 'wildflowers'], [-8.4, -0.6, 'wildflowers'], [6.8, 1.2, 'wildflowers'], [8.6, 7.6, 'wildflowers'],
+  [-4.2, 5.6, 'wildflowers-lite'], [4.2, 2.6, 'wildflowers-lite'], [-8.4, -0.6, 'wildflowers-lite'], [6.8, 1.2, 'wildflowers-lite'], [8.6, 7.6, 'wildflowers-lite'],
   [4.4, -3.8, 'tall-grass'], [-1.8, 4.2, 'tall-grass'], [-7.6, 5.0, 'tall-grass'], [5.4, -6.6, 'tall-grass'],
 ];
 EDGE.forEach(([x, z, a], i) => put(a, x, z, { yaw: (i * 67) % 360 }));

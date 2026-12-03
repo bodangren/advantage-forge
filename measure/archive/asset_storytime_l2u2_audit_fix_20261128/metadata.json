@@ -1,0 +1,23 @@
+{
+  "track_id": "asset_storytime_l2u2_audit_fix_20261128",
+  "type": "chore",
+  "status": "done",
+  "created_at": "2026-11-28T07:00:00Z",
+  "updated_at": "2026-11-28T08:40:00Z",
+  "description": "Storytime Level 2 unit 2: the audit fix pictures. 18 render rows and 2 reuse rows from the print audit, through Muse, hard stop 0.75 USD",
+  "estimated_tasks": 23,
+  "actual_tasks": 23,
+  "deviation_notes": "Created 2026-11-28 from the PM GO relayed at 14:40. Daniel's unit 2 paid-media Go of 2026-11-08 covers the run, with about 7.81 USD left of the 25.21 USD stop. The hard stop of this request is 0.75 USD, and every call counts, a failed call too. The card is a light card: 23 tasks, no spec review, no review role, and no gate. The route is the same as the unit 2 Storytime pictures: Muse (meta/muse-image) through the OpenRouter Image API with the soft round bright 3D look, color first and then the line art from the passing color. The tool scripts/storytime-l2u2-audit-fix-muse.mjs holds the 0.75 USD stop and its own log, so the shared unit 2 guard stays untouched. requests.json holds 21 rows: 19 render rows and 2 reuse rows. The 19th render row, u2fix-card-egg, was added after the README count of 18 and its own check says it waits for Daniel, so it sits in its own task at the end of the phase and rendered inside the same stop for 0.02 USD; Daniel decides if it replaces the old egg. The work folder is out/storytime/l2u2-audit-fix/ and the delivery folder is the results folder of the request. Closed 2026-11-28: 27 files of 21 rows, 26 paid calls and 3 reuse rows, a total of 0.26 USD of the 0.75 USD stop, no failed call, and no row that failed after 3 attempts. The foot line art took 3 tries: try 1 left one loose crescent inside the ankle and try 2 left the toes as open curves, so try 3 stands with 5 closed toe shapes. The judge route nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b passed the 13 card pictures with a score of 10 each and refused the story pages and the check rows with a content safety screening, so 2 sessions with the default model of this session judged them. The track moves to the archive.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "scripts/storytime-l2u2-audit-fix-muse.mjs",
+    "scripts/storytime-l2u2-audit-fix-muse.d.mts",
+    "tests/storytime-l2u2-audit-fix.test.ts",
+    "measure/archive/asset_storytime_l2u2_audit_fix_20261128/plan.md",
+    "~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/results/manifest.json",
+    "~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/results/check-table.md",
+    "~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/results/spend-log.tsv"
+  ],
+  "dependencies": []
+}

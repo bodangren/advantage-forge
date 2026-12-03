@@ -83,7 +83,7 @@ put('barrel', -10.2, 6.6); put('barrel', -10.4, 5.6, { scale: 0.9 }); solid(-10.
 put('firewood', -10.4, 2.6, { yaw: 90 }); solid(-10.4, 2.6, 0.9);
 put('firewood', 11.0, 3.2, { yaw: 80 }); solid(11, 3.2, 0.9);
 put('log', 4.8, -5.2, { yaw: 20 }); solid(4.8, -5.2, 0.8);
-put('fence', 7.2, 8.4, { yaw: 0 }); put('fence', 5.4, 8.4, { yaw: 0 }); solid(6.3, 8.4, 1.5);
+put('fence-lite', 7.2, 8.4, { yaw: 0 }); put('fence-lite', 5.4, 8.4, { yaw: 0 }); solid(6.3, 8.4, 1.5);
 
 // --- zone 4: lantern path from the south entry and around the plaza ---
 for (const z of [3.2, 5.6, 8.0, 10.0]) {
@@ -117,7 +117,7 @@ const scatter = (asset, n, margin, scale, area) => {
 };
 // ferns hug the hut walls and tree line
 scatter('fern', 24, 0.35, [1.1, 1.5], [-11.5, -9, 11.5, 9.2]);
-scatter('bush', 12, 0.6, [0.9, 1.2], [-11.5, -9.2, 11.5, 9.4]);
+scatter('bush-lite', 12, 0.6, [0.9, 1.2], [-11.5, -9.2, 11.5, 9.4]);
 scatter('mushroom', 8, 0.4, [1.0, 1.4], [-11, -8.5, 11, 9]);
 scatter('stump', 3, 0.6, [1, 1.3], [-11, -8.5, 11, 8]);
 scatter('fern', 14, 0.3, [1.0, 1.4], [-11.8, -9.6, 11.8, 9.8]);

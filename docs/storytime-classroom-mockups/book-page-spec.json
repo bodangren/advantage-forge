@@ -1,0 +1,14 @@
+{
+  "title": "Classroom book-page still",
+  "duration": 10,
+  "lines": [
+    {
+      "text": "A ball on the desk.",
+      "gesture": "point forward",
+      "start": 0,
+      "end": 10,
+      "actors": [],
+      "scene": "classroom"
+    }
+  ]
+}

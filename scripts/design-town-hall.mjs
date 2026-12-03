@@ -54,7 +54,7 @@ put('stairs-stone', -6.2, 1.6, { yaw: 90 }); put('stairs-stone', -5.0, 1.6, { ya
 put('banner', -6.2, 2.7, { yaw: 180 }); put('banner', -8.2, 1.2, { yaw: 90 });
 put('villager', -7.2, 0.6, { yaw: 300 }); put('villager', -5.8, -0.2, { yaw: 330 });
 put('bench', -7.4, 3.4, { yaw: 0 }); put('lantern', -4.4, 2.4);
-put('wildflowers', -8.6, 0.2); put('wildflowers', -4.8, -3.6); put('wildflowers', -7.6, -5.0);
+put('wildflowers-lite', -8.6, 0.2); put('wildflowers-lite', -4.8, -3.6); put('wildflowers-lite', -7.6, -5.0);
 
 // --- zone 3: market corner (east) ---
 put('shop-stall', 7.6, 1.4, { yaw: 270 }); put('market-tent', 7.8, 4.0, { yaw: 250 });
@@ -62,21 +62,21 @@ put('shop-stall', 5.6, 6.0, { yaw: 180 });
 for (const [a, x, z, yaw] of [['barrel', 8.8, -0.4, 0], ['barrel', 9.1, 0.3, 40], ['crate', 8.9, 2.8, 20], ['crate', 8.9, 3.4, 80], ['crate', 6.6, 2.9, 10],
   ['sack', 9.0, 5.4, 30], ['sack', 8.5, 5.9, 90], ['barrel', 7.0, 7.1, 0], ['crate', 4.2, 7.0, 15], ['sack', 6.4, 4.8, 200], ['sack', 6.8, 4.6, 120]]) put(a, x, z, { yaw });
 put('villager', 6.2, 3.6, { yaw: 60 }); put('villager', 7.0, 5.2, { yaw: 160 }); put('guard', 5.4, 0.2, { yaw: 270 });
-put('lantern', 5.0, 5.0); put('well', 8.6, -3.4, { yaw: 30 });
+put('lantern', 5.0, 5.0); put('well-lite', 8.6, -3.4, { yaw: 30 });
 
 // --- south entry and edge dressing ---
 put('guard', -1.4, 6.2, { yaw: 0 }); put('guard', 1.4, 6.2, { yaw: 0 });
 put('lantern', -2.4, 7.2); put('lantern', 2.4, 7.2);
 put('banner', -3.0, 7.4, { yaw: 180 }); put('banner', 3.0, 7.4, { yaw: 180 });
-for (const x of [-9, -7, -5, -3.5]) put('fence', x, 7.6);
-for (const x of [3.5, 5.3, 7.1, 9]) put('fence', x, 7.7);
-for (const z of [-5, -3, -1, 1, 3, 5]) put('fence', -9.7, z, { yaw: 90 });
-for (const z of [-5, -3]) put('fence', 9.7, z, { yaw: 90 });
+for (const x of [-9, -7, -5, -3.5]) put('fence-lite', x, 7.6);
+for (const x of [3.5, 5.3, 7.1, 9]) put('fence-lite', x, 7.7);
+for (const z of [-5, -3, -1, 1, 3, 5]) put('fence-lite', -9.7, z, { yaw: 90 });
+for (const z of [-5, -3]) put('fence-lite', 9.7, z, { yaw: 90 });
 for (const x of [5, 7, 9]) put('hedge', x, -7.6);
 for (const [a, x, z, s] of [['oak-tree', -8.8, -6.2, 0.9], ['oak-tree', 6.2, -6.0, 0.9], ['oak-tree', 9.0, -1.6, 0.8], ['oak-tree', -8.8, 6.0, 0.8],
-  ['bush', -8.2, -7.0, 1], ['bush', 9.0, 7.0, 1], ['bush', -6.0, 6.6, 1], ['bush', 9.2, 1.0, 0.9], ['bush', -9.2, 4.2, 0.9], ['bush', 4.4, -7.2, 1]]) put(a, x, z, { scale: s });
+  ['bush-lite', -8.2, -7.0, 1], ['bush-lite', 9.0, 7.0, 1], ['bush-lite', -6.0, 6.6, 1], ['bush-lite', 9.2, 1.0, 0.9], ['bush-lite', -9.2, 4.2, 0.9], ['bush-lite', 4.4, -7.2, 1]]) put(a, x, z, { scale: s });
 for (const [a, x, z] of [['rock-cluster', -5.8, 5.4], ['boulder', -9.0, 2.6], ['tall-grass', -6.4, 5.0], ['tall-grass', 4.8, 6.8], ['tall-grass', -6.0, -6.4], ['tall-grass', 9.3, 4.6],
-  ['wildflowers', -4.6, 6.4], ['wildflowers', 8.6, 6.8], ['rock-cluster', 4.8, -5.8], ['wildflowers', 5.6, -4.2]]) put(a, x, z);
+  ['wildflowers-lite', -4.6, 6.4], ['wildflowers-lite', 8.6, 6.8], ['rock-cluster', 4.8, -5.8], ['wildflowers-lite', 5.6, -4.2]]) put(a, x, z);
 
 // --- emit ---
 const num = (v) => (Number.isInteger(v) ? String(v) : String(+v.toFixed(2)));

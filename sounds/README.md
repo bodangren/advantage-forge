@@ -42,3 +42,45 @@ MP3 files:
 | `pop.mp3`       | `pop/bubble`    |  4320 |  0.360 s |
 | `whoosh.mp3`    | `whoosh/soft`   |  5184 |  0.432 s |
 | `level-end.mp3` | `success/triad` | 21024 |  1.752 s |
+
+## Lumina SFX
+
+Lumina SFX is the second sound source, next to the earshot Chibi set.
+
+- Source repo: <https://github.com/LuminaBench/lumina-sfx>
+- Pinned commit: `81939e56b880532b2cb094954a50c5aa7a2ea302` (v1.5)
+- Code licence: MIT
+- Sound licence: Lumina Open Game Audio License 1.0
+- The skill stays on this machine. `bash scripts/lumina-setup.sh` fetches the pinned commit into
+  `.claude/skills/lumina-sfx/`, which is gitignored. The repo keeps no Lumina file.
+
+Shipped Lumina sounds: none yet.
+
+| Recipe     | Sound file | Game   | Recipe source |
+| ---------- | ---------- | ------ | ------------- |
+| (none yet) | (none)     | (none) | (none)        |
+
+Every Lumina sound that ships gets a row above: the recipe name, the sound file, the game that
+ships it, and the recipe source.
+
+### The rules
+
+- Never put Lumina sounds into any asset pack, model pack or sound pack that we sell or give away.
+- Never commit Lumina recipes or a set of rendered Lumina sounds as a library.
+- Only the individual sounds a game ships go into the repo.
+
+The exclusion holds in the build scripts. No pack script copies `sounds/` as a whole:
+`scripts/sound-set.mjs` writes only the earshot sets, `scripts/apk-pack-models.ts`,
+`scripts/avatar-pack.ts` and `scripts/apk2d-pack.ts` copy models and sprites, and
+`scripts/audio-handoff.mjs` copies the Chibi folder through a strict allow-list of the 14 earshot
+file names. It dies on any other file name, so a Lumina sound can never enter that hand-off.
+
+### The use rule
+
+- The earshot Chibi set stays the default wherever it fits.
+- Lumina is for Magic Defense spell, impact and shield sounds, made together with the
+  `threejs-aaa-vfx-builder` skill, and for game events the earshot set does not cover.
+- Do not spend effort on binaural or HRTF 3D audio. Classroom tablet speakers cannot show it.
+
+The hrtf measurement data in the skill carries its own Apache 2.0 terms and its NOTICE:
+`.claude/skills/lumina-sfx/engine/hrtf/NOTICE.md` and `LICENSE.txt`.

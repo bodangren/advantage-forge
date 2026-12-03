@@ -1,0 +1,20 @@
+{
+  "track_id": "adopt_lumina_sfx_20261128",
+  "type": "chore",
+  "status": "done",
+  "created_at": "2026-11-28T00:00:00Z",
+  "updated_at": "2026-11-28T09:00:00Z",
+  "description": "Adopt Lumina SFX v1.5 as the second sound source with a pinned project-level install, the licence rule and the credits",
+  "estimated_tasks": 1,
+  "actual_tasks": 1,
+  "deviation_notes": "Light card (PM 2026-11-28, Daniel Task THFTNTRvZW5lZnEwT2Jycw). The card adds no track in progress. The skill is installed at project level and stays out of git: the Lumina Open Game Audio License 1.0 forbids redistributing the recipes or a collection of rendered sounds as a sound pack, a sample library, a dataset or a skill, and this repository is public. The repo keeps the setup script, the ignore rules and the credits rule. The archived status is done, the status the doctor requires for a folder under measure/archive. The setup script retries the fetch because the network to GitHub drops, and it keeps a working install until the new one is in place. The host python3 has no ensurepip, so the venv uses python3.11 and holds pygame 2.6.1; the pip freeze sits in .venv-lumina/pip-freeze.txt. The card moves to the archive.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "scripts/lumina-setup.sh",
+    ".gitignore",
+    "sounds/README.md",
+    "measure/archive/adopt_lumina_sfx_20261128/plan.md"
+  ],
+  "dependencies": []
+}

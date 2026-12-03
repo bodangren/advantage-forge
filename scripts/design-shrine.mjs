@@ -65,8 +65,8 @@ const MOSS = [[-1.9, 0.2], [1.9, 0.6], [-3.0, -1.2], [3.2, -2.0], [-1.6, 3.4], [
 for (const [x, z] of MOSS) put('moss-tuft', x, z, { yaw: yawr(), scale: 1.2 });
 const TALL = [[-2.6, 2.4], [2.8, 3.2], [-6.0, 0.4], [6.2, -0.4], [-4.6, 5.0], [4.8, 5.2], [-3.8, -3.0], [3.8, -2.0], [-1.8, 8.2], [1.8, 8.4]];
 for (const [x, z] of TALL) put('tall-grass', x, z, { yaw: yawr() });
-for (const [x, z] of [[-3.0, 5.8], [3.2, 4.6], [-5.6, -0.4], [5.6, 2.2], [-4.4, -1.8], [4.6, -5.2]]) put('wildflowers', x, z, { yaw: yawr() });
-for (const [x, z] of [[-6.0, -1.6], [6.0, -2.2], [-2.6, 6.0], [-7.6, 2.2], [7.6, 2.0], [-4.8, -5.0], [4.9, 8.0], [-6.8, 8.0]]) put('bush', x, z, { yaw: yawr(), scale: 0.9 });
+for (const [x, z] of [[-3.0, 5.8], [3.2, 4.6], [-5.6, -0.4], [5.6, 2.2], [-4.4, -1.8], [4.6, -5.2]]) put('wildflowers-lite', x, z, { yaw: yawr() });
+for (const [x, z] of [[-6.0, -1.6], [6.0, -2.2], [-2.6, 6.0], [-7.6, 2.2], [7.6, 2.0], [-4.8, -5.0], [4.9, 8.0], [-6.8, 8.0]]) put('bush-lite', x, z, { yaw: yawr(), scale: 0.9 });
 
 // --- ASCII + emission ---
 const glyph = Array.from({ length: 10 }, () => Array(10).fill('.'));

@@ -42,6 +42,7 @@ export default defineAsset({
   detail: 0.008,
   reference: 'docs/item-mockups/drum-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'offhand', frame: 'body', fitScale: 2.2222, origin: [0, 0.17, 0] },
 
   build(k) {
     // ------------------------------------------------------------------ shell

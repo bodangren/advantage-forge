@@ -98,7 +98,7 @@ const scatter = (asset, n, xr, zr, o = {}) => {
 };
 scatter('rubble', 30, [-12.5, 12.5], [-10.2, 10.8], { scale: [0.8, 1.5], r: 0.6 });
 scatter('rock-cluster', 22, [-12.5, 12.5], [-10.2, 10.8], { offStreet: true, scale: [0.6, 1.1], r: 0.6 });
-scatter('bush', 5, [-12.5, 12.5], [-10, 10.8], { offStreet: true, r: 0.7, scale: [0.6, 1.0] });
+scatter('bush-lite', 5, [-12.5, 12.5], [-10, 10.8], { offStreet: true, r: 0.7, scale: [0.6, 1.0] });
 scatter('tall-grass', 0, [-12.5, 12.5], [-10, 10.8], { offStreet: true, r: 0.4 });
 scatter('moss-tuft', 0, [-12.5, 12.5], [-10, 10.8], { r: 0.3 });
 scatter('bone-pile', 3, [-12, 12], [-9, 10], { offStreet: true, r: 0.5 });

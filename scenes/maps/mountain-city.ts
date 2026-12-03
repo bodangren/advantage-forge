@@ -283,7 +283,7 @@ export function places(): Place[] {
     { asset: 'bridge', at: [0, 2.4, -10.4] },
     { asset: 'market-tent', at: [-8, 1.2, 0.3], yaw: 10 },
     { asset: 'market-tent', at: [10.4, 1.2, 0], yaw: 180 },
-    { asset: 'well', at: [-3, 1.2, -1.3] },
+    { asset: 'well-lite', at: [-3, 1.2, -1.3] },
     { asset: 'banner', at: [-5.4, 1.2, -1.8] },
     { asset: 'banner', at: [-0.6, 1.2, -1.2] },
     { asset: 'brazier', at: [4.4, 1.2, -1.6] },

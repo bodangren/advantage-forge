@@ -22,6 +22,7 @@ export default defineAsset({
   detail: 0.005,
   reference: 'docs/item-mockups/mining-pick-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'mainhand', fitScale: 2.2222, origin: [0, 0.4, 0] },
 
   build(k) {
     const handle = sdf

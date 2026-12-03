@@ -53,8 +53,8 @@ put('rock-cluster', -4.2, -6.6, { yaw: 60 });
 put('tree-stump', -6.6, -2.2, { yaw: 40 });
 put('log', 4.6, 5.9, { yaw: 70 });
 // fences: pasture line and gate-like fence north
-for (let i = 0; i < 5; i++) put('fence', -7.5 + i * 1.5, -5.2 + (i % 2) * 0.05, { yaw: 0 });
-for (let i = 0; i < 3; i++) put('fence', 3.4 + i * 1.5, 7.4, { yaw: 0 });
+for (let i = 0; i < 5; i++) put('fence-lite', -7.5 + i * 1.5, -5.2 + (i % 2) * 0.05, { yaw: 0 });
+for (let i = 0; i < 3; i++) put('fence-lite', 3.4 + i * 1.5, 7.4, { yaw: 0 });
 // willows and trees
 for (const [x, z, a, yaw, s] of [
   [-6.8, -4.2, 'willow-tree', 20, 1.1], [-1.6, -6.8, 'willow-tree', 160, 1.0], [2.0, 6.6, 'willow-tree', 80, 0.9],
@@ -71,9 +71,9 @@ const reeds = [
 for (const [x, z] of reeds) put('reeds', x, z, { yaw: Math.round((x * 37 + z * 91) % 360) });
 // flowers, bushes, grass
 for (const [x, z] of [[-6, 0.6], [-3, 4.4], [-7.8, 4.2], [-2.6, 0.2], [2.8, 2.6], [4.4, 1.4], [8.6, 3.2], [8, 7], [3.6, 7.2], [-8.8, -6.2], [-4.4, 3.6], [7.4, 0.8], [1.6, -5.6], [9.6, -1.4], [-5.4, 5.6], [0.8, 8.0]])
-  put('wildflowers', x, z, { yaw: Math.round((x * 53 + z * 17) % 360) });
+  put('wildflowers-lite', x, z, { yaw: Math.round((x * 53 + z * 17) % 360) });
 for (const [x, z] of [[-8.4, -6.8], [-4.6, -4.6], [-9.6, 3.6], [3.4, 4.2], [9.6, 4.6], [9.4, 7.6], [-3.0, 7.4], [1.4, -7.4], [5.6, -4.8], [-7.2, 6.4], [-0.6, -5.2]])
-  put('bush', x, z, { yaw: Math.round((x * 29 + z * 71) % 360), scale: 0.9 });
+  put('bush-lite', x, z, { yaw: Math.round((x * 29 + z * 71) % 360), scale: 0.9 });
 for (const [x, z] of [[-5.2, 2.6], [-1.8, 4.6], [-8.0, -3.0], [4.0, 3.0], [8.6, 5.6], [-4.0, -1.0], [2.4, -4.4], [9.2, -5.4], [-6.4, 4.4], [2.4, 7.4], [-9.2, 0.8], [5.6, 6.8]])
   put('tall-grass', x, z, { yaw: Math.round((x * 11 + z * 7) % 360) });
 for (const [x, z] of [[-2.6, 1.4], [-1.2, 3.6], [-3.4, 3.6], [-5.4, 4.6]]) put('fern', x, z, { yaw: 90 });

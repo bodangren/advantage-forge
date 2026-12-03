@@ -1,10 +1,10 @@
 # Resolve dependency launcher reconciliation
 
-Status: in_progress. This plan owns execution status. Source documents retain design details.
+Status: shelved, not done (PM 2026-11-27); reopen by moving it back. This plan owns execution status. Source documents retain design details.
 
 ## Phase 1: Baseline
 
-- [x] Task: Record the launcher failure from the migration audit.
+- [x] Task: Record the launcher failure from the migration audit. Evidence: `6b70d6f5` (recorded when marked done).
 - [ ] Task: Inspect package-manager configuration and installed dependency state.
 
 ## Phase 2: Checks

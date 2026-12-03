@@ -51,7 +51,7 @@ put('banner', -1.9, 11.2); put('banner', 1.9, 11.2);
 put('lantern', -1.6, 9); put('lantern', 1.6, 9);
 // archers on the ramparts (the stair walkway sits behind each wall)
 for (const [x, z] of [[-10, 10], [10, 10], [-10, -10], [10, -10], [14, -4], [-14, 4]])
-  put('guard', x, z, { y: 3.0, yaw: Math.abs(x) === 14 ? (x > 0 ? 90 : 270) : z > 0 ? 0 : 180, scale: 0.9 });
+  put('guard', x, z, { y: 3.0, yaw: Math.abs(x) === 14 ? (x > 0 ? 90 : 270) : z > 0 ? 0 : 180 });
 
 // --- keep on a rise (north centre)
 for (let x = -3; x <= 3; x += 2) for (let z = -6; z <= 0; z += 2) put('stone-floor', x, z, { y: 0.3 });
@@ -72,7 +72,7 @@ put('guard', -1.4, -0.2, { y: 0.3 }); put('guard', 1.4, -0.2, { y: 0.3 });
 const houses = [[-10.5, 6.2, 0], [-7, 6.2, 0], [-10.5, -1.2, 180], [-7, -1.2, 180], [-10.5, -6.2, 0], [-7, -6.2, 0]];
 // every house keeps clear of the road (x within 1.2) and the keep rise (x -3.5..3.5, z -7..1)
 for (const [x, z, yaw] of houses) put('townhouse', x, z, { yaw, scale: 0.62 });
-put('well', -8.5, 2.6, { scale: 0.8 });
+put('well-lite', -8.5, 2.6, { scale: 0.8 });
 put('barrel', -9.8, 4.2); put('crate', -6.4, 3.8); put('barrel', -6.0, 4.2); put('lantern', -9.5, 2.6);
 put('lantern', -4.2, 3.6);
 
@@ -96,7 +96,7 @@ for (const z of [5]) { put('lantern', -1.3, z); put('lantern', 1.3, z); }
 const ring = [];
 for (let z = -9; z <= 9; z += 4) { ring.push([-15, z]); }
 ring.forEach(([x, z], i) => {
-  put(rnd(i) > 0.5 ? 'oak-tree' : 'bush', x + (rnd(i + 9) - 0.5) * 1.2, z + (rnd(i + 3) - 0.5) * 1.2, { yaw: rnd(i) * 360, scale: 0.7 + rnd(i + 5) * 0.4 });
+  put(rnd(i) > 0.5 ? 'oak-tree' : 'bush-lite', x + (rnd(i + 9) - 0.5) * 1.2, z + (rnd(i + 3) - 0.5) * 1.2, { yaw: rnd(i) * 360, scale: 0.7 + rnd(i + 5) * 0.4 });
 });
 // archers' crates on the walls and barrels near the towers
 put('barrel', -12.4, 8.4); put('crate', -12.4, -8.4); put('barrel', 12.4, -8.4); put('crate', 12.4, 8.4);

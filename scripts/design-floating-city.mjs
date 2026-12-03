@@ -64,7 +64,7 @@ for (const [x, z] of tiles) if (!has(x, z + 2) && rnd() < 0.55) put('crystal-sha
 // bridges (4.08 m long along X)
 put('bridge', -8.6, 2.0);
 put('bridge', 8.6, 2.0);
-put('fence', -6.4, 3.1, { yaw: 0 });
+put('fence-lite', -6.4, 3.1, { yaw: 0 });
 
 // focal landmarks
 put('tower', 0.2, -4.2, { yaw: 0 });
@@ -80,14 +80,14 @@ put('lantern', -0.8, 1.0); put('lantern', 1.2, 1.0);
 put('lantern', -7.2, 1.0); put('lantern', 7.4, 1.0);
 put('lantern', -11, 0.4); put('lantern', 11, 1.4);
 // islet dressing
-put('tree-stump', -11, 3.4, { yaw: 40 }); put('bush', -11.6, 0.8, { yaw: 120 }); put('wildflowers', -10.6, 1.4);
-put('rock-cluster', 11.2, 3.8, { yaw: 60 }); put('bush', 10.8, 1.6, { yaw: 220 }); put('crystal-cluster', 11.6, 4.6, { scale: 2 });
+put('tree-stump', -11, 3.4, { yaw: 40 }); put('bush-lite', -11.6, 0.8, { yaw: 120 }); put('wildflowers-lite', -10.6, 1.4);
+put('rock-cluster', 11.2, 3.8, { yaw: 60 }); put('bush-lite', 10.8, 1.6, { yaw: 220 }); put('crystal-cluster', 11.6, 4.6, { scale: 2 });
 put('crystal-cluster', -12.2, 3.8, { scale: 2 });
 
 // scatter dressing on grass/stone tiles away from landmarks
 const keep = [[0.2, -4.2, 3.2], [5.0, -2.4, 2.6], [-1.8, 3.2, 2.4], [3.2, 3.6, 2.4], [-3.0, -1.6, 2.2], [-6.0, -4.0, 2.4], [2.2, -0.2, 1.8], [0.2, -0.9, 1.4]];
 const pathNear = (x, z) => Math.abs(z - 1.0) < 1.5 || (Math.abs(x - -1) < 1.3 && z < 1.5 && z > -5);
-const kinds = [['bush', 0.55, 0.9], ['boulder', 0.5, 0.6], ['rock-cluster', 0.9, 1], ['wildflowers', 0.9, 1], ['crystal-cluster', 1.8, 1], ['crystal-shard', 1.6, 1], ['oak-tree', 0.5, 0.6]];
+const kinds = [['bush-lite', 0.55, 0.9], ['boulder', 0.5, 0.6], ['rock-cluster', 0.9, 1], ['wildflowers-lite', 0.9, 1], ['crystal-cluster', 1.8, 1], ['crystal-shard', 1.6, 1], ['oak-tree', 0.5, 0.6]];
 let n = 0;
 for (let i = 0; i < 4000 && n < 110; i++) {
   const [tx, tz] = tiles[Math.floor(rnd() * tiles.length)];
@@ -100,7 +100,7 @@ for (let i = 0; i < 4000 && n < 110; i++) {
   n++;
 }
 // fences along the garden by the cottage
-for (const dx of [-3.0, -1.0]) put('fence', -1.8 + dx + 1.0, 4.9, { yaw: 0 });
+for (const dx of [-3.0, -1.0]) put('fence-lite', -1.8 + dx + 1.0, 4.9, { yaw: 0 });
 
 const tally = {};
 for (const p of places) tally[p.asset] = (tally[p.asset] ?? 0) + 1;

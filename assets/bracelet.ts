@@ -19,6 +19,7 @@ export default defineAsset({
   detail: 0.0018,
   reference: 'docs/item-mockups/bracelet-mock.jpg',
   texture: { size: 512 },
+  equip: { slot: 'hands', fitScale: 1, origin: [0, 0.048, 0], rotate: [90, 0, 0] },
 
   build(k) {
     // A flattened band: a torus stretched across its width (Z), standing in the XY plane.

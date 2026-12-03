@@ -64,7 +64,7 @@ put('rowboat', shore(-1.2) + 3.4, -1.2, { yaw: 25, y: -0.03 });
 put('rowboat', shore(-5) + 3.8, -5, { yaw: 160, y: -0.03, scale: 0.9 });
 put('fishing-net', 1.0, 4.9, { yaw: 180 });
 put('fishing-net', sh(-4.4, 1.2), -4.4, { yaw: 90, scale: 0.7 });
-put('treasure-chest', -2.0, 6.0, { yaw: 160, scale: 0.7 });
+put('treasure-chest', -2.0, 6.0, { yaw: 160 });
 // dunes, rocks, driftwood
 put('sand-dune', -7.4, -7.4, { yaw: 10 });
 put('sand-dune', sh(-7.3, 2.2), -7.3, { yaw: 350 });
@@ -79,7 +79,7 @@ put('fallen-log', sh(0.8, 1.0), 0.8, { yaw: 75, scale: 0.7 });
 put('wood-log', sh(-0.4, 1.8), -0.4, { yaw: 120 });
 put('wood-log', -6.4, 6.0, { yaw: 60 });
 for (const [x, z] of [[-7.4, -0.6], [-6.4, 4.4], [-1.2, -3.2], [-3.8, 5.6]]) put('tall-grass', x, z, { yaw: rnd() * 360 });
-for (const [x, z] of [[-9.2, -5.4], [-3.4, -7.6], [1.8, -7.6], [-9.4, 2.4], [-5.2, 7.4]]) put('bush', x, z, { yaw: rnd() * 360 });
+for (const [x, z] of [[-9.2, -5.4], [-3.4, -7.6], [1.8, -7.6], [-9.4, 2.4], [-5.2, 7.4]]) put('bush-lite', x, z, { yaw: rnd() * 360 });
 put('signpost', 0.4, -3.6, { yaw: 200 });
 put('flag', sh(5.6, 1.2), 5.6, { yaw: 0 });
 put('coral', shore(5.2) + 2.0, 5.2, { yaw: 40, y: -0.03, scale: 0.8 });

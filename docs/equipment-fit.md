@@ -150,3 +150,31 @@ Placement rules that the rollout found:
 - The shield socket point is 2 cm farther outward and 2.6 cm lower than in the pilot, so the
   tower shield clears the jaw and the ground.
 
+### The 28 `later` rows (2026-11-29, track `avatar_equipment_gp_20261127`)
+
+23 rows now `ready`, each wearing an existing slot with `result ok` from
+`forge check <piece>` on `avatar-base` plus a worn-render look. 5 rows move to `excluded`;
+each keeps its display asset and shop icon, but no avatar fit:
+
+| Piece | Slot tried | Reason |
+| --- | --- | --- |
+| cloth-robe | chest 2x | A full-length rigid bell traps the arms and fists and its hem clips the floor; it needs the later skinned robe slot (a rigid chest fit cannot hold it). |
+| mage-robe | chest 2x | Same as cloth-robe: a full-length rigid bell needs the later skinned robe slot. |
+| earring | head 1x | A display pair 0.5 m wide cannot sit on one head socket; it needs a per-ear split (no ear socket). |
+| ring | hands 1x | No finger socket on the base fists, and the ring bore (R 0.014 m) cannot pass the wrist (R 0.025 m). |
+| lantern | offhand | A 1.45 m street lamp, not a hand item; the handheld version (`lantern-handheld`, ready) covers the avatar use. |
+
+Fit notes from the rollout:
+
+- Back pieces (backpack, satchel, quiver) hang from the strap plane with a 180-degree turn and
+  sit 8 to 12 cm behind the torso, or the pack front sinks into the chest.
+- Waist pieces hang from the belt line: the scabbard pivots at its midpoint with its hilt above
+  the belt and sits behind the hip, and the belt-pouch floats 14 cm in front of the shirt.
+- Chest jewelry hangs from the bail or lies on the chest front: the amulet and pendant hang from
+  the neck by their bails, the brooch pins 10.5 cm out, and the necklace lies flat on the chest
+  (its loop is too wide for the arms and too small for the jaw as a neck ring).
+- Long hand tools ride at `HAND_FIT` carried at the side like the books; the fishing-pole tackle
+  and the lute's far end are `displayOnly`, so the attack and cast clips clear the head.
+- `bard-lute` wears its strings `displayOnly`: at 1 mm worn they fall below the 3 mm mesh floor
+  and the worn build fails, while the display keeps them.
+

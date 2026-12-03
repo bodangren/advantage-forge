@@ -36,6 +36,7 @@ export default defineAsset({
     'A soft brown leather satchel with a folded buckled flap, stitched seams, and a long shoulder strap arched over the top.',
   detail: 0.008,
   texture: { size: 1024 },
+  equip: { slot: 'back', fitScale: 2, origin: [0, 0.352, -0.06], rotate: [0, 180, 0], offset: [0, -0.08, -0.12] },
 
   build(k) {
     // ------------------------------------------------------------------ bag body

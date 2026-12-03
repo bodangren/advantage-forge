@@ -11,8 +11,8 @@ studded-leather	chest	1	0	ready		5100	7	65
 chainmail	chest	2	0	ready		5384	7	130
 scale-armor	chest	2	0	ready		6700	7.3	130
 plate-armor	chest	3	0	ready		6688	7.3	260
-cloth-robe	robe	1	0	later		4600	7	60
-mage-robe	robe	2	0	later		4898		110
+cloth-robe	robe	1	0	excluded		4600	7	60
+mage-robe	robe	2	0	excluded		4898		110
 shoulder-armor	shoulders	2	0	ready		18914	7.1	85
 cape	back	1	0	ready		9420	7	40
 cloak	back	2	0	ready		4594	7	70
@@ -73,30 +73,30 @@ magic-scepter	mainhand	3	0	ready		6850		240
 maul	mainhand	3	1	ready		5220		240
 pike	mainhand	3	1	ready		9662	7	280
 scythe	mainhand	3	1	ready		7448	7	260
-backpack	accessory	1	0	later		5292		35
-belt-pouch	accessory	1	0	later		2232	7.2	35
-satchel	accessory	1	0	later		2468	7	35
-scabbard	accessory	1	0	later		2602	6.9	35
-amulet	accessory	2	0	later		3298	7.4	70
-bracelet	accessory	2	0	later		2790	7	70
-brooch	accessory	2	0	later		1464		60
-earring	accessory	2	0	later		5686	7.3	80
-necklace	accessory	2	0	later		9468		80
-pendant	accessory	2	0	later		2532	7.3	70
-ring	accessory	2	0	later		1350		60
-compass	tool	1	0	later		1588	7.1	35
-drum	tool	1	0	later		2790		35
-fishing-pole	tool	1	0	later		9444	7.2	40
-flute	tool	1	0	later		2212		30
-horn	tool	1	0	later		8044	7	40
-lantern	tool	1	0	later		6702	7.5	40
-lockpick	tool	1	0	later		2472		30
-map	tool	1	0	later		8190		40
-mining-pick	tool	1	0	later		4850	7.4	35
-quiver	tool	1	0	later		3714	7	35
-scroll	tool	1	0	later		3652		35
-spyglass	tool	1	0	later		644		30
-lute	tool	2	0	later		4776	7.3	70
+backpack	accessory	1	0	ready		5292		35
+belt-pouch	accessory	1	0	ready		2232	7.2	35
+satchel	accessory	1	0	ready		2468	7	35
+scabbard	accessory	1	0	ready		2602	6.9	35
+amulet	accessory	2	0	ready		3298	7.4	70
+bracelet	accessory	2	0	ready		2790	7	70
+brooch	accessory	2	0	ready		1464		60
+earring	accessory	2	0	excluded		5686	7.3	80
+necklace	accessory	2	0	ready		9468		80
+pendant	accessory	2	0	ready		2532	7.3	70
+ring	accessory	2	0	excluded		1350		60
+compass	tool	1	0	ready		1588	7.1	35
+drum	tool	1	0	ready		2790		35
+fishing-pole	tool	1	0	ready		9444	7.2	40
+flute	tool	1	0	ready		2212		30
+horn	tool	1	0	ready		8044	7	40
+lantern	tool	1	0	excluded		6702	7.5	40
+lockpick	tool	1	0	ready		2472		30
+map	tool	1	0	ready		8190		40
+mining-pick	tool	1	0	ready		4850	7.4	35
+quiver	tool	1	0	ready		3714	7	35
+scroll	tool	1	0	ready		3652		35
+spyglass	tool	1	0	ready		644		30
+lute	tool	2	0	ready		4776	7.3	70
 arrow	none	1	0	excluded		1388	7	0
 bolt	none	1	0	excluded		2704	7	0
 rogue-hood	head	1	0	ready		8258		50
@@ -164,8 +164,8 @@ cleric-hammer	mainhand	3	1	ready		6178		240
 spear-warden-spear	mainhand	3	1	ready		4572		220
 dragoon-lance	mainhand	3	1	ready		4274		220
 clockwork-soldier-halberd	mainhand	3	1	ready		2392		200
-apprentice-glasses	accessory	2	0	later		4722		65
-bard-lute	tool	2	0	later		2620		65
+apprentice-glasses	accessory	2	0	ready		4722		65
+bard-lute	tool	2	0	ready		2620		65
 spear-warden-helm	head	2	0	ready		6980		95
 avatar-hair-swept	hair	1	0	ready	0	7292	7.5	0
 avatar-hair-short	hair	1	0	ready	0	6746	7.2	0

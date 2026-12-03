@@ -104,7 +104,7 @@ put('bridge', 0, -10.4, { y: HI });
 
 // --- mid terrace (y 1.2): market, well, banners, guards
 put('market-tent', -8, 0.3, { y: LO, yaw: 10 }); put('market-tent', 10.4, 0, { y: LO, yaw: 180 });
-put('well', -3, -1.3, { y: LO }); put('banner', -5.4, -1.8, { y: LO, yaw: 0 }); put('banner', -0.6, -1.2, { y: LO, yaw: 0 });
+put('well-lite', -3, -1.3, { y: LO }); put('banner', -5.4, -1.8, { y: LO, yaw: 0 }); put('banner', -0.6, -1.2, { y: LO, yaw: 0 });
 put('brazier', 4.4, -1.6, { y: LO }); put('brazier', 8.4, -1.6, { y: LO });
 put('lantern', 6.4, -1.8, { y: LO }); put('lantern', -6.6, 1.8, { y: LO });
 put('barrel', -6.5, 2.6, { y: LO }); put('barrel', -6.0, 3.2, { y: LO }); put('crate', 3.4, 1.8, { y: LO, yaw: 40 });

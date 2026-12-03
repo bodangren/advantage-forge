@@ -1,0 +1,47 @@
+# School health room — Phase 1 task 3 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Fable Chibi Sprouts top 5 addition 4; Astra Chibi Sprouts top 5 addition 2.
+- Rules held: no Thai text, no student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Low examination couch | Fable addition 4, Astra addition 2 | new child-height `storytime-exam-couch`; built `bed` is 1.2 m tall |
+| Wash basin | Fable addition 4 | built `wash-basin` at scale 2, reused |
+| Nurse cap | built, unused | reused on the low shelf |
+| First-aid box | built, unused | reused on the low shelf |
+| Walls, door, shelf, chair, fan | Sprouts classroom kit | reused built pieces |
+| Floor | built `tile-floor` | replaced by one seamless `storytime-room-floor`; terracotta grid fought the pastel cast |
+
+Generator: `scripts/design-storytime-health.mjs` writes `scenes/maps/storytime-school-health.ts`
+and `docs/storytime-school-health.md`. The bright light group in `src/scene/main.ts` now names the
+new Sprouts rooms; no existing scene name was changed.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-storytime-health.mjs` | 0 | 20 places |
+| `./forge render <name> --fast` for the two new assets | 0 | shape iteration |
+| `./forge all <name>` for the two new assets | 0 | final GLB, render, sprite preview |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+All heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Iterations and the largest differences
+
+1. The first floor used built terracotta tiles; its grid and orange hue did not fit the pastel cast.
+   Replaced 25 tiles with one seamless pale floor with a soft mint border.
+2. The built bed stood 1.2 m tall, chest height for a Sprouts child. Built a 0.55 m examination
+   couch with a rounded mattress and pillow. The basin and the shelf stay apart so both can be
+   pointed to in a still.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/health/health.png` (1200x800, az 0, el 12,
+  dist 9, tx 0, ty 1.0, tz -1). The couch, basin, first-aid box, nurse cap, door, and fan all read.
+  No actor, face, text, flag, or royal image.
+- Asset renders: `out/storytime-exam-couch/render.png`, `out/storytime-room-floor/render.png`.
+- 128 px sprite preview read: `out/storytime-exam-couch/sprites/preview.png`.

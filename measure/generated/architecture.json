@@ -222,7 +222,7 @@
     },
     {
       "path": "src/scene",
-      "typescript_files": 1
+      "typescript_files": 6
     },
     {
       "path": "src/sdf",
@@ -234,7 +234,7 @@
     },
     {
       "path": "src/song",
-      "typescript_files": 3
+      "typescript_files": 4
     },
     {
       "path": "src/storytime",

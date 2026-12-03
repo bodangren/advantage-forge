@@ -81,20 +81,20 @@ for (const [x, z, s] of [[-9.6, 7.4, 1.2], [-6, 7.2, 0.9], [-0.5, 7.3, 1.1], [3.
 // --- upper terrace: the big house and the lookout ----------------------------
 put('cottage', -4.6, UP, -5.4, { yaw: 0, scale: 1.1 });
 put('cottage', -7.0, UP, -3.8, { yaw: 90, scale: 0.7 });
-put('fence', -2.2, UP, -2.5, { yaw: 0 });
-put('fence', -1.0, UP, -3.5, { yaw: 90 });
+put('fence-lite', -2.2, UP, -2.5, { yaw: 0 });
+put('fence-lite', -1.0, UP, -3.5, { yaw: 90 });
 put('banner', -1.2, UP, -6.4, { yaw: 0 });
 put('lantern', -6.0, UP, -2.3);
 put('lantern', -2.6, UP, -4.2);
 put('barrel', -7.2, UP, -6.8); put('barrel', -6.6, UP, -7.2); put('crate', -2.0, UP, -7.2);
 put('rope-coil', -3.0, UP, -3.0, { yaw: 40 });
-put('bush', -7.4, UP, -2.6, { yaw: 20, scale: 0.8 });
-put('wildflowers', -3.8, UP, -3.3);
+put('bush-lite', -7.4, UP, -2.6, { yaw: 20, scale: 0.8 });
+put('wildflowers-lite', -3.8, UP, -3.3);
 put('hay-bale', -7.2, UP, -5.0, { yaw: 30 });
 
 // --- mid terrace east: village plaza ------------------------------------------
 put('cottage', 3.2, MID, -0.2, { yaw: 0 });
-put('well', 5.8, MID, 2.8, { yaw: 20 });
+put('well-lite', 5.8, MID, 2.8, { yaw: 20 });
 put('hut', -1.8, MID, 0.6, { yaw: 10 });
 put('water-trough', 2.4, MID, 3.2, { yaw: 170 });
 put('signpost', 0.6, MID, 3.4, { yaw: 200 });
@@ -109,7 +109,7 @@ put('rope-coil', 4.4, MID, 3.6, { yaw: 90 });
 put('villager', 3.8, MID, 2.0, { yaw: 160 });
 put('farmer', -0.4, MID, 2.4, { yaw: 100 });
 // fence along the south cliff lip
-for (const x of [-9.2, -7.2, -5.2, -3.2, -1.2, 0.8, 2.8, 4.8]) put('fence', x, MID, 3.8);
+for (const x of [-9.2, -7.2, -5.2, -3.2, -1.2, 0.8, 2.8, 4.8]) put('fence-lite', x, MID, 3.8);
 // bridge over the river and the east sliver
 put('bridge', 7.0, MID, -3.4, { yaw: 0, scale: 0.9 });
 put('hut', 9.2, MID, -0.8, { yaw: 270, scale: 0.75 });
@@ -117,17 +117,17 @@ put('torch', 9.2, MID, 2.2);
 put('hay-bale', 9.2, MID, 3.0, { yaw: 70 });
 put('rock-cluster', 9.2, MID, -5.4, { yaw: 120, scale: 0.9 });
 // fence on the east lip beside the river
-for (const z of [-6.6, -5.2]) put('fence', 6.0, MID, z, { yaw: 90, scale: 0.7 });
+for (const z of [-6.6, -5.2]) put('fence-lite', 6.0, MID, z, { yaw: 90, scale: 0.7 });
 // mid terrace west: goat pasture
 put('tower', -8.6, MID, 1.2, { yaw: 0, scale: 0.5 });
 put('boulder', -9.0, MID, 3.4, { yaw: 80, scale: 0.8 });
 put('rock-cluster', -6.5, MID, 2.8, { yaw: 200, scale: 0.8 });
 put('stairs-stone', -4.0, MID, 0.0, { yaw: 270 });
 for (const [x, z] of [[-6, 0.6], [-7.6, 3], [-3.6, 2.4], [-8.8, -0.8], [-1.0, 2.6]]) put('tall-grass', x, MID, z, { yaw: Math.floor(rnd() * 360) });
-for (const [x, z] of [[-5.6, 3.4], [-0.4, 3.2], [4.0, 3.6], [8.4, 3.2], [8.6, -6.2]]) put('wildflowers', x, MID, z, { yaw: Math.floor(rnd() * 360) });
-for (const [x, z] of [[-9.4, 3.6], [-9.4, -1.6], [8.9, 3.4], [-0.2, -2.0]]) put('bush', x, MID, z, { yaw: Math.floor(rnd() * 360), scale: 0.8 });
+for (const [x, z] of [[-5.6, 3.4], [-0.4, 3.2], [4.0, 3.6], [8.4, 3.2], [8.6, -6.2]]) put('wildflowers-lite', x, MID, z, { yaw: Math.floor(rnd() * 360) });
+for (const [x, z] of [[-9.4, 3.6], [-9.4, -1.6], [8.9, 3.4], [-0.2, -2.0]]) put('bush-lite', x, MID, z, { yaw: Math.floor(rnd() * 360), scale: 0.8 });
 // mid terrace north strip behind the upper house
-for (const x of [0.2, 2.4, 4.6]) put('bush', x, MID, -6.6, { yaw: Math.floor(rnd() * 360) });
+for (const x of [0.2, 2.4, 4.6]) put('bush-lite', x, MID, -6.6, { yaw: Math.floor(rnd() * 360) });
 put('pine-tree', 1.8, MID, -5.2, { scale: 0.5 }); put('pine-tree', 4.4, MID, -4.6, { scale: 0.45 });
 put('pine-tree', -9.2, MID, -5.8, { scale: 0.5 });
 
@@ -143,15 +143,15 @@ put('rope-coil', -3.2, 0, 7.3);
 
 // --- lowland: meadow, goat paths, lookout ------------------------------------
 put('hut', 6.2, 0, 8.4, { yaw: 180, scale: 0.9 });
-put('well', -8.0, 0, 8.4, { yaw: 40, scale: 0.8 });
-put('fence', -6.2, 0, 9.4, { yaw: 0 }); put('fence', -4.4, 0, 9.4, { yaw: 0 }); put('fence', -2.6, 0, 9.4, { yaw: 0 });
+put('well-lite', -8.0, 0, 8.4, { yaw: 40, scale: 0.8 });
+put('fence-lite', -6.2, 0, 9.4, { yaw: 0 }); put('fence-lite', -4.4, 0, 9.4, { yaw: 0 }); put('fence-lite', -2.6, 0, 9.4, { yaw: 0 });
 put('signpost', 0.4, 0, 7.5, { yaw: 160 });
 put('barrel', 3.8, 0, 7.8); put('crate', 4.4, 0, 8.0, { yaw: 50 }); put('lantern', 0.8, 0, 8.7);
 put('banner', 8.4, 0, 8.3, { yaw: 180 });
 put('villager', -2.0, 0, 8.6, { yaw: 90 });
 for (let i = 0; i < 9; i++) put('tall-grass', -9.5 + i * 2.1 + rnd(), 0, 9.3 + (rnd() - 0.5) * 0.4, { yaw: Math.floor(rnd() * 360) });
-for (const [x, z] of [[-7.6, 7.6], [-1.6, 7.5], [1.6, 9.2], [8.6, 7.8]]) put('wildflowers', x, 0, z, { yaw: Math.floor(rnd() * 360) });
-for (const [x, z] of [[-10.6, 8.6], [10.6, 9.0], [-1.0, 9.6], [8.0, 9.6]]) put('bush', x, 0, z, { yaw: Math.floor(rnd() * 360), scale: 0.9 });
+for (const [x, z] of [[-7.6, 7.6], [-1.6, 7.5], [1.6, 9.2], [8.6, 7.8]]) put('wildflowers-lite', x, 0, z, { yaw: Math.floor(rnd() * 360) });
+for (const [x, z] of [[-10.6, 8.6], [10.6, 9.0], [-1.0, 9.6], [8.0, 9.6]]) put('bush-lite', x, 0, z, { yaw: Math.floor(rnd() * 360), scale: 0.9 });
 put('stepping-stone', 7.0, -0.06, 8.0); put('stepping-stone', 7.0, -0.06, 8.7);
 
 // --- backdrop and flanks: pines on the lowland ring -------------------------
@@ -168,7 +168,7 @@ for (let r = 0; r <= 9; r++) {
   }
 }
 for (const [x, z] of [[-10.4, -9.4], [10.4, -9.4], [-10.8, 6.6]]) put('pine-tree', x, 0, z, { scale: 0.65, yaw: Math.floor(rnd() * 360) });
-for (let i = 0; i < 8; i++) put(i % 3 ? 'bush' : 'tall-grass', -10.8 + (i % 2) * 21.6, 0, -8 + i * 2, { yaw: Math.floor(rnd() * 360), scale: 0.8 });
+for (let i = 0; i < 8; i++) put(i % 3 ? 'bush-lite' : 'tall-grass', -10.8 + (i % 2) * 21.6, 0, -8 + i * 2, { yaw: Math.floor(rnd() * 360), scale: 0.8 });
 
 // --- checks and output ---------------------------------------------------------
 const bad = places.filter((p) => Math.abs(p.at[0]) > 12 || Math.abs(p.at[2]) > 10);

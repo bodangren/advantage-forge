@@ -60,10 +60,10 @@ put('lantern', -6, -2.5); put('lantern', 6, -2.5);
 
 // ---- Fountain court -----------------------------------------------------
 put('fountain', 0, 0, { scale: 1.6 });
-for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; put('fountain', Math.cos(a) * 2.6, Math.sin(a) * 2.6, { scale: 0.3 }); }
+for (let i = 0; i < 3; i++) { const a = i * 2 * Math.PI / 3; put('fountain', Math.cos(a) * 2.6, Math.sin(a) * 2.6, { scale: 0.3 }); }
 for (const [x, z] of [[-3.6, -2.6], [3.6, -2.6], [-3.6, 2.6], [3.6, 2.6]]) put('lantern', x, z);
 for (const [x, z] of [[-2.8, 0], [2.8, 0]]) put('statue', x, z, { yaw: x < 0 ? 90 : 270 });
-for (const [x, z] of [[-4.5, -1.5], [4.5, -1.5], [-4.5, 1.5], [4.5, 1.5]]) put('bush', x, z, { scale: 0.8 });
+for (const [x, z] of [[-4.5, -1.5], [4.5, -1.5], [-4.5, 1.5], [4.5, 1.5]]) put('bush-lite', x, z, { scale: 0.8 });
 
 // ---- Hedge gardens ------------------------------------------------------
 for (const [x0, z0, x1, z1] of beds) {

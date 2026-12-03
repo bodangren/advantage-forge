@@ -58,9 +58,9 @@ put('bench', 8.6, -2.9, { yaw: 180 });
 put('willow-tree', 5.2, -4.3, { yaw: 20, scale: 1.0 });
 put('willow-tree', 9.6, -7.0, { yaw: 100, scale: 1.1 });
 put('oak-tree', 6.4, -7.3, { yaw: 40, scale: 0.9 });
-put('bush', 9.4, -5.6, { yaw: 30 });
-put('bush', 6.0, -6.2, { yaw: 80, scale: 0.8 });
-put('bush', 9.8, -1.0, { yaw: 160 });
+put('bush-lite', 9.4, -5.6, { yaw: 30 });
+put('bush-lite', 6.0, -6.2, { yaw: 80, scale: 0.8 });
+put('bush-lite', 9.8, -1.0, { yaw: 160 });
 // ---- camp zone (center)
 put('campfire', 2.0, 1.0, { scale: 1.3 });
 put('fallen-log', 0.6, 1.4, { yaw: 100 });
@@ -71,8 +71,8 @@ put('crate', 1.0, -0.5, { yaw: 25 });
 put('tall-grass', 4.4, 1.0, { yaw: 30 });
 put('rock-cluster', 2.6, 2.5, { yaw: 100 });
 // ---- south meadow (fence, flowers, boulders)
-for (let i = 0; i < 11; i++) put('fence', -10 + i * 1.9 + 1, 8.7, { yaw: 0 });
-for (let i = 0; i < 5; i++) put('fence', 10.6, 5 + i * 1.9 - 0.5, { yaw: 90 });
+for (let i = 0; i < 11; i++) put('fence-lite', -10 + i * 1.9 + 1, 8.7, { yaw: 0 });
+for (let i = 0; i < 5; i++) put('fence-lite', 10.6, 5 + i * 1.9 - 0.5, { yaw: 90 });
 put('boulder', -6.2, 3.4, { yaw: 30 });
 put('boulder', -7.4, 3.8, { yaw: 100, scale: 0.7 });
 put('boulder', -3.4, 6.2, { yaw: 200, scale: 1.1 });
@@ -80,10 +80,10 @@ put('boulder', 9.2, 6.6, { yaw: 70 });
 put('rock-cluster', -8.8, 6.6, { yaw: 10 });
 put('rock-cluster', 4.2, 7.0, { yaw: 150 });
 put('tree-stump', -9.2, 1.2, { yaw: 40 });
-for (let i = 0; i < 18; i++) put('wildflowers', r2(-9.6, 4), r2(-0.6, 7.6), { yaw: yawr() });
+for (let i = 0; i < 18; i++) put('wildflowers-lite', r2(-9.6, 4), r2(-0.6, 7.6), { yaw: yawr() });
 for (let i = 0; i < 16; i++) put('tall-grass', r2(-9.6, 9.6), r2(-0.8, 7.8), { yaw: yawr() });
 // bushes + willows + oaks around edges
-for (const [x, z] of [[-9.4, 8], [-5.6, 8.1], [-1.8, 7.9], [2, 8], [6, 8.1], [9.6, 8.2], [-10.2, 4.6], [-10.2, -1.2], [-9.2, -1], [-5, 0.2], [-2, 4.2], [7.8, 3.8]]) put('bush', x, z, { yaw: yawr(), scale: r2(0.8, 1.15) });
+for (const [x, z] of [[-9.4, 8], [-5.6, 8.1], [-1.8, 7.9], [2, 8], [6, 8.1], [9.6, 8.2], [-10.2, 4.6], [-10.2, -1.2], [-9.2, -1], [-5, 0.2], [-2, 4.2], [7.8, 3.8]]) put('bush-lite', x, z, { yaw: yawr(), scale: r2(0.8, 1.15) });
 put('willow-tree', -9.0, -1.2, { yaw: 60, scale: 1.15 });
 put('willow-tree', -1.6, -1.3 + 0.0, { yaw: 220, scale: 0.9 });
 put('willow-tree', -7.6, 7.0, { yaw: 300 });

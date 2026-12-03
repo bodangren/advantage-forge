@@ -27,8 +27,8 @@ for (const x of STALL_X) {
   put('hay-bale', x - 0.55, -5.35, { yaw: 8 });
   put('bucket', x - 0.5, -4.4, { yaw: x * 20 });
 }
-for (const x of [-1, 1, 3, 5]) put('fence', x, -5.0, { yaw: 90, scale: 1.0 }); // stall dividers
-put('fence', 7.0, -5.0, { yaw: 90 }); // east end rail
+for (const x of [-1, 1, 3, 5]) put('fence-lite', x, -5.0, { yaw: 90, scale: 1.0 }); // stall dividers
+put('fence-lite', 7.0, -5.0, { yaw: 90 }); // east end rail
 put('timber-wall', 7.0, -5.0, { yaw: 270 });
 put('lantern', -2.9, -3.7);
 put('lantern', 3.0, -3.7);
@@ -36,16 +36,16 @@ put('lantern', 3.0, -3.7);
 // --- zone 2: clear central yard, round trough as the focal object, hitching rail ---
 put('well-apron', -0.2, 0.2, { scale: 0.8 });
 put('water-trough', -0.2, 0.2, { scale: 0.8 });
-for (let i = 0; i < 3; i++) put('fence', -2.9 + i * FENCE, -2.4, { yaw: 0 }); // hitching rail
+for (let i = 0; i < 3; i++) put('fence-lite', -2.9 + i * FENCE, -2.4, { yaw: 0 }); // hitching rail
 
 for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; put('stepping-stone', -0.2 + Math.cos(a) * 1.55, 0.2 + Math.sin(a) * 1.55, { yaw: k * 36 }); }
 put('bucket', 0.9, 1.6, { yaw: 30 });
 
 // --- zone 3: paddock (east), rectangular, two horses, mounting block ---
-for (let i = 0; i < 4; i++) put('fence', 7.7, -0.2 + i * 1.8, { yaw: 90 }); // east side
-for (let i = 0; i < 2; i++) put('fence', 4.2 + i * FENCE, -1.1, { yaw: 0 }); // north side
-for (const z of [-0.2, 1.7, 5.2]) put('fence', 3.2, z, { yaw: 90 }); // west side, gate gap z 3..4.4
-for (let i = 0; i < 3; i++) put('fence', 6.6 - i * FENCE, 5.8, { yaw: 0 }); // south side
+for (let i = 0; i < 4; i++) put('fence-lite', 7.7, -0.2 + i * 1.8, { yaw: 90 }); // east side
+for (let i = 0; i < 2; i++) put('fence-lite', 4.2 + i * FENCE, -1.1, { yaw: 0 }); // north side
+for (const z of [-0.2, 1.7, 5.2]) put('fence-lite', 3.2, z, { yaw: 90 }); // west side, gate gap z 3..4.4
+for (let i = 0; i < 3; i++) put('fence-lite', 6.6 - i * FENCE, 5.8, { yaw: 0 }); // south side
 put('horse', 5.6, 1.4, { yaw: 230 });
 put('horse', 4.8, 3.9, { yaw: 40 });
 put('water-trough', 6.7, 4.7, { yaw: 0 });
@@ -63,21 +63,21 @@ put('crate', -4.3, 1.9, { yaw: 60 });
 put('sack', -5.6, 1.5, { yaw: 120 });
 put('sack', -6.0, 2.0, { yaw: 40 });
 put('signpost', -2.2, 5.2, { yaw: 20 });
-for (let i = 0; i < 3; i++) put('fence', -7.9, 1.0 + i * 1.8, { yaw: 90 });
-for (let i = 0; i < 2; i++) put('fence', -7.9, -1.5 - i * 1.8, { yaw: 90 }); // west rail north
+for (let i = 0; i < 3; i++) put('fence-lite', -7.9, 1.0 + i * 1.8, { yaw: 90 });
+for (let i = 0; i < 2; i++) put('fence-lite', -7.9, -1.5 - i * 1.8, { yaw: 90 }); // west rail north
 // hay store against the barn's south wall
 for (const [x, z] of [[-6.6, -1.4], [-5.6, -1.4], [-4.6, -1.4]]) put('hay-bale', x, z, { yaw: 5 });
 for (const [x, z] of [[-6.1, -1.4], [-5.1, -1.4]]) put('hay-bale', x, z, { yaw: 5, y: 0.62 });
 put('villager', 1.6, -3.0, { yaw: 160 });
 
 // --- edge dressing ---
-for (const [x, z] of [[-3.0, -1.2], [-3.9, -0.2], [-4.2, 0.6]]) put('bush', x, z, { yaw: x * 33, scale: 0.8 });
+for (const [x, z] of [[-3.0, -1.2], [-3.9, -0.2], [-4.2, 0.6]]) put('bush-lite', x, z, { yaw: x * 33, scale: 0.8 });
 put('barrel', -3.3, 2.6, { yaw: 50 });
 put('sack', -3.6, 3.0, { yaw: 90 });
 put('crate', -6.9, 4.5, { yaw: 80 });
 put('barrel', -2.0, 4.2, { yaw: 10 });
 put('oak-tree', -7.3, 5.2, { yaw: 20, scale: 0.55 });
-for (const [x, z] of [[7.5, -3.0], [7.6, -5.6], [-2.8, 5.6], [-0.8, 5.6], [1.4, 5.6], [-7.5, -0.2]]) put('bush', x, z, { yaw: x * 40 });
+for (const [x, z] of [[7.5, -3.0], [7.6, -5.6], [-2.8, 5.6], [-0.8, 5.6], [1.4, 5.6], [-7.5, -0.2]]) put('bush-lite', x, z, { yaw: x * 40 });
 for (const [x, z] of [[2.2, 5.5]]) put('oak-tree', x, z, { yaw: 90, scale: 0.5 });
 
 const num = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));

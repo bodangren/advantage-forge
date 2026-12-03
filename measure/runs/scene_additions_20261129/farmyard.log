@@ -1,0 +1,33 @@
+# Farmyard — Phase 2 task 3 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Fable Chibi Quest top 5 addition 3.
+- Rules held: no Thai text, no avatar or student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Pens and animals | Fable Chibi Quest addition 3 | reuse built fence, cow, sheep, goat, pig, chicken, dog, cat |
+| Vegetable garden | Fable addition 3 | reuse built garden-bed, cabbage, carrot, pumpkin |
+| Pond | Fable addition 3 | reuse built pond and duck |
+| Farm landmarks | built, unused | reuse farmhouse, greenhouse, hay-bale, signpost |
+| New assets | none | every component was already built |
+
+Generator: `scripts/design-quest-farm.mjs` writes `scenes/maps/quest-farmyard.ts` and
+`docs/quest-farmyard.md`.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-quest-farm.mjs` | 0 | 200 places |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/farm/farm.png` (1200x800, az 25, el 50, dist 36).
+  Two pens with all eight built animals, the countable garden row, the pond with its duck, and the
+  farmhouse and greenhouse all read. No avatar, face, text, or royal image.

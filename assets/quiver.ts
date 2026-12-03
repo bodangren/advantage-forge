@@ -51,6 +51,7 @@ export default defineAsset({
   detail: 0.012,
   reference: 'docs/item-mockups/quiver-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'back', fitScale: 2, origin: [0, 0.581, -0.05], rotate: [0, 180, 0], offset: [0.06, 0.05, -0.12] },
 
   build(k) {
     // ------------------------------------------------------------------ body

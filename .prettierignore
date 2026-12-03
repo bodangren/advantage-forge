@@ -3,6 +3,8 @@ node_modules/
 reference-designs/
 pnpm-lock.yaml
 docs/
+# the registry uses *Link: ...* markers that Prettier rewrites and the doctor reads
+measure/tracks.md
 # verbatim copies of APK sources (double quotes kept on purpose)
 src/apk3d/contracts/apk.ts
 src/apk3d/contracts/briefing.ts

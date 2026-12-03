@@ -1,0 +1,41 @@
+{
+  "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "family": "nvidia",
+  "red_family": "not applicable (no code)",
+  "green_family": "not applicable (no code)",
+  "asset_path": "assets/sprout-dad-kim.ts",
+  "asset_commit": "3cd8582a1cd6a5d0c5a154e84d87f2d7fb29de98",
+  "asset_sha256": "153afe9c322220683d0384fc337d3bca8b727b7087e43f2e81281064675f23c4",
+  "base_path": "assets/parts/humanoid-kim.ts",
+  "base_commit": "41458a54a0282af2e062a1ed8a213f71856d7a40",
+  "base_sha256": "769a80a9b3f5c30ec2fb6a10691b022aafa4b840180f99b054fd39b41b45e268",
+  "delivered_glb_path": "out/sprout-dad-kim/sprout-dad-kim.glb",
+  "delivered_glb_sha256": "896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61",
+  "cutout_path": "out/chibi-sprouts/redesign/cutout/sprout-dad-kim/front.png",
+  "cutout_sha256": "3522ad0916cdc44e6b59a4117cef5f03d672333f31ddfe4213d7db3b68877843",
+  "cutout_identity": 9,
+  "cutout_proportion": 8,
+  "cutout_comment": "The cut-out reads as Dad with the red plaid shirt, white tee, jeans and boots; the face is stylized differently from the drawing with rectangular brows and a wide flat face, and the hair is blockier and flatter than the drawing.",
+  "sprite_preview_path": "out/sprout-dad-kim/sprites/preview.png",
+  "sprite_preview_sha256": "2e8919c7080d1b2b46108fca63393b4ed3c408ee230b496f12f713f220735748",
+  "sprite_metrics_path": "out/sprout-dad-kim/sprites/idle/metrics.json",
+  "sprite_metrics_sha256": "d9faf96eb7b05ffb52f9f3c2303a35b4b68a9c5b7561ad9224aae19b5dab9ee7",
+  "sprite_identity": 8.5,
+  "sprite_proportion": 8,
+  "sprite_face_reads": 7.5,
+  "sprite_comment": "The 128 px sprite keeps Dad's identity and proportion, but the face details are small and barely legible at 128 px.",
+  "round": 1,
+  "verdict": "pass",
+  "pass_line": 7.5,
+  "judged_at": "2026-11-27",
+  "judged_inputs": [
+    "out/chibi-sprouts/redesign/cutout/sprout-dad-kim/front.png",
+    "out/sprout-dad-kim/sprites/preview.png"
+  ],
+  "faults": [
+    "sprite face details small and barely legible at 128 px",
+    "cut-out face stylized differently from the drawing (rectangular brows, wide flat face)",
+    "hair blocky and flat compared with the drawing"
+  ],
+  "note": "The judge read the cut-out front.png and the static sprite preview.png only. The hands are the base slab and hold nothing, so they are not a fault. Round 1 is the only round. Every score is 7.5 or more, so the verdict is pass."
+}

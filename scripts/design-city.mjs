@@ -41,15 +41,15 @@ put('market-tent', -3.5, 0.5, { yaw: 90 }); put('market-tent', 3.6, 0.8, { yaw: 
 put('market-tent', -3.0, 4.2, { yaw: 180 }); put('market-tent', 3.2, -3.4, { yaw: 0 });
 put('market-cart', 2.2, 3.6, { yaw: 30 }); put('market-cart', -2.2, -2, { yaw: 200 });
 put('market-cart', 7.5, 0.8, { yaw: 90 }); put('market-cart', -7.5, -0.8, { yaw: 270 });
-put('well', 7, -5, { yaw: 20 });
+put('well-lite', 7, -5, { yaw: 20 });
 put('bench', -1.5, 5.2, { yaw: 180 }); put('bench', 1.5, -5.4, { yaw: 0 });
 for (const [x, z] of [[-1.2, -6], [1.2, -6], [-1.2, 8], [1.2, 8], [-6.5, 1.6], [6.5, -1.6]]) put('lantern', x, z);
 put('banner', -5, -5.6); put('banner', 5, -5.6); put('banner', -1.8, 9.6); put('banner', 1.8, 9.6);
 // dressing
 for (const [a, x, z, y] of [['barrel', -9, -6.4, 0], ['barrel', -8.4, -6.8, 40], ['crate', 8.6, -6.6, 15], ['crate', 9.2, -6.2, 70],
   ['barrel', 8.8, 6.4, 0], ['crate', -8.8, 7, 30], ['sack', -9, 3.6, 0], ['sack', 8.8, 3.4, 90], ['hay-bale', 9, 8.2, 20],
-  ['barrel', -6.2, 7.8, 0], ['crate', 6.4, 7.8, 50], ['bush', -9.4, -1.8, 0], ['bush', 9.4, -1.8, 90], ['bush', -6, 6.4, 0],
-  ['bush', 6.2, 5.6, 40], ['signpost', 2.2, 7.4, 180], ['bench', -8.4, 1.8, 90], ['bench', 8.4, -1.4, 270],
+  ['barrel', -6.2, 7.8, 0], ['crate', 6.4, 7.8, 50], ['bush-lite', -9.4, -1.8, 0], ['bush-lite', 9.4, -1.8, 90], ['bush-lite', -6, 6.4, 0],
+  ['bush-lite', 6.2, 5.6, 40], ['signpost', 2.2, 7.4, 180], ['bench', -8.4, 1.8, 90], ['bench', 8.4, -1.4, 270],
   ['shop-stall', -6.4, -3, 0], ['shop-stall', 6.4, 3.4, 180], ['torch-sconce', -2, 10.2, 0]]) put(a, x, z, { yaw: y });
 for (const x of [-12.6, 12.6]) for (const z of [-11, 11]) put('oak-tree', x, z, { scale: 0.7 });
 

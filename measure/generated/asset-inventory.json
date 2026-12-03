@@ -9625,9 +9625,9 @@
     }
   ],
   "asset_source_coverage": {
-    "listed": 1087,
+    "listed": 1126,
     "catalog_matched": 809,
-    "off_catalog": 278
+    "off_catalog": 317
   },
   "asset_sources": [
     {
@@ -10242,6 +10242,11 @@
       "catalog_source_ids": []
     },
     {
+      "id": "bookcase-lite",
+      "source_path": "assets/bookcase-lite.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "bookcase",
       "source_path": "assets/bookcase.ts",
       "catalog_source_ids": [
@@ -10373,6 +10378,21 @@
       "catalog_source_ids": []
     },
     {
+      "id": "bt-towel-rack",
+      "source_path": "assets/bt-towel-rack.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "bt-towel-stack",
+      "source_path": "assets/bt-towel-stack.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "bt-wash-basin",
+      "source_path": "assets/bt-wash-basin.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "bucket",
       "source_path": "assets/bucket.ts",
       "catalog_source_ids": [
@@ -10392,6 +10412,11 @@
       "catalog_source_ids": [
         "props/furniture/bunk-bed"
       ]
+    },
+    {
+      "id": "bush-lite",
+      "source_path": "assets/bush-lite.ts",
+      "catalog_source_ids": []
     },
     {
       "id": "bush",
@@ -11699,6 +11724,11 @@
       "catalog_source_ids": [
         "items/crafting/feather"
       ]
+    },
+    {
+      "id": "fence-lite",
+      "source_path": "assets/fence-lite.ts",
+      "catalog_source_ids": []
     },
     {
       "id": "fence",
@@ -14182,6 +14212,11 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-sky",
+      "source_path": "assets/parts/storytime-sky.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "swashbuckler-bandana",
       "source_path": "assets/parts/swashbuckler-bandana.ts",
       "catalog_source_ids": []
@@ -14544,6 +14579,11 @@
     {
       "id": "quench-tub",
       "source_path": "assets/quench-tub.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "quest-bandstand",
+      "source_path": "assets/quest-bandstand.ts",
       "catalog_source_ids": []
     },
     {
@@ -15755,6 +15795,11 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-backdrop-day",
+      "source_path": "assets/storytime-backdrop-day.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-bird",
       "source_path": "assets/storytime-bird.ts",
       "catalog_source_ids": []
@@ -15762,6 +15807,11 @@
     {
       "id": "storytime-block-box",
       "source_path": "assets/storytime-block-box.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-bus-shelter",
+      "source_path": "assets/storytime-bus-shelter.ts",
       "catalog_source_ids": []
     },
     {
@@ -15775,8 +15825,18 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-ceiling-fan",
+      "source_path": "assets/storytime-ceiling-fan.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-child-cup",
       "source_path": "assets/storytime-child-cup.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-cork-board",
+      "source_path": "assets/storytime-cork-board.ts",
       "catalog_source_ids": []
     },
     {
@@ -15785,8 +15845,33 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-curb",
+      "source_path": "assets/storytime-curb.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-day-window",
+      "source_path": "assets/storytime-day-window.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-dressup-corner",
+      "source_path": "assets/storytime-dressup-corner.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-exam-couch",
+      "source_path": "assets/storytime-exam-couch.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-first-aid-box",
       "source_path": "assets/storytime-first-aid-box.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-flag-pole",
+      "source_path": "assets/storytime-flag-pole.ts",
       "catalog_source_ids": []
     },
     {
@@ -15795,13 +15880,48 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-handwash-basin",
+      "source_path": "assets/storytime-handwash-basin.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-hill-line",
+      "source_path": "assets/storytime-hill-line.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-louvre-window",
+      "source_path": "assets/storytime-louvre-window.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-low-branch",
       "source_path": "assets/storytime-low-branch.ts",
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-low-chair",
+      "source_path": "assets/storytime-low-chair.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-low-desk",
+      "source_path": "assets/storytime-low-desk.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-low-shelf",
+      "source_path": "assets/storytime-low-shelf.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-low-table",
       "source_path": "assets/storytime-low-table.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-moon",
+      "source_path": "assets/storytime-moon.ts",
       "catalog_source_ids": []
     },
     {
@@ -15820,8 +15940,23 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-pastel-wall",
+      "source_path": "assets/storytime-pastel-wall.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-picture-book",
       "source_path": "assets/storytime-picture-book.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-rain",
+      "source_path": "assets/storytime-rain.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-room-floor",
+      "source_path": "assets/storytime-room-floor.ts",
       "catalog_source_ids": []
     },
     {
@@ -15840,13 +15975,63 @@
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-school-gate",
+      "source_path": "assets/storytime-school-gate.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-sky-day",
+      "source_path": "assets/storytime-sky-day.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-sky-night",
+      "source_path": "assets/storytime-sky-night.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-sky-overcast",
+      "source_path": "assets/storytime-sky-overcast.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-soap",
+      "source_path": "assets/storytime-soap.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-stars",
+      "source_path": "assets/storytime-stars.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-street-ground",
+      "source_path": "assets/storytime-street-ground.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-sun-hat",
       "source_path": "assets/storytime-sun-hat.ts",
       "catalog_source_ids": []
     },
     {
+      "id": "storytime-sun-patch",
+      "source_path": "assets/storytime-sun-patch.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-tap",
+      "source_path": "assets/storytime-tap.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "storytime-wall-hook",
       "source_path": "assets/storytime-wall-hook.ts",
+      "catalog_source_ids": []
+    },
+    {
+      "id": "storytime-whiteboard",
+      "source_path": "assets/storytime-whiteboard.ts",
       "catalog_source_ids": []
     },
     {
@@ -16473,6 +16658,11 @@
       "catalog_source_ids": []
     },
     {
+      "id": "well-lite",
+      "source_path": "assets/well-lite.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "well",
       "source_path": "assets/well.ts",
       "catalog_source_ids": [
@@ -16520,6 +16710,11 @@
       "catalog_source_ids": [
         "enemies/undead/wight"
       ]
+    },
+    {
+      "id": "wildflowers-lite",
+      "source_path": "assets/wildflowers-lite.ts",
+      "catalog_source_ids": []
     },
     {
       "id": "wildflowers",
@@ -17077,6 +17272,31 @@
       "source_present": true
     },
     {
+      "id": "quest-farmyard",
+      "source_path": "scenes/maps/quest-farmyard.ts",
+      "source_present": true
+    },
+    {
+      "id": "quest-healer-clinic",
+      "source_path": "scenes/maps/quest-healer-clinic.ts",
+      "source_present": true
+    },
+    {
+      "id": "quest-hero-home",
+      "source_path": "scenes/maps/quest-hero-home.ts",
+      "source_present": true
+    },
+    {
+      "id": "quest-village-green",
+      "source_path": "scenes/maps/quest-village-green.ts",
+      "source_present": true
+    },
+    {
+      "id": "quest-world-hub",
+      "source_path": "scenes/maps/quest-world-hub.ts",
+      "source_present": true
+    },
+    {
       "id": "riverbank",
       "source_path": "scenes/maps/riverbank.ts",
       "source_present": true
@@ -17109,6 +17329,46 @@
     {
       "id": "stable",
       "source_path": "scenes/maps/stable.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-handwash",
+      "source_path": "scenes/maps/storytime-handwash.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-kindergarten",
+      "source_path": "scenes/maps/storytime-kindergarten.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-school-health",
+      "source_path": "scenes/maps/storytime-school-health.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-school-street",
+      "source_path": "scenes/maps/storytime-school-street.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-sky-cloudy",
+      "source_path": "scenes/maps/storytime-sky-cloudy.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-sky-night",
+      "source_path": "scenes/maps/storytime-sky-night.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-sky-rainy",
+      "source_path": "scenes/maps/storytime-sky-rainy.ts",
+      "source_present": true
+    },
+    {
+      "id": "storytime-sky-sunny",
+      "source_path": "scenes/maps/storytime-sky-sunny.ts",
       "source_present": true
     },
     {
@@ -19402,7 +19662,27 @@
       "source_present": true
     },
     {
+      "source_path": "src/scene/arrival.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/scene/flame-lights.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/scene/key-light.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/scene/main.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/scene/phone-preset.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/scene/sign-language.ts",
       "source_present": true
     },
     {
@@ -19471,6 +19751,10 @@
     },
     {
       "source_path": "src/song/main.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/song/room-filter.ts",
       "source_present": true
     },
     {

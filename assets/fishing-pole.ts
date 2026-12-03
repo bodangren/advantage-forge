@@ -25,6 +25,7 @@ export default defineAsset({
   detail: 0.004,
   reference: 'docs/item-mockups/fishing-pole-mock.jpg',
   texture: { size: 512 },
+  equip: { slot: 'mainhand', fitScale: 2.2222, origin: [0, 0.5, 0], offset: [0, 0.02, 0], twoHanded: true, displayOnly: ['line', 'float', 'floatcap', 'hook'] },
 
   build(k) {
     // Local frame: cane along +Y from the origin, then leaned and placed.

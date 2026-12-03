@@ -30,6 +30,7 @@ export default defineAsset({
   detail: 0.004,
   reference: 'docs/item-mockups/scroll-mock.jpg',
   texture: { size: 512 },
+  equip: { slot: 'offhand', frame: 'body', origin: [0, 0.04, 0], rotate: [0, 90, 0], fitScale: 2.2222, offset: [0.05, 0, 0] },
 
   build(k) {
     const roll = sdf.cylinder(R, L, 0.006).rotateZ(90).at(0, R, 0);

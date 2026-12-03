@@ -1,0 +1,42 @@
+{
+  "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "family": "nvidia",
+  "red_family": "not applicable (no code)",
+  "green_family": "not applicable (no code)",
+  "asset_path": "assets/sprout-lily-kim.ts",
+  "asset_commit": "fc22048b17dd02d31169ff192071293ee571ab3e",
+  "asset_sha256": "2b3680912cb7f2507791e16391d86ffac04ed132da5f1ea89f01ffda98b0f059",
+  "base_path": "assets/parts/humanoid-kim-child.ts",
+  "base_commit": "1e1d3ab7a13445f9c58f129521c03a400310ea4c",
+  "base_sha256": "415e0a9b920b656880363e1a49693ec7e627c8242c5e449d3873e97c96d3a905",
+  "delivered_glb_path": "out/sprout-lily-kim/sprout-lily-kim.glb",
+  "delivered_glb_sha256": "fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d",
+  "cutout_path": "out/chibi-sprouts/redesign/cutout/sprout-lily-kim/front.png",
+  "cutout_sha256": "7fdcea6f43b7426b1a6624b8aadaaa705cd5842c8bc7c1f332a37201fc7432ae",
+  "cutout_identity": 9,
+  "cutout_proportion": 9,
+  "cutout_comment": "The cut-out reads as Lily with the brown bob and bangs, blue shirt with white collar, red pleated skirt, white socks, red shoes, freckles and big eyes; it matches the drawing's identity and child proportions well.",
+  "sprite_preview_path": "out/sprout-lily-kim/sprites/preview.png",
+  "sprite_preview_sha256": "d3993845d7890a76879071a671541ef984faa668448a28572548a54b5bf99468",
+  "sprite_metrics_path": "out/sprout-lily-kim/sprites/idle/metrics.json",
+  "sprite_metrics_sha256": "cabc6c64520f5917fc66e1aadab38d219d008a541f037a6891b4a92c155b7e7e",
+  "sprite_identity": 9,
+  "sprite_proportion": 8.5,
+  "sprite_face_reads": 7.5,
+  "sprite_comment": "The 128 px sprite keeps Lily's identity and child proportion across all 8 directions, but the face details are small and the brows are barely legible at 128 px.",
+  "round": 1,
+  "verdict": "pass",
+  "pass_line": 7.5,
+  "judged_at": "2026-11-27T22:31:41Z",
+  "audited_head_sha": "f9fa7583d7b4355aac6649c6ae672345cceffad5",
+  "judged_inputs": [
+    "out/chibi-sprouts/redesign/cutout/sprout-lily-kim/front.png",
+    "out/sprout-lily-kim/sprites/preview.png"
+  ],
+  "faults": [
+    "sprite face details small and brows barely legible at 128 px",
+    "cut-out face stylized differently from the drawing (simpler brows, less detailed eyes)",
+    "shoes in the cut-out are slip-on with white toes while the drawing shows lace-up sneakers"
+  ],
+  "note": "The judge read the cut-out front.png and the static sprite preview.png only, against docs/sprout-mockups/lily.jpg. Lily's sprite metrics in the production result: size 128, clip \"idle\", 8 directions, 8 frames, pivot [64,108]; the foot-row line was accepted under PM decision 1 (9 px at 900 ppm). The asset sha256 and base sha256 were verified against git and match exactly. Round 1 is the only round. Every score is 7.5 or more, so the verdict is pass."
+}

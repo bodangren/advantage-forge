@@ -50,7 +50,7 @@ put('guard', -1.3, 0.9, { yaw: 0 });
 put('guard', 1.3, 0.9, { yaw: 0 });
 put('guard', 1.2, -4.9, { yaw: 180 });
 put('guard', -1.2, -4.9, { yaw: 180 });
-put('knight', 0, -5.8, { yaw: 180, scale: 0.9 });
+put('knight', 0, -5.8, { yaw: 180 });
 // guard post story (east bank)
 put('guard-post', 5.5, 2.5, { yaw: 0 });
 put('barrel', 4.3, 1.5);
@@ -78,12 +78,12 @@ put('lantern', 2.4, -5.3);
 // west bank dressing: orchard-less field edge
 put('boulder', -6.4, 1.0, { yaw: 40 });
 put('rock-cluster', -7.8, 2.4, { yaw: 120 });
-put('wildflowers', -5, 3.6);
-put('wildflowers', -3.2, 5, { yaw: 100 });
+put('wildflowers-lite', -5, 3.6);
+put('wildflowers-lite', -3.2, 5, { yaw: 100 });
 put('tall-grass', -7, 4.2);
 put('tall-grass', -4.6, 5.6, { yaw: 90 });
 put('tall-grass', 4.6, 5.4, { yaw: 40 });
-put('wildflowers', 3.8, 4.5, { yaw: 200 });
+put('wildflowers-lite', 3.8, 4.5, { yaw: 200 });
 // moat rocks (in and along the water)
 for (const [x, z, y, s] of [[-5.5, -2, -0.05, 1], [-3.8, -1.6, -0.05, 0.8], [4.2, -2.2, -0.05, 0.9], [6.4, -1.9, -0.05, 1], [-7.9, -2.1, -0.05, 0.8], [8, -2, -0.05, 0.8]]) put('rock-cluster', x, z, { y, yaw: x * 20, scale: s });
 for (const [x, z] of [[-9.2, 0.5], [-7.4, 0.6], [-5.2, 0.5], [-3.6, 0.7], [3.6, 0.7], [5.4, 0.5], [7.3, 0.6], [9.2, 0.5]]) put(x % 2 ? 'boulder' : 'rock-cluster', x, z, { yaw: x * 31, scale: 0.85 });
@@ -92,7 +92,7 @@ put('reeds', 8.6, -0.6, { yaw: 160 });
 put('reeds', -2.8, -0.4, { yaw: 60 });
 put('reeds', 2.8, -0.4, { yaw: 220 });
 // bushes: edge dressing
-for (const [x, z] of [[-9.2, 3.4], [-8.6, 1.6], [-6.8, 5.6], [-2.8, 5.6], [-1.6, 5.6], [1.6, 5.6], [2.8, 5.6], [6.8, 5.6], [9.2, 3.4], [9.0, 1.6], [-8.6, -6], [8.8, -3]]) put('bush', x, z, { yaw: x * 37, scale: 0.85 });
+for (const [x, z] of [[-9.2, 3.4], [-8.6, 1.6], [-6.8, 5.6], [-2.8, 5.6], [-1.6, 5.6], [1.6, 5.6], [2.8, 5.6], [6.8, 5.6], [9.2, 3.4], [9.0, 1.6], [-8.6, -6], [8.8, -3]]) put('bush-lite', x, z, { yaw: x * 37, scale: 0.85 });
 
 // ASCII map
 const rows = [];

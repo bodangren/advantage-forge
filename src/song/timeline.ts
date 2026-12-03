@@ -127,6 +127,36 @@ export interface Stage {
   backdrop?: 'white';
 }
 
+const LESSON_MAPS = new Set(['meadow', 'grassland', 'lake-shore']);
+const LESSON_PROPS: Record<string, { width: number; height: number; centerY: number; ground: boolean }> = {
+  sun: { width: 0.666, height: 0.699, centerY: 0.35, ground: false },
+  cloud: { width: 0.56, height: 0.25, centerY: 0.125, ground: false },
+  kite: { width: 0.359, height: 0.93, centerY: 0.4645, ground: false },
+  duck: { width: 0.196, height: 0.3, centerY: 0.15, ground: true },
+  ball: { width: 0.16, height: 0.16, centerY: 0.08, ground: true },
+};
+
+/** Replace an outdoor lesson card with its built 3D prop. Classroom cards stay flat. */
+export function lessonPropForPicture(map: string, picture: Picture): Prop | null {
+  if (!LESSON_MAPS.has(map)) return null;
+  const file = picture.file.split('/').pop() ?? '';
+  const asset = file.replace(/\.[^.]+$/, '');
+  const shape = LESSON_PROPS[asset];
+  if (!shape) return null;
+  const scale = picture.w / (shape.ground ? shape.height : shape.width);
+  return {
+    asset,
+    x: picture.x,
+    z: picture.z,
+    y: shape.ground ? 0 : picture.y - shape.centerY * scale,
+    yaw: picture.yaw ?? 0,
+    scale,
+    ...(picture.from !== undefined ? { from: picture.from } : {}),
+    ...(picture.to !== undefined ? { to: picture.to } : {}),
+    ...(asset === 'duck' ? { clip: map === 'meadow' ? 'walk' : 'idle' } : {}),
+  };
+}
+
 export interface Cue {
   t: number;
   clip: string;
@@ -361,18 +391,21 @@ export function buildTimeline(spec: Spec, stage: Stage): Timeline {
     const camera = [...(def.camera?.length ? def.camera : defaultCamera)].sort((a, b) => a.at - b.at);
     const portraitKeys = def.cameraPortrait?.length ? def.cameraPortrait : camera;
     const span = <T extends { from?: number; to?: number }>(p: T): { from: number; to: number } => ({ from: Math.max(from, p.from ?? from), to: Math.min(to, p.to ?? to) });
-    const props: PropTrack[] = (def.props ?? []).flatMap((p) => {
+    const pictureDefs = def.pictures ?? [];
+    const lessonProps = pictureDefs.map((p) => lessonPropForPicture(map, p)).filter((p): p is Prop => p !== null);
+    const props: PropTrack[] = [...(def.props ?? []), ...lessonProps].flatMap((p) => {
       const { from: f, to: e } = span(p);
       if (e <= f) return [];
-      const base: PropTrack = { asset: p.asset, x: p.x ?? 0, z: p.z ?? 0, y: p.y ?? 0, yaw: p.yaw ?? 0, scale: p.scale ?? 1, from: f, to: e, ...(p.clip ? { clip: p.clip } : {}) };
+      const asset = map === 'classroom' && p.asset === 'notice-board' ? 'storytime-cork-board' : p.asset;
+      const base: PropTrack = { asset, x: p.x ?? 0, z: p.z ?? 0, y: p.y ?? 0, yaw: p.yaw ?? 0, scale: p.scale ?? 1, from: f, to: e, ...(p.clip ? { clip: p.clip } : {}) };
       if (p.held) {
-        if (!ids.includes(p.held)) warnings.push(`prop ${p.asset}: no actor "${p.held}" holds it; placed on the ground`);
+        if (!ids.includes(p.held)) warnings.push(`prop ${asset}: no actor "${p.held}" holds it; placed on the ground`);
         else base.held = { actor: p.held, hand: p.hand ?? 'R', ...(p.bone ? { bone: p.bone } : {}), offset: p.offset ?? [0, 0, 0], rotate: p.rotate ?? [0, 0, 0] };
       }
       const n = Math.max(1, Math.round(p.count ?? 1));
       return Array.from({ length: n }, (_, k) => ({ ...base, x: base.x + k * (p.spacing ?? 0.4) }));
     });
-    const pictures: PictureTrack[] = (def.pictures ?? []).flatMap((p) => {
+    const pictures: PictureTrack[] = pictureDefs.filter((p) => lessonPropForPicture(map, p) === null).flatMap((p) => {
       const { from: f, to: e } = span(p);
       if (e <= f) return [];
       return [{ file: p.file, x: p.x, y: p.y, z: p.z, w: p.w, ...(p.h ? { h: p.h } : {}), yaw: p.yaw ?? 0, from: f, to: e, card: p.card ?? false, unlit: p.unlit ?? false }];

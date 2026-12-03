@@ -120,7 +120,7 @@ export function villagePlaces(): Place[] {
   const places: Place[] = [...ground()];
 
   // Market square: the well, lanterns at the corners, two stalls on the north side.
-  places.push(prop('well', -2.6, -1.4, 0));
+  places.push(prop('well-lite', -2.6, -1.4, 0));
   for (const [x, z] of [
     [-4.7, -4.7],
     [4.7, -4.7],
@@ -207,8 +207,8 @@ export function villagePlaces(): Place[] {
   places.push(prop('blacksmith', 3.0, -1.9, 160));
 
   for (const [x, z, asset, yaw, scale] of TREES) places.push(prop(asset, x, z, yaw, 0, scale));
-  for (const [x, z, yaw] of BUSHES) places.push(prop('bush', x, z, yaw));
-  for (const [x, z] of FLOWERS) places.push(prop('wildflowers', x, z, (x * 40 + z * 20) % 360));
+  for (const [x, z, yaw] of BUSHES) places.push(prop('bush-lite', x, z, yaw));
+  for (const [x, z] of FLOWERS) places.push(prop('wildflowers-lite', x, z, (x * 40 + z * 20) % 360));
   places.push(prop('rock-cluster', -15.0, -10.6, 70));
   places.push(prop('rock-cluster', 15.2, 11.2, 280));
   places.push(prop('fallen-log', 13.8, -10.8, 35));
@@ -285,7 +285,7 @@ function fenceSide(x0: number, z0: number, x1: number, z1: number, open: boolean
     const count = Math.max(1, Math.round(run / 1.8));
     for (let i = 0; i < count; i++) {
       const t = (start + ((i + 0.5) / count) * run) / len;
-      places.push(prop('fence', x0 + dx * t, z0 + dz * t, yaw));
+      places.push(prop('fence-lite', x0 + dx * t, z0 + dz * t, yaw));
     }
   }
   return places;

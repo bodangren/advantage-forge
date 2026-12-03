@@ -24,6 +24,7 @@ export default defineAsset({
   detail: 0.0045,
   reference: 'docs/item-mockups/amulet-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'chest', fitScale: 2, origin: [0, 0.373, 0], offset: [0, 0.3, 0.12] },
 
   build(k) {
     const diamond = sdf.extrude(profile.rect([0.14, 0.14], 0.02), T, 0.015).rotateZ(45);

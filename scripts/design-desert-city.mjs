@@ -76,7 +76,7 @@ put('rug', -8.4, 1.4); put('rug', -3.9, 9.8);
 
 // --- caravan yard by the gate (east of the street) ---
 put('sand-dune', 4, 9, { scale: 0.8, yaw: 20 });
-put('well', 7.6, 2.6, { scale: 0.8 });
+put('well-lite', 7.6, 2.6, { scale: 0.8 });
 put('barrel', 8.6, 3.4);
 
 // --- edge dressing: palms, cacti, lanterns ---

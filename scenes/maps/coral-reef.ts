@@ -799,7 +799,7 @@ export function places(): Place[] {
       "at": [
         -8.9,
         0,
-        -6.75
+        -6.7
       ],
       "scale": 0.7722675809507573
     },
@@ -808,7 +808,7 @@ export function places(): Place[] {
       "at": [
         -8.9,
         0,
-        -6
+        -5.7
       ],
       "yaw": 104,
       "scale": 0.9052754617320725
@@ -816,9 +816,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -8.9,
+        -8.7,
         0,
-        -5.25
+        -6.9
       ],
       "yaw": 262,
       "scale": 0.4065428608593265
@@ -826,7 +826,7 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -8.75,
+        -7.7,
         0,
         -6.9
       ],
@@ -836,7 +836,7 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -8,
+        -6.7,
         0,
         -6.9
       ],
@@ -846,7 +846,7 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -7.25,
+        -5.7,
         0,
         -6.9
       ],
@@ -856,9 +856,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -6.75,
+        -3.1,
         0,
-        -6.9
+        -6.7
       ],
       "yaw": 293,
       "scale": 0.348400954738446
@@ -866,9 +866,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -6,
+        -3.1,
         0,
-        -6.9
+        -5.7
       ],
       "yaw": 134,
       "scale": 0.8831605413384551
@@ -876,7 +876,7 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -5.25,
+        -4.7,
         0,
         -6.9
       ],
@@ -886,9 +886,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -3.1,
+        -3.7,
         0,
-        -6.75
+        -6.9
       ],
       "yaw": 246,
       "scale": 1.0339478313149641
@@ -896,9 +896,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -3.1,
+        6.9,
         0,
-        -6
+        -6.7
       ],
       "yaw": 331,
       "scale": 0.46148179730469446
@@ -906,9 +906,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -3.1,
+        6.9,
         0,
-        -5.25
+        -5.7
       ],
       "yaw": 44,
       "scale": 0.8052221852379023
@@ -916,9 +916,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -4.75,
+        5.1,
         0,
-        -6.9
+        -6.7
       ],
       "yaw": 331,
       "scale": 0.6909755050861163
@@ -926,9 +926,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -4,
+        5.1,
         0,
-        -6.9
+        -5.7
       ],
       "yaw": 231,
       "scale": 1.0887163680459915
@@ -936,7 +936,7 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -3.25,
+        5.3,
         0,
         -6.9
       ],
@@ -946,9 +946,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        6.9,
+        6.3,
         0,
-        -6.75
+        -6.9
       ],
       "yaw": 134,
       "scale": 0.734154511119311
@@ -956,9 +956,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        6.9,
+        -8.9,
         0,
-        -6
+        -4.7
       ],
       "yaw": 301,
       "scale": 0.5662880585837589
@@ -966,9 +966,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        6.9,
+        -8.9,
         0,
-        -5.25
+        -3.7
       ],
       "yaw": 55,
       "scale": 0.9488197914552037
@@ -976,9 +976,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        5.1,
+        -3.1,
         0,
-        -6.75
+        -4.7
       ],
       "yaw": 154,
       "scale": 0.3589746803319895
@@ -986,9 +986,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        5.1,
+        -3.1,
         0,
-        -6
+        -3.7
       ],
       "yaw": 336,
       "scale": 0.8229482780317535
@@ -996,9 +996,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        5.1,
+        1.1,
         0,
-        -5.25
+        -4.7
       ],
       "yaw": 262,
       "scale": 0.7572482012246029
@@ -1006,9 +1006,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        5.25,
+        1.1,
         0,
-        -6.9
+        -3.7
       ],
       "yaw": 21,
       "scale": 0.9367454224437222
@@ -1016,9 +1016,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        6,
+        1.3,
         0,
-        -6.9
+        -4.9
       ],
       "yaw": 201,
       "scale": 0.40176023612812173
@@ -1026,9 +1026,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        6.75,
+        2.3,
         0,
-        -6.9
+        -4.9
       ],
       "yaw": 151,
       "scale": 0.6771799600111227
@@ -1036,9 +1036,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -8.9,
+        3.3,
         0,
-        -4.75
+        -4.9
       ],
       "yaw": 326,
       "scale": 0.46920794384517145
@@ -1046,9 +1046,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -8.9,
+        4.3,
         0,
-        -4
+        -4.9
       ],
       "yaw": 131,
       "scale": 0.9720611775163847
@@ -1056,9 +1056,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -8.9,
+        8.9,
         0,
-        -3.25
+        -4.7
       ],
       "yaw": 239,
       "scale": 0.4848695764247652
@@ -1066,9 +1066,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -3.1,
+        8.9,
         0,
-        -4.75
+        -3.7
       ],
       "yaw": 185,
       "scale": 0.6662201611633506
@@ -1076,9 +1076,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -3.1,
+        7.3,
         0,
-        -4
+        -4.9
       ],
       "yaw": 146,
       "scale": 0.5492579020556332
@@ -1086,9 +1086,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -3.1,
+        8.3,
         0,
-        -3.25
+        -4.9
       ],
       "yaw": 131,
       "scale": 1.0119751464165632
@@ -1096,9 +1096,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        1.1,
+        -9.7,
         0,
-        -4.75
+        -2.9
       ],
       "yaw": 119,
       "scale": 0.40633205264170286
@@ -1106,9 +1106,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        1.1,
+        -1.1,
         0,
-        -4
+        -2.7
       ],
       "yaw": 220,
       "scale": 0.6932922352539805
@@ -1116,9 +1116,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        1.1,
+        -1.1,
         0,
-        -3.25
+        -1.7
       ],
       "yaw": 325,
       "scale": 0.61024287820805
@@ -1126,9 +1126,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        1.25,
+        -2.7,
         0,
-        -4.9
+        -2.9
       ],
       "yaw": 310,
       "scale": 1.1175651320803748
@@ -1136,9 +1136,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        2,
+        -1.7,
         0,
-        -4.9
+        -2.9
       ],
       "yaw": 228,
       "scale": 0.4032487052973587
@@ -1146,9 +1146,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        2.75,
+        1.1,
         0,
-        -4.9
+        -2.7
       ],
       "yaw": 181,
       "scale": 0.8755980144606894
@@ -1156,9 +1156,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        3.25,
+        1.1,
         0,
-        -4.9
+        -1.7
       ],
       "yaw": 337,
       "scale": 0.5888527328562237
@@ -1166,9 +1166,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        4,
+        1.3,
         0,
-        -4.9
+        -1.1
       ],
       "yaw": 254,
       "scale": 0.9255603873289937
@@ -1176,9 +1176,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        4.75,
+        2.3,
         0,
-        -4.9
+        -1.1
       ],
       "yaw": 211,
       "scale": 0.37011757719801625
@@ -1186,9 +1186,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        8.9,
+        9.3,
         0,
-        -4.75
+        -2.9
       ],
       "yaw": 119,
       "scale": 0.7565727309121624
@@ -1196,9 +1196,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        8.9,
+        10.3,
         0,
-        -4
+        -2.9
       ],
       "yaw": 285,
       "scale": 0.7571451702188445
@@ -1206,9 +1206,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        8.9,
+        -1.1,
         0,
-        -3.25
+        -0.7
       ],
       "yaw": 40,
       "scale": 1.2095935541715443
@@ -1216,9 +1216,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        7.25,
+        -1.1,
         0,
-        -4.9
+        0.30000000000000004
       ],
       "yaw": 28,
       "scale": 0.38136078504908866
@@ -1226,9 +1226,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        8,
+        3.1,
         0,
-        -4.9
+        -0.7
       ],
       "yaw": 55,
       "scale": 0.6311535956483117
@@ -1236,9 +1236,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        8.75,
+        3.1,
         0,
-        -4.9
+        0.30000000000000004
       ],
       "yaw": 358,
       "scale": 0.5270019234516667
@@ -1246,9 +1246,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -10,
+        -9.7,
         0,
-        -2.9
+        2.9
       ],
       "yaw": 227,
       "scale": 0.8721264088396572
@@ -1256,9 +1256,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -9.25,
+        -1.1,
         0,
-        -2.9
+        1.3
       ],
       "yaw": 164,
       "scale": 0.41858318313890286
@@ -1268,7 +1268,7 @@ export function places(): Place[] {
       "at": [
         -1.1,
         0,
-        -2.75
+        2.3
       ],
       "yaw": 49,
       "scale": 0.9687483683082966
@@ -1276,9 +1276,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -1.1,
+        3.1,
         0,
-        -2
+        1.3
       ],
       "yaw": 318,
       "scale": 0.7617010666577617
@@ -1286,9 +1286,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -1.1,
+        3.1,
         0,
-        -1.25
+        2.3
       ],
       "yaw": 318,
       "scale": 1.2538811545138626
@@ -1296,9 +1296,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -2.75,
+        9.3,
         0,
-        -2.9
+        2.9
       ],
       "yaw": 273,
       "scale": 0.35508431589933315
@@ -1306,9 +1306,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -2,
+        10.3,
         0,
-        -2.9
+        2.9
       ],
       "yaw": 4,
       "scale": 0.6993175710082602
@@ -1316,9 +1316,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -1.25,
+        -8.9,
         0,
-        -2.9
+        3.3
       ],
       "yaw": 27,
       "scale": 0.45055428654912594
@@ -1326,9 +1326,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        1.1,
+        -8.9,
         0,
-        -2.75
+        4.3
       ],
       "yaw": 221,
       "scale": 0.915688140325103
@@ -1336,9 +1336,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        1.1,
+        -8.7,
         0,
-        -2
+        4.9
       ],
       "yaw": 266,
       "scale": 0.3978721666605548
@@ -1346,9 +1346,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        1.1,
+        -7.7,
         0,
-        -1.25
+        4.9
       ],
       "yaw": 247,
       "scale": 0.6952194225486459
@@ -1356,9 +1356,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        1.25,
+        -4.7,
         0,
-        -1.1
+        4.9
       ],
       "yaw": 317,
       "scale": 0.5323068293427615
@@ -1366,9 +1366,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        2,
+        -3.7,
         0,
-        -1.1
+        4.9
       ],
       "yaw": 134,
       "scale": 1.2471386437989487
@@ -1376,9 +1376,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        2.75,
+        -1.1,
         0,
-        -1.1
+        3.3
       ],
       "yaw": 42,
       "scale": 0.3978521207803172
@@ -1386,9 +1386,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        9.25,
+        -1.1,
         0,
-        -2.9
+        4.3
       ],
       "yaw": 1,
       "scale": 0.965196333250588
@@ -1396,9 +1396,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        10,
+        -2.7,
         0,
-        -2.9
+        4.9
       ],
       "yaw": 229,
       "scale": 0.7727409620409557
@@ -1406,9 +1406,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -1.1,
+        -1.7,
         0,
-        -0.75
+        4.9
       ],
       "yaw": 8,
       "scale": 1.250026421551605
@@ -1416,9 +1416,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -1.1,
+        3.1,
         0,
-        0
+        3.3
       ],
       "yaw": 68,
       "scale": 0.49374743001244376
@@ -1426,9 +1426,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -1.1,
+        3.1,
         0,
-        0.75
+        4.3
       ],
       "yaw": 203,
       "scale": 0.8717502533792286
@@ -1436,9 +1436,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        3.1,
+        8.9,
         0,
-        -0.75
+        3.3
       ],
       "yaw": 96,
       "scale": 0.5279718645280096
@@ -1446,9 +1446,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        3.1,
+        8.9,
         0,
-        0
+        4.3
       ],
       "yaw": 75,
       "scale": 1.082205400887041
@@ -1456,9 +1456,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        3.1,
+        -5.1,
         0,
-        0.75
+        5.3
       ],
       "yaw": 19,
       "scale": 0.45388469926728153
@@ -1466,9 +1466,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -10,
+        -5.1,
         0,
-        2.9
+        6.3
       ],
       "yaw": 252,
       "scale": 0.8856309439454372
@@ -1476,9 +1476,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -9.25,
+        -6.9,
         0,
-        2.9
+        5.3
       ],
       "yaw": 179,
       "scale": 0.46145585810833417
@@ -1486,9 +1486,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -1.1,
+        -6.9,
         0,
-        1.25
+        6.3
       ],
       "yaw": 40,
       "scale": 1.2595148081237055
@@ -1496,9 +1496,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -1.1,
+        -6.7,
         0,
-        2
+        6.9
       ],
       "yaw": 47,
       "scale": 0.43757235702945496
@@ -1506,9 +1506,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -1.1,
+        -5.7,
         0,
-        2.75
+        6.9
       ],
       "yaw": 321,
       "scale": 0.6148243740270027
@@ -1518,7 +1518,7 @@ export function places(): Place[] {
       "at": [
         3.1,
         0,
-        1.25
+        5.3
       ],
       "yaw": 317,
       "scale": 0.7514783993835926
@@ -1528,7 +1528,7 @@ export function places(): Place[] {
       "at": [
         3.1,
         0,
-        2
+        6.3
       ],
       "yaw": 356,
       "scale": 1.27714538242535
@@ -1536,9 +1536,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        3.1,
+        3.3,
         0,
-        2.75
+        6.9
       ],
       "yaw": 275,
       "scale": 0.3839203690569477
@@ -1546,9 +1546,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        9.25,
+        4.3,
         0,
-        2.9
+        6.9
       ],
       "yaw": 89,
       "scale": 0.8910663941367838
@@ -1556,9 +1556,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        10,
+        5.3,
         0,
-        2.9
+        6.9
       ],
       "yaw": 317,
       "scale": 0.5894051384364278
@@ -1566,9 +1566,9 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -8.9,
+        6.3,
         0,
-        3.25
+        6.9
       ],
       "yaw": 84,
       "scale": 1.002442047513296
@@ -1576,9 +1576,9 @@ export function places(): Place[] {
     {
       "asset": "sand-dune",
       "at": [
-        -8.9,
+        8.9,
         0,
-        4
+        5.3
       ],
       "yaw": 318,
       "scale": 0.4117552381529264
@@ -1586,9 +1586,9 @@ export function places(): Place[] {
     {
       "asset": "river-rock",
       "at": [
-        -8.9,
+        8.9,
         0,
-        4.75
+        6.3
       ],
       "yaw": 126,
       "scale": 0.8486043884645237
@@ -1596,9 +1596,9 @@ export function places(): Place[] {
     {
       "asset": "boulder",
       "at": [
-        -8.75,
+        7.3,
         0,
-        4.9
+        6.9
       ],
       "yaw": 264,
       "scale": 0.5672579175174506
@@ -1606,412 +1606,12 @@ export function places(): Place[] {
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -8,
+        8.3,
         0,
-        4.9
+        6.9
       ],
       "yaw": 260,
       "scale": 1.0113761714246945
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        -7.25,
-        0,
-        4.9
-      ],
-      "yaw": 71,
-      "scale": 0.36234289857668006
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        -4.75,
-        0,
-        4.9
-      ],
-      "yaw": 354,
-      "scale": 0.9976588899258798
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        -4,
-        0,
-        4.9
-      ],
-      "yaw": 227,
-      "scale": 0.7552669371037124
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -3.25,
-        0,
-        4.9
-      ],
-      "yaw": 330,
-      "scale": 0.899769298965004
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        -1.1,
-        0,
-        3.25
-      ],
-      "yaw": 232,
-      "scale": 0.32707797280842343
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        -1.1,
-        0,
-        4
-      ],
-      "yaw": 179,
-      "scale": 0.8229492806936378
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        -1.1,
-        0,
-        4.75
-      ],
-      "yaw": 277,
-      "scale": 0.7810179523569616
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -2.75,
-        0,
-        4.9
-      ],
-      "yaw": 173,
-      "scale": 0.8935754944074785
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        -2,
-        0,
-        4.9
-      ],
-      "yaw": 160,
-      "scale": 0.3332202369501908
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        -1.25,
-        0,
-        4.9
-      ],
-      "yaw": 238,
-      "scale": 0.8086883208754884
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        3.1,
-        0,
-        3.25
-      ],
-      "yaw": 202,
-      "scale": 0.6273585411614546
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        3.1,
-        0,
-        4
-      ],
-      "yaw": 272,
-      "scale": 0.981226598416095
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        3.1,
-        0,
-        4.75
-      ],
-      "yaw": 270,
-      "scale": 0.3052037702897581
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        8.9,
-        0,
-        3.25
-      ],
-      "yaw": 107,
-      "scale": 0.8166764504353872
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        8.9,
-        0,
-        4
-      ],
-      "yaw": 73,
-      "scale": 0.7030256331679531
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        8.9,
-        0,
-        4.75
-      ],
-      "yaw": 104,
-      "scale": 0.9178574276239879
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        -5.1,
-        0,
-        5.25
-      ],
-      "yaw": 237,
-      "scale": 0.38583417995173214
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        -5.1,
-        0,
-        6
-      ],
-      "yaw": 27,
-      "scale": 0.9091526832008514
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        -5.1,
-        0,
-        6.75
-      ],
-      "yaw": 295,
-      "scale": 0.7704062894314557
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -6.9,
-        0,
-        5.25
-      ],
-      "yaw": 327,
-      "scale": 1.140452159447806
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        -6.9,
-        0,
-        6
-      ],
-      "yaw": 344,
-      "scale": 0.3050426843599615
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        -6.9,
-        0,
-        6.75
-      ],
-      "yaw": 274,
-      "scale": 0.8404170652108347
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        -6.75,
-        0,
-        6.9
-      ],
-      "yaw": 260,
-      "scale": 0.7643697837667399
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -6,
-        0,
-        6.9
-      ],
-      "yaw": 13,
-      "scale": 0.8679800163805392
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        -5.25,
-        0,
-        6.9
-      ],
-      "yaw": 29,
-      "scale": 0.3216467524979481
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        3.1,
-        0,
-        5.25
-      ],
-      "yaw": 30,
-      "scale": 0.6037985373306081
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        3.1,
-        0,
-        6
-      ],
-      "yaw": 217,
-      "scale": 0.7810119119384382
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        3.1,
-        0,
-        6.75
-      ],
-      "yaw": 69,
-      "scale": 0.8668234133938437
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        3.25,
-        0,
-        6.9
-      ],
-      "yaw": 73,
-      "scale": 0.4349823675746947
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        4,
-        0,
-        6.9
-      ],
-      "yaw": 87,
-      "scale": 0.7825428442016908
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        4.75,
-        0,
-        6.9
-      ],
-      "yaw": 357,
-      "scale": 0.5979107403885158
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        5.25,
-        0,
-        6.9
-      ],
-      "yaw": 242,
-      "scale": 1.1871719189394134
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        6,
-        0,
-        6.9
-      ],
-      "yaw": 142,
-      "scale": 0.3832874537833442
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        6.75,
-        0,
-        6.9
-      ],
-      "yaw": 22,
-      "scale": 0.6920523029249405
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        8.9,
-        0,
-        5.25
-      ],
-      "yaw": 290,
-      "scale": 0.7910277474396992
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        8.9,
-        0,
-        6
-      ],
-      "yaw": 55,
-      "scale": 1.2627687488509198
-    },
-    {
-      "asset": "sand-dune",
-      "at": [
-        8.9,
-        0,
-        6.75
-      ],
-      "yaw": 183,
-      "scale": 0.3244327973688174
-    },
-    {
-      "asset": "river-rock",
-      "at": [
-        7.25,
-        0,
-        6.9
-      ],
-      "yaw": 75,
-      "scale": 0.8410464813192592
-    },
-    {
-      "asset": "boulder",
-      "at": [
-        8,
-        0,
-        6.9
-      ],
-      "yaw": 61,
-      "scale": 0.47732762853956207
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        8.75,
-        0,
-        6.9
-      ],
-      "yaw": 98,
-      "scale": 1.123274710133334
     },
     {
       "asset": "boulder",
@@ -2179,58 +1779,28 @@ export function places(): Place[] {
         0,
         0
       ],
-      "yaw": 357,
-      "scale": 1.5376156785234882
+      "yaw": 354,
+      "scale": 1.9970736124073498
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -8.196321950178099,
+        -8.426133338821183,
         0,
-        0.4224555753699969
+        -1.0125146231996665
       ],
-      "yaw": 1,
-      "scale": 0.8043070997131556
+      "yaw": 330,
+      "scale": 0.9396770185510055
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -8.005663530746858,
+        -7.889787152000381,
         0,
-        0.30658313755572053
+        -0.5017830761025045
       ],
-      "yaw": 84,
-      "scale": 1.4468462082309865
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -7.286093104181436,
-        0,
-        -1.2457016937367968
-      ],
-      "yaw": 157,
-      "scale": 1.3984574112568318
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -6.2360346085905825,
-        0,
-        -0.30802131178491915
-      ],
-      "yaw": 238,
-      "scale": 1.200514287129284
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -8.023197106949182,
-        0,
-        0.7408906560587945
-      ],
-      "yaw": 178,
-      "scale": 1.1463793180167579
+      "yaw": 179,
+      "scale": 1.1901612412138662
     },
     {
       "asset": "coral-reef-cluster",
@@ -2239,58 +1809,48 @@ export function places(): Place[] {
         0,
         -2.5
       ],
-      "yaw": 239,
-      "scale": 1.816407716281902
+      "yaw": 173,
+      "scale": 1.5935754944074785
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -5.685552323498182,
+        -6.1287411534694805,
         0,
-        -3.872012911620851
+        -2.280056029269969
       ],
-      "yaw": 303,
-      "scale": 1.4917716809975783
+      "yaw": 238,
+      "scale": 1.1652045615321047
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -6.412722947582509,
+        -6.4331315575190136,
         0,
-        -2.12421123827944
+        -2.877873370796983
       ],
-      "yaw": 344,
-      "scale": 1.482563838913368
+      "yaw": 272,
+      "scale": 1.053717237782533
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -5.862407257870899,
+        -5.498352440259335,
         0,
-        -2.048171094873619
+        -3.0260162712563234
       ],
-      "yaw": 123,
-      "scale": 1.4178554094014015
+      "yaw": 107,
+      "scale": 1.1791837882619276
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -5.822788570035525,
+        -5.141535776940417,
         0,
-        -3.695264071223667
+        -1.3307856841934758
       ],
-      "yaw": 343,
-      "scale": 1.3509040845795088
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -5.3028299791075515,
-        0,
-        -1.7886576229002942
-      ],
-      "yaw": 287,
-      "scale": 0.8728827804666398
+      "yaw": 104,
+      "scale": 0.965000398673583
     },
     {
       "asset": "coral-reef-cluster",
@@ -2299,68 +1859,38 @@ export function places(): Place[] {
         0,
         2.5
       ],
-      "yaw": 228,
-      "scale": 1.8557308227083325
+      "yaw": 27,
+      "scale": 1.8864408540010642
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -4.919525241839011,
+        -3.377695107433419,
         0,
-        2.29080160692238
+        1.2286914096981034
       ],
-      "yaw": 313,
-      "scale": 1.194372082452463
+      "yaw": 327,
+      "scale": 1.2766330232269285
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -3.461116367844485,
+        -3.492624562492882,
         0,
-        1.9491802268616287
+        2.36428226404363
       ],
-      "yaw": 247,
-      "scale": 1.1038065424672359
+      "yaw": 274,
+      "scale": 1.2207298641189608
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -4.54293822349162,
+        -4.230255378923652,
         0,
-        2.9217783315291945
+        1.1208901520055992
       ],
-      "yaw": 211,
-      "scale": 0.9620116135394254
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -2.93837044544215,
-        0,
-        1.7121031222953875
-      ],
-      "yaw": 121,
-      "scale": 1.2780040557859484
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -3.5592153552963555,
-        0,
-        2.069803194339615
-      ],
-      "yaw": 110,
-      "scale": 1.4446481181516537
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -3.3682076407703914,
-        0,
-        2.5052248126724717
-      ],
-      "yaw": 143,
-      "scale": 0.8151059083710919
+      "yaw": 13,
+      "scale": 0.8951720229327549
     },
     {
       "asset": "coral-reef-cluster",
@@ -2369,68 +1899,28 @@ export function places(): Place[] {
         0,
         6
       ],
-      "yaw": 62,
-      "scale": 1.6060256835101292
+      "yaw": 30,
+      "scale": 1.5047481716632602
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -5.366459406651046,
+        -6.273840654067064,
         0,
-        5.606685049222679
+        6.591912367961079
       ],
-      "yaw": 63,
-      "scale": 0.8817836978387943
+      "yaw": 73,
+      "scale": 1.2724382865114316
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -6.861903965057238,
+        -4.089840939062584,
         0,
-        5.6322854709267585
+        4.370380646524898
       ],
-      "yaw": 291,
-      "scale": 1.214108751487969
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -6.497070178813711,
-        0,
-        5.371945235883319
-      ],
-      "yaw": 119,
-      "scale": 1.3003729717342059
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -5.494562257818229,
-        0,
-        5.704925833578951
-      ],
-      "yaw": 211,
-      "scale": 1.3442191790529616
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -6.865463857961009,
-        0,
-        4.821717632464307
-      ],
-      "yaw": 215,
-      "scale": 0.8701809818717563
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -4.3248035564072485,
-        0,
-        4.72835026555824
-      ],
-      "yaw": 292,
-      "scale": 0.967634548883715
+      "yaw": 142,
+      "scale": 1.091506088241705
     },
     {
       "asset": "coral-reef-cluster",
@@ -2439,68 +1929,28 @@ export function places(): Place[] {
         0,
         2
       ],
-      "yaw": 248,
-      "scale": 1.7033614556786425
+      "yaw": 290,
+      "scale": 1.9871824963424274
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -8.300542068987259,
+        -7.779244590603712,
         0,
-        0.8796775765445841
+        3.165554681385972
       ],
-      "yaw": 289,
-      "scale": 0.873257787094106
+      "yaw": 183,
+      "scale": 0.8855147907908609
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -7.725987226342212,
+        -8.325927145946658,
         0,
-        1.5123456127576678
+        3.068010562890966
       ],
-      "yaw": 295,
-      "scale": 1.097453823125667
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -7.74132366865095,
-        0,
-        1.0364956346765468
-      ],
-      "yaw": 261,
-      "scale": 1.435479307191204
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -8.167639167454697,
-        0,
-        1.4619250872017586
-      ],
-      "yaw": 258,
-      "scale": 0.9082101308778907
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -7.57680199092958,
-        0,
-        3.0255006888208924
-      ],
-      "yaw": 343,
-      "scale": 0.8395284026579598
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -7.925276752130173,
-        0,
-        2.354044929009986
-      ],
-      "yaw": 338,
-      "scale": 1.4088278459891805
+      "yaw": 61,
+      "scale": 0.8546552570791242
     },
     {
       "asset": "coral-reef-cluster",
@@ -2509,68 +1959,38 @@ export function places(): Place[] {
         0,
         -3.2
       ],
-      "yaw": 71,
-      "scale": 1.5148887320025306
+      "yaw": 200,
+      "scale": 1.7403163508234156
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -4.240149947668255,
+        -3.8963219501781,
         0,
-        -2.998865732090854
+        -2.7775444246300034
       ],
-      "yaw": 51,
-      "scale": 1.026175799419254
+      "yaw": 1,
+      "scale": 0.8043070997131556
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -3.921417132687111,
+        4.3418144991263325,
         0,
-        -3.1120867440448747
+        -4.0830128251520925
       ],
-      "yaw": 20,
-      "scale": 0.8310742819826465
+      "yaw": 279,
+      "scale": 1.3347537206647702
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        -2.259850743794388,
+        2.951112911356046,
         0,
-        -2.5742616788906667
+        -4.974508644939861
       ],
-      "yaw": 168,
-      "scale": 1.3657112919565808
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -3.3408435280942776,
-        0,
-        -4.200920489347702
-      ],
-      "yaw": 251,
-      "scale": 1.0716207152566037
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -4.310807107756742,
-        0,
-        -4.155527435282691
-      ],
-      "yaw": 277,
-      "scale": 1.4734157236634826
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        -3.4665700378356163,
-        0,
-        -4.270682459798515
-      ],
-      "yaw": 288,
-      "scale": 0.9198277981112841
+      "yaw": 346,
+      "scale": 1.3606689646656946
     },
     {
       "asset": "coral-reef-cluster",
@@ -2579,38 +1999,38 @@ export function places(): Place[] {
         0,
         -3
       ],
-      "yaw": 127,
-      "scale": 1.6723151107655443
+      "yaw": 178,
+      "scale": 1.7474137985833984
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        6.8520377514953115,
+        5.385340575414693,
         0,
-        -1.9158018309914877
+        -3.500238320995224
       ],
-      "yaw": 45,
-      "scale": 0.8365265138151714
+      "yaw": 239,
+      "scale": 1.2429708027946627
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        7.835707789472675,
+        6.314447676501818,
         0,
-        -2.986606021443676
+        -4.3720129116208515
       ],
-      "yaw": 312,
-      "scale": 0.8311023803106986
+      "yaw": 303,
+      "scale": 1.4917716809975783
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        6.591125204994378,
+        5.587277052417491,
         0,
-        -3.813134574745801
+        -2.62421123827944
       ],
-      "yaw": 144,
-      "scale": 1.4357266452329824
+      "yaw": 344,
+      "scale": 1.482563838913368
     },
     {
       "asset": "coral-reef-cluster",
@@ -2619,68 +2039,38 @@ export function places(): Place[] {
         0,
         -1.5
       ],
-      "yaw": 357,
-      "scale": 1.6027441795928143
+      "yaw": 123,
+      "scale": 1.9413252924295725
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        7.920171234286226,
+        8.177211429964474,
         0,
-        -2.2239956631325164
+        -2.695264071223667
       ],
-      "yaw": 12,
-      "scale": 0.9208977644894728
+      "yaw": 343,
+      "scale": 1.3509040845795088
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        8.53893194495798,
+        8.697170020892449,
         0,
-        -2.7532628291710255
+        -0.7886576229002942
       ],
-      "yaw": 89,
-      "scale": 1.4002837771551142
+      "yaw": 287,
+      "scale": 0.8728827804666398
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        8.815746445819242,
+        9.619514331581387,
         0,
-        -2.254529398392066
+        -2.161178667846902
       ],
-      "yaw": 165,
-      "scale": 1.0092150470750476
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        8.472642276677403,
-        0,
-        -0.11874118018843394
-      ],
-      "yaw": 312,
-      "scale": 1.274739628273407
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        7.133373794918472,
-        0,
-        -1.4847332891050644
-      ],
-      "yaw": 294,
-      "scale": 1.3691695415736964
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        8.595159585171427,
-        0,
-        -2.9672685781152377
-      ],
-      "yaw": 248,
-      "scale": 0.9997797627466637
+      "yaw": 228,
+      "scale": 1.2980231517916652
     },
     {
       "asset": "coral-reef-cluster",
@@ -2689,58 +2079,38 @@ export function places(): Place[] {
         0,
         2.4
       ],
-      "yaw": 310,
-      "scale": 1.5814793045080635
+      "yaw": 313,
+      "scale": 1.7816943446089022
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        5.050664401889274,
+        4.938883632155515,
         0,
-        1.4414520741744294
+        1.8491802268616286
       ],
-      "yaw": 293,
-      "scale": 1.1268552990289662
+      "yaw": 247,
+      "scale": 1.1038065424672359
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        4.773345316670339,
+        3.8570617765083806,
         0,
-        1.1247015580546302
+        2.8217783315291944
       ],
-      "yaw": 15,
-      "scale": 0.9622738656877885
+      "yaw": 211,
+      "scale": 0.9620116135394254
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        4.57599336354276,
+        5.461629554557851,
         0,
-        2.892879203982916
+        1.6121031222953874
       ],
-      "yaw": 207,
-      "scale": 1.368330994187077
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        3.4541731471049695,
-        0,
-        1.4318949416238804
-      ],
-      "yaw": 311,
-      "scale": 1.3693963951288706
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        4.681375643356389,
-        0,
-        3.4245357918877977
-      ],
-      "yaw": 165,
-      "scale": 1.0702431575722262
+      "yaw": 121,
+      "scale": 1.2780040557859484
     },
     {
       "asset": "coral-reef-cluster",
@@ -2749,58 +2119,48 @@ export function places(): Place[] {
         0,
         3.6
       ],
-      "yaw": 186,
-      "scale": 1.6918991993609347
+      "yaw": 110,
+      "scale": 1.9604629415368955
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        6.7552434003420805,
+        8.131792359229609,
         0,
-        3.6026485843534566
+        3.6052248126724717
       ],
-      "yaw": 252,
-      "scale": 1.340162323666812
+      "yaw": 143,
+      "scale": 0.8151059083710919
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        7.279301350322555,
+        7.005966824355147,
         0,
-        4.321576759948543
+        2.2923619847364685
       ],
-      "yaw": 220,
-      "scale": 1.1861698548245103
+      "yaw": 62,
+      "scale": 0.9484359569141809
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        8.487641949851257,
+        8.633540593348954,
         0,
-        3.1926396527235252
+        3.206685049222679
       ],
-      "yaw": 114,
-      "scale": 1.2201821577829226
+      "yaw": 63,
+      "scale": 0.8817836978387943
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        6.482564310978482,
+        7.138096034942762,
         0,
-        3.0950661104657042
+        3.232285470926758
       ],
-      "yaw": 205,
-      "scale": 0.9130449283463159
-    },
-    {
-      "asset": "coral-reef-cluster",
-      "at": [
-        7.658938650289248,
-        0,
-        4.1975267401299226
-      ],
-      "yaw": 120,
-      "scale": 1.2437682055140697
+      "yaw": 291,
+      "scale": 1.214108751487969
     },
     {
       "asset": "coral-reef-cluster",
@@ -2809,88 +2169,98 @@ export function places(): Place[] {
         0,
         6.2
       ],
-      "yaw": 140,
-      "scale": 1.673659730317844
+      "yaw": 119,
+      "scale": 1.8574092655244328
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        4.698593720221237,
+        6.205437742181772,
         0,
-        6.574141237594796
+        5.904925833578951
       ],
-      "yaw": 56,
-      "scale": 0.8371710151607036
+      "yaw": 211,
+      "scale": 1.3442191790529616
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        4.33421757563603,
+        4.834536142038992,
         0,
-        6.332487080571004
+        5.021717632464307
       ],
-      "yaw": 33,
-      "scale": 1.2439568350296266
+      "yaw": 215,
+      "scale": 0.8701809818717563
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        4.413510568421278,
+        6.268376892555603,
         0,
-        6.746103371034281
+        6.512954273499969
       ],
-      "yaw": 36,
-      "scale": 1.3881830149740833
+      "yaw": 81,
+      "scale": 1.2067992886560035
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        5.079057710087445,
+        5.196395495532481,
         0,
-        6.994237263782674
+        6.923030226210793
       ],
-      "yaw": 44,
-      "scale": 0.9420423735594574
+      "yaw": 223,
+      "scale": 1.2406419337916383
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        4.554163635184901,
+        8.668007650194385,
         0,
-        6.469096660879319
+        4.656242026614992
       ],
-      "yaw": 218,
-      "scale": 1.2046544755830684
+      "yaw": 284,
+      "scale": 1.2617577955414343
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        5.228867358072523,
+        3.6586763313490493,
         0,
-        4.915622019773384
+        -0.4635043653234533
       ],
-      "yaw": 177,
-      "scale": 1.4068589906240156
+      "yaw": 261,
+      "scale": 1.435479307191204
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        8.118338550968996,
+        3.2323608325453033,
         0,
-        4.6333422726982425
+        -0.03807491279824149
       ],
-      "yaw": 320,
-      "scale": 1.2059544870191974
+      "yaw": 258,
+      "scale": 0.9082101308778907
     },
     {
       "asset": "coral-reef-cluster",
       "at": [
-        3.2454131112825735,
+        3.8231980090704196,
         0,
-        -0.5960352805698579
+        1.5255006888208924
       ],
-      "yaw": 209,
-      "scale": 1.4657353877396022
+      "yaw": 343,
+      "scale": 0.8395284026579598
+    },
+    {
+      "asset": "coral-reef-cluster",
+      "at": [
+        3.474723247869827,
+        0,
+        0.8540449290099856
+      ],
+      "yaw": 338,
+      "scale": 1.4088278459891805
     },
     {
       "asset": "shipwreck-hull",
@@ -2909,8 +2279,7 @@ export function places(): Place[] {
         0,
         2.2
       ],
-      "yaw": 25,
-      "scale": 1.2
+      "yaw": 25
     },
     {
       "asset": "chest",
@@ -2961,462 +2330,292 @@ export function places(): Place[] {
     {
       "asset": "reeds",
       "at": [
-        2.2826109045569822,
+        9.131644004551529,
         -0.03,
-        3.073178311378312
-      ],
-      "yaw": 245,
-      "scale": 0.9272995627612339
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        4.125044268614166,
-        -0.03,
-        7.69521807865017
-      ],
-      "yaw": 304,
-      "scale": 1.3078503137490947
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        2.6013773645280747,
-        -0.03,
-        1.079492498691888
-      ],
-      "yaw": 158,
-      "scale": 0.9135608794230786
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        9.526754058677124,
-        -0.03,
-        -3.075628650875589
-      ],
-      "yaw": 267,
-      "scale": 1.4629643954164182
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        1.4197921247313694,
-        -0.03,
-        1.9569922881000643
+        -3.5673724019748034
       ],
       "yaw": 71,
-      "scale": 1.0452054486354838
+      "scale": 0.9178664784030367
     },
     {
       "asset": "reeds",
       "at": [
-        -1.0674927807727332,
-        0,
-        -1.0809331578579418
-      ],
-      "yaw": 17,
-      "scale": 1.240564557230363
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        -8.297963895973732,
-        0,
-        -3.103359704419672
-      ],
-      "yaw": 221,
-      "scale": 1.153405749450161
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        -1.3576068036992144,
-        0,
-        2.1619601818555783
-      ],
-      "yaw": 181,
-      "scale": 1.2261652385472157
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        7.956738536225977,
+        -0.6032493387364077,
         -0.03,
-        7.12366267997942
+        0.9506910857514903
       ],
-      "yaw": 166,
-      "scale": 1.3994697804094618
+      "yaw": 51,
+      "scale": 1.093864970930789
     },
     {
       "asset": "reeds",
       "at": [
-        9.619978060768908,
-        0,
-        2.3770138744157805
-      ],
-      "yaw": 145,
-      "scale": 1.276951960742917
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        -9.433758947734608,
+        -0.38111887424305024,
         -0.03,
-        5.450692339544506
-      ],
-      "yaw": 40,
-      "scale": 1.0438210175111056
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        3.3280436384156538,
-        0,
-        -4.456455318469766
-      ],
-      "yaw": 98,
-      "scale": 0.9846704434066408
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        2.4909331800839567,
-        -0.03,
-        4.091166136828795
-      ],
-      "yaw": 5,
-      "scale": 1.3950405642832817
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        8.225463637255814,
-        0,
-        4.293881086769458
-      ],
-      "yaw": 342,
-      "scale": 0.9435597514005191
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        -6.37527371587943,
-        -0.03,
-        -7.380274228463077
-      ],
-      "yaw": 353,
-      "scale": 1.1859978529093778
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        6.708166653620157,
-        0,
-        3.3255579151797843
-      ],
-      "yaw": 284,
-      "scale": 0.9057873926152417
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        4.986717316781505,
-        -0.03,
-        -6.593645482600501
-      ],
-      "yaw": 103,
-      "scale": 1.14317618144824
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        5.402720018943176,
-        0,
-        2.812286702362954
-      ],
-      "yaw": 227,
-      "scale": 0.9941011621123651
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        8.607720750667024,
-        -0.03,
-        7.970125168548023
-      ],
-      "yaw": 222,
-      "scale": 1.3330038754423166
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        -6.808063442263782,
-        0,
-        -2.4978193019040953
-      ],
-      "yaw": 250,
-      "scale": 1.1526612970291923
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        -0.7193610122051837,
-        -0.03,
-        7.759574293978314
-      ],
-      "yaw": 161,
-      "scale": 1.23095712984491
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        3.2160434467792705,
-        -0.03,
-        -6.366231984629404
-      ],
-      "yaw": 61,
-      "scale": 1.010626687160985
-    },
-    {
-      "asset": "reeds",
-      "at": [
-        6.757703822458957,
-        0,
-        -2.617484745857066
-      ],
-      "yaw": 358,
-      "scale": 1.2247621347777369
-    },
-    {
-      "asset": "shell",
-      "at": [
-        -7.4266930191901945,
-        0,
-        -0.3436588236799736
-      ],
-      "yaw": 182,
-      "scale": 0.8091854138808258
-    },
-    {
-      "asset": "shell",
-      "at": [
-        -8.662895988050334,
-        0,
-        2.1657030704271527
-      ],
-      "yaw": 156,
-      "scale": 0.8909551357342653
-    },
-    {
-      "asset": "shell",
-      "at": [
-        8.255155579305793,
-        0,
-        3.519857113957338
-      ],
-      "yaw": 319,
-      "scale": 1.2685415255224992
-    },
-    {
-      "asset": "shell",
-      "at": [
-        3.6405559040794877,
-        0,
-        5.458463891157166
-      ],
-      "yaw": 99,
-      "scale": 1.2730306487870546
-    },
-    {
-      "asset": "shell",
-      "at": [
-        -7.555674192288739,
-        0,
-        -6.572919837465938
-      ],
-      "yaw": 21,
-      "scale": 1.1611461702087644
-    },
-    {
-      "asset": "shell",
-      "at": [
-        -7.609065751363088,
-        0,
-        -4.454466527539523
-      ],
-      "yaw": 130,
-      "scale": 1.2581109744301582
-    },
-    {
-      "asset": "shell",
-      "at": [
-        -5.110078638005107,
-        0,
-        -4.0733351614667725
-      ],
-      "yaw": 257,
-      "scale": 1.325184538925618
-    },
-    {
-      "asset": "shell",
-      "at": [
-        3.6155920818520677,
-        0,
-        5.80489575015609
-      ],
-      "yaw": 65,
-      "scale": 0.994441764286925
-    },
-    {
-      "asset": "shell",
-      "at": [
-        1.840788680985936,
-        0,
-        -1.4917109354826206
-      ],
-      "yaw": 198,
-      "scale": 1.415279165522791
-    },
-    {
-      "asset": "shell",
-      "at": [
-        7.055284044265413,
-        0,
-        -1.4728544249538587
-      ],
-      "yaw": 129,
-      "scale": 1.48120530572776
-    },
-    {
-      "asset": "shell",
-      "at": [
-        4.787810470344411,
-        0,
-        6.984460062805777
-      ],
-      "yaw": 86,
-      "scale": 1.4725082709791644
-    },
-    {
-      "asset": "shell",
-      "at": [
-        8.471724194694183,
-        0,
-        3.4148321800934305
-      ],
-      "yaw": 204,
-      "scale": 1.2534733219321228
-    },
-    {
-      "asset": "shell",
-      "at": [
-        5.408756162695937,
-        0,
-        3.9718611445146905
-      ],
-      "yaw": 248,
-      "scale": 1.2283217738048742
-    },
-    {
-      "asset": "shell",
-      "at": [
-        5.199096330999907,
-        0,
-        0.9696280923530587
-      ],
-      "yaw": 12,
-      "scale": 1.1860861087618797
-    },
-    {
-      "asset": "shell",
-      "at": [
-        9.049999424745327,
-        0,
-        2.6722653557882943
-      ],
-      "yaw": 197,
-      "scale": 1.4024537829227994
-    },
-    {
-      "asset": "shell",
-      "at": [
-        8.306559528366925,
-        0,
-        6.676794610301403
+        -4.3719355223569725
       ],
       "yaw": 20,
-      "scale": 1.3279201675802097
+      "scale": 0.9266350988422684
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -8.129791933172285,
+        0,
+        2.0695833387177363
+      ],
+      "yaw": 168,
+      "scale": 1.3848953931056407
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        2.267466221129272,
+        -0.03,
+        7.443822815755299
+      ],
+      "yaw": 277,
+      "scale": 1.4772134774258423
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -8.69134696139551,
+        0,
+        3.6252958605183743
+      ],
+      "yaw": 232,
+      "scale": 1.1586973807116494
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        0.8959206896349414,
+        -0.03,
+        -1.8087754444260034
+      ],
+      "yaw": 178,
+      "scale": 0.9731504615736895
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -2.915636782029475,
+        0,
+        -2.485916455502583
+      ],
+      "yaw": 72,
+      "scale": 1.283951642543055
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -7.4914592958481325,
+        -0.03,
+        -7.165108255653227
+      ],
+      "yaw": 1,
+      "scale": 1.401464965614241
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        7.389235951653326,
+        -0.03,
+        -7.2890884500411754
+      ],
+      "yaw": 276,
+      "scale": 1.0909348126458631
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -1.9534620325795657,
+        -0.03,
+        6.530894748182453
+      ],
+      "yaw": 286,
+      "scale": 0.9069611476766696
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        9.866966726196448,
+        -0.03,
+        -4.712186253029939
+      ],
+      "yaw": 231,
+      "scale": 1.1565371527599808
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -9.335785433340718,
+        -0.03,
+        -5.236622525954909
+      ],
+      "yaw": 271,
+      "scale": 1.3523204300796243
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -5.017721725170371,
+        0,
+        5.720772049259754
+      ],
+      "yaw": 292,
+      "scale": 1.0907583470413267
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -0.8153758807179408,
+        -0.03,
+        -3.217941781141768
+      ],
+      "yaw": 91,
+      "scale": 1.428917833105157
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        -0.030503110043007098,
+        -0.03,
+        5.867383605738814
+      ],
+      "yaw": 294,
+      "scale": 1.3878596070631684
+    },
+    {
+      "asset": "reeds",
+      "at": [
+        5.213863689086335,
+        -0.03,
+        7.5256179792460145
+      ],
+      "yaw": 248,
+      "scale": 1.0712397966399974
     },
     {
       "asset": "shell",
       "at": [
-        -2.7355279832778168,
+        6.906834681009329,
         0,
-        3.1849480397929195
+        2.536386979062291
       ],
-      "yaw": 32,
-      "scale": 1.0884248000515742
+      "yaw": 293,
+      "scale": 1.1268552990289662
     },
     {
-      "asset": "river-rock",
+      "asset": "shell",
       "at": [
-        -2.2151338365930755,
-        -0.06,
-        -7.803513295857009
+        5.9145937095929835,
+        0,
+        5.261181703424631
       ],
-      "yaw": 143,
-      "scale": 0.6669495167988118
+      "yaw": 15,
+      "scale": 0.9622738656877885
     },
     {
-      "asset": "river-rock",
+      "asset": "shell",
       "at": [
-        1.435276237984782,
-        -0.06,
-        2.1501854481874894
+        7.30923237153759,
+        0,
+        5.014774745802756
       ],
-      "yaw": 49,
-      "scale": 0.5468234440529828
+      "yaw": 74,
+      "scale": 1.1937301004741947
     },
     {
-      "asset": "river-rock",
+      "asset": "shell",
       "at": [
-        -1.918790075890156,
-        -0.06,
-        -7.2838443886879105
+        4.066486178928281,
+        0,
+        4.346567398098562
       ],
-      "yaw": 99,
-      "scale": 0.7657032410920147
+      "yaw": 107,
+      "scale": 0.9782013329110115
     },
     {
-      "asset": "river-rock",
+      "asset": "shell",
       "at": [
-        -6.281348325443151,
-        -0.06,
-        7.502955421573928
+        8.764286729863045,
+        0,
+        1.0936550465848551
       ],
-      "yaw": 318,
-      "scale": 0.7236248775495332
+      "yaw": 114,
+      "scale": 1.2201821577829226
     },
     {
-      "asset": "river-rock",
+      "asset": "shell",
       "at": [
-        -1.27112688090239,
-        -0.06,
-        -3.063589861180442
+        -5.825408099137902,
+        0,
+        -6.107137768579245
+      ],
+      "yaw": 120,
+      "scale": 1.2437682055140697
+    },
+    {
+      "asset": "shell",
+      "at": [
+        7.49228785629025,
+        0,
+        2.3056005361981686
       ],
       "yaw": 140,
-      "scale": 0.578229478038023
+      "scale": 1.0431236224449816
     },
     {
       "asset": "river-rock",
       "at": [
-        -9.858130747386316,
+        -2.036501919867705,
         -0.06,
-        -4.482777057440382
+        -5.99021377320877
       ],
-      "yaw": 224,
-      "scale": 0.7622010198711422
+      "yaw": 56,
+      "scale": 0.5212405800918306
+    },
+    {
+      "asset": "river-rock",
+      "at": [
+        -0.47851983014425237,
+        -0.06,
+        -1.986228187562073
+      ],
+      "yaw": 33,
+      "scale": 0.7536896200169295
+    },
+    {
+      "asset": "river-rock",
+      "at": [
+        -8.009352934551124,
+        -0.06,
+        5.444183199407618
+      ],
+      "yaw": 98,
+      "scale": 0.621357089523858
+    },
+    {
+      "asset": "river-rock",
+      "at": [
+        -1.252216748545047,
+        -0.06,
+        -4.805514237287229
+      ],
+      "yaw": 218,
+      "scale": 0.7312311289046105
+    },
+    {
+      "asset": "river-rock",
+      "at": [
+        -0.1530708140475081,
+        -0.06,
+        5.871062642834644
+      ],
+      "yaw": 246,
+      "scale": 0.5482328541801464
     }
   ];
 }

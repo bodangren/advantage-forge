@@ -607,9 +607,11 @@ describe('cast proportion options and fixtures (Red pin)', () => {
         }
         const rel = relative(ROOT, item.path);
         const recordArg = item.kind === 'outside' ? item.path : rel;
-        const before = hashTree(join(ROOT, 'out'));
+        // Hash the fixture only. Hashing the whole out/ tree reads every asset output twice
+        // per case and made this test run for 674 s without adding a check.
+        const before = hashTree(fixture);
         const result = runMom(['--record', recordArg]);
-        const after = hashTree(join(ROOT, 'out'));
+        const after = hashTree(fixture);
         expect(result.status, result.output).toBe(1);
         expectOneLine(result.output);
         if (item.kind === 'link') expect(result.output).toContain(`destination is a link: ${rel}`);

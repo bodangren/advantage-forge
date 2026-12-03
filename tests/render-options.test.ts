@@ -8,7 +8,7 @@ import sharp from 'sharp';
 // The checkout under test comes from this module, never from a hard-coded path.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HEAVY_RUN =
-  process.env.HEAVY_RUN_PATH ?? resolve(ROOT, '..', '..', 'advantage-pr', 'scripts', 'jobs', 'heavy-run.sh');
+  process.env.HEAVY_RUN_PATH ?? resolve(ROOT, '..', 'advantage-pr', 'scripts', 'jobs', 'heavy-run.sh');
 const PID = process.pid;
 const PIN_NAME = `_flat-render-pin-${PID}`;
 const FIXTURE_PATH = join(ROOT, 'assets', `${PIN_NAME}.ts`);

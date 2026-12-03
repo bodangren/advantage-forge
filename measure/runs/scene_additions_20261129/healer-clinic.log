@@ -1,0 +1,34 @@
+# Healer's clinic — Phase 2 task 4 evidence
+
+- Date: 2026-11-30. Branch `scene-additions`.
+- Source: Fable Chibi Quest top 5 addition 4.
+- Rules held: no Thai text, no student face, no royal image, no paid generation.
+
+## Component list derived first
+
+| Component | Source | Action |
+| --- | --- | --- |
+| Beds | Fable Chibi Quest addition 4 | two built beds on the west side |
+| Wash basin | Fable addition 4 | built wash-basin at scale 2 on a built counter |
+| Healer | Fable addition 4 | built healer character at the room centre |
+| Shelf and vials | built, unused | reuse shelf and vial props |
+| Room shell | built Quest kit | reuse wood-floor, plaster-wall, wood-door, window |
+| New assets | none | every component was already built |
+
+Generator: `scripts/design-quest-clinic.mjs` writes `scenes/maps/quest-healer-clinic.ts` and
+`docs/quest-healer-clinic.md`. `src/scene/main.ts` names the room in the bright light group.
+
+## Commands and exits
+
+| Command | Exit | Note |
+| --- | --- | --- |
+| `node scripts/design-quest-clinic.mjs` | 0 | 60 places |
+| heavy-run vite + `shoot-map.mjs` | 0 | one browser job, `timeout -k 10 300`, trap kill |
+
+Heavy commands used `HEAVY_MIN_AVAIL_MB=1500` and `timeout -k 10 900`.
+
+## Render evidence
+
+- Scene shot: `measure/runs/scene_additions_20261129/clinic/clinic.png` (1200x800, az 0, el 18,
+  dist 12). Two beds, the wash basin on its counter, the healer, and the vial shelf all read.
+  No student face, text, or royal image.

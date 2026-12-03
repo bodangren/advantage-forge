@@ -1,0 +1,26 @@
+{
+  "track_id": "scene_additions_20261129",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-11-29T00:00:00Z",
+  "updated_at": "2026-11-30T12:30:00Z",
+  "description": "Scene additions: the Sprouts sky, school, and kindergarten places, the Quest hub, home, farmyard, clinic, and green, and the navigation fixes",
+  "estimated_tasks": 13,
+  "actual_tasks": 13,
+  "deviation_notes": "All 13 tasks closed on 2026-11-30 and merged at 601c1ab3. Phase 1 built the Sprouts sky and weather, school gate and bus stop, health room, kindergarten zones, and hand-washing area. Phase 2 built the Quest hub, hero home, farmyard, healer clinic, and village green. Phase 3 added one sign language, turned the oak key light, and framed the vault entrance and arena floor. The shared viewer edits were checked with a before/after Sprouts song still and Quest map render; neither changed. The rendered evidence and commands are in measure/runs/scene_additions_20261129/.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/scene_additions_20261129/plan.md",
+    "measure/tracks/scene_additions_20261129/spec.md",
+    "docs/fantasy-world-scene-blueprints.tsv",
+    "docs/storytime-settings.md",
+    "docs/chibi-quest-progression.md",
+    "~/Desktop/handoff/forge-scene-review-2026-11-29/fable-review.md",
+    "~/Desktop/handoff/forge-scene-review-2026-11-29/astra-review.md"
+  ],
+  "dependencies": [
+    "sprouts_classroom_thai_20261129",
+    "quest_phone_light_perf_20261129"
+  ]
+}

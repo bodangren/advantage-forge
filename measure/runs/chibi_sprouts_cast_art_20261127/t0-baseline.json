@@ -1,0 +1,204 @@
+{
+  "track": "chibi_sprouts_cast_art_20261127",
+  "task": "T0",
+  "title": "Create the worktree and prove the five baseline builds",
+  "date": "2026-11-27",
+  "worktree": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art",
+  "branch": "chibi-sprouts-cast-art",
+  "base_commit": "b69f46a4e63404e695b875c32460df915b1010a6",
+  "node": "v24.19.0",
+  "heavy_runner": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>'",
+  "command_template": [
+    "./forge build <name> --fast",
+    "./forge render <name> --fast --views front-level,side-level --ortho --flat --bg none --size 1024",
+    "./forge render <name> --fast --views front-level,side-level --ortho --bg none --size 1024"
+  ],
+  "assets": [
+    {
+      "name": "sprout-dad-kim",
+      "glb": "out/sprout-dad-kim/sprout-dad-kim.glb",
+      "glb_sha256": "896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61",
+      "glb_sha256_expected": "896d889b3e2db721a647b371b97f714e0e6a2151787ad9c4bd5b21b19d1fea61",
+      "glb_match": true,
+      "stats_sha256_raw": "bd1c4738a72f1e9be308caf7d90c0546ef7b43fe57be2138526e28817beb5c09",
+      "projection_sha256": "19eba13496778ff03d57cb92c4ccf0592f0888175fec7e351de123fe25756494",
+      "projection_sha256_expected": "19eba13496778ff03d57cb92c4ccf0592f0888175fec7e351de123fe25756494",
+      "projection_match": true,
+      "build_line": "sprout-dad-kim: 51,623 triangles, 0.421 x 1.547 x 0.315 m, built in 3018 ms",
+      "triangles": 51623,
+      "bounds": {
+        "min": [-0.21, -0.007, -0.166],
+        "max": [0.21, 1.54, 0.149],
+        "size": [0.421, 1.547, 0.315]
+      },
+      "texture": null,
+      "bones": 17,
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2.4
+        }
+      ],
+      "commands_first_pass_exit": [0, 0, 0],
+      "logs": {
+        "build": "/tmp/opencode/sprouts-cast-art-t0/logs/dad-build.log",
+        "flat": "/tmp/opencode/sprouts-cast-art-t0/logs/dad-flat.log",
+        "lit": "/tmp/opencode/sprouts-cast-art-t0/logs/dad-lit.log"
+      }
+    },
+    {
+      "name": "sprout-grandma-kim",
+      "glb": "out/sprout-grandma-kim/sprout-grandma-kim.glb",
+      "glb_sha256": "95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b",
+      "glb_sha256_expected": "95d1de0b85c4cdb3ce45b2447f05a6d7dc59054d2febb4ace40813452fc1524b",
+      "glb_match": true,
+      "stats_sha256_raw": "f3d65994a21f4216a75776e290942ac364ba3b332305f3e299cf3a0aaf809cff",
+      "projection_sha256": "0edfe64317b2b1ae4e940677ddab17c2b0a514e3d082e05d0ee752ee63634b67",
+      "projection_sha256_expected": "0edfe64317b2b1ae4e940677ddab17c2b0a514e3d082e05d0ee752ee63634b67",
+      "projection_match": true,
+      "build_line": "sprout-grandma-kim: 50,430 triangles, 0.428 x 1.588 x 0.345 m, built in 2887 ms",
+      "triangles": 50430,
+      "bounds": {
+        "min": [-0.214, -0.005, -0.182],
+        "max": [0.214, 1.583, 0.163],
+        "size": [0.428, 1.588, 0.345]
+      },
+      "texture": null,
+      "bones": 17,
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2.4
+        }
+      ],
+      "commands_first_pass_exit": [0, 1, 0],
+      "logs": {
+        "build": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/grandma-build.log",
+        "flat": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/grandma-flat.log",
+        "lit": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/grandma-lit.log"
+      }
+    },
+    {
+      "name": "sprout-grandpa-kim",
+      "glb": "out/sprout-grandpa-kim/sprout-grandpa-kim.glb",
+      "glb_sha256": "9994ff971eb5af19b17ac4f464e29e71b3dbe0eee4699024a0b05b75ae6d7a50",
+      "glb_sha256_expected": "9994ff971eb5af19b17ac4f464e29e71b3dbe0eee4699024a0b05b75ae6d7a50",
+      "glb_match": true,
+      "stats_sha256_raw": "29e88905acaa6cb1121f92880f6688bbbe1acb9ab485fc4e68219bb3a6527a41",
+      "projection_sha256": "c80900021f99fb872a2944f39ffba836287be65912c1716d48d06720e22f79bc",
+      "projection_sha256_expected": "c80900021f99fb872a2944f39ffba836287be65912c1716d48d06720e22f79bc",
+      "projection_match": true,
+      "build_line": "sprout-grandpa-kim: 50,427 triangles, 0.424 x 1.507 x 0.284 m, built in 2360 ms",
+      "triangles": 50427,
+      "bounds": {
+        "min": [-0.212, -0.007, -0.135],
+        "max": [0.212, 1.5, 0.149],
+        "size": [0.424, 1.507, 0.284]
+      },
+      "texture": null,
+      "bones": 17,
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2.4
+        }
+      ],
+      "commands_first_pass_exit": [0, 1, 0],
+      "logs": {
+        "build": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/grandpa-build.log",
+        "flat": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/grandpa-flat.log",
+        "lit": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/grandpa-lit.log"
+      }
+    },
+    {
+      "name": "sprout-tom-kim",
+      "glb": "out/sprout-tom-kim/sprout-tom-kim.glb",
+      "glb_sha256": "3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000",
+      "glb_sha256_expected": "3958d9e788f194825a068ebbe69470760f34a82a452d9e95b3476495c79ac000",
+      "glb_match": true,
+      "stats_sha256_raw": "f43dbbde78725993d7488c0d7e27219865e4b069aa47b5a73c5daee3c98d04ab",
+      "projection_sha256": "9776ad8174f88f91b7292db2afcb80871ff2afcbda7c3f0f743858b2dcd46e83",
+      "projection_sha256_expected": "9776ad8174f88f91b7292db2afcb80871ff2afcbda7c3f0f743858b2dcd46e83",
+      "projection_match": true,
+      "build_line": "sprout-tom-kim: 41,529 triangles, 0.366 x 1.09 x 0.294 m, built in 4319 ms",
+      "triangles": 41529,
+      "bounds": {
+        "min": [-0.183, -0.002, -0.151],
+        "max": [0.184, 1.088, 0.143],
+        "size": [0.366, 1.09, 0.294]
+      },
+      "texture": null,
+      "bones": 17,
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2.4
+        }
+      ],
+      "commands_first_pass_exit": [0, 1, 1],
+      "logs": {
+        "build": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/tom-build.log",
+        "flat": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/tom-flat.log",
+        "lit": "/home/daniebo/Desktop/forge-worktrees/sprouts-cast-art/out/t0-logs/tom-lit.log"
+      }
+    },
+    {
+      "name": "sprout-lily-kim",
+      "glb": "out/sprout-lily-kim/sprout-lily-kim.glb",
+      "glb_sha256": "fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d",
+      "glb_sha256_expected": "fbe2232826445103c59a04b8f9bcf7b34a84780123a827bd83dd25b26b48265d",
+      "glb_match": true,
+      "stats_sha256_raw": "ccee3306dd03da192d77eb4356bbaf1d97d0d5050bed74b8215801a8bdb79aea",
+      "projection_sha256": "613ca8417caa5023f229ccc271c5798bbc97fe9ca464b2c2fde540d12d5658aa",
+      "projection_sha256_expected": "613ca8417caa5023f229ccc271c5798bbc97fe9ca464b2c2fde540d12d5658aa",
+      "projection_match": true,
+      "build_line": "sprout-lily-kim: 51,352 triangles, 0.374 x 1.067 x 0.31 m, built in 4941 ms",
+      "triangles": 51352,
+      "bounds": {
+        "min": [-0.187, -0.01, -0.155],
+        "max": [0.186, 1.057, 0.155],
+        "size": [0.374, 1.067, 0.31]
+      },
+      "texture": null,
+      "bones": 17,
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2.4
+        }
+      ],
+      "commands_first_pass_exit": [0, 0, 0],
+      "logs": {
+        "build": "/tmp/opencode/sprouts-cast-art-t0/logs/lily-build.log",
+        "flat": "/tmp/opencode/sprouts-cast-art-t0/logs/lily-flat.log",
+        "lit": "/tmp/opencode/sprouts-cast-art-t0/logs/lily-lit.log"
+      }
+    }
+  ],
+  "all_glb_match": true,
+  "all_projection_match": true,
+  "sprite_verifier": {
+    "path": "/tmp/opencode/verify-sprouts-art.mjs",
+    "used_at_t0": false,
+    "note": "PM decision of 2026-11-27: the sprite verifier stays a scratch file under /tmp/opencode. T0 runs no sprite command; T1 to T6 record this path."
+  },
+  "stats_projection_script": "/tmp/opencode/stable-stats-projection.mjs",
+  "first_pass_anomaly": {
+    "non_zero_exits": [
+      "sprout-grandma-kim flat render",
+      "sprout-grandpa-kim flat render",
+      "sprout-tom-kim flat render",
+      "sprout-tom-kim lit render"
+    ],
+    "empty_logs": [
+      "sprout-grandma-kim build and flat",
+      "sprout-grandpa-kim build and flat",
+      "sprout-tom-kim lit"
+    ],
+    "cause": "stdout write to the log under /tmp/opencode failed with errno -122 EDQUOT; /tmp is a tmpfs mounted with usrquota. The asset output under the worktree was written correctly.",
+    "fix": "Re-ran build, flat render and lit render for Grandma, Grandpa and Tom with logs inside the worktree out/ tree. Every command exited 0. The GLB hashes and projections were unchanged.",
+    "error_excerpt": "errno: -122, syscall: 'write', code: 'UNKNOWN'"
+  },
+  "main_checkout_status_for_track": "(unchanged)",
+  "no_customer_facing_claim": true
+}

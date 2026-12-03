@@ -30,6 +30,7 @@ export default defineAsset({
   detail: 0.007,
   reference: 'docs/item-mockups/compass-mock.jpg',
   texture: { size: 1024 },
+  equip: { slot: 'offhand', frame: 'body', origin: [0, 0.0445, 0] },
 
   build(k) {
     // ------------------------------------------------------------------ brass case

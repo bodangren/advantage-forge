@@ -1,0 +1,24 @@
+{
+  "track_id": "quest_phone_light_perf_20261129",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-11-29T00:00:00Z",
+  "updated_at": "2026-11-29T22:30:00Z",
+  "description": "Chibi Quest maps: the light fix, the day rooms, the low-end phone preset, and the measure before and after",
+  "estimated_tasks": 15,
+  "actual_tasks": 15,
+  "deviation_notes": "All 15 tasks closed. The four phases merged at bb541e45. The median map drops from 1,189,984 to 1,062,180 triangles with the same measure method. Runtime draw calls fall from 976 to 355 on market-square and 1820 to 320 on hamlet through instancing. The four heavy pieces gain 512 px baked atlases; bush 3,746, wildflowers 2,442, well 3,682, fence 1,200 triangles. The Sprouts classroom result stays unchanged; the outdoor songs change. pnpm test and pnpm typecheck keep unrelated baseline failures.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/quest_phone_light_perf_20261129/plan.md",
+    "measure/tracks/quest_phone_light_perf_20261129/spec.md",
+    "docs/hamlet-assembly-notes.md",
+    "docs/dungeon-mockups/dungeon-check-3q.png",
+    "src/scene/main.ts",
+    "src/song/main.ts",
+    "~/Desktop/handoff/forge-scene-review-2026-11-29/fable-review.md",
+    "~/Desktop/handoff/forge-scene-review-2026-11-29/astra-review.md"
+  ],
+  "dependencies": []
+}

@@ -58,7 +58,7 @@ const TREES = [
 for (const [x, z, s, a] of TREES) put('oak-tree', x, z, { scale: s, yaw: a });
 // dense overgrowth around every structure and the plaza edge
 const anchors = [[0, -1, 1.4, 9], [-5, -5.4, 2.0, 9], [5.8, -4.2, 2.0, 11], [-6.9, 1.0, 1.8, 11], [5.9, 4.3, 1.8, 11], [1.8, -5.6, 1.2, 5], [0.4, 6.0, 1.2, 5]];
-const kinds = ['moss', 'fern', 'moss-tuft', 'bush', 'tall-grass', 'moss', 'fern'];
+const kinds = ['moss', 'fern', 'moss-tuft', 'bush-lite', 'tall-grass', 'moss', 'fern'];
 let n = 0;
 for (const [ax, az, rad, cnt] of anchors) for (let i = 0; i < cnt; i++) {
   const a = i * 2.399 + ax, r = rad * (0.55 + 0.45 * ((i * 37) % 10) / 10);
@@ -73,9 +73,9 @@ for (let i = 0; i < 26; i++) {
   if (places.some((p) => !/ground$/.test(p.asset) && !/^(moss|fern|moss-tuft|bush|tall-grass)$/.test(p.asset) && Math.hypot(p.at[0] - x, p.at[2] - z) < 0.7)) continue;
   put(['moss', 'moss-tuft', 'fern', 'moss'][i % 4], x, z, { yaw: i * 41 % 360 });
 }
-const EDGE = [['boulder', -9.0, -6.6], ['boulder', 8.8, 6.8], ['boulder', 9.4, -4.4], ['boulder', -7.6, 7.2], ['bush', -9.0, 1.6], ['bush', 9.0, 4.4], ['bush', 7.4, -7.2], ['bush', -4.4, 7.4], ['bush', 6.2, 7.4], ['bush', -8.6, 6.6],
+const EDGE = [['boulder', -9.0, -6.6], ['boulder', 8.8, 6.8], ['boulder', 9.4, -4.4], ['boulder', -7.6, 7.2], ['bush-lite', -9.0, 1.6], ['bush-lite', 9.0, 4.4], ['bush-lite', 7.4, -7.2], ['bush-lite', -4.4, 7.4], ['bush-lite', 6.2, 7.4], ['bush-lite', -8.6, 6.6],
   ['fern', -8.0, 3.8], ['fern', 8.4, -1.4], ['fern', -3.6, 6.8], ['fern', 1.2, 7.4], ['fern', 8.2, 1.6], ['fern', -1.0, -6.8], ['fern', 3.4, -6.4], ['fern', -8.4, -5.6],
-  ['tall-grass', 8.4, 6.2], ['tall-grass', -6.8, 6.0], ['tall-grass', 9.0, -6.0], ['mushroom', -6.6, 4.4], ['mushroom', 7.8, 2.8], ['wildflowers', -2.4, 6.6], ['wildflowers', 4.6, 6.8], ['wildflowers', 2.6, -6.8]];
+  ['tall-grass', 8.4, 6.2], ['tall-grass', -6.8, 6.0], ['tall-grass', 9.0, -6.0], ['mushroom', -6.6, 4.4], ['mushroom', 7.8, 2.8], ['wildflowers-lite', -2.4, 6.6], ['wildflowers-lite', 4.6, 6.8], ['wildflowers-lite', 2.6, -6.8]];
 EDGE.forEach(([a, x, z], i) => put(a, x, z, { yaw: (i * 67) % 360 }));
 
 const num = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));

@@ -168,10 +168,10 @@ export function places(): Place[] {
   { asset: 'flag', at: [-3.6, 0, 0.2], yaw: 20 },
   { asset: 'flag', at: [7.8, 0, 4.6], yaw: 200 },
   { asset: 'lantern', at: [3.5, 0, -2.9] },
-  { asset: 'bush', at: [8.6, 0, -6.2], yaw: 70 },
-  { asset: 'bush', at: [-9.2, 0, -6.8], yaw: 10 },
+  { asset: 'bush-lite', at: [8.6, 0, -6.2], yaw: 70 },
+  { asset: 'bush-lite', at: [-9.2, 0, -6.8], yaw: 10 },
   { asset: 'fern', at: [7.2, 0, 0.6] },
   { asset: 'fern', at: [-7.6, 0, -3.6] },
-  { asset: 'bush', at: [9, 0, 6.6] },
+  { asset: 'bush-lite', at: [9, 0, 6.6] },
   ];
 }

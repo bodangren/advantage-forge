@@ -10,17 +10,17 @@ stand at the corners; a bench by the pit holds sword, shield, and helmet.
 
 | piece | count |
 |-------|-------|
-| desert-ground | 224 |
+| desert-ground | 212 |
 | rock-wall | 33 |
 | dirt-ground | 28 |
-| villager | 25 |
+| villager | 13 |
 | weapon-rack | 8 |
-| guard | 8 |
+| guard | 5 |
 | column | 4 |
-| torch | 4 |
-| banner | 4 |
 | flag | 4 |
 | archway | 2 |
+| torch | 2 |
+| banner | 2 |
 | gladiator | 2 |
 | statue | 1 |
 | bench | 1 |
@@ -28,4 +28,4 @@ stand at the corners; a bench by the pit holds sword, shield, and helmet.
 | gladiator-shield | 1 |
 | gladiator-helmet | 1 |
 
-Total: 351.
+Total: 320.

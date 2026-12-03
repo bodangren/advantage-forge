@@ -1,6 +1,8 @@
 # Produce P3 fx-geometry
 
-Status: in progress (2026-10-25, fireball revision after owner rejection). This plan owns execution status. Source documents retain design details.
+Status: shelved, not done (PM 2026-11-27); reopen by moving it back. The open tasks stay deferred:backlog. This plan owns execution status. Source documents retain design details.
+
+PM 2026-11-28 (Daniel, Task cTVvUmg0U2haRzVxZVF3Vg): when this card reopens, build the fireball with the .claude/skills/threejs-aaa-vfx-builder skill; keep the device floor.
 
 ## Phase 1: Contract and scope [checkpoint: bf0eccd]
 
@@ -15,13 +17,13 @@ Status: in progress (2026-10-25, fireball revision after owner rejection). This 
 ## Phase 3: Production
 
 - [x] Task: Build missing sources and review existing sources in the batch. (Fireball built by K3.1 Pro; primary visual review complete) 90fe632
-- [~] Task: Run forge all for each accepted source after visual correction. (Owner rejected the first fireball on 2026-10-25. Opus owns `assets/fireball.ts` and `out/fireball/`. Acceptance remains pending.)
+- [ ] Task: Run forge all for each accepted source after visual correction. (Owner rejected the first fireball on 2026-10-25. Opus owns `assets/fireball.ts` and `out/fireball/`. Acceptance remains pending.) PM 2026-11-27: shelved; reopen when the fireball is wanted. The task stays deferred:backlog.
 
 ## Phase 4: Documentation and verification
 
-- [ ] Task: Record review evidence and export paths for every accepted asset.
-- [ ] Task: Update this plan and the scope records.
-- [ ] Task: Run measure/generate.sh and measure/doctor.sh.
+- [ ] Task: Record review evidence and export paths for every accepted asset. PM 2026-11-27: shelved; reopen when the fireball is wanted. The task stays deferred:backlog.
+- [ ] Task: Update this plan and the scope records. PM 2026-11-27: shelved; reopen when the fireball is wanted. The task stays deferred:backlog.
+- [ ] Task: Run measure/generate.sh and measure/doctor.sh at the track closeout. This one task stays open while the track is shelved, so an in-progress track keeps an unchecked task.
 
 ## Fireball contract (owner-approved, 2026-10-24)
 

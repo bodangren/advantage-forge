@@ -16,10 +16,12 @@ import { clone as skeletonClone } from 'three/addons/utils/SkeletonUtils.js';
 import type { Place } from '../../scenes/chibi-quest.js';
 import { blinkAt, cameraAt, cameraWorld, mixAt, mouthAt, placeAt, shotAt, SING_OUT, toWorld, type ActorTrack, type PictureTrack, type PropTrack, type Shot, type Timeline } from './timeline.js';
 import { clearBookStill, publishBookStill } from './still-hook.js';
+import { songRoomPlaces, songStageProps } from './room-filter.js';
 import '../scene/hamlet.css';
 
 const MAPS = import.meta.glob('../../scenes/maps/*.ts') as Record<string, () => Promise<{ places: () => Place[] }>>;
-const FLAT = new Set(['floor', 'floor-cracked', 'wood-floor', 'rug', 'meadow-ground', 'dirt-ground', 'grass-ground', 'sand-ground']);
+const FLAT = new Set(['floor', 'floor-cracked', 'wood-floor', 'rug', 'meadow-ground', 'dirt-ground', 'grass-ground', 'sand-ground', 'storytime-sun-patch',
+  'storytime-sky-day', 'storytime-sky-overcast', 'storytime-sky-night', 'storytime-hill-line', 'storytime-rain', 'storytime-moon', 'storytime-stars']);
 
 const params = new URLSearchParams(location.search);
 const portrait = params.has('portrait');
@@ -52,12 +54,12 @@ const camera = new THREE.PerspectiveCamera(32, 1, 0.2, 120);
  * backdrop, a cool hemisphere, the sun from the front left so the faces stay lit).
  */
 const LIGHT = {
-  interior: { backdrop: '#f4ead8', sky: 0xfff0dc, ground: 0xc9a77c, hemi: 1.6, sun: 0xffd9a8, power: 2.6, high: [0, 30, 22], side: [-14, 26, 19] },
-  outdoor: { backdrop: '#cfe6f4', sky: 0xd7ecff, ground: 0x6d8f45, hemi: 0.62, sun: 0xfff3df, power: 2.7, high: [-18, 32, 16], side: [-18, 32, 16] },
+  interior: { backdrop: '#f4f1ea', sky: 0xf2f5ff, ground: 0xd9d9d2, hemi: 1.35, sun: 0xfff1dc, power: 2.2, high: [-14, 26, 19], side: [-18, 24, 14] },
+  outdoor: { backdrop: '#cfe6f4', sky: 0xd7ecff, ground: 0xb49a72, hemi: 1.2, sun: 0xfff3df, power: 2.0, high: [-18, 32, 16], side: [-18, 32, 16] },
 } as const;
-const hemi = new THREE.HemisphereLight(0xfff0dc, 0xc9a77c, 1.6);
+const hemi = new THREE.HemisphereLight(0xf2f5ff, 0xd9d9d2, 1.35);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffd9a8, 2.6);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
 sun.position.set(0, 30, 22);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
@@ -69,6 +71,7 @@ sun.shadow.camera.near = 8;
 sun.shadow.camera.far = 80;
 sun.shadow.bias = -0.0003;
 sun.shadow.normalBias = 0.03;
+sun.shadow.radius = 2;
 scene.add(sun, sun.target);
 sun.target.position.set(0, 0, 2);
 
@@ -136,7 +139,7 @@ async function buildRoom(name: string): Promise<string[]> {
   rooms.set(name, group);
   const map = MAPS[`../../scenes/maps/${name}.ts`];
   if (!map) throw new Error(`song: no scene map "${name}"`);
-  const places = (await map()).places();
+  const places = songRoomPlaces(name, (await map()).places());
   const names = [...new Set(places.map((p) => p.asset))];
   const loaded = await Promise.all(names.map(async (n) => [n, await loadAsset(n)] as const));
   const sources = new Map(loaded);
@@ -147,7 +150,7 @@ async function buildRoom(name: string): Promise<string[]> {
       missing.add(place.asset);
       continue;
     }
-    const object = instance(source.scene, FLAT.has(place.asset));
+    const object = instance(source.scene, FLAT.has(place.asset) || name.startsWith('storytime-'));
     object.position.set(place.at[0], place.at[1], place.at[2]);
     object.rotation.y = THREE.MathUtils.degToRad(place.yaw ?? 0);
     if (place.scale !== undefined && place.scale !== 1) object.scale.setScalar(place.scale);
@@ -417,7 +420,7 @@ async function load(tl: Timeline): Promise<string[]> {
   pictures.length = 0;
   for (const track of tl.actors) notes.push(...(await makeActor(track)));
   for (const shot of tl.shots) {
-    for (const p of shot.props) notes.push(...(await makeProp(shot, p)));
+    for (const p of songStageProps(shot.map, shot.props)) notes.push(...(await makeProp(shot, p)));
     for (const p of shot.pictures) notes.push(...(await makePicture(shot, p)));
   }
   timeline = tl;
