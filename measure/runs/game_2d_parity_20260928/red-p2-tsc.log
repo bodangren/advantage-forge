@@ -1,0 +1,20 @@
+MEASURE_AGENT_RESULT
+role: red-tsc-correction
+status: done
+track: game_2d_parity_20260928
+phase: Red correction of committed Phase 2 tests (tests only)
+phase_base_sha: 0ce06b0fe72dff6065cefaba9481bca5f9fa2c68
+role_base_sha: 0ce06b0fe72dff6065cefaba9481bca5f9fa2c68
+head_sha: 7707bc681d1cac408a0db2a78d1a9a59800e7a37
+note: no orchestrator-supplied phase_base_sha/role_base_sha in this trial route; both set to the confirmed HEAD this correction started from. plan.md untouched (no [~] mark) so the commit stays test-only per orchestrator order.
+commits: 7707bc68 (test-only: 4 Red test files, no src/scripts/assets/config changes, no plan.md)
+tests_run: vitest 5-file gate exit 0, 99 passed (preset-sprite-key, hero-2d-wiring, hero-2d-roster, edition-2d-preset, sprite-2d-budget; --exclude browser; post-edit re-run exit 0, 99 passed); tsc --noEmit 53 errors total, 0 in tests/apk3d and tests/host (baseline 53 restored from 64)
+fixes:
+- tests/host/edition-2d-preset.test.ts: PACK = assetPackSchema.parse(...) as AssetPackManifest (same bridge as src/host/main.ts:162); fixes 8 errors at presetBindings/sheetBinding call sites. No assertion weakened; no as-any, no ts-expect-error, no ts-ignore.
+- tests/apk3d/preset-sprite-key.test.ts: same PACK cast (fixes 2 errors) + HEROES via throw-guarded HEROES_SOURCE (fixes 1 latent TS2488 at the [...MODEL_PACKS.heroes] spread under noUncheckedIndexedAccess).
+- tests/apk3d/hero-2d-roster.test.ts: same PACK cast + SIX and the R2 wanted-list via throw-guarded HEROES_SOURCE (fixes 1 reported TS2488).
+- tests/apk3d/sprite-2d-budget.test.ts: HEROES via the same throw-guarded source (fixes 1 latent TS2488 of the same class; file is in the 5-file gate).
+observation: tsc surfaced one TS2488 instance at a time across the three identical [...MODEL_PACKS.heroes] spread sites (roster:142, then preset:73, then budget:126); all three now use the narrowed source const, and the full run shows 53 total with none in tests/apk3d or tests/host.
+files_changed: 4 test files only (16 insertions, 10 deletions)
+handoff: Review A and C can run on this HEAD; the Red gate exception noted by Green is resolved (Red tests type-check again). No question for the orchestrator.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,15 @@
+strategy role for track game_2d_parity_20260928, baseline 4a2c7e88
+test-strategy.md written and committed as 6340b869 (222 lines, one file).
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: game_2d_parity_20260928
+phase: track setup (whole-track strategy, light gates)
+commits: 6340b869
+tests_run: none (strategy role writes no tests); role-gate strategy run after this block
+files_changed: measure/tracks/game_2d_parity_20260928/test-strategy.md
+plan_updates: none (plan.md not edited; the strategy role owns test-strategy.md only)
+known_failures: none
+handoff: phase_base_sha for Phase 2 = git rev-parse HEAD after commit 6340b869, before the harness Red. Open question with default: five of the 20 shownHero views (dragon-rider, griffin-riders-escape, griffin-sky-joust, gryphon-patrol, spellweavers-run) build the hero sprite by hand and have no hero Actor2D, so the plan wording "passes preset to its player Actor2D" does not cover them. Default: Task 3.2 covers them through spriteSheetId; rows W1 Form B and BR6b test that. Owner may drop them; then remove those two rows and amend the spec to 15 of 20 games. Rows added beyond the plan: W0, R0, B2, BR5, BR6a, BR6b, P4 (animation keys), and the F19 sequence in BR4.
+END_MEASURE_AGENT_RESULT

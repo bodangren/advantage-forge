@@ -51,48 +51,91 @@ either renderer through `createCartridgeMounter`: a "2D mode (older phones)" set
 
 Phase B is done (2026-09-28): all six games have a 2D view. Each QC run in 2D uses real input on
 the canvas: a touch drag (Potion Rush, the arena games), a tap on a gate tag (Dragon Flight), and
-taps on the challenge card for every answer (Monster Encounters). Known limits: the 2D sprites
-show each hero's default look only (the unlocked color presets are 3D textures); the 3D lobby
-behind the selector needs WebGL2 (a device without it gets the selector on a plain background).
+taps on the challenge card for every answer (Monster Encounters). Known limits of Phase B: the
+2D sprites showed each hero's default look only. A device without WebGL2 got the selector on a
+plain background. The track `game_2d_parity_20260928` (2026-12-03) removes both limits for the
+20 hero games and the selector. The remaining limits are in "Fallback limits" below.
 
 ## 2D look and lobby parity (design contract, track `game_2d_parity_20260928`)
 
 This section states the agreed behavior. Each item names the code it rests on. Items marked
-"to build" change behavior; the rest states what the code does today.
+"built" changed behavior in this track (done 2026-12-03); the rest states what the code did before.
 
-Hero roster in 2D. Today every hero-game manifest lists three heroes in 2D
-(`HEROES_2D = ['knight', 'wizard', 'cleric']`, for example `src/games/potion-rush/manifest.ts:14`;
-the battle stage lists the same three in `src/games/shared/battle/stage2d.ts:19`). The selector
-lists six heroes (`src/host/selector.ts:12`: knight, wizard, cleric, adventurer, ranger, paladin).
-To build: every hero-game manifest lists all six heroes of `MODEL_PACKS.heroes`
+Hero roster in 2D. Only the 20 games whose 2D view calls `shownHero` list six heroes in 2D.
+Built: their manifests set `HEROES_2D` to all six heroes of `MODEL_PACKS.heroes`
 (`src/apk3d/contracts/model-pack.ts:33`), and `FILES_2D` carries the six heroes' default clips.
+The battle stage party stays at three heroes (`HEROES` in `src/games/shared/battle/stage2d.ts:19`,
+three places in `HALL.party`), and the party keeps the default looks. The nine
+manifests without `HEROES_2D` keep their current behavior. Seven show the fixed three-hero
+party with the student figure (`partyPlayer2D`); devourer-slime and dragon-flight show fixed
+non-hero casts with no hero choice.
 
-Preset to sprite key. Today no 2D view reads the chosen look. `Actor2D`
-(`src/apk3d/view2d/actor.ts:75-76`) starts from `<model>.<idle>` or the first bound clip, and
-views keep only clips the edition binds (for example `src/games/potion-rush/view2d/game.ts:174`).
-The 2D pack holds every hero preset as `<model>@<preset>.<clip>` (`docs/apk-port.md`). To build:
-a view resolves each hero clip as `<hero>@<preset>.<clip>` from `edition.bindings`, and uses
-`<hero>.<clip>` when the preset sheet is missing. A missing sprite shows the default look. It
-never shows a blank figure.
+Preset to sprite key. Presets stay out of `FILES_2D`. `Actor2D` gains one option, `preset` (the
+chosen look; absent or `default` means the default sheets). The option builds each key with
+`spriteSheetId` (`src/apk3d/contracts/model-pack.ts:60`) and uses `<hero>.<clip>` when the
+preset sheet is missing from `edition.bindings`. A missing sprite shows the default look. It
+never shows a blank figure. A new module `src/host/edition-2d.ts` exports `presetBindings(pack, required, hero, look)`.
+It takes the 2D pack (`AssetPackManifest`), the required file ids, the chosen hero, and the
+chosen look. It returns the extra bindings (`Record<string, SemanticBinding>`). It reads the
+clips from the `<hero>.<clip>` ids in `requiredAssetBindings`. It binds
+`spriteSheetId(hero, clip, look)` for the chosen hero, only when the look is not `default`.
+`edition2dOf` (`src/host/main.ts:158`) calls it and merges the result over the required
+bindings. Only the chosen preset files load. Each view adds those keys to its
+`needed` list. Its `id.split('.')` filter strips the `@preset` part before the `HEROES_2D` check,
+so `<hero>@<preset>` still counts as a hero model. The views use the look in two forms. In 15
+views, the hero is an `Actor2D`, and the view passes `preset` to it. In 5 views (dragon-rider,
+griffin-riders-escape, griffin-sky-joust, gryphon-patrol, and spellweavers-run), the view draws
+the hero sprite directly. These views build the sheet id with `spriteSheetId` in `heroSheet`, and
+`heroSheet` uses the default sheet when the preset sheet is not bound
+(`src/games/spellweavers-run/view2d/game.ts:63`, `:161-164`). New code is only the fallback and the host binding. Red tests target them, not the
+existing key form.
 
-Selector without WebGL2. Today a device without WebGL2 gets no stage and no lobby
-(`src/host/main.ts:80-89`: `stage` and `lobby` are null), and the selector shows its full DOM
-over the plain dark gradient (`src/host/host.css`, `.selector`). To build: the selector keeps
-its full DOM (the logo, the six hero chips, the look chips with locked presets dimmed, the
-level, story, and game strips, the helper and 2D-mode toggles, and the Read button), and it
-shows the baked `background.monster-encounters` PNG of the `primary-chibi-2d` pack under the
-dark gradient instead of the plain background. It is a deliberate still backdrop, not the live
-3D lobby.
+2D load size. Only the chosen hero and its one preset load: `FILES_2D` holds default clips,
+and the host binds only the chosen preset files. A Red unit test sums the whole `FILES_2D` of
+each `shownHero` game with six default heroes against `manifest.budget.firstLoadBytes` (Potion
+Rush: 2.54 MB against 4 MB). The guard protects old phones.
 
-Renderer setting in both presentations. `chooseRenderer`
-(`src/apk3d/factory/renderer-setting.ts:30-39`) forces 2D for the visit when the URL holds
-`?renderer=phaser`, uses the saved `flat` choice under the storage key `chibi-quest`, and uses
-2D when the device has no WebGL2. `?renderer=phaser` never writes storage. To build: both
-presentations honor this rule, and the saved setting stays stable (only the student's toggle
-changes it, through the existing 2D-mode checkbox in `src/host/selector.ts:70-74`).
+Selector without WebGL2. Before the track, the selector showed its full DOM over a top scrim (22 percent)
+above the `--night` body background (`src/host/host.css`, `.selector`;
+`src/apk3d/hud/theme.css:50`). Built: when the stage is null, the host sets a still backdrop
+from the pack root, `spritePackRoot('primary-chibi-2d')` plus `backgrounds/monster-encounters.png`,
+and JavaScript sets the URL (a static CSS `url()` cannot use the `./` base). The image shows
+behind the selector only: a class on the `.app` element, set while the selector screen shows
+and removed on other screens, scopes it. It is covered and centered. If the image fails to load, the
+selector keeps its current scrim look.
 
-Visual review (to build). Screenshots of the selector in both presentations and of one 2D game
+Renderer setting in both presentations. Existing behavior: the host already forces `phaser` for
+`FORCE_2D || choice.flat` (`src/host/main.ts:322`) and saves `flat` under the `chibi-quest` key.
+The host never calls `chooseRenderer`. The track added tests only. The 2D-mode toggle stays in
+the no-WebGL2 selector and shows the saved value (checked when the student chose 2D, else
+unchecked). It is never disabled.
+
+Visual review (done 2026-12-03). Screenshots of the selector in both presentations and of one 2D game
 with a non-default look, at 390x844, 320x568, 844x390, and 1280x720.
+
+Fallback limits (2026-12-03). The review evidence is in `measure/runs/game_2d_parity_20260928/`:
+`frames-p3/`, `frames-ux1/`, `ux-a7ecbdee/`, and `ux-0f892607/` (screenshots at 390x844, 320x568,
+844x390, and 1280x720). The track accepts these limits:
+
+- A look can differ only a little from the default. In the `champion` knight preset, the eyes,
+  the hair, and the clothing use the default colors. Only the skin slot changes, from fair to
+  brown (`assets/knight.ts:155-165`). The frames show a slight difference from the default knight
+  (`frames-p3/potion-rush-look-1280x720.png` and `frames-p3/potion-rush-default-1280x720.png`).
+  The `warden` look changes all four slots and is clearly different
+  (`ux-a7ecbdee/390x844-potion-warden.png` and `ux-a7ecbdee/390x844-potion-default.png`). Five games
+  draw the hero directly. Four of them show a small mounted rider, so a look is harder to see
+  (`ux-a7ecbdee/390x844-gryphon-warden.png`). Spellweavers Run shows a wizard on foot.
+- The battle party keeps the default looks. The three party heroes of the battle stage do not wear
+  the chosen look.
+- Potion Rush keeps a small landscape frame after a rotation to portrait
+  (`ux-a7ecbdee/844x390-potion-warden.png`). This limit existed before the track.
+- The accessibility tree does not identify the chosen look as selected. The Phaser canvas has no
+  name. These limits existed before the track.
+- The missing-pack gate without WebGL2 shows a device message, not a delivery error. This limit
+  existed before the track.
+- At 320 px the level row wraps. The "A2 Coming soon" chip sits alone on a second row
+  (`frames-ux1/selector-still-320x568.png`, `ux-0f892607/320x568-selector-still.png`). The
+  390x844, 844x390, and 1280x720 layouts did not change.
 
 ## Tracker
 
@@ -104,6 +147,7 @@ with a non-default look, at 390x844, 320x568, 844x390, and 1280x720.
 | Dungeon Liberator | done | done | done (2026-09-28): shared `Arena2D` camera, `Joystick2D`, word panel | |
 | Devourer Slime | done | done | done (2026-09-28): the view zooms out as the slime grows | |
 | Hero vs. Zombie (wizard-vs-zombie) | done | done | done (2026-09-28): night tint on sprites, dawn light, Blast ring | |
+| 2D look and lobby parity (track `game_2d_parity_20260928`, 2026-12-03) | | | done: six heroes in the 20 hero games, the chosen look in 2D, a still selector backdrop without WebGL2 | |
 | abyssal-well, alchemists-synthesis, archers-revenge, astral-mage, castle-defense, dragon-rider, enchanted-library, griffin-riders-escape, griffin-sky-joust, gryphon-patrol, haunted-library, labyrinth-goblin-king, magic-defense, paladins-twin-soul, realm-carver, rpg-battle, rune-forge-chamber, rune-match, shadow-gate-dungeon, sorcerer-ziggurat, spellweavers-run, storm-castle-tower, village-guardian | | | | legacy 2D |
 
 ## Phase D order (by mechanic family)

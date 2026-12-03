@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: game_2d_parity_20260928
+phase: Phase 4: Review
+commits: none
+tests_run: shared index-math 5 passed; old-browser folder 13 passed, 1 skipped; remaining suite reports reused
+files_changed: phase-acceptance-p4-c8c02e62.json and .log
+plan_updates: none
+known_failures: 57 unrelated worktree failures; recorded structural doctor errors
+handoff: F1 fixed. Phase accepted. Carry F8 and the doctor tooling gap to closeout.
+END_MEASURE_AGENT_RESULT
+Role gate: PASS (exit 0). HEAD unchanged.

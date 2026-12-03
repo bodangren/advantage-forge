@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+baseline_sha: ab06749fdc0b1c095a34f8c9b9aff6549c3554c1
+role_base_sha: 7707bc681d1cac408a0db2a78d1a9a59800e7a37
+head_sha: 11bd93a11d9b8e5be34965f610fd5b4613c74e7e
+red_kind: gap_closing
+gaps: F1 W1 Form B heroSheet call path plus rendered rider keys and BR6b call-path check; F2 W2 actual needed initializer; F3 P6 real trap file plus animation lookup; F4 B1 preset case sums shared files with per-game margins; F5 M15 vacuous as written, M15-prime is the meaningful mutation; F6 tsc facts
+breakage_proof: isolated worktree 2d-adv at 7707bc68 (restored, removed): M10 heroSheet returns default fails W1 gryphon-patrol; M11 drops presetIds spread fails W2 village-guardian; M5 preset guard removed fails P6 with knight@default.idle; budget 1046778 fails new shared-inclusive B1 with margin -655449; M15-prime (go line 278 removed) fails BR4; M15-as-written (startGame line 334 removed) leaves BR4 green; each strengthened test passes at HEAD
+commits: 30e581bb tests alone; 40d64edd plan [~] for gate; 11bd93a1 plan [x] after gate PASS
+tests_run: tests/apk3d/hero-2d-wiring.test.ts, tests/apk3d/preset-sprite-key.test.ts, tests/apk3d/sprite-2d-budget.test.ts, tests/host/edition-2d-preset.test.ts, tests/apk3d/hero-2d-roster.test.ts (99 passed); tests/host/selector-2d.browser.test.ts alone (7 passed); tsc 53 total, 0 owned
+files_changed: tests/apk3d/hero-2d-wiring.test.ts, tests/apk3d/preset-sprite-key.test.ts, tests/apk3d/sprite-2d-budget.test.ts, tests/host/selector-2d.browser.test.ts, measure/tracks/game_2d_parity_20260928/plan.md
+plan_updates: Red fix round 1 task line with findings, sha 30e581bb, mutation table, per-file results, per-game margins, F6 facts
+known_failures: none at HEAD; this correction round has no failing test (the product is right, the strengthened tests prove each mutation in the isolated worktree)
+handoff: Green owns no change (no product defect found at HEAD); Review A and Review C can re-audit F1-F6 against 30e581bb
+END_MEASURE_AGENT_RESULT

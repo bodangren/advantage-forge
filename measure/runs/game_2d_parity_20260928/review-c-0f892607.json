@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "phase_base_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "role_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "audited_head_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "UX1 passes the delta review. The 320 px selector wraps the level chips without clipping. The 390 px frame is identical to the previous frame. The earlier API verdict remains valid.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: The champion knight looks almost identical to the default knight at both sizes (src/games/potion-rush/view2d/game.ts:178; frames-p3/potion-rush-{default,look}-*.png). The cape and plume have a subtle color difference. A student may not notice it during play. Phase 4 should compare a more distinct preset with the same seed and record the limit.",
+    "F3 [Nit] review-c: spec.md:39-41 says the three party heroes wear looks[hero], but docs/apk-2d3d-program.md:66-69 and plan.md:84-87 specify default party looks. The implementation follows the Phase 3 plan and leaves stage2d.ts unchanged. Clarify the spec when Phase 4 documents fallback limits."
+  ],
+  "evidence": [
+    "git rev-parse HEAD ab06749f confirms the assigned revisions. The source delta from 11bd93a1 contains one insertion in src/host/host.css from 465ae6de. The applicable strategy and phase source review remain valid.",
+    "src/host/host.css:605-610 adds flex-wrap: wrap to the level row. The chip rules at lines 619-646 remain unchanged, including minimum width 58 px, minimum height 40 px, padding, and no-wrap text. Touch target minimum dimensions remain unchanged.",
+    "frames-ux1/selector-still-320x568.png shows Pre-A1, A0 and A1 in the first row, and the disabled A2 chip in the second row. All labels, including Coming soon, fit their chips. No content is visibly clipped horizontally. The second row is acceptable.",
+    "frames-ux1/selector-still-390x844.png retains all four level chips in one row. Its SHA256 is 62700a8807131ed3e67e1db848d7373d95d4b7d2deb8f80649a05f47be41e044, equal to the earlier frames-p3/selector-nowebgl2-390x844.png hash. The new CSS only wraps when space is insufficient; larger viewports with sufficient row space keep their layout.",
+    "sha256sum -c SHA256.txt in frames-ux1 returns OK for both images and shoot.mts. The two supplied images were inspected. The screenshots alone cannot measure horizontal scroll width.",
+    "tests/host/selector-2d.browser.test.ts:511-564 checks page and selector scroll width, level row bounds, and chip text bounds at 320x568 and 390x844 in both presentations. plan.md:160-163 records 11 passing browser tests and 24 passing host unit tests. No independent test or browser run was requested.",
+    "F2 remains closed from review-c-11bd93a1.json; the budget source and test did not change in this delta. F1 and F3 remain Phase 4 items. The dedicated UX role owns the remaining wider viewport inspection.",
+    "The supplied role gate returns PASS: review-c gate passed. The subsequent git rev-parse HEAD confirms 0f892607bf4927f52d8b3a9cf9f18987152f751d."
+  ],
+  "commands": [
+    "git rev-parse HEAD ab06749f",
+    "git diff --stat 11bd93a1..HEAD -- src",
+    "git diff --stat 11bd93a1..HEAD",
+    "git log --oneline 11bd93a1..HEAD",
+    "git diff 11bd93a1..0f892607 -- src/host/host.css measure/tracks/game_2d_parity_20260928/plan.md",
+    "sha256sum -c SHA256.txt (frames-ux1; all 3 OK)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/2d-parity --role review-c --track game_2d_parity_20260928 --phase \"Phase 3: Implementation\" --baseline ab06749fdc0b1c095a34f8c9b9aff6549c3554c1 --result-file measure/runs/game_2d_parity_20260928/review-c-0f892607.json --log-file measure/runs/game_2d_parity_20260928/review-c-0f892607.log (PASS)",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "src/host/host.css"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "frames-ux1/selector-still-320x568.png shows the level chips fully visible in two rows."},
+    {"axis": "test_meaning", "score": 5, "evidence": "tests/host/selector-2d.browser.test.ts:511-564 checks overflow and text bounds in both presentations."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 11bd93a1..HEAD -- src reports one CSS line."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "sha256sum -c SHA256.txt verifies the three files and the 390x844 hash matches the previous frame."}
+  ]
+}

@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+commits: none
+tests_run: unit 100 pass; browser 11 pass; tsc 53 total, 0 owned; PROJECT_TESTS a 659 pass/2 skip, b 2169 pass, c 982 pass/59 fail/28 skip; detached base old-browser file 5 pass
+files_changed: phase-acceptance-p3-512ff9e5.json and .log; suite-512ff9e5-{a,b,c}.json
+plan_updates: none
+known_failures: tests/old-browser/index-math.test.ts two track-caused failures; 57 unrelated output or sibling runner failures
+handoff: Red must repair the old-browser call-site guard and preserve its independent breakage proof. Rerun acceptance on the new HEAD.
+END_MEASURE_AGENT_RESULT
+Role gate: FAIL (exit 1, F1). HEAD unchanged.

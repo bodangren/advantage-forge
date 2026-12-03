@@ -1,0 +1,24 @@
+{
+  "track_id": "game_2d_parity_20260928",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-09-28T23:11:36Z",
+  "updated_at": "2026-12-03T18:00:00Z",
+  "completed": "2026-12-03",
+  "description": "Complete 2D look and lobby parity",
+  "estimated_tasks": 13,
+  "actual_tasks": 16,
+  "deviation_notes": "2026-12-03: the orchestrator accepted the proposal under the PM board rule (decide and continue), so the track covers the Forge demo selector and the 2D views of the hero games only. 2026-12-03 closeout: the final acceptance at c8c02e62 passed all four spec criteria, and the track holds 16 plan tasks, each with a commit SHA. The closeout fixed the stale champion summary in the plan (F8) and moved the track to the archive. The open limits are TD-70 to TD-77.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [
+    "docs/apk-2d3d-program.md",
+    "docs/color-variants.md",
+    "measure/archive/game_2d_parity_20260928/plan.md",
+    "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.json",
+    "measure/runs/game_2d_parity_20260928/automation-supervisor-closeout-manifest.json"
+  ],
+  "dependencies": [
+    "game_platform_port_20260928"
+  ]
+}

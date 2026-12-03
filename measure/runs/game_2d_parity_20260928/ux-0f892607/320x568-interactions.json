@@ -1,0 +1,1349 @@
+{
+  "still": {
+    "before": {
+      "viewport": [
+        320,
+        568
+      ],
+      "pageOverflow": 0,
+      "stage": false,
+      "backdrop": "url(\"http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png\")",
+      "items": [
+        {
+          "s": ".selector",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568,
+          "right": 320,
+          "bottom": 568,
+          "scroll": [
+            320,
+            1012
+          ],
+          "client": [
+            320,
+            568
+          ]
+        },
+        {
+          "s": ".brand",
+          "x": 0,
+          "y": 14,
+          "w": 320,
+          "h": 62.09375,
+          "right": 320,
+          "bottom": 76.09375,
+          "scroll": [
+            320,
+            62
+          ],
+          "client": [
+            320,
+            62
+          ]
+        },
+        {
+          "s": ".sheet",
+          "x": 0,
+          "y": 88.09375,
+          "w": 320,
+          "h": 924.359375,
+          "right": 320,
+          "bottom": 1012.453125,
+          "scroll": [
+            314,
+            921
+          ],
+          "client": [
+            314,
+            921
+          ]
+        },
+        {
+          "s": ".levels",
+          "x": 19,
+          "y": 299.09375,
+          "w": 282,
+          "h": 92,
+          "right": 301,
+          "bottom": 391.09375,
+          "scroll": [
+            282,
+            92
+          ],
+          "client": [
+            282,
+            92
+          ]
+        },
+        {
+          "s": ".heroes",
+          "x": 19,
+          "y": 105.09375,
+          "w": 282,
+          "h": 132,
+          "right": 301,
+          "bottom": 237.09375,
+          "scroll": [
+            282,
+            132
+          ],
+          "client": [
+            282,
+            132
+          ]
+        },
+        {
+          "s": ".looks",
+          "x": 19,
+          "y": 243.09375,
+          "w": 282,
+          "h": 56,
+          "right": 301,
+          "bottom": 299.09375,
+          "scroll": [
+            282,
+            56
+          ],
+          "client": [
+            282,
+            56
+          ]
+        },
+        {
+          "s": "[data-stories]",
+          "x": 19,
+          "y": 432.09375,
+          "w": 282,
+          "h": 180.015625,
+          "right": 301,
+          "bottom": 612.109375,
+          "scroll": [
+            282,
+            180
+          ],
+          "client": [
+            282,
+            180
+          ]
+        },
+        {
+          "s": "[data-games]",
+          "x": 19,
+          "y": 653.109375,
+          "w": 282,
+          "h": 171.34375,
+          "right": 301,
+          "bottom": 824.453125,
+          "scroll": [
+            3996,
+            171
+          ],
+          "client": [
+            282,
+            171
+          ]
+        },
+        {
+          "s": "[data-flat]",
+          "x": 66,
+          "y": 865.453125,
+          "w": 22,
+          "h": 22,
+          "right": 88,
+          "bottom": 887.453125,
+          "scroll": [
+            22,
+            22
+          ],
+          "client": [
+            22,
+            22
+          ]
+        },
+        {
+          "s": "[data-read]",
+          "x": 19,
+          "y": 900.453125,
+          "w": 282,
+          "h": 58,
+          "right": 301,
+          "bottom": 958.453125,
+          "scroll": [
+            276,
+            52
+          ],
+          "client": [
+            276,
+            52
+          ]
+        }
+      ],
+      "chips": [
+        {
+          "id": "Pre-A1",
+          "text": "Pre-A1",
+          "disabled": false,
+          "checked": "false",
+          "x": 63,
+          "y": 299.09375,
+          "w": 80,
+          "h": 40,
+          "right": 143,
+          "bottom": 339.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "A0",
+          "text": "A0",
+          "disabled": false,
+          "checked": "true",
+          "x": 151,
+          "y": 299.09375,
+          "w": 58,
+          "h": 40,
+          "right": 209,
+          "bottom": 339.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "A1",
+          "text": "A1",
+          "disabled": false,
+          "checked": "false",
+          "x": 217,
+          "y": 299.09375,
+          "w": 58,
+          "h": 40,
+          "right": 275,
+          "bottom": 339.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "A2",
+          "text": "A2\nComing soon",
+          "disabled": true,
+          "checked": "false",
+          "x": 19,
+          "y": 347.09375,
+          "w": 85,
+          "h": 44,
+          "right": 104,
+          "bottom": 391.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selectedLook": "warden",
+      "selectedGame": "🧪\nPotion Rush\nBrew sentences for busy customers."
+    },
+    "taps": [
+      {
+        "target": "Pre-A1",
+        "disabled": false,
+        "before": "A0",
+        "after": "Pre-A1",
+        "checked": "true",
+        "stored": "Pre-A1",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "true",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "false",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "target": "A0",
+        "disabled": false,
+        "before": "Pre-A1",
+        "after": "A0",
+        "checked": "true",
+        "stored": "A0",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "true",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "target": "A1",
+        "disabled": false,
+        "before": "A0",
+        "after": "A1",
+        "checked": "true",
+        "stored": "A1",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "false",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "true",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "target": "A2",
+        "disabled": true,
+        "before": "A1",
+        "after": "A1",
+        "checked": "false",
+        "stored": "A1",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "false",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "true",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "shifts": [
+      {
+        "s": ".selector",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": ".brand",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": ".sheet",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 48
+      },
+      {
+        "s": ".levels",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 48
+      },
+      {
+        "s": ".heroes",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": ".looks",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-stories]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-games]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-flat]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-read]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      }
+    ],
+    "errors": [],
+    "responses": [
+      [
+        200,
+        "http://127.0.0.1:5584/assets/apk/primary-chibi-2d/v1/backgrounds/monster-encounters.png"
+      ]
+    ]
+  },
+  "live": {
+    "before": {
+      "viewport": [
+        320,
+        568
+      ],
+      "pageOverflow": 0,
+      "stage": true,
+      "backdrop": "none",
+      "items": [
+        {
+          "s": ".selector",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568,
+          "right": 320,
+          "bottom": 568,
+          "scroll": [
+            320,
+            1012
+          ],
+          "client": [
+            320,
+            568
+          ]
+        },
+        {
+          "s": ".brand",
+          "x": 0,
+          "y": 14,
+          "w": 320,
+          "h": 62.09375,
+          "right": 320,
+          "bottom": 76.09375,
+          "scroll": [
+            320,
+            62
+          ],
+          "client": [
+            320,
+            62
+          ]
+        },
+        {
+          "s": ".sheet",
+          "x": 0,
+          "y": 88.09375,
+          "w": 320,
+          "h": 924.359375,
+          "right": 320,
+          "bottom": 1012.453125,
+          "scroll": [
+            314,
+            921
+          ],
+          "client": [
+            314,
+            921
+          ]
+        },
+        {
+          "s": ".levels",
+          "x": 19,
+          "y": 299.09375,
+          "w": 282,
+          "h": 92,
+          "right": 301,
+          "bottom": 391.09375,
+          "scroll": [
+            282,
+            92
+          ],
+          "client": [
+            282,
+            92
+          ]
+        },
+        {
+          "s": ".heroes",
+          "x": 19,
+          "y": 105.09375,
+          "w": 282,
+          "h": 132,
+          "right": 301,
+          "bottom": 237.09375,
+          "scroll": [
+            282,
+            132
+          ],
+          "client": [
+            282,
+            132
+          ]
+        },
+        {
+          "s": ".looks",
+          "x": 19,
+          "y": 243.09375,
+          "w": 282,
+          "h": 56,
+          "right": 301,
+          "bottom": 299.09375,
+          "scroll": [
+            282,
+            56
+          ],
+          "client": [
+            282,
+            56
+          ]
+        },
+        {
+          "s": "[data-stories]",
+          "x": 19,
+          "y": 432.09375,
+          "w": 282,
+          "h": 180.015625,
+          "right": 301,
+          "bottom": 612.109375,
+          "scroll": [
+            282,
+            180
+          ],
+          "client": [
+            282,
+            180
+          ]
+        },
+        {
+          "s": "[data-games]",
+          "x": 19,
+          "y": 653.109375,
+          "w": 282,
+          "h": 171.34375,
+          "right": 301,
+          "bottom": 824.453125,
+          "scroll": [
+            3996,
+            171
+          ],
+          "client": [
+            282,
+            171
+          ]
+        },
+        {
+          "s": "[data-flat]",
+          "x": 66,
+          "y": 865.453125,
+          "w": 22,
+          "h": 22,
+          "right": 88,
+          "bottom": 887.453125,
+          "scroll": [
+            22,
+            22
+          ],
+          "client": [
+            22,
+            22
+          ]
+        },
+        {
+          "s": "[data-read]",
+          "x": 19,
+          "y": 900.453125,
+          "w": 282,
+          "h": 58,
+          "right": 301,
+          "bottom": 958.453125,
+          "scroll": [
+            276,
+            52
+          ],
+          "client": [
+            276,
+            52
+          ]
+        }
+      ],
+      "chips": [
+        {
+          "id": "Pre-A1",
+          "text": "Pre-A1",
+          "disabled": false,
+          "checked": "false",
+          "x": 63,
+          "y": 299.09375,
+          "w": 80,
+          "h": 40,
+          "right": 143,
+          "bottom": 339.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "A0",
+          "text": "A0",
+          "disabled": false,
+          "checked": "true",
+          "x": 151,
+          "y": 299.09375,
+          "w": 58,
+          "h": 40,
+          "right": 209,
+          "bottom": 339.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "A1",
+          "text": "A1",
+          "disabled": false,
+          "checked": "false",
+          "x": 217,
+          "y": 299.09375,
+          "w": 58,
+          "h": 40,
+          "right": 275,
+          "bottom": 339.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "A2",
+          "text": "A2\nComing soon",
+          "disabled": true,
+          "checked": "false",
+          "x": 19,
+          "y": 347.09375,
+          "w": 85,
+          "h": 44,
+          "right": 104,
+          "bottom": 391.09375,
+          "textOver": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selectedLook": "warden",
+      "selectedGame": "🧪\nPotion Rush\nBrew sentences for busy customers."
+    },
+    "taps": [
+      {
+        "target": "Pre-A1",
+        "disabled": false,
+        "before": "A0",
+        "after": "Pre-A1",
+        "checked": "true",
+        "stored": "Pre-A1",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "true",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "false",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "target": "A0",
+        "disabled": false,
+        "before": "Pre-A1",
+        "after": "A0",
+        "checked": "true",
+        "stored": "A0",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "true",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "target": "A1",
+        "disabled": false,
+        "before": "A0",
+        "after": "A1",
+        "checked": "true",
+        "stored": "A1",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "false",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "true",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "target": "A2",
+        "disabled": true,
+        "before": "A1",
+        "after": "A1",
+        "checked": "false",
+        "stored": "A1",
+        "pageOverflow": 0,
+        "selectorOverflow": 0,
+        "chips": [
+          {
+            "id": "Pre-A1",
+            "text": "Pre-A1",
+            "disabled": false,
+            "checked": "false",
+            "x": 63,
+            "y": 264.09375,
+            "w": 80,
+            "h": 40,
+            "right": 143,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A0",
+            "text": "A0",
+            "disabled": false,
+            "checked": "false",
+            "x": 151,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 209,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A1",
+            "text": "A1",
+            "disabled": false,
+            "checked": "true",
+            "x": 217,
+            "y": 264.09375,
+            "w": 58,
+            "h": 40,
+            "right": 275,
+            "bottom": 304.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A2",
+            "text": "A2\nComing soon",
+            "disabled": true,
+            "checked": "false",
+            "x": 19,
+            "y": 312.09375,
+            "w": 85,
+            "h": 44,
+            "right": 104,
+            "bottom": 356.09375,
+            "textOver": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "shifts": [
+      {
+        "s": ".selector",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": ".brand",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": ".sheet",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 48
+      },
+      {
+        "s": ".levels",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 48
+      },
+      {
+        "s": ".heroes",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": ".looks",
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-stories]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-games]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-flat]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      },
+      {
+        "s": "[data-read]",
+        "dx": 0,
+        "dy": 48,
+        "dw": 0,
+        "dh": 0
+      }
+    ],
+    "errors": [],
+    "responses": []
+  }
+}

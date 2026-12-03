@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: game_2d_parity_20260928
+phase: Phase 2: Tests
+baseline_sha: 6340b8691ae3a64234b4792352f177debac40a31
+head_sha: ab06749fdc0b1c095a34f8c9b9aff6549c3554c1
+commits: 1ff6f34e (harness + 4 Red unit files), 9e327520 (Round 1 plan evidence), 03c1f47e (budget file), 0bd445fe (Round 2 plan evidence), 11f0a34f (browser file), ab06749f (Round 3 plan evidence + generated status)
+tests_run: round1 unit gate exit 1 (82 failed / 9 passed in 6s); round2 budget file alone exit 0 (3 passed / 3 in 1s); round3 browser file alone exit 1 (5 failed / 2 passed in 56s)
+files_changed: tests/apk3d/preset-sprite-key.test.ts, tests/apk3d/hero-2d-wiring.test.ts, tests/apk3d/hero-2d-roster.test.ts, tests/host/edition-2d-preset.test.ts, tests/apk3d/sprite-2d-budget.test.ts, tests/host/selector-2d.browser.test.ts, vitest.config.ts (adds **/*.browser.test.ts exclude), vitest.browser.config.ts (new), measure/tracks/game_2d_parity_20260928/plan.md, measure/generated/status.md (regenerated)
+plan_updates: all 7 Phase 2 tasks [x] with commit shas and per-file gate tables; Round 1 per-file table (preset 2/7, wiring 40/1, roster 40/1, load-rule 0 tests unresolved import); Round 2 exit 0 with M13 breakage proof; Round 3 exit 1 with BR1/BR3 passing
+known_failures: P1, P4 (preset ignored); W1, W2 (all 20 games); R1, R2 (all 20 games); L1-L5 (unresolved import src/host/edition-2d.ts); BR6a, BR6b (zero preset requests); BR2, BR4 (no backdrop, background-image none); BR5 (no backdrop request to abort). Guards passing: P2, P3, P4-unbound, P5, P6, P7, W0 (20 views: 15 Form A + 5 Form B), R0 (20 manifests), B1, B2, BR1, BR3, H1 (0 browser files in default list; 5 Red unit files + sprite-parity listed), H2 (browser list holds only the browser file). Breakage proofs recorded for every guard (constructor __MISSING breaks P2/P3/P6/P7; animName -broken breaks P4-unbound; figure branch off breaks P5; one view without shownHero( breaks W0/R0; knight preset sheets in FILES_2D breaks B1 with 4241808 > 4000000; dropping the browser exclude lists the browser file). All production edits restored; git diff baseline..HEAD over src scripts assets is empty; no lockfile change.
+handoff: Green owns Phase 3 (Tasks 3.1-3.3) on this HEAD. Caution: the interphase gate script flags vitest.config.ts and vitest.browser.config.ts as non-test files, but the track plan (Phase 2 task 1), spec decisions 4-5, and strategy round order assign that harness to Red; H1/H2 depend on it. Orchestrator decision needed: keep the harness (recommended) and waive those two gate lines, or move the harness to another role. Suggested default: keep the harness.
+END_MEASURE_AGENT_RESULT

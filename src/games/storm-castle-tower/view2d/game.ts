@@ -8,7 +8,7 @@
 import type * as Phaser from 'phaser';
 import { shownHero } from '../../../apk3d/avatar/launch.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { preloadAssetBindings, toGameResults, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { preloadAssetBindings, toGameResults, spriteSheetId, type PracticeInput } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
@@ -45,8 +45,11 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const edition = ctx.edition;
   const seed = ctx.seed ?? Date.now() >>> 1;
   const sim = createStormCastleTower(story, { seed, helper: options.helper });
-  const needed = FILES_2D.filter((id) => {
-    const model = id.split('.')[0]!;
+  const look = options.looks[heroId] ?? 'default';
+  /** The chosen look's sheets of the hero (the host binds them only when the look is not the default). */
+  const presetIds = FILES_2D.filter((id) => id.startsWith(`${heroId}.`)).map((id) => spriteSheetId(heroId, id.slice(heroId.length + 1), look));
+  const needed = [...FILES_2D, ...presetIds].filter((id) => {
+    const model = id.split('.')[0]!.split('@')[0]!;
     return !(HEROES_2D as readonly string[]).includes(model) || model === heroId;
   }).filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
@@ -87,7 +90,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const gateGlow = scene.add.graphics().setBlendMode('ADD').setAlpha(0);
     for (const [r, a] of [[70, 0.18], [48, 0.3], [30, 0.45]] as const) gateGlow.fillStyle(0x9dffb0, a).fillEllipse(0, 0, r * 2, r * 2.4);
     world.add(gateGlow);
-    const hero = new Actor2D(scene, edition, heroId, PROJECTION, { dirs: 8, figure, clips: clips(heroId, HERO_CLIPS_2D), walk: 'run', stiffness: 18 }, world);
+    const hero = new Actor2D(scene, edition, heroId, PROJECTION, { dirs: 8, figure, preset: look, clips: clips(heroId, HERO_CLIPS_2D), walk: 'run', stiffness: 18 }, world);
     let heroY = rowY(sim.state.climber.row);
     hero.placeAt(columnX(sim.state.climber.col), 0);
     hero.lift = heroY;

@@ -8,7 +8,7 @@
 import type * as Phaser from 'phaser';
 import { shownHero } from '../../../apk3d/avatar/launch.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { preloadAssetBindings, toGameResults, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { preloadAssetBindings, toGameResults, spriteSheetId, type PracticeInput } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
@@ -61,8 +61,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const edition = ctx.edition;
   const seed = ctx.seed ?? Date.now() >>> 1;
   const sim = createGriffinRidersEscape(story, { seed, helper: options.helper });
-  const needed = FILES_2D.filter((id) => {
-    const model = id.split('.')[0]!;
+  const look = options.looks[heroId] ?? 'default';
+  /** The chosen look's sheet of a hero clip when the host bound it, else the default sheet. */
+  const heroSheet = (clip: string): string => {
+    const id = spriteSheetId(heroId, clip, look);
+    return edition.bindings[id] ? id : `${heroId}.${clip}`;
+  };
+  /** The chosen look's sheets of the hero (the host binds them only when the look is not the default). */
+  const presetIds = FILES_2D.filter((id) => id.startsWith(`${heroId}.`)).map((id) => spriteSheetId(heroId, id.slice(heroId.length + 1), look));
+  const needed = [...FILES_2D, ...presetIds].filter((id) => {
+    const model = id.split('.')[0]!.split('@')[0]!;
     return !(HEROES_2D as readonly string[]).includes(model) || model === heroId;
   }).filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
@@ -150,9 +158,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const griffin = scene.add.sprite(0, 0, griffinFile ? textureKeyOf(edition, griffinFile.id) : '__MISSING').setScale(scaleOf('griffin.fly', SIZES.griffin * 1.3, FRAME.griffin));
     if (griffinFile?.origin) griffin.setOrigin(griffinFile.origin.x, griffinFile.origin.y);
     const shadow = scene.add.ellipse(0, 0, 2.2 * kx, 0.9 * kx, 0x1c3010, 0.3);
-    const riderFile = edition.pack.files[`${heroId}.idle`];
+    const riderFile = edition.pack.files[heroSheet('idle')];
     const riderFigure = figure ? new Figure2D(scene, figure, SPRITE_PPM) : null;
-    const rider = riderFigure ? riderFigure.sprite.setScale((SIZES.rider * kx) / FRAME.rider) : scene.add.sprite(0, 0, riderFile ? textureKeyOf(edition, riderFile.id) : '__MISSING').setScale(scaleOf(`${heroId}.idle`, SIZES.rider, FRAME.rider));
+    const rider = riderFigure ? riderFigure.sprite.setScale((SIZES.rider * kx) / FRAME.rider) : scene.add.sprite(0, 0, riderFile ? textureKeyOf(edition, riderFile.id) : '__MISSING').setScale(scaleOf(heroSheet('idle'), SIZES.rider, FRAME.rider));
     if (!riderFigure && riderFile?.origin) rider.setOrigin(riderFile.origin.x, riderFile.origin.y);
     let griffinClip = '';
     let busyUntil = 0;
@@ -175,9 +183,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         riderClip = key;
         return;
       }
-      if (riderClip === key || !has(`${heroId}.${name}`)) return;
+      if (riderClip === key || !has(heroSheet(name))) return;
       riderClip = key;
-      rider.play(animationKeyOf(edition, `${heroId}.${name}`, key));
+      rider.play(animationKeyOf(edition, heroSheet(name), key));
     };
 
     // ---------------------------------------------------------------- HUD

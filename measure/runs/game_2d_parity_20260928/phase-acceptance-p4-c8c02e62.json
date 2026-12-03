@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 4: Review",
+  "baseline_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "phase_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "role_base_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "audited_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "status": "pass",
+  "summary": "The shared F1 regression blocker is closed. The review tasks and visual criteria remain accepted. Closeout Nits remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F8 [Nit] phase-acceptance: plan.md:154-155 retains the obsolete champion cape/plume and all-riders wording. Correct the historical summary at closeout; docs/apk-2d3d-program.md:120-127 already matches the source.",
+    "F2 [Nit] phase-acceptance: The 57 unrelated project failures remain outside this track. The full classification is in phase-acceptance-p3-512ff9e5.json.",
+    "F3 [Nit] phase-acceptance: The structural doctor errors are recorded at plan.md:167-173. Closeout must clear the lifecycle error and account for the unrelated absent output link."
+  ],
+  "evidence": [
+    "HEAD matches c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 before and after tests. No tracked file is modified.",
+    "The only commit after the four passing prerequisite audits at 512ff9e5 is c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7. It changes only tests/old-browser/index-math.test.ts. The test-only advance rule permits all four prior results to apply. Review B remains not applicable.",
+    "F1 fixed: the exact diff moves three line pins to their actual helper call positions. It does not change the expected helper strings or independent breakage proof. The isolated file passes 5/5, and the folder passes 13 tests with one skip.",
+    "Reuse the three suite reports at 512ff9e5 for all files outside the old-browser folder. The new folder run replaces its result. There are no track-caused failures left. The prior 57 other failures retain their classification.",
+    "The 100 unit tests, 11 browser tests, 53 unowned tsc diagnostics, UX images and interactions, and all Phase 4 task and A5 checks from the earlier acceptance remain applicable. No product, plan, visual evidence, browser test or config changed.",
+    "The previous Phase 4 result identifies the two doctor errors and the stale descriptive plan summary. Those records are unchanged; they remain closeout Nits.",
+    "See phase-acceptance-p3-c8c02e62.json for shared rerun evidence. No browser or test process for this worktree remains. The supplied role gate returns PASS (exit 0). Final HEAD is unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff 512ff9e5..HEAD; git diff --check 512ff9e5..HEAD (exit 0)",
+    "Shared isolated and folder heavy-run commands recorded in phase-acceptance-p3-c8c02e62.json (both exit 0)",
+    "git rev-parse HEAD; git status --short --untracked-files=no; ps process check",
+    "measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 4: Review' with supplied repo, baseline and c8c02e62 result paths (exit 0)"
+  ],
+  "changed_files": ["measure/runs/game_2d_parity_20260928/phase-acceptance-p4-c8c02e62.json", "measure/runs/game_2d_parity_20260928/phase-acceptance-p4-c8c02e62.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

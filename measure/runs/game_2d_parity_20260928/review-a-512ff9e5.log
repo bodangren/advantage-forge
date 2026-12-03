@@ -1,0 +1,15 @@
+Review A Phase 4 delta. Phase base 0f892607bf4927f52d8b3a9cf9f18987152f751d; previous review d758bdcc778730ec57d225bdb85a8f046f173aa6; audited HEAD 512ff9e5d1c87ba0e25c6cb2effe752ad745e682.
+F7 is closed. The F8 delivery document now describes the correct preset slots and distinguishes the runner. The plan retains the old cape and plume summary at lines 154-155. F9 is closed as a record issue; the independent doctor run reproduces both recorded errors and exits 1. No product or test changed.
+The requested role gate reports PASS. The final HEAD matches 512ff9e5d1c87ba0e25c6cb2effe752ad745e682.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_2d_parity_20260928
+phase: Phase 4: Review
+commits: none
+tests_run: no new unit or browser run; structural doctor exit 1 with two recorded errors; git diff --check pass
+files_changed: measure/runs/game_2d_parity_20260928/review-a-512ff9e5.json and .log
+plan_updates: none
+known_failures: none blocking; F6 full gate and F8 historical plan wording remain; doctor lifecycle error requires closeout
+handoff: Proceed to the remaining acceptance and closeout gates. Correct the stale F8 plan summary at closeout and retain the existing UX debt.
+END_MEASURE_AGENT_RESULT

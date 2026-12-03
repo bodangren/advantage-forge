@@ -1,0 +1,25 @@
+HEAD confirmed 512ff9e5d1c87ba0e25c6cb2effe752ad745e682; role base d758bdcc778730ec57d225bdb85a8f046f173aa6. Phase base remains ab06749fdc0b1c095a34f8c9b9aff6549c3554c1.
+git diff --stat d758bdcc..512ff9e5 -- src tests scripts assets returns no output. The only changes are docs/apk-2d3d-program.md and the track plan.
+Commit 512ff9e5 changes documentation and records only. All prior M1-M19 mutation sites and tests are unchanged.
+This refresh carries the prior pass forward. The 100 unit and 11 browser tests are prior evidence. No mutations, tests, commits, browser or role gate in this refresh.
+
+Exact delta:
+ docs/apk-2d3d-program.md                       | 32 +++++++++++++++-----------
+ measure/tracks/game_2d_parity_20260928/plan.md | 10 +++++---
+ 2 files changed, 26 insertions(+), 16 deletions(-)
+
+Prior audit: adversarial-d758bdcc.json and .log.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+commits: none
+tests_run: none; prior mutation and gate results carried forward
+files_changed: adversarial-512ff9e5.json and .log only
+plan_updates: none
+known_failures: none
+handoff: Use the refreshed audit at 512ff9e5. No source, test, script, or asset change since d758bdcc.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

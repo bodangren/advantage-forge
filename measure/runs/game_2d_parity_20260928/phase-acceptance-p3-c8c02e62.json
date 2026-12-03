@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "phase_base_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "role_base_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "audited_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "status": "pass",
+  "summary": "F1 is fixed. All track-owned tests pass. The 57 previously classified worktree failures remain outside this track.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Nit] phase-acceptance: The 57 unrelated failures from the prior project suite remain classified as absent worktree output or sibling runner failures. The full file classification is in phase-acceptance-p3-512ff9e5.json."
+  ],
+  "evidence": [
+    "HEAD matches c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 at entry and after the tests. No tracked file is modified.",
+    "The only commit after the four passing prerequisite audits at 512ff9e5 is c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7. It touches only tests/old-browser/index-math.test.ts. The test-only advance rule permits all four prior results to apply. Review B remains not applicable.",
+    "F1 fixed: the exact diff updates Dragon Rider line 591 to 599 and Spellweavers Run lines 311 and 429 to 319 and 437. The three expected helper strings and the guard's independent breakage proof are unchanged.",
+    "The exact old-browser index-math file passes 5/5, including the independent breakage proof. The whole old-browser folder passes 13 tests, one skipped, with three passing files and one skipped.",
+    "Reuse suite-512ff9e5-a.json and suite-512ff9e5-b.json unchanged: 659 and 2169 passed respectively, two skipped in part a. Reuse suite-512ff9e5-c.json for files outside the old-browser folder. The prior part c has 59 failures, of which two were in the repaired file. The fresh folder run removes those two failures. No new aggregate run is claimed.",
+    "Reuse the prior 100 passing track unit tests, 11 passing browser tests, and tsc result of 53 unowned errors. Product files, browser tests, configs, strategy and plan are unchanged. The prior phase task and acceptance criterion checks, A5 verification and visual evidence remain valid.",
+    "The prior result phase-acceptance-p3-512ff9e5.json identifies each unrelated failing file and its cause. No other files changed. The rerun closes the only track-caused blocker.",
+    "No process for this worktree remains after testing. The supplied phase-acceptance role gate returns PASS (exit 0). The final HEAD is unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 512ff9e5..HEAD; git diff --stat 512ff9e5..HEAD",
+    "git diff 512ff9e5..HEAD; git diff --check 512ff9e5..HEAD (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/old-browser/index-math.test.ts --maxWorkers=1' (exit 0; 5 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/old-browser --maxWorkers=1' (exit 0; 13 passed, 1 skipped)",
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only 512ff9e5..HEAD; ps process check",
+    "measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 3: Implementation' with supplied repo, baseline and c8c02e62 result paths (exit 0)"
+  ],
+  "changed_files": ["measure/runs/game_2d_parity_20260928/phase-acceptance-p3-c8c02e62.json", "measure/runs/game_2d_parity_20260928/phase-acceptance-p3-c8c02e62.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The prior product tests pass and the repaired old-browser index-math guard now passes 5/5."},
+    {"axis":"test_meaning","score":4,"evidence":"The three line pins changed without changes to the independent breakage proof in index-math.test.ts:354-373."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 512ff9e5..HEAD lists exactly one changed test file and three changed lines."},
+    {"axis":"evidence_quality","score":5,"evidence":"The fresh isolated and folder gates plus the unchanged earlier suite reports establish closure of F1."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"Review A F6 identified the missing aggregate gate, and the current remediation closes its track-caused failure."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"The previously verified 320px UX1 result remains applicable because c8c02e62 changes no product file."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"The preset and selector mutation sites and their tests are unchanged by the one-file delta."}
+  ]
+}

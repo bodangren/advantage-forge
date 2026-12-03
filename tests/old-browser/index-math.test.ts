@@ -253,7 +253,7 @@ const SITES: Site[] = [
   },
   {
     file: 'src/games/dragon-rider/view2d/game.ts',
-    line: 591,
+    line: 599,
     expect: 'atIndex([...gates.values()], -1)',
     oldCall: '.at(',
   },
@@ -265,13 +265,13 @@ const SITES: Site[] = [
   },
   {
     file: 'src/games/spellweavers-run/view2d/game.ts',
-    line: 311,
+    line: 319,
     expect: 'atIndex([...rows.values()], -1)',
     oldCall: '.at(',
   },
   {
     file: 'src/games/spellweavers-run/view2d/game.ts',
-    line: 429,
+    line: 437,
     expect: 'atIndex([...rows.values()], -1)',
     oldCall: '.at(',
   },

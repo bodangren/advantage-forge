@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 4: Review",
+  "baseline_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "phase_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "role_base_sha": "d758bdcc778730ec57d225bdb85a8f046f173aa6",
+  "audited_head_sha": "d758bdcc778730ec57d225bdb85a8f046f173aa6",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "F1 and F3 are closed. The documentation records the verified student experience and the fallback limits. Two minor wording findings remain. The product and tests are unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Nit] review-c: docs/apk-2d3d-program.md:119-121 calls all five Form B player figures riders. Spellweavers Run draws its wizard on foot (src/games/spellweavers-run/view2d/game.ts:158-165). Say that the five games draw the hero directly, and that mounted riders are small.",
+    "F5 [Nit] review-c: docs/apk-2d3d-program.md:54-56 has a 26-word sentence, and lines 126-127 use the passive voice. Split the historical limits into two sentences. Use 'The accessibility tree does not identify the chosen look as selected. The Phaser canvas has no name.'"
+  ],
+  "evidence": [
+    "git rev-parse HEAD 0f892607 confirms the assigned revisions. git diff --stat 0f892607..HEAD -- src tests returns no paths. The four changed files are documentation and generated status. Review C applies because this phase records the delivered UX and API contracts.",
+    "F1 withdrawn: docs/apk-2d3d-program.md:116-121 records the subtle champion color difference, clearly different warden look, and small mounted rider limit. The two 390x844 Potion Rush screenshots in ux-a7ecbdee show the same story content and a clear green versus red cape and plume. ux-browser-a7ecbdee.json:23-31 confirms the fixed seed and the four-viewport results.",
+    "F3 withdrawn: spec.md:39-41 now states that all three battle party heroes keep the default looks. This matches docs/apk-2d3d-program.md:67-71,122-123 and the unchanged Phase 3 party behavior. The plan records the resolution.",
+    "docs/apk-2d3d-program.md:54-57 now identifies the Phase B limits as historical. Line 144 records the 20 hero games and the still selector. Lines 124-132 record the rotation, accessibility, missing-pack and 320 px layout limits from ux-browser-0f892607.json:14-16,22-29.",
+    "The new fallback descriptions are short and concrete. Most use the active voice and simple tenses. F4 and F5 identify the small remaining wording issues. The user-facing limits and API remain consistent.",
+    "The Phase 4 plan marks both review and documentation tasks complete and cites c114150c. green-p4.log:8-14 records 24 passing host tests, no source or test edit, and one unrelated known structural error. No tests or browser runs were performed in this delta review.",
+    "The supplied role gate returns PASS: review-c gate passed. The subsequent git rev-parse HEAD confirms d758bdcc778730ec57d225bdb85a8f046f173aa6."
+  ],
+  "commands": [
+    "git rev-parse HEAD 0f892607",
+    "git diff --stat 0f892607..HEAD",
+    "git diff --stat 0f892607..HEAD -- src tests (empty)",
+    "git log --oneline 0f892607..HEAD",
+    "git diff 0f892607..d758bdcc -- docs/apk-2d3d-program.md measure/tracks/game_2d_parity_20260928/spec.md measure/tracks/game_2d_parity_20260928/plan.md",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/2d-parity --role review-c --track game_2d_parity_20260928 --phase \"Phase 4: Review\" --baseline 0f892607bf4927f52d8b3a9cf9f18987152f751d --result-file measure/runs/game_2d_parity_20260928/review-c-d758bdcc.json --log-file measure/runs/game_2d_parity_20260928/review-c-d758bdcc.log (PASS)",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "docs/apk-2d3d-program.md",
+    "measure/generated/status.md",
+    "measure/tracks/game_2d_parity_20260928/plan.md",
+    "measure/tracks/game_2d_parity_20260928/spec.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "docs/apk-2d3d-program.md:112-132 explains the verified fallback behavior with a minor Form B wording issue."},
+    {"axis": "test_meaning", "score": 5, "evidence": "ux-browser-a7ecbdee.json:23-31 records a fixed-seed look comparison and the preset request results."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 0f892607..HEAD -- src tests returns no paths."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "docs/apk-2d3d-program.md:112-132 cites the recorded screenshots that support the fallback limits."}
+  ]
+}

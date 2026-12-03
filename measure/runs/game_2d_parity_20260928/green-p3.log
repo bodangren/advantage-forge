@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: game_2d_parity_20260928
+phase: Phase 3: Implementation
+phase_base_sha: ab06749fdc0b1c095a34f8c9b9aff6549c3554c1
+role_base_sha: ab06749fdc0b1c095a34f8c9b9aff6549c3554c1
+head_sha: 0ce06b0fe72dff6065cefaba9481bca5f9fa2c68
+commits: 30bdde74 (Task 3.1 manifests), 49a8c146 (Task 3.2 views, actor, edition-2d, host merge), ffbfa7c4 (Task 3.3 backdrop), 701fa75a (type fixes), 18c03bd1 (plan evidence, generated facts, frames), then the sha-on-task-line plan fix
+tests_run: unit gate 5 files exit 0, 99 passed, 15s; regression tests/games of 20 games 82 files 1159 passed 26s; tests/apk3d + tests/host 43 files 658 passed 2 skipped 96s; browser gate selector-2d exit 0, 7 passed, 80s; H1 0 browser files in default list; tsc 64 errors in 18 files, 0 in files this phase changed (11 sit in committed Red tests: edition-2d-preset 8, preset-sprite-key 2, hero-2d-roster 1)
+tasks_x: Phase 3 tasks 3.1 (30bdde74), 3.2 (49a8c146, 701fa75a), 3.3 (ffbfa7c4, 701fa75a)
+tasks_b: none
+new_files: src/host/edition-2d.ts; measure/runs/game_2d_parity_20260928/frames-p3/ (6 png, shoot.mts, SHA256.txt)
+files_changed: src/apk3d/view2d/actor.ts, src/host/main.ts, src/host/host.css, 20 src/games/*/manifest.ts, 20 src/games/*/view2d/game.ts, plan.md, measure/generated/*
+known_limits: the champion look differs subtly from the default knight (cape and plume hue); 320x568 and 844x390 frames stay for Phase 4; Red test type errors (11) are not editable by Green; plain tsc was run once outside heavy-run before the gate runs
+frames: see frames-p3/SHA256.txt
+handoff: Review A and C on this HEAD. Red gate exception line added under Phase 2 as instructed. No question for the orchestrator.
+END_MEASURE_AGENT_RESULT

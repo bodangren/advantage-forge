@@ -9,7 +9,7 @@
 import type * as Phaser from 'phaser';
 import { shownHero } from '../../../apk3d/avatar/launch.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { preloadAssetBindings, toGameResults, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { preloadAssetBindings, toGameResults, spriteSheetId, type PracticeInput } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
@@ -58,8 +58,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const edition = ctx.edition;
   const seed = ctx.seed ?? Date.now() >>> 1;
   const sim = createSpellweaversRun(story, { seed, helper: options.helper });
-  const needed = FILES_2D.filter((id) => {
-    const model = id.split('.')[0]!;
+  const look = options.looks[heroId] ?? 'default';
+  /** The chosen look's sheet of a hero clip when the host bound it, else the default sheet. */
+  const heroSheet = (clip: string): string => {
+    const id = spriteSheetId(heroId, clip, look);
+    return edition.bindings[id] ? id : `${heroId}.${clip}`;
+  };
+  /** The chosen look's sheets of the hero (the host binds them only when the look is not the default). */
+  const presetIds = FILES_2D.filter((id) => id.startsWith(`${heroId}.`)).map((id) => spriteSheetId(heroId, id.slice(heroId.length + 1), look));
+  const needed = [...FILES_2D, ...presetIds].filter((id) => {
+    const model = id.split('.')[0]!.split('@')[0]!;
     return !(HEROES_2D as readonly string[]).includes(model) || model === heroId;
   }).filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
@@ -150,8 +158,8 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     }
 
     // ---------------------------------------------------------------- the wizard
-    const heroKey = (name: string, dir: string): string => animationKeyOf(edition, `${heroId}.${name}`, `${name}.${dir}`);
-    const heroFile = edition.pack.files[`${heroId}.run`] ?? edition.pack.files[`${heroId}.idle`];
+    const heroKey = (name: string, dir: string): string => animationKeyOf(edition, heroSheet(name), `${name}.${dir}`);
+    const heroFile = edition.pack.files[heroSheet('run')] ?? edition.pack.files[heroSheet('idle')];
     const heroFigure = figure ? new Figure2D(scene, figure, SPRITE_PPM) : null;
     const hero = (heroFigure ? heroFigure.sprite : scene.add.sprite(0, 0, heroFile ? textureKeyOf(edition, heroFile.id) : '__MISSING')).setScale(HERO_SCALE * s);
     if (!heroFigure && heroFile?.origin) hero.setOrigin(heroFile.origin.x, heroFile.origin.y);
@@ -163,7 +171,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         clip = name;
         return;
       }
-      if (clip === name || !has(`${heroId}.${name}`)) return;
+      if (clip === name || !has(heroSheet(name))) return;
       clip = name;
       hero.play(heroKey(name, 'n'));
     };
@@ -174,7 +182,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         void heroFigure.play(name);
         return;
       }
-      if (!has(`${heroId}.${name}`)) return;
+      if (!has(heroSheet(name))) return;
       clip = '';
       busyUntil = performance.now() + 900;
       hero.play(heroKey(name, dir));

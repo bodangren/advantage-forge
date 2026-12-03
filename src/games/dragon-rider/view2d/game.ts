@@ -12,7 +12,7 @@
 import type * as Phaser from 'phaser';
 import { shownHero } from '../../../apk3d/avatar/launch.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { preloadAssetBindings, toGameResults } from '../../../apk3d/contracts/index.js';
+import { preloadAssetBindings, toGameResults, spriteSheetId } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
@@ -77,8 +77,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const seed = ctx.seed ?? Date.now() >>> 1;
   const answer = ctx.answerAudio ? createAnswerAudioDriver(ctx.answerAudio, ctx.diagnostic) : null;
   const sim = createDragonRider(input, { seed, answerAudio: !!answer });
-  const needed = FILES_2D.filter((id) => {
-    const model = id.split('.')[0]!;
+  const look = options.looks[heroId] ?? 'default';
+  /** The chosen look's sheet of a hero clip when the host bound it, else the default sheet. */
+  const heroSheet = (clip: string): string => {
+    const id = spriteSheetId(heroId, clip, look);
+    return edition.bindings[id] ? id : `${heroId}.${clip}`;
+  };
+  /** The chosen look's sheets of the hero (the host binds them only when the look is not the default). */
+  const presetIds = FILES_2D.filter((id) => id.startsWith(`${heroId}.`)).map((id) => spriteSheetId(heroId, id.slice(heroId.length + 1), look));
+  const needed = [...FILES_2D, ...presetIds].filter((id) => {
+    const model = id.split('.')[0]!.split('@')[0]!;
     return !(HEROES_2D as readonly string[]).includes(model) || model === heroId;
   }).filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
@@ -180,7 +188,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const shadowOf = (scale: number) => scene.add.ellipse(0, 0, 1.6 * scale * k, 0.6 * scale * k, 0x1c3010, 0.28);
     const dragon = dragonSprite(DRAGON_SCALE);
     const dragonShadow = shadowOf(DRAGON_SCALE / 0.8);
-    const heroFile = edition.pack.files[`${heroId}.idle`];
+    const heroFile = edition.pack.files[heroSheet('idle')];
     const heroFigure = figure ? new Figure2D(scene, figure, SPRITE_PPM) : null;
     const hero = heroFigure ? heroFigure.sprite.setScale((HERO_PX * s) / HERO_FRAME) : scene.add.sprite(0, 0, heroFile ? textureKeyOf(edition, heroFile.id) : '__MISSING');
     if (!heroFigure) hero.setScale((HERO_PX * s) / Math.max(1, hero.width));
@@ -190,7 +198,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         if (clip !== 'idle') void heroFigure.play(clip);
         return;
       }
-      const id = `${heroId}.${clip}`;
+      const id = heroSheet(clip);
       if (has(id)) hero.play(animationKeyOf(edition, id, `${clip}.n`));
     };
     let heroBusyUntil = 0;
@@ -534,7 +542,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       heroFigure?.face(steerX - shownX);
       const lift = heroFigure?.update(dt, false) ?? { x: 0, y: 0 };
       hero.setPosition(seat.x + lift.x, seat.y + lift.y).setDepth(depthOf(camZ, y) + 1);
-      if (!heroFigure && performance.now() >= heroBusyUntil && has(`${heroId}.idle`) && hero.anims.currentAnim?.key !== animationKeyOf(edition, `${heroId}.idle`, 'idle.n')) heroPlay('idle');
+      if (!heroFigure && performance.now() >= heroBusyUntil && has(heroSheet('idle')) && hero.anims.currentAnim?.key !== animationKeyOf(edition, heroSheet('idle'), 'idle.n')) heroPlay('idle');
       for (const d of flock) {
         const fy = y + d.home.y + Math.sin(time / 300 + d.home.x) * 0.1;
         const p = screen(shownX + d.home.x, fy, camZ + d.home.z);

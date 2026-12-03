@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 4: Review",
+  "baseline_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "phase_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "role_base_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "audited_head_sha": "512ff9e5d1c87ba0e25c6cb2effe752ad745e682",
+  "status": "fail",
+  "summary": "All review and visual tasks have evidence. Phase 4 cannot pass its project gate because Phase 3 introduced two old-browser guard failures.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: PROJECT_TESTS fails tests/old-browser/index-math.test.ts:348-373. The track's 49a8c146 moved the three pinned helper calls by eight lines. At 4b73211c, that same test file passes 5/5. Rationale: Phase 4 requires PROJECT_TESTS, and this is a track-caused failure. Route the shared blocker to Red and rerun the affected acceptance gates."
+  ],
+  "nonblocking_findings": [
+    "F8 [Nit] phase-acceptance: plan.md:154-155 retains the obsolete champion cape/plume and all-riders wording. Correct the historical summary at closeout; docs/apk-2d3d-program.md:120-127 already matches the source.",
+    "F2 [Nit] phase-acceptance: The 57 other project test failures are worktree output or sibling runner failures. See the Phase 3 result for the complete classification.",
+    "F3 [Nit] phase-acceptance: The structural doctor errors are recorded at plan.md:167-173. Closeout must clear the lifecycle error and account for the unrelated absent output link."
+  ],
+  "evidence": [
+    "HEAD matches the assigned SHA at entry and after testing. All required results pass at that exact SHA, and Review B is not applicable per plan.md:5-12.",
+    "Exact Phase 4 range 0f892607..512ff9e5 contains only the program doc, generated status, plan and spec. c114150c, d758bdcc and 512ff9e5 exist. Earlier test and CSS commits are cited in this phase's tasks and are in the audited HEAD.",
+    "plan.md:120-146 and red-p3-fix1.log agree on the stronger W1/W2/P6/B1/BR4 mutation checks and 99 unit/7 browser positive cases. Adversarial a7ecbdee adds actual live texture and binding checks for Form A and guards against missing animation bindings and config exclusions.",
+    "plan.md:148-160 points to the four-viewports UX review. Both ux-a7ecbdee and ux-0f892607 contain actual PNGs and interactions. The earlier 320px failure is fixed by 465ae6de and the four UX1 cases. The current 320px screenshot shows the wrapped label row; warden/default screenshots at 390x844 differ visibly. UX2-UX4 are existing recorded limits.",
+    "plan.md:161-174 and c114150c/512ff9e5 update the delivery document, fix decision 3 and record both structural doctor failures. The Phase 4 host gate is confirmed by part a of the aggregate suite. The prior Review A independently ran structural doctor at the exact SHA, exit 1 with the two recorded errors.",
+    "A5: the plan's historical gate exits match the Red, Green and UX records. The current browser file exits 0 (11 passed) and the unit file set exits 0 (100 passed); tsc has 53 errors and 0 owned. No historical test-pass claim is contradicted. F8 is a stale descriptive record, not a test-pass claim.",
+    "PROJECT_TESTS part a exits 0 (659 passed, 2 skipped); part b exits 0 (2169 passed); part c exits 1 (982 passed, 59 failed, 28 skipped). The separate Phase 3 result lists each failing file and classification. The track owns 2 failing tests. The detached base run for old-browser/index-math.test.ts passes.",
+    "No product or test changed after 0f892607. The earlier browser and review remediation evidence carries forward to the current HEAD; the aggregate failure is a newly executed check, not an unresolved prior review finding.",
+    "The supplied role gate exits 1 with F1 as expected. The role gate does not rerun PROJECT_TESTS. The final HEAD remains unchanged, no tracked file is modified, and no matching worktree process remains."
+  ],
+  "commands": [
+    "git diff --stat 0f892607..512ff9e5",
+    "git diff 0f892607..512ff9e5 -- measure/tracks/game_2d_parity_20260928/spec.md docs/apk-2d3d-program.md",
+    "Shared tests and tsc commands recorded in phase-acceptance-p3-512ff9e5.json; executed once on the same immutable HEAD.",
+    "git diff --check 4b73211c..HEAD; git rev-parse HEAD",
+    "measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 4: Review' with supplied paths, repo and baseline (exit 1; F1)"
+  ],
+  "changed_files": ["measure/runs/game_2d_parity_20260928/phase-acceptance-p4-512ff9e5.json", "measure/runs/game_2d_parity_20260928/phase-acceptance-p4-512ff9e5.log"],
+  "test_strategy_violations": ["PROJECT_TESTS has two track-caused failures in tests/old-browser/index-math.test.ts."],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

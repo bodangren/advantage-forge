@@ -12,7 +12,7 @@
 import type * as Phaser from 'phaser';
 import { shownHero } from '../../../apk3d/avatar/launch.js';
 import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
-import { preloadAssetBindings, toGameResults, type RuntimeEdition, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { preloadAssetBindings, toGameResults, spriteSheetId, type RuntimeEdition, type PracticeInput } from '../../../apk3d/contracts/index.js';
 import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
 import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
 import { createI18n } from '../../../apk3d/i18n/catalog.js';
@@ -130,11 +130,14 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
   const seed = ctx.seed ?? (Date.now() >>> 1);
   const sim = createPotionRush(story, { seed, helper: options.helper });
   const kinds = new Set(sim.state.orders.map((o) => o.kind));
-  /** Only the files this shift needs: the chosen hero and the customers who come today. */
-  const needed = FILES_2D.filter((id) => {
-    const [model] = id.split('.');
-    if ((HEROES_2D as readonly string[]).includes(model!)) return model === hero;
-    if (model! in CUSTOMER_CLIPS_2D) return kinds.has(model as never);
+  const look = options.looks[hero] ?? 'default';
+  /** The chosen look's sheets of the hero (the host binds them only when the look is not the default). */
+  const presetIds = FILES_2D.filter((id) => id.startsWith(`${hero}.`)).map((id) => spriteSheetId(hero, id.slice(hero.length + 1), look));
+  /** Only the files this shift needs: the chosen hero (and its look) and the customers who come today. */
+  const needed = [...FILES_2D, ...presetIds].filter((id) => {
+    const model = id.split('.')[0]!.split('@')[0]!;
+    if ((HEROES_2D as readonly string[]).includes(model)) return model === hero;
+    if (model in CUSTOMER_CLIPS_2D) return kinds.has(model as never);
     return true;
   }).filter((id) => edition.bindings[id]);
   const [width, height] = fitGameSize();
@@ -172,7 +175,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     const world = scene.add.container(L.x, L.y).setScale(L.scale).setDepth(0);
     world.add(scene.add.image(0, 0, textureKeyOf(edition, BACKGROUND_FILE)).setOrigin(0, 0).setDepth(-1e9));
     const clips = (model: string, list: readonly string[]) => list.filter((c) => edition.bindings[`${model}.${c}`]);
-    const alchemist = new Actor2D(scene, edition, hero, PROJECTION, { dirs: 8, figure, clips: clips(hero, HERO_CLIPS_2D) }, world);
+    const alchemist = new Actor2D(scene, edition, hero, PROJECTION, { dirs: 8, figure, preset: look, clips: clips(hero, HERO_CLIPS_2D) }, world);
     alchemist.placeAt(LAYOUT.alchemist[0], LAYOUT.alchemist[2]);
     alchemist.face(0.94, 0.34);
 

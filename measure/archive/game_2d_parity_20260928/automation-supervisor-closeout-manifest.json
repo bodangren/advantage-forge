@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "track": "game_2d_parity_20260928",
+  "archived_at": "2026-12-03",
+  "track_base_sha": "4b73211c4fd376a5fe7c8a6637197848851b2ed3",
+  "pre_closeout_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "audited_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+  "audited_head_is_pre_closeout_head": true,
+  "audited_head_provenance_note": "The final acceptance is bound to c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7, which is the pre-closeout HEAD of the branch game-2d-parity. The audit also recorded that git diff --name-only c8c02e62 HEAD was empty, so no later commit sits between the audit and the closeout.",
+  "lane": "full: four phase acceptances, the reviews, the UX browser review, the adversarial round, and the final acceptance",
+  "final_acceptance": {
+    "file": "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.json",
+    "log": "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.log",
+    "status": "pass",
+    "audited_head_sha": "c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7",
+    "note": "The role gate exited 1 on two recorded conditions: the doctor lifecycle error, which the archive move clears, and the worktree-only suite failures, which no file of this track owns. The audit states that the verdict comes from the checks."
+  },
+  "phase_acceptance_results": [
+    { "phase": "Phase 1: Design contract", "status": "pass", "audited_head_sha": "512ff9e5", "note": "the spec review failed at 00e84502 and 105341ac, then passed at 4a2c7e88" },
+    { "phase": "Phase 2: Tests", "status": "pass", "audited_head_sha": "512ff9e5" },
+    { "phase": "Phase 3: Implementation", "status": "pass", "audited_head_sha": "c8c02e62", "note": "the earlier phase-acceptance-p3-512ff9e5 failed on the shared old-browser F1 blocker, fixed by the test-only commit c8c02e62" },
+    { "phase": "Phase 4: Review", "status": "pass", "audited_head_sha": "c8c02e62", "note": "the earlier phase-acceptance-p4-512ff9e5 failed on the same blocker, fixed by c8c02e62" }
+  ],
+  "completed_phases": [
+    { "id": "Phase 1", "title": "Design contract", "checkpoint": "eeb1e7e2" },
+    { "id": "Phase 2", "title": "Tests", "checkpoint": "11f0a34" },
+    { "id": "Phase 3", "title": "Implementation", "checkpoint": "ffbfa7c4" },
+    { "id": "Phase 4", "title": "Review", "checkpoint": "c8c02e62" }
+  ],
+  "task_markers": "pass: the archived plan holds 16 [x] tasks, each with a commit SHA on the task line, and holds 0 [~], 0 [ ], and 0 [b] lines. The closeout checker plan_closeout_feedback returns []. The closeout added the SHA to the seven Phase 2 task lines, where the SHA stood only in the body text, and corrected the champion summary (F8).",
+  "gates": {
+    "closeout_checker": "python3 -I measure_interphase_checks.py closeout --repo <worktree> --track game_2d_parity_20260928 --runner <heavy-run> => exit 0 after the manifest, the plan SHA fixes, the metadata completion date, the registry description, and the regenerated facts",
+    "generated_facts": "./measure/generate.sh => exit 0; 4 facts generated; node measure/tools/generate.mjs --check => exit 0, 4 files current",
+    "doctor_structural_worktree": "./measure/doctor.sh --structural-only => exit 1 with one error that this track does not own: measure/archive/chibi_sprouts_redesign_20261123/spec.md holds a broken link to ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png, and the out/ tree is absent in the worktree",
+    "doctor_full_main": "run after the merge in the main checkout, which holds out/; the result is recorded in the follow-up closeout commit",
+    "project_test_gate": "run after the merge in the main checkout through heavy-run; the result is recorded in the follow-up closeout commit",
+    "final_acceptance_unit_gate": "7 files, 105 passed, exit 0, recorded in the final acceptance",
+    "final_acceptance_browser_gate": "tests/host/selector-2d.browser.test.ts alone, 11 passed, exit 0, recorded in the final acceptance",
+    "final_acceptance_type_gate": "tsc reports 53 errors, 0 in a file of this track, recorded in the final acceptance"
+  },
+  "antipatterns_clean": [
+    "A5 false claim: the plan text holds no PASS=N, FAIL=0, or all-checks-pass claim. The closeout corrected the champion summary, which named the cape and the plume where the source changes only the skin colour.",
+    "A6 registry note: the archived registry entry states the recorded final acceptance pass, the recorded adversarial kill of the mutations M1 to M19 with the M15 substitution, and the open debt rows TD-70 to TD-77. It claims no owner acceptance and no full-suite pass.",
+    "A9 archived-track path: no test, script, or workflow file names measure/tracks/game_2d_parity_20260928. The only hit in the repository is the historical text of the archived plan, which is not a link."
+  ],
+  "fixed_path_hits_before_move": [
+    "measure/tracks.md:60 (registry link, moved with the track)",
+    "measure/status.md:69 (next work item, removed)",
+    "measure/game-roadmap.md:34 (roadmap link, repointed)",
+    "measure/tech-debt.md:13 (TD-11 link, repointed before the row moved to the archive)"
+  ],
+  "a9_fix": "Not needed: no test or script referenced the active track path. The project test gate runs in the main checkout after the move.",
+  "link_repairs_after_move": [
+    "measure/status.md: the next work item 5 named the 2D parity track, which is now done; the item was removed and the list renumbered",
+    "measure/game-roadmap.md:34: ./tracks/game_2d_parity_20260928/ -> ./archive/game_2d_parity_20260928/",
+    "measure/tech-debt.md TD-11: ./tracks/game_2d_parity_20260928/ -> ./archive/game_2d_parity_20260928/",
+    "measure/tracks.md: the registry line moved from the Games section to the Archived Tracks section and points at ./archive/game_2d_parity_20260928/"
+  ],
+  "link_repair_note": "These four Markdown links broke when the track moved. They are path references in the same closeout scope, not test changes. No task of another track was marked in progress.",
+  "deferred": [],
+  "deferred_note": "No plan task stays in progress and no task carries a deferred owner. The open items are the debt rows TD-70 to TD-77, which name their owner and their next step.",
+  "tech_debt": [
+    "TD-70: Potion Rush keeps a small landscape frame after a rotation to portrait; owner is the game view owner",
+    "TD-71: the chosen look is not exposed as selected in the accessibility tree and the Phaser canvas has no name; owner is the host owner",
+    "TD-72: the no-WebGL2 missing-pack gate shows a device message, not a delivery error; owner is the host owner",
+    "TD-73: the champion look changes only the skin colour; owner is the asset owner of the 2D pack",
+    "TD-74: the mid-red gate flags the Red harness config files as non-test files; owner is the orchestrator skill owner",
+    "TD-75: the role-gate checker crashes with an unhandled TimeoutExpired when PROJECT_TESTS times out; owner is the orchestrator skill owner",
+    "TD-76: the doctor reports an in_progress track with no unchecked task for every finished track before closeout; owner is the Measure tooling owner",
+    "TD-77: 57 suite failures appear in any worktree because the tests read out/ renders or a sibling advantage-pr path; owner is the Measure tooling owner",
+    "TD-11 moved to the archive as resolved: this track delivered the six heroes, the chosen look, and the still selector backdrop",
+    "TD-40 and TD-69 moved to the archive as closed",
+    "TD-58 and TD-66 keep one row each for the merged findings of their own track"
+  ],
+  "tech_debt_note": "Eight rows were added (TD-70 to TD-77). The working file keeps 49 lines, under its 50-line limit, so three closed rows moved to the archive and two rows of one track merged with their own neighbours. No row of another track lost a finding, a file path, a line number, a fix, or a reopen trigger.",
+  "lessons_learned": "One sentence was added to the planning practices: after the archive move, repair every local link to the old track path; the doctor checks them.",
+  "generated_facts": "regenerated after the move: ./measure/generate.sh exited 0 and wrote 4 facts; measure/generated/status.md no longer lists this track as active",
+  "artifact_cleanup": "No bulky run artifact was deleted. The orchestrator identified none. Every result JSON, log, frame, and screenshot under measure/runs/game_2d_parity_20260928/ is retained, including the final acceptance and the closeout evidence. The folder holds about 22 MB of evidence.",
+  "retained_evidence": [
+    "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.json",
+    "measure/runs/game_2d_parity_20260928/final-acceptance-c8c02e62.log",
+    "measure/runs/game_2d_parity_20260928/phase-acceptance-p1-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/phase-acceptance-p2-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/phase-acceptance-p3-c8c02e62.json",
+    "measure/runs/game_2d_parity_20260928/phase-acceptance-p4-c8c02e62.json",
+    "measure/runs/game_2d_parity_20260928/phase-acceptance-p3-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/phase-acceptance-p4-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/adversarial-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/review-a-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/review-c-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/ux-browser-512ff9e5.json",
+    "measure/runs/game_2d_parity_20260928/spec-review-4a2c7e88.json",
+    "measure/runs/game_2d_parity_20260928/suite-512ff9e5-a.json",
+    "measure/runs/game_2d_parity_20260928/suite-512ff9e5-b.json",
+    "measure/runs/game_2d_parity_20260928/suite-512ff9e5-c.json",
+    "measure/runs/game_2d_parity_20260928/frames-p3/",
+    "measure/runs/game_2d_parity_20260928/frames-ux1/",
+    "measure/runs/game_2d_parity_20260928/ux-0f892607/",
+    "measure/runs/game_2d_parity_20260928/ux-a7ecbdee/"
+  ],
+  "commands": [
+    "git rev-parse HEAD => c8c02e629e8b6d3f8e0f71f26acbc78e0bb776f7 (pre-closeout HEAD, equal to the audited head)",
+    "git merge-base HEAD master => 00e84502d44479f485b295e0ce1eb3ec402190fd (master is the branch base, so the merge has no conflict)",
+    "git rev-list --count 4b73211c..HEAD => 39 commits, all with the track id",
+    "grep -cE '^\\s*- \\[x\\]' measure/archive/game_2d_parity_20260928/plan.md => 16; the [~], [ ], and [b] counts are 0",
+    "grep -rn 'measure/tracks/game_2d_parity_20260928' over the repository => one hit in the archived plan text, no test or script hit (A9)",
+    "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass' on the archived plan => no hits (A5)",
+    "grep -nE 'API-key encryption (was )?resolved|encryption.*resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md => one hit in the archived chore_earshot_sounds_20261121 entry, none for this track (A6)",
+    "./measure/generate.sh => exit 0; 4 facts generated",
+    "./measure/doctor.sh --structural-only in the worktree => exit 1 with one error of another track",
+    "python3 -I measure_interphase_checks.py closeout --repo <worktree> --track game_2d_parity_20260928 => exit 0 after the closeout fixes"
+  ],
+  "closeout_commit": "reported in the MEASURE_AGENT_RESULT block and by git log -1; a commit cannot record its own SHA",
+  "evidence_classes": {
+    "person_reviewed": "No person review is recorded for this closeout. Daniel owns product acceptance; no model rating is owner acceptance.",
+    "model_evidence_not_acceptance": "The review, acceptance, and adversarial JSON files are model evidence. The registry entry and the debt rows name them as such.",
+    "workbooks_acceptance": "none recorded"
+  },
+  "model_routes": "This closeout ran on minimax-cn-coding-plan/MiniMax-M3.1-Flash. The final acceptance ran on volcengine-agent-plan/glm-5.3-flash; the reviews and the adversarial round ran on openai/gpt-6.2-sol#high."
+}

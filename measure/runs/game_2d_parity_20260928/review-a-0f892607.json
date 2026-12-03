@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_2d_parity_20260928",
+  "phase": "Phase 3: Implementation",
+  "baseline_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "phase_base_sha": "ab06749fdc0b1c095a34f8c9b9aff6549c3554c1",
+  "role_base_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "audited_head_sha": "0f892607bf4927f52d8b3a9cf9f18987152f751d",
+  "status": "pass",
+  "summary": "The selector level row wraps at 320px in both presentations. No other screen uses these classes. The adversarial tests strengthen the prior coverage without product changes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-a: The Phase 3 PROJECT_TESTS result remains absent from the supplied logs. The test strategy requires this closeout gate. Run and record it before acceptance."
+  ],
+  "evidence": [
+    "HEAD matches 0f892607bf4927f52d8b3a9cf9f18987152f751d at entry and after the independent unit run. The Phase 3 base remains ab06749fdc0b1c095a34f8c9b9aff6549c3554c1.",
+    "The delta from 11bd93a1 contains ten files. The only product path is src/host/host.css; the product diff adds one declaration at line 607. The exact Phase 3 product diff still contains 44 files.",
+    "src/host/host.css:605-609 wraps the flex row while preserving its gap and alignment. Chip sizing and label styles at lines 619-648 remain unchanged. The selector permits vertical scrolling at line 574; landscape confines the sheet to a vertical scroll region at line 756.",
+    "rg and git grep find .levels and .lvl markup only in src/host/selector.ts:127-131 and CSS selectors only in host.css. The other levels references are manifest data, not DOM classes. No other screen uses the changed rule.",
+    "UX1 closed for this audit: tests/host/selector-2d.browser.test.ts:511-560 checks the actual page, selector, row and chip text geometry for both presentations at 320px, with 390px guards. It waits for a chip before measuring. Red records two intended failures on 13px overflow, with nine passing tests. Green records all eleven passing.",
+    "The new 320px still frame shows the complete Pre-A1 and A2 labels. A2 wraps to a second row. sha256sum -c SHA256.txt verifies all three evidence files. The 390px frame hash is identical to the prior frame, so the existing still layout is unchanged there.",
+    "BR6a at tests/host/selector-2d.browser.test.ts:263-322 observes the real cartridge context and Phaser scene. It calls the original configuration and scene creation, and checks the exact preset binding set and actual sprite texture. The original request assertion remains. Adversarial evidence records M1 and M9 failing on the default texture, and M6 failing on 162 versus four bindings.",
+    "tests/apk3d/preset-sprite-key.test.ts:164-179,295-303 adds exact default animation queries for unbound, missing and foreign presets. The existing texture checks remain. The adversarial log records the no-binding-check mutation failing those assertions. The independent run at audited HEAD passes all nine tests.",
+    "tests/apk3d/vitest-harness.test.ts:4-13 checks all four config exclusions directly. The adversarial log records that the previous list guard could not distinguish removal of bench or out; the new test fails for each removal. This is a config contract, not a live behavior claim.",
+    "adversarial-a7ecbdee.json records passing results for all 19 mutation rows with the approved M15-prime substitution, and final results of 100 unit tests and seven browser tests. It also records the graph scan and presetBindings caller. No exported symbol changed since the prior review.",
+    "green-p3-ux1.log records eleven browser tests, 24 host unit tests, and 53 compiler errors with zero owned. The plan at lines 154-166 records the fix and those results. The audit did not repeat the browser or compiler tests.",
+    "The earlier F1-F5 closures stand. The original M15 remains a documented equivalent mutation; M15-prime is the meaningful replacement. The UX audit's existing rotation, accessibility and gate message limits (UX2-UX4) remain nonblocking debt for their owners. F6 remains a closeout item.",
+    "git diff --check ab06749f..0f892607 reports no errors. No Measure orchestration script, framework contract test, or registry changed; framework-wide anti-pattern checks do not apply."
+  ],
+  "commands": [
+    "git rev-parse HEAD ab06749f 11bd93a1",
+    "git diff --stat 11bd93a1..0f892607",
+    "git diff --stat ab06749f..0f892607 -- src",
+    "git diff 11bd93a1..0f892607 -- src/host/host.css tests measure/tracks/game_2d_parity_20260928/plan.md",
+    "cat measure/runs/game_2d_parity_20260928/{adversarial-a7ecbdee.json,ux-browser-a7ecbdee.json,red-p3-ux1.log,green-p3-ux1.log}",
+    "rg -n '\\.levels\\b|\\.lvl\\b|class=\"levels|class=\"lvl' --glob '*.{ts,tsx,js,jsx,html,css}' src demo tests",
+    "git grep -n -E 'class=\"(levels|lvl)([ \"\\x27]|$)|\\.levels[[:space:]{,.]|\\.lvl[[:space:]{,.]' -- '*.ts' '*.tsx' '*.css' '*.html' '*.js'",
+    "git diff --name-only 11bd93a1..0f892607 -- src scripts assets",
+    "git log --oneline 11bd93a1..0f892607",
+    "sha256sum -c SHA256.txt (frames-ux1)",
+    "sha256sum ../frames-p3/selector-nowebgl2-390x844.png selector-still-390x844.png (frames-ux1)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/preset-sprite-key.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "git diff --check ab06749f..0f892607",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "src/host/host.css",
+    "tests/apk3d/preset-sprite-key.test.ts",
+    "tests/apk3d/vitest-harness.test.ts",
+    "tests/host/selector-2d.browser.test.ts",
+    "measure/tracks/game_2d_parity_20260928/plan.md",
+    "measure/generated/status.md",
+    "measure/runs/game_2d_parity_20260928/frames-ux1/SHA256.txt",
+    "measure/runs/game_2d_parity_20260928/frames-ux1/selector-still-320x568.png",
+    "measure/runs/game_2d_parity_20260928/frames-ux1/selector-still-390x844.png",
+    "measure/runs/game_2d_parity_20260928/frames-ux1/shoot.mts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "src/host/host.css:607 wraps the level row; the 320px frame and eleven-test Green browser result confirm the fix."},
+    {"axis": "test_meaning", "score": 4, "evidence": "BR6a now observes the actual scene sprite, and UX1 measures overflow and text containment at both widths."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 11bd93a1..0f892607 -- src scripts assets lists only host.css."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The Red and Green logs record the two intended failures and eleven passing browser tests, with verified frame hashes and a pending PROJECT_TESTS closeout."}
+  ]
+}

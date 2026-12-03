@@ -30,6 +30,12 @@
   inset: 0;
   overflow: hidden;
 }
+/* A device without WebGL2 shows a still behind the selector only (the host sets the URL and the class). */
+.app.selector-backdrop {
+  background-image: var(--selector-backdrop, none);
+  background-size: cover;
+  background-position: center;
+}
 .app canvas.stage {
   position: absolute;
   inset: 0;
@@ -598,6 +604,7 @@
 }
 .levels {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }

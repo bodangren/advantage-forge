@@ -11,7 +11,7 @@
 import { APK3D_CAPABILITIES, CARTRIDGE_3D_RUNTIME_API_VERSION, validateCartridge3DManifest } from '../../apk3d/contracts/index.js';
 
 /** The heroes a student may play (the alchemist) and the clips the 2D view plays on them. */
-export const HEROES_2D = ['knight', 'wizard', 'cleric'] as const;
+export const HEROES_2D = ['knight', 'wizard', 'cleric', 'adventurer', 'ranger', 'paladin'] as const;
 export const HERO_CLIPS_2D = ['idle', 'walk', 'attack2', 'victory'] as const;
 
 /** Each customer's clips in the 2D pack: walk in, wait, react to the mood, thank. */

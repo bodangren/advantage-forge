@@ -1,0 +1,32 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: game_2d_parity_20260928
+phase: Phase 4: Review
+role_base_sha: 0f892607bf4927f52d8b3a9cf9f18987152f751d
+head_sha: d758bdcc778730ec57d225bdb85a8f046f173aa6
+commits: c114150c (docs/apk-2d3d-program.md and spec.md decision 3), plus the plan-evidence commit at head_sha
+tests_run: tests/host unit gate exit 0, 4 files, 24 passed, 6s; generate.sh 4 facts; doctor.sh --structural-only one error (known out/ link in measure/archive/chibi_sprouts_redesign_20261123/spec.md, out/storytime-review/muse-cast/teacher-kim-sheet.png absent in this worktree), none for this track
+tasks_x: Phase 4 task 4.1 (c114150c), task 4.2 (c114150c)
+tasks_b: none
+new_files: none
+files_changed: docs/apk-2d3d-program.md, measure/tracks/game_2d_parity_20260928/spec.md, plan.md, measure/generated/*
+note: Phase 4 is records-only with no Red step under the light gates; no product or test file changed. Phase acceptance stays with the orchestrator.
+dispositions: none
+handoff: Phase acceptance on HEAD d758bdcc778730ec57d225bdb85a8f046f173aa6.
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: game_2d_parity_20260928
+phase: Phase 4: Review (fix round: doc findings F7-F9, Review C F4-F5)
+role_base_sha: d758bdcc778730ec57d225bdb85a8f046f173aa6
+head_sha: 512ff9e5d1c87ba0e25c6cb2effe752ad745e682
+commits: 512ff9e5d1c87ba0e25c6cb2effe752ad745e682
+tests_run: none (docs and plan only); generate.sh 4 facts, --check current; doctor.sh --structural-only at d758bdcc: two errors recorded in plan.md
+findings: F7 fixed (two wiring forms: 15 views pass preset to Actor2D, 5 views build the sheet id in heroSheet, cited spellweavers-run game.ts:63,161-164); F8 and Review C F4 fixed (champion preset changes only the skin slot, fair to brown, assets/knight.ts:155-165; four Form B games show a small mounted rider, Spellweavers Run a wizard on foot); Review C F5 fixed (long sentence split, accessibility line in active voice); F9 fixed (plan records both doctor errors exactly, track status unchanged)
+files_changed: docs/apk-2d3d-program.md, measure/tracks/game_2d_parity_20260928/plan.md, measure/generated/*
+dispositions: none
+handoff: Re-review the docs on HEAD 512ff9e5d1c87ba0e25c6cb2effe752ad745e682.
+END_MEASURE_AGENT_RESULT
