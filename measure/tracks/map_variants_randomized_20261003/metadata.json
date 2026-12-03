@@ -21,7 +21,7 @@
   "escalation": {
     "date": "2026-12-04",
     "by": "orchestrator",
-    "reason": "Phase 3 fix round 3 under the wrong-result exception: A-F3 tavern movement below 25 percent",
-    "rounds": 3
+    "reason": "Phase 3 fix rounds 3 and 4 under the wrong-result exception: A-F3 tavern movement and C-F10 stool through a table",
+    "rounds": 4
   }
 }

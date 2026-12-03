@@ -554,6 +554,22 @@ each focal object; T3 the count stays at or under 320.
   0.450; committed pairs 1-2 0.600, 1-3 0.550, 2-3 0.700. tests/maps gate exit 0, 23 files, 290
   tests; CHECK tavern (and the other four types) 50 seeds exit 0; tsc 53 total, 0 owned; A1
   exit 0. Seeds 1 to 3 of the tavern regenerated; no pinned element moved.
+
+- Late finding C-F10: one-fix-round (a tavern stool stands through the scaled hearth table in seeds 1 and 3)
+- [x] Task (Red, Phase 3 fix round 4, commit 35d2fed6): C-F10 stool-through-table pin under
+  the wrong-result exception (one narrow round). In every tavern seed 1 to 50, no stool
+  centre lies within (table scaled tabletop radius + stool scaled radius) of any table
+  centre (round and square tables; footprints.json radii with placement scale). Fixture
+  control: a stool 0.30 m from a scaled hearth table fails, one at 0.52 m passes. At HEAD
+  the seed scan fails (49 of 50 seeds, naming seeds 1 and 3 with the cited hearth pair at
+  0.30 m); the other dressing rows pass.
+  Evidence (Red 35d2fed6): `tavern-dressing` 1 failed / 3 passed. Breakage proof in an
+  isolated worktree (added detached at HEAD, restored clean, removed and pruned): the
+  engine `fits` accepts the stool point 0.30 m from the scaled hearth table (half summed
+  radii), while the pin flags it. tsc 53 total, 0 owned.
+- [ ] Task (Green, Phase 3 fix round 4): move stools clear of tabletops in the tavern
+  seeds, rerun the fix-round gates. Gate: review asks.
+
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
