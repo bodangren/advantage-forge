@@ -944,7 +944,7 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   - Results (each alone through `heavy-run.sh`): `tests/apk3d/i18n.test.ts` exit 0, 12 passed; unit-only exit 0, 297 passed;
     shared (pack-bindings, budget, imports, battle) exit 0, 120 passed; `views-3d-play-b` exit 0, 3 passed, 76.00 s;
     `views-2d-play-b` exit 0, 3 passed, 54.71 s; `tsc` Total errors 53, Owned errors 0; prettier clean.
-- [~] Task: Send the report to the PM (Green).
+- [x] Task: Send the report to the PM (Green). Handoff for Forge commit `c642d8f9`.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
   scripts/apk-release.ts --check'`. When it lists stale models, run it with `--commit`.
   Run `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --import tsx
@@ -988,6 +988,21 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     branch is missing, see run 2). Release: no pack version changed, primary-chibi-2d 1.5.1. TwinSoulEvent set gained boltFired,
     shadeFaded, shadeDived, soulFreed, shadesScattered and lost the monster events; removed monster fields: monster,
     monsterIndex, heroTurn, MONSTER_KINDS.
+  - Green evidence 3 (2026-12-03, PM decision of 13:40). HEAD `c642d8f9` at the start. Run without heavy-run, nothing written
+    in the monorepo: `node --import tsx scripts/monorepo-handoff.ts --monorepo /home/daniebo/Desktop/reading-advantage-monorepo
+    --branch forge/filled-shelves-sync --target master --forge-commit c642d8f9139637381bc85bbf38d2585f20b060d5`. Exit 0. Output
+    log: `green-pm-handoff-run3.log` (197 lines). It wrote `out/monorepo-sync/handoff-c642d8f9.md` (ignored by git); the copy
+    `measure/runs/game_paladins_twin_soul_rebuild_20261029/handoff-c642d8f9.md` is untracked.
+  - What the handoff says: last sync `e840d9d54` ("sync from Forge 623e7b5d"); 111 Forge commits since, in classes 37 fix, 11
+    feature, 2 release, 61 other (the 11 feature commits include `c1aa437a`; the handoff asks the owner during a freeze); 3D
+    pack `chapel` new 1.0.0 (bolt, soul, specter, stained-glass-window, wraith); 2D pack `primary-chibi-2d` 1.3.0 -> 1.5.1;
+    `missile-defense` new 1.0.0; the Paladin game is in the games to check. Warning inside the handoff: its embedded read-only
+    `monorepo-sync.ts --check` printed a stack trace (`monorepo-sync.ts:228`) after extracting `/tmp/forge-sync-F5r5mO`, so that
+    check has no result; the handoff text is complete otherwise.
+  - Release result recorded before: `apk-release.ts --commit` exit 0, rebuilt 2 3D models (bolt, soul), no pack version changed,
+    `primary-chibi-2d` unchanged at 1.5.1, 0 changed output files.
+  - Frames: `frames-fix3/` with `SHA256.txt` (hashes in the status line).
+  - Status line for the PM: Paladin's Twin Soul Phase 2 accepted. Forge commit c642d8f9139637381bc85bbf38d2585f20b060d5 (branch game-paladin-views). Handoff file: out/monorepo-sync/handoff-c642d8f9.md (copy: measure/runs/game_paladins_twin_soul_rebuild_20261029/handoff-c642d8f9.md). Frames (frames-fix3/, SHA256.txt): paladin-3d-1280x720.png sha256 18906c75c2642d66ba0e8885487058f4dba2ec1d51bd7e8bfe3090a06c4ddbbc; paladin-3d-390x844.png sha256 ebf437bec3466f91147b64c93dc2def63a2fb5a97caa55fa24a8ba9eb008d1a4; paladin-souls-3d-1280x720.png sha256 7334bbccc4a5a82bf7b94839d5b4aa5088ef161dd34eaf4860f3e7a27490ccba; paladin-souls-3d-390x844.png sha256 47cd4d023ad5d1f75fd849bea17db94213bc7f51b5b87e6a92c19cbfb9ec7491. Release: no pack version changed in the Forge release, primary-chibi-2d 1.5.1. TwinSoulEvent set gained boltFired, shadeFaded, shadeDived, soulFreed, shadesScattered and lost the monster events; removed monster fields: monster, monsterIndex, heroTurn, MONSTER_KINDS. PR session: rebuild the game video; PM: route the cartridge sync.
 - [x] Task: Pin the 3D paladin clear of the question card (Red, fix round 3 of 1, wrong-result exception for A-F12/C-F3). Test commit: `d70b52ef`. Plan commit: (this commit, `0500fd06`).
   Owned paths: `tests/games/paladins-twin-soul/` (new `views-fix3-card.test.ts`, new `views-fix3-card.browser.test.ts`, edits `layout-spec.ts` and `live-geometry.ts`) and this plan. No file in `src/`, `scripts/`, or `assets/` changes.
   Findings pinned: Review A F12 = Review C F3 remainder (the blocker; the 4 px margin in `view/game.ts` places the feet at the scene band bottom at the box centre depth, and the projected box check samples four corners at that one depth, so the near side of the shoes projects lower than the test sees; the frames show the shoe bottoms cut flat at the card top at 1280x720 and the figure cut at the belt at 390x844). A-F5, A-F6, A-F10, A-F11, C-F6, C-F7 stay debt as directed and are not pinned here.
