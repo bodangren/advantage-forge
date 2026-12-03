@@ -212,33 +212,45 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
 
 ## Phase 2: Seeded generator core
 
-- [ ] Task (Red): helper contract in `tests/maps/map-seed.test.ts`. Cases: S0 seed 0 gives a
+- [x] Task (Red, commit f8e19182): helper contract in `tests/maps/map-seed.test.ts`. Cases: S0 seed 0 gives a
   stream; S1 seed 2^32 - 1 gives a stream; S2 the same seed twice gives the same stream;
   S3 a non-numeric CLI seed fails usage; S4 a negative or non-integer seed fails usage;
   S8 seed 2^32 fails usage (first value out of range); S5 the path check passes a linked
   fixture and fails a cut fixture; S6 an empty fixture fails; S7 a fixture with a cycle
   still connects. `parseSeed(raw)` throws on bad input (the CLI exits 2). Unit gate with
   `<files>` = `tests/maps/map-seed.test.ts`.
+  Evidence (Red f8e19182): gate exit 1, fails at the unresolved import of
+  `scripts/lib/map-seed.mjs` (no tests collected). tsc: 1 owned Red-state error (TS2307
+  on the missing module; the 53 baseline errors are unchanged).
 - [ ] Task (Green): shared helper `scripts/lib/map-seed.mjs` plus `scripts/lib/map-seed.d.mts`.
   Named exports: `createRng(seed: number): () => number` (mulberry32),
   `parseSeed(raw)` (usage error on bad input), `isConnected(cells, from, targets): boolean`.
   Rerun the helper unit gate. Type gate.
-- [ ] Task (Red): move/fixed guard in `tests/maps/move-fixed.test.ts`. It pins the test
+- [x] Task (Red, commit f8e19182): move/fixed guard in `tests/maps/move-fixed.test.ts` (data in
+  `tests/maps/move-fixed-data.ts`). It pins the test
   input for Phase 3: per type, the fixed path ends, entry, exit, and focal objects, and
   the movable kinds (dressing, props, zone positions). It declares
   `red_kind: gap_closing`. The breakage proof runs against its own data: a fixture where
   a fixed element moves fails the guard. Review A reads it before Phase 3 starts. Unit
   gate with `<files>` = `tests/maps/move-fixed.test.ts`.
-- [ ] Task (Red): footprint schema in `tests/maps/footprints-schema.test.ts`. Cases: the
+  Evidence (Red f8e19182): gate exit 0, 8 passed (M0-M3). `red_kind: gap_closing`;
+  gaps: M0, M1, M2, M3. breakage_proof: in an isolated worktree (added detached at
+  HEAD, restored with `git checkout`, worktree removed and pruned) a one-cell edit of
+  the dungeon pinned entry fails M1 (`expected {x: 1} to deeply equal {x: 0}`), and a
+  moved statue fixed piece fails M1; the four in-test moved-element fixtures (moved
+  entry, exit, focal, path end) each fail the guard with the named violation.
+- [x] Task (Red, commit f8e19182): footprint schema in `tests/maps/footprints-schema.test.ts`. Cases: the
   curated file `scenes/maps-seeded/footprints.json` matches
   `{[asset]: {radius, restHeight, kind}}` with `kind` one of `floor`, `wall`, `prop`; a
   missing dimension uses the grid cell size with `"estimated": true}; every asset the five
   seeded generators place has an entry, else the check fails. Unit gate with
   `<files>` = `tests/maps/footprints-schema.test.ts`.
+  Evidence (Red f8e19182): gate exit 1, 4 failed (F0-F3) on the existence assertion
+  (`footprints.json exists: expected false to be true`); no owned tsc errors.
 - [ ] Task (Green): `scripts/build-footprints.mjs` writes the curated table
   `scenes/maps-seeded/footprints.json`. It reads the grid sizes from the design scripts
   where they exist and fills the rest by hand. Rerun the schema unit gate.
-- [ ] Task (Red): rule contract in `tests/maps/check-map-seeds.test.ts`. It imports
+- [x] Task (Red, commit f8e19182): rule contract in `tests/maps/check-map-seeds.test.ts`. It imports
   `checkRules(map, sidecar, footprints)` and `loadMapData(type, seed)` from
   `scripts/check-map-seeds.mjs`; `checkRules` returns
   `RuleReport = {ok: boolean, failures: {rule, detail}[]}`. Cases: R0 a clean seeded pair
@@ -247,6 +259,9 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   and 321 fail; R6 a piece exactly on the map edge passes; R7 a path cell whose centre a
   non-floor footprint covers fails, while floor pieces from the `FLOOR` list do not fail
   it. Unit gate with `<files>` = `tests/maps/check-map-seeds.test.ts`.
+  Evidence (Red f8e19182): gate exit 1, fails at the unresolved import of
+  `scripts/check-map-seeds.mjs` (no tests collected). tsc: 1 owned Red-state error
+  (TS2307 on the missing module; the 53 baseline errors are unchanged).
 - [ ] Task (Green): check script `scripts/check-map-seeds.mjs` plus
   `scripts/check-map-seeds.d.mts`. CLI `node scripts/check-map-seeds.mjs <type> [--seeds N]`,
   default 50, seeds 1 to N. `loadMapData(type, seed)` reads committed files for seeds 1
