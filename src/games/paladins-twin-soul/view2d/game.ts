@@ -135,7 +135,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       flow = { kind: 'playing' };
       resolve(id);
     };
-    const overlay = new ChapelOverlay(canvasParent, { t, host: ctx.host, onPick: pick });
+    const overlay = new ChapelOverlay(canvasParent, { i18n, host: ctx.host, onPick: pick });
 
     // ---------------------------------------------------------------- actors
     // The student's launch avatar is the paladin (the kit's portrait figure); a session without one

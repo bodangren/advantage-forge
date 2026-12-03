@@ -24,7 +24,8 @@ export type ShadeUiState = 'standing' | 'faded' | 'diving';
 export type PlayLayout = Extract<Layout, { kind: 'play' }>;
 
 export interface OverlayOptions {
-  t: ScopedI18n['t'];
+  /** The game-scoped catalog (`paladinsTwinSoul`); the overlay reads its `hud` scope. */
+  i18n: ScopedI18n;
   host: HostServices | undefined;
   /** Called with the shade id when the student taps or presses a shade button. */
   onPick(id: string): void;
@@ -68,7 +69,7 @@ export class ChapelOverlay {
     parent: HTMLElement,
     private readonly options: OverlayOptions,
   ) {
-    this.t = options.t;
+    this.t = options.i18n.scope('hud').t;
     const t = this.t;
     this.el = element('div', 'pts-ui', parent);
     // Shade buttons come first in the DOM, so Tab starts on the formation; the HUD controls follow.

@@ -148,7 +148,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     flow = { kind: 'playing' };
     resolve(id);
   };
-  const overlay = new ChapelOverlay(ctx.hud.el, { t, host: ctx.host, onPick: pick });
+  const overlay = new ChapelOverlay(ctx.hud.el, { i18n: ctx.i18n, host: ctx.host, onPick: pick });
 
   // ---------------------------------------------------------------- projection helpers
   let sceneRect = { x: 0, y: 0, width: 1, height: 1 };
