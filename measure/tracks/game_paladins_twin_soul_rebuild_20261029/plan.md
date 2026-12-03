@@ -972,7 +972,8 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
   `heavy-run.sh` with `HEAVY_MIN_AVAIL_MB=1500`. The mutated file is restored with `git checkout`
   after each run. The main worktree was never mutated. Browser files ran alone with
   `timeout -k 10 300` and `--maxWorkers=1`.
-  - Mutation table (28 of 29 mutations run; P2-M15 skipped with a reason). A mapped row turned red:
+  - Mutation table (28 of 29 mutations run; P2-M15 skipped with a reason). A mapped row turned red
+    (19 distinct mutations):
     P2-M1, P2-M2 (V1), P2-M3, P2-M4, P2-M5 (V2), P2-M6 (V3), P2-M7, P2-M8 (V5), P2-M9, P2-M10 (V4),
     P2-M12 (V6), P2-M14 (V9), P2-M16 (V9), P2-M20 (V10), P2-M22 (V10), P2-M27 (V11 live), P2-M28
     (V14), P2-M29 (V12), P2-M24 (V15).
@@ -982,13 +983,22 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     | P2-M11 the layout ignores the text scale | V4, V6, V7 | the HUD cap is checked with `<=`, so a HUD band that never grows at 150 percent passes | `views-qc.adversarial.test.ts` | red under the mutation |
     | P2-M13 the shade tag clips with an ellipsis | V6 | the live row reads the tag font size only | `views-stress.adversarial.browser.test.ts` | red under the mutation |
     | P2-M17 a shade button has no accessible name | V9, V11 | the row reads `aria-label ?? textContent`, so the visible tag serves as the name | `views-stress.adversarial.browser.test.ts` | red under the mutation |
-    | P2-M19 resume rebuilds the wave | V7, V8 | the row compares the shade ids only; a rebuilt wave keeps the ids but loses the faded state | `views-stress.adversarial.browser.test.ts` | red under the mutation |
-    | P2-M23 the shade actors are not re-placed on a refresh | V7 | the zone rule only asks the projected content to lie inside the scene rect | `views-stress.adversarial.browser.test.ts` | red under the mutation |
+    | P2-M19 resume rebuilds the wave | V7, V8 | the row compares the shade ids only; a rebuilt wave keeps the ids but loses the faded state | `views-stress.adversarial.browser.test.ts` | not proven: the pin fails on elapsed time only (debt A-F13) |
+    | P2-M23 the shade actors are not re-placed on a refresh | V7 | the zone rule only asks the projected content to lie inside the scene rect | `views-stress.adversarial.browser.test.ts` | red under the mutation at the formation-slot assertion (349.19 px against the 8 px tolerance) |
     | P2-M25 the term enters the DOM through `innerHTML` | V11 | the demo stories hold plain words, so the innerHTML sink creates no element | `views-stress.adversarial.browser.test.ts` | red under the mutation |
     | P2-M26 the QC player logs the wrong strike | V13 | the row scans the player body for two `throw` calls and for the words `wrong` and `captor` | `views-qc.adversarial.test.ts` | red under the mutation |
     | P2-M27 `dispatch(null)` throws a `TypeError` | V13 | the V13 unit file never calls `dispatch`; only the live V11 file does | `views-qc.adversarial.test.ts` | red under the mutation |
     | P2-M18 the cover does not block the pointer | V8 | the cover has two guards: the cover element takes the pointer and the game pauses under it (`src/apk3d/factory/mount.ts` `apply()`). Removing one guard leaves the behaviour unchanged | none | not a product defect |
     | P2-M21 the diver stays at the paladin | V10 | the product restores the diver twice (the tween end and the final position copy), and the next refresh places the shades again. The V10 row compares the faded shade, not the diving shade | the new dive case in `views-stress.adversarial.browser.test.ts` pins the visible return | green (two guards) |
+  - The two survivor pins of the resize storm were confirmed one at a time on a fresh isolated worktree
+    at `aea9451a`, each with `vitest -t "ten resizes inside one second"` alone (`timeout -k 10 300`,
+    `--maxWorkers=1`, through `heavy-run.sh`), each mutation applied alone:
+    | Mutation | Exit | Assertion that failed | Seconds |
+    | --- | --- | --- | --- |
+    | P2-M19 | 1 | the elapsed-time assertion (`labeled ten resizes take under two seconds`, 2308 ms against the 2000 ms bound); the faded-state assertion never ran | 51 |
+    | P2-M23 | 1 | the formation-slot assertion (`the shade actors reach their slots`, 349.19 px against the 8 px tolerance) | 118 |
+    The P2-M19 pin therefore does not prove its mutation: it fails on elapsed time only. The elapsed-time
+    bound of the pin is load dependent and stays debt A-F13. No test file changed in this confirmation.
   - P2-M15 (the 2D buttons place from the nominal game size) was skipped. The 2D view resizes the
     Phaser buffer to the live canvas rect on every refresh (`view2d/game.ts` `resizeCanvas()`), so the
     fault has no single-mutation form in this code. The live V9 row compares the buffer with the
@@ -1004,7 +1014,8 @@ gaps, and the breakage proof for each new test. It never edits a committed Red t
     Every killed mutation exited 1 with an `AssertionError`. Every survivor exited 0. The full table
     is in `measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial-8e80aea8-mutations.json`.
   - No production defect was found. Every new test passes at HEAD. Each mutation that the new tests
-    catch is a gap in a mapped row, not a wrong result.
+    catch is a gap in a mapped row, not a wrong result. The P2-M19 pin does not yet prove its mutation
+    (debt A-F13).
   - Known coupling: `views-qc.adversarial.test.ts` transpiles the shipped `dispatch` body and runs it
     with a null command. A later refactor that moves the guard into a helper needs the pin updated.
   - The browser file count in `views-browser-teardown.test.ts` moves from 14 to 15 for the new file.
