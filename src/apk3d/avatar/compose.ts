@@ -156,13 +156,23 @@ export function positiveHalf(geometry: THREE.BufferGeometry): THREE.BufferGeomet
   return out;
 }
 
-/** Recolors a material through a tint mask: texel *= mix(1, scale, mask channel) per channel. */
-function applyTint(material: THREE.MeshStandardMaterial, mask: THREE.Texture, scales: readonly (readonly [number, number, number])[]): void {
+/** The four channel scales of a tint. `value` reads the scales, the three.js uniform shape. */
+export type TintScale = THREE.Vector3[] & { readonly value: THREE.Vector3[] };
+
+/**
+ * Recolors a material through a tint mask: texel *= mix(1, scale, mask channel) per channel.
+ * The state stays on `material.userData.tint`: the mask texture and the four channel scales.
+ */
+export function applyTint(material: THREE.MeshStandardMaterial, mask: THREE.Texture, scales: readonly (readonly [number, number, number])[]): void {
+  const tintScale = scales.map((s) => new THREE.Vector3(...s)) as TintScale;
+  // The uniform shape: `value` reads the scales. The property stays hidden, so a copy of the
+  // state (JSON) does not loop.
+  Object.defineProperty(tintScale, 'value', { value: tintScale, enumerable: false });
   const uniforms = {
     tintMask: { value: mask },
-    tintScale: { value: scales.map((s) => new THREE.Vector3(...s)) },
+    tintScale: { value: tintScale },
   };
-  material.userData.tint = uniforms;
+  material.userData.tint = { tintMask: mask, tintScale };
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.fragmentShader = shader.fragmentShader

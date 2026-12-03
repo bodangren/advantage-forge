@@ -24,6 +24,37 @@ export type TintChoice = string | Readonly<Record<string, string>>;
 
 const CHANNELS: readonly TintChannel[] = ['R', 'G', 'B', 'A'];
 
+/** True when the object holds the key itself (a name from the data, not from the prototype). */
+function holds(object: object, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(object, key);
+}
+
+/**
+ * The tint choice of a variant name, or null for the default colors.
+ *
+ * - An asset with presets takes a preset name.
+ * - An asset without presets and with one color slot takes an option of that slot.
+ * - Any other name falls back to the default colors.
+ */
+export function resolveVariant(table: VariantTable | null, variant: string | undefined): TintChoice | null {
+  if (!table || !variant || table.mask === null) return null;
+  if (Object.keys(table.presets).length > 0) return holds(table.presets, variant) ? variant : null;
+  const slots = Object.keys(table.slots);
+  if (slots.length !== 1) return null;
+  const slot = slots[0]!;
+  return holds(table.slots[slot]!.options, variant) ? { [slot]: variant } : null;
+}
+
+/**
+ * The grouping key of one look of one asset. Two placements of the same asset and the same
+ * variant share the key. The length of each part keeps the two apart, so no asset name and
+ * variant name can build the same key.
+ */
+export function variantKey(asset: string, variant: string | undefined): string {
+  if (!variant) return asset;
+  return `${asset.length}:${asset}|${variant.length}:${variant}`;
+}
+
 /**
  * The color multipliers of the four mask channels (R, G, B, A): option / default per channel for
  * each chosen slot, 1 elsewhere. `choice` is a preset name or an option per slot; an unknown slot

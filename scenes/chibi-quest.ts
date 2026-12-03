@@ -17,6 +17,8 @@ export interface Place {
   /** Degrees around Y. 0 faces south (+Z). */
   yaw?: number;
   scale?: number;
+  /** The look of the asset: a preset name or an option of its color slot. */
+  variant?: string;
   /** Absent GLB is a gap, not an error. */
   optional?: boolean;
 }
