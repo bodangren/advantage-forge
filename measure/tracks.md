@@ -56,7 +56,7 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Make monorepo master CI green before the cutover**
   *Link: [./tracks/monorepo_master_ci_20261006/](./tracks/monorepo_master_ci_20261006/)*
 
-- [ ] **Track: Map variants and randomized maps**
+- [~] **Track: Map variants and randomized maps**
   *Link: [./tracks/map_variants_randomized_20261003/](./tracks/map_variants_randomized_20261003/)*
 
 - [ ] **Track: Review Thai story content**
