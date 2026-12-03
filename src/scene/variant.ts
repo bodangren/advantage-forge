@@ -22,6 +22,26 @@ export interface SeededRoute {
   readonly seed: number;
 }
 
+/** The status of a requested seeded map: ready, or missing-seed. */
+export type SeededStatus =
+  | { readonly status: 'ready' }
+  | { readonly status: 'missing-seed'; readonly slug: string; readonly seed: number };
+
+/** The file key of a seeded map in the maps-seeded glob. */
+export function seededFileKey(slug: string, seed: number): string {
+  return `/scenes/maps-seeded/${slug}-${seed}.ts`;
+}
+
+/**
+ * The status of a requested seeded map: ready when its file is built, missing-seed with the
+ * slug and the seed otherwise. The available keys are the file keys of the maps-seeded glob.
+ */
+export function seededStatus(slug: string, seed: number, available: ReadonlySet<string>): SeededStatus {
+  return available.has(seededFileKey(slug, seed))
+    ? { status: 'ready' }
+    : { status: 'missing-seed', slug, seed };
+}
+
 /**
  * The seeded map of a query string: `map=seeded/<slug>-<seed>`. Another query, an unknown slug,
  * or a seed that is not a canonical uint32 gives null. The query may carry other keys.

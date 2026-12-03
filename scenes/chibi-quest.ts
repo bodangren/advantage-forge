@@ -17,7 +17,11 @@ export interface Place {
   /** Degrees around Y. 0 faces south (+Z). */
   yaw?: number;
   scale?: number;
-  /** The look of the asset: a preset name or an option of its color slot. */
+  /**
+   * The look of the asset: a preset name, or an option of its color slot. An asset with
+   * presets takes a preset name; an asset without presets and with one color slot takes an
+   * option of that slot. Any other value falls back to the default colors.
+   */
   variant?: string;
   /** Absent GLB is a gap, not an error. */
   optional?: boolean;

@@ -32,9 +32,12 @@ function holds(object: object, key: string): boolean {
 /**
  * The tint choice of a variant name, or null for the default colors.
  *
- * - An asset with presets takes a preset name.
- * - An asset without presets and with one color slot takes an option of that slot.
- * - Any other name falls back to the default colors.
+ * The rules, in order:
+ * - An asset with presets takes a preset name. An option name falls back.
+ * - An asset without presets and with exactly one color slot takes an option of that
+ *   slot. A slot name falls back.
+ * - An asset with two slots or more falls back, and so does a name from the prototype
+ *   chain, an empty name, and an asset without a tint mask.
  */
 export function resolveVariant(table: VariantTable | null, variant: string | undefined): TintChoice | null {
   if (!table || !variant || table.mask === null) return null;
@@ -46,13 +49,17 @@ export function resolveVariant(table: VariantTable | null, variant: string | und
 }
 
 /**
- * The grouping key of one look of one asset. Two placements of the same asset and the same
- * variant share the key. The length of each part keeps the two apart, so no asset name and
- * variant name can build the same key.
+ * The grouping key of one look of one asset. Two placements of the same asset and the
+ * same variant share the key.
+ *
+ * The default look of an asset uses the asset name itself. A variant look uses the length
+ * of the asset name, the name, a NUL, and the length of the variant, the variant. An asset
+ * name is a file name, so it holds no NUL: the two forms never collide, whatever the names
+ * are.
  */
 export function variantKey(asset: string, variant: string | undefined): string {
   if (!variant) return asset;
-  return `${asset.length}:${asset}|${variant.length}:${variant}`;
+  return `${asset.length}:${asset}\u0000${variant.length}:${variant}`;
 }
 
 /**

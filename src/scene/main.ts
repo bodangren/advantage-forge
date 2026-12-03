@@ -12,7 +12,14 @@ import { DEFAULT_SHADOW_MAP_SIZE, PHONE_PRESET, isLowEndPhone } from './phone-pr
 import { InstancedSet } from '../apk3d/stage/instanced.js';
 import { avatarModelOf } from '../apk3d/avatar/compose.js';
 import type { VariantTable } from '../apk3d/avatar/tint.js';
-import { resolveSeededRoute, resolveVariant, variantKey } from './variant.js';
+import {
+  resolveSeededRoute,
+  resolveVariant,
+  seededFileKey,
+  seededStatus,
+  variantKey,
+  type SeededStatus,
+} from './variant.js';
 import { withSignLanguage } from './sign-language.js';
 import { keyLightPosition, type LightGroup } from './key-light.js';
 import { arrivalDressing, arrivalFor } from './arrival.js';
@@ -320,10 +327,9 @@ function authoredPlaces(name: string): Place[] {
 }
 
 async function build(): Promise<void> {
-  const seededFile = seededRoute
-    ? SEEDED_MAPS[`/scenes/maps-seeded/${seededRoute.slug}-${seededRoute.seed}.ts`]
-    : undefined;
-  const newMap = seededFile ?? NEW_MAPS[`/scenes/maps/${sceneName}.ts`];
+  const seededFile = seededRoute ? SEEDED_MAPS[seededFileKey(seededRoute.slug, seededRoute.seed)] : undefined;
+  // A seeded route never falls back to the authored map: a missing seed file is a gap.
+  const newMap = seededRoute ? seededFile : NEW_MAPS[`/scenes/maps/${sceneName}.ts`];
   const rawPlaces = newMap ? (await newMap()).places() : seededRoute ? [] : authoredPlaces(sceneName);
   const places = arrivalDressing(sceneName, withSignLanguage(sceneName, rawPlaces));
   const names = [...new Set(places.map((place) => place.asset))];
@@ -394,10 +400,17 @@ async function build(): Promise<void> {
   };
   if (sceneName === 'hamlet' || sceneName === 'village') addTerrainUnderlays(places);
   const waiting = [...missing].sort();
+  // The status of the requested seeded map: ready, or missing-seed with its slug and seed.
+  const seeded = seededRoute
+    ? seededStatus(seededRoute.slug, seededRoute.seed, new Set(Object.keys(SEEDED_MAPS)))
+    : null;
   statusEl.textContent =
-    waiting.length > 0
-      ? `${shown} pieces. Waiting for ${waiting.join(', ')}.`
-      : `${shown} pieces.`;
+    seeded?.status === 'missing-seed'
+      ? `Seeded map ${seeded.slug}-${seeded.seed} is missing.`
+      : waiting.length > 0
+        ? `${shown} pieces. Waiting for ${waiting.join(', ')}.`
+        : `${shown} pieces.`;
+  window.__hamletSeeded = seeded;
   window.__hamletMissing = waiting;
   window.__hamletLights = {
     point: scene.children.filter((child) => child instanceof THREE.PointLight).length,
@@ -445,6 +458,7 @@ declare global {
   interface Window {
     __hamletReady?: boolean;
     __hamletMissing?: string[];
+    __hamletSeeded?: SeededStatus | null;
     __hamletLights?: { point: number; sprites: number };
     __hamletInstanced?: {
       staticPieces: number;
