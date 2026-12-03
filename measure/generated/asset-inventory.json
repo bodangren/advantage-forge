@@ -19570,6 +19570,10 @@
       "source_present": true
     },
     {
+      "source_path": "src/host/edition-2d.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/host/gate-screen.ts",
       "source_present": true
     },

@@ -214,7 +214,7 @@
     },
     {
       "path": "src/host",
-      "typescript_files": 15
+      "typescript_files": 16
     },
     {
       "path": "src/render",

@@ -77,21 +77,43 @@ Type gate: tsc reports no new owned errors.
   file. H1 breakage proof: dropping the `'**/*.browser.test.ts'` exclude lists the browser
   file under the default config; restored.
 
+Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vitest.config.ts and vitest.browser.config.ts as non-test files; the plan, spec decision 5 and the strategy assign this harness to Red, so the exception is accepted.
+
 ## Phase 3: Implementation
 
-- [ ] Task: List six heroes in the 20 `shownHero` manifests. Files: the 20
+- [x] Task: List six heroes in the 20 `shownHero` manifests. Files: the 20
   `src/games/*/manifest.ts` (`HEROES_2D`, `FILES_2D` default clips only); the battle stage
   (`src/games/shared/battle/stage2d.ts`) stays at three, and the party keeps the default looks. Tests: rerun the roster, budget, and
   touched `tests/games/<game>/` suites. Type gate: tsc reports no new owned errors.
-- [ ] Task: Resolve the chosen preset in the 2D views. Files: `src/apk3d/view2d/actor.ts` (the
+  Done in `30bdde74`: `HEROES_2D` lists the six heroes in the 20 `shownHero` manifests; `FILES_2D`
+  grows with the default clips; `stage2d.ts` untouched. Roster and budget gates pass (R1, R2, B1,
+  B2); 82 `tests/games/<game>/` files of the 20 games, 1159 tests, exit 0 in 26s.
+- [x] Task: Resolve the chosen preset in the 2D views. Files: `src/apk3d/view2d/actor.ts` (the
   `preset` option, built with `spriteSheetId`, with fallback), new `src/host/edition-2d.ts`
   (`presetBindings`), `src/host/main.ts` (`edition2dOf` calls it), the `id.split('.')` filters
   and `needed` lists in the 20 `src/games/*/view2d/game.ts`. Tests: rerun the preset,
   view-wiring, and load-rule gates. Type gate: tsc reports no new owned errors.
-- [ ] Task: Show the still selector backdrop without WebGL2, behind the selector only (a class
+  Done in `49a8c146`, typed in `701fa75a`: `Actor2D` option `preset` (`fileOf`: the preset sheet
+  when bound, else the default sheet); `presetBindings` in `src/host/edition-2d.ts`;
+  `edition2dOf` merges it (none for an avatar session); 15 Form A views pass `preset: look`, 5
+  Form B views build the hero sheet id with `spriteSheetId`; `needed` strips `@` before the
+  roster check. Unit gate on the 5 Red unit files at `701fa75a`: exit 0, 99 passed in 15s
+  (P1, P4, W1, W2, L1-L5, R1, R2 pass; P2, P3, P5-P7, W0, R0, B1, B2 stay green). Regression:
+  `tests/apk3d` and `tests/host` exit 0 (43 files, 658 passed, 2 skipped).
+- [x] Task: Show the still selector backdrop without WebGL2, behind the selector only (a class
   on `.app` set while the selector screen shows). Files: `src/host/main.ts`,
   `src/host/host.css`. Tests: rerun the browser gate file alone. Type gate: tsc reports no
   new owned errors.
+  Done in `ffbfa7c4`, typed in `701fa75a`: `.app.selector-backdrop` (class set by `go()` for the
+  selector route and cleared at the start of `startGame`), `--selector-backdrop` set once when
+  the stage is null (URL resolved against `document.baseURI`). Browser gate at `701fa75a`: exit
+  0, 7 passed in 80s (BR1-BR6 all pass). H1: 0 `.browser.test.ts` in the default list.
+  Type gate: 64 errors in 18 files at `701fa75a`; none in a file this phase changed. 11 errors
+  sit in the committed Red tests (`edition-2d-preset` 8, `preset-sprite-key` 2,
+  `hero-2d-roster` 1: the zod pack type against `AssetPackManifest`, an optional array); Green
+  does not edit them. Frames (selector without WebGL2, potion-rush with look `champion` and the
+  default look, at 390x844 and 1280x720): `measure/runs/game_2d_parity_20260928/frames-p3/`,
+  hashes in `SHA256.txt`. 320x568 and 844x390 stay for Phase 4.
 
 ## Phase 4: Review
 
