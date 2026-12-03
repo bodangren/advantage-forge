@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Seeded labyrinth: a 9 x 9 maze of 2 m cells, stone outer ring, hedge inner walls, the portal
-// in a nook at the centre, and dressing (torches, bone piles, moss) at random spots.
+// at the centre, a gate in the north ring at the entry column, an opening at the exit, and
+// dressing (torches, bone piles, moss) at random spots.
 // Cell (a, b) has its centre at (2a, 2b), so every sidecar cell is a walkable cell centre.
-// Fixed: the portal, the statue, and the chest, and the entry, the exit, and the focal cell.
+// Fixed: the portal, the statue, and the chest, and the entry, the exit, and the focal cell. The
+// portal cell is a second focal cell, so the guaranteed route reaches it.
 // Usage: node scripts/design-labyrinth-seeded.mjs [seed ...]  (default 1 2 3)
 import {
   Layout,
@@ -19,7 +21,10 @@ const HALF = 4;
 const BOUNDS = { minX: -9, maxX: 9, minZ: -9, maxZ: 9 };
 const ENTRY = { x: 1, z: 0 };
 const EXIT = { x: 3, z: 4 };
-const FOCAL = [{ x: 3, z: -4 }];
+const FOCAL = [
+  { x: 3, z: -4 },
+  { x: 0, z: 0 },
+];
 const MOVABLE = ['torch', 'bone-pile', 'moss-tuft'];
 const MIN_MOVABLE = 24;
 const DRESSING = [
@@ -43,13 +48,9 @@ function buildMaze(rng) {
     open.add(edgeKey(a, b));
     return true;
   };
-  // The portal stands at the centre and needs a clear south side; the statue and the chest
-  // stand in a doorway each. The portal cell has no other opening.
+  // The statue and the chest stand in a doorway each. The exit cell keeps its four walls open
+  // (the exit clears every wall by 0.5 m) and the south ring has an opening there.
   const forced = [
-    [
-      { x: 0, z: 0 },
-      { x: 0, z: 1 },
-    ],
     [
       { x: 3, z: -4 },
       { x: 4, z: -4 },
@@ -57,6 +58,14 @@ function buildMaze(rng) {
     [
       { x: 3, z: 4 },
       { x: 4, z: 4 },
+    ],
+    [
+      { x: 3, z: 4 },
+      { x: 2, z: 4 },
+    ],
+    [
+      { x: 3, z: 4 },
+      { x: 3, z: 3 },
     ],
   ];
   for (const [a, b] of forced) join(a, b);
@@ -75,12 +84,7 @@ function buildMaze(rng) {
         ]);
     }
   }
-  const touchesPortal = ([a, b]) => (a.x === 0 && a.z === 0) || (b.x === 0 && b.z === 0);
-  for (const [a, b] of shuffle(
-    rng,
-    edges.filter((e) => !touchesPortal(e)),
-  ))
-    join(a, b);
+  for (const [a, b] of shuffle(rng, edges)) join(a, b);
   return { open, edges };
 }
 
@@ -91,8 +95,8 @@ function build(rng, seed) {
     for (let x = -HALF; x <= HALF; x += 1) layout.add('stone-floor', x * 2, z * 2);
   }
   for (let i = -HALF; i <= HALF; i += 1) {
-    layout.add('stone-wall', i * 2, -9);
-    layout.add('stone-wall', i * 2, 9);
+    if (i * 2 !== ENTRY.x * 2) layout.add('stone-wall', i * 2, -9);
+    if (i * 2 !== EXIT.x * 2) layout.add('stone-wall', i * 2, 9);
     layout.add('stone-wall', -9, i * 2, { yaw: 90 });
     layout.add('stone-wall', 9, i * 2, { yaw: 90 });
   }
@@ -102,7 +106,9 @@ function build(rng, seed) {
     else layout.add('hedge', a.x * 2, a.z * 2 + 1);
   }
   layout.add('portal', 0, 0.3);
-  layout.add('statue', 7, -7.55, { scale: 0.7 });
+  layout.add('portal-frame', ENTRY.x * 2, -9);
+  layout.add('portal-frame', EXIT.x * 2, 9);
+  layout.add('statue', 7, -7.55, { scale: 0.6 });
   layout.add('chest', 7, 7.55);
 
   const neighbours = (cell) =>
@@ -114,8 +120,7 @@ function build(rng, seed) {
     ]
       .map(([dx, dz]) => ({ x: cell.x + dx, z: cell.z + dz }))
       .filter((n) => Math.abs(n.x) <= HALF && Math.abs(n.z) <= HALF)
-      .filter((n) => open.has(edgeKey(cell, n)))
-      .filter((n) => !(n.x === 0 && n.z === 0));
+      .filter((n) => open.has(edgeKey(cell, n)));
   const routes = [EXIT, ...FOCAL].map((target) => routeBy(neighbours, ENTRY, target));
   if (routes.some((r) => !r)) return null;
   layout.reservePath(routes);
