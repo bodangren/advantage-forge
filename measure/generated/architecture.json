@@ -222,7 +222,7 @@
     },
     {
       "path": "src/scene",
-      "typescript_files": 6
+      "typescript_files": 7
     },
     {
       "path": "src/sdf",
