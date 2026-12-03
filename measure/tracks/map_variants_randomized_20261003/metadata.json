@@ -5,7 +5,7 @@
   "created_at": "2026-10-03T00:00:00Z",
   "updated_at": "2026-12-03T00:00:00Z",
   "description": "Piece color variants in maps and seeded randomized maps for the main map types",
-  "estimated_tasks": 23,
+  "estimated_tasks": 26,
   "actual_tasks": null,
   "deviation_notes": "None.",
   "workstream": "assets",

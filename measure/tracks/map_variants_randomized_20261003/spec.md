@@ -23,7 +23,7 @@ generators, their checks, and seed review. Play-time use of a seed is a follow-u
 - `Place` has an optional `variant` field. The viewer applies a color preset to the piece.
   A piece without the field renders as before.
 - A variant that a piece does not define falls back to the default color without an error.
-- The rock-wall variant `red` (the darkest base color of slot `rock`) is used in at least two maps.
+- The rock walls use the red variant in at least two maps.
 - A seeded generator exists for dungeon, village, forest, cave, and tavern.
   The same seed gives the same map. Different seeds give different layouts.
 - Every seeded layout keeps one connected path from the entry to the exit and to each focal object.
@@ -51,8 +51,7 @@ The orchestrator set these after the round 1 spec review. The plan matches them.
   asset declares presets, `variant` names a preset. If it declares none and has exactly one
   color slot, `variant` names an option of that slot. Any other value falls back to the
   default colors without an error. `assets/rock-wall.ts` does not change. "Dark rock walls"
-  means slot `rock` option `red` (`#b5593a`, darker than default grey `#7d7468` and ice
-  `#9fc6e0`). A `rock-wall` preset stays an asset-track hand-off, not work of this track.
+  means slot `rock` option `red` (`#b5593a`). A `rock-wall` preset stays an asset-track hand-off, not work of this track.
 - D2: the two variant maps are `crystal-cave` (24 rock-wall pieces) and `quarry` (23
   rock-wall pieces). Neither is an authored layout of a seeded type. Each changes through
   its own design script (`scripts/design-crystal-cave.mjs`,
@@ -72,9 +71,12 @@ The orchestrator set these after the round 1 spec review. The plan matches them.
   a main guard so an import starts no run. Exit codes: 0 pass, 1 rule failure, 2 usage
   error. The JSON report goes to
   `measure/runs/map_variants_randomized_20261003/check-<type>.json`.
-- D5: the viewer reads a second glob for `scenes/maps-seeded/*.ts`. The query is
-  `?map=seeded/<type>-<seed>` (for example `?map=seeded/labyrinth-1`). A seeded shot uses
-  `node scripts/shoot-map.mjs <outdir> <name>=map=seeded/<type>-<seed>&clean&az=0&el=88&dist=36`.
+- D5: the viewer reads a second glob for `scenes/maps-seeded/*.ts`. Seeded files and the
+  query both use the slug: `?map=seeded/<slug>-<seed>` (for example
+  `?map=seeded/labyrinth-1`). A seeded map takes the lighting of the authored map of the
+  same slug. A seeded shot uses
+  `node scripts/shoot-map.mjs <outdir> <name>=map=seeded/<slug>-<seed>&clean&az=0&el=88&dist=36`.
+  An authored shot uses `scene=<slug>` in place of the `map=` query.
 - D6: each rule reads committed data only. The seeded generator writes a sidecar
   `scenes/maps-seeded/<slug>-<seed>.json` with `seed`, `bounds`, `entry`, `exit`,
   `focal`, and `path` cells. "Outside" means beyond `bounds`. "Floating" and "in a wall"
@@ -92,3 +94,42 @@ The orchestrator set these after the round 1 spec review. The plan matches them.
 - D9: render gates run in the main checkout after the merge. A worktree run first builds
   `out/` with `./forge all <asset>` for each placed asset. Every render gate carries
   `timeout -k 30 600`.
+- D10: the review page is static, so rejection is a download plus a CLI step. The page
+  offers a "Reject seed" control that downloads `{type, seed}`. Then
+  `node scripts/map-review-page.mjs --reject <type>-<seed>` validates the type against
+  the five types and the seed as uint32 (anything else exits 2) and writes
+  `scenes/maps-seeded/rejected.json`. A second rejection of the same type replaces the
+  first. Red tests the CLI in node (valid, invalid type, invalid seed, replace) and the
+  download payload in a browser test. Review B applies narrowly: the `--reject` CLI
+  argument validation and the file it writes; no network or new browser storage.
+- D11: a Green task owns the `main.ts` route edit (the second glob), with a Red test. The
+  route resolver is pure (`resolveSeededRoute` in `src/scene/variant.ts`) so a unit test
+  reaches it. Seeded files and the query both use the slug (D5).
+- D12: named signatures. `createRng(seed: number): () => number` takes a uint32 seed and
+  returns a mulberry32 stream. `isConnected(cells, from, targets): boolean` takes grid
+  cells, a start, and target cells. `checkRules(map, sidecar, footprints): RuleReport`
+  returns one entry per rule. Each seeded script exports `generate(seed): {map, sidecar}`.
+  `loadMapData` reads committed files for seeds 1 to 3 and calls `generate(seed)` in
+  memory for seeds 4 to 50.
+- D13: a Green task with a Red schema test first writes
+  `scenes/maps-seeded/footprints.json` from the design-note `Size:` lines and the grid
+  sizes in the design scripts. Schema: `{[asset]: {w, d, h}}` in meters. Coverage rule:
+  every asset the five seeded generators place has an entry, else the check fails.
+- D14: the core variant case is option `red` on a one-slot asset with no presets
+  (rock-wall), which resolves to the red tint. A Red case names it.
+- D15: the Phase 1 Green file list adds `scenes/chibi-quest.ts` (`Place.variant`),
+  `src/apk3d/stage/instanced.ts` (`InstancedSet`, `Placement`), and
+  `src/apk3d/avatar/compose.ts` (it newly exports `applyTint`). A Red regression row
+  proves the existing `InstancedSet` callers (`src/games/shared/battle/stage3d.ts`,
+  `src/games/labyrinth/view/maze.ts`) still build the same mesh and material counts for a
+  placement list without variants.
+- D16: the path rule also checks that each sidecar path cell is walkable: no piece
+  footprint from `footprints.json` covers it, except floor pieces named by the check
+  script's `FLOOR` list.
+- D17: the move/fixed contract task is a guard with a breakage proof (a data change that
+  moves a fixed element fails the seeded tests), not a failing-first row.
+- D18: render gates run one command per type, each with `timeout -k 30 600`. The five
+  seeded generators need `.d.mts` files too. The Phase 4 Green task copies three shots
+  per seeded card (top, three-quarter, side) to
+  `docs/map-mockups/seeded-<slug>-<seed>-{top,3q,side}.png` and attaches all three to the
+  card.
