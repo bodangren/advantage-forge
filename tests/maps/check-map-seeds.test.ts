@@ -137,6 +137,17 @@ describe('floating', () => {
     expect(rulesOf(edge, cleanSidecar())).toEqual([]);
   });
 
+  it('R1 adversarial: the numerical allowance includes its upper boundary', () => {
+    // The Green boundary fix permits one nanometre for floating-point rounding.
+    const ROUNDING_ALLOWANCE_M = 1e-9;
+    const support = 0.1;
+    const floor = cleanMap().concat([piece('step-floor-01', -6, 0, -6)]);
+    const edge = support + FLOAT_TOLERANCE_M + ROUNDING_ALLOWANCE_M;
+    expect(rulesOf(floor.concat([piece('torch', -6, edge, -6)]), cleanSidecar())).toEqual([]);
+    expect(rulesOf(floor.concat([piece('torch', -6, edge + ROUNDING_ALLOWANCE_M, -6)]), cleanSidecar()))
+      .toEqual(['floating']);
+  });
+
   it('R1: a raised floor supports a piece at its top', () => {
     const map = cleanMap().concat([piece('raised-floor', 6, 0, -6), piece('torch', 6, 0.3, -6)]);
     expect(rulesOf(map, cleanSidecar())).toEqual([]);
@@ -605,6 +616,89 @@ describe('rejected table shape', () => {
       expect(existsSync(join(dir, 'measure')), 'no measure folder on a data-read error').toBe(false);
     } finally {
       removeFixture(dir);
+    }
+  });
+});
+
+
+/** Write a committed seed in the temporary checker fixture. */
+function writeCommittedSeed(dir: string, seed: number, map: PlacedPiece[]): void {
+  const base = join(dir, 'scenes', 'maps-seeded', `labyrinth-${seed}`);
+  writeFileSync(`${base}.ts`, `export const seed = ${seed};\nexport function places() {\n  return ${JSON.stringify(map, null, 2)};\n}\n`);
+  writeFileSync(`${base}.json`, JSON.stringify({ ...cleanSidecar(), seed }));
+}
+
+/** Install a small in-memory generator in the temporary checker fixture. */
+function writeFixtureGenerator(dir: string, map: PlacedPiece[]): void {
+  writeFileSync(
+    join(dir, 'scripts', 'design-labyrinth-seeded.mjs'),
+    `export function generate(seed) { return { map: ${JSON.stringify(map)}, sidecar: { ...${JSON.stringify(cleanSidecar())}, seed } }; }\n`,
+  );
+}
+
+function readFixtureReport(dir: string) {
+  return JSON.parse(readFileSync(join(dir, 'measure', 'runs', 'map_variants_randomized_20261003', 'check-dungeon.json'), 'utf8'));
+}
+
+function realRejectedBytes(): Buffer | null {
+  const file = new URL('../../scenes/maps-seeded/rejected.json', import.meta.url);
+  return existsSync(file) ? readFileSync(file) : null;
+}
+
+const FLOATING_DETAIL = 'torch at (-2, 4) y 0.06 floats above its support at 0';
+
+function floatingFixtureMap(): PlacedPiece[] {
+  return cleanMap().concat([piece('torch', -2, 0.06, 4)]);
+}
+
+describe('check CLI rule results and skipped seeds', () => {
+  it('M30 adversarial: a generated rule failure exits 1 with the failing seed in the report', () => {
+    const before = realRejectedBytes();
+    const dir = makeScriptFixture({ footprints: JSON.stringify(FOOTPRINTS) });
+    try {
+      for (const seed of [1, 2, 3]) writeCommittedSeed(dir, seed, cleanMap());
+      writeFixtureGenerator(dir, cleanMap());
+      expect(runCopy(dir, ['dungeon', '--seeds', '4']).status).toBe(0);
+      expect(readFixtureReport(dir)).toEqual({
+        type: 'dungeon', slug: 'labyrinth', seeds: 4, checked: [1, 2, 3, 4], skipped: [], failures: [],
+      });
+
+      writeFixtureGenerator(dir, floatingFixtureMap());
+      expect(runCopy(dir, ['dungeon', '--seeds', '4']).status).toBe(1);
+      expect(readFixtureReport(dir)).toEqual({
+        type: 'dungeon', slug: 'labyrinth', seeds: 4, checked: [1, 2, 3, 4], skipped: [],
+        failures: [{ seed: 4, rule: 'floating', detail: FLOATING_DETAIL }],
+      });
+    } finally {
+      removeFixture(dir);
+      expect(realRejectedBytes()).toEqual(before);
+    }
+  });
+
+  it('M31 adversarial: only the rejected seed for the requested slug is skipped', () => {
+    const before = realRejectedBytes();
+    const dir = makeScriptFixture({ footprints: JSON.stringify(FOOTPRINTS) });
+    try {
+      writeCommittedSeed(dir, 1, cleanMap());
+      writeCommittedSeed(dir, 2, floatingFixtureMap());
+      writeCommittedSeed(dir, 3, cleanMap());
+      expect(runCopy(dir, ['dungeon', '--seeds', '3']).status).toBe(1);
+      expect(readFixtureReport(dir)).toEqual({
+        type: 'dungeon', slug: 'labyrinth', seeds: 3, checked: [1, 2, 3], skipped: [],
+        failures: [{ seed: 2, rule: 'floating', detail: FLOATING_DETAIL }],
+      });
+
+      const rejected = join(dir, 'scenes', 'maps-seeded', 'rejected.json');
+      const rejectedText = JSON.stringify({ labyrinth: 2, grove: 1 });
+      writeFileSync(rejected, rejectedText);
+      expect(runCopy(dir, ['dungeon', '--seeds', '3']).status).toBe(0);
+      expect(readFixtureReport(dir)).toEqual({
+        type: 'dungeon', slug: 'labyrinth', seeds: 3, checked: [1, 3], skipped: [2], failures: [],
+      });
+      expect(readFileSync(rejected, 'utf8')).toBe(rejectedText);
+    } finally {
+      removeFixture(dir);
+      expect(realRejectedBytes()).toEqual(before);
     }
   });
 });
