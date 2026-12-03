@@ -23,6 +23,12 @@ Waiting for the owner (2026-10-04). Each item has a proposal.
    from the avatar portrait layers (`src/apk3d/avatar/portrait.ts`) in the monorepo avatar track,
    not from hero sprite presets.
 
+   Decided 2026-12-03 by the orchestrator under the PM board rule (decide and continue): the
+   proposal. The track covers the Forge demo selector and the 2D views of the hero games. The
+   student look in the Primary Advantage app comes from the avatar portrait layers in the
+   monorepo avatar track. Magic Defense and Paladin's Twin Soul already show the student avatar
+   through playerFigure. They stay out of scope.
+
 
 ## Evidence
 
