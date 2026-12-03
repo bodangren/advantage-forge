@@ -47,6 +47,17 @@ Resolve the documented 2D fallback limits for unlocked looks and the WebGL2-only
    `.browser.test.ts` and stays out of the default vitest run. The `vitest.config.ts` exclude is
    Red's harness work, as the first Phase 2 task.
 
+5. How does the browser gate collect the browser file?
+
+   Decided 2026-12-03: Red's harness adds `vitest.browser.config.ts` (node environment, includes
+   only `**/*.browser.test.ts`, long test timeout) and keeps the default config's exclude of
+   `**/*.browser.test.ts`. The Browser gate runs the browser file through that config.
+
+6. Where does the preset-binding logic live?
+
+   Decided 2026-12-03: a new module `src/host/edition-2d.ts` exports `presetBindings(pack,
+   required, hero, look)`. `edition2dOf` calls it, and the load-rule unit test imports it.
+
 
 ## Evidence
 
