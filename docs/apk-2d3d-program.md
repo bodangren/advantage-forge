@@ -55,6 +55,45 @@ taps on the challenge card for every answer (Monster Encounters). Known limits: 
 show each hero's default look only (the unlocked color presets are 3D textures); the 3D lobby
 behind the selector needs WebGL2 (a device without it gets the selector on a plain background).
 
+## 2D look and lobby parity (design contract, track `game_2d_parity_20260928`)
+
+This section states the agreed behavior. Each item names the code it rests on. Items marked
+"to build" change behavior; the rest states what the code does today.
+
+Hero roster in 2D. Today every hero-game manifest lists three heroes in 2D
+(`HEROES_2D = ['knight', 'wizard', 'cleric']`, for example `src/games/potion-rush/manifest.ts:14`;
+the battle stage lists the same three in `src/games/shared/battle/stage2d.ts:19`). The selector
+lists six heroes (`src/host/selector.ts:12`: knight, wizard, cleric, adventurer, ranger, paladin).
+To build: every hero-game manifest lists all six heroes of `MODEL_PACKS.heroes`
+(`src/apk3d/contracts/model-pack.ts:33`), and `FILES_2D` carries the six heroes' default clips.
+
+Preset to sprite key. Today no 2D view reads the chosen look. `Actor2D`
+(`src/apk3d/view2d/actor.ts:75-76`) starts from `<model>.<idle>` or the first bound clip, and
+views keep only clips the edition binds (for example `src/games/potion-rush/view2d/game.ts:174`).
+The 2D pack holds every hero preset as `<model>@<preset>.<clip>` (`docs/apk-port.md`). To build:
+a view resolves each hero clip as `<hero>@<preset>.<clip>` from `edition.bindings`, and uses
+`<hero>.<clip>` when the preset sheet is missing. A missing sprite shows the default look. It
+never shows a blank figure.
+
+Selector without WebGL2. Today a device without WebGL2 gets no stage and no lobby
+(`src/host/main.ts:80-89`: `stage` and `lobby` are null), and the selector shows its full DOM
+over the plain dark gradient (`src/host/host.css`, `.selector`). To build: the selector keeps
+its full DOM (the logo, the six hero chips, the look chips with locked presets dimmed, the
+level, story, and game strips, the helper and 2D-mode toggles, and the Read button), and it
+shows the baked `background.monster-encounters` PNG of the `primary-chibi-2d` pack under the
+dark gradient instead of the plain background. It is a deliberate still backdrop, not the live
+3D lobby.
+
+Renderer setting in both presentations. `chooseRenderer`
+(`src/apk3d/factory/renderer-setting.ts:30-39`) forces 2D for the visit when the URL holds
+`?renderer=phaser`, uses the saved `flat` choice under the storage key `chibi-quest`, and uses
+2D when the device has no WebGL2. `?renderer=phaser` never writes storage. To build: both
+presentations honor this rule, and the saved setting stays stable (only the student's toggle
+changes it, through the existing 2D-mode checkbox in `src/host/selector.ts:70-74`).
+
+Visual review (to build). Screenshots of the selector in both presentations and of one 2D game
+with a non-default look, at 390x844, 320x568, 844x390, and 1280x720.
+
 ## Tracker
 
 | Game | Core | 3D view | 2D view | In the monorepo |
