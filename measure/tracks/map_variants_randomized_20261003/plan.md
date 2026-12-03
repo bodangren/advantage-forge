@@ -567,9 +567,15 @@ each focal object; T3 the count stays at or under 320.
   isolated worktree (added detached at HEAD, restored clean, removed and pruned): the
   engine `fits` accepts the stool point 0.30 m from the scaled hearth table (half summed
   radii), while the pin flags it. tsc 53 total, 0 owned.
-- [ ] Task (Green, Phase 3 fix round 4): move stools clear of tabletops in the tavern
+- [x] Task (Green, Phase 3 fix round 4, commit 15b71de5): move stools clear of tabletops in the tavern
   seeds, rerun the fix-round gates. Gate: review asks.
 
+  Evidence (Green 15b71de5): a stool spot must lie at least (scaled table radius + stool radius)
+  from every table centre, the hearth table included. Both-sides moved fraction (1.0 m maximum
+  matching): minimum over all 1225 pairs of seeds 1 to 50 is 0.300 (pair 11, 18); consecutive
+  pairs 0.450; committed 1-2 0.600, 1-3 0.550, 2-3 0.700. tests/maps gate exit 0, 23 files, 292
+  tests; CHECK for all five types (50 seeds) exit 0; tsc 53 total, 0 owned; A1 exit 0. Tavern
+  seeds 1 to 3 regenerated; no pinned element moved.
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
