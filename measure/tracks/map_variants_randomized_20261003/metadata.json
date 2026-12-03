@@ -21,7 +21,7 @@
   "escalation": {
     "date": "2026-12-04",
     "by": "orchestrator",
-    "reason": "Phase 3 fix rounds 3 and 4 under the wrong-result exception: A-F3 tavern movement and C-F10 stool through a table",
-    "rounds": 4
+    "reason": "Phase 3 fix rounds 3 to 5 under the wrong-result exception: A-F3 tavern movement, C-F10 and C-F11 furniture overlaps (root cause: R10 size threshold)",
+    "rounds": 5
   }
 }

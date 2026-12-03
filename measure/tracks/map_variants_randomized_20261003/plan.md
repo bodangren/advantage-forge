@@ -576,6 +576,34 @@ each focal object; T3 the count stays at or under 320.
   pairs 0.450; committed 1-2 0.600, 1-3 0.550, 2-3 0.700. tests/maps gate exit 0, 23 files, 292
   tests; CHECK for all five types (50 seeds) exit 0; tsc 53 total, 0 owned; A1 exit 0. Tavern
   seeds 1 to 3 regenerated; no pinned element moved.
+
+- Late finding C-F11: one-fix-round (small furniture overlaps because R10 skipped pieces under 0.4 m; root-cause fix D-R10c)
+
+## Fix round 5 decision (2026-12-04, orchestrator)
+
+- D-R10c: R10 applies to every pair of placed pieces of kind wall or prop, of any size:
+  they overlap when the centre distance < 0.85 x (ra + rb) with scaled radii from
+  footprints.json; wall tile next to wall tile stays exempt; the portal focal exception of
+  D-PORTAL stays; floor pieces stay out. This replaces the 0.4 m threshold.
+
+- [x] Task (Red, Phase 3 fix round 5, commit 4b3b5d97): C-F11 root-cause pins under the
+  wrong-result exception. The tavern-2 stool/barrel pair (0.328 m apart) fails R10 under
+  D-R10c; a two-stool 0.2 m fixture fails while a separated pair passes, in geometry and
+  in `checkRules`; the 50-seed R10 scan for every type uses D-R10c with no size threshold.
+  At HEAD the two small-prop `checkRules` pins fail and the scan fails 50 of 50 seeds for
+  all five types (dungeon: hedge/bone-pile and wall/chest/torch at 1.0-1.2 m; village:
+  cottage/barrel and stall/crate; forest: obelisk-crystal and altar-candle clusters; cave:
+  rock-wall/river-rock and boulder/mushroom; tavern: wall/stool/chair and counter/barrel
+  at 1.0 m, plus the cited stool/table pairs). The cottage, round-table, and square-table
+  pins and all separated-pair controls still pass.
+  Evidence (Red 4b3b5d97): `overlap-rule` 7 failed / 9 passed. Breakage proof in an
+  isolated worktree (added detached at HEAD, restored clean, removed and pruned): the old
+  0.4 m threshold helper reports no overlap on the tavern-2 stool/barrel pair. tsc 53
+  total, 0 owned. The portal scan helper drops the threshold too, per D-R10c.
+- [ ] Task (Green, Phase 3 fix round 5): enforce D-R10c in the checker and every fit test
+  (no size threshold), regenerate the affected seeds, rerun the fix-round gates. Gate:
+  review asks.
+
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
