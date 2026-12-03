@@ -543,10 +543,17 @@ each focal object; T3 the count stays at or under 320.
   dungeon 19, village/forest/cave 17 passed. Breakage proof in an isolated worktree (added
   detached at HEAD, restored clean, removed and pruned): the old double-count helper
   reports 0.48 on the 24 percent control pair and passes it. tsc 53 total, 0 owned.
-- [ ] Task (Green, Phase 3 fix round 3): regenerate the tavern seeds (or the movement)
+- [x] Task (Green, Phase 3 fix round 3, commit 3fe8b6d9): regenerate the tavern seeds (or the movement)
   so seeds 1 to 3 clear the real 25 percent bar on both sides, rerun the fix-round gates.
   Gate: review asks.
 
+  Evidence (Green 3fe8b6d9): tavern stools stand on whole-metre spots beside a table or the bar
+  (20 stools for each seed, chosen from the valid spots), so two seeds share a stool only on
+  the same point. Scan of the both-sides moved fraction with the 1.0 m maximum matching: minimum
+  over all 1225 pairs of seeds 1 to 50 is 0.350 (pair 15, 50); minimum over consecutive pairs
+  0.450; committed pairs 1-2 0.600, 1-3 0.550, 2-3 0.700. tests/maps gate exit 0, 23 files, 290
+  tests; CHECK tavern (and the other four types) 50 seeds exit 0; tsc 53 total, 0 owned; A1
+  exit 0. Seeds 1 to 3 of the tavern regenerated; no pinned element moved.
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
