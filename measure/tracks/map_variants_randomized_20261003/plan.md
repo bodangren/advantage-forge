@@ -280,9 +280,36 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   `loadMapData` committed/generated-seed case from `tests/maps/check-map-seeds.test.ts` to
   the Phase 3 dungeon Red task; Phase 2 keeps the bad-type and slug-throws assertions.
   Evidence: `tests/maps` unit gate exit 0, 9 files, 83 passed.
-  Evidence (Green e06fecd1, after Red correction 2c7bd664): check-map-seeds.test.ts 18 of 18
+  Evidence (Green e06fecd1, after Red correction 2c7bd664): check-map-seeds.test.ts 19 of 19
   pass (R0-R9, U0, U1 CLI usage and the castle and labyrinth throws); tests/maps gate exit 0,
   83 passed; tsc 53 total, 0 owned. The `loadMapData` committed-seed case moved to Phase 3.
+
+- [x] Task (Phase 2 fix round 1, Red, commit 1c8a0123): answer Review A F1-F11 and Review C
+  F1-F5 in tests only. A-F1 moves the dungeon entry, village entry and focal, forest
+  focal, and tavern exit pins to walkable cells, adds the R7-against-footprints pins test,
+  and extends `fixedViolations` with a placed-pieces check (moved/missing-piece controls).
+  A-F6 adds the off-centre R3 case, the floor-counting R5 cap, the focal-only R9 cut with
+  a reachable exit, and the two-rule multi-rule case. A-F7 copies the script and its
+  dependency into a temp fixture, asserts no report or measure folder on import or invalid
+  usage, cleans the fixture, and covers the canonical invalid seed table in U1. A-F11
+  checks each authored asset list separately. A-F10 corrects the count to 37
+  check-map-seeds tests. Failing pins (each fails against the Green code for the product reason):
+  A-F2 scale (enlarged boulder R7, enlarged wall R3, enlarged farm-field support, reduced
+  wall), A-F3 boundary pairs (0.1/0.15 and 0.35/0.40 tops), A-F4 aggregation (two of one
+  rule give one entry; two rules give two), A-F5 constructor/__proto__ coverage, A-F8 pine
+  and estimated-tree radii, C-F3 detail coordinates, C-F4 null/array rejection tables
+  (exit 2), C-F5 usage defaults. Breakage proofs in an isolated worktree (restored clean,
+  removed and pruned): centre-only R3 fails the off-centre case; floor-blind count passes
+  the 321-mixed cap; focal-blind connectivity passes the focal-only cut; first-rule-only
+  reporting fails the two-rule case; a covered dungeon entry fails the R7 pins test and
+  M1; a neutralized village list fails A-F11; a fixture CLI run writes its report inside
+  the fixture. Evidence (Red 1c8a0123): the three-file Red gate exits 1 with 15 failing
+  pins and 39 passing (move-fixed 11 of 11); tsc 53 total, 0 owned.
+- [ ] Task (Phase 2 fix round 1, Green): implement the review fixes in scripts and data
+  (scaled footprints and support, boundary-safe tolerance, aggregated reports, own-entry
+  footprint lookup, detail coordinates, rejection-table validation, usage defaults,
+  corrected radii) without changing a Red assertion. Rerun the three-file Red gate plus
+  the full tests/maps gate. Type gate.
 
 ## Phase 3: Map types
 
