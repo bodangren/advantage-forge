@@ -11,7 +11,6 @@ export const FOOTPRINTS = JSON.parse(readFileSync(new URL('footprints.json', SEE
 export const TILE_M = 2;
 const MARGIN_M = 0.05;
 const OVERLAP_FACTOR = 0.85;
-const SOLID_MIN_RADIUS_M = 0.4;
 const EXIT_CLEARANCE_M = 0.5;
 const MAX_ATTEMPTS = 60;
 const DEFAULT_SEEDS = [1, 2, 3];
@@ -73,17 +72,12 @@ export class Layout {
       if (other.kind === 'floor') continue;
       const otherReach = other.radius * (piece.scale ?? 1);
       const d = Math.hypot(px - piece.at[0], pz - piece.at[2]);
-      if (fp.kind === 'wall' && other.kind === 'prop' && d < reach) return false;
-      if (fp.kind === 'prop' && other.kind === 'wall' && d < otherReach) return false;
-      if (fp.kind === 'prop' && other.kind === 'prop' && d < 0.5 * (reach + otherReach)) return false;
-      const solidHere = fp.radius >= SOLID_MIN_RADIUS_M || reach >= SOLID_MIN_RADIUS_M;
-      const solidThere = other.radius >= SOLID_MIN_RADIUS_M || otherReach >= SOLID_MIN_RADIUS_M;
-      if (
-        solidHere &&
-        solidThere &&
-        !(fp.kind === 'wall' && other.kind === 'wall') &&
-        d < OVERLAP_FACTOR * (reach + otherReach)
-      ) {
+      const hereProp = fp.kind === 'prop' || fp.kind === 'decor';
+      const thereProp = other.kind === 'prop' || other.kind === 'decor';
+      if (fp.kind === 'wall' && thereProp && d < reach) return false;
+      if (hereProp && other.kind === 'wall' && d < otherReach) return false;
+      if (hereProp && thereProp && d < 0.5 * (reach + otherReach)) return false;
+      if (fp.kind === 'prop' && other.kind === 'prop' && d < OVERLAP_FACTOR * (reach + otherReach)) {
         return false;
       }
     }
@@ -186,7 +180,8 @@ export function planPath(rng, layout, { range, entry, exit, focal }) {
     layout.pieces.some((p) => {
       const f = layout.fp(p.asset);
       return (
-        f.kind !== 'floor' && Math.hypot(x - p.at[0], z - p.at[2]) < f.radius * (p.scale ?? 1) + MARGIN_M
+        (f.kind === 'wall' || f.kind === 'prop') &&
+        Math.hypot(x - p.at[0], z - p.at[2]) < f.radius * (p.scale ?? 1) + MARGIN_M
       );
     });
   const free = new Set();

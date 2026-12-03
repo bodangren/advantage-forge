@@ -48,7 +48,7 @@
   "bone-pile": {
     "radius": 0.27,
     "restHeight": 0.36,
-    "kind": "prop"
+    "kind": "decor"
   },
   "bookshelf": {
     "radius": 0.5,
@@ -98,7 +98,7 @@
   "candle-cluster": {
     "radius": 0.13,
     "restHeight": 0.27,
-    "kind": "prop"
+    "kind": "decor"
   },
   "chair": {
     "radius": 0.22,
@@ -158,7 +158,7 @@
   "crystal-focus": {
     "radius": 0.08,
     "restHeight": 0.3,
-    "kind": "prop"
+    "kind": "decor"
   },
   "cupboard": {
     "radius": 0.5,
@@ -228,7 +228,7 @@
   "glowing-mushroom": {
     "radius": 0.21,
     "restHeight": 0.31,
-    "kind": "prop"
+    "kind": "decor"
   },
   "goblet": {
     "radius": 0.05,
@@ -298,17 +298,17 @@
   "monster-bone": {
     "radius": 0.21,
     "restHeight": 0.33,
-    "kind": "prop"
+    "kind": "decor"
   },
   "moss": {
     "radius": 0.39,
     "restHeight": 0.22,
-    "kind": "prop"
+    "kind": "decor"
   },
   "moss-tuft": {
     "radius": 0.2,
     "restHeight": 0.19,
-    "kind": "prop"
+    "kind": "decor"
   },
   "mug": {
     "radius": 0.07,
@@ -318,12 +318,12 @@
   "mushroom": {
     "radius": 0.19,
     "restHeight": 0.22,
-    "kind": "prop"
+    "kind": "decor"
   },
   "mushroom-cluster": {
     "radius": 0.17,
     "restHeight": 0.21,
-    "kind": "prop"
+    "kind": "decor"
   },
   "oak-tree": {
     "radius": 0.46,
@@ -375,7 +375,7 @@
   "pumpkin": {
     "radius": 0.22,
     "restHeight": 0.36,
-    "kind": "prop"
+    "kind": "decor"
   },
   "quest-giver": {
     "radius": 0.31,
@@ -390,7 +390,7 @@
   "river-rock": {
     "radius": 0.31,
     "restHeight": 0.36,
-    "kind": "prop"
+    "kind": "decor"
   },
   "rock-cluster": {
     "radius": 0.55,
@@ -511,12 +511,12 @@
   "torch": {
     "radius": 0.23,
     "restHeight": 1.59,
-    "kind": "prop"
+    "kind": "decor"
   },
   "torch-sconce": {
     "radius": 0.22,
     "restHeight": 1.2,
-    "kind": "prop"
+    "kind": "decor"
   },
   "tree-stump": {
     "radius": 0.46,
@@ -541,7 +541,7 @@
   "wildflowers-lite": {
     "radius": 0.33,
     "restHeight": 0.49,
-    "kind": "prop"
+    "kind": "decor"
   },
   "willow-tree": {
     "radius": 0.32,

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes the curated footprint table scenes/maps-seeded/footprints.json.
-// One schema: { [asset]: { radius, restHeight, kind } }, kind = floor | wall | prop.
+// One schema: { [asset]: { radius, restHeight, kind } }, kind = floor | wall | prop | decor.
 // radius = half the larger horizontal extent (metres), restHeight = the top of the piece,
 // both rounded from the `bounds` of each asset's build (out/<asset>/stats.json) and then
 // fixed here by hand, so the checks read committed data only. An entry with a hand-set
@@ -165,7 +165,27 @@ const ESTIMATED = {
   roots: [CELL_M / 2, 0.98],
 };
 
-const kindOf = (asset) => (FLOOR.includes(asset) ? 'floor' : WALL.includes(asset) ? 'wall' : 'prop');
+// Decor: small scatter and wall-mounted dressing that never blocks. Rule overlap and rule
+// path-blocked ignore it; rules floating and in-wall still apply.
+const DECOR = [
+  'torch',
+  'torch-sconce',
+  'candle-cluster',
+  'wildflowers-lite',
+  'mushroom',
+  'mushroom-cluster',
+  'glowing-mushroom',
+  'river-rock',
+  'bone-pile',
+  'monster-bone',
+  'moss-tuft',
+  'moss',
+  'pumpkin',
+  'crystal-focus',
+];
+
+const kindOf = (asset) =>
+  FLOOR.includes(asset) ? 'floor' : WALL.includes(asset) ? 'wall' : DECOR.includes(asset) ? 'decor' : 'prop';
 
 const table = {};
 for (const asset of Object.keys({ ...MEASURED, ...ESTIMATED }).sort()) {

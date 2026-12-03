@@ -61,7 +61,6 @@ const TILE_M = 2;
 const FLOAT_TOLERANCE_M = 0.05;
 const FLOAT_EPSILON_M = 1e-9;
 const OVERLAP_FACTOR = 0.85;
-const SOLID_MIN_RADIUS_M = 0.4;
 // A goal landmark is walked into: it may cover the focal cell it stands on (rule path-blocked only).
 const GOAL_ASSETS = ['portal'];
 
@@ -80,8 +79,10 @@ function scaleOf(piece) {
  * Check one seeded map against the rules. Returns { ok, failures: [{ rule, detail }] }, one
  * entry for each failed rule with the details of every violation joined in the detail text.
  * The rule ids are floating, outside, in-wall, dead-end, count, path-blocked, footprint,
- * disconnected, and overlap (two solid pieces closer than 0.85 times their summed scaled radii, a
- * wall beside a wall excepted; a piece is solid at 0.4 m of table or scaled radius). The CLI adds the id `load` for a seed whose data cannot load.
+ * disconnected, and overlap (two pieces of kind prop, of any size, closer than 0.85 times their
+ * summed scaled radii; decor, floors, and walls take no part). Kind decor (small scatter and wall
+ * mounted dressing) never blocks a path cell; it still keeps rules floating and in-wall. The CLI
+ * adds the id `load` for a seed whose data cannot load.
  */
 export function checkRules(map, sidecar, footprints) {
   const byRule = new Map();
@@ -117,7 +118,7 @@ export function checkRules(map, sidecar, footprints) {
     if (y > support + FLOAT_TOLERANCE_M + FLOAT_EPSILON_M) {
       fail('floating', `${piece.asset} at (${x}, ${z}) y ${y} floats above its support at ${support}`);
     }
-    if (known[i].kind === 'prop') {
+    if (known[i].kind === 'prop' || known[i].kind === 'decor') {
       const w = map.findIndex(
         (m, j) => known[j]?.kind === 'wall' && Math.hypot(x - m.at[0], z - m.at[2]) < reach(j),
       );
@@ -125,18 +126,17 @@ export function checkRules(map, sidecar, footprints) {
     }
   });
 
+  // R10 compares pieces of kind prop only, of any size: decor, floors, and walls stay out.
+  // A goal landmark (the portal) also keeps every wall off its footprint.
+  const isGoal = (i) => GOAL_ASSETS.includes(map[i].asset);
   const solid = map
     .map((_, i) => i)
-    .filter(
-      (i) =>
-        known[i] &&
-        known[i].kind !== 'floor' &&
-        (known[i].radius >= SOLID_MIN_RADIUS_M || reach(i) >= SOLID_MIN_RADIUS_M),
-    );
+    .filter((i) => known[i]?.kind === 'prop' || (known[i]?.kind === 'wall' && map.some((_, g) => isGoal(g))));
   for (let a = 0; a < solid.length; a += 1) {
     for (let b = a + 1; b < solid.length; b += 1) {
       const [i, j] = [solid[a], solid[b]];
-      if (known[i].kind === 'wall' && known[j].kind === 'wall') continue;
+      const wallAndGoal = (known[i].kind === 'wall' && isGoal(j)) || (known[j].kind === 'wall' && isGoal(i));
+      if ((known[i].kind === 'wall' || known[j].kind === 'wall') && !wallAndGoal) continue;
       const d = Math.hypot(map[i].at[0] - map[j].at[0], map[i].at[2] - map[j].at[2]);
       if (d < OVERLAP_FACTOR * (reach(i) + reach(j))) {
         fail(
@@ -165,7 +165,7 @@ export function checkRules(map, sidecar, footprints) {
     const b = map.findIndex(
       (p, i) =>
         known[i] &&
-        known[i].kind !== 'floor' &&
+        (known[i].kind === 'wall' || known[i].kind === 'prop') &&
         !(isFocal && GOAL_ASSETS.includes(p.asset)) &&
         distance(p, centre) < reach(i),
     );

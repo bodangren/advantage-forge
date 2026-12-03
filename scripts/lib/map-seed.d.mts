@@ -35,13 +35,13 @@ export interface Sidecar {
 export interface Footprint {
   radius: number;
   restHeight: number;
-  kind: 'floor' | 'wall' | 'prop';
+  kind: 'floor' | 'wall' | 'prop' | 'decor';
   estimated?: true;
 }
 
 /**
  * One entry for each failed rule. `rule` is floating, outside, in-wall, dead-end, count,
- * path-blocked, footprint, disconnected, or overlap. The CLI report adds `load` for a seed
+ * path-blocked, footprint, disconnected, or overlap (pieces of kind prop only; decor takes no part). The CLI report adds `load` for a seed
  * whose data cannot load. `detail` joins the details of every violation of that rule.
  */
 export interface RuleFailure {

@@ -109,6 +109,7 @@ function main(argv) {
         `  report: ${REPORT_PATH_TEXT}<type>.json`,
         '  failure ids: floating, outside, in-wall, dead-end, count, path-blocked, footprint, disconnected,',
         '    overlap, and load (a seed whose data cannot load)',
+        '  overlap compares pieces of kind prop only; decor never blocks a path cell or joins an overlap',
         error.message,
       ].join('\n'),
     );
