@@ -131,7 +131,7 @@ options `grey`, `red`, `ice`, no presets, mask `'tint'`. T-PRESET = one slot `bo
 | Row | Task | Type | Risk | Assertion | Red state |
 | --- | --- | --- | --- | --- | --- |
 | T2 | 3.x Red | B | high | For seeds 1 to 10: `isConnected(sidecar.path, entry, [exit, ...focal])` is `true`. The test also removes one middle path cell and shows `false` (it can detect a cut) | fails first (import) |
-| T4 | 3.x Red | B | high | For seeds 1 to 10: `fixedViolations(sidecar, pinned)` is `[]` (entry, exit, focal, path ends stay) | fails first |
+| T4 | 3.x Red | B | high | For seeds 1 to 10: `fixedViolations(sidecar, pinned, placed)` is `[]`, where `placed` is the generated map's fixed pieces (entry, exit, focal, path ends stay, and every pinned piece stands at its authored position) | fails first |
 | T1 | 3.x Red | B | high | For the pairs (1,2), (1,3), (2,3): at least 25 percent of the movable pieces change position. Movable means an asset of the pinned movable list. The movable count is at least 20. The same seed against itself gives 0 percent | fails first |
 | T0 | 3.x Red | B | high | `generate(s)` twice `toEqual` (map and sidecar), for seeds 1, 2, 3, and 4294967295 | fails first |
 | T5 | 3.x Red | A | high | The committed `scenes/maps-seeded/<slug>-<seed>.ts` and sidecar for seeds 1 to 3 `toEqual` `generate(seed)` (no stale file) | fails first (files absent) |

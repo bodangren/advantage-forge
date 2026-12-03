@@ -316,6 +316,18 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   check, detail coordinates, usage text, `load` id documented), `scripts/check-map-seeds.d.mts`,
   `scripts/build-footprints.mjs` and `scenes/maps-seeded/footprints.json` (oak 0.46, pine 0.5,
   willow 0.32; the five estimated entries keep `estimated: true`).
+- [x] Task (Phase 2 fix round 2, Red, commit 1e748b25): answer Review A F1, F7, F9, F12 in
+  test code only. F1 makes `placed` a required `fixedViolations` argument, updates the
+  guard tests to pass the placed list, adds the empty-placed dungeon test, and aligns T4
+  and the five Phase 3 Red task lines to the three-argument call. F7 gives the U1 fixture
+  valid footprints, asserts the exact usage message per invalid seed text, and adds the
+  valid-invocation control that reaches the fixture report path. F9 adds the missing-seed
+  CLI/report control to the Phase 3 dungeon Red task line. F12 asserts both full
+  coordinates in the aggregated detail. Breakage proofs in an isolated worktree (restored
+  clean, removed and pruned): a two-argument call throws TypeError; a permissive seed
+  parser fails the U1 usage test on '007'; a coordinate-dropping outside detail fails the
+  aggregation test. Evidence (Red 1e748b25): tests/maps gate exit 0, 9 files, 108 passed;
+  tsc 53 total, 0 owned.
 
 ## Phase 3: Map types
 
@@ -328,29 +340,36 @@ percent of movable pieces; T2 one connected path runs from the entry to the exit
 each focal object; T3 the count stays at or under 320.
 
 - [ ] Task (Red): dungeon seed contract in `tests/maps/dungeon-seed.test.ts` (cases T0 to
-  T3, plus the moved U1 case: `loadMapData('dungeon', 1)` reads the committed seed with a
+  T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
+  pieces, plus the moved U1 case: `loadMapData('dungeon', 1)` reads the committed seed with a
   non-empty map and `sidecar.seed` 1, and `loadMapData('dungeon', 4)` generates seed 4 in
-  memory). Unit gate with `<files>` = `tests/maps/dungeon-seed.test.ts`.
+  memory, plus the missing-seed CLI control: in a temp fixture without committed seed files,
+  `check-map-seeds.mjs dungeon --seeds 1` exits 1 and the fixture report holds one `load`
+  failure for seed 1). Unit gate with `<files>` = `tests/maps/dungeon-seed.test.ts`.
 - [ ] Task (Green): `scripts/design-labyrinth-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/labyrinth-<seed>.ts` and its sidecar. Gates: rerun the dungeon unit
   gate, then the check-script gate with `<type>` = `dungeon`. Type gate.
 - [ ] Task (Red): village seed contract in `tests/maps/village-seed.test.ts` (cases T0 to
-  T3). Unit gate with `<files>` = `tests/maps/village-seed.test.ts`.
+  T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
+  pieces). Unit gate with `<files>` = `tests/maps/village-seed.test.ts`.
 - [ ] Task (Green): `scripts/design-village-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/village-<seed>.ts` and its sidecar. Gates: rerun the village unit
   gate, then the check-script gate with `<type>` = `village`. Type gate.
 - [ ] Task (Red): forest seed contract in `tests/maps/forest-seed.test.ts` (cases T0 to
-  T3). Unit gate with `<files>` = `tests/maps/forest-seed.test.ts`.
+  T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
+  pieces). Unit gate with `<files>` = `tests/maps/forest-seed.test.ts`.
 - [ ] Task (Green): `scripts/design-grove-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/grove-<seed>.ts` and its sidecar. Gates: rerun the forest unit
   gate, then the check-script gate with `<type>` = `forest`. Type gate.
-- [ ] Task (Red): cave seed contract in `tests/maps/cave-seed.test.ts` (cases T0 to T3).
-  Unit gate with `<files>` = `tests/maps/cave-seed.test.ts`.
+- [ ] Task (Red): cave seed contract in `tests/maps/cave-seed.test.ts` (cases T0 to
+  T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
+  pieces). Unit gate with `<files>` = `tests/maps/cave-seed.test.ts`.
 - [ ] Task (Green): `scripts/design-cave-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/cave-<seed>.ts` and its sidecar. Gates: rerun the cave unit gate,
   then the check-script gate with `<type>` = `cave`. Type gate.
 - [ ] Task (Red): tavern seed contract in `tests/maps/tavern-seed.test.ts` (cases T0 to
-  T3). Unit gate with `<files>` = `tests/maps/tavern-seed.test.ts`.
+  T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
+  pieces). Unit gate with `<files>` = `tests/maps/tavern-seed.test.ts`.
 - [ ] Task (Green): `scripts/design-tavern-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/tavern-<seed>.ts` and its sidecar. Gates: rerun the tavern unit
   gate, then the check-script gate with `<type>` = `tavern`. Type gate.
