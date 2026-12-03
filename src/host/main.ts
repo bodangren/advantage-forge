@@ -94,7 +94,9 @@ const lobby = stage ? new Lobby(stage) : null;
  */
 const BACKDROP_FILE = 'backgrounds/monster-encounters.png';
 if (!stage) app.style.setProperty('--selector-backdrop', `url("${new URL(`${BASE}${spritePackRoot(PACK_2D).slice(1)}/${BACKDROP_FILE}`, document.baseURI).href}")`);
-const showBackdrop = (on: boolean): void => app.classList.toggle('selector-backdrop', on && !stage);
+const showBackdrop = (on: boolean): void => {
+  app.classList.toggle('selector-backdrop', on && !stage);
+};
 /**
  * `?qc=1&stories=fixtures` reads the workbook stories of the tests (tests/fixtures/stories) from
  * the dev server, for QC runs and recordings. They are not published with the demo.

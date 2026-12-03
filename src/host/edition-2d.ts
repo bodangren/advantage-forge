@@ -2,7 +2,7 @@
  * The 2D edition's look bindings. Color presets stay out of every manifest's `requiredAssetBindings`;
  * the host binds only the sheets of the chosen hero's chosen look, so a student loads one look, not all.
  */
-import { spriteSheetId, type AssetPackManifest } from '../apk3d/contracts/index.js';
+import { spriteSheetId, type RuntimeEdition } from '../apk3d/contracts/index.js';
 import { sheetBindings, type SemanticBinding } from '../apk3d/view2d/sheets.js';
 
 /**
@@ -11,7 +11,7 @@ import { sheetBindings, type SemanticBinding } from '../apk3d/view2d/sheets.js';
  * another hero bind nothing (the view then draws the default sheets).
  */
 export function presetBindings(
-  pack: AssetPackManifest,
+  pack: RuntimeEdition['pack'],
   required: readonly string[],
   hero: string,
   look: string,
