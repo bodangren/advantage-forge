@@ -151,3 +151,9 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
 - [ ] Task: Update the game program (`docs/apk-2d3d-program.md`) and run the host checks
   (`tests/host/`). Unit gate with `<files>` = the touched `tests/host/` unit files. Phase
   acceptance at the end.
+- [x] Task (UX1: pin the level row at 320 px (Red); `a35869fb`): add the failing pin in
+  `tests/host/selector-2d.browser.test.ts` (tests only): at 320x568 in both presentations the
+  selector has no horizontal overflow and every `.lvl` chip text stays inside its chip.
+- [ ] Task (UX1: fit the level row at 320 px (Green)): fit or wrap the level chips in
+  `src/host/host.css` (`.levels`, `.lvl`) so the Red pin passes at 320x568 in both
+  presentations.
