@@ -1,17 +1,23 @@
 /**
- * Red (Phase 4, task 4.1): reject CLI contract for `scripts/map-review-page.mjs`.
+ * Red (Phase 4 fix round 1): reject CLI contract for `scripts/map-review-page.mjs`.
  *
- * The review page is static, so rejection is a download plus a CLI step (spec D10).
- * `node scripts/map-review-page.mjs --reject <slug>-<seed>` validates the slug against
- * the five seeded slugs (labyrinth, village, grove, cave, tavern) and the seed as an
- * unsigned 32-bit integer (canonical decimal, section 5 table), writes
- * `scenes/maps-seeded/rejected.json` (`{<slug>: <seed>}`, a second rejection of the
- * same slug replaces the first), skips the page build, and exits 2 on bad input.
- * At HEAD the script takes no `--reject` flag and crashes on the missing bench log,
- * so every row below fails for the product reason. Each case runs with cwd set to an
- * isolated temp fixture, so the real `scenes/maps-seeded/rejected.json` never changes.
- * Rows: C0, C1, C2, C3, C4, C5, J0 (strategy section 4), plus F6 (a malformed existing
- * rejected.json is reported with exit 2, not crashed).
+ * Fix-round pins on top of the 4.1 rows (C0-C5, C0, C1, C2, C3, C4, J0, all passing at
+ * HEAD 166a8924). Each pin fails at HEAD for the product reason unless marked as a
+ * passing test fix:
+ * - A-F4 = B-F2 = C-F3: an existing `rejected.json` entry with an unknown slug key, a
+ *   string seed, a seed above 2^32 - 1, or a negative seed is reported (exit 2, the
+ *   message names the entry), never kept on a write. The `--reject` CLI, the page
+ *   build, and the check script skip only valid numeric entries consistently.
+ * - A-F5 (test fix, passes at HEAD): a `--reject` run with cwd outside the fixture
+ *   repository root still writes `rejected.json` under the script root (the given
+ *   repository root) and writes nothing under the invocation cwd. The real-tree guard
+ *   compares `rejected.json` bytes (or absence), not directory names.
+ * - A-F3 node: `--maps <dir>` without `cards.json`, or with malformed `cards.json`,
+ *   exits 2 instead of silently building the default cards.
+ * - B-F1 node: a `cards.json` entry with a non-allowed slug, a non-numeric seed, or an
+ *   HTML/script payload is rejected by the builder (exit 2, no page).
+ * Rows: C0, C1, C2, C3, C4, C5+F6, J0 (passing guards of the contract); A-F3 node,
+ * A-F4 (CLI, page, checker), B-F1 node (failing pins); A-F5 (passing test fix).
  */
 import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
@@ -32,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 const PAGE_SCRIPT = fileURLToPath(new URL('../../scripts/map-review-page.mjs', import.meta.url));
 const CHECK_SCRIPT = fileURLToPath(new URL('../../scripts/check-map-seeds.mjs', import.meta.url));
 const LIB_FILES = ['map-seed.mjs', 'seeded-map.mjs'];
+const SUBSET = fileURLToPath(new URL('./fixtures-subset', import.meta.url));
 const FOOTPRINTS = fileURLToPath(
   new URL('../../scenes/maps-seeded/footprints.json', import.meta.url),
 );
@@ -69,6 +76,22 @@ const INVALID_SEEDS = [
   'NaN',
   'Infinity',
 ];
+const INVALID_TABLES: [string, Record<string, unknown>, string][] = [
+  ['unknown slug', { cave: 2, unknown: 1 }, 'unknown'],
+  ['string seed', { cave: '2' }, 'cave'],
+  ['seed above the limit', { cave: 4294967296 }, 'cave'],
+  ['negative seed', { cave: -1 }, 'cave'],
+];
+const MALICIOUS_CARDS: [string, unknown][] = [
+  ['non-allowed slug', [{ slug: 'castle', seed: 1 }]],
+  ['non-numeric seed', [{ slug: 'cave', seed: 'one' }]],
+  ['script payload in slug', [{ slug: '<img src=x onerror="window.__pwned=1">', seed: 1 }]],
+  ['script payload in seed', [{ slug: 'cave', seed: '1<script>alert(1)</script>' }]],
+  [
+    'script payload in title',
+    [{ slug: 'cave', seed: 1, title: '<script>window.__pwned=1</script>' }],
+  ],
+];
 
 function makeFixture(): string {
   const dir = mkdtempSync(join(tmpdir(), 'review-reject-'));
@@ -98,32 +121,62 @@ function makeCheckFixture(): string {
   return dir;
 }
 
-function runPage(dir: string, args: string[]) {
+/** A fixture repository root for page builds: the script plus an optional table. */
+function makePageRoot(rejected?: unknown): string {
+  const dir = mkdtempSync(join(tmpdir(), 'review-page-root-'));
+  mkdirSync(join(dir, 'scripts'), { recursive: true });
+  copyFileSync(PAGE_SCRIPT, join(dir, 'scripts', 'map-review-page.mjs'));
+  if (rejected !== undefined) {
+    mkdirSync(join(dir, 'scenes', 'maps-seeded'), { recursive: true });
+    writeFileSync(rejectedPath(dir), `${JSON.stringify(rejected)}\n`);
+  }
+  return dir;
+}
+
+/** A `--maps` input directory holding only the given cards. */
+function makeMapsInput(cards: unknown): string {
+  const dir = mkdtempSync(join(tmpdir(), 'review-maps-'));
+  writeFileSync(join(dir, 'cards.json'), `${JSON.stringify(cards, null, 2)}\n`);
+  return dir;
+}
+
+function runPage(dir: string, args: string[], cwd: string = dir) {
   return spawnSync(process.execPath, [join(dir, 'scripts', 'map-review-page.mjs'), ...args], {
-    cwd: dir,
+    cwd,
     encoding: 'utf8',
   });
+}
+
+function buildPage(dir: string, mapsDir: string) {
+  return runPage(dir, ['--maps', mapsDir]);
 }
 
 function rejectedPath(dir: string): string {
   return join(dir, 'scenes', 'maps-seeded', 'rejected.json');
 }
 
-function realSeededDir(): string[] {
-  return readdirSync(
-    fileURLToPath(new URL('../../scenes/maps-seeded/', import.meta.url)),
-  ).sort();
+function pageHtml(dir: string): string {
+  return join(dir, 'docs', 'map-review.html');
 }
 
-function cleanup(dir: string, before: string[]): void {
+const REAL_REJECTED = fileURLToPath(
+  new URL('../../scenes/maps-seeded/rejected.json', import.meta.url),
+);
+
+/** The real tree guard compares `rejected.json` bytes, not directory names. */
+function realTreeBytes(): string {
+  return existsSync(REAL_REJECTED) ? readFileSync(REAL_REJECTED, 'utf8') : 'ABSENT';
+}
+
+function cleanup(dir: string, before: string): void {
   rmSync(dir, { recursive: true, force: true });
   expect(existsSync(dir), 'fixture is removed').toBe(false);
-  expect(realSeededDir(), 'the real seeded tree is unchanged').toEqual(before);
+  expect(realTreeBytes(), 'the real rejected.json bytes are unchanged').toBe(before);
 }
 
 describe('reject CLI contract', () => {
   it('C0: --reject labyrinth-2 writes rejected.json and skips the build', () => {
-    const before = realSeededDir();
+    const before = realTreeBytes();
     const dir = makeFixture();
     try {
       const run = runPage(dir, ['--reject', 'labyrinth-2']);
@@ -142,7 +195,7 @@ describe('reject CLI contract', () => {
   });
 
   it('C1: an invalid slug exits 2 and leaves rejected.json unchanged', () => {
-    const before = realSeededDir();
+    const before = realTreeBytes();
     const dir = makeFixture();
     try {
       mkdirSync(join(dir, 'scenes', 'maps-seeded'), { recursive: true });
@@ -166,7 +219,7 @@ describe('reject CLI contract', () => {
   });
 
   it('C2: an invalid seed exits 2 and leaves rejected.json unchanged', () => {
-    const before = realSeededDir();
+    const before = realTreeBytes();
     const dir = makeFixture();
     try {
       mkdirSync(join(dir, 'scenes', 'maps-seeded'), { recursive: true });
@@ -186,7 +239,7 @@ describe('reject CLI contract', () => {
   });
 
   it('C3: a second rejection of the same slug replaces the first', () => {
-    const before = realSeededDir();
+    const before = realTreeBytes();
     const dir = makeFixture();
     try {
       expect(runPage(dir, ['--reject', 'cave-2']).status, 'exit for cave-2').toBe(0);
@@ -205,7 +258,7 @@ describe('reject CLI contract', () => {
   });
 
   it('C4: rejections of two slugs accumulate', () => {
-    const before = realSeededDir();
+    const before = realTreeBytes();
     const dir = makeFixture();
     try {
       expect(runPage(dir, ['--reject', 'cave-2']).status, 'exit for cave-2').toBe(0);
@@ -220,7 +273,7 @@ describe('reject CLI contract', () => {
   });
 
   it('C5+F6: a corrupt or array rejected.json is reported with exit 2, never crashed', () => {
-    const before = realSeededDir();
+    const before = realTreeBytes();
     const dir = makeFixture();
     try {
       for (const [name, text] of [
@@ -249,7 +302,7 @@ describe('reject CLI contract', () => {
   });
 
   it('J0: after --reject labyrinth-2, CHECK dungeon --seeds 3 skips seed 2', () => {
-    const before = realSeededDir();
+    const before = realTreeBytes();
     const dir = makeCheckFixture();
     try {
       const rejected = runPage(dir, ['--reject', 'labyrinth-2']);
@@ -271,6 +324,117 @@ describe('reject CLI contract', () => {
       expect(report.failures, 'no failures').toEqual([]);
     } finally {
       cleanup(dir, before);
+    }
+  });
+
+  it('A-F5: the CLI writes under the script root even when cwd is elsewhere', () => {
+    const before = realTreeBytes();
+    const dir = makeFixture();
+    const elsewhere = mkdtempSync(join(tmpdir(), 'review-reject-cwd-'));
+    try {
+      const run = runPage(dir, ['--reject', 'labyrinth-2'], elsewhere);
+      expect(run.status, 'exit for --reject from another cwd').toBe(0);
+      expect(
+        JSON.parse(readFileSync(rejectedPath(dir), 'utf8')),
+        'the write lands under the script root',
+      ).toEqual({ labyrinth: 2 });
+      expect(readdirSync(elsewhere), 'no write under the invocation cwd').toEqual([]);
+    } finally {
+      rmSync(elsewhere, { recursive: true, force: true });
+      cleanup(dir, before);
+    }
+  });
+
+  it('A-F4 CLI: an invalid entry in rejected.json is reported, never kept on a write', () => {
+    const before = realTreeBytes();
+    const dir = makeFixture();
+    try {
+      for (const [name, table, entry] of INVALID_TABLES) {
+        mkdirSync(join(dir, 'scenes', 'maps-seeded'), { recursive: true });
+        const text = `${JSON.stringify(table)}\n`;
+        writeFileSync(rejectedPath(dir), text);
+        const run = runPage(dir, ['--reject', 'tavern-3']);
+        expect(run.status, `exit for ${name}`).toBe(2);
+        expect(run.stderr, `stderr names the entry for ${name}`).toContain(entry);
+        expect(readFileSync(rejectedPath(dir), 'utf8'), `bytes preserved for ${name}`).toBe(text);
+        expect(existsSync(pageHtml(dir)), `no build for ${name}`).toBe(false);
+      }
+    } finally {
+      cleanup(dir, before);
+    }
+  });
+
+  it('A-F4 page: a build with an invalid rejected.json exits 2 and writes no page', () => {
+    const before = realTreeBytes();
+    for (const [name, table, entry] of INVALID_TABLES) {
+      const dir = makePageRoot(table);
+      try {
+        const build = buildPage(dir, SUBSET);
+        expect(build.status, `exit for ${name}`).toBe(2);
+        expect(build.stderr, `stderr names the entry for ${name}`).toContain(entry);
+        expect(existsSync(pageHtml(dir)), `no page for ${name}`).toBe(false);
+        expect(
+          readFileSync(rejectedPath(dir), 'utf8'),
+          `bytes preserved for ${name}`,
+        ).toBe(`${JSON.stringify(table)}\n`);
+      } finally {
+        cleanup(dir, before);
+      }
+    }
+  });
+
+  it('A-F4 checker: CHECK with an invalid rejected.json exits 2 and names the entry', () => {
+    const before = realTreeBytes();
+    const dir = makeCheckFixture();
+    try {
+      for (const [name, table, entry] of INVALID_TABLES) {
+        writeFileSync(rejectedPath(dir), `${JSON.stringify(table)}\n`);
+        const check = spawnSync(
+          process.execPath,
+          [join(dir, 'scripts', 'check-map-seeds.mjs'), 'dungeon', '--seeds', '3'],
+          { cwd: dir, encoding: 'utf8' },
+        );
+        expect(check.status, `exit for ${name}`).toBe(2);
+        expect(check.stderr, `stderr names the entry for ${name}`).toContain(entry);
+      }
+    } finally {
+      cleanup(dir, before);
+    }
+  });
+
+  it('A-F3 node: a missing or malformed cards.json is rejected with exit 2', () => {
+    const before = realTreeBytes();
+    const cases: [string, string][] = [['missing cards.json', 'absent'], ['malformed JSON', 'bad']];
+    for (const [name, kind] of cases) {
+      const dir = makePageRoot();
+      const input = mkdtempSync(join(tmpdir(), 'review-maps-'));
+      try {
+        if (kind === 'bad') writeFileSync(join(input, 'cards.json'), 'not json{{{');
+        const build = buildPage(dir, input);
+        expect(build.status, `exit for ${name}`).toBe(2);
+        expect(build.stderr.length > 0, `stderr for ${name}`).toBe(true);
+        expect(existsSync(pageHtml(dir)), `no page for ${name}`).toBe(false);
+      } finally {
+        rmSync(input, { recursive: true, force: true });
+        cleanup(dir, before);
+      }
+    }
+  });
+
+  it('B-F1 node: a malicious cards.json entry is rejected with exit 2', () => {
+    const before = realTreeBytes();
+    for (const [name, cards] of MALICIOUS_CARDS) {
+      const dir = makePageRoot();
+      const input = makeMapsInput(cards);
+      try {
+        const build = buildPage(dir, input);
+        expect(build.status, `exit for ${name}`).toBe(2);
+        expect(build.stderr.length > 0, `stderr for ${name}`).toBe(true);
+        expect(existsSync(pageHtml(dir)), `no page for ${name}`).toBe(false);
+      } finally {
+        rmSync(input, { recursive: true, force: true });
+        cleanup(dir, before);
+      }
     }
   });
 });
