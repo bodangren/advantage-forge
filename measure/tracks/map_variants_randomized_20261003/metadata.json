@@ -17,5 +17,11 @@
     "bench/sonnet/briefs/map-p2-rules.md",
     "bench/sonnet/log.tsv"
   ],
-  "dependencies": []
+  "dependencies": [],
+  "escalation": {
+    "date": "2026-12-04",
+    "by": "orchestrator",
+    "reason": "Phase 3 fix round 3 under the wrong-result exception: A-F3 tavern movement below 25 percent",
+    "rounds": 3
+  }
 }

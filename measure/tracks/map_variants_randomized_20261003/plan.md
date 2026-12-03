@@ -528,6 +528,25 @@ each focal object; T3 the count stays at or under 320.
   (cave seed 22 retries); tavern seeds hold no bottle and no mug; seeds 1 to 3 regenerated for
   labyrinth, tavern, village, and grove (cave seeds unchanged).
 
+- Late finding A-F3: one-fix-round (the T1 movement measure double-counted unmatched pieces and passed tavern seeds 1 and 3 at 20.83 percent movement, below the 25 percent criterion)
+
+- [x] Task (Red, Phase 3 fix round 3, commit a3b91a00): T1 both-sides movement fraction
+  under the wrong-result exception (one round only). The five T1 helpers now define the
+  moved fraction once: with a maximum matching of same-asset pieces within 1.0 m between
+  the two seeds, moved = (movable pieces of seed A not matched) / (movable pieces of seed
+  A), and the same from B's side; the test requires both sides at least 0.25. Controls: a
+  pair with exactly 25 percent moved passes; 24 percent fails the bar; a reordered list
+  gives the same fraction; deletion counts once (A side 0.25, B side 0); 1 mm jitter stays
+  unmoved. At HEAD tavern seeds 1 and 3 score 20.83 percent on both sides and fail; every
+  other type pair passes (lowest other: tavern 2-3 at 37.5 percent).
+  Evidence (Red a3b91a00): `tavern-seed` 1 failed / 16 passed (pair 1-3 at 0.20833 vs 0.25);
+  dungeon 19, village/forest/cave 17 passed. Breakage proof in an isolated worktree (added
+  detached at HEAD, restored clean, removed and pruned): the old double-count helper
+  reports 0.48 on the 24 percent control pair and passes it. tsc 53 total, 0 owned.
+- [ ] Task (Green, Phase 3 fix round 3): regenerate the tavern seeds (or the movement)
+  so seeds 1 to 3 clear the real 25 percent bar on both sides, rerun the fix-round gates.
+  Gate: review asks.
+
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
