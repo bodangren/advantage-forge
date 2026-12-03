@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "labyrinth",
+    "seed": 1
+  },
+  {
+    "slug": "labyrinth",
+    "seed": 2
+  },
+  {
+    "slug": "labyrinth",
+    "seed": 3
+  },
+  {
+    "slug": "village",
+    "seed": 1
+  },
+  {
+    "slug": "village",
+    "seed": 2
+  },
+  {
+    "slug": "village",
+    "seed": 3
+  },
+  {
+    "slug": "grove",
+    "seed": 1
+  },
+  {
+    "slug": "grove",
+    "seed": 2
+  },
+  {
+    "slug": "grove",
+    "seed": 3
+  },
+  {
+    "slug": "cave",
+    "seed": 1
+  },
+  {
+    "slug": "cave",
+    "seed": 2
+  },
+  {
+    "slug": "cave",
+    "seed": 3
+  },
+  {
+    "slug": "tavern",
+    "seed": 1
+  },
+  {
+    "slug": "tavern",
+    "seed": 2
+  },
+  {
+    "slug": "tavern",
+    "seed": 3
+  }
+]
