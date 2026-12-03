@@ -7,8 +7,8 @@
  *
  * 1. Hostile text. A term and a meaning that hold markup reach the DOM of the shared
  *    overlay (../src/games/paladins-twin-soul/view/overlay.ts, the real module, loaded
- *    through the dev server). They must render as text: no element, no inline handler,
- *    and no script runs.
+ *    through the dev server, with the real game catalog over the real strings file).
+ *    They must render as text: no element, no inline handler, and no script runs.
  * 2. A 14 letter term. The longest term of the matrix must show in full on the shade
  *    tag: the tag is never clipped and never ends in an ellipsis.
  * 3. The longest Thai meaning. The tripled Thai meaning must fit the card: the card
@@ -43,6 +43,8 @@ import {
 } from './views-zone.js';
 
 const OVERLAY_URL = `/@fs${resolve(process.cwd(), 'src/games/paladins-twin-soul/view/overlay.ts')}`;
+const I18N_URL = `/@fs${resolve(process.cwd(), 'src/apk3d/i18n/catalog.ts')}`;
+const STRINGS_URL = `/@fs${resolve(process.cwd(), 'src/games/paladins-twin-soul/strings.en.ts')}`;
 /** A term that carries markup and an event handler. */
 const HOSTILE_TERM = '<img src=x onerror="window.__ptsPwned = true">';
 /** A meaning that carries escaped markup. */
@@ -124,9 +126,15 @@ describe('ADV stress: the shared overlay with hostile and long text', () => {
     const label = 'case=390x844@100 renderer=three ADV stress shades=n sizes=n';
     await requireScene(page, label);
     // The dynamic import stays inside a string: Vitest rewrites an `import()` in the
-    // test file for SSR, and the page cannot resolve that rewrite.
+    // test file for SSR, and the page cannot resolve that rewrite. The overlay reads
+    // its own `hud` scope from the game catalog, so the page builds the real
+    // game-scoped i18n over the real strings file.
     await page.evaluate(
-      `import(${JSON.stringify(OVERLAY_URL)}).then((mod) => { window.__ptsOverlayModule = mod; return true; })`,
+      `Promise.all([import(${JSON.stringify(OVERLAY_URL)}), import(${JSON.stringify(I18N_URL)}), import(${JSON.stringify(STRINGS_URL)})])` +
+        `.then(([overlay, i18n, strings]) => {` +
+        ` window.__ptsOverlayModule = overlay;` +
+        ` window.__ptsI18n = i18n.createI18n([strings.default]).scope('paladinsTwinSoul');` +
+        ` return true; })`,
     );
     const probe = await page.evaluate(
       ({ term, meaning, longTerm }) => {
@@ -136,7 +144,7 @@ describe('ADV stress: the shared overlay with hostile and long text', () => {
               ChapelOverlay: new (
                 parent: HTMLElement,
                 options: {
-                  t: (key: string) => string;
+                  i18n: { scope: (prefix: string) => { t: (key: string) => string } };
                   host: undefined;
                   onPick: (id: string) => void;
                 },
@@ -148,7 +156,12 @@ describe('ADV stress: the shared overlay with hostile and long text', () => {
             };
           }
         ).__ptsOverlayModule;
-        if (!mod) return null;
+        const i18n = (
+          window as unknown as {
+            __ptsI18n?: { scope: (prefix: string) => { t: (key: string) => string } };
+          }
+        ).__ptsI18n;
+        if (!mod || !i18n) return null;
         (window as unknown as { __ptsPwned?: boolean }).__ptsPwned = false;
         const container = document.createElement('div');
         container.style.position = 'relative';
@@ -156,7 +169,7 @@ describe('ADV stress: the shared overlay with hostile and long text', () => {
         container.style.height = '844px';
         document.body.append(container);
         const overlay = new mod.ChapelOverlay(container, {
-          t: (key: string) => String(key),
+          i18n,
           host: undefined,
           onPick: () => {},
         });
@@ -236,7 +249,7 @@ describe('ADV stress: the shared overlay with hostile and long text', () => {
               ChapelOverlay: new (
                 parent: HTMLElement,
                 options: {
-                  t: (key: string) => string;
+                  i18n: { scope: (prefix: string) => { t: (key: string) => string } };
                   host: undefined;
                   onPick: (id: string) => void;
                 },
@@ -247,14 +260,19 @@ describe('ADV stress: the shared overlay with hostile and long text', () => {
             };
           }
         ).__ptsOverlayModule;
-        if (!mod) return null;
+        const i18n = (
+          window as unknown as {
+            __ptsI18n?: { scope: (prefix: string) => { t: (key: string) => string } };
+          }
+        ).__ptsI18n;
+        if (!mod || !i18n) return null;
         const container = document.createElement('div');
         container.style.position = 'relative';
         container.style.width = '390px';
         container.style.height = '844px';
         document.body.append(container);
         const overlay = new mod.ChapelOverlay(container, {
-          t: (key: string) => String(key),
+          i18n,
           host: undefined,
           onPick: () => {},
         });
