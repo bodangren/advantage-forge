@@ -471,6 +471,54 @@ each focal object; T3 the count stays at or under 320.
   x 5 gives way to a portal frame (no wall within 1.5 m, a marker within 2.5 m), bottles and
   mugs stand at the bar; village and grove seeds regenerated.
 
+## Phase 3 fix round 2 decisions (2026-12-04, orchestrator)
+
+- D-R10b: R10 applies to pieces of kind `wall` or `prop` with scaled footprint radius at
+  least 0.4 m (tables at 0.48 m are in); the rest of D-R10 stays.
+- D-PORTAL: the portal stays kind `prop` in `footprints.json`; R1, R3 and R10 apply to it;
+  the only exception is R7 for the one path cell that is a focal target covered by that
+  focal piece itself.
+- D-EXIT2: the exit clearance (0.5 m from every wall footprint edge) holds for all 50 seeds
+  of every type, enforced in generation.
+- D-SOUTH: south is +Z in this project (`scripts/design-labyrinth.mjs` opens its gate at
+  positive Z; `scenes/tavern-interior.ts` states -Z is north). The labyrinth entrance is on
+  the +Z edge in the entry column.
+- D-TAV2: tavern seeds place no bottles and no mugs at all (nothing can stand on the bar
+  or a table under R1); floor props only from the allowed list (barrels, crates, stools).
+- D-MOVE2: T1 uses an order-independent maximum matching of same-asset pieces within
+  1.0 m; unmatched pieces (added, removed) count as moved.
+
+- [x] Task (Red, Phase 3 fix round 2, commit 60b54af9): review fix pins and test fixes in
+  tests only. New
+  file: `tests/maps/portal-solid.test.ts` (A-F11, portal as prop). Strengthened rows:
+  R10 scan and fixtures cover radius at least 0.4 m with the tavern-1 square-table pair
+  (C-F8); `exit-clearance.test.ts` scans seeds 1 to 50 for every type (A-F12);
+  `labyrinth-entrance.test.ts` uses the +Z edge (A-F13); `tavern-dressing.test.ts` bans
+  bottles and mugs in seeds 1 to 50 with no bar exemption (A-F14, D-TAV2); the five T1
+  helpers use maximum matching with reorder, deletion-only, and jitter controls (A-F3,
+  D-MOVE2); the engine retry test checks rng consumption across retries (A-F15).
+  Evidence (Red 60b54af9): failing pins each fail at HEAD for the product reason:
+  `portal-solid` 5 failed (kind floor not prop; torch on portal passes R1; portal at wall
+  centre passes R3/R10; 51 of 52 dungeon layouts collide with the forced-prop portal; the
+  R7 exception cell is empty while the portal is floor); `overlap-rule` 4 failed / 8 passed
+  (square-table checkRules pin; village barn/hay-bale, forest obelisk/gravestone, and tavern
+  table/table 0.67 m scans under the 0.4 m threshold; cottage/round-table pins and separated
+  pairs pass); `exit-clearance` 1 failed / 6 passed (cave seed 22 at 0.253 m clearance; all
+  other types and the tavern marker pass); `labyrinth-entrance` 1 failed / 1 passed (stone
+  wall at (2,9) closes the +Z edge; portal route passes); `tavern-dressing` 1 failed / 1
+  passed (8 bottles and 4 mugs per seed; allowed floor props pass). Test fixes passing at
+  HEAD: `seeded-engine` 5 passed (rng heads differ per attempt, repeat deterministically);
+  the five `<type>-seed` files pass (dungeon 18, others 16; maximum-matching T1 pairs stay
+  above 0.25). Breakage proof in an isolated worktree (added detached at HEAD, restored
+  clean, removed and pruned): the greedy matcher fails exactly the A-F3 reorder control;
+  portal/labyrinth/dressing reruns there give identical counts. tsc 53 total, 0 owned.
+- [ ] Task (Green, Phase 3 fix round 2): implement the review fixes (portal back to prop
+  with cleared surroundings and the narrow R7 focal exception, R10 threshold 0.4 m in the
+  checker and every fit test, exit clearance enforced in generation for all seeds,
+  labyrinth entrance on the +Z edge, no bottles or mugs in tavern seeds, maximum-matching
+  T1 stays green), regenerate the affected seed files, rerun the fix-round gates. Gate:
+  review asks.
+
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
