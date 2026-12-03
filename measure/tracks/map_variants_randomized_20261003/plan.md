@@ -454,10 +454,22 @@ each focal object; T3 the count stays at or under 320.
   there give identical counts. tsc 54 headers: 53 baseline in untouched files, 1 named
   Red-state error (TS7016 on the missing `scripts/lib/seeded-map.d.mts` in
   `seeded-engine.test.ts`; Green adds the declaration).
-- [ ] Task (Green, Phase 3 fix round 1): implement the review fixes (isolated sidecars,
+- [x] Task (Green, Phase 3 fix round 1, commits 7ac3b224, a6c2ae5f, 3b580ab7, 7d2ec47e, 39b9804f, e5643411): implement the review fixes (isolated sidecars,
   CLI exit 2 with usage, R10 in the checker and every fit test, tavern exit move, cave
   pool, labyrinth entrance and portal route, tavern dressing, seeded-map declarations),
   regenerate the affected seed files, rerun the fix-round gates. Gate: review asks.
+  Evidence (Green e5643411): tests/maps gate exit 0, 22 files, 267 tests; CHECK for all five
+  types (50 seeds) exit 0, 0 failures; tsc 53 total, 0 owned; A1 exit 0. Changes: rules and the
+  new rule `overlap` (R10) moved into `scripts/lib/map-seed.mjs` (check-map-seeds re-exports
+  `checkRules`, the `setImmediate` deferral is gone); the engine fit test applies R10; every
+  generate returns fresh sidecar objects; the generator CLI exits 2 with usage and the seed
+  range; `scripts/lib/seeded-map.d.mts` added; labyrinth: gate in the north ring at the entry
+  column, exit opening with a portal frame, the portal cell a second focal cell on the route,
+  `portal` is kind floor in `footprints.json` (a portal is walked into; with kind prop its
+  footprint covered the path cell the Red test requires); cave: pool of at least 4 linked
+  tiles, nothing on water; tavern: the exit cell (4,-4) stays as pinned and the wall tile at
+  x 5 gives way to a portal frame (no wall within 1.5 m, a marker within 2.5 m), bottles and
+  mugs stand at the bar; village and grove seeds regenerated.
 
 ## Phase 4: Review and close
 
