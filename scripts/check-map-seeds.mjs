@@ -248,5 +248,9 @@ function main(argv) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
-  process.exitCode = main(process.argv.slice(2));
+  // Run after this module has finished loading: a seeded generator that loadMapData requires
+  // imports this module (for checkRules), and a module still loading cannot be imported.
+  setImmediate(() => {
+    process.exitCode = main(process.argv.slice(2));
+  });
 }
