@@ -587,15 +587,17 @@ each focal object; T3 the count stays at or under 320.
   portal focal exception of D-PORTAL stays; floor pieces stay out. This replaces the
   0.4 m threshold.
 
-- D-R10d: `footprints.json` kind gains `decor` for small scatter and attached dressing
-  that never blocks (the `tests/maps/decor-list.ts` list: torch, torch-sconce,
-  candle-cluster, wildflowers-lite, mushroom, mushroom-cluster, glowing-mushroom,
-  river-rock, bone-pile, monster-bone, moss-tuft, moss, pumpkin, crystal-focus; each a
-  piece a person or another prop could stand over without a visible collision, or wall
-  mounted). R10 ignores decor. R10 applies at any size to every other pair of wall or
-  prop pieces (wall tile next to wall tile stays exempt; the portal exception stays;
-  floor and decor out). R7 path walkability ignores decor as well, R1 and R3 still apply
-  to decor.
+- D-R10d (superseded by D-R10e below for wall contact; the decor kind stays):
+  `footprints.json` kind gains `decor` for small scatter and attached dressing that never
+  blocks (the `tests/maps/decor-list.ts` list: torch, torch-sconce, candle-cluster,
+  wildflowers-lite, mushroom, mushroom-cluster, glowing-mushroom, river-rock, bone-pile,
+  monster-bone, moss-tuft, moss, pumpkin, crystal-focus; each a piece a person or another
+  prop could stand over without a visible collision, or wall mounted). R10 ignores decor,
+  as does R7 path walkability, while R1 and R3 still apply to decor.
+- D-R10e: R10 applies only to pairs of kind `prop` (any size; decor out; floor out;
+  walls out, they stay with R3). The portal exception stays. This supersedes D-R10d for
+  wall contact only: a wall tile is a 2 m tile, not a 1 m circle, so stools against walls
+  and chests in doorways are R3's job, not R10's.
 
 - [x] Task (Red, Phase 3 fix round 5, commit 4b3b5d97): C-F11 root-cause pins under the
   wrong-result exception. The tavern-2 stool/barrel pair (0.328 m apart) fails R10 under
@@ -628,6 +630,20 @@ each focal object; T3 the count stays at or under 320.
   HEAD, restored clean, removed and pruned): the D-R10c helper flags the decor torch
   while the D-R10d helper passes it and still flags the stool/barrel pair. tsc 53 total,
   0 owned.
+- [x] Task (Red, Phase 3 fix round 5 refine 2, commit c36af199): D-R10e prop-only pins
+  (same round, before Green starts). R10 pairs are prop-prop only; the wall control
+  (stool against a wall tile) passes R10 geometrically. All review-cited pins are
+  prop-prop per their kinds (cottage is prop), so they keep failing: the stool pair, the
+  tavern-2 stool/barrel pair, and the cottage/round-table/square-table pairs. At HEAD the
+  two small-prop `checkRules` pins fail and the 50-seed scan fails for dungeon 5/50
+  (chest vs chest/portal-frame/statue, e.g. seed 19 chest vs chest d=0.48), village
+  50/50 (cottage vs barrel, shop-stall vs crate), forest 50/50 (obelisk vs crystal-cluster,
+  crystal-cluster vs giant-crystal), cave 34/50 (rock-cluster vs crystal-cluster d=0.41),
+  and tavern 50/50 (stool/barrel, chair vs stool d=0.21, counter vs barrel).
+  Evidence (Red c36af199): `overlap-rule` 7 failed / 11 passed. Breakage proof in an
+  isolated worktree (added detached at HEAD, restored clean, removed and pruned): the
+  D-R10d helper flags the stool-against-wall control while the D-R10e helper passes it
+  and still flags the stool/barrel pair. tsc 53 total, 0 owned.
 - [ ] Task (Green, Phase 3 fix round 5): enforce D-R10c in the checker and every fit test
   (no size threshold), regenerate the affected seeds, rerun the fix-round gates. Gate:
   review asks.
