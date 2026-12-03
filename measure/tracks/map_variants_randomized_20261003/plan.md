@@ -644,6 +644,14 @@ each focal object; T3 the count stays at or under 320.
   isolated worktree (added detached at HEAD, restored clean, removed and pruned): the
   D-R10d helper flags the stool-against-wall control while the D-R10e helper passes it
   and still flags the stool/barrel pair. tsc 53 total, 0 owned.
+- [x] Task (Phase 3 Red correction 2, commit 0df05e4f): align the Phase 2/3 checker
+  fixtures with the decor kind after D-R10e (not a Green round). The fixture footprint
+  table types `torch` as kind decor (matching the real `footprints.json`); the R7
+  boundary pair uses a barrel at 0.39/0.41 m (real radius 0.4) instead of a torch, so R7
+  still tests path blockage at the radius. Every row's intent and expected rule list
+  stays as written; nothing is weakened.
+  Evidence (Red 0df05e4f): `tests/maps` gate exit 0, 23 files, 299 passed; tsc 53 total,
+  0 owned. This unblocks the fix round 5 Green gate.
 - [~] Task (Green, Phase 3 fix round 5, commits b25c4aa3, b8b053f8, ff7b306d): enforce D-R10c in the checker and every fit test
   (no size threshold), regenerate the affected seeds, rerun the fix-round gates. Gate:
   review asks.
