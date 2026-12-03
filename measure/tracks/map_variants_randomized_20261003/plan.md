@@ -7,7 +7,8 @@ Decisions D1 to D24 sit in `spec.md` ("Decisions (2026-12-03)"). The plan matche
 
 Red, Green, Review A and Review C, phase acceptance at the end. Review B applies narrowly:
 the `--reject` CLI argument validation and the file it writes; no network or new browser
-storage. Adversarial testing covers the seed helper and the check-script rules only.
+storage. Adversarial scope per phase: Phase 1 M1 to M15. Phase 2 M16, M20 to M31.
+Phase 3 M17 to M19 (each type). Phase 4 M32 to M37.
 
 Unit gate (each run names its files):
 
@@ -59,7 +60,7 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
 
 ## Phase 1: Variants
 
-- [ ] Task (Red): `Place.variant` contract in `tests/maps/place-variant.test.ts`. Cases: V0
+- [x] Task (Red): `Place.variant` contract in `tests/maps/place-variant.test.ts`. Cases: V0
   an absent `variant` renders as before; V1 an unknown variant falls back to the default
   colors without an error; V2 a preset name on an asset with presets resolves; V3 option
   `red` on a one-slot asset with no presets resolves to the red tint (the core case);
@@ -72,17 +73,33 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   authored `scene=` query resolves to null. It imports `resolveSeededRoute` from
   `src/scene/variant.ts`. Unit gate with
   `<files>` = `tests/maps/place-variant.test.ts tests/maps/seeded-route.test.ts`.
-- [ ] Task (Red): variant-in-two-maps and no-variant parity in
+  Evidence (Red e8cf62e5): gate exit 1. `place-variant` 12 failed (V0-V8, K0-K1 at the
+  unresolved import of `src/scene/variant.ts`; W1 on the missing `main.ts` calls),
+  3 passed (V3b, PL0, Y0 guards). `seeded-route` fails at the same unresolved import
+  (RQ0-RQ4, file level). tsc: 5 owned errors, all Red-state (Y0 `Place.variant` x3,
+  4-arg seam x1, `variant.js` import x1); 53 pre-existing errors elsewhere (TD-35-39).
+  breakage_proof: removing `red` from `assets/rock-wall.ts` fails V3b; rebuilding
+  pieces without `variant` in `sign-language.ts` fails PL0 (isolated worktree,
+  restored clean).
+- [x] Task (Red): variant-in-two-maps and no-variant parity in
   `tests/maps/rock-wall-variant.test.ts` and `tests/maps/instanced-variant.test.ts`. Cases:
   each rock-wall piece of `scenes/maps/crystal-cave.ts` and `scenes/maps/quarry.ts`
   carries `variant: 'red'`; dropping `variant` yields the old list read from
   `git show ae22b8e9:scenes/maps/<slug>.ts`; N0 a placement list without variants builds
   the same instanced mesh and material counts, and `placementsOf(asset)` is unchanged;
-  N1 (failing-first, `red_kind: gap_closing`) two placements of one asset, one with
+  N1 (failing-first) two placements of one asset, one with
   `variant: 'red'`, build two instanced meshes with two distinct materials, and only the
   red one is tinted. Breakage proof: grouping by asset only fails N1; the N0 parity
   holds because no-variant lists share one material. Unit gate with
   `<files>` = both files.
+  Evidence (Red e8cf62e5): gate exit 1. `rock-wall-variant` VM0 fails first
+  (AssertionError, no `variant: 'red'` yet), VM1 and VM2 guards pass.
+  `instanced-variant` N1 fails first (AssertionError, 1 mesh and 1 material), N0, N2,
+  N3, N4 guards pass.
+  breakage_proof: a shared material fails N0 (material count 1, not 4);
+  `placementsOf` first-only fails N2; tint on every material fails N3; `cutaway`
+  skipping the last part fails N4; `variant` on a non-rock-wall line fails VM1; a
+  changed coordinate fails VM2 (isolated worktree, restored clean).
 - [ ] Task (Green): pure module `src/scene/variant.ts` with `resolveVariant(table, variant)`
   (the tint choice, or null for the default colors), `variantKey(asset, variant)` (the
   instanced grouping key), and `resolveSeededRoute(query)` (the slug and seed, or null).
