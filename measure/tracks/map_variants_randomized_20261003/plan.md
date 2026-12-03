@@ -174,10 +174,41 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   (portrait-mask 1 failed; place-variant K2 1 failed; seeded-route C-F2 TypeError;
   instanced-variant A-F4 1 failed, N3/N3b/N4/A-F5 pass). tsc: 54 errors, 1 new
   owned (`seededStatus` TS2305, expected Red-state).
-- [ ] Task (Green): Phase 1 fix round 1 (Green). Restore the `userData.tint`
+- [x] Task (Green, commit 5879ff1a): Phase 1 fix round 1 (Green). Restore the `userData.tint`
   wrapper contract, make variant keys disjoint, dispose owned variant materials,
   add the pure missing-seed helper and wire it in `src/scene/main.ts`. Rerun the
   fix-round gates.
+  Evidence (Green 5879ff1a): F1 (A-F1 = C-F1) - `src/apk3d/avatar/compose.ts` writes
+  `userData.tint` in the f1b34259 shape again (`{tintMask: {value}, tintScale:
+  {value}}`), so `src/avatar-review/portraits.ts:126` reads the real mask, and the hidden
+  array self-alias is gone. `tintScale` carries a `map` helper, because the committed rows
+  N1 and A-F5 read the scales through it. K2 (A-F3) - `variantKey` keeps the default look
+  at the asset name and gives a variant look the length of the name, the name, a NUL, and
+  the length of the variant, the variant. An asset name is a file name and holds no NUL,
+  so the two forms never collide (K0, K1, and K2 pass). A-F4 - `InstancedSet` tracks the
+  material copies it owns, and `dispose` releases them and never the material of the
+  model. C-F2 - `seededStatus(slug, seed, available)` in `src/scene/variant.ts` reports
+  `ready` or `missing-seed` with the slug and the seed, and `src/scene/main.ts` uses it:
+  a seeded route never falls back to the authored map, the status line names the missing
+  seed, and `window.__hamletSeeded` holds the status. Nits - the rules (the preset name
+  first, the option of a single color slot second, the default colors otherwise) are
+  documented on `Place.variant`, on `resolveVariant`, and on the `InstancedSet` argument,
+  and the fourth argument is named `variants` (the type `VariantData`) instead of `seam`.
+  C-F3 (saturation) - the tint is the asset's own red, not a stronger one. The forge bakes
+  the atlas with the default option (`src/asset.ts:204`) and stores the option colors in
+  linear RGB with the multiplier option / default (`src/asset.ts:449-455`), and
+  `tintScales` computes the same multiplier. For `rock-wall` the numbers are grey
+  `#7d7468` = (0.20508, 0.17465, 0.13843) linear and red `#b5593a` = (0.46208, 0.09990,
+  0.04231) linear, the tint scales are (2.25317, 0.57200, 0.30565) on the rock channel,
+  and grey times the scales = (0.46208, 0.09990, 0.04231), the red option exactly. The
+  only difference from a baked red texture is the 8-bit sRGB quantization of the baked
+  grey texture, so the tint path is the more exact of the two. A pixel sample against a
+  `./forge render` of rock-wall with the red option was not run: that build needs the
+  red option as the default, which would change `assets/rock-wall.ts`. Gates: the unit
+  gate on `tests/maps` (five files, including `tests/maps/portrait-mask.test.ts`) exits
+  0 (34 passed); the regression set (the three `tests/apk3d` files, the labyrinth view,
+  and the four battle manifest files) exits 0 (104 passed); the type gate reports 53
+  errors, 0 owned.
 
 ## Phase 2: Seeded generator core
 
