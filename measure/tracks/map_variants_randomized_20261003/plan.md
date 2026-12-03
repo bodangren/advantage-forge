@@ -708,6 +708,34 @@ each focal object; T3 the count stays at or under 320.
   not a blocking task).
 - [ ] Task (Green): record the follow-up list in this plan: the other map types, and
   play-time use of a seed (a game, host, or viewer option that picks a seed). Gate: Review C.
+  Follow-up list (not blocking this track):
+  1. The other map types: this track seeds five (dungeon `labyrinth`, village, forest `grove`,
+     cave, tavern). The remaining authored map types have no seeded generator.
+  2. Play-time use of a seed (D7): a game, host, or viewer option that picks a seed. The viewer
+     only reads `?map=seeded/<slug>-<seed>` for the committed seeds.
+  3. Tabletop and bar dressing support: rule R1 gives a table or counter no support height, so
+     the seeded tavern has bare tables and no bottle or mug (Review C F5). A later track adds a
+     surface kind or a support field to `footprints.json` and a rule that reads it.
+  4. Exit markers (Review A F16): only the tavern asserts a door or landmark at the exit. Confirm
+     the intended landmark for village, forest, and cave, then pin it.
+  5. Portal exception (Review A F18, F21): rule path-blocked exempts a portal on any covered focal
+     cell, not only its own cell, and `Layout.fits` does not apply the portal-wall pair that
+     `checkRules` applies. Align both predicates.
+  6. Sacks in the tavern (Review A F19): D-TAV2 names barrels, crates, and stools; the generator
+     also places sacks. Decide at the visual review.
+  7. Decor pin (Review A F20): `footprints-schema.test.ts` pins the listed decor assets but not
+     the exact decor set. Add set equality.
+  8. Solid threshold history (Review A F17): the 0.4 m rule was replaced by prop-only overlap
+     (D-R10e); no code of the old threshold remains. Close with the Phase 4 review.
+  9. Close contacts (Review C F12): factor 0.85 permits edge contacts of a few centimetres (tavern
+     seed 3, stool and barrel, 0.044 m). Inspect in the shots; tighten only if one reads as broken.
+  10. Look items for the shots (Review C F5, F9): the tavern ambience with empty tables, and the
+      2.4 m rune-lit portal frame against the 1.5 m plaster wall kit at the tavern exit.
+  11. Shots and page (D9, D18): render the 45 seeded shots in the main checkout after the merge
+      (this worktree lacks 53 of the 74 assets the seeded maps place). The page reads
+      `seeded-<slug>-<seed>-3q.png`, `-top.png`, and `.jpg` (the side shot saved as `.jpg`; the
+      D18 name `-side.png` differs). Then run `node scripts/map-review-page.mjs` and commit
+      `docs/map-review.html` with the shots.
 - [ ] Task (Green): prove the five authored files show no diff against the base commit
   (`git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts
   scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts`), then run
