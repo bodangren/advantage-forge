@@ -305,11 +305,17 @@ forest do not replace the viewer scenes `?scene=dungeon` (`dungeonCheckPlaces`) 
   M1; a neutralized village list fails A-F11; a fixture CLI run writes its report inside
   the fixture. Evidence (Red 1c8a0123): the three-file Red gate exits 1 with 15 failing
   pins and 39 passing (move-fixed 11 of 11); tsc 53 total, 0 owned.
-- [ ] Task (Phase 2 fix round 1, Green): implement the review fixes in scripts and data
+- [x] Task (Phase 2 fix round 1, Green, commit f62925a1): implement the review fixes in scripts and data
   (scaled footprints and support, boundary-safe tolerance, aggregated reports, own-entry
   footprint lookup, detail coordinates, rejection-table validation, usage defaults,
   corrected radii) without changing a Red assertion. Rerun the three-file Red gate plus
   the full tests/maps gate. Type gate.
+  Evidence (Green f62925a1): tests/maps gate exit 0, 9 files, 106 tests passed (the 15 Red
+  pins included); tsc 53 total, 0 owned; A1 guard exit 0. Changed: `scripts/check-map-seeds.mjs`
+  (scale, tolerance with 1e-9 epsilon, one entry per rule, own-entry lookups, table shape
+  check, detail coordinates, usage text, `load` id documented), `scripts/check-map-seeds.d.mts`,
+  `scripts/build-footprints.mjs` and `scenes/maps-seeded/footprints.json` (oak 0.46, pine 0.5,
+  willow 0.32; the five estimated entries keep `estimated: true`).
 
 ## Phase 3: Map types
 
