@@ -28,24 +28,36 @@ Type gate: tsc reports no new owned errors.
 
 ## Phase 2: Tests
 
-- [ ] Task: Red harness first: exclude `**/*.browser.test.ts` in `vitest.config.ts` and add
+- [x] Task: Red harness first: exclude `**/*.browser.test.ts` in `vitest.config.ts` and add
   `vitest.browser.config.ts` (node environment, includes only `**/*.browser.test.ts`, long
   test timeout). Owner: Red's harness. Guard before and after: `node_modules/.bin/vitest list
-  --config vitest.config.ts` lists no `.browser.test.ts` file.
-- [ ] Task: Red preset unit tests in `tests/apk3d/preset-sprite-key.test.ts`: the fallback to
+  --config vitest.config.ts` lists no `.browser.test.ts` file. Done in `1ff6f34`: H1 holds
+  (0 `.browser.test.ts` listed, `sprite-parity` listed).
+- [x] Task: Red preset unit tests in `tests/apk3d/preset-sprite-key.test.ts`: the fallback to
   the default sheet, never a blank figure, an avatar session (the figure replaces sheets), the
   look `default`, a look the pack lacks, a look of another hero, and a hero outside the six.
-  Unit gate with `<files>` = `tests/apk3d/preset-sprite-key.test.ts`.
-- [ ] Task: Red view-wiring test in `tests/apk3d/hero-2d-wiring.test.ts`: one parametrised unit
+  Unit gate with `<files>` = `tests/apk3d/preset-sprite-key.test.ts`. Done in `1ff6f34`:
+  P1 and P4 fail for the intended reason; guards P2, P3, P4-unbound, P5, P6, P7 pass.
+- [x] Task: Red view-wiring test in `tests/apk3d/hero-2d-wiring.test.ts`: one parametrised unit
   test over the 20 `shownHero` games checks each `src/games/*/view2d/game.ts` for the `preset`
   option and the stripped filter. Unit gate with `<files>` = `tests/apk3d/hero-2d-wiring.test.ts`.
-- [ ] Task: Red roster test in `tests/apk3d/hero-2d-roster.test.ts`: `HEROES_2D` of each of the
+  Done in `1ff6f34`: W0 passes (20 views: 15 Form A, 5 Form B); W1 and W2 fail on all 20 games.
+- [x] Task: Red roster test in `tests/apk3d/hero-2d-roster.test.ts`: `HEROES_2D` of each of the
   20 `shownHero` games equals `MODEL_PACKS.heroes`, and each hero clip file is in the 2D pack.
-  Unit gate with `<files>` = `tests/apk3d/hero-2d-roster.test.ts`.
-- [ ] Task: Red load-rule test in `tests/host/edition-2d-preset.test.ts`: it imports
+  Unit gate with `<files>` = `tests/apk3d/hero-2d-roster.test.ts`. Done in `1ff6f34`: R0 passes
+  (20 manifests); R1 and R2 fail on all 20 games (three heroes, not six).
+- [x] Task: Red load-rule test in `tests/host/edition-2d-preset.test.ts`: it imports
   `presetBindings` from `src/host/edition-2d.ts` and checks that the 2D edition binds the
   required files plus only the chosen hero's chosen preset files. Unit gate with `<files>`
-  = `tests/host/edition-2d-preset.test.ts`.
+  = `tests/host/edition-2d-preset.test.ts`. Done in `1ff6f34`: the suite fails at the
+  unresolved import `src/host/edition-2d.ts`, as the strategy names.
+
+  Round 1 gate (`1ff6f34`): 4 files, exit 1, 82 failed / 9 passed in 6s. Per file:
+  `preset-sprite-key` 2 failed / 7 passed; `hero-2d-wiring` 40 failed / 1 passed;
+  `hero-2d-roster` 40 failed / 1 passed; `edition-2d-preset` 0 tests (unresolved import).
+  Breakage proofs (each restored, `git diff --stat -- src` empty): constructor `__MISSING`
+  breaks P2, P3, P6, P7; `animName` `-broken` breaks P4-unbound; skipping the figure branch
+  breaks P5; one view without `shownHero(` breaks W0 and R0.
 - [ ] Task: Red budget test in `tests/apk3d/sprite-2d-budget.test.ts`: the whole `FILES_2D`
   of each `shownHero` game with six default heroes stays under
   `manifest.budget.firstLoadBytes` (Potion Rush: 2.54 MB against 4 MB). Breakage proof: the
