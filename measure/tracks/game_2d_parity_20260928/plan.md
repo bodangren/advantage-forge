@@ -58,11 +58,14 @@ Type gate: tsc reports no new owned errors.
   Breakage proofs (each restored, `git diff --stat -- src` empty): constructor `__MISSING`
   breaks P2, P3, P6, P7; `animName` `-broken` breaks P4-unbound; skipping the figure branch
   breaks P5; one view without `shownHero(` breaks W0 and R0.
-- [ ] Task: Red budget test in `tests/apk3d/sprite-2d-budget.test.ts`: the whole `FILES_2D`
+- [x] Task: Red budget test in `tests/apk3d/sprite-2d-budget.test.ts`: the whole `FILES_2D`
   of each `shownHero` game with six default heroes stays under
   `manifest.budget.firstLoadBytes` (Potion Rush: 2.54 MB against 4 MB). Breakage proof: the
   test fails when `FILES_2D` carries every preset. Unit gate with `<files>` =
-  `tests/apk3d/sprite-2d-budget.test.ts`.
+  `tests/apk3d/sprite-2d-budget.test.ts`. Done in `03c1f47`: exit 0, 3 passed in 1s.
+  Breakage proof: `FILES_2D` with the knight preset sheets fails B1
+  (`potion-rush bytes: expected 4241808 to be less than or equal to 4000000`), restored with
+  `git checkout`, `git diff --stat -- src` empty.
 - [ ] Task: Red browser tests in `tests/host/selector-2d.browser.test.ts` (node environment:
   starts vite with `vite.demo.config.ts`, drives Chromium with playwright, removes WebGL2 with
   an init script that makes `getContext('webgl2')` return null): forced `?renderer=phaser`
