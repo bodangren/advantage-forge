@@ -58,6 +58,11 @@ describe('resolveSeededRoute', () => {
     expect(resolveSeededRoute('map=seeded/-1')).toBe(null);
   });
 
+  it('RQ1 adversarial: type names are invalid even in a complete seeded route', () => {
+    expect(resolveSeededRoute('map=seeded/dungeon-1')).toBe(null);
+    expect(resolveSeededRoute('map=seeded/forest-1')).toBe(null);
+  });
+
   it('RQ2: invalid seeds resolve to null', () => {
     for (const raw of INVALID_SEEDS) {
       expect(resolveSeededRoute(`map=seeded/labyrinth-${raw}`)).toBe(null);
@@ -75,6 +80,10 @@ describe('resolveSeededRoute', () => {
     expect(resolveSeededRoute('scene=labyrinth')).toBe(null);
     expect(resolveSeededRoute('map=labyrinth-1')).toBe(null);
     expect(resolveSeededRoute('')).toBe(null);
+  });
+
+  it('RQ4 adversarial: a seeded value under scene is not a seeded map route', () => {
+    expect(resolveSeededRoute('scene=seeded/labyrinth-1')).toBe(null);
   });
 
   it('C-F2: a missing seed file reports an explicit missing-seed status', () => {

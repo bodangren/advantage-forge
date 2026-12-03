@@ -110,6 +110,12 @@ describe('resolveVariant', () => {
     expect(resolveVariant(T_TWO, 'body')).toBe(null);
   });
 
+  it('V5 adversarial: an option of either slot on a two-slot asset falls back', async () => {
+    const { resolveVariant } = await import(VARIANT_URL);
+    expect(resolveVariant(T_TWO, 'b')).toBe(null);
+    expect(resolveVariant(T_TWO, 'y')).toBe(null);
+  });
+
   it('V6: a null table resolves to null', async () => {
     const { resolveVariant } = await import(VARIANT_URL);
     expect(resolveVariant(null, 'red')).toBe(null);
@@ -143,6 +149,11 @@ describe('variantKey', () => {
     for (const sep of ['-', ':', '/', '|', '@', '#', ' ']) {
       expect(variantKey(`a${sep}b`, 'c')).not.toBe(variantKey('a', `b${sep}c`));
     }
+  });
+
+  it('K1 adversarial: adjacent names cannot collide without a separator', async () => {
+    const { variantKey } = await import(VARIANT_URL);
+    expect(variantKey('ab', 'c')).not.toBe(variantKey('a', 'bc'));
   });
 
   it('K2: keys are disjoint for arbitrary asset names', async () => {
