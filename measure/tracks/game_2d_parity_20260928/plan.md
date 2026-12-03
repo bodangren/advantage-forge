@@ -117,6 +117,34 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
 
 ## Phase 4: Review
 
+- [x] Task (Red fix round 1, review-a-7707bc68 F1-F6, review-c F2; `30e581bb`): strengthen
+  the Red tests so each named mutation fails (tests and plan only; the product stays as Green
+  built it). F1: W1 Form B checks the `heroSheet` call path (a brace body ends at `};`, a
+  one-line body at `;`) and the rendered rider texture/animation keys; BR6b repeats that
+  call-path check beside its live requests. F2: W2 checks the actual `needed` initializer
+  (the `presetIds` spread, the `@` strip, the roster check). F3: P6 uses a real trap file in
+  the fixture pack and asserts the animation lookup. F4: the B1 preset case sums shared files
+  with the chosen hero and its largest preset. F5: M15 as written is vacuous (removing
+  `startGame` line 334 leaves BR4 green, proven in the isolated worktree); the meaningful
+  lifecycle mutation is M15-prime (removing `go()` line 278), which BR4 kills at the first
+  `toContain(BACKDROP)` assertion. F6: tsc correction `7707bc68`, current type result 53
+  total with 0 in owned files. Mutations (isolated worktree `2d-adv` at `7707bc68`, restored,
+  worktree removed): M10 heroSheet returns default breaks W1 gryphon-patrol
+  (`heroSheet builds the preset sheet`); M11 drops the `presetIds` spread breaks W2
+  village-guardian (`needed adds the preset keys`); M5 preset guard removed breaks P6
+  (`apk:standard:knight@default.idle` vs `apk:standard:knight.idle`); budget `1_046_778`
+  (= old-formula max, passes the old case) breaks the new shared-inclusive B1 (`potion-rush
+  knight ... margin -655449`); M15-prime breaks BR4 (`expected 'none' to contain BACKDROP`);
+  M15-as-written leaves BR4 green. Per-file gates at `30e581bb`: 5 unit files exit 0, 99
+  passed; browser file alone exit 0, 7 passed; tsc 53 total, 0 owned. Worst-case margins
+  (shared + hero defaults + largest preset vs budget): abyssal-well 2536992,
+  alchemists-synthesis 2854148, astral-mage 2861615, dragon-rider 2559543, dungeon-liberator
+  2108412, enchanted-library 2723184, griffin-riders-escape 2570253, griffin-sky-joust
+  2703617, gryphon-patrol 2570253, haunted-library 2782764, hero-vs-zombie 2488850, labyrinth
+  2407396, potion-rush 2094047, realm-carver 2630312, rune-forge-chamber 2860588,
+  shadow-gate-dungeon 2623045, sorcerer-ziggurat 1949575 (3M budget), spellweavers-run
+  2886845, storm-castle-tower 2937966, village-guardian 2239457.
+
 - [ ] Task: Compare screenshots at 390x844, 320x568, 844x390, and 1280x720 (the selector in
   both presentations, one 2D game with a non-default look) and record the fallback limits. UX
   browser review on the four viewports.
