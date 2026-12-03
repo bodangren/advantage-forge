@@ -35,6 +35,8 @@ export class Layout {
     this.bounds = bounds;
     this.pieces = [];
     this.reserved = [];
+    /** Optional (x, z, asset) => boolean: true keeps a piece out of that spot (water, for instance). */
+    this.veto = null;
   }
 
   fp(asset) {
@@ -59,6 +61,7 @@ export class Layout {
     if (px < minX || px > maxX || pz < minZ || pz > maxZ) return false;
     const fp = this.fp(asset);
     if (fp.kind === 'floor') return true;
+    if (this.veto && this.veto(px, pz, asset)) return false;
     const reach = fp.radius * scale;
     for (const [rx, rz] of this.reserved) {
       if (Math.hypot(px - rx, pz - rz) < reach + MARGIN_M) return false;
