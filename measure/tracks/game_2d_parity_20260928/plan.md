@@ -117,7 +117,7 @@ Red gate exception (orchestrator decision 2026-12-03): the mid-red gate flags vi
 
 ## Phase 4: Review
 
-- [~] Task (Red fix round 1, review-a-7707bc68 F1-F6, review-c F2; `30e581bb`): strengthen
+- [x] Task (Red fix round 1, review-a-7707bc68 F1-F6, review-c F2; `30e581bb`): strengthen
   the Red tests so each named mutation fails (tests and plan only; the product stays as Green
   built it). F1: W1 Form B checks the `heroSheet` call path (a brace body ends at `};`, a
   one-line body at `;`) and the rendered rider texture/animation keys; BR6b repeats that
