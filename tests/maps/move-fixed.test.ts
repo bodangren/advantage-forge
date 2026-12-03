@@ -7,12 +7,18 @@
  * edit of a pinned entry fails M1 (proof in the isolated worktree).
  */
 import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
 import { MOVE_FIXED, fixedViolations, type PinnedSidecar } from './move-fixed-data.js';
+import { checkRules } from '../../scripts/check-map-seeds.mjs';
 import { places as labyrinthPlaces } from '../../scenes/maps/labyrinth.js';
 import { villagePlaces } from '../../scenes/village.js';
 import { places as grovePlaces } from '../../scenes/maps/grove.js';
 import { places as cavePlaces } from '../../scenes/maps/cave.js';
 import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
+
+const REAL_FOOTPRINTS = JSON.parse(
+  readFileSync(new URL('../../scenes/maps-seeded/footprints.json', import.meta.url), 'utf8'),
+);
 
 const EXPECTED_TYPE_COUNT = 5;
 const EXPECTED_MIN_FOCAL = 1;
@@ -28,12 +34,12 @@ const AUTHORED: Record<string, { asset: string; at: readonly [number, number, nu
 };
 
 /** The pinned path ends, written out by hand so a data edit fails M1. */
-const PINNED_ENDS: Record<string, { entry: { x: number; z: number }; exit: { x: number; z: number } }> = {
-  dungeon: { entry: { x: 0, z: 0 }, exit: { x: 3, z: 4 } },
-  village: { entry: { x: -1, z: -1 }, exit: { x: 7, z: 3 } },
-  forest: { entry: { x: 0, z: 4 }, exit: { x: 0, z: -3 } },
-  cave: { entry: { x: -4, z: 3 }, exit: { x: 4, z: -3 } },
-  tavern: { entry: { x: -2, z: 1 }, exit: { x: 2, z: -1 } },
+const PINNED_ENDS: Record<string, { entry: { x: number; z: number }; exit: { x: number; z: number }; focal: { x: number; z: number }[] }> = {
+  dungeon: { entry: { x: 1, z: 0 }, exit: { x: 3, z: 4 }, focal: [{ x: 3, z: -4 }] },
+  village: { entry: { x: -2, z: -1 }, exit: { x: 7, z: 3 }, focal: [{ x: 0, z: -1 }] },
+  forest: { entry: { x: 0, z: 4 }, exit: { x: 0, z: -3 }, focal: [{ x: 1, z: 1 }] },
+  cave: { entry: { x: -4, z: 3 }, exit: { x: 4, z: -3 }, focal: [{ x: 0, z: 0 }] },
+  tavern: { entry: { x: -2, z: 1 }, exit: { x: 2, z: -2 }, focal: [{ x: -1, z: -1 }] },
 };
 
 function near(a: readonly [number, number, number], b: readonly [number, number, number]): boolean {
@@ -68,6 +74,7 @@ describe('move/fixed pins', () => {
     for (const [type, pinned] of Object.entries(MOVE_FIXED)) {
       expect(pinned.entry).toEqual(PINNED_ENDS[type]!.entry);
       expect(pinned.exit).toEqual(PINNED_ENDS[type]!.exit);
+      expect(pinned.focal).toEqual(PINNED_ENDS[type]!.focal);
       const authored = AUTHORED[type]!;
       let matched = 0;
       for (const piece of pinned.fixed) {
@@ -124,5 +131,50 @@ describe('fixedViolations guard', () => {
     expect(fixedViolations(sidecar, MOVE_FIXED['tavern']!)).toContain(
       `path-end:${MOVE_FIXED['tavern']!.exit.x},${MOVE_FIXED['tavern']!.exit.z}`,
     );
+  });
+
+  it('A-F1: a moved fixed piece fails the guard', () => {
+    const pinned = MOVE_FIXED['dungeon']!;
+    const moved = pinned.fixed.map((p) => ({ asset: p.asset, at: [...p.at] as [number, number, number] }));
+    moved[0] = { asset: 'portal', at: [1, 0, 0.3] };
+    expect(fixedViolations(cleanSidecar('dungeon'), pinned, moved)).toContain('fixed:portal');
+  });
+
+  it('A-F1: a missing fixed piece fails the guard', () => {
+    const pinned = MOVE_FIXED['forest']!;
+    const placed = pinned.fixed.filter((p) => p.asset !== 'altar');
+    expect(fixedViolations(cleanSidecar('forest'), pinned, placed)).toContain('fixed:altar');
+  });
+});
+
+describe('pinned walkability', () => {
+  it('A-F1: every pinned cell passes R7 against footprints.json with the fixed pieces placed', () => {
+    for (const [type, pinned] of Object.entries(MOVE_FIXED)) {
+      const map = pinned.fixed.map((p) => ({ asset: p.asset, at: [...p.at] as [number, number, number] }));
+      const xs = map.map((p) => p.at[0]);
+      const zs = map.map((p) => p.at[2]);
+      const sidecar = {
+        seed: 1,
+        bounds: {
+          minX: Math.floor(Math.min(...xs)) - 1,
+          maxX: Math.ceil(Math.max(...xs)) + 1,
+          minZ: Math.floor(Math.min(...zs)) - 1,
+          maxZ: Math.ceil(Math.max(...zs)) + 1,
+        },
+        entry: pinned.entry,
+        exit: pinned.exit,
+        focal: pinned.focal,
+        path: [pinned.entry, pinned.exit, ...pinned.focal],
+      };
+      const report = checkRules(map, sidecar, REAL_FOOTPRINTS);
+      expect(
+        report.failures.filter((f: { rule: string }) => f.rule === 'path-blocked'),
+        `${type} path-blocked`,
+      ).toEqual([]);
+      expect(
+        report.failures.every((f: { rule: string }) => f.rule === 'disconnected'),
+        `${type} only disconnected may fire`,
+      ).toBe(true);
+    }
   });
 });

@@ -15,8 +15,9 @@
  * rows). Green adds the script and never changes a Red assertion.
  */
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { checkRules, loadMapData } from '../../scripts/check-map-seeds.mjs';
@@ -27,7 +28,29 @@ const COUNT_LIMIT = 320;
 const COUNT_OVER = 321;
 const UINT32_MAX = 4294967295;
 
-const CHECK_SCRIPT = new URL('../../scripts/check-map-seeds.mjs', import.meta.url);
+/** The canonical invalid seed texts of strategy section 5. */
+const INVALID_SEED_TEXTS = [
+  '',
+  '-1',
+  '+1',
+  '1.5',
+  '1e3',
+  '0x10',
+  'abc',
+  '1abc',
+  ' 1',
+  '1 ',
+  '007',
+  '-0',
+  '4294967296',
+  '99999999999999999999',
+  'NaN',
+  'Infinity',
+];
+
+const REAL_FOOTPRINTS = JSON.parse(
+  readFileSync(new URL('../../scenes/maps-seeded/footprints.json', import.meta.url), 'utf8'),
+);
 
 interface Footprints {
   [asset: string]: { radius: number; restHeight: number; kind: 'floor' | 'wall' | 'prop' };
@@ -36,6 +59,7 @@ interface Footprints {
 interface PlacedPiece {
   asset: string;
   at: [number, number, number];
+  scale?: number;
 }
 
 interface Sidecar {
@@ -50,13 +74,15 @@ interface Sidecar {
 const FOOTPRINTS: Footprints = {
   'stone-floor': { radius: 1.2, restHeight: 0, kind: 'floor' },
   'raised-floor': { radius: 1.2, restHeight: 0.3, kind: 'floor' },
+  'step-floor-01': { radius: 1.2, restHeight: 0.1, kind: 'floor' },
+  'step-floor-35': { radius: 1.2, restHeight: 0.35, kind: 'floor' },
   'stone-wall': { radius: 0.6, restHeight: 1.2, kind: 'wall' },
   barrel: { radius: 0.4, restHeight: 0.5, kind: 'prop' },
   torch: { radius: 0.15, restHeight: 0, kind: 'prop' },
 };
 
-function piece(asset: string, x: number, y: number, z: number): PlacedPiece {
-  return { asset, at: [x, y, z] };
+function piece(asset: string, x: number, y: number, z: number, scale?: number): PlacedPiece {
+  return scale === undefined ? { asset, at: [x, y, z] } : { asset, at: [x, y, z], scale };
 }
 
 function cleanMap(): PlacedPiece[] {
@@ -147,6 +173,12 @@ describe('in-wall', () => {
     expect(rulesOf(map, cleanSidecar())).toEqual(['in-wall']);
   });
 
+  it('A-F6: an off-centre prop inside a wall radius fails R3', () => {
+    const map = cleanMap().concat([piece('torch', -4 + 0.3, 0, 4)]);
+    expect(checkRules(map, cleanSidecar(), FOOTPRINTS).ok).toBe(false);
+    expect(rulesOf(map, cleanSidecar())).toEqual(['in-wall']);
+  });
+
   it('R3: a prop at radius + 0.01 m passes, and walls and floors beside walls pass', () => {
     const map = cleanMap().concat([piece('torch', -4 + 0.6 + 0.01, 0, 4)]);
     expect(rulesOf(map, cleanSidecar())).toEqual([]);
@@ -197,6 +229,21 @@ describe('count', () => {
     const over = checkRules(atCount(COUNT_OVER), cleanSidecar(), FOOTPRINTS);
     expect(over.ok).toBe(false);
     expect(rulesOf(atCount(COUNT_OVER), cleanSidecar())).toEqual(['count']);
+  });
+
+  it('A-F6: the cap counts every piece, floors included', () => {
+    const mixedCount = (n: number): PlacedPiece[] => {
+      const map: PlacedPiece[] = [];
+      for (let i = 0; i < n; i += 1) {
+        const x = -10 + (i * 20) / (COUNT_OVER - 1);
+        map.push(i % 2 === 0 ? piece('stone-floor', x, 0, 6) : piece('torch', x, 0, 6));
+      }
+      return map;
+    };
+    expect(rulesOf(mixedCount(COUNT_LIMIT), cleanSidecar())).toEqual([]);
+    const over = checkRules(mixedCount(COUNT_OVER), cleanSidecar(), FOOTPRINTS);
+    expect(over.ok).toBe(false);
+    expect(rulesOf(mixedCount(COUNT_OVER), cleanSidecar())).toEqual(['count']);
   });
 });
 
@@ -250,44 +297,272 @@ describe('disconnected', () => {
     sidecar.path = sidecar.path.filter((c) => !(c.x === 1 && c.z === 0));
     expect(rulesOf(cleanMap(), sidecar)).toEqual(['disconnected']);
   });
+
+  it('A-F6: a cut that isolates only the focal cell fails while the exit stays reachable', () => {
+    const sidecar: Sidecar = {
+      ...cleanSidecar(),
+      entry: { x: 0, z: 0 },
+      exit: { x: 2, z: 0 },
+      focal: [{ x: 1, z: 1 }],
+      path: [{ x: 0, z: 0 }, { x: 1, z: 0 }, { x: 2, z: 0 }, { x: 1, z: 1 }],
+    };
+    expect(rulesOf(cleanMap(), sidecar)).toEqual([]);
+    const cut: Sidecar = { ...sidecar, path: sidecar.path.filter((c) => !(c.x === 1 && c.z === 1)) };
+    expect(checkRules(cleanMap(), cut, FOOTPRINTS).ok).toBe(false);
+    expect(rulesOf(cleanMap(), cut)).toEqual(['disconnected']);
+  });
 });
 
+describe('scaled pieces', () => {
+  it('A-F2: an enlarged boulder covering a path cell fails R7', () => {
+    const map = [
+      { asset: 'stone-floor', at: [0, 0, 0] as [number, number, number] },
+      { asset: 'boulder', at: [0.7, 0, 0] as [number, number, number], scale: 2 },
+    ];
+    const report = checkRules(map, cleanSidecar(), REAL_FOOTPRINTS);
+    expect(report.ok).toBe(false);
+    expect(report.failures.map((f: { rule: string }) => f.rule)).toEqual(['path-blocked']);
+  });
+
+  it('A-F2: an enlarged wall containing a torch fails R3', () => {
+    const map = [
+      { asset: 'stone-wall', at: [4, 0, 4] as [number, number, number], scale: 2 },
+      { asset: 'torch', at: [5, 0, 4] as [number, number, number] },
+    ];
+    const report = checkRules(map, cleanSidecar(), REAL_FOOTPRINTS);
+    expect(report.ok).toBe(false);
+    expect(report.failures.map((f: { rule: string }) => f.rule)).toEqual(['in-wall']);
+  });
+
+  it('A-F2: an enlarged floor supports a torch at its scaled top', () => {
+    const map = [
+      { asset: 'farm-field', at: [6, 0, -6] as [number, number, number], scale: 2 },
+      { asset: 'torch', at: [6, 0.46, -6] as [number, number, number] },
+    ];
+    expect(rulesOf(map, cleanSidecar(), REAL_FOOTPRINTS)).toEqual([]);
+  });
+
+  it('A-F2: a reduced wall no longer contains a nearby torch', () => {
+    const map = [
+      { asset: 'stone-wall', at: [4, 0, 4] as [number, number, number], scale: 0.5 },
+      { asset: 'torch', at: [4.7, 0, 4] as [number, number, number] },
+    ];
+    expect(rulesOf(map, cleanSidecar(), REAL_FOOTPRINTS)).toEqual([]);
+  });
+});
+
+describe('raised-support boundary', () => {
+  it('A-F3: a prop at exactly the tolerance above a raised top passes; above it fails', () => {
+    const atTop = cleanMap().concat([
+      piece('step-floor-01', -6, 0, -6),
+      piece('torch', -6, 0.1 + 0.05, -6),
+    ]);
+    expect(rulesOf(atTop, cleanSidecar())).toEqual([]);
+    const over = cleanMap().concat([
+      piece('step-floor-01', -6, 0, -6),
+      piece('torch', -6, 0.1 + 0.0501, -6),
+    ]);
+    expect(rulesOf(over, cleanSidecar())).toEqual(['floating']);
+  });
+
+  it('A-F3: the same boundary pair on a 0.35 m top', () => {
+    const atTop = cleanMap().concat([
+      piece('step-floor-35', -6, 0, -6),
+      piece('torch', -6, 0.4, -6),
+    ]);
+    expect(rulesOf(atTop, cleanSidecar())).toEqual([]);
+    const over = cleanMap().concat([
+      piece('step-floor-35', -6, 0, -6),
+      piece('torch', -6, 0.35 + 0.0501, -6),
+    ]);
+    expect(rulesOf(over, cleanSidecar())).toEqual(['floating']);
+  });
+});
+
+describe('report aggregation', () => {
+  it('A-F4: two violations of one rule give one aggregated entry', () => {
+    const map = cleanMap().concat([piece('torch', -10.01, 0, 0), piece('torch', 10.01, 0, 0)]);
+    const report = checkRules(map, cleanSidecar(), FOOTPRINTS);
+    expect(report.ok).toBe(false);
+    const outside = report.failures.filter((f: { rule: string }) => f.rule === 'outside');
+    expect(outside.length).toBe(1);
+    expect(outside[0]!.detail).toContain('-10.01');
+    expect(outside[0]!.detail).toContain('10.01');
+  });
+
+  it('A-F4: two different rules give two entries, one per rule', () => {
+    const map = cleanMap().concat([
+      piece('torch', -10.01, 0, 0),
+      piece('torch', -2, FLOAT_TOLERANCE_M + 0.01, 4),
+    ]);
+    const report = checkRules(map, cleanSidecar(), FOOTPRINTS);
+    expect(report.ok).toBe(false);
+    expect(report.failures.map((f: { rule: string }) => f.rule)).toEqual(['outside', 'floating']);
+  });
+});
+
+describe('inherited footprint names', () => {
+  it('A-F5: a placed constructor with no own entry fails coverage', () => {
+    const map = [{ asset: 'constructor', at: [0, 0, 0] as [number, number, number] }];
+    const report = checkRules(map, cleanSidecar(), {});
+    expect(report.ok).toBe(false);
+    expect(report.failures.map((f: { rule: string }) => f.rule)).toEqual(['footprint']);
+    expect(report.failures[0]!.detail).toContain('constructor');
+  });
+
+  it('A-F5: a placed __proto__ with no own entry fails coverage', () => {
+    const map = [{ asset: '__proto__', at: [0, 0, 0] as [number, number, number] }];
+    const report = checkRules(map, cleanSidecar(), {});
+    expect(report.ok).toBe(false);
+    expect(report.failures.map((f: { rule: string }) => f.rule)).toEqual(['footprint']);
+  });
+});
+
+describe('failure details', () => {
+  it('C-F3: a floating failure names the piece position', () => {
+    const map = cleanMap().concat([piece('torch', -2, FLOAT_TOLERANCE_M + 0.01, 4)]);
+    const report = checkRules(map, cleanSidecar(), FOOTPRINTS);
+    expect(report.failures.map((f: { rule: string }) => f.rule)).toEqual(['floating']);
+    expect(report.failures[0]!.detail).toContain('(-2, 4)');
+  });
+
+  it('C-F3: a disconnected failure names the unreachable targets', () => {
+    const sidecar = cleanSidecar();
+    sidecar.path = sidecar.path.filter((c) => !(c.x === -1 && c.z === 0));
+    const report = checkRules(cleanMap(), sidecar, FOOTPRINTS);
+    expect(report.failures.map((f: { rule: string }) => f.rule)).toEqual(['disconnected']);
+    expect(report.failures[0]!.detail).toContain('(2, 0)');
+  });
+});
+
+/** A temp copy of the check script plus its dependency, with the repo layout. */
+function makeScriptFixture(options: { footprints?: string; rejected?: string } = {}): string {
+  const dir = mkdtempSync(join(tmpdir(), 'check-seeds-'));
+  mkdirSync(join(dir, 'scripts', 'lib'), { recursive: true });
+  copyFileSync(
+    fileURLToPath(new URL('../../scripts/check-map-seeds.mjs', import.meta.url)),
+    join(dir, 'scripts', 'check-map-seeds.mjs'),
+  );
+  copyFileSync(
+    fileURLToPath(new URL('../../scripts/lib/map-seed.mjs', import.meta.url)),
+    join(dir, 'scripts', 'lib', 'map-seed.mjs'),
+  );
+  if (options.footprints !== undefined || options.rejected !== undefined) {
+    mkdirSync(join(dir, 'scenes', 'maps-seeded'), { recursive: true });
+    writeFileSync(join(dir, 'scenes', 'maps-seeded', 'footprints.json'), options.footprints ?? '{}');
+    if (options.rejected !== undefined) {
+      writeFileSync(join(dir, 'scenes', 'maps-seeded', 'rejected.json'), options.rejected);
+    }
+  }
+  return dir;
+}
+
+function removeFixture(dir: string): void {
+  rmSync(dir, { recursive: true, force: true });
+  expect(existsSync(dir), 'fixture is removed').toBe(false);
+}
+
+function runCopy(dir: string, args: string[]) {
+  return spawnSync(process.execPath, [join(dir, 'scripts', 'check-map-seeds.mjs'), ...args], {
+    cwd: dir,
+    encoding: 'utf8',
+  });
+}
+
 describe('check CLI main guard', () => {
-  it('U0: importing the script in a temp cwd starts no run', () => {
-    const cwd = mkdtempSync(join(tmpdir(), 'check-seeds-'));
-    const run = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(CHECK_SCRIPT.href)})`], {
-      cwd,
-      encoding: 'utf8',
-    });
-    expect(run.status).toBe(0);
-    expect(run.stdout).toBe('');
-    expect(run.stderr).toBe('');
+  it('U0: importing the script copy writes no report and no measure folder', () => {
+    const dir = makeScriptFixture();
+    const run = spawnSync(
+      process.execPath,
+      ['--input-type=module', '-e', `await import(${JSON.stringify(pathToFileURL(join(dir, 'scripts', 'check-map-seeds.mjs')).href)})`],
+      { cwd: dir, encoding: 'utf8' },
+    );
+    try {
+      expect(run.status).toBe(0);
+      expect(run.stdout).toBe('');
+      expect(run.stderr).toBe('');
+      expect(existsSync(join(dir, 'measure')), 'no measure folder on import').toBe(false);
+    } finally {
+      removeFixture(dir);
+    }
   });
 });
 
 describe('check CLI usage', () => {
   it('U1: bad invocations exit 2 with a usage error and no report', () => {
-    const cases: string[][] = [
-      [],
-      ['castle'],
-      ['labyrinth'],
-      ['dungeon', '--seeds', '0'],
-      ['dungeon', '--seeds', '-1'],
-      ['dungeon', '--seeds', 'abc'],
-      ['dungeon', '--seeds', '1.5'],
-      ['dungeon', '--seeds'],
-      ['dungeon', 'extra'],
-    ];
-    for (const args of cases) {
-      const cwd = mkdtempSync(join(tmpdir(), 'check-seeds-'));
-      const run = spawnSync(process.execPath, [CHECK_SCRIPT.pathname, ...args], { cwd, encoding: 'utf8' });
-      expect(run.status, `exit for [${args.join(' ')}]`).toBe(2);
-      expect(run.stderr.length, `stderr for [${args.join(' ')}]`).toBeGreaterThan(0);
+    const dir = makeScriptFixture();
+    try {
+      const seen = new Set<string>();
+      const cases: string[][] = [
+        [],
+        ['castle'],
+        ['labyrinth'],
+        ['dungeon', '--seeds'],
+        ['dungeon', 'extra'],
+        ...INVALID_SEED_TEXTS.map((raw) => ['dungeon', '--seeds', raw]),
+        ['dungeon', '--seeds', '0'],
+        ['dungeon', '--seeds', '-1'],
+        ['dungeon', '--seeds', '1.5'],
+      ].filter((args) => {
+        const key = JSON.stringify(args);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      expect(cases.length).toBeGreaterThan(INVALID_SEED_TEXTS.length);
+      for (const args of cases) {
+        const run = runCopy(dir, args);
+        expect(run.status, `exit for [${args.join(' ')}]`).toBe(2);
+        expect(run.stderr.length, `stderr for [${args.join(' ')}]`).toBeGreaterThan(0);
+        expect(existsSync(join(dir, 'measure')), `no measure folder for [${args.join(' ')}]`).toBe(false);
+      }
+    } finally {
+      removeFixture(dir);
     }
   });
 
   it('U1: loadMapData rejects a bad type and a slug', () => {
     expect(() => loadMapData('castle', 1)).toThrow();
     expect(() => loadMapData('labyrinth', 1)).toThrow();
+  });
+
+  it('C-F5: the usage error names the defaults and the report path', () => {
+    const dir = makeScriptFixture();
+    try {
+      const run = runCopy(dir, []);
+      expect(run.status).toBe(2);
+      expect(run.stderr).toContain('50');
+      expect(run.stderr).toContain('measure/runs/map_variants_randomized_20261003');
+    } finally {
+      removeFixture(dir);
+    }
+  });
+});
+
+describe('rejected table shape', () => {
+  it('C-F4: a JSON null rejection table is a data-read error, not an uncaught throw', () => {
+    const dir = makeScriptFixture({ footprints: '{}', rejected: 'null' });
+    try {
+      const run = runCopy(dir, ['dungeon', '--seeds', '1']);
+      expect(run.status).toBe(2);
+      expect(run.stderr.length).toBeGreaterThan(0);
+      expect(run.stderr).not.toContain('TypeError');
+      expect(existsSync(join(dir, 'measure')), 'no measure folder on a data-read error').toBe(false);
+    } finally {
+      removeFixture(dir);
+    }
+  });
+
+  it('C-F4: a JSON array rejection table is a data-read error, not an uncaught throw', () => {
+    const dir = makeScriptFixture({ footprints: '{}', rejected: '[]' });
+    try {
+      const run = runCopy(dir, ['dungeon', '--seeds', '1']);
+      expect(run.status).toBe(2);
+      expect(run.stderr.length).toBeGreaterThan(0);
+      expect(run.stderr).not.toContain('TypeError');
+      expect(existsSync(join(dir, 'measure')), 'no measure folder on a data-read error').toBe(false);
+    } finally {
+      removeFixture(dir);
+    }
   });
 });

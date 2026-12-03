@@ -42,6 +42,28 @@ function authoredAssets(): string[] {
   return [...new Set(lists.flat().map((p) => p.asset))].sort();
 }
 
+const AUTHORED_MAPS: Record<string, () => { asset: string }[]> = {
+  labyrinth: labyrinthPlaces,
+  village: villagePlaces,
+  grove: grovePlaces,
+  cave: cavePlaces,
+  tavern: tavernInteriorPlaces,
+};
+
+/**
+ * Estimated trunk radii, read by hand from the asset sources: pine-tree.ts
+ * (chain base radius 0.5), oak-tree.ts (trunk chain base radius 0.46),
+ * willow-tree.ts (trunk chain base radius 0.32), ancient-tree.ts (trunk cone
+ * base radius 0.9), and roots (half the documented 2 m cell size).
+ */
+const ESTIMATED_TREE_RADII: Record<string, number> = {
+  'pine-tree': 0.5,
+  'oak-tree': 0.46,
+  'willow-tree': 0.32,
+  'ancient-tree': 0.9,
+  roots: 1.0,
+};
+
 describe('footprints.json schema', () => {
   it('F0: the file exists and parses to an entry table', () => {
     const table = loadFootprints();
@@ -87,6 +109,21 @@ describe('footprints.json schema', () => {
     expect(assets.length).toBeGreaterThan(0);
     for (const asset of assets) {
       expect(table[asset] !== undefined, `${asset} has a footprint entry`).toBe(true);
+    }
+  });
+
+  it('A-F11: each authored map places a non-empty asset list', () => {
+    for (const [name, places] of Object.entries(AUTHORED_MAPS)) {
+      const assets = [...new Set(places().map((p) => p.asset))];
+      expect(assets.length, `${name} asset count`).toBeGreaterThan(0);
+    }
+  });
+
+  it('A-F8: the estimated trees use their source base radii', () => {
+    const table = loadFootprints();
+    expect(table['pine-tree']!.radius, 'pine-tree radius').toBeGreaterThanOrEqual(0.5);
+    for (const [asset, radius] of Object.entries(ESTIMATED_TREE_RADII)) {
+      expect(table[asset]?.radius, `${asset} radius`).toBe(radius);
     }
   });
 });

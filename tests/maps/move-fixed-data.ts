@@ -47,7 +47,7 @@ export const MOVE_FIXED: Record<string, TypePin> = {
   dungeon: pin(
     'dungeon',
     'labyrinth',
-    { x: 0, z: 0 },
+    { x: 1, z: 0 },
     { x: 3, z: 4 },
     [{ x: 3, z: -4 }],
     ['moss-tuft', 'bone-pile', 'torch'],
@@ -60,9 +60,9 @@ export const MOVE_FIXED: Record<string, TypePin> = {
   village: pin(
     'village',
     'village',
-    { x: -1, z: -1 },
+    { x: -2, z: -1 },
     { x: 7, z: 3 },
-    [{ x: 0, z: -2 }],
+    [{ x: 0, z: -1 }],
     ['barrel', 'crate', 'bush-lite'],
     [
       { asset: 'well-lite', at: [-2.6, 0, -1.4] },
@@ -75,7 +75,7 @@ export const MOVE_FIXED: Record<string, TypePin> = {
     'grove',
     { x: 0, z: 4 },
     { x: 0, z: -3 },
-    [{ x: 0, z: 1 }],
+    [{ x: 1, z: 1 }],
     ['fern', 'bush-lite', 'lantern'],
     [
       { asset: 'ancient-tree', at: [0, 0, -0.8] },
@@ -100,7 +100,7 @@ export const MOVE_FIXED: Record<string, TypePin> = {
     'tavern',
     'tavern',
     { x: -2, z: 1 },
-    { x: 2, z: -1 },
+    { x: 2, z: -2 },
     [{ x: -1, z: -1 }],
     ['mug', 'bottle', 'stool'],
     [
@@ -122,12 +122,25 @@ function cellEq(a: GridCell, b: GridCell): boolean {
   return a.x === b.x && a.z === b.z;
 }
 
+export const POSITION_TOLERANCE_M = 0.01;
+
+function near(a: readonly [number, number, number], b: readonly [number, number, number]): boolean {
+  return Math.abs(a[0] - b[0]) <= POSITION_TOLERANCE_M
+    && Math.abs(a[1] - b[1]) <= POSITION_TOLERANCE_M
+    && Math.abs(a[2] - b[2]) <= POSITION_TOLERANCE_M;
+}
+
 /**
- * Lists every pinned element the sidecar moved: the entry, the exit, each
- * missing focal cell (`focal:<index>`), and each missing path end
- * (`path-end:<x>,<z>`). An unchanged sidecar gives `[]`.
+ * Lists every pinned element the seeded output moved: the entry, the exit,
+ * each missing focal cell (`focal:<index>`), each missing path end
+ * (`path-end:<x>,<z>`), and each fixed piece absent from the placed list
+ * (`fixed:<asset>`). An unchanged sidecar with the pinned pieces gives `[]`.
  */
-export function fixedViolations(sidecar: PinnedSidecar, pinned: TypePin): string[] {
+export function fixedViolations(
+  sidecar: PinnedSidecar,
+  pinned: TypePin,
+  placed: readonly FixedPiece[] = pinned.fixed,
+): string[] {
   const out: string[] = [];
   if (!cellEq(sidecar.entry, pinned.entry)) out.push('entry');
   if (!cellEq(sidecar.exit, pinned.exit)) out.push('exit');
@@ -136,6 +149,11 @@ export function fixedViolations(sidecar: PinnedSidecar, pinned: TypePin): string
   });
   for (const end of [pinned.entry, pinned.exit, ...pinned.focal]) {
     if (!sidecar.path.some((c) => cellEq(c, end))) out.push(`path-end:${end.x},${end.z}`);
+  }
+  for (const piece of pinned.fixed) {
+    if (!placed.some((p) => p.asset === piece.asset && near(p.at, piece.at))) {
+      out.push(`fixed:${piece.asset}`);
+    }
   }
   return out;
 }
