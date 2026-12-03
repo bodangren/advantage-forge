@@ -1,20 +1,19 @@
 /**
- * Red fix 5 refine (C-F11, D-R10d): the R10 "no overlapping solid pieces" fixtures
- * and scan.
+ * Red fix 5 refine 2 (C-F11, D-R10e): the R10 "no overlapping solid pieces"
+ * fixtures and scan.
  *
- * D-R10d: `footprints.json` kind gains `decor` for small scatter and attached
- * dressing that never blocks (see `decor-list.ts`); R10 ignores decor, as does R7
- * path walkability, while R1 and R3 still apply. R10 applies at any size to every
- * other pair of wall or prop pieces (wall tile next to wall tile stays exempt;
- * the portal exception stays; floor and decor out). This replaces D-R10c, which
- * flagged intended contact (wall-mounted torches, candles by the altar, flowers
- * at the barn, mushrooms by a boulder). The geometric helper below states the
- * decision literally. The review-cited overlaps are the cottage pair (1.34 m),
- * the round-table pair (0.77 m), the tavern-1 square-table pair (0.67 m), and
- * the tavern-2 stool/barrel pair (0.328 m); a separated valid pair passes, and
- * decor touching a wall, a building, or an altar passes. At HEAD no entry has
- * kind `decor`, so the decor-kind pin fails, the small-prop `checkRules` pins
- * fail, and the 50-seed scan fails for the types that still pile furniture.
+ * D-R10e: R10 applies only to pairs of kind `prop` (any size; decor out; floor
+ * out; walls out, they stay with R3). The portal exception stays. The `decor`
+ * kind from D-R10d stays. This replaces D-R10d for wall contact: a wall tile is
+ * a 2 m tile, not a 1 m circle, so stools against walls and chests in doorways
+ * are R3's job, not R10's. The geometric helper below states the decision
+ * literally. The review-cited overlaps are all prop-prop: the cottage pair
+ * (1.34 m), the round-table pair (0.77 m), the tavern-1 square-table pair
+ * (0.67 m), and the tavern-2 stool/barrel pair (0.328 m); a separated valid
+ * pair passes, decor touching a wall, a building, or an altar passes, and a
+ * stool against a wall tile passes R10. At HEAD no entry has kind `decor`, so
+ * the decor-kind pin fails, the small-prop `checkRules` pins fail, and the
+ * 50-seed scan fails for the types that still pile furniture prop against prop.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -45,12 +44,12 @@ const FOOTPRINTS = JSON.parse(
   readFileSync(new URL('../../scenes/maps-seeded/footprints.json', import.meta.url), 'utf8'),
 ) as Record<string, Footprint>;
 
-/** The D-R10d overlap pairs of one map: wall or prop of any size except decor. */
+/** The D-R10e overlap pairs of one map: prop-prop of any size except decor. */
 function findOverlaps(map: Piece[]): string[] {
   const out: string[] = [];
   const solid = map.filter((p) => {
     const fp = FOOTPRINTS[p.asset];
-    return fp && (fp.kind === 'wall' || fp.kind === 'prop') && !DECOR.includes(p.asset);
+    return fp && fp.kind === 'prop' && !DECOR.includes(p.asset);
   });
   for (let a = 0; a < solid.length; a += 1) {
     for (let b = a + 1; b < solid.length; b += 1) {
@@ -173,7 +172,7 @@ describe('R10 fixtures', () => {
     expect(report.failures[0]!.detail).toContain('table');
   });
 
-  it('C-F11 control: a torch against a wall and flowers at a barn pass R10', () => {
+  it('C-F11 control: decor touching a wall, a building, or an altar passes R10', () => {
     const torchAtWall: Piece[] = [
       { asset: 'stone-floor', at: [0, 0, 0] },
       { asset: 'stone-wall', at: [0, 0, 0] },
@@ -186,6 +185,15 @@ describe('R10 fixtures', () => {
       { asset: 'wildflowers-lite', at: [2, 0, 0] },
     ];
     expect(findOverlaps(flowersAtBarn)).toEqual([]);
+  });
+
+  it('C-F11 control: a stool against a wall tile passes R10 (R3 judges wall contact)', () => {
+    const stoolAtWall: Piece[] = [
+      { asset: 'stone-floor', at: [0, 0, 0] },
+      { asset: 'stone-wall', at: [0, 0, 0] },
+      { asset: 'stool', at: [0, 0, 1.0] },
+    ];
+    expect(findOverlaps(stoolAtWall)).toEqual([]);
   });
 
   it('C-F11: checkRules fails the stool pair with one failure naming the stool', () => {

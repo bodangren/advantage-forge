@@ -88,7 +88,7 @@ describe('dungeon portal collisions', () => {
     const fpOf = (asset: string): Footprint => (asset === 'portal' ? propPortal : FOOTPRINTS[asset]!);
     const solid = map.filter((p) => {
       const fp = fpOf(p.asset);
-      return fp && (fp.kind === 'wall' || fp.kind === 'prop') && !DECOR.includes(p.asset);
+      return fp && fp.kind === 'prop' && !DECOR.includes(p.asset);
     });
     for (let a = 0; a < solid.length; a += 1) {
       for (let b = a + 1; b < solid.length; b += 1) {
