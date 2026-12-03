@@ -50,8 +50,17 @@ function buildMaze(rng) {
   };
   // The portal cell is open on all four sides (no wall inside the portal footprint). The statue
   // and the chest stand in a doorway each. The exit cell keeps its walls open (the exit clears
-  // every wall by 0.5 m) and the south ring has an opening there.
+  // every wall by 0.5 m) and the south ring has an opening there. The entry column keeps its two
+  // side walls open so that no hedge closes the entrance gate.
   const forced = [
+    [
+      { x: 1, z: 4 },
+      { x: 0, z: 4 },
+    ],
+    [
+      { x: 1, z: 4 },
+      { x: 2, z: 4 },
+    ],
     [
       { x: 0, z: 0 },
       { x: 1, z: 0 },
