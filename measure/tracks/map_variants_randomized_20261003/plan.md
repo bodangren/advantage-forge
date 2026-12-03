@@ -339,7 +339,7 @@ cases per type: T0 the same seed gives the same places; T1 two seeds move at lea
 percent of movable pieces; T2 one connected path runs from the entry to the exit and to
 each focal object; T3 the count stays at or under 320.
 
-- [x] Task (Red): dungeon seed contract in `tests/maps/dungeon-seed.test.ts` (cases T0 to
+- [x] Task (Red, commit afb2a6ea): dungeon seed contract in `tests/maps/dungeon-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces, plus the moved U1 case: `loadMapData('dungeon', 1)` reads the committed seed with a
   non-empty map and `sidecar.seed` 1, and `loadMapData('dungeon', 4)` generates seed 4 in
@@ -354,7 +354,7 @@ each focal object; T3 the count stays at or under 320.
   Evidence (Green d3a49bb5): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 9 x 9 lattice maze (cells centred on even coordinates, so every sidecar cell is walkable); the portal stands in a nook with one open side; 219 pieces for each seed.
   Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `dungeon` (50 seeds)
   exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-dungeon.json`; tsc 53 total, 0 owned.
-- [x] Task (Red): village seed contract in `tests/maps/village-seed.test.ts` (cases T0 to
+- [x] Task (Red, commit dc7b8d1e): village seed contract in `tests/maps/village-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/village-seed.test.ts`.
   Evidence (Red dc7b8d1e): gate exit 1, fails at the unresolved import of
@@ -365,7 +365,7 @@ each focal object; T3 the count stays at or under 320.
   Evidence (Green ed9b50ab): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 17 x 11 ground field; the path is planned first and shows as a sand lane; 282 pieces for each seed.
   Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `village` (50 seeds)
   exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-village.json`; tsc 53 total, 0 owned.
-- [x] Task (Red): forest seed contract in `tests/maps/forest-seed.test.ts` (cases T0 to
+- [x] Task (Red, commit 43562b03): forest seed contract in `tests/maps/forest-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/forest-seed.test.ts`.
   Evidence (Red 43562b03): gate exit 1, fails at the unresolved import of
@@ -376,7 +376,7 @@ each focal object; T3 the count stays at or under 320.
   Evidence (Green db0ae875): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 10 x 9 ground field; the path is planned first around the tree and the altar; 205 to 207 pieces for each seed.
   Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `forest` (50 seeds)
   exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-forest.json`; tsc 53 total, 0 owned.
-- [x] Task (Red): cave seed contract in `tests/maps/cave-seed.test.ts` (cases T0 to
+- [x] Task (Red, commit 4edbf5a0): cave seed contract in `tests/maps/cave-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/cave-seed.test.ts`.
   Evidence (Red 4edbf5a0): gate exit 1, fails at the unresolved import of
@@ -387,7 +387,7 @@ each focal object; T3 the count stays at or under 320.
   Evidence (Green 4444e913): seeds 1 to 3 committed in `scenes/maps-seeded/`; a rock-wall rim; the pool keeps 1.9 m from the path; 185 to 188 pieces for each seed.
   Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `cave` (50 seeds)
   exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-cave.json`; tsc 53 total, 0 owned.
-- [x] Task (Red): tavern seed contract in `tests/maps/tavern-seed.test.ts` (cases T0 to
+- [x] Task (Red, commit 38723706): tavern seed contract in `tests/maps/tavern-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/tavern-seed.test.ts`.
   Evidence (Red 38723706): gate exit 1, fails at the unresolved import of
