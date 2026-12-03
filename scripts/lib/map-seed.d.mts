@@ -60,3 +60,6 @@ export function checkRules(
   sidecar: Sidecar,
   footprints: Record<string, Footprint>,
 ): RuleReport;
+
+/** Throws an error naming the first bad rejected.json entry (unknown slug, or a seed that is not a uint32 integer). */
+export function validateRejected(table: unknown, slugs: readonly string[]): Record<string, number>;

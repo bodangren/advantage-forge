@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { checkRules, parseSeed } from './lib/map-seed.mjs';
+import { checkRules, parseSeed, validateRejected } from './lib/map-seed.mjs';
 
 // The rules live in lib/map-seed.mjs so that the seeded generators can import them without importing this CLI.
 export { checkRules };
@@ -76,7 +76,7 @@ function readTable(url, fallback, isRejected) {
   if (typeof table !== 'object' || table === null || Array.isArray(table)) {
     throw new Error(`${fileURLToPath(url)} must hold a JSON object`);
   }
-  if (isRejected) for (const seed of Object.values(table)) parseSeed(seed);
+  if (isRejected) validateRejected(table, Object.values(TYPE_SLUG));
   return table;
 }
 

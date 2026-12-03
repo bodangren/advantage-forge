@@ -186,3 +186,23 @@ export function checkRules(map, sidecar, footprints) {
   const failures = [...byRule].map(([rule, details]) => ({ rule, detail: details.join('; ') }));
   return { ok: failures.length === 0, failures };
 }
+
+/**
+ * Check a rejected.json table: an object whose keys are slugs of `slugs` and whose values are
+ * integers in 0 to 2^32 - 1. Throws an error that names the first bad entry. The review page
+ * script repeats this rule (it is copied alone), so change both together.
+ */
+export function validateRejected(table, slugs) {
+  if (typeof table !== 'object' || table === null || Array.isArray(table)) {
+    throw new Error('rejected.json must hold a JSON object of slug to seed');
+  }
+  for (const [slug, seed] of Object.entries(table)) {
+    if (!slugs.includes(slug)) throw new Error(`rejected.json entry ${JSON.stringify(slug)}: unknown slug`);
+    if (typeof seed !== 'number' || !Number.isInteger(seed) || seed < 0 || seed >= UINT32_LIMIT) {
+      throw new Error(
+        `rejected.json entry ${JSON.stringify(slug)}: the seed ${JSON.stringify(seed)} is not an integer in 0 to ${UINT32_LIMIT - 1}`,
+      );
+    }
+  }
+  return table;
+}
