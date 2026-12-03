@@ -348,42 +348,57 @@ each focal object; T3 the count stays at or under 320.
   failure for seed 1). Unit gate with `<files>` = `tests/maps/dungeon-seed.test.ts`.
   Evidence (Red afb2a6ea): gate exit 1, fails at the unresolved import of
   `scripts/design-labyrinth-seeded.mjs` (no tests collected).
-- [ ] Task (Green): `scripts/design-labyrinth-seeded.mjs` plus its `.d.mts`, writes
+- [x] Task (Green, commit d3a49bb5): `scripts/design-labyrinth-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/labyrinth-<seed>.ts` and its sidecar. Gates: rerun the dungeon unit
   gate, then the check-script gate with `<type>` = `dungeon`. Type gate.
+  Evidence (Green d3a49bb5): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 9 x 9 lattice maze (cells centred on even coordinates, so every sidecar cell is walkable); the portal stands in a nook with one open side; 219 pieces for each seed.
+  Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `dungeon` (50 seeds)
+  exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-dungeon.json`; tsc 53 total, 0 owned.
 - [x] Task (Red): village seed contract in `tests/maps/village-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/village-seed.test.ts`.
   Evidence (Red dc7b8d1e): gate exit 1, fails at the unresolved import of
   `scripts/design-village-seeded.mjs` (no tests collected).
-- [ ] Task (Green): `scripts/design-village-seeded.mjs` plus its `.d.mts`, writes
+- [x] Task (Green, commit ed9b50ab): `scripts/design-village-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/village-<seed>.ts` and its sidecar. Gates: rerun the village unit
   gate, then the check-script gate with `<type>` = `village`. Type gate.
+  Evidence (Green ed9b50ab): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 17 x 11 ground field; the path is planned first and shows as a sand lane; 282 pieces for each seed.
+  Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `village` (50 seeds)
+  exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-village.json`; tsc 53 total, 0 owned.
 - [x] Task (Red): forest seed contract in `tests/maps/forest-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/forest-seed.test.ts`.
   Evidence (Red 43562b03): gate exit 1, fails at the unresolved import of
   `scripts/design-grove-seeded.mjs` (no tests collected).
-- [ ] Task (Green): `scripts/design-grove-seeded.mjs` plus its `.d.mts`, writes
+- [x] Task (Green, commit db0ae875): `scripts/design-grove-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/grove-<seed>.ts` and its sidecar. Gates: rerun the forest unit
   gate, then the check-script gate with `<type>` = `forest`. Type gate.
+  Evidence (Green db0ae875): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 10 x 9 ground field; the path is planned first around the tree and the altar; 205 to 207 pieces for each seed.
+  Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `forest` (50 seeds)
+  exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-forest.json`; tsc 53 total, 0 owned.
 - [x] Task (Red): cave seed contract in `tests/maps/cave-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/cave-seed.test.ts`.
   Evidence (Red 4edbf5a0): gate exit 1, fails at the unresolved import of
   `scripts/design-cave-seeded.mjs` (no tests collected).
-- [ ] Task (Green): `scripts/design-cave-seeded.mjs` plus its `.d.mts`, writes
+- [x] Task (Green, commit 4444e913): `scripts/design-cave-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/cave-<seed>.ts` and its sidecar. Gates: rerun the cave unit gate,
   then the check-script gate with `<type>` = `cave`. Type gate.
+  Evidence (Green 4444e913): seeds 1 to 3 committed in `scenes/maps-seeded/`; a rock-wall rim; the pool keeps 1.9 m from the path; 185 to 188 pieces for each seed.
+  Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `cave` (50 seeds)
+  exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-cave.json`; tsc 53 total, 0 owned.
 - [x] Task (Red): tavern seed contract in `tests/maps/tavern-seed.test.ts` (cases T0 to
   T4, with T4 as `fixedViolations(sidecar, pinned, placed)` for the generated map's fixed
   pieces). Unit gate with `<files>` = `tests/maps/tavern-seed.test.ts`.
   Evidence (Red 38723706): gate exit 1, fails at the unresolved import of
   `scripts/design-tavern-seeded.mjs` (no tests collected).
-- [ ] Task (Green): `scripts/design-tavern-seeded.mjs` plus its `.d.mts`, writes
+- [x] Task (Green, commit a672a3b3): `scripts/design-tavern-seeded.mjs` plus its `.d.mts`, writes
   `scenes/maps-seeded/tavern-<seed>.ts` and its sidecar. Gates: rerun the tavern unit
   gate, then the check-script gate with `<type>` = `tavern`. Type gate.
 
+  Evidence (Green a672a3b3): seeds 1 to 3 committed in `scenes/maps-seeded/`; a 6 x 4 tile room; pieces stand on the floor because the rules give a table no support height; 90 pieces for each seed.
+  Unit gate tests/maps exit 0 at the tavern commit (14 files, 168 tests); CHECK `tavern` (50 seeds)
+  exit 0, 0 failures, report `measure/runs/map_variants_randomized_20261003/check-tavern.json`; tsc 53 total, 0 owned.
 ## Phase 4: Review and close
 
 - [ ] Task (Red): reject CLI contract in `tests/maps/review-reject.test.ts` (node, no
