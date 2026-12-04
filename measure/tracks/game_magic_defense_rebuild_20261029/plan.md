@@ -1655,6 +1655,7 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   handoff file. The PR session then rebuilds the game video, and the PM routes the cartridge sync.
 
 - [x] Closeout prep (RA-MD-5): merge master, regenerate facts, doctor.
+  - 2026-12-04: Magic Defense code up to f5b30f32 reached master through the Paladin merge a5d3e21a (PM decision 20:35); final acceptance audits master.
   - Merge commit `e6333d9921f2d2ff8eddc640c51dfda294aa2769`; generated-facts commit `55ab9d232246b63ae29175aea296b8ab0dffbc29`.
   - Conflicts: `measure/tracks/game_magic_defense_rebuild_20261029/plan.md` resolved to the branch; `measure/generated/status.md` resolved to master.
   - `./measure/generate.sh` exited 0 and regenerated four facts. The generated-facts commit contains only `measure/generated/architecture.json`, `asset-inventory.json`, and `status.md`.
