@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 76.
-Tracks by status: new: 29; in_progress: 47; completed: 0.
-Tracks by workstream: assets: 31; games: 41; foundation: 4.
+Tracks: 75.
+Tracks by status: new: 29; in_progress: 46; completed: 0.
+Tracks by workstream: assets: 31; games: 40; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -46,7 +46,6 @@ Tracks by workstream: assets: 31; games: 41; foundation: 4.
 | [game_magic_defense_rebuild_20261029](../tracks/game_magic_defense_rebuild_20261029/) | in_progress | games | 53/53 | 11 | — |
 | [game_monster_encounters_port_20260928](../tracks/game_monster_encounters_port_20260928/) | in_progress | games | 1/6 | 6 | — |
 | [game_paladins_twin_soul_20260928](../tracks/game_paladins_twin_soul_20260928/) | in_progress | games | 7/8 | 8 | — |
-| [game_paladins_twin_soul_rebuild_20261029](../tracks/game_paladins_twin_soul_rebuild_20261029/) | in_progress | games | 24/24 | 11 | — |
 | [game_platform_port_20260928](../tracks/game_platform_port_20260928/) | in_progress | games | 11/13 | 10 | — |
 | [game_potion_rush_port_20260928](../tracks/game_potion_rush_port_20260928/) | in_progress | games | 5/6 | 6 | — |
 | [game_realm_carver_20260928](../tracks/game_realm_carver_20260928/) | in_progress | games | 7/8 | 8 | — |
