@@ -862,7 +862,7 @@ each focal object; T3 the count stays at or under 320.
   mutant that never pushes the road signpost fails the guard
   (`authored road map signposts: expected 0 to be 1`).
   No chrome or vite process remains.
-- [ ] Task (Phase 4 fix round 2, Green): add `tavern` to ROOMS in
+- [x] Task (Phase 4 fix round 2, Green, commits 3e75ce15, 3d2416ce): add `tavern` to ROOMS in
   `src/scene/sign-language.ts` (room branch adds nothing: `plaster-wall-door`
   satisfies DOORS, `portal-frame` satisfies LANDMARKS), rerun the unit gate and tsc,
   then re-render the 9 tavern shots and rebuild the page. The re-render needs
@@ -870,10 +870,43 @@ each focal object; T3 the count stays at or under 320.
   `measure/runs/map_variants_randomized_20261003/green-p4-render2.log` records;
   record the new shots and the rebuilt `docs/map-review.html` as evidence.
   Gate: review asks.
+  Evidence (Green 3e75ce15, 3d2416ce): `src/scene/sign-language.ts` adds `tavern` to
+  `ROOMS` next to `inn`. A seeded tavern then takes the room branch, and its
+  `plaster-wall-door` and `portal-frame` satisfy both branches, so
+  `withSignLanguage('tavern', raw)` returns the raw list and adds nothing. The
+  signpost at [0, 0, 6] is gone from every tavern seed, and the red signpost
+  failure is closed.
+  Red pins: `tests/maps/seeded-sign-bounds.test.ts` exit 0, 8 of 8 (the five bounds rows,
+  the tavern room row, and both guards). The authored road map keeps its signpost.
+  Unit gate `tests/maps` exit 0, 25 files, 333 tests (the new Red file adds one file and
+  8 tests). The scene sign tests `tests/sign-language.test.ts`,
+  `tests/quest-world-hub.test.ts`, `tests/maps/place-variant.test.ts`,
+  `tests/maps/tavern-seed.test.ts`, `tests/maps/footprints-schema.test.ts`, and
+  `tests/maps/move-fixed.test.ts` exit 0, 6 files, 64 tests. Browser
+  `map-review.browser.test.ts` exit 0, 11 of 11. tsc 53 total, 0 owned. A1 exit 0.
+  Authored tavern: the same scene name reaches the same function, so the authored tavern
+  loses the road signpost and the obelisk at [-4, 0, -4], and gains the room banner at
+  [-3, 0, -3.4]. A check shot of `?scene=tavern` shows the banner on the north wall next
+  to the hearth, with no overlap. The check shot is in `bench/runs/green-p4/fix2/` (not
+  tracked); ten of its assets (bard, cleric, innkeeper, loaf, lute, meat, ranger, rogue,
+  shopkeeper, tapestry) have no GLB in this worktree's `out/`, so the shot misses them.
+  No tracked image shows the authored tavern.
+  Shots: the 9 seeded tavern shots are re-rendered (commit 3d2416ce), one command per
+  chunk through heavy-run with `timeout -k 30 600`, 6 shots and 3 shots, with the tracked
+  `scripts/shoot-map.mjs`, `DISPLAY=:0`, and the Xwayland cookie. The desktop session was
+  still logged in: the Xwayland cookie file and the Chrome GPU process were there. Each
+  PNG exists and is over 90 KB. `seeded-tavern-1-3q.png` shows the signpost gone from
+  outside the room. The page rebuild `node scripts/map-review-page.mjs` exit 0, "109 maps
+  -> docs/map-review.html"; the file is byte-identical, because the page names the image
+  paths and the paths did not change. All 45 seeded image paths in the page exist on disk.
+  No dev server, browser, or test process remains, and port 5199 is free.
+  The render record is `measure/runs/map_variants_randomized_20261003/green-p4-fix2.log`.
 - [b] Task (Closeout): the track is ready to close. The closeout steward moves it to the
   archive, updates `measure/tracks.md`, and sets the track status in
   `measure/tracks/map_variants_randomized_20261003/metadata.json`. Every task of the track
-  is now `[x]`. The two render tasks passed on commit 0abb1109. The merge to `master` brings
+  is now `[x]`. The two render tasks passed on commit 0abb1109. The Phase 4 fix round 2
+  signpost fix and its 9 re-rendered tavern shots passed on commits 3e75ce15 and 3d2416ce.
+  The merge to `master` brings
   the 45 seeded shots and the rebuilt `docs/map-review.html` to the main checkout —
   deferred:closeout-steward
 
