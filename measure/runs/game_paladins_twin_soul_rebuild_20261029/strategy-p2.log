@@ -1,0 +1,18 @@
+Measure strategy, Phase 2 refresh, 2026-12-02.
+Role base (gate baseline): 4b73211c4fd376a5fe7c8a6637197848851b2ed3.
+Strategy commit: 9284b62e8dee97f13e1fb19bf934d8268d96690d.
+phase_base_sha for Red, Green, and the reviews: 9284b62e8dee97f13e1fb19bf934d8268d96690d (capture it again after the commit with git rev-parse HEAD; it must equal git log -1 --format=%H on test-strategy.md). Do not use 4b73211c.
+Type check: strategy-p2-tsc.log in this folder (exit 2, Total errors: 53, Owned errors: 0).
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: 9284b62e
+tests_run: TYPE_CHECK_COMMAND once through heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500, 2026-12-02T12:28:31Z to 12:28:54Z, HEAD 4b73211c: exit 2, Total errors: 53, Owned errors: 0 (baseline, other sessions' paths only). No vitest run and no browser run (strategy role). Role gate (python3 -I measure_interphase_checks.py role-gate --role strategy --baseline 4b73211c...): exit 0, PASS: strategy gate passed.
+files_changed: measure/tracks/game_paladins_twin_soul_rebuild_20261029/test-strategy.md (commit 9284b62e, +483 -19)
+plan_updates: none (the orchestrator copies sections 13 and 20 into plan.md and extends the Red owned paths, see handoff)
+known_failures: none for the strategy. The role could not get a text description of mockup c2 from the Read tool, so the camera range and the chapel model list are defaults (Q-V6). Phase 1 has no phase-acceptance record (section 22).
+handoff: (1) Capture phase_base_sha = 9284b62e8dee97f13e1fb19bf934d8268d96690d before Red; 4b73211c is only the gate baseline. (2) Decide P0-1 before Red: game-md-views (135 commits ahead of master) holds 8 shared kit files that Paladin needs (turnCoverBelow with an accessible inert cover, native-answer Card2D, hud2d wrap, avatar fallback, model-pack); default is to stack Paladin on them and never fork the kit. (3) Copy section 13 (layout spec with numbers, one column, cover below 480 px high in both renderers) and section 20 (round plan, late-finding rule, spec freeze, fallbacks F1 and F2) into plan.md; extend the Red task owned paths to the section 16 files; Red owns the shared edits to tests/games/shared/battle.test.ts and tests/apk3d/pack-bindings.test.ts. (4) The role gate reads RED_TEST_COMMAND and GREEN_TEST_COMMAND from the environment, and gates.json holds neither: set both to the unit-only command of section 18 and run the four browser files yourself as Gate B (VIEW_TEST_COMMAND can exit 124; section 18 gives the protocol). (5) Run the Phase 1 acceptance before Green edits view/driver.ts; the reviewer family must not be claude, deepseek, openai, or minimax (Review A used muse). (6) Type-check baseline for Phase 2: Total errors 53, Owned errors 0. (7) Open questions Q-V1 to Q-V9 have defaults in section 23. (8) The measure-guard note in the brief named the Magic Defense task; this role edited only the Paladin strategy file. (9) Command-class deviations by this role, all read-only except one kill: file, find /, a kill of my own find, wc, cat, head, and a sort and uniq pipe on rg output.
+END_MEASURE_AGENT_RESULT

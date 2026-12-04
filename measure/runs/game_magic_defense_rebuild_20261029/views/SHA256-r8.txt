@@ -1,0 +1,9 @@
+0592a9bde99c9893b43a7e9dc97c1f8f4572b19109e1bdb94a79419d6b9e6d3f  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-2d-answers-390x844.png
+1ab70a15b4ed277b21247a3d5df7c7cd8de1e25b667246bc16446d5463c607b1  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-2d-avatar-fallback.png
+579fbc9bf9429fd0b016718a7b3c649c2e76213e5c67afcbcafd1b3d9373ab0f  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-2d-avatar-healthy.png
+2c57241ba7a7ab35dd4077d21767c1dfc33f17e774204049d03660e22de2a396  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-2d-feedback-390x844.png
+aa89274f378761d31b139df5d9ea0c0c8d5441af724dcecfb1b1880e2ffa54f8  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-2d-rotated-844x390.png
+b27226a0eb917c7dbf007d3ff2175a44012ffd1b8db5f8a8bc59ca42425f3c99  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-3d-thai-1280x720.png
+090ed040b559bd0c3a1db6c49116b90993cdb0ac349f9203a50ce15c824e2a6f  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-3d-thai-390x844.png
+4b48aff7aeaed51240e497be9a4041383288ab23a2ead03e43624780a6307cee  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-3d-thai-844x390.png
+8a35447aa660728e225c001964fffcbca59adc3658a327816b67d97e38c876d5  /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/views/green-r8-monster-encounters-2d.png

@@ -1,0 +1,163 @@
+heavy-run: load hold — load 23.73 over 18
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts (8 tests | 8 failed) 214470ms
+   ❯ V6: the 2D view meets the layout on the live DOM (1)
+     × walks every playable size on one mounted page 28866ms
+   ❯ V7: the 2D view survives resize and rotation chains (5)
+     × chain A: 390x844, 320x568, 390x844 keeps the wave 30535ms
+     × chain B: portrait, cover, portrait, wide, portrait keeps the wave 27401ms
+     × chain C: 1280x720 at 150, 1024x768, 800x480, 800x479 cover, 800x480 26357ms
+     × chain D: a resize during a bolt in flight and during a dive settles clean 24927ms
+     × chain E: text scale 100, 150, 100 keeps the wave 25318ms
+   ❯ V8: the 2D cover (2)
+     × boundary 800x479 shows the cover and 800x480 plays 24633ms
+     × the cover has a name, is inert, and a tap sends no command 26264ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V6: the 2D view meets the layout on the live DOM > walks every playable size on one mounted page
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:303:26
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:78:13
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:303:20
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:78:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V7: the 2D view survives resize and rotation chains > chain A: 390x844, 320x568, 390x844 keeps the wave
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:88:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:88:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V7: the 2D view survives resize and rotation chains > chain B: portrait, cover, portrait, wide, portrait keeps the wave
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:112:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:112:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V7: the 2D view survives resize and rotation chains > chain C: 1280x720 at 150, 1024x768, 800x480, 800x479 cover, 800x480
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:155:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:155:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V7: the 2D view survives resize and rotation chains > chain D: a resize during a bolt in flight and during a dive settles clean
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:192:26
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:192:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V7: the 2D view survives resize and rotation chains > chain E: text scale 100, 150, 100 keeps the wave
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:217:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:217:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V8: the 2D cover > boundary 800x479 shows the cover and 800x480 plays
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:245:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:245:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts > V8: the 2D cover > the cover has a name, is inert, and a tap sends no command
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:263:26
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts:263:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  20:58:26
+   Duration  214.94s (tests 100%)
+

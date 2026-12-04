@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "audited_head_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "status": "fail",
+  "summary": "The refreshed prerequisite results match HEAD. The game tests pass, but the phase introduces a catalog scan regression. The plan also overstates mutation proof. The PM report remains open by design.",
+  "blocking_findings": [
+    "PA-1 [Blocker] phase-acceptance: tests/apk3d/i18n.test.ts:228 fails on 11 references in the new view/overlay.ts. The failure is a Phase 2 regression, not pre-existing project debt. Green must restore the catalog contract test without suppressing valid findings.",
+    "PA-2 [Blocker] phase-acceptance: A5 record truth. plan.md:985-986 claims P2-M19 and P2-M23 are caught by the new pins. Their only assertion failures concern elapsed time, before the state and slot checks. Correct the plan and the mutation summary to state the actual result. The mapped-red list also names 19 distinct IDs, not 18."
+  ],
+  "nonblocking_findings": [
+    "A-F5: Live bounds do not establish visible-pixel extent for every avatar and scale.",
+    "A-F6: Three 3D fix3 browser files exceed the 150 s soft budget under load.",
+    "A-F10: QC termination and cached stage size need direct regression pins.",
+    "A-F11: Flight busy state, HUD timing and capacity containment need more direct pins.",
+    "A-F13: Carry the remaining mutation evidence gap to closeout. PA-2 separately covers the false record claim.",
+    "A-F14: Resize and dive tests have weak final-state and missing-projection checks.",
+    "A-F15: The crowded card test does not establish actual card height, text overflow or tiling.",
+    "A-F16: The unit matrix and QC call-site checks prove less than their names state.",
+    "C-F6: Expose the busy state to assistive technology.",
+    "C-F7: Update the design for launch figures, release flight, QC opt-in and final frames.",
+    "C-F8: The shared overlay stress test does not prove long text visibility in the live formation.",
+    "UX-F1: Add descriptive labels for the HUD fractions.",
+    "UX-F2: Add accessible loading progress during host mount.",
+    "C9: Keep the corrected projection oracle under test.",
+    "P2-M18 and P2-M21: Record the double guards in strategy at closeout. P2-M15 has no single-mutation form in the current resize code.",
+    "Host-wide QC hook gap remains separate debt.",
+    "The PM report at plan.md:939 remains open by design until after acceptance. The role gate counts this task."
+  ],
+  "evidence": [
+    "The five refreshed prerequisite results report pass with no blocking findings at aea9451a37468a0d0a9f238cbae7eaac55cbb745. The earlier prerequisite blocker is resolved.",
+    "The exact 85-file phase diff includes the game, chapel and 2D pack assets, shared pack contracts, bake and QC scripts, assigned shared tests, the design and track records. No shared battle stage, other game source, registry or generated Measure file changed. git diff --check is clean.",
+    "Red tasks: 3ad090da adds the first pins; b316eb91 corrects C1-C3; c88cea35 corrects C4-C7; 882d4c38 adds fix1 pins; 925a1d31 corrects C8-C9; 637f7d80 adds the floor pin; d70b52ef adds the card pin. git show confirms test-only changes for each. The earlier failing-first evidence and later Green logs distinguish the intended failure from helper defects.",
+    "FR-1 to FR-10 and Phase 1 acceptance: core paths are unchanged. The current unit suite exits 0 with 14 files and 297 tests, including rules, bot, replay, evidence and driver.",
+    "FR-11 and FR-12: c1aa437a adds both views and the shared overlay, layout and driver. index.ts wires both renderers and the shared cover threshold. Both game files instantiate ChapelOverlay and TwinSoulPlayer. V1 and V14 scan the game folder, assert nonzero file count and have no exclusion filter.",
+    "FR-13: manifest.ts:20-58 binds the 2D and 3D lists. model-pack.ts and pack-versions.ts register the chapel and the 2D pack version. The pack-bindings, budget, imports and shared battle test files pass in the fresh five-file run. Only the i18n file fails.",
+    "QC task: b0eb7d40 and 770aff37 implement and harden playPaladinsTwinSoul; both route tables in apk3d-shot.ts use it. The fix3 3D QC log and fix1 2D QC log each show three layouts, wrong and correct strikes, results frames, diagnostics none and errors none. The subsequent production changes affect only 3D placement.",
+    "V6-V12: the prior whole-game run /tmp/opencode/adv_p2_paladin_all.log has 29 files and 347 tests passed. The UX result at current HEAD confirms 13 words completed by actual touch on both routes, with identical results and no diagnostics. It also records the cover, 44 px targets, soul flight, launch wizard and no-QC keyboard strike.",
+    "Fix1: 41be7b54 uses the launch figure, separates souls, releases souls from the captor, measures live bounds and guards QC hooks. Both game files check qc=1. The evidence in green-p2-fix1.log and corrected Red logs includes the QC-off, capacity and flight pins.",
+    "Fix2: 2aadf2ea derives the rendered floor plane from tile top and scale. The fix2 Red log records the 0.16 m failure. The fix2 Green unit log shows 283 passes and the browser logs record the floor case passing.",
+    "Fix3: d5548c91 checks the near-side box corners and clears the card with CARD_CLEARANCE_PX=4. The Red card browser log has three failures and the Green log has three passes. metadata.json records the escalation and plan.md records A-F12/C-F3.",
+    "Frame task 063b91b1: the original SHA256.txt verifies 10 of 10 files, including 2D frames and the five-game comparison sheet. The fix3 SHA256.txt verifies 4 of 4 files. I viewed the sheet and two current 3D frames; the chapel differs from the other games, and the complete avatar clears the card.",
+    "Design task 5ac4b3f5: the design describes the chapel, rules, events, both views and packs. The omissions identified in C-F7 remain debt.",
+    "Type-check criterion: green-fix3-tsc.log has 53 TS errors and no owned error lines, matching the section 19 baseline. The adversarial result records the same count after the test additions.",
+    "Adversarial task b26db2c3 adds three test-file changes. The current unit run passes. The earlier whole-game result confirms the browser file passes. The mutation table lines 350-375 show the only M19 and M23 failures: 2446 ms and 2229 ms against a 2000 ms bound. They do not demonstrate the stated behavior failures.",
+    "A5: Green fix3 card, layout, play and QC logs support the passing test counts. The mutation closure claims at plan.md:985-986 do not hold as proof. A3/A4/A6/A7 framework checks are not applicable because the phase changes no Measure contract tests, filters or registry.",
+    "Project failure classification: /tmp/opencode/adv_p2_gate2.log lines 60-84 names only new Paladin overlay references in the i18n failure. The same failure reproduces now. git show d724661f:src/games/paladins-twin-soul/view/overlay.ts reports that the path did not exist at phase base. It cannot be classified as pre-existing for Phase 2 merely because it failed at the later adversarial role base.",
+    "Project failure classification: storytime-u2-specs.test.ts and storytime-u2-family-words.test.ts fail on missing out/storytime reference files, which the phase diff cannot change. mom-kim-sheet.adversarial-r3.test.ts uses scripts/mom-kim-sheet.mjs, copied picture fixtures and its own output folder. Those dependencies are unchanged. These three failures are outside the phase.",
+    "The prior full gate output gives 24 failed files, 294 passed and 4 skipped. Its retained output and audit name four files only. The remaining 20 are not individually identified. No evidence supports a blanket pre-existing classification.",
+    "The PM report task is open at plan.md:939. The role gate reports one non-deferred incomplete task. The supplied workflow requires the report after acceptance.",
+    "The role gate ran once and exited 1 on the two audit blockers and the incomplete PM report task. This role gate does not execute PROJECT_TESTS.",
+    "HEAD before and after is aea9451a37468a0d0a9f238cbae7eaac55cbb745. The tracked worktree remains clean. The process check found no test or gate process of this role."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline d724661f..HEAD; git diff --stat d724661f..HEAD; git diff --name-status d724661f..HEAD; git diff --check d724661f..HEAD",
+    "git show and rg for task commit paths, current source wiring, prerequisite identity, plan claims and retained test logs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --exclude \"**/*.browser.test.ts\" --maxWorkers=1' => exit 0, 14 files, 297 tests, 3.12 s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/i18n.test.ts tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/apk3d/imports.test.ts tests/games/shared/battle.test.ts --maxWorkers=1' => exit 1, 1 failed file, 4 passed, 1 failed test, 131 passed",
+    "sha256sum -c SHA256.txt in frames and frames-fix3 => 14 of 14 OK",
+    "HEAVY_MIN_AVAIL_MB=1500 PROJECT_GATE_TIMEOUT_SECONDS=10800 MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role phase-acceptance --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/phase-acceptance-aea9451a.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/phase-acceptance-aea9451a.log => exit 1",
+    "git rev-parse HEAD; git status --short; ps process check after gate"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/phase-acceptance-aea9451a.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/phase-acceptance-aea9451a.log"
+  ],
+  "test_strategy_violations": [
+    "PA-2: The mutation closure claim exceeds the assertion evidence."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Both UX routes complete 13 words, but tests/apk3d/i18n.test.ts:228 reports new catalog scan failures."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The card test fails first and passes after the fix, but the M19 and M23 logs fail only on elapsed time."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status confirms the product paths belong to the chapel and its shared dependencies."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The frame hashes and test counts verify, but the mutation record and failure classification exceed their proof."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": false, "score": 3, "evidence": "Review A F13 correctly identifies wall-time failures, but the fresh i18n test identifies an additional blocking regression."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Both renderers use the same overlay with textContent and the explicit qc=1 hook guard."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The current UX record and fix3 frame hashes support the route and layout verdict."},
+    {"reviewer_role": "adversarial", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": false, "score": 1, "evidence": "The raw role gate log lines 60-84 identifies the new Paladin overlay as the i18n failure, contrary to the pre-existing classification."}
+  ]
+}

@@ -1,0 +1,7 @@
+Green closeout prep (2026-12-03)
+merge 7da80a53 (one conflict: measure/generated/status.md, theirs); facts 03a427b3; doctor exit 1 with three known errors; unit 297; apk3d 555; tsc 53/0; fix3-card 53.86 s, 3d-play-b 85.01 s, 2d-play-b 52.15 s.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+handoff: Closeout prep done on game-paladin-views; not merged into master. Doctor shows only the three known errors.
+END_MEASURE_AGENT_RESULT

@@ -23,11 +23,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-- [~] **Track: Rebuild Paladin's Twin Soul as a chapel shooter**
-  *Link: [./tracks/game_paladins_twin_soul_rebuild_20261029/](./tracks/game_paladins_twin_soul_rebuild_20261029/)*
-  *Reopened 2026-12-02 (PM order: after the Workbooks card); Phase 2 views open.*
-  *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; second.*
-
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
@@ -330,6 +325,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
 - [x] 2D look and lobby parity: the six heroes, the chosen look, and the still selector backdrop, completed 2026-12-03. The twenty `shownHero` games list six heroes and their preset sheets, the 2D views wear the chosen look, and the no-WebGL2 selector shows a still pack backdrop behind the complete selector DOM. The final acceptance at `c8c02e62` passed all four spec criteria, and the adversarial round killed the mutations M1 to M19 with M15 recorded as a substitution. The plan holds 16 done tasks, each with a commit SHA. The open limits are TD-70 to TD-77: the Potion Rush portrait frame, the accessibility tree, the missing-pack gate, the skin-colour-only champion look, the mid-red gate exception, the role-gate timeout crash, the doctor lifecycle error, and the worktree-only suite failures. The track moves to the archive.
   *Link: [./archive/game_2d_parity_20260928/](./archive/game_2d_parity_20260928/)*
   *Complete 2D look and lobby parity*
+- [x] Rebuild Paladin's Twin Soul as a chapel shooter, completed 2026-12-04. Final acceptance passed at 549d874c with both phases accepted. The chapel scene ships with one rules core and a 3D and a 2D view. The open findings moved to debt TD-78 and TD-79; the Phase 1 finding RA-PT-3 closed at TD-80 in the debt archive.
+  *Link: [./archive/game_paladins_twin_soul_rebuild_20261029/](./archive/game_paladins_twin_soul_rebuild_20261029/)*
+  *Rebuild Paladin's Twin Soul as a shooter in a haunted chapel with its own scene, off the Monster Encounters battle stage and without the battle monsters, with one rules core and a 3D and a 2D view*
 
 - [x] Test drift on master: every failure named, Forge causes fixed, and other owners recorded, completed 2026-11-30. The baseline held 9 failed files and 27 failed tests; the final full suite had 0 failed tests, 3761 passed and 38 skipped of 3799. The fix commits are 4b1b7337 (runner path), 762650a8 (tree hash scope and the two new Quest shelves), and 23d08a5f (named skips and debt rows). Workbooks owns TD-40 (picture list v7, commit 95043edc); the handoff owner owns TD-69 (cover brief moved to _old). TD-54 stays open with an inspection note. No final acceptance role ran (light lane).
   *Link: [./archive/test_drift_master_20261130/](./archive/test_drift_master_20261130/)*

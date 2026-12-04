@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "c64aedd39a179e30da8256694bd4910e7bc95009",
+  "role_base_sha": "c64aedd39a179e30da8256694bd4910e7bc95009",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "21520f31ec0089cf22b60e50c1625d1cd19f3b56",
+  "status": "pass",
+  "summary": "A-R10-1 and C-R10-1 are fixed. The compact breakpoint moves from max-width 359px to max-width 374px, so every width where the one-row status bar does not fit uses the two-row grid and the one-row layout stays from 375 px up.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The live probe green-r14-status-probe.mjs measures the one-row status bar at 355 px of content in the start state and in the settled state: the Sound button ends at x=365. The bar keeps a 10 px inset on each side, so the one-row bar needs a 375 px viewport to sit inside the bar.",
+    "The targeted pin tests/games/magic-defense/views-compact-boundary.test.ts fails before the fix at 360 px and 361 px and passes after the fix.",
+    "The ADV-V7 regression tests/games/magic-defense/views-adversarial-compact.test.ts passes.",
+    "The selected VIEW_TEST_COMMAND and the wider tests/apk3d tests/games tests/old-browser tests/host suite exit 0.",
+    "The type check shows the 51 baseline diagnostics and 0 owned diagnostics.",
+    "The QC bot exits 0 for the 3D view and for the 2D view at 390x844, 844x390 and 1280x720, and the QC probe exits 0 at 360x640 and 320x480 in both views.",
+    "The isolation probe shows the Magic Defense layer reads overflow clip and the Monster Encounters layer reads overflow visible."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-compact-boundary.test.ts --maxWorkers=1' (exit 1 before the fix, exit 0 after)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' (exit 0)",
+    "node_modules/.bin/prettier --check src/games/magic-defense/view/magic-defense.css (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 51 baseline diagnostics, 0 owned)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node --import tsx scripts/apk3d-shot.ts both --game magic-defense' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node --import tsx scripts/apk3d-shot.ts both --game magic-defense --2d' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/runs/game_magic_defense_rebuild_20261029/green-r14-status-probe.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/runs/game_magic_defense_rebuild_20261029/green-r14-qc-probe.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/runs/game_magic_defense_rebuild_20261029/green-r14-frames.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/runs/game_magic_defense_rebuild_20261029/probe-regress-r11.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/runs/game_magic_defense_rebuild_20261029/probe-isolation-r12.mjs' (exit 0)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/magic-defense.css",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

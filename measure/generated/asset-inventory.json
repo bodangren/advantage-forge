@@ -9625,9 +9625,9 @@
     }
   ],
   "asset_source_coverage": {
-    "listed": 1126,
+    "listed": 1127,
     "catalog_matched": 809,
-    "off_catalog": 317
+    "off_catalog": 318
   },
   "asset_sources": [
     {
@@ -15445,6 +15445,11 @@
       ]
     },
     {
+      "id": "soul",
+      "source_path": "assets/soul.ts",
+      "catalog_source_ids": []
+    },
+    {
       "id": "sparrow",
       "source_path": "assets/sparrow.ts",
       "catalog_source_ids": [
@@ -18810,11 +18815,35 @@
       "source_present": true
     },
     {
+      "source_path": "src/games/magic-defense/view/layout.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/magic-defense/view/meaning-rail.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/magic-defense/view/scene.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/magic-defense/view/tag-layout.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/games/magic-defense/view2d/game.ts",
       "source_present": true
     },
     {
       "source_path": "src/games/magic-defense/view2d/projection.gen.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/magic-defense/view2d/scene2d.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/magic-defense/view2d/turn-cover.ts",
       "source_present": true
     },
     {
@@ -18914,7 +18943,19 @@
       "source_present": true
     },
     {
-      "source_path": "src/games/paladins-twin-soul/view/hud.ts",
+      "source_path": "src/games/paladins-twin-soul/view/layout.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/paladins-twin-soul/view/overlay.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/paladins-twin-soul/view/scene-layout.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/paladins-twin-soul/view/scene.ts",
       "source_present": true
     },
     {
@@ -18923,6 +18964,10 @@
     },
     {
       "source_path": "src/games/paladins-twin-soul/view2d/projection.gen.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/paladins-twin-soul/view2d/scene2d.ts",
       "source_present": true
     },
     {
@@ -19830,6 +19875,11 @@
       "source_present": true
     },
     {
+      "id": "1.0",
+      "source_path": "demo/public/packs/chapel/1.0.0/pack.json",
+      "source_present": true
+    },
+    {
       "id": "1.1",
       "source_path": "demo/public/packs/dungeon-monsters/1.1.0/pack.json",
       "source_present": true
@@ -19851,7 +19901,12 @@
     },
     {
       "id": "1.0",
-      "source_path": "demo/public/packs/library-furniture/1.0.1/pack.json",
+      "source_path": "demo/public/packs/library-furniture/1.0.2/pack.json",
+      "source_present": true
+    },
+    {
+      "id": "1.0",
+      "source_path": "demo/public/packs/missile-defense/1.0.0/pack.json",
       "source_present": true
     },
     {

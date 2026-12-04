@@ -1,0 +1,80 @@
+Red role, Phase 2: Views, 2026-12-03.
+Model: minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+Repo: /home/daniebo/Desktop/forge-worktrees/paladin-views, branch game-paladin-views.
+Phase base and role base: d724661f709a38c3c4cb6f61661a340e045cd5e8.
+The phase base is the merge that stacks the Paladin views on the shared kit of game-md-views.
+It answers strategy finding P0-1. HEAD at the start of the role was the same value.
+
+Failing-first runs, all through heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500.
+Logs: red-p2-unit-1.log, red-p2-browser-3d-layout.log, red-p2-browser-2d-layout.log,
+red-p2-browser-3d-play.log, red-p2-browser-2d-play.log, red-p2-packs.log, red-p2-tsc.log.
+
+Command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --exclude "**/*.browser.test.ts" --maxWorkers=1
+Exit code: 1. Test files: 4 failed, 6 passed. Tests: 21 failed, 222 passed, 243 total. Duration 2.74 s.
+Every failure is an AssertionError. No suite failed to load. No TypeError. No collection error.
+
+Command: timeout -k 10 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts --maxWorkers=1
+Exit code: 1. Tests: 8 failed, 8 total. Duration 168.86 s. Every failure is an AssertionError.
+Command: timeout -k 10 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts --maxWorkers=1
+Exit code: 1. Tests: 8 failed, 8 total. Duration 133.87 s. Every failure is an AssertionError.
+Command: timeout -k 10 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/views-3d-play.browser.test.ts --maxWorkers=1
+Exit code: 1. Tests: 6 failed, 6 total. Duration 109.99 s. Every failure is an AssertionError.
+Command: timeout -k 10 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/views-2d-play.browser.test.ts --maxWorkers=1
+Exit code: 1. Tests: 6 failed, 6 total. Duration 132.05 s. Every failure is an AssertionError.
+
+Command: timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/apk3d/imports.test.ts tests/games/shared/battle.test.ts --maxWorkers=1
+Exit code: 1. Tests: 2 failed, 116 passed, 118 total. Both failures are AssertionError.
+
+Command: timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit
+Exit code: 2. Total errors: 53. Owned errors: 0. The total equals the baseline of strategy section 19.
+
+Row V15 passes at Red. It checks the teardown helper and the source of the four browser files,
+which Red wrote. Its mutation is P2-M24: a helper that skips Stage3D.pause() breaks the step order.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: d724661f709a38c3c4cb6f61661a340e045cd5e8
+head: 0888065b
+commits: 3ad090da, 0888065b
+tests_run: unit-only command of strategy section 18, exit 1, 21 failed, 222 passed, 243 total, every failure an AssertionError; views-3d-layout.browser.test.ts alone, exit 1, 8 failed, 168.86 s; views-2d-layout.browser.test.ts alone, exit 1, 8 failed, 133.87 s; views-3d-play.browser.test.ts alone, exit 1, 6 failed, 109.99 s; views-2d-play.browser.test.ts alone, exit 1, 6 failed, 132.05 s; packs and budget command, exit 1, 2 failed, 116 passed; TYPE_CHECK_COMMAND, exit 2, Total errors 53, Owned errors 0
+files_changed: tests/games/paladins-twin-soul/{layout-spec,live-geometry,browser-harness,browser-teardown,stress-stories,views-zone}.ts; tests/games/paladins-twin-soul/{scene,views-layout,views-qc,views-browser-teardown}.test.ts; tests/games/paladins-twin-soul/views-{2d,3d}-{layout,play}.browser.test.ts; tests/games/paladins-twin-soul/manifest.test.ts; tests/games/shared/battle.test.ts; tests/apk3d/pack-bindings.test.ts; measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md
+plan_updates: copied strategy section 13 (layout spec with numbers) and section 20 (round plan, late-finding rule, spec freeze, fallbacks F1 and F2) under the Phase 2 heading; extended the Red task owned paths to the section 16 files plus the two shared test files; recorded the phase base, the mockup read and c2 model list, the six reverted Phase 1 files, the failing-first table, row V15 pass at Red with P2-M24, and the 168.86 s note for Green
+known_failures: none beyond the intended Red failures; the unit suite fails on V2 (4), V1 (1), V5 (5), V14 (1), V4 (4), V13 (6); the browser suites fail on the 28 cases of V6, V7, V8, V9, V10, V11, and V12; the packs command fails on the V3 load row and the Paladin model row
+handoff: Green builds view/layout.ts, view/scene.ts, view2d/scene2d.ts, the manifest, the 2D pack and the scene, then runs Gate B. The Red contract names are in the header of tests/games/paladins-twin-soul/scene.test.ts: computeLayout, SCENE_LAYOUT, SCENE_MODELS, buildScene, SHADE_MODEL, shadeActor, the window.__apk3dGame.test and window.__apk3dView2d hooks with state, dispatch, busy, and scene, and the DOM names button[data-shade-id], data-shade-state, data-control, and data-prompt. The c2 model list is avatar-base, specter, wraith, ghost, wall, floor, pillar, arch, stained-glass-window, torch-sconce, candle-cluster, altar. PALADIN_HEAD_M is 1 world meter and the camera pitch stays between 0 and 35 degrees. The 3D layout file ran 168.86 s, above the 150 s soft budget of strategy section 15 rule 8; the cause is the old five-pack manifest that every case mounts, so Green re-measures with the chapel manifest.
+dispositions: none
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: d724661f709a38c3c4cb6f61661a340e045cd5e8
+head: c6cd2e19
+commits: b316eb91, c6cd2e19
+tests_run: unit-only command of strategy section 18, exit 1, 21 failed, 222 passed, 243 total, every failure an AssertionError for missing implementation (view/layout.ts, view/scene.ts, view2d/scene2d.ts, manifest, QC player), no TypeError, no load failure; views-3d-layout.browser.test.ts alone, exit 1, 8 failed, all AssertionError chapel-scene-hook-missing; views-2d-layout.browser.test.ts alone, exit 1, 8 failed, same; views-3d-play.browser.test.ts alone, exit 1, 6 failed, same; views-2d-play.browser.test.ts alone, exit 1, 6 failed, same
+files_changed: tests/games/paladins-twin-soul/views-layout.test.ts (C1 vertical bands), tests/games/paladins-twin-soul/browser-harness.ts (C2 onStarted hook, C3 canvas selector), tests/games/paladins-twin-soul/views-3d-play.browser.test.ts and tests/games/paladins-twin-soul/views-2d-play.browser.test.ts (C2 post-Start request window plus no-old-battle-model rule), tests/games/paladins-twin-soul/views-zone.ts, tests/games/paladins-twin-soul/browser-teardown.ts, tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts, tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts (C3 .game-layer.on and .game-layer canvas); measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md
+plan_updates: new Red r2 correction task (C1, C2, C3, test commit b316eb91, per-file evidence); C1 replaces the area-tile assertion with the vertical-band check and notes plan.md spec already describes bands; C2 records the onStarted hook and the kept game-loads rule; C3 records the real host selectors; failing-first table for all five commands
+known_failures: the intended Red failures only: unit V2 (4), V1 (1), V5 (5), V14 (1), V4 (4), V13 (6); browser V6, V7, V8 (16), V9, V10, V11, V12 (12), every one an AssertionError for the missing scene hook; V12 avatar tests fail at requireScene before the request-window assertions
+handoff: Green builds view/layout.ts (vertical bands, card max width min(W-16,560) centered), view/scene.ts, view2d/scene2d.ts, the manifest, the 2D pack and the scene, then runs Gate B. The request-window rule: game .glb loads happen after the briefing Start click; the lobby preset heroes at boot are out of scope for V12. Canvas selectors: 3D canvas.stage, 2D .game-layer canvas; mount flag .game-layer.on.
+dispositions: none
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: d724661f709a38c3c4cb6f61661a340e045cd5e8
+head: fc8bbfedc8cabf12218d86c99da35d71c4dd4426
+commits: c88cea35, fc8bbfed
+tests_run: unit-only command of strategy section 18, exit 0, 10 files passed, 243 passed; views-3d-layout.browser.test.ts alone, exit 0, 8 passed, 270.21 s; views-2d-layout.browser.test.ts alone, exit 0, 8 passed, 201.45 s; views-3d-play.browser.test.ts alone, exit 0, 6 passed, 292.04 s; views-2d-play.browser.test.ts alone, exit 0, 6 passed, 171.47 s; all proved against Green implementation c1aa437a at role base 8283053423077cc58f97b258c4d8d28b80ba8cb6
+files_changed: tests/games/paladins-twin-soul/views-zone.ts (C4 Node-side layoutRects), tests/games/paladins-twin-soul/views-3d-play.browser.test.ts and tests/games/paladins-twin-soul/views-2d-play.browser.test.ts (C5 viewports, C6 Tab start, C7 2D filter), tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts and tests/games/paladins-twin-soul/views-2d-layout.browser.test.ts (C5 chain E); measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md
+plan_updates: new Red r3 correction task (C4-C7, test commit c88cea35, per-file results); no spec wording change; gate skipped with reason
+known_failures: none; no test defect and no implementation defect remains in Gate B
+handoff: Green reruns Gate B (four browser files) plus unit-only, packs, tsc, and the QC run, then flips the two view tasks; no Red work is left
+dispositions: none
+END_MEASURE_AGENT_RESULT

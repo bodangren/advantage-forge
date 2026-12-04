@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "audited_head_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "pass",
+  "summary": "Both renderers completed all 13 words through touch input and reached identical results. The layout, rotation cover, soul flight, and 2D avatar meet the reviewed requirements. Two observations remain non-blocking debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "UX-F1 [Nit] ux-browser-review: The HUD shows two fractions without descriptive labels in both renderers. view/overlay.ts:122-133 displays progress and a star symbol with the soul count. The accessibility snapshots expose only 1/13 and ✦ 0/13. The counts are correct, but their purpose is less clear to a student. Late finding: tech debt, not a wrong result.",
+    "UX-F2 [Nit] ux-browser-review: Both start screenshots show a blank page immediately after Start, before the game becomes visible. The 2D avatar also shows a temporary neutral silhouette before the supplied wizard appears. The mount completes without error. Add visible and accessible progress during the shared host load. Late finding: tech debt, not a wrong result."
+  ],
+  "evidence": [
+    "HEAD at entry is aea9451a37468a0d0a9f238cbae7eaac55cbb745. The tracked worktree is clean.",
+    "Read the track index, metadata, spec, Phase 2 plan, strategy and the four earlier review results. The exact phase diff changes both renderers, the shared overlay, the layout, the assets and the packs.",
+    "The difference from 8e80aea8 to HEAD contains test and plan changes only. The prior findings A-F5, A-F6, A-F10, A-F11, C-F6 and C-F7 remain recorded debt.",
+    "Read two earlier Green frames at 390x844 and 1280x720. They show the full paladin above the card, readable Thai text, and seven distinct souls in the wide frame. These are supplemental, not new browser evidence.",
+    "The project gate file has no PROJECT_DEV_URL. The real Vite servers used http://127.0.0.1:37019/ (2D), http://127.0.0.1:35935/ (3D), and http://127.0.0.1:38129/ (2D without QC). Each server stopped after its run.",
+    "Read both renderers at all three required viewports. The chapel backdrop, formation, HUD and Thai card have distinct zones. At 390x844 and 1280x720, the full wizard stands above the card after its figure loads.",
+    "Live DOM at both playable sizes and in both renderers: all six native shade buttons and both HUD controls measure 44 by 44 CSS px. English tags measure 15 px. Thai text measures 18.4 px. Each card measures 76 px high, with equal scroll and client heights. Its width is 374 px on the phone and 560 px on the wide screen. No clipping or overlap appears in the captured frames.",
+    "The 844x390 cover fills the viewport in both renderers. The accessibility tree contains only the named rotation dialog. A real touch and Tab/Enter leave the state unchanged. The preserved wave resumes.",
+    "Both runs use touch with seed 7 and the Pip Is Brave fixture. A wrong tap on feeling decreases courage from 5 to 4, disables that shade and keeps the same meaning. The retry note appears.",
+    "A correct tap on comes near releases the first soul in both renderers. The 2D flight has 82 sampled frames; the center moves from (312,369.28) to (119.66,632.75) in scene pixels. The 3D flight has 30 sampled frames; the center moves from (0.8513,1.2617,-0.6) to (-0.3743,0.6355,2.1890) in world units. Each last sample equals the landed slot. The screenshots show the release popup and the distinct landed souls.",
+    "Both runs free all 13 souls and reach victory. Both results show 12 XP, 92% first-try accuracy, and only comes near under Practice these again. All 13 answer labels are readable. Diagnostics and page or console errors are empty.",
+    "The 2D hook reports figure:wizard and fallback:false. The no-QC production-story mount shows the same wizard after a 1.5 s wait, without either cartridge global. The accessible focus ring appears on bat after two Tabs. Enter fades bat, lowers courage from 5 to 4, and shows the retry note.",
+    "The loading screenshots show the transition before the scene loads. There is no empty game state in the successful runs. No asset failure was injected. The observed neutral figure is temporary and the supplied avatar appears.",
+    "All three browser runs report renderer:null, game:false, phaserCanvas:false, paused:true at teardown. Each Chromium and Vite server closed. The process check shows no audit browser or server. HEAD is still aea9451a37468a0d0a9f238cbae7eaac55cbb745; both tracked diffs are empty.",
+    "The UX role gate exits 0. It uses the actual 3D demo URL via PROJECT_DEV_URL. This role gate does not check the open PM report task. HEAD remains unchanged after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-only d724661f..HEAD; git diff --stat 8e80aea8..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs phaser' (exit 0; 13 waves; no errors)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs three' (exit 0; 13 waves; no errors)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs phaser keyboard' (exit 0; actual no-QC keyboard strike)",
+    "Read screenshots and accessibility snapshots; git rev-parse HEAD; git status --short; git diff --name-only; git diff --cached --name-only; ps -eo pid,ppid,args",
+    "PROJECT_DEV_URL=http://127.0.0.1:35935/ python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role ux-browser-review --track game_paladins_twin_soul_rebuild_20261029 --phase 'Phase 2: Views' --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-aea9451a.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-aea9451a.log (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-aea9451a.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-aea9451a.log",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-390x844.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-844x390-cover.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-1280x720.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-390x844.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-844x390-cover.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-1280x720.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-wrong.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-wrong.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-soul-release.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-soul-release.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-soul-landed.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-soul-landed.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-three-souls.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-three-souls.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-results.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-results.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-no-qc-settled.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-keyboard-focus.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-keyboard-strike.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-start.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-start.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-390x844.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-844x390-cover.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-1280x720.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-390x844.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-844x390-cover.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-1280x720.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-wrong.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-wrong.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-results.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-results.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-keyboard-focus.ax.txt"
+    ],
+    "interactions": [
+      "Real touch in both renderers: rotate cover tap and Tab/Enter preserve the full state; wrong feeling strike costs one courage and disables the shade; right comes near strike frees a soul; 13 correct strikes reach victory.",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/phaser-flight.json (82 sampled positions and final slot)",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a/three-flight.json (30 sampled positions and final slot)",
+      "No-QC Phaser: Tab, Tab, Enter on bat changed courage from 5 to 4; the game displayed the faded shade and retry note. The wizard figure showed after load."
+    ]
+  }
+}

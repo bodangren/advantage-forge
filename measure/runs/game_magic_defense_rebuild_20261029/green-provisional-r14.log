@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none yet (implementation not started)
+tests_run: none yet (provisional log written before the Red rerun)
+files_changed: none yet
+plan_updates: none yet (the open [~] Green task "Move the compact breakpoint so every width keeps all controls inside the viewport" stays [~])
+known_failures: the compact boundary pin fails at 360 px and 361 px (Sound right edge 365 > viewport width) per the Red commit c64aedd3
+handoff: Green r14 measures the one-row status bar width with a live probe, moves the two-row breakpoint in src/games/magic-defense/view/magic-defense.css so every width where the one-row bar does not fit uses the two-row layout, keeps the one-row layout where it fits, and leaves the shared kit CSS and every committed Red test unchanged. Routed findings: A-R10-1 and C-R10-1 are the same blocker. C-R10-2 (the 320 px DOM order against the row order) and C-R10-3 (one Thai tag clipped after a live resize to 390x844) are out of scope as debt; C-R10-3 is recorded in the plan as DEBT-R10-THAI-RESIZE.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,41 @@
+A8
+exit 1
+failed 1 passed 197
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > firstTry, wordId of a fade, points, twins, and the evidence agree after retries
+
+--- tail ---
+
+ RUN  v4.1.10 /tmp/opencode/pts-adv
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts (45 tests | 1 failed) 633ms
+     × firstTry, wordId of a fade, points, twins, and the evidence agree after retries 12ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 197 passed (198)
+   Start at  15:04:46
+   Duration  4.06s (transform 545ms, setup 0ms, import 1.75s, tests 1.03s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > firstTry, wordId of a fade, points, twins, and the evidence agree after retries
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:502:29
+    500|     expect(freed.map((e) => e.twins)).toEqual([1, 2, 3, 4]);
+    501|     expect(freed.map((e) => e.points)).toEqual([100, 100, 100, 100]);
+    502|     expect(sim.state.score).toBe(freed.reduce((sum, e) => sum + e.poin…
+       |                             ^
+    503|     expect(sim.state.score).toBe(100 * sim.state.twins);
+    504|     const evidence = evidenceOf(sim.state, { id: STORY.id, level: STOR…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

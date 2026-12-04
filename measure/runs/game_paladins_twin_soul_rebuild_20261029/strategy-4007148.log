@@ -1,0 +1,35 @@
+MEASURE_AGENT_RESULT
+status: complete
+role: measure-strategy
+track: game_paladins_twin_soul_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+role_base_sha: bc75ba0ab2b0a916e8838c734feb98f4d3d37e7d
+strategy_commit: 4007148a8794c33992c218f84a2f99e6aacef6fe
+phase_base_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe (capture this value now, before the Red task starts)
+files_committed: measure/tracks/game_paladins_twin_soul_rebuild_20261029/test-strategy.md (explicit path, 1 file)
+summary: |
+  The strategy gives 15 risk-ranked Phase 1 rows (T1 to T15) with 45 named mutations (M1 to M45).
+  It quotes the gate commands of plan.md exactly. It gives default event and export names for Red and Green.
+  It gives the Red rules, the guardrails, the review applicability, the anti-pattern coverage, and a Phase 2 outline.
+  Phase risk: P1 medium, P2 high.
+type_check_baseline: |
+  Command: TYPE_CHECK_COMMAND, run once, HEAD dde11f04, working tree with edits of other sessions.
+  Exit code: 2. Total errors: 31. Owned errors: 0.
+  Error files: assets/airship.ts, rowboat.ts, plank.ts, mushroom-cap.ts, waterskin.ts, longship.ts,
+  merchant-cart.ts, wool.ts, tests/part.test.ts. Lock wait: under 600 s.
+pre_red_test_baseline: |
+  Command: RED_TEST_COMMAND on the old tests. Exit code: 0. Test files passed: 5. Tests passed: 88. Tests failed: 0.
+reviews_phase1: |
+  Review A: yes. Review B (security): no. Review C (UX and API): yes, short.
+  Adversarial testing: yes (M1 to M45 after Green). UX browser review: no (no browser surface in Phase 1).
+findings: |
+  - measure/anti-patterns.md is not in this repository. The strategy used /home/daniebo/Desktop/advantage-pr/measure/anti-patterns.md (A1 to A10).
+  - tests/games/shared/battle.test.ts lists this game in STAGE_GAMES. Phase 2 must update it. It is outside the owned paths.
+  - The core event `captured` carries the captor id. The default keeps it in the core and keeps it out of the driver ask payload.
+handoff: |
+  Questions for the PM to ask Daniel. Defaults apply now and are test rows marked "assumption".
+  Q1 (T4): after a wrong strike, which shade dives? Default (a): a standing shade from a seeded order, the captor included; courage -1; the shade returns to its place. (b) only decoys; (c) the faded shade.
+  Q2 (T6, T10): does any view mark the captor before a right strike? Default (a): no mark; the captor shares its kind with other shades. (b) a visible mark.
+  Q3 (T5): how does a shade get its kind? Default (a): a balanced seeded order (each kind twice in a wave of six). (b) one kind per wave; (c) one kind per word.
+  Orchestrator: assign tests/games/shared/battle.test.ts to Phase 2 before its Red task.
+END_MEASURE_AGENT_RESULT

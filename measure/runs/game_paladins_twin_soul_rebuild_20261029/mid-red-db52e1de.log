@@ -1,0 +1,78 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+baseline_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe
+phase_base_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe
+role_base_sha: 45d96193c254dda63bb870f800cce912531c5596
+head_sha: db52e1de59de4cfcc24f210d6a47e5a5163854e6
+models:
+  - this role: deepseek/deepseek-flash#high (measure-mid-red)
+  - earlier Red commits of this phase: claude-code/claude-opus-5-5[1m]#high
+  - earlier Green commits of this phase: openai/gpt-6.1-sol#high
+commits:
+  - cb6609a6 test(games): bound the wave loops of the Paladin's Twin Soul rules test (Review A RA-PT-1, RA-PT-4) (rules.test.ts only)
+  - db52e1de docs(measure): record the Review A r2 Red evidence for the Paladin's Twin Soul rules core (plan.md only)
+files:
+  - tests/games/paladins-twin-soul/rules.test.ts
+  - measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/sim-mutant.ts (untracked probe, not committed)
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/index-mutant.ts (untracked probe, not committed)
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/vitest.config.ts (untracked probe, not committed)
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/vitest-control.config.ts (untracked probe, not committed)
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/probe-run-r2.log (untracked)
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/mid-red-r2-provisional.log (untracked)
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/mid-red-db52e1de.log (this file, untracked)
+production_source_changed: none (git diff 45d96193..HEAD -- src/ is empty)
+findings_closed:
+  - RA-PT-1 (blocking, tests/games/paladins-twin-soul/rules.test.ts:265): the T4 lone-captor loop has a limit of 10 wrong strikes. At the limit the row throws an error that names M9.
+  - RA-PT-4 (low, tests/games/paladins-twin-soul/rules.test.ts:195): the T2 victory loop has a limit of SHORT_STORY.vocabulary.length + 5 right strikes. At the limit the row throws an error that names the phase.
+tests_run:
+  - id: PROBE_RED (M9 fault, expected fail fast)
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/vitest.config.ts --maxWorkers=1'"
+    log: measure/runs/game_paladins_twin_soul_rebuild_20261029/probe-run-r2.log
+    exit: 1
+    summary: "Test Files  2 failed | 3 passed (5) | Tests  16 failed | 137 passed (153)"
+    duration_s: 4.01
+    timed_out: false
+    red_failed: 16
+    red_passed: 137
+    lock_wait: "lock wait over 600 s appeared once; the tests then ran"
+  - id: PROBE_CONTROL (same alias pattern, real core, expected pass)
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/vitest-control.config.ts --maxWorkers=1'"
+    log: measure/runs/game_paladins_twin_soul_rebuild_20261029/probe-run-r2.log
+    exit: 0
+    summary: "Test Files  5 passed (5) | Tests  153 passed (153)"
+    duration_s: 3.53
+    note: The control proves that the alias reaches the core and that the 16 failures come from the M9 copy.
+  - id: REAL_SUITE (committed tests, real core, expected pass)
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'"
+    log: measure/runs/game_paladins_twin_soul_rebuild_20261029/probe-run-r2.log
+    exit: 0
+    summary: "Test Files  5 passed (5) | Tests  153 passed (153)"
+    duration_s: 3.76
+failing_rows_under_probe:
+  - T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade (rules.test.ts:185)
+  - T3: the bolt fades a wrong shade, a shade dives, and courage falls by one (rules.test.ts:223)
+  - T3: the faded shade stays out for the rest of the wave (rules.test.ts:235)
+  - T4 Q1 seeds 3, 4, 6, 20, 22: a standing shade dives, keeps its place, and stands again (rules.test.ts:252)
+  - T4 Q1 seeds 1, 2, 3, 4, 5: no faded shade dives, and the captor dives when it stands alone (rules.test.ts:287; the bounded loop stops in 1 to 2 ms)
+  - T7: attempts count accepted strikes only (rules.test.ts:356)
+  - T13: a rejected strike gives only strikeRejected and changes nothing (rules.test.ts:462)
+  - T9 driver: a wrong strike plays the bolt, the fade, the dive, and courage 4 (driver.test.ts:139)
+proof_of_alias:
+  - The probe config aliases the three-level-up core index to index-mutant.ts.
+  - The control config keeps the alias pattern and points it at the real index. It exits 0 with 153 passed.
+  - Therefore the alias reaches the core, and the 16 failures are the effect of the M9 copy.
+  - The mutant imports use four levels up, so the alias does not match the probe copies themselves.
+handoff: |
+  Green reruns M9 against the full rules file. Remove the `-t 'T3|T13'` scope at
+  green-mutation-runner.py:109-110. Expect a fast failure with failed rows and a duration near
+  the 4 s of the probe. A 300 s run or exit 124 is a defect of the bounded loops, not a hold.
+  Green then runs GREEN_TEST_COMMAND (expect exit 0, 153 passed) and TYPE_CHECK_COMMAND.
+  No open question for the orchestrator. Defaults stay: the run logs and the probe files stay
+  untracked in measure/runs/.
+  Remaining work of this phase belongs to Green. The next phase, Phase 2, waits for Daniel's
+  look selection.
+END_MEASURE_AGENT_RESULT

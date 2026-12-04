@@ -1,0 +1,7 @@
+Green fix round 2 (2026-12-03), base e94f8ecb
+commit 2aadf2ea3285f616f09ec31f3f845ec7e0032642; seven 3D browser files exit 0; unit 283 passed; tsc 53/0; QC 3D exit 0; frames-fix2 with SHA256.txt.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass_with_open_task
+handoff: Fix round 2 done. The PM-report task stays open for after acceptance.
+END_MEASURE_AGENT_RESULT

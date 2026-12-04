@@ -1,0 +1,20 @@
+shot   /home/daniebo/Desktop/forge-worktrees/paladin-views/out/apk3d-shots/paladins-twin-soul/portrait/01-selector.png
+shot   /home/daniebo/Desktop/forge-worktrees/paladin-views/out/apk3d-shots/paladins-twin-soul/portrait/02-reader.png
+shot   /home/daniebo/Desktop/forge-worktrees/paladin-views/out/apk3d-shots/paladins-twin-soul/portrait/03-reader-gloss.png
+shot   /home/daniebo/Desktop/forge-worktrees/paladin-views/out/apk3d-shots/paladins-twin-soul/portrait/04-briefing.png
+shot   /home/daniebo/Desktop/forge-worktrees/paladin-views/out/apk3d-shots/paladins-twin-soul/portrait/05-chapel.png
+shot   /home/daniebo/Desktop/forge-worktrees/paladin-views/out/apk3d-shots/paladins-twin-soul/portrait/06-wrong-strike.png
+wrong  one wrong shade struck on purpose
+shot   /home/daniebo/Desktop/forge-worktrees/paladin-views/out/apk3d-shots/paladins-twin-soul/portrait/07-failed.png
+errors none
+state  {"renderer":null,"diagnostics":[]}
+/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/apk3d-shot.ts:809
+  if (!wrongDone || !captorDone) throw new Error(`Paladin QC: missing actions (wrong ${wrongDone}, captor ${captorDone})`);
+                                       ^
+
+Error: Paladin QC: missing actions (wrong true, captor false)
+    at playPaladinsTwinSoul (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/apk3d-shot.ts:809:40)
+    at async play (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/apk3d-shot.ts:902:5)
+    at async <anonymous> (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/apk3d-shot.ts:933:119)
+
+Node.js v24.19.0

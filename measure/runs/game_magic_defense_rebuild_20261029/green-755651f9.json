@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "1d3e59950af361367ba56492a85ab698a134860a",
+  "role_base_sha": "1d3e59950af361367ba56492a85ab698a134860a",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "755651f9ad4f79d3f282f035e6baf971ec38c9a3",
+  "status": "pass",
+  "summary": "DEBT-R10-THAI-RESIZE is fixed. The Thai tag of a held missile is re-placed from the layout of the screen as it is, so after every resize or rotation the tag is fully inside the viewport, clear of the HUD controls and of every mage, and equal to the box a fresh mount gives.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Three causes, found with the live probe on the real 3D HUD. First, the tag measured itself where it stood: an absolute box without a width of its own shrinks to the space left to the right of its left edge, so a tag near the right edge was measured 96 px wide while it was drawn 159 px wide, and the narrower half width moved it to the raw screen point, which put the drawn box off the left edge. Second, a tag kept clear of the other tags through the rectangles they had in the frame before, and after a resize those rectangles described a layout the screen no longer had. Third, the keep-out held only the mage that threw the missile, so a meaning of one lane could sit on the body of another lane's mage.",
+    "Before the fix the longest Thai label alternated between style.left 59.2561px with a drawn box of -20.25..138.75 and style.left 300.5px with a drawn box of 252.50..348.50, and the tag element measured 159 px and 96 px in alternating frames at the same viewport of 390x844.",
+    "After the fix the resized page and a fresh mount at 390x844 give the same boxes: the longest label at style.left 89.5px, drawn box 10.00..169.00; the active label at style.left 195px, drawn box 147.00..243.00; the third label at style.left 330.744px, drawn box 282.73..378.73. The values hold 700 ms later.",
+    "The targeted pin tests/games/magic-defense/views-thai-resize.test.ts exits 0 with 3 passed after the fix; the same command at the Red commit exits 1 with 3 failed.",
+    "The selected VIEW_TEST_COMMAND exits 0 with 17 files passed and 327 tests passed. The wider suite tests/apk3d tests/games tests/old-browser tests/host exits 0 with 2847 tests passed and 3 skipped.",
+    "The type check exits 2 with the 51 baseline diagnostics and 0 owned diagnostics. Prettier --check on both changed files exits 0.",
+    "The QC bot exits 0 for the 3D view and for the 2D view, each ending with diagnostics none and errors none at portrait, landscape and touch-landscape.",
+    "Two production files changed: src/games/magic-defense/view/hud.ts and src/games/magic-defense/view/game.ts, because the keep-out of the mages lives in the game view. Both files were committed with lines wider than the printWidth of 110 in the repo prettier config, so prettier --check failed on them at HEAD; this round reformats both with the repo config, so the diff of the two files is larger than the behavioural change.",
+    "The Phase 1 core, src/apk3d/hud/hud.css, the shared battle stage, the other games, the breakpoint and clip rules of magic-defense.css and every committed Red test are unchanged."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-thai-resize.test.ts --maxWorkers=1' (exit 1 with 3 failed before the fix, exit 0 with 3 passed after the fix)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0, 327 tests passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' (exit 0, 2847 tests passed, 3 skipped)",
+    "node_modules/.bin/prettier --check src/games/magic-defense/view/hud.ts src/games/magic-defense/view/game.ts (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 51 baseline diagnostics, 0 owned)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node --import tsx scripts/apk3d-shot.ts both --game magic-defense' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node --import tsx scripts/apk3d-shot.ts both --game magic-defense --2d' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node measure/runs/game_magic_defense_rebuild_20261029/probe-thai-resize-r15.mjs' (exit 0)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role jr-green --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 1d3e59950af361367ba56492a85ab698a134860a --result-file measure/runs/game_magic_defense_rebuild_20261029/green-755651f9.json --log-file measure/runs/game_magic_defense_rebuild_20261029/green-755651f9.log (exit 1, the one expected failure is the open PM-report task)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/game.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

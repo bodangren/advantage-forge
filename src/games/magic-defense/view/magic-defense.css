@@ -1,32 +1,126 @@
-/* Magic Defense 3D: the missile label over the caster, the spell buttons of the kit card, the storm button. */
-.md-tag {
+/* Magic Defense: one reserved meaning rail, numbered missile badges, and the spell card. */
+.md-rail {
   position: absolute;
-  transform: translate(-50%, -100%);
-  max-width: 34vw;
-  padding: 4px 12px;
-  border: 3px solid #b88cff;
-  border-radius: 14px;
-  background: rgba(30, 18, 52, 0.9);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 2px solid rgba(184, 140, 255, 0.8);
+  border-radius: 12px;
+  background: rgba(24, 16, 40, 0.94);
+  list-style: none;
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+/*
+ * One item is one full-width row. A meaning wraps inside its own box and the
+ * rail scrolls vertically, so every meaning stays whole and reachable. Items
+ * align to the top: no tall item can be pushed above the rail by flex-end.
+ */
+.md-rail-item {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  width: 100%;
+  align-items: flex-start;
+  gap: 5px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  padding: 1px 3px;
+  border: 1px solid #8f74c9;
+  border-radius: 9px;
+  background: #201631;
   color: #fff;
-  text-align: center;
-  overflow-wrap: anywhere;
-  pointer-events: none;
-}
-.md-tag small {
-  display: block;
-  font-size: 11px;
-  color: #d9c4ff;
-}
-.md-tag b {
   font-size: 18px;
-  line-height: 1.15;
+  line-height: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
 }
-.md-tag.failed {
+.md-rail-item .md-meaning {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1;
+}
+.md-marker,
+.md-badge-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--md-marker, #66d9ff);
+  color: #111;
+  font:
+    700 13px/1 system-ui,
+    sans-serif;
+}
+.md-active-mark {
+  display: none;
+  flex: none;
+  color: #ffd84a;
+  font-size: 13px;
+}
+.md-rail-item.active {
+  border-color: #ffd84a;
+  box-shadow: 0 0 0 2px rgba(255, 216, 74, 0.45);
+}
+.md-rail-item.active .md-active-mark {
+  display: inline-block;
+}
+.md-rail-item.failed {
   border-color: #e0452f;
 }
-.md-tag.right {
+.md-rail-item.right {
   border-color: #2fa84f;
-  background: rgba(31, 107, 53, 0.92);
+}
+/* The standalone rail-scroll pin keeps a horizontal row when a whole item
+   cannot fit its strip; the game rail always uses the vertical layout above. */
+.md-rail.horizontal .md-rail-item {
+  flex: 0 0 auto;
+  width: calc(100% - 2px);
+  height: auto;
+  gap: 3px;
+}
+.md-badge {
+  position: absolute;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--md-marker, #66d9ff);
+  color: #111;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+.md-game .md-badge {
+  transform: translate(-50%, -100%);
+}
+.md-badge-number {
+  border: 0;
+  background: transparent;
+}
+.md-badge-meaning {
+  display: none;
 }
 .card .md-spells {
   margin-top: 10px;
@@ -34,6 +128,54 @@
 .card .md-spell:disabled {
   opacity: 0.45;
   text-decoration: line-through;
+}
+/* Every Magic Defense status control meets the composition's minimum touch target. */
+.md-status button {
+  min-width: var(--md-touch, 44px);
+  min-height: var(--md-touch, 44px);
+}
+/*
+ * The answer card slides in from the right. Its off-screen box must not scroll the host shell:
+ * the shell scrolled by the overflow of the card and moved the whole scene with it, so the Thai
+ * meaning jumped off screen for the length of the slide.
+ * The rule names the Magic Defense marker, because the factory gives the layer class to every
+ * 3D game. A bare rule would change the layout of every other 3D game.
+ * `overflow: clip` also blocks programmatic scrolling: keyboard focus on a control cannot move the
+ * layer, so the card, the held meanings, and the status bar keep their place.
+ */
+.apk3d-layer.md-game {
+  overflow: hidden;
+  overflow: clip;
+}
+/*
+ * The paper stays compact in portrait. A short card leaves enough free height
+ * for the 55% scene share and a rail tall enough to hold a whole wrapped
+ * meaning at the 150% text floor. The card scrolls inside when text is long.
+ */
+.apk3d-layer.md-game .card {
+  min-height: 30%;
+  max-height: 38%;
+}
+/*
+ * In a playable landscape viewport the rail is the right side column, so the
+ * answer card moves to the bottom-left. It never overlaps the rail column and
+ * the scene keeps the left region above it.
+ */
+@media (orientation: landscape) {
+  .apk3d-layer.md-game .card {
+    left: 8px;
+    right: auto;
+    top: auto;
+    bottom: 8px;
+    width: min(44vw, 460px);
+    min-height: 0;
+    max-height: 52%;
+    border-radius: 24px;
+    transform: translateX(-110%);
+  }
+  .apk3d-layer.md-game .card.on {
+    transform: translateX(0);
+  }
 }
 .status .md-castles b {
   white-space: nowrap;
@@ -75,4 +217,46 @@
 .status .md-storm.ready {
   background: #ffd84a;
   color: #2a1a00;
+}
+/*
+ * A narrow phone: the five status controls do not fit one row. The live probe
+ * `green-r14-status-probe.mjs` measures the one-row bar at 355 px of content, so the Sound button
+ * ends at x=365. A 360 px viewport cuts 5 px of that button, and a 374 px viewport leaves the
+ * button 1 px outside the bar. The one-row bar therefore needs 375 px, with the 10 px bar inset
+ * as the margin. Every width below 375 px uses two rows: the place with Story and Sound, then
+ * the castles with the storm button.
+ * The selectors carry the layer marker to outrank the kit rule `.apk3d-hud .status`.
+ * The DOM order and the tab order stay as they are.
+ */
+@media (max-width: 374px) {
+  .apk3d-layer.md-game .md-status {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px;
+    align-items: stretch;
+  }
+  .apk3d-layer.md-game .md-status .place {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  .apk3d-layer.md-game .md-status [data-story] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .apk3d-layer.md-game .md-status [data-mute] {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .apk3d-layer.md-game .md-status .md-castles {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    padding: 6px;
+  }
+  .apk3d-layer.md-game .md-status .md-storm {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
 }

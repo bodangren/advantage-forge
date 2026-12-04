@@ -1,0 +1,44 @@
+A12
+exit 1
+failed 4 passed 194
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > after a fade the captor is neither first nor last by rule: its place stays unpredictable
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the captor place in the payload is not the same place in every ask of a run (later waves too)
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the captor takes at least four places and all three kinds in the first ask of 30 seeds
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the shade ids carry only the wave and the slot, in formation order, with no suffix
+
+--- tail ---
+296|       firstIds.push(String(first.payload.shades[first.captorIndex]!.id…
+    297|     }
+    298|     expect(places.size).toBeGreaterThanOrEqual(4);
+       |                         ^
+    299|     expect(kinds.size).toBe(3);
+    300|     expect(new Set(firstIds).size).toBeGreaterThanOrEqual(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the captor place in the payload is not the same place in every ask of a run (later waves too)
+AssertionError: expected 1 to be greater than or equal to 5
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:314:25
+    312|     }
+    313|     expect(asks).toBe(10 * STORY.vocabulary.length);
+    314|     expect(pooled.size).toBeGreaterThanOrEqual(5);
+       |                         ^
+    315|   });
+    316|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > after a fade the captor is neither first nor last by rule: its place stays unpredictable
+AssertionError: expected 1 to be greater than or equal to 3
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:325:25
+    323|       places.add(retry!.captorIndex);
+    324|     }
+    325|     expect(places.size).toBeGreaterThanOrEqual(3);
+       |                         ^
+    326|   });
+    327|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

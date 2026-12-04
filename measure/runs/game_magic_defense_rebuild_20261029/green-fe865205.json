@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "role_base_sha": "fe865205f3ff145123b736342d80961483abfb8a",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "implementation_sha": "27a3872156baa9dcc4c0fd574a621c10d7dc9399",
+  "plan_evidence_sha": "7e0c1ab2e840045c0959c8963da401600df7c9b8",
+  "previous_log_sha": "7bc16ea88a83868793e14704e5f5c868ebd6eedf",
+  "continuation_plan_sha": "26aaf7d346f4b8f345a32a8d67810cfa2ab0e100",
+  "red_retry_sha": "fe865205f3ff145123b736342d80961483abfb8a",
+  "status": "complete",
+  "summary": "The committed Red retry fixes Set iteration. Implementation 27a3872 now passes the targeted, view, and wide gates. The Green task is complete; the PM-report task remains open by instruction.",
+  "commits": [
+    "27a3872156baa9dcc4c0fd574a621c10d7dc9399",
+    "7e0c1ab2e840045c0959c8963da401600df7c9b8",
+    "7bc16ea88a83868793e14704e5f5c868ebd6eedf",
+    "26aaf7d346f4b8f345a32a8d67810cfa2ab0e100"
+  ],
+  "routed_findings": [
+    "A-R14-TRAY",
+    "C-R14-1",
+    "C-R14-2"
+  ],
+  "dispositions": [
+    "A-R14-TRAY=FIX",
+    "C-R14-1=FIX",
+    "C-R14-2=FIX"
+  ],
+  "gates": [
+    {
+      "name": "TXT collection",
+      "command": "vitest.config.ts include check",
+      "exit_code": 0,
+      "result": "green-r18-tray-fixed-copy.test.ts.txt is NOT_MATCH"
+    },
+    {
+      "name": "targeted",
+      "command": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-tag-contract.test.ts tests/games/magic-defense/views-adversarial-tag-overlap.test.ts tests/games/magic-defense/views-tray.test.ts tests/games/magic-defense/views-association.test.ts --maxWorkers=1'",
+      "exit_code": 0,
+      "test_files": "4 passed",
+      "tests": "41 passed",
+      "duration_seconds": 300.11,
+      "log": "green-fe865205-targeted.log"
+    },
+    {
+      "name": "VIEW_TEST_COMMAND",
+      "command": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'",
+      "exit_code": 0,
+      "test_files": "21 passed",
+      "tests": "368 passed",
+      "duration_seconds": 760.92,
+      "log": "green-fe865205-view-tests.log"
+    },
+    {
+      "name": "wide",
+      "command": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1200 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1'",
+      "exit_code": 0,
+      "test_files": "188 passed, 1 skipped",
+      "tests": "2888 passed, 3 skipped",
+      "duration_seconds": 789.56,
+      "log": "green-fe865205-wide-tests.log"
+    },
+    {
+      "name": "role gate",
+      "command": "measure_interphase_checks.py role-gate --role jr-green",
+      "exit_code": 1,
+      "result": "Only failure: current phase still has 1 non-deferred incomplete tasks (PM report)"
+    }
+  ],
+  "evidence": [
+    "red-fe865205.log: the fixed tray file fails once at Red sources and passes 10 of 10 at Green sources",
+    "green-fe865205-targeted.log: exit 0, 4 files and 41 tests passed",
+    "green-fe865205-view-tests.log: exit 0, 21 files and 368 tests passed",
+    "green-fe865205-wide-tests.log: exit 0, 2888 tests passed and 3 skipped",
+    "vitest.config.ts includes only tests/**/*.test.ts, so the .test.ts.txt copy is not collected",
+    "plan.md task line records implementation commit 27a3872 and status [x]"
+  ],
+  "changed_files": [
+    "src/apk3d/factory/mount.ts",
+    "src/apk3d/factory/types.ts",
+    "src/games/magic-defense/index.ts",
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/tag-layout.ts",
+    "docs/apk-port.md",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "continuation_changed_files": [
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-fe865205.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-fe865205.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-fe865205-targeted.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-fe865205-view-tests.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-fe865205-wide-tests.log"
+  ],
+  "new_production_files": [],
+  "new_test_files": [],
+  "blocked_tasks": [],
+  "known_failures": [
+    "The PM-report task remains [ ] by instruction."
+  ],
+  "reviewer_notes": [
+    "The tray strip height follows the held tags, so the camera shifts by a few pixels when the tallest held tag leaves.",
+    "A visible .md-leader line appears when no nearer spot exists for a floating tag.",
+    "Later-wave tags still lack an inline max-width because tagMaxWidth is cached across waves.",
+    "The kit cover keeps its 0.94 alpha, so the card remains faintly visible behind it.",
+    "The potion-rush touch-landscape QC timeout also occurs at the base commit."
+  ],
+  "role_gate": {
+    "status": "expected_failure",
+    "exit_code": 1,
+    "output": "INFO: no heavy-run wrapper found; running gate commands directly\nFAIL: current phase still has 1 non-deferred incomplete tasks",
+    "reason": "The PM-report task remains [ ] by instruction."
+  },
+  "confidence": "high",
+  "route": "opencode-go/hungerg-free"
+}

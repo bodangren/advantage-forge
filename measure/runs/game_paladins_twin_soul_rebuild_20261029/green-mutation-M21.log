@@ -1,0 +1,164 @@
+Mutation: M21
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/content.ts
++++ b/src/games/paladins-twin-soul/core/content.ts
+@@ -42,5 +42,5 @@
+   });
+   const words = rng.shuffle([target, ...others.slice(0, decoys)]);
+   const kinds = rng.shuffle(words.map((_, i) => SHADE_KINDS[i % SHADE_KINDS.length]!));
+-  return words.map((w, i) => ({ id: `w${wave}s${i + 1}`, wordId: w.id, term: w.term, kind: kinds[i]!, fallen: false }));
++  return words.map((w, i) => ({ id: `w${wave}s${i + 1}`, wordId: w.id, term: w.term, kind: SHADE_KINDS[Math.floor(Math.random() * SHADE_KINDS.length)]!, fallen: false }));
+ }
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 5 failed) 265ms
+     × shades: one captor and distinct decoy terms, seeded 20ms
+     × T5 Q3: the same seed gives the same kinds; over 30 seeds the first-wave kinds differ 3ms
+     × T6 Q2 seed 1: each kind appears twice in every six-shade wave 6ms
+     × T6 Q2 seed 2: each kind appears twice in every six-shade wave 5ms
+     × T6 Q2 seed 3: each kind appears twice in every six-shade wave 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > content (kept rows) > shades: one captor and distinct decoy terms, seeded
+AssertionError: expected [ { id: 'w1s1', …(4) }, …(5) ] to deeply equal [ { id: 'w1s1', …(4) }, …(5) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "fallen": false,
+      "id": "w1s1",
+-     "kind": "wraith",
++     "kind": "specter",
+      "term": "dark",
+      "wordId": "w-dark",
+    },
+    {
+      "fallen": false,
+@@ -14,11 +14,11 @@
+      "wordId": "w-comes-near",
+    },
+    {
+      "fallen": false,
+      "id": "w1s3",
+-     "kind": "specter",
++     "kind": "ghost",
+      "term": "puppy",
+      "wordId": "w-puppy",
+    },
+    {
+      "fallen": false,
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:103:67
+    101|     expect(shades.filter((s) => s.wordId === targets[0]!.id)).toHaveLe…
+    102|     expect(new Set(shades.map((s) => s.term.toLowerCase())).size).toBe…
+    103|     expect(shadesOf(targets, targets[0]!.id, 5, 1, createRng(5))).toEq…
+       |                                                                   ^
+    104|   });
+    105|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3: the same seed gives the same kinds; over 30 seeds the first-wave kinds differ
+AssertionError: expected [ 'ghost', 'ghost', 'wraith', …(3) ] to deeply equal [ 'ghost', 'wraith', 'specter', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "ghost",
++   "ghost",
+    "wraith",
+    "specter",
+-   "ghost",
+    "specter",
+-   "wraith",
++   "ghost",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:315:24
+    313|   it('T5 Q3: the same seed gives the same kinds; over 30 seeds the fir…
+    314|     const kindsOf = (seed: number) => shadesNow(create(seed)).map((s) …
+    315|     expect(kindsOf(9)).toEqual(kindsOf(9));
+       |                        ^
+    316|     expect(kindsOf(9).every((k) => KINDS.includes(k as string))).toBe(…
+    317|     const sequences = new Set(SEEDS.map((seed) => JSON.stringify(kinds…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 1: each kind appears twice in every six-shade wave
+AssertionError: expected [ { id: 'w1s2', …(3) }, …(2) ] to have a length of 2 but got 3
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:339:85
+    337|     expect(waves.length).toBe(STORY.vocabulary.length);
+    338|     for (const w of waves) {
+    339|       for (const kind of KINDS) expect(w.shades.filter((s: Ev) => s.ki…
+       |                                                                                     ^
+    340|     }
+    341|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 2: each kind appears twice in every six-shade wave
+AssertionError: expected [ { id: 'w1s2', …(3) } ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:339:85
+    337|     expect(waves.length).toBe(STORY.vocabulary.length);
+    338|     for (const w of waves) {
+    339|       for (const kind of KINDS) expect(w.shades.filter((s: Ev) => s.ki…
+       |                                                                                     ^
+    340|     }
+    341|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 3: each kind appears twice in every six-shade wave
+AssertionError: expected [ { id: 'w1s1', …(3) }, …(3) ] to have a length of 2 but got 4
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:339:85
+    337|     expect(waves.length).toBe(STORY.vocabulary.length);
+    338|     for (const w of waves) {
+    339|       for (const kind of KINDS) expect(w.shades.filter((s: Ev) => s.ki…
+       |                                                                                     ^
+    340|     }
+    341|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 83 passed (88)
+   Start at  10:41:44
+   Duration  1.35s (transform 578ms, setup 0ms, import 795ms, tests 265ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

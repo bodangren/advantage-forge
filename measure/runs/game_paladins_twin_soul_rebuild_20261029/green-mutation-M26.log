@@ -1,0 +1,94 @@
+Mutation: M26
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -92,7 +92,10 @@
+   const strike = (shadeId: string): TwinSoulEvent[] => {
+     const word = currentTarget();
+     const shade = state.shades.find((s) => s.id === shadeId);
+-    if (!word || !shade || shade.fallen) return [{ type: 'strikeRejected', shade: shadeId }];
++    if (!word || !shade || shade.fallen) {
++      if (word) word.attempts += 1;
++      return [{ type: 'strikeRejected', shade: shadeId }];
++    }
+     const events: TwinSoulEvent[] = [{ type: 'boltFired', shade: shade.id }];
+     word.attempts += 1;
+     if (shade.wordId !== word.id) {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 2 failed) 265ms
+     × T7: attempts count accepted strikes only; dives and rejected strikes do not count 29ms
+     × T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: attempts count accepted strikes only; dives and rejected strikes do not count
+AssertionError: expected { id: 'w-comes-near', …(5) } to match object { attempts: 3, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 3,
++   "attempts": 5,
+    "correctFirstTry": false,
+    "solved": true,
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:363:34
+    361|     expect(ofType([...a, ...b], 'shadeDived')).toHaveLength(2);
+    362|     strike(sim, captorOf(sim).id);
+    363|     expect(sim.state.targets[0]).toMatchObject({ attempts: 3, correctF…
+       |                                  ^
+    364|     strike(sim, captorOf(sim).id);
+    365|     expect(sim.state.targets[1]).toMatchObject({ attempts: 1, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing
+AssertionError: expected { phase: 'playing', …(12) } to deeply equal { phase: 'playing', …(12) }
+
+- Expected
++ Received
+
+@@ -57,11 +57,11 @@
+    },
+    "targetCount": 13,
+    "targetIndex": 0,
+    "targets": [
+      {
+-       "attempts": 1,
++       "attempts": 3,
+        "correctFirstTry": false,
+        "id": "w-brave",
+        "solved": false,
+        "term": "brave",
+        "translation": "กล้าหาญ",
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:464:28
+    462|     expect(types(strike(sim, shade))).toEqual(['strikeRejected']);
+    463|     expect(types(strike(sim, 'nope'))).toEqual(['strikeRejected']);
+    464|     expect(sim.snapshot()).toEqual(before);
+       |                            ^
+    465|   });
+    466| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 86 passed (88)
+   Start at  10:41:54
+   Duration  1.37s (transform 636ms, setup 0ms, import 888ms, tests 265ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

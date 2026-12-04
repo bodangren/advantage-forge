@@ -1,0 +1,29 @@
+Red fix round 1 corrections C8+C9 (2026-12-03), phase_base d724661f709a38c3c4cb6f61661a340e045cd5e8, role_base 03ecf84ee3f699ea6939e29fb08ced952b27b085, HEAD at role start 03ecf84ee3f699ea6939e29fb08ced952b27b085
+C8: views-fix1-qc qc-off cases mounted pip-is-brave (fixture story, needs qc=1) and timed out at page.click. Fixed to demo story mia-is-a-big-bear (host lists it without qc). Oracle unchanged.
+C9: live-geometry.ts worldToCss read m8..m11 (z row) as w. Fixed to m12..m15 (row-major 4x4, view/game.ts rowMajor). Removed unused m8..m11. FLOOR_TOL_PX stays 2.
+Test commit: 925a1d31 (tests alone, explicit paths). No file in src/, scripts/, assets/ changed.
+Per-file evidence, each alone through heavy-run.sh --maxWorkers=1:
+unit-only: exit 0, 280 passed, 2.53s
+views-fix1-qc: exit 0, 3 passed, 61.09s
+views-fix1-capacity-3d: exit 0, 4 passed, 131.01s
+views-3d-layout-a: exit 0, 3 passed, 131.55s
+views-3d-layout-b: exit 0, 5 passed, 126.85s
+views-3d-play-a attempt1: exit 1, 2 passed 1 failed (V10 victory TestTimeoutError at 150s, load 22-24, that test uses no projection code), 241.11s
+views-3d-play-a retry: exit 0, 3 passed, 198.95s
+views-3d-play-b: exit 0, 3 passed, 112.65s
+Corrected floor check passes: no Red failure left for Green. Browsers stopped (remaining Chrome is the desktop session's). Prettier clean.
+Gate: no failing test exists, so the mid-red gate cannot pass; reported as instructed for a correction.
+MEASURE_AGENT_RESULT
+role: mid-red
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+status: complete
+baseline_sha: d724661f709a38c3c4cb6f61661a340e045cd5e8
+role_base_sha: 03ecf84ee3f699ea6939e29fb08ced952b27b085
+head_sha: 925a1d31
+test_commit: 925a1d31
+tests: tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts, tests/games/paladins-twin-soul/live-geometry.ts
+files: tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts, tests/games/paladins-twin-soul/live-geometry.ts
+remaining_failures: none; gate cannot pass because no failure exists (acceptable for a correction)
+handoff: C8 and C9 corrected and proved; capacity-3d passes with the fixed w row so Green has no floor work; V10 timeout was load-only and passes on retry
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,12 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+
+ Test Files  12 passed (12)
+      Tests  283 passed (283)
+   Start at  04:22:58
+   Duration  2.61s (import 54%, tests 38%, transform 5%, worker 2%)
+
+    Isolate  12 workers spawned · ~72ms startup each (spawn + environment, per file)
+             at least ~795ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,15 @@
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/rune-match/portrait/01-selector.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/rune-match/portrait/02-reader.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/rune-match/portrait/03-reader-gloss.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/rune-match/portrait/04-briefing.png
+/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:822
+  if (!bot) throw new Error(`No ${TWO_D ? '2D ' : ''}QC player for ${GAME}`);
+                  ^
+
+Error: No QC player for rune-match
+    at play (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:822:19)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:502:9)
+    at async <anonymous> (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:855:119)
+
+Node.js v24.19.0

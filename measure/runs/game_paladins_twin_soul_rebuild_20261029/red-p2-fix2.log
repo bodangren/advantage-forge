@@ -1,0 +1,56 @@
+# Red fix round 2 log (mid-red, fix round 2 of 2, last)
+
+Role base: 91736c5c816b89ec06723ff0b3a2b4315e1cdfd7 (HEAD confirmed at role start).
+Phase base: d724661f709a38c3c4cb6f61661a340e045cd5e8 (both resolve).
+
+Blocker: A-F9 = C-F3. The chapel floor tiles have their walking surface at
+TOP = 0.08 (assets/floor.ts:28) and the scene lays them at scale 2 at y=0
+(src/games/paladins-twin-soul/view/scene.ts:87), so the visible surface is
+y = 0.16 m. The paladin feet sit at y=0 (view/game.ts:267). The fix1 floor
+check (views-fix1-capacity-3d.browser.test.ts:143-147) tests y=0 one-sided,
+so it passed a buried figure. frames-fix1/paladin-3d-1280x720.png shows head
+and torso only; the legs are inside the floor.
+
+Scope: specters/wraiths float above the paladin (spec.md: "A formation of
+shades floats above the paladin"); souls "fly down and stay beside the
+paladin" with no standing claim (spec.md; layout spec souls row has no floor
+rule). Only the paladin stands, so only the paladin gets the surface pin.
+A-F5, A-F6, A-F10, A-F11, C-F6, C-F7 go to tech debt at closeout; not pinned.
+
+Tests (tests/ only; no src/, scripts/, or assets/ change):
+- layout-spec.ts: FLOOR_SURFACE_Y = 0.16 amendment (TOP 0.08 x scale 2),
+  plus FLOOR_TOL_M = 0.02 world tolerance.
+- views-fix2-floor.test.ts (new, unit): the amendment value, the
+  TOP-x-scale product from source text, and the y=0 feet pin (fails at Red).
+- views-fix1-capacity-3d.browser.test.ts floor case: world-box bottom within
+  FLOOR_TOL_M of FLOOR_SURFACE_Y on both sides, projected bottom at the
+  projected surface line within FLOOR_TOL_PX, whole figure in the scene band,
+  PALADIN_MIN_PX kept.
+
+Runs (each alone through heavy-run.sh, HEAVY_MIN_AVAIL_MB=1500):
+- unit-only: exit 1, 1 failed / 282 passed / 283 total, 4.14 s. The failure is
+  the new `const floorY = 0;` pin (`views-fix2-floor.test.ts`, AssertionError);
+  the two amendment rows pass as contract record.
+- views-fix1-capacity-3d alone: exit 1, 1 failed / 3 passed / 4 total,
+  170.35 s. The failure is the floor case at 1280x720:
+  `expected -0.16000000000000011 to be >= -0.02` (about 0.16 m too low,
+  AssertionError naming the gap); the soul-separation, capacity, and chain-D
+  cases pass.
+
+Prettier: clean on the new/edited test files.
+Browsers: stopped by this role (checked with ps).
+
+MEASURE_AGENT_RESULT
+role: mid-red
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+status: partial
+baseline_sha: d724661f709a38c3c4cb6f61661a340e045cd5e8
+role_base_sha: 91736c5c816b89ec06723ff0b3a2b4315e1cdfd7
+head_sha: 69c002336981ea83f9531c95620f9110d61fac26
+test_commit: 637f7d80
+tests: tests/games/paladins-twin-soul/views-fix2-floor.test.ts, tests/games/paladins-twin-soul/layout-spec.ts, tests/games/paladins-twin-soul/views-fix1-capacity-3d.browser.test.ts
+files: tests/games/paladins-twin-soul/views-fix2-floor.test.ts, tests/games/paladins-twin-soul/layout-spec.ts, tests/games/paladins-twin-soul/views-fix1-capacity-3d.browser.test.ts
+remaining_failures: the new y=0 feet pin (views-fix2-floor.test.ts, AssertionError) and the floor case (views-fix1-capacity-3d, about 0.16 m too low, AssertionError); every other case passes; Green fix pending
+handoff: floor surface pinned at FLOOR_SURFACE_Y 0.16 m (TOP 0.08 x scene scale 2); only the paladin stands per spec; A-F5, A-F6, A-F10, A-F11, C-F6, C-F7 to tech debt at closeout
+END_MEASURE_AGENT_RESULT

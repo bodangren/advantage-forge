@@ -1,0 +1,102 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+ ❯ tests/games/paladins-twin-soul/views-3d-play.browser.test.ts (6 tests | 6 failed) 109544ms
+   ❯ V9: the 3D answers and association (1)
+     × one named button per shade at phone and desktop sizes 18729ms
+   ❯ V10: the 3D events as visible state (2)
+     × a wrong strike fades and a right strike frees the soul 15695ms
+     × the bot run ends in victory with no bolt and no diver left 17473ms
+   ❯ V11: the 3D input and access (1)
+     × Tab order, Enter and Space, controls, and the text sink 17784ms
+   ❯ V12: the 3D avatar (2)
+     × the student avatar is the paladin and no preset hero loads 18797ms
+     × a blocked avatar-base falls back to a silhouette and the run completes 20889ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-play.browser.test.ts > V9: the 3D answers and association > one named button per shade at phone and desktop sizes
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three V9 phone shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:339:20
+ ❯ tests/games/paladins-twin-soul/views-3d-play.browser.test.ts:88:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-play.browser.test.ts > V10: the 3D events as visible state > a wrong strike fades and a right strike frees the soul
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three V10 strike shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-play.browser.test.ts:108:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-play.browser.test.ts > V10: the 3D events as visible state > the bot run ends in victory with no bolt and no diver left
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three V10 victory shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-play.browser.test.ts:173:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-play.browser.test.ts > V11: the 3D input and access > Tab order, Enter and Space, controls, and the text sink
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three V11 input shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-play.browser.test.ts:195:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-play.browser.test.ts > V12: the 3D avatar > the student avatar is the paladin and no preset hero loads
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three V12 avatar shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-play.browser.test.ts:314:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-play.browser.test.ts > V12: the 3D avatar > a blocked avatar-base falls back to a silhouette and the run completes
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three V12 fallback shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-play.browser.test.ts:334:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  22:06:17
+   Duration  109.99s (tests 100%)
+

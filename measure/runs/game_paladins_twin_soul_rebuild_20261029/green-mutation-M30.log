@@ -1,0 +1,68 @@
+Mutation: M30
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/view/driver.ts
++++ b/src/games/paladins-twin-soul/view/driver.ts
+@@ -138,7 +138,7 @@
+         await p.scatter();
+         break;
+       case 'shadeDived': {
+-        await p.shadeDived(ev.shade);
++        // The driver omits the dive.
+         p.setCourage(ev.courage, state.maxCourage);
+         break;
+       }
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/driver.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts (7 tests | 2 failed) 79ms
+     × T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less 8ms
+     × T9: a mixed run plays every core event type except strikeRejected, rest included 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less
+AssertionError: expected -1 to be greater than 5
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:136:19
+    134|     expect(bolt).toBeGreaterThanOrEqual(0);
+    135|     expect(faded).toBeGreaterThan(bolt);
+    136|     expect(dived).toBeGreaterThan(faded);
+       |                   ^
+    137|     expect(log.indexOf('courage:4')).toBeGreaterThan(dived);
+    138|     expect(log[bolt]!.slice('bolt:'.length)).toBe(log[faded]!.slice('f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a mixed run plays every core event type except strikeRejected, rest included
+AssertionError: expected [] to have a length of 5 but got +0
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:156:55
+    154|     for (const type of expected) expect([...seen]).toContain(type);
+    155|     for (const entry of ['courage:4', 'courage:0', 'courage:3', 'rest'…
+    156|     expect(log.filter((l) => l.startsWith('dived:'))).toHaveLength(5);
+       |                                                       ^
+    157|     expect(log.filter((l) => l.startsWith('faded:'))).toHaveLength(5);
+    158|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  10:42:03
+   Duration  1.46s (transform 925ms, setup 0ms, import 1.15s, tests 79ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

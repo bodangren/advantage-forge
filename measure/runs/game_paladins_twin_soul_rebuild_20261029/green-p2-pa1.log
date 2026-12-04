@@ -1,0 +1,7 @@
+Green PA-1 (2026-12-03), base 2ad4922a
+i18n 12 passed; unit 297; shared 120; 3d-play-b 76.00 s; 2d-play-b 54.71 s; tsc 53/0.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass_with_open_task
+handoff: PA-1 fixed. The PM-report task stays open.
+END_MEASURE_AGENT_RESULT

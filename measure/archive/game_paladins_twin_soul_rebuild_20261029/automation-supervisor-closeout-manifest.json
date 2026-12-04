@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "archived_at": "2026-12-04T00:00:00Z",
+  "track_base_sha": "bc75ba0ab2b0a916e8838c734feb98f4d3d37e7d",
+  "track_final_sha": "549d874ccc2e5848540a0f329a785f95de29516f",
+  "pre_closeout_head": "549d874ccc2e5848540a0f329a785f95de29516f (the head before the closeout commits b2fae9f5, c4060de2, c49997ed, and this manifest commit; the final acceptance audited_head_sha equals it)",
+  "phase_acceptance_results": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/phase-acceptance-p1-c642d8f9.json (status pass, audited head c642d8f9139637381bc85bbf38d2585f20b060d5)",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/phase-acceptance-1e114727.json (status pass, audited head 1e114727edcee879ace3635647ec4ca8b55f1981)"
+  ],
+  "completed_phases": [
+    {
+      "id": "Phase 1",
+      "title": "Phase 1: Rules core",
+      "checkpoint": "c642d8f9"
+    },
+    {
+      "id": "Phase 2",
+      "title": "Phase 2: Views",
+      "checkpoint": "1e114727"
+    }
+  ],
+  "final_acceptance": "pass: measure/runs/game_paladins_twin_soul_rebuild_20261029/final-acceptance-549d874c.json (status pass, audited head 549d874ccc2e5848540a0f329a785f95de29516f, blocking_findings empty). The audited head equals the pre-closeout HEAD. The pre-closeout state holds no [~], [ ], or [b] task line: all 25 plan task lines are [x] with a commit SHA or a checkpoint.",
+  "gates": {
+    "PROJECT_LINT": "exit 1 with two errors, both classified residuals of other tracks: (1) measure/tracks/game_magic_defense_rebuild_20261029/plan.md: in_progress track has no unchecked task (its own closeout clears it); (2) measure/archive/chibi_sprouts_redesign_20261123/spec.md: broken local link ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png (the file exists in the main checkout; this worktree holds no out/ copy). No error names this track, its archive folder, its registry entry, or the generated facts. The closeout cleared the two errors that named this track: the in_progress plan error and the registry link error.",
+    "PROJECT_CHECKS": "pass: node measure/tools/generate.mjs --check exits 0 at the closeout HEAD; ./measure/generate.sh printed 'Generated 4 Measure facts' and changed no file under measure/generated/.",
+    "PROJECT_TESTS": "not rerun at closeout: the closeout changes Measure records only. The final acceptance re-ran the prescribed checks at 549d874c: unit-only 14 files 297 passed, tests/apk3d 35 files 555 passed 2 skipped, views-fix3-card 3 passed, views-2d-play-b 3 passed.",
+    "GENERATED_CHECK_COMMAND": "pass: node measure/tools/generate.mjs --check exits 0; ./measure/generate.sh ran at the closeout and left measure/generated/ unchanged.",
+    "SECRET_SCAN": "not run: no secret-bearing file was added. The closeout adds Measure markdown, JSON records, and logs only.",
+    "source": "measure/runs/game_paladins_twin_soul_rebuild_20261029/final-acceptance-549d874c.log and the closeout runs recorded in commands"
+  },
+  "antipatterns_clean": [
+    "A5 false claim - every plan task line is [x] with a commit SHA or a checkpoint. The final acceptance re-ran the counts (297 unit, 555 apk3d, tsc 53 total 0 owned) and each matches the plan record. The plan text holds no 'all checks pass' claim and no PASS=n FAIL=0 claim.",
+    "A6 registry overstatement - the archived registry entry names the final acceptance sha, the two phases, the shipped scope, and the open debt rows TD-78 and TD-79. It claims no adversarial state, and the open rows say what they do not prove.",
+    "A9 archived track paths - no test or script resolves measure/tracks/game_paladins_twin_soul_rebuild_20261029/. The grep hits are record text only: the archived test-strategy.md of this track names the pre-archive path in two git log instructions (lines 17 and 204, historical role instructions), the archived plan of asset_filled_shelves_20261028 and the archived strategy and manifest of asset_storytime_l2_unit1_pictures_20261025 quote an old doctor error for this track, and this manifest names the path in this line. The docs link now points at measure/archive/ (docs/game-paladins-twin-soul-3d.md line 5). The repo holds no tests/_lib, so no track_dir_resolve helper exists to add.",
+    "A10 generated-facts drift - ./measure/generate.sh ran after the archive move and after the registry edit. The regenerated facts match the committed measure/generated/ files, so no drift remains."
+  ],
+  "antipatterns_known_limitations": [
+    "the P2-M19 pin is not proven: it fails on elapsed time only, and the bound is load dependent (debt TD-78, owner: the game views owner of this track)",
+    "P2-M18 and P2-M21 are accepted as double-guarded, not product defects (debt TD-78, note in the archived test-strategy.md)",
+    "P2-M15 has no single-mutation form in the current code; the archived test-strategy.md records the skip (debt TD-78)"
+  ],
+  "deferred": [],
+  "deferred_note": "No plan task stays open. Every plan task line is [x] and no [b], [~], or [ ] task line remains in the archived plan. The [~], [ ], and [b] strings that remain in the plan are prose inside task evidence.",
+  "tech_debt": [
+    "TD-78 (open, 2026-12-04; branch TD-70, renumbered on the master merge because master TD-70 to TD-77 are the 2D parity rows): one row for twelve test and contract gaps of the chapel views (A-F5, A-F6, A-F10, A-F11, A-F13, A-F14, A-F15, A-F16; NB-2/ADV-PT-4; ADV-PT-5; P2-M18 and P2-M21 accepted as double-guarded). Owner: the game views owner, with the core rules owner for the two carried gaps.",
+    "TD-79 (open, 2026-12-04; branch TD-71, renumbered on the master merge): one row for six assistive, documentation, and text findings (C-F6, C-F7, C-F8, C9, UX-F1, UX-F2). Owner: the game views owner of this track.",
+    "TD-80 (closed 2026-12-04, moved to measure/tech-debt-archive.md; branch TD-74, renumbered on the master merge): RA-PT-3, the Phase 1 carried finding. The closeout clears it: the registry entry sits in Archived Tracks, metadata.json reads done with a completed date, the generated facts are current, and the doctor no longer names this track.",
+    "The host-wide QC hook gap stays under TD-28 and is not repeated in TD-78."
+  ],
+  "tech_debt_note": "The first closeout session wrote the findings as four rows (branch TD-70, TD-71, TD-72, TD-73, TD-74). This session merged TD-72 (the carried Phase 1 contract gaps NB-2/ADV-PT-4 and ADV-PT-5) and TD-73 (the P2-M18 and P2-M21 double guards) into TD-70, and kept every finding, owner, and exit condition of both rows. The archived test-strategy.md note now names TD-78 instead of the retired branch TD-73. TD-40 and TD-69, both Closed rows of other tracks, moved to measure/tech-debt-archive.md to keep measure/tech-debt.md within its own 50-line rule. The file holds 50 lines. The test-strategy.md of the archived track records P2-M18 and P2-M21 as accepted double guards. No lesson or tech-debt file change is warranted beyond the rows above. On the 2026-12-04 master merge the Paladin rows became TD-78 (branch TD-70), TD-79 (branch TD-71), TD-80 (branch TD-74 in the archive); master TD-70 to TD-77 are the unchanged 2D parity rows.",
+  "lessons_learned": "No new lesson is warranted. The closeout adds no lesson to measure/lessons-learned.md.",
+  "generated_facts": "committed alone: chore(measure): regenerate facts after Paladin closeout (c4060de2f5ad234ce3fd516f27c1dc5ea9451b01). The closeout ran ./measure/generate.sh again and no fact changed.",
+  "artifact_cleanup": "no bulky run artifact was deleted; the orchestrator identified none. The committed runs hold results, logs, and frames (the final acceptance and closeout evidence). No node_modules and no out/ were added.",
+  "commands": [
+    "git status, git diff, git log: read the uncommitted closeout records and the branch state",
+    "./measure/generate.sh: 'Generated 4 Measure facts'; measure/generated/ unchanged",
+    "./measure/doctor.sh --structural-only: exit 1 with two errors of other tracks (Magic Defense in_progress plan; the chibi sprouts archive link that needs the main checkout out/ copy)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --track game_paladins_twin_soul_rebuild_20261029: recorded in closeout_checker below",
+    "grep for measure/tracks/game_paladins_twin_soul_rebuild_20261029 in tests, scripts, docs, and measure: record text hits only, no test resolves the path",
+    "A9 test run through the heavy-run wrapper: node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/apk3d/monorepo-handoff.test.ts tests/render-options.validation.test.ts tests/render-options.adversarial.test.ts: 2 files pass, 20 tests pass, 2 skip; the third file fails at the suite level with a viewer timeout; see test_gate"
+  ],
+  "test_gate": "A9 duty only: the closeout ran the three test files that read a measure/ path, through the heavy-run wrapper, with HEAVY_RUN_PATH set to /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh. tests/apk3d/monorepo-handoff.test.ts passes (it parses track ids from text). tests/render-options.validation.test.ts passes with HEAVY_RUN_PATH set; without it the file fails because it resolves the wrapper as resolve(repo, '..', 'advantage-pr'), and the parent of this worktree holds no advantage-pr folder. tests/render-options.adversarial.test.ts fails at the suite level: the viewer page never reaches window.forge.ready in 180 s, and out/ in this worktree holds 12 entries against 1340 in the main checkout. That file reads no track path, belongs to another track, and its failure does not come from the archive move. The full project test gate was not rerun at this closeout: the closeout changes Measure records only, and the final acceptance re-ran the prescribed checks at 549d874c.",
+  "closeout_checker": "pass: python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --track game_paladins_twin_soul_rebuild_20261029 printed 'PASS: closeout checks passed' with exit 0. The check confirms the archive folder, the archived registry entry with its description, the plan tasks with their commit SHAs, metadata status done with a completion date, the passing final acceptance, the generated-facts freshness, and this manifest.",
+  "commits": {
+    "closeout_archive": "b2fae9f5d37d99e2862147dfcbc45984a7d9c53e (docs(measure): close out Paladin's Twin Soul rebuild; amended once to include the metadata and test-strategy edits)",
+    "generated_facts": "c4060de2f5ad234ce3fd516f27c1dc5ea9451b01",
+    "closeout_records": "c49997edff1c1baa8541bb4cdaf87b589eae229d (docs(measure): finish the Paladin closeout records; metadata completion date, spec link, registry entry, debt rows, test-strategy debt id, and the archived planning path)",
+    "closeout_manifest": "this commit (the commit that adds this file; its sha is in the git log for this path)"
+  },
+  "records_edits": [
+    "kept: metadata.json gains the completed date 2026-12-04; the closeout checker requires a completion date and the archive holds status done",
+    "kept: the spec.md link to the old track now reads ../../tracks/game_paladins_twin_soul_rebuild_20260928/spec.md, because the archive move broke the old relative path",
+    "kept: measure/tech-debt-archive.md gains the TD-40, TD-69, and TD-80 rows (branch TD-74); the file holds the resolved rows of other tracks and the closed Phase 1 finding",
+    "kept and corrected: measure/tech-debt.md drops TD-40 and TD-69 (Closed, other tracks, moved to the archive), merges the branch TD-72 and TD-73 into TD-78 (branch TD-70), moves the branch TD-74 to the archive as TD-80, and names P2-M15 in TD-78 so that no finding is dropped; the file holds 50 lines",
+    "corrected: the registry line in measure/tracks.md said the findings moved to TD-70 to TD-74; the rows are TD-78 and TD-79, and TD-80 is closed in the archive, so the line now names each row",
+    "corrected: the archived test-strategy.md named TD-73 for the double guards; TD-73 was merged into TD-78, so the note now names TD-78",
+    "corrected: the archived plan.md named measure/tracks/<id>/ as the owned planning path; the folder moved, so the line now names this folder"
+  ],
+  "evidence_classes": {
+    "person_reviewed": "the owner words of the plan and the final acceptance record; no new person review ran in this closeout",
+    "model_evidence_not_acceptance": "the final acceptance, phase acceptance, review, adversarial, and UX records under measure/runs/game_paladins_twin_soul_rebuild_20261029/",
+    "workbooks_acceptance": "none recorded"
+  },
+  "merge_note": "The master merge, worktree removal, and branch deletion stay with the orchestrator: this branch (game-paladin-views) stacks on game-md-views (Magic Defense), whose final acceptance waits for Saturday. Merging now would put unaccepted Magic Defense code on master. The orchestrator merges both later, Magic Defense first.",
+  "model_routes": "final acceptance on volcengine-agent-plan/glm-5.3-flash; reviews on openai/gpt-6.2-sol#high and minimax-cn-coding-plan/MiniMax-M3.1-Flash. The first closeout session ran on opencode-go/muse-spark-1.3-contributor and stopped when the machine went down. This session ran on minimax-cn-coding-plan/MiniMax-M3.1-Flash."
+}

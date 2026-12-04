@@ -1,0 +1,1905 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-review.test.ts (27 tests | 25 failed) 34ms
+   ❯ review F1: a replaced missile removes its old actor (2)
+     × 3D: throwMissile drops the replaced actor before it sets the new one 4ms
+     × 2D: throwMissile destroys the replaced actor before it sets the new one 0ms
+   ❯ review F2: flight, held, and impact are separate missile states (5)
+     × 3D: the missile view tracks its flight state 2ms
+     × 3D: only held missiles bob 0ms
+     × 3D: the throw flight leaves the held state until the flight ends 0ms
+     × 3D: the impact dive restores the held state after the missile re-forms 0ms
+     × 2D: the throw flight does not bob mid-flight 2ms
+   ❯ review F3: actors stand on the grass surface (2)
+     × the avatar stands on the grass surface 1ms
+     × the castles stand on the grass surface 0ms
+   ❯ review F4: the 2D view shows the c2 sunset (3)
+     × the baked background shows sunset sky past the top strip 15ms
+     × the 2D projection looks along the plain, not down at it 0ms
+   ❯ review F5: controls at 390x844 and 844x390 expose names, states, and sized targets (6)
+     × the catalog names the mute control and its state 1ms
+     × 3D: the mute control announces the mute name, not the story name 0ms
+     × 3D: the storm control keeps its name with the mana readout hidden 0ms
+     × 2D: every status icon carries a localized name 0ms
+     × 2D: the storm control shows its ready state 0ms
+     × the views size controls from the composition minimum 1ms
+   ❯ review F6: long Thai labels stay inside the scene (2)
+     × 3D: missile tags clamp to the scene width 0ms
+     × 2D: missile labels clamp to the battle area 0ms
+   ❯ review A-F2: avatar-base load and the generic hero binding (4)
+     × GAME_LOADS lists avatar-base for magic-defense 1ms
+     × magic-defense counts no preset hero 0ms
+     × the generic rule binds every named and loaded model with no skip 1ms
+   ❯ nonblocking: 2D card parity and the QC gate (3)
+     × 2D: blocked words reach the card as disabled choices 0ms
+     × 2D: the active missile reads past a scale change 0ms
+     × QC: the player fails when the wrong spell or the storm never happens 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F1: a replaced missile removes its old actor > 3D: throwMissile drops the replaced actor before it sets the new one
+AssertionError: throwMissile drops the replaced missile of the same enemy: expected -1 to be greater than or equal to 0
+ ❯ tests/games/magic-defense/views-review.test.ts:156:79
+    154|     expect(setAt, 'throwMissile keeps the new missile').toBeGreaterTha…
+    155|     const drop = body.search(/dropMissile\(enemy\.id\)|missiles\.delet…
+    156|     expect(drop, 'throwMissile drops the replaced missile of the same …
+       |                                                                               ^
+    157|     expect(drop, 'the drop runs before the set').toBeLessThan(setAt);
+    158|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F1: a replaced missile removes its old actor > 2D: throwMissile destroys the replaced actor before it sets the new one
+AssertionError: throwMissile destroys the replaced missile of the same enemy: expected -1 to be greater than or equal to 0
+ ❯ tests/games/magic-defense/views-review.test.ts:165:82
+    163|     expect(setAt, 'throwMissile keeps the new missile').toBeGreaterTha…
+    164|     const drop = body.search(/dropMissile\(enemyId\)|this\.missiles\.d…
+    165|     expect(drop, 'throwMissile destroys the replaced missile of the sa…
+       |                                                                                  ^
+    166|     expect(drop, 'the drop runs before the set').toBeLessThan(setAt);
+    167|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F2: flight, held, and impact are separate missile states > 3D: the missile view tracks its flight state
+AssertionError: MissileView names a flight-state field (state, mode, or status): expected '{\n  actor: Actor;\n  home: THREE.Vec…' to match /^\s*(state|mode|status)\??:/m
+
+- Expected:
+/^\s*(state|mode|status)\??:/m
+
++ Received:
+"{
+  actor: Actor;
+  home: THREE.Vector3;
+  castle: number;
+  phase: number;
+}"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:173:86
+    171|   it('3D: the missile view tracks its flight state', () => {
+    172|     const block = fnBody(game3d, 'view/game.ts', 'interface MissileVie…
+    173|     expect(block, 'MissileView names a flight-state field (state, mode…
+       |                                                                                      ^
+    174|       /^\s*(state|mode|status)\??:/m,
+    175|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F2: flight, held, and impact are separate missile states > 3D: only held missiles bob
+AssertionError: the frame bob skips missiles that are not held: expected '{\n    for (const m of missiles.value…' to match /if\s*\(/
+
+- Expected:
+/if\s*\(/
+
++ Received:
+"{
+    for (const m of missiles.values()) m.actor.root.position.y = m.home.y + Math.sin(time * 2.2 + m.phase) * 0.07;
+  }"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:180:69
+    178|   it('3D: only held missiles bob', () => {
+    179|     const frame = fnBody(game3d, 'view/game.ts', 'stage.onFrame(');
+    180|     expect(frame, 'the frame bob skips missiles that are not held').to…
+       |                                                                     ^
+    181|   });
+    182|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F2: flight, held, and impact are separate missile states > 3D: the throw flight leaves the held state until the flight ends
+AssertionError: the held state starts after the flight tween: expected 'tween(0.8, (u) => {\n        actor.ro…' to match /(state|mode)\s*[:=]/
+
+- Expected:
+/(state|mode)\s*[:=]/
+
++ Received:
+"tween(0.8, (u) => {
+        actor.root.position.lerpVectors(from, home, u);
+        actor.root.position.y += Math.sin(u * Math.PI) * 1;
+        actor.root.scale.setScalar(0.6 + 0.4 * u);
+      });
+      actor.root.scale.setScalar(1);
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view));
+    }"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:187:81
+    185|     const tweenAt = body.indexOf('tween');
+    186|     expect(tweenAt, 'the throw still flies on a tween').toBeGreaterTha…
+    187|     expect(body.slice(tweenAt), 'the held state starts after the fligh…
+       |                                                                                 ^
+    188|       /(state|mode)\s*[:=]/,
+    189|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F2: flight, held, and impact are separate missile states > 3D: the impact dive restores the held state after the missile re-forms
+AssertionError: the re-formed missile is held again: expected 'grow(view.actor, 0.4);\n      }\n    }' to match /(state|mode|phase)\s*=\s*/
+
+- Expected:
+/(state|mode|phase)\s*=\s*/
+
++ Received:
+"grow(view.actor, 0.4);
+      }
+    }"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:196:73
+    194|     const reformAt = body.indexOf('grow(');
+    195|     expect(reformAt, 'the missile re-forms above a standing castle').t…
+    196|     expect(body.slice(reformAt), 'the re-formed missile is held again'…
+       |                                                                         ^
+    197|   });
+    198|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F2: flight, held, and impact are separate missile states > 2D: the throw flight does not bob mid-flight
+AssertionError: the missile joins the bob only after its flight (set after the glide, or the update skips in-flight missiles): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-review.test.ts:210:7
+    208|       setAt > glideAt || flightGuard,
+    209|       'the missile joins the bob only after its flight (set after the …
+    210|     ).toBe(true);
+       |       ^
+    211|   });
+    212| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F3: actors stand on the grass surface > the avatar stands on the grass surface
+AssertionError: avatar y 0 vs grass surface 0.1782000005245209: expected 0.1782000005245209 to be less than or equal to 0.005
+ ❯ tests/games/magic-defense/views-review.test.ts:223:7
+    221|       Math.abs(SCENE_LAYOUT.avatar[1] - surface),
+    222|       `avatar y ${SCENE_LAYOUT.avatar[1]} vs grass surface ${surface}`,
+    223|     ).toBeLessThanOrEqual(TOLERANCE_M);
+       |       ^
+    224|   });
+    225|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F3: actors stand on the grass surface > the castles stand on the grass surface
+AssertionError: castle y 0 vs grass surface 0.1782000005245209: expected 0.1782000005245209 to be less than or equal to 0.005
+ ❯ tests/games/magic-defense/views-review.test.ts:231:82
+    229|     expect(ys.length, 'the layout holds castle places (labeled count)'…
+    230|     for (const y of ys) {
+    231|       expect(Math.abs(y - surface), `castle y ${y} vs grass surface ${…
+       |                                                                                  ^
+    232|         TOLERANCE_M,
+    233|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F4: the 2D view shows the c2 sunset > the baked background shows sunset sky past the top strip
+AssertionError: the sky fills past the top strip, deepest warm band top 5%: expected 5 to be greater than or equal to 25
+ ❯ tests/games/magic-defense/views-review.test.ts:271:7
+    269|       deepestTop,
+    270|       `the sky fills past the top strip, deepest warm band top ${deepe…
+    271|     ).toBeGreaterThanOrEqual(25);
+       |       ^
+    272|   });
+    273|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F4: the 2D view shows the c2 sunset > the 2D projection looks along the plain, not down at it
+AssertionError: projection elevation (labeled degrees): expected 45 to be less than 45
+ ❯ tests/games/magic-defense/views-review.test.ts:275:76
+    273|
+    274|   it('the 2D projection looks along the plain, not down at it', () => {
+    275|     expect(PROJECTION.elevation, 'projection elevation (labeled degree…
+       |                                                                            ^
+    276|   });
+    277| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F5: controls at 390x844 and 844x390 expose names, states, and sized targets > the catalog names the mute control and its state
+AssertionError: hud.mute names the mute control: expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:283:74
+    281|
+    282|   it('the catalog names the mute control and its state', () => {
+    283|     expect(typeof hudStrings['mute'], 'hud.mute names the mute control…
+       |                                                                          ^
+    284|     expect((hudStrings['mute'] as string).length, 'hud.mute is not emp…
+    285|     const stateKey = ['muted', 'unmuted', 'muteOn', 'muteOff', 'soundO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F5: controls at 390x844 and 844x390 expose names, states, and sized targets > 3D: the mute control announces the mute name, not the story name
+AssertionError: the mute name comes from the mute strings: expected '      ${host.toggleMute ? `<button cl…' to match /t\('mute/
+
+- Expected:
+/t\('mute/
+
++ Received:
+"      ${host.toggleMute ? `<button class=\"book\" data-mute aria-label=\"${esc(t('story'))}\">🔊</button>` : ''}`;"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:295:65
+    293|     expect(lines.length, 'a mute button exists (labeled count)').toBeG…
+    294|     for (const line of lines) {
+    295|       expect(line, 'the mute name comes from the mute strings').toMatc…
+       |                                                                 ^
+    296|       expect(line, 'the mute name never reads the story strings').not.…
+    297|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F5: controls at 390x844 and 844x390 expose names, states, and sized targets > 3D: the storm control keeps its name with the mana readout hidden
+AssertionError: the storm button exposes its name past the portrait CSS: expected '      <button class="book md-storm" d…' to match /aria-label=.*?t\('(storm|stormButton)/
+
+- Expected:
+/aria-label=.*?t\('(storm|stormButton)/
+
++ Received:
+"      <button class=\"book md-storm\" data-storm disabled><span data-mana></span> <span class=\"md-storm-name\">${esc(t('stormButton'))}</span></button>"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:304:79
+    302|     expect(lines.length, 'a storm button exists (labeled count)').toBe…
+    303|     for (const line of lines) {
+    304|       expect(line, 'the storm button exposes its name past the portrai…
+       |                                                                               ^
+    305|         /aria-label=.*?t\('(storm|stormButton)/,
+    306|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F5: controls at 390x844 and 844x390 expose names, states, and sized targets > 2D: every status icon carries a localized name
+AssertionError: icon('🔊', () passes a localized name: expected '\'🔊\', (' to match /t\('/
+
+- Expected:
+/t\('/
+
++ Received:
+"'🔊', ("
+
+ ❯ tests/games/magic-defense/views-review.test.ts:314:61
+    312|     expect(calls.length, 'status icons exist (labeled count)').toBeGre…
+    313|     for (const args of calls) {
+    314|       expect(args, `icon(${args}) passes a localized name`).toMatch(/t…
+       |                                                             ^
+    315|     }
+    316|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F5: controls at 390x844 and 844x390 expose names, states, and sized targets > 2D: the storm control shows its ready state
+AssertionError: the storm icon is kept for state updates: expected '/**\n * Magic Defense in 2D (Phaser):…' to match /stormIcon/
+
+- Expected:
+/stormIcon/
+
++ Received:
+"/**
+ * Magic Defense in 2D (Phaser): the fallback for old phones and the renderer a player may choose.
+ * The same core decides everything (../core) and the same driver plays the events (../view/driver.ts);
+ * this view gives the driver a Phaser presentation on the same scene as the 3D view (../view/scene.ts,
+ * the picked look \"c2\"): the baked plain and ridge, the castles, the skeleton mages with their
+ * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. Each held fireball has
+ * a tag with its Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
+ * buttons. Nothing is timed. On a phone the scene is above the card; on a wide screen, beside it.
+ */
+import type * as Phaser from 'phaser';
+import { preloadAssetBindings, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
+import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
+import { createI18n } from '../../../apk3d/i18n/catalog.js';
+import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
+import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, type Rect } from '../../../apk3d/view2d/index.js';
+import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
+import { FILES_2D } from '../manifest.js';
+import strings from '../strings.en.js';
+import { MagicDefensePlayer, type Presentation, type Sfx } from '../view/driver.js';
+import { SCENE_LAYOUT } from '../view/scene.js';
+import { nextCommand } from '../qc/bot.js';
+import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
+import { MissileStage2D } from './scene2d.js';
+
+const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
+
+export interface MagicDefense2DTest {
+  state(): unknown;
+  /** What the card waits for, and its tappable elements in game pixels (the QC driver taps them). */
+  card(): { awaiting: 'round' | null; targets: unknown[] };
+  size(): { width: number; height: number };
+  busy(): boolean;
+  dispatch(command: unknown): void;
+  tick(): void;
+  /** QC only: plays one correct move when the game waits for input; true when it moved. */
+  auto(): boolean;
+}
+
+export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, unknown>> {
+  if (Array.isArray(ctx.input)) throw new Error('Magic Defense needs a practice input.');
+  const story = ctx.input as PracticeInput;
+  const i18n = ctx.i18n ?? createI18n([strings]).scope('magicDefense');
+  const t = i18n.scope('hud').t;
+  const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
+  /** The student's own figure when the session has an avatar (it loads while the pack loads). */
+  const figure = playerFigure(ctx);
+  const edition = ctx.edition;
+  const seed = ctx.seed ?? Date.now() >>> 1;
+  const needed = FILES_2D.filter((id) => edition.bindings[id]);
+  const [width, height] = fitGameSize();
+  const audio = ctx.audio ?? new AudioBus();
+  wireChibiSounds(audio, ctx.soundBase, ['tap', 'correct', 'wrong', 'hit', 'defeat', 'victory', 'spawn', 'whoosh']);
+  const unlock = ctx.audio ? null : installAudioUnlock(audio);
+  let frame: ((time: number) => void) | null = null;
+
+  function preload(this: Phaser.Scene): void {
+    preloadAssetBindings(this.load, edition, needed, ctx.resolveUrl);
+  }
+
+  function create(this: Phaser.Scene): void {
+    const scene = this;
+    const { width: W, height: H } = scene.scale;
+    const portrait = H > W;
+    for (const id of needed) registerSheetAnimations(scene.anims, edition, id);
+
+    // ---------------------------------------------------------------- layout: the battle and the card
+    const top = 66;
+    const battle: Rect = portrait ? { x: 0, y: top, width: W, height: H * 0.6 - top } : { x: 0, y: top, width: W * 0.56, height: H - top };
+    const cardArea: Rect = portrait ? { x: 10, y: H * 0.5, width: W - 20, height: H * 0.5 - 10 } : { x: W * 0.56 + 6, y: top, width: W * 0.44 - 16, height: H - top - 8 };
+    scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.sunset.skyHorizon);
+    const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
+    const stage = new MissileStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, sim.state.castles.length, figure);
+
+    // ---------------------------------------------------------------- HUD
+    const status = new StatusBar2D(scene, t('place'));
+    if (ctx.host?.toggleMute) {
+      const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
+    }
+    status.icon('⚡', () => {
+      if (stormReady) void player?.storm();
+    });
+    if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
+    let place = '';
+    let hearts = '';
+    let manaText = '';
+    const drawStatus = (): void => status.set(`${place} ${hearts}`, manaText);
+    const card = new Card2D(scene, () => cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top');
+    let awaiting: 'round' | null = null;
+    audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
+
+    // The Thai meaning of each held missile, kept over its fireball every frame.
+    const labels = new Map<string, Phaser.GameObjects.Container>();
+    const clearLabels = (): void => {
+      for (const s of labels.values()) s.destroy();
+      labels.clear();
+    };
+    let round: Round | null = null;
+    const markActive = (): void => {
+      for (const [id, label] of labels) label.setScale(round && id === round.enemyId ? 1.12 : 1);
+    };
+
+    // ---------------------------------------------------------------- the game
+    let player: MagicDefensePlayer | null = null;
+    let stormReady = false;
+    let pending: Promise<void> = Promise.resolve();
+
+    const presentation: Presentation = {
+      setCastles: (castles, max) => {
+        hearts = castles.map((h) => `${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}`).join('  ');
+        stage.setCastles(castles);
+        drawStatus();
+      },
+      setMana: (v, max) => {
+        manaText = `⚡${v}/${max}`;
+        stormReady = v >= max;
+        drawStatus();
+      },
+      setProgress: (wave, count, done, size) => {
+        place = t('progress', { wave, count, done, size });
+        drawStatus();
+      },
+      async spawnWave(_wave, _count, enemies) {
+        clearLabels();
+        audio.music('battle');
+        audio.play('spawn');
+        await Promise.all([banner(scene, t('intro'), '', 2.2), stage.spawn(enemies)]);
+      },
+      async throwMissile(missile, enemy) {
+        audio.play('whoosh');
+        await stage.throwMissile(enemy.id, missile.castle);
+        labels.get(enemy.id)?.destroy();
+        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff).setDepth(17_000));
+        markActive();
+      },
+      showRound(r, cast) {
+        round = r;
+        markActive();
+        card.begin();
+        card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
+        card.line(r.prompt, 30);
+        awaiting = 'round';
+        void card.choose(r.choices.filter((c) => !c.blocked).map((c) => ({ id: String(c.index), text: c.term }))).then((id) => {
+          awaiting = null;
+          cast(Number(id));
+        });
+      },
+      hideRound: () => card.hide(),
+      async markCast(choice, correct) {
+        card.markChoice(String(choice), correct, '');
+        const label = round ? labels.get(round.enemyId) : undefined;
+        if (label) recolorTag(label, correct ? COLORS.green : 0x5a2a2a, correct ? 0xffffff : COLORS.red);
+        if (correct) await card.feedback(true, `<b>${t('right')}</b>`);
+        else await card.feedback(false, t('blocked'));
+        await stage.wait(correct ? 0.5 : 0.8);
+        if (!correct && label) recolorTag(label, COLORS.tagFill, 0xb88cff);
+      },
+      async castSpell(enemy, correct) {
+        audio.play('whoosh');
+        await stage.castSpell(enemy.id, correct);
+        if (correct) {
+          audio.play('hit');
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
+        }
+      },
+      async castleHit(enemy, _hero, castle, health) {
+        await stage.hitCastle(enemy.id, castle, health);
+        audio.play('hit');
+        const at = stage.castlePoint(castle, 1.9);
+        popup(scene, at.x, at.y, t('castleHit'), '', 17_800);
+        if (health <= 0) {
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
+        }
+      },
+      rest: () => banner(scene, t('rest.title'), t('rest.text'), 2.4),
+      async storm() {
+        stage.storm();
+        await banner(scene, t('storm.title'), t('storm.text'), 1.8);
+      },
+      async clearWave(enemies) {
+        clearLabels();
+        await stage.clearWave(enemies.map((e) => e.id));
+      },
+      cardPopup: (value) => popup(scene, cardArea.x + cardArea.width / 2, cardArea.y + 40, value, 'good', 19_500),
+      sfx: (name) => audio.play(SFX[name]),
+      async victory() {
+        audio.music('calm');
+        await Promise.all([stage.victory(), banner(scene, t('victory.title'), t('victory.text'), 2.2)]);
+      },
+      settle: () => pending,
+    };
+    player = new MagicDefensePlayer({ sim, story, seed, presentation, complete: (r, o, e) => ctx.complete(r, o, e) });
+
+    // ---------------------------------------------------------------- frames and the QC hook
+    let last = 0;
+    frame = (time: number) => {
+      const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
+      last = time;
+      stage.update(dt);
+      for (const [id, label] of labels) {
+        const at = stage.missilePoint(id);
+        if (at) label.setPosition(at.x, at.y);
+      }
+    };
+    const hook: MagicDefense2DTest = {
+      state: () => sim.state,
+      card: () => ({ awaiting, targets: card.targets }),
+      size: () => ({ width: W, height: H }),
+      busy: () => player?.isBusy ?? false,
+      dispatch: (command) => {
+        if (!command || typeof command !== 'object' || !player || player.isBusy) return;
+        void player.play(sim.dispatch(command as MagicDefenseCommand));
+      },
+      tick: () => undefined,
+      auto: () => {
+        if (!player || player.isBusy || player.finished) return false;
+        const command = nextCommand(sim.state);
+        if (!command) return false;
+        void player.play(sim.dispatch(command));
+        return true;
+      },
+    };
+    const qc = window as unknown as { __apk3dView2d?: MagicDefense2DTest };
+    qc.__apk3dView2d = hook;
+    const cleanup = (): void => {
+      player?.destroy();
+      frame = null;
+      clearLabels();
+      card.hide();
+      if (qc.__apk3dView2d === hook) delete qc.__apk3dView2d;
+      unlock?.();
+    };
+    scene.events.once('shutdown', cleanup);
+    scene.events.once('destroy', cleanup);
+
+    drawStatus();
+    void player.start();
+  }
+
+  function update(this: Phaser.Scene, time: number): void {
+    frame?.(time);
+  }
+
+  return {
+    width,
+    height,
+    backgroundColor: '#0c1118',
+    render: { antialias: true, roundPixels: false },
+    scene: { key: 'magic-defense', preload, create, update },
+  };
+}
+"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:319:64
+    317|
+    318|   it('2D: the storm control shows its ready state', () => {
+    319|     expect(game2d, 'the storm icon is kept for state updates').toMatch…
+       |                                                                ^
+    320|   });
+    321|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F5: controls at 390x844 and 844x390 expose names, states, and sized targets > the views size controls from the composition minimum
+AssertionError: controls read minimumTouchTargetPx: expected '/**\n * Magic Defense as a 3D cartrid…' to match /minimumTouchTargetPx/
+
+- Expected:
+/minimumTouchTargetPx/
+
++ Received:
+"/**
+ * Magic Defense as a 3D cartridge game on its own scene (./scene.ts, the picked look \"c2\"): the
+ * core decides everything; the driver (./driver.ts) plays each event in order. Skeleton mages on a
+ * far ridge throw fireballs that stop above the castles; each held fireball shows its Thai meaning;
+ * the student's avatar answers with a counter spell. The HTML card holds the meaning and the spell
+ * buttons, and the run is reported once to the host (results, outcome, evidence).
+ */
+import * as THREE from 'three';
+import type { PracticeInput } from '../../../apk3d/contracts/index.js';
+import { Actor, burst, isAvatarBody, playerBody, projectile } from '../../../apk3d/stage/index.js';
+import type { Game3DContext, Game3DInstance } from '../../../apk3d/factory/index.js';
+import { createMagicDefense, type HeldMissile, type MagicDefenseCommand, type MagicDefenseInput } from '../core/index.js';
+import { nextCommand } from '../qc/bot.js';
+import { MagicDefensePlayer, type EnemyShown, type Presentation, type Sfx } from './driver.js';
+import { MagicHud } from './hud.js';
+import { buildScene, placesOf, SCALES, SCENE_LAYOUT, SCENE_MODELS, SceneRig } from './scene.js';
+
+const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
+/** The part of the screen the card leaves free for the scene. */
+const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0, 1, 0.55];
+const FREE_WIDE: readonly [number, number, number, number] = [0, 0, 0.56, 1];
+const FIREBALL = 0xff8a2a;
+
+interface CastleView {
+  root: THREE.Group;
+  materials: { material: THREE.MeshStandardMaterial; color: THREE.Color }[];
+  top: THREE.Vector3;
+  ruined: boolean;
+}
+
+interface MissileView {
+  actor: Actor;
+  home: THREE.Vector3;
+  castle: number;
+  phase: number;
+}
+
+export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
+  if (Array.isArray(ctx.input)) throw new Error('Magic Defense needs a practice input.');
+  const story: PracticeInput = ctx.input;
+  const stage = ctx.stage;
+  const audio = ctx.audio;
+  const hud = new MagicHud(ctx.hud, stage, ctx.i18n, ctx.audio, ctx.host);
+  // The student's avatar stands in the foreground; the base model stands in when the session has none.
+  const avatarId = 'avatar-base';
+  const [, avatarBody] = await Promise.all([
+    stage.loader.preload(SCENE_MODELS.filter((m) => ctx.options.avatar === undefined || m !== avatarId).map((m) => stage.loader.modelPath(m))),
+    playerBody(stage.loader, ctx.options.avatar, avatarId, ctx.diagnostic),
+  ]);
+  const portrait = (): boolean => ctx.composition.profile === 'compact';
+  let free = portrait() ? FREE_PORTRAIT : FREE_WIDE;
+
+  const sim = createMagicDefense(story as MagicDefenseInput, { seed: ctx.seed, helper: ctx.options.helper });
+  const places = placesOf(sim.state.castles.length);
+  buildScene(stage);
+
+  // ---------------------------------------------------------------- camera: the row of castles, side-on
+  stage.setRig(
+    new SceneRig(() => {
+      const { width, height } = stage.size;
+      return (width * (free[2] - free[0])) / Math.max(1, height * (free[3] - free[1]));
+    }),
+  );
+  stage.setFreeArea(free);
+  const cam = SCENE_LAYOUT.camera;
+  stage.pose.pos.set(cam.position[0], cam.position[1], cam.position[2] + 8);
+  stage.pose.look.set(...cam.target);
+  stage.pose.fov = cam.fov;
+
+  // ---------------------------------------------------------------- the castles
+  const rampart = stage.loader.get(stage.loader.modelPath('rampart'))!;
+  const castles: CastleView[] = places.castles.map(([x, y, z]) => {
+    const root = new THREE.Group();
+    const model = rampart.scene.clone();
+    const materials: CastleView['materials'] = [];
+    model.traverse((node) => {
+      if (!(node instanceof THREE.Mesh)) return;
+      node.castShadow = true;
+      node.receiveShadow = true;
+      const own = (Array.isArray(node.material) ? node.material : [node.material]).map((m: THREE.Material) => {
+        const copy = m.clone() as THREE.MeshStandardMaterial;
+        materials.push({ material: copy, color: copy.color.clone() });
+        return copy;
+      });
+      node.material = Array.isArray(node.material) ? own : own[0]!;
+    });
+    model.scale.setScalar(SCALES.castle);
+    root.add(model);
+    root.position.set(x, y, z);
+    stage.scene.add(root);
+    return { root, materials, top: new THREE.Vector3(x, y + 3.67 * SCALES.castle, z), ruined: false };
+  });
+
+  /** A castle in ruins sinks and darkens; a standing castle stands full and bright. */
+  function setCastles(hearts: readonly number[]): void {
+    hearts.forEach((h, i) => {
+      const castle = castles[i];
+      if (!castle) return;
+      const ruined = h <= 0;
+      if (ruined === castle.ruined) return;
+      castle.ruined = ruined;
+      castle.root.scale.set(1, ruined ? 0.4 : 1, 1);
+      for (const { material, color } of castle.materials) material.color.copy(color).multiplyScalar(ruined ? 0.4 : 1);
+    });
+  }
+
+  function flashCastle(i: number, seconds = 0.5): Promise<void> {
+    const castle = castles[i];
+    if (!castle) return Promise.resolve();
+    return stage.timeline.tween(seconds, (u) => {
+      for (const { material } of castle.materials) {
+        material.emissive.setRGB(1 - u, 0.25 * (1 - u), 0);
+        material.emissiveIntensity = 0.8;
+      }
+    }).then(() => {
+      for (const { material } of castle.materials) material.emissive.setRGB(0, 0, 0);
+    });
+  }
+
+  // ---------------------------------------------------------------- the avatar
+  const [ax, ay, az] = places.avatar;
+  const avatar = stage.addActor(new Actor(avatarId, avatarBody, stage.timeline, { scale: SCALES.avatar }));
+  avatar.placeAt(ax, ay, az, 0);
+  const look = isAvatarBody(avatarBody) ? undefined : ctx.options.looks[avatarId];
+  if (look && look !== 'default') void stage.loader.texture(stage.loader.presetPath(avatarId, look)).then((tex) => avatar.setMap(tex)).catch(() => undefined);
+  const avatarHand = (): THREE.Vector3 => new THREE.Vector3(ax, ay + 0.62, az + 0.1);
+
+  // ---------------------------------------------------------------- the mages and the missiles
+  const mageGltf = stage.loader.get(stage.loader.modelPath('skeleton-mage'))!;
+  const fireGltf = stage.loader.get(stage.loader.modelPath('fireball'))!;
+  const mages = new Map<string, Actor>();
+  const missiles = new Map<string, MissileView>();
+  const vec = (v: readonly [number, number, number]): THREE.Vector3 => new THREE.Vector3(v[0], v[1], v[2]);
+  const mageHand = (lane: number): THREE.Vector3 => vec(places.mages[lane]!).add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0.3));
+  stage.onFrame((_dt, time) => {
+    for (const m of missiles.values()) m.actor.root.position.y = m.home.y + Math.sin(time * 2.2 + m.phase) * 0.07;
+  });
+
+  /** Grows an actor from nothing to its size (the root scale is a factor on the model scale). */
+  const grow = (actor: Actor, seconds: number): Promise<void> =>
+    stage.timeline.tween(seconds, (u) => actor.root.scale.setScalar(Math.max(0.001, u)));
+
+  const dropMissile = (enemyId: string): void => {
+    const m = missiles.get(enemyId);
+    if (!m) return;
+    missiles.delete(enemyId);
+    hud.removeMissile(enemyId);
+    stage.removeActor(m.actor);
+  };
+
+  const clearMissiles = (): void => {
+    for (const id of [...missiles.keys()]) dropMissile(id);
+    hud.clearMissiles();
+  };
+
+  const tagPoint = (m: MissileView) => () => stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
+
+  let pending: Promise<void> = Promise.resolve();
+  let player: MagicDefensePlayer | null = null;
+
+  const presentation: Presentation = {
+    setCastles: (c, max) => {
+      hud.setCastles(c, max);
+      setCastles(c);
+    },
+    setMana: (v, max) => hud.setMana(v, max),
+    setProgress: (wave, count, done, size) => hud.setProgress(wave, count, done, size),
+    async spawnWave(_wave, _count, enemies) {
+      clearMissiles();
+      for (const mage of mages.values()) stage.removeActor(mage);
+      mages.clear();
+      audio.music('battle');
+      audio.play('spawn');
+      const entrances = enemies.map(async (e, i) => {
+        const mage = stage.addActor(new Actor('skeleton-mage', mageGltf, stage.timeline, { scale: SCALES.mage, phase: i * 0.4 }));
+        const at = places.mages[e.lane]!;
+        mage.placeAt(at[0], at[1], at[2], 0);
+        mage.root.scale.setScalar(0.001);
+        mages.set(e.id, mage);
+        await stage.timeline.wait(i * 0.3);
+        await grow(mage, 0.45);
+      });
+      await Promise.all([hud.banner(null, hud.label('intro'), '', 2.2), ...entrances]);
+    },
+    async throwMissile(missile: HeldMissile, enemy: EnemyShown) {
+      const mage = mages.get(enemy.id);
+      const throwing = mage?.play('attack', 0.5, 1.4);
+      await throwing?.hit;
+      audio.play('whoosh');
+      const [cx, , cz] = places.castles[missile.castle]!;
+      const home = new THREE.Vector3(cx, SCENE_LAYOUT.missileHeight, cz);
+      const actor = stage.addActor(new Actor('fireball', fireGltf, stage.timeline, { idle: 'fly', scale: SCALES.fireball, phase: missile.castle * 0.3 }));
+      const from = mageHand(missile.castle);
+      actor.placeAt(from.x, from.y, from.z, 0);
+      const view: MissileView = { actor, home, castle: missile.castle, phase: missile.castle * 1.7 };
+      missiles.set(enemy.id, view);
+      await stage.timeline.tween(0.8, (u) => {
+        actor.root.position.lerpVectors(from, home, u);
+        actor.root.position.y += Math.sin(u * Math.PI) * 1;
+        actor.root.scale.setScalar(0.6 + 0.4 * u);
+      });
+      actor.root.scale.setScalar(1);
+      hud.addMissile(enemy.id, missile.prompt, tagPoint(view));
+    },
+    showRound(r, cast) {
+      hud.showRound(r, cast);
+    },
+    hideRound: () => hud.hideCard(),
+    markCast: (choice, correct) => hud.markCast(choice, correct),
+    async castSpell(enemy, correct) {
+      audio.play('whoosh');
+      const target = missiles.get(enemy.id);
+      const at = target ? target.home.clone() : vec(places.castles[0]!).add(new THREE.Vector3(0, SCENE_LAYOUT.missileHeight, 0));
+      avatar.yaw = THREE.MathUtils.clamp((at.x - ax) * 14, -55, 55);
+      const cast = avatar.play('cast', 0.55, 1.2);
+      await cast.hit;
+      if (!correct) {
+        // The spell goes wide and fizzles beside the missile.
+        await projectile(stage, avatarHand(), at.clone().add(new THREE.Vector3(1.0, 0.5, 0)), 0x9ac8ff, 0.42, 0.5);
+        await cast.done;
+        avatar.yaw = 0;
+        return;
+      }
+      await projectile(stage, avatarHand(), at, 0x7ad0ff, 0.42, 0.5);
+      audio.play('hit');
+      void burst(stage, at, FIREBALL, 24, 1.4);
+      dropMissile(enemy.id);
+      const mage = mages.get(enemy.id);
+      pending = Promise.all([cast.done, mage?.play('hit', 0.5, 1.2).done]).then(() => {
+        avatar.yaw = 0;
+      });
+      void mage?.flash(0xffffff, 0.25);
+    },
+    async castleHit(enemy, _hero, castle, health) {
+      const view = missiles.get(enemy.id);
+      const castleTop = castles[castle]?.top ?? view?.home ?? new THREE.Vector3();
+      if (view) {
+        const from = view.home.clone();
+        view.phase = 0;
+        await stage.timeline.tween(0.35, (u) => view.actor.root.position.lerpVectors(from, castleTop, u * u));
+        audio.play('hit');
+        void burst(stage, castleTop, FIREBALL, 20, 1.2);
+      }
+      stage.shake(0.16, 0.3);
+      void flashCastle(castle);
+      hud.popup(stage.screenOfPoint(castleTop.clone().add(new THREE.Vector3(0, 0.6, 0))), hud.label('castleHit'), '');
+      if (health <= 0) {
+        dropMissile(enemy.id);
+      } else if (view) {
+        // The meaning stays in play: a new fireball forms above the castle.
+        view.actor.root.position.copy(view.home);
+        await grow(view.actor, 0.4);
+      }
+    },
+    rest: () => hud.banner('rest', '', '', 2.4),
+    async storm() {
+      for (const castle of castles) void burst(stage, castle.top, 0xffe27a, 18, 1.4);
+      await hud.banner('storm', '', '', 1.8);
+    },
+    async clearWave(enemies) {
+      clearMissiles();
+      const falls = enemies.map(async (e) => {
+        const mage = mages.get(e.id);
+        if (!mage) return;
+        await mage.play('death', 1, 1).done;
+        await stage.timeline.tween(0.4, (u) => mage.root.scale.setScalar(Math.max(0.001, 1 - u)));
+      });
+      await Promise.all(falls);
+    },
+    cardPopup: (text) => hud.popupOver(text),
+    sfx: (name) => audio.play(SFX[name]),
+    async victory() {
+      audio.music('calm');
+      void avatar.play('victory', 0.8, 1).done;
+      await hud.banner('victory', '', '', 2.2);
+    },
+    settle: () => pending,
+  };
+
+  player = new MagicDefensePlayer({ sim, story, seed: ctx.seed, presentation, complete: (r, o, e) => ctx.complete(r, o, e) });
+  hud.onStorm = () => void player?.storm();
+  (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story };
+
+  return {
+    start: () => void player?.start(),
+    pause: () => undefined,
+    resume: () => undefined,
+    resize: () => undefined,
+    recompose: (c) => {
+      free = c.profile === 'compact' ? FREE_PORTRAIT : FREE_WIDE;
+      stage.setFreeArea(free);
+    },
+    captureResponsiveState: () => null,
+    restoreResponsiveState: () => undefined,
+    setMuted: () => undefined,
+    destroy: async () => {
+      player?.destroy();
+      clearMissiles();
+      hud.dispose();
+      delete (window as unknown as { __apk3dGame?: unknown }).__apk3dGame;
+    },
+    test: {
+      state: () => sim.state,
+      dispatch: (command) => {
+        if (!command || typeof command !== 'object' || !player || player.isBusy) return;
+        void player.play(sim.dispatch(command as MagicDefenseCommand));
+      },
+      tick: () => undefined,
+      auto: () => {
+        if (!player || player.isBusy || player.finished) return false;
+        const command = nextCommand(sim.state);
+        if (!command) return false;
+        void player.play(sim.dispatch(command));
+        return true;
+      },
+    },
+  };
+}
+/**
+ * The Magic Defense overlay on the kit HUD: the status bar (wave, courage, story, sound), the
+ * Thai meaning of each held missile over its castle, banners, popups, and the card that holds the meaning to find.
+ * Every text comes from the game's catalog scope. Nothing here is timed.
+ */
+import type { ScopedI18n } from '../../../apk3d/contracts/index.js';
+import type { AudioBus } from '../../../apk3d/audio/index.js';
+import type { HostServices } from '../../../apk3d/factory/index.js';
+import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk3d/hud/index.js';
+import type { Stage3D } from '../../../apk3d/stage/index.js';
+import type { Round } from '../core/index.js';
+import './magic-defense.css';
+
+export class MagicHud {
+  private readonly status: HTMLElement;
+  private readonly tags = new Map<string, HTMLElement>();
+  readonly t: ScopedI18n['t'];
+  /** Called when the student taps the storm button. */
+  onStorm: (() => void) | null = null;
+
+  constructor(
+    private readonly root: HudRoot,
+    private readonly stage: Stage3D,
+    private readonly i18n: ScopedI18n,
+    private readonly audio: AudioBus,
+    host: HostServices,
+  ) {
+    this.t = i18n.scope('hud').t;
+    const t = this.t;
+    this.status = document.createElement('div');
+    this.status.className = 'status md-status';
+    this.status.innerHTML = `
+      <div class=\"place\"><small>${esc(t('place'))}</small><span data-place></span></div>
+      <div class=\"meter md-castles\">${esc(t('castles'))}<b data-castles></b></div>
+      <button class=\"book md-storm\" data-storm disabled><span data-mana></span> <span class=\"md-storm-name\">${esc(t('stormButton'))}</span></button>
+      ${host.openStory ? `<button class=\"book\" data-story>${esc(t('story'))}</button>` : ''}
+      ${host.toggleMute ? `<button class=\"book\" data-mute aria-label=\"${esc(t('story'))}\">🔊</button>` : ''}`;
+    root.el.prepend(this.status);
+    this.status.querySelector('[data-storm]')?.addEventListener('click', () => this.onStorm?.());
+    this.status.querySelector('[data-story]')?.addEventListener('click', () => host.openStory?.());
+    const mute = this.status.querySelector<HTMLButtonElement>('[data-mute]');
+    mute?.addEventListener('click', () => (mute.textContent = host.toggleMute?.() ? '🔇' : '🔊'));
+  }
+
+  private readonly tap = (): void => this.audio.play('tap');
+
+  label(key: 'intro' | 'castleHit' | 'blocked'): string {
+    return this.t(key);
+  }
+
+  setProgress(wave: number, count: number, done: number, size: number): void {
+    this.status.querySelector('[data-place]')!.textContent = this.t('progress', { wave, count, done, size });
+  }
+
+  /** The hearts of each castle; a castle in ruins shows no heart. */
+  setCastles(castles: readonly number[], max: number): void {
+    // One group of hearts for each castle (a gap between the groups, no brackets: it fits a phone).
+    this.status.querySelector('[data-castles]')!.innerHTML = castles.map((h) => `<i>${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}</i>`).join('');
+  }
+
+  /** The storm button shows the mana and wakes when the mana is full. */
+  setMana(value: number, max: number): void {
+    this.status.querySelector('[data-mana]')!.textContent = `${value}/${max}`;
+    const b = this.status.querySelector<HTMLButtonElement>('[data-storm]')!;
+    b.disabled = value < max;
+    b.classList.toggle('ready', value >= max);
+  }
+
+  // ---------------------------------------------------------------- the held missiles
+
+  /** Shows the meaning of a held missile over its place (`where` gives the screen point every frame). */
+  addMissile(key: string, prompt: string, where: () => { x: number; y: number; visible: boolean }): void {
+    this.removeMissile(key);
+    const el = document.createElement('div');
+    const thai = hasThai(prompt);
+    el.className = `md-tag ${thai ? 'th' : ''}`;
+    el.innerHTML = `<b class=\"${thai ? 'th' : ''}\">${esc(prompt)}</b>`;
+    this.tags.set(key, el);
+    this.root.anchor(el, where, { spread: true });
+  }
+
+  removeMissile(key: string): void {
+    const el = this.tags.get(key);
+    if (!el) return;
+    this.root.unanchor(el);
+    this.tags.delete(key);
+  }
+
+  /** The tag of the active missile (the one the card asks about) shows its label and a bright frame. */
+  setActive(key: string | null): void {
+    for (const [k, el] of this.tags) {
+      el.classList.toggle('active', k === key);
+      el.querySelector('small')?.remove();
+      if (k === key) el.insertAdjacentHTML('afterbegin', `<small>${esc(this.t('missile'))}</small>`);
+    }
+  }
+
+  clearMissiles(): void {
+    for (const el of this.tags.values()) this.root.unanchor(el);
+    this.tags.clear();
+  }
+
+  // ---------------------------------------------------------------- the card
+
+  /** The meaning to find, and one button per spell word. */
+  showRound(round: Round, cast: (choice: number) => void): void {
+    const t = this.t;
+    this.setActive(round.enemyId);
+    const thai = hasThai(round.prompt);
+    const buttons = round.choices
+      .map((c) => `<button class=\"opt md-spell\" data-choice=\"${c.index}\" ${c.blocked ? 'disabled' : ''}>${esc(c.term)}</button>`)
+      .join('');
+    const card = this.root.card;
+    card.show(`<div class=\"ask\">${esc(t('castThe'))}</div><div class=\"prompt ${thai ? 'th' : ''}\">${esc(round.prompt)}</div><div class=\"options md-spells\">${buttons}</div>`);
+    card.el.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-choice]');
+      if (!b || b.disabled) return;
+      card.el.onclick = null;
+      b.classList.add('picked');
+      this.tap();
+      cast(Number(b.dataset.choice));
+    };
+  }
+
+  hideCard(): void {
+    this.root.card.hide();
+  }
+
+  /** Marks the chosen spell on the card and on the missile label, then holds a short beat. */
+  async markCast(choice: number, correct: boolean): Promise<void> {
+    const card = this.root.card;
+    card.el.querySelector<HTMLElement>(`[data-choice=\"${choice}\"]`)?.classList.add(correct ? 'right' : 'wrong');
+    const active = [...this.tags.values()].find((el) => el.classList.contains('active'));
+    active?.classList.add(correct ? 'right' : 'failed');
+    if (!correct) setTimeout(() => active?.classList.remove('failed'), 900);
+    if (correct) await feedback(card, true, `<b>${esc(this.t('right'))}</b>`);
+    else await feedback(card, false, esc(this.t('blocked')));
+    await this.stage.timeline.wait(correct ? 0.5 : 0.8);
+  }
+
+  // ---------------------------------------------------------------- messages
+
+  banner(key: 'rest' | 'victory' | 'storm' | null, title: string, text: string, seconds = 2.2): Promise<void> {
+    return this.root.banner.show(key ? this.t(`${key}.title`) : title, key ? this.t(`${key}.text`) : text, seconds);
+  }
+
+  popup(at: { x: number; y: number; visible: boolean }, text: string, kind: PopKind = ''): void {
+    this.root.popup(at, text, kind);
+  }
+
+  /** A popup over the middle of the card. */
+  popupOver(text: string, kind: PopKind = 'good'): void {
+    const r = this.root.card.el.getBoundingClientRect();
+    const o = this.root.el.getBoundingClientRect();
+    this.root.popup({ x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, visible: true }, text, kind);
+  }
+
+  dispose(): void {
+    this.clearMissiles();
+    this.status.remove();
+    this.root.card.hide();
+  }
+}
+/**
+ * Magic Defense in 2D (Phaser): the fallback for old phones and the renderer a player may choose.
+ * The same core decides everything (../core) and the same driver plays the events (../view/driver.ts);
+ * this view gives the driver a Phaser presentation on the same scene as the 3D view (../view/scene.ts,
+ * the picked look \"c2\"): the baked plain and ridge, the castles, the skeleton mages with their
+ * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. Each held fireball has
+ * a tag with its Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
+ * buttons. Nothing is timed. On a phone the scene is above the card; on a wide screen, beside it.
+ */
+import type * as Phaser from 'phaser';
+import { preloadAssetBindings, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
+import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
+import { createI18n } from '../../../apk3d/i18n/catalog.js';
+import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
+import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, type Rect } from '../../../apk3d/view2d/index.js';
+import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
+import { FILES_2D } from '../manifest.js';
+import strings from '../strings.en.js';
+import { MagicDefensePlayer, type Presentation, type Sfx } from '../view/driver.js';
+import { SCENE_LAYOUT } from '../view/scene.js';
+import { nextCommand } from '../qc/bot.js';
+import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
+import { MissileStage2D } from './scene2d.js';
+
+const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
+
+export interface MagicDefense2DTest {
+  state(): unknown;
+  /** What the card waits for, and its tappable elements in game pixels (the QC driver taps them). */
+  card(): { awaiting: 'round' | null; targets: unknown[] };
+  size(): { width: number; height: number };
+  busy(): boolean;
+  dispatch(command: unknown): void;
+  tick(): void;
+  /** QC only: plays one correct move when the game waits for input; true when it moved. */
+  auto(): boolean;
+}
+
+export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, unknown>> {
+  if (Array.isArray(ctx.input)) throw new Error('Magic Defense needs a practice input.');
+  const story = ctx.input as PracticeInput;
+  const i18n = ctx.i18n ?? createI18n([strings]).scope('magicDefense');
+  const t = i18n.scope('hud').t;
+  const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
+  /** The student's own figure when the session has an avatar (it loads while the pack loads). */
+  const figure = playerFigure(ctx);
+  const edition = ctx.edition;
+  const seed = ctx.seed ?? Date.now() >>> 1;
+  const needed = FILES_2D.filter((id) => edition.bindings[id]);
+  const [width, height] = fitGameSize();
+  const audio = ctx.audio ?? new AudioBus();
+  wireChibiSounds(audio, ctx.soundBase, ['tap', 'correct', 'wrong', 'hit', 'defeat', 'victory', 'spawn', 'whoosh']);
+  const unlock = ctx.audio ? null : installAudioUnlock(audio);
+  let frame: ((time: number) => void) | null = null;
+
+  function preload(this: Phaser.Scene): void {
+    preloadAssetBindings(this.load, edition, needed, ctx.resolveUrl);
+  }
+
+  function create(this: Phaser.Scene): void {
+    const scene = this;
+    const { width: W, height: H } = scene.scale;
+    const portrait = H > W;
+    for (const id of needed) registerSheetAnimations(scene.anims, edition, id);
+
+    // ---------------------------------------------------------------- layout: the battle and the card
+    const top = 66;
+    const battle: Rect = portrait ? { x: 0, y: top, width: W, height: H * 0.6 - top } : { x: 0, y: top, width: W * 0.56, height: H - top };
+    const cardArea: Rect = portrait ? { x: 10, y: H * 0.5, width: W - 20, height: H * 0.5 - 10 } : { x: W * 0.56 + 6, y: top, width: W * 0.44 - 16, height: H - top - 8 };
+    scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.sunset.skyHorizon);
+    const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
+    const stage = new MissileStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, sim.state.castles.length, figure);
+
+    // ---------------------------------------------------------------- HUD
+    const status = new StatusBar2D(scene, t('place'));
+    if (ctx.host?.toggleMute) {
+      const icon = status.icon('🔊', () => icon.setText(ctx.host?.toggleMute?.() ? '🔇' : '🔊'));
+    }
+    status.icon('⚡', () => {
+      if (stormReady) void player?.storm();
+    });
+    if (ctx.host?.openStory) status.icon('📖', () => ctx.host?.openStory?.());
+    let place = '';
+    let hearts = '';
+    let manaText = '';
+    const drawStatus = (): void => status.set(`${place} ${hearts}`, manaText);
+    const card = new Card2D(scene, () => cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top');
+    let awaiting: 'round' | null = null;
+    audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
+
+    // The Thai meaning of each held missile, kept over its fireball every frame.
+    const labels = new Map<string, Phaser.GameObjects.Container>();
+    const clearLabels = (): void => {
+      for (const s of labels.values()) s.destroy();
+      labels.clear();
+    };
+    let round: Round | null = null;
+    const markActive = (): void => {
+      for (const [id, label] of labels) label.setScale(round && id === round.enemyId ? 1.12 : 1);
+    };
+
+    // ---------------------------------------------------------------- the game
+    let player: MagicDefensePlayer | null = null;
+    let stormReady = false;
+    let pending: Promise<void> = Promise.resolve();
+
+    const presentation: Presentation = {
+      setCastles: (castles, max) => {
+        hearts = castles.map((h) => `${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}`).join('  ');
+        stage.setCastles(castles);
+        drawStatus();
+      },
+      setMana: (v, max) => {
+        manaText = `⚡${v}/${max}`;
+        stormReady = v >= max;
+        drawStatus();
+      },
+      setProgress: (wave, count, done, size) => {
+        place = t('progress', { wave, count, done, size });
+        drawStatus();
+      },
+      async spawnWave(_wave, _count, enemies) {
+        clearLabels();
+        audio.music('battle');
+        audio.play('spawn');
+        await Promise.all([banner(scene, t('intro'), '', 2.2), stage.spawn(enemies)]);
+      },
+      async throwMissile(missile, enemy) {
+        audio.play('whoosh');
+        await stage.throwMissile(enemy.id, missile.castle);
+        labels.get(enemy.id)?.destroy();
+        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff).setDepth(17_000));
+        markActive();
+      },
+      showRound(r, cast) {
+        round = r;
+        markActive();
+        card.begin();
+        card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
+        card.line(r.prompt, 30);
+        awaiting = 'round';
+        void card.choose(r.choices.filter((c) => !c.blocked).map((c) => ({ id: String(c.index), text: c.term }))).then((id) => {
+          awaiting = null;
+          cast(Number(id));
+        });
+      },
+      hideRound: () => card.hide(),
+      async markCast(choice, correct) {
+        card.markChoice(String(choice), correct, '');
+        const label = round ? labels.get(round.enemyId) : undefined;
+        if (label) recolorTag(label, correct ? COLORS.green : 0x5a2a2a, correct ? 0xffffff : COLORS.red);
+        if (correct) await card.feedback(true, `<b>${t('right')}</b>`);
+        else await card.feedback(false, t('blocked'));
+        await stage.wait(correct ? 0.5 : 0.8);
+        if (!correct && label) recolorTag(label, COLORS.tagFill, 0xb88cff);
+      },
+      async castSpell(enemy, correct) {
+        audio.play('whoosh');
+        await stage.castSpell(enemy.id, correct);
+        if (correct) {
+          audio.play('hit');
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
+        }
+      },
+      async castleHit(enemy, _hero, castle, health) {
+        await stage.hitCastle(enemy.id, castle, health);
+        audio.play('hit');
+        const at = stage.castlePoint(castle, 1.9);
+        popup(scene, at.x, at.y, t('castleHit'), '', 17_800);
+        if (health <= 0) {
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
+        }
+      },
+      rest: () => banner(scene, t('rest.title'), t('rest.text'), 2.4),
+      async storm() {
+        stage.storm();
+        await banner(scene, t('storm.title'), t('storm.text'), 1.8);
+      },
+      async clearWave(enemies) {
+        clearLabels();
+        await stage.clearWave(enemies.map((e) => e.id));
+      },
+      cardPopup: (value) => popup(scene, cardArea.x + cardArea.width / 2, cardArea.y + 40, value, 'good', 19_500),
+      sfx: (name) => audio.play(SFX[name]),
+      async victory() {
+        audio.music('calm');
+        await Promise.all([stage.victory(), banner(scene, t('victory.title'), t('victory.text'), 2.2)]);
+      },
+      settle: () => pending,
+    };
+    player = new MagicDefensePlayer({ sim, story, seed, presentation, complete: (r, o, e) => ctx.complete(r, o, e) });
+
+    // ---------------------------------------------------------------- frames and the QC hook
+    let last = 0;
+    frame = (time: number) => {
+      const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
+      last = time;
+      stage.update(dt);
+      for (const [id, label] of labels) {
+        const at = stage.missilePoint(id);
+        if (at) label.setPosition(at.x, at.y);
+      }
+    };
+    const hook: MagicDefense2DTest = {
+      state: () => sim.state,
+      card: () => ({ awaiting, targets: card.targets }),
+      size: () => ({ width: W, height: H }),
+      busy: () => player?.isBusy ?? false,
+      dispatch: (command) => {
+        if (!command || typeof command !== 'object' || !player || player.isBusy) return;
+        void player.play(sim.dispatch(command as MagicDefenseCommand));
+      },
+      tick: () => undefined,
+      auto: () => {
+        if (!player || player.isBusy || player.finished) return false;
+        const command = nextCommand(sim.state);
+        if (!command) return false;
+        void player.play(sim.dispatch(command));
+        return true;
+      },
+    };
+    const qc = window as unknown as { __apk3dView2d?: MagicDefense2DTest };
+    qc.__apk3dView2d = hook;
+    const cleanup = (): void => {
+      player?.destroy();
+      frame = null;
+      clearLabels();
+      card.hide();
+      if (qc.__apk3dView2d === hook) delete qc.__apk3dView2d;
+      unlock?.();
+    };
+    scene.events.once('shutdown', cleanup);
+    scene.events.once('destroy', cleanup);
+
+    drawStatus();
+    void player.start();
+  }
+
+  function update(this: Phaser.Scene, time: number): void {
+    frame?.(time);
+  }
+
+  return {
+    width,
+    height,
+    backgroundColor: '#0c1118',
+    render: { antialias: true, roundPixels: false },
+    scene: { key: 'magic-defense', preload, create, update },
+  };
+}
+/**
+ * The 2D scene of Magic Defense (the twin of ../view/game.ts): the baked background of the picked
+ * look \"c2\" (the plain and the far ridge from the 3D set of ../view/scene.ts), the castles as prop
+ * stills, the skeleton mages and their fireballs as forge sprites, and the student's avatar. It
+ * knows no rules: the view tells it what happened and awaits the promises to keep the story in order.
+ */
+import type * as Phaser from 'phaser';
+import type { RuntimeEdition } from '../../../apk3d/contracts/index.js';
+import {
+  Actor2D,
+  project,
+  textureKeyOf,
+  type FigureSource,
+  type Projection2D,
+  type Rect,
+} from '../../../apk3d/view2d/index.js';
+import { AVATAR_CLIPS_2D, MAGE_CLIPS_2D } from '../manifest.js';
+import { SCALES, SCENE_LAYOUT, placesOf } from '../view/scene.js';
+
+/** The extent of the scene on screen, in meters: the castle row with its margin, and the height from the avatar's feet to the mages' heads. */
+const EXTENT = { width: 8.4, vTop: 7.2, vBottom: -2.6 };
+const FIREBALL = 0xff8a2a;
+/** A warm tint puts the day-lit forge sprites in the sunset light. */
+const SUNSET_TINT = 0xffe6c8;
+
+interface Castle2D {
+  image: Phaser.GameObjects.Image;
+  x: number;
+  z: number;
+  ruined: boolean;
+}
+
+interface Missile2D {
+  actor: Actor2D;
+  home: { x: number; z: number; lift: number };
+  phase: number;
+}
+
+export class MissileStage2D {
+  private readonly world: Phaser.GameObjects.Container;
+  readonly scale: number;
+  private readonly places: ReturnType<typeof placesOf>;
+  private readonly castles: Castle2D[] = [];
+  private readonly mages = new Map<string, Actor2D>();
+  private readonly missiles = new Map<string, Missile2D>();
+  private readonly avatar: Actor2D;
+  private time = 0;
+
+  constructor(
+    private readonly scene: Phaser.Scene,
+    private readonly edition: RuntimeEdition,
+    private readonly projection: Projection2D,
+    background: string,
+    area: Rect,
+    castleCount: number,
+    player: FigureSource | null,
+  ) {
+    const ppm = projection.ppm;
+    this.scale = Math.min(area.width / EXTENT.width, area.height / (EXTENT.vTop - EXTENT.vBottom)) / ppm;
+    const vMid = (EXTENT.vTop + EXTENT.vBottom) / 2;
+    this.world = scene.add
+      .container(
+        area.x + area.width / 2 + projection.uMin * ppm * this.scale,
+        area.y + area.height / 2 - (projection.vMax - vMid) * ppm * this.scale,
+      )
+      .setScale(this.scale);
+    this.world.add(scene.add.image(0, 0, textureKeyOf(edition, background)).setOrigin(0, 0).setDepth(-1e9));
+    this.places = placesOf(castleCount);
+
+    const file = edition.pack.files['prop.rampart'];
+    for (const [x, y, z] of this.places.castles) {
+      const at = project(projection, x, y, z);
+      const image = scene.add
+        .image(at.x, at.y, textureKeyOf(edition, 'prop.rampart'), 0)
+        .setScale(SCALES.castle)
+        .setDepth(z * 1000 + y);
+      if (file?.origin) image.setOrigin(file.origin.x, file.origin.y);
+      image.setTint(SUNSET_TINT);
+      this.world.add(image);
+      this.castles.push({ image, x, z, ruined: false });
+    }
+
+    const [ax, , az] = this.places.avatar;
+    this.avatar = new Actor2D(
+      scene,
+      edition,
+      'avatar-base',
+      projection,
+      { dirs: 4, clips: this.clips('avatar-base', AVATAR_CLIPS_2D), figure: player, stiffness: 20 },
+      this.world,
+    );
+    this.avatar.placeAt(ax, az);
+    this.avatar.face(0, 1);
+    this.avatar.tint(SUNSET_TINT);
+  }
+
+  private clips(model: string, list: readonly string[]): string[] {
+    return list.filter((c) => this.edition.bindings[`${model}.${c}`]);
+  }
+
+  /** Screen pixels of a world point. */
+  screenOf(x: number, y: number, z: number): { x: number; y: number } {
+    const p = project(this.projection, x, y, z);
+    return { x: this.world.x + p.x * this.scale, y: this.world.y + p.y * this.scale };
+  }
+
+  /** Screen pixels over the held missile of an enemy (its tag hangs there). */
+  missilePoint(enemyId: string): { x: number; y: number } | null {
+    const m = this.missiles.get(enemyId);
+    return m ? this.screenOf(m.home.x, m.home.lift + 0.75, m.home.z) : null;
+  }
+
+  /** Screen pixels over a castle. */
+  castlePoint(castle: number, lift = 1.6): { x: number; y: number } {
+    const c = this.places.castles[castle]!;
+    return this.screenOf(c[0], lift, c[2]);
+  }
+
+  wait(seconds: number): Promise<void> {
+    return new Promise((resolve) => this.scene.time.delayedCall(seconds * 1000, () => resolve()));
+  }
+
+  private tween(config: Phaser.Types.Tweens.TweenBuilderConfig): Promise<void> {
+    return new Promise((resolve) => this.scene.tweens.add({ ...config, onComplete: () => resolve() }));
+  }
+
+  /** Moves an actor in a straight line, with an arc over the flight (a thrown fireball). */
+  private glide(a: Actor2D, to: { x: number; z: number; lift: number }, ms: number, arc = 0): Promise<void> {
+    const from = { x: a.x, z: a.z, lift: a.lift };
+    const u = { v: 0 };
+    return this.tween({
+      targets: u,
+      v: 1,
+      duration: ms,
+      onUpdate: () => {
+        const k = u.v * u.v * (3 - 2 * u.v);
+        a.lift = from.lift + (to.lift - from.lift) * k + Math.sin(u.v * Math.PI) * arc;
+        a.placeAt(from.x + (to.x - from.x) * k, from.z + (to.z - from.z) * k);
+      },
+    });
+  }
+
+  /** Little bursts of light at a screen point. */
+  burst(x: number, y: number, color: number, n = 14): void {
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + Math.random() * 0.5;
+      const d = 20 + Math.random() * 26;
+      const dot = this.scene.add.circle(x, y, 3 + Math.random() * 3, color).setDepth(17_000);
+      this.scene.tweens.add({
+        targets: dot,
+        x: x + Math.cos(a) * d,
+        y: y + Math.sin(a) * d * 0.7 - 12,
+        alpha: 0,
+        scale: 0.3,
+        duration: 550,
+        ease: 'Cubic.Out',
+        onComplete: () => dot.destroy(),
+      });
+    }
+  }
+
+  /** A glowing bolt from one screen point to another; resolves on impact. */
+  private bolt(from: { x: number; y: number }, to: { x: number; y: number }, color: number): Promise<void> {
+    const ball = this.scene.add
+      .circle(from.x, from.y, 9, color)
+      .setStrokeStyle(4, 0xffffff, 0.6)
+      .setDepth(17_500);
+    return this.tween({ targets: ball, x: to.x, y: to.y, duration: 340, ease: 'Quad.In' }).then(() => {
+      ball.destroy();
+      this.burst(to.x, to.y, color, 10);
+    });
+  }
+
+  // ---------------------------------------------------------------- the castles
+
+  /** A castle in ruins sinks and darkens; a standing castle stands full and bright. */
+  setCastles(hearts: readonly number[]): void {
+    hearts.forEach((h, i) => {
+      const castle = this.castles[i];
+      if (!castle) return;
+      const ruined = h <= 0;
+      if (ruined === castle.ruined) return;
+      castle.ruined = ruined;
+      castle.image.setScale(SCALES.castle, ruined ? SCALES.castle * 0.4 : SCALES.castle);
+      castle.image.setTint(ruined ? 0x6a5a52 : SUNSET_TINT);
+    });
+  }
+
+  private flashCastle(i: number): void {
+    const castle = this.castles[i];
+    if (!castle || castle.ruined) return;
+    castle.image.setTint(0xff5a3a);
+    this.scene.time.delayedCall(220, () => castle.image.setTint(castle.ruined ? 0x6a5a52 : SUNSET_TINT));
+  }
+
+  // ---------------------------------------------------------------- the mages and the missiles
+
+  /** The mages stand up on the ridge, one behind each castle. */
+  async spawn(enemies: readonly { id: string; lane: number }[]): Promise<void> {
+    this.clearMissiles();
+    for (const a of this.mages.values()) a.destroy();
+    this.mages.clear();
+    await Promise.all(
+      enemies.map(async (e, i) => {
+        const at = this.places.mages[e.lane]!;
+        const a = new Actor2D(
+          this.scene,
+          this.edition,
+          'skeleton-mage',
+          this.projection,
+          { dirs: 4, clips: this.clips('skeleton-mage', MAGE_CLIPS_2D), stiffness: 20 },
+          this.world,
+        );
+        a.sprite.setScale(SCALES.mage);
+        a.tint(SUNSET_TINT);
+        a.lift = at[1];
+        a.placeAt(at[0], at[2]);
+        a.face(0, 1);
+        a.sprite.setAlpha(0);
+        this.mages.set(e.id, a);
+        await this.wait(i * 0.3);
+        await this.tween({ targets: a.sprite, alpha: 1, duration: 450 });
+      }),
+    );
+  }
+
+  /** A mage throws a fireball that flies over the plain and stops above its castle. */
+  async throwMissile(enemyId: string, castle: number): Promise<void> {
+    const mage = this.mages.get(enemyId);
+    void mage?.play('attack', 1.4);
+    if (mage) await this.wait(mage.clipSeconds('attack', 1.4) * 0.5);
+    const [cx, , cz] = this.places.castles[castle]!;
+    const home = { x: cx, z: cz, lift: SCENE_LAYOUT.missileHeight };
+    const from = this.places.mages[castle]!;
+    const ball = new Actor2D(
+      this.scene,
+      this.edition,
+      'fireball',
+      this.projection,
+      { dirs: 4, clips: this.clips('fireball', ['fly']), idle: 'fly', stiffness: 20 },
+      this.world,
+    );
+    ball.sprite.setScale(SCALES.fireball);
+    ball.lift = from[1] + 1.6;
+    ball.placeAt(from[0], from[2] + 0.3);
+    this.missiles.set(enemyId, { actor: ball, home, phase: castle * 1.7 });
+    await this.glide(ball, home, 800, 1.4);
+  }
+
+  private dropMissile(enemyId: string): void {
+    const m = this.missiles.get(enemyId);
+    if (!m) return;
+    this.missiles.delete(enemyId);
+    m.actor.destroy();
+  }
+
+  clearMissiles(): void {
+    for (const id of [...this.missiles.keys()]) this.dropMissile(id);
+  }
+
+  /** The avatar casts the counter spell: a right word breaks the missile, a wrong word fizzles beside it. */
+  async castSpell(enemyId: string, correct: boolean): Promise<void> {
+    const m = this.missiles.get(enemyId);
+    const at = m
+      ? this.screenOf(m.home.x, m.home.lift, m.home.z)
+      : this.screenOf(0, SCENE_LAYOUT.missileHeight, 0);
+    if (m) this.avatar.face(m.home.x - this.avatar.x, 1);
+    const cast = this.avatar.play('cast');
+    await this.wait(this.avatar.clipSeconds('cast') * 0.5);
+    const from = this.screenOf(this.avatar.x, 0.8, this.avatar.z);
+    if (!correct) {
+      await this.bolt(from, { x: at.x + 46, y: at.y + 20 }, 0x9ac8ff);
+      await cast;
+      this.avatar.face(0, 1);
+      return;
+    }
+    await this.bolt(from, at, 0x7ad0ff);
+    this.burst(at.x, at.y, FIREBALL, 22);
+    this.dropMissile(enemyId);
+    const mage = this.mages.get(enemyId);
+    mage?.flash(0xffffff, 140);
+    void Promise.all([cast, mage?.play('hit')]).then(() => this.avatar.face(0, 1));
+  }
+
+  /** The missile of a wrong word dives on its castle; it re-forms above a standing castle. */
+  async hitCastle(enemyId: string, castle: number, health: number): Promise<void> {
+    const m = this.missiles.get(enemyId);
+    const c = this.places.castles[castle]!;
+    if (m) {
+      const home = { ...m.home };
+      m.phase = 0;
+      await this.glide(m.actor, { x: c[0], z: c[2], lift: 1.2 }, 350);
+      const at = this.castlePoint(castle, 1.2);
+      this.burst(at.x, at.y, FIREBALL, 18);
+      this.scene.cameras.main.shake(250, 0.005);
+      this.flashCastle(castle);
+      if (health <= 0) {
+        this.dropMissile(enemyId);
+        return;
+      }
+      m.actor.sprite.setAlpha(0);
+      m.actor.lift = home.lift;
+      m.actor.placeAt(home.x, home.z);
+      await this.tween({ targets: m.actor.sprite, alpha: 1, duration: 400 });
+      m.phase = castle * 1.7 + 0.5;
+    }
+  }
+
+  async clearWave(ids: readonly string[]): Promise<void> {
+    this.clearMissiles();
+    await Promise.all(
+      ids.map(async (id) => {
+        const a = this.mages.get(id);
+        if (!a) return;
+        await a.play('death', 1, true);
+        await this.tween({ targets: a.sprite, alpha: 0, duration: 450 });
+        a.sprite.setVisible(false);
+      }),
+    );
+  }
+
+  storm(): void {
+    for (let i = 0; i < this.castles.length; i++) {
+      const at = this.castlePoint(i, 1.2);
+      this.burst(at.x, at.y, 0xffe27a, 16);
+    }
+  }
+
+  async victory(): Promise<void> {
+    await this.avatar.play('cast', 0.8);
+  }
+
+  /** Once per frame: actors, the held missiles' bob, and the depth order. */
+  update(dt: number): void {
+    this.time += dt;
+    for (const m of this.missiles.values()) {
+      if (m.phase === 0) continue;
+      m.actor.lift = m.home.lift + Math.sin(this.time * 2.2 + m.phase) * 0.07;
+    }
+    this.avatar.update(dt);
+    for (const a of this.mages.values()) a.update(dt);
+    for (const m of this.missiles.values()) m.actor.update(dt);
+    this.world.sort('depth');
+  }
+}
+"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:324:57
+    322|   it('the views size controls from the composition minimum', () => {
+    323|     const views = game3d + hud3d + game2d + scene2d;
+    324|     expect(views, 'controls read minimumTouchTargetPx').toMatch(/minim…
+       |                                                         ^
+    325|   });
+    326| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F6: long Thai labels stay inside the scene > 3D: missile tags clamp to the scene width
+AssertionError: held tags clamp sideways (keepX) or pin to the screen: expected '{ x: number; y: number; visible: bool…' to match /keepX:\s*true|pin:\s*true/
+
+- Expected:
+/keepX:\s*true|pin:\s*true/
+
++ Received:
+"{ x: number; y: number; visible: boolean }"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:331:75
+    329|   it('3D: missile tags clamp to the scene width', () => {
+    330|     const body = fnBody(hud3d, 'view/hud.ts', 'addMissile(');
+    331|     expect(body, 'held tags clamp sideways (keepX) or pin to the scree…
+       |                                                                           ^
+    332|       /keepX:\s*true|pin:\s*true/,
+    333|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review F6: long Thai labels stay inside the scene > 2D: missile labels clamp to the battle area
+AssertionError: labels clamp inside the battle rect: expected '{\n        const at = stage.missilePo…' to match /Math\.(min|max)|clamp|battle/
+
+- Expected:
+/Math\.(min|max)|clamp|battle/
+
++ Received:
+"{
+        const at = stage.missilePoint(id);
+        if (at) label.setPosition(at.x, at.y);
+      }"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:342:58
+    340|       'for (const [id, label] of labels) {\n        const at = stage.m…
+    341|     );
+    342|     expect(frame, 'labels clamp inside the battle rect').toMatch(/Math…
+       |                                                          ^
+    343|   });
+    344| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review A-F2: avatar-base load and the generic hero binding > GAME_LOADS lists avatar-base for magic-defense
+AssertionError: the registered models (labeled list): expected [ 'rampart', 'hill-slope', …(3) ] to include 'avatar-base'
+ ❯ tests/games/magic-defense/views-review.test.ts:350:71
+    348|
+    349|   it('GAME_LOADS lists avatar-base for magic-defense', () => {
+    350|     expect(load.models ?? [], 'the registered models (labeled list)').…
+       |                                                                       ^
+    351|   });
+    352|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review A-F2: avatar-base load and the generic hero binding > magic-defense counts no preset hero
+AssertionError: the student avatar replaces the preset hero: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/games/magic-defense/views-review.test.ts:354:79
+    352|
+    353|   it('magic-defense counts no preset hero', () => {
+    354|     expect(load.hero ?? false, 'the student avatar replaces the preset…
+       |                                                                               ^
+    355|   });
+    356|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > review A-F2: avatar-base load and the generic hero binding > the generic rule binds every named and loaded model with no skip
+AssertionError: models no pack binds: expected [ 'knight', 'wizard', 'cleric' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "knight",
++   "wizard",
++   "cleric",
++ ]
+
+ ❯ tests/games/magic-defense/views-review.test.ts:360:45
+    358|     const wanted = new Set([...SCENE_MODELS, ...(load.models ?? []), .…
+    359|     const missing = [...wanted].filter((m) => !magicDefense.requiredMo…
+    360|     expect(missing, 'models no pack binds').toEqual([]);
+       |                                             ^
+    361|   });
+    362|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > nonblocking: 2D card parity and the QC gate > 2D: blocked words reach the card as disabled choices
+AssertionError: the 2D card renders blocked words disabled: expected '{\n        round = r;\n        markAc…' to match /disabled/
+
+- Expected:
+/disabled/
+
++ Received:
+"{
+        round = r;
+        markActive();
+        card.begin();
+        card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
+        card.line(r.prompt, 30);
+        awaiting = 'round';
+        void card.choose(r.choices.filter((c) => !c.blocked).map((c) => ({ id: String(c.index), text: c.term }))).then((id) => {
+          awaiting = null;
+          cast(Number(id));
+        });
+      }"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:382:64
+    380|   it('2D: blocked words reach the card as disabled choices', () => {
+    381|     const body = fnBody(game2d, 'view2d/game.ts', 'showRound(');
+    382|     expect(body, 'the 2D card renders blocked words disabled').toMatch…
+       |                                                                ^
+    383|   });
+    384|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > nonblocking: 2D card parity and the QC gate > 2D: the active missile reads past a scale change
+AssertionError: the active mark changes more than scale: expected '{\n      for (const [id, label] of la…' to match /border|recolor|tint|stroke|flash|outl…/
+
+- Expected:
+/border|recolor|tint|stroke|flash|outline/
+
++ Received:
+"{
+      for (const [id, label] of labels) label.setScale(round && id === round.enemyId ? 1.12 : 1);
+    }"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:387:61
+    385|   it('2D: the active missile reads past a scale change', () => {
+    386|     const body = fnBody(game2d, 'view2d/game.ts', 'const markActive');
+    387|     expect(body, 'the active mark changes more than scale').toMatch(
+       |                                                             ^
+    388|       /border|recolor|tint|stroke|flash|outline/,
+    389|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  tests/games/magic-defense/views-review.test.ts > nonblocking: 2D card parity and the QC gate > QC: the player fails when the wrong spell or the storm never happens
+AssertionError: the gate throws when an expected action is missing: expected '{\n  await page.waitForFunction(\n   …' to match /if\s*\(\s*!(wrongDone|stormDone)[\s\S…/
+
+- Expected:
+/if\s*\(\s*!(wrongDone|stormDone)[\s\S]{0,120}?throw/
+
++ Received:
+"{
+  await page.waitForFunction(
+    () => {
+      const s = (window as any).__apk3d.game()?.state();
+      return Boolean(s?.round) && s.missiles.length >= 2;
+    },
+    undefined,
+    { timeout: 180_000, polling: 250 },
+  );
+  await page.waitForTimeout(2500);
+  await shot('missiles');
+  let wrongDone = false;
+  let stormDone = false;
+  let wave = 1;
+  const started = Date.now();
+  for (;;) {
+    const s = await page.evaluate(() => {
+      if (document.querySelector('.results.on')) return null;
+      const st = (window as any).__apk3d.game()?.state();
+      return st ? { casts: st.casts as number, mana: st.mana as number, max: st.maxMana as number, wave: st.wave as number, phase: st.phase as string } : null;
+    });
+    if (!s) break;
+    if (s.wave !== wave && s.wave <= 3) {
+      wave = s.wave;
+      await page.waitForTimeout(2500);
+      await shot(`wave-${wave}`);
+    }
+    wave = s.wave;
+    if (!wrongDone && s.casts >= 2) {
+      // One wrong spell on purpose: the first open choice that is not the missile's word.
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        const st = g.state();
+        const missile = st.missiles.find((m: any) => m.id === st.activeMissileId);
+        const wrong = st.round?.choices.find((c: any) => c.wordId !== missile?.wordId && !c.blocked);
+        if (!wrong) return false;
+        const before = st.casts;
+        g.dispatch({ type: 'cast', choice: wrong.index });
+        return g.state().casts > before;
+      });
+      if (done) {
+        wrongDone = true;
+        await page.waitForTimeout(900);
+        await shot('castle-hit');
+        console.log('wrong  one wrong spell cast on purpose');
+        await page.waitForTimeout(1500);
+      }
+    } else if (!stormDone && s.mana >= s.max) {
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        g.dispatch({ type: 'storm' });
+        return g.state().mana === 0;
+      });
+      if (done) {
+        stormDone = true;
+        await page.waitForTimeout(900);
+        await shot('storm');
+      }
+    } else {
+      await page.evaluate(() => (window as any).__apk3d.game()?.auto());
+    }
+    if (Date.now() - started > 8 * 60_000) throw new Error('Magic Defense did not end in 8 minutes');
+    await page.waitForTimeout(300);
+  }
+  console.log(`bot    wrong spell ${wrongDone ? 'cast' : 'not cast'}, storm ${stormDone ? 'called' : 'not called'}`);
+}"
+
+ ❯ tests/games/magic-defense/views-review.test.ts:395:72
+    393|     const shot = readSrc('scripts/apk3d-shot.ts');
+    394|     const body = fnBody(shot, 'scripts/apk3d-shot.ts', 'async function…
+    395|     expect(body, 'the gate throws when an expected action is missing')…
+       |                                                                        ^
+    396|       /if\s*\(\s*!(wrongDone|stormDone)[\s\S]{0,120}?throw/,
+    397|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  25 failed | 235 passed (260)
+   Start at  08:14:15
+   Duration  2.72s (import 54%, tests 32%, transform 12%, worker 2%)
+
+    Isolate  10 workers spawned · ~73ms startup each (spawn + environment, per file)
+             at least ~661ms faster with isolate: false — reuses workers across files instead of one per file
+

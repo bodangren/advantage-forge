@@ -1,0 +1,22 @@
+Review A, Phase 2 fix round 2 re-review. The audit HEAD is ea6f6971e0d518e62a3a21dd39945b2805682747.
+The phase base is d724661f709a38c3c4cb6f61661a340e045cd5e8.
+The F9 floor-plane error is fixed. The two-sided world floor check passes.
+All four new frame hashes verify. All four frames show the lower figure cut off at the prompt card's top edge.
+The 4 px margin relies on a projected center-depth box, not the full shoe extent. This violates the scene band.
+The prior F5, F6, F10 and F11 findings stay debt. The seven Green browser logs report passed cases.
+The 3D play-a file remains over budget. The type-check log contains 53 errors and zero owned errors.
+Independent floor unit test: exit 0, three passed. No browser rerun.
+Role gate exits 1 for F12 and the open task Send the report to the PM. HEAD is unchanged.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: views-fix2-floor.test.ts via heavy-run.sh, 3 passed; four frame hashes OK; git diff --check exit 0
+files_changed: review-a-ea6f6971.json and review-a-ea6f6971.log under measure/runs/game_paladins_twin_soul_rebuild_20261029/
+plan_updates: none
+known_failures: F12, the prompt card cuts the 3D paladin feet; F5, F6, F10 and F11 stay debt
+handoff: F9 floor plane fixed. F12 is an observed wrong result in the changed placement. The orchestrator applies the last-round limit and does not start a third fix round without escalation.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

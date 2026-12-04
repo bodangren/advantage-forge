@@ -1,0 +1,83 @@
+/* Magic Defense 2D: native controls over the live canvas. Sizes are CSS pixels,
+   so a 44 px touch target stays at the composition minimum. */
+.md2d-controls {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+.md2d-control {
+  pointer-events: auto;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 22px;
+  background: rgba(18, 26, 44, 0.88);
+  color: #fff;
+  font:
+    700 18px/1 'Fredoka',
+    'Mitr',
+    'Noto Sans Thai',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.md2d-control:focus-visible {
+  outline: 3px solid #ffd84a;
+  outline-offset: 2px;
+}
+.md2d-control:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.md2d-control.ready {
+  border-color: #ffd84a;
+  background: #2b1d3a;
+}
+/* Native answer choices use the same live canvas mapping as the drawn chips. */
+.apk2d-answer {
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #6a3fd1;
+  border-radius: 12px;
+  background: #f1ebff;
+  color: #2b1d3a;
+  font:
+    700 18px 'Fredoka',
+    'Mitr',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.apk2d-answer:focus-visible {
+  outline: 3px solid #ffd84a;
+  outline-offset: 2px;
+}
+.apk2d-answer:disabled {
+  cursor: default;
+}
+.apk2d-answer.blocked {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.apk2d-answer.muted {
+  opacity: 0.55;
+}
+.apk2d-answer.right {
+  border-color: #2fa84f;
+  background: #dff3e4;
+  color: #145c27;
+}
+.apk2d-answer.wrong {
+  border-color: #e0452f;
+  background: #fbe7e2;
+  color: #8a2a1c;
+}

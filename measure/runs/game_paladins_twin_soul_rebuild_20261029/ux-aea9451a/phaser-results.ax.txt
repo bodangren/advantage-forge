@@ -1,0 +1,9 @@
+- heading "Well done!" [level=2]
+- text: "★★★ +12 XP Stars show how many you knew on the first try: 92%."
+- heading "Your answers" [level=3]
+- text: comes near feeling little comfort sound dark hand afraid brave pets family hears puppy
+- heading "Practice these again" [level=3]
+- text: comes near
+- button "Play again"
+- button "Another game"
+- button "Help your class ⚔️"

@@ -1,0 +1,71 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-overlay.test.ts (4 tests | 3 failed) 9ms
+   ❯ review A-R3-1: 2D controls stay below the story reader (1)
+     × the controls layer stacks below the host reader layer 4ms
+   ❯ review A-R3-1: controls go non-interactive while paused or the reader is open (3)
+     × suppression is tied to pause or the open reader 2ms
+     × closing the reader and resume restore the controls 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-overlay.test.ts > review A-R3-1: 2D controls stay below the story reader > the controls layer stacks below the host reader layer
+AssertionError: controls z 30 stays below reader z 20 (labeled px): expected 30 to be less than 20
+ ❯ tests/games/magic-defense/views-overlay.test.ts:38:95
+     36|     expect(readerZ, 'the reader names its own z-index (labeled px)').t…
+     37|     const controlsZ = zIndexOf(gameCss, '.md2d-controls', 'the 2D cont…
+     38|     expect(controlsZ, `controls z ${controlsZ} stays below reader z ${…
+       |                                                                                               ^
+     39|       readerZ,
+     40|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/magic-defense/views-overlay.test.ts > review A-R3-1: controls go non-interactive while paused or the reader is open > suppression is tied to pause or the open reader
+AssertionError: a suppress assignment reads the paused or reader-open state: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-overlay.test.ts:59:7
+     57|       suppressLines.some((l) => /pause|resume|reader|Reader|paused|hid…
+     58|       'a suppress assignment reads the paused or reader-open state',
+     59|     ).toBe(true);
+       |       ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/magic-defense/views-overlay.test.ts > review A-R3-1: controls go non-interactive while paused or the reader is open > closing the reader and resume restore the controls
+AssertionError: a restore assignment runs on resume or reader close (open-then-close restores): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-overlay.test.ts:74:7
+     72|       restoreLines.some((l) => /resume|close|enable|restore|reader|Rea…
+     73|       'a restore assignment runs on resume or reader close (open-then-…
+     74|     ).toBe(true);
+       |       ^
+     75|   });
+     76| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  3 failed | 267 passed (270)
+   Start at  09:51:17
+   Duration  2.80s (import 56%, tests 32%, transform 10%, worker 2%)
+
+    Isolate  12 workers spawned · ~71ms startup each (spawn + environment, per file)
+             at least ~778ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,317 @@
+[
+  {
+    "mutation": "M1",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M01.log"
+  },
+  {
+    "mutation": "M2",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M02.log"
+  },
+  {
+    "mutation": "M3",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M03.log"
+  },
+  {
+    "mutation": "M4",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M04.log"
+  },
+  {
+    "mutation": "M5",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M05.log"
+  },
+  {
+    "mutation": "M6",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M06.log"
+  },
+  {
+    "mutation": "M7",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M07.log"
+  },
+  {
+    "mutation": "M8",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M08.log"
+  },
+  {
+    "mutation": "M9",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M09.log"
+  },
+  {
+    "mutation": "M10",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M10.log"
+  },
+  {
+    "mutation": "M11",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M11.log"
+  },
+  {
+    "mutation": "M12",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M12.log"
+  },
+  {
+    "mutation": "M13",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M13.log"
+  },
+  {
+    "mutation": "M14",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M14.log"
+  },
+  {
+    "mutation": "M15",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M15.log"
+  },
+  {
+    "mutation": "M16",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M16.log"
+  },
+  {
+    "mutation": "M17",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M17.log"
+  },
+  {
+    "mutation": "M18",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M18.log"
+  },
+  {
+    "mutation": "M19",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M19.log"
+  },
+  {
+    "mutation": "M20",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M20.log"
+  },
+  {
+    "mutation": "M21",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M21.log"
+  },
+  {
+    "mutation": "M22",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M22.log"
+  },
+  {
+    "mutation": "M23",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M23.log"
+  },
+  {
+    "mutation": "M24",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M24.log"
+  },
+  {
+    "mutation": "M25",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M25.log"
+  },
+  {
+    "mutation": "M26",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M26.log"
+  },
+  {
+    "mutation": "M27",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M27.log"
+  },
+  {
+    "mutation": "M28",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M28.log"
+  },
+  {
+    "mutation": "M29",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M29.log"
+  },
+  {
+    "mutation": "M30",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M30.log"
+  },
+  {
+    "mutation": "M31",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M31.log"
+  },
+  {
+    "mutation": "M32",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M32.log"
+  },
+  {
+    "mutation": "M33",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M33.log"
+  },
+  {
+    "mutation": "M34",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M34.log"
+  },
+  {
+    "mutation": "M35",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M35.log"
+  },
+  {
+    "mutation": "M36",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M36.log"
+  },
+  {
+    "mutation": "M37",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M37.log"
+  },
+  {
+    "mutation": "M38",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M38.log"
+  },
+  {
+    "mutation": "M39",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M39.log"
+  },
+  {
+    "mutation": "M40",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M40.log"
+  },
+  {
+    "mutation": "M41",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M41.log"
+  },
+  {
+    "mutation": "M42",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M42.log"
+  },
+  {
+    "mutation": "M43",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M43.log"
+  },
+  {
+    "mutation": "M44",
+    "exit": 1,
+    "assertion_failure": false,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M44.log"
+  },
+  {
+    "mutation": "M45",
+    "exit": 1,
+    "assertion_failure": true,
+    "test_failure": true,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/green-mutation-M45.log"
+  }
+]

@@ -1,0 +1,519 @@
+[
+ {
+  "id": "P2-M1",
+  "row": "V1",
+  "files": [
+   "tests/games/paladins-twin-soul/scene.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.85,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/scene.test.ts > V1: the chapel leaves the shared battle stage > no game file imports the battle stage, the vault hall, or t",
+   "FAIL  tests/games/paladins-twin-soul/scene.test.ts > V14: no monster, battle, or vault word stays in the game folder > no game file holds a banned token as an i"
+  ],
+  "tail": "    100|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  tests/games/paladins-twin-soul/scene.test.ts > V14: no monster, battle, or vault word stays in the game folder > no game file holds a banned token as an identifier or string\nAssertionError: banned monster, battle, and vault tokens in the chapel game: expected [ Array(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"/home/daniebo/Desktop/forge-worktrees/paladin-adv/src/games/paladins-twin-soul/view/game.ts: /\\\\bbattle\\\\b/iu\",\n+ ]\n\n \u276f tests/games/paladins-twin-soul/scene.test.ts:301:81\n    299|       }\n    300|     }\n    301|     expect(hits, 'banned monster, battle, and vault tokens in the chap\u2026\n       |                                                                                 ^\n    302|   });\n    303| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n"
+ },
+ {
+  "id": "P2-M2",
+  "row": "V1",
+  "files": [
+   "tests/games/paladins-twin-soul/scene.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.87,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/scene.test.ts > V1: the chapel leaves the shared battle stage > no game file imports the battle stage, the vault hall, or t",
+   "FAIL  tests/games/paladins-twin-soul/scene.test.ts > V14: no monster, battle, or vault word stays in the game folder > no game file holds a banned token as an i"
+  ],
+  "tail": "    100|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  tests/games/paladins-twin-soul/scene.test.ts > V14: no monster, battle, or vault word stays in the game folder > no game file holds a banned token as an identifier or string\nAssertionError: banned monster, battle, and vault tokens in the chapel game: expected [ Array(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"/home/daniebo/Desktop/forge-worktrees/paladin-adv/src/games/paladins-twin-soul/view2d/game.ts: /\\\\bbattle\\\\b/iu\",\n+ ]\n\n \u276f tests/games/paladins-twin-soul/scene.test.ts:301:81\n    299|       }\n    300|     }\n    301|     expect(hits, 'banned monster, battle, and vault tokens in the chap\u2026\n       |                                                                                 ^\n    302|   });\n    303| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n"
+ },
+ {
+  "id": "P2-M3",
+  "row": "V2",
+  "files": [
+   "tests/games/paladins-twin-soul/manifest.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.61,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/manifest.test.ts > V2: the manifest lists the picked look > neither list holds a battle monster, a preset hero, or the old "
+  ],
+  "tail": "\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/manifest.test.ts > V2: the manifest lists the picked look > neither list holds a battle monster, a preset hero, or the old vault\nAssertionError: banned battle, hero, and vault names in the manifest lists: expected [ 'dragon-fire' ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"dragon-fire\",\n+ ]\n\n \u276f tests/games/paladins-twin-soul/manifest.test.ts:72:80\n     70|     const names = new Set([...MODELS_3D, ...FILES_2D]);\n     71|     const hits = [...BANNED_MODELS].filter((name) => names.has(name));\n     72|     expect(hits, 'banned battle, hero, and vault names in the manifest\u2026\n       |                                                                                ^\n     73|   });\n     74|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M4",
+  "row": "V2",
+  "files": [
+   "tests/games/paladins-twin-soul/manifest.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.66,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/manifest.test.ts > V2: the manifest lists the picked look > neither list holds a battle monster, a preset hero, or the old "
+  ],
+  "tail": "\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/manifest.test.ts > V2: the manifest lists the picked look > neither list holds a battle monster, a preset hero, or the old vault\nAssertionError: banned battle, hero, and vault names in the manifest lists: expected [ 'background.monster-encounters' ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"background.monster-encounters\",\n+ ]\n\n \u276f tests/games/paladins-twin-soul/manifest.test.ts:72:80\n     70|     const names = new Set([...MODELS_3D, ...FILES_2D]);\n     71|     const hits = [...BANNED_MODELS].filter((name) => names.has(name));\n     72|     expect(hits, 'banned battle, hero, and vault names in the manifest\u2026\n       |                                                                                ^\n     73|   });\n     74|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M5",
+  "row": "V2,V3,V12",
+  "files": [
+   "tests/games/paladins-twin-soul/manifest.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.59,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/manifest.test.ts > V2: the manifest lists the picked look > MODELS_3D holds the avatar, the three shade kinds, and the chap"
+  ],
+  "tail": "   Duration  217ms (import 58%, transform 32%, tests 7%, worker 2%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/manifest.test.ts > V2: the manifest lists the picked look > MODELS_3D holds the avatar, the three shade kinds, and the chapel models\nAssertionError: labeled MODELS_3D holds avatar-base: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n \u276f tests/games/paladins-twin-soul/manifest.test.ts:35:78\n     33|   it('MODELS_3D holds the avatar, the three shade kinds, and the chape\u2026\n     34|     const models = new Set(MODELS_3D);\n     35|     expect(models.has('avatar-base'), 'labeled MODELS_3D holds avatar-\u2026\n       |                                                                              ^\n     36|     for (const kind of SHADE_KINDS) {\n     37|       expect(models.has(kind), `labeled MODELS_3D holds shade kind ${k\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M6",
+  "row": "V3",
+  "files": [
+   "tests/apk3d/pack-bindings.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.82,
+  "failed_cases": [
+   "FAIL  tests/apk3d/pack-bindings.test.ts > V3: the chapel load contract > paladins-twin-soul loads the manifest models with hero:false and avatar-base listed",
+   "FAIL  tests/apk3d/pack-bindings.test.ts > 3D editions > paladins-twin-soul: the manifest lists every model the game names"
+  ],
+  "tail": "\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  tests/apk3d/pack-bindings.test.ts > 3D editions > paladins-twin-soul: the manifest lists every model the game names\nAssertionError: expected [ 'knight', 'wizard', 'cleric' ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"knight\",\n+   \"wizard\",\n+   \"cleric\",\n+ ]\n\n \u276f tests/apk3d/pack-bindings.test.ts:148:84\n    146|     const heroes = load.hero ? HEROES : [];\n    147|     const wanted = new Set([...named, ...(load.models ?? []), ...heroe\u2026\n    148|     expect([...wanted].filter((n) => !manifest.requiredModelBindings.i\u2026\n       |                                                                                    ^\n    149|   });\n    150|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n"
+ },
+ {
+  "id": "P2-M7",
+  "row": "V5",
+  "files": [
+   "tests/games/paladins-twin-soul/scene.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.85,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/scene.test.ts > V5: the chapel scene contract > the camera sits above the paladin head and looks slightly down"
+  ],
+  "tail": " \u276f tests/games/paladins-twin-soul/scene.test.ts (9 tests | 1 failed) 115ms\n   \u276f V5: the chapel scene contract (6)\n     \u00d7 the camera sits above the paladin head and looks slightly down 3ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 8 passed (9)\n   Start at  05:33:49\n   Duration  436ms (import 51%, tests 32%, transform 16%, worker 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/scene.test.ts > V5: the chapel scene contract > the camera sits above the paladin head and looks slightly down\nAssertionError: labeled camera height above the paladin head: expected 0.9 to be greater than 1\n \u276f tests/games/paladins-twin-soul/scene.test.ts:168:86\n    166|     // The camera stands above the head of the paladin (Q-V6): `PALADI\u2026\n    167|     // the Red contract number for the head height in world meters.\n    168|     expect(camera?.position[1] ?? 0, 'labeled camera height above the \u2026\n       |                                                                                      ^\n    169|       PALADIN_HEAD_M,\n    170|     );\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M8",
+  "row": "V5",
+  "files": [
+   "tests/games/paladins-twin-soul/scene.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.84,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/scene.test.ts > V5: the chapel scene contract > each shade kind maps to a distinct model and the actor takes no captor fiel"
+  ],
+  "tail": "   Duration  443ms (import 50%, tests 33%, transform 16%, worker 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/scene.test.ts > V5: the chapel scene contract > each shade kind maps to a distinct model and the actor takes no captor field\nAssertionError: labeled shade actor holds no captor field: expected true to be false // Object.is equality\n\n- Expected\n+ Received\n\n- false\n+ true\n\n \u276f tests/games/paladins-twin-soul/scene.test.ts:272:84\n    270|     const actor = mod?.shadeActor?.({ id: 'w1s1', term: 'brave', kind:\u2026\n    271|     expect(actor, 'labeled shade actor built').toBeDefined();\n    272|     expect('captor' in (actor ?? {}), 'labeled shade actor holds no ca\u2026\n       |                                                                                    ^\n    273|     expect('wordId' in (actor ?? {}), 'labeled shade actor holds no wo\u2026\n    274|   });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M9",
+  "row": "V4,V6",
+  "files": [
+   "tests/games/paladins-twin-soul/views-layout.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.66,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-layout.test.ts > V4: computeLayout tiles every matrix size > the scene share, the card cap, and the HUD cap hold",
+   "FAIL  tests/games/paladins-twin-soul/views-layout.test.ts > V4: computeLayout tiles every matrix size > text scale 150 changes the HUD and card caps"
+  ],
+  "tail": "- true\n+ false\n\n \u276f tests/games/paladins-twin-soul/views-layout.test.ts:174:9\n    172|         layout.scene.height / playHeight >= SCENE_SHARE,\n    173|         `labeled scene share at least ${SCENE_SHARE} at ${label}`,\n    174|       ).toBe(true);\n       |         ^\n    175|       expect(\n    176|         layout.card.height / playHeight <= CARD_MAX_SHARE,\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-layout.test.ts > V4: computeLayout tiles every matrix size > text scale 150 changes the HUD and card caps\nAssertionError: labeled card cap holds at 150: expected 0.5 to be less than or equal to 0.45\n \u276f tests/games/paladins-twin-soul/views-layout.test.ts:236:74\n    234|     );\n    235|     const play150 = 844 - at150.hud.height;\n    236|     expect(at150.card.height / play150, 'labeled card cap holds at 150\u2026\n       |                                                                          ^\n    237|   });\n    238|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n"
+ },
+ {
+  "id": "P2-M10",
+  "row": "V4,V8",
+  "files": [
+   "tests/games/paladins-twin-soul/views-layout.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.65,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-layout.test.ts > V4: computeLayout tiles every matrix size > the cover shows below 480 px high in landscape only, at "
+  ],
+  "tail": " Test Files  1 failed (1)\n      Tests  1 failed | 7 passed (8)\n   Start at  05:33:51\n   Duration  229ms (import 49%, tests 31%, transform 17%, worker 3%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-layout.test.ts > V4: computeLayout tiles every matrix size > the cover shows below 480 px high in landscape only, at 479 and 480\nAssertionError: labeled cover kind at case=800x479: expected 'play' to be 'cover' // Object.is equality\n\nExpected: \"cover\"\nReceived: \"play\"\n\n \u276f tests/games/paladins-twin-soul/views-layout.test.ts:198:62\n    196|         cardHeight: 120,\n    197|       });\n    198|       expect(layout?.kind, `labeled cover kind at ${label}`).toBe('cov\u2026\n       |                                                              ^\n    199|     }\n    200|     const at479 = mod?.computeLayout({\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M24",
+  "row": "V15",
+  "files": [
+   "tests/games/paladins-twin-soul/views-browser-teardown.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.82,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-browser-teardown.test.ts > V15: the helper runs the full teardown in order > inspect, unmount, pause, verify, and clo",
+   "FAIL  tests/games/paladins-twin-soul/views-browser-teardown.test.ts > V15: the helper runs the full teardown in order > every failed step is reported and fails "
+  ],
+  "tail": "     84|     const order: string[] = [];\n     85|     const result = await runCleanup(stubOperations(order));\n     86|     expect(order, 'labeled teardown step order').toEqual(['inspect', '\u2026\n       |                                                  ^\n     87|     expect(result.status, 'labeled clean teardown status').toBe('clean\u2026\n     88|     expect(result.failures, 'labeled clean teardown failures').toEqual\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-browser-teardown.test.ts > V15: the helper runs the full teardown in order > every failed step is reported and fails the cleanup\nAssertionError: labeled failed teardown status: expected 'cleaned' to be 'failed' // Object.is equality\n\nExpected: \"failed\"\nReceived: \"cleaned\"\n\n \u276f tests/games/paladins-twin-soul/views-browser-teardown.test.ts:101:61\n     99|       }),\n    100|     );\n    101|     expect(result.status, 'labeled failed teardown status').toBe('fail\u2026\n       |                                                             ^\n    102|     expect(\n    103|       result.failures.map((failure) => failure.step),\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n"
+ },
+ {
+  "id": "P2-M26",
+  "row": "V13",
+  "files": [
+   "tests/games/paladins-twin-soul/views-qc.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 0.61,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  05:33:54\n   Duration  238ms (tests 89%, import 6%, worker 3%, transform 2%)\n\n"
+ },
+ {
+  "id": "P2-M28",
+  "row": "V14",
+  "files": [
+   "tests/games/paladins-twin-soul/scene.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.84,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/scene.test.ts > V14: no monster, battle, or vault word stays in the game folder > no game file holds a banned token as an i"
+  ],
+  "tail": "\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/scene.test.ts > V14: no monster, battle, or vault word stays in the game folder > no game file holds a banned token as an identifier or string\nAssertionError: banned monster, battle, and vault tokens in the chapel game: expected [ Array(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"/home/daniebo/Desktop/forge-worktrees/paladin-adv/src/games/paladins-twin-soul/strings.en.ts: /\\\\bmonster\\\\b/iu\",\n+ ]\n\n \u276f tests/games/paladins-twin-soul/scene.test.ts:301:81\n    299|       }\n    300|     }\n    301|     expect(hits, 'banned monster, battle, and vault tokens in the chap\u2026\n       |                                                                                 ^\n    302|   });\n    303| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M22",
+  "row": "V10",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 38.11,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts > V10: the 3D events as visible state > a wrong strike fades and a right strike frees the s"
+  ],
+  "tail": "   Duration  37.55s (tests 99%, import 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts > V10: the 3D events as visible state > a wrong strike fades and a right strike frees the soul\nAssertionError: labeled soul actor count equals twins at case=390x844@100 renderer=three V10 strike shades=n sizes=n: expected 13 to be 1 // Object.is equality\n\n- Expected\n+ Received\n\n- 1\n+ 13\n\n \u276f tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts:157:92\n    155|     const endState = await readHookState(page);\n    156|     expect(endState?.twins ?? -99, `labeled twins grow by 1 at ${label\u2026\n    157|     expect(settledRight.souls.length, `labeled soul actor count equals\u2026\n       |                                                                                            ^\n    158|       endState?.twins,\n    159|     );\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M25",
+  "row": "V11",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 42.25,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 2 skipped (3)\n   Start at  05:36:33\n   Duration  41.85s (tests 99%, import 1%)\n\n"
+ },
+ {
+  "id": "P2-M29",
+  "row": "V12",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 20.27,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts > V12: the 3D avatar > the student avatar is the paladin and no preset hero loads"
+  ],
+  "tail": "   Duration  19.88s (tests 98%, import 2%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts > V12: the 3D avatar > the student avatar is the paladin and no preset hero loads\nAssertionError: labeled avatar-base requested or the silhouette fallback at case=390x844@100 renderer=three V12 avatar shades=n sizes=n: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n \u276f tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts:224:7\n    222|       /avatar-base/iu.test(models) || snapshot.paladin.fallback,\n    223|       `labeled avatar-base requested or the silhouette fallback at ${l\u2026\n    224|     ).toBe(true);\n       |       ^\n    225|   }, 150_000);\n    226|   it('a blocked avatar-base falls back to a silhouette and the run com\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M23",
+  "row": "V7",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-layout-b.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 22.13,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 4 skipped (5)\n   Start at  05:37:36\n   Duration  21.73s (tests 98%, import 2%)\n\n"
+ },
+ {
+  "id": "P2-M19",
+  "row": "V7,V8",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-layout-b.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 22.25,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 4 skipped (5)\n   Start at  05:37:58\n   Duration  21.81s (tests 98%, import 1%)\n\n"
+ },
+ {
+  "id": "P2-M12",
+  "row": "V6",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-layout-a.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 17.96,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-3d-layout-a.browser.test.ts > V6: the 3D view meets the layout on the live DOM > walks every playable size on one mou"
+  ],
+  "tail": "   \u276f V6: the 3D view meets the layout on the live DOM (1)\n     \u00d7 walks every playable size on one mounted page 17010ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 2 skipped (3)\n   Start at  05:38:20\n   Duration  17.57s (tests 98%, import 2%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-3d-layout-a.browser.test.ts > V6: the 3D view meets the layout on the live DOM > walks every playable size on one mounted page\nAssertionError: labeled tag 0 floor at case=320x568@100 renderer=three sizes=12 shades=n sizes=n: expected 10 to be greater than or equal to 12\n \u276f checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:588:62\n    586|   expect(fonts.tagSizes.length, `labeled tag font count above 0 at ${l\u2026\n    587|   for (const [index, sizePx] of fonts.tagSizes.entries()) {\n    588|     expect(sizePx, `labeled tag ${index} floor at ${label}`).toBeGreat\u2026\n       |                                                              ^\n    589|     if (caseLabel.textScale === 100) {\n    590|       expect(sizePx, `labeled tag ${index} size at 100 percent at ${la\u2026\n \u276f tests/games/paladins-twin-soul/views-3d-layout-a.browser.test.ts:69:7\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M13",
+  "row": "V6",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-layout-a.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 52.91,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 2 skipped (3)\n   Start at  05:38:38\n   Duration  52.51s (tests 99%, import 1%)\n\n"
+ },
+ {
+  "id": "ADV-P2-M11",
+  "row": "V4,V6,V7",
+  "files": [
+   "tests/games/paladins-twin-soul/views-qc.adversarial.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.9,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M11: the layout answers the text scale > the HUD band grows at 150 percent and the ca",
+   "FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M11: the layout answers the text scale > the HUD band grows at every playable size of"
+  ],
+  "tail": "\n FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M11: the layout answers the text scale > the HUD band grows at 150 percent and the card cap follows\nAssertionError: labeled HUD band grows with the text scale: expected 56 to be greater than 56\n \u276f tests/games/paladins-twin-soul/views-qc.adversarial.test.ts:139:7\n    137|       at150.hud.height,\n    138|       'labeled HUD band grows with the text scale',\n    139|     ).toBeGreaterThan(at100.hud.height);\n       |       ^\n    140|     const play100 = 844 - at100.hud.height;\n    141|     const play150 = 844 - at150.hud.height;\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M11: the layout answers the text scale > the HUD band grows at every playable size of the matrix\nAssertionError: labeled HUD band grows with the text scale at case=320x568: expected 56 to be greater than 56\n \u276f tests/games/paladins-twin-soul/views-qc.adversarial.test.ts:161:9\n    159|         at150.hud.height,\n    160|         `labeled HUD band grows with the text scale at ${label}`,\n    161|       ).toBeGreaterThan(at100.hud.height);\n       |         ^\n    162|     }\n    163|   });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n"
+ },
+ {
+  "id": "ADV-P2-M26",
+  "row": "V13",
+  "files": [
+   "tests/games/paladins-twin-soul/views-qc.adversarial.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.85,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M26: the QC player sends its strikes > the player sends a strike for the wrong shade "
+  ],
+  "tail": " \u276f tests/games/paladins-twin-soul/views-qc.adversarial.test.ts (5 tests | 1 failed) 106ms\n   \u276f ADV P2-M26: the QC player sends its strikes (1)\n     \u00d7 the player sends a strike for the wrong shade and one for the captor 52ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)\n   Start at  05:45:09\n   Duration  455ms (import 53%, tests 29%, transform 16%, worker 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M26: the QC player sends its strikes > the player sends a strike for the wrong shade and one for the captor\nAssertionError: labeled QC strike command count: expected 1 to be greater than or equal to 2\n \u276f tests/games/paladins-twin-soul/views-qc.adversarial.test.ts:170:63\n    168|     const source = sourceOf(QC_SCRIPT);\n    169|     const strikes = strikeDispatches(source);\n    170|     expect(strikes.length, 'labeled QC strike command count').toBeGrea\u2026\n       |                                                               ^\n    171|     expect(\n    172|       new Set(strikes).size,\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "ADV-P2-M27",
+  "row": "V13",
+  "files": [
+   "tests/games/paladins-twin-soul/views-qc.adversarial.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 0.85,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M27: dispatch rejects a missing command without a TypeError > the 3D dispatch survive"
+  ],
+  "tail": "   Start at  05:45:10\n   Duration  445ms (import 53%, tests 29%, transform 17%, worker 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-qc.adversarial.test.ts > ADV P2-M27: dispatch rejects a missing command without a TypeError > the 3D dispatch survives null, undefined, and a wrong command\nAssertionError: labeled 3D dispatch(null) throws no TypeError: expected 'Cannot read properties of null (readi\u2026' to be '' // Object.is equality\n\n- Expected\n+ Received\n\n+ Cannot read properties of null (reading 'type')\n\n \u276f tests/games/paladins-twin-soul/views-qc.adversarial.test.ts:201:82\n    199|           thrown = error instanceof Error ? error.message : String(err\u2026\n    200|         }\n    201|         expect(thrown, `labeled ${name} dispatch(${label}) throws no T\u2026\n       |                                                                                  ^\n    202|       }\n    203|       expect(picked.length, `labeled ${name} dispatch plays no command\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "ADV-P2-M25",
+  "row": "V11",
+  "files": [
+   "tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 84.02,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: the shared overlay with hostile and long text > hostile text renders"
+  ],
+  "tail": "   Duration  83.34s (tests 99%, import 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: the shared overlay with hostile and long text > hostile text renders as text, the 14 letter term shows in full, the Thai meaning fits\nAssertionError: labeled no element sink in the hostile overlay at case=390x844@100 renderer=three ADV stress shades=n sizes=n: expected 1 to be +0 // Object.is equality\n\n- Expected\n+ Received\n\n- 0\n+ 1\n\n \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts:197:90\n    195|     expect(probe, `labeled the overlay module loads at ${label}`).not.\u2026\n    196|     if (!probe) return;\n    197|     expect(probe.elements, `labeled no element sink in the hostile ove\u2026\n       |                                                                                          ^\n    198|     expect(probe.handlers, `labeled no inline handler in the hostile o\u2026\n    199|     expect(probe.pwned, `labeled no script ran from the hostile overla\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "ADV-P2-M13",
+  "row": "V6",
+  "files": [
+   "tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 75.66,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: the shared overlay with hostile and long text > hostile text renders",
+   "FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: a resize storm > ten resizes inside one second keep the wave, the sl"
+  ],
+  "tail": "\n FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: the shared overlay with hostile and long text > hostile text renders as text, the 14 letter term shows in full, the Thai meaning fits\nAssertionError: labeled the tag has no ellipsis at case=390x844@100 renderer=three ADV stress shades=n sizes=n: expected 'ellipsis' not to be 'ellipsis' // Object.is equality\n \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts:207:86\n    205|     expect(longTag, `labeled the 14 letter term is a tag at ${label}`)\u2026\n    206|     expect(longTag?.text.length, `labeled the 14 letter term length at\u2026\n    207|     expect(longTag?.textOverflow, `labeled the tag has no ellipsis at \u2026\n       |                                                                                      ^\n    208|     expect(\n    209|       longTag ? longTag.scrollWidth <= longTag.clientWidth + 1 : false,\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: a resize storm > ten resizes inside one second keep the wave, the slots, the faded shades, and the next strike\nAssertionError: labeled ten resizes take under two seconds at case=390x844@100 renderer=three ADV resize storm shades=n sizes=n: expected 2183 to be less than 2000\n \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts:325:79\n    323|     for (const size of sizes) await page.setViewportSize(size);\n    324|     const elapsed = Date.now() - started;\n    325|     expect(elapsed, `labeled ten resizes take under two seconds at ${l\u2026\n       |                                                                               ^\n    326|     await expect\n    327|       .poll(\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n"
+ },
+ {
+  "id": "ADV-P2-M19",
+  "row": "V7,V8",
+  "files": [
+   "tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 76.3,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: a resize storm > ten resizes inside one second keep the wave, the sl"
+  ],
+  "tail": " \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts (2 tests | 1 failed) 75057ms\n   \u276f ADV stress: a resize storm (1)\n     \u00d7 ten resizes inside one second keep the wave, the slots, the faded shades, and the next strike 47072ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 1 passed (2)\n   Start at  05:51:50\n   Duration  75.76s (tests 99%, import 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: a resize storm > ten resizes inside one second keep the wave, the slots, the faded shades, and the next strike\nAssertionError: labeled ten resizes take under two seconds at case=390x844@100 renderer=three ADV resize storm shades=n sizes=n: expected 2446 to be less than 2000\n \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts:325:79\n    323|     for (const size of sizes) await page.setViewportSize(size);\n    324|     const elapsed = Date.now() - started;\n    325|     expect(elapsed, `labeled ten resizes take under two seconds at ${l\u2026\n       |                                                                               ^\n    326|     await expect\n    327|       .poll(\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "ADV-P2-M23",
+  "row": "V7",
+  "files": [
+   "tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 75.58,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: a resize storm > ten resizes inside one second keep the wave, the sl"
+  ],
+  "tail": " \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts (2 tests | 1 failed) 74239ms\n   \u276f ADV stress: a resize storm (1)\n     \u00d7 ten resizes inside one second keep the wave, the slots, the faded shades, and the next strike 47581ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 1 passed (2)\n   Start at  05:53:06\n   Duration  75.00s (tests 99%, import 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: a resize storm > ten resizes inside one second keep the wave, the slots, the faded shades, and the next strike\nAssertionError: labeled ten resizes take under two seconds at case=390x844@100 renderer=three ADV resize storm shades=n sizes=n: expected 2229 to be less than 2000\n \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts:325:79\n    323|     for (const size of sizes) await page.setViewportSize(size);\n    324|     const elapsed = Date.now() - started;\n    325|     expect(elapsed, `labeled ten resizes take under two seconds at ${l\u2026\n       |                                                                               ^\n    326|     await expect\n    327|       .poll(\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M11-live",
+  "row": "V4,V6,V7",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-layout-b.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 34.51,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 4 skipped (5)\n   Start at  05:57:25\n   Duration  34.11s (tests 99%, import 1%)\n\n"
+ },
+ {
+  "id": "P2-M27-live",
+  "row": "V11,V13",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 40.5,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts > V11: the 3D input and access > Tab order, Enter and Space, controls, and the text sink"
+  ],
+  "tail": " Test Files  1 failed (1)\n      Tests  1 failed | 2 skipped (3)\n   Start at  05:57:59\n   Duration  40.12s (tests 99%, import 1%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts > V11: the 3D input and access > Tab order, Enter and Space, controls, and the text sink\nAssertionError: labeled dispatch(null) throws no TypeError at case=390x844@100 renderer=three V11 input shades=n sizes=n: expected 'TypeError' to be 'ok' // Object.is equality\n\nExpected: \"ok\"\nReceived: \"TypeError\"\n\n \u276f tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts:185:82\n    183|     }\n    184|     const nullResult = await dispatchCommand(page, null);\n    185|     expect(nullResult, `labeled dispatch(null) throws no TypeError at \u2026\n       |                                                                                  ^\n    186|     await setTextScale(page, 150);\n    187|     await setViewport(page, { width: 390, height: 844 }, 'case=390x844\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M16",
+  "row": "V9",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 19.27,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts > V9: the 3D answers and association > one named button per shade at phone and desktop size"
+  ],
+  "tail": "\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts > V9: the 3D answers and association > one named button per shade at phone and desktop sizes\nAssertionError: labeled button 0 width at case=390x844@100 renderer=three V9 phone shades=n sizes=n: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n \u276f checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:481:7\n    479|       Math.abs(button.box.width - TARGET_PX) <= TARGET_TOL_PX,\n    480|       `labeled button ${index} width at ${label}`,\n    481|     ).toBe(true);\n       |       ^\n    482|     expect(\n    483|       Math.abs(button.box.height - TARGET_PX) <= TARGET_TOL_PX,\n \u276f tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts:84:5\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M17",
+  "row": "V9,V11",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-b.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 43.17,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 2 skipped (3)\n   Start at  05:58:59\n   Duration  42.65s (tests 99%, import 1%)\n\n"
+ },
+ {
+  "id": "P2-M18",
+  "row": "V8",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-layout-b.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 21.7,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 4 skipped (5)\n   Start at  05:59:42\n   Duration  21.28s (tests 98%, import 2%)\n\n"
+ },
+ {
+  "id": "P2-M20",
+  "row": "V10",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 37.44,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts > V10: the 3D events as visible state > the bot run ends in victory with no bolt and no div"
+  ],
+  "tail": "\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts > V10: the 3D events as visible state > the bot run ends in victory with no bolt and no diver left\nAssertionError: the bolt and the diver settle at case=390x844@100 renderer=three V10 victory shades=n sizes=n strike=0: expected 'flying' to be 'settled' // Object.is equality\n\nExpected: \"settled\"\nReceived: \"flying\"\n\n \u276f settleEvents tests/games/paladins-twin-soul/views-zone.ts:289:6\n    287|       { timeout: 15_000, message: `the bolt and the diver settle at ${\u2026\n    288|     )\n    289|     .toBe('settled');\n       |      ^\n    290|   return (await readHookScene(page)) as HookScene;\n    291| }\n \u276f tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts:176:13\n\nCaused by: Error: Matcher did not succeed in time.\n \u276f settleEvents tests/games/paladins-twin-soul/views-zone.ts:281:3\n \u276f tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts:176:7\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M21",
+  "row": "V10",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 138.24,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 2 skipped (3)\n   Start at  06:00:41\n   Duration  137.83s (tests 100%)\n\n"
+ },
+ {
+  "id": "P2-M14",
+  "row": "V7,V9",
+  "files": [
+   "tests/games/paladins-twin-soul/views-2d-play-a.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 21.02,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-2d-play-a.browser.test.ts > V9: the 2D answers and association > one named button per shade at phone and desktop size"
+  ],
+  "tail": "\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-2d-play-a.browser.test.ts > V9: the 2D answers and association > one named button per shade at phone and desktop sizes\nAssertionError: labeled shade 1 inside the scene at case=1280x720@100 renderer=phaser V9 desktop shades=n sizes=n: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n \u276f checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:420:7\n    418|       inside(box, layout.scene, RECT_TOL_PX),\n    419|       `labeled shade ${index} inside the scene at ${label}`,\n    420|     ).toBe(true);\n       |       ^\n    421|   }\n    422|   expect(\n \u276f tests/games/paladins-twin-soul/views-2d-play-a.browser.test.ts:91:5\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ },
+ {
+  "id": "P2-M21-faithful",
+  "row": "V10",
+  "files": [
+   "tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 36.5,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 2 skipped (3)\n   Start at  06:04:43\n   Duration  36.03s (tests 99%, import 1%)\n\n"
+ },
+ {
+  "id": "ADV-P2-M21",
+  "row": "V10",
+  "files": [
+   "tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts"
+  ],
+  "verdict": "green",
+  "exit_code": 0,
+  "seconds": 71.77,
+  "failed_cases": [],
+  "tail": "\n RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-adv\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  06:11:20\n   Duration  71.36s (tests 99%, import 1%)\n\n"
+ },
+ {
+  "id": "ADV-P2-M17",
+  "row": "V9,V11",
+  "files": [
+   "tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts"
+  ],
+  "verdict": "red",
+  "exit_code": 1,
+  "seconds": 71.37,
+  "failed_cases": [
+   "FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: the shared overlay with hostile and long text > hostile text renders"
+  ],
+  "tail": " \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts (3 tests | 1 failed) 70514ms\n   \u276f ADV stress: the shared overlay with hostile and long text (1)\n     \u00d7 hostile text renders as text, the 14 letter term shows in full, the Thai meaning fits 16752ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 2 passed (3)\n   Start at  06:12:32\n   Duration  70.98s (tests 99%)\n\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts > ADV stress: the shared overlay with hostile and long text > hostile text renders as text, the 14 letter term shows in full, the Thai meaning fits\nAssertionError: labeled shade button s-hostile carries its own name at case=390x844@100 renderer=three ADV stress shades=n sizes=n: expected null not to be null\n \u276f tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts:209:98\n    207|     expect(probe.names.length, `labeled shade button count above 0 at \u2026\n    208|     for (const name of probe.names) {\n    209|       expect(name.label, `labeled shade button ${name.id} carries its \u2026\n       |                                                                                                  ^\n    210|       expect(name.label, `labeled shade button ${name.id} names its ow\u2026\n    211|     }\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n"
+ }
+]

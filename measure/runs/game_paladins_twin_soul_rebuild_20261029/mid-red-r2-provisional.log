@@ -1,0 +1,13 @@
+Mid Red r2, provisional log. Track: game_paladins_twin_soul_rebuild_20261029. Phase: P1.
+Role: measure-mid-red. Model: deepseek/deepseek-flash#high.
+Date: 2026-10-30.
+Remediation of Review A: RA-PT-1 (blocking) and RA-PT-4 (low). Both are test changes.
+
+Inputs.
+- role_base_sha: 45d96193c254dda63bb870f800cce912531c5596. It resolves.
+- phase_base_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe. It resolves.
+- Review A result: measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-01998be.json.
+- Dirty paths at start: unrelated user work in assets, bench, measure docs of other tracks, and
+  src/song. The owned test path and this run folder are clean. No related dirty path exists.
+
+Provisional state: work started. No test change committed yet. No probe run yet.

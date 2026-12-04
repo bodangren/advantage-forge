@@ -1,0 +1,63 @@
+Mutation: M33
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/view/driver.ts
++++ b/src/games/paladins-twin-soul/view/driver.ts
+@@ -87,7 +87,7 @@
+       const wave = this.sim.state;
+       const id = await this.p.ask({
+         translation: wave.target?.translation ?? '',
+-        shades: wave.shades.filter((s) => !s.fallen).map((s) => ({ id: s.id, term: s.term, kind: s.kind })),
++        shades: wave.shades.filter((s) => !s.fallen).map((s) => ({ id: s.id, term: s.term, kind: s.kind, wordId: s.wordId })),
+         retry: wave.shades.some((s) => s.fallen),
+       });
+       if (this.destroyed) break;
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/driver.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts (7 tests | 3 failed) 55ms
+     × T10 Q2 seed 1: each asked shade has id, term, and kind only; captured() has no argument 15ms
+     × T10 Q2 seed 2: each asked shade has id, term, and kind only; captured() has no argument 4ms
+     × T10 Q2 seed 3: each asked shade has id, term, and kind only; captured() has no argument 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 1: each asked shade has id, term, and kind only; captured() has no argument
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 2: each asked shade has id, term, and kind only; captured() has no argument
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 3: each asked shade has id, term, and kind only; captured() has no argument
+AssertionError: expected [ 'id', 'kind', 'term', 'wordId' ] to deeply equal [ 'id', 'kind', 'term' ]
+
+- Expected
++ Received
+
+  [
+    "id",
+    "kind",
+    "term",
++   "wordId",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:176:43
+    174|     for (const wave of asked) {
+    175|       for (const shade of wave.shades) {
+    176|         expect(Object.keys(shade).sort()).toEqual(['id', 'kind', 'term…
+       |                                           ^
+    177|         expect(['specter', 'wraith', 'ghost']).toContain(shade.kind);
+    178|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  10:42:09
+   Duration  1.01s (transform 483ms, setup 0ms, import 720ms, tests 55ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

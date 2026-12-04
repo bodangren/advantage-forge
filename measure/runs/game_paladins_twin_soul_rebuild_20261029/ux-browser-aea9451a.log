@@ -1,0 +1,55 @@
+Phase base: d724661f709a38c3c4cb6f61661a340e045cd5e8
+Role base and audited HEAD: aea9451a37468a0d0a9f238cbae7eaac55cbb745
+HEAD before and after browser runs: aea9451a37468a0d0a9f238cbae7eaac55cbb745
+
+Browser commands: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs phaser'
+Exit: 0
+PROJECT_DEV_URL: http://127.0.0.1:37019/
+Renderer: phaser. Touch: true. Seed: 7. Story: pip-is-brave.
+Viewports: 390x844, 844x390, 1280x720.
+Targets: 8 at 44x44 CSS px. English: 15 px. Thai: 18.4 px. Card scrollHeight=clientHeight=76 px.
+Cover: state unchanged after tap and Tab/Enter; only named dialog in accessibility tree.
+Wrong feeling: courage 5 -> 4; faded and disabled. Right comes near: twins 1.
+Flight: 82 samples; center (312,369.28) -> (119.65753424657534,632.75).
+Avatar: figure:wizard; fallback false. Initial silhouette resolves to wizard.
+Victory: 13/13. Result: 12 XP, first try 92%, practice comes near.
+Diagnostics: []. Errors: []. Teardown: renderer null, game false, Phaser canvas false, stage paused true.
+
+Browser commands: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs three'
+Exit: 0
+PROJECT_DEV_URL: http://127.0.0.1:35935/
+Renderer: three. Touch: true. Seed: 7. Story: pip-is-brave.
+Viewports: 390x844, 844x390, 1280x720.
+Targets: 8 at 44x44 CSS px. English: 15 px. Thai: 18.4 px. Card scrollHeight=clientHeight=76 px.
+Cover: state unchanged after tap and Tab/Enter; only named dialog in accessibility tree.
+Wrong feeling: courage 5 -> 4; faded and disabled. Right comes near: twins 1.
+Flight: 30 samples; center (0.8512796736720626,1.261688035249771,-0.6) -> (-0.3742762425231535,0.6354975334007937,2.188990555728143).
+Avatar: avatar-base; fallback false. Wizard equipment visible.
+Victory: 13/13. Result: 12 XP, first try 92%, practice comes near.
+Diagnostics: []. Errors: []. Teardown: renderer null, game false, Phaser canvas false, stage paused true.
+
+Browser commands: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs phaser keyboard'
+Exit: 0
+PROJECT_DEV_URL: http://127.0.0.1:38129/
+No QC globals. Production story. Wizard figure visible after load.
+Tab 1: body. Tab 2: named bat button, focus-visible true. Enter: courage 5 -> 4.
+Errors: []. Teardown: renderer null, game false, Phaser canvas false, stage paused true.
+
+Read screenshots and accessibility snapshots in ux-aea9451a/. Both renderers show readable tags and Thai text. The full avatar clears the card. Souls remain separate in the three-soul frames.
+The process check shows no audit server or Chromium. Tracked diff and staged diff are empty.
+Nonblocking findings: HUD fractions need clearer labels; the mount transition needs accessible progress. Neither affects the result. Existing debt is not repeated.
+Role gate with PROJECT_DEV_URL=http://127.0.0.1:35935/: exit 0, PASS: ux-browser-review gate passed.
+The UX role gate does not check the open PM report task. After the gate HEAD remains aea9451a37468a0d0a9f238cbae7eaac55cbb745. No audit processes remain.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: 2 full Chromium touch runs and 1 no-QC keyboard run, all exit 0; screenshots and accessibility snapshots read; UX role gate exit 0
+files_changed: ux-browser-aea9451a.json, ux-browser-aea9451a.log, ux-aea9451a.mjs, ux-aea9451a/ evidence only
+plan_updates: none
+known_failures: none in the reviewed student result; two nonblocking late findings
+handoff: Phase 2 UX passes. Route UX-F1 and UX-F2 to tech debt under the late-finding rule. No Green change is requested.
+END_MEASURE_AGENT_RESULT

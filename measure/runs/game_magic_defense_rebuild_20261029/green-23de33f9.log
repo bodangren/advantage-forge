@@ -1,0 +1,35 @@
+Green log, Phase 2: Views, track game_magic_defense_rebuild_20261029.
+Role: measure-jr-green. Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. Role base 8b856f426f723da9310dd570e1461ef07a829e8c.
+Red commit 72be75e1 and 8b856f42 are inside phase_base_sha..HEAD.
+Implementation commits: 27675270 (3D view, scene, 3D pack, manifest, strings, pack tests), 92d00a01 (2D view,
+bake, 2D pack 1.4.0), f0b5a5f1 (QC player in scripts/apk3d-shot.ts), 23de33f9 (design document).
+Plan-evidence commit: 9d4f802b. This log is committed after it.
+
+Targeted Red command (VIEW_TEST_COMMAND), after the work: exit 0 (log green-views-gates-qc.log).
+Before the work the eight Red cases failed (log red-views-vitest.log).
+Wider command (vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1): exit 0
+(log green-views-wide-vitest.log).
+TYPE_CHECK_COMMAND: exit 2, the same total of diagnostics as the Red baseline, 0 in the owned paths.
+QC bot, 3D (both layouts): exit 0, errors none, diagnostics none. QC bot, 2D (both layouts): exit 0,
+errors none, diagnostics none. One wrong spell on purpose and the storm called in each run.
+Frames: measure/runs/game_magic_defense_rebuild_20261029/views/ (SHA256.txt lists the paths and SHA-256).
+
+New files: src/games/magic-defense/view/scene.ts, src/games/magic-defense/view2d/scene2d.ts,
+demo/public/packs/missile-defense/1.0.0/ (pack.json and 5 GLBs), demo/public/models/{avatar-base,fireball,hill-slope,rampart,skeleton-mage}.glb,
+demo/public/assets/apk/primary-chibi-2d/v1/{backgrounds/magic-defense.png, props/rampart.png, props/hill-slope.png, sprites/avatar-base/, sprites/fireball/, sprites/skeleton-mage/}.
+Existing files edited outside the game: src/apk3d/contracts/model-pack.ts, src/apk3d/contracts/pack-versions.ts,
+scripts/demo-models.ts, scripts/apk2d-bake.ts, scripts/apk3d-shot.ts, demo/bake.ts, tests/games/shared/battle.test.ts,
+tests/apk3d/pack-bindings.test.ts, the 2D pack.json.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 27675270, 92d00a01, f0b5a5f1, 23de33f9, 9d4f802b
+tests_run: VIEW_TEST_COMMAND exit 0; wider vitest (tests/apk3d tests/games tests/old-browser tests/host) exit 0; tsc --noEmit exit 2 with the Red baseline total and 0 owned diagnostics; QC bot 3D both layouts exit 0 (errors none, diagnostics none); QC bot 2D both layouts exit 0 (errors none, diagnostics none); frame command in 3D and 2D exit 0 for five games
+files_changed: src/games/magic-defense/{manifest.ts, strings.en.ts, view/scene.ts, view/game.ts, view/hud.ts, view/magic-defense.css, view2d/game.ts, view2d/scene2d.ts, view2d/projection.gen.ts}; src/apk3d/contracts/{model-pack.ts, pack-versions.ts}; scripts/{demo-models.ts, apk2d-bake.ts, apk3d-shot.ts}; demo/bake.ts; demo/public/models (5 GLBs); demo/public/packs/missile-defense; demo/public/assets/apk/primary-chibi-2d/v1 (2D pack 1.4.0); tests/games/shared/battle.test.ts; tests/apk3d/pack-bindings.test.ts; docs/game-magic-defense-3d.md; plan.md; measure/runs/game_magic_defense_rebuild_20261029/{views, green-*.log}
+plan_updates: Tasks 3D view, 2D view, QC bot, frame and compare, and design document are [x] with commit SHAs and evidence. The PM report task stays open (owner: the orchestrator and the PM).
+known_failures: none in the Green gate. Open nonblocking items: RA-MD-4 (unused seeded draws in roundOf) was not changed, because the core must not change in behaviour; the look differs from the c2 mockup in three ways (mages on the ridge by spec, a tall tower castle model, a farther camera with more grass); the pack.json of the 2D pack shows a key reorder of its background entries.
+handoff: Reviewers scope the audit to the new files above. The Red files manifest.test.ts and scene.test.ts are unchanged. Two existing tests were edited by Green (battle.test.ts removes Magic Defense, as the Red handoff asked; pack-bindings.test.ts names the game's SCENE_MODELS and skips the three preset heroes for a game that lists avatar-base). The manifest lists the heroes pack because the Red budget test, with hero true, needs it. The game has 4 castle places in SCENE_LAYOUT but the core has 3 castles (2 in Helper mode); placesOf spreads them over the row. phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; Green HEAD is the commit after 9d4f802b that adds this log. Closed carry items: RA-MD-3 (the empty adapters are replaced), NB-2 and ADV-MD-2 (the QC hooks ignore a null command), ADV-MD-4 (documented in the design doc; the hooks pass an unknown command type to the core, which returns no events). The PM report task is not done here.
+END_MEASURE_AGENT_RESULT

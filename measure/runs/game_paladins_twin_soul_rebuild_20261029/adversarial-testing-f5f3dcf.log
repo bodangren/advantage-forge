@@ -1,0 +1,30 @@
+Adversarial testing log for game_paladins_twin_soul_rebuild_20261029, HEAD f5f3dcf3.
+Verdict: pass. The Phase 1 rules core holds against the attacks of test-strategy.md section 10.
+The test commit is 569d6c6859df48c73e7595ab99fe067fd8994aea. It holds one file: tests/games/paladins-twin-soul/rules.adversarial.test.ts (+520).
+Gate: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'. Exit 0. 6 test files. 198 tests passed, 0 failed. 4.47 s.
+The new file ran alone first: exit 0, 45 tests passed. No row needed it.fails.
+Hostile commands pass: 17 bad shade values, 6 bad command shapes, a missing field, an extra field, a frozen command, 200 rejected commands, 200 strikes on a faded shade, stale ids of finished waves, and any command after victory. Each gives a strikeRejected event or no event, and the snapshot stays deep equal. No counter grows.
+The ask payload passes: only the keys translation, shades, and retry; only id, term, and kind per shade; ids of the form w<wave>s<slot> in formation order; the captor takes at least 4 places in the first ask of 30 seeds and all three kinds; captured() has no argument.
+Determinism passes: same seed and commands give the same events, snapshot, and evidence. Rejected commands, unknown types, and ticks draw no random number. A different seed changes the order and the formation and changes no rule number.
+The mutation set ran in the scratch copy /tmp/opencode/pts-adv through one command of heavy-run.sh (exit 0). The control and the restored control exit 0 with 198 passed. 23 mutations each exit 1: 9 of the Green set that die in one row only (M7, M14, M20, M24, M35, M37, M39, M42, M45) and 14 new ones (A1 to A14).
+Seven new mutations die in the new file only and survived the existing suite: A1 (wave ids repeat after wave 2), A2 (a rejected strike draws a random number), A8 (no points after a retry), A9 (string coercion of the shade id), A11 (tick draws a random number), A12 (the captor is first in the ask payload), A13 (the captor id has a suffix).
+Five Green mutations stay single-row in the full suite: M14 (T4), M20 (T5), M35 (T11), M39 (T12), M45 (T15). Each of those rows asserts a positive count, so none is vacuous. No row that cannot fail its own rule was found.
+No file in src/games/paladins-twin-soul/ changed. No file of measure/runs/ was committed.
+The first mutation run waited for the heavy lock of another session (holder PID 387699, lock wait over 600 s) and the tool call timed out. The second run exited 0.
+Findings: ADV-PT-1 (medium, test gap, Red, closed by 569d6c68) the ask payload order and ids were not checked against the captor. ADV-PT-2 (medium, test gap, Red, closed) a rejected command or a tick that draws a random number was not caught. ADV-PT-3 (low, test gap, Red, closed) wave ids after wave 2, string coercion of the shade id, and the score after retries had one weak check. ADV-PT-4 (low, robustness, Green, Phase 2) dispatch(null) in the QC hooks throws a TypeError; the judgment of ADV-AR-2 and ADV-MD-2 is kept. ADV-PT-5 (low, documentation, Green, Phase 2) the comment on strikeRejected lists a command after the end, but the core gives no event.
+No blocking finding. No implementation defect. The verdict is pass and the retry recommendation is none.
+MEASURE_AGENT_RESULT
+{
+  "status": "pass",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "P1: Rules core",
+  "phase_base_sha": "4007148a",
+  "role_base_sha": "f5f3dcf3",
+  "audited_head_sha": "f5f3dcf3",
+  "test_commit_sha": "569d6c6859df48c73e7595ab99fe067fd8994aea",
+  "blocking_findings": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "handoff": "The phase passes the adversarial gate. The gate exits 0 with 6 test files and 198 tests. The commit 569d6c68 holds only the new test file. Five findings, none blocking. Red owns three, closed by the new file: ask payload order and ids, random draws by rejected commands and ticks, and three weak rule checks. Green owns two Phase 2 items: the null command in the QC hooks, and the strikeRejected comment. No question for the owner."
+}
+END_MEASURE_AGENT_RESULT

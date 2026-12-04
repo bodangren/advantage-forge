@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "211f7a4a3d83ddd59d827391f045f27bd364bfa1",
+  "role_base_sha": "211f7a4a3d83ddd59d827391f045f27bd364bfa1",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "8e33899a35e4fa2cc5bedc9d522a15ee9c3dff18",
+  "status": "pass",
+  "summary": "Green r17 attaches 2D badges, preserves manual rail scroll, keeps the active meaning readable, reserves the measured rail bottom, and prevents badge overlap. All required product gates pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The r20 rail files exited 0: 26 tests passed.",
+    "VIEW_TEST_COMMAND exited 0: 25 files and 399 tests passed.",
+    "The wide suite exited 0: 192 files passed, 1 skipped; 2919 tests passed, 3 skipped.",
+    "Prettier exited 0. Type checking exited 2 with 51 baseline diagnostics and 0 owned diagnostics.",
+    "Magic Defense QC exited 0 in 3D and 2D with no diagnostics or page errors.",
+    "The compatibility probe preserved Rune Match's legacy cover and added no cover to Monster Encounters.",
+    "Six final frames were viewed after the last source change. SHA256-green-r17.txt verifies all six hashes.",
+    "The structural doctor reports only the unrelated broken archive link and stale generated facts.",
+    "The role gate exited 1 only because the PM-report task remains incomplete."
+  ],
+  "commands": [
+    "r20 rail files through heavy-run: exit 0 (26 passed).",
+    "VIEW_TEST_COMMAND through heavy-run: exit 0 (399 passed).",
+    "Wide tests/apk3d tests/games tests/old-browser tests/host through heavy-run: exit 0 (2919 passed, 3 skipped).",
+    "Prettier check through heavy-run: exit 0.",
+    "tsc --noEmit through heavy-run: exit 2, 51 baseline diagnostics, 0 owned.",
+    "Magic Defense QC 3D and 2D through heavy-run: exit 0.",
+    "Cover compatibility probe through heavy-run: exit 0.",
+    "Frame probe through heavy-run: exit 0; SHA-256 verification exit 0.",
+    "jr-green role gate: exit 1 only for the incomplete PM-report task."
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view/magic-defense.css",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-8e33899.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-8e33899.json"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

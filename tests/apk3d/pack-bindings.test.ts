@@ -41,6 +41,7 @@ import { HALL_MODELS } from '../../src/games/enchanted-library/view/hall.js';
 import { manifest as gryphonPatrol } from '../../src/games/gryphon-patrol/manifest.js';
 import { SKY_MODELS } from '../../src/games/gryphon-patrol/view/sky.js';
 import { manifest as magicDefense } from '../../src/games/magic-defense/manifest.js';
+import { SCENE_MODELS as MAGIC_DEFENSE_MODELS } from '../../src/games/magic-defense/view/scene.js';
 import { manifest as griffinSkyJoust } from '../../src/games/griffin-sky-joust/manifest.js';
 import { SCENE_MODELS } from '../../src/games/griffin-sky-joust/view/scene.js';
 import { manifest as abyssalWell } from '../../src/games/abyssal-well/manifest.js';
@@ -65,6 +66,22 @@ import { LOBBY_PACKS } from '../../src/host/lobby.js';
 const readPack = (id: string): ModelPack => modelPackSchema.parse(JSON.parse(readFileSync(join(process.cwd(), 'demo', 'public', 'packs', id, packVersion(id), 'pack.json'), 'utf8')));
 const packsOf = (ids: readonly string[]): Record<string, ModelPack> => Object.fromEntries(ids.map((id) => [id, readPack(id)]));
 
+/** The models of the picked chapel look (Red c2 read of mockup c2, test-strategy section 13). */
+const PALADIN_CHAPEL_MODELS: readonly string[] = [
+  'avatar-base',
+  'specter',
+  'wraith',
+  'ghost',
+  'wall',
+  'floor',
+  'pillar',
+  'arch',
+  'stained-glass-window',
+  'torch-sconce',
+  'candle-cluster',
+  'altar',
+];
+
 /** Each game: its manifest and every model its views name. */
 const GAMES = {
   labyrinth: { manifest: labyrinth, named: MAZE_MODELS },
@@ -85,7 +102,7 @@ const GAMES = {
   'alchemists-synthesis': { manifest: alchemistsSynthesis, named: LAB_MODELS },
   'enchanted-library': { manifest: enchantedLibrary, named: HALL_MODELS },
   'gryphon-patrol': { manifest: gryphonPatrol, named: SKY_MODELS },
-  'magic-defense': { manifest: magicDefense, named: vaultModels() },
+  'magic-defense': { manifest: magicDefense, named: MAGIC_DEFENSE_MODELS },
   'griffin-sky-joust': { manifest: griffinSkyJoust, named: SCENE_MODELS },
   'abyssal-well': { manifest: abyssalWell, named: WELL_MODELS },
   'rune-forge-chamber': { manifest: runeForgeChamber, named: FORGE_MODELS },
@@ -95,13 +112,39 @@ const GAMES = {
   'sorcerer-ziggurat': { manifest: sorcererZiggurat, named: ZIGGURAT_MODELS },
   'storm-castle-tower': { manifest: stormCastleTower, named: TOWER_MODELS },
   'rpg-battle': { manifest: rpgBattle, named: vaultModels() },
-  'paladins-twin-soul': { manifest: paladinsTwinSoul, named: vaultModels() },
+  // Paladin's Twin Soul left the shared stage in Phase 2 (row V3). The chapel scene names its
+  // own models. The list is a literal here: `view/scene.ts` does not exist yet, and a Red file
+  // never imports a module that does not exist.
+  'paladins-twin-soul': { manifest: paladinsTwinSoul, named: PALADIN_CHAPEL_MODELS },
 } as const;
+
+describe('V3: the chapel load contract', () => {
+  // The student's avatar is the hero, so the load binds no preset hero: the old rule that the
+  // manifest lists the preset heroes does not apply to this game.
+  it('paladins-twin-soul loads the manifest models with hero:false and avatar-base listed', () => {
+    const load = GAME_LOADS['paladins-twin-soul']!;
+    expect(load.hero, 'labeled paladin load hero flag').toBe(false);
+    expect(load.models ?? [], 'labeled paladin load lists avatar-base').toContain('avatar-base');
+    const banned = ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'];
+    expect(
+      (load.models ?? []).filter((name) => banned.includes(name)),
+      'labeled battle monsters in the paladin load',
+    ).toEqual([]);
+    for (const name of load.models ?? []) {
+      expect(
+        paladinsTwinSoul.requiredModelBindings.includes(name),
+        `labeled manifest lists load model ${name}`,
+      ).toBe(true);
+    }
+  });
+});
 
 describe('3D editions', () => {
   it.each(Object.entries(GAMES))('%s: the manifest lists every model the game names', (game, { manifest, named }) => {
     const load = GAME_LOADS[game]!;
-    const wanted = new Set([...named, ...(load.models ?? []), ...(load.hero ? HEROES : [])]);
+    // A game with hero:true binds the preset heroes. Magic Defense uses the student's avatar and sets hero:false.
+    const heroes = load.hero ? HEROES : [];
+    const wanted = new Set([...named, ...(load.models ?? []), ...heroes]);
     expect([...wanted].filter((n) => !manifest.requiredModelBindings.includes(n))).toEqual([]);
   });
 

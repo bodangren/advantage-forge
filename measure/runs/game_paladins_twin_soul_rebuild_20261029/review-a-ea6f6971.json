@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "ea6f6971e0d518e62a3a21dd39945b2805682747",
+  "audited_head_sha": "ea6f6971e0d518e62a3a21dd39945b2805682747",
+  "status": "fail",
+  "summary": "F9's floor-plane error is fixed. The new frames show a different defect: the prompt card cuts off the bottom of the paladin in both sizes.",
+  "blocking_findings": [
+    "F12 [Blocker] review-a: The new 4 px margin in view/game.ts:50,263-265 places the paladin so its feet extend behind the prompt card. All four frames-fix2 PNGs show both brown leg or shoe shapes cut flat at the card's top edge (y=644 on desktop, y=768 on phone). The plan at lines 360 and 364 requires zero card overlap and the paladin inside the scene. The projection in live-geometry.ts:130-145 samples only the center depth, so it omits the forward extent of the shoes. The new floor test at lines 166-186 uses this same approximation. The world floor alignment passes, but the complete figure does not show. This is a wrong result in the changed product lines, not a request for a new size or new test contract. Preserve the 0.16 m surface and position the entire visible figure above the card."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] Existing debt: the 2D frame fractions and 3D world boxes are not visible-pixel bounds. The latest frame evidence confirms the 3D limitation.",
+    "F6 [Major] Existing debt: the 3D play-a file still takes 164.44 s, above the 150 s budget in strategy section 15 rule 8.",
+    "F10 [Nit] Existing debt: no regression pin for the old QC termination logic or cached stage size.",
+    "F11 [Nit] Existing debt: flight busy-state and HUD count pins and full containment of each soul at capacity remain incomplete."
+  ],
+  "evidence": [
+    "HEAD equals ea6f6971e0d518e62a3a21dd39945b2805682747 at entry and after inspection. The phase base is d724661f709a38c3c4cb6f61661a340e045cd5e8.",
+    "The exact phase diff contains 80 files. The remediation diff from 91736c5c contains six files, including two product files and the plan. The phase diff has no Measure orchestration, contract test or registry edits.",
+    "F9 floor-plane component fixed: assets/floor.ts TOP is 0.08 m, view/scene.ts:85-99 uses tile scale 2 and y=0, and view/game.ts:168-174,257-275 projects and places the world-box bottom at 0.16 m.",
+    "The Red log records one failed unit test and one failed live case. The latter reports a world gap of -0.16000000000000011 m. The new two-sided world check rejects burial and floating; Green's capacity file records four passed cases. Independent unit rerun records three passed tests.",
+    "All four frame hashes match SHA256.txt and the plan. Read displayed each PNG. The figure now shows legs, unlike frames-fix1. The brown feet or legs end abruptly at the top of the prompt card in all four new PNGs. There is no visible floor gap below the figure. The paired older 2D image shows rounded shoe bottoms and a floor gap. The plan's whole-figure statement is not supported by the new frames.",
+    "The world projection test checks the actual floor height at center depth. HookActorBox has no depth extent, and projectActor3D projects all corners at box.cz (live-geometry.ts:103-109,130-145). Its screen-side floor assertion compares two points at that same depth. It cannot detect the foreground shoe extending below the card edge. A 4 px margin based on that estimate is insufficient in the new frames.",
+    "Caller search finds no remaining 3D use of unprojectGround or floorMargin. FLOOR_SURFACE_Y has one product consumer, view/game.ts. The 2D margin is unchanged. fitAt and the fixed-z shade placement do not use the floor plane.",
+    "Soul slots read the live paladin box and depth (view/game.ts:295-315). Flight recalculates the slot during the tween and snaps to it on settle (455-472). The hand also reads the live box (372-375). The capacity and flight logs record passing cases. The two seven-soul frames show separate souls on both sides of the paladin.",
+    "The 390x844 and 320x568 resize chain, 320x568 capacity, live projected zone check, and dive resize cases pass per the layout-a and capacity logs. No 320x568 frame exists in frames-fix2. The projected zone check cannot rule out the analogous visible-pixel defect there.",
+    "Plan claims checked against the seven individual Green logs: capacity 4 at 109.67 s; layout-a 3 at 120.06 s; layout-b 5 at 117.87 s; play-a 3 at 164.44 s; play-b 3 at 67.70 s; flight 4 at 70.58 s; QC 3 at 66.53 s. Each file reports passed. Unit log reports 283 passed. The aggregate Green log records exits 0 for these runs.",
+    "The type-check log contains 53 anchored error TS lines and zero in the owned game or test paths. The QC 3D log shows three layouts, wrong and captor strikes, results, diagnostics none, and errors none. The plan explicitly records the play-a budget overrun.",
+    "The previous review checked fix1 evidence and the unchanged phase claims. No graph.db is present in this worktree. The audit uses read-only caller searches instead of creating a graph outside the permitted paths. Build-graph checkpoint: no-report-warranted; no utility defect observed.",
+    "Late-finding recommendation F12: one-fix-round (the changed 4 px placement gives a visibly cut figure in the delivered 3D view). The round limit takes precedence: the orchestrator must not start a third fix round without the required escalation.",
+    "Role gate exits 1 for the failed audit with F12 and the one non-deferred incomplete task, Send the report to the PM. HEAD remains ea6f6971e0d518e62a3a21dd39945b2805682747 after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat d724661f..ea6f6971; git diff --stat 91736c5c..ea6f6971",
+    "git diff 91736c5c..ea6f6971 -- src/games/paladins-twin-soul tests/games/paladins-twin-soul measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md",
+    "git diff --check d724661f..ea6f6971 (exit 0)",
+    "git show --stat 637f7d80; git show --stat 2aadf2ea; git show e94f8ecb -- measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md",
+    "rg -n <floor, soul, flight, geometry, and plan symbols>; rg -n <labeled test counts and durations> green-fix2-*.log",
+    "rg -c '^[^ ].*error TS[0-9]+' green-fix2-tsc.log (53); rg -n '^(src|tests)/games/paladins-twin-soul/.*error TS' green-fix2-tsc.log (no match)",
+    "sha256sum -c SHA256.txt (frames-fix2, four OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 pnpm exec vitest run tests/games/paladins-twin-soul/views-fix2-floor.test.ts --maxWorkers=1' (exit 0, 3 passed)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-a --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-ea6f6971.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-ea6f6971.log (exit 1)",
+    "git rev-parse HEAD; git status --short (after gate)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-ea6f6971.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-ea6f6971.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F12: the prompt card overlaps the 3D paladin's feet in the new desktop and phone frames."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The floor world alignment passes, but all four frames-fix2 screenshots show the lower figure against the card edge with the shoe bottoms cut."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The live floor test fails at Red and passes at Green, but live-geometry.ts:135 projects only the center depth."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The 91736c5c..ea6f6971 diff changes only the assigned floor code, tests and plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All four frame hashes and seven Green browser counts match plan evidence, but the images contradict the whole-figure claim."}
+  ]
+}

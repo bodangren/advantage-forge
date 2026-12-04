@@ -1,0 +1,12 @@
+/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:575
+  if (!existsSync(mono)) throw new Error(`no monorepo checkout at ${mono}`);
+                               ^
+
+Error: no monorepo checkout at /home/daniebo/Desktop/forge-worktrees/reading-advantage-monorepo-3d
+    at main (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:575:32)
+    at <anonymous> (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:581:68)
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.19.0

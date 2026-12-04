@@ -1,0 +1,13 @@
+Review C audit log for game_paladins_twin_soul_rebuild_20261029, Phase 1, audited head 0e9af0f78f479a59ded2f85dbabea6c3116f01d8.
+
+Head check: repo HEAD is b53cab63 (not the audited head). The game source is identical at 9ffb1f8a, 0e9af0f7, and HEAD. src/apk3d changed in one unrelated file (contracts/pack-versions.ts). audited_head_is_current is false, with this evidence.
+Gate: heavy-run.sh vitest run tests/games/paladins-twin-soul --maxWorkers=1. Lock wait passed 600 s, then the tests ran. Test Files 6 passed (6). Tests 198 passed (198). Duration 5.88s.
+Contract: SHADE_KINDS and kind on Shade and ShadeShown match. Ten events match the strategy. Event order note matches sim.ts. The ask payload holds id, term, and kind only. captured() takes no argument. No timer in core.
+Captor leak: no Presentation method receives the captor. Core events waveShown and captured carry it, and the driver drops them. QC hooks expose the state by design (NB-5).
+Evidence and results: unchanged shape. Old views compile against the new Presentation. One mount function and one complete() call stay.
+Nonblocking: NB-1 PM-report line, NB-2 null command in QC hooks, NB-3 stale monster names in manifest, strings, hud, and projection (Phase 2), NB-4 strikeRejected comment, NB-5 Phase 2 views read the Presentation payload only.
+Audit-only: no source, test, plan, or registry file was edited. No commit was made. Written files: review-c-0e9af0f.json and review-c-0e9af0f.log.
+
+MEASURE_AGENT_RESULT
+{"status": "pass", "confidence": "medium", "retry_recommendation": "none", "handoff": "", "summary": "Review C passes for Phase 1, API only. Gate: 6 files, 198 tests passed. Contract, ask payload, evidence, and old-view wiring match. Audited head is behind the repo HEAD but the game source is identical. Five nonblocking notes go to Phase 2 (NB-1 to NB-5)."}
+END_MEASURE_AGENT_RESULT

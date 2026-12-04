@@ -1,0 +1,59 @@
+{
+ "buttons": [
+  {
+   "inlineLeft": "19.5px",
+   "inlineTop": "95.3125px",
+   "inlinePos": "",
+   "computedPos": "static",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 351,
+    "height": 44,
+    "top": 0,
+    "right": 351,
+    "bottom": 44,
+    "left": 0
+   },
+   "cls": "apk2d-answer"
+  },
+  {
+   "inlineLeft": "19.5px",
+   "inlineTop": "135.938px",
+   "inlinePos": "",
+   "computedPos": "static",
+   "rect": {
+    "x": 0,
+    "y": 44,
+    "width": 351,
+    "height": 44,
+    "top": 44,
+    "right": 351,
+    "bottom": 88,
+    "left": 0
+   },
+   "cls": "apk2d-answer"
+  }
+ ],
+ "canvas": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 844,
+  "top": 0,
+  "right": 390,
+  "bottom": 844,
+  "left": 0
+ },
+ "parent": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 844,
+  "top": 0,
+  "right": 390,
+  "bottom": 844,
+  "left": 0
+ },
+ "layer": "position: absolute; left: 0px; top: 0px; pointer-events: none; z-index: 15;"
+}

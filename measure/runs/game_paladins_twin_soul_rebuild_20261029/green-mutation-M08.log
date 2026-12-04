@@ -1,0 +1,75 @@
+Mutation: M8
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -21,7 +21,7 @@
+   decoys: 5,
+   helperDecoys: 3,
+   /** Points per freed soul (the legacy game paid 100 per shade). */
+-  pointsPerSoul: 100,
++  pointsPerSoul: 101,
+   maxCourage: 5,
+   restCourage: 3,
+ } as const;
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 2 failed) 207ms
+     × T2: the bolt frees the soul, the other shades scatter, and the next wave comes 12ms
+     × T2: the last right strike ends with victory, not a new wave 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected 101 to be 100 // Object.is equality
+
+- Expected
++ Received
+
+- 100
++ 101
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:164:34
+    162|     const events = strike(sim, captor.id);
+    163|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+    164|     expect(TUNING.pointsPerSoul).toBe(100);
+       |                                  ^
+    165|     expect(ofType(events, 'soulFreed')[0]).toMatchObject({ shade: capt…
+    166|     expect(ofType(events, 'shadesScattered')[0]!.shades).toEqual(other…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the last right strike ends with victory, not a new wave
+AssertionError: expected 505 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 505
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:208:30
+    206|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+    207|     expect(last.state.twins).toBe(SHORT_STORY.vocabulary.length);
+    208|     expect(last.state.score).toBe(100 * SHORT_STORY.vocabulary.length);
+       |                              ^
+    209|   });
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 86 passed (88)
+   Start at  10:41:14
+   Duration  1.13s (transform 446ms, setup 0ms, import 703ms, tests 207ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

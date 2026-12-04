@@ -1,0 +1,121 @@
+adversarial-testing log for game_paladins_twin_soul_rebuild_20261029, phase Phase 2: Views
+CORRECTED RECORD: this file supersedes adversarial-aea9451a.json and adversarial-aea9451a.log.
+role_base_sha aea9451a37468a0d0a9f238cbae7eaac55cbb745
+audited_head_sha 2ad4922ae81e4a1a10e3bd7fa5a02b911fd9c7e5
+current_head_sha 2ad4922ae81e4a1a10e3bd7fa5a02b911fd9c7e5
+phase_base_sha d724661f709a38c3c4cb6f61661a340e045cd5e8
+test commit b26db2c3, plan commits aea9451a and 2ad4922a (HEAD at the end of the correction)
+
+Why this file exists: phase acceptance (PA-2) and Review A F13 found a false record in the plan line.
+The plan line named P2-M19 and P2-M23 as killed by the new pins, and it counted 18 mapped-red mutations
+while its list holds 19 distinct ids. Both survivor pins were confirmed one at a time on a fresh isolated
+worktree at aea9451a. The correction commit 2ad4922a changes the track plan.md only; no test file changed.
+
+Confirmation runs (each mutation applied alone; only its pin case ran):
+- Command: `timeout -k 10 300 node_modules/.bin/vitest run --no-color --maxWorkers=1
+  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts -t "ten resizes inside one
+  second"` through heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500.
+| Mutation | Exit | Assertion that failed | Seconds | Verdict |
+| --- | --- | --- | --- | --- |
+| P2-M19 | 1 | the elapsed-time assertion (`labeled ten resizes take under two seconds`, 2308 ms against the 2000 ms bound); the faded-state assertion never ran | 51 | not proven (debt A-F13) |
+| P2-M23 | 1 | the formation-slot assertion (`the shade actors reach their slots`, 349.19 px against the 8 px tolerance) | 118 | killed by a behaviour assertion |
+- The isolated worktree /home/daniebo/Desktop/forge-worktrees/paladin-adv was created with
+  `git worktree add --detach ... aea9451a`, the mutated file was restored with `git checkout` between the
+  two runs, and the worktree was removed with `git worktree remove` and `git worktree prune`.
+  One browser run at a time. No run timed out. No browser or vite process of this role remains.
+
+Corrected counts: 19 distinct mutations turned a mapped row red (P2-M1, P2-M2, P2-M3, P2-M4, P2-M5,
+P2-M6, P2-M7, P2-M8, P2-M9, P2-M10, P2-M12, P2-M14, P2-M16, P2-M20, P2-M22, P2-M24, P2-M27, P2-M28,
+P2-M29). 28 of the 29 mutations of test-strategy.md section 17 ran; P2-M15 was skipped with a reason.
+
+Mutation table of the earlier run (id, mapped row, verdict, exit code, seconds). The ADV rows are the same
+mutations re-run against the new pins of this role.
+
+| mutation | row | verdict | exit | seconds |
+| --- | --- | --- | --- | --- |
+| P2-M1            | V1       | red   | 1 | 0.85 |
+| P2-M2            | V1       | red   | 1 | 0.87 |
+| P2-M3            | V2       | red   | 1 | 0.61 |
+| P2-M4            | V2       | red   | 1 | 0.66 |
+| P2-M5            | V2,V3,V12 | red   | 1 | 0.59 |
+| P2-M6            | V3       | red   | 1 | 0.82 |
+| P2-M7            | V5       | red   | 1 | 0.85 |
+| P2-M8            | V5       | red   | 1 | 0.84 |
+| P2-M9            | V4,V6    | red   | 1 | 0.66 |
+| P2-M10           | V4,V8    | red   | 1 | 0.65 |
+| P2-M24           | V15      | red   | 1 | 0.82 |
+| P2-M26           | V13      | green | 0 | 0.61 |
+| P2-M28           | V14      | red   | 1 | 0.84 |
+| P2-M22           | V10      | red   | 1 | 38.11 |
+| P2-M25           | V11      | green | 0 | 42.25 |
+| P2-M29           | V12      | red   | 1 | 20.27 |
+| P2-M23           | V7       | green | 0 | 22.13 |
+| P2-M19           | V7,V8    | green | 0 | 22.25 |
+| P2-M12           | V6       | red   | 1 | 17.96 |
+| P2-M13           | V6       | green | 0 | 52.91 |
+| ADV-P2-M11       | V4,V6,V7 | red   | 1 | 0.9 |
+| ADV-P2-M26       | V13      | red   | 1 | 0.85 |
+| ADV-P2-M27       | V13      | red   | 1 | 0.85 |
+| ADV-P2-M25       | V11      | red   | 1 | 84.02 |
+| ADV-P2-M13       | V6       | red   | 1 | 75.66 |
+| ADV-P2-M19       | V7,V8    | red   | 1 | 76.3 |
+| ADV-P2-M23       | V7       | red   | 1 | 75.58 |
+| P2-M11-live      | V4,V6,V7 | green | 0 | 34.51 |
+| P2-M27-live      | V11,V13  | red   | 1 | 40.5 |
+| P2-M16           | V9       | red   | 1 | 19.27 |
+| P2-M17           | V9,V11   | green | 0 | 43.17 |
+| P2-M18           | V8       | green | 0 | 21.7 |
+| P2-M20           | V10      | red   | 1 | 37.44 |
+| P2-M21           | V10      | green | 0 | 138.24 |
+| P2-M14           | V7,V9    | red   | 1 | 21.02 |
+| P2-M21-faithful  | V10      | green | 0 | 36.5 |
+| ADV-P2-M21       | V10      | green | 0 | 71.77 |
+| ADV-P2-M17       | V9,V11   | red   | 1 | 71.37 |
+
+Verdict reading: red means a mapped row turned red (the mutation is caught). green means the mapped row
+stayed green (the mutation is a survivor). P2-M11-live and P2-M27-live are the live rows of the two
+mutations whose unit rows stayed green. P2-M21-faithful is the second form of the dive mutation. The ADV
+rows are the survivors re-run against the new pins. The corrected verdicts of P2-M19 and P2-M23 are in the
+confirmation table above.
+
+Per-file results of the earlier run at the role base (each alone, through heavy-run.sh):
+- unit-only (section 18): exit 0, 14 files passed, 297 tests passed, 3.10 s
+- unit-only at aea9451a (the refresh): exit 0, 14 files passed, 297 tests passed, 3.09 s
+- views-qc.adversarial.test.ts: exit 0, 5 tests passed, 0.80 s
+- views-stress.adversarial.browser.test.ts: exit 0, 3 tests passed, 82.23 s
+- whole game scope (all 15 browser files): exit 0, 29 files passed, 347 tests passed, 1367.62 s
+- type check (tsc --noEmit): exit 2, 53 total errors (the section 19 baseline), 0 owned errors
+- prettier --check on the three test files: clean
+
+New pins and the mutation each one proves:
+- views-qc.adversarial.test.ts: P2-M11 (the HUD band must grow with the text scale), P2-M26 (the QC
+  player sends two strike commands), P2-M27 (the shipped dispatch body runs with a null command, an
+  undefined command, and a wrong command).
+- views-stress.adversarial.browser.test.ts: P2-M25 (hostile text renders as text), P2-M13 (the 14 letter
+  term is not clipped), P2-M17 (the shade button carries its own accessible name), P2-M23 (every shade
+  actor stands on its formation slot after the resize storm). The file also pins the longest Thai meaning
+  and the dive return. It does not yet prove P2-M19: its elapsed-time bound is load dependent (A-F13).
+
+Defects for Green: none. Every new test passes at HEAD 2ad4922a. The mutations that the new pins catch
+are gaps in the mapped rows, not wrong results of the product. The P2-M19 gap is a weak pin, not a
+product defect. Two mutations of the strategy set (P2-M18, P2-M21) cannot turn any row red because the
+product guards the behaviour twice; that needs a human decision on the strategy text.
+
+Role gate (not run in this correction; it runs PROJECT_TESTS, the full suite): the earlier run against the
+same HEAD aea9451a exited 1 on PROJECT_TESTS only. 24 test files outside the game scope failed
+(tests/apk3d/i18n.test.ts, tests/storytime-u2-specs.test.ts, tests/storytime-u2-family-words.test.ts,
+tests/mom-kim-sheet.adversarial-r3.test.ts, and others), and the four named files fail at the role base
+8e80aea8 too, so the condition is pre-existing work of other tracks.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: b26db2c3, aea9451a, 2ad4922a
+tests_run: correction at 2ad4922a: P2-M19 alone, vitest -t "ten resizes inside one second", exit 1 in 51 s at the elapsed-time assertion (2308 ms against the 2000 ms bound), so the pin does not prove the mutation; P2-M23 alone, the same command, exit 1 in 118 s at the formation-slot assertion (349.19 px against the 8 px tolerance); the unit-only gate at aea9451a exited 0 (14 files, 297 tests, 3.09 s); 38 mutation runs from the earlier run, 19 distinct mutations killed by a mapped row and 7 survivors killed by the new pins, P2-M19 not proven; the role gate was not run because it runs PROJECT_TESTS, the full suite
+files_changed: measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md only, in the commit 2ad4922a; no test file changed in the correction
+plan_updates: the survivor table of plan.md line 966 now reads "not proven: the pin fails on elapsed time only (debt A-F13)" for P2-M19 and names the formation-slot assertion for P2-M23; the mapped-red count reads 19 distinct mutations; the two confirmation runs are recorded
+known_failures: the P2-M19 pin still fails on its load-dependent elapsed-time bound before the faded-state assertion runs (debt A-F13); the project-wide PROJECT_TESTS still fails on files outside the game scope, and the four named files fail at the role base too
+handoff: the corrected result targets HEAD 2ad4922a with role_base_sha aea9451a. No production defect, so Green needs no change. A follow-up test role should give the resize storm pin a load-independent bound so the P2-M19 survivor can be proven (debt A-F13); the elapsed-time assertion now runs before the behaviour assertions. Two mutations of test-strategy.md section 17 (P2-M18, P2-M21) cannot turn any row red because the product guards the behaviour twice; a human should amend the strategy text or accept the two as over-determined.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,36 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (20 tests | 1 failed) 114410ms
+   × turn cover 480x320 @ 100% (compact landscape is out of play) 4814ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 100% — failures:
+480x320 @ 100%: tag 2 at 608.1,135.3 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100%: tag 2 at 608.1,135.3 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:638:11
+    636|           failures,
+    637|           `compact landscape shows the kit turn cover at ${label} — fa…
+    638|         ).toEqual([]);
+       |           ^
+    639|       },
+    640|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  15:24:28
+   Duration  114.79s (tests 100%)
+

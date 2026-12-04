@@ -1,0 +1,47 @@
+A13
+exit 1
+failed 2 passed 196
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > shade ids are unique in a whole run and every wave k uses the prefix wk
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the shade ids carry only the wave and the slot, in formation order, with no suffix
+
+--- tail ---
+test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the shade ids carry only the wave and the slot, in formation order, with no suffix
+AssertionError: expected null not to be null
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:278:23
+    276|       for (const shade of a.payload.shades) {
+    277|         const m = /^w(\d+)s(\d+)$/.exec(String(shade.id));
+    278|         expect(m).not.toBeNull();
+       |                       ^
+    279|         expect(Number(m![1])).toBe(a.wave);
+    280|         expect(Number(m![2])).toBeGreaterThan(last);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > shade ids are unique in a whole run and every wave k uses the prefix wk
+AssertionError: expected [ 'w1s1x', 'w1s2', 'w1s3', …(3) ] to deeply equal [ Array(6) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  [
+-   "w1s1",
++   "w1s1x",
+    "w1s2",
+    "w1s3",
+    "w1s4",
+    "w1s5",
+    "w1s6",
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:432:49
+    430|       const prefix = `w${wave}s`;
+    431|       expect(sim.state.shades.every((s) => s.id.startsWith(prefix))).t…
+    432|       expect(sim.state.shades.map((s) => s.id)).toEqual(sim.state.shad…
+       |                                                 ^
+    433|       ids.push(...sim.state.shades.map((s) => s.id));
+    434|       strike(sim, captorOf(sim).id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

@@ -1,0 +1,116 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+baseline_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe
+phase_base_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe
+role_base_sha: 5e8582e0efaa941b38c6b57f6cf73ec19d96c702
+head_sha: 0e9af0f78f479a59ded2f85dbabea6c3116f01d8
+green_head_sha: 9bb2f1ba4aebfa63f60e3460d01ed9f2a83202c6
+shared_head_note: "Another session committed Filled Shelves tests after the Green plan commit. The owned paths remain clean."
+commits:
+  implementation: 527be9bc7ef628658f6be3d6444a6a19b062aad1
+  plan_evidence: 9bb2f1ba4aebfa63f60e3460d01ed9f2a83202c6
+red_commits_confirmed_in_phase_range:
+  - f823e87b024f15223a0b6d6cad4c39f46e09c994
+  - e13b835bd351d4dfbb672b2347a9bcbda12d14b2
+tasks_flipped_to_x:
+  - "Remove the battle monsters and add the dive to the core: 527be9bc7ef628658f6be3d6444a6a19b062aad1"
+  - "Update the QC bot for the new core: 527be9bc7ef628658f6be3d6444a6a19b062aad1"
+  - "Keep the old views compiling and run the gates: 527be9bc7ef628658f6be3d6444a6a19b062aad1"
+tasks_flipped_to_b: []
+files_committed:
+  - src/games/paladins-twin-soul/core/content.ts
+  - src/games/paladins-twin-soul/core/index.ts
+  - src/games/paladins-twin-soul/core/sim.ts
+  - src/games/paladins-twin-soul/core/types.ts
+  - src/games/paladins-twin-soul/qc/bot.ts
+  - src/games/paladins-twin-soul/view/driver.ts
+  - src/games/paladins-twin-soul/view/game.ts
+  - src/games/paladins-twin-soul/view/hud.ts
+  - src/games/paladins-twin-soul/view2d/game.ts
+  - measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md
+new_production_files: []
+new_evidence_files:
+  folder: measure/runs/game_paladins_twin_soul_rebuild_20261029/
+  names:
+    - jr-green-0e9af0f.log
+    - green-red-rerun.log
+    - green-vitest.log
+    - green-vitest-fixed-red.log
+    - green-resume-vitest-1.log
+    - green-tsc-1.log
+    - green-doctor-1.log
+    - green-static.log
+    - green-shared-phase-paths.log
+    - green-implementation-paths.log
+    - green-mutation-runner.py
+    - green-mutation-run-1.log
+    - green-mutation-python3-1.log
+    - green-mutation-baseline.log
+    - green-mutation-restored.log
+    - green-mutations-summary.json
+    - "green-mutation-M01.log through green-mutation-M45.log (45 files)"
+  historical_results: "jr-green-5e8582e.log and the provisional jr-green-e13b835.log remain untracked. This result supersedes them."
+tests_run:
+  red_rerun:
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'"
+    exit: 1
+    output: "Test Files 4 failed | 1 passed (5); Tests 126 failed | 27 passed (153)"
+    log: green-red-rerun.log
+  green:
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'"
+    exit: 0
+    output: "Test Files 5 passed (5); Tests 153 passed (153); Failed: 0"
+    log: green-resume-vitest-1.log
+  type_check:
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'"
+    exit: 2
+    total_errors: 99
+    owned_errors: 0
+    baseline_errors: 31
+    external_additional_errors: 68
+    external_owner: game_castle_defense_rebuild_20261029
+    external_paths: "tests/games/castle-defense/driver.test.ts:17; bot.test.ts:3; replay.test.ts:3; rules.test.ts:41; helpers.ts:4 (error counts)"
+    baseline_paths: "assets/airship.ts:7; rowboat.ts:8; plank.ts:6; mushroom-cap.ts:3; waterskin.ts:3; longship.ts:1; merchant-cart.ts:1; wool.ts:1; tests/part.test.ts:1 (error counts)"
+    log: green-tsc-1.log
+  mutations:
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 python3 /tmp/opencode/paladin-green-mutations.py'"
+    exit: 0
+    mutations: 45
+    killed: 45
+    survivors: 0
+    individual_exit_codes: "M1 through M45 each exited 1 with failed test rows."
+    logs: "green-mutation-M01.log through green-mutation-M45.log contain each diff, command, exit code, and restoration check."
+    isolation: "Only isolated source copies changed. Every mutated file was restored. Production source and Red test hashes stayed unchanged."
+    baseline_and_restored_runs: "Each exited 0 with 153 passed and 0 failed."
+    m44: "The bot rows failed with Error: Missing currentTargetId. No suite failed to load."
+    launcher_retry: "The first launcher exited 127 because python does not exist. The successful retry used python3."
+  doctor:
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 bash measure/doctor.sh'"
+    exit: 1
+    errors: 15
+    summary: "Six new metadata records have started tasks; five registry links are missing; the memory file exceeds its limit; three generated files are stale."
+    log: green-doctor-1.log
+live_gate: "The strategy's Phase 1 Node gate passed. It does not verify either renderer or clear the doctor errors."
+static_checks: "No forbidden core name. Whitespace check exit 0. The implementation commit contains only nine assigned source paths."
+red_tests_changed_by_green: false
+graph: "No graph.db exists. Graph-aware work was skipped under the Measure availability rule."
+scope: "The shared phase range includes other sessions' commits. Raw paths are recorded without exclusions in green-shared-phase-paths.log."
+lock_wait: "Logs record lock wait over 600 s. Green continued waiting under the orchestrator's instruction. No command remains active."
+worktrees: "Only the main master worktree exists. No extra local branch exists. origin/gh-pages remains outside this task."
+facts_changed: []
+handoff: |
+  Review implementation 527be9bc and plan evidence 9bb2f1ba.
+  All three Phase 1 Green tasks are [x], with the implementation SHA on each first line.
+  No task moved to [b]. No production file was added. Evidence logs remain untracked.
+  The corrected Red contract passed with 153 tests. Green did not edit a committed Red test.
+  The type check has zero owned errors. Its additional 68 errors belong to Castle Defense.
+  All 45 mutations failed their targeted rows. Each isolated source file was restored.
+  The doctor still reports 15 errors. Metadata, registry, memory, and generated facts remain outside this role's write boundary.
+  Route those errors to their owners. The closeout steward owns this track's metadata, registry, and generator work.
+  Phase 2 still waits for Daniel's look selection. Its renderer work and browser proof remain incomplete.
+  The legacy views retain the battle stage. Their bolt and dive adapters provide sound and HUD feedback only.
+  No archive move, final metadata update, monorepo write, or release occurred.
+END_MEASURE_AGENT_RESULT

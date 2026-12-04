@@ -1,0 +1,72 @@
+Mutation: M38
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -84,6 +84,7 @@
+     state.courage = Math.max(0, state.courage - 1);
+     events.push({ type: 'shadeDived', shade: diver.id, courage: state.courage });
+     if (state.courage === 0) {
++      state.phase = 'gameOver' as never;
+       state.courage = TUNING.restCourage;
+       events.push({ type: 'rest', courage: state.courage });
+     }
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 4 failed) 158ms
+     × T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event 17ms
+     × T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event 3ms
+     × T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event 1ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event
+AssertionError: expected 'gameOver' to be 'victory' // Object.is equality
+
+Expected: "victory"
+Received: "gameOver"
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:146:29
+    144|     const sim = create(seed);
+    145|     const { strikes, events } = mixedRun(sim);
+    146|     expect(sim.state.phase).toBe('victory');
+       |                             ^
+    147|     // The run holds every kind of strike, so the check is not vacuous.
+    148|     expect(strikes.some((s) => !s.valid)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected 'gameOver' to be 'playing' // Object.is equality
+
+Expected: "playing"
+Received: "gameOver"
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:439:29
+    437|     expect(TUNING.restCourage).toBe(3);
+    438|     expect(sim.state.courage).toBe(3);
+    439|     expect(sim.state.phase).toBe('playing');
+       |                             ^
+    440|     // The captor still stands: the wave can always end.
+    441|     expect(captorOf(sim).fallen).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 84 passed (88)
+   Start at  10:44:32
+   Duration  1.44s (transform 779ms, setup 0ms, import 1.06s, tests 158ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

@@ -1,0 +1,127 @@
+adversarial-testing log for game_paladins_twin_soul_rebuild_20261029, phase Phase 2: Views
+REFRESH: this file supersedes adversarial-db1574dd.json and adversarial-db1574dd.log.
+role_base_sha db1574ddbd21990ace62644d8648df382291bdd3
+audited_head_sha 1e114727edcee879ace3635647ec4ca8b55f1981
+current_head_sha 1e114727edcee879ace3635647ec4ca8b55f1981
+phase_base_sha d724661f709a38c3c4cb6f61661a340e045cd5e8
+test commits b26db2c3 and 1e114727, plan commits aea9451a, 2ad4922a and db1574dd, production commit
+22e4d47d (PA-1)
+
+Refresh scope: no mutation, no browser file other than the one under repair, no role gate. The mutation
+verdicts of db1574dd carry forward unchanged.
+
+The F9 repair (Review C F9).
+- Cause: since the PA-1 fix (22e4d47d) the overlay takes the game-scoped i18n and calls
+  options.i18n.scope('hud').t. My stress file built the overlay with the old `t` option, so its two
+  overlay cases threw.
+- Fix in my own test only: the page imports the real i18n catalog and the real strings file through the
+  dev server, builds createI18n([strings]).scope('paladinsTwinSoul'), and passes it as the `i18n` option
+  in both overlay constructions. The inline option types now read
+  `i18n: { scope: (prefix: string) => { t: (key: string) => string } }`. No assertion changed, and no
+  production file changed.
+- The commit 1e114727 holds that one file (28 insertions, 10 deletions). plan.md stays at db1574dd, so
+  every other result of the phase stays valid for acceptance.
+
+Run results at 1e114727 (each alone, through heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500):
+- `timeout -k 10 300 node_modules/.bin/vitest run
+  tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts --maxWorkers=1`
+  -> exit 0, 1 test file passed, 3 tests passed, 87 s.
+- `timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --exclude
+  "**/*.browser.test.ts" --maxWorkers=1`
+  -> exit 0, 14 test files passed, 297 tests passed, 3 s.
+One run each. No run timed out. No browser or vite process of this role remains.
+
+The F9 fix touches no mutation site: it changes the option that builds the overlay inside the test page.
+The section 17 mutation hunks in overlay.ts setShades (P2-M16, P2-M17, P2-M25), in view/game.ts (P2-M1,
+P2-M11, P2-M19, P2-M22, P2-M23, P2-M27, P2-M29) and in view2d/game.ts (P2-M2, P2-M14) keep their lines.
+The mutation verdicts carry forward unchanged.
+
+Corrected counts carried forward: 19 distinct mutations turn a mapped row red (P2-M1, P2-M2, P2-M3,
+P2-M4, P2-M5, P2-M6, P2-M7, P2-M8, P2-M9, P2-M10, P2-M12, P2-M14, P2-M16, P2-M20, P2-M22, P2-M24,
+P2-M27, P2-M28, P2-M29). 28 of the 29 mutations of test-strategy.md section 17 ran; P2-M15 was skipped with
+a reason. P2-M19 is not proven by its pin: the confirmation run failed on the load-dependent elapsed-time
+bound before the faded-state assertion ran (debt A-F13).
+
+Mutation table of the earlier run (id, mapped row, verdict, exit code, seconds). The ADV rows are the same
+mutations re-run against the new pins of this role.
+
+| mutation | row | verdict | exit | seconds |
+| --- | --- | --- | --- | --- |
+| P2-M1            | V1       | red   | 1 | 0.85 |
+| P2-M2            | V1       | red   | 1 | 0.87 |
+| P2-M3            | V2       | red   | 1 | 0.61 |
+| P2-M4            | V2       | red   | 1 | 0.66 |
+| P2-M5            | V2,V3,V12 | red   | 1 | 0.59 |
+| P2-M6            | V3       | red   | 1 | 0.82 |
+| P2-M7            | V5       | red   | 1 | 0.85 |
+| P2-M8            | V5       | red   | 1 | 0.84 |
+| P2-M9            | V4,V6    | red   | 1 | 0.66 |
+| P2-M10           | V4,V8    | red   | 1 | 0.65 |
+| P2-M24           | V15      | red   | 1 | 0.82 |
+| P2-M26           | V13      | green | 0 | 0.61 |
+| P2-M28           | V14      | red   | 1 | 0.84 |
+| P2-M22           | V10      | red   | 1 | 38.11 |
+| P2-M25           | V11      | green | 0 | 42.25 |
+| P2-M29           | V12      | red   | 1 | 20.27 |
+| P2-M23           | V7       | green | 0 | 22.13 |
+| P2-M19           | V7,V8    | green | 0 | 22.25 |
+| P2-M12           | V6       | red   | 1 | 17.96 |
+| P2-M13           | V6       | green | 0 | 52.91 |
+| ADV-P2-M11       | V4,V6,V7 | red   | 1 | 0.9 |
+| ADV-P2-M26       | V13      | red   | 1 | 0.85 |
+| ADV-P2-M27       | V13      | red   | 1 | 0.85 |
+| ADV-P2-M25       | V11      | red   | 1 | 84.02 |
+| ADV-P2-M13       | V6       | red   | 1 | 75.66 |
+| ADV-P2-M19       | V7,V8    | red   | 1 | 76.3 |
+| ADV-P2-M23       | V7       | red   | 1 | 75.58 |
+| P2-M11-live      | V4,V6,V7 | green | 0 | 34.51 |
+| P2-M27-live      | V11,V13  | red   | 1 | 40.5 |
+| P2-M16           | V9       | red   | 1 | 19.27 |
+| P2-M17           | V9,V11   | green | 0 | 43.17 |
+| P2-M18           | V8       | green | 0 | 21.7 |
+| P2-M20           | V10      | red   | 1 | 37.44 |
+| P2-M21           | V10      | green | 0 | 138.24 |
+| P2-M14           | V7,V9    | red   | 1 | 21.02 |
+| P2-M21-faithful  | V10      | green | 0 | 36.5 |
+| ADV-P2-M21       | V10      | green | 0 | 71.77 |
+| ADV-P2-M17       | V9,V11   | red   | 1 | 71.37 |
+
+Confirmation runs of the two resize-storm survivor pins (each mutation applied alone, only its pin case):
+- P2-M19: exit 1 in 51 s at the elapsed-time assertion (2308 ms against the 2000 ms bound). Not proven.
+- P2-M23: exit 1 in 118 s at the formation-slot assertion (349.19 px against the 8 px tolerance). Killed.
+
+Per-file results of the earlier runs (each alone, through heavy-run.sh):
+- unit-only (section 18) at the role base 8e80aea8: exit 0, 14 files passed, 297 tests passed, 3.10 s
+- unit-only at aea9451a: exit 0, 14 files passed, 297 tests passed, 3.09 s
+- unit gate at db1574dd with the catalog scan: exit 0, 15 files passed, 309 tests passed, 4 s
+- unit-only at 1e114727: exit 0, 14 files passed, 297 tests passed, 3 s
+- views-qc.adversarial.test.ts: exit 0, 5 tests passed, 0.80 s
+- views-stress.adversarial.browser.test.ts: exit 0, 3 tests passed, 82.23 s at the role base, and exit 0
+  with 3 tests in 87 s at 1e114727 after the F9 repair
+- whole game scope (all 15 browser files): exit 0, 29 files passed, 347 tests passed, 1367.62 s
+- type check (tsc --noEmit): exit 2, 53 total errors (the section 19 baseline), 0 owned errors
+- prettier --check on the three test files: clean
+
+Defects for Green: none. Review C F9 named a defect in my own test, and it is fixed in my own test. The
+mutation verdicts carry forward, and no wrong result of the product appears. The P2-M19 gap is a weak pin,
+not a product defect. Two mutations of the strategy set (P2-M18, P2-M21) cannot turn any row red because
+the product guards the behaviour twice; that needs a human decision on the strategy text.
+
+Role gate (not run in this refresh; it runs PROJECT_TESTS, the full suite): the earlier run exited 1 on
+PROJECT_TESTS only. The catalog scan of tests/apk3d/i18n.test.ts was one of those failures and PA-1
+remediated it; the other named failures (tests/storytime-u2-specs.test.ts,
+tests/storytime-u2-family-words.test.ts, tests/mom-kim-sheet.adversarial-r3.test.ts) fail at the role base
+8e80aea8 too and belong to other tracks.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: b26db2c3, aea9451a, 2ad4922a, 22e4d47d, db1574dd, 1e114727
+tests_run: F9 repair at 1e114727: views-stress.adversarial.browser.test.ts alone exit 0 (1 file, 3 tests, 87 s) and the unit-only gate exit 0 (14 files, 297 tests, 3 s), one run each; the db1574dd mutation verdicts carry forward (19 distinct mutations killed by a mapped row, 7 survivors killed by the new pins, P2-M19 not proven on elapsed time only); no mutation and no role gate in this refresh
+files_changed: tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts only, in the commit 1e114727; plan.md stays at db1574dd
+plan_updates: none in this refresh; the evidence of the F9 repair sits in this run artifact
+known_failures: the P2-M19 pin still fails on its load-dependent elapsed-time bound before the faded-state assertion runs (debt A-F13); the project-wide PROJECT_TESTS still fails on files outside the game scope, and the named storytime and mom-kim files fail at the role base too
+handoff: the refreshed result targets HEAD 1e114727 with role_base_sha db1574dd. Review C F9 is fixed in my own test: the stress file now passes the real game-scoped i18n to the overlay, the browser file passes all three cases, and no assertion was weakened. No production defect, so Green needs no change. A follow-up test role should give the resize storm pin a load-independent bound so the P2-M19 survivor can be proven (debt A-F13); the elapsed-time assertion now runs before the behaviour assertions. Two mutations of test-strategy.md section 17 (P2-M18, P2-M21) cannot turn any row red because the product guards the behaviour twice; a human should amend the strategy text or accept the two as over-determined.
+END_MEASURE_AGENT_RESULT

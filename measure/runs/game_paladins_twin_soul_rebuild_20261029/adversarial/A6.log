@@ -1,0 +1,54 @@
+A6
+exit 1
+failed 3 passed 195
+files ['tests/games/paladins-twin-soul/driver.test.ts', 'tests/games/paladins-twin-soul/rules.adversarial.test.ts', 'tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > firstTry, wordId of a fade, points, twins, and the evidence agree after retries
+tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+
+--- tail ---
+                                      ^
+    142|     expect(log).toContain('scatter');
+    143|     expect(log.at(-1)).toBe('victory');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > firstTry, wordId of a fade, points, twins, and the evidence agree after retries
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:496:29
+    494|       const soul = ofType(events, 'soulFreed')[0]!;
+    495|       expect(soul.itemId).toBe(word);
+    496|       expect(soul.firstTry).toBe(wrongs === 0);
+       |                             ^
+    497|       freed.push(soul);
+    498|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:187:54
+    185|     expect(scattered).not.toContain(faded);
+    186|     expect(scattered).toHaveLength(4);
+    187|     expect(ofType(events, 'soulFreed')[0]!.firstTry).toBe(false);
+       |                                                      ^
+    188|     expect(sim.state.targets[0]).toMatchObject({ attempts: 2, correctF…
+    189|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

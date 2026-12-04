@@ -1,0 +1,83 @@
+Mutation: M17
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -80,7 +80,9 @@
+ 
+   const dive = (events: TwinSoulEvent[]): void => {
+     const standing = state.shades.filter((s) => !s.fallen);
+-    const diver = rng.pick(standing);
++    const decoys = standing.filter((s) => s.wordId !== currentTarget()!.id);
++    if (!decoys.length) return;
++    const diver = rng.pick(decoys);
+     state.courage = Math.max(0, state.courage - 1);
+     events.push({ type: 'shadeDived', shade: diver.id, courage: state.courage });
+     if (state.courage === 0) {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 6 failed) 221ms
+     × T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone 8ms
+     × T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone 2ms
+     × T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected undefined to be defined
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:286:20
+    284|       faded.add(struck);
+    285|       const dive = ofType(strike(sim, struck), 'shadeDived')[0];
+    286|       expect(dive).toBeDefined();
+       |                    ^
+    287|       expect(faded.has(dive!.shade)).toBe(false);
+    288|       divers.push(dive!.shade);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected [ 4, 3, 2, 1 ] to deeply equal [ 4, 3, 2, 1, +0 ]
+
+- Expected
++ Received
+
+  [
+    4,
+    3,
+    2,
+    1,
+-   0,
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:434:61
+    432|       all.push(...last);
+    433|     }
+    434|     expect(ofType(all, 'shadeDived').map((e) => e.courage)).toEqual([4…
+       |                                                             ^
+    435|     expect(ofType(all, 'rest')).toEqual([{ type: 'rest', courage: 3 }]…
+    436|     expect(types(last)).toEqual(['boltFired', 'shadeFaded', 'shadeDive…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 82 passed (88)
+   Start at  10:41:34
+   Duration  1.15s (transform 426ms, setup 0ms, import 676ms, tests 221ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

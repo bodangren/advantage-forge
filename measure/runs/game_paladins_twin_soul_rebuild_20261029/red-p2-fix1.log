@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: 882d4c38
+tests_run: unit-only exit 1 (9 failed, 271 passed); views-fix1-qc exit 1 (2F/1P, 101.54s); views-fix1-avatar exit 1 (2F, 32.57s); views-fix1-flight exit 1 (2F/2P, 110.85s); views-fix1-capacity-3d exit 1 (2F/2P, 127.34s); views-fix1-capacity-2d exit 1 (1F/2P, 81.73s); tsc Total errors 53, Owned errors 0
+files_changed: tests/games/paladins-twin-soul/views-review-fix1.test.ts, views-fix1-qc.browser.test.ts, views-fix1-avatar.browser.test.ts, views-fix1-flight.browser.test.ts, views-fix1-capacity-3d.browser.test.ts, views-fix1-capacity-2d.browser.test.ts, browser-harness.ts, layout-spec.ts, views-browser-teardown.test.ts, 8 split files replacing 4 browser files
+plan_updates: fix round 1 Red task line added with findings, spec amendment SOUL_MIN_GAP_PX, qc=1 opt-in, hook shape, PM-report TwinSoulEvent line; evidence recorded under the task
+known_failures: 9 unit AssertionErrors (soul cap, avatar source, ellipse fallback, QC guard x2, driver order, live extent x2, floor); 9 browser AssertionErrors (QC absent x2, avatar knight, neutral-figure, soul start x2, soul gap x2, floor); all intended
+handoff: Green implements A-F1..A-F6, B-F1, C-F1..C-F3 per the task line; split-file per-file timing proof pending for Gate B; A-F7, A-F8, C-F4 are Green-only; C-F5 text already added
+END_MEASURE_AGENT_RESULT

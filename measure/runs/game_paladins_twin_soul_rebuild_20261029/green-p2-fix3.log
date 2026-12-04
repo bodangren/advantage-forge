@@ -1,0 +1,7 @@
+Green fix round 3 (2026-12-03), base 4df1dad0
+commit d5548c912d3f43cd161f5934dd4946679a842259; eight 3D files exit 0; unit 289 passed; tsc 53/0; QC 3D exit 0; frames-fix3.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass_with_open_task
+handoff: Fix round 3 done. The PM-report task stays open for after acceptance.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,61 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: in_progress
+track: game_paladins_twin_soul_rebuild_20261029
+phase: P1
+phase_base_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe
+role_base_sha: 5e8582e0efaa941b38c6b57f6cf73ec19d96c702
+resume_head_sha: e13b835bd351d4dfbb672b2347a9bcbda12d14b2
+head_sha: e13b835bd351d4dfbb672b2347a9bcbda12d14b2
+red_commits_inspected:
+  - f823e87b024f15223a0b6d6cad4c39f46e09c994
+  - e13b835bd351d4dfbb672b2347a9bcbda12d14b2
+red_fix: "e13b835b corrects only the prefix lengths in driver.test.ts:138. The reported defect is resolved."
+commits: []
+tasks_completed: []
+tasks_deferred: []
+tasks_in_progress: "The three Phase 1 Green tasks remain [~]."
+files_changed_uncommitted:
+  - src/games/paladins-twin-soul/core/content.ts
+  - src/games/paladins-twin-soul/core/index.ts
+  - src/games/paladins-twin-soul/core/sim.ts
+  - src/games/paladins-twin-soul/core/types.ts
+  - src/games/paladins-twin-soul/qc/bot.ts
+  - src/games/paladins-twin-soul/view/driver.ts
+  - src/games/paladins-twin-soul/view/game.ts
+  - src/games/paladins-twin-soul/view/hud.ts
+  - src/games/paladins-twin-soul/view2d/game.ts
+  - measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md
+new_files_this_resume:
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/green-vitest-fixed-red.log
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/jr-green-e13b835.log
+previous_results:
+  red_rerun: "Exit 1. Failed: 126. Passed: 27. Total: 153."
+  green_before_red_fix: "Exit 1. Failed: 1. Passed: 152. Total: 153."
+gate_attempt:
+  id: GREEN_TEST_COMMAND
+  command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'"
+  result: "lock wait over 600 s"
+  exit: "Unavailable. The shell tool stopped the call at its 1200000 ms limit."
+  tests_started: false
+  log: measure/runs/game_paladins_twin_soul_rebuild_20261029/green-vitest-fixed-red.log
+  lock_holder: "PID 2313285; Guild Vale language-acts tests in advantage-mmorpg."
+remaining_processes: "No Paladin test process remains."
+gates_not_run: "Type check, mutations, doctor, and graph update."
+red_tests_changed_by_green: false
+worktrees: "Only master exists locally. origin/gh-pages remains outside this task."
+facts_changed: []
+handoff: |
+  The orchestrator authorized continued lock waits and bounded background calls.
+  Green, type-check, mutation, and doctor commands now wait through heavy-run.sh.
+  This file is provisional. A final result will name the committed Green HEAD.
+  The Red correction is valid. The shared heavy lock now blocks the Green gates.
+  The log records lock wait over 600 s. No new test result exists after e13b835b.
+  Resume Green when the heavy lock becomes available.
+  Preserve the uncommitted implementation and unrelated work.
+  Rerun GREEN_TEST_COMMAND, the type check, and the required mutations.
+  Record each mutation diff, command, and exit code. Restore each mutated file.
+  Run the remaining gates before completion.
+  Commit the implementation by explicit paths, then commit the plan evidence separately.
+  No task moved to [x] or [b]. Phase 2 still requires Daniel's look selection.
+END_MEASURE_AGENT_RESULT

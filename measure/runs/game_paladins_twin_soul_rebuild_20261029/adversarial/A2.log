@@ -1,0 +1,78 @@
+A2
+exit 1
+failed 2 passed 196
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV determinism > rejected commands, unknown types, and ticks draw no random number: the run is the same with and without them
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > 200 rejected commands in a row give 200 rejections and leave the state and the later events unchanged
+
+--- tail ---
+raid",
+-         "wordId": "w-afraid",
++         "kind": "ghost",
++         "term": "feeling",
++         "wordId": "w-feeling",
+        },
+      ],
+      "translation": "ความรู้สึก",
+      "type": "waveShown",
+    },
+    {
+-     "shade": "w13s1",
++     "shade": "w13s6",
+      "type": "captured",
+    },
+    {
+-     "shade": "w13s2",
++     "shade": "w13s1",
+      "type": "boltFired",
+    },
+    {
+-     "shade": "w13s2",
++     "shade": "w13s1",
+      "type": "shadeFaded",
+-     "wordId": "w-pets",
++     "wordId": "w-hears",
+    },
+    {
+      "courage": 1,
+      "shade": "w13s5",
+      "type": "shadeDived",
+    },
+    {
+-     "shade": "w13s1",
++     "shade": "w13s6",
+      "type": "boltFired",
+    },
+    {
+      "firstTry": false,
+      "itemId": "w-feeling",
+      "points": 100,
+-     "shade": "w13s1",
++     "shade": "w13s6",
+      "twins": 13,
+      "type": "soulFreed",
+    },
+    {
+      "shades": [
++       "w13s2",
+        "w13s3",
+        "w13s4",
+        "w13s5",
+-       "w13s6",
+      ],
+      "type": "shadesScattered",
+    },
+    {
+      "type": "victory",
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:397:28
+    395|       expect(noisy.noiseOut.length).toBeGreaterThan(0);
+    396|       expect(noisy.noiseOut.every((e) => e.type === 'strikeRejected'))…
+    397|       expect(noisy.events).toEqual(quiet.events);
+       |                            ^
+    398|       expect(noisy.snapshot).toEqual(quiet.snapshot);
+    399|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

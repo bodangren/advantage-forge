@@ -1,0 +1,19 @@
+Review A delta: HEAD db1574ddbd21990ace62644d8648df382291bdd3 matches at entry.
+PA-1 preserves both production HUD prefixes and all catalog keys. Independent i18n test: exit 0, 12 passed.
+PA-2 matches the corrected record and raw confirmation assertions. M19 stays debt. M23 is proven at the slot assertion. Count 19.
+F17: the PA-1 constructor now requires i18n, but both direct browser test callers still supply t. The first probe throws before its assertions.
+This is a regression in the changed remediation contract. It is not a late finding on unchanged code. The previous production verdict stands.
+Role gate exit 1: F17 and the open Send the report to the PM task (plan.md:947).
+HEAD after the gate remains db1574ddbd21990ace62644d8648df382291bdd3. No tracked changes.
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: heavy-run.sh tests/apk3d/i18n.test.ts exit 0, 12 passed; inspected Green logs and mutation confirmation logs; no browser run; role gate exit 1 (F17 and open PM-report task)
+files_changed: measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-db1574dd.json and .log
+plan_updates: none
+known_failures: F17 changed constructor breaks two direct browser test callers; F5, F6, F10, F11, F13-F16 remain debt
+handoff: Green must update both direct test callers for the new i18n contract and verify the stress browser file. Production string behavior is unchanged.
+END_MEASURE_AGENT_RESULT

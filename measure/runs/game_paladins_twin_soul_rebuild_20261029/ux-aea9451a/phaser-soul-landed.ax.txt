@@ -1,0 +1,10 @@
+- button "feeling"
+- button "puppy"
+- button "dark"
+- button "hand"
+- button "family"
+- button "sound"
+- text: 2/13 Courage ❤❤❤❤♡ ✦ 1/13
+- button "Story": 📖
+- button "Sound, Sound on": 🔊
+- status: Which shade holds this meaning? ความรู้สึก

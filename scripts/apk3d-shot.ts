@@ -2,7 +2,7 @@
  * QC for the standalone host and its 3D games: plays the whole flow in headless Chromium and
  * saves screenshots of each step, in portrait (a 390 x 844 phone) and landscape (1280 x 720).
  *
- *   node --import tsx scripts/apk3d-shot.ts [portrait|landscape|both] [--game <id>] [--story <id>] [--dist] [--2d] [--avatar <class>]
+ *   node --import tsx scripts/apk3d-shot.ts [portrait|landscape|touch-landscape|both] [--game <id>] [--story <id>] [--dist] [--2d] [--avatar <class>]
  *
  * The page opens with `?qc=1` (the device gate then accepts headless Chromium's software
  * renderer). The game bot answers from the story data, with one wrong answer on purpose.
@@ -650,6 +650,201 @@ async function playJoust(page: Page, shot: (name: string) => Promise<void>): Pro
   console.log(`tags   ${samples} samples, ${overlapped} with two word tags touching or overlapping`);
 }
 
+/**
+ * Magic Defense, in 3D and in 2D: the game's own bot plays through the test hook (`auto` casts the
+ * right word of the active missile). The run takes one wrong spell on purpose (a castle takes a
+ * hit), calls the storm when the mana is full, and shoots the held missiles, the hit, and each wave.
+ * No timer runs: the bot waits for the game, and the run ends at the results screen.
+ */
+async function playMagicDefense(page: Page, shot: (name: string) => Promise<void>): Promise<void> {
+  await page.waitForFunction(
+    () => {
+      const s = (window as any).__apk3d.game()?.state();
+      return Boolean(s?.round) && s.missiles.length >= 2;
+    },
+    undefined,
+    { timeout: 180_000, polling: 250 },
+  );
+  await page.waitForTimeout(2500);
+  await shot('missiles');
+  let wrongDone = false;
+  let stormDone = false;
+  let wave = 1;
+  const started = Date.now();
+  for (;;) {
+    const s = await page.evaluate(() => {
+      if (document.querySelector('.results.on')) return null;
+      const st = (window as any).__apk3d.game()?.state();
+      return st ? { casts: st.casts as number, mana: st.mana as number, max: st.maxMana as number, wave: st.wave as number, phase: st.phase as string } : null;
+    });
+    if (!s) break;
+    if (s.wave !== wave && s.wave <= 3) {
+      wave = s.wave;
+      await page.waitForTimeout(2500);
+      await shot(`wave-${wave}`);
+    }
+    wave = s.wave;
+    if (!wrongDone && s.casts >= 2) {
+      // One wrong spell on purpose: the first open choice that is not the missile's word.
+      const heartsBefore = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        const st = g.state();
+        const missile = st.missiles.find((m: any) => m.id === st.activeMissileId);
+        const wrong = st.round?.choices.find((c: any) => c.wordId !== missile?.wordId && !c.blocked);
+        if (!wrong) return false;
+        const before = st.casts;
+        g.dispatch({ type: 'cast', choice: wrong.index });
+        return g.state().casts > before;
+      });
+      if (done) {
+        wrongDone = true;
+        await page.waitForTimeout(900);
+        const heartsAfter = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+        if (heartsAfter.reduce((a, b) => a + b, 0) >= heartsBefore.reduce((a, b) => a + b, 0))
+          throw new Error('Magic Defense QC: the wrong spell did not cost a heart');
+        await shot('castle-hit');
+        console.log('wrong  one wrong spell cast on purpose');
+        await page.waitForTimeout(1500);
+      }
+    } else if (!stormDone && s.mana >= s.max) {
+      const heartsBefore = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+      const done = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        g.dispatch({ type: 'storm' });
+        return g.state().mana === 0;
+      });
+      if (done) {
+        stormDone = true;
+        await page.waitForTimeout(900);
+        const heartsAfter = await page.evaluate(() => [...(window as any).__apk3d.game().state().castles] as number[]);
+        if (!heartsAfter.every((h) => h > 0) || heartsAfter.reduce((a, b) => a + b, 0) < heartsBefore.reduce((a, b) => a + b, 0))
+          throw new Error('Magic Defense QC: the storm did not mend the castles');
+        await shot('storm');
+      }
+    } else {
+      await page.evaluate(() => (window as any).__apk3d.game()?.auto());
+    }
+    if (Date.now() - started > 8 * 60_000) throw new Error('Magic Defense did not end in 8 minutes');
+    await page.waitForTimeout(300);
+  }
+  // The QC gate fails when a deliberate wrong cast or the storm never happened.
+  if (!wrongDone || !stormDone)
+    throw new Error(`Magic Defense QC: missing actions (wrong ${wrongDone}, storm ${stormDone})`);
+  console.log(`bot    wrong spell ${wrongDone ? 'cast' : 'not cast'}, storm ${stormDone ? 'called' : 'not called'}`);
+}
+
+/**
+ * Paladin's Twin Soul bot (3D and 2D): reads the core state through the hook and plays by `dispatch`,
+ * which plays the events through the view. It strikes one wrong shade on purpose (the shade fades and
+ * a courage heart falls), then the captor of each wave, and waits while `busy()` is true.
+ */
+async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<void>): Promise<void> {
+  await page.waitForFunction(
+    () => {
+      const g = (window as any).__apk3d.game();
+      return Boolean(g?.state()?.target) && (g.scene()?.shades.length ?? 0) > 0;
+    },
+    undefined,
+    { timeout: 180_000, polling: 250 },
+  );
+  await page.waitForTimeout(1500);
+  // A landscape viewport under 480 px high shows the turn cover: record it, then turn the phone upright.
+  const covered = await page.evaluate(() => {
+    const cover = document.querySelector('.apk3d-turn') as HTMLElement | null;
+    return Boolean(cover && getComputedStyle(cover).display !== 'none');
+  });
+  if (covered) {
+    await shot('turn-cover');
+    console.log('cover  the turn cover shows below 480 px high; the phone turns upright');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => {
+      const cover = document.querySelector('.apk3d-turn') as HTMLElement | null;
+      return !cover || getComputedStyle(cover).display === 'none';
+    }, undefined, { timeout: 30_000, polling: 250 });
+    await page.waitForTimeout(1500);
+  }
+  await shot('chapel');
+  let wrongDone = false;
+  let captorDone = false;
+  let lastPhase = '';
+  let busySince = 0;
+  let endSince = 0;
+  const started = Date.now();
+  for (;;) {
+    const s = await page.evaluate(() => {
+      const results = Boolean(document.querySelector('.results.on'));
+      const g = (window as any).__apk3d.game();
+      const st = g?.state();
+      return { results, state: st ? { phase: st.phase as string, busy: Boolean(g.busy()), twins: st.twins as number, courage: st.courage as number } : null };
+    });
+    // The run ends only on the results screen after the victory. Anything else is a failed run.
+    if (s.state) lastPhase = s.state.phase;
+    if (s.results) {
+      if (lastPhase !== 'victory') throw new Error(`Paladin QC: the results screen came before the victory (last phase ${lastPhase || 'none'})`);
+      break;
+    }
+    if (!s.state) {
+      // After the victory the host unmounts the game and shows the results; give it a moment.
+      if (lastPhase === 'victory') {
+        endSince ||= Date.now();
+        if (Date.now() - endSince > 20_000) throw new Error('Paladin QC: no results screen 20 seconds after the victory');
+        await page.waitForTimeout(250);
+        continue;
+      }
+      throw new Error('Paladin QC: the game hook went away before the results screen');
+    }
+    const st = s.state;
+    if (st.busy) {
+      busySince ||= Date.now();
+      if (Date.now() - busySince > 90_000) throw new Error('Paladin QC: the game stayed busy for 90 seconds (a stuck event play)');
+      await page.waitForTimeout(250);
+      continue;
+    }
+    busySince = 0;
+    if (!wrongDone && st.twins >= 1) {
+      // One wrong strike on purpose: a standing shade that does not hold the target word.
+      const courageBefore = st.courage;
+      const struck = await page.evaluate(() => {
+        const g = (window as any).__apk3d.game();
+        const st = g.state();
+        const wrong = st.shades.find((x: any) => x.wordId !== st.target?.itemId && !x.fallen);
+        if (!wrong) return false;
+        g.dispatch({ type: 'strike', shade: wrong.id });
+        return true;
+      });
+      if (struck) {
+        await page.waitForFunction(() => !(window as any).__apk3d.game()?.busy(), undefined, { timeout: 30_000, polling: 250 });
+        const courageAfter = await page.evaluate(() => (window as any).__apk3d.game().state().courage as number);
+        if (courageAfter >= courageBefore && courageBefore > 1) throw new Error('Paladin QC: the wrong strike did not cost courage');
+        wrongDone = true;
+        await shot('wrong-strike');
+        console.log('wrong  one wrong shade struck on purpose');
+        continue;
+      }
+    }
+    // `dispatch` hands the strike to the player; the core state moves on the next turn, so the loop
+    // reads the twins at its next pass.
+    if (st.twins > 0 && !captorDone) {
+      captorDone = true;
+      await page.waitForTimeout(1200);
+      await shot('soul-free');
+    }
+    await page.evaluate(() => {
+      const g = (window as any).__apk3d.game();
+      const st = g.state();
+      const captor = st.shades.find((x: any) => x.wordId === st.target?.itemId && !x.fallen);
+      if (captor) g.dispatch({ type: 'strike', shade: captor.id });
+    });
+    if (Date.now() - started > 8 * 60_000) throw new Error('Paladin QC: the run did not end in 8 minutes');
+    await page.waitForTimeout(300);
+  }
+  // The QC gate fails when the deliberate wrong strike or the captor strike never happened.
+  if (lastPhase !== 'victory') throw new Error(`Paladin QC: the run ended before the victory (last phase ${lastPhase || 'none'})`);
+  if (!wrongDone || !captorDone) throw new Error(`Paladin QC: missing actions (wrong ${wrongDone}, captor ${captorDone})`);
+  console.log(`bot    wrong strike ${wrongDone ? 'done' : 'missing'}, captor strike ${captorDone ? 'done' : 'missing'}`);
+}
+
 const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) => Promise<void>> = {
   'dungeon-liberator': playArena,
   'devourer-slime': playArena,
@@ -660,6 +855,8 @@ const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) =
   'potion-rush': playPotionRush,
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
+  'magic-defense': playMagicDefense,
+  'paladins-twin-soul': playPaladinsTwinSoul,
 };
 
 /** The 2D (Phaser) players, for `--2d`. */
@@ -673,16 +870,18 @@ const BOTS_2D: Record<string, (page: Page, shot: (name: string) => Promise<void>
   'monster-encounters': playMonsterEncounters2D,
   'enchanted-library': playLibrary,
   'griffin-sky-joust': playJoust,
+  'magic-defense': playMagicDefense,
+  'paladins-twin-soul': playPaladinsTwinSoul,
 };
 
-async function play(layout: 'portrait' | 'landscape'): Promise<void> {
+async function play(layout: 'portrait' | 'landscape' | 'touch-landscape'): Promise<void> {
   const dir = join(ROOT, 'out', 'apk3d-shots', GAME, `${layout}${TWO_D ? '-2d' : ''}${AUDIO ? '-audio' : ''}${AVATAR ? `-avatar-${AVATAR}` : ''}${NO_PACK ? '-no-pack' : ''}`);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const { s, url } = await server();
   const browser = await chromium.launch({ args: ['--use-angle=gl', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
-  const size = layout === 'portrait' ? { width: 390, height: 844 } : { width: 1280, height: 720 };
-  const page = await browser.newPage({ viewport: size, deviceScaleFactor: layout === 'portrait' ? 2 : 1, isMobile: layout === 'portrait', hasTouch: layout === 'portrait' });
+  const size = layout === 'portrait' ? { width: 390, height: 844 } : layout === 'touch-landscape' ? { width: 844, height: 390 } : { width: 1280, height: 720 };
+  const page = await browser.newPage({ viewport: size, deviceScaleFactor: layout === 'portrait' ? 2 : 1, isMobile: layout !== 'landscape', hasTouch: layout !== 'landscape' });
   if (NO_PACK) await page.route('**/avatar-pack/**', (route) => route.abort());
   page.setDefaultTimeout(180_000);
   const errors: string[] = [];
@@ -765,5 +964,5 @@ async function play(layout: 'portrait' | 'landscape'): Promise<void> {
   }
 }
 
-const which = process.argv.slice(2).find((a) => a === 'portrait' || a === 'landscape' || a === 'both') ?? 'both';
-for (const layout of ['portrait', 'landscape'] as const) if (which === 'both' || which === layout) await play(layout);
+const which = process.argv.slice(2).find((a) => a === 'portrait' || a === 'landscape' || a === 'touch-landscape' || a === 'both') ?? 'both';
+for (const layout of ['portrait', 'landscape', 'touch-landscape'] as const) if (which === 'both' || which === layout) await play(layout);

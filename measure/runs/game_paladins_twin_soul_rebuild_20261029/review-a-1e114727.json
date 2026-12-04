@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "1e114727edcee879ace3635647ec4ca8b55f1981",
+  "audited_head_sha": "1e114727edcee879ace3635647ec4ca8b55f1981",
+  "status": "pass",
+  "summary": "F17 is fixed. Both direct browser callers now use the real game-scoped catalog. The prior assertions and production behavior are unchanged. The refreshed stress file passes, and the earlier debt remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Major] Existing debt: the 2D frame fractions and 3D world boxes are not visible-pixel bounds. The new full-box test substitutes width for depth and covers three sizes at 100 percent. It does not prove the full extent for every avatar or text scale.",
+    "F6 [Major] Existing debt: three Green fix3 browser files exceed the 150 s budget in strategy section 15 rule 8. Layout-a takes 159.08 s, layout-b 160.82 s, and play-a 191.55 s.",
+    "F10 [Nit] Existing debt: no regression pin for the old QC termination logic or cached stage size.",
+    "F11 [Nit] Existing debt: flight busy-state and HUD count pins and full containment of each soul at capacity remain incomplete.",
+    "F13 [Major] Remaining late debt: the P2-M19 pin fails on elapsed time before its faded-state assertion. The corrected plan acknowledges this. The new P2-M23 confirmation proves the slot failure and the mapped-red count is now 19. The adversarial result retains older evidence sentences that need qualification.",
+    "F14 [Major] Existing late debt: the resize test can pass with a no-op final strike because two fallen shades exist before it. The dive test can skip the final geometry assertion if the canvas or projection is absent.",
+    "F15 [Major] Existing late debt: the crowded meaning test checks the recalculated cap rather than the rendered card height, overflow or tiling.",
+    "F16 [Nit] Existing late debt: the unit matrix skips cover outcomes without asserting a visited count. The QC test counts distinct expressions, not actual strike calls."
+  ],
+  "evidence": [
+    "HEAD at entry matches 1e114727edcee879ace3635647ec4ca8b55f1981. The exact phase diff from d724661f contains 85 files and passes git diff --check. The single-file delta contains 28 insertions and 10 deletions in the browser stress test.",
+    "F17 withdrawn: views-stress.adversarial.browser.test.ts:46-47,134-138 imports the real catalog and strings through Vite and creates the paladinsTwinSoul scope. The two construction sites at lines 171 and 274 pass i18n instead of t. The adversarial log records the repaired file passing all three tests.",
+    "The full rg search of ChapelOverlay and OverlayOptions in src and tests finds four construction sites. Both production callers and both direct browser callers pass i18n. There is no old t option. The unrelated sharp OverlayOptions import is not this contract.",
+    "Both new browser guards return null for a missing module or i18n. The existing required probe assertions reject null. The delta changes no assertion, fixture content, wait limit, teardown step or test count. It adds no skip.",
+    "The adversarial log at lines 25-31 identifies HEAD 1e114727 and records exit 0 for the stress file, one file and three tests in 87 s. The unit-only run exits 0 with 14 files and 297 tests in 3 s. These are the adversarial role's runs, not independent browser runs in this audit.",
+    "Independent run of views-browser-teardown.test.ts at 1e114727 exits 0 with one file and 51 tests passed. The exact browser file count and helper checks remain valid after the new imports.",
+    "The previous result review-a-db1574dd.json verifies PA-1 string equivalence and the catalog scan's 12 passes. The delta changes no production file, so that verdict still holds. No exported production contract or new caller changed.",
+    "The plan stays unchanged at db1574dd. Its PA-1 line 939 and PA-2 correction at lines 984-1009 remain consistent with the reviewed evidence. The refreshed adversarial log at lines 39-43 and 89-91 repeats the 19 mapped-red IDs, M19 unproven and M23 proven. Earlier stale record wording remains F13 debt.",
+    "F5, F6, F10, F11 and F13-F16 retain the previous debt classification. No new student-visible wrong result or remediation defect appears. The current delta does not change Measure orchestration scripts, framework contract tests or registry.",
+    "The role gate exits 1 solely because the phase has one non-deferred incomplete task: Send the report to the PM at plan.md:947. The audit passes.",
+    "HEAD after the gate remains 1e114727edcee879ace3635647ec4ca8b55f1981. The tracked status and both tracked diff checks return no paths."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat db1574dd..1e114727; git diff --stat d724661f..1e114727; git status --short --untracked-files=no",
+    "git diff db1574dd..1e114727; git diff --check d724661f..1e114727; rg -n 'ChapelOverlay|OverlayOptions' src tests; rg -n 'Send the report to the PM|Acceptance remediation PA-1|P2-M19|P2-M23' measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md",
+    "Read adversarial-1e114727.log and adversarial-1e114727.json; compare against review-a-db1574dd.json and prior phase findings.",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/views-browser-teardown.test.ts --maxWorkers=1' (exit 0, 51 passed)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-a --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-1e114727.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-1e114727.log (exit 1, open PM-report task)",
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only; git diff --cached --name-only (after gate)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-1e114727.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-1e114727.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Both corrected browser calls pass the real game scope and the adversarial log records three passing tests at the current HEAD."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The one-file diff changes no assertion and the teardown file independently passes 51 tests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The git diff from db1574dd contains only the stress browser test."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The adversarial log lines 25-31 identify both passing runs and the prior M19 evidence gap remains recorded."}
+  ]
+}

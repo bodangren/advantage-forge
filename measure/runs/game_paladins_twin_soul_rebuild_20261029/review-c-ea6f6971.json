@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "ea6f6971e0d518e62a3a21dd39945b2805682747",
+  "audited_head_sha": "ea6f6971e0d518e62a3a21dd39945b2805682747",
+  "current_head_sha": "ea6f6971e0d518e62a3a21dd39945b2805682747",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "Test strategy section 21, line 581, assigns Review C the layout, access, hooks, Presentation, manifest and packs.",
+    "The exact phase diff changes both views, the overlay, layout, manifest, index, driver, pack contracts and pack assets. The remediation diff changes only 3D game and scene source, three test files, and the plan."
+  ],
+  "status": "fail",
+  "summary": "The floor plane error is fixed. The shorter screen margin leaves the bottoms of the shoes cut off by the card in the supplied frames. The projection test cannot detect this overlap. The remaining complete-figure requirement of F3 is open.",
+  "blocking_findings": [
+    "F3 [Blocker] review-c: The paladin now stands at the correct floor height, but the lower ends of both brown shoes meet the card in a straight cut in all four frames-fix2 images. No strip of tile separates them from the card. The 2D comparison shows complete rounded shoes. view/game.ts:263-275 uses a 4 px margin at the center depth, while live-geometry.ts:130-145 projects four corners at that same depth, not the near shoe surface. The test passes despite the visible cut. The layout strategy lines 269 and 273 require no overlap with the card and the paladin inside the scene. Restore sufficient projected clearance for the complete figure and check the visible shoe extent. The round limit requires escalation, not an automatic third fix round."
+  ],
+  "nonblocking_findings": [
+    "F6 [Nit] review-c: Late finding, tech debt. The shade buttons remain enabled while the event play blocks their input (view/game.ts:143-145, view2d/game.ts:133-135, view/overlay.ts:186-190). The bolt, popup, flight and scatter show progress. The written V11 rule requires input rejection, which holds. An explicit accessible busy state and disabled-button indication would make that wait clearer.",
+    "F7 [Nit] review-c: Late finding, tech debt. docs/game-paladins-twin-soul-3d.md:50-56,96-99,121-123 omits the 2D launch figure, release flight, qc=1 opt-in, and new frames. The broad game description still applies. Update the document to describe the current behavior and reference frames-fix1 or the next verified frame set."
+  ],
+  "evidence": [
+    "Initial git rev-parse HEAD matches ea6f6971e0d518e62a3a21dd39945b2805682747. The prior review HEAD resolves to 91736c5c816b89ec06723ff0b3a2b4315e1cdfd7.",
+    "F3 floor-plane part fixed: assets/floor.ts:28-31 puts the top at 0.08 m; view/scene.ts:85-99 scales it by 2 at y=0. view/game.ts:168-175 and 258-275 use that same 0.16 m plane for screen unprojection and the world-box bottom.",
+    "The corrected live floor test at views-fix1-capacity-3d.browser.test.ts:134-186 checks both sides of the world gap (0.02 m) and of the projected line (2 px). Red reports the intended error of -0.16 m. Green reports 4/4 pass in green-fix2-views-fix1-capacity-3d.log.",
+    "Frame inspection: all four frames-fix2 PNGs show the legs, unlike frames-fix1/paladin-3d-1280x720.png. Both shoe bottoms terminate against the card edge at desktop and phone sizes, with and without seven souls. The seven souls are distinct. The frames-fix1 2D phone frame shows the full shoe outline and floor below it.",
+    "The margin changed from 10-40 px to 4 px at view/game.ts:50 and 265. The elevated camera in scene-layout.ts:32 looks down. The hook in view/game.ts:217-223 returns width and height but no depth. The test projects its four corners at cz in live-geometry.ts:130-145. The reported 4 px clearance therefore describes the center-depth plane, not the shoe silhouette.",
+    "All four SHA256 checks pass in frames-fix2.",
+    "Green individual layout logs report 3/3 and 5/5 pass. These include the size matrix, Thai and target sizes, scene band, card geometry, resize and cover checks. The center-depth box limitation affects the visual scene and card result, not the DOM-only tests.",
+    "Green individual play logs report 3/3 and 3/3 pass, flight 4/4, QC hooks 3/3, unit 283/283. The Green summary and plan report 53 total type errors and zero owned errors. These are recorded results, not tests run by this role.",
+    "green-fix2-qc-3d.log records results at all three layouts, the turn cover, and no diagnostics or errors. The round 2 diff has no 2D, overlay, manifest, pack, host or factory changes. The prior route and API conclusions remain valid.",
+    "F6 and F7 remain debt as directed by plan.md:848-849. F3 is a kept product defect in the remediation lines, not a new finding about an unrelated path. The Round limit in contracts.md:160-176 requires human escalation after the last fix round.",
+    "HEAD still matches after the diff, source, frame and log review. Only the run directory is untracked."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 91736c5c; git status --short",
+    "git diff --name-status d724661f709a38c3c4cb6f61661a340e045cd5e8..HEAD; git diff --stat 91736c5c..HEAD; git diff 91736c5c..HEAD -- src",
+    "git diff 91736c5c..HEAD -- tests; git diff 91736c5c..HEAD -- measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md",
+    "Read test strategy, scene, game, floor source, live-geometry, floor test, prior review and Red/Green logs; rg for camera, layout and test results",
+    "Read all four frames-fix2 PNGs and two prior comparison frames; sha256sum -c SHA256.txt in frames-fix2 (4 OK)",
+    "git rev-parse HEAD; git status --short after review",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-c --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-ea6f6971.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-ea6f6971.log (exit 1: audit fail F3 and one incomplete non-deferred task, the open PM report)",
+    "git rev-parse HEAD; git status --short after role gate (HEAD ea6f6971e0d518e62a3a21dd39945b2805682747, only untracked runs directory)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-ea6f6971.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-ea6f6971.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F3: The full 3D shoe silhouette does not clear the prompt card in the supplied desktop and phone frames."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "view/game.ts:258-275 fixes the world height but the four frames show shoe bottoms against the card."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The floor test fails first at -0.16 m, but live-geometry.ts:130-145 projects only the center-depth rectangle."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 91736c5c..HEAD lists only assigned 3D source, tests and the plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All four frame hashes match and the individual Red and Green records give the floor test outcomes."}
+  ]
+}

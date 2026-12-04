@@ -1,0 +1,30 @@
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts (7 tests | 1 failed) 81ms
+     × T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less
+AssertionError: expected 'w1s2' to be '1s2' // Object.is equality
+
+Expected: "1s2"
+Received: "w1s2"
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:138:33
+    136|     expect(dived).toBeGreaterThan(faded);
+    137|     expect(log.indexOf('courage:4')).toBeGreaterThan(dived);
+    138|     expect(log[bolt]!.slice(5)).toBe(log[faded]!.slice(7));
+       |                                 ^
+    139|     expect(asked[1]!.retry).toBe(true);
+    140|     expect(asked[1]!.shades.length).toBe(asked[0]!.shades.length - 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 152 passed (153)
+   Start at  12:42:44
+   Duration  3.54s (transform 672ms, setup 0ms, import 1.83s, tests 463ms, environment 1ms)
+

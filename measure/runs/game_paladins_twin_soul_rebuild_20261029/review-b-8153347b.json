@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "The DOM sinks and local QC server pass static review. The production test hooks do not meet the explicit review brief requirement.",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "8153347b7d1525445df1031df99624d66a311d17",
+  "audited_head_sha": "8153347b7d1525445df1031df99624d66a311d17",
+  "security_applicability": "applicable",
+  "blocking_findings": [
+    "F1 [Blocker] Production test hooks: src/games/paladins-twin-soul/view/game.ts:562-574 and view2d/game.ts:390-415 install active global hooks without a production or QC guard. State includes the target and dispatch can affect the assessment result. The shared kit also leaves hooks active, so parity does not prove absence or inertness. Green must restrict global hook exposure to authorized QC contexts and preserve the QC contract."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial and subsequent git rev-parse HEAD both returned 8153347b7d1525445df1031df99624d66a311d17.",
+    "Applicability: test-strategy.md:580 requires DOM and QC server review. The phase diff adds src/games/paladins-twin-soul/view/overlay.ts and changes both view entry points and scripts/apk3d-shot.ts.",
+    "Both renderers pass their launch input through the core and use ChapelOverlay (view/game.ts:94-144,328-329; view2d/game.ts:71-126,241-242). core/content.ts:18-45 identifies content terms and translations and generates shade ids.",
+    "overlay.ts:93-128,132,139,157-165 writes the labels, Thai meaning, terms and ids with textContent or fixed-name data or ARIA attributes. The Map stores the ids without a selector or HTML interpolation.",
+    "overlay.ts:39-47,73-106,109-116,178-191,215-242 uses fixed tag names and class names, numeric geometry and fixed style values. view2d/game.ts:99-115 uses only fixed canvas styles and numeric dimensions. The CSS supplies no content-derived URL.",
+    "The scan finds no HTML parser sink, dynamic attribute name or content-derived URL in either renderer. No new student name rendering exists in these paths.",
+    "Network: view/game.ts:100-110 uses the shared model loader and avatar loader with scene model constants (scene.ts:16-38). view2d/game.ts:77-94 uses preloadAssetBindings and the existing shared audio wiring. The phase adds no direct network API call.",
+    "QC: scripts/apk3d-shot.ts:36-48 uses the unchanged Vite server and preview configuration. vite.demo.config.ts:49 binds the dev server to 127.0.0.1. The phase adds a browser bot, not a server handler or network listener.",
+    "Hook comparison: src/apk3d/factory/types.ts:109-116 says production hosts do not use the test hook. It does not enforce that condition. src/host/main.ts:420-434 installs its QC API without a guard. Baseline Paladin already exposed sim and story in 3D and the hook in 2D. This phase adds the 3D test object to the global and extends both hooks. Cleanup deletes the globals (view/game.ts:594-605; view2d/game.ts:416-432), but they remain active during a production mount.",
+    "A2 is not applicable: test-strategy.md:597 states there is no publish gate. A6 is not applicable: git diff has no measure/tracks.md change, and its Paladin row at lines 26-29 says Phase 2 views are open.",
+    "Auth and tenant boundaries, secrets, storage, migrations and consent are outside the DOM and QC scope; the phase diff does not add those flows.",
+    "Role gate exited 1: audit status must be pass, got fail (F1); current phase still has 1 non-deferred incomplete tasks. The plan lists the open task at line 700.",
+    "Post-gate git rev-parse HEAD returned 8153347b7d1525445df1031df99624d66a311d17. Git status shows only the untracked run directory."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git status --short",
+    "git diff --name-status d724661f..8153347b",
+    "git diff --name-only d724661f..8153347b -- src/ scripts/ assets/ demo/bake.ts measure/tracks.md vite.demo.config.ts",
+    "git diff d724661f..8153347b -- scripts/apk3d-shot.ts",
+    "git show d724661f:src/games/paladins-twin-soul/view/game.ts",
+    "git show d724661f:src/games/paladins-twin-soul/view2d/game.ts",
+    "rg -n 'innerHTML|outerHTML|insertAdjacent|textContent|innerText|setAttribute|\\.style|\\.src\\b|\\.href\\b|\\.dataset|fetch\\(|__apk3dGame|__apk3dView2d|createElement|append\\(' src/games/paladins-twin-soul/view src/games/paladins-twin-soul/view2d",
+    "rg -n 'fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|load\\.|new URL|url\\(|\\.src|\\.href|querySelector|className|\\.classList' src/games/paladins-twin-soul/view src/games/paladins-twin-soul/view2d",
+    "Static file inspection of overlay.ts, both game.ts files, scene.ts, scene2d.ts, core/content.ts, src/host/main.ts, src/apk3d/factory/types.ts, vite.demo.config.ts and test-strategy.md section 21. No test run as specified.",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-b --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-b-8153347b.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-b-8153347b.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-b-8153347b.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-b-8153347b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

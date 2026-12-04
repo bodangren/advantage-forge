@@ -1,0 +1,56 @@
+Mutation: M45
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/types.ts
++++ b/src/games/paladins-twin-soul/core/types.ts
+@@ -5,6 +5,7 @@
+  */
+ 
+ /** The shade kinds share a balanced, seeded formation. */
++const MONSTER_KINDS = ['skeleton', 'mimic', 'dragon-fire'];
+ export const SHADE_KINDS = ['specter', 'wraith', 'ghost'] as const;
+ 
+ export type ShadeKind = (typeof SHADE_KINDS)[number];
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 199ms
+     × T15: no core file names a battle monster or the hero turn 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T15 static guard > T15: no core file names a battle monster or the hero turn
+AssertionError: expected [ 'types.ts:8' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "types.ts:8",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:480:18
+    478|       });
+    479|     }
+    480|     expect(hits).toEqual([]);
+       |                  ^
+    481|   });
+    482| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 87 passed (88)
+   Start at  10:44:47
+   Duration  1.11s (transform 455ms, setup 0ms, import 694ms, tests 199ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

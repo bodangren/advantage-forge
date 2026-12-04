@@ -1,0 +1,9 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+
+ Test Files  7 passed (7)
+      Tests  247 passed (247)
+   Start at  00:54:15
+   Duration  162.85s (tests 99%, import 1%)
+

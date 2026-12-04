@@ -1,0 +1,13 @@
+ecae970a978cf41f7b05b484d4f841be71b4a33763c22fab3d16ff9afb4b69ed  out/frames/magic-defense-3d-landscape.png
+63c3efc2afb1c8697952485285d7e328de150b4bbaaeabba1fb867247c0c3470  out/frames/monster-encounters-3d-landscape.png
+2a20b69985e1a2db9c7142f67c09fddd6eb935c02940eb4cf1dbe3fb0555fc20  out/frames/castle-defense-3d-landscape.png
+67725004b271b88af1e1df5704aced02425104163b2f8c0e17ce3ca4ce6d3895  out/frames/archers-revenge-3d-landscape.png
+946fb78500f3f4846a2ee35b3f9455567eb5d41124934b0896c9a98563dcff80  out/frames/paladins-twin-soul-3d-landscape.png
+46cf63c641742791a5da6cea4c5efff8596179b7d53bdfa11e38c85a12b41c7f  out/frames/magic-defense-2d-landscape.png
+fb03b7a25a8d5fa39ea6b21fa18475de67e508a39eb5e13f534d7336cbf56c66  out/frames/monster-encounters-2d-landscape.png
+dbd68e1f3ce3617f6c6f2b8b51e43c99941d250838c0973a2ae4c13cdca2efc2  out/frames/castle-defense-2d-landscape.png
+8f812d7e4e572e975b83c7e6db9f84d235599c1874b71402dc136721045d84cb  out/frames/archers-revenge-2d-landscape.png
+e0dcc8d84a1635c44791340c0348fb607c2b9576bfb84b08d8f67d9f63f27307  out/frames/paladins-twin-soul-2d-landscape.png
+c3a91884e87650ee804cf6cd62f6fc5566b745fbafc5eaf13283a9a68c215899  out/frames/compare-landscape.png
+02c7a2becaeada040365693c9a795f785b82f60e4bb4050c8f2e65c94be79673  out/frames/mockup-vs-3d.png
+197a8a1e573b3ad9d9f63ac31337258215ed3276ccf5fd44da3099dfb22557a1  /home/daniebo/Desktop/advantage-forge/out/a28-mockups/1-magic-defense-c2.png

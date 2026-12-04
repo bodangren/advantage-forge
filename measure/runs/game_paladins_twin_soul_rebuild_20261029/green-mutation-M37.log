@@ -1,0 +1,60 @@
+Mutation: M37
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -23,7 +23,7 @@
+   /** Points per freed soul (the legacy game paid 100 per shade). */
+   pointsPerSoul: 100,
+   maxCourage: 5,
+-  restCourage: 3,
++  restCourage: 5,
+ } as const;
+ 
+ export interface TwinSoulOptions {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 206ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected [ { type: 'rest', courage: 5 } ] to deeply equal [ { type: 'rest', courage: 3 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "courage": 3,
++     "courage": 5,
+      "type": "rest",
+    },
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:435:33
+    433|     }
+    434|     expect(ofType(all, 'shadeDived').map((e) => e.courage)).toEqual([4…
+    435|     expect(ofType(all, 'rest')).toEqual([{ type: 'rest', courage: 3 }]…
+       |                                 ^
+    436|     expect(types(last)).toEqual(['boltFired', 'shadeFaded', 'shadeDive…
+    437|     expect(TUNING.restCourage).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 87 passed (88)
+   Start at  10:44:30
+   Duration  1.27s (transform 560ms, setup 0ms, import 778ms, tests 206ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "8153347b7d1525445df1031df99624d66a311d17",
+  "audited_head_sha": "8153347b7d1525445df1031df99624d66a311d17",
+  "status": "fail",
+  "summary": "The chapel views share the layout and cover. The 2D view drops the student's avatar, both views omit the soul flight, and the tests do not prove several animation requirements.",
+  "blocking_findings": [
+    "F1 [Blocker] 2D avatar (spec shared constraints, V12): src/games/paladins-twin-soul/view2d/game.ts:135 always creates the same avatar-base sprite. It never reads options.avatar or calls playerFigure. The student loses their selected appearance in 2D. The previous view used partyPlayer2D, which calls playerFigure. Use the existing avatar figure path and test a launch with an actual avatar. V12 only checks requests for the generic base sprite or fallback (views-2d-play.browser.test.ts:305-335).",
+    "F2 [Blocker] Soul capacity (Q-V4, V6): view/game.ts:267-283 and view2d/game.ts:186-197 clamp the horizontal offsets to 150 px or less and alternate only two vertical offsets. At the 15-soul capacity, multiple souls on the same side have identical centers. For example, at 320 px, the 2D k=5 and k=7 offsets both reach the 140.8 px cap. Both have the same lift. Students cannot distinguish all the freed souls. Use distinct slots and assert visible separation at the capacity.",
+    "F3 [Blocker] Soul flight (spec overview and game-after-rebuild): view/game.ts:408-419 and view2d/game.ts:257-267 create each new soul at its final position beside the paladin and animate only scale. driver.ts:132-135 calls setTwins before soulFreed. Neither presentation moves a soul from the captor to the paladin. Add the specified flight and a test that observes its start and finish.",
+    "F4 [Blocker] Diver oracle (V7/V10, P2-M21/P2-M23): both views-3d-play.browser.test.ts:113-149 and views-2d-play.browser.test.ts:113-149 compare the struck wrong shade before and after the dive. The core chooses a different standing shade to dive. A diver that stays at the paladin can pass because the wrong shade never moves. Capture the actual diver id during flight and compare its own pre-dive and settled boxes. The chain D cases also resize only once immediately after dispatch, without waiting for a dive."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] Live visibility oracle (section 14): view2d/scene2d.ts:22-30, 98-105 returns estimated model dimensions and stored center/scale instead of the visible sprite bounds. Root motion and the actual sprite alpha bounds are not measured. The corresponding 3D hook uses a cached fit at construction (view/game.ts:188-207). Tests can pass size floors with smaller rendered actors. Measure rendered geometry or justify and verify the estimates against actual frames.",
+    "F6 [Major] Browser budget (section 15 rule 8): the plan at lines 564-568 and 604-605 records four files over the 150 s budget. The strategy requires splitting a file that needs more. The hard stop did not fire, but the budget requirement did not pass.",
+    "F7 [Minor] QC completion (V13): scripts/apk3d-shot.ts:771-817 exits the loop on any missing hook or results screen, not only victory. Its 8-minute check occurs after the busy branch, which continues before the check. The current QC logs show results, but the script does not reliably reject a later early exit or stuck busy state.",
+    "F8 [Minor] 3D mapping (§14): view/game.ts:149-171 reads stage.size, which uses canvas.clientWidth/clientHeight at src/apk3d/stage/stage.ts:206-207. It does not read the live canvas rect as the written contract requires. The normal host uses a common origin, but the mapping depends on that unstated condition."
+  ],
+  "evidence": [
+    "HEAD before and after static inspection: 8153347b7d1525445df1031df99624d66a311d17. The phase baseline is d724661f709a38c3c4cb6f61661a340e045cd5e8. The audit role started at the supplied immutable HEAD.",
+    "git diff --check d724661f..8153347b exited 0. No production file under src/games/shared, src/apk3d/view2d, or the other named game folders changed.",
+    "Both views call ChapelOverlay.relayout, which calls the pure computeLayout. index.ts sets turnCoverBelow: COVER_BELOW (480). The unchanged factory mount implements the accessible inert cover and pauses the game.",
+    "Each view has a discriminated Flow union. Its blocked flag records the separate pause lifetime. The 3D destroy removes its frame callback and resize listener; the 2D cleanup removes its listeners and clears its frame callback. The unchanged factory owns the render loop lifetime.",
+    "The shared edits add the chapel pack and Paladin load entry, pack version 1.5.1, the bake entry and QC player. Search found no other game that consumes the standalone bolt model; other bolt matches are sound effects or local geometry.",
+    "C1 replaces an impossible area tiling requirement with vertical band tiling. C3-C5 correct selectors, Node-side layout import, and viewport setup. C6 skips non-shade focus entries, not just body; the order assertion remains. C7 corrects the 2D sprite filter but does not prove student identity. V10 checks the wrong shade rather than the diver; M21 has no reliable oracle.",
+    "red-p2.log records the unit exit 1 and all four browser exits 1. green-r3-unit.log records 243 passed; green-r3-packs2.log records 247 passed. Four final Gate B logs show 8, 6, 8, and 6 passed. This agrees with the corresponding plan claims.",
+    "green-r3-tsc2.log contains 53 labeled TypeScript error lines and no error in a Paladin path or the new bolt/soul source. The plan records the baseline as 53.",
+    "Both final QC logs show wrong and captor strikes, results shots, diagnostics none and errors none for all three layouts. The final frame logs show diagnostics none and errors none. sha256sum -c SHA256.txt verified all ten frame artifacts.",
+    "No graph.db exists in the worktree. The audit used read-only source and caller searches instead. build-graph checkpoint: no-report-warranted; no graph utility defect observed.",
+    "This is the first Phase 2 review round per plan.md:400-405. Red corrections before the review do not constitute audit rounds. The plan does not apply either pre-agreed fallback.",
+    "The role gate exited 1 because the audit status is fail and the phase has one non-deferred incomplete task (the PM report). HEAD remained unchanged after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-status d724661f..8153347b",
+    "git diff d724661f..8153347b -- <changed source paths>",
+    "git diff --check d724661f..8153347b",
+    "git diff --name-only d724661f..8153347b -- src/games/shared src/apk3d/view2d src/games/magic-defense src/games/castle-defense src/games/archers-revenge src/games/monster-encounters",
+    "rg -n <changed symbols and log summary labels>",
+    "sha256sum -c SHA256.txt (frames directory): all OK",
+    "git rev-parse HEAD",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-a --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-8153347b.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-8153347b.log (exit 1)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-8153347b.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-8153347b.log"],
+  "test_strategy_violations": ["F4: V7/V10 do not observe the actual diver.", "F5: V6/V9 hook boxes do not prove actual visible extent.", "F6: section 15 rule 8 browser time budget."],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "view2d/game.ts:135 ignores the launch avatar and both renderers create souls at their final positions."},
+    {"axis": "test_meaning", "score": 2, "evidence": "Both V10 tests compare the wrong shade instead of the diver at lines 113-149."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only confirms no change to the shared kit or other games."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The final Gate B logs, unit logs, QC logs and all ten frame checksums agree with the cited plan evidence."}
+  ]
+}

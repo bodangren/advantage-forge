@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+track: game_paladins_twin_soul_rebuild_20261029
+phase: P1: Rules core
+audited_head_sha: 143e26ff1fc60c1e3365fcd7c29fdd1acff15fa4
+verdict: pass
+confidence: high
+retry_recommendation: none
+blocking_findings: none
+summary: RA-PT-1 and RA-PT-4 are closed. Red r2 bounded both loops without loosening an assertion. Green r2 removed the M9 scope and reran M9 on the full rules file with exit 1. All 45 mutations exit 1 with Restored True. The gate and type check match the plan claims.
+artifacts:
+- measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-143e26f.json
+- measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-143e26f.log
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,20 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 0c519099, 847e3a63, 05367cb3, ef2aa1be
+tests_run: Pure teardown gate exit 0 with 12 passed; views-rail-2d exit 0 with 2 passed; views-rail-scroll exit 0 with 3 passed; views-rail-tall-card exit 0 with 2 passed; views-rail-scene exit 0 with 4 passed; views-regress exit 0 with 22 passed; old-revision breakage proof exit 1 with 6 failed and 6 passed; tsc exit 2 with 51 baseline diagnostics and 0 owned.
+files_changed: measure/tracks/game_magic_defense_rebuild_20261029/plan.md; tests/games/magic-defense/browser-teardown.ts; tests/games/magic-defense/views-browser-teardown.test.ts; tests/games/magic-defense/views-rail-2d.test.ts; tests/games/magic-defense/views-rail-scene.test.ts; tests/games/magic-defense/views-rail-scroll.test.ts; tests/games/magic-defense/views-rail-tall-card.test.ts
+plan_updates: Reopened and completed the test-only teardown remediation task. Recorded static ownership, failing-first evidence, strict cleanup verification, unit coverage, old-revision breakage proof, browser reruns, and the unchanged type-check baseline.
+known_failures: No scoped test failure. The repository keeps 51 unrelated baseline type diagnostics; owned diagnostics are 0.
+handoff: Fast-forward integrated the isolated test-only branch onto game-md-views at ef2aa1bece61afbdc204f823030d84a6a07cae69. No production file changed. No check is skipped. Both worktrees remain.
+red_kind: gap_closing
+gaps: Suppressed unmount/pause failures; silent missing go/stage APIs; no cleanup-order unit tests; no Phaser destroy verification; unbounded page close.
+breakage_proof: On isolated revision 05367cb35d933442ab53a907b605c7743f155fb2 with only the new pure test overlaid, HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1' exited 1 with 6 failed and 6 passed; all six execution tests failed because the old helper had no structured runCleanup.
+END_MEASURE_AGENT_RESULT
+
+MECHANICAL_GATE_COMMAND: RED_TEST_COMMAND="timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1" MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh HEAVY_MIN_AVAIL_MB=1500 python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role mid-red --track game_magic_defense_rebuild_20261029 --phase "Phase 2: Views" --baseline 45ad06a78a353b4067cf72be3fd5c0fceabe8967 --log-file measure/runs/game_magic_defense_rebuild_20261029/red-teardown-ef2aa1be.log
+MECHANICAL_GATE_EXIT=0
+MECHANICAL_GATE_OUTPUT:
+PASS: mid-red gate passed

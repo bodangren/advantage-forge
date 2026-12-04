@@ -1,0 +1,10 @@
+MD_2D_BEFORE [{"text":"floor","label":"floor","state":null,"cls":"apk2d-answer","x":19.5,"y":703.875,"w":351,"h":44},{"text":"bat","label":"bat","state":null,"cls":"apk2d-answer","x":19.5,"y":755.875,"w":351,"h":44}]
+MD_2D_FOCUS apk2d-answer
+MD_2D_FEEDBACK []
+MD_2D_ROTATED [{"text":"floor","label":"floor","state":null,"cls":"apk2d-answer blocked","x":333.75,"y":285.9375,"w":175.5,"h":44},{"text":"bat","label":"bat","state":null,"cls":"apk2d-answer","x":333.75,"y":337.9375,"w":175.5,"h":44}] round=ค้างคาว
+AVATAR_HEALTHY sheets200=["idle.png","cast.png"]
+AVATAR_FALLBACK round ready with sheets blocked
+ME_2D_NATIVE_ANSWERS 0
+THAI_3D 390x844 tags=1
+THAI_3D 844x390 tags=1
+THAI_3D 1280x720 tags=1

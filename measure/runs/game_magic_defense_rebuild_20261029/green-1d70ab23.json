@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "role_base_sha": "78b5508281a17c4c28304291d91848d40faa7085",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "implementation_sha": "a845e20d94e545bc532059e67d929ab87ba2af06",
+  "plan_evidence_sha": "1d70ab23f0601ba98323910cf1af20f607bbc479",
+  "status": "complete",
+  "summary": "Tag placement rewritten as one keep-out list with a clamped-box acceptance test, an 11 px rendered-text floor, and a tray fallback. Contract test passes; view, wide, QC, prettier, tsc gates pass.",
+  "routed_findings": ["C-R13-1", "C-R13-2", "A-R13-FALLBACK", "A-R13-FONT"],
+  "dispositions": ["C-R13-1=FIX", "C-R13-2=FIX", "A-R13-FALLBACK=FIX", "A-R13-FONT=FIX"],
+  "evidence": [
+    "green-r17-red-rerun.log: contract test before the change exits 1 (10 failed, 11 passed)",
+    "green-r17-targeted-2.log: contract test after the change exits 0 (21 passed)",
+    "green-r17-view-tests.log: VIEW_TEST_COMMAND exits 0 (349 passed)",
+    "green-r17-wide-tests.log: wide vitest exits 0",
+    "green-r17-tsc.log: 51 baseline diagnostics, 0 owned",
+    "green-r17-qc-3d.log, green-r17-qc-2d.log: exit 0, diagnostics none, errors none",
+    "views/green-r17-*.png with views/green-r17.sha256"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/tag-layout.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/game.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "confidence": "medium",
+  "route": "claude-agent/sonnet#high"
+}

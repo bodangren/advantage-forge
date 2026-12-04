@@ -1,0 +1,51 @@
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/01-selector.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/02-reader.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/03-reader-gloss.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/04-briefing.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/05-first-order.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/06-dragging.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/07-after-drag.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/08-wrong-word.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/09-potion-ready.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/10-brewing.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/11-results.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/portrait/12-class-boss.png
+diagnostics none
+errors none
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/01-selector.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/02-reader.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/03-reader-gloss.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/04-briefing.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/05-first-order.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/06-dragging.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/07-after-drag.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/08-wrong-word.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/09-potion-ready.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/10-brewing.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/11-results.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/landscape/12-class-boss.png
+diagnostics none
+errors none
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/01-selector.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/02-reader.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/03-reader-gloss.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/04-briefing.png
+shot   /home/daniebo/Desktop/forge-worktrees/md-views/out/apk3d-shots/potion-rush/touch-landscape/05-failed.png
+errors none
+state  {"renderer":"three","diagnostics":[]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 120000ms exceeded.
+Call log:
+  - waiting for locator('.order-bubble.on') to be visible
+
+    at playPotionRush (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:229:14)
+    at play (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:824:11)
+    at async <anonymous> (/home/daniebo/Desktop/forge-worktrees/md-views/scripts/apk3d-shot.ts:855:119) {
+  log: [ "  - waiting for locator('.order-bubble.on') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

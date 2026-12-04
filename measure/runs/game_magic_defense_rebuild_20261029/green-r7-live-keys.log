@@ -1,0 +1,7 @@
+3D_READER_KEYS castsBefore=0 castsDuring=0 reader=1
+3D_READER_CLOSED casts=0
+3D_LABELS 390x844 [{"text":"มนุษย์ต่างดาว","w":136,"h":35,"wbr":true,"wordBreak":"keep-all","cardOverlap":false}]
+3D_LABELS 844x390 [{"text":"สัตว์","w":96,"h":35,"wbr":true,"wordBreak":"keep-all","cardOverlap":false}]
+3D_LABELS 1280x720 [{"text":"ยิ้ม","w":96,"h":35,"wbr":true,"wordBreak":"keep-all","cardOverlap":false}]
+2D_ANSWERS 390x844 box={"x":19.5,"y":717.6875,"width":351,"height":44} focus=apk2d-answer castsBefore=0 castsAfter=1
+2D_ANSWERS 844x390 box={"x":486.328125,"y":116.9375,"width":321.03125,"height":44} focus=apk2d-answer castsBefore=0 castsAfter=1

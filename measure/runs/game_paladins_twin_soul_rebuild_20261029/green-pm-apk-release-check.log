@@ -1,0 +1,86 @@
+
+$ git reset --hard -q
+
+$ git clean -fdq -- demo/public src
+
+$ git checkout -q --detach 1e114727edcee879ace3635647ec4ca8b55f1981
+
+$ node --import tsx scripts/apk-release.ts --inner --check
+release at 1e114727
+3D and 2D: bolt soul
+2D only:   (none)
+
+$ node --import tsx scripts/rpg-skin.ts --check
+skin: 72 stale of 267, avatar pack to build
+  kit/icons/scroll.webp
+  kit/icons/slot-hair.webp
+  kit/relics/rally-horn.webp
+  kit/heroes/knight.webp
+  kit/heroes/wizard.webp
+  kit/heroes/cleric.webp
+  kit/heroes/rogue.webp
+  kit/heroes/ranger.webp
+  kit/heroes/bard.webp
+  kit/heroes/witch.webp
+  kit/heroes/druid.webp
+  kit/heroes/shaman.webp
+  kit/heroes/duelist.webp
+  kit/heroes/swashbuckler.webp
+  kit/heroes/treasure-hunter.webp
+  kit/heroes/explorer.webp
+  kit/heroes/gladiator.webp
+  kit/heroes/shield-maiden.webp
+  kit/heroes/no-hero.webp
+  items/backpack.webp
+  items/belt-pouch.webp
+  items/satchel.webp
+  items/scabbard.webp
+  items/amulet.webp
+  items/bracelet.webp
+  items/brooch.webp
+  items/necklace.webp
+  items/pendant.webp
+  items/compass.webp
+  items/drum.webp
+  items/fishing-pole.webp
+  items/flute.webp
+  items/horn.webp
+  items/lockpick.webp
+  items/map.webp
+  items/mining-pick.webp
+  items/quiver.webp
+  items/scroll.webp
+  items/spyglass.webp
+  items/lute.webp
+  items/apprentice-glasses.webp
+  items/bard-lute.webp
+  items/avatar-hair-swept.webp
+  items/avatar-hair-short.webp
+  items/avatar-hair-long.webp
+  items/avatar-hair-ponytail.webp
+  backdrops/guild-hall-d.webp
+  backdrops/guild-hall-p.webp
+  backdrops/shrine-d.webp
+  backdrops/shrine-p.webp
+  backdrops/treasure-vault-d.webp
+  backdrops/treasure-vault-p.webp
+  backdrops/armory-d.webp
+  backdrops/armory-p.webp
+  backdrops/boss-arena-d.webp
+  backdrops/boss-arena-p.webp
+  backdrops/arena-d.webp
+  backdrops/arena-p.webp
+  backdrops/library-d.webp
+  backdrops/library-p.webp
+  backdrops/clearing-d.webp
+  backdrops/clearing-p.webp
+  backdrops/wizard-tower-d.webp
+  backdrops/wizard-tower-p.webp
+  backdrops/archive-d.webp
+  backdrops/archive-p.webp
+  backdrops/inn-d.webp
+  backdrops/inn-p.webp
+  backdrops/observatory-d.webp
+  backdrops/observatory-p.webp
+  backdrops/gatehouse-d.webp
+  backdrops/gatehouse-p.webp

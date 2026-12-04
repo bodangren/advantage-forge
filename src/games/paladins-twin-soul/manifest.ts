@@ -3,27 +3,45 @@
  *
  * `inputMode` is 'practice': the evidence needs the input id and level. The core also accepts the
  * APK `VocabularyInput`, so the APK port can switch this to 'sentence'. The 3D and 2D views use
- * the shared battle stage (the Sunken Vault, the heroes, and the monsters of Monster Encounters).
+ * the chapel scene of the picked look (view/scene.ts) and the student's avatar as the paladin.
  */
-import { APK3D_CAPABILITIES, CARTRIDGE_3D_RUNTIME_API_VERSION, validateCartridge3DManifest } from '../../apk3d/contracts/index.js';
+import {
+  APK3D_CAPABILITIES,
+  CARTRIDGE_3D_RUNTIME_API_VERSION,
+  validateCartridge3DManifest,
+} from '../../apk3d/contracts/index.js';
 
-/** The clips the 2D view plays on the party and on each monster kind of the run. */
-export const HERO_CLIPS_2D = ['idle', 'run', 'attack', 'attack2', 'hit', 'victory'] as const;
-export const ENEMY_CLIPS_2D: Readonly<Record<string, readonly string[]>> = {
-  skeleton: ['idle', 'rise', 'attack', 'hit', 'death'],
-  mimic: ['idle', 'reveal', 'attack', 'hit', 'death'],
-  'dragon-fire': ['idle', 'fly', 'roar', 'attack', 'hit', 'death'],
-};
+/** The 2D clips of the student's avatar, the three shade kinds, the bolt, and the free soul. */
+export const AVATAR_CLIPS_2D = ['idle', 'cast', 'cheer', 'hit'] as const;
+export const SHADE_CLIPS_2D = ['idle', 'hit', 'death'] as const;
+const SHADE_KINDS_2D = ['specter', 'wraith', 'ghost'] as const;
 
-/** Every 2D file the game uses: the baked hall, the party, the monsters. */
+/** Every 2D file the game uses: the baked chapel, the avatar, the shades, the bolt, and the soul. */
 export const FILES_2D: readonly string[] = [
-  'background.monster-encounters',
-  ...['knight', 'wizard', 'cleric'].flatMap((h) => HERO_CLIPS_2D.map((c) => `${h}.${c}`)),
-  ...Object.entries(ENEMY_CLIPS_2D).flatMap(([kind, clips]) => clips.map((c) => `${kind}.${c}`)),
+  'background.paladins-twin-soul',
+  ...AVATAR_CLIPS_2D.map((c) => `avatar-base.${c}`),
+  ...SHADE_KINDS_2D.flatMap((kind) => SHADE_CLIPS_2D.map((c) => `${kind}.${c}`)),
+  'bolt.fly',
+  'soul.float',
 ];
 
-/** The models the 3D view loads, by Forge asset name: the shared battle stage (vault, party, monsters). */
-export const MODELS_3D: readonly string[] = ['altar', 'arch', 'barrel', 'bone-pile', 'brazier', 'candle-cluster', 'cauldron', 'cell-bars', 'chains', 'cleric', 'crate', 'crystal-cluster', 'door', 'dragon-fire', 'floor', 'floor-cracked', 'gate', 'giant-bat', 'gold-pile', 'hanging-cage', 'knight', 'mimic', 'moss-tuft', 'mushroom-cluster', 'pillar', 'rubble', 'sarcophagus', 'skeleton', 'stairs', 'torch-sconce', 'treasure-chest', 'walkway', 'wall', 'wall-corner', 'wizard'];
+/** The models the 3D view loads, by Forge asset name: the chapel set (view/scene.ts), the shades, and the avatar. */
+export const MODELS_3D: readonly string[] = [
+  'altar',
+  'arch',
+  'avatar-base',
+  'bolt',
+  'candle-cluster',
+  'floor',
+  'ghost',
+  'pillar',
+  'soul',
+  'specter',
+  'stained-glass-window',
+  'torch-sconce',
+  'wall',
+  'wraith',
+];
 
 export const manifest = validateCartridge3DManifest({
   id: 'paladins-twin-soul',
@@ -38,7 +56,7 @@ export const manifest = validateCartridge3DManifest({
   needs: { vocabulary: 4 },
   requiredAssetBindings: [...FILES_2D],
   requiredModelBindings: [...MODELS_3D],
-  packs: ['heroes', 'dungeon-monsters', 'sunken-vault', 'potion-shop', 'outdoor-props'],
+  packs: ['chapel', 'dungeon-monsters', 'missile-defense', 'potion-shop', 'sunken-vault'],
   capabilities: [...APK3D_CAPABILITIES],
   device: {},
   budget: { firstLoadBytes: 4_000_000, totalBytes: 6_000_000 },

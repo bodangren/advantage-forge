@@ -1,0 +1,17 @@
+Review C re-review at 91736c5c816b89ec06723ff0b3a2b4315e1cdfd7.
+F1, F2, F4, F5 closed. F3 remains: the verified 3D frames show the torso cut off at the floor. The floor walking surface is y=0.16 after scale, but the implementation and floor oracle use y=0.
+F6 and F7 are late findings for tech debt. No browser or test suite run in this role. All eight frame hashes verify.
+Role gate exit 1: audit status fail (F3) and one non-deferred incomplete task (the PM report).
+HEAD after role gate: 91736c5c816b89ec06723ff0b3a2b4315e1cdfd7. Only the run directory is untracked.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: sha256sum -c SHA256.txt (8 OK); recorded Green and Red test results reviewed; role gate exit 1 (F3 and open PM report)
+files_changed: measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-91736c5c.json and .log
+plan_updates: none
+known_failures: F3 3D avatar still partly below the visible floor; PM report task open
+handoff: Green fix round 2 for F3. The surface is y=0.16, not y=0. Verify the complete figure at both sizes and correct the floor oracle. Route F6 and F7 to tech debt.
+END_MEASURE_AGENT_RESULT

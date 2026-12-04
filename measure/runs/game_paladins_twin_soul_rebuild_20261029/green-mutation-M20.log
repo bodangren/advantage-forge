@@ -1,0 +1,47 @@
+Mutation: M20
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/content.ts
++++ b/src/games/paladins-twin-soul/core/content.ts
+@@ -41,6 +41,6 @@
+     return true;
+   });
+   const words = rng.shuffle([target, ...others.slice(0, decoys)]);
+-  const kinds = rng.shuffle(words.map((_, i) => SHADE_KINDS[i % SHADE_KINDS.length]!));
++  const kinds = words.map((_, i) => SHADE_KINDS[i % SHADE_KINDS.length]!);
+   return words.map((w, i) => ({ id: `w${wave}s${i + 1}`, wordId: w.id, term: w.term, kind: kinds[i]!, fallen: false }));
+ }
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 198ms
+     × T5 Q3: the same seed gives the same kinds; over 30 seeds the first-wave kinds differ 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3: the same seed gives the same kinds; over 30 seeds the first-wave kinds differ
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:318:28
+    316|     expect(kindsOf(9).every((k) => KINDS.includes(k as string))).toBe(…
+    317|     const sequences = new Set(SEEDS.map((seed) => JSON.stringify(kinds…
+    318|     expect(sequences.size).toBeGreaterThan(1);
+       |                            ^
+    319|   });
+    320|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 87 passed (88)
+   Start at  10:41:42
+   Duration  1.36s (transform 613ms, setup 0ms, import 945ms, tests 198ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

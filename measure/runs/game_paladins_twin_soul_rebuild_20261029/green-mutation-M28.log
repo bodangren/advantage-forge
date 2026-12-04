@@ -1,0 +1,271 @@
+Mutation: M28
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -80,7 +80,7 @@
+ 
+   const dive = (events: TwinSoulEvent[]): void => {
+     const standing = state.shades.filter((s) => !s.fallen);
+-    const diver = rng.pick(standing);
++    const diver = standing[Math.floor(Math.random() * standing.length)]!;
+     state.courage = Math.max(0, state.courage - 1);
+     events.push({ type: 'shadeDived', shade: diver.id, courage: state.courage });
+     if (state.courage === 0) {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/replay.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/replay.test.ts (7 tests | 3 failed) 95ms
+     × T8 Q1 chaos seed 5: same seed + same commands -> the same events, dives included 45ms
+     × T8 Q1 chaos seed 6: same seed + same commands -> the same events, dives included 16ms
+     × T8 Q1 chaos seed 7: same seed + same commands -> the same events, dives included 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q1 chaos seed 5: same seed + same commands -> the same events, dives included
+AssertionError: expected [ { type: 'waveShown', …(3) }, …(102) ] to deeply equal [ { type: 'waveShown', …(3) }, …(102) ]
+
+- Expected
++ Received
+
+@@ -55,11 +55,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-feeling",
+    },
+    {
+      "courage": 4,
+-     "shade": "w1s2",
++     "shade": "w1s3",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w1s2",
+      "type": "boltFired",
+@@ -69,11 +69,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-afraid",
+    },
+    {
+      "courage": 3,
+-     "shade": "w1s5",
++     "shade": "w1s6",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w1s6",
+      "type": "boltFired",
+@@ -150,11 +150,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-sound",
+    },
+    {
+      "courage": 2,
+-     "shade": "w2s4",
++     "shade": "w2s5",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w2s1",
+      "type": "boltFired",
+@@ -301,11 +301,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-pets",
+    },
+    {
+      "courage": 1,
+-     "shade": "w4s5",
++     "shade": "w4s6",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w4s2",
+      "type": "boltFired",
+@@ -456,11 +456,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-hears",
+    },
+    {
+      "courage": 0,
+-     "shade": "w6s2",
++     "shade": "w6s5",
+      "type": "shadeDived",
+    },
+    {
+      "courage": 3,
+      "type": "rest",
+@@ -792,11 +792,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-feeling",
+    },
+    {
+      "courage": 2,
+-     "shade": "w10s5",
++     "shade": "w10s3",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w10s3",
+      "type": "boltFired",
+@@ -806,11 +806,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-little",
+    },
+    {
+      "courage": 1,
+-     "shade": "w10s6",
++     "shade": "w10s5",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w10s1",
+      "type": "boltFired",
+@@ -956,11 +956,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-dark",
+    },
+    {
+      "courage": 0,
+-     "shade": "w12s5",
++     "shade": "w12s3",
+      "type": "shadeDived",
+    },
+    {
+      "courage": 3,
+      "type": "rest",
+
+ ❯ tests/games/paladins-twin-soul/replay.test.ts:52:15
+     50|     expect(ofType(a, 'shadeDived').length).toBeGreaterThan(0);
+     51|     expect(ofType(a, 'boltFired').length).toBeGreaterThan(0);
+     52|     expect(b).toEqual(a);
+       |               ^
+     53|     expect(ofType(b, 'shadeDived').map((e) => e.shade)).toEqual(ofType…
+     54|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q1 chaos seed 6: same seed + same commands -> the same events, dives included
+AssertionError: expected [ { type: 'waveShown', …(3) }, …(77) ] to deeply equal [ { type: 'waveShown', …(3) }, …(77) ]
+
+- Expected
++ Received
+
+@@ -193,11 +193,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-brave",
+    },
+    {
+      "courage": 4,
+-     "shade": "w3s5",
++     "shade": "w3s3",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w3s5",
+      "type": "boltFired",
+@@ -839,11 +839,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-dark",
+    },
+    {
+      "courage": 3,
+-     "shade": "w12s4",
++     "shade": "w12s6",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w12s3",
+      "type": "boltFired",
+@@ -853,11 +853,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-comfort",
+    },
+    {
+      "courage": 2,
+-     "shade": "w12s5",
++     "shade": "w12s2",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w12s2",
+      "type": "boltFired",
+
+ ❯ tests/games/paladins-twin-soul/replay.test.ts:52:15
+     50|     expect(ofType(a, 'shadeDived').length).toBeGreaterThan(0);
+     51|     expect(ofType(a, 'boltFired').length).toBeGreaterThan(0);
+     52|     expect(b).toEqual(a);
+       |               ^
+     53|     expect(ofType(b, 'shadeDived').map((e) => e.shade)).toEqual(ofType…
+     54|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q1 chaos seed 7: same seed + same commands -> the same events, dives included
+AssertionError: expected [ { type: 'waveShown', …(3) }, …(75) ] to deeply equal [ { type: 'waveShown', …(3) }, …(75) ]
+
+- Expected
++ Received
+
+@@ -197,11 +197,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-brave",
+    },
+    {
+      "courage": 4,
+-     "shade": "w3s5",
++     "shade": "w3s2",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w3s5",
+      "type": "boltFired",
+@@ -555,11 +555,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-hears",
+    },
+    {
+      "courage": 3,
+-     "shade": "w8s5",
++     "shade": "w8s3",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w8s1",
+      "type": "boltFired",
+@@ -706,11 +706,11 @@
+      "type": "shadeFaded",
+      "wordId": "w-feeling",
+    },
+    {
+      "courage": 2,
+-     "shade": "w10s4",
++     "shade": "w10s1",
+      "type": "shadeDived",
+    },
+    {
+      "shade": "w10s1",
+      "type": "boltFired",
+
+ ❯ tests/games/paladins-twin-soul/replay.test.ts:52:15
+     50|     expect(ofType(a, 'shadeDived').length).toBeGreaterThan(0);
+     51|     expect(ofType(a, 'boltFired').length).toBeGreaterThan(0);
+     52|     expect(b).toEqual(a);
+       |               ^
+     53|     expect(ofType(b, 'shadeDived').map((e) => e.shade)).toEqual(ofType…
+     54|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  10:41:59
+   Duration  1.16s (transform 596ms, setup 0ms, import 835ms, tests 95ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

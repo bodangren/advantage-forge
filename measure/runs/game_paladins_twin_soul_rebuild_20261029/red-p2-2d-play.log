@@ -1,0 +1,127 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts (6 tests | 6 failed) 153719ms
+   ❯ V9: the 2D answers and association (1)
+     × one named button per shade at phone and desktop sizes 25948ms
+   ❯ V10: the 2D events as visible state (2)
+     × a wrong strike fades and a right strike frees the soul 25492ms
+     × the bot run ends in victory with no bolt and no diver left 25103ms
+   ❯ V11: the 2D input and access (1)
+     × Tab order, Enter and Space, controls, and the text sink 25415ms
+   ❯ V12: the 2D avatar (2)
+     × the student avatar is the paladin and no preset hero loads 25437ms
+     × a blocked avatar-base falls back to a silhouette and the run completes 26109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-play.browser.test.ts > V9: the 2D answers and association > one named button per shade at phone and desktop sizes
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:303:26
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:88:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:303:20
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:88:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-play.browser.test.ts > V10: the 2D events as visible state > a wrong strike fades and a right strike frees the soul
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:108:26
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:108:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-play.browser.test.ts > V10: the 2D events as visible state > the bot run ends in victory with no bolt and no diver left
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:172:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:172:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-play.browser.test.ts > V11: the 2D input and access > Tab order, Enter and Space, controls, and the text sink
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:194:28
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:194:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-play.browser.test.ts > V12: the 2D avatar > the student avatar is the paladin and no preset hero loads
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:313:39
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:313:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-2d-play.browser.test.ts > V12: the 2D avatar > a blocked avatar-base falls back to a silhouette and the run completes
+AssertionError: expected null not to be null
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:73
+     88| /** Polls for the hook, then asserts a non-empty formation. Fails fast…
+     89| export async function requireScene(page: Page, label: string): Promise…
+     90|   await expect.poll(() => readHookScene(page), { timeout: 15_000 }).no…
+       |                                                                         ^
+     91|   const snapshot = await readHookScene(page);
+     92|   expect(snapshot, `labeled chapel scene hook at ${label}`).not.toBeNu…
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:333:39
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:90:3
+ ❯ tests/games/paladins-twin-soul/views-2d-play.browser.test.ts:333:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  21:02:11
+   Duration  154.23s (tests 100%)
+

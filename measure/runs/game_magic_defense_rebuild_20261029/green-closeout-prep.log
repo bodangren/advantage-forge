@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+status: partial
+track: game_magic_defense_rebuild_20261029
+role_base_sha: eb3ab812eaccd1b4cab137d02189c86a21ed6314
+phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+confirmed_head: eb3ab812eaccd1b4cab137d02189c86a21ed6314
+confirmed_branch: game-md-views
+initial_status: numerous untracked PNG files under measure/runs/game_magic_defense_rebuild_20261029/views; preserved without staging or modification.
+step_a: node --import tsx scripts/monorepo-handoff.ts --monorepo /home/daniebo/Desktop/reading-advantage-monorepo --branch forge/filled-shelves-sync --target master --forge-commit eb3ab812eaccd1b4cab137d02189c86a21ed6314; exit 0; output wrote out/monorepo-sync/handoff-eb3ab812.md and listed 94 synced-path commits. PM report task commit: 037c990d3162731932ca7a60d95c4c36ccfb8f8a.
+step_b: master merge commit e6333d9921f2d2ff8eddc640c51dfda294aa2769; conflicts: track plan took branch; measure/generated/status.md took master. generate.sh exit 0. Generated-only commit 55ab9d232246b63ae29175aea296b8ab0dffbc29. Doctor exit 1: known in-progress/no-unchecked-task tooling gap; unrelated broken link in archived track chibi_sprouts_redesign_20261123.
+step_c: magic-defense test command exit 124 after 600 seconds; not rerun. APK3D command exit 0 (35 files; 547 passed, 2 skipped). tsc --noEmit exit 2; 53 errors total, 0 in Magic Defense source/tests. No matching test or TypeScript process remained at ps check.
+check_result: closeout preparation commands ran, but the Magic Defense suite timed out and structural doctor did not pass. Final track handoff must report incomplete gates.
+conflicts: measure/tracks/game_magic_defense_rebuild_20261029/plan.md=branch; measure/generated/status.md=master.
+final_head_before_plan_evidence: 55ab9d232246b63ae29175aea296b8ab0dffbc29
+plan_evidence: this file and plan.md are committed together after documenting the final checks; the commit SHA is reported by the role handoff.
+handoff: PM handoff file is untracked/ignored. Plan evidence records the timeout and all doctor errors.
+END_MEASURE_AGENT_RESULT

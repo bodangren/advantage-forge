@@ -1,0 +1,28 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+ ❯ tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts (3 tests | 1 failed) 240554ms
+   ❯ V10: the 3D events as visible state (2)
+     × the bot run ends in victory with no bolt and no diver left 152023ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts > V10: the 3D events as visible state > the bot run ends in victory with no bolt and no diver left
+TestTimeoutError: Test timed out in 150000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/games/paladins-twin-soul/views-3d-play-a.browser.test.ts:165:3
+    163|     ).not.toBe(waveIds);
+    164|   }, 150_000);
+    165|   it('the bot run ends in victory with no bolt and no diver left', asy…
+       |   ^
+    166|     const page = await mountPaladin(server!, browser!, { story: 'pip-i…
+    167|     const label = 'case=390x844@100 renderer=three V10 victory shades=…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  03:44:14
+   Duration  241.11s (tests 100%)
+
