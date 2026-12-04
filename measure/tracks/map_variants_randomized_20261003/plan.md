@@ -696,7 +696,7 @@ each focal object; T3 the count stays at or under 320.
   B6 file/data/blob only and no download without a click, B7 storage keys, H1 vitest
   list split). tsc: 53 total, 0 owned. No chrome or vite process remains (`pgrep`
   names only itself).
-- [ ] Task (Green): seed display and the reject control in `scripts/map-review-page.mjs`
+- [b] Task (Green): seed display and the reject control in `scripts/map-review-page.mjs` deferred:advantage-pr (waits on desktop login, Daniel asked 07:35; PM tells the orchestrator when the desktop is back)
   (reopened by fix round 1: the render and real page are not done). Rebuilds
   `docs/map-review.html`, plus `--reject <slug>-<seed>` writing
   `scenes/maps-seeded/rejected.json` (`--reject` skips the build; `--maps <dir>`
@@ -708,10 +708,13 @@ each focal object; T3 the count stays at or under 320.
   actual rejection is not a gate of this track (an open rejection becomes a follow-up,
   not a blocking task). Prior evidence (commit 640dcae9) stands for the CLI and the
   15-card page; the render and real-page proof below is still open.
-- [ ] Closeout (blocking): in the main checkout after the merge, render the 45 seeded
+- [b] Closeout (blocking): in the main checkout after the merge, render the 45 seeded deferred:advantage-pr (waits on desktop login, Daniel asked 07:35; PM tells the orchestrator when the desktop is back)
   shots per D18 (`seeded-<slug>-<seed>-top.png`, `-3q.png`, `-side.png`) and rebuild
   `docs/map-review.html` with the real seeded cards; verify each image loads. The track
   does not close until this task passes.
+  Evidence (render prep): the 53 asset builds the seeded maps need are copied into this worktree's `out/`
+  (`measure/runs/map_variants_randomized_20261003/green-p4-render.log`); the render command is
+  `/tmp/render-type.sh <slug>` for each of the five slugs, then `node scripts/map-review-page.mjs`.
   Evidence (Green 640dcae9): `scripts/map-review-page.mjs` shows one card for each seeded map
   (`seeded-<slug>-<seed>`, "Seed N", seeds 1 to 3 of the five slugs; `--maps <dir>` reads
   `cards.json`), a "Reject seed" control that downloads `{slug, seed}` once (a repeat is a no-op),
