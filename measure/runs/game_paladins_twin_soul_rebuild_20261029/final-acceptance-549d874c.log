@@ -1,0 +1,40 @@
+Measure final acceptance audit log - track game_paladins_twin_soul_rebuild_20261029
+Audited HEAD: 549d874ccc2e5848540a0f329a785f95de29516f (branch game-paladin-views)
+Track base: bc75ba0ab2b0a916e8838c734feb98f4d3d37e7d
+
+Step 1 (provisional): HEAD and track base confirmed; result JSON and this log written with a provisional inconclusive verdict before the checks.
+
+Step 2: git verification. All four ancestor checks pass (bc75ba0a->c642d8f9, d724661f->1e114727, c642d8f9->549d874c, 1e114727->549d874c). Both phase-acceptance results carry status pass with empty blocking findings. The later commits verify: 246c34e0, e2dd35f1, 372177f9, 1a6a0a9c, c642d8f9, 549d874c touch only the track plan.md; 03a427b3 only measure/generated/*; the merge 7da80a53 has a --cc stat of only measure/generated/status.md, the Magic Defense green-closeout-prep.log, and the Magic Defense plan.md.
+
+Step 3: coverage. The path diffs after c642d8f9 and after 1e114727 both list only: measure/generated/{architecture,asset-inventory,status}.*, measure/runs/game_magic_defense_rebuild_20261029/green-closeout-prep.log, measure/tracks/game_magic_defense_rebuild_20261029/plan.md, measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md. No Paladin product or test path. Decisive check: git diff over c642d8f9..549d874c restricted to every Paladin product/test/doc/script path, and to all of src/ and tests/, is empty. Every later commit is covered.
+
+Step 4: checks through heavy-run (HEAVY_MIN_AVAIL_MB=1500), each once.
+- unit-only: timeout -k 30 300 vitest run tests/games/paladins-twin-soul --exclude "**/*.browser.test.ts" --maxWorkers=1 => 14 files, 297 passed.
+- tests/apk3d with the same exclude => 35 files, 555 passed, 2 skipped.
+- tsc: timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit => exit 2, 53 total errors, all on the test-strategy section 19 baseline paths (assets and other tracks' test files), 0 owned errors.
+- views-fix3-card.browser.test.ts alone => 3 passed, 62.65 s.
+- views-2d-play-b.browser.test.ts alone => 3 passed, 61.48 s.
+All five counts match the plan's closeout-prep claims exactly (A5 holds for this audit's re-runnable claims).
+
+Step 5: ./measure/doctor.sh --structural-only => exit 1 with four errors: the two known in_progress-track tooling gaps (this track and Magic Defense; closeout clears them), the known broken out/ link in the archived chibi_sprouts_redesign_20261123 spec (a worktree has no out/), plus measure/generated/status.md stale generated fact (plan.md task-state commits 1a6a0a9c and 549d874c postdate the 03a427b3 regeneration; generate.sh is a plan-assigned closeout item). node measure/tools/generate.mjs --check => exit 1 with only the status.md staleness. All four classified non-product; not treated as defects.
+
+Step 6: spec criteria, plan truthfulness, debt completeness, registry (A6), archived-path test check (A9), PM report and handoff files - all verified; details in the result JSON evidence list.
+
+Step 7: role gate run once with PROJECT_GATE_TIMEOUT_SECONDS=300 (bounded instead of the brief's literal 10800 so the full PROJECT_TESTS suite - over one hour with about 40 browser files, and failing on 23 pre-existing worktree fixture/sibling failures documented at 1e114727 - is not run as one call, per the brief's instruction; the verdict comes from the step 4 checks). Outcome: the gate's PROJECT_LINT (doctor) and PROJECT_CHECKS (generate --check) executed, then the bounded PROJECT_TESTS timed out and the checker crashed with an unhandled subprocess.TimeoutExpired (exit 1, traceback) - a checker tooling gap, not a track defect. subprocess cleanup killed heavy-run.sh but its vitest child survived; this audit stopped the orphaned vitest tree (ps confirms all stopped) and left the other sessions' heavy-run jobs untouched. The gate's result validation and plan check were re-run as their own subcommands: audit-result => PASS: audit result is valid; status => incomplete_phases: 0, closeout_candidates: 1 [C1] game_paladins_twin_soul_rebuild_20261029.
+
+Step 8: HEAD re-confirmed 549d874ccc2e5848540a0f329a785f95de29516f after the audit; no vitest, heavy-run, or test-launched Chromium process of this audit left running.
+
+Step 9: verdict. Final acceptance PASSES. Result JSON updated with the gate outcome and the tooling-gap finding.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: final acceptance (whole track)
+commits: none (audit only; no commit made)
+tests_run: unit-only 14 files 297 passed; tests/apk3d 35 files 555 passed 2 skipped; tsc exit 2 with 53 total errors all on the section 19 baseline and 0 owned; views-fix3-card.browser.test.ts 3 passed; views-2d-play-b.browser.test.ts 3 passed; ./measure/doctor.sh --structural-only exit 1 (four classified non-product errors); node measure/tools/generate.mjs --check exit 1 (status.md stale, closeout item); role gate run once with PROJECT_GATE_TIMEOUT_SECONDS=300, crashed on the bounded PROJECT_TESTS (checker tooling gap), audit-result subcommand PASS and status subcommand incomplete_phases 0
+files_changed: measure/runs/game_paladins_twin_soul_rebuild_20261029/final-acceptance-549d874c.json, measure/runs/game_paladins_twin_soul_rebuild_20261029/final-acceptance-549d874c.log (result artifact only)
+plan_updates: none (audit only; the plan already records every task [x] with results)
+known_failures: doctor/generator structural errors (two in_progress-track tooling gaps, one archived out/ link, one stale generated status.md) - all closeout items, not product defects; role-gate checker crashes on a timed-out gate command (unhandled TimeoutExpired) - tooling gap, orphan cleaned up; PROJECT_TESTS full suite not run as one gate call per brief (23 pre-existing worktree fixture/sibling failures documented at 1e114727)
+handoff: route to measure-closeout for the archive move; closeout must (1) regenerate measure/generated/* and refresh the stale registry note ('Phase 2 views open'), (2) write the debt rows from plan.md and phase-acceptance-1e114727.json (mapping A-F5, A-F6, A-F10, A-F11, A-F13..A-F16, C-F6..C-F8, C9, UX-F1, UX-F2, RA-PT-3, NB-2/ADV-PT-4 with the P2-M27 pin, ADV-PT-5, P2-M18/P2-M21, host-wide QC hook gap), (3) clear the two in_progress doctor errors by archiving both tracks
+END_MEASURE_AGENT_RESULT

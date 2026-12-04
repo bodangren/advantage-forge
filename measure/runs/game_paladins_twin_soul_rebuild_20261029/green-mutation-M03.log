@@ -1,0 +1,69 @@
+Mutation: M3
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/types.ts
++++ b/src/games/paladins-twin-soul/core/types.ts
+@@ -5,6 +5,7 @@
+  */
+ 
+ /** The shade kinds share a balanced, seeded formation. */
++export const MONSTER_KINDS = [] as const;
+ export const SHADE_KINDS = ['specter', 'wraith', 'ghost'] as const;
+ 
+ export type ShadeKind = (typeof SHADE_KINDS)[number];
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 2 failed) 211ms
+     × T1: the core exports no MONSTER_KINDS, monstersOf, or HEROES 12ms
+     × T15: no core file names a battle monster or the hero turn 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1: the core exports no MONSTER_KINDS, monstersOf, or HEROES
+AssertionError: expected [ 'isVocabularyInput', …(13) ] to not include 'MONSTER_KINDS'
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:128:23
+    126|   it('T1: the core exports no MONSTER_KINDS, monstersOf, or HEROES', (…
+    127|     const names = Object.keys(core);
+    128|     expect(names).not.toContain('MONSTER_KINDS');
+       |                       ^
+    129|     expect(names).not.toContain('monstersOf');
+    130|     expect(names).not.toContain('HEROES');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T15 static guard > T15: no core file names a battle monster or the hero turn
+AssertionError: expected [ 'types.ts:8' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "types.ts:8",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:480:18
+    478|       });
+    479|     }
+    480|     expect(hits).toEqual([]);
+       |                  ^
+    481|   });
+    482| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 86 passed (88)
+   Start at  10:39:39
+   Duration  1.38s (transform 676ms, setup 0ms, import 925ms, tests 211ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

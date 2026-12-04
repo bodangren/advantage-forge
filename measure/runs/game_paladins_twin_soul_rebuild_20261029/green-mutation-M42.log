@@ -1,0 +1,65 @@
+Mutation: M42
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -92,7 +92,10 @@
+   const strike = (shadeId: string): TwinSoulEvent[] => {
+     const word = currentTarget();
+     const shade = state.shades.find((s) => s.id === shadeId);
+-    if (!word || !shade || shade.fallen) return [{ type: 'strikeRejected', shade: shadeId }];
++    if (!word || !shade || shade.fallen) {
++      state.courage -= 1;
++      return [{ type: 'strikeRejected', shade: shadeId }];
++    }
+     const events: TwinSoulEvent[] = [{ type: 'boltFired', shade: shade.id }];
+     word.attempts += 1;
+     if (shade.wordId !== word.id) {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 218ms
+     × T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing
+AssertionError: expected { phase: 'playing', …(12) } to deeply equal { phase: 'playing', …(12) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "courage": 4,
++   "courage": 2,
+    "helper": false,
+    "maxCourage": 5,
+    "misses": 1,
+    "phase": "playing",
+    "score": 0,
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:464:28
+    462|     expect(types(strike(sim, shade))).toEqual(['strikeRejected']);
+    463|     expect(types(strike(sim, 'nope'))).toEqual(['strikeRejected']);
+    464|     expect(sim.snapshot()).toEqual(before);
+       |                            ^
+    465|   });
+    466| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 87 passed (88)
+   Start at  10:44:40
+   Duration  1.47s (transform 697ms, setup 0ms, import 942ms, tests 218ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

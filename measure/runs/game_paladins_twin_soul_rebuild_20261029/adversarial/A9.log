@@ -1,0 +1,41 @@
+A9
+exit 1
+failed 2 passed 196
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an array with a real id gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an object that prints as a real id gives one strikeRejected and keeps the state
+
+--- tail ---
+dins-twin-soul/rules.adversarial.test.ts (45 tests | 2 failed) 640ms
+     × a strike with an array with a real id gives one strikeRejected and keeps the state 12ms
+     × a strike with an object that prints as a real id gives one strikeRejected and keeps the state 2ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 196 passed (198)
+   Start at  15:04:51
+   Duration  4.44s (transform 805ms, setup 0ms, import 2.11s, tests 1.06s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an array with a real id gives one strikeRejected and keeps the state
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an object that prints as a real id gives one strikeRejected and keeps the state
+AssertionError: expected [ { type: 'boltFired', …(1) }, …(2) ] to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:59:20
+     57|     const before = sim.snapshot();
+     58|     const events = raw(sim, { type: 'strike', shade });
+     59|     expect(events).toHaveLength(1);
+       |                    ^
+     60|     expect(events[0]!.type).toBe('strikeRejected');
+     61|     expect(sim.snapshot()).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+

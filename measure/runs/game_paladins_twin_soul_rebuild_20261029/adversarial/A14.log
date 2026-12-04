@@ -1,0 +1,57 @@
+A14
+exit 1
+failed 2 passed 196
+files ['tests/games/paladins-twin-soul/bot.test.ts', 'tests/games/paladins-twin-soul/rules.adversarial.test.ts']
+
+tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 (pass at Red, kept row): returns null when the run is over
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike or start after the run ended gives no event and changes nothing
+
+--- tail ---
+.ts > T14 bot > T14 (pass at Red, kept row): returns null when the run is over
+AssertionError: expected [ { type: 'strikeRejected', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "shade": "w1s1",
++     "type": "strikeRejected",
++   },
++ ]
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:40:61
+     38|     playToEnd(sim);
+     39|     expect(nextStrike(sim.state)).toBeNull();
+     40|     expect(sim.dispatch({ type: 'strike', shade: 'w1s1' })).toEqual([]…
+       |                                                             ^
+     41|   });
+     42| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike or start after the run ended gives no event and changes nothing
+AssertionError: expected [ { type: 'strikeRejected', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "shade": "w1s1",
++     "type": "strikeRejected",
++   },
++ ]
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:175:57
+    173|     const before = sim.snapshot();
+    174|     const ids = ['w1s1', 'w2s1', 'w13s1', 'nope'];
+    175|     for (const shade of ids) expect(strike(sim, shade)).toEqual([]);
+       |                                                         ^
+    176|     expect(raw(sim, { type: 'start' })).toEqual([]);
+    177|     expect(raw(sim, { type: 'strike' })).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

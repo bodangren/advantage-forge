@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "ea6f6971e0d518e62a3a21dd39945b2805682747",
+  "audited_head_sha": "8e80aea884981a9e03ecc739c8b38dd5bc889df8",
+  "current_head_sha": "8e80aea884981a9e03ecc739c8b38dd5bc889df8",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:581 assigns Review C the layout, touch targets, Thai and tag sizes, cover, accessible names, hooks, Presentation, manifest and packs.",
+    "The exact phase diff changes the 3D and 2D games, layout, overlay, driver, manifest, pack contracts and pack assets. The round 3 diff changes only the 3D game source, five test files, and two track records."
+  ],
+  "status": "pass",
+  "summary": "F3 is closed. The card no longer cuts the paladin figure in the four supplied frames. The new live tests fail before the fix and pass after it. The recorded layout and play checks pass. F6 and F7 remain debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-c: Late finding, tech debt. The shade buttons remain enabled while the event play blocks their input (view/game.ts:143-145, view2d/game.ts:133-135, view/overlay.ts:186-190). The bolt, popup, flight and scatter show progress. The written V11 rule requires input rejection, which holds. An explicit accessible busy state and disabled-button indication would make that wait clearer.",
+    "F7 [Nit] review-c: Late finding, tech debt. docs/game-paladins-twin-soul-3d.md:50-56,96-99,121-123 omits the 2D launch figure, release flight, qc=1 opt-in, and new frames. The broad game description still applies. Update the document to describe the current behavior and reference frames-fix1 or the next verified frame set."
+  ],
+  "evidence": [
+    "Initial HEAD is 8e80aea884981a9e03ecc739c8b38dd5bc889df8 on game-paladin-views. The prior HEAD resolves to ea6f6971e0d518e62a3a21dd39945b2805682747.",
+    "F3 withdrawn: view/game.ts:265-299 retains the floor plane and estimates the near-side bottom projection. It moves the target up to clear the scene band bottom by 4 px plus 1 px. refresh at lines 349-367 applies this placement before it places the souls and buttons.",
+    "views-fix3-card.browser.test.ts:77-141 checks the floor, minimum height, scene band, clearance of at least 4 px, and zero overlap with the live card. projectActor3DFull in live-geometry.ts:149-178 projects eight corners with width as a proxy for depth. The approximation is supplemented by the actual frame inspection.",
+    "red-p2-fix3-card-browser.log records three assertion failures at 1280x720, 390x844, and 320x568. The recorded card overlaps are 23.3, 23.1, and 20.0 px respectively. green-fix3-views-fix3-card.log records 3/3 pass. These are existing test records, not new tests by Review C.",
+    "Read all four frames-fix3 PNGs. At 1280x720 and 390x844, both shoes show their complete outline with a strip of tile before the card. The two frames with seven souls show seven separate lights beside the paladin. None touches the card. Both phone cards show the Thai prompt.",
+    "sha256sum -c SHA256.txt in frames-fix3 reports OK for all four images. The plan at lines 935-938 records the same frame hashes.",
+    "green-fix3-views-3d-layout-a.log and -b.log record 3/3 and 5/5 pass. views-zone.ts:385-389,415-428,479-483,554,597-602 checks 44 px targets, scene bounds, card overlap and Thai floors. views-3d-layout-b.browser.test.ts:156-235 checks the turn-cover threshold, accessible name, input rejection and resume. No change to the layout or cover source occurs in round 3.",
+    "The Green capacity log records 4/4 pass. The two play files record 3/3 each; flight 4/4; QC hooks 3/3; unit tests 289/289. The QC shot log records no diagnostics or errors at all three layouts. The plan records 53 total type errors and zero owned errors. Three browser files exceed the 150 s budget under load; all eight complete with exit 0.",
+    "The source diff has no 2D, overlay, manifest, pack, host or factory changes. The prior route parity and API conclusions remain valid. git diff --check ea6f6971..HEAD reports no errors.",
+    "plan.md:849 and 951 retain F6 and F7 as debt. The metadata escalation and plan lines 414 and 912 authorize this fix round. No new wrong-result finding is present in the reviewed evidence.",
+    "HEAD still matches after the diff, source, frame and log review. Only the run directory is untracked.",
+    "The role gate exits 1 solely because the current phase has one non-deferred incomplete task. plan.md:939 identifies it as the PM report. HEAD still matches after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse ea6f6971; git branch --show-current; git status --short",
+    "git diff --name-status d724661f..HEAD; git diff --stat ea6f6971..HEAD; git diff ea6f6971..HEAD -- src tests",
+    "git diff ea6f6971..HEAD -- measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md measure/tracks/game_paladins_twin_soul_rebuild_20261029/metadata.json",
+    "Read strategy, placement source, Red and Green logs, prior result and all four PNGs; rg for layout checks and recorded outcomes",
+    "sha256sum -c SHA256.txt in frames-fix3 (4 OK)",
+    "git log --oneline ea6f6971..HEAD; git diff --check ea6f6971..HEAD; git rev-parse HEAD; git status --short",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-c --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8e80aea8.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8e80aea8.log (exit 1: one non-deferred incomplete task, the PM report)",
+    "git rev-parse HEAD; git status --short after role gate (HEAD unchanged, only untracked run directory)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8e80aea8.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8e80aea8.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All four frames show complete shoes above the card, and the recorded live tests cover the three specified sizes."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The three card assertions fail at Red and pass at Green, but projectActor3DFull uses a depth proxy rather than a measured depth."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff ea6f6971..HEAD lists only assigned 3D source, tests and track records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "All four frame hashes match, and the individual Red and Green logs record the card and layout outcomes."}
+  ]
+}

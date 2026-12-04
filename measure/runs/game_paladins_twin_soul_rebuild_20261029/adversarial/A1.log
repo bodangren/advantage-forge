@@ -1,0 +1,50 @@
+A1
+exit 1
+failed 3 passed 195
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > stale ids of a finished wave are rejected in every later wave
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > shade ids are unique in a whole run and every wave k uses the prefix wk
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the shade ids carry only the wave and the slot, in formation order, with no suffix
+
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the shade ids carry only the wave and the slot, in formation order, with no suffix
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:279:31
+    277|         const m = /^w(\d+)s(\d+)$/.exec(String(shade.id));
+    278|         expect(m).not.toBeNull();
+    279|         expect(Number(m![1])).toBe(a.wave);
+       |                               ^
+    280|         expect(Number(m![2])).toBeGreaterThan(last);
+    281|         last = Number(m![2]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > shade ids are unique in a whole run and every wave k uses the prefix wk
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:431:70
+    429|       wave += 1;
+    430|       const prefix = `w${wave}s`;
+    431|       expect(sim.state.shades.every((s) => s.id.startsWith(prefix))).t…
+       |                                                                      ^
+    432|       expect(sim.state.shades.map((s) => s.id)).toEqual(sim.state.shad…
+    433|       ids.push(...sim.state.shades.map((s) => s.id));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

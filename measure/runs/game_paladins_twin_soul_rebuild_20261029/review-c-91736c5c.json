@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "91736c5c816b89ec06723ff0b3a2b4315e1cdfd7",
+  "audited_head_sha": "91736c5c816b89ec06723ff0b3a2b4315e1cdfd7",
+  "current_head_sha": "91736c5c816b89ec06723ff0b3a2b4315e1cdfd7",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "Test strategy section 21, line 581, assigns Review C the layout, access, hooks, Presentation, manifest and packs.",
+    "The exact phase diff changes both views, index.ts, manifest.ts, the shared layout and overlay, model-pack.ts, pack-versions.ts, pack assets and the design document. It changes no host or factory source."
+  ],
+  "status": "fail",
+  "summary": "Four of five prior findings are closed. The new 3D frames still show only the head and torso, unlike the complete 2D figure. The floor test checks the wrong world height. Route the remaining product defect to Green.",
+  "blocking_findings": [
+    "F3 [Blocker] review-c: The 3D paladin still stands partly below the visible chapel floor. All four new 3D frames show the torso cut off at the floor, with no legs or feet. view/game.ts:260-273 places the feet at y=0, but assets/floor.ts:28-31 defines a walking surface at y=0.08. view/scene.ts:85-87,103-106 scales each floor tile by 2 at y=0, which puts the surface at y=0.16. The floor test in views-fix1-capacity-3d.browser.test.ts:143-147 checks y=0, not the rendered surface. Green: place the paladin on the actual visible floor surface, preserve the size and zone rules, and verify the complete figure in fresh frames at both sizes."
+  ],
+  "nonblocking_findings": [
+    "F6 [Nit] review-c: Late finding, tech debt. The shade buttons remain enabled while the event play blocks their input (view/game.ts:143-145, view2d/game.ts:133-135, view/overlay.ts:186-190). The bolt, popup, flight and scatter show progress. The written V11 rule requires input rejection, which holds. An explicit accessible busy state and disabled-button indication would make that wait clearer.",
+    "F7 [Nit] review-c: Late finding, tech debt. docs/game-paladins-twin-soul-3d.md:50-56,96-99,121-123 omits the 2D launch figure, release flight, qc=1 opt-in, and new frames. The broad game description still applies. Update the document to describe the current behavior and reference frames-fix1 or the next verified frame set."
+  ],
+  "evidence": [
+    "F1 withdrawn: view2d/game.ts:140-166 calls playerFigure(ctx) and selects the launch figure or the avatar-base sheet. view2d/scene2d.ts:45-49,106-141 draws the kit silhouette on failure. src/apk3d/avatar/portrait-of.ts:104-145 supplies the figure and diagnostic. The avatar pin checks a knight launch and a missing sheet; Green reports 2/2 pass. Both 2D frame sizes show a complete avatar.",
+    "F2 withdrawn: view/driver.ts:124-129 awaits the release before the count. view/game.ts:454-470,531-542 and view2d/game.ts:309-326,397-403 start at the captor, hold, and move to the slot. The flight pin checks the origin and destination in both renderers; Green reports 4/4 pass including the dive cases.",
+    "F3 remains: Read opened every frames-fix1 image. The desktop and portrait 3D images, with and without souls, show a waist-deep avatar. The paired 2D images show legs and feet. The floor asset and scene scale explain the difference. The passing box oracle does not measure floor occlusion.",
+    "F4 withdrawn: view/game.ts:154-157 reads the live canvas getBoundingClientRect. Projection and unprojection use this size. Red corrected the matrix w row and reports the capacity and layout retests pass.",
+    "F5 withdrawn: plan.md:841-850 now names the changed TwinSoulEvent set and the removed monster fields. Sending the report remains an incomplete Green task.",
+    "Timing: the right-strike sequence uses 350 ms bolt, 950 ms soul release (200 ms growth, 350 ms hold, 400 ms flight), and 350 ms scatter in both renderers. The captor fade runs concurrently with the release. About 1.65 s of animated feedback is reasonable; the spec sets no maximum. The flow rejects extra strikes until ask; no timer puts pressure on the student.",
+    "Capacity: both renderers alternate sides and use a 31 px pitch and a 26 px maximum soul size. The pins in views-fix1-capacity-2d.browser.test.ts:70-105 and views-fix1-capacity-3d.browser.test.ts:83-119 measure 15 souls at 320x568@100, including the 4 px pairwise gap. Green reports 3/3 and Red reports 4/4 after the oracle correction. The seven souls in each supplied capacity frame are distinct. The new capacity pins do not independently exercise 150 percent text at capacity.",
+    "QC: view/game.ts:631-632 and view2d/game.ts:484-485 guard window hook assignment only. scripts/apk3d-shot.ts:898 opts in. The corrected qc-off tests mount a demo story and prove buttons exist without hooks. Red reports 3/3 pass. The normal launch and Presentation path is unchanged by the flag in the game source.",
+    "Relayout: view/overlay.ts:198-226 includes card content height in its signature and reads the natural card height before applying the layout. Both view loops call changed() and refresh(). The split layout test suites pass in Green and the corrected 3D retests pass in Red.",
+    "Prior API checks remain valid: the phase diff contains no shared factory or host source; both renderers still complete through the same player and ctx.complete. No endpoint or new persistence path exists. Manifest and pack source did not change in remediation.",
+    "Green log reports 280 unit tests and 229 pack and related tests pass, with 53 total type errors and 0 owned errors. Red correction reports 280 unit tests pass, qc 3/3, capacity 3D 4/4, layout 3D 3/3 and 5/5, play 3D 3/3 and 3/3 after one load-related timeout. These are recorded results, not new role test runs.",
+    "The two green-fix1-qc logs show results frames at all three layouts, with no page errors or diagnostics.",
+    "All eight frame hashes match frames-fix1/SHA256.txt. The mockup color, architecture, and character likeness remain notes only. The missing legs are a prior written product finding, not a mockup preference.",
+    "Plan.md:400-405 makes this the third audit round and the first remediation re-review. F3 is a retained product defect in remediation lines. F6 and F7 are new late findings; neither shows a wrong result. Route them to tech debt, not Green."
+  ],
+  "commands": [
+    "git branch --show-current; git rev-parse HEAD; git status --short; git diff --name-status d724661f709a38c3c4cb6f61661a340e045cd5e8..HEAD; git rev-parse 8153347b",
+    "git diff 8153347b..HEAD --stat; git diff 8153347b..HEAD -- src/games/paladins-twin-soul docs/game-paladins-twin-soul-3d.md",
+    "Read spec, plan, design, view source, floor asset, capacity test and logs; rg related symbols, strategy and test results",
+    "Read all eight frames-fix1 PNGs; sha256sum -c SHA256.txt in frames-fix1 (8 OK); initial invocation from repo root could not locate SHA256.txt",
+    "git rev-parse HEAD after source and frame review (91736c5c816b89ec06723ff0b3a2b4315e1cdfd7)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-c --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-91736c5c.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-91736c5c.log (exit 1: audit fail, F3; one non-deferred incomplete task, PM report)",
+    "git rev-parse HEAD; git status --short after role gate (HEAD unchanged; only untracked run directory)"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-91736c5c.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-91736c5c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F3: The supplied 3D images show the hero partly beneath the visible floor; the 2D images show the whole hero."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Four prior findings close, but view/game.ts:267 uses y=0 beneath the scaled floor."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The new flight and capacity tests have failing-first records, but views-fix1-capacity-3d.browser.test.ts:143 checks the wrong floor plane."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 8153347b..HEAD shows only the assigned game views, QC script, tests and plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All eight frame hashes verify and the Red and Green logs record results, but the 3D floor oracle misses visible occlusion."}
+  ]
+}

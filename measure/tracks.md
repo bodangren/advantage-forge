@@ -23,11 +23,6 @@ The order of this list is the priority order (Daniel, 2026-11-27). These rows ca
   *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
   *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
 
-- [~] **Track: Rebuild Paladin's Twin Soul as a chapel shooter**
-  *Link: [./tracks/game_paladins_twin_soul_rebuild_20261029/](./tracks/game_paladins_twin_soul_rebuild_20261029/)*
-  *Reopened 2026-12-02 (PM order: after the Workbooks card); Phase 2 views open.*
-  *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; second.*
-
 The scene review cards of 2026-11-29 are closed. The Sprouts classroom, Quest phone light, and scene additions cards moved to the archive.
 
 ## Foundation and history
@@ -329,6 +324,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Rebuild Paladin's Twin Soul as a chapel shooter, completed 2026-12-04; final acceptance passed at 549d874c, both phases accepted, the chapel scene ships with one rules core and a 3D and a 2D view, and the open findings moved to debt TD-70 to TD-74 (TD-74 closed by the closeout).
+  *Link: [./archive/game_paladins_twin_soul_rebuild_20261029/](./archive/game_paladins_twin_soul_rebuild_20261029/)*
 
 - [x] Test drift on master: every failure named, Forge causes fixed, and other owners recorded, completed 2026-11-30. The baseline held 9 failed files and 27 failed tests; the final full suite had 0 failed tests, 3761 passed and 38 skipped of 3799. The fix commits are 4b1b7337 (runner path), 762650a8 (tree hash scope and the two new Quest shelves), and 23d08a5f (named skips and debt rows). Workbooks owns TD-40 (picture list v7, commit 95043edc); the handoff owner owns TD-69 (cover brief moved to _old). TD-54 stays open with an inspection note. No final acceptance role ran (light lane).
   *Link: [./archive/test_drift_master_20261130/](./archive/test_drift_master_20261130/)*

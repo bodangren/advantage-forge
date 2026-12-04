@@ -1,0 +1,32 @@
+MEASURE_AGENT_RESULT (provisional)
+role: measure-jr-green (plan-evidence round 3, no code change)
+track: game_paladins_twin_soul_rebuild_20261029 (short id paladins_twin_soul_rebuild)
+phase: Phase 1: Rules core (phase id P1)
+session: Green · P1 · paladins_twin_soul_rebuild · r3
+role_base_sha: 86b7157c
+phase_base_sha: 4007148a
+current_head_at_start: 86b7157c
+models:
+  Red r1: claude-code/claude-opus-5-5[1m]#high (Anthropic)
+  Red r2: deepseek/deepseek-flash#high (DeepSeek)
+  Green r1: openai/gpt-6.1-sol#high (OpenAI)
+  Green r2: minimax-cn-coding-plan/MiniMax-M3.1-Flash (MiniMax)
+  Green r3: minimax-cn-coding-plan/MiniMax-M3.1-Flash (MiniMax)
+  route: ra-quota pick green --not-family claude --not-family deepseek
+  coder delegation: none (Green coder model: none)
+
+Scope of this round: plan evidence only. No file in src/ or tests/ changes.
+Steps:
+1. Run GREEN_TEST_COMMAND once through heavy-run.sh and record the exit code, the test files count,
+   and the test count.
+2. Read the nonblocking findings in review-a-01998be.json, review-a-143e26f.json,
+   review-c-9ffb1f8.json, and adversarial-testing-f5f3dcf.json.
+3. Add a closing evidence block at the end of Phase 1 in plan.md. Record the adversarial commit
+   569d6c68, the gate result, and the open nonblocking items carried to Phase 2 with their owners.
+4. Commit plan.md alone by explicit path. Never stage with git add -A or git add .
+5. Write the final log with the short SHA of the plan commit.
+
+Rules held: one heavy command only, through heavy-run.sh. No flock nesting. No tsc run.
+No edits in src/ or tests/. No delegation. No question tool.
+Status: provisional. The gate run and the plan commit follow.
+END_MEASURE_AGENT_RESULT

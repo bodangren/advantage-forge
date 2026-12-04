@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "8e80aea884981a9e03ecc739c8b38dd5bc889df8",
+  "audited_head_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "current_head_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:581 assigns Review C the layout, touch targets, Thai and tag sizes, cover, accessible names, hooks, Presentation, manifest and packs.",
+    "The exact phase diff changes both game views, layout, overlay, driver, manifest, pack contracts and pack assets. The delta since the last Review C changes three test files and one plan."
+  ],
+  "status": "pass",
+  "summary": "The previous contract verdict stands. No production file changed. The stress tests add shared overlay checks, and the UX audit confirms route parity at this HEAD. F6 and F7 remain debt. F8 identifies a limit in the new test evidence, not a demonstrated wrong student result.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-c: Late finding, tech debt. The shade buttons remain enabled while the event play blocks their input (view/game.ts:143-145, view2d/game.ts:133-135, view/overlay.ts:186-190). The bolt, popup, flight and scatter show progress. The written V11 rule requires input rejection, which holds. An explicit accessible busy state and disabled-button indication would make that wait clearer.",
+    "F7 [Nit] review-c: Late finding, tech debt. docs/game-paladins-twin-soul-3d.md:50-56,96-99,121-123 omits the 2D launch figure, release flight, qc=1 opt-in, and new frames. The broad game description still applies. Update the document to describe the current behavior and reference frames-fix1 or the next verified frame set.",
+    "F8 [Nit] review-c: Late finding, tech debt. views-stress.adversarial.browser.test.ts:153-168,215-222,251-298 tests the real shared overlay in separate containers. The long tag has no live formation placement check. The crowded card check reads its height but not scrollHeight or clientHeight. These checks do not prove the whole term and meaning remain visible in the live formation at each required size. No wrong student result is demonstrated, and these test files are not product files."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirmed aea9451a37468a0d0a9f238cbae7eaac55cbb745 before review. The role base resolves to 8e80aea884981a9e03ecc739c8b38dd5bc889df8. The tracked worktree is clean.",
+    "git diff --stat 8e80aea8..aea9451a lists only plan.md, views-browser-teardown.test.ts, views-qc.adversarial.test.ts and views-stress.adversarial.browser.test.ts. git diff --check reports no errors. The production contract evidence in review-c-8e80aea8.json remains applicable, including the closed F3 and the manifest, pack, hook and route conclusions.",
+    "The shared overlay uses textContent and explicit button names (view/overlay.ts:138-143,152-165). Both production views supply the shade term and target translation (view/game.ts:386-387, view2d/game.ts:281-282). No route change separates these paths.",
+    "The stress test checks the real overlay DOM for literal content, absence of unwanted elements, name attributes equal to button text, font floors and tag overflow (views-stress.adversarial.browser.test.ts:169-229). These are meaningful component checks for what a student reads and how a shade is named.",
+    "The actual-name check requires an explicit aria-label. The native button in the unchanged overlay provides that label. The UX record at this HEAD adds actual accessible snapshots and keyboard input evidence.",
+    "The crowded Thai text check establishes the whole DOM string and the card and scene shares (views-stress.adversarial.browser.test.ts:261-298). It does not measure whether all of that text is visible. test-strategy.md:269-272 requires live no-overflow and no-overlap checks. This is the F8 proof limit.",
+    "The QC tests check text-scale growth, distinct strike call sites and the behavior of the extracted dispatch body in both renderers (views-qc.adversarial.test.ts:120-200). These supplement the existing live tests rather than replace them.",
+    "The plan delta and adversarial-8e80aea8.json report 5/5 new QC tests, 3/3 new browser tests and 297/297 unit-only tests. The latter report also records 347/347 tests in the whole game scope. These are existing test records, not tests run by Review C.",
+    "ux-browser-aea9451a.json:19-33 records both renderers at the required review sizes, 44 px controls, 15 px English tags, 18.4 px Thai text, a rotation cover that preserves state, and touch play of all 13 words to identical results. Both results show 12 XP and 92% first-try accuracy. No game diagnostics or browser errors were reported.",
+    "The UX audit also records a successful no-QC keyboard strike and the supplied 2D avatar. Its UX-F1 and UX-F2 remain debt in that audit, not new Review C findings.",
+    "plan.md:849 and 951 retain F6 and F7 as debt. F8 concerns the limits of a new test, rather than a delivered wrong result. Apply the late-finding rule and route it to debt at closeout.",
+    "The role gate reports one non-deferred incomplete task. plan.md:939 identifies it as the PM report. The HEAD still matches after the gate, and only the run directory is untracked."
+  ],
+  "commands": [
+    "git rev-parse HEAD 8e80aea8; git diff --stat 8e80aea8..aea9451a; git diff --name-status d724661f..aea9451a; git status --short",
+    "git diff 8e80aea8..aea9451a -- measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md tests/games/paladins-twin-soul/views-browser-teardown.test.ts",
+    "Read the prior Review C result, UX audit, adversarial audit, both new test files, strategy, stress fixtures, overlay and CSS; rg for plan and production wiring references",
+    "git diff --check 8e80aea8..aea9451a; git rev-parse HEAD",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-c --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-aea9451a.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-aea9451a.log (FAIL: one non-deferred incomplete task, the PM report)",
+    "git rev-parse HEAD; git status --short after the role gate (unchanged HEAD and only untracked run directory)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-aea9451a.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-aea9451a.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "ux-browser-aea9451a.json:24-30 records equivalent layout, input and final results in both views at the unchanged product HEAD."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-stress.adversarial.browser.test.ts:203-229 checks real DOM content and tag overflow, but lines 261-298 do not assert Thai card scroll height."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 8e80aea8..aea9451a lists only the three assigned test files and the plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The two prior audit records include live results, and the exact delta confirms that production code did not change."}
+  ]
+}

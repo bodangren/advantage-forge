@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "audited_head_sha": "db1574ddbd21990ace62644d8648df382291bdd3",
+  "current_head_sha": "db1574ddbd21990ace62644d8648df382291bdd3",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:581 assigns Review C the layout, accessible names, hooks, Presentation, manifest and packs.",
+    "The exact phase diff changes both views, shared overlay, layout, driver, manifest and packs. The delta changes the overlay API, both production callers and the plan."
+  ],
+  "status": "pass",
+  "summary": "PA-1 preserves the HUD text and accessible names in both production views. The catalog scan and both play-b files pass in Green's records. F6 through F8 remain debt. F9 identifies a test-only API mismatch introduced by PA-1, not a wrong student result.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-c: Late finding, tech debt. The shade buttons remain enabled while the event play blocks their input (view/game.ts:143-145, view2d/game.ts:133-135, view/overlay.ts:186-190). The bolt, popup, flight and scatter show progress. The written V11 rule requires input rejection, which holds. An explicit accessible busy state and disabled-button indication would make that wait clearer.",
+    "F7 [Nit] review-c: Late finding, tech debt. docs/game-paladins-twin-soul-3d.md:50-56,96-99,121-123 omits the 2D launch figure, release flight, qc=1 opt-in, and new frames. The broad game description still applies. Update the document to describe the current behavior and reference frames-fix1 or the next verified frame set.",
+    "F8 [Nit] review-c: Late finding, tech debt. views-stress.adversarial.browser.test.ts:153-168,215-222,251-298 tests the real shared overlay in separate containers. The long tag has no live formation placement check. The crowded card check reads its height but not scrollHeight or clientHeight. These checks do not prove the whole term and meaning remain visible in the live formation at each required size. No wrong student result is demonstrated, and these test files are not product files.",
+    "F9 [Nit] review-c: Late finding, tech debt under the student-result criterion. views-stress.adversarial.browser.test.ts:136-162,236-260 still passes t instead of i18n to its two direct overlay constructions. The new constructor reads options.i18n.scope at view/overlay.ts:72. The first construction will throw before the text assertions run. This is a deterministic test-fixture API mismatch by inspection, not a failure observed in a test run. Both production callers supply i18n. The full game suite cannot be claimed to pass at this HEAD."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirms db1574ddbd21990ace62644d8648df382291bdd3; the role base resolves to aea9451a37468a0d0a9f238cbae7eaac55cbb745. The tracked worktree is clean.",
+    "git log lists 2ad4922a, 22e4d47d and db1574dd. The exact delta changes only the plan, view/game.ts, view/overlay.ts and view2d/game.ts. git diff --check reports no errors.",
+    "Before PA-1, the 3D caller passed ctx.i18n.scope('hud').t and the 2D caller passed i18n.scope('hud').t. After PA-1 they pass the respective game scope (view/game.ts:105,151 and view2d/game.ts:78-79,138), and view/overlay.ts:72 takes the same hud scope. The 2D fallback still scopes its catalog to paladinsTwinSoul.",
+    "The scoped catalog implementation joins prefixes (src/apk3d/i18n/catalog.ts:113). The ScopedI18n contract documents scope equivalence (src/apk3d/contracts/i18n.ts:28-29). The new lookup resolves to the same catalog keys as before.",
+    "The delta changes no key, string, label assignment or user input handler. The overlay still uses story, sound, soundOn, soundOff, again, find, courage and twinCount (view/overlay.ts:85-107,110-134 and strings.en.ts:32-52). Shade names and Thai meanings still use the content directly (view/overlay.ts:139-165).",
+    "The repository search finds exactly two production ChapelOverlay constructions. Both pass the game-scoped object. It also finds two direct constructions in the browser stress test that still pass t. The latter use local structural casts, so the recorded type check does not detect the mismatch.",
+    "green-p2-pa1.log:1-6 records the remediation results. green-pa1-i18n.log:5-8 records 12/12 pass. green-pa1-views-3d-play-b.log:5-8 records 3/3 pass in 76.00 s; green-pa1-views-2d-play-b.log:5-8 records 3/3 pass in 54.71 s. The play-b files include keyboard input and named controls (both at lines 84-97).",
+    "plan.md:939-946 records the Green commands and 297 unit tests, 120 shared tests, and 53 existing type errors with no owned errors. These records do not include a new run of the adversarial stress browser file.",
+    "The plan correction at 2ad4922a records that P2-M19 failed on elapsed time before the faded-state assertion. No test or production file changed in that commit. A-F13 remains debt.",
+    "The prior review-c-aea9451a.json and ux-browser-aea9451a.json remain evidence of the unchanged gameplay, layout and route contracts. PA-1 changes only the place where the overlay obtains its scoped translator.",
+    "F9 is newly introduced by the API change but affects only a test fixture. The user limits late blocking findings to wrong results a student sees. Report F9 as debt and alert the orchestrator to the lost stress-test execution.",
+    "The role gate reports one non-deferred incomplete task. plan.md:947 identifies it as the PM report. HEAD remains db1574ddbd21990ace62644d8648df382291bdd3 after the gate, with only the run directory untracked."
+  ],
+  "commands": [
+    "git rev-parse HEAD aea9451a; git status --short; git diff --stat aea9451a..db1574dd",
+    "git diff aea9451a..db1574dd -- src/games/paladins-twin-soul measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md; git diff --name-status d724661f..db1574dd; git diff --check aea9451a..db1574dd",
+    "rg for all ChapelOverlay constructions, catalog keys, scope implementation, play-b assertions and PM task; read the overlay, stress test, prior result and Green PA-1 logs",
+    "git log --oneline aea9451a..db1574dd; git rev-parse HEAD",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-c --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-db1574dd.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-db1574dd.log (exit 1: open PM-report task)",
+    "git rev-parse HEAD; git status --short after the role gate (HEAD unchanged; only untracked run directory)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-db1574dd.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-db1574dd.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "view/overlay.ts:72 reads the same hud scope as the prior production callers, and Green records 3/3 play-b tests for each renderer."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The catalog scan and both play-b files pass, but views-stress.adversarial.browser.test.ts:158-162 still supplies the obsolete constructor option."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat aea9451a..db1574dd lists only the three product files of PA-1 and the plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The three Green test logs have explicit pass counts, but the stress test has no post-PA-1 run."}
+  ]
+}

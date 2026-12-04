@@ -1,0 +1,14 @@
+- status:
+  - heading [level=3]
+  - paragraph
+- button "feeling"
+- button "afraid"
+- button "brave"
+- button "hears"
+- button "dark"
+- button "comes near"
+- text: 1/13 Courage ❤❤❤❤❤ ✦ 0/13
+- button "Story": 📖
+- button "Sound, Sound on": 🔊
+- status: Which shade holds this meaning? เข้ามาใกล้
+- text: A shade holds a soul!

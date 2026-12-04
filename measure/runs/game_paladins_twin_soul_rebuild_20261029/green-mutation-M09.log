@@ -1,0 +1,185 @@
+Mutation: M9
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -97,7 +97,7 @@
+     word.attempts += 1;
+     if (shade.wordId !== word.id) {
+       if (word.attempts === 1) word.correctFirstTry = false;
+-      shade.fallen = true;
++      shade.fallen = false;
+       state.misses += 1;
+       events.push({ type: 'shadeFaded', shade: shade.id, wordId: shade.wordId });
+       dive(events);
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 15 failed) 215ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 8ms
+     × T3: the bolt fades a wrong shade, a shade dives, and courage falls by one 6ms
+     × T3: the faded shade stays out for the rest of the wave 1ms
+     × T4 Q1 seed 3: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 4: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 6: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 20: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 22: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T7: attempts count accepted strikes only; dives and rejected strikes do not count 1ms
+     × T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected [ Array(5) ] to not include 'w1s1'
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:185:27
+    183|     const scattered: string[] = ofType(events, 'shadesScattered')[0]!.…
+    184|     expect(scattered).not.toContain(captor.id);
+    185|     expect(scattered).not.toContain(faded);
+       |                           ^
+    186|     expect(scattered).toHaveLength(4);
+    187|     expect(ofType(events, 'soulFreed')[0]!.firstTry).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:223:66
+    221|     expect(ofType(events, 'shadeDived')[0]!.courage).toBe(TUNING.maxCo…
+    222|     expect(sim.state.courage).toBe(TUNING.maxCourage - 1);
+    223|     expect(sim.state.shades.find((x) => x.id === shade)!.fallen).toBe(…
+       |                                                                  ^
+    224|     expect(sim.state.targetIndex).toBe(0);
+    225|     expect(sim.state.misses).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the faded shade stays out for the rest of the wave
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:235:66
+    233|     const events = wrongStrike(sim);
+    234|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+    235|     expect(sim.state.shades.find((x) => x.id === first)!.fallen).toBe(…
+       |                                                                  ^
+    236|     expect(sim.state.courage).toBe(TUNING.maxCourage - 2);
+    237|     expect(sim.state.misses).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 20: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 22: a standing shade dives, keeps its place, and stands again
+AssertionError: expected 'w1s1' not to be 'w1s1' // Object.is equality
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:252:23
+    250|     expect(dives).toHaveLength(1);
+    251|     const diver: string = dives[0]!.shade;
+    252|     expect(diver).not.toBe(struck);
+       |                       ^
+    253|     expect(standing).toContain(diver);
+    254|     expect(sim.state.shades.map((s) => s.id)).toEqual(order);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 6: a standing shade dives, keeps its place, and stands again
+AssertionError: expected 'w1s2' not to be 'w1s2' // Object.is equality
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:252:23
+    250|     expect(dives).toHaveLength(1);
+    251|     const diver: string = dives[0]!.shade;
+    252|     expect(diver).not.toBe(struck);
+       |                       ^
+    253|     expect(standing).toContain(diver);
+    254|     expect(sim.state.shades.map((s) => s.id)).toEqual(order);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:287:38
+    285|       const dive = ofType(strike(sim, struck), 'shadeDived')[0];
+    286|       expect(dive).toBeDefined();
+    287|       expect(faded.has(dive!.shade)).toBe(false);
+       |                                      ^
+    288|       divers.push(dive!.shade);
+    289|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: attempts count accepted strikes only; dives and rejected strikes do not count
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:356:57
+    354|     const { sim } = started(12);
+    355|     const a = wrongStrike(sim);
+    356|     const faded = sim.state.shades.find((s) => s.fallen)!.id;
+       |                                                         ^
+    357|     expect(types(strike(sim, faded))).toEqual(['strikeRejected']);
+    358|     expect(types(strike(sim, 'nope'))).toEqual(['strikeRejected']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing
+AssertionError: expected [ 'boltFired', 'shadeFaded', …(1) ] to deeply equal [ 'strikeRejected' ]
+
+- Expected
++ Received
+
+  [
+-   "strikeRejected",
++   "boltFired",
++   "shadeFaded",
++   "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:462:39
+    460|     strike(sim, shade);
+    461|     const before = sim.snapshot();
+    462|     expect(types(strike(sim, shade))).toEqual(['strikeRejected']);
+       |                                       ^
+    463|     expect(types(strike(sim, 'nope'))).toEqual(['strikeRejected']);
+    464|     expect(sim.snapshot()).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 73 passed (88)
+   Start at  10:41:16
+   Duration  1.29s (transform 550ms, setup 0ms, import 786ms, tests 215ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

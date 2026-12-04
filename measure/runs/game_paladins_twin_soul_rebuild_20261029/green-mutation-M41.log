@@ -1,0 +1,231 @@
+Mutation: M41
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -93,7 +93,7 @@
+     const word = currentTarget();
+     const shade = state.shades.find((s) => s.id === shadeId);
+     if (!word || !shade || shade.fallen) return [{ type: 'strikeRejected', shade: shadeId }];
+-    const events: TwinSoulEvent[] = [{ type: 'boltFired', shade: shade.id }];
++    const events: TwinSoulEvent[] = [{ type: 'boltFired', shade: shade.id }, { type: 'boltFired', shade: shade.id }];
+     word.attempts += 1;
+     if (shade.wordId !== word.id) {
+       if (word.attempts === 1) word.correctFirstTry = false;
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 10 failed) 209ms
+     × T2: the bolt frees the soul, the other shades scatter, and the next wave comes 15ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 6ms
+     × T2: the last right strike ends with victory, not a new wave 2ms
+     × T3: the bolt fades a wrong shade, a shade dives, and courage falls by one 1ms
+     × T3: the faded shade stays out for the rest of the wave 1ms
+     × T7: one item per story word, parsed by the contract; speed is not used 2ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 2ms
+     × T13 seed 21: each accepted strike fires exactly one bolt first, at the struck shade 3ms
+     × T13 seed 22: each accepted strike fires exactly one bolt first, at the struck shade 1ms
+     × T13 seed 23: each accepted strike fires exactly one bolt first, at the struck shade 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected [ 'boltFired', 'boltFired', …(4) ] to deeply equal [ 'boltFired', 'soulFreed', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "boltFired",
+    "soulFreed",
+    "shadesScattered",
+    "waveShown",
+    "captured",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:163:27
+    161|     const others = shadesNow(sim).filter((s) => s.id !== captor.id && …
+    162|     const events = strike(sim, captor.id);
+    163|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+       |                           ^
+    164|     expect(TUNING.pointsPerSoul).toBe(100);
+    165|     expect(ofType(events, 'soulFreed')[0]).toMatchObject({ shade: capt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected [ 'boltFired', 'boltFired', …(1) ] to deeply equal [ 'boltFired', 'soulFreed', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "boltFired",
+    "soulFreed",
+-   "shadesScattered",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:182:39
+    180|     const captor = captorOf(sim);
+    181|     const events = strike(sim, captor.id);
+    182|     expect(types(events).slice(0, 3)).toEqual(['boltFired', 'soulFreed…
+       |                                       ^
+    183|     const scattered: string[] = ofType(events, 'shadesScattered')[0]!.…
+    184|     expect(scattered).not.toContain(captor.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the last right strike ends with victory, not a new wave
+AssertionError: expected [ 'boltFired', 'boltFired', …(3) ] to deeply equal [ 'boltFired', 'soulFreed', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "boltFired",
+    "soulFreed",
+    "shadesScattered",
+    "victory",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:206:27
+    204|       );
+    205|     }
+    206|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+       |                           ^
+    207|     expect(last.state.twins).toBe(SHORT_STORY.vocabulary.length);
+    208|     expect(last.state.score).toBe(100 * SHORT_STORY.vocabulary.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+AssertionError: expected [ 'boltFired', 'boltFired', …(2) ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "boltFired",
+    "shadeFaded",
+    "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:218:27
+    216|     const wordId = shadesNow(sim).find((s) => s.id === shade)!.wordId;
+    217|     const events = strike(sim, shade);
+    218|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+       |                           ^
+    219|     expect(ofType(events, 'boltFired')[0]).toEqual({ type: 'boltFired'…
+    220|     expect(ofType(events, 'shadeFaded')[0]).toEqual({ type: 'shadeFade…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the faded shade stays out for the rest of the wave
+AssertionError: expected [ 'boltFired', 'boltFired', …(2) ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "boltFired",
+    "shadeFaded",
+    "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:234:27
+    232|     strike(sim, first);
+    233|     const events = wrongStrike(sim);
+    234|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+       |                           ^
+    235|     expect(sim.state.shades.find((x) => x.id === first)!.fallen).toBe(…
+    236|     expect(sim.state.courage).toBe(TUNING.maxCourage - 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: one item per story word, parsed by the contract; speed is not used
+AssertionError: expected [ 'boltFired', 'boltFired', …(2) ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "boltFired",
+    "shadeFaded",
+    "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:372:26
+    370|     send(sim, { type: 'start' });
+    371|     const wrong = wrongStrike(sim);
+    372|     expect(types(wrong)).toEqual(['boltFired', 'shadeFaded', 'shadeDiv…
+       |                          ^
+    373|     playToEnd(sim);
+    374|     const slow = evidenceOf(sim.state, STORY, 12, 9_999_999);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected [ 'boltFired', 'boltFired', …(3) ] to deeply equal [ 'boltFired', 'shadeFaded', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "boltFired",
+    "shadeFaded",
+    "shadeDived",
+    "rest",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:436:25
+    434|     expect(ofType(all, 'shadeDived').map((e) => e.courage)).toEqual([4…
+    435|     expect(ofType(all, 'rest')).toEqual([{ type: 'rest', courage: 3 }]…
+    436|     expect(types(last)).toEqual(['boltFired', 'shadeFaded', 'shadeDive…
+       |                         ^
+    437|     expect(TUNING.restCourage).toBe(3);
+    438|     expect(sim.state.courage).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 21: each accepted strike fires exactly one bolt first, at the struck shade
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 22: each accepted strike fires exactly one bolt first, at the struck shade
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 23: each accepted strike fires exactly one bolt first, at the struck shade
+AssertionError: expected [ { type: 'boltFired', …(1) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:453:45
+    451|     for (const s of accepted) {
+    452|       expect(s.events[0]).toEqual({ type: 'boltFired', shade: s.shade …
+    453|       expect(ofType(s.events, 'boltFired')).toHaveLength(1);
+       |                                             ^
+    454|     }
+    455|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 78 passed (88)
+   Start at  10:44:38
+   Duration  1.25s (transform 438ms, setup 0ms, import 697ms, tests 209ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

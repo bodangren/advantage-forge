@@ -1,0 +1,48 @@
+A7
+exit 1
+failed 2 passed 196
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts', 'tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > firstTry, wordId of a fade, points, twins, and the evidence agree after retries
+tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+
+--- tail ---
+, points, twins, and the evidence agree after retries
+AssertionError: expected 'w-pets' to be 'w-brave' // Object.is equality
+
+Expected: "w-brave"
+Received: "w-pets"
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:490:29
+    488|         const wordIdOfShade = sim.state.shades.find((s) => s.id === sh…
+    489|         const fade = ofType(strike(sim, shade), 'shadeFaded')[0]!;
+    490|         expect(fade.wordId).toBe(wordIdOfShade);
+       |                             ^
+    491|         expect(fade.wordId).not.toBe(word);
+    492|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+AssertionError: expected { type: 'shadeFaded', …(2) } to deeply equal { type: 'shadeFaded', …(2) }
+
+- Expected
++ Received
+
+  {
+    "shade": "w1s1",
+    "type": "shadeFaded",
+-   "wordId": "w-dark",
++   "wordId": "w-brave",
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:220:45
+    218|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+    219|     expect(ofType(events, 'boltFired')[0]).toEqual({ type: 'boltFired'…
+    220|     expect(ofType(events, 'shadeFaded')[0]).toEqual({ type: 'shadeFade…
+       |                                             ^
+    221|     expect(ofType(events, 'shadeDived')[0]!.courage).toBe(TUNING.maxCo…
+    222|     expect(sim.state.courage).toBe(TUNING.maxCourage - 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

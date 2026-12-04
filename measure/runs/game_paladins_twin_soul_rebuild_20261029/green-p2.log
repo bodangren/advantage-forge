@@ -1,0 +1,33 @@
+Green P2 r2 (jr-green, claude-agent/sonnet#high), 2026-12-02
+phase_base_sha: d724661f709a38c3c4cb6f61661a340e045cd5e8
+role_base_sha: ec4371ca57cd59cdbfe42b05c61bee605094b336
+progress: layout, scene-layout, scene, overlay, css, manifest, strings, QC players, model-pack entries, bolt and soul assets written; packs and views next.
+
+progress 2: views written (3D, 2D), packs built (chapel pack, 2D pack 1.5.0, background baked).
+unit-only: exit 0, 10 files, 243 passed. packs+budget+parity+model-pack: exit 0, 244 passed.
+next: browser files one at a time.
+
+Round 2 end state:
+implementation commit: c1aa437a40ecdd52fdd85af1348728a825e98d1e (feat(paladin): chapel views, chapel pack, 2D sprites)
+plan evidence commit: 8283053423077cc58f97b258c4d8d28b80ba8cb6
+unit-only: exit 0, 10 files, 243 passed.
+packs, budget, imports, battle, sprite-parity, model-pack: exit 0 (244 passed; 120 passed on the repeat of four files).
+Magic Defense views-live-2d-narrowing: exit 0 (3 passed). tsc: Total errors: 53, Owned errors: 0. prettier: new and edited owned files clean; baseline-unformatted files (apk3d-shot, demo-models, apk2d-bake, demo/bake, model-pack, bolt.ts, driver.ts) not reflowed.
+browser files on diagnostic copies with layoutRects fixed (deleted): 3D layout 7/8, 3D play 4/6, 2D layout 4 fail before settle fix (fixed), 2D play 2/6 before the same fix; all remaining failures are C4 to C7.
+3D layout file time (unmodified Red file): 148.3 s first run; 202 to 236 s on a loaded machine (soft budget 150 s).
+role gate: not run (Gate B cannot pass until Red fixes C4 to C7).
+
+Role gate: exit 1, one cause: the open PM-report task (non-deferred, incomplete by design). The SHA check passes after the plan edits.
+MEASURE_AGENT_RESULT
+role: jr-green
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+status: pass_with_open_task
+phase_base_sha: d724661f709a38c3c4cb6f61661a340e045cd5e8
+role_base_sha: fc8bbfedc8cabf12218d86c99da35d71c4dd4426
+head: 8153347b7d1525445df1031df99624d66a311d17
+implementation_commit: c1aa437a40ecdd52fdd85af1348728a825e98d1e
+tasks_flipped_x: 3D view, 2D view, QC run, frame, design document
+tasks_flipped_b: none
+handoff: Review and acceptance next. The PM-report task stays open for after acceptance.
+END_MEASURE_AGENT_RESULT

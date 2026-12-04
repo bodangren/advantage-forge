@@ -1,0 +1,234 @@
+Mutation: M36
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/content.ts
++++ b/src/games/paladins-twin-soul/core/content.ts
+@@ -42,5 +42,5 @@
+   });
+   const words = rng.shuffle([target, ...others.slice(0, decoys)]);
+   const kinds = rng.shuffle(words.map((_, i) => SHADE_KINDS[i % SHADE_KINDS.length]!));
+-  return words.map((w, i) => ({ id: `w${wave}s${i + 1}`, wordId: w.id, term: w.term, kind: kinds[i]!, fallen: false }));
++  return words.map((w, i) => ({ id: `w${wave}s${i + 1}`, wordId: i === 1 ? targetId : w.id, term: w.term, kind: kinds[i]!, fallen: false }));
+ }
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 17 failed) 249ms
+     × shades: one captor and distinct decoy terms, seeded 14ms
+     × T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone 2ms
+     × T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone 2ms
+     × T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T6 Q2 (pass at Red, catches M24): over 30 seeds, the captor takes 4 or more formation places 2ms
+     × T11 seed 1: one wave per word, six shades, one captor, distinct terms 2ms
+     × T11 seed 2: one wave per word, six shades, one captor, distinct terms 2ms
+     × T11 seed 3: one wave per word, six shades, one captor, distinct terms 2ms
+     × T11 seed 4: one wave per word, six shades, one captor, distinct terms 2ms
+     × T11 seed 5: one wave per word, six shades, one captor, distinct terms 2ms
+     × T11 pip-is-brave: the first wave has a formation with one captor 3ms
+     × T11 squeaky-the-small-mouse: the first wave has a formation with one captor 10ms
+     × T11 pip-and-the-red-car: the first wave has a formation with one captor 12ms
+     × T11 fun-day-at-the-beach: the first wave has a formation with one captor 4ms
+     × T11 pips-happy-night: the first wave has a formation with one captor 3ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > content (kept rows) > shades: one captor and distinct decoy terms, seeded
+AssertionError: expected [ { id: 'w1s2', …(4) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:101:63
+     99|     const shades = shadesOf(targets, targets[0]!.id, 5, 1, createRng(5…
+    100|     expect(shades).toHaveLength(6);
+    101|     expect(shades.filter((s) => s.wordId === targets[0]!.id)).toHaveLe…
+       |                                                               ^
+    102|     expect(new Set(shades.map((s) => s.term.toLowerCase())).size).toBe…
+    103|     expect(shadesOf(targets, targets[0]!.id, 5, 1, createRng(5))).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected [ 'w1s2', 'w1s5', 'w1s2' ] to have a length of 4 but got 3
+
+- Expected
++ Received
+
+- 4
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:290:20
+    288|       divers.push(dive!.shade);
+    289|     }
+    290|     expect(divers).toHaveLength(SHORT_STORY.vocabulary.length - 1);
+       |                    ^
+    291|     // Only the captor stands at the last wrong strike, so the captor …
+    292|     expect(divers.at(-1)).toBe(captor);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected [ 'w1s5', 'w1s2', 'w1s5' ] to have a length of 4 but got 3
+
+- Expected
++ Received
+
+- 4
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:290:20
+    288|       divers.push(dive!.shade);
+    289|     }
+    290|     expect(divers).toHaveLength(SHORT_STORY.vocabulary.length - 1);
+       |                    ^
+    291|     // Only the captor stands at the last wrong strike, so the captor …
+    292|     expect(divers.at(-1)).toBe(captor);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected [ 'w1s4', 'w1s2', 'w1s1' ] to have a length of 4 but got 3
+
+- Expected
++ Received
+
+- 4
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:290:20
+    288|       divers.push(dive!.shade);
+    289|     }
+    290|     expect(divers).toHaveLength(SHORT_STORY.vocabulary.length - 1);
+       |                    ^
+    291|     // Only the captor stands at the last wrong strike, so the captor …
+    292|     expect(divers.at(-1)).toBe(captor);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected [ 'w1s3', 'w1s5', 'w1s2' ] to have a length of 4 but got 3
+
+- Expected
++ Received
+
+- 4
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:290:20
+    288|       divers.push(dive!.shade);
+    289|     }
+    290|     expect(divers).toHaveLength(SHORT_STORY.vocabulary.length - 1);
+       |                    ^
+    291|     // Only the captor stands at the last wrong strike, so the captor …
+    292|     expect(divers.at(-1)).toBe(captor);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 (pass at Red, catches M24): over 30 seeds, the captor takes 4 or more formation places
+AssertionError: expected 2 to be greater than or equal to 4
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:348:25
+    346|       return sim.state.shades.findIndex((s) => s.id === captorOf(sim).…
+    347|     }));
+    348|     expect(places.size).toBeGreaterThanOrEqual(4);
+       |                         ^
+    349|   });
+    350| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 seed 1: one wave per word, six shades, one captor, distinct terms
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 seed 2: one wave per word, six shades, one captor, distinct terms
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 seed 3: one wave per word, six shades, one captor, distinct terms
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 seed 5: one wave per word, six shades, one captor, distinct terms
+AssertionError: expected [ { id: 'w1s2', …(3) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:402:65
+    400|     for (const w of waves) {
+    401|       expect(w.shades).toHaveLength(6);
+    402|       expect(w.shades.filter((s: Ev) => s.wordId === w.itemId)).toHave…
+       |                                                                 ^
+    403|       expect(new Set(w.shades.map((s: Ev) => String(s.term).toLowerCas…
+    404|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 seed 4: one wave per word, six shades, one captor, distinct terms
+AssertionError: expected [ { id: 'w2s2', …(3) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:402:65
+    400|     for (const w of waves) {
+    401|       expect(w.shades).toHaveLength(6);
+    402|       expect(w.shades.filter((s: Ev) => s.wordId === w.itemId)).toHave…
+       |                                                                 ^
+    403|       expect(new Set(w.shades.map((s: Ev) => String(s.term).toLowerCas…
+    404|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 pip-is-brave: the first wave has a formation with one captor
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 squeaky-the-small-mouse: the first wave has a formation with one captor
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 pip-and-the-red-car: the first wave has a formation with one captor
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 fun-day-at-the-beach: the first wave has a formation with one captor
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T11 wave shape (pass at Red, catches M35 and M36) > T11 pips-happy-night: the first wave has a formation with one captor
+AssertionError: expected [ { id: 'w1s2', …(4) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:420:67
+    418|     const s = sim.state;
+    419|     expect(s.shades).toHaveLength(Math.min(TUNING.decoys, s.targetCoun…
+    420|     expect(s.shades.filter((x) => x.wordId === s.target!.itemId)).toHa…
+       |                                                                   ^
+    421|     expect(s.target!.translation).toBe(s.targets[0]!.translation);
+    422|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+Error: no wrong shade left
+ ❯ wrongStrike tests/games/paladins-twin-soul/helpers.ts:80:21
+     78| export function wrongStrike(sim: TwinSoulSimulation): Ev[] {
+     79|   const shade = wrongShade(sim);
+     80|   if (!shade) throw new Error('no wrong shade left');
+       |                     ^
+     81|   return strike(sim, shade);
+     82| }
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:431:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 71 passed (88)
+   Start at  10:44:27
+   Duration  1.65s (transform 909ms, setup 0ms, import 1.14s, tests 249ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

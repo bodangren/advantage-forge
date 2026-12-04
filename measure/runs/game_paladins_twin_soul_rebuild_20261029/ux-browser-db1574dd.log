@@ -1,0 +1,32 @@
+Phase base: d724661f709a38c3c4cb6f61661a340e045cd5e8
+Role base and audited HEAD: db1574ddbd21990ace62644d8648df382291bdd3
+Production delta: 22e4d47d, three product files.
+
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs three delta'
+Exit 0. PROJECT_DEV_URL=http://127.0.0.1:44585/
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs phaser delta'
+Exit 0. PROJECT_DEV_URL=http://127.0.0.1:37409/
+Both runs: 390x844, touch, seed 7.
+Initial chips: 1/13, Courage ❤❤❤❤❤, ✦ 0/13. Courage accessible name: Courage 5/5.
+Controls: Story; Sound, Sound on. Find: Which shade holds this meaning?
+Wrong feeling strike: courage 5 -> 4. Courage accessible name: Courage 4/5. Again: Try another shade.
+Both screenshots read. Both accessibility snapshots match the previous wrong-strike snapshots.
+Both runs: diagnostics [], errors [], renderer null, game false, Phaser canvas false, stage paused true.
+No audit process remains. HEAD remains db1574ddbd21990ace62644d8648df382291bdd3.
+A concurrent test edit is present. No product edit is present.
+UX-F1 and UX-F2 remain debt.
+Role gate: PASS, exit 0. PROJECT_DEV_URL=http://127.0.0.1:44585/
+HEAD after gate: db1574ddbd21990ace62644d8648df382291bdd3.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: 3D and 2D Chromium delta runs exit 0; screenshot and accessibility snapshot comparison pass; UX role gate exit 0
+files_changed: ux-browser-db1574dd.json, ux-browser-db1574dd.log, ux-aea9451a.mjs, ux-db1574dd/ evidence only
+plan_updates: none
+known_failures: none in the delta; UX-F1 and UX-F2 remain debt
+handoff: Delta UX passes. No raw catalog key appears in the reviewed HUD or prompt.
+END_MEASURE_AGENT_RESULT

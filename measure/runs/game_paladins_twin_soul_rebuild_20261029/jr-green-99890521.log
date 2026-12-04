@@ -1,0 +1,43 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green, plan-evidence round 4 (no code change)
+track: game_paladins_twin_soul_rebuild_20261029
+phase: P1, Rules core
+role_base_sha: 86b7157c
+phase_base_sha: 4007148a
+models:
+  Red r1: claude-code/claude-opus-5-5[1m]#high (Anthropic)
+  Red r2: deepseek/deepseek-flash#high (DeepSeek)
+  Green r1: openai/gpt-6.1-sol#high
+  Green r2: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+  Green r3: minimax-cn-coding-plan/MiniMax-M3.1-Flash; void, stopped after its first message, created only jr-green-r3-provisional.log and empty green-gate-r3.log, and ran no gate or commit
+  Green r4: openai/gpt-6-luna#high
+coder_delegation: none
+phase_base_verification: 4007148a is an ancestor of initial HEAD 86b7157c790fefa08c37c89eb0f2600009fdeaf7. Adversarial Red commit 569d6c6859df48c73e7595ab99fe067fd8994aea is inside phase_base_sha..HEAD.
+gate:
+  command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'
+  exit_code: 0
+  output:
+     Test Files  6 passed (6)
+          Tests  198 passed (198)
+    Start at  20:07:30
+    Duration  4.61s (transform 663ms, setup 0ms, import 1.92s, tests 1.24s, environment 1ms)
+  lock_wait_over_600_s: no
+review_records: read review-a-01998be.json, review-a-143e26f.json, review-c-9ffb1f8.json, and adversarial-testing-f5f3dcf.json. The blocking RA-PT-1 and nonblocking RA-PT-4 findings were closed by cb6609a6. The adversarial test commit closed ADV-PT-1 to ADV-PT-3.
+plan_update: added only the Phase 1 closing evidence block before Phase 2. Historical test counts remain unchanged. No task changed.
+plan_commit: 99890521 — docs(measure): record the Paladin's Twin Soul Phase 1 closing evidence
+production_source_changed: none
+new_files_added: measure/runs/game_paladins_twin_soul_rebuild_20261029/jr-green-r4-provisional.log and measure/runs/game_paladins_twin_soul_rebuild_20261029/jr-green-99890521.log. Neither run log was committed.
+carry_over:
+  - RA-PT-1: closed by cb6609a6.
+  - RA-PT-2: Green, Phase 2; replace shared battle stages and update manifest, battle test, and QC player.
+  - RA-PT-3: closeout steward, Phase 2; resolve recorded doctor errors, stale generated files, and registry and metadata gaps.
+  - RA-PT-4: closed by cb6609a6.
+  - Review C NB-1: Green, Phase 2; include changed event set and removed monster state in cartridge-sync status.
+  - Review C NB-2 and ADV-PT-4: Green, Phase 2; handle null commands in QC hooks without a TypeError.
+  - Review C NB-3: Green, Phase 2; remove old battle-stage sets and monster names from manifest and strings.
+  - ADV-PT-1: closed by 569d6c68.
+  - ADV-PT-2: closed by 569d6c68.
+  - ADV-PT-3: closed by 569d6c68.
+  - ADV-PT-5: Green, Phase 2; correct the strikeRejected comment for post-victory commands.
+handoff: Review roles can inspect plan commit 99890521 and the recorded gate evidence. Phase 1 closing evidence lists every nonblocking finding from the specified reviews and adversarial report. Phase 2 remains blocked until Daniel selects the look.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,225 @@
+Mutation: M11
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -101,6 +101,7 @@
+       state.misses += 1;
+       events.push({ type: 'shadeFaded', shade: shade.id, wordId: shade.wordId });
+       dive(events);
++      state.targetIndex += 1;
+       return events;
+     }
+     if (word.attempts === 1) word.correctFirstTry = true;
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 15 failed) 145ms
+     × T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event 11ms
+     × T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event 1ms
+     × T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event 1ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 7ms
+     × T3: the bolt fades a wrong shade, a shade dives, and courage falls by one 2ms
+     × T3: the faded shade stays out for the rest of the wave 1ms
+     × T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T7: attempts count accepted strikes only; dives and rejected strikes do not count 3ms
+     × T7: one item per story word, parsed by the contract; speed is not used 1ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 2ms
+     × T13 seed 21: each accepted strike fires exactly one bolt first, at the struck shade 1ms
+     × T13 seed 22: each accepted strike fires exactly one bolt first, at the struck shade 1ms
+     × T13 seed 23: each accepted strike fires exactly one bolt first, at the struck shade 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ dive src/games/paladins-twin-soul/core/sim.ts:83:23
+ ❯ strike src/games/paladins-twin-soul/core/sim.ts:103:7
+ ❯ Object.dispatch src/games/paladins-twin-soul/core/sim.ts:145:34
+ ❯ send tests/games/paladins-twin-soul/helpers.ts:56:13
+ ❯ strike tests/games/paladins-twin-soul/helpers.ts:58:73
+ ❯ push tests/games/paladins-twin-soul/helpers.ts:114:15
+ ❯ mixedRun tests/games/paladins-twin-soul/helpers.ts:124:35
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:145:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected [ 'boltFired', 'shadeFaded', …(1) ] to deeply equal [ 'boltFired', 'soulFreed', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
+-   "soulFreed",
+-   "shadesScattered",
++   "shadeFaded",
++   "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:182:39
+    180|     const captor = captorOf(sim);
+    181|     const events = strike(sim, captor.id);
+    182|     expect(types(events).slice(0, 3)).toEqual(['boltFired', 'soulFreed…
+       |                                       ^
+    183|     const scattered: string[] = ofType(events, 'shadesScattered')[0]!.…
+    184|     expect(scattered).not.toContain(captor.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:224:35
+    222|     expect(sim.state.courage).toBe(TUNING.maxCourage - 1);
+    223|     expect(sim.state.shades.find((x) => x.id === shade)!.fallen).toBe(…
+    224|     expect(sim.state.targetIndex).toBe(0);
+       |                                   ^
+    225|     expect(sim.state.misses).toBe(1);
+    226|     expect(sim.state.targets[0]).toMatchObject({ attempts: 1, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the faded shade stays out for the rest of the wave
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:238:35
+    236|     expect(sim.state.courage).toBe(TUNING.maxCourage - 2);
+    237|     expect(sim.state.misses).toBe(2);
+    238|     expect(sim.state.targetIndex).toBe(0);
+       |                                   ^
+    239|   });
+    240| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected undefined to be defined
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:286:20
+    284|       faded.add(struck);
+    285|       const dive = ofType(strike(sim, struck), 'shadeDived')[0];
+    286|       expect(dive).toBeDefined();
+       |                    ^
+    287|       expect(faded.has(dive!.shade)).toBe(false);
+    288|       divers.push(dive!.shade);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: attempts count accepted strikes only; dives and rejected strikes do not count
+AssertionError: expected { id: 'w-comes-near', …(5) } to match object { attempts: 3, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 3,
++   "attempts": 1,
+    "correctFirstTry": false,
+-   "solved": true,
++   "solved": false,
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:363:34
+    361|     expect(ofType([...a, ...b], 'shadeDived')).toHaveLength(2);
+    362|     strike(sim, captorOf(sim).id);
+    363|     expect(sim.state.targets[0]).toMatchObject({ attempts: 3, correctF…
+       |                                  ^
+    364|     strike(sim, captorOf(sim).id);
+    365|     expect(sim.state.targets[1]).toMatchObject({ attempts: 1, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: one item per story word, parsed by the contract; speed is not used
+Error: the bot found no captor at strike 1
+ ❯ playToEnd tests/games/paladins-twin-soul/helpers.ts:89:19
+     87|   for (let i = 0; i < limit && sim.state.phase === 'playing'; i++) {
+     88|     const c = nextStrike(sim.state);
+     89|     if (!c) throw new Error(`the bot found no captor at strike ${i}`);
+       |                   ^
+     90|     events.push(...send(sim, c));
+     91|   }
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:373:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ dive src/games/paladins-twin-soul/core/sim.ts:83:23
+ ❯ strike src/games/paladins-twin-soul/core/sim.ts:103:7
+ ❯ Object.dispatch src/games/paladins-twin-soul/core/sim.ts:145:34
+ ❯ send tests/games/paladins-twin-soul/helpers.ts:56:13
+ ❯ strike tests/games/paladins-twin-soul/helpers.ts:58:73
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:442:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 21: each accepted strike fires exactly one bolt first, at the struck shade
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 22: each accepted strike fires exactly one bolt first, at the struck shade
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 23: each accepted strike fires exactly one bolt first, at the struck shade
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ dive src/games/paladins-twin-soul/core/sim.ts:83:23
+ ❯ strike src/games/paladins-twin-soul/core/sim.ts:103:7
+ ❯ Object.dispatch src/games/paladins-twin-soul/core/sim.ts:145:34
+ ❯ send tests/games/paladins-twin-soul/helpers.ts:56:13
+ ❯ strike tests/games/paladins-twin-soul/helpers.ts:58:73
+ ❯ push tests/games/paladins-twin-soul/helpers.ts:114:15
+ ❯ mixedRun tests/games/paladins-twin-soul/helpers.ts:124:35
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:448:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 73 passed (88)
+   Start at  10:41:21
+   Duration  1.11s (transform 488ms, setup 0ms, import 723ms, tests 145ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

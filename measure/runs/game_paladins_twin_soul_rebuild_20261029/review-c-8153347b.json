@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "8153347b7d1525445df1031df99624d66a311d17",
+  "audited_head_sha": "8153347b7d1525445df1031df99624d66a311d17",
+  "contract_applicability": "applicable",
+  "current_head_sha": "8153347b7d1525445df1031df99624d66a311d17",
+  "audited_head_is_current": true,
+  "applicability_evidence": [
+    "Strategy section 21 explicitly assigns Review C the layout, access, hooks, Presentation, manifest, and packs.",
+    "The exact phase diff changes both view implementations, index.ts, manifest.ts, the shared overlay and layout, model-pack.ts, pack-versions.ts, pack assets and the design document. It changes no host or factory source."
+  ],
+  "status": "fail",
+  "summary": "The APK launch, result, pack, and native button contracts are wired. Both views use one layout and the shared cover. The 2D view ignores the student's launch avatar, neither view shows the freed soul travel from its captor, and the 3D paladin stands partly below the floor. These are written product requirements, not new mockup requirements. The audit used the supplied frames and Green's test records, with no new browser run.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: The Phaser view ignores the student's avatar. game.ts:74,135 always selects the avatar-base idle sheet, regardless of options.avatar. The host passes the launch avatar (src/host/main.ts:361), and the kit already has playerFigure (src/apk3d/avatar/portrait-of.ts:143-145). A student with equipment or custom colors sees the same default figure as other students. The missing-sheet fallback is also an ellipse, not a neutral figure (view2d/scene2d.ts:72-83). This violates spec.md:89-91,105-106 and V12. The design document at lines 50-52 claims the identity and silhouette contracts. Green: use the launch avatar and a neutral figure fallback, and verify a non-default launch avatar as well as the missing asset case."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-c: The freed soul does not fly down from its captor. The driver calls setTwins before soulFreed (view/driver.ts:131-135). The 3D view creates a wisp at its final slot and scales it up (view/game.ts:408-418,479-486); the 2D view does the same (view2d/game.ts:257-266,332-335). The student sees the captor disappear and a dot appear beside the paladin, not the soul travel. Spec.md:55-57 explicitly calls for a glowing twin that flies down. Green: show the release and travel in both renderers before the next wave.",
+    "F3 [Major] review-c: The 3D paladin is partly below the chapel floor in both supplied sizes. The 1280x720 and 390x844 3D frames show only the head and torso; the paired 2D frames show the whole figure. view/game.ts:230-246 places the actor by an image-plane center and subtracts the scaled box offset, without checking the floor height (view/scene.ts:85-87). The pose violates spec.md:9,50-51, which says the paladin stands at the bottom of the chapel. Green: place the avatar above the floor and preserve the layout and camera contract.",
+    "F4 [Minor] review-c: The 3D projection uses stage.size (view/game.ts:149-151,167-170), whose implementation uses clientWidth/clientHeight (src/apk3d/stage/stage.ts:206-208). Strategy section 14 explicitly requires the live canvas getBoundingClientRect. The current matrix has passing geometry evidence and no observed position error. Use the existing screenOfPoint mapping or the equivalent live rect. This is a contract implementation gap, not a new viewport requirement.",
+    "F5 [Nit] review-c: The PM report task at plan.md:700-706 does not yet require the changed TwinSoulEvent set and the removed monster fields in the handoff. Phase 1 carried this as Review C NB-1 at plan.md:288. Add the change summary when sending the report."
+  ],
+  "evidence": [
+    "Round classification: initial Review C for Phase 2 at 8153347b (plan.md:393-404). Earlier Review C JSONs and the adversarial JSON in the run directory concern Phase 1. The Green r2/r3 implementation and Red correction rounds precede the Phase 2 audit. Thus no finding here is late under the audit-round definition.",
+    "APK shape: src/games/paladins-twin-soul/index.ts:14-20 exports one Cartridge with createGame and createGameConfig. src/host/registry.ts:162-168 lazy loads it. view/game.ts:91-105,132,519-525 and view2d/game.ts:69-77,119,359-365 use launch input, seed, options and ctx.complete. Unchanged view/driver.ts:155-160 calls resultsOf and completes once; core/evidence.ts:64 returns one GameResults, outcome and evidence. src/apk3d/factory/mount.ts:124-142 validates and forwards completion in 2D. No new endpoint or persistence store exists.",
+    "Pack parity: manifest.ts:14-58 lists the chapel background, avatar, three shade kinds, bolt and soul clips, 14 models, and five packs. model-pack.ts:52,92 gives chapel bindings and hero:false with matching models. pack-versions.ts:10,20 pins chapel 1.0.0 and primary-chibi-2d 1.5.1. The actual pack.json files carry these versions; the chapel pack lists its five GLBs. Green's green-r3-packs2.log reports 247 tests passed, and plan.md:569-571 records the 2.21 MB load.",
+    "Layout: view/layout.ts:27-62 sets 480, 56/100, 0.45, centered min(width-16,560), and 44. The two renderers use ChapelOverlay.relayout and the same scene slots. CSS gives the Thai meaning 1.15rem, English tags 15px with nowrap, HUD 0.85rem, and focus-visible outlines. The shared native button code in overlay.ts:151-191 sets English names, state, size and disabled on fade; DOM order follows the formation. The prompt is a status region and uses textContent.",
+    "Cover: index.ts:20 uses COVER_BELOW in the cartridge. The existing factory uses the same guard for both renderers (mount.ts:183-187), gives it a named dialog, and applies inert, aria-hidden and Tab protection (293-374). It pauses and resumes without reconstructing the wave. No new shared kit changes occur in the phase diff.",
+    "Input and hooks: both renderers use the same input flow and guard against a pick while busy or blocked (view/game.ts:135-142,562-583; view2d/game.ts:123-131,390-398). Both hooks ignore null and forward an accepted strike through the player. Shade definitions carry id, term and kind, with no captor marker. Reduced motion: no kit factory or stage preference API exists in the checked paths; the only prefers-reduced-motion match under src is the host router transition. No new requirement applies.",
+    "Green test evidence only: green-r3-unit.log has 243 passed; green-r3-packs2.log has 247 passed; green-gateb-3d-layout.log and green-gateb-2d-layout-final.log each have 8 passed; green-gateb-3d-play.log and green-gateb-2d-play-final.log each have 6 passed. The V12 2D test at views-2d-play.browser.test.ts:306-336 checks a default sprite request or fallback, not a non-default launch avatar. The passing row does not disprove F1.",
+    "QC evidence: green-qc-3d.log and green-qc-2d.log each record results frames in portrait, landscape and touch-landscape, with diagnostics none and errors none. scripts/apk3d-shot.ts:742-819 has one player for both renderers. The role did not launch another browser or rerun tests.",
+    "Frame and mockup inspection: Read tool opened c2, all four supplied play frames, and compare-games.png. The four frame hashes and the comparison hash match plan.md:675-683. The c2 hash is b681669bcdd9e497a5931a4f487730ae540a88d7e2cccd1aba10119035aa3e1d.",
+    "Look difference 1 (lighting): note. C2 is warm gold with teal glass; the product is cooler blue-gray. The written contract fixes the chapel, model list and camera pitch, not a measured color palette (plan.md:313-324, spec.md:86-94).",
+    "Look difference 2 (architecture): note. The product has short walls, stained glass, columns, arches and an altar but no vault or pews. The exact c2 model list at plan.md:320-322 does not require a vault or pews. The chapel differs from the shared stage in compare-games.png, as spec.md:128-129 requires. Better architectural fidelity is optional, not a gate finding.",
+    "Look difference 3 (characters): note for hooded shade shapes and lack of armor. The three distinct required kinds are present; spec.md:76-79 forbids a marked captor and 105 requires the student's own avatar, not a fixed armored paladin. F1 concerns actual launch identity, and F3 concerns the figure below the floor, not mockup likeness.",
+    "The design document describes the rebuilt rules, commands, event names, models, layout, hooks and screens with existing paths and symbols. Its 2D avatar identity and neutral silhouette claims do not hold (F1). It omits the free soul travel required by the specification (F2)."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after source review: 8153347b7d1525445df1031df99624d66a311d17)",
+    "git status --short; git diff --name-status d724661f709a38c3c4cb6f61661a340e045cd5e8 8153347b7d1525445df1031df99624d66a311d17",
+    "git diff --name-only d724661f..8153347b -- src/apk3d/factory src/apk3d/stage src/host (no paths)",
+    "Read plan, spec, strategy 13-23, implementation, pack and test records, design document, c2 and five Green images; rg and sed on relevant kit, host and game paths",
+    "sha256sum measure/runs/game_paladins_twin_soul_rebuild_20261029/frames/paladin-{3d,2d}-{1280x720,390x844}.png measure/runs/game_paladins_twin_soul_rebuild_20261029/frames/compare-games.png out/a28-mockups/2-paladins-twin-soul-c2.png",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-c --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8153347b.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8153347b.log (exit 1: audit status fail, F1; one non-deferred incomplete task, PM report)",
+    "git rev-parse HEAD; git status --short after role gate (HEAD unchanged; only untracked run directory)"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8153347b.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-8153347b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F1: 2D ignores the launch avatar and uses an ellipse fallback instead of a neutral figure.",
+    "F2: Both renderers omit the soul release flight described in the spec.",
+    "F3: The 3D avatar is partly below the floor in the recorded frames."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": ["F1: 3D composes the launch avatar; 2D always shows avatar-base."],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

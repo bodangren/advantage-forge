@@ -1,0 +1,68 @@
+Mutation: M32
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/view/driver.ts
++++ b/src/games/paladins-twin-soul/view/driver.ts
+@@ -120,7 +120,7 @@
+         p.captured();
+         break;
+       case 'boltFired':
+-        await p.bolt(ev.shade);
++        // The driver omits the bolt.
+         break;
+       case 'shadeFaded':
+         p.sfx('reject');
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/driver.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts (7 tests | 2 failed) 97ms
+     × T9: plays a whole run, asks once per wave, completes once, and calls no monster method 33ms
+     × T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: plays a whole run, asks once per wave, completes once, and calls no monster method
+AssertionError: expected [] to have a length of 5 but got +0
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:117:54
+    115|     expect(asked).toHaveLength(sim.state.targetCount);
+    116|     expect(log.filter((l) => l === 'captured')).toHaveLength(sim.state…
+    117|     expect(log.filter((l) => l.startsWith('bolt:'))).toHaveLength(sim.…
+       |                                                      ^
+    118|     expect(log.filter((l) => l.startsWith('freed:'))).toHaveLength(sim…
+    119|     expect(log.at(-1)).toBe('victory');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:134:18
+    132|     const faded = log.findIndex((l) => l.startsWith('faded:'));
+    133|     const dived = log.findIndex((l) => l.startsWith('dived:'));
+    134|     expect(bolt).toBeGreaterThanOrEqual(0);
+       |                  ^
+    135|     expect(faded).toBeGreaterThan(bolt);
+    136|     expect(dived).toBeGreaterThan(faded);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  10:42:07
+   Duration  901ms (transform 333ms, setup 0ms, import 575ms, tests 97ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

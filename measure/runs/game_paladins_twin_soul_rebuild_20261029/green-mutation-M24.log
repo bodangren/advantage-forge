@@ -1,0 +1,48 @@
+Mutation: M24
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/content.ts
++++ b/src/games/paladins-twin-soul/core/content.ts
+@@ -40,7 +40,7 @@
+     seen.add(key);
+     return true;
+   });
+-  const words = rng.shuffle([target, ...others.slice(0, decoys)]);
++  const words = [target, ...rng.shuffle(others.slice(0, decoys))];
+   const kinds = rng.shuffle(words.map((_, i) => SHADE_KINDS[i % SHADE_KINDS.length]!));
+   return words.map((w, i) => ({ id: `w${wave}s${i + 1}`, wordId: w.id, term: w.term, kind: kinds[i]!, fallen: false }));
+ }
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 209ms
+     × T6 Q2 (pass at Red, catches M24): over 30 seeds, the captor takes 4 or more formation places 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 (pass at Red, catches M24): over 30 seeds, the captor takes 4 or more formation places
+AssertionError: expected 1 to be greater than or equal to 4
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:348:25
+    346|       return sim.state.shades.findIndex((s) => s.id === captorOf(sim).…
+    347|     }));
+    348|     expect(places.size).toBeGreaterThanOrEqual(4);
+       |                         ^
+    349|   });
+    350| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 87 passed (88)
+   Start at  10:41:51
+   Duration  1.14s (transform 476ms, setup 0ms, import 712ms, tests 209ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

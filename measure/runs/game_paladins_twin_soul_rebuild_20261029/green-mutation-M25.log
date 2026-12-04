@@ -1,0 +1,129 @@
+Mutation: M25
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -79,6 +79,7 @@
+   };
+ 
+   const dive = (events: TwinSoulEvent[]): void => {
++    currentTarget()!.attempts += 1;
+     const standing = state.shades.filter((s) => !s.fallen);
+     const diver = rng.pick(standing);
+     state.courage = Math.max(0, state.courage - 1);
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 4 failed) 205ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 15ms
+     × T3: the bolt fades a wrong shade, a shade dives, and courage falls by one 3ms
+     × T7: attempts count accepted strikes only; dives and rejected strikes do not count 2ms
+     × T7: one item per story word, parsed by the contract; speed is not used 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected { Object (id, term, ...) } to match object { attempts: 2, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 2,
++   "attempts": 3,
+    "correctFirstTry": false,
+    "solved": true,
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:188:34
+    186|     expect(scattered).toHaveLength(4);
+    187|     expect(ofType(events, 'soulFreed')[0]!.firstTry).toBe(false);
+    188|     expect(sim.state.targets[0]).toMatchObject({ attempts: 2, correctF…
+       |                                  ^
+    189|   });
+    190|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+AssertionError: expected { id: 'w-brave', term: 'brave', …(4) } to match object { attempts: 1, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 1,
++   "attempts": 2,
+    "correctFirstTry": false,
+    "solved": false,
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:226:34
+    224|     expect(sim.state.targetIndex).toBe(0);
+    225|     expect(sim.state.misses).toBe(1);
+    226|     expect(sim.state.targets[0]).toMatchObject({ attempts: 1, correctF…
+       |                                  ^
+    227|   });
+    228|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: attempts count accepted strikes only; dives and rejected strikes do not count
+AssertionError: expected { id: 'w-comes-near', …(5) } to match object { attempts: 3, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 3,
++   "attempts": 5,
+    "correctFirstTry": false,
+    "solved": true,
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:363:34
+    361|     expect(ofType([...a, ...b], 'shadeDived')).toHaveLength(2);
+    362|     strike(sim, captorOf(sim).id);
+    363|     expect(sim.state.targets[0]).toMatchObject({ attempts: 3, correctF…
+       |                                  ^
+    364|     strike(sim, captorOf(sim).id);
+    365|     expect(sim.state.targets[1]).toMatchObject({ attempts: 1, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: one item per story word, parsed by the contract; speed is not used
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:386:33
+    384|     const missed = slow.items.filter((i) => !i.correctFirstTry);
+    385|     expect(missed).toHaveLength(1);
+    386|     expect(missed[0]!.attempts).toBe(2);
+       |                                 ^
+    387|     expect(slow.practice.length).toBe(missed.length);
+    388|     const { results, outcome } = resultsOf(sim.state, STORY, 12, 1000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 84 passed (88)
+   Start at  10:41:52
+   Duration  1.21s (transform 550ms, setup 0ms, import 780ms, tests 205ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

@@ -1,0 +1,14 @@
+- status:
+  - heading [level=3]
+  - paragraph
+- button "feeling"
+- button "pets"
+- button "comfort"
+- button "hears"
+- button "brave"
+- button "afraid"
+- text: 4/13 Courage ❤❤❤❤♡ ✦ 3/13
+- button "Story": 📖
+- button "Sound, Sound on": 🔊
+- status: Which shade holds this meaning? ความสบายใจ
+- text: A shade holds a soul!

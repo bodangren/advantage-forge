@@ -1,0 +1,48 @@
+Mutation: M14
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -80,7 +80,7 @@
+ 
+   const dive = (events: TwinSoulEvent[]): void => {
+     const standing = state.shades.filter((s) => !s.fallen);
+-    const diver = rng.pick(standing);
++    const diver = standing[0]!;
+     state.courage = Math.max(0, state.courage - 1);
+     events.push({ type: 'shadeDived', shade: diver.id, courage: state.courage });
+     if (state.courage === 0) {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 203ms
+     × T4 Q1: over 30 seeds, the first diver takes 3 or more formation places 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1: over 30 seeds, the first diver takes 3 or more formation places
+AssertionError: expected 2 to be greater than or equal to 3
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:267:25
+    265|     }
+    266|     places.delete(-1);
+    267|     expect(places.size).toBeGreaterThanOrEqual(3);
+       |                         ^
+    268|   });
+    269|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 87 passed (88)
+   Start at  10:41:27
+   Duration  1.26s (transform 589ms, setup 0ms, import 821ms, tests 203ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

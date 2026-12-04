@@ -1,0 +1,82 @@
+Mutation: M5
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -105,7 +105,7 @@
+     }
+     if (word.attempts === 1) word.correctFirstTry = true;
+     word.solved = true;
+-    state.twins += 1;
++    state.twins += 0;
+     state.score += TUNING.pointsPerSoul;
+     events.push({
+       type: 'soulFreed',
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 2 failed) 269ms
+     × T2: the bolt frees the soul, the other shades scatter, and the next wave comes 28ms
+     × T2: the last right strike ends with victory, not a new wave 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected { type: 'soulFreed', …(5) } to match object { shade: 'w1s2', …(4) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "firstTry": true,
+    "itemId": "w-dark",
+    "points": 100,
+    "shade": "w1s2",
+-   "twins": 1,
++   "twins": 0,
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:165:44
+    163|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+    164|     expect(TUNING.pointsPerSoul).toBe(100);
+    165|     expect(ofType(events, 'soulFreed')[0]).toMatchObject({ shade: capt…
+       |                                            ^
+    166|     expect(ofType(events, 'shadesScattered')[0]!.shades).toEqual(other…
+    167|     expect(sim.state.twins).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the last right strike ends with victory, not a new wave
+AssertionError: expected +0 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:207:30
+    205|     }
+    206|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+    207|     expect(last.state.twins).toBe(SHORT_STORY.vocabulary.length);
+       |                              ^
+    208|     expect(last.state.score).toBe(100 * SHORT_STORY.vocabulary.length);
+    209|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 86 passed (88)
+   Start at  10:40:08
+   Duration  1.54s (transform 632ms, setup 0ms, import 924ms, tests 269ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

@@ -1,0 +1,100 @@
+Mutation: M18
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -66,7 +66,7 @@
+         type: 'waveShown',
+         itemId: word.id,
+         translation: word.translation,
+-        shades: state.shades.map((s) => ({ id: s.id, wordId: s.wordId, term: s.term, kind: s.kind })),
++        shades: state.shades.map((s) => ({ id: s.id, wordId: s.wordId, term: s.term })),
+       },
+       { type: 'captured', shade: captor.id },
+     ];
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 7 failed) 201ms
+     × T5 Q3 seed 1: every shade has a kind, and the state and waveShown agree by id 8ms
+     × T5 Q3 seed 2: every shade has a kind, and the state and waveShown agree by id 2ms
+     × T5 Q3 seed 3: every shade has a kind, and the state and waveShown agree by id 1ms
+     × T5 Q3: one run shows all three kinds 6ms
+     × T6 Q2 seed 1: each kind appears twice in every six-shade wave 2ms
+     × T6 Q2 seed 2: each kind appears twice in every six-shade wave 1ms
+     × T6 Q2 seed 3: each kind appears twice in every six-shade wave 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3 seed 1: every shade has a kind, and the state and waveShown agree by id
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3 seed 2: every shade has a kind, and the state and waveShown agree by id
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3 seed 3: every shade has a kind, and the state and waveShown agree by id
+AssertionError: expected [ 'specter', 'wraith', 'ghost' ] to include undefined
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:307:21
+    305|     const shown: Ev[] = ofType(startEvents, 'waveShown')[0]!.shades;
+    306|     for (const s of shown) {
+    307|       expect(KINDS).toContain(s.kind);
+       |                     ^
+    308|       expect(fromState.get(s.id)).toBe(s.kind);
+    309|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3: one run shows all three kinds
+AssertionError: expected [ undefined ] to deeply equal [ 'ghost', 'specter', 'wraith' ]
+
+- Expected
++ Received
+
+  [
+-   "ghost",
+-   "specter",
+-   "wraith",
++   undefined,
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:324:31
+    322|     const events = playToEnd(create(2));
+    323|     const kinds = new Set(ofType(events, 'waveShown').flatMap((w) => w…
+    324|     expect([...kinds].sort()).toEqual([...KINDS].sort());
+       |                               ^
+    325|   });
+    326| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 1: each kind appears twice in every six-shade wave
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 2: each kind appears twice in every six-shade wave
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 3: each kind appears twice in every six-shade wave
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:339:85
+    337|     expect(waves.length).toBe(STORY.vocabulary.length);
+    338|     for (const w of waves) {
+    339|       for (const kind of KINDS) expect(w.shades.filter((s: Ev) => s.ki…
+       |                                                                                     ^
+    340|     }
+    341|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 81 passed (88)
+   Start at  10:41:36
+   Duration  1.11s (transform 406ms, setup 0ms, import 632ms, tests 201ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

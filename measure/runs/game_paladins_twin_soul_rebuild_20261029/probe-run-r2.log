@@ -1,0 +1,46 @@
+Review A remediation r2, probe evidence. Track: game_paladins_twin_soul_rebuild_20261029, P1.
+Role: measure-mid-red. Model: deepseek/deepseek-flash#high. Date: 2026-10-30.
+Findings: RA-PT-1 (blocking) and RA-PT-4 (low). The change is in the tests only.
+
+Test change: two `while` loops in tests/games/paladins-twin-soul/rules.test.ts have a step limit.
+- T2 victory row, line 195 before the change: limit is `SHORT_STORY.vocabulary.length + 5` right
+  strikes. A run that stays in phase `playing` throws an error with the phase and the limit.
+- T4 lone-captor row, line 265 before the change: limit is 10 wrong strikes for a five-shade wave.
+  A wrong shade that still stands after 10 strikes throws an error. The error names M9.
+No production source changed.
+
+Probe. The probe copies the rules core with the M9 fault (`shade.fallen = false`).
+- `measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/sim-mutant.ts`: the core copy with
+  M9. Its imports point to the real content and types.
+- `probe/index-mutant.ts`: the core barrel with `sim-mutant.ts` in place of `sim.ts`.
+- `probe/vitest.config.ts`: the alias from the three-level-up core index to `index-mutant.ts`.
+- `probe/vitest-control.config.ts`: the same alias pattern, pointed at the real core index.
+
+Probe command (Red, expected to fail fast):
+`bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/vitest.config.ts --maxWorkers=1'`
+- Exit code: 1. Not 124.
+- Test files failed: 2. Test files passed: 3. Tests failed: 16. Tests passed: 137. Tests total: 153.
+- Duration: 4.01 s. The T4 lone-captor rows each took 1 to 2 ms. No loop ran to the 300 s timeout.
+- Failing rows:
+  - T2 (1): the scatter list holds neither the captor nor the faded shade (`rules.test.ts:185`).
+  - T3 (2): `fallen` is false at `rules.test.ts:223` and `:235`.
+  - T4 standing-dive row (5 seeds: 3, 4, 6, 20, 22): the diver is the struck shade
+    (`rules.test.ts:252`).
+  - T4 lone-captor row (5 seeds): a faded shade dives (`rules.test.ts:287`). The row stops inside
+    the bounded loop at its first wrong dive. It does not hang.
+  - T7 (1): `sim.state.shades.find((s) => s.fallen)` is undefined (`rules.test.ts:356`).
+  - T13 (1): a faded shade accepts a strike (`rules.test.ts:462`).
+  - T9 driver (1): the retry flag is false (`driver.test.ts:139`).
+- The lock line appeared once: `heavy-run: lock wait over 600 s`. The run then continued under the
+  orchestrator's instruction for this track. The tests started and finished.
+
+Control command (expected to pass):
+`bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_paladins_twin_soul_rebuild_20261029/probe/vitest-control.config.ts --maxWorkers=1'`
+- Exit code: 0. Test files passed: 5. Tests passed: 153. Tests failed: 0. Duration: 3.53 s.
+- The control keeps the alias pattern and points it at the real core. It passes. Therefore the 16
+  failures of the probe come from the M9 copy, not from the tests or the alias mechanism.
+
+Real suite command (expected to pass):
+`bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'`
+- Exit code: 0. Test files passed: 5. Tests passed: 153. Tests failed: 0. Duration: 3.76 s.
+- The real core is correct, and the bounded loops do not change a passing row.

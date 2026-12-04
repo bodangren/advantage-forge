@@ -1,0 +1,145 @@
+Mutation: M31
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/view/driver.ts
++++ b/src/games/paladins-twin-soul/view/driver.ts
+@@ -113,6 +113,7 @@
+     const p = this.p;
+     switch (ev.type) {
+       case 'waveShown':
++        await (p as any).spawn({});
+         this.waveNumber += 1;
+         p.setPlace(this.waveNumber, state.targetCount);
+         break;
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/driver.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts (7 tests | 6 failed) 56ms
+     × T9: plays a whole run, asks once per wave, completes once, and calls no monster method 25ms
+     × T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less 12ms
+     × T9: a mixed run plays every core event type except strikeRejected, rest included 4ms
+     × T10 Q2 seed 1: each asked shade has id, term, and kind only; captured() has no argument 3ms
+     × T10 Q2 seed 2: each asked shade has id, term, and kind only; captured() has no argument 3ms
+     × T10 Q2 seed 3: each asked shade has id, term, and kind only; captured() has no argument 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: plays a whole run, asks once per wave, completes once, and calls no monster method
+AssertionError: expected [ 'spawn', 'spawn', 'spawn', …(2) ] to not include 'spawn'
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:111:63
+    109|     const { sim, log, asked, missing, done, player } = harness(3);
+    110|     await player.start();
+    111|     for (const method of MONSTER_METHODS) expect(missing).not.toContai…
+       |                                                               ^
+    112|     expect(missing).toEqual([]);
+    113|     expect(player.finished).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less
+AssertionError: expected [ 'spawn', 'spawn', 'spawn', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:130:21
+    128|     const { log, asked, missing, player } = harness(4, 1);
+    129|     await player.start();
+    130|     expect(missing).toEqual([]);
+       |                     ^
+    131|     const bolt = log.findIndex((l) => l.startsWith('bolt:'));
+    132|     const faded = log.findIndex((l) => l.startsWith('faded:'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a mixed run plays every core event type except strikeRejected, rest included
+AssertionError: expected [ 'spawn', 'spawn', 'spawn', …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:150:21
+    148|     const { seen, log, missing, player } = harness(5, 5, STORY);
+    149|     await player.start();
+    150|     expect(missing).toEqual([]);
+       |                     ^
+    151|     expect(seen.size).toBeGreaterThan(0);
+    152|     const expected = TWIN_SOUL_EVENT_TYPES.filter((t) => t !== 'strike…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 1: each asked shade has id, term, and kind only; captured() has no argument
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 2: each asked shade has id, term, and kind only; captured() has no argument
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 3: each asked shade has id, term, and kind only; captured() has no argument
+AssertionError: expected [ 'spawn', 'spawn', 'spawn', …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++   "spawn",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:172:21
+    170|     const { asked, capturedArgs, missing, player } = harness(seed, 2, …
+    171|     await player.start();
+    172|     expect(missing).toEqual([]);
+       |                     ^
+    173|     expect(asked.length).toBeGreaterThan(0);
+    174|     for (const wave of asked) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  10:42:05
+   Duration  1.25s (transform 669ms, setup 0ms, import 934ms, tests 56ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

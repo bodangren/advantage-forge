@@ -2,7 +2,7 @@
 
 Status: chapel rebuild, 2026-12-03 (Phase 2 Green). Sources: the legacy files `paladinsTwinSoul*.ts`,
 the monorepo cartridge `paladins-twin-soul.ts`, and the picked look `out/a28-mockups/2-paladins-twin-soul-c2.png`.
-Track: `measure/tracks/game_paladins_twin_soul_rebuild_20261029/`.
+Track: `measure/archive/game_paladins_twin_soul_rebuild_20261029/`.
 
 ## 1. The legacy game
 

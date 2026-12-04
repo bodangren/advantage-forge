@@ -1,0 +1,11 @@
+Green PM report (2026-12-03)
+apk-release --check exit 0 (stale: bolt soul); --commit exit 0, no version change, 0 output files, nothing committed. monorepo-handoff refused exit 65: heavy-run: refused: PM rule 11-10 03:20: no local Primary Next build on this machine (tower)
+plan commit 246c34e0d5ec6a24aa9d0931e942263adc97181a; status line in green-pm-status-line.txt
+PM decision 12:45: monorepo-handoff run directly. Run 1 (--target apk3d-port): exit 1, "Error: no monorepo checkout at /home/daniebo/Desktop/forge-worktrees/reading-advantage-monorepo-3d". Run 2 (--monorepo /home/daniebo/Desktop/reading-advantage-monorepo): exit 1, "fatal: ambiguous argument 'apk3d-games-port': unknown revision or path not in the working tree." No apk3d branch exists in that checkout. Nothing written; task set to [b] deferred:advantage-pr.
+PM decision 13:40: handoff run with --monorepo /home/daniebo/Desktop/reading-advantage-monorepo --branch forge/filled-shelves-sync --target master --forge-commit c642d8f9: exit 0, wrote out/monorepo-sync/handoff-c642d8f9.md (copy in this folder). The embedded monorepo-sync --check printed a stack trace (monorepo-sync.ts:228). Task closed [x].
+Status line: see green-pm-status-line.txt
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+handoff: PM report sent. Handoff file out/monorepo-sync/handoff-c642d8f9.md. The embedded sync --check in the handoff failed with a stack trace; the monorepo session should rerun it.
+END_MEASURE_AGENT_RESULT

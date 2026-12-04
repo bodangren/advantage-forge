@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "91736c5c816b89ec06723ff0b3a2b4315e1cdfd7",
+  "audited_head_sha": "91736c5c816b89ec06723ff0b3a2b4315e1cdfd7",
+  "status": "fail",
+  "summary": "The avatar identity, soul separation, soul flight, and diver checks improve. The 3D paladin still stands partly inside the floor. The new frames show the defect.",
+  "blocking_findings": [
+    "F9 [Blocker] 3D floor placement (also C-F3): view/game.ts:165-171,257-272 sets the feet at y=0. The floor tiles in view/scene.ts:85-88 have scale 2 and a top at y=0.16 m (assets/floor.ts:8-9,28). Both new 3D frames show the paladin's head and torso but no legs. The corresponding 2D frame shows the whole figure. Use the actual walking surface for the actor and the ground projection. The floor test at views-fix1-capacity-3d.browser.test.ts:143-147 checks y=0 instead of the surface, and only rejects a bottom below that line. It cannot prove that the feet stand on the visible floor. This is a defect in the remediation and a wrong product result under the late-finding rule."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] Rendered extent: view2d/scene2d.ts:137-153,188-196 measures the content of one animation frame and reuses its fractions for every later frame. The 3D box at view/game.ts:211-216 measures an object box, not its visible pixels. The new frames prove this distinction matters (F9). The source checks at views-review-fix1.test.ts:87-105 do not detect stale frame bounds. Record the remaining test gap as debt.",
+    "F6 [Major] Browser budget: the latest views-3d-play-a file takes 198.95 s after a 241.11 s timeout on its first attempt. The Green run also took 189.11 s. Strategy section 15 rule 8 requires at most 150 s per file. The split reduces the other durations but does not close this finding. Record as test-runtime debt.",
+    "F10 [Nit] Revert pins for F7 and F8: the QC player now rejects a lost hook, premature results, and stuck busy state. The 3D mapping reads the live canvas rect. No test distinguishes the old QC termination logic or stage.size from the new code. The successful QC runs prove the happy path only. Add regression tests as debt.",
+    "F11 [Nit] Flight and capacity test gaps: the flight tests observe the first and settled soul positions but do not assert busy state or the HUD count during flight. The capacity pins test pairwise gaps but not every soul's containment at capacity. These are test improvements, not new observed product failures."
+  ],
+  "evidence": [
+    "HEAD at entry and after source inspection: 91736c5c816b89ec06723ff0b3a2b4315e1cdfd7. The phase base is d724661f709a38c3c4cb6f61661a340e045cd5e8. The role began at the immutable audit HEAD.",
+    "F1 fixed: view2d/game.ts:143-166 uses playerFigure from the avatar module. Piece2D uses the kit silhouette while loading and swaps the texture when ready. The missing-sheet fallback uses silhouetteCanvas. The avatar pin requires a knight launch and avatar request, and the fallback pin checks neutral-figure. Green records 2 passed; Red records 2 failed. A revert to the original renderer fails both pins.",
+    "F2 fixed for the measured capacity: both soulCenter functions use three columns and three rows on each side at 31 CSS px pitch, with a 26 px long-side target. Both 15-soul pins assert the exact count and pairwise minimum gap of 4 px. Red records overlapping boxes; Green records passing 2D and 3D capacity cases. The corrected projection also passes the 3D cases.",
+    "F3 fixed: both soulFreed implementations await flySoul. The soul starts at its captor, grows, holds, travels to its slot, and only then permits setTwins in view/driver.ts:124-129. The asking/playing flow prevents additional picks during playback and the next ask opens after settle. The flight pins fail at Red and pass at Green. The source order pin also fails on the exact driver revert.",
+    "F4 fixed by new pins: views-fix1-flight.browser.test.ts:124-161 polls the real diver id and compares its own pre-dive and settled boxes. The capacity files poll for an actual dive before resizing. The original V10 oracle is still weak, but the new case detects a diver that does not return. The fix1 flight log records 4 passed.",
+    "F5 partially fixed: the hook measures the live root and displayed scale. The 2D content bounds are still fixed at the first frame. The new floor defect shows that the projected 3D world box is not a proof of visible geometry.",
+    "F6 partially fixed: the original four files now have eight parts, with all 28 cases retained. Seven parts are below 150 s. The 3D play-a part is still above budget on multiple runs.",
+    "F7 code fixed: scripts/apk3d-shot.ts:775-803 checks the previous phase on results, rejects a missing hook before victory, and caps continuous busy time at 90 s. Both QC logs show three layouts with a wrong strike, a captor strike, results, diagnostics none, and errors none. No failing-path pin exists.",
+    "F8 code fixed: view/game.ts:155-158 reads stage.renderer.domElement.getBoundingClientRect. Both projections use the shared canvas origin as section 14 permits. No test proves the exact revert fails.",
+    "C8 changes only the story to a demo story when qc is off. The hook absence checks and positive shade-button count stay unchanged. C9 reads the fourth row of the matrix for w; this matches the row-major projection. The tolerance remains 2 px. Neither correction weakens its stated oracle.",
+    "Overlay relayout now includes the measured label, note, and meaning heights in the signature (view/overlay.ts:201-226). The signature changes on content height changes with no viewport change. The floorMargin only changes the desired screen position, not the world floor height.",
+    "Plan claims checked: green-fix1-unit.log records 280 passed; green-fix1-packs.log records 229 passed. green-fix1-tsc.log contains 53 labeled TS errors and no error in the owned paths. The per-file Green timings match the plan table. The C8/C9 summary and actual 3D-play-a retry logs match the plan. The first attempt did fail.",
+    "All eight hashes in frames-fix1/SHA256.txt verify. The new desktop 3D frame and phone 3D soul frame show the same missing legs. The paired phone 2D frame shows legs and shoes. This contradicts the plan's statement at line 800 that the paladin is whole on the floor.",
+    "Caller search: Piece2D has no caller outside view2d/game.ts. Both renderers and the existing driver tests consume TwinSoulPlayer. The exact phase diff changes no shared stage, factory, host, shared battle, or other named game code. No Measure orchestration, registry, or framework contract test changes occur in this phase.",
+    "No graph.db exists in this worktree. The audit used read-only caller searches instead of creating a graph outside the permitted artifacts. Build-graph checkpoint: no-report-warranted; no utility defect observed.",
+    "Independent unit reruns: views-review-fix1.test.ts 10 passed; driver.test.ts 7 passed. No browser rerun or source mutation was necessary to identify the recorded frame defect.",
+    "Late-finding recommendation F9: one-fix-round (wrong user-visible result in the 3D renderer and defect in the remediation). F10 and F11: tech-debt (test-only gaps). F5 and F6 remain nonblocking from the previous review.",
+    "The role gate exits 1 because the audit status is fail with F9 and the PM-report task is the one non-deferred incomplete task. HEAD remains 91736c5c816b89ec06723ff0b3a2b4315e1cdfd7; only the run directory is untracked."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat d724661f..91736c5c",
+    "git log --oneline 8153347b..HEAD; git diff --stat 8153347b..HEAD; git diff 8153347b..HEAD -- <remediation source paths>",
+    "git show 925a1d31 -- tests/games/paladins-twin-soul",
+    "git diff --check d724661f..91736c5c (exit 0)",
+    "git diff --name-only d724661f..91736c5c -- <shared kit, host, other games and Measure tooling paths> (empty)",
+    "rg -n <changed symbols, test rows and labeled log counts>",
+    "sha256sum -c SHA256.txt (frames-fix1, all eight OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 pnpm exec vitest run tests/games/paladins-twin-soul/views-review-fix1.test.ts --maxWorkers=1' (exit 0, 10 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 pnpm exec vitest run tests/games/paladins-twin-soul/driver.test.ts --maxWorkers=1' (exit 0, 7 passed)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-a --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-91736c5c.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-91736c5c.log (exit 1)",
+    "git rev-parse HEAD; git status --short (after gate)"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-91736c5c.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-91736c5c.log"
+  ],
+  "test_strategy_violations": [
+    "F6: the 3D play-a browser file exceeds the section 15 rule 8 time budget."
+  ],
+  "live_contract_violations": [
+    "F9: the 3D avatar stands partly inside the floor instead of on the walking surface."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The fix1 desktop and phone 3D frames show a partially buried avatar despite the soul and avatar identity fixes."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The capacity and flight pins fail against the original code, but the floor test projects the wrong ground plane at line 143."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff stays in the game, QC player, owned tests, and phase plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The test logs and eight frame hashes agree with the plan counts, but the whole-avatar claim conflicts with the images."}
+  ]
+}

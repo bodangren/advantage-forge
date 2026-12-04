@@ -1,0 +1,15 @@
+Command: rg -n -i "skeleton|mimic|dragon-fire|heroTurn|monster" src/games/paladins-twin-soul/core/*.ts
+Search exit code: 1 (1 means no match)
+
+Core imports:
+src/games/paladins-twin-soul/core/content.ts:import type { PracticeInput, VocabularyInput } from '../../../apk3d/contracts/index.js';
+src/games/paladins-twin-soul/core/content.ts:import type { Rng } from '../../../apk3d/sim/index.js';
+src/games/paladins-twin-soul/core/content.ts:import { SHADE_KINDS, type Shade, type TargetWord } from './types.js';
+src/games/paladins-twin-soul/core/evidence.ts:import {
+src/games/paladins-twin-soul/core/evidence.ts:import type { TwinSoulState } from './types.js';
+src/games/paladins-twin-soul/core/sim.ts:import { createRng, type Rng, type Simulation } from '../../../apk3d/sim/index.js';
+src/games/paladins-twin-soul/core/sim.ts:import { shadesOf, targetsOf, type TwinSoulInput } from './content.js';
+src/games/paladins-twin-soul/core/sim.ts:import type { TargetWord, TwinSoulCommand, TwinSoulEvent, TwinSoulState } from './types.js';
+
+Diff whitespace check:
+Exit code: 0

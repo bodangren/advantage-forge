@@ -1,0 +1,76 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+baseline_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe
+phase_base_sha: 4007148a8794c33992c218f84a2f99e6aacef6fe
+role_base_sha: 9c0b400e023665d3d66b8b8d044d7b4f69876772
+head_sha: c120235e7b24b42255a2a54e9427e23f7a9f1470
+commits:
+  - f823e87b test(games): add failing Paladin's Twin Soul chapel shooter rules tests (the five owned test files only)
+  - c120235e docs(measure): record the Paladin's Twin Soul Red evidence (plan.md only; Red task set to [x])
+files:
+  - tests/games/paladins-twin-soul/rules.test.ts
+  - tests/games/paladins-twin-soul/replay.test.ts
+  - tests/games/paladins-twin-soul/bot.test.ts
+  - tests/games/paladins-twin-soul/driver.test.ts
+  - tests/games/paladins-twin-soul/helpers.ts
+  - measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/red-vitest.log (untracked, like the other run logs)
+  - measure/runs/game_paladins_twin_soul_rebuild_20261029/red-tsc.log (untracked)
+production_source_changed: none (git diff 4007148a..HEAD -- src/games/paladins-twin-soul is empty)
+tests_run:
+  - id: RED_TEST_COMMAND
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'"
+    log: measure/runs/game_paladins_twin_soul_rebuild_20261029/red-vitest.log
+    exit: 1
+    summary: "Test Files  4 failed | 1 passed (5) | Tests  126 failed | 27 passed (153)"
+    red_failed: 126
+    red_passed: 27
+    lock_wait: under 600 s
+    failure_kind: every failure is an AssertionError; no suite failed to load; no TypeError
+  - id: TYPE_CHECK_COMMAND
+    command: "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'"
+    log: measure/runs/game_paladins_twin_soul_rebuild_20261029/red-tsc.log
+    exit: 2
+    total_errors: 88
+    owned_errors: 0
+    note: The baseline was 31. The rise of 57 comes from Red tests of other sessions. tests/games/castle-defense/ has 51 (track game_castle_defense_rebuild_20261029). tests/games/magic-defense/helpers.ts has 6 (track game_magic_defense_rebuild_20261029). The 31 baseline errors stay in the same asset files.
+failing_rows:
+  - T1 (9 tests): the state keys monster, monsterIndex, heroTurn exist; TWIN_SOUL_EVENT_TYPES lists monsterAppeared; MONSTER_KINDS is exported; start emits monsterAppeared; the mixed runs emit monster events
+  - T2 (3): a right strike gives soulFreed, heroStrike first, not boltFired, soulFreed, shadesScattered
+  - T3 (2): a wrong strike gives shadeFell, monsterStrike, not boltFired, shadeFaded, shadeDived
+  - T4 (36, assumption Q1): no shadeDived event; the place spread is 0; the lone captor has no dive
+  - T5 (6, assumption Q3): SHADE_KINDS is undefined; shades have no kind
+  - T6 (4 of 5, assumption Q2): the captor has no kind; the kind count per wave is 0
+  - T7 (2): no shadeDived in the attempt row; the wrong strike event list is old
+  - T8 (5 of 7, assumptions Q1 and Q3): the chaos runs hold 0 shadeDived; shades have no kind
+  - T9 (3 of 4): the driver calls spawn, heroStrike, monsterStrike, shadeFell (recorded in missing)
+  - T10 (3, assumption Q2): the ask payload shades have keys id and term, no kind
+  - T12 (1): the dive courage list is empty
+  - T13 (3 of 4): the first event of an accepted strike is shadeFell or soulFreed, not boltFired
+  - T14 (48 of 49): the bot run has 0 boltFired
+  - T15 (1): 55 core lines name a monster, a hero turn, or a monster kind
+pass_at_red:
+  - 5 kept content rows (targets, VocabularyInput, empty run, shadesOf, strike before start)
+  - T6 captor formation places (catches M24)
+  - T11 (14 tests; catches M35, M36)
+  - T13 rejected strike (catches M40, M42)
+  - T8 kept rows (2: target order, snapshot deep copy)
+  - T9 destroy row; T14 null row
+  - manifest.test.ts (2; not a Red path in Phase 1)
+assumptions:
+  - Q1 (T4, T8): a standing shade from a seeded draw dives after a wrong strike; the captor is in the draw; courage falls by 1; the diver returns to its place.
+  - Q2 (T6, T10): no view marks the captor before a right strike; the captor shares its kind with decoys.
+  - Q3 (T5, T8): shade kinds come from a balanced seeded order; a six-shade wave holds each kind twice.
+contract_for_green:
+  - Core names: the defaults of test-strategy.md section 5 (SHADE_KINDS, kind on Shade and ShadeShown, boltFired, shadeFaded, shadeDived).
+  - The waveShown shades keep wordId and gain kind. The driver ask payload gives each shade id, term, and kind only.
+  - Presentation methods (driver.test.ts header): ask, setCourage, setTwins, setPlace, captured(), bolt(shade), shadeFaded(shade), shadeDived(shade), soulFreed(shade, points, firstTry), scatter, rest, sfx, victory, settle. No spawn, setMonsterHp, heroStrike, monsterHit, monsterDefeated, monsterStrike.
+  - T15 reads every line of src/games/paladins-twin-soul/core/*.ts, comments included. The event order note in core/sim.ts must not use the words monster, skeleton, mimic, dragon-fire, or heroTurn.
+handoff: |
+  Green (OpenAI) implements the core, the bot, and the driver against these tests. Run GREEN_TEST_COMMAND; it must exit 0 with 153 tests or more.
+  Question for the orchestrator: the type check total is 88, above the baseline of 31, because of the Red tests of two other rebuild tracks. Options: (a) Green compares the total against 31 plus the errors of other sessions at that time and names their paths; (b) the orchestrator records a new baseline. Default: (a), as test-strategy section 3 allows.
+  Question for the orchestrator: the run logs stay untracked in measure/runs/, as for the other tracks. Default: keep them untracked.
+END_MEASURE_AGENT_RESULT

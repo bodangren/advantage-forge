@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "db1574ddbd21990ace62644d8648df382291bdd3",
+  "audited_head_sha": "db1574ddbd21990ace62644d8648df382291bdd3",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "pass",
+  "summary": "Both renderers display the same HUD text and accessible names as the previous UX pass. No raw catalog key appears. The retry interaction passes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "UX-F1 [Nit] Existing debt: HUD fractions need descriptive labels. The delta does not change their text or semantics.",
+    "UX-F2 [Nit] Existing debt: the mount transition needs visible and accessible progress. The delta does not change the mount flow."
+  ],
+  "evidence": [
+    "HEAD at entry is db1574ddbd21990ace62644d8648df382291bdd3. Read the delta, Phase 2 remediation record, prior UX result and previous accessibility snapshots.",
+    "Commit 22e4d47d passes the game-scoped catalog to ChapelOverlay. The overlay reads its hud scope. The only other delta paths are the plan records.",
+    "Ran each renderer in Chromium at 390x844 with touch and seed 7, on separate loopback servers. The 3D run used http://127.0.0.1:44585/ and the 2D run used http://127.0.0.1:37409/.",
+    "Both initial HUDs show 1/13, Courage followed by five hearts, and ✦ 0/13. Both courage accessible labels read Courage 5/5. The Story and Sound controls have the names Story and Sound, Sound on.",
+    "Both runs show the prompt Which shade holds this meaning? and the same Thai meaning as the previous run. The retry note is hidden before the strike.",
+    "A real touch on feeling is wrong in each renderer. Courage drops from 5 to 4. The accessible courage label reads Courage 4/5. The shade becomes disabled and Try another shade is visible.",
+    "Both new accessibility snapshots match their aea9451a wrong-strike snapshots byte for byte. The new screenshots show readable HUD text, the find label, retry note and Thai meaning. The full avatar clears the card.",
+    "Both runs report no diagnostic, page error or console error. Teardown reports renderer:null, game:false, phaserCanvas:false, paused:true. The process check shows no audit browser or server.",
+    "HEAD after the runs remains db1574ddbd21990ace62644d8648df382291bdd3. A concurrent unstaged edit appears in the adversarial browser test only; it does not change the audited product files.",
+    "The UX role gate exits 0 with the actual 3D demo URL. HEAD remains db1574ddbd21990ace62644d8648df382291bdd3 after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-status aea9451a..HEAD; git show --stat 22e4d47d; git diff aea9451a..HEAD -- src/games/paladins-twin-soul",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs three delta' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs phaser delta' (exit 0)",
+    "Read both screenshots and accessibility snapshots; git diff --no-index on each previous and current snapshot (no difference); git rev-parse HEAD; git status --short; ps -eo pid,ppid,args",
+    "PROJECT_DEV_URL=http://127.0.0.1:44585/ python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role ux-browser-review --track game_paladins_twin_soul_rebuild_20261029 --phase 'Phase 2: Views' --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-db1574dd.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-db1574dd.log (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-db1574dd.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-browser-db1574dd.log",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-aea9451a.mjs",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-db1574dd/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-db1574dd/three-wrong.png",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-db1574dd/phaser-wrong.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-db1574dd/three-wrong.ax.txt",
+      "measure/runs/game_paladins_twin_soul_rebuild_20261029/ux-db1574dd/phaser-wrong.ax.txt"
+    ],
+    "interactions": [
+      "3D touch: wrong feeling strike, courage 5 to 4, retry note visible, matching HUD labels and accessibility tree.",
+      "2D touch: wrong feeling strike, courage 5 to 4, retry note visible, matching HUD labels and accessibility tree."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+M37
+exit 1
+failed 3 passed 195
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts', 'tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > a rest never ends the run: after the rest the wave ends with the captor and the next wave is full
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > courage follows the dive events over two rests, and the state agrees with the last event
+tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+
+--- tail ---
+es/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > a rest never ends the run: after the rest the wave ends with the captor and the next wave is full
+AssertionError: expected 5 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 5
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:513:31
+    511|     const sim = started(15);
+    512|     for (let i = 0; i < 5; i++) wrongStrike(sim);
+    513|     expect(sim.state.courage).toBe(3);
+       |                               ^
+    514|     const events = strike(sim, captorOf(sim).id);
+    515|     expect(ofType(events, 'soulFreed')).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected [ { type: 'rest', courage: 5 } ] to deeply equal [ { type: 'rest', courage: 3 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "courage": 3,
++     "courage": 5,
+      "type": "rest",
+    },
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:435:33
+    433|     }
+    434|     expect(ofType(all, 'shadeDived').map((e) => e.courage)).toEqual([4…
+    435|     expect(ofType(all, 'rest')).toEqual([{ type: 'rest', courage: 3 }]…
+       |                                 ^
+    436|     expect(types(last)).toEqual(['boltFired', 'shadeFaded', 'shadeDive…
+    437|     expect(TUNING.restCourage).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

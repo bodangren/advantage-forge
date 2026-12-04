@@ -1,0 +1,43 @@
+M45
+exit 1
+failed 1 passed 197
+files ['tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.test.ts > T15 static guard > T15: no core file names a battle monster or the hero turn
+
+--- tail ---
+
+ RUN  v4.1.10 /tmp/opencode/pts-adv
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 184ms
+     × T15: no core file names a battle monster or the hero turn 14ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 197 passed (198)
+   Start at  15:04:05
+   Duration  4.20s (transform 653ms, setup 0ms, import 1.87s, tests 1.04s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T15 static guard > T15: no core file names a battle monster or the hero turn
+AssertionError: expected [ 'types.ts:8' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "types.ts:8",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:480:18
+    478|       });
+    479|     }
+    480|     expect(hits).toEqual([]);
+       |                  ^
+    481|   });
+    482| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,74 @@
+Mutation: M6
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -115,7 +115,7 @@
+       twins: state.twins,
+       points: TUNING.pointsPerSoul,
+     });
+-    events.push({ type: 'shadesScattered', shades: state.shades.filter((s) => s !== shade && !s.fallen).map((s) => s.id) });
++    events.push({ type: 'shadesScattered', shades: state.shades.filter((s) => true).map((s) => s.id) });
+     state.targetIndex += 1;
+     const next = currentTarget();
+     if (next) {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 2 failed) 207ms
+     × T2: the bolt frees the soul, the other shades scatter, and the next wave comes 15ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected [ Array(6) ] to deeply equal [ Array(5) ]
+
+- Expected
++ Received
+
+  [
+    "w1s1",
++   "w1s2",
+    "w1s3",
+    "w1s4",
+    "w1s5",
+    "w1s6",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:166:58
+    164|     expect(TUNING.pointsPerSoul).toBe(100);
+    165|     expect(ofType(events, 'soulFreed')[0]).toMatchObject({ shade: capt…
+    166|     expect(ofType(events, 'shadesScattered')[0]!.shades).toEqual(other…
+       |                                                          ^
+    167|     expect(sim.state.twins).toBe(1);
+    168|     expect(sim.state.score).toBe(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected [ Array(6) ] to not include 'w1s4'
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:184:27
+    182|     expect(types(events).slice(0, 3)).toEqual(['boltFired', 'soulFreed…
+    183|     const scattered: string[] = ofType(events, 'shadesScattered')[0]!.…
+    184|     expect(scattered).not.toContain(captor.id);
+       |                           ^
+    185|     expect(scattered).not.toContain(faded);
+    186|     expect(scattered).toHaveLength(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 86 passed (88)
+   Start at  10:40:11
+   Duration  1.31s (transform 508ms, setup 0ms, import 761ms, tests 207ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

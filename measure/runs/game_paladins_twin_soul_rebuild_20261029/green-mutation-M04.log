@@ -1,0 +1,104 @@
+Mutation: M4
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -75,7 +75,7 @@
+   const start = (): TwinSoulEvent[] => {
+     if (state.started) return [];
+     state.started = true;
+-    return waveEvents();
++    return [{ type: 'monsterAppeared', kind: 'skeleton' } as never, ...waveEvents()];
+   };
+ 
+   const dive = (events: TwinSoulEvent[]): void => {
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 5 failed) 330ms
+     × T1: start shows the wave and the capture only (no monster enters) 16ms
+     × T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event 8ms
+     × T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event 4ms
+     × T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event 9ms
+     × T15: no core file names a battle monster or the hero turn 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1: start shows the wave and the capture only (no monster enters)
+AssertionError: expected [ Array(3) ] to deeply equal [ 'waveShown', 'captured' ]
+
+- Expected
++ Received
+
+  [
++   "monsterAppeared",
+    "waveShown",
+    "captured",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:136:27
+    134|     const sim = create(2);
+    135|     const events = send(sim, { type: 'start' });
+    136|     expect(types(events)).toEqual(['waveShown', 'captured']);
+       |                           ^
+    137|     const wave = ofType(events, 'waveShown')[0]!;
+    138|     expect(wave.shades.map((x: Ev) => x.id)).toEqual(sim.state.shades.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event
+AssertionError: expected [ { type: 'monsterAppeared', …(1) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:151:69
+    149|     expect(strikes.some((s) => s.valid && !s.events.some((e) => e.type…
+    150|     expect(ofType(events, 'soulFreed').length).toBe(sim.state.targetCo…
+    151|     for (const type of MONSTER_EVENTS) expect(ofType(events, type)).to…
+       |                                                                     ^
+    152|     for (const e of events) expect(TWIN_SOUL_EVENT_TYPES).toContain(e.…
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T15 static guard > T15: no core file names a battle monster or the hero turn
+AssertionError: expected [ 'sim.ts:78' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sim.ts:78",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:480:18
+    478|       });
+    479|     }
+    480|     expect(hits).toEqual([]);
+       |                  ^
+    481|   });
+    482| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 83 passed (88)
+   Start at  10:40:06
+   Duration  1.42s (transform 417ms, setup 0ms, import 694ms, tests 330ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

@@ -1,0 +1,262 @@
+Mutation: M12
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -82,7 +82,7 @@
+     const standing = state.shades.filter((s) => !s.fallen);
+     const diver = rng.pick(standing);
+     state.courage = Math.max(0, state.courage - 1);
+-    events.push({ type: 'shadeDived', shade: diver.id, courage: state.courage });
++    // The dive event is omitted.
+     if (state.courage === 0) {
+       state.courage = TUNING.restCourage;
+       events.push({ type: 'rest', courage: state.courage });
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 41 failed) 201ms
+     × T3: the bolt fades a wrong shade, a shade dives, and courage falls by one 16ms
+     × T3: the faded shade stays out for the rest of the wave 2ms
+     × T4 Q1 seed 1: a standing shade dives, keeps its place, and stands again 3ms
+     × T4 Q1 seed 2: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 3: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 4: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 5: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 6: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 7: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 8: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 9: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 10: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 11: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 12: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 13: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 14: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 15: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 16: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 17: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 18: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 19: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 20: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 21: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 22: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 23: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 24: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 25: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 26: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 27: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 28: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 29: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 30: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1: over 30 seeds, the first diver takes 3 or more formation places 2ms
+     × T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone 0ms
+     × T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone 0ms
+     × T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone 0ms
+     × T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone 0ms
+     × T7: attempts count accepted strikes only; dives and rejected strikes do not count 1ms
+     × T7: one item per story word, parsed by the contract; speed is not used 2ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 41 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+AssertionError: expected [ 'boltFired', 'shadeFaded' ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
+    "shadeFaded",
+-   "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:218:27
+    216|     const wordId = shadesNow(sim).find((s) => s.id === shade)!.wordId;
+    217|     const events = strike(sim, shade);
+    218|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+       |                           ^
+    219|     expect(ofType(events, 'boltFired')[0]).toEqual({ type: 'boltFired'…
+    220|     expect(ofType(events, 'shadeFaded')[0]).toEqual({ type: 'shadeFade…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/41]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the faded shade stays out for the rest of the wave
+AssertionError: expected [ 'boltFired', 'shadeFaded' ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
+    "shadeFaded",
+-   "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:234:27
+    232|     strike(sim, first);
+    233|     const events = wrongStrike(sim);
+    234|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+       |                           ^
+    235|     expect(sim.state.shades.find((x) => x.id === first)!.fallen).toBe(…
+    236|     expect(sim.state.courage).toBe(TUNING.maxCourage - 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/41]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 1: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 6: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 7: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 8: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 9: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 10: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 11: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 12: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 13: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 14: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 15: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 16: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 17: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 18: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 19: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 20: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 21: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 22: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 23: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 24: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 25: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 26: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 27: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 28: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 29: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 30: a standing shade dives, keeps its place, and stands again
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:250:19
+    248|     const events = strike(sim, struck);
+    249|     const dives = ofType(events, 'shadeDived');
+    250|     expect(dives).toHaveLength(1);
+       |                   ^
+    251|     const diver: string = dives[0]!.shade;
+    252|     expect(diver).not.toBe(struck);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/41]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1: over 30 seeds, the first diver takes 3 or more formation places
+AssertionError: expected 0 to be greater than or equal to 3
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:267:25
+    265|     }
+    266|     places.delete(-1);
+    267|     expect(places.size).toBeGreaterThanOrEqual(3);
+       |                         ^
+    268|   });
+    269|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/41]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected undefined to be defined
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:286:20
+    284|       faded.add(struck);
+    285|       const dive = ofType(strike(sim, struck), 'shadeDived')[0];
+    286|       expect(dive).toBeDefined();
+       |                    ^
+    287|       expect(faded.has(dive!.shade)).toBe(false);
+    288|       divers.push(dive!.shade);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/41]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: attempts count accepted strikes only; dives and rejected strikes do not count
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:361:48
+    359|     const b = wrongStrike(sim);
+    360|     // Two dives happened in this wave; they must not count as attempt…
+    361|     expect(ofType([...a, ...b], 'shadeDived')).toHaveLength(2);
+       |                                                ^
+    362|     strike(sim, captorOf(sim).id);
+    363|     expect(sim.state.targets[0]).toMatchObject({ attempts: 3, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/41]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: one item per story word, parsed by the contract; speed is not used
+AssertionError: expected [ 'boltFired', 'shadeFaded' ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
+    "shadeFaded",
+-   "shadeDived",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:372:26
+    370|     send(sim, { type: 'start' });
+    371|     const wrong = wrongStrike(sim);
+    372|     expect(types(wrong)).toEqual(['boltFired', 'shadeFaded', 'shadeDiv…
+       |                          ^
+    373|     playToEnd(sim);
+    374|     const slow = evidenceOf(sim.state, STORY, 12, 9_999_999);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/41]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected [] to deeply equal [ 4, 3, 2, 1, +0 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+-   3,
+-   2,
+-   1,
+-   0,
+- ]
++ []
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:434:61
+    432|       all.push(...last);
+    433|     }
+    434|     expect(ofType(all, 'shadeDived').map((e) => e.courage)).toEqual([4…
+       |                                                             ^
+    435|     expect(ofType(all, 'rest')).toEqual([{ type: 'rest', courage: 3 }]…
+    436|     expect(types(last)).toEqual(['boltFired', 'shadeFaded', 'shadeDive…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/41]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  41 failed | 47 passed (88)
+   Start at  10:41:23
+   Duration  1.28s (transform 535ms, setup 0ms, import 759ms, tests 201ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

@@ -1,0 +1,129 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts (8 tests | 8 failed) 168037ms
+   ❯ V6: the 3D view meets the layout on the live DOM (1)
+     × walks every playable size on one mounted page 23158ms
+   ❯ V7: the 3D view survives resize and rotation chains (5)
+     × chain A: 390x844, 320x568, 390x844 keeps the wave 21969ms
+     × chain B: portrait, cover, portrait, wide, portrait keeps the wave 21521ms
+     × chain C: 1280x720 at 150, 1024x768, 800x480, 800x479 cover, 800x480 20961ms
+     × chain D: a resize during a bolt in flight and during a dive settles clean 20179ms
+     × chain E: text scale 100, 150, 100 keeps the wave 20704ms
+   ❯ V8: the 3D cover (2)
+     × boundary 800x479 shows the cover and 800x480 plays 20523ms
+     × the cover has a name, is inert, and a tap sends no command 18726ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V6: the 3D view meets the layout on the live DOM > walks every playable size on one mounted page
+AssertionError: the chapel scene hook is missing at case=320x568@100 renderer=three sizes=12 shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ checkPlaySize tests/games/paladins-twin-soul/views-zone.ts:339:20
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:78:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V7: the 3D view survives resize and rotation chains > chain A: 390x844, 320x568, 390x844 keeps the wave
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three chain=A step=0 shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:88:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V7: the 3D view survives resize and rotation chains > chain B: portrait, cover, portrait, wide, portrait keeps the wave
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three chain=B step=0 shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:109:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V7: the 3D view survives resize and rotation chains > chain C: 1280x720 at 150, 1024x768, 800x480, 800x479 cover, 800x480
+AssertionError: the chapel scene hook is missing at case=1280x720@150 renderer=three chain=C step=0 shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:149:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V7: the 3D view survives resize and rotation chains > chain D: a resize during a bolt in flight and during a dive settles clean
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three chain=D shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:186:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V7: the 3D view survives resize and rotation chains > chain E: text scale 100, 150, 100 keeps the wave
+AssertionError: the chapel scene hook is missing at case=390x844@100 renderer=three chain=E step=0 shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:211:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V8: the 3D cover > boundary 800x479 shows the cover and 800x480 plays
+AssertionError: the chapel scene hook is missing at case=800x480@100 renderer=three cover=boundary play shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:236:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts > V8: the 3D cover > the cover has a name, is inert, and a tap sends no command
+AssertionError: the chapel scene hook is missing at case=844x390@100 renderer=three cover=tap shades=n sizes=n: the game mounted without scene()
+ ❯ requireScene tests/games/paladins-twin-soul/views-zone.ts:117:16
+    115|       if (missingSince === 0) missingSince = Date.now();
+    116|       if (Date.now() - missingSince > 2_000) {
+    117|         expect.fail(`the chapel scene hook is missing at ${label}: the…
+       |                ^
+    118|       }
+    119|     } else {
+ ❯ tests/games/paladins-twin-soul/views-3d-layout.browser.test.ts:254:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  22:00:11
+   Duration  168.86s (tests 100%)
+

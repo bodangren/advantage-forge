@@ -1,0 +1,148 @@
+Mutation: M43
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/qc/bot.ts
++++ b/src/games/paladins-twin-soul/qc/bot.ts
+@@ -7,6 +7,6 @@
+ export function nextStrike(state: TwinSoulState): TwinSoulCommand | null {
+   if (state.phase !== 'playing' || !state.target) return null;
+   const targetId = state.target.itemId;
+-  const captor = state.shades.find((s) => s.wordId === targetId && !s.fallen);
++  const captor = state.shades.find((s) => (state.targets[state.targetIndex]!.attempts === 0 ? s.wordId !== targetId : s.wordId === targetId) && !s.fallen);
+   return captor ? { type: 'strike', shade: captor.id } : null;
+ }
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/bot.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts (49 tests | 48 failed) 116ms
+     × T14 pip-is-brave seed 1 helper false: victory, one bolt per word, no dive, no monster 28ms
+     × T14 pip-is-brave seed 1 helper true: victory, one bolt per word, no dive, no monster 4ms
+     × T14 pip-is-brave seed 2 helper false: victory, one bolt per word, no dive, no monster 3ms
+     × T14 pip-is-brave seed 2 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-is-brave seed 3 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-is-brave seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 1 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 2 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 3 helper false: victory, one bolt per word, no dive, no monster 3ms
+     × T14 squeaky-the-small-mouse seed 3 helper true: victory, one bolt per word, no dive, no monster 3ms
+     × T14 pip-and-the-red-car seed 1 helper false: victory, one bolt per word, no dive, no monster 3ms
+     × T14 pip-and-the-red-car seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-and-the-red-car seed 3 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 fun-day-at-the-beach seed 1 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 fun-day-at-the-beach seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 fun-day-at-the-beach seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 fun-day-at-the-beach seed 2 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 fun-day-at-the-beach seed 3 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 fun-day-at-the-beach seed 3 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pips-happy-night seed 1 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pips-happy-night seed 1 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pips-happy-night seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pips-happy-night seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pips-happy-night seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pips-happy-night seed 3 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 1 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 1 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 2 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 3 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 1 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 1 helper true: victory, one bolt per word, no dive, no monster 5ms
+     × T14 the-new-student seed 2 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 3 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 1 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 1 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 2 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 3 helper true: victory, one bolt per word, no dive, no monster 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 48 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 3 helper true: victory, one bolt per word, no dive, no monster
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:16:75
+     14|     const events = playToEnd(sim);
+     15|     expect(sim.state.phase).toBe('victory');
+     16|     expect(sim.state.targets.every((t) => t.solved && t.correctFirstTr…
+       |                                                                           ^
+     17|     // The bot strikes the captor only: one bolt per word and no dive.
+     18|     expect(ofType(events, 'boltFired')).toHaveLength(story.vocabulary.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/48]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  48 failed | 1 passed (49)
+   Start at  10:44:43
+   Duration  1.23s (transform 498ms, setup 0ms, import 740ms, tests 116ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

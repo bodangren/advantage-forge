@@ -1,0 +1,10 @@
+- button "bat" [disabled]
+- button "small"
+- button "floor"
+- button "bear"
+- button "hold"
+- button "balloon"
+- text: 1/12 Courage ❤❤❤❤♡ ✦ 0/12
+- button "Story": 📖
+- button "Sound, Sound on": 🔊
+- status: Which shade holds this meaning? Try another shade ถือ, จับ

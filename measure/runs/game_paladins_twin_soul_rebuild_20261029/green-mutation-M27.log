@@ -1,0 +1,100 @@
+Mutation: M27
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -103,7 +103,7 @@
+       dive(events);
+       return events;
+     }
+-    if (word.attempts === 1) word.correctFirstTry = true;
++    word.correctFirstTry = true;
+     word.solved = true;
+     state.twins += 1;
+     state.score += TUNING.pointsPerSoul;
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 3 failed) 229ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 15ms
+     × T7: attempts count accepted strikes only; dives and rejected strikes do not count 5ms
+     × T7: one item per story word, parsed by the contract; speed is not used 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:187:54
+    185|     expect(scattered).not.toContain(faded);
+    186|     expect(scattered).toHaveLength(4);
+    187|     expect(ofType(events, 'soulFreed')[0]!.firstTry).toBe(false);
+       |                                                      ^
+    188|     expect(sim.state.targets[0]).toMatchObject({ attempts: 2, correctF…
+    189|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: attempts count accepted strikes only; dives and rejected strikes do not count
+AssertionError: expected { id: 'w-comes-near', …(5) } to match object { attempts: 3, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "attempts": 3,
+-   "correctFirstTry": false,
++   "correctFirstTry": true,
+    "solved": true,
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:363:34
+    361|     expect(ofType([...a, ...b], 'shadeDived')).toHaveLength(2);
+    362|     strike(sim, captorOf(sim).id);
+    363|     expect(sim.state.targets[0]).toMatchObject({ attempts: 3, correctF…
+       |                                  ^
+    364|     strike(sim, captorOf(sim).id);
+    365|     expect(sim.state.targets[1]).toMatchObject({ attempts: 1, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: one item per story word, parsed by the contract; speed is not used
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:385:20
+    383|     expect({ ...slow, durationMs: 0 }).toEqual({ ...fast, durationMs: …
+    384|     const missed = slow.items.filter((i) => !i.correctFirstTry);
+    385|     expect(missed).toHaveLength(1);
+       |                    ^
+    386|     expect(missed[0]!.attempts).toBe(2);
+    387|     expect(slow.practice.length).toBe(missed.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 85 passed (88)
+   Start at  10:41:57
+   Duration  1.19s (transform 461ms, setup 0ms, import 699ms, tests 229ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

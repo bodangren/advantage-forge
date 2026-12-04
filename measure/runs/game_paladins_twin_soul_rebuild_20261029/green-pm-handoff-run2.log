@@ -1,0 +1,39 @@
+fatal: ambiguous argument 'apk3d-games-port': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: git log -n 2000 --format=%h%x09%s apk3d-games-port
+fatal: ambiguous argument 'apk3d-games-port': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at checkExecSyncError (node:child_process:942:11)
+    at execFileSync (node:child_process:978:15)
+    at git (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:378:54)
+    at syncLog (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:399:10)
+    at handoff (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:409:25)
+    at main (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:578:8)
+    at <anonymous> (/home/daniebo/Desktop/forge-worktrees/paladin-views/scripts/monorepo-handoff.ts:581:68)
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    "fatal: ambiguous argument 'apk3d-games-port': unknown revision or path not in the working tree.\n" +
+      "Use '--' to separate paths from revisions, like this:\n" +
+      "'git <command> [<revision>...] -- [<file>...]'\n"
+  ],
+  pid: 1565630,
+  stdout: '',
+  stderr: "fatal: ambiguous argument 'apk3d-games-port': unknown revision or path not in the working tree.\n" +
+    "Use '--' to separate paths from revisions, like this:\n" +
+    "'git <command> [<revision>...] -- [<file>...]'\n"
+}
+
+Node.js v24.19.0

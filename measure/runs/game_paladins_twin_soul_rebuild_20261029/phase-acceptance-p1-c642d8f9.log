@@ -1,0 +1,23 @@
+Phase 1 acceptance log for game_paladins_twin_soul_rebuild_20261029, audited HEAD c642d8f9.
+Verdict: pass. No blocking finding. Retry: none. Confidence: high.
+Phase base bc75ba0ab2b0a916e8838c734feb98f4d3d37e7d. Phase 1 ended at adversarial commit 569d6c68.
+HEAD c642d8f9139637381bc85bbf38d2585f20b060d5 confirmed before and after. 1e114727..HEAD holds only three plan.md commits (246c34e0, e2dd35f1, c642d8f9).
+Cross-track commits read: 1dcc1043 and 9440c572 (core/sim.ts: import merge; structuredClone to deepCopy, semantics preserved); 5b4f5110 (view2d/game.ts: one additive wireChibiSounds call).
+Gate rerun at HEAD through heavy-run.sh (HEAVY_MIN_AVAIL_MB=1500): tests/games/paladins-twin-soul excluding browser files exits 0 with 14 files and 297 passed. The six Phase 1 files alone exit 0 with 6 files and 202 passed (198 Phase 1 plus 4 Phase 2 manifest V2 rows). Five Red test files byte-identical since 569d6c68; only manifest.test.ts changed.
+T1-T15 rows present; bounded loops at rules.test.ts:195-203 and :275-280. M1-M45 all killed (Green r2, M9 unscoped on the full rules file). 23 adversarial mutations all killed; control and restored control exit 0.
+A5 holds: the closing-evidence claim (exit 0, 6 files, 198 tests) matches the adversarial result; the 198 to 202 delta is explained. A3/A4/A6/A7 do not apply (no framework surface in the Phase 1 diff).
+Closed: RA-PT-1, RA-PT-4 (cb6609a6, re-review 143e26f pass), ADV-PT-1/2/3 (569d6c68), RA-PT-2 and NB-3 (Phase 2 c1aa437a), NB-1 (PM task text names the event set and removed fields).
+Open debt: RA-PT-3 (doctor/registry/generator closeout items); NB-2/ADV-PT-4 (dispatch(null) throws TypeError at sim.ts:140, contract silent, pinned); ADV-PT-5 (types.ts:93-94 comment disagrees with the empty post-victory return, documentation-only).
+No process left behind; remaining Chrome and heavy processes belong to other sessions.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 1: Rules core
+commits: none
+tests_run: heavy-run.sh vitest run tests/games/paladins-twin-soul --exclude browser files => 14 files, 297 passed; six Phase 1 files alone => 6 files, 202 passed
+files_changed: measure/runs/game_paladins_twin_soul_rebuild_20261029/phase-acceptance-p1-c642d8f9.json and .log only
+plan_updates: none
+known_failures: none; open debts RA-PT-3, NB-2/ADV-PT-4, ADV-PT-5 recorded in JSON
+handoff: Phase 1 passes at c642d8f9. Prerequisite results (Review A r2, Review C, adversarial) all pass and still apply: later commits are plan-only, test-only manifest additions, or semantics-preserving cross-track changes. The PM report task stays deferred to advantage-pr by design.
+END_MEASURE_AGENT_RESULT

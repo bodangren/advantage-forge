@@ -1,0 +1,84 @@
+M42
+exit 1
+failed 23 passed 175
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts', 'tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV determinism > rejected commands, unknown types, and ticks draw no random number: the run is the same with and without them
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > 200 rejected commands in a row give 200 rejections and leave the state and the later events unchanged
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > 200 strikes on one faded shade give 200 rejections and do not cost courage or count a miss
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with NaN gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with __proto__ gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with a future wave gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with a missing shade field gives one strikeRejected
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with a negative number gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with a number gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with a real id in upper case gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with a real id with a leading space gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with a real id with a null byte gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an array with a real id gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an index past the end gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an object gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with an object that prints as a real id gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with constructor gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with null gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with the empty string gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with undefined gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > a strike with wave zero gives one strikeRejected and keeps the state
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > stale ids of a finished wave are rejected in every later wave
+tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing
+
+--- tail ---
+ded",
+      "wordId": "w-pets",
+    },
+    {
+-     "courage": 1,
++     "courage": 0,
+      "shade": "w13s5",
+      "type": "shadeDived",
++   },
++   {
++     "courage": 3,
++     "type": "rest",
+    },
+    {
+      "shade": "w13s1",
+      "type": "boltFired",
+    },
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:397:28
+    395|       expect(noisy.noiseOut.length).toBeGreaterThan(0);
+    396|       expect(noisy.noiseOut.every((e) => e.type === 'strikeRejected'))…
+    397|       expect(noisy.events).toEqual(quiet.events);
+       |                            ^
+    398|       expect(noisy.snapshot).toEqual(quiet.snapshot);
+    399|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 (pass at Red, catches M40 and M42): a rejected strike gives only strikeRejected and changes nothing
+AssertionError: expected { phase: 'playing', …(12) } to deeply equal { phase: 'playing', …(12) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "courage": 4,
++   "courage": 2,
+    "helper": false,
+    "maxCourage": 5,
+    "misses": 1,
+    "phase": "playing",
+    "score": 0,
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:464:28
+    462|     expect(types(strike(sim, shade))).toEqual(['strikeRejected']);
+    463|     expect(types(strike(sim, 'nope'))).toEqual(['strikeRejected']);
+    464|     expect(sim.snapshot()).toEqual(before);
+       |                            ^
+    465|   });
+    466| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+

@@ -1,0 +1,15 @@
+Isolated root: /tmp/opencode/paladin-p1-mutations
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+
+ Test Files  5 passed (5)
+      Tests  153 passed (153)
+   Start at  10:35:58
+   Duration  6.34s (transform 2.26s, setup 0ms, import 3.47s, tests 534ms, environment 1ms)
+
+
+Exit code: 0

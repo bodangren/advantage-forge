@@ -1,0 +1,55 @@
+Mutation: M7
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -120,7 +120,7 @@
+     const next = currentTarget();
+     if (next) {
+       state.target = { itemId: next.id, term: next.term, translation: next.translation };
+-      state.shades = shadesOf(state.targets, next.id, decoys, state.targetIndex + 1, rng);
++      state.shades = shadesOf(state.targets, next.id, decoys, 1, rng);
+       events.push(...waveEvents());
+     } else {
+       state.target = null;
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 235ms
+     × T2: the bolt frees the soul, the other shades scatter, and the next wave comes 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:170:67
+    168|     expect(sim.state.score).toBe(100);
+    169|     expect(sim.state.targetIndex).toBe(1);
+    170|     expect(sim.state.shades.every((s) => s.id.startsWith('w2s'))).toBe…
+       |                                                                   ^
+    171|     expect(ofType(events, 'waveShown')[0]!.shades.every((s: Ev) => s.i…
+    172|     expect(sim.state.targets[0]).toMatchObject({ attempts: 1, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 87 passed (88)
+   Start at  10:41:12
+   Duration  1.63s (transform 670ms, setup 0ms, import 978ms, tests 235ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

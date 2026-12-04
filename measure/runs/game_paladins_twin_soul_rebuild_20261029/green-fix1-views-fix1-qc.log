@@ -1,0 +1,48 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+ ❯ tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts (3 tests | 2 failed) 107569ms
+   ❯ fix1: the hooks stay absent without the QC opt-in (3)
+     × 3D mount without qc=1 has no test hook 34673ms
+     × 2D mount without qc=1 has no test hook 34805ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts > fix1: the hooks stay absent without the QC opt-in > 3D mount without qc=1 has no test hook
+TimeoutError: page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-story="pip-is-brave"]')
+
+ ❯ mountPaladin tests/games/paladins-twin-soul/browser-harness.ts:97:14
+     95|   const helper = page.locator('[data-helper]');
+     96|   if ((await helper.count()) > 0 && (await helper.isChecked())) await …
+     97|   await page.click(`[data-story="${story}"]`);
+       |              ^
+     98|   await page.click('[data-game="paladins-twin-soul"]');
+     99|   const read = page.locator('[data-read]');
+ ❯ tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts:51:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts > fix1: the hooks stay absent without the QC opt-in > 2D mount without qc=1 has no test hook
+TimeoutError: page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-story="pip-is-brave"]')
+
+ ❯ mountPaladin tests/games/paladins-twin-soul/browser-harness.ts:97:14
+     95|   const helper = page.locator('[data-helper]');
+     96|   if ((await helper.count()) > 0 && (await helper.isChecked())) await …
+     97|   await page.click(`[data-story="${story}"]`);
+       |              ^
+     98|   await page.click('[data-game="paladins-twin-soul"]');
+     99|   const read = page.locator('[data-read]');
+ ❯ tests/games/paladins-twin-soul/views-fix1-qc.browser.test.ts:66:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  03:13:25
+   Duration  107.97s (tests 100%)
+

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "db1574ddbd21990ace62644d8648df382291bdd3",
+  "audited_head_sha": "db1574ddbd21990ace62644d8648df382291bdd3",
+  "status": "fail",
+  "summary": "PA-1 preserves the production HUD strings and closes the catalog failure. PA-2 corrects the plan claims. However, PA-1 breaks two existing test callers of the changed constructor. This is a regression in the remediation, not a late finding on unchanged code.",
+  "blocking_findings": [
+    "F17 [Blocker] review-a: PA-1 changes OverlayOptions from t to i18n and unconditionally calls options.i18n.scope at overlay.ts:72. The two direct callers in views-stress.adversarial.browser.test.ts:158-162 and 256-260 still supply only t. Their local types conceal the mismatch. The first overlay probe now throws before its assertions. Update both test callers to pass the game-scoped i18n and verify the browser file. This is a defect introduced by the remediation in a changed contract, not a late test gap."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] Existing debt: the 2D frame fractions and 3D world boxes are not visible-pixel bounds. The new full-box test substitutes width for depth and covers three sizes at 100 percent. It does not prove the full extent for every avatar or text scale.",
+    "F6 [Major] Existing debt: three Green fix3 browser files exceed the 150 s budget in strategy section 15 rule 8. Layout-a takes 159.08 s, layout-b 160.82 s, and play-a 191.55 s.",
+    "F10 [Nit] Existing debt: no regression pin for the old QC termination logic or cached stage size.",
+    "F11 [Nit] Existing debt: flight busy-state and HUD count pins and full containment of each soul at capacity remain incomplete.",
+    "F13 [Major] Remaining late debt: the P2-M19 pin fails on elapsed time before its faded-state assertion. The corrected plan acknowledges this. The new P2-M23 confirmation proves the slot failure and the mapped-red count is now 19. The adversarial result retains older evidence sentences that need qualification.",
+    "F14 [Major] Existing late debt: the resize test can pass with a no-op final strike because two fallen shades exist before it. The dive test can skip the final geometry assertion if the canvas or projection is absent.",
+    "F15 [Major] Existing late debt: the crowded meaning test checks the recalculated cap rather than the rendered card height, overflow or tiling.",
+    "F16 [Nit] Existing late debt: the unit matrix skips cover outcomes without asserting a visited count. The QC test counts distinct expressions, not actual strike calls."
+  ],
+  "evidence": [
+    "HEAD at entry matches db1574ddbd21990ace62644d8648df382291bdd3. The exact phase diff from d724661f contains 85 files and passes git diff --check. The four-file delta contains the three production files and the plan.",
+    "The prior audits review-a-8e80aea8.json and review-a-aea9451a.json establish the unchanged production verdict and earlier debt. Read phase-acceptance-aea9451a.json and green-p2-pa1.log. PA-1 is the catalog scan regression and PA-2 is mutation record truth.",
+    "The 3D caller previously passed t from ctx.i18n.scope('hud').t and now passes ctx.i18n at view/game.ts:105,151. The 2D caller previously passed t from i18n.scope('hud').t and now passes i18n at view2d/game.ts:78-79,138. Its fallback creates the paladinsTwinSoul scope.",
+    "The host passes the game scope at src/host/main.ts:357; the manifest briefing key is paladinsTwinSoul.briefing at manifest.ts:63. The context contract at src/apk3d/contracts/i18n.ts:20-29 states the same scope rule.",
+    "The catalog implementation at src/apk3d/i18n/catalog.ts:79,98-114 joins scope segments and returns a closure for the full key. Both previous and new production paths therefore resolve the identical paladinsTwinSoul.hud prefix.",
+    "No translation key or parameter changed. The overlay uses story, sound, soundOn, soundOff, again, find, courage and twinCount at overlay.ts:86-133. Each exists at strings.en.ts:32-54. The remaining view-level t calls are unchanged, including progress. No catalog file changes in the delta.",
+    "The Magic Defense HUD uses the same local scope pattern at src/games/magic-defense/view/hud.ts:58. The independent i18n test run exits 0 with 12 passed, which confirms PA-1 closes the prior catalog scan failure.",
+    "The PA-1 plan counts match the individual logs: i18n 12, unit 297, shared 120, 3D play-b 3 in 76.00 s, 2D play-b 3 in 54.71 s. The tsc log has 53 anchored error lines and no owned error lines.",
+    "F17: the full caller search finds two production instantiations and two dynamic browser test instantiations. The test defines its own constructor type at lines 136-147 and 236-246 with the old t property. It supplies t at lines 159 and 257. No test file changes in 22e4d47d. The new constructor dereferences undefined i18n before creating the overlay. This is a deterministic source-level mismatch, not an observed browser run.",
+    "The two browser files cited by Green exercise the production callers, not the direct constructor probes. The catalog test scans source and the unit-only command excludes the broken browser file. None of those runs covers the missed callers.",
+    "The contract re-review scope treats defects in remediation lines as blocking. The late-finding stop rule does not classify them as new late findings. F17 is caused by the changed constructor itself. It does not establish a wrong student-visible HUD string.",
+    "PA-2: 2ad4922a changes the plan only. Plan lines 984-1009 match adversarial-2ad4922a.json: 19 distinct mapped-red IDs, M19 unproven at 2308 ms against 2000 ms, M23 proven at 349.19 px against 8 px. The raw logs /tmp/opencode/adv_p2_m19_pin.log:10-16 and adv_p2_m23_pin.log:10-16 confirm the exact assertions. Both collect three cases with one selected.",
+    "The corrected adversarial JSON at lines 18-19 and 46 explicitly distinguishes the two results. Its older lines 34 and 43-45 retain the original mutation and gate claims. The i18n failure was introduced during Phase 2, as the prior phase acceptance record establishes, not by the adversarial role.",
+    "No graph.db is present. The read-only caller search covers the only changed exported contract, OverlayOptions, and every ChapelOverlay instantiation. No other production caller or contract changed. The phase changes no Measure orchestration script, framework contract test or registry.",
+    "The role gate exits 1 on F17 and one non-deferred incomplete task. The open task is Send the report to the PM at plan.md:947. HEAD after the gate is still db1574ddbd21990ace62644d8648df382291bdd3. The tracked status and both tracked diff checks return no paths."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline aea9451a..db1574dd; git diff --stat aea9451a..db1574dd; git diff --stat d724661f..db1574dd; git status --short --untracked-files=no",
+    "git diff aea9451a..db1574dd; git diff --check d724661f..db1574dd; rg -n <ChapelOverlay and scope callers>; rg --files --hidden -g graph.db -g '!node_modules' -g '!.git' -g '!out'",
+    "Read prior acceptance, Green PA-1 summary, corrected adversarial JSON, raw confirmation logs, overlay source, catalog source and both browser constructor calls.",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/i18n.test.ts --maxWorkers=1' (exit 0, 12 passed)",
+    "rg -n <labeled Green test counts and durations>; rg -c '^[^ ].*error TS[0-9]+' green-pa1-tsc.log (53); rg -n '^(src|tests)/games/paladins-twin-soul/.*error TS' green-pa1-tsc.log (no match)",
+    "git show --stat 22e4d47d; git show --stat 2ad4922a; git diff aea9451a..db1574dd -- src/games/paladins-twin-soul/strings.en.ts tests (no paths)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role review-a --track game_paladins_twin_soul_rebuild_20261029 --phase \"Phase 2: Views\" --baseline d724661f709a38c3c4cb6f61661a340e045cd5e8 --result-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-db1574dd.json --log-file measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-db1574dd.log (exit 1, F17 and open PM-report task)",
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only; git diff --cached --name-only (after gate)"
+  ],
+  "changed_files": ["measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-db1574dd.json", "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-a-db1574dd.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Both production callers preserve the catalog prefix, and tests/apk3d/i18n.test.ts passes all 12 tests."},
+    {"axis": "test_meaning", "score": 2, "evidence": "The new constructor at overlay.ts:72 breaks the old direct browser probe at views-stress.adversarial.browser.test.ts:158."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "Commit 22e4d47d changes only the intended files but omits two callers of the changed contract."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The Green counts match the raw logs and the plan correction matches both confirmation assertions, but the stress file has no post-fix run."}
+  ]
+}

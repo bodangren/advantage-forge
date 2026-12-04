@@ -1,0 +1,49 @@
+M7
+exit 1
+failed 4 passed 194
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts', 'tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV hostile commands: a rejected event or the documented response, state unchanged > stale ids of a finished wave are rejected in every later wave
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > shade ids are unique in a whole run and every wave k uses the prefix wk
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the shade ids carry only the wave and the slot, in formation order, with no suffix
+tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+
+--- tail ---
+aladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > shade ids are unique in a whole run and every wave k uses the prefix wk
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:431:70
+    429|       wave += 1;
+    430|       const prefix = `w${wave}s`;
+    431|       expect(sim.state.shades.every((s) => s.id.startsWith(prefix))).t…
+       |                                                                      ^
+    432|       expect(sim.state.shades.map((s) => s.id)).toEqual(sim.state.shad…
+    433|       ids.push(...sim.state.shades.map((s) => s.id));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:170:67
+    168|     expect(sim.state.score).toBe(100);
+    169|     expect(sim.state.targetIndex).toBe(1);
+    170|     expect(sim.state.shades.every((s) => s.id.startsWith('w2s'))).toBe…
+       |                                                                   ^
+    171|     expect(ofType(events, 'waveShown')[0]!.shades.every((s: Ev) => s.i…
+    172|     expect(sim.state.targets[0]).toMatchObject({ attempts: 1, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

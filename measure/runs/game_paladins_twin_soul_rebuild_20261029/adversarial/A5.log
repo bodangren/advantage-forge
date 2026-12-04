@@ -1,0 +1,58 @@
+A5
+exit 1
+failed 2 passed 196
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts', 'tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > misses counts every wrong strike of the run, and nothing else
+tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the faded shade stays out for the rest of the wave
+
+--- tail ---
+ 1 failed) 240ms
+     × T3: the faded shade stays out for the rest of the wave 14ms
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 196 passed (198)
+   Start at  15:04:30
+   Duration  5.15s (transform 530ms, setup 0ms, import 2.13s, tests 1.30s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV rules that one existing row checks > misses counts every wrong strike of the run, and nothing else
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:470:34
+    468|         wrongStrike(sim);
+    469|         expected += 1;
+    470|         expect(sim.state.misses).toBe(expected);
+       |                                  ^
+    471|       }
+    472|       strike(sim, 'nope');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the faded shade stays out for the rest of the wave
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:237:30
+    235|     expect(sim.state.shades.find((x) => x.id === first)!.fallen).toBe(…
+    236|     expect(sim.state.courage).toBe(TUNING.maxCourage - 2);
+    237|     expect(sim.state.misses).toBe(2);
+       |                              ^
+    238|     expect(sim.state.targetIndex).toBe(0);
+    239|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

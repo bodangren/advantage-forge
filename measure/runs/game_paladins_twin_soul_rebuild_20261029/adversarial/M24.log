@@ -1,0 +1,46 @@
+M24
+exit 1
+failed 4 passed 194
+files ['tests/games/paladins-twin-soul/rules.adversarial.test.ts', 'tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > after a fade the captor is neither first nor last by rule: its place stays unpredictable
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the captor place in the payload is not the same place in every ask of a run (later waves too)
+tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > the captor takes at least four places and all three kinds in the first ask of 30 seeds
+tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 (pass at Red, catches M24): over 30 seeds, the captor takes 4 or more formation places
+
+--- tail ---
+r: expected 1 to be greater than or equal to 5
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:314:25
+    312|     }
+    313|     expect(asks).toBe(10 * STORY.vocabulary.length);
+    314|     expect(pooled.size).toBeGreaterThanOrEqual(5);
+       |                         ^
+    315|   });
+    316|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.adversarial.test.ts > ADV the ask payload of the driver tells nothing about the captor (Review C) > after a fade the captor is neither first nor last by rule: its place stays unpredictable
+AssertionError: expected 1 to be greater than or equal to 3
+ ❯ tests/games/paladins-twin-soul/rules.adversarial.test.ts:325:25
+    323|       places.add(retry!.captorIndex);
+    324|     }
+    325|     expect(places.size).toBeGreaterThanOrEqual(3);
+       |                         ^
+    326|   });
+    327|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 (pass at Red, catches M24): over 30 seeds, the captor takes 4 or more formation places
+AssertionError: expected 1 to be greater than or equal to 4
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:348:25
+    346|       return sim.state.shades.findIndex((s) => s.id === captorOf(sim).…
+    347|     }));
+    348|     expect(places.size).toBeGreaterThanOrEqual(4);
+       |                         ^
+    349|   });
+    350| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

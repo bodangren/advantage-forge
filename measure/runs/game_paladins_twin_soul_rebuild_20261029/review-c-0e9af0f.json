@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "phase_base_sha": "4007148a8794c33992c218f84a2f99e6aacef6fe",
+  "role_base_sha": "0e9af0f78f479a59ded2f85dbabea6c3116f01d8",
+  "audited_head_sha": "0e9af0f78f479a59ded2f85dbabea6c3116f01d8",
+  "audited_head": "0e9af0f78f479a59ded2f85dbabea6c3116f01d8",
+  "current_head_sha": "b53cab6358f43150b34481225c3ca486c5c7e6b7",
+  "audited_head_is_current": false,
+  "head_evidence": "git rev-parse HEAD returned b53cab63 during the audit. The audited head 0e9af0f7 is not the repo HEAD: other sessions added storytime and filled-shelves commits. git diff 0e9af0f7..HEAD over src/games/paladins-twin-soul is empty. The same diff over src/apk3d lists one file, src/apk3d/contracts/pack-versions.ts, which is outside Phase 1. git diff 9ffb1f8a..0e9af0f7 over src/games/paladins-twin-soul is also empty. The game source equals the source of the earlier Review C head 9ffb1f8a. Tests under tests/games/paladins-twin-soul changed after 0e9af0f7 (cb6609a6, 569d6c68). The gate ran on the working tree at HEAD and covers them.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md section 10 gives Review C the scope 'yes, short': the event names and payloads that the Phase 2 views read, no captor field in the ask payload, and no timer.",
+    "The Phase 1 diff changes core/types.ts (SHADE_KINDS, kind on Shade and ShadeShown, event renames), core/sim.ts, core/content.ts, core/index.ts, qc/bot.ts, view/driver.ts, view/game.ts, view/hud.ts, and view2d/game.ts.",
+    "spec.md FR-3 to FR-7 and FR-10 define the bolt, fade, dive, kind, and bot contract that these paths implement. FR-7 forbids a captor mark."
+  ],
+  "ux_applicability": "not_applicable: Phase 1 has no browser surface. No page was opened. Phase 2 owns the browser review.",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": { "accessibility_snapshots": [], "interactions": [], "screenshots": [] },
+  "summary": "Review C passes for Phase 1, API only. The gate run exited with 6 test files and 198 tests passed. SHADE_KINDS, kind on Shade and ShadeShown, and the events boltFired, shadeFaded, and shadeDived match the strategy. The ask payload holds id, term, and kind only, and captured() takes no argument. GameResults and the evidence shape are unchanged. Both old views compile against the new Presentation. The audited head is behind the repo HEAD, but the game source is identical. Five nonblocking notes go to Phase 2.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "NB-1 (Green, Phase 2 task 'Send the report to the PM'): the task names the Forge commit, the frames with SHA-256, and the handoff file, but not the changed TwinSoulEvent set (five types lost; boltFired, shadeFaded, shadeDived gained) or the removed state fields (monster, monsterIndex, heroTurn). Add one line to that task for the cartridge sync.",
+    "NB-2 (Green, Phase 2 task 'Run the QC bot in 3D and in 2D'): both QC hooks pass any value to sim.dispatch through a cast (view/game.ts:92, view2d/game.ts:168). A null command throws a TypeError at core/sim.ts:140 (command.type), not a rejected event. Same as ADV-PT-4. Risk is low.",
+    "NB-3 (Green, Phase 2 tasks 'Build the 3D view on the picked look' and 'Build the Phaser 2D view on the same core'): manifest.ts:12-26 and :41, strings.en.ts:32-38 (intro 'A new monster wakes up!', monsters, shadeFell), view/hud.ts:51 (label keys intro and shadeFell), and view2d/projection.gen.ts:4 still name the battle stage, the monsters, and background.monster-encounters. spec.md FR-11 to FR-13 assign them to Phase 2. Phase 1 keeps them by plan.",
+    "NB-4 (Green, Phase 2 task 'Run the QC bot in 3D and in 2D'): core/types.ts:93 says strikeRejected covers 'a command after the end', but core/sim.ts:139 and :144 return an empty list for a command after victory or before start. Correct the comment. Same as ADV-PT-5.",
+    "NB-5 (Green, Phase 2 tasks for the 3D and 2D views): the captor id is available outside the ask payload. The core events waveShown (wordId per shade) and captured (shade) carry it, and the QC hooks window.__apk3dGame (view/game.ts:71) and window.__apk3dView2d.state (view2d/game.ts:165) expose the state. The driver drops both events, and no Presentation method receives the captor, so Phase 1 leaks nothing. The Phase 2 views must read only the Presentation payload. The dive may pick the captor (Q1 default), so the dive animation must be the same for every shade."
+  ],
+  "evidence": [
+    "Gate: heavy-run.sh with vitest run tests/games/paladins-twin-soul --maxWorkers=1. The lock wait passed 600 s, then the tests ran. Output: Test Files 6 passed (6), Tests 198 passed (198), Duration 5.88s. No failure.",
+    "core/types.ts:8-10: SHADE_KINDS = ['specter', 'wraith', 'ghost'] and type ShadeKind. Shade (line 32) and ShadeShown (line 74) have kind: ShadeKind.",
+    "core/types.ts:77-95 and :100-111: ten events (waveShown, captured, boltFired, shadeFaded, shadeDived, rest, soulFreed, shadesScattered, strikeRejected, victory). TWIN_SOUL_EVENT_TYPES lists the same ten. No monster event remains.",
+    "core/sim.ts:9-13 event order note matches sim.ts:92-131: wrong = boltFired, shadeFaded, shadeDived, [rest]; right = boltFired, soulFreed, shadesScattered, then [waveShown, captured] or victory.",
+    "core/content.ts:44-45: kinds come from a balanced list shuffled by the run rng; the core has no Date, performance, Math.random, or timer.",
+    "view/driver.ts:88-92: the ask payload maps each standing shade to id, term, and kind only. driver.ts:119-121 calls p.captured() with no argument. driver.ts:122-123 plays bolt first, then shadeFaded and shadeDived in event order (:125-128, :140-143).",
+    "view/driver.ts:25-48 Presentation has bolt(shade), shadeFaded(shade), shadeDived(shade) and no monster method. Both view/game.ts:40-68 and view2d/game.ts:97-154 implement that exact set.",
+    "core/evidence.ts:23-65: one word item per attempted word with itemId, itemKind, label, attempts, correctFirstTry, solved. resultsOf returns evidence, GameResults from toGameResults, and outcome. The shape matches test-strategy.md section 7, changed contract 3.",
+    "qc/bot.ts:7-12: nextStrike reads state.target.itemId and strikes the standing shade with that wordId; it returns null when the phase is not playing.",
+    "src/games/paladins-twin-soul/index.ts:9: the cartridge keeps one createGame mount function and one createGameConfig, with the manifest, strings, and briefing. The driver reports once through complete(results, outcome, evidence). No APK shape changed.",
+    "A grep of src/games/paladins-twin-soul for shadeFell, skeleton, mimic, dragon, and monster finds hits only in manifest.ts, strings.en.ts, view/hud.ts, and view2d/projection.gen.ts (NB-3). The core folder has no hit.",
+    "Prior Review C at 9ffb1f8a (review-c-9ffb1f8.json, status pass) read the same game source. Its NB-1 to NB-3 repeat here as NB-1 to NB-3."
+  ],
+  "commands": [
+    "git rev-parse HEAD (b53cab63)",
+    "git diff --stat 0e9af0f78f HEAD -- src/games/paladins-twin-soul src/apk3d",
+    "git diff --stat 9ffb1f8a 0e9af0f78f -- src/games/paladins-twin-soul",
+    "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --maxWorkers=1' (6 files, 198 tests passed)",
+    "python3 -I -c (read fields of review-c-9ffb1f8.json)",
+    "read spec.md, plan.md, test-strategy.md, jr-green-0e9af0f.log, core/types.ts, core/sim.ts, core/content.ts, core/evidence.ts, qc/bot.ts, view/driver.ts, view/game.ts, view/hud.ts, view2d/game.ts, manifest.ts, index.ts"
+  ],
+  "changed_files": [
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-0e9af0f.json",
+    "measure/runs/game_paladins_twin_soul_rebuild_20261029/review-c-0e9af0f.log"
+  ],
+  "deviations": [
+    "The audited head 0e9af0f7 is not the repo HEAD (b53cab63). The Paladin source is identical at both. The audit used the working tree at HEAD for the gate.",
+    "The audit ran no type check, build, or browser. Phase 1 has no browser surface. The type-check evidence is the Green log (Total errors 31, Owned errors 0).",
+    "docs/apk-port.md has no text for this game, so the APK shape check used index.ts, the driver, and the evidence module.",
+    "The shell tool rejected the first background gate launches. The gate ran as a plain background command and its output stayed in the tool output file."
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": []
+}

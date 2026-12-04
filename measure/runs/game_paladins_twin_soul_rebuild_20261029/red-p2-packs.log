@@ -1,0 +1,61 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/paladin-views
+
+ ❯ tests/apk3d/pack-bindings.test.ts (60 tests | 2 failed) 48ms
+   ❯ V3: the chapel load contract (1)
+     × paladins-twin-soul loads the manifest models with hero:false and avatar-base listed 6ms
+   ❯ 3D editions (59)
+     × paladins-twin-soul: the manifest lists every model the game names 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/apk3d/pack-bindings.test.ts > V3: the chapel load contract > paladins-twin-soul loads the manifest models with hero:false and avatar-base listed
+AssertionError: labeled paladin load hero flag: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/apk3d/pack-bindings.test.ts:126:57
+    124|   it('paladins-twin-soul loads the manifest models with hero:false and…
+    125|     const load = GAME_LOADS['paladins-twin-soul']!;
+    126|     expect(load.hero, 'labeled paladin load hero flag').toBe(false);
+       |                                                         ^
+    127|     expect(load.models ?? [], 'labeled paladin load lists avatar-base'…
+    128|     const banned = ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/apk3d/pack-bindings.test.ts > 3D editions > paladins-twin-soul: the manifest lists every model the game names
+AssertionError: expected [ 'avatar-base', 'specter', …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "avatar-base",
++   "specter",
++   "wraith",
++   "ghost",
++   "stained-glass-window",
++ ]
+
+ ❯ tests/apk3d/pack-bindings.test.ts:148:84
+    146|     const heroes = load.hero ? HEROES : [];
+    147|     const wanted = new Set([...named, ...(load.models ?? []), ...heroe…
+    148|     expect([...wanted].filter((n) => !manifest.requiredModelBindings.i…
+       |                                                                                    ^
+    149|   });
+    150|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 116 passed (118)
+   Start at  22:11:07
+   Duration  1.06s (import 50%, transform 27%, tests 21%, worker 2%)
+

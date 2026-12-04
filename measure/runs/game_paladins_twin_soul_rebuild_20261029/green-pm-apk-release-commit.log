@@ -1,0 +1,93 @@
+heavy job: waiting for /home/daniebo/Desktop/primary-parity-progress/heavy.lock (held by pid 931382)
+
+$ git reset --hard -q
+
+$ git clean -fdq -- demo/public src
+
+$ git checkout -q --detach 1e114727edcee879ace3635647ec4ca8b55f1981
+
+$ node --import tsx scripts/apk-release.ts --inner --commit
+release at 1e114727
+3D and 2D: bolt soul
+2D only:   (none)
+
+$ node --import tsx scripts/apk2d-sprites.ts bolt soul
+sprites bolt                 fly  (5 s)
+sprites soul                 float  (4 s)
+
+$ node --import tsx scripts/demo-models.ts bolt soul
+prune: Removed types... Node (2)
+prune: Removed types... Accessor (21)
+prune: Removed types... Skin (1), Accessor (16)
+model  bolt               2704 ->   2234 tris     507 ->   126 KB
+prune: Removed types... Node (2)
+prune: Removed types... Accessor (21)
+prune: Removed types... Skin (1), Accessor (16)
+model  soul               3588 ->   2498 tris     204 ->    63 KB
+
+$ node --import tsx scripts/apk3d-models.ts
+same   bolt: rebuilt from c1aa437a with the same bytes; the pack keeps a4f6973d
+same   soul: rebuilt from c1aa437a with the same bytes; the pack keeps ec4371ca
+pack   heroes               6 files    3145 KB
+pack   dungeon-monsters     5 files    2038 KB
+pack   folk                10 files    3510 KB
+pack   potion-shop         24 files    2132 KB
+pack   library-furniture    1 files     175 KB
+pack   outdoor-props       13 files    1555 KB
+pack   mounts               1 files     498 KB
+pack   flight-land         10 files     893 KB
+pack   missile-defense      5 files    1297 KB
+pack   chapel               5 files     965 KB
+pack   sunken-vault        23 files    2463 KB
+game   monster-encounters  28 models  4.72 MB
+game   rpg-battle          28 models  4.72 MB
+game   paladins-twin-soul  14 models  2.21 MB
+game   village-guardian    21 models  4.39 MB
+game   archers-revenge     28 models  4.72 MB
+game   astral-mage         10 models  1.52 MB
+game   spellweavers-run    11 models  1.68 MB
+game   haunted-library     12 models  2.42 MB
+game   shadow-gate-dungeon  15 models  2.31 MB
+game   realm-carver        14 models  2.31 MB
+game   alchemists-synthesis  20 models  2.17 MB
+game   enchanted-library    9 models  1.49 MB
+game   gryphon-patrol      15 models  2.94 MB
+game   magic-defense        6 models  1.27 MB
+game   griffin-sky-joust    7 models  1.94 MB
+game   abyssal-well        13 models  2.54 MB
+game   rune-forge-chamber  13 models  1.66 MB
+game   dragon-rider         7 models  1.58 MB
+game   griffin-riders-escape  13 models  2.67 MB
+game   castle-defense      33 models  5.38 MB
+game   sorcerer-ziggurat    8 models  1.27 MB
+game   storm-castle-tower   9 models  1.37 MB
+game   potion-rush         33 models  5.70 MB
+game   dragon-flight       21 models  3.00 MB
+game   dungeon-liberator   19 models  3.96 MB
+game   devourer-slime      12 models  1.85 MB
+game   hero-vs-zombie      14 models  2.14 MB
+game   labyrinth            9 models  1.43 MB
+game   rune-match          28 models  4.72 MB
+wrote  11 packs; no version changed
+
+$ node --import tsx scripts/apk2d-pack.ts
+render bolt soul
+pack   primary-chibi-2d: unchanged at 1.5.1 (434 files, 20.11 MB)
+
+$ /home/daniebo/Desktop/forge-worktrees/advantage-forge-release/node_modules/.bin/vitest run tests/apk3d/budget.test.ts tests/apk3d/sprite-parity.test.ts tests/apk3d/pack-bindings.test.ts tests/apk3d/pack-loader.test.ts tests/apk3d/model-pack.test.ts manifest.test
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/advantage-forge-release
+
+
+ Test Files  26 passed (26)
+      Tests  338 passed (338)
+   Start at  11:10:42
+   Duration  8.02s (import 67%, transform 24%, tests 7%, worker 2%)
+
+     Import  336 modules were evaluated 432 times · 3.57s total, 67% of tracked time
+             ~793ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+
+release of 1e11472: rebuilt 2 3D models, rendered 0 more 2D models
+  0 changed output files in .

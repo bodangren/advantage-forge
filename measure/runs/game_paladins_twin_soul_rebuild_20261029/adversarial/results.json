@@ -1,0 +1,387 @@
+[
+  {
+    "label": "control",
+    "exit": 0,
+    "failed": 0,
+    "passed": 198,
+    "files": [],
+    "rows": 0,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/control.log"
+  },
+  {
+    "label": "M7",
+    "exit": 1,
+    "failed": 4,
+    "passed": 194,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 4,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M7.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M14",
+    "exit": 1,
+    "failed": 1,
+    "passed": 197,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 1,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M14.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": false,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M20",
+    "exit": 1,
+    "failed": 1,
+    "passed": 197,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 1,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M20.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": false,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M24",
+    "exit": 1,
+    "failed": 4,
+    "passed": 194,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 4,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M24.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M35",
+    "exit": 1,
+    "failed": 1,
+    "passed": 197,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 1,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M35.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": false,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M37",
+    "exit": 1,
+    "failed": 3,
+    "passed": 195,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 3,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M37.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M39",
+    "exit": 1,
+    "failed": 1,
+    "passed": 197,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 1,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M39.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": false,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M42",
+    "exit": 1,
+    "failed": 23,
+    "passed": 175,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 23,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M42.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "M45",
+    "exit": 1,
+    "failed": 1,
+    "passed": 197,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 1,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/M45.log",
+    "note": "Green set mutation that dies in one row only",
+    "adversarial_file_failed": false,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "A1",
+    "exit": 1,
+    "failed": 3,
+    "passed": 195,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 3,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A1.log",
+    "note": "wave ids repeat after wave 2",
+    "adversarial_file_failed": true,
+    "other_files_failed": []
+  },
+  {
+    "label": "A2",
+    "exit": 1,
+    "failed": 2,
+    "passed": 196,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 2,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A2.log",
+    "note": "a rejected strike draws a random number",
+    "adversarial_file_failed": true,
+    "other_files_failed": []
+  },
+  {
+    "label": "A3",
+    "exit": 1,
+    "failed": 3,
+    "passed": 195,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 3,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A3.log",
+    "note": "the rest event says 3 but the state stays at 0",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "A4",
+    "exit": 1,
+    "failed": 3,
+    "passed": 195,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 3,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A4.log",
+    "note": "the rest event says 3 but the state refills to 5",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "A5",
+    "exit": 1,
+    "failed": 2,
+    "passed": 196,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 2,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A5.log",
+    "note": "only the first wrong strike of a wave counts as a miss",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "A6",
+    "exit": 1,
+    "failed": 3,
+    "passed": 195,
+    "files": [
+      "tests/games/paladins-twin-soul/driver.test.ts",
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 3,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A6.log",
+    "note": "soulFreed.firstTry is always true",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/driver.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "A7",
+    "exit": 1,
+    "failed": 2,
+    "passed": 196,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 2,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A7.log",
+    "note": "shadeFaded.wordId is the target word",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "A8",
+    "exit": 1,
+    "failed": 1,
+    "passed": 197,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 1,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A8.log",
+    "note": "a soul freed after a retry gives no points to the score",
+    "adversarial_file_failed": true,
+    "other_files_failed": []
+  },
+  {
+    "label": "A9",
+    "exit": 1,
+    "failed": 2,
+    "passed": 196,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 2,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A9.log",
+    "note": "the shade id is matched after string coercion",
+    "adversarial_file_failed": true,
+    "other_files_failed": []
+  },
+  {
+    "label": "A10",
+    "exit": 1,
+    "failed": 24,
+    "passed": 174,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts",
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ],
+    "rows": 24,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A10.log",
+    "note": "a rejected strike counts as a miss",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/rules.test.ts"
+    ]
+  },
+  {
+    "label": "A11",
+    "exit": 1,
+    "failed": 1,
+    "passed": 197,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 1,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A11.log",
+    "note": "tick draws a random number",
+    "adversarial_file_failed": true,
+    "other_files_failed": []
+  },
+  {
+    "label": "A12",
+    "exit": 1,
+    "failed": 4,
+    "passed": 194,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 4,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A12.log",
+    "note": "the ask payload lists the captor first",
+    "adversarial_file_failed": true,
+    "other_files_failed": []
+  },
+  {
+    "label": "A13",
+    "exit": 1,
+    "failed": 2,
+    "passed": 196,
+    "files": [
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 2,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A13.log",
+    "note": "the captor shade id has a suffix",
+    "adversarial_file_failed": true,
+    "other_files_failed": []
+  },
+  {
+    "label": "A14",
+    "exit": 1,
+    "failed": 2,
+    "passed": 196,
+    "files": [
+      "tests/games/paladins-twin-soul/bot.test.ts",
+      "tests/games/paladins-twin-soul/rules.adversarial.test.ts"
+    ],
+    "rows": 2,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/A14.log",
+    "note": "a strike after the end gives strikeRejected instead of no event",
+    "adversarial_file_failed": true,
+    "other_files_failed": [
+      "tests/games/paladins-twin-soul/bot.test.ts"
+    ]
+  },
+  {
+    "label": "restored-control",
+    "exit": 0,
+    "failed": 0,
+    "passed": 198,
+    "files": [],
+    "rows": 0,
+    "log": "measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial/restored-control.log"
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_paladins_twin_soul_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "phase_base_sha": "d724661f709a38c3c4cb6f61661a340e045cd5e8",
+  "role_base_sha": "8e80aea884981a9e03ecc739c8b38dd5bc889df8",
+  "audited_head_sha": "8e80aea884981a9e03ecc739c8b38dd5bc889df8",
+  "current_head_sha": "aea9451a37468a0d0a9f238cbae7eaac55cbb745",
+  "status": "pass",
+  "summary": "The Phase 2 mutation pass found no production defect. 28 of the 29 mutations of test-strategy.md section 17 ran, one at a time, on an isolated worktree at 8e80aea8. 18 mutations turned a mapped row red. 10 mutations stayed green: 8 named a weak mapped row and now have a new pin that turns red under the same mutation (views-qc.adversarial.test.ts and views-stress.adversarial.browser.test.ts, 2 new files, 8 new tests), and 2 cannot turn any row red because the product guards the same behaviour twice (the cover pointer and the game pause; the dive end position and the next refresh). Every new test passes at HEAD, and the whole game scope passes (29 files, 347 tests, exit 0). The role gate exits 1 on PROJECT_TESTS because 24 files outside the game scope fail; the four named files fail at the role base too, so the condition is pre-existing and belongs to other tracks. Two mutations of the strategy set need a human decision on the strategy text.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "[Nit] adversarial-testing: P2-M11 (computeLayout ignores the text scale) stayed green on V4, V6 and V7 because the HUD cap is checked with `<=`. Closed in this role: views-qc.adversarial.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M13 (the shade tag clips with an ellipsis) stayed green on V6 because the live row reads the tag font size only. Closed in this role: views-stress.adversarial.browser.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M17 (a shade button has no accessible name) stayed green on V9 and V11 because the row reads `aria-label ?? textContent`. Closed in this role: views-stress.adversarial.browser.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M19 (resume rebuilds the wave) stayed green on V7 and V8 because the row compares the shade ids only; a rebuilt wave keeps the ids but loses the faded state. Closed in this role: views-stress.adversarial.browser.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M23 (the shade actors are not re-placed on a refresh) stayed green on V7 because the zone rule only asks the projected content to lie inside the scene rect. Closed in this role: views-stress.adversarial.browser.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M25 (the term enters the DOM through innerHTML) stayed green on V11 because the demo stories hold plain words, so the innerHTML sink creates no element. Closed in this role: views-stress.adversarial.browser.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M26 (the QC player logs the wrong strike) stayed green on V13 because the row scans the player body for two throw calls and for the words wrong and captor. Closed in this role: views-qc.adversarial.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M27 (dispatch(null) throws a TypeError) stayed green on the V13 unit file because that file never calls dispatch; only the live V11 file does. Closed in this role: views-qc.adversarial.test.ts is red under the mutation.",
+    "[Nit] adversarial-testing: P2-M18 (the cover does not block the pointer) stayed green on V8 and is not a product defect. The cover takes the pointer and the game pauses under it (src/apk3d/factory/mount.ts apply()), so one guard can go without the behaviour changing. The V8 row still proves that a tap under the cover sends no command.",
+    "[Nit] adversarial-testing: P2-M21 (the diver stays at the paladin) stayed green on V10 and is not a product defect. The product restores the diver twice (the tween end and the final position copy) and the next refresh places the shades again. The V10 row compares the faded shade and never the diving shade; the new dive case in views-stress.adversarial.browser.test.ts pins the visible return of the diver.",
+    "[Nit] adversarial-testing: test-strategy.md section 17 needs a human decision on two mutations (P2-M18 and P2-M21). Each expects one row to turn red, but the product guards the behaviour twice, so no single mutation can turn a row red. The strategy should name the second guard or drop the two mutations. P2-M15 was skipped for a related reason: the 2D view resizes the Phaser buffer to the live canvas rect on every refresh, so the fault has no single-mutation form in this code."
+  ],
+  "evidence": [
+    "The isolated worktree /home/daniebo/Desktop/forge-worktrees/paladin-adv was created with `git worktree add --detach` at 8e80aea884981a9e03ecc739c8b38dd5bc889df8 and removed with `git worktree remove` plus `git worktree prune` at the end of the role. The main worktree was never mutated.",
+    "28 of the 29 mutations of test-strategy.md section 17 ran, one at a time, each on the isolated copy, each with the mutated file restored by `git checkout` after the run. Every run went through heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500. Browser files ran alone with `timeout -k 10 300` and `--maxWorkers=1`.",
+    "The full mutation table with the exit code and the seconds of every run is in measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial-8e80aea8-mutations.json (38 records, including the eight re-runs against the new pins).",
+    "18 mutations turned a mapped row red: P2-M1, P2-M2 (V1), P2-M3, P2-M4, P2-M5 (V2), P2-M6 (V3), P2-M7, P2-M8 (V5), P2-M9, P2-M10 (V4), P2-M12 (V6), P2-M14 (V9), P2-M16 (V9), P2-M20 (V10), P2-M22 (V10), P2-M27 (V11 live), P2-M28 (V14), P2-M29 (V12), P2-M24 (V15).",
+    "The 8 new pins turn red under their mutation: ADV-P2-M11 (0.90 s), ADV-P2-M26 (0.85 s), ADV-P2-M27 (0.85 s) on views-qc.adversarial.test.ts; ADV-P2-M25 (84.02 s), ADV-P2-M13 (75.66 s), ADV-P2-M19 (76.30 s), ADV-P2-M23 (75.58 s), ADV-P2-M17 (71.37 s) on views-stress.adversarial.browser.test.ts.",
+    "The unit-only gate at HEAD exits 0: 14 files passed, 297 tests passed, 3.10 s.",
+    "The two new files pass alone at HEAD: views-qc.adversarial.test.ts exits 0 with 5 tests in 0.80 s; views-stress.adversarial.browser.test.ts exits 0 with 3 tests in 82.23 s (under the 150 s file budget of section 15 rule 8).",
+    "The type check at HEAD reports 53 total errors, the section 19 baseline, and 0 errors in the owned files.",
+    "Prettier passes on each new or edited test file.",
+    "The commits hold test files only (b26db2c3) and the track plan (aea9451a). No file under src/, scripts/ or assets/ changed. measure/runs/ was not committed.",
+    "The plan task line is measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md line 966, closed with the test sha b26db2c3.",
+    "No stray Chromium or Vite process remains from this role: `ps -eo pid,args | grep -i paladin` returns nothing. The remaining Chromium processes belong to the advantage-mmorpg session.",
+    "The whole game scope passes at HEAD: `vitest run tests/games/paladins-twin-soul --maxWorkers=1` exits 0 with 29 test files and 347 tests in 1367.62 s. That run holds all 15 browser files, including the two new ones.",
+    "The role gate exits 1 on PROJECT_TESTS, not on this role's work. The first gate run hit the 3600 s timeout while the machine load was 24 on 12 cores. The second run with PROJECT_GATE_TIMEOUT_SECONDS=10800 finished the suite in 4032.79 s: 24 test files failed, 294 passed, 4 skipped. The named failures are outside the game scope (tests/apk3d/i18n.test.ts, tests/storytime-u2-specs.test.ts, tests/storytime-u2-family-words.test.ts, tests/mom-kim-sheet.adversarial-r3.test.ts).",
+    "Those four files fail at the role base 8e80aea8 too, before any commit of this role: the same four files in an isolated worktree at the role base give 4 failed files and 6 failed tests. The failures are pre-existing work of other tracks (storytime Muse renders, mom-kim sheets, the merged i18n catalog). This role changed test files under tests/games/paladins-twin-soul/ only, so it cannot cause them."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul --exclude \"**/*.browser.test.ts\" --maxWorkers=1' -> exit 0, 14 files, 297 tests, 3.10 s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --no-color --maxWorkers=1 tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts' -> exit 0, 3 tests, 82.23 s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node_modules/.bin/vitest run --no-color tests/games/paladins-twin-soul/views-qc.adversarial.test.ts' -> exit 0, 5 tests, 0.80 s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' -> exit 2, 53 total errors, 0 owned errors",
+    "python3 /tmp/opencode/adv_p2_runner.py <spec> -> 38 mutation runs on the isolated worktree, each through heavy-run.sh",
+    "git worktree add --detach /home/daniebo/Desktop/forge-worktrees/paladin-adv 8e80aea8 ... git worktree remove ... git worktree prune",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 3600 node_modules/.bin/vitest run --no-color tests/games/paladins-twin-soul --maxWorkers=1' -> exit 0, 29 files, 347 tests, 1367.62 s",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/paladin-views --role adversarial-testing --track game_paladins_twin_soul_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e80aea8 --result-file ... --log-file ... -> exit 1 on PROJECT_TESTS (24 files outside the game scope fail; the same four named files fail at the role base)"
+  ],
+  "changed_files": [
+    "tests/games/paladins-twin-soul/views-qc.adversarial.test.ts",
+    "tests/games/paladins-twin-soul/views-stress.adversarial.browser.test.ts",
+    "tests/games/paladins-twin-soul/views-browser-teardown.test.ts",
+    "measure/tracks/game_paladins_twin_soul_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "28 of 29 mutations ran on an isolated copy of 8e80aea8; 18 turned a mapped row red and 10 stayed green, and every one of the 8 actionable survivors now turns a new pin red (measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial-8e80aea8-mutations.json)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "P2-M11, P2-M13, P2-M17, P2-M19, P2-M23, P2-M25, P2-M26 and P2-M27 were green on the mapped rows and are red on tests/games/paladins-twin-soul/views-qc.adversarial.test.ts and views-stress.adversarial.browser.test.ts."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The commits b26db2c3 and aea9451a touch only tests/games/paladins-twin-soul/ and the track plan.md; `git show --stat` lists no file under src/, scripts/ or assets/."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every mutation run records its exit code and its seconds in measure/runs/game_paladins_twin_soul_rebuild_20261029/adversarial-8e80aea8-mutations.json, and plan.md line 966 lists the unit, browser and tsc commands with their exit codes and counts."
+    }
+  ]
+}

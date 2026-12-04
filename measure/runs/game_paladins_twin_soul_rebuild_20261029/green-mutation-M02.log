@@ -1,0 +1,133 @@
+Mutation: M2
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -105,6 +105,7 @@
+     }
+     if (word.attempts === 1) word.correctFirstTry = true;
+     word.solved = true;
++    events.push({ type: 'heroStrike', hero: 'knight', damage: 1 } as never);
+     state.twins += 1;
+     state.score += TUNING.pointsPerSoul;
+     events.push({
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 6 failed) 158ms
+     × T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event 15ms
+     × T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event 8ms
+     × T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event 2ms
+     × T2: the bolt frees the soul, the other shades scatter, and the next wave comes 3ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 1ms
+     × T2: the last right strike ends with victory, not a new wave 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event
+AssertionError: expected [ { type: 'heroStrike', …(2) }, …(12) ] to have a length of +0 but got 13
+
+- Expected
++ Received
+
+- 0
++ 13
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:151:69
+    149|     expect(strikes.some((s) => s.valid && !s.events.some((e) => e.type…
+    150|     expect(ofType(events, 'soulFreed').length).toBe(sim.state.targetCo…
+    151|     for (const type of MONSTER_EVENTS) expect(ofType(events, type)).to…
+       |                                                                     ^
+    152|     for (const e of events) expect(TWIN_SOUL_EVENT_TYPES).toContain(e.…
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected [ 'boltFired', 'heroStrike', …(4) ] to deeply equal [ 'boltFired', 'soulFreed', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "heroStrike",
+    "soulFreed",
+    "shadesScattered",
+    "waveShown",
+    "captured",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:163:27
+    161|     const others = shadesNow(sim).filter((s) => s.id !== captor.id && …
+    162|     const events = strike(sim, captor.id);
+    163|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+       |                           ^
+    164|     expect(TUNING.pointsPerSoul).toBe(100);
+    165|     expect(ofType(events, 'soulFreed')[0]).toMatchObject({ shade: capt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected [ 'boltFired', 'heroStrike', …(1) ] to deeply equal [ 'boltFired', 'soulFreed', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "heroStrike",
+    "soulFreed",
+-   "shadesScattered",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:182:39
+    180|     const captor = captorOf(sim);
+    181|     const events = strike(sim, captor.id);
+    182|     expect(types(events).slice(0, 3)).toEqual(['boltFired', 'soulFreed…
+       |                                       ^
+    183|     const scattered: string[] = ofType(events, 'shadesScattered')[0]!.…
+    184|     expect(scattered).not.toContain(captor.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the last right strike ends with victory, not a new wave
+AssertionError: expected [ 'boltFired', 'heroStrike', …(3) ] to deeply equal [ 'boltFired', 'soulFreed', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "boltFired",
++   "heroStrike",
+    "soulFreed",
+    "shadesScattered",
+    "victory",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:206:27
+    204|       );
+    205|     }
+    206|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+       |                           ^
+    207|     expect(last.state.twins).toBe(SHORT_STORY.vocabulary.length);
+    208|     expect(last.state.score).toBe(100 * SHORT_STORY.vocabulary.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 82 passed (88)
+   Start at  10:38:45
+   Duration  1.06s (transform 420ms, setup 0ms, import 664ms, tests 158ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

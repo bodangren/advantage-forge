@@ -1,0 +1,73 @@
+Mutation: M1
+Isolated root: /tmp/opencode/paladin-p1-mutations
+Diff:
+--- a/src/games/paladins-twin-soul/core/sim.ts
++++ b/src/games/paladins-twin-soul/core/sim.ts
+@@ -42,6 +42,7 @@
+   const state: TwinSoulState = {
+     phase: first ? 'playing' : 'victory',
+     helper: options.helper,
++    monster: null,
+     targets,
+     targetIndex: 0,
+     targetCount: targets.length,
+
+
+Attempt: 1
+Command: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/paladins-twin-soul/rules.test.ts --maxWorkers=1'
+
+ RUN  v4.1.10 /tmp/opencode/paladin-p1-mutations
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 4 failed) 215ms
+     × T1 seed 1: the state has no monster, monsterIndex, or heroTurn key 13ms
+     × T1 seed 2: the state has no monster, monsterIndex, or heroTurn key 2ms
+     × T1 seed 3: the state has no monster, monsterIndex, or heroTurn key 1ms
+     × T15: no core file names a battle monster or the hero turn 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 1: the state has no monster, monsterIndex, or heroTurn key
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 2: the state has no monster, monsterIndex, or heroTurn key
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 3: the state has no monster, monsterIndex, or heroTurn key
+AssertionError: expected [ 'phase', 'helper', 'monster', …(11) ] to not include 'monster'
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:115:22
+    113|   it.each([1, 2, 3])('T1 seed %i: the state has no monster, monsterInd…
+    114|     const keys = Object.keys(create(seed).state);
+    115|     expect(keys).not.toContain('monster');
+       |                      ^
+    116|     expect(keys).not.toContain('monsterIndex');
+    117|     expect(keys).not.toContain('heroTurn');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T15 static guard > T15: no core file names a battle monster or the hero turn
+AssertionError: expected [ 'sim.ts:45' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sim.ts:45",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:480:18
+    478|       });
+    479|     }
+    480|     expect(hits).toEqual([]);
+       |                  ^
+    481|   });
+    482| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 84 passed (88)
+   Start at  10:36:46
+   Duration  1.12s (transform 454ms, setup 0ms, import 683ms, tests 215ms, environment 0ms)
+
+
+Exit code: 1
+
+Restored: True

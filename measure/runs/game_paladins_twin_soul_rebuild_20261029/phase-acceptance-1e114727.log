@@ -1,0 +1,25 @@
+Acceptance audit passes. HEAD matches. The prerequisite checks, PA-2 record correction, catalog caller inspection and 22 frame hashes pass. The independent split project suite is complete.
+Part a finished after waiting for the heavy lock: 38 files, 117 passed suites, 574 passed tests, 2 pending tests, 0 failures. The catalog, budget, import and pack binding files pass.
+Part b finished: 150 files, 513 passed suites, 2375 passed tests, 0 failures. Part c1 has started.
+Part c1 finished with 11 failing files and 35 failing tests. All 11 have missing fixture or sibling runner paths outside the phase diff.
+Part c2 finished with 12 failing files and 20 failing tests. All 12 depend on missing Sprouts or Storytime render fixtures outside the phase diff.
+The four reports list 289 files, 3933 passed tests, 55 failed tests in 23 unrelated files, and 30 pending tests. Every failed file has a specific classification in the JSON. No base worktree was needed.
+The mechanical gate exited 1 solely on the intentionally open PM report task at plan.md:947. It did not run PROJECT_TESTS.
+The final HEAD remains 1e114727edcee879ace3635647ec4ca8b55f1981. Both tracked diff checks are clean. No suite or gate process remains.
+Part b must also exclude 17 Magic Defense files that launch Chromium but lack the .browser.test.ts suffix. Part c must exclude render-options.adversarial.test.ts for the same reason. These extra exclusions follow the absolute no-browser rule.
+Part c path inventory (all names below end in .test.ts, under tests/ unless otherwise stated):
+c1: arrival-framing, asset, audio-budget, audio-event-map.adversarial, audio-event-map, audio-handoff.adversarial-r2, audio-handoff.adversarial, audio-handoff, audit-gate.adversarial, audit-gate, cast-isolation, clip-check, cover-placement-check, cutout, equip, flame-lights, grounding, key-light, mom-kim-sheet.adversarial-r2, mom-kim-sheet.adversarial-r3, mom-kim-sheet.adversarial, mom-kim-sheet, motion, old-browser/adversarial-check-r2, old-browser/adversarial-check, old-browser/deep-copy, old-browser/index-math, part, phone-preset, preset-colour, primary-covers-muse, proportion-cast-options, quest-farmyard, quest-healer-clinic, quest-hero-home, quest-village-green, quest-world-hub, render-options.adversarial-r2, render-options.adversarial-r3, render-options, render-options.validation-r2, render-options.validation, rig.
+c2: sdf, sign-language, song-room-filter, song-still-hook, song-timeline, sound-set-lookup, sound-set-mp3, sound-set.adversarial-p2-r2, sound-set.adversarial-p2, sound-set.adversarial, sound-set, sprout-base, sprout-cast-panel, sprout-child-base, sprout-dad-kim, sprout-gesture-offset, sprout-gestures, sprout-grandma-kim, sprout-grandpa-kim, sprout-lily-kim, sprout-mom-kim, sprout-mom-kim.validation, sprout-tom-kim, storytime-book-pictures, storytime-card-adversarial, storytime-card-fixtures, storytime-card-guards, storytime-card-line-retry, storytime-card-specs, storytime-cover-guards, storytime-cover-judge-copy, storytime-cover-specs, storytime-faces-r2-guards, storytime-family-word-delivery, storytime-family-word-judge, storytime-family-word-specs, storytime-handwash, storytime-judge-batch, storytime-kindergarten, storytime-l2u2-audit-fix, storytime-line-art-pass, storytime-muse-attempts, storytime-muse-delivery-adversarial, storytime-muse-delivery, storytime-picture-rows, storytime-school-health, storytime-school-street, storytime-sky-set, storytime-stage-check, storytime-u2-delivery, storytime-u2-extra-try, storytime-u2-family-words, storytime-u2-guards, storytime-u2-judge-batch, storytime-u2-look1, storytime-u2-retry-delivery, storytime-u2-specs, variants.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: game_paladins_twin_soul_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: part a pass (574 tests); part b pass (2375 tests); c1 exit 1 (11 files, 35 failed tests); c2 exit 1 (12 files, 20 failed tests); all failures classified pre-existing
+files_changed: result JSON, log and four suite JSON reports
+plan_updates: none
+known_failures: 23 unrelated fixture or runner failures; PM report task remains open by design
+handoff: Product acceptance passes at 1e114727. The mechanical gate fails only on the PM report task, which follows acceptance by design. Complete that task, record the debt and proceed with closeout.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

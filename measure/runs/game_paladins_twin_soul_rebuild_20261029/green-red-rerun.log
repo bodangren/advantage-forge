@@ -1,0 +1,1148 @@
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 67 failed) 237ms
+     × T1 seed 1: the state has no monster, monsterIndex, or heroTurn key 9ms
+     × T1 seed 2: the state has no monster, monsterIndex, or heroTurn key 1ms
+     × T1 seed 3: the state has no monster, monsterIndex, or heroTurn key 1ms
+     × T1: TWIN_SOUL_EVENT_TYPES lists no monster event and lists the bolt, the fade, and the dive 1ms
+     × T1: the core exports no MONSTER_KINDS, monstersOf, or HEROES 1ms
+     × T1: start shows the wave and the capture only (no monster enters) 8ms
+     × T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event 5ms
+     × T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event 3ms
+     × T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event 11ms
+     × T2: the bolt frees the soul, the other shades scatter, and the next wave comes 3ms
+     × T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade 4ms
+     × T2: the last right strike ends with victory, not a new wave 2ms
+     × T3: the bolt fades a wrong shade, a shade dives, and courage falls by one 2ms
+     × T3: the faded shade stays out for the rest of the wave 2ms
+     × T4 Q1 seed 1: a standing shade dives, keeps its place, and stands again 2ms
+     × T4 Q1 seed 2: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 3: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 4: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 5: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 6: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 7: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 8: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 9: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 10: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 11: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 12: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 13: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 14: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 15: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 16: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 17: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 18: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 19: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 20: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 21: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 22: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 23: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 24: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 25: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 26: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 27: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 28: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 29: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1 seed 30: a standing shade dives, keeps its place, and stands again 1ms
+     × T4 Q1: over 30 seeds, the first diver takes 3 or more formation places 2ms
+     × T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone 1ms
+     × T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone 0ms
+     × T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone 4ms
+     × T5 Q3: SHADE_KINDS is specter, wraith, ghost 1ms
+     × T5 Q3 seed 1: every shade has a kind, and the state and waveShown agree by id 2ms
+     × T5 Q3 seed 2: every shade has a kind, and the state and waveShown agree by id 1ms
+     × T5 Q3 seed 3: every shade has a kind, and the state and waveShown agree by id 1ms
+     × T5 Q3: the same seed gives the same kinds; over 30 seeds the first-wave kinds differ 2ms
+     × T5 Q3: one run shows all three kinds 3ms
+     × T6 Q2: over 30 seeds, the captor kind takes all three values 2ms
+     × T6 Q2 seed 1: each kind appears twice in every six-shade wave 3ms
+     × T6 Q2 seed 2: each kind appears twice in every six-shade wave 2ms
+     × T6 Q2 seed 3: each kind appears twice in every six-shade wave 4ms
+     × T7: attempts count accepted strikes only; dives and rejected strikes do not count 1ms
+     × T7: one item per story word, parsed by the contract; speed is not used 1ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 6ms
+     × T13 seed 21: each accepted strike fires exactly one bolt first, at the struck shade 4ms
+     × T13 seed 22: each accepted strike fires exactly one bolt first, at the struck shade 3ms
+     × T13 seed 23: each accepted strike fires exactly one bolt first, at the struck shade 3ms
+     × T15: no core file names a battle monster or the hero turn 4ms
+ ❯ tests/games/paladins-twin-soul/bot.test.ts (49 tests | 48 failed) 109ms
+     × T14 pip-is-brave seed 1 helper false: victory, one bolt per word, no dive, no monster 19ms
+     × T14 pip-is-brave seed 1 helper true: victory, one bolt per word, no dive, no monster 3ms
+     × T14 pip-is-brave seed 2 helper false: victory, one bolt per word, no dive, no monster 3ms
+     × T14 pip-is-brave seed 2 helper true: victory, one bolt per word, no dive, no monster 3ms
+     × T14 pip-is-brave seed 3 helper false: victory, one bolt per word, no dive, no monster 3ms
+     × T14 pip-is-brave seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 1 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 2 helper true: victory, one bolt per word, no dive, no monster 5ms
+     × T14 squeaky-the-small-mouse seed 3 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 squeaky-the-small-mouse seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 1 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 2 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 3 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-and-the-red-car seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 fun-day-at-the-beach seed 1 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 fun-day-at-the-beach seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 fun-day-at-the-beach seed 2 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 fun-day-at-the-beach seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 fun-day-at-the-beach seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 fun-day-at-the-beach seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pips-happy-night seed 1 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pips-happy-night seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pips-happy-night seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pips-happy-night seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pips-happy-night seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pips-happy-night seed 3 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 1 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-sees-colors seed 1 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 pip-sees-colors seed 2 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 pip-sees-colors seed 3 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 1 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 1 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 2 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-new-student seed 3 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 the-new-student seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+     × T14 the-school-garden seed 1 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 1 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 2 helper false: victory, one bolt per word, no dive, no monster 2ms
+     × T14 the-school-garden seed 2 helper true: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 3 helper false: victory, one bolt per word, no dive, no monster 1ms
+     × T14 the-school-garden seed 3 helper true: victory, one bolt per word, no dive, no monster 2ms
+ ❯ tests/games/paladins-twin-soul/driver.test.ts (7 tests | 6 failed) 46ms
+     × T9: plays a whole run, asks once per wave, completes once, and calls no monster method 16ms
+     × T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less 10ms
+     × T9: a mixed run plays every core event type except strikeRejected, rest included 4ms
+     × T10 Q2 seed 1: each asked shade has id, term, and kind only; captured() has no argument 4ms
+     × T10 Q2 seed 2: each asked shade has id, term, and kind only; captured() has no argument 3ms
+     × T10 Q2 seed 3: each asked shade has id, term, and kind only; captured() has no argument 3ms
+ ❯ tests/games/paladins-twin-soul/replay.test.ts (7 tests | 5 failed) 31ms
+     × T8 Q3: the same seed gives the same shade kinds 11ms
+     × T8 Q1 chaos seed 5: same seed + same commands -> the same events, dives included 4ms
+     × T8 Q1 chaos seed 6: same seed + same commands -> the same events, dives included 2ms
+     × T8 Q1 chaos seed 7: same seed + same commands -> the same events, dives included 1ms
+     × T8 Q1: a recorded run with dives replays to the same snapshot 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 126 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-is-brave seed 3 helper true: victory, one bolt per word, no dive, no monster
+AssertionError: expected [] to have a length of 13 but got +0
+
+- Expected
++ Received
+
+- 13
++ 0
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:18:41
+     16|     expect(sim.state.targets.every((t) => t.solved && t.correctFirstTr…
+     17|     // The bot strikes the captor only: one bolt per word and no dive.
+     18|     expect(ofType(events, 'boltFired')).toHaveLength(story.vocabulary.…
+       |                                         ^
+     19|     expect(ofType(events, 'soulFreed')).toHaveLength(story.vocabulary.…
+     20|     expect(ofType(events, 'shadeDived')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 squeaky-the-small-mouse seed 3 helper true: victory, one bolt per word, no dive, no monster
+AssertionError: expected [] to have a length of 11 but got +0
+
+- Expected
++ Received
+
+- 11
++ 0
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:18:41
+     16|     expect(sim.state.targets.every((t) => t.solved && t.correctFirstTr…
+     17|     // The bot strikes the captor only: one bolt per word and no dive.
+     18|     expect(ofType(events, 'boltFired')).toHaveLength(story.vocabulary.…
+       |                                         ^
+     19|     expect(ofType(events, 'soulFreed')).toHaveLength(story.vocabulary.…
+     20|     expect(ofType(events, 'shadeDived')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-and-the-red-car seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pips-happy-night seed 3 helper true: victory, one bolt per word, no dive, no monster
+AssertionError: expected [] to have a length of 12 but got +0
+
+- Expected
++ Received
+
+- 12
++ 0
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:18:41
+     16|     expect(sim.state.targets.every((t) => t.solved && t.correctFirstTr…
+     17|     // The bot strikes the captor only: one bolt per word and no dive.
+     18|     expect(ofType(events, 'boltFired')).toHaveLength(story.vocabulary.…
+       |                                         ^
+     19|     expect(ofType(events, 'soulFreed')).toHaveLength(story.vocabulary.…
+     20|     expect(ofType(events, 'shadeDived')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 fun-day-at-the-beach seed 3 helper true: victory, one bolt per word, no dive, no monster
+AssertionError: expected [] to have a length of 10 but got +0
+
+- Expected
++ Received
+
+- 10
++ 0
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:18:41
+     16|     expect(sim.state.targets.every((t) => t.solved && t.correctFirstTr…
+     17|     // The bot strikes the captor only: one bolt per word and no dive.
+     18|     expect(ofType(events, 'boltFired')).toHaveLength(story.vocabulary.…
+       |                                         ^
+     19|     expect(ofType(events, 'soulFreed')).toHaveLength(story.vocabulary.…
+     20|     expect(ofType(events, 'shadeDived')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 pip-sees-colors seed 3 helper true: victory, one bolt per word, no dive, no monster
+AssertionError: expected [] to have a length of 15 but got +0
+
+- Expected
++ Received
+
+- 15
++ 0
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:18:41
+     16|     expect(sim.state.targets.every((t) => t.solved && t.correctFirstTr…
+     17|     // The bot strikes the captor only: one bolt per word and no dive.
+     18|     expect(ofType(events, 'boltFired')).toHaveLength(story.vocabulary.…
+       |                                         ^
+     19|     expect(ofType(events, 'soulFreed')).toHaveLength(story.vocabulary.…
+     20|     expect(ofType(events, 'shadeDived')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-new-student seed 3 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 1 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 1 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 2 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 2 helper true: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 3 helper false: victory, one bolt per word, no dive, no monster
+ FAIL  tests/games/paladins-twin-soul/bot.test.ts > T14 bot > T14 the-school-garden seed 3 helper true: victory, one bolt per word, no dive, no monster
+AssertionError: expected [] to have a length of 5 but got +0
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/games/paladins-twin-soul/bot.test.ts:18:41
+     16|     expect(sim.state.targets.every((t) => t.solved && t.correctFirstTr…
+     17|     // The bot strikes the captor only: one bolt per word and no dive.
+     18|     expect(ofType(events, 'boltFired')).toHaveLength(story.vocabulary.…
+       |                                         ^
+     19|     expect(ofType(events, 'soulFreed')).toHaveLength(story.vocabulary.…
+     20|     expect(ofType(events, 'shadeDived')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: plays a whole run, asks once per wave, completes once, and calls no monster method
+AssertionError: expected [ 'spawn', 'heroStrike', …(17) ] to not include 'spawn'
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:111:63
+    109|     const { sim, log, asked, missing, done, player } = harness(3);
+    110|     await player.start();
+    111|     for (const method of MONSTER_METHODS) expect(missing).not.toContai…
+       |                                                               ^
+    112|     expect(missing).toEqual([]);
+    113|     expect(player.finished).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a wrong strike plays the bolt, the fade, the dive, and courage 4; the next ask has one shade less
+AssertionError: expected [ 'spawn', 'shadeFell', …(19) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spawn",
++   "shadeFell",
++   "monsterStrike",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++   "spawn",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:130:21
+    128|     const { log, asked, missing, player } = harness(4, 1);
+    129|     await player.start();
+    130|     expect(missing).toEqual([]);
+       |                     ^
+    131|     const bolt = log.findIndex((l) => l.startsWith('bolt:'));
+    132|     const faded = log.findIndex((l) => l.startsWith('faded:'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T9 driver > T9: a mixed run plays every core event type except strikeRejected, rest included
+AssertionError: expected [ 'spawn', 'shadeFell', …(53) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spawn",
++   "shadeFell",
++   "monsterStrike",
++   "shadeFell",
++   "monsterStrike",
++   "shadeFell",
++   "monsterStrike",
++   "shadeFell",
++   "monsterStrike",
++   "shadeFell",
++   "monsterStrike",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++   "spawn",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++   "spawn",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:150:21
+    148|     const { seen, log, missing, player } = harness(5, 5, STORY);
+    149|     await player.start();
+    150|     expect(missing).toEqual([]);
+       |                     ^
+    151|     expect(seen.size).toBeGreaterThan(0);
+    152|     const expected = TWIN_SOUL_EVENT_TYPES.filter((t) => t !== 'strike…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 1: each asked shade has id, term, and kind only; captured() has no argument
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 2: each asked shade has id, term, and kind only; captured() has no argument
+ FAIL  tests/games/paladins-twin-soul/driver.test.ts > T10 no captor leak through the driver (assumption Q2) > T10 Q2 seed 3: each asked shade has id, term, and kind only; captured() has no argument
+AssertionError: expected [ 'spawn', 'shadeFell', …(47) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spawn",
++   "shadeFell",
++   "monsterStrike",
++   "shadeFell",
++   "monsterStrike",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++   "spawn",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++   "spawn",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "monsterHit",
++   "heroStrike",
++   "setMonsterHp",
++   "setMonsterHp",
++   "monsterDefeated",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/driver.test.ts:172:21
+    170|     const { asked, capturedArgs, missing, player } = harness(seed, 2, …
+    171|     await player.start();
+    172|     expect(missing).toEqual([]);
+       |                     ^
+    173|     expect(asked.length).toBeGreaterThan(0);
+    174|     for (const wave of asked) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q3: the same seed gives the same shade kinds
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/replay.test.ts:42:51
+     40|   it('T8 Q3: the same seed gives the same shade kinds', () => {
+     41|     const a = shadesNow(create(42)).map((s) => s.kind);
+     42|     expect(a.every((k) => typeof k === 'string')).toBe(true);
+       |                                                   ^
+     43|     expect(shadesNow(create(42)).map((s) => s.kind)).toEqual(a);
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q1 chaos seed 5: same seed + same commands -> the same events, dives included
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q1 chaos seed 6: same seed + same commands -> the same events, dives included
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q1 chaos seed 7: same seed + same commands -> the same events, dives included
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/games/paladins-twin-soul/replay.test.ts:50:44
+     48|     const b = chaosRun(create(7), chaosSeed);
+     49|     // The run must hold dives and bolts, so the dive draws enter the …
+     50|     expect(ofType(a, 'shadeDived').length).toBeGreaterThan(0);
+       |                                            ^
+     51|     expect(ofType(a, 'boltFired').length).toBeGreaterThan(0);
+     52|     expect(b).toEqual(a);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/replay.test.ts > T8 replay > T8 Q1: a recorded run with dives replays to the same snapshot
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/games/paladins-twin-soul/replay.test.ts:63:49
+     61|     expect(rec.state.targetIndex).toBeGreaterThan(3);
+     62|     expect(rec.commands.some((c) => c.command.type === 'strike' && c.c…
+     63|     expect(ofType(events, 'shadeDived').length).toBeGreaterThan(0);
+       |                                                 ^
+     64|     const replayed = rec.replay((s) => createTwinSoul(STORY, { seed: s…
+     65|     expect(replayed).toEqual(rec.snapshot());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 1: the state has no monster, monsterIndex, or heroTurn key
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 2: the state has no monster, monsterIndex, or heroTurn key
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 3: the state has no monster, monsterIndex, or heroTurn key
+AssertionError: expected [ 'phase', 'helper', 'targets', …(13) ] to not include 'monster'
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:115:22
+    113|   it.each([1, 2, 3])('T1 seed %i: the state has no monster, monsterInd…
+    114|     const keys = Object.keys(create(seed).state);
+    115|     expect(keys).not.toContain('monster');
+       |                      ^
+    116|     expect(keys).not.toContain('monsterIndex');
+    117|     expect(keys).not.toContain('heroTurn');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1: TWIN_SOUL_EVENT_TYPES lists no monster event and lists the bolt, the fade, and the dive
+AssertionError: expected [ 'monsterAppeared', …(11) ] to not include 'monsterAppeared'
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:121:74
+    119|
+    120|   it('T1: TWIN_SOUL_EVENT_TYPES lists no monster event and lists the b…
+    121|     for (const type of MONSTER_EVENTS) expect(TWIN_SOUL_EVENT_TYPES).n…
+       |                                                                          ^
+    122|     expect(TWIN_SOUL_EVENT_TYPES).not.toContain('shadeFell');
+    123|     for (const type of ['boltFired', 'shadeFaded', 'shadeDived']) expe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1: the core exports no MONSTER_KINDS, monstersOf, or HEROES
+AssertionError: expected [ 'isVocabularyInput', …(14) ] to not include 'MONSTER_KINDS'
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:128:23
+    126|   it('T1: the core exports no MONSTER_KINDS, monstersOf, or HEROES', (…
+    127|     const names = Object.keys(core);
+    128|     expect(names).not.toContain('MONSTER_KINDS');
+       |                       ^
+    129|     expect(names).not.toContain('monstersOf');
+    130|     expect(names).not.toContain('HEROES');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1: start shows the wave and the capture only (no monster enters)
+AssertionError: expected [ Array(3) ] to deeply equal [ 'waveShown', 'captured' ]
+
+- Expected
++ Received
+
+  [
++   "monsterAppeared",
+    "waveShown",
+    "captured",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:136:27
+    134|     const sim = create(2);
+    135|     const events = send(sim, { type: 'start' });
+    136|     expect(types(events)).toEqual(['waveShown', 'captured']);
+       |                           ^
+    137|     const wave = ofType(events, 'waveShown')[0]!;
+    138|     expect(wave.shades.map((x: Ev) => x.id)).toEqual(sim.state.shades.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 11: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 12: a mixed run (right, wrong, rejected) emits no monster event
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T1 no monster > T1 seed 13: a mixed run (right, wrong, rejected) emits no monster event
+AssertionError: expected [ …(3) ] to have a length of +0 but got 3
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:151:69
+    149|     expect(strikes.some((s) => s.valid && !s.events.some((e) => e.type…
+    150|     expect(ofType(events, 'soulFreed').length).toBe(sim.state.targetCo…
+    151|     for (const type of MONSTER_EVENTS) expect(ofType(events, type)).to…
+       |                                                                     ^
+    152|     for (const e of events) expect(TWIN_SOUL_EVENT_TYPES).toContain(e.…
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the bolt frees the soul, the other shades scatter, and the next wave comes
+AssertionError: expected [ 'soulFreed', 'heroStrike', …(3) ] to deeply equal [ 'boltFired', 'soulFreed', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "boltFired",
+    "soulFreed",
++   "heroStrike",
+    "shadesScattered",
+    "waveShown",
+    "captured",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:163:27
+    161|     const others = shadesNow(sim).filter((s) => s.id !== captor.id && …
+    162|     const events = strike(sim, captor.id);
+    163|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+       |                           ^
+    164|     expect(TUNING.pointsPerSoul).toBe(100);
+    165|     expect(ofType(events, 'soulFreed')[0]).toMatchObject({ shade: capt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: after a wrong strike, the scatter list holds neither the captor nor the faded shade
+AssertionError: expected 'shadeFell' to be 'boltFired' // Object.is equality
+
+Expected: "boltFired"
+Received: "shadeFell"
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:179:29
+    177|     const faded = wrongShade(sim)!;
+    178|     const wrong = wrongStrike(sim);
+    179|     expect(types(wrong)[0]).toBe('boltFired');
+       |                             ^
+    180|     const captor = captorOf(sim);
+    181|     const events = strike(sim, captor.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T2 right strike > T2: the last right strike ends with victory, not a new wave
+AssertionError: expected [ 'soulFreed', 'heroStrike', …(3) ] to deeply equal [ 'boltFired', 'soulFreed', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "boltFired",
+    "soulFreed",
++   "heroStrike",
+    "shadesScattered",
++   "monsterDefeated",
+    "victory",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:196:27
+    194|     let events: Ev[] = [];
+    195|     while (last.state.phase === 'playing') events = strike(last, capto…
+    196|     expect(types(events)).toEqual(['boltFired', 'soulFreed', 'shadesSc…
+       |                           ^
+    197|     expect(last.state.twins).toBe(SHORT_STORY.vocabulary.length);
+    198|     expect(last.state.score).toBe(100 * SHORT_STORY.vocabulary.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the bolt fades a wrong shade, a shade dives, and courage falls by one
+AssertionError: expected [ 'shadeFell', 'monsterStrike' ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "boltFired",
+-   "shadeFaded",
+-   "shadeDived",
++   "shadeFell",
++   "monsterStrike",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:208:27
+    206|     const wordId = shadesNow(sim).find((s) => s.id === shade)!.wordId;
+    207|     const events = strike(sim, shade);
+    208|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+       |                           ^
+    209|     expect(ofType(events, 'boltFired')[0]).toEqual({ type: 'boltFired'…
+    210|     expect(ofType(events, 'shadeFaded')[0]).toEqual({ type: 'shadeFade…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T3 wrong strike > T3: the faded shade stays out for the rest of the wave
+AssertionError: expected [ 'shadeFell', 'monsterStrike' ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "boltFired",
+-   "shadeFaded",
+-   "shadeDived",
++   "shadeFell",
++   "monsterStrike",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:224:27
+    222|     strike(sim, first);
+    223|     const events = wrongStrike(sim);
+    224|     expect(types(events)).toEqual(['boltFired', 'shadeFaded', 'shadeDi…
+       |                           ^
+    225|     expect(sim.state.shades.find((x) => x.id === first)!.fallen).toBe(…
+    226|     expect(sim.state.courage).toBe(TUNING.maxCourage - 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 1: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 6: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 7: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 8: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 9: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 10: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 11: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 12: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 13: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 14: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 15: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 16: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 17: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 18: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 19: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 20: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 21: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 22: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 23: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 24: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 25: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 26: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 27: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 28: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 29: a standing shade dives, keeps its place, and stands again
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 30: a standing shade dives, keeps its place, and stands again
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:240:19
+    238|     const events = strike(sim, struck);
+    239|     const dives = ofType(events, 'shadeDived');
+    240|     expect(dives).toHaveLength(1);
+       |                   ^
+    241|     const diver: string = dives[0]!.shade;
+    242|     expect(diver).not.toBe(struck);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1: over 30 seeds, the first diver takes 3 or more formation places
+AssertionError: expected 0 to be greater than or equal to 3
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:257:25
+    255|     }
+    256|     places.delete(-1);
+    257|     expect(places.size).toBeGreaterThanOrEqual(3);
+       |                         ^
+    258|   });
+    259|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 1: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 2: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 3: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 4: no faded shade dives, and the captor dives when it stands alone
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T4 the dive (assumption Q1: a seeded standing shade dives, the captor is in the draw) > T4 Q1 seed 5: no faded shade dives, and the captor dives when it stands alone
+AssertionError: expected undefined to be defined
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:269:20
+    267|       faded.add(struck);
+    268|       const dive = ofType(strike(sim, struck), 'shadeDived')[0];
+    269|       expect(dive).toBeDefined();
+       |                    ^
+    270|       expect(faded.has(dive!.shade)).toBe(false);
+    271|       divers.push(dive!.shade);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3: SHADE_KINDS is specter, wraith, ghost
+AssertionError: expected undefined to deeply equal [ 'specter', 'wraith', 'ghost' ]
+
+- Expected:
+[
+  "specter",
+  "wraith",
+  "ghost",
+]
+
++ Received:
+undefined
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:282:30
+    280| describe('T5 shade kinds (assumption Q3: a balanced seeded order)', ()…
+    281|   it('T5 Q3: SHADE_KINDS is specter, wraith, ghost', () => {
+    282|     expect(core.SHADE_KINDS).toEqual(KINDS);
+       |                              ^
+    283|   });
+    284|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3 seed 1: every shade has a kind, and the state and waveShown agree by id
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3 seed 2: every shade has a kind, and the state and waveShown agree by id
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3 seed 3: every shade has a kind, and the state and waveShown agree by id
+AssertionError: expected [ 'specter', 'wraith', 'ghost' ] to include undefined
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:290:21
+    288|     const shown: Ev[] = ofType(startEvents, 'waveShown')[0]!.shades;
+    289|     for (const s of shown) {
+    290|       expect(KINDS).toContain(s.kind);
+       |                     ^
+    291|       expect(fromState.get(s.id)).toBe(s.kind);
+    292|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3: the same seed gives the same kinds; over 30 seeds the first-wave kinds differ
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:299:66
+    297|     const kindsOf = (seed: number) => shadesNow(create(seed)).map((s) …
+    298|     expect(kindsOf(9)).toEqual(kindsOf(9));
+    299|     expect(kindsOf(9).every((k) => KINDS.includes(k as string))).toBe(…
+       |                                                                  ^
+    300|     const sequences = new Set(SEEDS.map((seed) => JSON.stringify(kinds…
+    301|     expect(sequences.size).toBeGreaterThan(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T5 shade kinds (assumption Q3: a balanced seeded order) > T5 Q3: one run shows all three kinds
+AssertionError: expected [ undefined ] to deeply equal [ 'ghost', 'specter', 'wraith' ]
+
+- Expected
++ Received
+
+  [
+-   "ghost",
+-   "specter",
+-   "wraith",
++   undefined,
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:307:31
+    305|     const events = playToEnd(create(2));
+    306|     const kinds = new Set(ofType(events, 'waveShown').flatMap((w) => w…
+    307|     expect([...kinds].sort()).toEqual([...KINDS].sort());
+       |                               ^
+    308|   });
+    309| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2: over 30 seeds, the captor kind takes all three values
+AssertionError: expected [ undefined ] to deeply equal [ 'ghost', 'specter', 'wraith' ]
+
+- Expected
++ Received
+
+  [
+-   "ghost",
+-   "specter",
+-   "wraith",
++   undefined,
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:314:31
+    312|   it('T6 Q2: over 30 seeds, the captor kind takes all three values', (…
+    313|     const kinds = new Set(SEEDS.map((seed) => captorOf(create(seed)).k…
+    314|     expect([...kinds].sort()).toEqual([...KINDS].sort());
+       |                               ^
+    315|   });
+    316|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 1: each kind appears twice in every six-shade wave
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 2: each kind appears twice in every six-shade wave
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T6 the captor looks like the other shades (FR-7, assumption Q2) > T6 Q2 seed 3: each kind appears twice in every six-shade wave
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:322:85
+    320|     expect(waves.length).toBe(STORY.vocabulary.length);
+    321|     for (const w of waves) {
+    322|       for (const kind of KINDS) expect(w.shades.filter((s: Ev) => s.ki…
+       |                                                                                     ^
+    323|     }
+    324|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: attempts count accepted strikes only; dives and rejected strikes do not count
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:344:48
+    342|     const b = wrongStrike(sim);
+    343|     // Two dives happened in this wave; they must not count as attempt…
+    344|     expect(ofType([...a, ...b], 'shadeDived')).toHaveLength(2);
+       |                                                ^
+    345|     strike(sim, captorOf(sim).id);
+    346|     expect(sim.state.targets[0]).toMatchObject({ attempts: 3, correctF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T7 evidence > T7: one item per story word, parsed by the contract; speed is not used
+AssertionError: expected [ 'shadeFell', 'monsterStrike' ] to deeply equal [ 'boltFired', 'shadeFaded', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "boltFired",
+-   "shadeFaded",
+-   "shadeDived",
++   "shadeFell",
++   "monsterStrike",
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:355:26
+    353|     send(sim, { type: 'start' });
+    354|     const wrong = wrongStrike(sim);
+    355|     expect(types(wrong)).toEqual(['boltFired', 'shadeFaded', 'shadeDiv…
+       |                          ^
+    356|     playToEnd(sim);
+    357|     const slow = evidenceOf(sim.state, STORY, 12, 9_999_999);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected [] to deeply equal [ 4, 3, 2, 1, +0 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+-   3,
+-   2,
+-   1,
+-   0,
+- ]
++ []
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:417:61
+    415|       all.push(...last);
+    416|     }
+    417|     expect(ofType(all, 'shadeDived').map((e) => e.courage)).toEqual([4…
+       |                                                             ^
+    418|     expect(ofType(all, 'rest')).toEqual([{ type: 'rest', courage: 3 }]…
+    419|     expect(types(last)).toEqual(['boltFired', 'shadeFaded', 'shadeDive…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 21: each accepted strike fires exactly one bolt first, at the struck shade
+AssertionError: expected { type: 'shadeFell', …(2) } to deeply equal { type: 'boltFired', shade: 'w1s1' }
+
+- Expected
++ Received
+
+  {
+    "shade": "w1s1",
+-   "type": "boltFired",
++   "type": "shadeFell",
++   "wordId": "w-comes-near",
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:435:27
+    433|     expect(accepted.length).toBeGreaterThan(0);
+    434|     for (const s of accepted) {
+    435|       expect(s.events[0]).toEqual({ type: 'boltFired', shade: s.shade …
+       |                           ^
+    436|       expect(ofType(s.events, 'boltFired')).toHaveLength(1);
+    437|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 22: each accepted strike fires exactly one bolt first, at the struck shade
+AssertionError: expected { type: 'shadeFell', …(2) } to deeply equal { type: 'boltFired', shade: 'w1s1' }
+
+- Expected
++ Received
+
+  {
+    "shade": "w1s1",
+-   "type": "boltFired",
++   "type": "shadeFell",
++   "wordId": "w-hand",
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:435:27
+    433|     expect(accepted.length).toBeGreaterThan(0);
+    434|     for (const s of accepted) {
+    435|       expect(s.events[0]).toEqual({ type: 'boltFired', shade: s.shade …
+       |                           ^
+    436|       expect(ofType(s.events, 'boltFired')).toHaveLength(1);
+    437|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T13 the holy bolt > T13 seed 23: each accepted strike fires exactly one bolt first, at the struck shade
+AssertionError: expected { type: 'shadeFell', …(2) } to deeply equal { type: 'boltFired', shade: 'w1s1' }
+
+- Expected
++ Received
+
+  {
+    "shade": "w1s1",
+-   "type": "boltFired",
++   "type": "shadeFell",
++   "wordId": "w-dark",
+  }
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:435:27
+    433|     expect(accepted.length).toBeGreaterThan(0);
+    434|     for (const s of accepted) {
+    435|       expect(s.events[0]).toEqual({ type: 'boltFired', shade: s.shade …
+       |                           ^
+    436|       expect(ofType(s.events, 'boltFired')).toHaveLength(1);
+    437|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/126]⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T15 static guard > T15: no core file names a battle monster or the hero turn
+AssertionError: expected [ 'content.ts:2', …(54) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "content.ts:2",
++   "content.ts:8",
++   "content.ts:31",
++   "content.ts:32",
++   "content.ts:35",
++   "content.ts:36",
++   "content.ts:38",
++   "content.ts:39",
++   "content.ts:40",
++   "content.ts:41",
++   "content.ts:44",
++   "index.ts:3",
++   "sim.ts:7",
++   "sim.ts:13",
++   "sim.ts:14",
++   "sim.ts:18",
++   "sim.ts:28",
++   "sim.ts:29",
++   "sim.ts:32",
++   "sim.ts:46",
++   "sim.ts:58",
++   "sim.ts:59",
++   "sim.ts:64",
++   "sim.ts:90",
++   "sim.ts:95",
++   "sim.ts:97",
++   "sim.ts:115",
++   "sim.ts:130",
++   "sim.ts:131",
++   "sim.ts:134",
++   "sim.ts:135",
++   "sim.ts:136",
++   "sim.ts:137",
++   "sim.ts:138",
++   "sim.ts:139",
++   "sim.ts:140",
++   "sim.ts:141",
++   "sim.ts:142",
++   "types.ts:7",
++   "types.ts:8",
++   "types.ts:10",
++   "types.ts:41",
++   "types.ts:42",
++   "types.ts:43",
++   "types.ts:60",
++   "types.ts:61",
++   "types.ts:69",
++   "types.ts:70",
++   "types.ts:78",
++   "types.ts:92",
++   "types.ts:99",
++   "types.ts:104",
++   "types.ts:115",
++   "types.ts:119",
++   "types.ts:123",
++ ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:463:18
+    461|       });
+    462|     }
+    463|     expect(hits).toEqual([]);
+       |                  ^
+    464|   });
+    465| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/126]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  126 failed | 27 passed (153)
+   Start at  12:39:29
+   Duration  3.87s (transform 701ms, setup 0ms, import 1.87s, tests 434ms, environment 1ms)
+

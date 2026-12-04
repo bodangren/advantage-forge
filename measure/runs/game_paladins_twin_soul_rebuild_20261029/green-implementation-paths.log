@@ -1,0 +1,9 @@
+src/games/paladins-twin-soul/core/content.ts
+src/games/paladins-twin-soul/core/index.ts
+src/games/paladins-twin-soul/core/sim.ts
+src/games/paladins-twin-soul/core/types.ts
+src/games/paladins-twin-soul/qc/bot.ts
+src/games/paladins-twin-soul/view/driver.ts
+src/games/paladins-twin-soul/view/game.ts
+src/games/paladins-twin-soul/view/hud.ts
+src/games/paladins-twin-soul/view2d/game.ts

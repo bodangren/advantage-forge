@@ -1,0 +1,49 @@
+M39
+exit 1
+failed 1 passed 197
+files ['tests/games/paladins-twin-soul/rules.test.ts']
+
+tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+
+--- tail ---
+
+ RUN  v4.1.10 /tmp/opencode/pts-adv
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts (88 tests | 1 failed) 192ms
+     × T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over 14ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 197 passed (198)
+   Start at  15:03:55
+   Duration  4.37s (transform 625ms, setup 0ms, import 2.00s, tests 1.07s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/paladins-twin-soul/rules.test.ts > T12 rest > T12: five wrong strikes give dive courage 4, 3, 2, 1, 0, then one rest with 3; no game over
+AssertionError: expected [ { type: 'rest', courage: 3 }, …(1) ] to deeply equal [ { type: 'rest', courage: 3 } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "courage": 3,
+      "type": "rest",
+    },
++   {
++     "courage": 3,
++     "type": "rest",
++   },
+  ]
+
+ ❯ tests/games/paladins-twin-soul/rules.test.ts:435:33
+    433|     }
+    434|     expect(ofType(all, 'shadeDived').map((e) => e.courage)).toEqual([4…
+    435|     expect(ofType(all, 'rest')).toEqual([{ type: 'rest', courage: 3 }]…
+       |                                 ^
+    436|     expect(types(last)).toEqual(['boltFired', 'shadeFaded', 'shadeDive…
+    437|     expect(TUNING.restCourage).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
