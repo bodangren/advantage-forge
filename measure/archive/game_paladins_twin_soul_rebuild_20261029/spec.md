@@ -42,7 +42,7 @@ Facts found in this tree on 2026-10-29:
   `background.monster-encounters` in `FILES_2D`.
 - The core holds a battle monster (`skeleton`, `mimic`, then `dragon-fire`). A monster falls after
   4 souls. The heroes strike the monster in turn, and the monster strikes after a wrong shade.
-- The old track is [game_paladins_twin_soul_20260928](../game_paladins_twin_soul_20260928/spec.md).
+- The old track is [game_paladins_twin_soul_20260928](../../tracks/game_paladins_twin_soul_20260928/spec.md).
   The old design is [game-paladins-twin-soul-3d.md](../../../docs/game-paladins-twin-soul-3d.md).
 
 ## The game after the rebuild

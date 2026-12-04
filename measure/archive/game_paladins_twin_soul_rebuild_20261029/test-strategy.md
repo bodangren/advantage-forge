@@ -453,7 +453,7 @@ one named row red. A mutation that fails no row is a finding. Never apply a muta
 | P2-M28 | A `monster` string stays in `strings.en.ts` | V14 |
 | P2-M29 | The view requests the `knight` model | V12 |
 
-P2-M18 and P2-M21 are accepted as double-guarded (debt TD-73, closeout 2026-12-04). P2-M18:
+P2-M18 and P2-M21 are accepted as double-guarded (debt TD-70, closeout 2026-12-04). P2-M18:
 the cover element takes the pointer and the game pauses under it (`apply()`); removing one
 guard leaves the behavior unchanged. P2-M21: the tween end and the final position copy both
 restore the diver, and the next refresh places the shades again. Neither needs a single-guard

@@ -14,7 +14,8 @@ pick due by 2026-10-31. This record replaces that gate.
 - Owned source path: `src/games/paladins-twin-soul/`.
 - Owned test path: `tests/games/paladins-twin-soul/`.
 - Owned design path: `docs/game-paladins-twin-soul-3d.md` (Phase 2).
-- Owned planning path: `measure/tracks/game_paladins_twin_soul_rebuild_20261029/`.
+- Owned planning path: this folder, `measure/archive/game_paladins_twin_soul_rebuild_20261029/` (moved from
+  `measure/tracks/` at the 2026-12-04 closeout).
 - Shared paths, owned only for the part of this game: `scripts/apk3d-shot.ts` (a QC player for this
   game), `src/apk3d/contracts/model-pack.ts` and `scripts/demo-models.ts` (the models of the look),
   and the 2D scripts `scripts/apk2d-sprites.ts`, `scripts/apk2d-bake.ts`, and
