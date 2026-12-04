@@ -12,7 +12,7 @@ import type { Place } from '../../scenes/chibi-quest.js';
 const ROOMS = new Set([
   'crypt', 'crystal-cave', 'labyrinth', 'mine', 'boss-arena', 'treasure-vault', 'catacombs', 'tomb',
   'sewer', 'ice-cave', 'lava-cave', 'mausoleum', 'prison', 'cave', 'underground-city',
-  'library', 'alchemy-lab', 'inn', 'arcane-sanctum', 'wizard-tower', 'throne-room', 'portal-chamber',
+  'library', 'alchemy-lab', 'inn', 'tavern', 'arcane-sanctum', 'wizard-tower', 'throne-room', 'portal-chamber',
   'apothecary', 'armory', 'temple', 'guild-hall', 'bakery', 'general-store', 'warehouse', 'school',
   'cathedral', 'archive', 'bank', 'bathhouse', 'courthouse', 'theater', 'classroom',
 ]);
