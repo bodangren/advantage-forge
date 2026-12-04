@@ -847,6 +847,29 @@ each focal object; T3 the count stays at or under 320.
   `map-review.browser.test.ts` alone exit 0, 11 of 11; CHECK dungeon, village, forest, cave,
   tavern exit 0 (50 seeds, 0 failures); tsc 53 total, 0 owned; A1 exit 0; no browser or server
   left. The closeout render task (45 shots, page rebuild) passed on commit 0abb1109.
+- [x] Task (Phase 4 fix round 2, Red, commit 7572ec41): signpost-in-bounds pins in
+  `tests/maps/seeded-sign-bounds.test.ts` (Review C F1). For every seeded slug and
+  seeds 1 to 3, every piece `withSignLanguage` adds (called with the slug, as
+  `src/scene/main.ts` calls it: `withSignLanguage(sceneName, rawPlaces)` with
+  `sceneName = seededRoute?.slug`) lies inside that seed's sidecar bounds; the tavern
+  seeded map gets no road signpost. Guard rows: an authored road map still gets its
+  signpost, and the `main.ts` call-shape row. Failing pins at HEAD f690cee1:
+  `tavern-1 signpost z: expected 6 to be less than or equal to 4`, and
+  `tavern-1 signposts: expected [{asset: 'signpost', ...}] to deeply equal []`.
+  Evidence (Red 7572ec41): gate exit 1, 2 failed | 6 passed (labyrinth, village,
+  grove, cave bounds rows plus both guards); tsc 53 total, 0 owned.
+  breakage_proof (isolated worktree at HEAD, restored clean, removed and pruned): a
+  mutant that never pushes the road signpost fails the guard
+  (`authored road map signposts: expected 0 to be 1`).
+  No chrome or vite process remains.
+- [ ] Task (Phase 4 fix round 2, Green): add `tavern` to ROOMS in
+  `src/scene/sign-language.ts` (room branch adds nothing: `plaster-wall-door`
+  satisfies DOORS, `portal-frame` satisfies LANDMARKS), rerun the unit gate and tsc,
+  then re-render the 9 tavern shots and rebuild the page. The re-render needs
+  Daniel's desktop session: run it there with DISPLAY=:0 and his Xwayland auth, as
+  `measure/runs/map_variants_randomized_20261003/green-p4-render2.log` records;
+  record the new shots and the rebuilt `docs/map-review.html` as evidence.
+  Gate: review asks.
 - [b] Task (Closeout): the track is ready to close. The closeout steward moves it to the
   archive, updates `measure/tracks.md`, and sets the track status in
   `measure/tracks/map_variants_randomized_20261003/metadata.json`. Every task of the track
