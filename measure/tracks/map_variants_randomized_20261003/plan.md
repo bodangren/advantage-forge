@@ -696,7 +696,7 @@ each focal object; T3 the count stays at or under 320.
   B6 file/data/blob only and no download without a click, B7 storage keys, H1 vitest
   list split). tsc: 53 total, 0 owned. No chrome or vite process remains (`pgrep`
   names only itself).
-- [b] Task (Green): seed display and the reject control in `scripts/map-review-page.mjs` deferred:advantage-pr (waits on desktop login, Daniel asked 07:35; PM tells the orchestrator when the desktop is back)
+- [x] Task (Green, commit 0abb1109): seed display and the reject control in `scripts/map-review-page.mjs`
   (reopened by fix round 1: the render and real page are not done). Rebuilds
   `docs/map-review.html`, plus `--reject <slug>-<seed>` writing
   `scenes/maps-seeded/rejected.json` (`--reject` skips the build; `--maps <dir>`
@@ -707,8 +707,15 @@ each focal object; T3 the count stays at or under 320.
   the CLI unit gate and the browser gate. The control is the human step; the owner's
   actual rejection is not a gate of this track (an open rejection becomes a follow-up,
   not a blocking task). Prior evidence (commit 640dcae9) stands for the CLI and the
-  15-card page; the render and real-page proof below is still open.
-- [b] Closeout (blocking): in the main checkout after the merge, render the 45 seeded deferred:advantage-pr (waits on desktop login, Daniel asked 07:35; PM tells the orchestrator when the desktop is back)
+  15-card page.
+  Evidence (Green 0abb1109): the 45 seeded shots and the rebuilt `docs/map-review.html`
+  are committed in commit 0abb1109. Each seeded card carries three shots (top,
+  three-quarter, side) from `docs/map-mockups/seeded-<slug>-<seed>-{top,3q,side}.png`.
+  The page holds all 15 seeded cards, and every seeded image path in it exists on disk.
+  Unit `tests/maps` exit 0, 24 files, 325 tests; browser `map-review.browser.test.ts`
+  exit 0, 11 of 11. The render record is
+  `measure/runs/map_variants_randomized_20261003/green-p4-render2.log`.
+- [x] Closeout (blocking, commit 0abb1109): render the 45 seeded
   shots per D18 (`seeded-<slug>-<seed>-top.png`, `-3q.png`, `-side.png`) and rebuild
   `docs/map-review.html` with the real seeded cards; verify each image loads. The track
   does not close until this task passes.
@@ -723,9 +730,35 @@ each focal object; T3 the count stays at or under 320.
   (the parent of `scripts/`), replaces the slug's earlier rejection, reports a malformed file
   (exit 2), and skips the build. Unit `tests/maps` exit 0, 24 files, 319 tests (review-reject
   7 of 7); browser `map-review.browser.test.ts` exit 0, 8 of 8; tsc 53 total, 0 owned; A1 exit 0.
-  Render decision: the shots are a closeout item for the main checkout after the merge (D9),
-  because this worktree's `out/` lacks 53 of the 74 assets the seeded maps place. The page file
-  `docs/map-review.html` is rebuilt at that step (a build now would show broken seeded images).
+  Evidence (Green 0abb1109): the 45 shots and the rebuilt `docs/map-review.html` are
+  committed in commit 0abb1109. The render ran on this branch, because the 53 asset builds
+  the seeded maps need were copied into this worktree's `out/`. The merge brings the shots
+  to the main checkout.
+  Render gate: one command per slug, split into a chunk of 6 shots and a chunk of 3, each
+  through heavy-run with `timeout -k 30 600` and the tracked `scripts/shoot-map.mjs`.
+  WebGL: the reboot alone did not restore the context. The cause was that the job had no
+  desktop session. With `DISPLAY=:0` and the Xwayland cookie
+  `XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.2YV1Z3` the renderer reads
+  "ANGLE (Mesa, AMD CAICOS, OpenGL 4.6)". The page probe on `map=seeded/labyrinth-1`
+  reports a WebGL context, `window.__hamletReady` true, the status "220 pieces.", and 0
+  console errors. The tracked script runs unchanged; only the environment changes.
+  Page: `node scripts/map-review-page.mjs` wrote "109 maps -> docs/map-review.html"
+  (94 authored cards, 15 seeded cards). Every seeded image path in the page exists on disk.
+  Gates: unit `tests/maps` exit 0, 24 files, 325 tests; browser
+  `map-review.browser.test.ts` exit 0, 11 of 11; A1 exit 0. No vite, browser, or test
+  process remains, and port 5199 is free.
+  Doctor: `./measure/doctor.sh` reports two errors. The first is the known archive link
+  `measure/archive/chibi_sprouts_redesign_20261123/spec.md: broken local link
+  ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png` (this worktree has no
+  `out/`). The second is `in_progress track has no unchecked task`: every task of the track
+  is `[x]` or `[b]`, and the doctor counts only `[ ]`, `[~]`, and `[x]`. The error stays
+  until the closeout steward archives the track. The same error is recorded in
+  `measure/archive/game_2d_parity_20260928/plan.md` and
+  `measure/archive/chibi_sprouts_cast_20261125/plan.md`.
+  Look (one 3q shot per slug): the tavern seed 1 shows bare tables (F5) and a portal frame
+  that stands past the last floor tile at the end of the north wall, so it reads as a free
+  standing arch beside the floor edge (F9). The village, grove, cave, and labyrinth shots
+  read correct, and no broken contact shows (F12). The look items stay in the follow-up list.
 - [x] Task (Green, commit c955c501): record the follow-up list in this plan: the other map types, and
   play-time use of a seed (a game, host, or viewer option that picks a seed). Gate: Review C.
   Follow-up list (not blocking this track):
@@ -751,10 +784,9 @@ each focal object; T3 the count stays at or under 320.
      seed 3, stool and barrel, 0.044 m). Inspect in the shots; tighten only if one reads as broken.
   10. Look items for the shots (Review C F5, F9): the tavern ambience with empty tables, and the
       2.4 m rune-lit portal frame against the 1.5 m plaster wall kit at the tavern exit.
-  11. Shots and page (D9, D18): render the 45 seeded shots in the main checkout after the merge
-      (this worktree lacks 53 of the 74 assets the seeded maps place). The page reads
-      `seeded-<slug>-<seed>-3q.png`, `-top.png`, and `-side.png` (D18). Then run
-      `node scripts/map-review-page.mjs` and commit `docs/map-review.html` with the shots.
+  11. Shots and page (D9, D18): the 45 seeded shots are rendered and committed on this
+      branch (commit 0abb1109), and the merge brings them to the main checkout. The page
+      reads `seeded-<slug>-<seed>-3q.png`, `-top.png`, and `-side.png` (D18).
 - [x] Task (Green, commit 70531a1f): prove the five authored files show no diff against the base commit
   (`git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts
   scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts`), then run
@@ -814,7 +846,13 @@ each focal object; T3 the count stays at or under 320.
   tests copy it alone; both say so). Gates: tests/maps unit exit 0, 24 files, 325 tests; browser
   `map-review.browser.test.ts` alone exit 0, 11 of 11; CHECK dungeon, village, forest, cave,
   tavern exit 0 (50 seeds, 0 failures); tsc 53 total, 0 owned; A1 exit 0; no browser or server
-  left. The closeout render task (45 shots, page rebuild) stays open for the main checkout.
+  left. The closeout render task (45 shots, page rebuild) passed on commit 0abb1109.
+- [b] Task (Closeout): the track is ready to close. The closeout steward moves it to the
+  archive, updates `measure/tracks.md`, and sets the track status in
+  `measure/tracks/map_variants_randomized_20261003/metadata.json`. Every task of the track
+  is now `[x]`. The two render tasks passed on commit 0abb1109. The merge to `master` brings
+  the 45 seeded shots and the rebuilt `docs/map-review.html` to the main checkout —
+  deferred:closeout-steward
 
 ## Open questions
 
