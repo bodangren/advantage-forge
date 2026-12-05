@@ -108,6 +108,33 @@ All 18 distinct components exist.
 
 Needed additions: none.
 
+## Selected scene: labyrinth (Cycle 2)
+
+The selected scene is `locations/adventure/labyrinth`.
+The scene source is `scenes/maps/labyrinth.ts` (182 placements).
+The mockup is `docs/map-mockups/labyrinth.md` with the JPG.
+The priority is P2.
+This row is the only remaining assembled row with a game consumer.
+The consumer is Labyrinth Goblin King (`src/games/labyrinth/`).
+All other assembled rows have no game consumer.
+All 10 distinct components exist in `out/`.
+No asset addition is needed.
+
+| Component | Count | Source |
+| --- | ---: | --- |
+| bone-pile | 6 | assets/bone-pile.ts |
+| chest | 6 | assets/chest.ts |
+| hedge | 48 | assets/hedge.ts |
+| moss-tuft | 19 | assets/moss-tuft.ts |
+| portal | 1 | assets/portal.ts |
+| portal-frame | 1 | assets/portal-frame.ts |
+| statue | 1 | assets/statue.ts |
+| stone-floor | 64 | assets/stone-floor.ts |
+| stone-wall | 31 | assets/stone-wall.ts |
+| torch | 5 | assets/torch.ts |
+
+Needed additions: none.
+
 ## Fit checks
 
 ### Shared scale
