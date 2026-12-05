@@ -56,7 +56,7 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   Evidence: `./measure/generate.sh` regenerated the facts. `./measure/doctor.sh` boundary
   test passed (4 tests). The generated facts commit with this plan change.
 
-## Cycle 2: next scene
+## Phase 5: Cycle 2, next scene
 
 - [~] Task: Select the next scene from game demand (the status doc ranks the candidates).
 - [ ] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
