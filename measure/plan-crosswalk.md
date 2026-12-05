@@ -21,7 +21,7 @@ The scope map assigns every asset target and scene blueprint to one current trac
 | [Blacksmith construction](../docs/blacksmith-mockups/construction.md) | [Civic scenes](./archive/asset_scenes_civic_20260928/) | Review the final assembly and components. |
 | [Color variants](../docs/color-variants.md) | [Asset delivery](./tracks/asset_delivery_20260928/) | Preserve the source and consumer contracts. |
 | [Forge Bench](../bench/README.md) | [Production controls](./tracks/asset_production_controls_20260928/) and rework history | Preserve trial provenance and comparisons. |
-| [README scope](../README.md) | [Engine backlog](./tracks/asset_engine_backlog_20260928/) | Reconcile deferred capability claims before implementation. |
+| [README scope](../README.md) | [Engine backlog](./archive/asset_engine_backlog_20260928/) | Reconcile deferred capability claims before implementation. |
 
 Each mockup directory retains its component TSV files.
 These lists define scene instances. The production catalog defines reusable targets.
