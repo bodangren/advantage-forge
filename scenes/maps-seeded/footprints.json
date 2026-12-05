@@ -220,6 +220,11 @@
     "restHeight": 0.03,
     "kind": "floor"
   },
+  "gate": {
+    "radius": 0.61,
+    "restHeight": 1.57,
+    "kind": "prop"
+  },
   "giant-crystal": {
     "radius": 1.08,
     "restHeight": 1.98,

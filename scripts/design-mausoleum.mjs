@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Mausoleum map designer: 14 m x 12 m marble hall, central tomb on a two-step dais,
-// colonnades, wall niches with coffins, barred inner door in the north wall.
-// North = -Z, east = +X. Floor tiles: x centers -6..6, z centers -5..5 (2 m tiles).
+// Mausoleum map designer: a 12 m x 12 m pale stone terrace, after docs/map-mockups/mausoleum.jpg.
+// North = -Z, east = +X. The look: a cream marble tile floor, a low cream marble balustrade
+// with grey stone pillars, a grey arch arcade on the north wall with a dark iron gate on a
+// stepped platform, a cream marble tomb on a three-step plinth in the centre, pale statues,
+// urns at the gatehouse, and candles at the tomb. Front steps descend from a gap in the
+// south balustrade.
 import { writeFileSync } from 'node:fs';
 
 const places = [];
@@ -9,80 +12,111 @@ const tally = {};
 const put = (asset, x, z, o = {}) => {
   const p = { asset, at: [x, o.y ?? 0, z] };
   if (o.yaw) p.yaw = o.yaw;
-  if (o.scale) p.scale = o.scale;
+  if (o.scale && o.scale !== 1) p.scale = o.scale;
   places.push(p);
   tally[asset] = (tally[asset] ?? 0) + 1;
 };
-const XS = [-6, -4, -2, 0, 2, 4, 6];
-const ZS = [-5, -3, -1, 1, 3, 5];
+const slab = (x, z, y, s, yaw) => put('marble-floor', x, z, { y, scale: s, yaw });
 
-// Floor and dais: pale marble slabs. The mockup shows one pale marble floor, so no darker
-// patch or plinth material is mixed in.
-for (const x of XS) for (const z of ZS) put('marble-floor', x, z);
-// Three-step dais: 6x4 at top y 0.3, then a 2x4 stack to y 0.6 and 0.9; stairs on the south face.
-for (const x of [-2, 0, 2]) for (const z of [-1, 1]) put('marble-floor', x, z, { y: 0.3 });
-for (const y of [0.6, 0.9]) for (const z of [-1, 1]) put('marble-floor', 0, z, { y });
-put('stairs-stone', 0, 2.75, { scale: 0.9 });
-put('sarcophagus', 0, 0, { y: 0.9, yaw: 90, scale: 1.5 });
-for (const sx of [-1, 1]) {
-  put('statue', sx * 2.6, -1.5, { y: 0.3, scale: 0.6 });
-  put('statue', sx * 2.6, 1.5, { y: 0.3, scale: 0.6 });
-  put('candelabra', sx * 2.6, 0, { y: 0.3, scale: 2.2 });
-  put('candle-cluster', sx * 0.8, 1.7, { y: 0.9, scale: 1.4 });
-  put('candle-cluster', sx * 0.8, -1.7, { y: 0.9, scale: 1.4 });
-}
-// Rug runner from the south entry to the stairs.
-put('rug', 0, 4.4, { yaw: 90 });
-put('rug', 0, 5.4, { yaw: 90 });
+// Floor: cream marble tiles, 2 m slabs on a 2 m grid, six by six, so the hall spans
+// x -6..6 and z -6..6. A floor slab top sits at the placed y.
+for (const x of [-5, -3, -1, 1, 3, 5]) for (const z of [-5, -3, -1, 1, 3, 5]) slab(x, z, 0, 1);
 
-// Perimeter walls of warm sandstone, two courses high on the north, west and east sides.
-// The south wall is one course, so the cutaway keeps the hall visible. The north wall has
-// three arched bays (statue, coffin, barred gate).
-const COURSE = 1.5;
-for (const x of [-4, -2, 0, 2]) { put('plaster-wall', x, -6); put('plaster-wall', x, -6, { y: COURSE }); }
-put('plaster-wall', 4, -6, { y: COURSE });
-put('iron-door', 4, -5.95);
-put('cell-bars', 4, -5.45);
-for (const x of [-4, 0, 4]) put('archway', x, -5.55, { scale: 0.9 });
-put('statue', -4, -5.2, { scale: 0.7 });
-put('sarcophagus', 0, -5.2, { scale: 0.7 });
-put('statue', -1.5, -5.1, { scale: 0.55 });
-put('statue', 1.5, -5.1, { scale: 0.55 });
-for (const x of [-4, -2, 2, 4]) put('plaster-wall', x, 6, { yaw: 180 });
-for (const z of [-3, -1, 1, 3]) {
-  put('plaster-wall', -7, z, { yaw: 90 });
-  put('plaster-wall', -7, z, { yaw: 90, y: COURSE });
-}
-for (const z of [-3, -1, 1, 3]) {
-  put('plaster-wall', 7, z, { yaw: 270 });
-  put('plaster-wall', 7, z, { yaw: 270, y: COURSE });
-}
-// Corners: one straight piece on each edge closes them. The far corners carry a second course.
-for (const [x, z, yaw] of [[-6, -6, 0], [6, -6, 0], [-6, 6, 180], [6, 6, 180]]) put('plaster-wall', x, z, { yaw });
-for (const [x, z, yaw] of [[-7, -5, 90], [7, -5, 270], [-7, 5, 90], [7, 5, 270]]) put('plaster-wall', x, z, { yaw });
-for (const [x, z, yaw] of [[-6, -6, 0], [6, -6, 0], [-7, -5, 90], [7, -5, 270]]) put('plaster-wall', x, z, { yaw, y: COURSE });
-for (const x of [-5, -3, 3, 5]) put('column', x, 6);
-for (const z of [-4, -2, 0, 2, 4]) { put('column', -7, z); put('column', 7, z); }
+// Central plinth: three cream marble steps, then the tomb. A marble slab is 0.3 m thick
+// with its top at the placed y, so a course at y = 0.15 stands 0.15 m above the floor.
+for (const x of [-1.8, -0.6, 0.6, 1.8]) for (const z of [-1.2, 0, 1.2]) slab(x, z, 0.15, 0.6);
+for (const x of [-1.2, 0, 1.2]) for (const z of [-0.6, 0.6]) slab(x, z, 0.3, 0.6);
+for (const x of [-0.6, 0.6]) for (const z of [-0.6, 0.6]) slab(x, z, 0.45, 0.6);
+// Tomb: a cream marble coffin, 2.4 m long, with a wider lid, on the top step.
+for (const dx of [-0.6, 0.6]) slab(dx, 0, 0.6, 0.6);
+for (const dx of [-0.5, 0.5]) slab(dx, 0, 0.75, 0.5);
+for (const dx of [-0.62, 0.62]) slab(dx, 0, 0.9, 0.62);
+// Four candle clusters on the top step, beside the tomb.
+for (const x of [-0.9, 0.9]) for (const z of [-0.9, 0.9]) put('candle-cluster', x, z, { y: 0.45, scale: 1.4 });
 
-// Coffins along the west and east walls with candles at their feet.
-for (const z of [-3, -1, 1, 3]) { put('sarcophagus', -6.0, z, { scale: 0.7 }); put('candle-cluster', -4.9, z + 0.45, { scale: 1.2 }); }
-for (const z of [-1, 1]) { put('sarcophagus', 6.0, z, { scale: 0.7, yaw: 180 }); put('candle-cluster', 4.9, z + 0.45, { scale: 1.2 }); }
-for (const z of [-3, 3]) put('urn', 6.3, z, { scale: 1.3 });
-put('urn', 6.3, 5.0, { scale: 1.3 });
-put('urn', -6.3, 5.0, { scale: 1.3 });
-
-// Colonnades at x = +-4.5: pale columns, banners between.
-for (const x of [-4.5, 4.5]) {
-  [-4, -2, 0, 2, 4].forEach((z) => put('column', x, z));
-  for (const z of [-3, 1]) put('banner', x, z, { yaw: x < 0 ? 90 : 270 });
+// Two small cream tombs in the south half, where the mockup shows its side tombs.
+for (const [tx, tz, yaw] of [[-4.2, 3.6, 15], [3.9, 3.9, -12]]) {
+  for (const c of [{ s: 0.6, y: 0 }, { s: 0.5, y: 0.18 }, { s: 0.5, y: 0.33 }, { s: 0.62, y: 0.51 }]) {
+    for (const dx of [-c.s, c.s]) slab(tx + dx, tz, c.y, c.s, yaw);
+  }
 }
-for (const x of [-1.6, 1.6]) put('brazier', x, 5.2, { scale: 1.2 });
-for (const x of [-5.2, 5.2]) put('brazier', x, -3.4, { scale: 1.1 });
-for (const z of [-4, 4]) { put('candelabra', -6.2, z, { scale: 1.8 }); put('candelabra', 6.2, z, { scale: 1.8 }); }
+
+// Balustrade: a low cream marble parapet (two courses, top at 0.3 m) with grey stone
+// pillars on the cap. The north side is the arch arcade, so the parapet runs on the
+// south, west and east only. The south parapet keeps a centre gap for the entry steps.
+const par = (x, z) => { slab(x, z, 0.15, 0.5); slab(x, z, 0.3, 0.55); };
+for (let x = -5.4; x <= 5.41; x += 1.0) { if (x > -0.9 && x < 1.1) continue; par(x, 5.4); }
+for (let z = -5.0; z <= 4.51; z += 1.0) { par(-5.4, z); par(5.4, z); }
+// Pillars on the cap: corners and every 2.7 m. The two north corners stand on the floor.
+for (const x of [-5.4, -2.7, 2.7, 5.4]) put('column', x, 5.4, { y: 0.3, scale: 0.55 });
+for (const z of [-2.7, 0, 2.7]) { put('column', -5.4, z, { y: 0.3, scale: 0.55 }); put('column', 5.4, z, { y: 0.3, scale: 0.55 }); }
+for (const x of [-5.4, 5.4]) put('column', x, -5.2, { scale: 0.7 });
+
+// North wall: a grey stone arch arcade, five arches wide. The gate arch, right of centre,
+// stands on the gatehouse platform, so it rises one step above its neighbours.
+for (const x of [-4.08, -2.04, 0, 2.04, 4.08]) put('archway', x, -5.5, { y: x === 2.04 ? 0.3 : 0 });
+// Gatehouse: a cream platform two courses tall, the dark iron gate, flanking pillars,
+// urns on the platform, and statues at its foot.
+for (const x of [1.44, 2.64]) for (const z of [-5.2, -4.6, -4.0]) { slab(x, z, 0.15, 0.6); slab(x, z, 0.3, 0.6); }
+put('gate', 2.04, -5.5, { y: 0.3, scale: 0.95 });
+for (const x of [0.6, 3.5]) put('column', x, -4.3, { scale: 0.8 });
+for (const x of [1.1, 3.0]) put('urn', x, -4.3, { y: 0.3, scale: 0.9 });
+for (const x of [1.0, 3.1]) put('statue', x, -3.0, { scale: 0.6 });
+
+// Pale statues: four at the plinth corners and rows along the side balustrades, facing
+// the hall centre as the mockup figures face the central tomb.
+for (const x of [-1.8, 1.8]) for (const z of [-1.2, 1.2]) put('statue', x, z, { y: 0.15, yaw: x < 0 ? 90 : 270, scale: 0.5 });
+for (const z of [-2.4, 0, 2.4]) { put('statue', -4.5, z, { yaw: 90, scale: 0.6 }); put('statue', 4.5, z, { yaw: 270, scale: 0.6 }); }
+
+// Front steps: three stone flights descend south from the terrace edge at the south gap.
+// Each flight is sunk so its top tread meets the floor top at the terrace edge.
+for (const x of [-0.73, 0, 0.73]) put('stairs-stone', x, 6.48, { y: -0.72, scale: 0.6 });
 
 const total = places.length;
 const src = `// GENERATED by scripts/design-mausoleum.mjs — edit the generator, not this file.\nimport type { Place } from '../chibi-quest.js';\nexport function places(): Place[] { return ${JSON.stringify(places)}; }\n`;
 writeFileSync('scenes/maps/mausoleum.ts', src);
-const doc = `# Mausoleum map\n\nGenerated by scripts/design-mausoleum.mjs. 14 m x 12 m marble hall (x -7..7, z -6..6).\n\n## Layout\n- Floor: 7x6 marble-floor tiles; central tomb (sarcophagus) on a three-step dais.\n- Colonnades of pillars at x = +-4.5 with urns between.\n- Perimeter walls of pale plaster; coffins line the west and east walls with candles at their feet.\n- North wall: three arched bays, barred inner door (cell-bars) at x = 4.\n- South wall: one course, entry gap at x = 0 with braziers.\n\n## Tally (${total} pieces)\n${Object.entries(tally).map(([k, v]) => `- ${k}: ${v}`).join('\n')}\n`;
+const doc = `# Mausoleum map
+
+Generated by scripts/design-mausoleum.mjs. 12 m x 12 m pale stone terrace (x -6..6, z -6..6),
+after docs/map-mockups/mausoleum.jpg.
+
+## Layout
+- Floor: 6x6 cream marble-floor tiles, each 2 m.
+- Plinth: three cream marble steps in the centre, then a cream marble tomb with a wider lid.
+  Four candle clusters stand beside the tomb on the top step.
+- Side tombs: two small cream tombs in the south half.
+- Balustrade: a low cream marble parapet (two courses, top at 0.3 m) on the south, west and
+  east, with grey stone pillars on the cap at the corners and every 2.7 m. A centre gap in
+  the south parapet carries three stone flights down from the terrace edge.
+- North wall: a grey stone arch arcade, five arches wide. The gate arch, right of centre,
+  stands on the gatehouse platform.
+- Gatehouse: a cream platform two courses tall, the dark iron gate, flanking pillars,
+  two urns on the platform, and two statues at its foot.
+- Statues: pale grey knights at the plinth corners and along the side balustrades.
+
+## Palette
+Cream marble floor, balustrade, plinth and tombs; mid grey stone pillars, arcade and urns;
+pale grey statues; one dark iron gate; warm candle flames. The mockup is pale cool grey-blue
+with white caps and soft pink accents. The kit has no pale stone wall and no pink piece.
+
+## Limits
+No placed asset offers a colour slot. The palette comes from the choice of assets only.
+No pale stone wall exists. The plaster wall is timber framed with brown beams. The city wall
+is a full 3.1 m section with a back stair, so it blocks the hall cutaway. The sandstone wall
+is a solid warm cream wall, 1.5 m tall, with a teal band. The low balustrade is closer to
+the mockup than any solid wall, so the perimeter uses the balustrade.
+No pale pillar exists. The column and archway and urn are mid grey stone, about #6f7680.
+The pillar asset is darker blue-grey, about #4a5d75, so the pieces use the column.
+No pale coffin exists. The sarcophagus is dark blue, so the three tombs use marble slabs.
+No pale urn exists, so the grey urn stands only at the gatehouse.
+No pink piece exists. Cream marble and warm candle flames carry the soft accents.
+The floor is warm cream marble. The mockup floor is pale blue-grey tile.
+The gatehouse gate is a bare iron portcullis in the arch opening, with no stone surround.
+The mockup spiral figures have no match. Pale knight statues stand in their place.
+The mockup caps are rounded pillow blocks. The column capitals carry that read only partly.
+
+## Tally (${total} pieces)
+${Object.entries(tally).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
+`;
 writeFileSync('docs/map-mockups/mausoleum.md', doc);
 console.log(total, tally);

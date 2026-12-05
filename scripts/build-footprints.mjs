@@ -94,6 +94,7 @@ const MEASURED = {
   fern: [0.33, 0.33],
   fireplace: [0.83, 1.5],
   'forest-ground': [1, 0.03],
+  gate: [0.61, 1.57],
   'giant-crystal': [1.08, 1.98],
   'glowing-mushroom': [0.21, 0.31],
   goblet: [0.05, 0.16],
