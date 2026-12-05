@@ -37,8 +37,9 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Harden production coordination**
   *Link: [./tracks/asset_production_controls_20260928/](./tracks/asset_production_controls_20260928/)*
 
-- [ ] **Track: Plan and accept adventure scenes**
+- [~] **Track: Plan and accept adventure scenes**
   *Link: [./tracks/asset_scenes_adventure_20260928/](./tracks/asset_scenes_adventure_20260928/)*
+  *Status: in progress (documentation phases 1 and 2; assembly waits for the orchestrator look review).*
 
 ## Games
 

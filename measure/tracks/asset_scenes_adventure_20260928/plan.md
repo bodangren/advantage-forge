@@ -4,7 +4,7 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 1: Contract and inventory
 
-- [ ] Task: Reconcile existing mockups and scene sources with the blueprint rows.
+- [~] Task: Reconcile existing mockups and scene sources with the blueprint rows.
 - [ ] Task: Select the next scene from game demand and catalog priorities.
 
 ## Phase 2: Fit checks
