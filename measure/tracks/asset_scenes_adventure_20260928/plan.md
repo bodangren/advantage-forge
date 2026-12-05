@@ -4,17 +4,18 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 1: Contract and inventory
 
-- [~] Task: Reconcile existing mockups and scene sources with the blueprint rows.
-- [ ] Task: Select the next scene from game demand and catalog priorities.
+- [x] Task: Reconcile existing mockups and scene sources with the blueprint rows. Evidence: docs/adventure-scenes-status.md (1a73be9b): 1 accepted, 33 assembled.
+- [x] Task: Select the next scene from game demand and catalog priorities. Evidence: docs/adventure-scenes-status.md (1a73be9b): crypt, 18 of 18 components exist, no additions.
 
 ## Phase 2: Fit checks
 
-- [ ] Task: Define shared scale, palette, passage clearance, and tile connections.
-- [ ] Task: Record camera and game-layer requirements before production.
+- [x] Task: Define shared scale, palette, passage clearance, and tile connections. Evidence: docs/adventure-scenes-status.md (1a73be9b), Fit checks section.
+- [x] Task: Record camera and game-layer requirements before production. Evidence: docs/adventure-scenes-status.md (1a73be9b), Camera and game layer section.
 
 ## Phase 3: Assembly
 
-- [ ] Task: Review existing examples and complete missing components.
+- [~] Task: Review existing examples and complete missing components.
+  Next: assembly session with orchestrator look review.
 - [ ] Task: Assemble the selected scene without duplicating reusable sources.
 
 ## Phase 4: Verification
