@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Closeout passes at the master merge ff210061. The track sits in measure/archive/map_variants_randomized_20261003/ with metadata status done and the completion date 2026-12-05. The plan holds 53 task lines, all [x] with a commit SHA. The registry entry sits in Archived Tracks with the metadata description. The final acceptance passed at fafd435b, which equals the pre-closeout HEAD. The 24 open findings are recorded as debt TD-82. The doctor exits 0, and the closeout checker prints PASS.",
+  "role": "closeout",
+  "track": "map_variants_randomized_20261003",
+  "phase": "track review",
+  "baseline_sha": "fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+  "role_base_sha": "fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+  "audited_head_sha": "fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Final acceptance: measure/runs/map_variants_randomized_20261003/final-acceptance-fafd435b.json, status pass, audited head fafd435bd830e119d5ee538535c6b0d9bbc4ff3c, blocking_findings empty, route kimi-code-plan-cn/k3.1-pro#high",
+    "Phase 1 acceptance: measure/runs/map_variants_randomized_20261003/phase-acceptance-p1-c18778cf.json, status pass, audited head c18778cf",
+    "Phase 2 acceptance: measure/runs/map_variants_randomized_20261003/phase-acceptance-p2-89206a7f.json, status pass, audited head 89206a7f",
+    "Phase 3 acceptance: measure/runs/map_variants_randomized_20261003/phase-acceptance-p3-cd9e03dd.json, status pass, audited head cd9e03dd",
+    "Phase 4 acceptance: measure/runs/map_variants_randomized_20261003/phase-acceptance-p4-fafd435b.json, status pass, audited head fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+    "The find check reports 0 feedback: measure/archive/map_variants_randomized_20261003/plan.md holds 53 task lines, all [x], and no [~], [ ], or [b] task line",
+    "The archived metadata reads status done, completed 2026-12-05, and actual_tasks 53",
+    "The archived registry entry carries the metadata description in measure/tracks.md",
+    "Debt TD-82 in measure/tech-debt.md holds all 24 finding ids of the final and Phase 4 acceptances",
+    "The closeout manifest is measure/archive/map_variants_randomized_20261003/automation-supervisor-closeout-manifest.json",
+    "Branch commits: 09d707c5 (record fixes), 323c303e (Closeout task line and debt TD-82), 308f7b6d (archive move and run files), 66b339c6 (facts), 81825ced (manifest). Master commits: merge ff210061, facts 529232be, registry description fix 740bf350"
+  ],
+  "commands": [
+    "./measure/generate.sh on the branch: 'Generated 4 Measure facts'; measure/generated/status.md changed and was committed in 66b339c6; again on master in 529232be after merge ff210061",
+    "./measure/doctor.sh in the main checkout: exit 0; 'Measure doctor found no structural errors.'",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/advantage-forge --track map_variants_randomized_20261003: 'PASS: closeout checks passed'; exit 0",
+    "MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/advantage-forge --role closeout --track map_variants_randomized_20261003 --result-file measure/runs/map_variants_randomized_20261003/closeout-ff210061.json --log-file measure/runs/map_variants_randomized_20261003/closeout-ff210061.log: see the log file"
+  ],
+  "changed_files": [
+    "measure/archive/map_variants_randomized_20261003/plan.md",
+    "measure/archive/map_variants_randomized_20261003/metadata.json",
+    "measure/archive/map_variants_randomized_20261003/spec.md",
+    "measure/archive/map_variants_randomized_20261003/test-strategy.md",
+    "measure/archive/map_variants_randomized_20261003/automation-supervisor-closeout-manifest.json",
+    "measure/tracks.md",
+    "measure/tech-debt.md",
+    "measure/generated/status.md",
+    "measure/runs/map_variants_randomized_20261003/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/tinsel-alpha-free"
+}
