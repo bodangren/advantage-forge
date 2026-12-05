@@ -89,8 +89,8 @@ The orchestrator set these after the round 1 spec review. The plan matches them.
   between two seeds. The move/fixed split is a Red-owned contract task before Phase 3.
 - D7: play-time use of a seed is a follow-up. The follow-up task records it.
 - D8: the review page shows 3 named seeds per type: 1, 2, 3. "Reject one seed" writes the
-  seed id to `scenes/maps-seeded/rejected.json` (`{<slug>: <seed>}`, keyed by slug), which
-  the generators read. A second rejection of the same slug replaces the first. Card ids are
+  seed id to `scenes/maps-seeded/rejected.json` (`{<slug>: <seed>}`, keyed by slug),
+  which the check script and the review page skip. The generators do not read it (D-REJ). A second rejection of the same slug replaces the first. Card ids are
   `seeded-<slug>-<seed>`, so they never collide with existing review ids. A rejected
   unknown id is ignored with an error status; a repeated rejection is a no-op.
 - D9: render gates run in the main checkout after the merge. A worktree run first builds
@@ -114,7 +114,7 @@ The orchestrator set these after the round 1 spec review. The plan matches them.
   `RuleReport = {ok: boolean, failures: {rule, detail}[]}`, one entry per failed rule.
   `loadMapData(type: string, seed: number): {map, sidecar}` reads committed files for
   seeds 1 to 3 and calls `generate(seed)` in memory for seeds 4 to 50; an absent
-  `rejected.json` counts as empty. Each seeded script exports
+  `rejected.json` counts as empty; the generators do not read it (D-REJ). Each seeded script exports
   `generate(seed): {map, sidecar}`. A generator still writes a seed that `rejected.json`
   lists; the check script and the review page skip it. The Phase 3 Green tasks commit
   seeds 1 to 3.

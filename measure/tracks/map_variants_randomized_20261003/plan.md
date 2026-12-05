@@ -703,7 +703,8 @@ each focal object; T3 the count stays at or under 320.
   points the builder at fixtures or real input). Copy three shots per seeded card (top,
   three-quarter, side) to `docs/map-mockups/seeded-<slug>-<seed>-{top,3q,side}.png` and
   attach all three to the card. Record review shots with the seeded render gate, one
-  command per seed, to `measure/runs/map_variants_randomized_20261003/shots-p4/`. Rerun
+  command per seed, to `docs/map-mockups/seeded-<slug>-<seed>-{top,3q,side}.png`.
+  The 45 delivered shots are tracked there; no `shots-p4/` folder exists. Rerun
   the CLI unit gate and the browser gate. The control is the human step; the owner's
   actual rejection is not a gate of this track (an open rejection becomes a follow-up,
   not a blocking task). Prior evidence (commit 640dcae9) stands for the CLI and the
@@ -776,8 +777,6 @@ each focal object; T3 the count stays at or under 320.
      `checkRules` applies. Align both predicates.
   6. Sacks in the tavern (Review A F19): D-TAV2 names barrels, crates, and stools; the generator
      also places sacks. Decide at the visual review.
-  7. Decor pin (Review A F20): `footprints-schema.test.ts` pins the listed decor assets but not
-     the exact decor set. Add set equality.
   8. Solid threshold history (Review A F17): the 0.4 m rule was replaced by prop-only overlap
      (D-R10e); no code of the old threshold remains. Close with the Phase 4 review.
   9. Close contacts (Review C F12): factor 0.85 permits edge contacts of a few centimetres (tavern
@@ -885,8 +884,9 @@ each focal object; T3 the count stays at or under 320.
   `tests/maps/move-fixed.test.ts` exit 0, 6 files, 64 tests. Browser
   `map-review.browser.test.ts` exit 0, 11 of 11. tsc 53 total, 0 owned. A1 exit 0.
   Authored tavern: the same scene name reaches the same function, so the authored tavern
-  loses the road signpost and the obelisk at [-4, 0, -4], and gains the room banner at
-  [-3, 0, -3.4]. A check shot of `?scene=tavern` shows the banner on the north wall next
+  takes the room branch, so it gains the room banner at [-3, 0, -3.4]. The road
+  branch never adds an obelisk, because the signpost push comes first and `signpost`
+  is in `LANDMARKS`. No output loses an obelisk here. A check shot of `?scene=tavern` shows the banner on the north wall next
   to the hearth, with no overlap. The check shot is in `bench/runs/green-p4/fix2/` (not
   tracked); ten of its assets (bard, cleric, innkeeper, loaf, lute, meat, ranger, rogue,
   shopkeeper, tapestry) have no GLB in this worktree's `out/`, so the shot misses them.
@@ -902,6 +902,29 @@ each focal object; T3 the count stays at or under 320.
   No dev server, browser, or test process remains, and port 5199 is free.
   The render record is `measure/runs/map_variants_randomized_20261003/green-p4-fix2.log`.
 - Late finding A-F11: one-fix-round (src/scene/sign-language.ts is a product file of fix round 2; ?scene=tavern shows the room banner on the hearth, a wrong output a player sees)
+- Late finding C-F1: one-fix-round (review C round 3 signpost blocker; fixed in 3e75ce15)
+- Late finding P1-F1: tech-debt (src/apk3d/avatar/compose.ts retains the test-only tintScale.map adapter)
+- Late finding P1-F2: tech-debt (the crystal-cave before and after shots also differ in dressing; the quarry pair is the controlled comparison)
+- Late finding P1-F3: tech-debt (the viewer missing-seed paragraph has no live status semantics)
+- Late finding P1-F4: tech-debt (the authored-cave control lacked six worktree assets; the committed seeded shots remain the visual evidence)
+- Late finding P1-F5: tech-debt (the N4 title claims a default-placement cut that its fixture does not exercise)
+- Late finding A-F7: tech-debt (a repeated --reject rewrites a noncanonical rejected.json although the value stays equal)
+- Late finding A-F9: tech-debt (spec.md D8 and D12 conflicted with D-REJ; the spec text is aligned at closeout)
+- Late finding A-F10: tech-debt (the plan and test strategy named the absent shots-p4 folder; the path text is corrected at closeout)
+- Late finding A-F12: tech-debt (the seeded-sign-bounds source guard checks the call shape but not the seededRoute slug assignment)
+- Late finding A-F13: tech-debt (the plan said no tracked shot shows the five changed authored scenes; the sentence is corrected at closeout)
+- Late finding A-F14: tech-debt (the plan said a road scene keeps an obelisk; the text is corrected at closeout, and the stale comment at src/scene/sign-language.ts:28-29 stays as debt)
+- Late finding A-F15: tech-debt (one plan paragraph listed guild-hall and throne-room as changed; the lines are aligned at closeout)
+- Late finding A-P4-2: tech-debt (the safeJson escapes for greater-than, ampersand, and U+2029 have no direct pin)
+- Late finding B-F3: tech-debt (local file reads have no size bound and rejected.json writes have no atomic rename)
+- Late finding C-F2: tech-debt (the seeded tavern exit portal-frame overhangs the floor edge; follow-up item 10)
+- Late finding C-F3: tech-debt (seeded tavern tables stay bare because rule R1 has no tabletop surface; follow-up item 3)
+- Late finding C-F4: tech-debt (the tavern seed 3 stool and barrel have a minor edge contact; follow-up item 9)
+- Late finding C-F5: tech-debt (the review page gives no download, CLI, and rebuild instructions after Reject seed)
+- Late finding C-F6: tech-debt (a page decision rebuilds the grid and loses keyboard focus)
+- Late finding C-F7: tech-debt (the pre-existing sign-language rule adds a free-standing wood-door to library and alchemy-lab)
+- Late finding UX-P4-1: tech-debt (review-page controls and live regions need accessible names and dialog behavior)
+- Late finding PA-2: tech-debt (closeout records the late-finding dispositions and the debt row TD-82)
 
 - [x] Task (Phase 4 fix round 3, Red, commit a35dbb35): fireplace-landmark pins in tests
   only, under the wrong-result exception. Orchestrator decision: a `fireplace` counts as a
@@ -920,7 +943,9 @@ each focal object; T3 the count stays at or under 320.
   9a48880b, each for the product reason: the banner is added at [-3, 0, -3.4] on the
   authored tavern, in the room fixture, and on alchemy-lab. Affected authored ROOMS
   scenes that hold a fireplace (grep scenes/): tavern, alchemy-lab, library, bakery,
-  guild-hall, throne-room, inn; quest-hero-home holds one but is not in ROOMS; the
+  guild-hall, throne-room, inn (guild-hall and throne-room already carry a banner
+  and do not change; the five that change are tavern, alchemy-lab, library, bakery,
+  inn); quest-hero-home holds one but is not in ROOMS; the
   seeded tavern files hold one too and already get no banner. Evidence (Red a35dbb35):
   unit gate exit 1, every pin above fails and every guard passes; the run output is
   `measure/runs/map_variants_randomized_20261003/red-p4-fix3.log`. tsc: 53 total,
@@ -932,11 +957,12 @@ each focal object; T3 the count stays at or under 320.
   gate and tsc. Gate: review asks.
   Evidence (Green 0cf2bed0): the room branch reads a new set `ROOM_LANDMARKS`, which holds the
   names of `LANDMARKS` plus `fireplace`. A room that holds a fireplace keeps it as its landmark,
-  so the room gets no banner. The road branch still reads `LANDMARKS`, so a road scene keeps its
-  obelisk. The room-only set follows the orchestrator decision that a fireplace counts as a room
-  landmark. The alternative, `fireplace` in the shared `LANDMARKS`, would also silence the
-  obelisk of `quest-hero-home`, the one road scene that holds a fireplace. That scene is
-  unchanged here.
+  so the room gets no banner. The road branch still reads `LANDMARKS`. It never adds
+  an obelisk in practice, because its signpost push comes first and `signpost` is in
+  `LANDMARKS`. The room-only set follows the orchestrator decision that a fireplace counts as a room
+  landmark. The alternative, `fireplace` in the shared `LANDMARKS`, would change the
+  road landmark check for `quest-hero-home`, the one road scene that holds a
+  fireplace. That scene gains no obelisk under either set. That scene is unchanged here.
   Affected scenes: a scan of every scene file with the old rule beside the new rule names five
   rooms whose added pieces change. All five hold a fireplace and no other landmark. The tavern
   (`scenes/tavern-interior.ts`) loses the banner at [-3, 0, -3.4]. Alchemy-lab, bakery, inn, and
@@ -956,8 +982,10 @@ each focal object; T3 the count stays at or under 320.
   until the closeout steward archives the track. The same error is recorded in
   `measure/archive/game_2d_parity_20260928/plan.md` and
   `measure/archive/chibi_sprouts_cast_20261125/plan.md`. The run output is
-  `measure/runs/map_variants_randomized_20261003/green-p4-fix3.log`. No render ran, because no
-  tracked shot shows these authored scenes.
+  `measure/runs/map_variants_randomized_20261003/green-p4-fix3.log`. No render ran.
+  Tracked shots of the five changed authored scenes exist in `docs/map-mockups/`
+  (for example `inn-3q.png`), but they date from 2026-10-02, before the sign
+  language of 2026-11-30, so they do not show the fix round 3 state.
 - [b] Task (Closeout): the track is ready to close. The closeout steward moves it to the
   archive, updates `measure/tracks.md`, and sets the track status in
   `measure/tracks/map_variants_randomized_20261003/metadata.json`. Every task of the track

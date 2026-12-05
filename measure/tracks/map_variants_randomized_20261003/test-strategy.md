@@ -288,7 +288,9 @@ follows the orchestrator brief. The orchestrator aligns the plan line.
 - `compose.ts` gains one export. `tests/apk3d/avatar-compose.test.ts` stays green. The export changes no behavior.
 - `?instanced=0` and skinned pieces ignore `variant` (D3 covers the instanced path). Review C records
   this limit. No doc claims otherwise.
-- `withSignLanguage` adds a signpost and an obelisk (or a door and a banner) to every non-storytime scene.
+- `withSignLanguage` adds a signpost (never an obelisk, because the signpost push
+  comes first and `signpost` is in `LANDMARKS`) or a door and a banner to every
+  non-storytime scene, as its branch requires.
   `checkRules` never sees them. A seeded shot shows them. Compare shots with that in mind.
 - A seeded file adds a second glob over a folder that has no file until Phase 3. An empty match is `{}`.
   The UX browser review loads a valid route with no file (`map=seeded/labyrinth-99`) and expects no hang.
@@ -332,7 +334,8 @@ follows the orchestrator brief. The orchestrator aligns the plan line.
    live proof (A5, A6).
 4. Evidence per command: one `shot` line for each requested name, no `fail` line, no `page error:` line,
    and a PNG over 10 KB. Evidence goes to `measure/runs/map_variants_randomized_20261003/shots-p1/` and
-   `shots-p4/`. A seeded shot uses `<name>=map=seeded/<slug>-<seed>&clean&<view>`. An authored shot uses
+   delivered Phase 4 shots are the 45 tracked files in `docs/map-mockups/`; no
+   `shots-p4/` folder exists. A seeded shot uses `<name>=map=seeded/<slug>-<seed>&clean&<view>`. An authored shot uses
    `scene=<slug>`.
 
 ## 10. Review applicability
