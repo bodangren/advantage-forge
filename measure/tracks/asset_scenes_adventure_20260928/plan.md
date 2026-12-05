@@ -169,6 +169,7 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   Tests: 28 files, 352 passed. Five seed checkers: 50 checked each, 0 failures.
   A `gate` footprint entry was added. No placed asset offers a colour variant.
 - [~] Task: Record acceptance and refresh the blueprint status.
+  Orchestrator look 2026-12-06 on 2d3e81f9: 6.3; one last fix round.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
