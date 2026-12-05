@@ -139,6 +139,7 @@ const MEASURED = {
   'shop-stall': [1.23, 2.59],
   shopkeeper: [0.29, 0.99],
   signpost: [0.63, 2.15],
+  'stairs-stone': [0.81, 1.2],
   stalagmite: [0.54, 1.2],
   statue: [0.52, 2.18],
   'stepping-stone': [1, 0.08],

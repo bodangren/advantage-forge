@@ -468,6 +468,11 @@
     "restHeight": 2.15,
     "kind": "prop"
   },
+  "stairs-stone": {
+    "radius": 0.81,
+    "restHeight": 1.2,
+    "kind": "prop"
+  },
   "stalagmite": {
     "radius": 0.54,
     "restHeight": 1.2,

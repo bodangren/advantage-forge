@@ -1,50 +1,46 @@
 #!/usr/bin/env node
-// Catacombs map: 8 x 7 cells of 2 m (16 x 14 m). Floor cells form narrow tunnels that meet at a
-// small round hall; every edge between floor and rock gets a low wall facing the floor.
+// Catacombs map: 8 x 7 cells of 2 m (16 x 14 m). A hall with a brazier at the centre and a
+// ring of stone blocks around it, four corridors with arched mouths and iron gates, and five
+// chambers around it: NW crypt, NE twin tombs, SW ossuary, SE tomb, and the south chamber.
+// The north corridor is the way in, marked by an arch at the north edge.
+// The look follows docs/map-mockups/catacombs.jpg: warm sandstone walls, pale cream slabs,
+// a blind arcade of round arches with a bone pile in each mouth, iron gates, and a ring of
+// blocks around the glowing bowl.
 // Cell (c,r): x in [-8+2c, -6+2c], z in [-7+2r, -5+2r].
 import { writeFileSync } from 'node:fs';
 
-const rows = [
-  // c0 c1 c2 c3 c4 c5 c6 c7
-  '##.##.##', // placeholder, replaced below
-];
 const grid = [
-  'FF.F.FFF', // r0 NW chamber, N tunnel row, NE chamber
+  'FF.F.FFF', // r0 NW crypt, north corridor, NE tombs
   'FF.F.FFF', // r1
-  'F..FF...', // r2 hall top
-  'FFFFFFFF', // r3 west tunnel, hall, east tunnel
-  '...FF..F', // r4
-  'FF..F.FF', // r5
+  '.F.FF.F.', // r2 NW corridor, hall north arm, NE corridor
+  '.FFFFFF.', // r3 the hall
+  '.F.FF.F.', // r4 W corridor, hall south arm, E corridor
+  'FFFFF.FF', // r5 SW ossuary, south chamber, SE tomb
   'FFFFF.FF', // r6
 ];
-// r0: c3,c4 tunnel row must be connected: fix specific cells
-const g = grid.map((s) => s.split(''));
-g[0][4] = 'F'; g[0][3] = 'F'; g[0][2] = '.';
-g[1][4] = '.'; g[1][3] = 'F';
-g[1][5] = 'F';
-g[6][2] = 'F'; g[6][3] = 'F';
-g[5][1] = 'F'; g[5][0] = 'F';
 const NC = 8, NR = 7;
-const isF = (c, r) => c >= 0 && c < NC && r >= 0 && r < NR && g[r][c] === 'F';
+const isF = (c, r) => c >= 0 && c < NC && r >= 0 && r < NR && grid[r][c] === 'F';
 const cx = (c) => -7 + 2 * c, cz = (r) => -6 + 2 * r;
 
 const places = [];
-const used = [];
+// The floor slab top sits at y = 0, so every prop and every wall stands on it.
 const put = (asset, x, z, o = {}) => {
-  const p = { asset, at: [x, o.y ?? 0.09, z] };
+  const p = { asset, at: [x, o.y ?? 0, z] };
   if (o.yaw) p.yaw = o.yaw;
   if (o.scale) p.scale = o.scale;
   places.push(p);
 };
-const FLOOR_Y = 0.09;
+const FLOOR_Y = 0;
 
-let n = 0, cells = 0;
+// Floor: pale cream marble slabs, the light warm tone of the mockup floor. The grey
+// stone-floor reads dark against the sandstone walls.
+let cells = 0;
 for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) if (isF(c, r)) {
   cells++;
-  put((c * 3 + r * 5) % 4 === 0 ? 'floor-cracked' : 'floor', cx(c), cz(r), { y: 0 });
+  put('marble-floor', cx(c), cz(r), { y: FLOOR_Y });
 }
 
-// walls
+// Walls: warm sandstone blocks. The far perimeter carries a second course for room height.
 const walls = []; // {x,z,yaw}
 for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) if (isF(c, r)) {
   if (!isF(c, r - 1)) walls.push({ x: cx(c), z: cz(r) - 1, yaw: 0 });
@@ -53,66 +49,111 @@ for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) if (isF(c, r)) {
   if (!isF(c + 1, r)) walls.push({ x: cx(c) + 1, z: cz(r), yaw: 270 });
 }
 const dir = (yaw) => [Math.sin((yaw * Math.PI) / 180), Math.cos((yaw * Math.PI) / 180)];
+// Into the room, and along the wall.
 const inward = (w, d) => { const [dx, dz] = dir(w.yaw); return [w.x + dx * d, w.z + dz * d]; };
-const sorted = walls.sort((a, b) => a.z - b.z || a.x - b.x);
-let alcoves = 0;
-sorted.forEach((w, i) => {
-  const alc = i % 2 === 1;
-  put(alc ? 'wall-alcove' : 'wall', w.x, w.z, { y: 0, yaw: w.yaw });
-  if (w.yaw === 0 || w.yaw === 90) put('wall', w.x, w.z, { y: 1.2, yaw: w.yaw }); // tall far walls
-  if (alc) {
-    const [px, pz] = inward(w, 0.4);
-    put('bone-pile', px, pz, { yaw: w.yaw, scale: 1.5 });
-    const [qx, qz] = inward(w, 0.75);
-    put('candle-cluster', qx + dir(w.yaw)[1] * 0.45, qz - dir(w.yaw)[0] * 0.45, { yaw: w.yaw });
-  } else if (i % 6 === 0) {
-    const [px, pz] = inward(w, 0.3);
-    put('torch-sconce', px, pz, { y: 0, yaw: w.yaw });
-  } else if (i % 8 === 4) {
-    const [px, pz] = inward(w, 0.5);
-    put(i % 16 === 4 ? 'rubble' : 'chains', px, pz, { yaw: w.yaw });
-  }
-});
+const along = (w, d) => { const [dx, dz] = dir(w.yaw); return [w.x + dz * d, w.z - dx * d]; };
 
-// arched tunnel mouths, gates one cell inside the tunnel
-for (const [x, z, yaw, gx, gz] of [[-1, -3, 0, -1, -4], [-4, 0, 90, -6, 0], [4, 0, 270, 6, 0], [1, 3, 180, 1, 4]]) {
-  put('archway', x, z, { y: 0, yaw });
-  put('iron-door', gx, gz, { yaw });
+// The blind arcade of the mockup: a raised round arch one step in front of the wall, a bone pile
+// in its mouth, and a candle beside it. The arch stands clear of the wall, so no stone pierces it.
+const ARCADE = [
+  { x: -5, z: -7 }, { x: 5, z: -7 }, { x: 7, z: -7 },
+  { x: -8, z: -6 }, { x: -8, z: -4 }, { x: -2, z: -2 },
+];
+const arcadeAt = new Set(ARCADE.map((a) => `${a.x},${a.z}`));
+const CANDLE_ARCADE = new Set(['-5,-7', '5,-7', '-8,-6', '-2,-2']);
+// The north corridor is the way in. Its wall slot stays open behind the arch.
+const ENTRY = { x: -1, z: -7 };
+// The arch stands below the top of the wall course it stands against.
+const ARCH_SCALE = 0.66;
+// The outer wall is two courses tall on the far half, like the tall room of the mockup. The near
+// half stays one course, so the cutaway keeps the interior visible.
+const isPerimeter = (w) => w.x === -8 || w.x === 8 || w.z === -7 || w.z === 7;
+for (const w of walls) {
+  // The entry keeps an opening; a wall behind its arch would seal the way in.
+  if (w.x === ENTRY.x && w.z === ENTRY.z) continue;
+  put('sandstone-wall', w.x, w.z, { y: FLOOR_Y, yaw: w.yaw });
+  if (isPerimeter(w) && w.z <= 0) put('sandstone-wall', w.x, w.z, { y: FLOOR_Y + 1.5, yaw: w.yaw });
+  if (!arcadeAt.has(`${w.x},${w.z}`)) continue;
+  const [ax, az] = inward(w, 0.45);
+  put('archway', ax, az, { y: FLOOR_Y, yaw: w.yaw, scale: ARCH_SCALE });
+  const [bx, bz] = inward(w, 0.5);
+  put('bone-pile', bx, bz, { yaw: w.yaw, scale: 1.1 });
+  if (!CANDLE_ARCADE.has(`${w.x},${w.z}`)) continue;
+  const [ix, iz] = inward(w, 0.6);
+  const [jx, jz] = along(w, 0.55);
+  put('candle-cluster', ix + jx - w.x, iz + jz - w.z, { yaw: w.yaw });
 }
-// flames at every mouth
-for (const [x, z] of [[-2.2, -2.5], [0.2, -2.5], [-3.5, -0.9], [-3.5, 0.9], [3.5, -0.9], [3.5, 0.9], [-0.2, 2.5], [2.2, 2.5]]) put('brazier', x, z);
 
-// hall focal: well ring with candles and urns
-put('altar', 0, 0);
+// The gate mouths: an arch at the mouth of a corridor and an iron gate one metre in. The gate
+// closes the corridor, so the arch frames a dark gate instead of a hole.
+const GATES = [
+  { x: -5, z: -1, yaw: 0, door: [-5, -2] },
+  { x: 5, z: -1, yaw: 0, door: [5, -2] },
+  { x: -5, z: 1, yaw: 180, door: [-5, 2] },
+  { x: 5, z: 1, yaw: 180, door: [5, 2] },
+];
+for (const g of GATES) {
+  put('archway', g.x, g.z, { y: FLOOR_Y, yaw: g.yaw, scale: ARCH_SCALE });
+  put('iron-door', g.door[0], g.door[1], { yaw: g.yaw });
+  const [dx, dz] = dir(g.yaw);
+  put('candle-cluster', g.x + dz * 0.72, g.z - dx * 0.72, { yaw: g.yaw });
+}
+// The north corridor is the way in. A full arch marks its mouth at the north edge; its opening
+// meets the portal clearance (1.1 m wide, 2.2 m tall).
+put('archway', -1, -7, { y: FLOOR_Y, yaw: 180 });
+put('candle-cluster', -0.4, -6.6);
+
+// The centre of the mockup: a broad ring of stone blocks around the glowing bowl, with candles at
+// its feet. The brazier carries the warm glow of the mockup's golden orb.
+put('brazier', 0, 0, { scale: 1.5 });
 for (let k = 0; k < 8; k++) {
-  const t = ((22.5 + 45 * k) * Math.PI) / 180;
-  put('pillar', 1.8 * Math.sin(t), 1.8 * Math.cos(t));
+  const deg = 22.5 + 45 * k;
+  const t = (deg * Math.PI) / 180;
+  put('stairs-stone', 1.45 * Math.sin(t), 1.45 * Math.cos(t), { yaw: deg + 90, scale: 0.45 });
 }
-for (const [x, z] of [[-1.5, -2.4], [1.5, -2.4], [-1.5, 2.4], [1.5, 2.4]]) put('bone-pile', x, z, { scale: 1.5 });
-for (const [x, z] of [[0.8, 0.8], [-0.8, 0.8], [0.8, -0.8], [-0.8, -0.8], [0, 1.0], [0, -1.0]]) put('candle-cluster', x, z);
-// NW chamber: crypt of one
-put('sarcophagus', -6, -5.5);
-put('candle-cluster', -7.3, -4.2); put('candle-cluster', -4.9, -4.2);
-put('gravestone', -7.2, -6.2); put('cell-bars', -7, -3, { yaw: 0 }); put('chains', -7.5, -6.5); put('chains', -4.6, -5, { yaw: 270 }); put('chains', -7.6, -3.6, { yaw: 90 }); put('skeleton', -5.8, -3.6, { yaw: 20 });
-put('urn', -7.4, 0.7);
-// NE chamber: two sarcophagi
+for (const deg of [45, 135, 225, 315]) {
+  const t = (deg * Math.PI) / 180;
+  put('candle-cluster', 0.8 * Math.sin(t), 0.8 * Math.cos(t));
+}
+// Braziers at the four arms of the hall, as in the crypt.
+for (const [x, z] of [[-2.6, 0], [2.6, 0], [0, -2.6], [0, 2.6]]) put('brazier', x, z);
+
+// NW crypt: the crypt of one. The statue is the room landmark of the viewer.
+put('sarcophagus', -6.2, -5.4);
+put('statue', -6.2, -3.6, { yaw: 25 });
+put('cell-bars', -5, -3, { yaw: 0 });
+put('urn', -7.2, -4.5);
+put('bone-pile', -4.6, -3.5);
+put('candle-cluster', -4.5, -6.3);
+put('candle-cluster', -7.4, -3.5);
+put('chains', -6.6, -6.7, { yaw: 90 });
+// NE chamber: two tombs.
 put('sarcophagus', 4.4, -5.6); put('sarcophagus', 6.9, -4.2, { yaw: 90 });
-put('candle-cluster', 5.6, -4.3); put('candle-cluster', 3.2, -4.4); put('gravestone', 7.2, -6.3);
-put('urn', 2.8, -6.2); put('bone-pile', 6.2, -6.2);
-// N tunnel
-put('skeleton', -1, -5.7, { yaw: 180 }); put('bone-pile', -0.4, -6.2); put('rubble', 1, -6.2);
-// E tunnel and SE chamber
-put('rubble', 5.2, 0.6); put('bone-pile', 6.9, 0.6);
-put('sarcophagus', 5.4, 5.9); put('candle-cluster', 7.2, 4.0); put('candle-cluster', 4.6, 4.2);
-put('skeleton', 7, 5.8, { yaw: 270 }); put('gravestone', 6.2, 3.8);
-put('chains', 7.4, 2.2, { yaw: 270 });
-// SW chamber ossuary and S tunnel
-put('bone-pile', -7, 4.0); put('bone-pile', -5.2, 4.2); put('bone-pile', -7, 6.2); put('bone-pile', -4.9, 6.3);
-put('skeleton', -6, 5.1, { yaw: 90 }); put('urn', -7.4, 5.0); put('candle-cluster', -5.8, 4.2);
-put('rubble', -2.5, 5.9); put('bone-pile', -1, 6.2); put('candle-cluster', 0.6, 6.2);
-put('stairs-stone', -2.2, 1.0, { yaw: 90, y: 0 }); places.pop();
-// W tunnel
-put('bone-pile', -5.2, 0.6); put('skeleton', -6.5, 0.2, { yaw: 90 });
+put('gravestone', 6.2, -6.4);
+put('urn', 2.4, -5.8);
+put('candle-cluster', 5.6, -4.3); put('candle-cluster', 3.4, -4.4);
+// The north corridor is the way in, so it stays clear except for a lamp and a bone pile.
+put('bone-pile', -1.7, -4.6);
+put('candle-cluster', -0.35, -5.4);
+// The hall.
+put('rubble', -4.8, 0.6); put('bone-pile', 4.4, -1.4);
+put('candle-cluster', -4.4, 1.4); put('candle-cluster', 4.4, 1.4);
+put('gravestone', -3.4, -0.4, { yaw: 90 });
+// The SW ossuary.
+put('bone-pile', -7, 4.0); put('bone-pile', -5.2, 4.2); put('bone-pile', -7, 6.2);
+put('skeleton', -6, 5.1, { yaw: 90 });
+put('urn', -7.4, 5.0);
+put('candle-cluster', -5.8, 4.2); put('candle-cluster', -6.4, 6.4);
+// The south chamber.
+put('rubble', -1.4, 5.2); put('bone-pile', 1.4, 5.6);
+put('candle-cluster', 0.4, 3.4); put('candle-cluster', -2.4, 6.4);
+// The SE tomb.
+put('sarcophagus', 6.2, 5.9);
+put('gravestone', 7.4, 4.3);
+put('skeleton', 6.6, 4.4, { yaw: 90 });
+put('chains', 6.6, 3.4, { yaw: 270 });
+put('candle-cluster', 7.4, 5.6); put('candle-cluster', 4.6, 4.2);
+put('bone-pile', 4.4, 5.6);
 
 const fmt = (p) => {
   const [x, y, z] = p.at;
@@ -129,7 +170,7 @@ ${places.map(fmt).join('\n')}
 `);
 const tally = {};
 for (const p of places) tally[p.asset] = (tally[p.asset] ?? 0) + 1;
-const ascii = g.map((s) => s.join('').replace(/\./g, '#')).join('\n');
+const ascii = grid.map((row) => row.replace(/\./g, '#')).join('\n');
 writeFileSync('docs/map-mockups/catacombs.md', `# Catacombs map
 
 Generated by scripts/design-catacombs.mjs. 16 m x 14 m, 8 x 7 cells of 2 m. F = floor.
@@ -138,8 +179,23 @@ Generated by scripts/design-catacombs.mjs. 16 m x 14 m, 8 x 7 cells of 2 m. F = 
 ${ascii}
 \`\`\`
 
-Zones: round hall with altar at centre; four tunnels with iron gates; NW crypt, NE twin-sarcophagus
-chamber, SE tomb, SW ossuary. Skull niches (wall-alcove) with bone piles and candles line the tunnels.
+Scale: 1 cell is 2 m. The floor slab top is y = 0. Every prop and every wall stands on it.
+
+Entrances: the north corridor at x = -1, z = -7 is the way in. An arch marks its mouth. The
+four other corridors carry an arch and an iron gate: NW (-5, -1), NE (5, -1), W (-5, 1),
+E (5, 1).
+
+Zones: the hall runs east to west with the brazier at the centre and a ring of stone blocks
+around it; the NW crypt holds one sarcophagus and a statue; the NE chamber holds two tombs; the
+SW chamber is the ossuary; the SE chamber is the tomb; the south chamber is a small store. A
+blind arcade of round arches stands against the walls, each with a bone pile in its mouth and a
+candle beside it.
+
+Palette: warm sandstone walls on pale cream marble slabs, after docs/map-mockups/catacombs.jpg.
+
+Limits: the arch, the sarcophagus, the cell bars, the rubble and the chains keep the cool
+blue-slate stone of the crypt kit, so they read cooler than the walls. No catacomb asset has a
+colour option, so the palette comes from the choice of assets only.
 
 Pieces: ${places.length}
 ${Object.entries(tally).map(([k, v]) => `- ${k}: ${v}`).join('\n')}

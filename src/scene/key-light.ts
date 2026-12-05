@@ -5,6 +5,9 @@ export function keyLightPosition(sceneName: string, group: LightGroup): readonly
   // The old oak stands west of the trail bend at (-2.5, -3.5). Light from the north-east casts
   // its shadow south-west, beside the trail. No other scene uses this key position.
   if (sceneName === 'forest') return [22, 32, -14];
+  // The catacombs mockup is a bright cutaway room with short soft shadows, so the sun stands
+  // high. No other scene uses this key position.
+  if (sceneName === 'catacombs') return [-8, 56, 12];
   switch (group) {
     case 'dark': return [-5, 46, -3];
     case 'bright': return [-14, 26, 19];
