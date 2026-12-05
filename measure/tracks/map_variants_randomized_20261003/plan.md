@@ -986,14 +986,15 @@ each focal object; T3 the count stays at or under 320.
   Tracked shots of the five changed authored scenes exist in `docs/map-mockups/`
   (for example `inn-3q.png`), but they date from 2026-10-02, before the sign
   language of 2026-11-30, so they do not show the fix round 3 state.
-- [b] Task (Closeout): the track is ready to close. The closeout steward moves it to the
+- [x] Task (Closeout, commit 09d707c5): the track is ready to close. The closeout steward moves it to the
   archive, updates `measure/tracks.md`, and sets the track status in
   `measure/tracks/map_variants_randomized_20261003/metadata.json`. Every task of the track
   is now `[x]`. The two render tasks passed on commit 0abb1109. The Phase 4 fix round 2
   signpost fix and its 9 re-rendered tavern shots passed on commits 3e75ce15 and 3d2416ce.
   The merge to `master` brings
-  the 45 seeded shots and the rebuilt `docs/map-review.html` to the main checkout —
-  deferred:closeout-steward
+  the 45 seeded shots and the rebuilt `docs/map-review.html` to the main checkout.
+  The archive commit, the master merge, and the facts commit stand in
+  `automation-supervisor-closeout-manifest.json`. Closed 2026-12-05.
 
 ## Open questions
 
