@@ -9,7 +9,7 @@ after docs/map-mockups/mausoleum.jpg.
   Four candle clusters stand beside the tomb on the top step.
 - Side tombs: two small cream tombs in the south half.
 - Balustrade: a regular cream marble post balustrade on the south, west and east. Posts are
-  0.6 m square stacks, 1.2 m tall with cap slabs, every 1.35 m. A low rail, top at 0.45 m,
+  0.68 m square stacks, 1.2 m tall with cap slabs, every 1.35 m. A low rail, top at 0.45 m,
   joins each pair of posts. The south run keeps a centre gap for the front steps.
 - North wall: two courses of cream sandstone wall. The gate bay stands open under the upper
   course. Two pale marble piers taller than the wall flank the gate, with a lintel row across.

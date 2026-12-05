@@ -17,9 +17,9 @@ const put = (asset, x, z, o = {}) => {
   tally[asset] = (tally[asset] ?? 0) + 1;
 };
 const slab = (x, z, y, s, yaw) => put('marble-floor', x, z, { y, scale: s, yaw });
-// Balustrade post: one clean vertical stack of marble slabs on the floor, 0.6 m square,
+// Balustrade post: one clean vertical stack of marble slabs on the floor, 0.68 m square,
 // 1.2 m tall with a wider cap slab on top. No rotation and no offset between courses.
-const post = (x, z) => { slab(x, z, 0.3, 0.3); slab(x, z, 0.6, 0.3); slab(x, z, 0.9, 0.3); slab(x, z, 1.2, 0.36); };
+const post = (x, z) => { slab(x, z, 0.3, 0.34); slab(x, z, 0.6, 0.34); slab(x, z, 0.9, 0.34); slab(x, z, 1.2, 0.42); };
 // Low rail between posts: two marble slab courses, top at 0.45 m.
 const rail = (x, z) => { slab(x, z, 0.3, 0.38); slab(x, z, 0.45, 0.38); };
 // Gatehouse pier: a tall marble slab stack, 0.8 m square, top at 3.0 m.
@@ -70,7 +70,7 @@ for (const x of [2.05, 3.0, 3.95]) slab(x, -5.85, 3.3, 0.5);
 // below the platform, candle clusters on the platform, statues flanking the steps.
 for (const x of [2.4, 3.6]) for (const z of [-5.2, -4.6, -4.0]) { slab(x, z, 0.15, 0.6); slab(x, z, 0.3, 0.6); }
 for (const x of [2.4, 3.6]) slab(x, -3.0, 0.15, 0.6);
-put('gate', 3.0, -5.85, { y: 0.3, scale: 1.15 });
+put('gate', 3.0, -5.85, { y: 0.3, scale: 1.4 });
 for (const x of [2.1, 3.9]) put('candle-cluster', x, -4.3, { y: 0.3, scale: 1.2 });
 for (const x of [1.4, 4.6]) put('statue', x, -2.9, { scale: 0.6 });
 
@@ -99,7 +99,7 @@ after docs/map-mockups/mausoleum.jpg.
   Four candle clusters stand beside the tomb on the top step.
 - Side tombs: two small cream tombs in the south half.
 - Balustrade: a regular cream marble post balustrade on the south, west and east. Posts are
-  0.6 m square stacks, 1.2 m tall with cap slabs, every 1.35 m. A low rail, top at 0.45 m,
+  0.68 m square stacks, 1.2 m tall with cap slabs, every 1.35 m. A low rail, top at 0.45 m,
   joins each pair of posts. The south run keeps a centre gap for the front steps.
 - North wall: two courses of cream sandstone wall. The gate bay stands open under the upper
   course. Two pale marble piers taller than the wall flank the gate, with a lintel row across.
