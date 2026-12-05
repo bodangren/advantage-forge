@@ -8880,7 +8880,7 @@
       "source_id": "locations/adventure/labyrinth",
       "group": "adventure",
       "priority": "P2",
-      "status": "mockup-needed",
+      "status": "accepted",
       "candidate_source_path": "scenes/labyrinth.ts",
       "filename_match": false,
       "track_id": "asset_scenes_adventure_20260928"

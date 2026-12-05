@@ -89,7 +89,14 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   dark brown cobble became pale cream marble slabs. Desert ground read tan but twig
   debris covered each tile. Hedge: no darker green option exists. Hedges stay lime
   on top. Tests pass (352 passed). The five seed checkers exit 0.
-- [~] Task: Record acceptance and refresh the blueprint status.
+- [x] Task: Record acceptance and refresh the blueprint status. (7d339499, 908f0478)
+  Evidence: Orchestrator look 2026-12-05 on docs/map-mockups/labyrinth-3q.png and labyrinth-top.png (commit 7d339499): accepted at 7.0 (P2 bar 7.0). Bright outdoor light, pale marble floor, sandstone ring, green hedge maze, gate, and centre portal match the mockup family; tests 28 files / 352 pass; five seed checkers exit 0. Limits: marble veins read formal for a maze; the ring is warm cream, not grey, and thin; hedges stay lime and rounded (no colour slot); the seeded labyrinth shots in docs/map-mockups are stale against the new outdoor light.
+
+## Phase 6: Cycle 3, next scene
+
+- [~] Task: Select the next scene from game demand (the status doc ranks the candidates).
+- [ ] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+- [ ] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
