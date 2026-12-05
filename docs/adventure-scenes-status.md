@@ -45,7 +45,7 @@ The rows `cave` and `labyrinth` also have seeded variants in `scenes/maps-seeded
 | locations/adventure/goblin-camp | map-mockups/goblin-camp.* | scenes/maps/goblin-camp.ts | assembled | — |
 | locations/adventure/harbor | map-mockups/harbor.* | scenes/maps/harbor.ts | assembled | — |
 | locations/adventure/ice-cave | map-mockups/ice-cave.* | scenes/maps/ice-cave.ts | assembled | — |
-| locations/adventure/labyrinth | map-mockups/labyrinth.* | scenes/maps/labyrinth.ts; scenes/maps-seeded/labyrinth-1..3.ts | assembled | Labyrinth Goblin King |
+| locations/adventure/labyrinth | map-mockups/labyrinth.* | scenes/maps/labyrinth.ts; scenes/maps-seeded/labyrinth-1..3.ts | accepted (score 7.0; marble veins read formal for a maze; the ring is warm cream, not grey, and thin; hedges stay lime and rounded (no colour slot); the seeded labyrinth shots are stale against the new outdoor light; see the track plan) | Labyrinth Goblin King |
 | locations/adventure/lava-cave | map-mockups/lava-cave.* | scenes/maps/lava-cave.ts | assembled | — |
 | locations/adventure/lighthouse | map-mockups/lighthouse.* | scenes/maps/lighthouse.ts | assembled | — |
 | locations/adventure/mausoleum | map-mockups/mausoleum.* | scenes/maps/mausoleum.ts | assembled | — |
@@ -63,7 +63,7 @@ The rows `cave` and `labyrinth` also have seeded variants in `scenes/maps-seeded
 | locations/adventure/witch-hut | map-mockups/witch-hut.* | scenes/maps/witch-hut.ts | assembled | — |
 | locations/adventure/wizard-tower | map-mockups/wizard-tower.* | scenes/maps/wizard-tower.ts | assembled | — |
 
-Counts: 2 accepted, 32 assembled, 0 mockup-ready, 0 mockup-needed.
+Counts: 3 accepted, 31 assembled, 0 mockup-ready, 0 mockup-needed.
 The dash in the consumer column means no game in `src/games/` loads the scene source.
 The scene viewer loads each scene source by slug (`src/scene/main.ts`).
 
