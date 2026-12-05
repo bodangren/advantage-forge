@@ -81,6 +81,9 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   stone floor reads dark brown, not pale tan. Bone piles read white from above.
   The side view stays flat under the outer wall. Seeded variants still use
   `stone-wall` and `stone-floor`.
+  Fix: 0c8565b1: `wall` footprint entry added (radius 1, restHeight 1.2, kind wall).
+  Orchestrator test command passes (352 passed). The five seed checkers exit 0.
+  Orchestrator 2026-12-05: the labyrinth lighting change in src/scene/main.ts (NEW_DARK) is ratified; the mockup is an outdoor daylight hedge maze. The seeded labyrinth shots in docs/map-mockups were rendered with the old dark light and are stale against the live route; record as a limit.
 - [~] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
