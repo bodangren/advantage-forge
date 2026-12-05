@@ -1682,3 +1682,4 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   - The branch commits hold the archive move, the debt row TD-81, the registry change, the manifest `cd5ae3cf`, and the run files of this track.
   - The master merge `d8202d16` keeps the Workbooks card row and the map variants row. The merged debt file keeps every master row and adds TD-81 at 50 lines.
   - The final acceptance result file is `measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json`, with the audited head `7e51f089`.
+  - The cleanup ran: the worktree `/home/daniebo/Desktop/forge-worktrees/md-views` was removed, the prune ran, and the branch `game-md-views` was deleted at `cd5ae3cf`. The removed worktree held the stray cache folder `demo/measure/`, which held no log, record, or image.
