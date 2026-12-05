@@ -14,12 +14,23 @@
  * - the tavern seeded map counts as a room: it gets no road signpost.
  * Guard (passes at HEAD): an authored road map still gets its road signpost, so the
  * fix cannot simply drop road signposts; plus the `main.ts` call-shape row.
+ *
+ * Red (Phase 4 fix round 3, Review A F11): the room banner at [-3, 0, -3.4] stands on
+ * the hearth of the authored tavern (`?scene=tavern`). Decision: a `fireplace` counts
+ * as a room landmark, so a room scene whose places hold one gets no banner. Pins:
+ * - A-F11-1 the authored tavern places through `withSignLanguage('tavern', ...)` get
+ *   no added banner.
+ * - A-F11-2 no added piece stands within the fireplace footprint.
+ * - A-F11-3 a minimal room fixture with a fireplace and a door gets no banner.
+ * Guards (pass at HEAD): A-F11-4 a room with a door, no fireplace, and no landmark
+ * still gets its banner; A-F11-5 the seeded tavern seeds 1 to 3 still get nothing added.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { withSignLanguage } from '../../src/scene/sign-language.js';
 import { villagePlaces } from '../../scenes/village.js';
+import { tavernInteriorPlaces } from '../../scenes/tavern-interior.js';
 import type { Place } from '../../scenes/chibi-quest.js';
 import { places as labyrinth1 } from '../../scenes/maps-seeded/labyrinth-1.js';
 import { places as labyrinth2 } from '../../scenes/maps-seeded/labyrinth-2.js';
@@ -111,5 +122,62 @@ describe('seeded sign bounds', () => {
       'utf8',
     );
     expect(text).toContain('withSignLanguage(sceneName, rawPlaces)');
+  });
+
+  // Fireplace footprint of the authored tavern. `assets/fireplace.ts` sizes the piece
+  // 1.66 x 1.50 x 0.48 m with its back at local z = 0; `scenes/tavern-interior.ts:31`
+  // puts it at (-3.0, -3.92) with yaw 0, so the body spans x -3.83 to -2.17 and
+  // z -3.92 to -3.44, and the hearth apron reaches 0.10 m further into the room.
+  const FP = { minX: -3.83, maxX: -2.17, minZ: -3.92, maxZ: -3.34 };
+
+  it('A-F11-1: the authored tavern gets no added banner', () => {
+    const raw = tavernInteriorPlaces();
+    expect(raw.some((p) => p.asset === 'fireplace'), 'tavern fireplace').toBe(true);
+    const added = withSignLanguage('tavern', raw).slice(raw.length);
+    expect(
+      added.filter((p) => p.asset === 'banner'),
+      'authored tavern banners',
+    ).toEqual([]);
+  });
+
+  it('A-F11-2: no piece added to the authored tavern stands in the fireplace footprint', () => {
+    const raw = tavernInteriorPlaces();
+    const added = withSignLanguage('tavern', raw).slice(raw.length);
+    const inside = added.filter(
+      (p) =>
+        p.at[0] >= FP.minX && p.at[0] <= FP.maxX && p.at[2] >= FP.minZ && p.at[2] <= FP.maxZ,
+    );
+    expect(
+      inside.map((p) => `${p.asset}@${p.at.join(',')}`),
+      'added pieces in the fireplace footprint',
+    ).toEqual([]);
+  });
+
+  it('A-F11-3: a room fixture with a fireplace and a door gets no added piece', () => {
+    const raw: Place[] = [
+      { asset: 'fireplace', at: [0, 0, -3.9] },
+      { asset: 'door', at: [0, 0, 0] },
+    ];
+    const added = withSignLanguage('inn', raw).slice(raw.length);
+    expect(added, 'fireplace room added').toEqual([]);
+  });
+
+  it('A-F11-4 guard: a room with a door, no fireplace, and no landmark still gets a banner', () => {
+    const raw: Place[] = [{ asset: 'door', at: [0, 0, 0] }];
+    const added = withSignLanguage('crypt', raw).slice(raw.length);
+    expect(
+      added.filter((p) => p.asset === 'banner').length,
+      'banner added to a fireplace-less room',
+    ).toBe(1);
+  });
+
+  it('A-F11-5 guard: the seeded tavern seeds 1 to 3 still get no piece added', () => {
+    for (const seed of SEEDS) {
+      const raw = SEED_PLACES.tavern![seed - 1]!();
+      expect(
+        withSignLanguage('tavern', raw).slice(raw.length),
+        `tavern-${seed} added`,
+      ).toEqual([]);
+    }
   });
 });
