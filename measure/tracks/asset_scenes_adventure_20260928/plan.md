@@ -94,8 +94,11 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 6: Cycle 3, next scene
 
-- [~] Task: Select the next scene from game demand (the status doc ranks the candidates).
-- [ ] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+- [x] Task: Select the next scene from game demand (the status doc ranks the candidates). (5fc8762c)
+  Evidence: 5fc8762c: catacombs. Every open row has priority P2, so the kit rule decides.
+  18 of its 19 components come from the accepted crypt kit. All 19 exist in `out/`.
+  Only `archway` is new to that kit. No asset addition is needed.
+- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
 - [ ] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
