@@ -18,11 +18,11 @@ Entrances: the north corridor at x = -1, z = -7 is the way in. An arch marks its
 four other corridors carry an arch and an iron gate: NW (-5, -1), NE (5, -1), W (-5, 1),
 E (5, 1).
 
-Zones: the hall runs east to west with the brazier at the centre and a ring of stone blocks
-around it; the NW crypt holds one sarcophagus and a statue; the NE chamber holds two tombs; the
-SW chamber is the ossuary; the SE chamber is the tomb; the south chamber is a small store. A
-blind arcade of round arches stands against the walls, each with a bone pile in its mouth and a
-candle beside it.
+Zones: the hall runs east to west with a round cobble apron at the centre, the glowing brazier
+on it, and candles at its rim; the NW crypt holds one sarcophagus and a statue; the NE chamber
+holds two tombs; the SW chamber is the ossuary; the SE chamber is the tomb; the south chamber is
+a small store. A blind arcade of round arches stands against the walls, each with a moss bed, a
+bone pile and a candle, and a chain on the floor beside it.
 
 Palette: warm sandstone walls on pale cream marble slabs, after docs/map-mockups/catacombs.jpg.
 
@@ -30,20 +30,21 @@ Limits: the arch, the sarcophagus, the cell bars, the rubble and the chains keep
 blue-slate stone of the crypt kit, so they read cooler than the walls. No catacomb asset has a
 colour option, so the palette comes from the choice of assets only.
 
-Pieces: 192
+Pieces: 197
 - marble-floor: 40
 - sandstone-wall: 66
 - archway: 11
+- moss: 6
 - bone-pile: 14
+- chains: 8
 - candle-cluster: 26
 - iron-door: 4
+- well-apron: 1
 - brazier: 5
-- stairs-stone: 8
 - sarcophagus: 4
 - statue: 1
 - cell-bars: 1
 - urn: 3
-- chains: 2
 - gravestone: 3
 - rubble: 2
 - skeleton: 2

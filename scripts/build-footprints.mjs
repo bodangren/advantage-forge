@@ -34,6 +34,7 @@ const FLOOR = [
   'stepping-stone',
   'stone-floor',
   'stone-ground',
+  'well-apron',
   'wood-floor',
 ];
 const WALL = [
@@ -156,6 +157,7 @@ const MEASURED = {
   villager: [0.32, 0.92],
   wall: [1, 1.2],
   'wall-sconce': [0.1, 0.37],
+  'well-apron': [1.19, 0.05],
   'well-lite': [1, 2.64],
   'wildflowers-lite': [0.33, 0.49],
   'wood-floor': [1, 0],

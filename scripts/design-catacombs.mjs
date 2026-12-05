@@ -4,8 +4,8 @@
 // chambers around it: NW crypt, NE twin tombs, SW ossuary, SE tomb, and the south chamber.
 // The north corridor is the way in, marked by an arch at the north edge.
 // The look follows docs/map-mockups/catacombs.jpg: warm sandstone walls, pale cream slabs,
-// a blind arcade of round arches with a bone pile in each mouth, iron gates, and a ring of
-// blocks around the glowing bowl.
+// a blind arcade of round arches with bones on moss in each mouth, iron gates, and a round
+// cobble apron under the glowing bowl.
 // Cell (c,r): x in [-8+2c, -6+2c], z in [-7+2r, -5+2r].
 import { writeFileSync } from 'node:fs';
 
@@ -54,7 +54,8 @@ const inward = (w, d) => { const [dx, dz] = dir(w.yaw); return [w.x + dx * d, w.
 const along = (w, d) => { const [dx, dz] = dir(w.yaw); return [w.x + dz * d, w.z - dx * d]; };
 
 // The blind arcade of the mockup: a raised round arch one step in front of the wall, a bone pile
-// in its mouth, and a candle beside it. The arch stands clear of the wall, so no stone pierces it.
+// on a moss bed in its mouth, and a candle beside it. A chain lies on the floor by each niche.
+// The arch stands clear of the wall, so no stone pierces it.
 const ARCADE = [
   { x: -5, z: -7 }, { x: 5, z: -7 }, { x: 7, z: -7 },
   { x: -8, z: -6 }, { x: -8, z: -4 }, { x: -2, z: -2 },
@@ -76,8 +77,21 @@ for (const w of walls) {
   if (!arcadeAt.has(`${w.x},${w.z}`)) continue;
   const [ax, az] = inward(w, 0.45);
   put('archway', ax, az, { y: FLOOR_Y, yaw: w.yaw, scale: ARCH_SCALE });
-  const [bx, bz] = inward(w, 0.5);
+  // The niche mouth: a moss bed under a bone pile, as the skull on moss of the mockup.
+  const [mx, mz] = inward(w, 0.52);
+  put('moss', mx, mz, { yaw: w.yaw });
+  const [bx, bz] = inward(w, 0.46);
   put('bone-pile', bx, bz, { yaw: w.yaw, scale: 1.1 });
+  // A chain lies flat on the floor beside the niche, on the side that stays in the room.
+  const [cx2, cz2] = inward(w, 0.9);
+  const chainCell = (d) => {
+    const [lx, lz] = along(w, d);
+    const c = Math.floor((cx2 + lx - w.x + 8) / 2);
+    const r = Math.floor((cz2 + lz - w.z + 7) / 2);
+    return isF(c, r);
+  };
+  const [lx, lz] = along(w, chainCell(-1.3) ? -1.3 : 1.3);
+  put('chains', cx2 + lx - w.x, cz2 + lz - w.z, { yaw: w.yaw });
   if (!CANDLE_ARCADE.has(`${w.x},${w.z}`)) continue;
   const [ix, iz] = inward(w, 0.6);
   const [jx, jz] = along(w, 0.55);
@@ -103,17 +117,14 @@ for (const g of GATES) {
 put('archway', -1, -7, { y: FLOOR_Y, yaw: 180 });
 put('candle-cluster', -0.4, -6.6);
 
-// The centre of the mockup: a broad ring of stone blocks around the glowing bowl, with candles at
-// its feet. The brazier carries the warm glow of the mockup's golden orb.
-put('brazier', 0, 0, { scale: 1.5 });
-for (let k = 0; k < 8; k++) {
-  const deg = 22.5 + 45 * k;
-  const t = (deg * Math.PI) / 180;
-  put('stairs-stone', 1.45 * Math.sin(t), 1.45 * Math.cos(t), { yaw: deg + 90, scale: 0.45 });
-}
+// The centre of the mockup: a round cobble apron (the hamlet well pad) under the glowing bowl,
+// with candles at its rim. The brazier carries the warm glow of the mockup's golden orb.
+const APRON_TOP = 0.045;
+put('well-apron', 0, 0);
+put('brazier', 0, 0, { y: APRON_TOP, scale: 1.5 });
 for (const deg of [45, 135, 225, 315]) {
   const t = (deg * Math.PI) / 180;
-  put('candle-cluster', 0.8 * Math.sin(t), 0.8 * Math.cos(t));
+  put('candle-cluster', 0.8 * Math.sin(t), 0.8 * Math.cos(t), { y: APRON_TOP });
 }
 // Braziers at the four arms of the hall, as in the crypt.
 for (const [x, z] of [[-2.6, 0], [2.6, 0], [0, -2.6], [0, 2.6]]) put('brazier', x, z);
@@ -185,11 +196,11 @@ Entrances: the north corridor at x = -1, z = -7 is the way in. An arch marks its
 four other corridors carry an arch and an iron gate: NW (-5, -1), NE (5, -1), W (-5, 1),
 E (5, 1).
 
-Zones: the hall runs east to west with the brazier at the centre and a ring of stone blocks
-around it; the NW crypt holds one sarcophagus and a statue; the NE chamber holds two tombs; the
-SW chamber is the ossuary; the SE chamber is the tomb; the south chamber is a small store. A
-blind arcade of round arches stands against the walls, each with a bone pile in its mouth and a
-candle beside it.
+Zones: the hall runs east to west with a round cobble apron at the centre, the glowing brazier
+on it, and candles at its rim; the NW crypt holds one sarcophagus and a statue; the NE chamber
+holds two tombs; the SW chamber is the ossuary; the SE chamber is the tomb; the south chamber is
+a small store. A blind arcade of round arches stands against the walls, each with a moss bed, a
+bone pile and a candle, and a chain on the floor beside it.
 
 Palette: warm sandstone walls on pale cream marble slabs, after docs/map-mockups/catacombs.jpg.
 

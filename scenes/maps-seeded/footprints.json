@@ -553,6 +553,11 @@
     "restHeight": 0.37,
     "kind": "prop"
   },
+  "well-apron": {
+    "radius": 1.19,
+    "restHeight": 0.05,
+    "kind": "floor"
+  },
   "well-lite": {
     "radius": 1,
     "restHeight": 2.64,
