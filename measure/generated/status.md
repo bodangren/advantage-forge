@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 74.
-Tracks by status: new: 27; in_progress: 47; completed: 0.
-Tracks by workstream: assets: 31; games: 39; foundation: 4.
+Tracks: 75.
+Tracks by status: new: 28; in_progress: 47; completed: 0.
+Tracks by workstream: assets: 32; games: 39; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -80,6 +80,7 @@ Tracks by workstream: assets: 31; games: 39; foundation: 4.
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
+| [workbooks_science_p3_l1_pictures_20261205](../tracks/workbooks_science_p3_l1_pictures_20261205/) | new | assets | 0/11 | 11 | — |
 
 ## Project health
 

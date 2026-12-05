@@ -1,0 +1,23 @@
+{
+  "track_id": "workbooks_science_p3_l1_pictures_20261205",
+  "type": "chore",
+  "status": "new",
+  "lane": "light",
+  "created_at": "2026-12-05T00:00:00Z",
+  "updated_at": "2026-12-05T00:00:00Z",
+  "description": "Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks from the free Forge pipeline",
+  "estimated_tasks": 11,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-05 from the PM request of 2026-12-05 14:40 ICT for Workbooks. The picture list is section 4 of ~/Desktop/Workbooks/measure/archive/science_p3_look_20261205/look-pictures.md. The card has one phase and one task per result. It runs no spec review, no review role, no gate and no final acceptance role. The status is new, not planned: the Measure schema allows only new, in_progress and completed, and the registry marker of a planned card is [ ]. The type is chore, as the other light cards use. The workstream is assets. The card makes 16 images for the 10 picture results, and it sends them to Workbooks through the PM. Paid generation is Daniel's money gate, so this card plans the free Forge pipeline only. The registry row sits in the Priority order section after the In progress rows, because that section holds the open work now; the map_variants row sits in the Games section.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/workbooks_science_p3_l1_pictures_20261205/plan.md",
+    "measure/tracks/map_variants_randomized_20261003/plan.md",
+    "measure/archive/game_paladins_twin_soul_rebuild_20261029/plan.md",
+    "assets/sprout-pip.ts",
+    "assets/sprout-tom-kim.ts",
+    "assets/sprout-lily-kim.ts"
+  ],
+  "dependencies": []
+}
