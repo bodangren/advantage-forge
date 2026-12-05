@@ -62,8 +62,26 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   Evidence: 9435ea7f: labyrinth. It is the only remaining assembled row with a game
   consumer (Labyrinth Goblin King). All 10 distinct components exist in `out/`.
   No asset addition is needed.
-- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
-- [ ] Task: Record acceptance and refresh the blueprint status.
+- [x] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+  Evidence: 50a1237b: 182 placements in 3 assembly iterations.
+  Difference 1: the viewer lit labyrinth as a dark interior. The mockup is a bright
+  daylight garden maze. Labyrinth left `NEW_DARK` in `src/scene/main.ts`. The scene
+  now uses outdoor light.
+  Difference 2: the `stone-wall` outer ring read as dark brown brick. The mockup ring
+  is pale grey block stone. The generator now uses kit `wall` for the outer ring.
+  Difference 3: torches were thin sticks at map distance. Their flames did not read.
+  Gate torches now use scale 1.4. Path torches now use scale 1.2. Flames read in
+  all three views.
+  Checks: no piece floats or pierces another. No light pools leak outside walls.
+  The gate keeps 0.5 m clearance. Corridors keep 1.0 m movement. Entry cell (3, 7);
+  portal focal (0, 0.3); bounds ±8 m.
+  Score: 7.0/10 for a P2 scene (bar 7.0). The grey block ring, green hedge maze,
+  warm cobble floor, gate torches, and centre portal match the mockup family.
+  Remaining weaknesses: hedges read lime and rounded, not mid-green blocky. The
+  stone floor reads dark brown, not pale tan. Bone piles read white from above.
+  The side view stays flat under the outer wall. Seeded variants still use
+  `stone-wall` and `stone-floor`.
+- [~] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
