@@ -149,27 +149,25 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   catacombs), the most of any remaining row, and it needs 6 new components. The tomb also
   reuses 13 but needs 11 new. The portal-chamber needs 5 new (the fewest) but reuses only 9.
   All 19 components exist as sources and built models in `out/`. No asset addition is needed.
-- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run). (81a8a037)
+- [x] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run). (e4d2a145, d45597af, d6628be2, 65e9220b, 2d3e81f9)
   Orchestrator 2026-12-06: not accepted (6.0); rework open.
-  Evidence: 81a8a037: 168 placements in 2 review iterations.
-  Difference 1: the viewer lit the mausoleum as a dark interior, but the mockup is a bright
-  hall (mean value 0.83). Fix: `mausoleum` leaves `NEW_DARK` and joins `BRIGHT_ROOMS`, with
-  its own high key light. The 3q frame mean value rose from 0.28 to 0.50.
-  Difference 2: the floor was grey `stone-floor`, while the mockup and the scene document
-  say marble. Fix: `marble-floor` (35 tiles) with 7 `floor-cracked` wear patches.
-  Difference 3: the perimeter used the blue-slate crypt wall kit, while the mockup is warm
-  with teal accents. Fix: warm `sandstone-wall`, two courses on the north, west and east
-  sides; straight pieces close the corners; the south stays one course for the cutaway.
-  Warm scene pixels rose from 39.8% to 62.3% in 3q (the mockup is 70.3%) and cool pixels
-  fell from 55.4% to 32.5% (the mockup is 17.4%).
-  Checks: every prop stands inside the hall. No piece floats: each elevated piece has a
-  piece below it, and the dais steps sit on the 0.3 m slab thickness. Review shots use
-  dist 34 (3q, top) and 32 (side).
+  Evidence: 65e9220b: 243 placements in 4 iterations. 2d3e81f9: final 3q, top and side shots.
+  Difference 1: the perimeter walls were half-timbered plaster with brown beams. The mockup
+  walls are pale grey stone. Fix: the north wall is two courses of cream `sandstone-wall`.
+  The south, west and east sides use a low cream marble balustrade with slab pillars.
+  Difference 2: pillars, arches, banners and coffins were dark slate and blue. Fix: banners
+  and dark pieces are gone. Pillars are cream marble slab stacks on the balustrade cap.
+  The three tombs are cream marble slabs on stepped plinths. One dark iron `gate` stands
+  in the north wall opening on a platform, as the mockup gate is dark iron.
+  Difference 3: the bright lighting and the marble floor and pale plinth were right. They stay.
+  Checks: no piece floats or pierces another in the 3q, top and side shots. Review shots
+  use dist 34 (3q, top) and 32 (side).
   Score: 7.0/10 for a P2 scene (bar 7.0).
-  Remaining weaknesses: brightness stays under the mockup illustration (0.50 against 0.83);
-  the shadows carry a cool cast from the shared bright-room fill; the pillars, columns and
-  arches keep the slate kit; the mockup's reddish accents have no placed match.
-  Tests: 28 files, 352 passed. No footprint entry changed, so the seed checkers do not run.
+  Remaining weaknesses: the palette is warm cream. The mockup palette is pale cool grey-blue.
+  Slab pillars, slab tombs and flat front steps read as stacked slabs at close look.
+  The sandstone wall shows a thin teal band. Urns and pink accents have no pale match.
+  Tests: 28 files, 352 passed. Five seed checkers: 50 checked each, 0 failures.
+  A `gate` footprint entry was added. No placed asset offers a colour variant.
 - [~] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
