@@ -19,9 +19,9 @@
   ],
   "dependencies": [],
   "escalation": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "by": "orchestrator",
-    "reason": "Phase 3 fix rounds 3 to 5 under the wrong-result exception: A-F3 tavern movement, C-F10 and C-F11 furniture overlaps (root cause: R10 size threshold)",
-    "rounds": 5
+    "reason": "Phase 4 fix round 3 under the wrong-result exception: A-F11 authored tavern banner over the fireplace; Phase 3 fix rounds 3 to 5 under the wrong-result exception: A-F3 tavern movement, C-F10 and C-F11 furniture overlaps (root cause: R10 size threshold)",
+    "rounds": 6
   }
 }

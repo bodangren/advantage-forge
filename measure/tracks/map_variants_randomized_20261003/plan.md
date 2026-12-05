@@ -901,6 +901,35 @@ each focal object; T3 the count stays at or under 320.
   paths and the paths did not change. All 45 seeded image paths in the page exist on disk.
   No dev server, browser, or test process remains, and port 5199 is free.
   The render record is `measure/runs/map_variants_randomized_20261003/green-p4-fix2.log`.
+- Late finding A-F11: one-fix-round (src/scene/sign-language.ts is a product file of fix round 2; ?scene=tavern shows the room banner on the hearth, a wrong output a player sees)
+
+- [x] Task (Phase 4 fix round 3, Red, commit a35dbb35): fireplace-landmark pins in tests
+  only, under the wrong-result exception. Orchestrator decision: a `fireplace` counts as a
+  room landmark, so a room scene whose places hold one gets no banner. Rows:
+  `tests/maps/seeded-sign-bounds.test.ts` A-F11-1 (the authored tavern places of
+  `scenes/tavern-interior.ts` through `withSignLanguage('tavern', ...)` add no banner),
+  A-F11-2 (no added piece stands in the fireplace footprint: x -3.83 to -2.17, z -3.92
+  to -3.44 plus a 0.10 m hearth apron, from the `assets/fireplace.ts` size 1.66 x 1.50 x
+  0.48 m at the tavern position (-3.0, -3.92)), A-F11-3 (a minimal room fixture with a
+  fireplace and a door adds nothing), A-F11-4 guard (a room with a door, no fireplace,
+  and no landmark still gets its banner), A-F11-5 guard (seeded tavern seeds 1 to 3 still
+  get nothing added). `tests/sign-language.test.ts` A-F11-7 (alchemy-lab holds a
+  fireplace, so it gets a door and no banner; the old row asserted the banner on
+  alchemy-lab, which the decision withdraws, so it becomes this pin) and A-F11-6 guard
+  (a fireplace-less room fixture still gets door and banner). Failing pins at HEAD
+  9a48880b, each for the product reason: the banner is added at [-3, 0, -3.4] on the
+  authored tavern, in the room fixture, and on alchemy-lab. Affected authored ROOMS
+  scenes that hold a fireplace (grep scenes/): tavern, alchemy-lab, library, bakery,
+  guild-hall, throne-room, inn; quest-hero-home holds one but is not in ROOMS; the
+  seeded tavern files hold one too and already get no banner. Evidence (Red a35dbb35):
+  unit gate exit 1, every pin above fails and every guard passes; the run output is
+  `measure/runs/map_variants_randomized_20261003/red-p4-fix3.log`. tsc: 53 total,
+  0 owned (no error names the two test files). breakage_proof (isolated worktree added
+  detached at 9a48880b, restored clean, removed and pruned): a mutant that drops the
+  room banner push fails both banner guards (A-F11-4 and A-F11-6, `expected +0 to be 1`).
+- [~] Task (Phase 4 fix round 3, Green): add `fireplace` to the room landmark check in
+  src/scene/sign-language.ts so a room with a fireplace gets no banner; rerun the unit
+  gate and tsc. Gate: review asks.
 - [b] Task (Closeout): the track is ready to close. The closeout steward moves it to the
   archive, updates `measure/tracks.md`, and sets the track status in
   `measure/tracks/map_variants_randomized_20261003/metadata.json`. Every task of the track
