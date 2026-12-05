@@ -927,9 +927,37 @@ each focal object; T3 the count stays at or under 320.
   0 owned (no error names the two test files). breakage_proof (isolated worktree added
   detached at 9a48880b, restored clean, removed and pruned): a mutant that drops the
   room banner push fails both banner guards (A-F11-4 and A-F11-6, `expected +0 to be 1`).
-- [~] Task (Phase 4 fix round 3, Green): add `fireplace` to the room landmark check in
-  src/scene/sign-language.ts so a room with a fireplace gets no banner; rerun the unit
+- [x] Task (Phase 4 fix round 3, Green, commit 0cf2bed0): add `fireplace` to the room landmark
+  check in src/scene/sign-language.ts so a room with a fireplace gets no banner; rerun the unit
   gate and tsc. Gate: review asks.
+  Evidence (Green 0cf2bed0): the room branch reads a new set `ROOM_LANDMARKS`, which holds the
+  names of `LANDMARKS` plus `fireplace`. A room that holds a fireplace keeps it as its landmark,
+  so the room gets no banner. The road branch still reads `LANDMARKS`, so a road scene keeps its
+  obelisk. The room-only set follows the orchestrator decision that a fireplace counts as a room
+  landmark. The alternative, `fireplace` in the shared `LANDMARKS`, would also silence the
+  obelisk of `quest-hero-home`, the one road scene that holds a fireplace. That scene is
+  unchanged here.
+  Affected scenes: a scan of every scene file with the old rule beside the new rule names five
+  rooms whose added pieces change. All five hold a fireplace and no other landmark. The tavern
+  (`scenes/tavern-interior.ts`) loses the banner at [-3, 0, -3.4]. Alchemy-lab, bakery, inn, and
+  library lose their banner as well. Alchemy-lab and library keep the wood-door at
+  [0, 0, -3.85]. Guild-hall and throne-room hold a fireplace but already carry a banner, so they
+  do not change. The seeded tavern files take the slug `tavern` and already hold a `portal-frame`,
+  so they do not change.
+  Gates: the Red command on `tests/maps/seeded-sign-bounds.test.ts` and
+  `tests/sign-language.test.ts` exits 0, so the pins A-F11-1, A-F11-2, A-F11-3, and A-F11-7 pass
+  and the guards A-F11-4, A-F11-5, and A-F11-6 keep passing. The unit gate on `tests/maps`,
+  `tests/sign-language.test.ts`, and `tests/quest-world-hub.test.ts` exits 0. The type gate
+  reports 53 errors and none owned. The A1 guard on the five authored maps, the three authored
+  design scripts, and `assets/rock-wall.ts` exits 0. The doctor reports two known errors. The
+  first is the archive link `measure/archive/chibi_sprouts_redesign_20261123/spec.md`, a broken
+  local link because this worktree has no `out/`. The second is `in_progress track has no
+  unchecked task`, because every task of the track is now `[x]` or `[b]`. The second error stays
+  until the closeout steward archives the track. The same error is recorded in
+  `measure/archive/game_2d_parity_20260928/plan.md` and
+  `measure/archive/chibi_sprouts_cast_20261125/plan.md`. The run output is
+  `measure/runs/map_variants_randomized_20261003/green-p4-fix3.log`. No render ran, because no
+  tracked shot shows these authored scenes.
 - [b] Task (Closeout): the track is ready to close. The closeout steward moves it to the
   archive, updates `measure/tracks.md`, and sets the track status in
   `measure/tracks/map_variants_randomized_20261003/metadata.json`. Every task of the track
