@@ -143,8 +143,13 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 7: Cycle 4, next scene
 
-- [~] Task: Select the next scene from game demand (the status doc ranks the candidates).
-- [ ] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+- [x] Task: Select the next scene from game demand (the status doc ranks the candidates). (ef25dbc3)
+  Evidence: ef25dbc3: mausoleum. Every open row has priority P2, so the kit rule decides.
+  13 of its 19 components come from the accepted kits (Sunken Vault, crypt, labyrinth,
+  catacombs), the most of any remaining row, and it needs 6 new components. The tomb also
+  reuses 13 but needs 11 new. The portal-chamber needs 5 new (the fewest) but reuses only 9.
+  All 19 components exist as sources and built models in `out/`. No asset addition is needed.
+- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
 - [ ] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
