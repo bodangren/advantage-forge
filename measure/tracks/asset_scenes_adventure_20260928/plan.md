@@ -14,10 +14,10 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 3: Assembly
 
-- [x] Task: Review existing examples and complete missing components.
+- [x] Task: Review existing examples and complete missing components. (be144564)
   Evidence: be144564f48b43d579cd267efa90adc611ad512f: all 18 components exist in `out/`.
   No asset addition was needed. No shared asset source changed.
-- [x] Task: Assemble the selected scene without duplicating reusable sources.
+- [x] Task: Assemble the selected scene without duplicating reusable sources. (be144564)
   Evidence: be144564f48b43d579cd267efa90adc611ad512f: 149 placements in 3 assembly iterations.
   Difference 1: alcoves stood dark with torches on flat wall. Torches now stand in the
   north, west and east alcove mouths. Ivy pierced both north chapel corners. The generator
@@ -35,7 +35,7 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 4: Verification
 
-- [x] Task: Compare assembled views with the mockup.
+- [x] Task: Compare assembled views with the mockup. (be144564, d8ed1dd5)
   Evidence: be144564f48b43d579cd267efa90adc611ad512f: score 7.0/10 for a P2 scene (bar 7.0).
   The 3q shot shows blue-slate stone, warm torch and brazier light, bone piles and
   sarcophagi. The statue focal point stands between two braziers at the north end.
@@ -52,7 +52,7 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   flat. Blueprint TSV commit: d9856c7e. The crypt row reads `accepted`. The other 32 adventure
   rows keep `mockup-needed`. The TSV has no `assembled` word. `mockup-needed` is the closest
   existing TSV word to `assembled` and claims no acceptance.
-- [x] Task: Refresh Measure facts and run the doctor.
+- [x] Task: Refresh Measure facts and run the doctor. (05ceefd1)
   Evidence: `./measure/generate.sh` regenerated the facts. `./measure/doctor.sh` boundary
   test passed (4 tests). The generated facts commit with this plan change.
 
