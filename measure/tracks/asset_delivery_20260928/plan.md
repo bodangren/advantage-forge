@@ -1,13 +1,13 @@
 # Complete asset exports and game delivery
 
 Status: in_progress. This plan records execution state. The spec holds the design detail.
-Decisions D1 to D5 sit in [spec.md](./spec.md) ("Decisions", 2026-12-05). The plan matches them.
+Decisions D1 to D6 sit in [spec.md](./spec.md) ("Decisions", 2026-12-05). The plan matches them.
 
 ## Gates
 
 Red, Green, Review A, Review C, and phase acceptance at the end. Review B applies narrowly: the
-check command reads the packs, the sources, and the evidence paths. It writes nothing outside the
-track folder.
+check command reads the packs, the sources, and the evidence paths. It writes nothing outside
+`docs/delivery/`.
 
 Unit gate (each run names its files):
 
@@ -38,7 +38,7 @@ node --import tsx scripts/delivery-record.ts --write [--root <path>]
 node --import tsx scripts/delivery-record.ts --check [--root <path>]
 ```
 
-- `--write` writes `outputs.tsv` and `delivery.json` in the track folder.
+- `--write` writes `docs/delivery/outputs.tsv` and `docs/delivery/delivery.json`.
 - `--check` reads both files and compares them with the current state.
 - `--root <path>` sets the repository root. The default is the current directory.
 - Exit 0 means clean. Exit 1 means the check found a problem. Exit 2 means a usage error: no flag,
@@ -53,12 +53,12 @@ The script reuses `sourceRevision`, `sameRevision`, `allPackModels`, `packModels
 
 | File | Owner | Columns or fields |
 | --- | --- | --- |
-| `measure/tracks/asset_delivery_20260928/reviews.tsv` | authored | `model`, `reviewer`, `bar`, `score`, `evidence` |
-| `measure/tracks/asset_delivery_20260928/outputs.tsv` | generated | `name`, `source`, `forgeCommit`, `priority`, `track`, `outputs`, `evidence` |
-| `measure/tracks/asset_delivery_20260928/delivery.json` | generated | `schemaVersion`, `camera`, `packs`, `reviews`, `scaleMismatches` |
+| `docs/delivery/reviews.tsv` | authored | `model`, `reviewer`, `bar`, `score`, `evidence` |
+| `docs/delivery/outputs.tsv` | generated | `name`, `source`, `forgeCommit`, `priority`, `track`, `outputs`, `evidence` |
+| `docs/delivery/delivery.json` | generated | `schemaVersion`, `camera`, `packs`, `reviews`, `scaleMismatches` |
 
-`reviews.tsv` holds one row per delivered model. The 103 models are the models of the 3D packs in
-`demo/public/packs/` and the models of the 2D pack in
+`docs/delivery/reviews.tsv` holds one row per delivered model. The 103 models are the models of the
+3D packs in `demo/public/packs/` and the models of the 2D pack in
 `demo/public/assets/apk/primary-chibi-2d/v1/`. Each row holds:
 
 - `model`: the model name.
@@ -70,7 +70,8 @@ The script reuses `sourceRevision`, `sameRevision`, `allPackModels`, `packModels
   `docs/<group>-mockups/`, its judge row in [bench/sonnet/log.tsv](../../../bench/sonnet/log.tsv), or
   the acceptance record of the owning track under `measure/`.
 
-`outputs.tsv` holds one row per P2 and P3 catalog asset with a source file. Each row holds:
+`docs/delivery/outputs.tsv` holds one row per P2 and P3 catalog asset with a source file. Each row
+holds:
 
 - `name`: the file stem of the source.
 - `source`: the path of the source, `assets/<name>.ts`.
@@ -80,7 +81,7 @@ The script reuses `sourceRevision`, `sameRevision`, `allPackModels`, `packModels
 - `outputs`: the output folder of the asset, `out/<name>`.
 - `evidence`: the acceptance record of the owning track, the plan file of that track.
 
-`delivery.json` holds:
+`docs/delivery/delivery.json` holds:
 
 - `schemaVersion`: the number 1.
 - `camera`: the shared 2D camera, `ppm` and `elevation` as numbers.
@@ -111,9 +112,9 @@ The script reuses `sourceRevision`, `sameRevision`, `allPackModels`, `packModels
   helper `barFor(priority)` that returns 7.5 for `P0` and 7.0 otherwise, the helper
   `reviewProblems(row)` that returns one line per broken review rule, the helper
   `scaleMismatch(spritePpm, backgroundPpm)` that is true when the difference is 1 or more, and the
-  reader `parseReviews(text)` that returns the rows of `reviews.tsv` and throws with the line number
-  on a malformed row. The file imports `zod` and the scripts of "The command". Rerun the Phase 1
-  unit gate. Type gate.
+  reader `parseReviews(text)` that returns the rows of `docs/delivery/reviews.tsv` and throws with
+  the line number on a malformed row. The file imports `zod` and the scripts of "The command".
+  Rerun the Phase 1 unit gate. Type gate.
 
 ## Phase 2: Checks
 
@@ -133,8 +134,9 @@ The script reuses `sourceRevision`, `sameRevision`, `allPackModels`, `packModels
   `demo/public/assets/apk/primary-chibi-2d/v1/pack.json`, takes the source and the forge commit of
   each file, takes the `ppm` and the `elevation` of each 2D file from the render metrics of
   `out/apk2d/sprites/<model>/<clip>/metrics.json` and the background metrics of
-  `out/apk2d/backgrounds/<game>/background.json`, reads `reviews.tsv`, and writes `outputs.tsv` and
-  `delivery.json` in the track folder. The `--check` path compares both files with the current state
+  `out/apk2d/backgrounds/<game>/background.json`, reads `docs/delivery/reviews.tsv`, and writes
+  `docs/delivery/outputs.tsv` and `docs/delivery/delivery.json`. The `--check` path compares both
+  files with the current state
   and prints one line per problem: a missing row, a stale forge commit, a missing evidence path, a
   score below the bar, a missing required clip, and a scale mismatch without a disposition. The
   check reads the shared camera from the `PPM` and the `ELEVATION` of
@@ -143,8 +145,8 @@ The script reuses `sourceRevision`, `sameRevision`, `allPackModels`, `packModels
 
 ## Phase 3: Implementation
 
-- [ ] Task: author `measure/tracks/asset_delivery_20260928/reviews.tsv` with one row per delivered
-  model. The rule for each row: the reviewer is the track of the `track_id` column of
+- [ ] Task: author `docs/delivery/reviews.tsv` with one row per delivered model. The rule for each
+  row: the reviewer is the track of the `track_id` column of
   [measure/scope-map.tsv](../../scope-map.tsv) for a catalog model, and the track that accepted the
   model for a model outside the catalog; the bar is 7.5 for a P0 model and 7.0 for every other
   model; the score is the judge score of [bench/sonnet/log.tsv](../../../bench/sonnet/log.tsv) when
@@ -152,11 +154,10 @@ The script reuses `sourceRevision`, `sameRevision`, `allPackModels`, `packModels
   the model under `docs/<group>-mockups/`, or the plan file of the owning track. The command gate
   must exit 0. Cases CL3 and CL4 cover this task.
 - [ ] Task: write the generated records. Run `--write` to produce
-  `measure/tracks/asset_delivery_20260928/outputs.tsv` and
-  `measure/tracks/asset_delivery_20260928/delivery.json`. The `outputs.tsv` holds one row per P2 and
-  P3 catalog asset with a source. The `delivery.json` holds the pack rows, the review rows, and the
-  scale rows. The 3D rows must equal the `provenance` of the 3D pack manifest, which is case DR2.
-  The command gate must exit 0. Cases CL1 and CL8 cover this task.
+  `docs/delivery/outputs.tsv` and `docs/delivery/delivery.json`. The `outputs.tsv` holds one row per
+  P2 and P3 catalog asset with a source. The `delivery.json` holds the pack rows, the review rows,
+  and the scale rows. The 3D rows must equal the `provenance` of the 3D pack manifest, which is
+  case DR2. The command gate must exit 0. Cases CL1 and CL8 cover this task.
 
 ## Phase 4: Verification
 

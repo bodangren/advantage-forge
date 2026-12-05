@@ -19,7 +19,7 @@ The pipeline below is delivered. This track does not rebuild it.
 
 ## Decisions
 
-The orchestrator set D1 to D5 on 2026-12-05. The PM can reverse each one.
+The orchestrator set D1 to D6 on 2026-12-05. The PM can reverse each one.
 
 ### D1 Scope
 
@@ -63,6 +63,15 @@ Phase 4 checks two samples: the 3D model `knight` of the `heroes` pack and the 2
 The source list names the release pipeline and the pack tests. The last task names
 `./measure/generate.sh` and `./measure/doctor.sh`.
 
+### D6 The record files live outside measure/
+
+The record files sit at a stable path outside `measure/` and outside the pack folders:
+`docs/delivery/reviews.tsv` (authored), `docs/delivery/outputs.tsv` (generated), and
+`docs/delivery/delivery.json` (generated). The track folder moves to `measure/archive/` at
+closeout, so a record there would break the generator output paths. Two of the files are product
+outputs, not Measure records. The APK pack contract stays unchanged, and nothing new ships to the
+monorepo.
+
 ## Definitions
 
 ### Reviewed sprite output
@@ -97,12 +106,13 @@ disposition in the delivery record: `fixed`, `accepted`, or `open`.
 
 | File | Owner | Shape |
 | --- | --- | --- |
-| `reviews.tsv` | authored | `model`, `reviewer`, `bar`, `score`, `evidence` |
-| `outputs.tsv` | generated | `name`, `source`, `forgeCommit`, `priority`, `track`, `outputs`, `evidence` |
-| `delivery.json` | generated | `schemaVersion`, `camera`, `packs`, `reviews`, `scaleMismatches` |
+| `docs/delivery/reviews.tsv` | authored | `model`, `reviewer`, `bar`, `score`, `evidence` |
+| `docs/delivery/outputs.tsv` | generated | `name`, `source`, `forgeCommit`, `priority`, `track`, `outputs`, `evidence` |
+| `docs/delivery/delivery.json` | generated | `schemaVersion`, `camera`, `packs`, `reviews`, `scaleMismatches` |
 
-All three files sit in `measure/tracks/asset_delivery_20260928/`. The APK pack contract stays
-unchanged, so no record enters a pack folder.
+All three files sit in `docs/delivery/`. The path stays when the track folder moves to
+`measure/archive/` at closeout. The APK pack contract stays unchanged, so no record enters a pack
+folder.
 
 ## Acceptance criteria
 
@@ -134,5 +144,5 @@ unchanged, so no record enters a pack folder.
 ## Scope control
 
 The APK pack contract stays unchanged. The 2D pack keeps its schema, so the delivery record sits in
-the track folder. Catalog IDs define scope. A file name match shows a source only. The delivery
+`docs/delivery/`. Catalog IDs define scope. A file name match shows a source only. The delivery
 record adds no field to any pack.
