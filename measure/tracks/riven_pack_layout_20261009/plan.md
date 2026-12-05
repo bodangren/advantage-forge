@@ -1,23 +1,76 @@
 # Riven Lands pack layout (stage 1)
 
-Status: new. Start gate: the Primary Advantage cutover is complete (cutover 2026-10-14 to 16, last date 2026-10-20; `docs/pack-layout.md`). Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`. This plan owns execution status.
+Status: in progress. Start gate: met. The Primary Advantage cutover finished on 2026-10-20.
+Evidence: `../advantage-pr/08-strategy/product-strategy-2026-2027.md` line 183.
+Evidence: `measure/archive/apk_monorepo_sync_workflow_20261020/plan.md` line 81.
+Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`.
+Orchestrator decisions of 2026-12-06 are in `spec.md`.
+This plan owns execution status.
 
 ## Phase 1: Contract
 
-- [ ] Task: Record the pack contract: `pack.json` schema, the pack resolution order (`--pack`, `FORGE_PACK`, default), and the output path rule in `docs/pack-layout.md`.
-- [ ] Task: Write a test for pack resolution and output paths (`tests/pack.test.ts`): default pack unchanged, `--pack riven-lands` resolves to `packs/riven-lands/`, output to `out/riven-lands/`.
+- [~] Task: Record the pack contract in `docs/pack-layout.md`. Make these edits: state the source pack term and the three other pack meanings; state the five-key manifest schema and the built-in default record; state the resolution order `--pack`, `FORGE_PACK`, default; state the output path rule; change the layout tree parts line to `assets/parts/` per pack; state the shared part import forms from FR-4 of `spec.md`.
+- [ ] Task: Write the Red tests in the new file `tests/pack.test.ts`. The file imports `src/pack.ts` and `src/pipeline.ts`. The file uses a temporary fixture root for resolver cases. The file spawns `./forge` for CLI cases. The cases are:
+  - PACK-01: the default resolver returns the root paths and `manifestFile` null.
+  - PACK-02: a fixture Riven pack returns the `packs/riven-lands/` paths.
+  - PACK-03: explicit `chibi-quest` equals the default. The fixture holds an invalid `packs/chibi-quest/pack.json`. The resolver reads no manifest file.
+  - PACK-04: `sourcePackOutDir` covers the default folder, the pack folder, and `+wear+capped` suffix names.
+  - PACK-05: `FORGE_PACK` only selects the environment pack.
+  - PACK-06: `--pack` wins over `FORGE_PACK`.
+  - PACK-07: an unknown id gives the exact unknown pack message.
+  - PACK-08: unsafe ids fail. The values are `../x`, `a/b`, `UPPER`, `a.b`, and the empty string.
+  - PACK-09: the id `packs` fails as reserved.
+  - PACK-10: the id `rogue` fails as an unknown pack. An asset file `rogue.ts` exists in the fixture.
+  - PACK-11: a pack folder without `pack.json` fails with the no-manifest message.
+  - PACK-12: invalid JSON in `pack.json` fails with the invalid manifest message.
+  - PACK-13: schema failures fail. The subcases are an unknown key, a missing key, a bad audience, a bad sprite pack id, and an empty base character.
+  - PACK-14: a manifest id that differs from the folder fails. The message names both ids.
+  - PACK-15: a valid pack without an assets folder gives `listAssets` an empty list. `assetPath` gives the pack error text.
+  - PACK-16: `./forge render ../evil --pack BAD` exits 1. Stderr shows the pack message. No build starts.
+  - PACK-17: `./forge pack-paths` prints the default JSON. `./forge pack-paths --pack riven-lands` prints the pack JSON. An extra positional exits 1. An unknown pack exits 1 and prints no stdout.
+  - PACK-18: `removeFlatFolder` removes the default flat folder. The same function removes the pack flat folder. The function keeps a folder with a wrong parent. The function keeps a symlink flat folder.
+  - PACK-19: `assetPath` keeps the exact default error text. `checkDefinition` names `packs/riven-lands/assets/pack-smoke.ts` for a pack.
+  - PACK-20: `listKnownPackIds` returns `chibi-quest` first. The function returns sorted fixture pack ids after the default.
+- [ ] Task: Write the Red measure tests in `measure/tests/measure-tools.node.mjs`. The tests reuse the present `fixture()` helper. The tests write a `measure/scope-map.tsv` file in the fixture root. The cases are:
+  - MT-01: a five-column header parses. Each row object carries `pack` `chibi-quest`.
+  - MT-02: the old four-column header gives the five-column header error.
+  - MT-03: a row with an empty pack value gives the five-values error.
+  - MT-04: the doctor rejects a duplicate kind, source id, and pack row. The doctor accepts the same source id in a second pack with a manifest file present.
+  - MT-05: the inventory counts a fixture Riven pack. The Riven entry is `{asset_sources: 1, scene_sources: 0, by_family: {}}`. The fixture asset appears in `asset_sources` with `family` null.
+- Note: Phase 1 ends with the new tests failing. The failure is the Red phase of Measure. Phase 2 turns the tests green. No project gate runs at the Phase 1 boundary.
 
 ## Phase 2: Implement
 
-- [ ] Task: Add `--pack` to the CLI and the asset loader. Keep every existing command unchanged with no option.
-- [ ] Task: Create `packs/riven-lands/` with `pack.json`, empty `assets/`, `parts/`, `scenes/`, `mockups/`, `reference-designs/README.md`, `fit.md` (a stub that points to `riven_base_character_20261009`), `reviews.json` (`{}`), and `avatar-catalog.tsv` (header only).
-- [ ] Task: Add the `pack` column to `measure/scope-map.tsv` with `chibi-quest` on every existing row, and teach `measure/generate.sh` the pack key in the asset inventory.
-- [ ] Task: Give the review tools, `part-check.mjs`, `mesh-same.mjs`, and `forge check` a `--pack` option that reads the pack's `reviews.json` and sources.
-- [ ] Task: Add one smoke source (`packs/riven-lands/assets/pack-smoke.ts`, a box) and run `./forge render pack-smoke --pack riven-lands --fast`.
+- [ ] Task: Save the rogue baseline before any `src/` edit. Run `./forge render rogue --fast`. Run `node scripts/part-check.mjs save rogue`. The baseline lands in `out/_part-baseline/rogue/`.
+- [ ] Task: Create `src/pack.ts`. The file exports each symbol in FR-2 of `spec.md`. The file holds the zod schema with `.strict()`. The file holds `removeFlatFolder` moved from `src/cli/forge.ts`. The file keeps the present flat-folder guard logic.
+- [ ] Task: Change `src/pipeline.ts`. The file imports `REPO_ROOT` from `./pack.js`. The file keeps the exports `ROOT`, `ASSET_DIR`, and `OUT_DIR`. The file deletes the private `findRoot`. The file gives `listAssets`, `assetPath`, and `checkDefinition` the pack argument from FR-2.
+- [ ] Task: Change `src/cli/forge.ts`. Add `pack: { type: 'string' }` to `parseArgs`. Add one HELP line for `--pack`. Add one HELP line for `pack-paths`. Resolve the pack before `assetPath` and before server creation. Handle `pack-paths` before the asset name check. Pass the pack to `listAssets`, `assetPath`, the wear lookups, and the `avatar-base` lookup. Build the output folder with `sourcePackOutDir`. Pass `pack.outDir` to `removeFlatFolder`. Delete the local `removeFlatFolder` copy. Watch `pack.assetsDir` in watch mode. Keep the explicit `--out` and `--into` behaviour unchanged.
+- [ ] Task: Change `tsconfig.json`. Add `packs` to the include list after `scenes`. The new list is `src`, `assets`, `scenes`, `packs`, `tests`, `bench/*.ts`, `vite.config.ts`, `vitest.config.ts`.
+- [ ] Task: Create the scaffold files under `packs/riven-lands/`. Create `pack.json` with the exact FR-1 content. Create empty `.gitkeep` files in `assets/`, `assets/parts/`, `scenes/`, and `mockups/`. Create `reviews.json` with `{}` plus one newline. Create `avatar-catalog.tsv` with the default header line plus one newline. Create the `fit.md` stub from FR-1. Create `reference-designs/README.md` with relative links to `docs/hamlet-mockups/riven-lands-v2.png` and `reference-designs/riven-goblin-warrior-20260925/README.md`.
+- [ ] Task: Create `packs/riven-lands/assets/pack-smoke.ts`. The source follows the FR-1 box rules. Run `./forge list --pack riven-lands`. Run `./forge render pack-smoke --pack riven-lands --fast`. Expect `pack-smoke.glb`, `render.png`, and `stats.json` under `out/riven-lands/pack-smoke/`.
+- [ ] Task: Add the `pack` column. Change `measure/scope-map.tsv` header and each row. Change `readScopeMap` and `mapForId` and `facts` in `measure/tools/common.mjs`. Change `scopeMapErrors` in `measure/tools/doctor.mjs`. Change no line in `measure/generate.sh`. Change no line in `measure/tools/generate.mjs`. Run `./measure/generate.sh`.
+- [ ] Task: Give the in-scope tools the `--pack` option from FR-6. Call `./forge pack-paths` in each tool. Pass `--pack` only when the user passes `--pack`. Inherit the environment in the subprocess. Edit `scripts/part-check.mjs`, `scripts/mesh-same.mjs`, `scripts/review-cards.py`, `scripts/record-reviews.py`, `scripts/set-review.mjs`, `scripts/commit-review-entry.mjs`, `scripts/character-review.mjs`, and `scripts/asset-preview.mjs`. Add the exit 2 refusal guard to `scripts/avatar-pack.ts`, `scripts/avatar-price.ts`, and `scripts/rpg-skin.ts`. Change no line in `scripts/proportion-check.mjs`, `scripts/preset-colour-check.mjs`, or `scripts/typecheck-asset.mjs`.
+- [ ] Task: Run the Phase 1 tests to green. Run `node node_modules/vitest/vitest.mjs run tests/pack.test.ts --maxWorkers=1`. Run `node --test measure/tests/measure-tools.node.mjs`. Run `pnpm typecheck`.
 
 ## Phase 3: Verify and close
 
-- [ ] Task: Run `pnpm test`, `pnpm typecheck`, and `./forge render rogue --fast`; compare the rogue output with the output before the change.
-- [ ] Task: Mark Phase 5, task 1 of `repo_rename_advantage_forge_20261002` as done by this track, and remove the `../fantasy-asset-forge` compatibility link if no session still uses it.
-- [ ] Task: Update `docs/pack-layout.md` (status: stage 1 done), the Riven Lands roadmap, and AGENTS.md (the `--pack` option in the loop section).
-- [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
+- [ ] Task: Check rogue stays unchanged. Run `./forge render rogue --fast`. Run `node scripts/part-check.mjs compare rogue`. Expect PASS and exit 0.
+- [ ] Task: Run the project gates. Run `node node_modules/vitest/vitest.mjs run --maxWorkers=1`. Run `pnpm typecheck`. Run `node --test measure/tests/measure-tools.node.mjs`.
+- [ ] Task: Run the tool and manual cases. The cases are:
+  - TM-01: run `./forge sprites pack-smoke --pack riven-lands --fast`. Run `node scripts/part-check.mjs save pack-smoke --pack riven-lands`. Run `node scripts/part-check.mjs compare pack-smoke --pack riven-lands`. Expect PASS.
+  - TM-02: run `node scripts/mesh-same.mjs pack-smoke --pack riven-lands`. Run the case after the Phase 2 commit. Expect SAME and exit 0.
+  - TM-03: run `./forge all pack-smoke --pack riven-lands`. Run `python3 scripts/review-cards.py out/review-cards pack-smoke --pack riven-lands`. Expect `out/review-cards/pack-smoke.png`.
+  - TM-04: write one ratings entry file under `/tmp/opencode/`. Run `python3 scripts/record-reviews.py <file> --pack riven-lands`. Expect a changed Riven `reviews.json`. Expect no change in `docs/character-reviews.json`.
+  - TM-05: write one entry file under `/tmp/opencode/`. Run `node scripts/set-review.mjs pack-smoke <file> --pack riven-lands`. Expect the Riven entry and no lock folder.
+  - TM-06: run `node scripts/commit-review-entry.mjs pack-smoke --pack riven-lands`. Expect a staged diff for `packs/riven-lands/reviews.json` only. Unstage the file with `git restore --staged packs/riven-lands/reviews.json`.
+  - TM-07: run `node scripts/character-review.mjs --pack riven-lands`. Expect exit 0. Expect `pack-smoke` in `out/riven-lands/review/data.js`.
+  - TM-08: run `node scripts/asset-preview.mjs --pack riven-lands`. Expect exit 0. Expect `pack-smoke` in `out/preview/data.js`.
+  - PACK-E10: write `out/riven-lands/pack-smoke/flat/stale.png`. Run `./forge render pack-smoke --pack riven-lands --fast --bg none --flat`. Expect no `stale.png` file.
+  - PACK-E12: start `./forge render pack-smoke --pack riven-lands --fast --watch`. Touch `packs/riven-lands/assets/pack-smoke.ts`. Expect one rebuild line. Stop the command with Ctrl+C.
+  - Run `./forge check pack-smoke --pack riven-lands`. Expect exit 0.
+  - Restore `packs/riven-lands/reviews.json` to `{}` plus one newline after TM-04 to TM-06.
+- [ ] Task: Close the rename track tasks in `measure/tracks/repo_rename_advantage_forge_20261002/plan.md`. Mark Phase 5 task 1 done. Record the Phase 2 commit sha as the result. Mark Phase 5 task 2 done. Record `docs/pack-layout.md` as the result. Leave Phase 5 task 3 open. Add a defer note to task 3 that points to the `[b]` line below. Change no metadata file of that track. That track stays shelved until the PM closes it.
+- [ ] Task: Record the link evidence. Run `readlink /home/daniebo/Desktop/fantasy-asset-forge`. Run `pgrep -af fantasy-asset-forge`. Run `grep -rn fantasy-asset-forge src scripts tests`. Expect no code line that reads the link. Search `../advantage-pr` for the old absolute path. Record the six files below in the task evidence. The files are `assets/images/games/fantasy-asset-forge/README.md`, `03-products/fantasy-asset-forge.md`, `99-archive/grok-bot-team-regular-work-2026-10-17.md`, `00-sources/REPOS.md`, `.drafts/2026-10-05-workbooks-forge-sync/fantasy-asset-forge.md`, and `measure/runs/pm-briefs/2026-11-02-archive-sessions-timer.md`. Open one Google Task for Daniel. The task title names the link removal. The task body holds the exact command from the `[b]` line. The task holds a Drive link to the evidence. Write the Google Task id into the `[b]` line. Send the PM orchestrator session one note. The note holds the what, the why, the done-when, and the date needed.
+- [b] Task: Remove the `../fantasy-asset-forge` compatibility link. deferred:deletion Task <id>. Exact command: `rm /home/daniebo/Desktop/fantasy-asset-forge`. The command has no trailing slash. The command removes the link only.
+- [ ] Task: Update the three documents. Change the status text in `docs/pack-layout.md` to stage 1 done. Record the cutover date 2026-10-20 in `docs/pack-layout.md`. Update the Status section in `measure/riven-lands-roadmap.md`. Add the `--pack` and `pack-paths` lines to the loop section of `AGENTS.md`.
+- [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`. Commit the generated files. Close the track with the `[b]` line open.
