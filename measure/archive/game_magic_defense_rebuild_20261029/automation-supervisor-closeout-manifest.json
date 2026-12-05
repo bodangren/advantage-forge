@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "track": "game_magic_defense_rebuild_20261029",
+  "archived_at": "2026-12-05T00:00:00Z",
+  "track_base_sha": "e17a2c77a2924ee83642334e9b3b806f475b4892",
+  "track_final_sha": "7e51f089953132ef2dcdf0ab114c85a35ad22eaa",
+  "pre_closeout_head": "7e51f089953132ef2dcdf0ab114c85a35ad22eaa (the head before the closeout commits 13d66dcc, 7195013c, a2035aed, and this manifest commit; the final acceptance audited_head_sha equals it)",
+  "phase_acceptance_results": [
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-p1-eb3ab812.json (status pass, Phase 1: Rules core, audited head eb3ab812eaccd1b4cab137d02189c86a21ed6314, route opencode-go/muse-spark-1.3-contributor#high)",
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-eb3ab812.json (status pass, Phase 2: Views, audited head eb3ab812eaccd1b4cab137d02189c86a21ed6314, route openai/gpt-6.2-sol#high)"
+  ],
+  "completed_phases": [
+    {
+      "id": "Phase 1",
+      "title": "Phase 1: Rules core",
+      "checkpoint": "eb3ab812"
+    },
+    {
+      "id": "Phase 2",
+      "title": "Phase 2: Views",
+      "checkpoint": "eb3ab812"
+    }
+  ],
+  "final_acceptance": "pass: measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json (status pass, audited head 7e51f089953132ef2dcdf0ab114c85a35ad22eaa, blocking_findings empty, route kimi-code-plan-cn/k3.1-pro#high). The audited head equals the pre-closeout HEAD. The pre-closeout plan holds no [~], [ ], or [b] task line: all 56 plan task lines are [x] with a commit SHA or a checkpoint. Master holds the Magic Defense code up to f5b30f32 since merge a5d3e21a, so the acceptance found no Magic Defense product change after the phase audits.",
+  "gates": {
+    "PROJECT_LINT": "exit 0 in the main checkout after the merge: ./measure/doctor.sh --structural-only printed 'Measure doctor found no structural errors.'. In the worktree the same command exited 1 with one error of another track: measure/archive/chibi_sprouts_redesign_20261123/spec.md has a broken local link to ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png. The file exists in the main checkout, and the owner is track chibi_sprouts_redesign_20261123. No error names this track, its archive folder, its registry entry, or the generated facts.",
+    "PROJECT_CHECKS": "pass: node measure/tools/generate.mjs --check exits 0 at the closeout HEAD; ./measure/generate.sh printed 'Generated 4 Measure facts' and changed only measure/generated/status.md, which the facts commit holds.",
+    "PROJECT_TESTS": "not rerun at closeout: the closeout changes Measure records only. The final acceptance re-ran the prescribed checks at 7e51f089: the core and APK3D gate passed 619 tests with 2 skipped, and the four browser samples passed 26 tests with WebGL. TypeScript held 53 baseline errors and 0 owned errors.",
+    "GENERATED_CHECK_COMMAND": "pass: node measure/tools/generate.mjs --check exits 0 after the facts commit a2035aed and after the master merge.",
+    "SECRET_SCAN": "not run: no secret-bearing file was added. The closeout adds Measure markdown, JSON records, logs, and frame images only.",
+    "source": "measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json and final-acceptance-7e51f089.log; the closeout runs are recorded in commands"
+  },
+  "antipatterns_clean": [
+    "A5 false claim - every plan task line is [x] with a commit SHA or a checkpoint. The closeout-prep task line now cites its merge e6333d99 and its facts commit 55ab9d23 on the line, which answers final acceptance finding D2. The final acceptance result line cites final-acceptance-7e51f089.json and the audited head 7e51f089. The closeout task line cites its base 7e51f089 and the archive commits. The plan text holds no 'all checks pass' claim and no PASS=n FAIL=0 claim.",
+    "A6 registry overstatement - the archived registry entry names the final acceptance sha, the two phases, the shipped scope, and the open debt row TD-81. It claims no adversarial state. The debt row lists all 17 Nits and states what they do not prove.",
+    "A9 archived track paths - no test or script resolves measure/tracks/game_magic_defense_rebuild_20261029/. The grep hits are record text only: six test file header comments under tests/games/magic-defense/ name the pre-archive test-strategy path, one line in docs/game-magic-defense-3d.md names the pre-archive plan path, the run logs and JSON records of this track name the path in their historical file lists, and this manifest names the path in this line. The repo holds no tests/_lib, so no track_dir_resolve helper exists to add.",
+    "A10 generated-facts drift - ./measure/generate.sh ran after the archive move and after the registry edit. The regenerated facts match the committed measure/generated/ files, so no drift remains."
+  ],
+  "antipatterns_known_limitations": [
+    "final acceptance finding D1 is closed by this closeout: the doctor no longer reports the in-progress track, and the generated status no longer lists the track.",
+    "the 17 Nits of the Phase 2 acceptance stay open as debt TD-81; the final acceptance confirms them as nonblocking",
+    "the 2D background band, the wide scene oracle, and the Thai prompt wrap are visual and test gaps; the closeout does not repair them",
+    "the monorepo handoff for the `apk3d-port` target waits for its branch; debt TD-81 holds the finding ADV-DELTA-PORT"
+  ],
+  "deferred": [],
+  "deferred_note": "No plan task stays open. Every plan task line is [x] and no [b], [~], or [ ] task line remains in the archived plan. The [~], [ ], and [b] strings that remain in the plan are prose inside task evidence.",
+  "tech_debt": [
+    "TD-81 (open, 2026-12-05): one row for the 17 open Nits of the Magic Defense rebuild. Review A: A-R26-BACKGROUND-BAND, A-R26-SCENE-ORACLE, A-R26-PROMPT-WRAP, A-R26-PLAN-WORDING, A-DELTA-DOC-VERSION. Review C: C-R26-PAPER-WIDE, C-R26-3D-DARK, C-R26-2D-BAND, C-R26-WIDE-SCENE-MEASURE, C-DELTA-NETWORK, C-DELTA-BOOKCASE-GLB. Adversarial testing: ADV-R26-BUSY-BUTTONS, ADV-DELTA-CACHE-KEY, ADV-DELTA-PORT, ADV-DELTA-2D-CACHE. UX browser review: F8, F9. Owner: the game views owner of this track."
+  ],
+  "tech_debt_note": "The number TD-81 is free on master: the tech-debt.md rows end at TD-78, and the archive holds TD-80. The 17 findings of the Phase 2 acceptance are the same 17 that the final acceptance carries forward. The final acceptance adds two closeout records, D1 and D2, and this closeout closes both. To keep measure/tech-debt.md within its own 50-line rule, the closing prose line moved into the opening line of the same file. No row of another track was removed or merged. No lesson file change is warranted beyond the rows above.",
+  "lessons_learned": "No new lesson is warranted. The closeout adds no lesson to measure/lessons-learned.md.",
+  "generated_facts": "committed alone on the branch: chore(measure): regenerate facts after the Magic Defense closeout (a2035aed). The closeout ran ./measure/generate.sh again and no fact changed.",
+  "artifact_cleanup": "no bulky run artifact was deleted; the orchestrator identified none. The committed runs hold the results, logs, and frames of this track, including the final acceptance and closeout evidence. The stray probe folder demo/measure/ inside the worktree holds probe temp folders and a Vite dependency cache only. The closeout leaves it in place and records it in the handoff, because the cleanup rule names the orchestrator as the owner of bulk deletes.",
+  "commands": [
+    "git status, git diff, git log, git rev-parse: read the branch state, the master state, and the uncommitted run artifacts",
+    "./measure/generate.sh in the worktree: 'Generated 4 Measure facts'; measure/generated/status.md changed and was committed in a2035aed",
+    "./measure/doctor.sh --structural-only in the worktree: exit 1 with one error of another track (the chibi sprouts archive link that needs the main checkout out/ copy)",
+    "./measure/doctor.sh --structural-only in the main checkout before the merge: exit 0, no structural errors",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029: recorded in closeout_checker",
+    "grep for measure/tracks/game_magic_defense_rebuild_20261029/ in tests, scripts, docs, and measure: record text hits only, no test resolves the path"
+  ],
+  "test_gate": "A9 duty only: the archive move changes no file under src/, tests/, assets/, or scripts/. The grep for the fixed path measure/tracks/game_magic_defense_rebuild_20261029/ found no test or script that resolves it; the six hits under tests/games/magic-defense/ are header comments, and the repo holds no tests/_lib, so no track_dir_resolve helper exists. The closeout role ran no test command, because the orchestrator limited this role to Measure records and the checker commands. The final acceptance re-ran the prescribed gates at 7e51f089.",
+  "closeout_checker": "pass: python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/advantage-forge --track game_magic_defense_rebuild_20261029 printed 'PASS: closeout checks passed' with exit 0 in the main checkout after the merge. The check confirms the archive folder, the archived registry entry with its description, the plan tasks with their commit SHAs, metadata status done with a completion date, the passing final acceptance, the generated-facts freshness, and this manifest.",
+  "commits": {
+    "closeout_plan_lines": "13d66dccfcca0f22d75788bae5312219123ff582 (docs(measure): record the Magic Defense final acceptance and closeout plan lines; the closeout-prep task line cites its merge e6333d99 and its facts commit 55ab9d23)",
+    "closeout_archive": "7195013c (docs(measure): close out the Magic Defense rebuild; archive the track, add debt TD-81, move the registry entry, and commit the run files of this track)",
+    "generated_facts": "a2035aed (chore(measure): regenerate facts after the Magic Defense closeout)",
+    "closeout_manifest": "this commit (the commit that adds this file; its sha is in the git log for this path)"
+  },
+  "records_edits": [
+    "kept: the archived plan.md cites its merge e6333d99 and its facts commit 55ab9d23 on the closeout-prep task line, which the final acceptance asked for",
+    "kept: the archived plan.md adds the final acceptance result line with the result file and the audited head 7e51f089",
+    "kept: the archived plan.md adds the closeout task line with the closeout base 7e51f089",
+    "kept: metadata.json gains status done, updated_at 2026-12-05, completed 2026-12-05, and actual_tasks 56, which counts the plan task lines",
+    "kept: the archived spec.md link to the old track now reads ../../tracks/game_magic_defense_20260928/spec.md, because the archive move broke the old relative path",
+    "kept: measure/tracks.md drops the active Magic Defense row and adds the archived row with the metadata description",
+    "kept: measure/tech-debt.md gains TD-81 with all 17 finding ids, and the closing prose line moves into the opening line to stay at 50 lines"
+  ],
+  "evidence_classes": {
+    "person_reviewed": "the owner words of the plan and the final acceptance record; no new person review ran in this closeout",
+    "model_evidence_not_acceptance": "the final acceptance, phase acceptance, review, adversarial, and UX records under measure/runs/game_magic_defense_rebuild_20261029/",
+    "workbooks_acceptance": "none recorded"
+  },
+  "merge_note": "The merge into master, the worktree removal, and the branch deletion stay with the orchestrator. This branch holds the archive move, the debt row, the registry change, and the run files of this track. Master holds the Magic Defense code up to f5b30f32 since merge a5d3e21a, and the final acceptance confirmed no Magic Defense product change after the phase audits.",
+  "model_routes": "final acceptance on kimi-code-plan-cn/k3.1-pro#high; phase acceptances on opencode-go/muse-spark-1.3-contributor#high and openai/gpt-6.2-sol#high. This closeout ran on minimax-cn-coding-plan/MiniMax-M3.1-Flash."
+}
