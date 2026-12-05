@@ -98,8 +98,34 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   Evidence: 5fc8762c: catacombs. Every open row has priority P2, so the kit rule decides.
   18 of its 19 components come from the accepted crypt kit. All 19 exist in `out/`.
   Only `archway` is new to that kit. No asset addition is needed.
-- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
-- [ ] Task: Record acceptance and refresh the blueprint status.
+- [x] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run). (674dc18c)
+  Evidence: 674dc18c: 192 placements in 2 review iterations.
+  Difference 1: the floor read grey and dark, not the warm pale flagstone of the mockup.
+  The generator now lays `marble-floor` (pale cream slabs) instead of `stone-floor` (grey).
+  The 3q frame mean value rose from 0.39 to 0.57 and the top frame from 0.40 to 0.73;
+  the mockup is 0.80.
+  Difference 2: the arcade arches sat exactly in the wall plane, four candle clusters stood
+  inside walls, the entry arch had a solid wall behind it, and the cell bars overlapped a
+  wall. The arches now stand 0.45 m in front of the wall, the candles 0.6 m in and 0.55 m
+  beside, the entry wall slot is open, and the bars fill the crypt corridor mouth. A
+  geometry check (props in non-floor cells, prop-to-wall distance) reports 0 issues.
+  Difference 3: the far perimeter read as one low course, so the room had no height. The far
+  perimeter now carries a second sandstone course (3.0 m); the near half stays low for the
+  cutaway.
+  Dais: the centre ring is wider (radius 1.45, scale 0.45) around a brazier at scale 1.5.
+  Checks: no piece floats (every prop stands at y = 0 on the floor top; the second course
+  sits on the 1.501 m wall). No prop pierces a wall. The top view shows no light outside the
+  wall footprint. The entry keeps a 1.1 m opening (0.55 m each side, over the 0.5 m exit
+  rule) and the corridors keep 1.0 m movement.
+  Score: 7.0/10 for a P2 scene (bar 7.0). Warm sandstone walls, cream slabs, blind arches,
+  tombs, and the brazier centre match the mockup family.
+  Remaining weaknesses: the archway, sarcophagus, cell bars, chains, and rubble keep the cool
+  blue-slate palette, so 10 to 14% of the scene pixels are cool (the mockup is warm); no
+  catacomb asset has a colour option. The side view stays flat. The viewer frames the map
+  small at the default 46 m distance.
+  Tests: 28 files, 352 passed. The five seed checkers exit 0 (50 seeds each) after the
+  `stairs-stone` footprint entry.
+- [~] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
