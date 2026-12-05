@@ -1,10 +1,10 @@
 # Plan deferred Forge capabilities
 
-Status: new. This plan owns execution status. Source documents retain design details.
+Status: in progress. This plan owns execution status. Source documents retain design details.
 
 ## Phase 1: Contract
 
-- [ ] Task: Reconcile deferred capability claims against source code and current game needs.
+- [~] Task: Reconcile deferred capability claims against source code and current game needs.
 
 ## Phase 2: Checks
 

@@ -34,7 +34,7 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
 
-- [ ] **Track: Plan deferred Forge capabilities**
+- [~] **Track: Plan deferred Forge capabilities**
   *Link: [./tracks/asset_engine_backlog_20260928/](./tracks/asset_engine_backlog_20260928/)*
 
 - [ ] **Track: Harden production coordination**
