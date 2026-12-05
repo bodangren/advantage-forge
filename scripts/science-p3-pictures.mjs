@@ -217,17 +217,17 @@ function smiley(kind) {
 }
 
 // ---------- load cast (old Sprouts bases only; no -kim figures, no skin recolour) ----------
-const lilyReachRaw = await loadCut(path.join(GEST, 'sprout-lily/gesture-reach-1-three-quarter.png'));
+const lilyReachRaw = await loadCut(path.join(ROOT, 'out/science-p3-b1/gesturesTex/science-p3-lily/gesture-reach-1-three-quarter.png'));
 const lilyReachBuf = await sharp(lilyReachRaw.buf).flop().png().toBuffer();
 const lilyReachMeta = await sharp(lilyReachBuf).metadata();
 const lilyReach = { buf: lilyReachBuf, w: lilyReachMeta.width, h: lilyReachMeta.height };
 const maySide = await loadCut(path.join(PEOPLE, 'sprout-may/side.png'));
-const pip3q = await loadCut(path.join(PEOPLE, 'sprout-pip/three-quarter.png'));
+const pip3q = await loadCut(path.join(ROOT, 'out/science-p3-b1/texPip/sprout-pip/three-quarter.png'));
 const pipFront = await loadCut(path.join(PEOPLE, 'sprout-pip/front.png'));
 const pipSide = await loadCut(path.join(PEOPLE, 'sprout-pip/side.png'));
 const pipSniffSide = await loadCut(path.join(GEST, 'sprout-pip/sniff-0.42-side.png'));
 const pipSniffFront = await loadCut(path.join(GEST, 'sprout-pip/sniff-0.42.png'));
-const benPoint = await loadCut(path.join(ROOT, 'out/science-p3-b1/gesturesTex/sprout-ben/gesture-point-forward-1-three-quarter.png'));
+const benPoint = await loadCut(path.join(ROOT, 'out/science-p3-b1/gesturesTex/science-p3-ben/gesture-point-forward-1-three-quarter.png'));
 const apple = await loadCut(path.join(PROPS, 'apple/three-quarter.png'));
 const bread = await loadCut(path.join(PROPS, 'bread/three-quarter.png'));
 const flower = await loadCut(path.join(ROOT, 'out/science-p3-b1/deskprops/flower/front.png'));
@@ -298,25 +298,27 @@ results.smileyHelp = await save('09c-smiley-need-help.png', await smiley('help')
 
 // ---------- Task 3 Pip drinks ----------
 {
-  // Sniff side pose lifted by the hind paws; a 15 degree clockwise turn about the
+  // Sniff side pose lifted by the hind paws; a 13 degree clockwise turn about the
   // front-paw ground contact levels hind and front paws on the same ground line.
   const rotBuf = await sharp(pipSniffSide.buf).rotate(13, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).trim().png().toBuffer();
   const rotMeta = await sharp(rotBuf).metadata();
   const pipDrink = { buf: rotBuf, w: rotMeta.width, h: rotMeta.height };
+  const dishBack = `<ellipse cx="370" cy="880" rx="320" ry="70" fill="#3fa7dd"/>
+  <ellipse cx="370" cy="880" rx="205" ry="42" fill="#8fd0f2"/>`;
+  const dishFront = `<path d="M50 880 Q370 955 690 880 L645 1185 Q370 1245 95 1185 Z" fill="#c8543a" stroke="#8e3420" stroke-width="10"/>
+  <path d="M50 880 Q370 955 690 880" fill="none" stroke="#8e3420" stroke-width="10"/>
+  <path d="M155 915 Q370 970 585 915" fill="none" stroke="#e8a08a" stroke-width="9" opacity=".7"/>`;
   const bg = `<rect width="1500" height="1500" fill="#ffffff"/>
   <rect y="1180" width="1500" height="320" fill="#eef5ef"/>
   <path d="M0 1180 Q750 1120 1500 1180 L1500 1500 L0 1500 Z" fill="#dcefd8"/>
-  ${shadow(800, 1226, 900)}
-  <g>
-  <rect x="415" y="1085" width="290" height="28" rx="8" fill="#8a5a34"/>
-  <rect x="440" y="1113" width="28" height="109" fill="#6b4426"/>
-  <rect x="652" y="1113" width="28" height="109" fill="#6b4426"/>
-  <rect x="440" y="1165" width="240" height="18" fill="#6b4426"/>
-  </g>
-  ${waterBowl(560, 1085, 560)}`;
-  results.drink = await save('03-pip-drinks-water.png', await build(1500, 1500, bg, [
-    { img: pipDrink, h: 980, cx: 830, bottom: 1222 },
-  ]));
+  ${shadow(850, 1226, 920)}
+  ${dishBack}`;
+  const base = await build(1500, 1500, bg, [
+    { img: pipDrink, h: 980, cx: 930, bottom: 1222 },
+  ]);
+  const front = await svgBuf(1500, 1500, dishFront);
+  results.drink = await save('03-pip-drinks-water.png',
+    await sharp(base).composite([{ input: front, left: 0, top: 0 }]).png().toBuffer());
 }
 
 // ---------- Task 1 opening scene ----------
