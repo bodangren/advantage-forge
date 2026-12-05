@@ -34,9 +34,6 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
 
-- [~] **Track: Plan deferred Forge capabilities**
-  *Link: [./tracks/asset_engine_backlog_20260928/](./tracks/asset_engine_backlog_20260928/)*
-
 - [ ] **Track: Harden production coordination**
   *Link: [./tracks/asset_production_controls_20260928/](./tracks/asset_production_controls_20260928/)*
 
@@ -315,6 +312,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Plan deferred Forge capabilities: the scope decisions for LOD, realtime reduction, image projection, blend shapes, engine exporters, and IK, completed 2026-12-05. The plan at `docs/forge-capability-plan.md` (af6275c0) names the code today, the stale claims, the consumers, and one decision per capability. The reduction budget table and the IK README correction are the two build items. LOD and blend shapes wait for reopen triggers. Image projection and engine exporters are dropped. No production track was created. No final acceptance role ran (light lane).
+  *Link: [./archive/asset_engine_backlog_20260928/](./archive/asset_engine_backlog_20260928/)*
 
 - [x] Define companion media production: the companion media plan with proposals for interface art, portraits, layered backgrounds, audio, music, fonts, and tile contracts, completed 2026-12-05. The plan at `docs/companion-media-plan.md` (78800ccb) names the consumers, the Forge derivation limit, the owner, the review checks, and the license checks per category. Each category has one bounded proposal with counts, outputs, and a done-when. No production track was created; each proposal waits for an approved separate track. No final acceptance role ran (light lane).
   *Link: [./archive/asset_companion_backlog_20260928/](./archive/asset_companion_backlog_20260928/)*

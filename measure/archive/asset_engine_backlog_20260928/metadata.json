@@ -1,0 +1,24 @@
+{
+  "track_id": "asset_engine_backlog_20260928",
+  "type": "chore",
+  "status": "done",
+  "lane": "light",
+  "completed": "2026-12-05",
+  "created_at": "2026-09-28T23:11:36Z",
+  "updated_at": "2026-12-05T00:00:00Z",
+  "description": "Plan deferred Forge capabilities",
+  "estimated_tasks": 5,
+  "actual_tasks": 5,
+  "deviation_notes": "Imported from existing plans. Source presence does not establish acceptance. Light card opened 2026-12-05. The plan document holds one scope decision per capability and the unresolved decisions. No production track was created; each build proposal waits for an approved separate track. No spec gates, no review roles, and no final acceptance role ran (light lane). Closed and archived 2026-12-05.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "docs/forge-capability-plan.md",
+    "README.md",
+    "src/motion.ts",
+    ".agents/skills/forge-assets/SKILL.md",
+    "measure/tracks/asset_engine_backlog_20260928/spec.md",
+    "measure/tracks/asset_engine_backlog_20260928/plan.md"
+  ],
+  "dependencies": []
+}
