@@ -1,6 +1,6 @@
 # Implementation plan: Science Advantage P3 Book 1 lesson 1 pictures
 
-Status: in progress (narrow fix round 2026-12-05). The plan records execution state. Lane: light. One phase.
+Status: completed (narrow fix round 2026-12-05). The plan records execution state. Lane: light. One phase.
 
 Track: `workbooks_science_p3_l1_pictures_20261205`.
 
@@ -33,7 +33,7 @@ role. Each task below is one result and one evidence line.
 
 ## Phase 1: The ten picture results and the hand-off
 
-- [~] Task 1: The opening scene. One big picture with a child and an animal together. Food, water
+- [x] Task 1: The opening scene. One big picture with a child and an animal together. Food, water
   and air are all visible at once.
   - Cast: one child of the workbook cast and Pip.
   - Done-when: the picture shows the child, the animal, the food, the water and the air in one
@@ -47,6 +47,10 @@ role. Each task below is one result and one evidence line.
     SHA-256 `aa8a94cb29cd39b2f41c91edbf4cfed63bfc5f893880db4bac27398e99ca1094`. Checks: hands open
     and reaching to Pip with no spikes; mouth and eye edges clean; food, water, and air in frame.
     Source script commit `3f130e38`.
+  - Narrow fix result: `01-opening-child-pip-food-water-air.png`, 4000x3000,
+    SHA-256 `ff65b446f7a90242a3e2393ecbb29e9fbef7165097ebada77fa26edc526cf7bf`. Checks at full
+    size: Lily mouth clean with no torn fragments; eye whites smooth; Thai look from the asset's
+    own thai preset (tan skin, black hair); Pip textured smooth. Source script commit `3536c64c`.
 - [x] Task 2: Air. One picture that shows air. A child breathes, or a breath shows in the air.
   - Done-when: the picture shows the breath. The air reads at book size.
   - Record: the file name, the pixel size, the SHA-256, and the look result.
@@ -57,7 +61,7 @@ role. Each task below is one result and one evidence line.
     SHA-256 `b9ef997a6f5cdc8c9cb5b171d98f073a5868a2e41819bbcc0113e2996ac7db80`. Checks: no hand at
     the mouth; breath curls leave the mouth area for the pinwheel; eye edge clean. Source script
     commit `3f130e38`.
-- [ ] Task 3: An animal that drinks water. One picture.
+- [x] Task 3: An animal that drinks water. One picture.
   - Cast: Pip, or another workbook animal.
   - Done-when: the animal drinks. The water and the mouth read at book size.
   - Record: the file name, the pixel size, the SHA-256, and the look result.
@@ -68,6 +72,10 @@ role. Each task below is one result and one evidence line.
     SHA-256 `bfde9817c02a2390ec5f3869edaffd9fdd330e72ba026798e4495bc39e6ba912`. Checks: tongue
     touches the water surface in the bowl on its stand; front and hind paws both reach the ground
     line after the 13 degree level turn. Source script commit `3f130e38`.
+  - Narrow fix result: `03-pip-drinks-water.png`, 1500x1500,
+    SHA-256 `aa540ac011c93a1d615b7645243825c45fc826b621ba6332de008fe1eb8d14d3`. Checks: ground
+    dish with no stool; muzzle and tongue inside the bowl outline over the water; near rim drawn
+    over the lower jaw; both paws reach the ground line. Source script commit `3536c64c`.
 - [x] Task 4: The guide badge. A cut-out of Pip alone on a plain background.
   - Done-when: the cut-out has a transparent background, holds no other figure, and reads as Pip
     with the red collar at badge size.
@@ -94,7 +102,7 @@ role. Each task below is one result and one evidence line.
     `05a-vocabulary-food.png` 1500x1500
     `39c710a89d3f738c4b9d612129351d9e73a00e93d2f3889476ea8ce245273612`. Checks: whole board inside
     the canvas with even margin on all sides. Source script commit `3f130e38`.
-- [ ] Task 6: The class survey. Three small pictures: a child answers, Teacher Kim writes the
+- [x] Task 6: The class survey. Three small pictures: a child answers, Teacher Kim writes the
     answer, a tick table is filled.
   - Done-when: three files exist. Each shows one action. The tick table reads at book size.
   - Record: the three file names, the pixel sizes, the SHA-256 values, and the look results.
@@ -113,6 +121,10 @@ role. Each task below is one result and one evidence line.
     `06c-survey-tick-table.png` unchanged. Checks: Ben eye edges and teeth smooth in the textured
     render with no skin recolour; Teacher Kim drawn as a cream-sleeved adult hand whose marker tip
     touches the tick being drawn. Source script commit `3f130e38`.
+  - Narrow fix result: `06a-survey-child-answers.png`, 1500x1500,
+    SHA-256 `3ae629ca8ff91d649c433e43f5d1198c25cb2b5b32927945fbe6d1e28016d4c6` (06b and 06c
+    unchanged). Checks: Ben eye edges and teeth smooth; Thai look from the asset's own thai preset
+    (tan skin, black hair). Source script commit `3536c64c`.
 - [x] Task 7: The record data step. One small picture of a hand ticking a box on a table.
   - Done-when: the picture shows the hand, the pen and the box. The tick reads at book size.
   - Record: the file name, the pixel size, the SHA-256, and the look result.
