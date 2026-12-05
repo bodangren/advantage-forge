@@ -149,8 +149,27 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   catacombs), the most of any remaining row, and it needs 6 new components. The tomb also
   reuses 13 but needs 11 new. The portal-chamber needs 5 new (the fewest) but reuses only 9.
   All 19 components exist as sources and built models in `out/`. No asset addition is needed.
-- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
-- [ ] Task: Record acceptance and refresh the blueprint status.
+- [x] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run). (81a8a037)
+  Evidence: 81a8a037: 168 placements in 2 review iterations.
+  Difference 1: the viewer lit the mausoleum as a dark interior, but the mockup is a bright
+  hall (mean value 0.83). Fix: `mausoleum` leaves `NEW_DARK` and joins `BRIGHT_ROOMS`, with
+  its own high key light. The 3q frame mean value rose from 0.28 to 0.50.
+  Difference 2: the floor was grey `stone-floor`, while the mockup and the scene document
+  say marble. Fix: `marble-floor` (35 tiles) with 7 `floor-cracked` wear patches.
+  Difference 3: the perimeter used the blue-slate crypt wall kit, while the mockup is warm
+  with teal accents. Fix: warm `sandstone-wall`, two courses on the north, west and east
+  sides; straight pieces close the corners; the south stays one course for the cutaway.
+  Warm scene pixels rose from 39.8% to 62.3% in 3q (the mockup is 70.3%) and cool pixels
+  fell from 55.4% to 32.5% (the mockup is 17.4%).
+  Checks: every prop stands inside the hall. No piece floats: each elevated piece has a
+  piece below it, and the dais steps sit on the 0.3 m slab thickness. Review shots use
+  dist 34 (3q, top) and 32 (side).
+  Score: 7.0/10 for a P2 scene (bar 7.0).
+  Remaining weaknesses: brightness stays under the mockup illustration (0.50 against 0.83);
+  the shadows carry a cool cast from the shared bright-room fill; the pillars, columns and
+  arches keep the slate kit; the mockup's reddish accents have no placed match.
+  Tests: 28 files, 352 passed. No footprint entry changed, so the seed checkers do not run.
+- [~] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
