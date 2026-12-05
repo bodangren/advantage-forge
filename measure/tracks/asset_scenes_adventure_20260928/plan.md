@@ -149,7 +149,8 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   catacombs), the most of any remaining row, and it needs 6 new components. The tomb also
   reuses 13 but needs 11 new. The portal-chamber needs 5 new (the fewest) but reuses only 9.
   All 19 components exist as sources and built models in `out/`. No asset addition is needed.
-- [x] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run). (81a8a037)
+- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run). (81a8a037)
+  Orchestrator 2026-12-06: not accepted (6.0); rework open.
   Evidence: 81a8a037: 168 placements in 2 review iterations.
   Difference 1: the viewer lit the mausoleum as a dark interior, but the mockup is a bright
   hall (mean value 0.83). Fix: `mausoleum` leaves `NEW_DARK` and joins `BRIGHT_ROOMS`, with
