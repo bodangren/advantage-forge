@@ -8808,7 +8808,7 @@
       "source_id": "locations/adventure/crypt",
       "group": "adventure",
       "priority": "P2",
-      "status": "mockup-needed",
+      "status": "accepted",
       "candidate_source_path": "scenes/crypt.ts",
       "filename_match": false,
       "track_id": "asset_scenes_adventure_20260928"

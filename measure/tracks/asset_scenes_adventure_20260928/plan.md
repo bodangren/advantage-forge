@@ -43,11 +43,24 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   small at map distance. Bone piles read white and star-like from the top view. Pillar
   capitals read as blank squares from the top view. East wall glow pools leak outside the
   east wall in the viewer. The side view stays flat under the low walls.
-- [~] Task: Record acceptance and refresh the blueprint status without changing IDs.
-  Next: orchestrator acceptance look. The assembly session scored the scene 7.0/10.
+- [x] Task: Record acceptance and refresh the blueprint status without changing IDs.
+  Evidence: Orchestrator look 2026-12-05 on docs/map-mockups/crypt-3q.png, crypt-top.png,
+  crypt-side.png (commit be144564): accepted at 7.0 (P2 bar 7.0). The layout is clean; no piece
+  floats or pierces another; blue-slate stone, warm torches and braziers, sarcophagus rows, and
+  bone piles match the mockup. Limits: three torch glow pools leak outside the east wall in the
+  3q shot; bone piles read white; pillar caps read as blank squares from above; the side view is
+  flat. Blueprint TSV commit: d9856c7e. The crypt row reads `accepted`. The other 32 adventure
+  rows keep `mockup-needed`. The TSV has no `assembled` word. `mockup-needed` is the closest
+  existing TSV word to `assembled` and claims no acceptance.
 - [x] Task: Refresh Measure facts and run the doctor.
   Evidence: `./measure/generate.sh` regenerated the facts. `./measure/doctor.sh` boundary
   test passed (4 tests). The generated facts commit with this plan change.
+
+## Cycle 2: next scene
+
+- [~] Task: Select the next scene from game demand (the status doc ranks the candidates).
+- [ ] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+- [ ] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
