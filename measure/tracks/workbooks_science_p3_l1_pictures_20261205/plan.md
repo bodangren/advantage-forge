@@ -1,6 +1,6 @@
 # Implementation plan: Science Advantage P3 Book 1 lesson 1 pictures
 
-Status: new. The plan records execution state. Lane: light. One phase.
+Status: in progress. The plan records execution state. Lane: light. One phase.
 
 Track: `workbooks_science_p3_l1_pictures_20261205`.
 
@@ -33,7 +33,7 @@ role. Each task below is one result and one evidence line.
 
 ## Phase 1: The ten picture results and the hand-off
 
-- [ ] Task 1: The opening scene. One big picture with a child and an animal together. Food, water
+- [~] Task 1: The opening scene. One big picture with a child and an animal together. Food, water
   and air are all visible at once.
   - Cast: one child of the workbook cast and Pip.
   - Done-when: the picture shows the child, the animal, the food, the water and the air in one
