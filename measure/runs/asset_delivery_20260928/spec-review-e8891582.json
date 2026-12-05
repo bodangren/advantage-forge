@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "asset_delivery_20260928",
+  "phase": "track setup",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "baseline_sha": "e889158240188981c1fb1cf26432df19a07ef11f",
+  "audited_head_sha": "e889158240188981c1fb1cf26432df19a07ef11f",
+  "status": "fail",
+  "summary": "The spec names the right root problem (exports alone do not prove source parity) but the plan leaves every design choice to the implementer: no schema for the delivery fields, no file location, no CLI or check shape, no named test cases. Much of Phases 1-3 is already delivered by later tracks (apk_pack_release_20261006, game_model_packs_20260928, game_2d_parity_20260928, apk_monorepo_sync_workflow_20261020): 3D pack entries carry per-file provenance with forgeCommit, apk-release.ts --check detects stale and missing outputs, and tests/apk3d validates the packs against the APK contract. The open remainder is TD-04, TD-10 (out/smoke/smoke.glb, untracked, source never committed; retirement is a deletion under the owner gate), the missing 2D-pack provenance, and the undefined terms reviewed sprite output and scale mismatches. One Blocker, six Major, two Nit.",
+  "blocking_findings": [
+    "F1 [Blocker] plan.md Phases 1-3: The plan names no file to create or change, no schema for the delivery fields, no CLI or check shape, and no normal or edge test cases, so the implementer must invent the schema, the command shape, the file locations, and the edge rules. Rationale: the zero-decision check fails on all five kinds (schema, API or CLI shape, dependency, edge-case behavior, file location); the standard rates a design choice left to the implementer, including a file location, a Blocker. Fix: name the delivery artifact and its fields, the script that checks them, and the test cases per phase."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] spec.md Acceptance criteria and plan.md Phase 2: The spec does not reconcile with the delivered pipeline: 3D pack entries already carry per-file provenance with forgeCommit (scripts/apk3d-models.ts; scripts/apk-pack-models.ts symbols sourceRevision and packEntryFresh), and scripts/apk-release.ts --check with tests/apk3d/sprite-parity.test.ts already detect stale or missing exports and 2D files. Rationale: the zoom-out reuse check requires the spec to reuse existing code and cite file and symbol; as written, Green would rebuild existing checks. Fix: cite the existing symbols and shrink Phase 2 to the real gaps: the 2D pack demo/public/assets/apk/primary-chibi-2d/v1/pack.json has no provenance field, and no manifest records review evidence.",
+    "F3 [Major] spec.md Acceptance criteria: Required clips and presets have reviewed sprite output leaves reviewed undefined: no reviewer, no bar, no evidence path; preset sheets exist only for PRESET_MODELS (scripts/apk2d-sprites.ts), and the spec does not say which clips each pack requires. Rationale: an undefined project-specific term and a phase without named normal and edge test cases are Major. Fix: name the reviewer, the bar, the evidence path (for example measure/runs/<track>/ frames), and the required clip list per pack.",
+    "F4 [Major] spec.md Acceptance criteria: Scale mismatches is an undefined term: no threshold, no named check, no example, and no script in the repository checks scale today. Rationale: edge-case behavior is left to the implementer, which the zero-decision check forbids. Fix: define the mismatch (for example sprite pixels-per-meter against the baked background camera of scripts/apk2d-bake.ts) and its disposition record, or drop the criterion.",
+    "F5 [Major] plan.md Phase 3 orphan smoke GLB task: The task is not testable as written: it names no path, no check, and no approval artifact. The file is out/smoke/smoke.glb (with render.png, stats.json, views/): untracked, under the gitignored out/ folder, its source assets/smoke.ts was never committed (git log --all is empty), and nothing in the repository references it. Recovery from git is impossible, and authoring a new source for a 5,466-triangle blob has no consumer. Retirement means deleting out/smoke/, a deletion under the owner gate. Rationale: name the path, this evidence, and the approval record (the TD-10 exit condition in measure/tech-debt.md) so Red can write a failing check and the owner can decide. Fix: rewrite the task with the named path, the evidence, and the approval artifact location.",
+    "F6 [Major] plan.md Phase 4: Verify sample assets in both game renderers names no sample set, no renderer pair, and no evidence; the existing QC is scripts/apk3d-shot.ts --2d plus the frame sets of measure/runs/game_2d_parity_20260928/. Rationale: a phase without named normal and edge test cases is a Major. Fix: name the sample assets, the three.js and Phaser checks, and the evidence path.",
+    "F7 [Major] spec.md Purpose and scope: The track overlaps four later tracks that delivered most of Phases 1-3 (apk_pack_release_20261006, game_model_packs_20260928, game_2d_parity_20260928, apk_monorepo_sync_workflow_20261020); the open remainder is TD-04, TD-10, the 2D-pack provenance, and the review-evidence field. Rationale: the zoom-out root-problem check; as written the track re-plans delivered work. The remainder fits one track, so no split is needed after the spec reconciles with the current system. Fix: reconcile the spec and plan with HEAD and shrink the scope to the remainder.",
+    "F8 [Nit] spec.md Sources: The source list names only scripts/apk2d-pack.ts; it predates the release pipeline. Rationale: wording; add scripts/apk-release.ts, scripts/apk2d-sprites.ts, scripts/apk-pack-models.ts, scripts/monorepo-handoff.ts, and docs/apk-port.md so the implementer reads the current pipeline.",
+    "F9 [Nit] plan.md Phase 4: Record acceptance and run the Measure generator and doctor does not name the commands. Rationale: wording; name ./measure/generate.sh and ./measure/doctor.sh as AGENTS.md and measure/workflow.md do."
+  ],
+  "evidence": [
+    "HEAD e889158240188981c1fb1cf26432df19a07ef11f equals the baseline; confirmed with git rev-parse HEAD before the review.",
+    "Deviation: the spec and plan came from the 2026-09-28 Measure import, commit 6b70d6f5 (chore(measure): commit the Measure migration); the author model is unknown.",
+    "3D pack file entries carry provenance {source, license, forgeCommit, tool}: demo/public/packs/chapel/1.0.0/pack.json (bolt) and demo/public/packs/dungeon-monsters/1.1.0/pack.json (dragon-fire).",
+    "scripts/apk-pack-models.ts defines sourceRevision (line 60) and packEntryFresh; scripts/apk-release.ts --check lists stale 3D and 2D models and runs the pack and game manifest tests.",
+    "The 2D sprite pack demo/public/assets/apk/primary-chibi-2d/v1/pack.json (version 1.5.1, 434 files) has no provenance field; files carry sha256 only.",
+    "Preset sheets exist only for PRESET_MODELS per scripts/apk2d-sprites.ts; the 2D camera is elevation 45 at 64 px/m.",
+    "Contract validation exists: tests/apk3d/{contracts,model-pack,pack-bindings,pack-loader,sprite-parity,sprite-asset,sprite-2d-budget,budget}.test.ts and the zod schemas of src/apk3d/contracts.",
+    "The orphan smoke GLB is out/smoke/smoke.glb (5,466 triangles, one blob body, built 2026-09-25 07:44 per out/smoke/stats.json); git ls-files and git log --all for out/smoke/ and assets/smoke.ts are empty; out/ is gitignored; a repo-wide grep finds no reference.",
+    "measure/tech-debt.md TD-04 (export and sprite acceptance lacks a complete source-revision record; P2 and P3 outputs have no record) and TD-10 (local smoke GLB lacks a source file) name this track and stay Open.",
+    "measure/monorepo-syncs.md and scripts/monorepo-handoff.ts record the monorepo as the consumer of pack deliveries.",
+    "Test commands that apply: PROJECT_TESTS is node node_modules/vitest/vitest.mjs run --maxWorkers=1 (measure/gates.json), run through the heavy runner per measure/workflow.md line 144; targeted checks for this track are node --import tsx scripts/apk-release.ts --check and vitest run tests/apk3d; no browser grouping applies (no PROJECT_DEV_URL; TD-43 records the image-only UX gap).",
+    "Gate run: FAIL, exit 1. First line: audit status must be pass, got fail (by design for a Blocker verdict). Second line: spec-review committed files outside measure/runs/, naming docs/adventure-scenes-status.md and measure/tracks/asset_scenes_adventure_20260928/plan.md.",
+    "HEAD advanced during the gate step from e8891582 (confirmed equal to the baseline before the review) to 57eafcf942f5dc8781a77aa84123891d1b069443. The three new commits (57eafcf9, 5fc8762c, 1c76ef35) belong to the asset_scenes_adventure_20260928 session and carry no track_id tag in subject or body, so the track-scope rule counts them as this track and the gate flags their files. They do not touch measure/tracks/asset_delivery_20260928/; the review content is unaffected."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -3; git status --short",
+    "git ls-files out/smoke/; git log --oneline --all -- out/smoke/ assets/smoke.ts",
+    "find . -iname '*smoke*' -not -path './node_modules/*' -not -path './.git/*'",
+    "grep -rn 'out/smoke\\|smoke.glb' --include='*.ts' --include='*.mjs' --include='*.md' --include='*.json' .",
+    "head -60 scripts/apk2d-pack.ts; head -80 scripts/apk-release.ts; head -50 scripts/apk2d-sprites.ts; head -80 scripts/monorepo-handoff.ts",
+    "python3 json reads of demo/public/packs/*/*/pack.json and demo/public/assets/apk/primary-chibi-2d/v1/pack.json",
+    "ls tests/apk3d/; cat measure/gates.json; sed -n '30,40p' measure/tracks.md; grep -n asset_delivery measure/plan-crosswalk.md measure/tracks.md",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role spec-review (result in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/asset_delivery_20260928/spec-review-e8891582.json",
+    "measure/runs/asset_delivery_20260928/spec-review-e8891582.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "paraphrase": {
+    "proposes": "The track reconciles Forge asset sources, GLB exports, sprite sets, and game packs so that each delivery names its source revision and consumer, required clips and presets have reviewed sprite output, each game pack validates against the APK contract, and missing exports and scale mismatches carry an explicit disposition. It also resolves an orphan smoke GLB through source recovery or an approved retirement, verifies sample assets in both game renderers, and records acceptance with the Measure generator and doctor. Catalog IDs define scope, and filename matches indicate source coverage only.",
+    "current_system": "Per the spec, existing exports alone do not prove current source parity, so the system needs a reconciliation of sources, exports, sprites, and packs. The spec presents the pipeline through three sources: docs/color-variants.md (tint slots, presets, and baked preset sprite sets), docs/apk-2d3d-program.md (one rules core with a 3D and a 2D view, and the primary-chibi-2d sprite pack), and scripts/apk2d-pack.ts (the pack writer). Verified at HEAD, the pipeline is further along than the spec records: 3D pack entries carry per-file provenance with forgeCommit, apk-release.ts --check detects stale or missing outputs, and zod contract tests validate each pack, while the 2D pack has no provenance field and the smoke GLB of TD-10 remains unresolved."
+  }
+}

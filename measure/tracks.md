@@ -31,7 +31,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Asset production
 
-- [ ] **Track: Complete asset exports and game delivery**
+- [~] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
 
 - [ ] **Track: Harden production coordination**

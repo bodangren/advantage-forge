@@ -1,21 +1,21 @@
 # Measure status
 
 Tracks: 71.
-Tracks by status: new: 24; in_progress: 46; completed: 1.
+Tracks by status: new: 23; in_progress: 47; completed: 1.
 Tracks by workstream: assets: 29; games: 38; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
 | [asset_chibi_sprouts_r1_20261022](../tracks/asset_chibi_sprouts_r1_20261022/) | in_progress | assets | 29/39 | 22 | 12 |
 | [asset_covers_l5_9_layers_r5_20261129](../tracks/asset_covers_l5_9_layers_r5_20261129/) | in_progress | assets | 1/11 | 11 | 1 |
-| [asset_delivery_20260928](../tracks/asset_delivery_20260928/) | new | assets | 0/7 | 7 | — |
+| [asset_delivery_20260928](../tracks/asset_delivery_20260928/) | in_progress | assets | 0/8 | 8 | — |
 | [asset_p2_npcs_20260928](../tracks/asset_p2_npcs_20260928/) | in_progress | assets | 3/9 | 9 | — |
 | [asset_p2_wildlife_20260928](../tracks/asset_p2_wildlife_20260928/) | in_progress | assets | 4/9 | 9 | — |
 | [asset_p3_fx_geometry_20260928](../tracks/asset_p3_fx_geometry_20260928/) | in_progress | assets | 5/9 | 9 | — |
 | [asset_production_controls_20260928](../tracks/asset_production_controls_20260928/) | new | assets | 0/5 | 5 | — |
 | [asset_quality_20260928](../tracks/asset_quality_20260928/) | in_progress | assets | 4/10 | 10 | — |
 | [asset_review_audit_20261005](../tracks/asset_review_audit_20261005/) | in_progress | assets | 4/15 | 10 | — |
-| [asset_scenes_adventure_20260928](../tracks/asset_scenes_adventure_20260928/) | in_progress | assets | 12/15 | 9 | — |
+| [asset_scenes_adventure_20260928](../tracks/asset_scenes_adventure_20260928/) | in_progress | assets | 13/15 | 9 | — |
 | [asset_scenes_settlements_20260928](../tracks/asset_scenes_settlements_20260928/) | new | assets | 0/9 | 9 | — |
 | [asset_scenes_wilderness_20260928](../tracks/asset_scenes_wilderness_20260928/) | new | assets | 0/9 | 9 | — |
 | [audio_sources_expand_20261014](../tracks/audio_sources_expand_20261014/) | in_progress | assets | 8/11 | 10 | — |
