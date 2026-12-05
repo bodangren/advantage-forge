@@ -1,0 +1,192 @@
+# Adventure scenes: status, next scene, fit checks, camera and game layer
+
+This document records the state of the 34 adventure blueprint rows.
+The track is `asset_scenes_adventure_20260928`.
+The blueprint list is `docs/fantasy-world-scene-blueprints.tsv`.
+This document does not change any blueprint ID.
+
+## Status words
+
+- `mockup-needed`: the row has no labeled mockup.
+- `mockup-ready`: the row has a labeled mockup and no scene source.
+- `assembled`: the row has a scene source in `scenes/maps/`.
+- `accepted`: the row has an acceptance record with a score.
+
+## Reconciliation
+
+The mockup column names files in `docs/map-mockups/`.
+Each P2 row has four files there: `<slug>.md`, `<slug>.jpg`, `<slug>-top.png`, and `<slug>-3q.png`.
+Each P2 row also has a generator `scripts/design-<slug>.mjs`.
+Each P2 row has a scene source `scenes/maps/<slug>.ts`.
+Every placed asset in each scene source exists as `assets/<name>.ts`.
+The blueprint TSV still says `mockup-needed` for the 33 P2 rows.
+Phase 4 of the track refreshes that TSV status.
+The rows `cave` and `labyrinth` also have seeded variants in `scenes/maps-seeded/`.
+
+| Blueprint id | Mockup | Scene source | Status | Game consumer |
+| --- | --- | --- | --- | --- |
+| locations/adventure/abandoned-fort | map-mockups/abandoned-fort.* | scenes/maps/abandoned-fort.ts | assembled | — |
+| locations/adventure/alchemy-lab | map-mockups/alchemy-lab.* | scenes/maps/alchemy-lab.ts | assembled | — |
+| locations/adventure/ancient-ruin | map-mockups/ancient-ruin.* | scenes/maps/ancient-ruin.ts | assembled | — |
+| locations/adventure/arcane-sanctum | map-mockups/arcane-sanctum.* | scenes/maps/arcane-sanctum.ts | assembled | — |
+| locations/adventure/bandit-camp | map-mockups/bandit-camp.* | scenes/maps/bandit-camp.ts | assembled | — |
+| locations/adventure/boss-arena | map-mockups/boss-arena.* | scenes/maps/boss-arena.ts | assembled | — |
+| locations/adventure/bridge | map-mockups/bridge.* | scenes/maps/bridge.ts | assembled | — |
+| locations/adventure/catacombs | map-mockups/catacombs.* | scenes/maps/catacombs.ts | assembled | — |
+| locations/adventure/cave | map-mockups/cave.* | scenes/maps/cave.ts; scenes/maps-seeded/cave-1..3.ts | assembled | — |
+| locations/adventure/crypt | map-mockups/crypt.* | scenes/maps/crypt.ts | assembled | — |
+| locations/adventure/crystal-cave | map-mockups/crystal-cave.* | scenes/maps/crystal-cave.ts | assembled | — |
+| locations/adventure/dungeon | dungeon-mockups/vault-top.png, vault-3q.png | scenes/sunken-vault.ts | accepted (score 7.5; see the track plan) | Shadow Gate Dungeon; Dungeon Liberator; Monster Encounters |
+| locations/adventure/fortress | map-mockups/fortress.* | scenes/maps/fortress.ts | assembled | — |
+| locations/adventure/gatehouse | map-mockups/gatehouse.* | scenes/maps/gatehouse.ts | assembled | — |
+| locations/adventure/goblin-camp | map-mockups/goblin-camp.* | scenes/maps/goblin-camp.ts | assembled | — |
+| locations/adventure/harbor | map-mockups/harbor.* | scenes/maps/harbor.ts | assembled | — |
+| locations/adventure/ice-cave | map-mockups/ice-cave.* | scenes/maps/ice-cave.ts | assembled | — |
+| locations/adventure/labyrinth | map-mockups/labyrinth.* | scenes/maps/labyrinth.ts; scenes/maps-seeded/labyrinth-1..3.ts | assembled | Labyrinth Goblin King |
+| locations/adventure/lava-cave | map-mockups/lava-cave.* | scenes/maps/lava-cave.ts | assembled | — |
+| locations/adventure/lighthouse | map-mockups/lighthouse.* | scenes/maps/lighthouse.ts | assembled | — |
+| locations/adventure/mausoleum | map-mockups/mausoleum.* | scenes/maps/mausoleum.ts | assembled | — |
+| locations/adventure/mine | map-mockups/mine.* | scenes/maps/mine.ts | assembled | — |
+| locations/adventure/observatory | map-mockups/observatory.* | scenes/maps/observatory.ts | assembled | — |
+| locations/adventure/orc-camp | map-mockups/orc-camp.* | scenes/maps/orc-camp.ts | assembled | — |
+| locations/adventure/pirate-cove | map-mockups/pirate-cove.* | scenes/maps/pirate-cove.ts | assembled | — |
+| locations/adventure/portal-chamber | map-mockups/portal-chamber.* | scenes/maps/portal-chamber.ts | assembled | — |
+| locations/adventure/quarry | map-mockups/quarry.* | scenes/maps/quarry.ts | assembled | — |
+| locations/adventure/sewer | map-mockups/sewer.* | scenes/maps/sewer.ts | assembled | — |
+| locations/adventure/shipwreck | map-mockups/shipwreck.* | scenes/maps/shipwreck.ts | assembled | — |
+| locations/adventure/throne-room | map-mockups/throne-room.* | scenes/maps/throne-room.ts | assembled | — |
+| locations/adventure/tomb | map-mockups/tomb.* | scenes/maps/tomb.ts | assembled | — |
+| locations/adventure/treasure-vault | map-mockups/treasure-vault.* | scenes/maps/treasure-vault.ts | assembled | — |
+| locations/adventure/witch-hut | map-mockups/witch-hut.* | scenes/maps/witch-hut.ts | assembled | — |
+| locations/adventure/wizard-tower | map-mockups/wizard-tower.* | scenes/maps/wizard-tower.ts | assembled | — |
+
+Counts: 1 accepted, 33 assembled, 0 mockup-ready, 0 mockup-needed.
+The dash in the consumer column means no game in `src/games/` loads the scene source.
+The scene viewer loads each scene source by slug (`src/scene/main.ts`).
+
+## Next scene: crypt
+
+The next scene is `locations/adventure/crypt`.
+The scene source is `scenes/maps/crypt.ts` (166 placements).
+The mockup is `docs/map-mockups/crypt.md` with the JPG and the two PNG views.
+The priority is P2.
+All remaining adventure rows have priority P2.
+The `dungeon` row has priority P0 and has status `accepted`.
+The rows `cave` and `labyrinth` already have seeded variants.
+The dungeon-family games consume the dungeon kit.
+Shadow Gate Dungeon builds a dungeon room from the kit (`src/games/shadow-gate-dungeon/view/dungeon.ts`).
+Dungeon Liberator builds a vault room from the kit (`src/games/dungeon-liberator/view/room.ts`).
+The crypt reuses the same kit as the accepted Sunken Vault.
+The crypt is an enclosed interior scene.
+The interior fit rules in `docs/dungeon-mockups/fit-check.md` apply to the crypt.
+The crypt needs no new asset.
+All 18 distinct components exist.
+
+| Component | Count | Source |
+| --- | ---: | --- |
+| bone-pile | 15 | assets/bone-pile.ts |
+| brazier | 2 | assets/brazier.ts |
+| candle-cluster | 16 | assets/candle-cluster.ts |
+| chains | 2 | assets/chains.ts |
+| floor | 31 | assets/floor.ts |
+| floor-cracked | 11 | assets/floor-cracked.ts |
+| gravestone | 12 | assets/gravestone.ts |
+| iron-door | 1 | assets/iron-door.ts |
+| ivy | 2 | assets/ivy.ts |
+| pillar | 6 | assets/pillar.ts |
+| sarcophagus | 8 | assets/sarcophagus.ts |
+| skeleton | 5 | assets/skeleton.ts |
+| statue | 3 | assets/statue.ts |
+| torch-sconce | 14 | assets/torch-sconce.ts |
+| urn | 11 | assets/urn.ts |
+| wall | 14 | assets/wall.ts |
+| wall-alcove | 9 | assets/wall-alcove.ts |
+| wall-corner | 4 | assets/wall-corner.ts |
+
+Needed additions: none.
+
+## Fit checks
+
+### Shared scale
+
+- Units are meters.
+- The ground plane is y = 0.
+- Assets face +Z.
+- The median humanoid is 1.00 m tall.
+- The tallest humanoid is 1.21 m (guard).
+- Tiles are 2 m × 2 m pieces.
+- Dungeon floors sit flush at y = 0.08.
+- Walls are 1.20 m high (two courses of 0.60 m).
+- Portal openings are 1.0 m wide and 1.60 m tall.
+
+### Palette source
+
+- The palette source is `docs/dungeon-mockups/README.md`.
+- The masonry source is `docs/dungeon-mockups/masonry.md`.
+- Stone shadow is `#2a3547`.
+- Mid stone is `#4a5d75`.
+- Pale worn stone is `#7a8ba0`.
+- Torch flame is `#ff9a3c`.
+- Moss and crystal teal is `#3fae9a`.
+- Gold is `#f4c542`.
+- Wood brown is `#8a5a35`.
+- A scene uses the palette of its mockup folder.
+- A scene does not invent a new palette.
+
+### Passage clearance
+
+- An opening needs character height + 0.09 m (`docs/dungeon-mockups/fit-check.md`).
+- The minimum flat-lintel opening is 1.30 m tall.
+- The exit cell keeps at least 0.5 m from every wall footprint edge (rule D-EXIT).
+- The 0.5 m rule comes from `measure/archive/map_variants_randomized_20261003/plan.md`.
+- A piece counts as moved only at a move of at least 1.0 m (rule D-MOVE).
+- The 1.0 m rule comes from the same archived plan.
+- A path connects the entry to the exit and to each focal cell.
+- No wall footprint covers a path cell, except a floor piece.
+
+### Tile connections
+
+- A wall segment is a full 2 m edge piece.
+- A portal replaces one wall slot.
+- A corner piece replaces the straight segment on each arm.
+- Placing a corner and a straight on one edge doubles the corner mass.
+- A T-junction leaves a cut-stone end face and a recessed pocket.
+- The kit has no end-cap piece for a T-junction.
+- Segment seams show every 2 m as joint lines.
+- Block courses align across seams.
+- Walls sink 0.09 m under the floor.
+- No gap shows at any wall base.
+
+## Camera and game layer
+
+### Camera
+
+- Games use a scrolling three-quarter camera.
+- The camera shows a viewport, not the whole map.
+- The camera elevation is 45 to 50 degrees.
+- Fog of war hides unvisited tiles.
+- Walls block line of sight on the 2 m tile grid.
+- Review views: top, three-quarter, and side.
+- Top view: azimuth 0, elevation 88, distance 36.
+- Three-quarter view: azimuth 32, elevation 50, distance 46.
+- Side view: azimuth 90, elevation 10, distance 40.
+- The 2D Phaser view uses elevation 45 degrees and 64 px/m.
+
+### Game layer a scene must record
+
+- The entry cell.
+- The exit cell.
+- Each focal cell.
+- The path cells from entry to exit and to each focal cell.
+- The map bounds.
+- A collision footprint for each placed asset.
+- Current scene sources in `scenes/maps/` record placements only.
+- Current scene sources record no entry, exit, focal, or path cells.
+- Seeded maps record the game layer in a sidecar JSON file.
+- The sidecar path is `scenes/maps-seeded/<slug>-<seed>.json`.
+- The sidecar fields are `seed`, `bounds`, `entry`, `exit`, `focal`, and `path`.
+- Path cells are `{x, z}` grid cells.
+- Footprints live in `scenes/maps-seeded/footprints.json`.
+- Each footprint entry is `{radius, restHeight, kind}`.
+- The kind is `floor`, `wall`, `prop`, or `decor`.
+- Phase 3 adds the same game layer to the selected scene.
