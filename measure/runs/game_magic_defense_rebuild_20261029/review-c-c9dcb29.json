@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "c9dcb2920745b8311d368a46b41b0ef65662151e",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "c9dcb2920745b8311d368a46b41b0ef65662151e",
+  "audited_head_sha": "c9dcb2920745b8311d368a46b41b0ef65662151e",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The compact 320 px repair passes. At 360 px the one-row status still clips the Sound button, and the new clip rule prevents focus from bringing it fully into view. The selected suite passes.",
+  "blocking_findings": [
+    "C-R10-1 [Blocker] review-c: At 360x640 with Helper off and three castles, Sound has bounds x=321..365. Only 38 CSS px of its 44 px width receive a hit at the vertical center. The button stays clipped after Tab. The current breakpoint and clip rule in magic-defense.css:62-65,112-118 leave this boundary outside the compact repair. Fit the full 44 px target inside the one-row status without layer scroll. This is the same visible control contract as ADV-V7."
+  ],
+  "nonblocking_findings": [
+    "C-R10-2 [Nit] review-c: With Storm charged at 320x480, the keyboard moves from Storm on row two to Story and Sound on row one. The native controls retain their names, focus and actions. This order does not block use. Route to debt if desired.",
+    "C-R10-3 [Nit] review-c: One live resize from 360x640 to 390x844 placed the longest Thai tag at x=-20.25..138.75. A fresh 390x844 mount placed the tag at x=10..169. The placement algorithm is unchanged by this remediation. Route this late resize observation to debt.",
+    "ADV-V8 [Major, existing debt] The 2x font and inset combination can clip controls. The plan does not specify this scale combination. It is a real accessibility limitation, but it does not block the stated default-size phase scope.",
+    "ADV-V10 [Major, existing debt] The window listener remains after actual Phaser route destruction. The prior probe shows extra callbacks but no wrong result or live answer node. The phase shutdown test passes. The new CSS does not affect this lifecycle path."
+  ],
+  "evidence": [
+    "HEAD equals c9dcb2920745b8311d368a46b41b0ef65662151e. The tracked tree is clean. The exact phase diff includes both views, Card2D, model pack contracts and assets. test-strategy.md:271 requires Review C.",
+    "git diff 564bbe6a..HEAD -- src tests shows one production CSS file and one Red regression test. No endpoint or network route changes occur in the phase diff.",
+    "The independent selected suite passes: 15 files, 314 tests. Green and adversarial records show the compact regression failed first on five assertions. That test samples 320x480, not 360x640.",
+    "Independent Chromium probe 1: at 320x480, Sound is [266,10,310,54], Story is 76x44 and Storm is 124x44. The card is [0,254.21875,320,480]. Three answers are 139x56.390625, with 10 px gaps. All layer and document scroll offsets equal zero.",
+    "Independent Chromium probe 2: with the avatar GLB request blocked, the 320x480 round still starts. The longest Thai tag is [214,111.9375,310,202] and all its text-range rectangles fit. Tab reaches Story, Sound and each of the three answers. The card, tag and zero layer scroll remain unchanged at every step.",
+    "After 10 correct casts, the charged Storm receives Tab focus at 320x480. The complete sequence is Storm, Story, Sound, then all three answers. The accessibility snapshot exposes all three as named buttons. Each control remains inside the viewport.",
+    "At 360x640 both a resize and a fresh mount show a flex row with Sound at x=321..365. A fresh mount samples only 38 hit points of its 44 px centerline. Story-to-Sound Tab leaves the target clipped and layer scroll [0,0]. This is reproducible without font scaling or safe-area emulation.",
+    "At 390x844, 844x390 and 1280x720, the status remains one row, the document and layer scroll stay zero, and all three answer targets have widths at least 139 px and heights 56.390625 px or more. The gaps are 10 px. Sound fits at each size. The 390 px resize observation concerns a nonactive tag, not the card.",
+    "2D blocked avatar sheets still give a ready round. At all five sizes, answers stay inside the viewport and retain 44 px height and 8.5 px gaps. Story, Sound and Storm targets fit.",
+    "Both renderers disable answers while the reader is open. Enter and Space do not change casts. After closing the reader, two Enter presses change casts from 10 to 11 in 3D and 0 to 1 in 2D.",
+    "After same-document navigation to Monster Encounters, the foreign 3D layer has class apk3d-layer apk3d-hud and computed overflow visible. The CSSOM still has the scoped overflow clip rule. The 2D Monster Encounters route has zero native answer buttons. Both probes report no page errors.",
+    "All 15 entries in views/SHA256-r13.txt match. Read all 15 frames. The before and after Tab frames show the entire 320 px answer card and longest Thai label. The focus frame shows Sound with its outline. All six QC result frames show 92% and +11 XP.",
+    "ADV-V8 and ADV-V10 remain debt. The former needs scale and inset coverage beyond the stated sample sizes. The latter is a lifecycle leak with no demonstrated wrong student result. The earlier ADV-V9 disposition remains unchanged.",
+    "Late finding C-R10-1 concerns the changed breakpoint and clip rule. It preserves the original visible control defect at an adjacent required size. C-R10-3 is outside the CSS remediation and goes to debt under the late-finding stop rule. The orchestrator owns the round-limit decision.",
+    "The role gate exits 1: audit status must be pass, got 'fail'; C-R10-1. It also reports: current phase still has 1 non-deferred incomplete tasks. The PM report task is open."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506..HEAD; git diff 564bbe6a..HEAD -- src tests",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node --input-type=module -e \"$PROBE\"' (independent inline Chromium, exit 1: 360 controls and 390 resized tag)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 240 node --input-type=module -e \"$PROBE\"' (independent repeat, exit 0; fresh 360 clipping confirmed, full 320 Tab sequence logged)",
+    "sha256sum -c SHA256-r13.txt (15 OK, from the views directory)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline c9dcb2920745b8311d368a46b41b0ef65662151e --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-c9dcb29.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-c9dcb29.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-c9dcb29.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-c9dcb29.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "C-R10-1: The one-row HUD clips the 44 CSS px Sound touch target at 360x640. The new overflow rule keeps it clipped during keyboard focus."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Fresh Chromium confirms the 320 px repair but measures only 38 hit points on the Sound target at 360 px."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-adversarial-compact.test.ts proves the 320 px defect, but does not test the 360 px breakpoint."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 564bbe6a..HEAD -- src tests lists only magic-defense.css and the compact regression test."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Two independent Chromium probes, the selected tests and 15 verified frames support the result."}
+  ]
+}

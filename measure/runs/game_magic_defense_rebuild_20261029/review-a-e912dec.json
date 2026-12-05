@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "e912decac4488c00944ae5ff98d8c6b618b31ee3",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "e912decac4488c00944ae5ff98d8c6b618b31ee3",
+  "audited_head_sha": "e912decac4488c00944ae5ff98d8c6b618b31ee3",
+  "status": "fail",
+  "summary": "A-R10-1 is fixed at normal text size. The selected suite passes. A normal resize or rotation still clips the Thai meaning of a held missile.",
+  "blocking_findings": [
+    "DEBT-R10-THAI-RESIZE [Blocker] review-a: At audited HEAD, seed 7 with Helper off and pip-and-the-red-car produces the long Thai label in lane 0 after eight correct casts. Resize 320x480 to 360x640, then to 390x844. The tag alternates between x=-20.25..138.75 and x=252.5..348.5; its first text range starts at x=-5.25. Rotate to 844x390 and back to 390x844: the same clipping occurs at 100, 500 and 1500 ms. In hud.ts:172-179,220-225 and root.ts:129-135, placement measures a width that can change after a position write. FR-10 delivers readable Thai meanings over held missiles. This is normal use and a visible wrong output, not a test-only gap. Route one fix round with a deterministic live regression that checks all text ranges after resize and rotation."
+  ],
+  "nonblocking_findings": [
+    "ADV-V8 [Major] review-a: A text-only scale emulation at 1.25x or 1.5x can clip Sound at widths of 375 px and above. The compact rectangle checks pass. The old-browser floor specifies versions, not text zoom. Retain the existing debt."
+  ],
+  "evidence": [
+    "HEAD equals e912decac4488c00944ae5ff98d8c6b618b31ee3. The tracked tree is clean. The phase range starts at 8e5e893dba276cd65b2294eaaeb61e96314bc506.",
+    "The phase diff leaves core, view/driver.ts, QC bot, the shared battle stage and src/apk3d/hud/hud.css unchanged. The only new production change since round 10 is the CSS breakpoint.",
+    "The Red rerun log shows two assertion failures at widths 360 and 361 px. The Green targeted log shows ten passing cases. The test requires five existing controls and the longest Thai label. A missing control throws, a missing label fails, and the assertions do not require a CSS layout. It does not check every vertical extent or require Storm to be enabled.",
+    "The Green status probe shows a 355 px fitted row and 10 px insets. At 374 px Sound ends at x=364; at 375 px it ends at x=365. The new grid and overflow selectors remain scoped to .apk3d-layer.md-game.",
+    "The Green selected and wider logs show 324 and 2844 passing tests. The type log shows 51 diagnostics and none in the owned paths. Both QC logs show wrong spell and storm at three sizes with no diagnostic or page error. All eleven frame hashes verify. The PM report task remains open.",
+    "The first independent suite was interrupted by the outer 120-second timeout (exit 143). The longer independent run exits 0: 19 files passed, one skipped; 337 tests passed, one skipped.",
+    "An independent Chromium sweep measured every integer width from 320 through 400 px at 640 px height. At scale 1, all five controls stayed inside the viewport without overlap. The grid ends at 374 px and the flex row begins at 375 px. Layer scroll remained zero at the sampled widths.",
+    "The same sweep applied text-only font size overrides of 1.25x and 1.5x to the status controls. The compact range 320 through 374 px passed the rectangle checks at both scales. At 1.25x, Sound ended at x=392 and clipped at widths 375 through 391. At 1.5x, Sound ended at x=437 and clipped at widths 375 through 400. This extends the existing ADV-V8 debt. The probe did not use an actual old browser or a native text zoom setting.",
+    "The first independent normal-size Thai probe used a normal-mode round at 360x640 with the longest label active in the middle lane. Two resizes to 390x844 and a rotation to 844x390 and back did not clip that label. At 390x844 the label settled at x=115.5..274.5. No page error occurred. This is not the prior nonactive left-lane case.",
+    "The graph inspection found the exported MagicHud class. The caller query returned no results. Git grep shows one production caller of MagicHud and six callers of Card2D. Only Magic Defense enables nativeAnswers. The current remediation changes no exported TypeScript symbol.",
+    "Green's live probe records the same native 2D answer nodes across rotation, 8.5 px gaps, no casts, and two held missiles. The shutdown listener test and ADV-V7 test pass. The actual route-destroy listener issue remains ADV-V10 debt. The isolation probe mounts Monster Encounters after Magic Defense and sees overflow visible on the foreign layer.",
+    "The supported device floor is Android WebView Chrome 80 and iOS 15 (docs/apk3d-cartridge.md:598-599). The CSS order keeps overflow hidden as the fallback when clip is unsupported. The tests in tests/old-browser exercise the check script and compatibility helpers, not these actual browsers.",
+    "No framework orchestration script, framework contract test or registry changed. Framework-wide A3 and A4 probes do not apply. The current plan's selected test and QC claims match the recorded logs.",
+    "The second independent resize run started at 320x480 and played ten right casts; the longest label had already left the state. The subsequent deterministic attempts used a raw random value of 7. The host shifts it right by one bit (src/host/main.ts:44), so they ran seed 3 instead of seed 7. These attempts did not test the specific nonactive long label.",
+    "The corrected independent browser probe supplies raw random value 14 to obtain seed 7. It opens the real game with Helper off and plays eight correct UI casts. The core confirms m-9 is teamwork in left lane 0 and m-10 is active in lane 1. No production code or state is changed by the probe.",
+    "At 320x480 and 360x640 the nonactive long tag is x=10..169 and all its text ranges are inside. At 390x844 after resize it alternates between a wrapped 96 px tag over the right side and a 159 px tag whose left edge is -20.25. The first Thai text range starts at -5.25. The latter occurs at 100 ms and 1500 ms, so this is not a single transition frame.",
+    "At 844x390 the same tag settles at x=10..169. On rotation back to 390x844 its left edge is -20.25 at 100, 500 and 1500 ms. A repeat resize from 360x640 produces the same clipped range at 500 ms. No page error occurs. The wrong display is independent of text scaling, safe-area emulation or avatar failure.",
+    "C-R10-3 was declined as a Nit in round 10. The deterministic current-HEAD reproduction establishes a user-visible wrong result in the delivered 3D view. It meets the late-finding exception in contracts.md:170-176. The orchestrator must apply the round limit. C-R10-2, ADV-V8, ADV-V9 and ADV-V10 remain debt.",
+    "A-R10-1 is resolved: the current boundary test and independent run establish the original target contract. The 374 and 375 px screenshots show the grid and flex layouts respectively. All eleven hashes match. The final tracked tree and HEAD are unchanged.",
+    "The review-a role gate exits 1. It reports the fail verdict and DEBT-R10-THAI-RESIZE. It also reports one non-deferred incomplete task, the PM report. No schema or result block error occurs."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain -uno; git diff --stat 8e5e893d..e912dec; git diff c9dcb292..HEAD -- src tests; git diff --check c9dcb292..HEAD -- src tests (clean)",
+    "git diff --exit-code 8e5e893d..HEAD -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/games/shared/battle src/apk3d/hud/hud.css (exit 0)",
+    "sha256sum -c SHA256-r14.txt from views (11 OK)",
+    "Heavy runner: independent inline Node/Playwright status probe derived from green-r14-status-probe.mjs. It resizes the live round, then measures five control boxes at every integer width from 320 through 400 at scales 1, 1.25 and 1.5. The process exits 0 and reports the measured failing widths.",
+    "Heavy runner: build-graph inspect and callers of MagicHud, plus deps Card2D, using adversarial-564bbe6-graph.db. The tool found the MagicHud class but returned no matches for the caller or Card2D query (exit 1).",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/old-browser --maxWorkers=1' (exit 0, 337 passed, one skipped)",
+    "Heavy runner: independent inline Node/Playwright probe derived from green-r14-status-probe.mjs. Use Crypto.prototype.getRandomValues to return raw 14 for Uint32Array(1), mount pip-and-the-red-car at 320x480 with Helper off, play eight right casts, resize to 360x640, 390x844, 844x390 and back. Sample tag boxes and text Range rectangles at 0, 100, 500 and 1500 ms. Exit 0; the output reproduces the clipped text.",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-a --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline e912decac4488c00944ae5ff98d8c6b618b31ee3 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-e912dec.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-e912dec.log (exit 1)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/magic-defense.css",
+    "tests/games/magic-defense/views-compact-boundary.test.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The independent seed-7 rotation probe reproduces a Thai text range starting at x=-5.25 after 1500 ms."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-compact-boundary.test.ts fails on the original clipped target and passes after the fix, but omits vertical bounds."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff c9dcb292..HEAD lists only the Magic Defense CSS as a new product change."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The 337 passing independent tests, live width sweep, verified frame hashes and deterministic resize reproduction support the verdict."}
+  ]
+}

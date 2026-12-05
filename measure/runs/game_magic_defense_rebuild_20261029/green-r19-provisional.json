@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "852c78568cc9da54e4910d9c25a7f8888577134f",
+  "role_base_sha": "852c78568cc9da54e4910d9c25a7f8888577134f",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "852c78568cc9da54e4910d9c25a7f8888577134f",
+  "status": "inconclusive",
+  "summary": "Green r19 implemented the shared meaning rail, numbered badges, badge-only placement, both renderer integrations, and the accessible inert cover. The full nine-file rerun is active.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Required Red rerun exited 1: 7 files failed, 2 passed; 76 tests failed, 28 passed.",
+    "Legacy source and unit guards exited 0: 4 files and 71 tests passed, including F20/F21.",
+    "Live smoke exited 0: 390x844 rail and accessible cover cases passed.",
+    "Crowded 320x480 at 150 percent Helper-off smoke exited 0 after the rail was bounded by the measured status and card rectangles.",
+    "An intermediate nine-file run was stopped after a source edit and is not gate evidence. The final rerun is active on stable source.",
+    "Initial type check reported 53 diagnostics with 2 owned errors. After correction it reports the 51-error baseline with 0 owned errors.",
+    "Coder delegation was unavailable at the session depth limit. No coder changed a file."
+  ],
+  "commands": [
+    "Nine-file Red rerun through heavy-run: exit 1 (76 failed, 28 passed).",
+    "views-regress, views-review, views-access, views-adversarial through heavy-run: exit 0 (71 passed).",
+    "Live rail and cover smoke through heavy-run: exit 0 (2 passed, 21 skipped).",
+    "tsc --noEmit through heavy-run: exit 2, 51 baseline diagnostics, 0 owned."
+  ],
+  "changed_files": [
+    "src/apk3d/factory/mount.ts",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view/tag-layout.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/magic-defense.css",
+    "src/games/magic-defense/view2d/game.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}

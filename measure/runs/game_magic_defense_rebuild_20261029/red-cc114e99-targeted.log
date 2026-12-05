@@ -1,0 +1,689 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (21 tests | 10 failed) 100189ms
+   × tag contract 480x320 @ 100% (seed-7 rotation) 2354ms
+   × tag contract 480x320 @ 150% (seed-7 rotation) 2345ms
+   × tag contract 568x320 @ 100% (seed-7 rotation) 2367ms
+   × tag contract 568x320 @ 125% (seed-7 rotation) 2350ms
+   × tag contract 568x320 @ 150% (seed-7 rotation) 2368ms
+   × tag contract 640x360 @ 100% (seed-7 rotation) 2367ms
+   × tag contract 640x360 @ 150% (seed-7 rotation) 2350ms
+   × tag contract 320x480 @ 150% crowded long-label stress: no tag covers a held meaning 12649ms
+   × controlled HUD fallback keeps every held tag inside the free scene 526ms
+   × controlled HUD shrink floor keeps rendered Thai text at or above 11 CSS px 487ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 480x320 @ 100% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 480x320 @ 100% — failures:
+480x320 @ 100% frame 0 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 0 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 0 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 0 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 1 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 1 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 1 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 1 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 2 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 2 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 2 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 2 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 3 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 3 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 3 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 3 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 4 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 4 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 4 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 4 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 5 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 5 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 5 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 5 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 6 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 6 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 6 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 6 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 7 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+480x320 @ 100% frame 7 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 100% frame 7 tag "☄ Missileเศร้า" [192.0..288.0 x 117.3..166.0] covers the spell instruction
+480x320 @ 100% frame 7 tag "เล็ก" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]: expected [ …(32) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100% frame 0 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 0 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 0 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 0 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 1 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 1 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 1 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 1 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 2 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 2 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 2 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 2 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 3 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 3 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 3 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 3 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 4 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 4 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 4 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 4 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 5 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 5 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 5 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 5 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 6 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 6 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 6 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 6 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 7 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 7 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 100% frame 7 tag \"☄ Missileเศร้า\" [192.0..288.0 x 117.3..166.0] covers the spell instruction",
++   "480x320 @ 100% frame 7 tag \"เล็ก\" [328.5..424.5 x 131.3..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 480x320 @ 150% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 480x320 @ 150% — failures:
+480x320 @ 150% frame 0 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 0 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 0 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 0 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 1 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 1 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 1 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 1 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 2 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 2 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 2 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 2 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 3 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 3 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 3 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 3 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 4 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 4 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 4 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 4 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 5 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 5 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 5 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 5 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 6 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 6 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 6 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 6 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 7 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]
+480x320 @ 150% frame 7 tag "การทำงานเป็นทีม" [244.0..470.0 x 121.0..166.0] covers the spell instruction
+480x320 @ 150% frame 7 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+480x320 @ 150% frame 7 tag "เล็ก" [146.5..242.5 x 121.0..166.0] covers the spell instruction: expected [ …(32) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 150% frame 0 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 0 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 0 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 0 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 1 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 1 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 1 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 1 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 2 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 2 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 2 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 2 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 3 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 3 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 3 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 3 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 4 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 4 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 4 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 4 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 5 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 5 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 5 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 5 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 6 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 6 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 6 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 6 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 7 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] leaves the free scene [0..268.8 x 0..320.0]",
++   "480x320 @ 150% frame 7 tag \"การทำงานเป็นทีม\" [244.0..470.0 x 121.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 7 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "480x320 @ 150% frame 7 tag \"เล็ก\" [146.5..242.5 x 121.0..166.0] covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 568x320 @ 100% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 568x320 @ 100% — failures:
+568x320 @ 100% frame 0 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 0 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 0 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 1 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 1 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 1 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 2 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 2 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 2 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 3 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 3 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 3 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 4 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 4 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 4 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 5 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 5 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 5 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 6 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 6 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 6 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 100% frame 7 tag "การทำงานเป็นทีม" [10.0..169.0 x 131.3..166.0] covers the spell instruction
+568x320 @ 100% frame 7 tag "☄ Missileเศร้า" [179.5..275.5 x 117.3..166.0] covers the spell instruction
+568x320 @ 100% frame 7 tag "เล็ก" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 100% frame 0 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 0 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 0 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 1 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 1 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 1 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 2 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 2 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 2 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 3 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 3 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 3 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 4 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 4 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 4 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 5 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 5 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 5 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 6 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 6 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 6 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 100% frame 7 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 131.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 7 tag \"☄ Missileเศร้า\" [179.5..275.5 x 117.3..166.0] covers the spell instruction",
++   "568x320 @ 100% frame 7 tag \"เล็ก\" [292.5..388.5 x 131.3..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 568x320 @ 125% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 568x320 @ 125% — failures:
+568x320 @ 125% frame 0 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 0 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 0 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 0 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 1 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 1 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 1 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 1 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 2 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 2 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 2 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 2 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 3 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 3 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 3 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 3 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 4 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 4 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 4 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 4 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 5 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 5 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 5 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 5 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 6 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 6 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 6 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 6 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 7 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 125% frame 7 tag "การทำงานเป็นทีม" [233.1..424.1 x 126.1..166.0] covers the spell instruction
+568x320 @ 125% frame 7 tag "☄ Missileเศร้า" [10.0..106.0 x 110.1..166.0] covers the spell instruction
+568x320 @ 125% frame 7 tag "เล็ก" [123.0..219.0 x 126.1..166.0] covers the spell instruction: expected [ …(32) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 125% frame 0 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 0 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 0 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 0 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 1 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 1 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 1 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 1 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 2 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 2 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 2 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 2 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 3 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 3 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 3 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 3 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 4 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 4 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 4 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 4 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 5 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 5 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 5 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 5 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 6 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 6 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 6 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 6 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 7 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 125% frame 7 tag \"การทำงานเป็นทีม\" [233.1..424.1 x 126.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 7 tag \"☄ Missileเศร้า\" [10.0..106.0 x 110.1..166.0] covers the spell instruction",
++   "568x320 @ 125% frame 7 tag \"เล็ก\" [123.0..219.0 x 126.1..166.0] covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 568x320 @ 150% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 568x320 @ 150% — failures:
+568x320 @ 150% frame 0 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 0 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 0 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 0 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 1 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 1 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 1 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 1 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 2 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 2 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 2 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 2 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 3 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 3 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 3 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 3 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 4 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 4 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 4 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 4 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 5 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 5 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 5 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 5 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 6 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 6 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 6 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 6 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 7 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]
+568x320 @ 150% frame 7 tag "การทำงานเป็นทีม" [251.5..477.5 x 121.0..166.0] covers the spell instruction
+568x320 @ 150% frame 7 tag "☄ Missileเศร้า" [10.0..111.0 x 101.0..166.0] covers the spell instruction
+568x320 @ 150% frame 7 tag "เล็ก" [123.0..219.0 x 121.0..166.0] covers the spell instruction: expected [ …(32) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 150% frame 0 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 0 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 0 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 0 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 1 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 1 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 1 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 1 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 2 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 2 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 2 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 2 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 3 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 3 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 3 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 3 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 4 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 4 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 4 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 4 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 5 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 5 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 5 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 5 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 6 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 6 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 6 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 6 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 7 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] leaves the free scene [0..318.08000000000004 x 0..320.0]",
++   "568x320 @ 150% frame 7 tag \"การทำงานเป็นทีม\" [251.5..477.5 x 121.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 7 tag \"☄ Missileเศร้า\" [10.0..111.0 x 101.0..166.0] covers the spell instruction",
++   "568x320 @ 150% frame 7 tag \"เล็ก\" [123.0..219.0 x 121.0..166.0] covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 640x360 @ 100% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 640x360 @ 100% — failures:
+640x360 @ 100% frame 0 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 0 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 0 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 1 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 1 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 1 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 2 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 2 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 2 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 3 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 3 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 3 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 4 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 4 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 4 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 5 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 5 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 5 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 6 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 6 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 6 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 100% frame 7 tag "การทำงานเป็นทีม" [10.0..169.0 x 153.3..188.0] covers the spell instruction
+640x360 @ 100% frame 7 tag "☄ Missileเศร้า" [206.5..302.5 x 139.3..188.0] covers the spell instruction
+640x360 @ 100% frame 7 tag "เล็ก" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 100% frame 0 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 0 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 0 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 1 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 1 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 1 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 2 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 2 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 2 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 3 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 3 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 3 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 4 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 4 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 4 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 5 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 5 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 5 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 6 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 6 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 6 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 100% frame 7 tag \"การทำงานเป็นทีม\" [10.0..169.0 x 153.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 7 tag \"☄ Missileเศร้า\" [206.5..302.5 x 139.3..188.0] covers the spell instruction",
++   "640x360 @ 100% frame 7 tag \"เล็ก\" [337.5..433.5 x 153.3..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 640x360 @ 150% (seed-7 rotation)
+AssertionError: Thai tag placement contract holds at 640x360 @ 150% — failures:
+640x360 @ 150% frame 0 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 0 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 0 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 1 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 1 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 1 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 2 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 2 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 2 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 3 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 3 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 3 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 4 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 4 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 4 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 5 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 5 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 5 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 6 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 6 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 6 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 7 tag "การทำงานเป็นทีม" [108.5..334.5 x 143.0..188.0] covers the spell instruction
+640x360 @ 150% frame 7 tag "☄ Missileเศร้า" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]
+640x360 @ 150% frame 7 tag "เล็ก" [10.0..106.0 x 143.0..188.0] covers the spell instruction: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 150% frame 0 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 0 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 0 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 1 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 1 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 1 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 2 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 2 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 2 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 3 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 3 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 3 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 4 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 4 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 4 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 5 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 5 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 5 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 6 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 6 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 6 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 7 tag \"การทำงานเป็นทีม\" [108.5..334.5 x 143.0..188.0] covers the spell instruction",
++   "640x360 @ 150% frame 7 tag \"☄ Missileเศร้า\" [399.3..500.3 x 123.0..188.0] leaves the free scene [0..358.40000000000003 x 0..360.0]",
++   "640x360 @ 150% frame 7 tag \"เล็ก\" [10.0..106.0 x 143.0..188.0] covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:419:11
+    417|           `Thai tag placement contract holds at ${viewport.width}x${vi…
+    418|             ` — failures:\n${failures.join('\n')}`,
+    419|         ).toEqual([]);
+       |           ^
+    420|       },
+    421|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > tag contract 320x480 @ 150% crowded long-label stress: no tag covers a held meaning
+AssertionError: crowded long-label stress holds the contract:
+320x480 @ 150% stress frame 0 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 0 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 0 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 0 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ"
+320x480 @ 150% stress frame 1 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 1 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 1 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 1 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ"
+320x480 @ 150% stress frame 2 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 2 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 2 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 2 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ"
+320x480 @ 150% stress frame 3 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 3 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 3 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 3 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ"
+320x480 @ 150% stress frame 4 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 4 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 4 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 4 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ"
+320x480 @ 150% stress frame 5 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 5 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 5 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 5 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ"
+320x480 @ 150% stress frame 6 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 6 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 6 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 6 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ"
+320x480 @ 150% stress frame 7 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] overlaps another tag "ความสบายใจ"
+320x480 @ 150% stress frame 7 tag "สวนสาธารณะ" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning "ความสบายใจ"
+320x480 @ 150% stress frame 7 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] overlaps another tag "สวนสาธารณะ"
+320x480 @ 150% stress frame 7 tag "ความสบายใจ" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning "สวนสาธารณะ": expected [ …(32) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 150% stress frame 0 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 0 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 0 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 0 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 1 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 1 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 1 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 1 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 2 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 2 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 2 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 2 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 3 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 3 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 3 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 3 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 4 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 4 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 4 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 4 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 5 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 5 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 5 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 5 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 6 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 6 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 6 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 6 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 7 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] overlaps another tag \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 7 tag \"สวนสาธารณะ\" [10.0..196.0 x 112.0..157.0] covers the held Thai meaning \"ความสบายใจ\"",
++   "320x480 @ 150% stress frame 7 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] overlaps another tag \"สวนสาธารณะ\"",
++   "320x480 @ 150% stress frame 7 tag \"ความสบายใจ\" [129.0..310.0 x 112.0..157.0] covers the held Thai meaning \"สวนสาธารณะ\"",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:473:95
+    471|     );
+    472|     checkStability(frames, '320x480 @ 150% stress', failures);
+    473|     expect(failures, `crowded long-label stress holds the contract:\n$…
+       |                                                                                               ^
+    474|   } finally {
+    475|     await page.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > controlled HUD fallback keeps every held tag inside the free scene
+AssertionError: the fallback keeps held tags inside the free scene:
+sample 0 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176
+sample 1 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176
+sample 2 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176
+sample 3 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176
+sample 4 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sample 0 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176",
++   "sample 1 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176",
++   "sample 2 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176",
++   "sample 3 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176",
++   "sample 4 tag 1 leaves the free scene: 186.00..221.00 vs free bottom 176",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:549:101
+    547|       }
+    548|     });
+    549|     expect(failures, `the fallback keeps held tags inside the free sce…
+       |                                                                                                     ^
+    550|       [],
+    551|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > controlled HUD shrink floor keeps rendered Thai text at or above 11 CSS px
+AssertionError: the squeezed Thai tag renders 9.9 CSS px (18.0 px at scale 0.55), floor 11: expected 9.9 to be greater than or equal to 11
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:599:7
+    597|       `the squeezed Thai tag renders ${result.renderedPx.toFixed(1)} C…
+    598|         ` (${result.fontPx.toFixed(1)} px at scale ${result.scale.toFi…
+    599|     ).toBeGreaterThanOrEqual(MIN_TEXT_PX);
+       |       ^
+    600|   } finally {
+    601|     await page.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 11 passed (21)
+   Start at  12:12:04
+   Duration  100.62s (tests 100%)
+

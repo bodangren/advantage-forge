@@ -1,0 +1,22 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: blocked-provisional
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 887394d1830c02c3efbf8203e2b3249cdc586915
+commits: pending
+tests_run: provisional - targeted and VIEW_TEST_COMMAND not yet run at provisional time
+files_changed: tests/games/magic-defense/views-regress.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: opened the Red pin task [~]; Green fix task and PM report task left [ ]
+known_failures: provisional - A-R8-CSS x4 expected to fail with AssertionError against the bare .apk3d-layer rule
+handoff: provisional - pin the CONTRACT: bare .apk3d-layer overflow rule must become scoped to a Magic Defense root marker the view adds to its mount element
+dispositions: A-R8-CSS=FIX; A-R8-PROBE=DECLINE
+END_MEASURE_AGENT_RESULT
+
+Provisional note (2026-11-27, role measure-mid-red, role base 887394d1, phase base 8e5e893d).
+Review A at 887394d1 FAILED with blocker A-R8-CSS; Review C at the same HEAD passed.
+This round pins A-R8-CSS with four source-level tests in views-regress.test.ts. No src edit.
+A-R8-PROBE is declined: the fake scene helpers reflow synchronously (no requestAnimationFrame
+in the harness) and the settled rotation geometry already passes per A-R7-3, so no mid-slide
+resize case fails now for the right reason. Mid-slide timing stays with the live browser probe.

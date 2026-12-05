@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Extended Vitest exit 143; targeted rerun and probe unavailable due to heavy slot; recorded Green gates pass; six frame hashes verify; role gate exit 1
+files_changed: review-a-30f3688.json and review-a-30f3688.log
+plan_updates: none
+known_failures: A-R17-SCENE; independent tests did not complete
+handoff: retry_implementation; route A-R17-SCENE to Green; retain test-only gaps as debt. Gate reports failed audit and one incomplete PM report task.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,34 @@
+Audited HEAD: 0d71e7773e8192fad4994a7566f6ef3eb858fff8.
+Green frame SHA-256 checks: six OK.
+Independent Chromium probe 1: exit 0. Four fresh mounts, seed 7, Helper off, nine correct casts per mount, longest tripled Thai prompt, three held missiles.
+PLAY fresh390: overlap 100%, center 0, native pair overlap 0, target 166.75x44, scene share 88.95%, mages 98.08, Thai 18.
+PLAY direct320-150: overlap 100%, center 0, native pair overlap 0, target 131.75x44, scene share 58.63%, mages 34.71, Thai 27. Chip 1 x=164.25..296. State equal.
+COVER 844x390: role dialog, aria-hidden=false, name Rotate your device to continue., box [0,0,844,390], enabled answers 0, controls 0, rail pointer none, no game Tab stops, state equal after tap.
+COVER 932x430: same contract, box [0,0,932,430], state equal.
+COVER 568x320: same contract, box [0,0,568,320], state equal.
+STATE resume 390x844: equal.
+COVER 844x390: same contract on repeat, state equal.
+PLAY cover-to-320-150: overlap 100%, center <=0.004, native pair overlap 0, target 131.75x44, scene share 57.88%, mages 28.07, Thai 27. State equal.
+PLAY fresh320-150: overlap 100%, center 0, native pair overlap 0, target 131.75x44, scene share 58.63%, mages 34.71, Thai 27.
+PLAY fresh1024: overlap 100%, center 0, native pair overlap 0, min target 106.75x44, full canvas/free height 106.96%, mages 95.57, Thai 18.
+PLAY fresh1280: overlap 100%, center 0, native pair overlap 0, min target 106.75x44, full canvas/free height 107.46%, mages 83.14, Thai 18.
+All playable samples: CSS/rendering/buffer dimensions equal; scales 1/1; zero answer/rail and mage/paper overlap.
+Probe 1 offsetTop scroll check gave false negatives. Probe 2 uses actual scrollIntoView and measures visible height.
+Independent Chromium probe 2: exit 0. Fresh 844x390 cover has accessible name, 0 answers and 0 controls enabled. Return to portrait and nine correct casts succeed. 390x844 rail scrollHeight/clientHeight 110/54; each item fully visible after scroll (42/26/26 px). 320x568 at 150% rail scrollHeight/clientHeight 196/99; each item fully visible after scroll (87/33/60 px). Each meaning text fits its item. Correct cast after resizing advances the round.
+Five CLEAN records: renderer=null, paused=true, hook=false, canvas=false. Both END records have errors=[].
+No implementation or durable test writes.
+Final HEAD unchanged. Tracked status clean. Final ps shows no owned browser or Vite process.
+Role gate exit 1: FAIL: current phase still has 1 non-deferred incomplete tasks. The only open task is the PM report (plan.md:1641).
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: frame SHA-256 check pass; two independent Chromium probes pass; role gate exit 1 (open PM-report task)
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-c-0d71e777.json and .log
+plan_updates: none (audit-only)
+known_failures: no in-scope blockers; role gate fails only on open PM-report task
+handoff: Both r26 findings are fixed. Route only the listed nonblocking findings to tech debt.
+END_MEASURE_AGENT_RESULT

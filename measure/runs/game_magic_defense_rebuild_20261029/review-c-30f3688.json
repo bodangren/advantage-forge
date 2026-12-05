@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "30f36880714904327c304f3c8e1e564befcd85fa",
+  "role_base_sha": "30f36880714904327c304f3c8e1e564befcd85fa",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "30f36880714904327c304f3c8e1e564befcd85fa",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The original missing active text and missing 2D badge repros pass. The selected suite and earlier control checks pass. The 3D scene at 320x480 is too small, and badge 2 overlaps the wrong missile. This is a blocking defect in the remediation.",
+  "blocking_findings": [
+    "C-R17-1 [Blocker] review-c: Comprehension gap: The 3D scene at 320x480 @150 is unusable for matching missiles. In the crowded Helper-off frame, mage dimensions are about 4-5 by 6 px and missile sizes are about 6-10 by 9-10 px. Badge 2 occupies x177.6..201.6, y107.6..131.6 and overlaps missile 3 at x176.7..186.4, y102.9..111.7. Its own missile is at x157.2..163.6. Badge 3 is far to the right of every missile. The seed-7 frame shows the same wrong association. The badges are 24 px and the child cannot identify the correct missile by its number. The previous review measured badge 2 nearer its own missile at the same size. The changed reserve in src/games/magic-defense/view/game.ts:79-81 and placement in view/hud.ts:184-216 cause this regression. See views/review-c-30f3688-three-crowded-off-150-320x480.png and views/review-c-30f3688-three-seed7-off-150-320x480.png. Route to Green as a defect in the remediation lines, not as a new finding about declined debt."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD matches; git status --porcelain --untracked-files=no returns nothing. The phase base is an ancestor.",
+    "test-strategy.md:271 requires Review C. The phase diff contains the two view routes, shared meaning rail, and mount cover. plan.md:1290 requires each badge on its own missile.",
+    "C-R16-1: the original 3D seed-7 active meaning is visible at 320x480 @150; text content and client height are 31 px at 27 px font. The six-repeat crowded fixture shows the first complete meaning with the remaining repeats scrollable. Viewed both independent frames.",
+    "C-R16-2: the 40 Phaser samples have one visible numbered badge per held missile and no badge overlap. The original 390x844 repro passes; the shared rail appends the badges at meaning-rail.ts:88.",
+    "The 80 live samples cover both renderers, both fixtures, both Helper settings, both text scales and five sizes. All have matching numbers and ids, no badge-box overlap, and a contained rail. The 40 3D samples have no rail-mage overlap. The DOM control samples have no rail overlap.",
+    "All 30 horizontal wheel checks move to a different rail scroll position and hold that position for 500 ms. Text sizes are 18 or 27 CSS px. The crowded repeat text uses inner vertical scroll boxes.",
+    "The 3D crowded Helper-off mage boxes at 320x480 @150 measure about 4.3x6.3 px. At R16 the same smallest mage measured about 5.6x8.6 px and all three badges were nearer their own anchors. At R17 badge 2 visually belongs to a different missile. The 64 px distance limit in rail-frame-check.ts:194-201 does not assert nearest ownership or minimum scene size.",
+    "Comparing badge centres with the projected missile-box centres gives the same wrong association in five 3D samples: seed-7 off at 320x480 @150 and crowded off at 320x480 and 360x640 at both scales. In the 320x480 @150 crowded case, badge 2 is 31.9 px from its own centre and 14.7 px from missile 3.",
+    "sha256sum -c SHA256-green-r17.txt reports OK for all six frames. C-R16-3 is resolved.",
+    "The matrix probe exits 0 and logs CLOSED with zero page errors; its exit code records completion, not visual acceptance. The result of the visual and geometry assessment is fail.",
+    "The remediation diff has no changes to the mount, shared view2d card, 2D game, or avatar paths. The mount still selects an accessible cover only for cartridges with turnCoverBelow (mount.ts:183-187). Legacy portrait games use the existing icon-only cover.",
+    "The regression probe exits 0. Eight 3D control cases pass: every control is inside the viewport, has dimensions of at least 44 px, and every enabled button takes Tab focus. The window and layer scroll positions remain zero.",
+    "Both direct-cover probes pass: the AX tree contains a named dialog, centre hit-testing reaches the cover, ten Tab presses stay outside the game layer, and click and Enter change no cast count. The screenshots show the instruction in both renderers. After rotation back, the game resumes. Both avatar fallbacks render a neutral avatar and three native answers. While the reader is open, Enter and Space cast nothing. After closing it, two Enter presses cast once.",
+    "The regression probe reports FOREIGN3 PASS (Monster Encounters 3D overflow visible, no md-game class) and FOREIGN2 PASS (Monster Encounters 2D has zero native answers). No page error or probe failure occurs. Both browsers and servers close.",
+    "The independent selected Phase 2 suite exits 0: 25 files and 399 tests pass in 1044.04 s. The suite includes views-cover.test.ts, which tests the reader-open rotation pause and resume. The independent reader-open rotation probe itself was not completed.",
+    "The Phaser rotation matrix retains the declined ADV-V3 letterbox and UX F5 blank space. At 844x390 @150 after portrait rotation the active text is narrow and requires inner scrolling. This is not a fresh landscape mount. No new rotation defect is claimed. Two supplementary fresh-mount probes waited for the heavy lock and were terminated; no supplementary fresh-mount or 2D sprite-bound claim is made.",
+    "Final HEAD matches 30f36880714904327c304f3c8e1e564befcd85fa and the tracked tree is clean. No audit server or browser remains. There are no HTTP endpoint changes. Prior declined debt stays debt.",
+    "Role gate exits 1: audit status must be pass, got 'fail'; C-R17-1. It also reports one non-deferred incomplete task, the PM-report task."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain --untracked-files=no; git diff --name-only 8e5e893d HEAD; git merge-base --is-ancestor 8e5e893d HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688-probe.mjs' (exit 0; 80 cases; visual failure)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688-regress.mjs' (exit 0; all regression checks pass; no page errors)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0; 399 tests, 25 files)",
+    "Supplementary review-c-30f3688-fresh.mjs and review-c-30f3688-fresh-small.mjs through the same heavy runner (lock contention, exit 143; no result claimed)",
+    "sha256sum -c SHA256-green-r17.txt (from views directory; six OK)",
+    "git diff --check 38976fdd HEAD -- src tests (exit 0)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 30f36880714904327c304f3c8e1e564befcd85fa --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688-regress.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688-fresh.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-30f3688-fresh-small.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-30f3688-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["C-R17-1: The 3D scene at 320x480 @150 is too small to identify the mages and missiles. Badge 2 overlaps missile 3 instead of its own missile."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The independent crowded 320x480 @150 frame shows badge 2 over missile 3 and all three mages below 7 CSS px tall."},
+    {"axis": "test_meaning", "score": 3, "evidence": "rail-frame-check.ts:194-201 tests a 64 px distance but not whether a badge is closer to a different missile."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat c7fba2e8 lists four owned view files and no unrelated implementation."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The logs contain all 80 samples, 30 manual scroll results, 3D scene bounds, regression results and the full selected suite result; supplementary fresh 2D checks did not complete."}
+  ]
+}

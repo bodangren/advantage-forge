@@ -1,0 +1,70 @@
+
+ RUN  v5.1.1 /tmp/opencode/md-red-live-0719554
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts (2 tests | 1 failed) 212632ms
+   × the layout spec holds in 2D at every screen class 70719ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+AssertionError: the layout spec holds in 2D — failures:
+390x844 @ 150% phaser longest active portrait: the rail bottom (611.2) passes the rendered card top (596.9); the card is a hard keep-out
+390x844 @ 150% phaser longest active portrait frame 0: the rail covers the spell instruction
+390x844 @ 150% phaser longest active portrait frame 0 marker "1" covers the spell instruction
+390x844 @ 150% phaser longest active portrait frame 0 marker "2" covers the spell instruction
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 leaves the scene
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 261.7 px from its own missile (limit 64)
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-12 leaves the scene
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 129.1 px from its own missile (limit 64)
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 129.1 px from its own missile but 89.8 px from m-9, so it reads as the wrong missile
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 leaves the scene
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 368.9 px from its own missile (limit 64)
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-12 leaves the scene
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 175.2 px from its own missile (limit 64)
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 175.2 px from its own missile but 100.9 px from m-9, so it reads as the wrong missile
+568x320 phaser cover resumed 390x844 @ 100% phaser: the rail bottom (603.8) passes the rendered card top (590.0); the card is a hard keep-out
+568x320 phaser cover resumed 390x844 @ 100% phaser frame 0: the rail covers the spell instruction
+568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker "1" covers the spell instruction
+568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker "2" covers the spell instruction: expected [ …(18) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 150% phaser longest active portrait: the rail bottom (611.2) passes the rendered card top (596.9); the card is a hard keep-out",
++   "390x844 @ 150% phaser longest active portrait frame 0: the rail covers the spell instruction",
++   "390x844 @ 150% phaser longest active portrait frame 0 marker \"1\" covers the spell instruction",
++   "390x844 @ 150% phaser longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 leaves the scene",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 261.7 px from its own missile (limit 64)",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-12 leaves the scene",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 129.1 px from its own missile (limit 64)",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 129.1 px from its own missile but 89.8 px from m-9, so it reads as the wrong missile",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 leaves the scene",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 368.9 px from its own missile (limit 64)",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-12 leaves the scene",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 175.2 px from its own missile (limit 64)",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-12 sits 175.2 px from its own missile but 100.9 px from m-9, so it reads as the wrong missile",
++   "568x320 phaser cover resumed 390x844 @ 100% phaser: the rail bottom (603.8) passes the rendered card top (590.0); the card is a hard keep-out",
++   "568x320 phaser cover resumed 390x844 @ 100% phaser frame 0: the rail covers the spell instruction",
++   "568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker \"1\" covers the spell instruction",
++   "568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker \"2\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:994:87
+    992|     openPages.delete(page);
+    993|   }
+    994|   expect(failures, `the layout spec holds in 2D — failures:\n${failure…
+       |                                                                                       ^
+    995| }, 290_000);
+    996|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  10:54:40
+   Duration  213.05s (tests 100%)
+

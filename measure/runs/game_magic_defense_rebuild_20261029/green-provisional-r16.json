@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "role_base_sha": "18421067d2bff1681f7f3a77d57fa89faa99ccfc",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "implementation_sha": null,
+  "plan_evidence_sha": null,
+  "status": "provisional",
+  "summary": "PROVISIONAL. ADV-V11 remediation in progress: the targeted Red regression fails before the fix with exactly the held-Thai-meaning-covered assertion; implementation and gates follow.",
+  "routed_findings": ["ADV-V11"],
+  "dispositions": ["ADV-V11=FIX"],
+  "evidence": [
+    "Red rerun at role base 18421067: HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'timeout -k 30 600 vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts --maxWorkers=1' exits 1, Test Files 1 failed, Tests 1 failed, one AssertionError: 'การทำงานเป็นทีม is covered by ☄ Missileเศร้า' (green-r16-red-rerun.log).",
+    "Provisional artifact written before the long runs per the round brief; refined after the implementation commit."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts --maxWorkers=1' (exit 1, the expected Red failure)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/green-provisional-r16.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-provisional-r16.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r16-red-rerun.log"
+  ],
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash#high"
+}

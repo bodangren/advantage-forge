@@ -1,0 +1,5 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (19 tests | 1 failed) 107504ms
+   × meaning rail 320x480 @ 100% holds every held meaning 46437ms

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "17f7297ffbfa79117c07d7e60c57f7c243d07e85",
+  "audited_head_sha": "17f7297ffbfa79117c07d7e60c57f7c243d07e85",
+  "status": "fail",
+  "summary": "The live canvas and badge association pass all requested rotations. The new canvas stretch breaks the earlier shared geometry of the canvas answer chips and native buttons. The 2D landscape frames show duplicate choices and distorted graphics.",
+  "blocking_findings": [
+    "A-R24-2D-ANSWER-GEOMETRY [Blocker] review-a: The changed lines in view2d/game.ts:180-193 stretch a fixed 480x852 drawing buffer to 844x390 and 1280x720. Card2D.answerScale at src/apk3d/view2d/card2d.ts:118-129 still uses the uniform Phaser FIT displaySize. The native buttons and drawn chips separate. Green frames green-r24-final-2d-844x390-rotated.png and green-r24-final-2d-1280x720.png show two copies of the answers. The drawn chips and Thai text extend under the rail. At 844x390 the live audit measures native answers at x=9.14..209.56 and paper at x=10.55..449.43. The screenshot shows a second chip under the rail. The mage measures 117.35x30.55 CSS px instead of retaining its square sprite geometry. This regresses the prior A-R7-3/F18 card and native geometry contract in plan.md:978-1000. A returned portrait sample also has 7.625 px rail/native answer overlap at 390x844. The overlap was sampled six frames after rotation, not at verified steady state. The wide mismatch is independently visible in the Green frames. Fix rendering and input geometry together. Assert actual drawn chip bounds, native button bounds, and aspect preservation."
+  ],
+  "nonblocking_findings": [
+    "A-R24-3D-FRAME [Nit] review-a: The two new 3D frame files have a large opaque dark rectangle across the upper scene. Their sizes and hashes verify, but the frames do not establish a clear mage and missile scene. The 3D source did not change in this round. Route this frame quality issue to tech debt."
+  ],
+  "evidence": [
+    "HEAD matches 17f7297ffbfa79117c07d7e60c57f7c243d07e85. git status --short -uno is empty before and after the audit. The phase diff 8e5e893d..17f7297 contains 379 files. git diff --check on src, tests and scripts exits 0. The last fix diff changes only src/games/magic-defense/view2d/game.ts and the plan. No Red test changed. No Phase 1 core, QC bot, driver or 3D source changed.",
+    "Read the routing index, registry row, phase plan, spec, test strategy, metadata, preceding Review A, Red and Green evidence. The repo has no anti-pattern registry; the strategy references the PM registry. No orchestration script, contract gate or registry changed. The round exception is in metadata.",
+    "A-R19-2D-LANDSCAPE association subclaim closed: an independent inline browser probe captures actual Phaser sprite getBounds and paper Graphics.fillRoundedRect calls. It maps sprite bounds through canvas buffer dimensions, not stage.missilePoint or Green helpers. Seed 7 and nine real correct answer clicks reach the longest crowded Thai prompt w-teamwork with three held missiles. The probe samples actual canvas and sprite bounds through 320x568, 844x390, 390x844, 844x390, 1280x720, and back to 320x568. Every badge remains inside the live canvas and scene area and is nearest its own rendered missile sprite. The canvas equals the game layer at every size.",
+    "Independent 844x390 samples: actual canvas x=0..844, scene x=0..466.64, badges x=62.984..86.984, 221.313..245.313 and 379.641..403.641. Own sprite centers are x=74.996, 233.320 and 391.644. The 1280x720 canvas x=0..1280 contains badge centers x=114.234, 355.391 and 596.563. All three mage heights are 30.55 px at 844x390 and 56.65 px at 1280x720. Scene sprites stay inside the scene area.",
+    "At 320x568@150 longest prompt the paper is y=377..561.333, rail y=274..377, and contiguous paper pixels start y=378. Rail/answer overlap is zero, scene share 68.50%, mage height 54.91 px. On return to 320x568 share is 68.12%, and after cover restore 67.85%; rail/answer overlap stays zero. The 390x844 six-frame sample has native answers y=572.531..616.531, paper top 580.162, rail bottom 580.156, and 7.625 px overlap. The pixel oracle also fails in that sample. The probe exits 1 with those two errors, not with a badge error.",
+    "The earlier shared card geometry does not survive the new CSS stretch. At 844x390 scaleX=844/480=1.7583 and scaleY=390/852=0.4577, a 3.84 ratio. At 1280x720 the ratio is 3.16. The unchanged Card2D.answerScale, layoutNative and placeAnswers use the uniform FIT display scale, not the stretched canvas dimensions. Both verified Green landscape screenshots show repeated answers outside the native buttons, partly beneath the rail. This is a changed-line regression, not a new unrelated requirement.",
+    "Cover at 568x320 shows; controls are inert, zero enabled answers, and word remains w-teamwork. Returning to 320x568 hides the cover, restores enabled answers and preserves that prompt. Scale resize listener count stays 4 through all seven sampled frames. The first probe records 3 window resize listeners mounted, 2 after destroy, and zero scale resize listeners after destroy. No new listener or requestAnimationFrame is added by the fix. The scene cleanup sets the frame callback to null.",
+    "The first probe exits 1 on a 15 s settle timeout. Its rail threshold required an exact rather than rounded 56% edge. Its scene test also omitted the 12 px camera clearance. Its finally verifies renderer null, no layer or hook, Stage3D paused, Phaser destroyed, loop stopped, canvas disconnected, and page closed. An inline harness refactor fails module resolution before a browser opens. The corrected harness samples by bounded animation frames and exits 1 for the two 390x844 checks. Both live probes report no page errors and verify destruction and page close. No owned Chrome or Vitest process remains.",
+    "The Red test has specific positive held counts, actual canvas presence, positive rendering size and exact badge and missile counts. It checks containment and nearest projected anchors. The target before log shows specific geometry failures, including the 219.7 px centered canvas and badges outside it. The final target log reports 1 passed; final layout log 2 passed. They pin the original association but do not compare actual drawn answer chips with native buttons or check nonuniform stretch. The independent rendered probe closes the shared projection oracle gap for missiles.",
+    "All six SHA-256 frame hashes verify. Read each image. The plan and Green log name exactly the six frames: 2D 320x568@150, 844x390 rotated, 1280x720, 568x320 cover; 3D 320x568@150 and 844x390. A-R18-FRAME-CLAIM withdrawn: exact scope, no claim that all sizes have both renderers or that the longest label was captured. The frame log explicitly states LONGEST false. The 3D source is unchanged; earlier independent 3D tests are carried evidence, not new runs.",
+    "Green logs show target live 1 passed, layout 2 passed, aggregate 30 files and 432 tests passed, and wide 197 files passed, 1 skipped; 2952 tests passed, 3 skipped. QC 2D and 3D end with diagnostics none and errors none. Type-check log has 51 error TS lines, zero owned diagnostics. Doctor log has one unrelated broken archive link and three stale generated facts. These are carried results, not new runs. The independent pure tests pass 22 of 22. The Green plan logs match these stated exits.",
+    "Read the prior build-graph database in immutable SQLite mode. createGameConfig has an unchanged signature. Its file importers are game index.ts and views-adversarial, views-overlay and views-regress tests. The final diff adds no export and changes no signature or importer. No graph write was permitted. Graph checkpoint: no-report-warranted; no utility malfunction was observed.",
+    "Canonical review-a role gate exits 1. The output starts with FAIL: audit status must be pass, got 'fail'; A-R24-2D-ANSWER-GEOMETRY. It separately reports FAIL: current phase still has 1 non-deferred incomplete tasks. The open task is the PM report at plan.md:1600. No browser command runs inside the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short -uno; git diff --stat 8e5e893d..17f7297; git diff --check 8e5e893d..HEAD -- src tests scripts; git diff 9e322dfd..HEAD -- src; git diff --name-only 8e5e893d..HEAD -- src/games/magic-defense/core src/games/magic-defense/qc src/games/magic-defense/view/driver.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node --input-type=module -e \"$REVIEW_PROBE\"' (independent inline probe; first exit 1 settle predicate timeout; verified teardown; changed harness module resolution exit 1 before browser; corrected harness exit 1 for 390x844 geometry; verified teardown)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1' (exit 0, 22 passed)",
+    "cd measure/runs/game_magic_defense_rebuild_20261029/views && sha256sum -c SHA256-green-r24-final.txt (exit 0, six OK)",
+    "python3 sqlite3 read-only immutable query of review-a-0719554-graph.db (createGameConfig and its file importers); source caller verification",
+    "ps -eo pid,ppid,args | grep -E chrome-headless-shell|vitest|node (no owned residual processes)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-17f7297.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-17f7297.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-17f7297.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-17f7297.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"Live sprite association passes, but green-r24-final-2d-844x390-rotated.png shows detached native buttons and distorted drawn chips."},
+    {"axis":"test_meaning","score":3,"evidence":"views-live-2d-rotation.test.ts:362-471 pins the original defect but omits rendered chip and native button geometry."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 9e322dfd..HEAD -- src tests lists only view2d/game.ts."},
+    {"axis":"evidence_quality","score":4,"evidence":"All six frame hashes verify and the independent sprite and paper samples give numeric bounds; the new frames expose the regression."}
+  ]
+}

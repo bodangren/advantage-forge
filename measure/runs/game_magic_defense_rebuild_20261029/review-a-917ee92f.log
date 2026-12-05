@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Committed live answer geometry test: 2 passed, exit 0. Two independent measurement probes: exit 0 with verified teardown; layout and answer geometry failures sampled. Five frame hashes: exit 0. Canonical role gate: exit 1.
+files_changed: review-a-917ee92f.json and .log only
+plan_updates: none
+known_failures: A-R24-2D-ANSWER-GEOMETRY: 1650 CSS px² answer overlap and chip outside canvas at 320x568 after resize. A-R25-2D-SCENE-HEIGHT: actual stage 65 px of 340 px free at 844x390, below 55% floor.
+handoff: The stretch fix and shared mapping work. The two blockers break the bounded answer geometry and layout contracts. Route them to Green only under the orchestrator round limit. Route the test and HUD nits to tech debt. No owned browser or server remains.
+END_MEASURE_AGENT_RESULT

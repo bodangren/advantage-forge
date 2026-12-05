@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "f8afa57aa8aa335ab981607505d0226e507c3431",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "f8afa57aa8aa335ab981607505d0226e507c3431",
+  "audited_head_sha": "f8afa57aa8aa335ab981607505d0226e507c3431",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The shared route, avatar, feedback, and mage separation fixes pass. Live answer targets still overlap after rotation. The 3D tag placement also covers the status panel.",
+  "blocking_findings": [
+    "F18 [Blocker] review-c: The 2D answer separation fails after rotation and on desktop (src/apk3d/view2d/card2d.ts:93-120,263-295). At 390x844 the live answers have an 8 CSS px gap. Rotate the same unanswered round to 844x390. The first answer spans y=324.9375 to 368.9375 and the second spans y=346 to 390; both span x=333.75 to 684.75. The targets overlap by 22.9375 CSS px. On a fresh 1280x720 page the 63 CSS px targets touch at y=288. The resize code reuses the old native dimensions and row spacing, and the initial row height does not reserve a gap for a chip taller than the minimum. Fix: recalculate row and column geometry from the current FIT scale, reserve 8 CSS px beyond the actual target height, and align the native and canvas targets without changing the active round.",
+    "F21 [Blocker] review-c: The F20 remediation introduces a status panel collision in 3D (src/games/magic-defense/view/hud.ts:150-187; src/apk3d/hud/root.ts:101-107,147-151). Disabling spread removes the top panel exclusion. On a settled 390x844 round, the active Thai tag overlaps the Story button by 1693 CSS px squared and the Sound button by 1342 CSS px squared. The other Thai tag overlaps the progress panel by 1749 CSS px squared. The tags paint after the status elements. Pointer input reaches the controls, but the labels cover their visible contents. Fix: select placements that exclude the displayed status elements, other tags, the projected mages, and the answer card together. Test the actual settled rectangles, including the active badge."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial and final HEAD match f8afa57aa8aa335ab981607505d0226e507c3431. The tracked working tree is clean. The exact phase diff changes the views, shared Card2D and avatar helpers, pack contracts, demo assets, QC script, and tests. Strategy section 11 names Review C as applicable to these view contracts.",
+    "F16 resolved: Card2D defaults to no native layer and only Magic Defense opts in. A fresh, settled Monster Encounters 2D page reports zero native answers and three canvas option targets. The tests at views-regress.test.ts:970-1053 pin both the default and opt-in.",
+    "F17 resolved: view2d/game.ts:79-92 checks loaded avatar textures before choosing the neutral silhouette. The healthy and blocked-sheet frames show the respective real and neutral avatars. Green's live log records the idle and cast sheet requests, and the Red tests at views-regress.test.ts:1055-1094 check both texture paths.",
+    "F18 remains: the independent rotation probe preserves word w-balloon, both choice ids, and casts=0. It measures the 22.9375 CSS px overlap in F18. Rotating back restores the 8 CSS px gap. A fresh 844x390 page has two 44 CSS px targets with an 8 CSS px gap. A fresh desktop page has two adjacent 63 CSS px targets with no gap.",
+    "F19 resolved: an independent keyboard wrong cast shows the picked alien button with aria-label alien, incorrect and red background rgb(251,231,226). The funny button shows aria-label funny, correct and green background rgb(223,243,228). Both shift up by 38.1875 CSS px with the feedback card. The next round shows only alien as blocked and disabled. The done guard prevents another choice in the feedback interval.",
+    "F20 mage exclusion resolved: an independent settled Chromium probe projects the corners of the actual actor bounds and reads the displayed tag rectangles. At 390x844 the tag bottoms are at y=85.48 and 79, and the mage tops exceed y=130.49. At 844x390 both tag bottoms are at y=79.375, while the mage tops are at y=83.18 and 83.30. At 1280x720 both tag bottoms have y-coordinates below 136, and the mage tops exceed y=180. The tag rectangles also clear the card and use word-break:keep-all.",
+    "F21 is a defect in changed remediation lines, not a new issue outside their scope. A settled long Thai label at 390x844 has rectangle [282.73,9.625,378.73,79.375]. Another live seed proves overlap with Story, Sound, progress, and hearts. The status panel is no longer an exclusion region. The mage separation itself works in the sampled rounds.",
+    "Independent 2D reader probe at 390x844 reports inert=true and all five native buttons disabled; Tab and Enter leave casts=0. The 3D reader probe also reports both answer buttons disabled and casts=0 after keyboard input. The 2D control sizes are 44x44, 84x44, and 44x44 CSS px. The unchanged pause integration and green-r6-live-pause.log record game-only pause, resume, and reader restore.",
+    "Read all nine green-r8 PNGs listed in views/SHA256-r8.txt. The healthy avatar and fallback frames differ as expected. The rotation frame shows the letterboxed portrait canvas, and the native controls remain visible. The saved feedback frame has no visible card and the Thai frames have only one tag; the independent settled probes above supply the missing evidence.",
+    "Independent VIEW_TEST_COMMAND passed 14 files, 305 tests. The Green r8 Red rerun records 11 failing-first regression rows. The F18 test asserts gap only before resize at phone sizes; the A-R7-3 resize test asserts viewport bounds, not separation. The F20 test asserts mage separation, not status exclusion.",
+    "Green r8 QC logs record six complete runs, including wrong cast, storm, results, no diagnostic, and no error. Green r9 wide tests report 2825 passed and 3 skipped. The core and host result contract did not change in the remediation. No endpoint or network route changed.",
+    "The independent probes used the heavy runner and closed their browser and Vite server in finally blocks. Earlier probe locator and module import errors were corrected; the final measurements are from successful probes. Declined UX F4-F7 and A-R7-4 to A-R7-6 remain debt unless the live defects above apply.",
+    "The review-c role gate exits 1: audit status must be pass, got 'fail' (F18 and F21); current phase still has 1 non-deferred incomplete tasks. The PM owns the remaining report task."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506..HEAD",
+    "git diff 1a1fe424..HEAD -- src; git log --oneline 1a1fe424..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0; 305 passed)",
+    "Heavy-run inline Vite and Chromium probes: actual active-round rotation without cast; fresh desktop and landscape answer geometry; reader pause and keyboard wrong feedback; captured real Stage3D and projected actor bounds at three viewports; status overlap; settled Monster Encounters 2D. The successful probes returned the measurements in evidence.",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline f8afa57aa8aa335ab981607505d0226e507c3431 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-f8afa57.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-f8afa57.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-f8afa57.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-f8afa57.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F18: Native answers overlap after rotation and have no gap on desktop.",
+    "F21: Thai tag rectangles cover visible status controls and progress."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Live rotation still overlaps two answers by 22.9375 CSS px, and the 3D tag covers the status controls."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 305 tests pass, but views-regress.test.ts:1115-1120 checks only viewport bounds after resize."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 1a1fe424..HEAD shows only remediation product paths, regression tests, and their records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent Chromium probes report target, mage, tag, card, and status geometry at the required sizes."}
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "audited_head_sha": "0d670aad51e62e1a7cb9098878183a6981636daa",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "pass",
+  "summary": "The delta preserves the passing Review A verdict at 0d71e777. The pack paths resolve, and the live Magic Defense smoke check passes. No delta blocker exists.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-R26-BACKGROUND-BAND [Nit] review-a: Route to tech debt. The verified green-r26-2d-1024x768.png shows a dark background band behind the right rail. The band does not block the game controls.",
+    "A-R26-SCENE-ORACLE [Nit] review-a: Route to tech debt. views-live-2d-narrowing.test.ts:663-674 compares the full canvas height to the free height in wide layouts, not the actual stage area. The passing wide frames show an adequate scene, but the test does not measure that area.",
+    "A-R26-PROMPT-WRAP [Nit] review-a: Route to tech debt. The verified green-r26-2d-320x568-resized.png, green-r26-2d-1024x768.png, and green-r26-2d-1280x720.png show the prior Thai prompt width outside the resized paper. Card2D.line still wraps at creation time. The chip fix does not change this path, and no regression from 917ee92f is established.",
+    "A-R26-PLAN-WORDING [Nit] review-a: Route to tech debt. plan.md:1620 still names a change from 380 to 480 in index.ts. The next evidence lines correctly describe the 2D-only change.",
+    "A-DELTA-DOC-VERSION [Nit] review-a: Route to tech debt. docs/game-magic-defense-3d.md:85 still names sprite pack version 1.4.1. The release changes the version to 1.4.2 but does not change the Magic Defense background or its path."
+  ],
+  "evidence": [
+    "HEAD equals 0d670aad51e62e1a7cb9098878183a6981636daa. The tracked tree is clean. The exact immutable phase range contains 389 changed files. The source, tests, and scripts pass git diff --check. The Phase 1 core is unchanged.",
+    "Read the Measure index, track metadata, spec, test strategy, current phase plan, routing contract, prior Review A result, adversarial result, and failed acceptance result. The full phase audit at 0d71e777 is the basis for this delta review. Its four nonblocking findings remain debt.",
+    "The exact role range 0d71e777..0d670aad has four commits and nine changed paths in git diff --stat. Commit 7ac41e9a adds only views-adversarial-r26.test.ts. Its two cases assert live geometry, full state equality, disabled cover controls, and a foreign canvas-only card. The edge-final and foreign-final logs each show one passed and one skipped test from separate filtered runs. No previous test changes.",
+    "Commit dd84dec6 changes only the output paths that scripts/apk-release.ts:39 permits. Lines 97-123 render and pack the stale models and run the tests. Lines 156-183 copy the pack trees and version table, stage explicit output paths, and make the observed commit subject and body. The release log matches those operations. It reports 26 test files and 326 tests passed, then exit 0.",
+    "The 3D manifest root and version are packs/library-furniture/1.0.2 and 1.0.2. Both copies of bookcase.glb have SHA-256 67b84220e8cff090c0d633fba4cfe847df7034aaf65790368f99e2e723185074 and size 179256. Its provenance names 3419926f, the latest commit on assets/bookcase.ts. The old version tree is absent. The 2D pack keeps its v1 path, has version 1.4.2, and changes only the bookcase entry's byte size and hash. Its 6391-byte PNG matches the recorded SHA-256 3bb11dae6d9ae968b4aac66b4a98d3d3a5b43d3eb8697adc5a3ddc10da4d9aa3.",
+    "The graph at review-a-0719554-graph.db predates the delta. Its search resolves PACK_VERSIONS and the two changed fields. Its import query links model-pack.ts to pack-versions.ts. Current source search confirms the remaining callers: packVersion and modelPackRoot supply the current version to stage/loader.ts:13-14 and :65. Host main.ts:133 loads the manifest packs; :147 uses the stable spritePackRoot v1 path. Build and sync scripts derive versions from the table or manifests. Haunted and Enchanted Library use library-furniture by id. No runtime caller pins the removed version. The graph checkpoint is no-report-warranted; current source resolves the callers absent from the older graph.",
+    "The independent budget, sprite-parity, and pack-bindings tests read the physical packs through packVersion, check paths, versions, byte sizes, and coverage of the manifests. All 14 independent non-browser files pass at the audited HEAD, 294 tests total. The affected pack tests have no missing-file pass condition.",
+    "Magic Defense source, host, and scripts are byte-identical to the earlier reviewed HEAD. The game load and manifest do not include bookcase or library-furniture. The unchanged sprite entries keep the same IDs and paths. The shipped Magic Defense 3D pack and baked backgrounds are unchanged.",
+    "The PM plan edit matches green-pm-report.log and green-pm-apk-release-check.log, green-pm-apk-release-commit.log, and green-pm-handoff.log. The check lists bookcase as the one stale 3D-and-2D model. The commit records the two patch version changes. The handoff log reports the denied command and the report records exit 65 and no handoff file. The plan marks the task deferred:advantage-pr, the only incomplete task. The request to the PM is recorded in the report, not independently verified here.",
+    "All six r26 frame hashes verify again. Both carried r26 QC logs end with diagnostics none and errors none. The carried narrowing log reports 3 passed and the carried per-file summary records 22 view files and the labyrinth view with exit 0. These are earlier runs, not current-HEAD QC reruns.",
+    "No Measure orchestration script, framework contract test, or registry changed in the phase range. The framework-wide anti-pattern checks do not apply. The new plan claims match the release and handoff logs, and the phase plan contains no literal PASS=N, FAIL=0 or all checks pass claim.",
+    "The current-HEAD live narrowing smoke check exits 0 in 162.85 s: 1 file and 3 tests passed. The current release and smoke checks total 15 files and 297 tests passed. The earlier Review A verdict carries forward because the delta changes no Magic Defense implementation or assets.",
+    "The canonical review-a role gate exits 0: PASS: review-a gate passed. The deferred PM task no longer blocks this gate. The final HEAD matches the audited SHA, the tracked tree is clean, and the process check finds no matching browser or test process."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short -uno; git diff --stat 8e5e893d..0d670aad; git diff --check 8e5e893d..0d670aad -- src tests scripts; git diff --stat 0d71e777..0d670aad; git diff 0d71e777..0d670aad -- src tests measure/tracks; git diff 0d71e777..0d670aad -- '*.json' ':!measure/**'; git log --oneline 0d71e777..0d670aad",
+    "git grep and rg for library-furniture, primary-chibi-2d, PACK_VERSIONS, packVersion, modelPackRoot and spritePackRoot; repo-graph search and import query; git cat-file -s for the three bookcase files; git log -1 -- assets/bookcase.ts; sha256sum of the three bookcase files; sha256sum -c SHA256-green-r26.txt (six OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run <one file> --maxWorkers=1' (each exit 0): tests/games/filled-shelves.adversarial.test.ts 2; tests/apk3d/budget.test.ts 53; sprite-parity.test.ts 101; pack-bindings.test.ts 59; pack-loader.test.ts 4; model-pack.test.ts 18; sprite-asset.test.ts 9; monorepo-handoff.test.ts 18; tests/games/magic-defense/manifest.test.ts 6; rpg-battle/manifest.test.ts 4; archers-revenge/manifest.test.ts 5; spellweavers-run/manifest.test.ts 4; abyssal-well/manifest.test.ts 5; castle-defense/manifest.test.ts 6",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-narrowing.test.ts --maxWorkers=1' (exit 0, 3 passed, duration 162.85 s)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-a --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-0d670aad.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-0d670aad.log (exit 0, PASS: review-a gate passed); git rev-parse HEAD; git status --short -uno; ps -eo pid,ppid,comm,args (filtered for md-views, Vitest, and Chrome; no matches)"
+  ],
+  "changed_files": ["measure/runs/game_magic_defense_rebuild_20261029/review-a-0d670aad.json", "measure/runs/game_magic_defense_rebuild_20261029/review-a-0d670aad.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"budget.test.ts, sprite-parity.test.ts, pack-bindings.test.ts, and views-live-2d-narrowing.test.ts pass at the audited HEAD."},
+    {"axis":"test_meaning","score":4,"evidence":"budget.test.ts:20-32 checks the physical files, current version, and version directory without a missing-file pass."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-status 0d71e777..0d670aad lists only the new test, the release outputs, and plan.md."},
+    {"axis":"evidence_quality","score":4,"evidence":"The 15 independent files report 297 passed tests and six frame hashes verify; the PM report records the outstanding handoff."}
+  ]
+}

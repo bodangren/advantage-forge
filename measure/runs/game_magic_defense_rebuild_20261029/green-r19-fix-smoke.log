@@ -1,0 +1,9 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  3 passed | 1 skipped (4)
+      Tests  4 passed | 59 skipped (63)
+   Start at  22:40:33
+   Duration  147.76s (tests 99%, import 1%)
+

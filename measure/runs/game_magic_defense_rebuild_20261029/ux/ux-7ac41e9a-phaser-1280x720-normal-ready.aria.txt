@@ -1,0 +1,12 @@
+- list "☄ Missile":
+  - listitem "ค้างคาว":
+    - text: 1 ค้างคาว
+    - img "☄ Missile": ★
+  - listitem "มนุษย์ต่างดาว": 2 มนุษย์ต่างดาว
+  - listitem "หมี": 3 หมี
+- button "🔊 Sound": 🔊
+- button "⚡ Storm, Storm charging" [disabled]: ⚡0/100
+- button "📖 Story": 📖
+- button "balloon"
+- button "bat"
+- button "floor"

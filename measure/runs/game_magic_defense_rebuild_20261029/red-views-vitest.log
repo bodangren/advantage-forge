@@ -1,0 +1,246 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/scene.test.ts (5 tests | 5 failed) 83ms
+   ❯ c2 scene architecture (5)
+     × V1: no Magic Defense file imports stage3d or stage2d 72ms
+     × the 3D view uses the shared core, event driver, and c2 scene contract 3ms
+     × the 2D view uses the same core, event driver, and c2 scene contract 4ms
+     × the 2D projection uses the Magic Defense background 2ms
+     × the shared 3D layout puts four castles in a row under a side camera and sunset 1ms
+ ❯ tests/games/magic-defense/manifest.test.ts (6 tests | 3 failed) 22ms
+   ❯ manifest (4)
+     × lists the c2 models and binds every model from the listed packs 6ms
+     × the proposed c2 model load fits the 6 MB game budget 10ms
+     × lists the c2 sprites and baked background, not the Monster Encounters files 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/manifest.test.ts > manifest > lists the c2 models and binds every model from the listed packs
+AssertionError: expected [ 'altar', 'arch', 'barrel', …(32) ] to deeply equal [ 'avatar-base', 'fireball', …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "avatar-base",
+-   "fireball",
+-   "grass-ground",
+-   "hill-slope",
+-   "rampart",
+-   "skeleton-mage",
++   "altar",
++   "arch",
++   "barrel",
++   "bone-pile",
++   "brazier",
++   "candle-cluster",
++   "cauldron",
++   "cell-bars",
++   "chains",
++   "cleric",
++   "crate",
++   "crystal-cluster",
++   "door",
++   "dragon-fire",
++   "floor",
++   "floor-cracked",
++   "gate",
++   "giant-bat",
++   "gold-pile",
++   "hanging-cage",
++   "knight",
++   "mimic",
++   "moss-tuft",
++   "mushroom-cluster",
++   "pillar",
++   "rubble",
++   "sarcophagus",
++   "skeleton",
++   "stairs",
++   "torch-sconce",
++   "treasure-chest",
++   "walkway",
++   "wall",
++   "wall-corner",
++   "wizard",
+  ]
+
+ ❯ tests/games/magic-defense/manifest.test.ts:68:35
+     66|
+     67|   it('lists the c2 models and binds every model from the listed packs'…
+     68|     expect([...MODELS_3D].sort()).toEqual([...C2_MODELS_3D].sort());
+       |                                   ^
+     69|     expect(manifest.packs).not.toContain('sunken-vault');
+     70|     const known = new Set<string>([...Object.keys(MODEL_PACKS), 'sunke…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/games/magic-defense/manifest.test.ts > manifest > the proposed c2 model load fits the 6 MB game budget
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "magic-defense: unknown model fireball, model grass-ground, model hill-slope, model rampart, model skeleton-mage",
++ ]
+
+ ❯ tests/games/magic-defense/manifest.test.ts:84:60
+     82|     const load = { models: C2_MODELS_3D.filter((m) => m !== 'avatar-ba…
+     83|     const packs = Object.fromEntries(manifest.packs.map((id) => [id, r…
+     84|     expect(gameBudgetErrors('magic-defense', load, packs)).toEqual([]);
+       |                                                            ^
+     85|     const registered = GAME_LOADS['magic-defense'];
+     86|     if (registered) expect(registered.hero).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/games/magic-defense/manifest.test.ts > manifest > lists the c2 sprites and baked background, not the Monster Encounters files
+AssertionError: expected [ …(29) ] to deeply equal [ 'avatar-base.cast', …(10) ]
+
+- Expected
++ Received
+
+  [
+-   "avatar-base.cast",
+-   "avatar-base.idle",
+-   "background.magic-defense",
+-   "fireball.fly",
+-   "prop.grass-ground",
+-   "prop.hill-slope",
+-   "prop.rampart",
+-   "skeleton-mage.attack",
+-   "skeleton-mage.death",
+-   "skeleton-mage.hit",
+-   "skeleton-mage.idle",
++   "background.monster-encounters",
++   "cleric.attack",
++   "cleric.attack2",
++   "cleric.hit",
++   "cleric.idle",
++   "cleric.run",
++   "cleric.victory",
++   "knight.attack",
++   "knight.attack2",
++   "knight.hit",
++   "knight.idle",
++   "knight.run",
++   "knight.victory",
++   "mimic.attack",
++   "mimic.death",
++   "mimic.hit",
++   "mimic.idle",
++   "mimic.reveal",
++   "skeleton.attack",
++   "skeleton.death",
++   "skeleton.hit",
++   "skeleton.idle",
++   "skeleton.rise",
++   "wizard.attack",
++   "wizard.attack2",
++   "wizard.hit",
++   "wizard.idle",
++   "wizard.run",
++   "wizard.victory",
+  ]
+
+ ❯ tests/games/magic-defense/manifest.test.ts:90:34
+     88|
+     89|   it('lists the c2 sprites and baked background, not the Monster Encou…
+     90|     expect([...FILES_2D].sort()).toEqual([...C2_FILES_2D].sort());
+       |                                  ^
+     91|     expect(FILES_2D).not.toContain('background.monster-encounters');
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/games/magic-defense/scene.test.ts > c2 scene architecture > V1: no Magic Defense file imports stage3d or stage2d
+AssertionError: Magic Defense must own its scene: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/games/magic-defense/view/game.ts -> ../../shared/battle/stage3d.js",
++   "src/games/magic-defense/view/hud.ts -> ../../shared/battle/stage3d.js",
++   "src/games/magic-defense/view2d/game.ts -> ../../shared/battle/stage2d.js",
++ ]
+
+ ❯ tests/games/magic-defense/scene.test.ts:122:59
+    120|       }
+    121|     }
+    122|     expect(forbidden, 'Magic Defense must own its scene').toEqual([]);
+       |                                                           ^
+    123|   });
+    124|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/games/magic-defense/scene.test.ts > c2 scene architecture > the 3D view uses the shared core, event driver, and c2 scene contract
+AssertionError: the 3D view must import ./scene.js: expected [] to include 'SCENE_LAYOUT'
+ ❯ tests/games/magic-defense/scene.test.ts:129:83
+    127|     expect(imports.get('../core/index.js') ?? []).toContain('createMag…
+    128|     expect(imports.get('./driver.js') ?? []).toContain('MagicDefensePl…
+    129|     expect(imports.get('./scene.js') ?? [], 'the 3D view must import .…
+       |                                                                                   ^
+    130|   });
+    131|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/games/magic-defense/scene.test.ts > c2 scene architecture > the 2D view uses the same core, event driver, and c2 scene contract
+AssertionError: the 2D view must import ../view/scene.js: expected [] to include 'SCENE_LAYOUT'
+ ❯ tests/games/magic-defense/scene.test.ts:136:95
+    134|     expect(imports.get('../core/index.js') ?? []).toContain('createMag…
+    135|     expect(imports.get('../view/driver.js') ?? []).toContain('MagicDef…
+    136|     expect(imports.get('../view/scene.js') ?? [], 'the 2D view must im…
+       |                                                                                               ^
+    137|       'SCENE_LAYOUT',
+    138|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/games/magic-defense/scene.test.ts > c2 scene architecture > the 2D projection uses the Magic Defense background
+AssertionError: expected 'background.monster-encounters' to be 'background.magic-defense' // Object.is equality
+
+Expected: "background.magic-defense"
+Received: "background.monster-encounters"
+
+ ❯ tests/games/magic-defense/scene.test.ts:142:29
+    140|
+    141|   it('the 2D projection uses the Magic Defense background', () => {
+    142|     expect(BACKGROUND_FILE).toBe('background.magic-defense');
+       |                             ^
+    143|     expect(PROJECTION.elevation).toBeGreaterThan(0);
+    144|     expect(PROJECTION.ppm).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/games/magic-defense/scene.test.ts > c2 scene architecture > the shared 3D layout puts four castles in a row under a side camera and sunset
+AssertionError: create src/games/magic-defense/view/scene.ts with the c2 layout: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/games/magic-defense/scene.test.ts:150:85
+    148|     const loaders = import.meta.glob<SceneContractModule>('../../../sr…
+    149|     const load = Object.values(loaders)[0];
+    150|     expect(load, 'create src/games/magic-defense/view/scene.ts with th…
+       |                                                                                     ^
+    151|     if (!load) return;
+    152|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 7 passed (9)
+      Tests  8 failed | 223 passed (231)
+   Start at  05:03:07
+   Duration  2.82s (import 50%, tests 33%, transform 16%, worker 2%)
+
+    Isolate  9 workers spawned · ~81ms startup each (spawn + environment, per file)
+             at least ~645ms faster with isolate: false — reuses workers across files instead of one per file
+

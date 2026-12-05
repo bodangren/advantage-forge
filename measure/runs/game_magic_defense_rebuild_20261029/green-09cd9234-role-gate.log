@@ -1,0 +1,75 @@
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: current phase still has 2 non-deferred incomplete tasks
+FAIL: GREEN_TEST_COMMAND failed (expected success, exit 1): bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'
+FAIL: 844 @ 100% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/29]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 390x844 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 390x844 @ 150% helper-off crowded rail:
+390x844 @ 150% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 150% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/29]⎯
+
+
+ Test Files  7 failed | 21 passed (28)
+      Tests  29 failed | 390 passed (419)
+   Start at  04:45:43
+   Duration  1628.15s (tests 100%)
+
+

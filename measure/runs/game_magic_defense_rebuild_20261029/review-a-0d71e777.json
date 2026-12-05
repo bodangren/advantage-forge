@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "audited_head_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "pass",
+  "summary": "Both r26 findings pass independent live checks. The other Card2D callers keep the canvas path. No fix-worthy regression is established.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-R26-BACKGROUND-BAND [Nit] review-a: Route to tech debt. The verified green-r26-2d-1024x768.png shows a dark background band behind the right rail. The band does not block the game controls.",
+    "A-R26-SCENE-ORACLE [Nit] review-a: Route to tech debt. views-live-2d-narrowing.test.ts:663-674 compares the full canvas height to the free height in wide layouts, not the actual stage area. The passing wide frames show an adequate scene, but the test does not measure that area.",
+    "A-R26-PROMPT-WRAP [Nit] review-a: Route to tech debt. The verified green-r26-2d-320x568-resized.png, green-r26-2d-1024x768.png, and green-r26-2d-1280x720.png show the prior Thai prompt width outside the resized paper. Card2D.line still wraps at creation time. The chip fix does not change this path, and no regression from 917ee92f is established.",
+    "A-R26-PLAN-WORDING [Nit] review-a: Route to tech debt. plan.md:1620 still names a change from 380 to 480 in index.ts. The next evidence lines correctly describe the 2D-only change."
+  ],
+  "evidence": [
+    "HEAD equals 0d71e7773e8192fad4994a7566f6ef3eb858fff8. The exact phase range contains 383 changed files. The source, scripts, and tests pass git diff --check. The tracked tree is clean. The narrowing implementation changes four source files and the plan, with no Red test edits. The Phase 1 core, driver, QC bot, and 3D view are unchanged.",
+    "Read the Measure index, track metadata, spec, test-strategy.md, previous Review A result, and current phase plan. The phase changes no Measure orchestration script, framework contract test, or registry. The framework-wide anti-pattern checks do not apply.",
+    "A-R25-2D-SCENE-HEIGHT and C-R26-LANDSCAPE: resolved under the narrowing decision. turn-cover.ts:16-33 defines the two discriminated states and one viewport transition. The adapter uses the existing .apk3d-turn element, and view2d/game.ts:235-248 and 423-434 join the cover to the control state. index.ts:20 retains turnCoverBelow: 380. Independent real Phaser probe: 844x390, 932x430, 800x479, and 568x320 each show exactly one full-viewport accessible cover and zero enabled answers. Tab, Enter, and a touch do not change the round or held missiles. The return to 320x568 and 390x844 gives back all three choices with the same round.",
+    "A-R24-2D-ANSWER-GEOMETRY and C-R26-LIVE-PORTRAIT: resolved. Card2D.layoutNative calls reflowChips before row placement at card2d.ts:224-231. Chip width, text wrap, size, hit area, and paint follow the current width. At 390x844 to 320x568, the independent probe measures chip 0 at x=24..155.75 and chip 1 at x=164.25..296. All three chips stay inside the canvas. Native buttons have zero pairwise overlap, 44 px minimum height, and at least 70% overlap with their chips. The complete round and held missiles remain equal. The same assertions pass after the cover chain and at 1024x768 and 1280x720. Playable canvas, buffer, and render dimensions agree exactly. No page error occurs.",
+    "The independent Playwright probe uses a real demo and wraps only Card2D.choose to capture the card. It uses live canvas, scale, chip and button rectangles, and full round and missile equality. It exits 0 and closes its page, browser, and Vite server in finally. The final ps check has no owned residual browser or server.",
+    "The exact 917ee92f..HEAD test diff changes only 844x390 Phaser expectations in views-live-2d-answer-geometry, views-live-2d-rotation, and views-layout-spec. Their playable checks and size floors remain unchanged. The 3D layout test and views-tag-contract remain unchanged. Green's commit has no test path changes.",
+    "The new narrowing test uses positive counts for chips, native buttons, rail items, and missiles, and rejects missing state and canvas. Its geometry and cover asserts use the real view. The Red record reports 2 failed and 1 passed with AssertionError only. Green's raw narrowing log reports 3 passed. The independent probe verifies both former wrong results.",
+    "Current Green evidence matches raw logs: all 22 other views files pass individually, as do labyrinth view, apk3d view2d, and apk3d imports. The corrected layout spec reports 2 passed, rotation 1 passed, and answer geometry 2 passed. Prettier reports all files formatted. The type check log has 51 error TS lines and zero owned diagnostics. Both QC logs end with diagnostics none and errors none. These are carried logs, not independent test reruns.",
+    "All six frame hashes in views/SHA256-green-r26.txt verify. Read the 320x568, 390x844, 1024x768, and 1280x720 images. The wide scene spans about 423/718 px and 375/670 px below the controls, respectively, above 55%. The dark band and prior prompt wrap issue go to tech debt under the narrowing rule.",
+    "Build-graph search and import query of review-a-0719554-graph.db lists shared view2d importers. The graph predates r26, so current source search confirms six Card2D construction sites. Only Magic Defense opts in to nativeAnswers. choose routes the other five to unchanged chooseCanvas. layoutNative returns before reflow for default cards. markChoice adds stored paint values but does not change immediate paint. No exported existing signature changes. Graph checkpoint: no-report-warranted; no observed utility defect.",
+    "The canonical review-a role gate exits 1: FAIL: current phase still has 1 non-deferred incomplete tasks. The only open task is the PM report, which the orchestrator sends after acceptance. No audit finding caused this failure."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 8e5e893d..0d71e777; git diff --name-only 8e5e893d..0d71e777; git diff --check 8e5e893d..0d71e777 -- src tests scripts; git diff 917ee92f..0d71e777; git diff --name-only f58dff1e..0d71e777",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node --input-type=module -e <inline independent Playwright assertions>' (exit 0; INDEPENDENT COVER AND PORTRAIT REFLOW PASS; CLEANUP COMPLETE)",
+    "sha256sum -c SHA256-green-r26.txt (from views directory, exit 0, six OK); inspect raw r26 logs; repo-graph search and query; rg current Card2D callers; ps process check",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-a --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-0d71e777.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-0d71e777.log (exit 1, open PM report task)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-0d71e777.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-0d71e777.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The independent live probe passes both narrowed contracts at four cover sizes and four playable sizes."},
+    {"axis":"test_meaning","score":4,"evidence":"views-live-2d-narrowing.test.ts records both prior failures and tests the real Phaser view, but its wide scene oracle uses the canvas height."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only f58dff1e..0d71e777 lists only the four assigned source files and plan.md."},
+    {"axis":"evidence_quality","score":4,"evidence":"Six SHA-256 hashes verify and all carried r26 test counts match the plan; the live probe independently verifies the narrowed behavior."}
+  ]
+}

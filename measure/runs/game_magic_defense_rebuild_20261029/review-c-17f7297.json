@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "17f7297ffbfa79117c07d7e60c57f7c243d07e85",
+  "audited_head_sha": "17f7297ffbfa79117c07d7e60c57f7c243d07e85",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The live canvas fix keeps each badge nearest its own missile. The stretched Phaser canvas breaks the rendered answer layout and rail clearance. Green's own landscape and desktop frames show duplicate, distorted choices under the rail. An independent live probe confirms the overlap. The 320x568 portrait card clearance remains correct. The 3D production files do not change.",
+  "blocking_findings": [
+    "C-R24-2D-CANVAS [Blocker] review-c: src/games/magic-defense/view2d/game.ts:180-193,419-427 stretches a fixed 480x852 buffer to the viewport but Card2D.answerScale still uses a uniform FIT scale (src/apk3d/view2d/card2d.ts:116-128,195-210). At 844x390 the drawn second answer occupies x=436.4..805, while the rail starts at x=472.6. The native second answer occupies x=113.6..209.6. At 1280x720 the drawn second answer reaches x=1198.2 behind the rail, while its native target ends at x=379.7. At 390x844 the native first two answers overlap the active meaning at y=579.8..612.8. The child sees a different choice position on the canvas and on the interactive button. The rail covers rendered choices in landscape. See the verified Green 844x390 and 1280x720 frames and the independent rotation probe. This defect is in the approved remediation's changed geometry, not a new product requirement. Route to Green only after the orchestrator applies the round limit."
+  ],
+  "nonblocking_findings": [
+    "C-R10-2 [Nit] review-c: The compact 320 px DOM and visual row order differ. All enabled controls remain reachable. Retained tech debt.",
+    "ADV-V8 [Nit] review-c: The previously declined font scale and safe-area issue remains outside the current repair.",
+    "ADV-V9 [Nit] review-c: The previously declined native answer feedback state remains outside the current repair.",
+    "ADV-V10 [Nit] review-c: The previously declined 2D resize listener cleanup issue remains outside the current repair.",
+    "C-R12-1 [Nit] review-c: At 640x360 the active tag extends 16 px over the blank answer-card background. The meaning, prompt, and choices remain readable. Retained tech debt.",
+    "A-R18-FRAME-CLAIM remains declined tech debt, as recorded in the Red handoff."
+  ],
+  "evidence": [
+    "HEAD is 17f7297ffbfa79117c07d7e60c57f7c243d07e85. The tracked tree is clean. Strategy lines 255-274 require Review C; the exact phase diff contains view/, view2d/, manifest.ts and factory/mount.ts. The contract applies.",
+    "git diff 07195547..HEAD --stat lists five files. The only production path is src/games/magic-defense/view2d/game.ts. No 3D or Phase 1 core path changes. git diff --quiet 9e322dfd..HEAD -- tests exits 0; Green preserves the committed Red tests.",
+    "review-a-0719554.json records the original A-R19-2D-LANDSCAPE failure. The old landscape canvas spans x=312..531.70 and two badges sit outside it. The new probe finds all badges within the canvas and nearest their own missiles.",
+    "All six SHA-256 entries in views/SHA256-green-r24-final.txt verify. I read every frame. The 2D 320x568 image shows three distinct badges and the active meaning clear of the paper. The 844x390 and 1280x720 images show horizontally stretched mages, HUD and text; visible canvas answer chips trail the native buttons and extend beneath the rail. The 568x320 cover shows the turn instruction. The two 3D frames are read but the 3D source is unchanged; the prior production verdict carries forward.",
+    "The independent one-page 2D probe uses the demo fixture with repeated translations, seed 7, 150% rail text, real host navigation and helper OFF. It samples the live Phaser canvas, actual Card2D.width and content height, drawn chip bounds, native button bounds, rail items and stage missile points. Four animation frames follow each resize. It checks 320x568, 844x390, 320x568, 390x844, 844x390, 390x844 and 1280x720 on the same held round. This is the opening crowded round, not the longest prompt.",
+    "All three held badges match their rail number and prompt, and each is nearest its own missile at all seven samples. Own distances: 30 px at 320x568; 22 px at 844x390; 38 px at 390x844; 30 px at 1280x720. The landscape rail items are all readable in the verified frames. The mages and badge anchors remain left of the rail.",
+    "At 320x568 @150, the initial rail bottom and actual paper top both equal y=400.3. After rotation back they both equal y=396.5. Native answers begin at y=456.3 and y=452.5, respectively. No rail/paper or rail/native overlap is present.",
+    "Both 844x390 samples keep the same 480x852 rendering buffer and stretch it to 844x390. The horizontal and vertical scales are 1.7583 and 0.4577. The rendered second chip spans [436.4,292.8,805,312]; the rail spans [472.6,50,838,390]; the native second button spans [113.6,280.4,209.6,324.4]. The chip extends 332.4 px into the rail. The scene bounds are [0,50,466.6,236].",
+    "Both 390x844 samples use scales 0.8125 and 0.9906. The active rail item spans [6,579.8,384,612.8]. The first two native answers span y=572.5..616.5, while their drawn chips span y=704.1..745.7. Native buttons are on top of the active rail meaning.",
+    "At 1280x720 the second drawn chip spans [639.2,603.6,1198.2,639.1], the rail is [716.8,50,1274,720], and the native second button spans [202.5,599.3,379.7,643.3]. The chip extends 481.4 px into the column. The visible Green frame corroborates the overlap.",
+    "Probe exit 0 reports successful sampling, not a product assertion pass. Cleanup reports renderer null, hook false, shared stage paused, canvas disconnected, Phaser loop stopped, page closed and no page errors.",
+    "red-9e322dfd.log records legitimate failing-first rotation and layout assertions. green-r24-final-views-live-2d-rotation.log and green-r24-final-views-layout-spec3.log report passes. The rotation test checks projected mages, badges and native controls, not the drawn answer chips. Its canvas-width assertion accepts a stretched buffer. The visual regression is not covered by those assertions.",
+    "Green's final individual browser logs report passes. Green also reports grouped view and wide suite passes; these are historical logs, not independent reruns. The final QC logs report no diagnostics or errors. The recorded 51 baseline type diagnostics and unrelated structural doctor failures remain outside this re-review.",
+    "plan.md:1533-1566 requires rendered card clearance and one common layout. The stretched mapping breaks this contract. The open PM-report task at plan.md:1593 is a separate orchestrator handoff, not a product defect.",
+    "The canonical Review C role gate exits 1. It reports the failed audit with C-R24-2D-CANVAS and separately reports one non-deferred incomplete task. HEAD remains 17f7297ffbfa79117c07d7e60c57f7c243d07e85 and the tracked tree remains clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain --untracked-files=no; git diff --name-only 8e5e893d..HEAD; git diff 07195547..17f7297ffbfa --stat; git diff 07195547..17f7297ffbfa -- src; git diff --check 07195547..HEAD -- src tests; git diff --quiet 9e322dfd..HEAD -- tests",
+    "cd measure/runs/game_magic_defense_rebuild_20261029/views && sha256sum -c SHA256-green-r24-final.txt (exit 0, six OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node --input-type=module -e \"$REVIEW_C_PROBE\"' (one inline browser probe, exit 0; live geometry reports the product failure)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-17f7297.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-17f7297.log (exit 1)"
+  ],
+  "changed_files": ["measure/runs/game_magic_defense_rebuild_20261029/review-c-17f7297.json", "measure/runs/game_magic_defense_rebuild_20261029/review-c-17f7297.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (a family other than Red hungerg and Green hy4).",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The live 844x390 probe places the second drawn answer 332.4 px inside the rail."},
+    {"axis":"test_meaning","score":3,"evidence":"views-live-2d-rotation.test.ts:296-440 reads the live canvas and badge geometry but does not measure drawn answer chips."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only 07195547..HEAD -- src lists only view2d/game.ts."},
+    {"axis":"evidence_quality","score":5,"evidence":"All six frame hashes verify, and the independent rotation probe reports actual drawn and native answer bounds with verified teardown."}
+  ]
+}

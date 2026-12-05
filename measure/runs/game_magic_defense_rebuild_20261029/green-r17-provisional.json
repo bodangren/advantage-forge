@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "role_base_sha": "pending Red r20 commit",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "status": "inconclusive",
+  "summary": "Green r17 source work is uncommitted. It attaches shared badges, preserves manual rail scroll, reserves a readable active row, and passes the measured rail bottom to the camera. Gates wait for Red r20.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "No source commit was made after the orchestrator stop instruction.",
+    "Tests and plan.md remain owned by the concurrent Red round and were not edited by Green.",
+    "The 2D badge tests passed before the final camera-bound adjustment.",
+    "The manual scroll probe isolated the active-field signature reset; active state no longer changes the layout signature."
+  ],
+  "commands": [],
+  "changed_files": [
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view/magic-defense.css"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}

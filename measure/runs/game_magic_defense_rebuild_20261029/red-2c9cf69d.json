@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "37175f8343f5b2db741eec41b4f6cf842158cbe4",
+  "audited_head_sha": "2c9cf69df90d70ab6bf1450114a710a6d8d7829a",
+  "status": "pass",
+  "summary": "The older UX F2 test now opts in to native answers. F16 stays unchanged, and no failing test remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Role base is 37175f8343f5b2db741eec41b4f6cf842158cbe4 and phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506.",
+    "Commit 2c9cf69d changes tests/games/magic-defense/views-adversarial.test.ts only.",
+    "The baseline UX F2 target exits 1 because a default Card2D creates zero DOM answer buttons instead of two.",
+    "The fixed UX F2 target exits 0 with nativeAnswers enabled and all existing assertions preserved.",
+    "VIEW_TEST_COMMAND exits 0 with 14 passed files and 305 passed tests.",
+    "The wider tests/apk3d tests/games tests/old-browser tests/host command exits 0 with 181 passed files, 1 skipped file, 2825 passed tests, and 3 skipped tests.",
+    "Prettier check on the changed test file exits 0.",
+    "A tests-wide search finds one direct Card2D construction and one older default-construction DOM-answer assertion.",
+    "F16 and every views-regress case remain unchanged. No src file changed.",
+    "No failing test remains. This is a tests-only contradiction fix.",
+    "The scoped mid-red role gate exits 1 with: FAIL: RED_TEST_COMMAND is required but unset. The standard gate cannot accept this zero-failing contradiction fix."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial.test.ts -t 'answer buttons are keyboard-operable DOM controls with disabled states' --maxWorkers=1\" (exit 1, expected baseline contradiction)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial.test.ts -t 'answer buttons are keyboard-operable DOM controls with disabled states' --maxWorkers=1\" (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0, 305 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' (exit 0, 2825 passed, 3 skipped)",
+    "node_modules/.bin/prettier --check tests/games/magic-defense/views-adversarial.test.ts (exit 0)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role mid-red --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 37175f8343f5b2db741eec41b4f6cf842158cbe4 --result-file measure/runs/game_magic_defense_rebuild_20261029/red-2c9cf69d.json --log-file measure/runs/game_magic_defense_rebuild_20261029/red-2c9cf69d.log (exit 1, RED_TEST_COMMAND unset)"
+  ],
+  "changed_files": [
+    "tests/games/magic-defense/views-adversarial.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "commits": [
+    "2c9cf69d"
+  ],
+  "known_failures": []
+}

@@ -1,0 +1,2 @@
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: RED_TEST_COMMAND is required but unset

@@ -1,0 +1,58 @@
+- list "☄ Missile":
+  - listitem "หมี": 1 หมี
+  - listitem "เล็ก": 2 เล็ก
+  - listitem "ถือ, จับ":
+    - text: 3 ถือ, จับ
+    - img "☄ Missile": ★
+- button "🔊 Sound" [disabled]: 🔊
+- button "⚡ Storm, Storm charging" [disabled]: ⚡0/100
+- button "📖 Story" [disabled]: 📖
+- button "hold" [disabled]
+- button "animal" [disabled]
+- button "hit" [disabled]
+- button "Back": ←
+- heading "Mia's Balloon Animals" [level=1]
+- text: A0 Look for the answer in the story.
+- button "🎧 Listen to the whole story"
+- paragraph:
+  - text: Mia has a lot of balloons. "Look, Lily!" says Mia. "I make
+  - button "animal"
+  - text: balloons." Mia makes a red
+  - button "bear"
+  - text: . Then she makes a black
+  - button "bat"
+  - text: . "Is it
+  - button "scary"
+  - text: "?\" asks Lily. \"No, it is"
+  - button "funny"
+  - text: ",\" says Mia. Lily smiles."
+- button "🔊 Read to me"
+- button "ไทย"
+- paragraph:
+  - text: Leo comes to the door. He has a green hat. It has two big eyes. "I am an
+  - button "alien"
+  - text: "!\" says Leo. \"Hello, Mia! Hello, Lily!\" Leo wants a"
+  - button "balloon"
+  - text: . "A
+  - button "bear"
+  - text: ", please,\" he says. Mia gives him the red"
+  - button "bear"
+  - text: . Leo holds it and says, "Thank you!"
+- button "🔊 Read to me"
+- button "ไทย"
+- paragraph:
+  - text: Pip runs into the room. "Woof!" Pip hits the
+  - button "bat"
+  - button "balloon"
+  - text: . The black
+  - button "bat"
+  - text: is on the
+  - button "floor"
+  - text: . "Is Pip angry?" asks Lily. "No, he wants to play," says Mia. Mia makes a
+  - button "small"
+  - text: dog
+  - button "balloon"
+  - text: . Pip sits next to Leo. They are happy.
+- button "🔊 Read to me"
+- button "ไทย"
+- button "Back to the game"

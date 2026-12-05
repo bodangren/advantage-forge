@@ -1,0 +1,12 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  14 passed (14)
+      Tests  305 passed (305)
+   Start at  17:13:17
+   Duration  4.61s (tests 50%, import 40%, transform 8%, worker 1%)
+
+    Isolate  14 workers spawned · ~70ms startup each (spawn + environment, per file)
+             at least ~914ms faster with isolate: false — reuses workers across files instead of one per file
+

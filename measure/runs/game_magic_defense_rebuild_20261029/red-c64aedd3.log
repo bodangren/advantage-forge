@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: c9dcb2920745b8311d368a46b41b0ef65662151e
+phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+audited_head_sha: c64aedd39a179e30da8256694bd4910e7bc95009
+commits: c64aedd3 (test plus plan note)
+tests_run: targeted views-compact-boundary.test.ts exit 1 (8 pass, 2 fail, both AssertionError on the 360px class); VIEW_TEST_COMMAND exit 1 (322 pass, 2 fail; 314 existing selected tests pass, ADV-V7 regression passes); prettier --check on the new test exit 0; tsc exit 2 with 51 baseline diagnostics and 0 owned
+files_changed: tests/games/magic-defense/views-compact-boundary.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: added [~] Green task Move the compact breakpoint so every width keeps all controls inside the viewport with the Red evidence; PM-report task stays [ ]
+known_failures: compact boundary 360x480 sound stays inside the right edge at 360px (right 365); compact boundary 361x480 sound stays inside the right edge at 361px (right 365)
+handoff: Green moves the two-row breakpoint in src/games/magic-defense/view/magic-defense.css so the full Sound target fits at 360-361px while keeping the one-row layout where it fits; the pin never asserts the layout choice. Mid-red role gate passes (exit 0).
+END_MEASURE_AGENT_RESULT

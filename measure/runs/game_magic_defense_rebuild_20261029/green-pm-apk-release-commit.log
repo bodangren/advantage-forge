@@ -1,0 +1,97 @@
+heavy job: waiting for /home/daniebo/Desktop/primary-parity-progress/heavy.lock (held by pid 221059)
+
+$ git reset --hard -q
+
+$ git clean -fdq -- demo/public src
+
+$ git checkout -q --detach 7ac41e9a1e478cd9279a522861412b5455b6b711
+
+$ node --import tsx scripts/apk-release.ts --inner --commit
+release at 7ac41e9a
+3D and 2D: bookcase
+2D only:   (none)
+
+$ node --import tsx scripts/apk2d-sprites.ts bookcase
+sprites bookcase             still  (26 s)
+
+$ node --import tsx scripts/demo-models.ts bookcase
+prune: Removed types... Node (1)
+prune: Removed types... Mesh (2), Node (2), Primitive (3), Accessor (15)
+prune: Removed types... Accessor (5)
+prune: Removed types... Accessor (4)
+model  bookcase         139036 ->   8000 tris    6556 ->   175 KB
+
+$ node --import tsx scripts/apk3d-models.ts
+pack   heroes               6 files    3145 KB
+pack   dungeon-monsters     5 files    2038 KB
+pack   folk                10 files    3510 KB
+pack   potion-shop         24 files    2132 KB
+pack   library-furniture    1 files     175 KB
+pack   outdoor-props       13 files    1555 KB
+pack   mounts               1 files     498 KB
+pack   flight-land         10 files     893 KB
+pack   missile-defense      5 files    1297 KB
+pack   sunken-vault        23 files    2463 KB
+game   monster-encounters  28 models  4.72 MB
+game   rpg-battle          28 models  4.72 MB
+game   paladins-twin-soul  28 models  4.72 MB
+game   village-guardian    21 models  4.39 MB
+game   archers-revenge     28 models  4.72 MB
+game   astral-mage         10 models  1.52 MB
+game   spellweavers-run    11 models  1.68 MB
+game   haunted-library     12 models  2.42 MB
+game   shadow-gate-dungeon  15 models  2.31 MB
+game   realm-carver        14 models  2.31 MB
+game   alchemists-synthesis  20 models  2.17 MB
+game   enchanted-library    9 models  1.49 MB
+game   gryphon-patrol      15 models  2.94 MB
+game   magic-defense        6 models  1.27 MB
+game   griffin-sky-joust    7 models  1.94 MB
+game   abyssal-well        13 models  2.54 MB
+game   rune-forge-chamber  13 models  1.66 MB
+game   dragon-rider         7 models  1.58 MB
+game   griffin-riders-escape  13 models  2.67 MB
+game   castle-defense      33 models  5.38 MB
+game   sorcerer-ziggurat    8 models  1.27 MB
+game   storm-castle-tower   9 models  1.37 MB
+game   potion-rush         33 models  5.70 MB
+game   dragon-flight       21 models  3.00 MB
+game   dungeon-liberator   19 models  3.96 MB
+game   devourer-slime      12 models  1.85 MB
+game   hero-vs-zombie      14 models  2.14 MB
+game   labyrinth            9 models  1.43 MB
+game   rune-match          28 models  4.72 MB
+version library-furniture 1.0.1 -> 1.0.2 (patch)
+wrote  10 packs; 1 new version(s)
+
+$ node --import tsx scripts/apk2d-pack.ts
+render bookcase
+pack   primary-chibi-2d: 1.4.1 -> 1.4.2, 418 files (+0 -0), 19.65 MB
+
+$ /home/daniebo/Desktop/forge-worktrees/advantage-forge-release/node_modules/.bin/vitest run tests/apk3d/budget.test.ts tests/apk3d/sprite-parity.test.ts tests/apk3d/pack-bindings.test.ts tests/apk3d/pack-loader.test.ts tests/apk3d/model-pack.test.ts manifest.test
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/advantage-forge-release
+
+
+ Test Files  26 passed (26)
+      Tests  326 passed (326)
+   Start at  15:17:02
+   Duration  6.61s (import 60%, transform 32%, tests 7%, worker 2%)
+
+     Import  335 modules were evaluated 431 times · 2.69s total, 60% of tracked time
+             ~600ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+
+release of 7ac41e9: rebuilt 1 3D models, rendered 0 more 2D models
+  library-furniture 1.0.1 -> 1.0.2
+  primary-chibi-2d 1.4.1 -> 1.4.2
+  7 changed output files in .
+
+$ git add -A -- demo/public/models demo/public/packs demo/public/assets/apk/primary-chibi-2d demo/public/rpg demo/public/avatar-pack src/apk3d/contracts/pack-versions.ts src/apk3d/avatar/pack-version.ts
+
+$ git commit -q -m chore(apk): release packs from 7ac41e9 (library-furniture 1.0.2, primary-chibi-2d 1.4.2) -m 3D and 2D rebuilt: bookcase
+2D rendered: none
+Built by scripts/apk-release.ts in a clean worktree (track apk_pack_release_20261006). -- demo/public/models demo/public/packs demo/public/assets/apk/primary-chibi-2d demo/public/rpg demo/public/avatar-pack src/apk3d/contracts/pack-versions.ts src/apk3d/avatar/pack-version.ts
+committed dd84dec6
+exit 0

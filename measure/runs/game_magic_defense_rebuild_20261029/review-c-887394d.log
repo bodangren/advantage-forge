@@ -1,0 +1,33 @@
+Review C round 8, audited HEAD 887394d1830c02c3efbf8203e2b3249cdc586915.
+Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. Role base equals audited HEAD.
+Independent Phase 2 command through heavy-run: exit 0, 14 files, 309 tests.
+Frame hash check: 23 OK. Read all 23 frames.
+ROTATION: w-look-for, m-2, casts=0, same answer IDs and nodes at all three stages.
+390x844: x=19.5, y=698.875/751.375, width=351, height=44, gap=8.5.
+844x390: x=333.75, y=280.9375/333.4375, width=175.5, height=44, gap=8.5.
+390x844 restored: x=19.5, y=690.375/742.875, width=351, height=44, gap=8.5.
+DESKTOP: x=746.515625, y=225/296.5, width=496.96875, height=63, gap=8.5.
+HUD 390x844: tags including การทำงานเป็นทีม [10,193.578125,169,242.265625]. Zero hits against controls and two mages.
+HUD 844x390: long label [303.625,151.5,462.625,200.1875]. Zero hits against controls and two mages.
+HUD 1280x720: long label [29.25,284.1875,188.25,318.875]. Zero hits against controls and two mages.
+SCROLL: 463, 1497, 1663 samples respectively; bad=[] and maxAppLeft=0 for each viewport.
+PAUSE2D: inert=true, disabled=true, casts=0; attempted focus and Enter keep reader open and casts=0.
+FEEDBACK: twice Enter, casts=1, wrong small red, right broken green, gap=8.5; core choice small blocked.
+PAUSE3D: disabled=[true,true], casts=0; attempted focus and Enter keep reader open and casts=0.
+AVATAR: idle.png 200, cast.png 200; blocked sheets still give ready round. Frames show actual and neutral avatars.
+MONSTER: zero native answers. Final probe PAGE_ERRORS=[].
+The first probes had locator and actor collection errors. Corrected probes exited 0. All Vite servers and browsers closed in finally blocks.
+Role gate exit 1: FAIL: current phase still has 1 non-deferred incomplete tasks.
+The task at plan.md:1050 is the PM report. The orchestrator owns it after review and acceptance.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Phase 2 VIEW_TEST_COMMAND exit 0, 14 files and 309 tests; independent Chromium checks pass; 23 frame hashes verified.
+files_changed: review-c-887394d.json, review-c-887394d.log
+plan_updates: none
+known_failures: none in the reviewed product contracts. Role gate exit 1: one incomplete PM report task at plan.md:1050.
+handoff: F18 and F21 are resolved. The host scroll trace and route parity pass. The orchestrator owns the PM report task. Existing debt stays with its owners.
+END_MEASURE_AGENT_RESULT

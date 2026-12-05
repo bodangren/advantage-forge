@@ -1,0 +1,24 @@
+Review A round 11. Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. HEAD and role base e912decac4488c00944ae5ff98d8c6b618b31ee3.
+Default-size sweep: every integer width from 320 through 400 px passed the control rectangle checks. Grid at 320 through 374 px, flex from 375 px. No page errors.
+Text-only scale sweep: the compact range passed at 1.25x and 1.5x; the one-row range clipped Sound at 375..391 px (1.25x) and 375..400 px (1.5x). This is an emulation, not an old-browser run.
+Initial independent Thai resize probe: the active center-lane long label stayed whole through 360x640, 390x844, 844x390 and back. The prior report concerns a nonactive label. The subsequent attempts used the wrong seed because the host shifts the raw random value right one bit.
+Corrected reproduction: inject raw random value 14 (actual seed 7), mount pip-and-the-red-car with Helper off at 320x480, and play eight correct casts. The state has m-9 (teamwork) in lane 0, m-10 active in lane 1, and m-11 in lane 2.
+At 320x480 and 360x640 the long tag occupies x=10..169. After resize to 390x844 it alternates between a wrapped tag at x=252.5..348.5 and a clipped tag at x=-20.25..138.75. The first text range begins at x=-5.25 at 100 ms and 1500 ms.
+At 844x390 the tag settles at x=10..169. On rotation back to 390x844 the clipped position occurs at 100, 500 and 1500 ms. Repeat the 360x640 to 390x844 resize: the clipped position occurs again at 500 ms. No page errors. This confirms the prior report on the current HEAD.
+DEBT-R10-THAI-RESIZE is blocking. A normal resize or rotation clips a delivered Thai meaning (FR-10). It meets the wrong-result exception. The orchestrator applies the round limit.
+Initial selected suite: outer timeout at 120 seconds, exit 143. A longer run exits 0: 19 files passed, one skipped; 337 tests passed, one skipped.
+All 11 frame hashes verify. The Green logs show the two expected Red failures, 324 selected passing tests, 2844 wider passing tests, 51 baseline diagnostics and no owned diagnostic.
+Role gate exit 1: FAIL: audit status must be pass, got 'fail'; DEBT-R10-THAI-RESIZE [Blocker] (full finding in JSON).
+FAIL: current phase still has 1 non-deferred incomplete tasks.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Selected suite with old-browser tests exit 0, 337 passed and one skipped. Independent width probe exit 0; fixed-seed Thai probe exit 0 with clipped text. Eleven frame hashes verify. Role gate exit 1 for the blocker and PM report.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-e912dec.json and .log only
+plan_updates: none
+known_failures: DEBT-R10-THAI-RESIZE [Blocker] A normal resize or rotation cuts the Thai tag at x=-20.25 and its first text range at x=-5.25. ADV-V8 remains debt.
+handoff: A-R10-1 is fixed. Route the Thai resize defect to Green under the wrong-result exception, subject to the round limit. Keep the other declined debt items. The PM report task remains open.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+  "audited_head_sha": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The two genuine regressions routed from Red 5e60c86b (A-R15-PAUSE rail drift across the reader-open rotation and F21 enlarged Thai tags on projected mages) are fixed in 79c86d1e. The cover retains the last measured rail content, badges re-measure mage rectangles from the current projection and include them as a hard keep-out, and the six Green frames and hashes verify. All 419 targeted view tests pass, the type check has zero owned diagnostics, and the cover, keyboard, and touch probes pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-R10-2 [Nit] review-c: The compact 320 px DOM and visual row order differ. All enabled controls remain reachable. Retained tech debt.",
+    "ADV-V8 [Nit] review-c: The previously declined font scale and safe-area issue remains outside the current repair.",
+    "ADV-V9 [Nit] review-c: The previously declined native answer feedback state remains outside the current repair.",
+    "ADV-V10 [Nit] review-c: The previously declined 2D resize listener cleanup issue remains outside the current repair.",
+    "C-R12-1 [Nit] review-c: At 640x360 the active tag extends 16 px over the blank answer-card background. The meaning, prompt, and choices remain readable. Retained tech debt."
+  ],
+  "evidence": [
+    "git rev-parse HEAD is 45ad06a78a353b4067cf72be3fd5c0fceabe8967 and matches the supplied audited HEAD. The tracked tree is clean.",
+    "Green evidence green-5e60c86.json records implementation commit 79c86d1edf9dfc07a8912ded9288d630f0746a71 changing only hud.ts and game.ts; committed Red tests and the Phase 1 core are unchanged.",
+    "A-R15-PAUSE: independent cover probe green-5e60c86-cover-probe2.mjs exits 0. Rail items, railTop, railH and statusBottom are identical before reader open, after reader open, after rotation to cover, after rotation back, and one second later. The cover shows zero height while open.",
+    "F21: views-regress.test.ts passes (27 tests across views-cover and views-regress). The HUD now re-measures mage rectangles on every arrange and includes request.keepOut in the layoutBadge solid keep-out list.",
+    "sha256sum -c SHA256-green-5e60c86.txt: all six entries OK (3d 320x568@150, 2d 320x568@150, 3d 360x640@150, 3d 390x844, 3d 568x320 cover, 3d 844x390).",
+    "Targeted views-layout-spec.test.ts plus views-rail-frame-unit.test.ts: 12 passed, 0 failed, 259.83 s.",
+    "Targeted views-cover.test.ts plus views-regress.test.ts: 27 passed, 0 failed, 236.77 s.",
+    "Type check: zero owned diagnostics in src/games/magic-defense/ or tests/games/magic-defense/; the 51 total diagnostics are the recorded baseline (assets, tests/part.test.ts, unrelated tracks).",
+    "Cover accessibility: guardOrientation sets role dialog, aria-label, aria-live polite and tabIndex 0 on the accessible cover, and marks every other container child inert with aria-hidden and tabindex -1. views-cover.test.ts passes.",
+    "Keyboard and touch: views-access and views-adversarial cases pass; 2D DOM answer buttons keep 44 CSS px and receive Enter activation; Tab leaves casts unchanged while paused or reader-open."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no",
+    "sha256sum -c measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-5e60c86.txt",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node measure/runs/game_magic_defense_rebuild_20261029/green-5e60c86-cover-probe2.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-cover.test.ts tests/games/magic-defense/views-regress.test.ts --maxWorkers=1' (exit 0, 27 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1' (exit 0, 12 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, baseline total, 0 owned)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-45ad06a.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-45ad06a.log"
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/beam-free (run 6712; independent of Green hy4 and Red muse; quota-safe review route)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Green 79c86d1e fixes both routed regressions; views-cover and views-regress pass (27 tests)."},
+    {"axis": "test_meaning", "score": 5, "evidence": "views-layout-spec and views-rail-frame-unit pass (12 tests); type check has 0 owned diagnostics."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Diff 5e60c86b..HEAD changes only hud.ts, game.ts, and plan.md."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Six Green hashes verified with sha256sum -c; cover probe and two targeted suites run independently."}
+  ]
+}

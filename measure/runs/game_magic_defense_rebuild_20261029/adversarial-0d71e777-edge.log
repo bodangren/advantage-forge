@@ -1,0 +1,30 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial-r26.test.ts (2 tests | 1 failed | 1 skipped) 34463ms
+   × keeps input off across the exact landscape boundary and an in-flight wrong cast 34310ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+TimeoutError: page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-story="the-new-student"]')
+
+ ❯ mount tests/games/magic-defense/views-adversarial-r26.test.ts:45:14
+     43|   })()`);
+     44|   await page.locator('[data-helper]').uncheck();
+     45|   await page.click('[data-story="the-new-student"]');
+       |              ^
+     46|   await page.click(`[data-game="${game}"]`);
+     47|   await page.click('[data-read]');
+ ❯ tests/games/magic-defense/views-adversarial-r26.test.ts:132:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  14:33:32
+   Duration  34.88s (tests 99%, import 1%)
+

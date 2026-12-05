@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 76c3bbfc
+tests_run: VIEW_TEST_COMMAND exit 1 (1 failed, 11 passed files; 3 failed, 267 passed tests; all 3 failures AssertionError, no TypeError or collection error); prettier --check exit 0 on the new test file; tsc exit 2 with 51 total diagnostics and 0 owned
+files_changed: tests/games/magic-defense/views-overlay.test.ts (new, 4 cases: 3 failing, 1 guard passing), measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Red task with evidence)
+plan_updates: added and closed task Pin the 2D controls-over-reader regression (Red) with failing case names and command evidence
+known_failures: the 3 new failing cases in views-overlay.test.ts (controls z 30 below reader z 20; suppression tied to pause/reader-open; restore on resume/reader-close); raw logs red-views-r4-vitest.log and red-views-r4-tsc.log, not committed
+handoff: Green owns the fix with no src edits from this role. Natural fix: lower .md2d-controls below the reader z (or bound it to the host overlay layer), disable/inert the three buttons on pause and reader-open, restore on resume/close; verify with the live 390x844 hit test from the review. The e9cc1719/8f19c033 cases and all other rows still pass.
+END_MEASURE_AGENT_RESULT

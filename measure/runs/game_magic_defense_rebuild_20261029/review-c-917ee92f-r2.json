@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "917ee92fae0e2cace02589cda642b614d593cd3a",
+  "audited_head_sha": "917ee92fae0e2cace02589cda642b614d593cd3a",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The canvas stretch is fixed. Two blockers remain: live portrait answer overlap and the fresh landscape scene collapse. The portrait-plus-cover fallback removes only the landscape blocker.",
+  "blocking_findings": [
+    "C-R26-LIVE-PORTRAIT [Blocker] review-c: Live portrait resize, 390x844 to 320x568 at 150% text. The second drawn answer extends 46 px past the screen; its native button moves left 46 px and overlaps the first button by 1650 CSS px². The defect persists after 2.2 s. Card2D.layoutNative (src/apk3d/view2d/card2d.ts:195-226) reuses the chip width from creation (line 429); placeAnswers clamps the native button only (lines 260-267). Green must preserve the chip-to-button correspondence and nonoverlapping native targets during a live resize. The fallback does not remove this blocker.",
+    "C-R26-LANDSCAPE [Blocker] review-c: 2D landscape (height >= 380), fresh 844x390 at 100% text with the longest crowded prompt. The rendered paper starts at y=47 and all three mage bounds cross it; two are wholly within the paper. Mage tops are y=47.81 above the HUD bottom y=50. computeLayout (src/games/magic-defense/view/layout.ts:150-157) reaches its 32 px scene fallback; the rotated case also has only 65 px of scene height versus 340 px free. This violates plan.md:1551-1554. The portrait-plus-cover fallback removes this blocker."
+  ],
+  "nonblocking_findings": [
+    "C-R26-PAPER-WIDE [Nit] review-c: Tech debt only. After rotation, the native and drawn answer chips agree but the second chip extends to x=362 while the paper ends at x=256 (844x390 and resized desktop). The rail does not cover it. Record paper content reflow as debt; do not route to Green.",
+    "C-R26-3D-DARK [Nit] review-c: Tech debt only. Carry forward the pre-existing 3D dark-rectangle frame candidate from the brief. This bounded 2D audit did not independently reproduce it."
+  ],
+  "evidence": [
+    "git rev-parse HEAD before and after the probe confirms 917ee92fae0e2cace02589cda642b614d593cd3a. The exact phase diff changes src/games/magic-defense/view2d/game.ts, src/apk3d/view2d/card2d.ts and the view factory; test-strategy.md:271 applies. The Phase 1 core has no diff.",
+    "sha256sum -c views/SHA256-green-r25-final.txt from the views directory: five OK. The 320x568 and rotated 844x390 Green frames were read.",
+    "Independent Chromium probe used seed 7, tripled fixture translations, Helper off, nine successful native clicks to reach the longest active prompt and three held missiles per fresh mount. It read live Phaser chip and canvas coordinates, native DOM boxes, rail boxes, rendered paper and transformed mage bounds. Font scale 150% sets rail text to 27 CSS px, consistent with the Red layout sampler.",
+    "Fresh 390x844: scale X/Y 1/1, all three chip/native overlaps 100%, center offset 0, rail/answer and rail/paper overlap 0, native pair overlap 0. Scene share 88.95%, mages 98.08 px, Thai 18 px, scroll content/viewport 110/54 and all three items reachable.",
+    "Fresh 320x568 at 150%: scale X/Y 1/1, all three chip/native overlaps 100%, center offset 0, all answer and paper rail overlaps 0, native pair overlap 0. Scene share 58.63%, mages 34.71 px, Thai 27 px, scroll content/viewport 196/99 and all items reachable.",
+    "Live 390x844 back from rotation, then text 150% and resize to 320x568: chip 1 x=199.25..366, y=454..496; native button 1 x=153.25..320, y=453..497; native button 0 x=24..190.75, y=453..497. 72.41% chip/native overlap, 46 px center offset, 1650 px² native overlap. The next sample 2.2 s later is identical. Scale X/Y 1/1, scene share 58.63%, mages 34.71 px, Thai 27 px, all items reachable and rail overlaps zero. The earlier attempt's probe3 independently recorded this same failure.",
+    "Rotated 844x390: scale X/Y 1/1, all three chip/native overlaps 100%, center offset 0, native pair and rail overlap 0. Rail x=472.625 (56%), y=50..390, Thai 18 px and all items reachable; mages 25 px, y=64.107..89.107; paper x=6..256, y=121..380. The stage scene height derives from layout.ts:151 as 121-6-50=65 px.",
+    "Fresh 844x390: scale X/Y 1/1, all three chip/native overlaps 100%, center offset 0, native pair and rail overlap 0. Rail x=472.625, y=50..390 and all items reachable. Paper x=6..256, y=47..380; mage bounds x=209.638..234.638, 220.82..245.82 and 232.002..257.002 with y=47.807..72.807. Paper overlaps 625, 625 and approximately 600 CSS px² respectively. layout.ts:151 yields 32 px scene height (freeTop=50, cardTop=47).",
+    "Fresh 1280x720: scale X/Y 1/1, all overlaps 100%, offset 0, rail and native pair overlaps 0. Rail x=716.797 (56%), y=50..720; mages 83.14 px, clear of paper; Thai 18 px, every item reachable. Resized desktop also has equal scales, centered answers, zero rail overlap, 102.31 px mages and reachability.",
+    "568x320 cover: exact viewport box, instruction Rotate your device to continue, three hit-test points inside cover, zero enabled native answers, answer layer inert and core state unchanged after 500 ms. Resume at 390x844 restores centered answers, 80.06% portrait scene share and all meanings reachable.",
+    "The probe exited 0 with no page errors; it reports metrics rather than asserting thresholds. All four mounts explicitly unmounted via __apk3d.go(select), paused shared Stage3D and verified renderer=null, paused=true, hook=false, canvas=false before close. Browser and Vite closed. ps found no owned browser processes; other Chrome processes belong to Workbooks (PID 3131902).",
+    "Review C role gate exit 1. It reports both the audit fail with the two blockers and one non-deferred incomplete task, the PM report. The gate failure is not limited to the PM report."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-status 8e5e893dba276cd65b2294eaaeb61e96314bc506 HEAD; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506 HEAD -- src/games/magic-defense/core",
+    "cd measure/runs/game_magic_defense_rebuild_20261029/views && sha256sum -c SHA256-green-r25-final.txt (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node --input-type=module -e <inline Chromium probe>' (first exit 1: command interpolation removed selector value; corrected concatenation run exit 0; one browser sequentially mounted four pages; sample projection read from prior probe.mjs without editing it)",
+    "ps -eo pid,ppid,args; ps -p 3131902 -o pid,ppid,args",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-917ee92f-r2.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-917ee92f-r2.log (exit 1)"
+  ],
+  "changed_files": ["measure/runs/game_magic_defense_rebuild_20261029/review-c-917ee92f-r2.json", "measure/runs/game_magic_defense_rebuild_20261029/review-c-917ee92f-r2.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "Live portrait and fresh landscape samples violate answer geometry and the card keep-out."},
+    {"axis": "test_meaning", "score": 3, "evidence": "views-live-2d-answer-geometry.test.ts covers real live chips and buttons but omits the 390x844 to 320x568 downsize."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff has no Phase 1 core changes."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent Chromium probe returned coordinate samples, actual scroll reachability and four verified unmounts."}
+  ]
+}

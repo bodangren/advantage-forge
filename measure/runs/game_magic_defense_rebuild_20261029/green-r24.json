@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "9e322dfd0fbb641c706a36cc1fa1a8a05bf419f1",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "9e322dfd0fbb641c706a36cc1fa1a8a05bf419f1",
+  "audited_head_sha": "47b7bf424bf25074bcfb402a472e2da71a2def77",
+  "implementation_commit": "47b7bf4",
+  "summary": "The 2D view reads the live Phaser canvas and current rendering size on every frame and stretches that canvas over the game layer; badges stay on their missiles through rotation. All required gates pass except the documented unrelated structural doctor errors.",
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

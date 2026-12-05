@@ -1,0 +1,37 @@
+Review A, phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+Role base and audited HEAD cc114e99601da58011fd82bd84d440a22c517293.
+
+Selected suite: exit 0, 21 files passed and one skipped, 341 tests passed and one skipped. Duration 558.47 seconds.
+Independent adversarial probe: exit 0. The 480x320 case at 150% has no overlap in four samples. Earlier rotation, pause, storm, cast and cleanup cases also pass.
+Independent device-floor probe: exit 0. The 568x320 case at 150% has no overlap in eight samples. Ten size/scale cases pass. No page errors.
+Frame timing: 96 frames, 27 projections each, two layouts, two style recalculations, 0.3 ms layout time. The candidate checks use arithmetic only.
+
+Controlled geometry fixture: import the actual MagicHud module from Vite using /@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/hud.ts. Use a fixed 568x320 root. Hide the status bar. Call addMissile with a controlled point and keep-outs. The root anchor callback appends the tag and applies the returned x and y. Run each anchor callback once per sample.
+Fixture A: free area [0,0,1,0.55]; hard rectangles [0,0,125,176] and [233,0,568,176]. Both tags have desired point (183,166), width 96 and height 35. Their labels are เศร้า and เล็ก.
+Expected: a second tag can use the old guessed point (183,121). It must stay above free-area bottom 176.
+Actual, five identical samples: first [135,131.3125,231,166]; second [135,186.3125,231,221]. Scale 1 for both.
+The new search skips all-zone guessed points. It tests clamped coordinates for hardOnly, then returns raw y. This is a changed-code defect, not a claim that a live game story has the same geometry.
+Fixture B: one tag, desired (284,110), hard rectangles spanning width 568 at y=0..90 and 110..176. All five samples draw [257.60,90.92,310.40,110], scale 0.55, 9.9 CSS px. Resize root to 1280x720: scale 1, 18 CSS px.
+The controlled fixture exits 0 and closes the browser and server. The fixed fixture does not oscillate. A universal guarantee against oscillation is not established.
+
+The first expanded inline probe failed before mounting because the wrapper expanded template variables. The alternate existing probes pass. A first controlled attempt timed out under contention; a second used a bad import URL. The successful retry uses /@fs. All successful probes close their browsers and servers. Final process inspection finds no matching audit server or browser.
+Build-graph inspect resolves MagicHud. Its caller query has no result. Source grep confirms view/game.ts:59 as the sole production construction. No public signature changes.
+Generated check exit 0: four files current. cc114e99 modifies three generated files only. master changes the same status row. Regenerate on integration.
+Eleven round-14 image hashes verify. No Phase 1 core, shared battle, shared HUD CSS, or other game source diff.
+Existing declined debt stays debt. The plan claim about guessed points is incorrect. The selected pin proves the reported ADV-V11 collision, not the fallback or shrink branches.
+Role gate exit 1:
+FAIL: audit status must be pass, got 'fail'; A-R13-FALLBACK [Blocker] review-a (full finding in JSON).
+FAIL: current phase still has 1 non-deferred incomplete tasks
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Exact selected suite exit 0 (341 passed, 1 skipped). Two independent live stress probes exit 0. Controlled HUD fixture exit 0 with a measured fallback defect; generated facts check pass; 11 frame hashes pass. Role gate exit 1.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-cc114e9.json and review-a-cc114e9.log only
+plan_updates: none
+known_failures: A-R13-FALLBACK [Blocker] The fallback can place a held meaning below the free scene; the old guessed points are not searched against all keep-outs. A-R13-FONT [Nit] The shrink floor measures 9.9 CSS px in a controlled normal-text fixture. A-R13-PIN [Nit] The regression does not cover the new branches. A-R13-MERGE [Nit] Regenerate managed facts after integration. The PM report task remains open.
+handoff: ADV-V11 is fixed at both requested sizes. Route A-R13-FALLBACK to Green as a defect in the remediation lines, subject to the orchestrator round limit. Retain existing declined debt. No production or test changes. Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,131 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-regress.test.ts (22 tests | 7 failed) 3418ms
+   ❯ A-R7-2/F16: native answers are opt-in for Magic Defense only (4)
+     × the nativeAnswers opt-in creates the overlay and shutdown detaches it 9ms
+   ❯ A-R7-1/F17: only failed avatar sheets select the 2D silhouette (2)
+     × a successful fake sheet load uses the real avatar texture 1ms
+     × a failed fake sheet load uses the neutral silhouette 1ms
+   ❯ A-R7-3: resize repositions answers without resetting the round (1)
+     × portrait to landscape and back keeps the round and held missiles inside the viewport 0ms
+   ❯ A-R7-3/F18: unanswered rotation keeps usable answer geometry (1)
+     × an unanswered portrait-landscape-portrait rotation keeps separated targets and the same round 0ms
+   ❯ A-R9-1: shutdown removes every Card2D resize listener (1)
+     × scene shutdown leaves no resize listener on the scale manager or window 0ms
+   ❯ F19: native feedback matches the canvas card (4)
+     × Magic Defense supplies the right term to the native feedback state 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-2/F16: native answers are opt-in for Magic Defense only > the nativeAnswers opt-in creates the overlay and shutdown detaches it
+TypeError: scene.scale.resize is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:113:85
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+    113|       if (scene.scale.width !== width || scene.scale.height !== height…
+       |                                                                                     ^
+    114|       const style = (scene.game.canvas as { style?: CSSStyleDeclaratio…
+    115|       if (style) {
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:128:5
+ ❯ mountMagicDefense tests/games/magic-defense/views-regress.test.ts:907:23
+ ❯ tests/games/magic-defense/views-regress.test.ts:1041:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-1/F17: only failed avatar sheets select the 2D silhouette > a successful fake sheet load uses the real avatar texture
+TypeError: scene.scale.resize is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:113:85
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+    113|       if (scene.scale.width !== width || scene.scale.height !== height…
+       |                                                                                     ^
+    114|       const style = (scene.game.canvas as { style?: CSSStyleDeclaratio…
+    115|       if (style) {
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:128:5
+ ❯ mountMagicDefense tests/games/magic-defense/views-regress.test.ts:907:23
+ ❯ tests/games/magic-defense/views-regress.test.ts:1086:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-1/F17: only failed avatar sheets select the 2D silhouette > a failed fake sheet load uses the neutral silhouette
+TypeError: scene.scale.resize is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:113:85
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+    113|       if (scene.scale.width !== width || scene.scale.height !== height…
+       |                                                                                     ^
+    114|       const style = (scene.game.canvas as { style?: CSSStyleDeclaratio…
+    115|       if (style) {
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:128:5
+ ❯ mountMagicDefense tests/games/magic-defense/views-regress.test.ts:907:23
+ ❯ tests/games/magic-defense/views-regress.test.ts:1106:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-3: resize repositions answers without resetting the round > portrait to landscape and back keeps the round and held missiles inside the viewport
+TypeError: scene.scale.resize is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:113:85
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+    113|       if (scene.scale.width !== width || scene.scale.height !== height…
+       |                                                                                     ^
+    114|       const style = (scene.game.canvas as { style?: CSSStyleDeclaratio…
+    115|       if (style) {
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:128:5
+ ❯ mountMagicDefense tests/games/magic-defense/views-regress.test.ts:907:23
+ ❯ tests/games/magic-defense/views-regress.test.ts:1122:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-3/F18: unanswered rotation keeps usable answer geometry > an unanswered portrait-landscape-portrait rotation keeps separated targets and the same round
+TypeError: scene.scale.resize is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:113:85
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+    113|       if (scene.scale.width !== width || scene.scale.height !== height…
+       |                                                                                     ^
+    114|       const style = (scene.game.canvas as { style?: CSSStyleDeclaratio…
+    115|       if (style) {
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:128:5
+ ❯ mountMagicDefense tests/games/magic-defense/views-regress.test.ts:907:23
+ ❯ tests/games/magic-defense/views-regress.test.ts:1155:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R9-1: shutdown removes every Card2D resize listener > scene shutdown leaves no resize listener on the scale manager or window
+TypeError: scene.scale.resize is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:113:85
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+    113|       if (scene.scale.width !== width || scene.scale.height !== height…
+       |                                                                                     ^
+    114|       const style = (scene.game.canvas as { style?: CSSStyleDeclaratio…
+    115|       if (style) {
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:128:5
+ ❯ mountMagicDefense tests/games/magic-defense/views-regress.test.ts:907:23
+ ❯ tests/games/magic-defense/views-regress.test.ts:1249:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F19: native feedback matches the canvas card > Magic Defense supplies the right term to the native feedback state
+TypeError: scene.scale.resize is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:113:85
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+    113|       if (scene.scale.width !== width || scene.scale.height !== height…
+       |                                                                                     ^
+    114|       const style = (scene.game.canvas as { style?: CSSStyleDeclaratio…
+    115|       if (style) {
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:128:5
+ ❯ mountMagicDefense tests/games/magic-defense/views-regress.test.ts:907:23
+ ❯ tests/games/magic-defense/views-regress.test.ts:1318:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 15 passed (22)
+   Start at  16:10:25
+   Duration  3.84s (tests 91%, transform 5%, import 4%)
+

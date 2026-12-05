@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: broad suite exit 143 twice; rail-frame unit 5 pass; tall-card 2 pass; rail-scroll 3 pass; independent opening and longest-card probes exit 0; six frame hashes verified
+files_changed: review-a-28b148d.json and review-a-28b148d.log only
+plan_updates: none
+known_failures: A-R18-2D-CARD; A-R18-TIGHT-RAIL; A-R19-2D-LANDSCAPE; A-R17-SCENE
+handoff: Route the four blockers to Green. Use the rendered card bounds, apply the width intersection test, and make full-width items reachable even when the rail is shorter than the item. Pin actual geometry instead of nominal area or internal text dimensions.
+END_MEASURE_AGENT_RESULT

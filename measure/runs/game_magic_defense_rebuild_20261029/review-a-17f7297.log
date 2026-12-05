@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Independent live probe exit 1 (390x844 rail/native answer overlap and paper pixel mismatch); 22 pure tests passed, exit 0; six frame hashes verified, exit 0; canonical role gate exit 1.
+files_changed: review-a-17f7297.json and .log only
+plan_updates: none
+known_failures: A-R24-2D-ANSWER-GEOMETRY: stretched canvas separates drawn chips and native buttons; landscape frames show distorted sprites and duplicate answers.
+handoff: The original badge association passes. The changed-line card/input regression blocks acceptance. Retry implementation only if the orchestrator authorizes a further round. The open PM-report task is separate. No owned browser process remains.
+END_MEASURE_AGENT_RESULT

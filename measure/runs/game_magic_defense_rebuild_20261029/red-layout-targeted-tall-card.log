@@ -1,0 +1,79 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts (2 tests | 2 failed) 168919ms
+   × the tallest card keeps the scene share in 3D 111583ms
+   × the tallest card keeps the scene share in 2D 57185ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-rail-tall-card.test.ts > the tallest card keeps the scene share in 3D
+AssertionError: the tallest card keeps the scene share (three) — failures:
+320x568 @ 150% three longest active marker "1" stands 87.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning (A-R18-TIGHT-RAIL, C-R18-1)
+320x568 @ 150% three longest active marker "2" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0; A-R18-TIGHT-RAIL, C-R18-1)
+320x568 @ 150% three longest active marker "3" stands 60.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning (A-R18-TIGHT-RAIL, C-R18-1)
+360x640 @ 150% three longest active marker "1" stands 87.0 px tall in a 77.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning (A-R18-TIGHT-RAIL, C-R18-1)
+360x640 @ 150% three longest active marker "2" still leaves the rail visible box after a vertical scroll (right 690.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1)
+360x640 @ 150% three longest active marker "3" still leaves the rail visible box after a vertical scroll (right 1032.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1): expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% three longest active marker \"1\" stands 87.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning (A-R18-TIGHT-RAIL, C-R18-1)",
++   "320x568 @ 150% three longest active marker \"2\" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0; A-R18-TIGHT-RAIL, C-R18-1)",
++   "320x568 @ 150% three longest active marker \"3\" stands 60.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning (A-R18-TIGHT-RAIL, C-R18-1)",
++   "360x640 @ 150% three longest active marker \"1\" stands 87.0 px tall in a 77.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning (A-R18-TIGHT-RAIL, C-R18-1)",
++   "360x640 @ 150% three longest active marker \"2\" still leaves the rail visible box after a vertical scroll (right 690.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1)",
++   "360x640 @ 150% three longest active marker \"3\" still leaves the rail visible box after a vertical scroll (right 1032.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1)",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts:790:5
+    788|     failures,
+    789|     `the tallest card keeps the scene share (three) — failures:\n${fai…
+    790|   ).toEqual([]);
+       |     ^
+    791| }, 240_000);
+    792|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-tall-card.test.ts > the tallest card keeps the scene share in 2D
+AssertionError: the tallest card keeps the scene share (two) — failures:
+320x568 @ 150% phaser longest active: the scene keeps 40.5% of the free height (scene 132.3 px of 327.0 px free), below the 55% floor with the longest prompt active
+320x568 @ 150% phaser longest active marker "2" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0; A-R18-TIGHT-RAIL, C-R18-1)
+320x568 @ 150% phaser longest active marker "3" still leaves the rail visible box after a vertical scroll (right 912.0 vs rail 316.0; A-R18-TIGHT-RAIL, C-R18-1)
+360x640 @ 150% phaser longest active: the scene keeps 42.0% of the free height (scene 162.5 px of 386.9 px free), below the 55% floor with the longest prompt active
+360x640 @ 150% phaser longest active marker "2" still leaves the rail visible box after a vertical scroll (right 690.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1)
+360x640 @ 150% phaser longest active marker "3" still leaves the rail visible box after a vertical scroll (right 1032.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1): expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% phaser longest active: the scene keeps 40.5% of the free height (scene 132.3 px of 327.0 px free), below the 55% floor with the longest prompt active",
++   "320x568 @ 150% phaser longest active marker \"2\" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0; A-R18-TIGHT-RAIL, C-R18-1)",
++   "320x568 @ 150% phaser longest active marker \"3\" still leaves the rail visible box after a vertical scroll (right 912.0 vs rail 316.0; A-R18-TIGHT-RAIL, C-R18-1)",
++   "360x640 @ 150% phaser longest active: the scene keeps 42.0% of the free height (scene 162.5 px of 386.9 px free), below the 55% floor with the longest prompt active",
++   "360x640 @ 150% phaser longest active marker \"2\" still leaves the rail visible box after a vertical scroll (right 690.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1)",
++   "360x640 @ 150% phaser longest active marker \"3\" still leaves the rail visible box after a vertical scroll (right 1032.0 vs rail 356.0; A-R18-TIGHT-RAIL, C-R18-1)",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts:813:5
+    811|     failures,
+    812|     `the tallest card keeps the scene share (two) — failures:\n${failu…
+    813|   ).toEqual([]);
+       |     ^
+    814| }, 240_000);
+    815|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  01:01:33
+   Duration  169.37s (tests 100%)
+

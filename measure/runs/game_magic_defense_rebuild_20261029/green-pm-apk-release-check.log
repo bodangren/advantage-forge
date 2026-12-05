@@ -1,0 +1,60 @@
+
+$ git worktree add --detach /home/daniebo/Desktop/forge-worktrees/advantage-forge-release 7ac41e9a1e478cd9279a522861412b5455b6b711
+Preparing worktree (detached HEAD 7ac41e9a)
+Updating files:  42% (4761/11223)Updating files:  43% (4826/11223)Updating files:  44% (4939/11223)Updating files:  45% (5051/11223)Updating files:  46% (5163/11223)Updating files:  47% (5275/11223)Updating files:  48% (5388/11223)Updating files:  49% (5500/11223)Updating files:  50% (5612/11223)Updating files:  51% (5724/11223)Updating files:  52% (5836/11223)Updating files:  53% (5949/11223)Updating files:  54% (6061/11223)Updating files:  55% (6173/11223)Updating files:  56% (6285/11223)Updating files:  57% (6398/11223)Updating files:  57% (6421/11223)Updating files:  58% (6510/11223)Updating files:  59% (6622/11223)Updating files:  60% (6734/11223)Updating files:  61% (6847/11223)Updating files:  62% (6959/11223)Updating files:  63% (7071/11223)Updating files:  64% (7183/11223)Updating files:  65% (7295/11223)Updating files:  66% (7408/11223)Updating files:  67% (7520/11223)Updating files:  68% (7632/11223)Updating files:  69% (7744/11223)Updating files:  70% (7857/11223)Updating files:  71% (7969/11223)Updating files:  72% (8081/11223)Updating files:  73% (8193/11223)Updating files:  74% (8306/11223)Updating files:  75% (8418/11223)Updating files:  76% (8530/11223)Updating files:  77% (8642/11223)Updating files:  78% (8754/11223)Updating files:  79% (8867/11223)Updating files:  80% (8979/11223)Updating files:  81% (9091/11223)Updating files:  82% (9203/11223)Updating files:  83% (9316/11223)Updating files:  84% (9428/11223)Updating files:  85% (9540/11223)Updating files:  86% (9652/11223)Updating files:  87% (9765/11223)Updating files:  88% (9877/11223)Updating files:  89% (9989/11223)Updating files:  90% (10101/11223)Updating files:  91% (10213/11223)Updating files:  92% (10326/11223)Updating files:  93% (10438/11223)Updating files:  94% (10550/11223)Updating files:  95% (10662/11223)Updating files:  96% (10775/11223)Updating files:  97% (10887/11223)Updating files:  98% (10999/11223)Updating files:  99% (11111/11223)Updating files: 100% (11223/11223)Updating files: 100% (11223/11223), done.
+HEAD is now at 7ac41e9a test(magic-defense): cover r26 resize boundaries and in-flight casts (track_id: game_magic_defense_rebuild_20261029)
+
+$ node --import tsx scripts/apk-release.ts --inner --check
+release at 7ac41e9a
+3D and 2D: bookcase
+2D only:   (none)
+
+$ node --import tsx scripts/rpg-skin.ts --check
+skin: 47 stale of 244, avatar pack to build
+  kit/icons/slot-hair.webp
+  kit/heroes/knight.webp
+  kit/heroes/wizard.webp
+  kit/heroes/cleric.webp
+  kit/heroes/rogue.webp
+  kit/heroes/ranger.webp
+  kit/heroes/bard.webp
+  kit/heroes/witch.webp
+  kit/heroes/druid.webp
+  kit/heroes/shaman.webp
+  kit/heroes/duelist.webp
+  kit/heroes/swashbuckler.webp
+  kit/heroes/treasure-hunter.webp
+  kit/heroes/explorer.webp
+  kit/heroes/gladiator.webp
+  kit/heroes/shield-maiden.webp
+  kit/heroes/no-hero.webp
+  items/avatar-hair-swept.webp
+  items/avatar-hair-short.webp
+  items/avatar-hair-long.webp
+  items/avatar-hair-ponytail.webp
+  backdrops/guild-hall-d.webp
+  backdrops/guild-hall-p.webp
+  backdrops/shrine-d.webp
+  backdrops/shrine-p.webp
+  backdrops/treasure-vault-d.webp
+  backdrops/treasure-vault-p.webp
+  backdrops/armory-d.webp
+  backdrops/armory-p.webp
+  backdrops/boss-arena-d.webp
+  backdrops/boss-arena-p.webp
+  backdrops/arena-d.webp
+  backdrops/arena-p.webp
+  backdrops/library-d.webp
+  backdrops/library-p.webp
+  backdrops/clearing-d.webp
+  backdrops/clearing-p.webp
+  backdrops/wizard-tower-d.webp
+  backdrops/wizard-tower-p.webp
+  backdrops/archive-d.webp
+  backdrops/archive-p.webp
+  backdrops/inn-d.webp
+  backdrops/inn-p.webp
+  backdrops/observatory-d.webp
+  backdrops/observatory-p.webp
+  backdrops/gatehouse-d.webp
+  backdrops/gatehouse-p.webp

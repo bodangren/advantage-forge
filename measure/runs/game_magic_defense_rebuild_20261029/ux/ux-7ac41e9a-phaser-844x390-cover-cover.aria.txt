@@ -1,0 +1,6 @@
+- dialog "Rotate your device to continue.":
+  - text: 📱 ↻
+  - paragraph: Rotate your device to continue.
+- button "🔊 Sound" [disabled]: 🔊
+- button "⚡ Storm, Storm charging" [disabled]: ⚡0/100
+- button "📖 Story" [disabled]: 📖

@@ -1,0 +1,24 @@
+Red round log: layout spec for Phase 2 Views, HEAD 764eef63 (role base 28b148dd, phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506).
+
+Committed Red change (explicit paths, no src): tests/games/magic-defense/views-layout-spec.test.ts (new), views-rail-scene.test.ts and views-rail-tall-card.test.ts (rendered paper bounds, rail-visible-box reveal), measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Green task [~] plus Layout spec section).
+
+Failing-first evidence, each through the heavy runner with --maxWorkers=1, every failure an AssertionError, no TypeError/timeout/collection error:
+- views-layout-spec.test.ts: exit 1, 2 failed (3D + 2D longest active at every screen class).
+- views-rail-tall-card.test.ts: exit 1, 2 failed (3D + 2D longest items leave the rail visible box after a vertical scroll).
+- views-rail-scene.test.ts: exit 1, 1 failed 3 passed (2D crowded 320x568 @150 scene 43.1% with the rendered card; 3D guards hold).
+- VIEW_TEST_COMMAND: exit 1, Test Files 3 failed 25 passed (28), Tests 5 failed 409 passed (414).
+- prettier --check: exit 0 on all touched test files. tsc: exit 2, 51 total diagnostics (baseline), 0 owned.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+commits: 764eef63
+tests_run: VIEW_TEST_COMMAND exit 1 (3 files failed, 5 tests failed, 409 passed); targeted spec/tall-card/scene runs exit 1 with only the pinned cases failing; prettier exit 0; tsc exit 2 with the 51-error baseline and 0 owned
+files_changed: tests/games/magic-defense/views-layout-spec.test.ts (new), tests/games/magic-defense/views-rail-scene.test.ts, tests/games/magic-defense/views-rail-tall-card.test.ts, measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: added Green task [~] to build the layout spec plus the Layout spec section (one table per screen class) under the Phase 2 remediation list; recorded Red evidence with commands, exit codes, and counts
+known_failures: layout-spec 3D case, layout-spec 2D case, tall-card 3D case, tall-card 2D case, rail-scene 2D crowded case (all AssertionError, all expected Red failures)
+handoff: Green builds the plan layout spec in src/games/magic-defense/view/ and view2d/ (A-R18-2D-CARD, A-R18-TIGHT-RAIL, A-R19-2D-LANDSCAPE, A-R17-SCENE, C-R17-1, C-R18-1, C-R19-1); keep every committed Red test unchanged; the Phase 1 core stays unchanged; the PM-report task stays [ ]
+END_MEASURE_AGENT_RESULT

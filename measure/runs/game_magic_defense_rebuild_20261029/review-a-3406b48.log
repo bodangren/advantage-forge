@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Selected vitest exit 0 (22 files passed, 1 skipped; 362 tests passed, 1 skipped); original crowded and published-label browser probes pass; longer valid fixture fails overlap contract at 480x320 and 568x320; pure layout and missing-deliverable probes complete; generator check exit 1; role gate exit 1.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-3406b48.json and review-a-3406b48.log only
+plan_updates: none
+known_failures: A-R14-TRAY (mage and HUD control overlap); generated facts stale; role gate rejects audit status fail and one incomplete PM-report task.
+handoff: retry_implementation; repair the tray acceptance condition and pin the reachable failure. Keep the prior core and other games unchanged. Regenerate facts at integration. Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "5bc69c89ceb0d306d9e5220f79be78399cc95bb0",
+  "role_base_sha": "5bc69c89ceb0d306d9e5220f79be78399cc95bb0",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "5bc69c89ceb0d306d9e5220f79be78399cc95bb0",
+  "status": "fail",
+  "summary": "The r17 source fixes pass the R16 live rail tests and the 320x480 rail cases. Two committed A4 unit pins still fail inside the Red-owned rail-frame-check.ts helper. No source change can affect that direct helper import.",
+  "blocking_findings": [
+    "RED-HELPER-RETRY [Blocker] test-contract: tests/games/magic-defense/rail-frame-check.ts does not reject an empty keep-out sample and does not reject an extra unmatched badge. views-rail-frame-unit.test.ts:89 and :100 therefore fail with expected [] to not deeply equal []."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "views-rail-scroll.test.ts and views-rail-2d.test.ts exited 0: 5 tests passed.",
+    "views-tag-contract.test.ts at 320x480 exited 0: 3 tests passed, 15 skipped.",
+    "views-rail-frame-unit.test.ts exited 1: 2 failed, 1 passed. Both failures are AssertionError in the committed helper contract.",
+    "The four Green source files remain uncommitted. No test or plan file was edited by Green.",
+    "The final selected, wide, QC, frame, hash, commit, and role gates did not run because the immutable helper defect blocks a passing gate."
+  ],
+  "commands": [
+    "views-rail-frame-unit.test.ts through heavy-run: exit 1 (2 failed, 1 passed).",
+    "views-rail-scroll.test.ts and views-rail-2d.test.ts through heavy-run: exit 0 (5 passed).",
+    "views-tag-contract.test.ts -t 'meaning rail 320x480' through heavy-run: exit 0 (3 passed, 15 skipped)."
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view/magic-defense.css"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_tests",
+  "confidence": "high"
+}

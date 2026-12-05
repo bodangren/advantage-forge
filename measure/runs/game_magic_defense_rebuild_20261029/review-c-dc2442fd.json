@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "dc2442fd43f2d30fb66ecd4561a8b212cc3a673c",
+  "role_base_sha": "dc2442fd43f2d30fb66ecd4561a8b212cc3a673c",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "dc2442fd43f2d30fb66ecd4561a8b212cc3a673c",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The shared core, driver, manifest and pack tests pass. The views have defects in missile replacement, animation, scene parity and accessible controls.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: Both views can leave an extra fireball above a castle. core/sim.ts:159-163 can replace an occupied missile when the active castle falls. view/game.ts:192-203 and view2d/scene2d.ts:235-247 overwrite the actor map without removing the old actor. The new label replaces the old label, but both actors remain visible. Fix: remove the previous actor and label before creating the replacement; test the occupied-destination case in both views.",
+    "F2 [Blocker] review-c: The held-missile bob overrides the missile flight in 3D. view/game.ts:135-137 writes the home Y every frame, after the tween writes the flight Y at lines 197-200 and 240. stage/stage.ts:244-246 confirms that order. A failed missile does not visibly descend onto its castle as FR-5 requires. The 2D throw also starts bobbing early on nonzero lanes (scene2d.ts:246-247,336-339). Fix: track flight, held and impact states explicitly; bob only held missiles, and test the visible throw and hit in each renderer.",
+    "F3 [Blocker] review-c: The 3D avatar is partly underground in magic-defense-3d-landscape.png and the portrait QC frames. The delivered grass-ground.glb has a grass-top translation of 0.081 m; scene.ts:172-173 scales the tile by 2.2 at y=0. The avatar and castles stand at y=0 (scene.ts:28-32,44; game.ts:89,123). Fix: align the visible ground surface with the actor feet and castle bases, then capture the full avatar in both phone orientations.",
+    "F4 [Blocker] review-c: The 2D view does not show the selected sunset scene. magic-defense-2d-landscape.png shows a steep green projection and a flat orange area, with no visible sunset sky or sun. The 45-degree bake (scripts/apk2d-bake.ts and projection.gen.ts) looks down at the ground. FR-11 requires the same scene as FR-10, and the Phase 2 c2 contract names the side camera and sunset. Fix: adjust the 2D backdrop and projection together so the ridge, sky and sunset read as c2; keep the sprites aligned with the ground and card area.",
+    "F5 [Blocker] review-c: The controls have incorrect or missing accessible names. view/hud.ts:37 labels the mute control with the Story string. view/magic-defense.css:70-75 hides the Storm name on portrait, and view2d/game.ts:76-83 uses unlabeled canvas icons. The 390x844 QC images show small status controls; hud2d.ts:170-175 gives each icon a 36 game-pixel diameter. Fix: provide localized action names and mute state, accessible controls in 2D, and sizes that meet the composition minimum; verify at 390x844 and 844x390.",
+    "F6 [Blocker] review-c: Neither renderer constrains held Thai labels to the available scene width. view/hud.ts:79 selects spread but omits keepX; hud/root.ts:147-153 confirms no horizontal clamp. view2d/game.ts:133,204 and hud2d.ts:69-78 center an unwrapped label of arbitrary width over the edge castle. Long meanings can extend beyond the screen or under the card. Fix: wrap and constrain each tag to the free scene region, keep its association with the missile, and test long meanings in both phone orientations."
+  ],
+  "nonblocking_findings": [
+    "F7 [Nit] review-c: The QC captures do not consistently show the state named in the file. scripts/apk3d-shot.ts:660-669 and 683-684 wait on core state and fixed delays, not presentation readiness. The portrait 05-missiles.png frames show no held meanings or answer card. Both committed landscape frames show two castles, because the host defaults to Helper mode (src/host/main.ts:107). Fix: wait until the visible round is ready, capture normal and Helper modes, and include the 844x390 touch layout. The spec requires three playable castles, or two in Helper mode; four layout places do not require a fourth playable castle.",
+    "F8 [Nit] review-c: The 2D card omits blocked words and signals the active missile only by a 12 percent scale change (view2d/game.ts:99-101,143). The 3D card keeps the blocked words disabled and labels the active missile (view/hud.ts:90-114). Fix: show the same blocked and active states in both renderers, with a clear non-color active indicator.",
+    "F9 [Nit] review-c: The design table in docs/game-magic-defense-3d.md:75-80 describes old coordinates and heights. scene.ts:28-48 has different values, and the Phase 2 plan lists a different bake size. The actual PNG and pack metadata are 896x769. Fix: update the table and plan to match the final scene and pack."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirms dc2442fd43f2d30fb66ecd4561a8b212cc3a673c before and after the review; the phase base is its ancestor.",
+    "test-strategy.md section 11 explicitly requires Review C; the exact phase diff changes views, HUD, manifest, pack contracts and QC player.",
+    "The independently run VIEW_TEST_COMMAND passed: 9 test files, 233 tests. The Red log records eight failing-first cases. The Green logs record both renderer QC runs with no page errors or diagnostics.",
+    "view/driver.ts:29-57,152-218 and core/types.ts:124-138 preserve a shared renderer-neutral Presentation and plain events. Each adapter calls the same core and reports results through the host.",
+    "manifest.ts:18-45, model-pack.ts and pack-versions.ts match the phase asset list. The 3D pack is missile-defense 1.0.0. The 2D pack is primary-chibi-2d 1.4.0. The pack metadata and file inspection confirm the background dimensions and listed sprite paths.",
+    "briefing.ts:4-19 uses the catalog. strings.en.ts:8-17 describes the held missile, the English choice, wrong-word damage, storm and no timer. The portrait briefing screenshot shows these instructions.",
+    "Read all four committed view PNGs and the c2 mockup. Both renderers differ visibly from the other four games. The 3D view has the warm sky, ridge and castles but the avatar lower body is hidden. The 2D view has no visible sunset sky.",
+    "The four committed PNG SHA-256 values match the plan and SHA256.txt. The extra portrait QC frames show Thai text in both renderers, but the initial missile captures precede round presentation.",
+    "A browser auditor must verify stable rounds and actual touch targets at 844x390. The QC player uses 1280x720 for landscape and only sets touch on portrait (scripts/apk3d-shot.ts:759-760). No independent browser run was necessary for the code contract defects."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git merge-base --is-ancestor 8e5e893dba276cd65b2294eaaeb61e96314bc506 HEAD",
+    "git diff --name-only 8e5e893d..HEAD",
+    "git diff 8e5e893d..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "sha256sum measure/runs/game_magic_defense_rebuild_20261029/views/*.png",
+    "file demo/public/assets/apk/primary-chibi-2d/v1/backgrounds/magic-defense.png",
+    "Read pack JSON and GLB JSON chunk metadata with Node and Python."
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-dc2442fd.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-dc2442fd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F1: extra missile actor after replacement", "F2: missile flight overwritten by held animation", "F3: avatar partly below ground", "F5: incorrect or missing control names", "F6: Thai label width not constrained"],
+  "prod_wiring_violations": [],
+  "route_parity_violations": ["F4: 2D view does not show the sunset scene"],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "view/game.ts:135-137 overrides the missile impact Y coordinate, and the committed 2D frame omits the sunset."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 233 tests pass, but scene.test.ts checks layout declarations rather than the visible missile replacement and impact."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff names the two views, HUD, manifest, packs, QC player and corresponding tests and records."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The committed view PNG checksums match, but the QC portrait 05-missiles.png images do not show the held missiles."}
+  ]
+}

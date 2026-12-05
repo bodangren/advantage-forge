@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: e69e0a82 (fix), 40e28868 and 0d71e777 (plan evidence)
+tests_run: views-live-2d-narrowing exit 0 (3 passed; Red at f58dff1e had 2 failed, 1 passed); views-live-2d-answer-geometry, views-live-2d-rotation, views-layout-spec, views-tag-contract and the 18 other views-*.test.ts each alone exit 0; labyrinth/view, apk3d/view2d, apk3d/imports exit 0; prettier exit 0; tsc exit 2 with 51 baseline diagnostics and 0 owned; QC bot both and --2d exit 0 with diagnostics none and errors none
+files_changed: src/apk3d/view2d/card2d.ts; src/games/magic-defense/index.ts (comment only); src/games/magic-defense/view2d/game.ts; new src/games/magic-defense/view2d/turn-cover.ts; plan.md
+plan_updates: r26 Green task [x] with implementation sha e69e0a82 and log names; PM-report task stays [ ]; no task [b]
+known_failures: none in the code; the role gate exits 1 only for the open PM-report task (non-deferred incomplete task by design)
+handoff: phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506, role base f58dff1e8bf1bad40af5fbd5ca33fdf16284312f, Green HEAD 0d71e7773e8192fad4994a7566f6ef3eb858fff8. Cover reuses the kit .apk3d-turn element under a 2D-only two-state machine (hidden/shown, one transition nextTurnCover, landscape under 480 px high); turnCoverBelow stays 380 so 3D is unchanged. Card2D.layoutNative now calls reflowChips behind nativeAnswers, so chips take the live card width and the native buttons follow. New file: turn-cover.ts. Frames viewed: views/green-r26-*.png, SHA256-green-r26.txt written last. Observation: at 1024x768 a dark band of the baked background shows behind the rail column; layout-spec guards pass. Untracked demo/measure and other roles' measure/runs files untouched.
+dispositions: A-R24-2D-ANSWER-GEOMETRY=FIX; A-R25-2D-SCENE-HEIGHT=FIX; C-R26-LIVE-PORTRAIT=FIX; C-R26-LANDSCAPE=FIX
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "f66d9df59e29ca9ab57f0dc4912aef7834c91396",
+  "role_base_sha": "887394d1830c02c3efbf8203e2b3249cdc586915",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "head_sha": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "status": "complete",
+  "summary": "The scroll-clip rule is scoped to the Magic Defense marker. The view adds the class md-game to its HUD root, which is the factory layer element, and the rule reads .apk3d-layer.md-game. The clip holds inside Magic Defense and no other 3D game layer changes.",
+  "implementation_commit": "030fd0bd972a29fea82e5b9ea8a374c5017ebd2e",
+  "plan_evidence_commit": "5cfcdac7134e42e8d1adc7cbfdadd4cfa7baf12c",
+  "log_commit": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "evidence": [
+    "Red rerun before the fix: tests/games/magic-defense/views-regress.test.ts exit 1 with 4 AssertionError failures and 18 passes. Log: green-r12-red-rerun.log.",
+    "The same command after the fix exits 0 with 22 passes. Log: green-r12-targeted.log.",
+    "VIEW_TEST_COMMAND exits 0 with 14 files and 313 tests. Log: green-r12-view-tests.log.",
+    "Wider suite tests/apk3d tests/games tests/old-browser tests/host exits 0 with 181 files passed and 1 skipped, and 2833 tests passed and 3 skipped. Log: green-r12-wide-tests.log.",
+    "Type check exits 2 with 51 total diagnostics, the Red baseline, and 0 owned. Log: green-r12-tsc.log.",
+    "Prettier on magic-defense.css exits 0. Prettier on hud.ts exits 1 with the drift the file already had at the phase base 8e5e893d and at HEAD. The added lines add no drift. Log: green-r12-prettier.log.",
+    "QC bot 3D exits 0 at 390x844, 844x390 and 1280x720 with diagnostics none and errors none. Log: green-r12-qc-3d.log.",
+    "QC bot 2D exits 0 at the same three sizes with diagnostics none and errors none. Log: green-r12-qc-2d.log.",
+    "The live HUD trace at 1280x720 has 137 samples through the answer card slide-in. Every sample has app.scrollLeft 0, scrollX 0 and documentElement.scrollLeft 0, and the HUD root stays at [0, 1280]. Log: green-r12-hud-trace.log.",
+    "The live regression probe reports scroll 0 and documentElement.scrollWidth equal to clientWidth at 390x844, 844x390 and 1280x720, with no control, mage or tag collision and PAGE_ERRORS empty. Log: green-r12-live-probe.log.",
+    "The live isolation probe mounts Monster Encounters in the same document with the Magic Defense stylesheet loaded. The Magic Defense layer reads apk3d-layer apk3d-hud md-game with computed overflow hidden. The Monster Encounters layer reads apk3d-layer apk3d-hud with computed overflow visible. The only rule naming the layer class is .apk3d-layer.md-game. Log: green-r12-isolation-probe.log.",
+    "The frames of this round are the 22 views/green-r12-*.png files with views/SHA256-r12.txt. The green-r11 frames and their SHA256 file stay as they were.",
+    "No committed Red test changed. The Phase 1 core and every other game source stayed as they were. The shared kit CSS src/apk3d/hud/hud.css was not touched."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1' (exit 1 before the fix, exit 0 after)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node_modules/.bin/prettier --check src/games/magic-defense/view/hud.ts src/games/magic-defense/view/magic-defense.css' (exit 1, the pre-existing hud.ts drift)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 51 total diagnostics, 0 owned)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node --import tsx scripts/apk3d-shot.ts both --game magic-defense' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node --import tsx scripts/apk3d-shot.ts both --game magic-defense --2d' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/probe-regress-r11.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/probe-hud-trace-r11.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/probe-isolation-r12.mjs' (exit 0)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/magic-defense.css",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-5cfcdac7.log"
+  ],
+  "new_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/probe-isolation-r12.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r12-result.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/green-r12-*.png (22 frames)",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-r12.txt"
+  ],
+  "known_failures": [
+    "The PM report task stays open for the orchestrator, so the role gate reports one incomplete task in Phase 2.",
+    "src/games/magic-defense/view/hud.ts keeps the prettier drift it had before this round."
+  ],
+  "dispositions": {
+    "A-R8-CSS": "FIX",
+    "A-R8-PROBE": "DECLINE"
+  }
+}

@@ -1,0 +1,34 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: sha256sum -c SHA256-green-r24-final.txt exit 0 (six OK); one heavy-run inline 2D rotation probe exit 0 (geometry collected, product failure); git diff --check exit 0; all committed Red tests unchanged.
+files_changed: review-c-17f7297.json, review-c-17f7297.log
+plan_updates: none
+known_failures: C-R24-2D-CANVAS: drawn answers extend beneath the rail at 844x390 and 1280x720; native answers cover the active meaning at 390x844. The badges remain nearest their own missiles. Existing declined items remain debt.
+handoff: Audit fails. The last approved remediation introduces inconsistent canvas and native answer geometry. Ask the owner: How should the phase proceed with C-R24-2D-CANVAS? Options: authorize one bounded Green fix and independent re-review; accept the demonstrated product risk explicitly; stop the phase. The PM-report task remains open separately.
+END_MEASURE_AGENT_RESULT
+
+MECHANICAL_GATE_COMMAND: python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase "Phase 2: Views" --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-17f7297.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-17f7297.log
+MECHANICAL_GATE_EXIT=1
+MECHANICAL_GATE_OUTPUT:
+FAIL: audit status must be pass, got 'fail'; C-R24-2D-CANVAS [Blocker] review-c: src/games/magic-defense/view2d/game.ts:180-193,419-427 stretches a fixed 480x852 buffer to the viewport but Card2D.answerScale still uses a uniform FIT scale (src/apk3d/view2d/card2d.ts:116-128,195-210). At 844x390 the drawn second answer occupies x=436.4..805, while the rail starts at x=472.6. The native second answer occupies x=113.6..209.6. At 1280x720 the drawn second answer reaches x=1198.2 behind the rail, while its native target ends at x=379.7. At 390x844 the native first two answers overlap the active meaning at y=579.8..612.8. The child sees a different choice position on the canvas and on the interactive button. The rail covers rendered choices in landscape. See the verified Green 844x390 and 1280x720 frames and the independent rotation probe. This defect is in the approved remediation's changed geometry, not a new product requirement. Route to Green only after the orchestrator applies the round limit.
+FAIL: current phase still has 1 non-deferred incomplete tasks
+
+HEAD_AFTER_GATE=17f7297ffbfa79117c07d7e60c57f7c243d07e85
+TRACKED_STATUS_AFTER_GATE=clean
+
+Independent probe geometry (CSS px; boxes are left, top, right, bottom):
+320x568: canvas [0,0,320,568], buffer [480,852], rail [0,351.3,320,400.3], paper [6.7,400.3,313.3,561.3], nearest own badge distances [30,30,30].
+844x390: canvas [0,0,844,390], buffer [480,852], rail [472.6,50,838,390], second drawn answer [436.4,292.8,805,312], second native answer [113.6,280.4,209.6,324.4], nearest own badge distances [22,22,22].
+320x568 return: rail [0,347.5,320,396.5], paper [6.7,396.5,313.3,561.3], nearest own badge distances [30,30,30].
+390x844: canvas [0,0,390,844], buffer [480,852], active rail item [6,579.8,384,612.8], first two native answers [19.5,572.5,189.8,616.5] and [198.3,572.5,368.6,616.5], nearest own badge distances [38,38,38].
+844x390 second rotation: same geometry as the first 844x390 sample.
+390x844 return: same geometry as the first 390x844 sample.
+1280x720: canvas [0,0,1280,720], buffer [480,852], rail [716.8,50,1274,720], second drawn answer [639.2,603.6,1198.2,639.1], second native answer [202.5,599.3,379.7,643.3], nearest own badge distances [30,30,30].
+CLEANUP {"renderer":null,"hook":false,"stagePaused":true,"canvasConnected":false,"loopRunning":false}
+PAGE_CLOSED true
+PAGE_ERRORS []
+PROBE_EXIT=0

@@ -1,0 +1,14 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ↓ tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps a non-Magic Defense Card2D game on the canvas answer path
+R26 foreign card {"native":false,"targets":[{"kind":"option","id":"o1","x":130,"y":871},{"kind":"option","id":"o2","x":350,"y":871},{"kind":"option","id":"o3","x":130,"y":921},{"kind":"option","id":"o4","x":350,"y":921}],"widths":[212,212,212,212]}
+
+ ✓ tests/games/magic-defense/views-adversarial-r26.test.ts > keeps a non-Magic Defense Card2D game on the canvas answer path 18209ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  14:39:37
+   Duration  18.87s (tests 98%, import 2%)
+

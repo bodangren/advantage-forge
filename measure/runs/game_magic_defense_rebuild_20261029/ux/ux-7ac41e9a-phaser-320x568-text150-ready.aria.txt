@@ -1,0 +1,12 @@
+- list "☄ Missile":
+  - listitem "หมี": 1 หมี
+  - listitem "เล็ก": 2 เล็ก
+  - listitem "ถือ, จับ":
+    - text: 3 ถือ, จับ
+    - img "☄ Missile": ★
+- button "🔊 Sound": 🔊
+- button "⚡ Storm, Storm charging" [disabled]: ⚡0/100
+- button "📖 Story": 📖
+- button "hold"
+- button "animal"
+- button "hit"

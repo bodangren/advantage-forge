@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "eb3ab812eaccd1b4cab137d02189c86a21ed6314",
+  "audited_head_sha": "eb3ab812eaccd1b4cab137d02189c86a21ed6314",
+  "status": "pass",
+  "summary": "Phase 2 passes at eb3ab812. The test-only correction removes both owned TypeScript errors and preserves all assertions. The previous acceptance evidence carries forward. The PM handoff remains deferred to advantage-pr.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-R26-BACKGROUND-BAND [Nit] review-a: Route to tech debt. The verified green-r26-2d-1024x768.png shows a dark background band behind the right rail. The band does not block the game controls.",
+    "A-R26-SCENE-ORACLE [Nit] review-a: Route to tech debt. views-live-2d-narrowing.test.ts:663-674 compares the full canvas height to the free height in wide layouts, not the actual stage area. The passing wide frames show an adequate scene, but the test does not measure that area.",
+    "A-R26-PROMPT-WRAP [Nit] review-a: Route to tech debt. The verified green-r26-2d-320x568-resized.png, green-r26-2d-1024x768.png, and green-r26-2d-1280x720.png show the prior Thai prompt width outside the resized paper. Card2D.line still wraps at creation time. The chip fix does not change this path, and no regression from 917ee92f is established.",
+    "A-R26-PLAN-WORDING [Nit] review-a: Route to tech debt. plan.md:1620 still names a change from 380 to 480 in index.ts. The next evidence lines correctly describe the 2D-only change.",
+    "A-DELTA-DOC-VERSION [Nit] review-a: Route to tech debt. docs/game-magic-defense-3d.md:85 still names sprite pack version 1.4.1. The release changes the version to 1.4.2 but does not change the Magic Defense background or its path.",
+    "C-R26-PAPER-WIDE [Nit] review-c: Carry forward the paper content reflow debt from review-c-0d71e777.json.",
+    "C-R26-3D-DARK [Nit] review-c: Carry forward the existing 3D dark-rectangle frame debt from review-c-0d71e777.json.",
+    "C-R26-2D-BAND [Nit] review-c: Carry forward the baked-background band debt from review-c-0d71e777.json.",
+    "C-R26-WIDE-SCENE-MEASURE [Nit] review-c: Carry forward the wide scene measurement debt from review-c-0d71e777.json.",
+    "C-DELTA-NETWORK [Nit] review-c: Tech debt only. The two browser smoke files do not assert HTTP response status. The pack parity and budget tests verify the local paths.",
+    "C-DELTA-BOOKCASE-GLB [Nit] review-c: Tech debt only. The release log records the 3D build and 2D render. A separate visual render of the final packed GLB remains unverified.",
+    "ADV-R26-BUSY-BUTTONS [Nit] adversarial-testing: Carry the earlier finding to tech debt. Two native answers can appear enabled during cast feedback. The completed pick closure prevents a second cast.",
+    "ADV-DELTA-CACHE-KEY [Nit] adversarial-testing: ModelLoader.fetchPacks caches by pack id, not version (src/apk3d/stage/loader.ts:60-69). An explicit old-version request after a current-version request returns the current manifest. This implementation predates the delta, and no production caller supplies a version. Route to tech debt, not Green.",
+    "ADV-DELTA-PORT [Nit] adversarial-testing: The separate monorepo branch forge/filled-shelves-sync keeps a matching library-furniture 1.0.1 table and pack. The named apk3d-port ref is absent locally. Keep the planned PM handoff deferred and resolve the target before sync. This is not a Forge runtime defect.",
+    "ADV-DELTA-2D-CACHE [Nit] adversarial-testing: The 2D manifest and sprite retain the v1 URLs by contract. A deployment that serves those URLs as immutable could retain old bytes. No such local cache policy was found. Review the deployment cache policy during the separate port.",
+    "F8 [Nit] ux-browser-review: At 320x568 with a 150% root font, Tab twice while the 3D reader is open focused the underlying meaning rail. Enter did not cast. Route to tech debt: keep keyboard focus within the reader.",
+    "F9 [Nit] ux-browser-review: At 320x568 and 390x844, 2D Sound and Storm controls overlap the wave and heart display. The game remains playable. Route to tech debt: separate the status text and controls."
+  ],
+  "evidence": [
+    "Initial HEAD is eb3ab812eaccd1b4cab137d02189c86a21ed6314 on game-md-views. The tracked tree is clean. Pre-existing untracked run artifacts and Vite caches remain outside the committed source.",
+    "The immutable phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506. Review A, C, adversarial testing and UX browser review all report pass at 0d670aad and their gates exited 0. Review B is not applicable, per test-strategy.md:271.",
+    "The single commit 0d670aad..eb3ab812 is eb3ab812. It changes only tests/games/magic-defense/views-adversarial-r26.test.ts (3 insertions, 2 deletions). Both page.evaluate calls get the CanvasAnswerSample result type. The runtime expressions, target comparisons and all assertions are unchanged. No implementation or plan changed. Apply the test-only exception to all prerequisite results. The earlier test-only commit 7ac41e9a was already covered by the current delta reviews.",
+    "F2 withdrawn: the independent tsc --noEmit command exits 2 with the same 51 baseline diagnostics and zero owned diagnostics. The two prior TS18046 errors at lines 274-275 are absent. The owner fix log also contains 51 diagnostics. Its diagnostic set exactly matches green-r26-tsc.log; the independently observed output matches that set.",
+    "Prettier --check exits 0 on the changed file. The browser test views-adversarial-r26.test.ts passes both cases in 55.09 s; one file, 2 passed, exit 0. The fresh run replaces the prior result for this file.",
+    "Carry forward the 17 unchanged test files and 230 tests from phase-acceptance-0d670aad-r2.json. Together with the fresh file, 18 files and 232 tests pass. This run did not repeat the other 17 files or the QC bot. The exact test-only delta preserves their implementation content and assertions.",
+    "Carry forward all other r2 evidence for plan tasks, acceptance criteria, QC, design, frame hashes, pack callers, and anti-pattern checks. The prior result verifies 44 completed tasks and one deferred:advantage-pr. No framework scope changed. A5: the recorded historical runs remain accurate; the current affected test exits 0 and the type baseline is restored.",
+    "The spec separates local completion and monorepo sync. The PM handoff remains deferred:advantage-pr with recorded exit 65 and no handoff file. The 17 Nit findings from r2 are retained unchanged for the debt registry.",
+    "Final HEAD is eb3ab812eaccd1b4cab137d02189c86a21ed6314. The tracked tree remains clean, git diff --check exits 0, and the process check finds no owned test, browser or Vite process.",
+    "Role gate exit 0: PASS: phase-acceptance gate passed. Final HEAD is eb3ab812 and the tracked tree is clean; no owned process remains."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git branch --show-current; git diff --stat 0d670aad..HEAD; git diff 0d670aad..HEAD -- tests/games/magic-defense/views-adversarial-r26.test.ts; git log --format=%H 0d670aad..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/tsc --noEmit' (exit 2, 51 baseline diagnostics, 0 owned)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node_modules/.bin/prettier --check tests/games/magic-defense/views-adversarial-r26.test.ts' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-r26.test.ts --maxWorkers=1' (exit 0, 2 passed)",
+    "Read adversarial-r26-tsc-fix.log and compare labeled error counts and diagnostic sets with red-views-tsc.log and green-r26-tsc.log; read the four prerequisite SHA fields; git diff --check 0d670aad..HEAD; git rev-parse HEAD; git status --short --untracked-files=no; ps -eo pid,ppid,comm,args (filtered)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role phase-acceptance --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-eb3ab812.json --log-file measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-eb3ab812.log (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-eb3ab812.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-eb3ab812.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 2,
+      "evidence": "Current delta review confirms pack bindings but misses the two new owned type errors at lines 274-275."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 2,
+      "evidence": "Current delta review confirms real browser behavior but misses the new test type errors."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 1,
+      "evidence": "Current adversarial result passes the two runtime cases but fails to detect the new test diagnostics."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Earlier 0d71e777 verdict predates the test commit; its live reflow assertions pass again."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Earlier 0d71e777 verdict predates the test commit; the current live layout and geometry tests pass."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 1,
+      "evidence": "Earlier adversarial result at 7ac41e9a introduced the two type errors in the new test."
+    }
+  ],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The current adversarial browser file passes both tests and the unchanged r2 layout and geometry cases pass."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The type-only diff preserves all live state and geometry assertions in views-adversarial-r26.test.ts; the wide scene oracle remains debt."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 0d670aad..HEAD lists exactly one test file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Fresh type, format and browser results verify the exact correction; the r2 JSON records the other 17 passing files."
+    }
+  ]
+}

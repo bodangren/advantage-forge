@@ -1,0 +1,24 @@
+Green r17 provisional record. Phase 2: Views.
+HEAD at the orchestrator stop: 38976fdd9917d9546272c50269998dffac43c2d8.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+
+Green source edits remain uncommitted.
+The shared rail attaches badges in both renderers.
+Manual scroll persists because active state no longer changes the layout signature.
+The 3D rail reserves a readable active row and a 32 CSS px badge scene.
+The HUD passes the measured rail bottom to the camera.
+Tests and plan.md remain untouched while Red r20 writes in the same worktree.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: pending Red r20 commit and final gates
+files_changed: src/games/magic-defense/view/game.ts; src/games/magic-defense/view/hud.ts; src/games/magic-defense/view/meaning-rail.ts; src/games/magic-defense/view/magic-defense.css
+plan_updates: none; Green has not touched plan.md during the concurrent Red round
+known_failures: final r17 gates, frames, hashes, commits, and role gate remain pending
+handoff: Wait for a test(magic-defense) commit after 38976fdd. Use that full SHA as role_base_sha. Then run the new Red files and all required gates on the uncommitted source. phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+dispositions: A-R16-2D-MARKERS=FIX; A-R16-RAIL-SCROLL=FIX; C-R16-1=FIX; C-R16-2=FIX
+END_MEASURE_AGENT_RESULT

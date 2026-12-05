@@ -1,0 +1,36 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (19 tests | 1 failed) 107099ms
+   × meaning rail 320x480 @ 100% holds every held meaning 46682ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x480 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x480 @ 100% — failures:
+320x480 @ 100%: rail item marker "1" stays outside the rail after scrolling: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100%: rail item marker \"1\" stays outside the rail after scrolling",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  22:52:47
+   Duration  107.59s (tests 100%)
+

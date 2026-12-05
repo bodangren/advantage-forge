@@ -1,0 +1,26 @@
+Red retry log: Option A test-geometry correction for the layout-spec task.
+Role base 764eef63; phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+Committed Red correction in md-views: 09cd9234 (explicit paths only: rail-frame-check.ts, views-rail-frame-unit.test.ts, views-layout-spec.test.ts, plan.md). No src changed; Green's six uncommitted source files untouched (never staged, stashed, reverted, or edited).
+Isolated clean revision for proof and gate: /tmp/md-red-optionA at 84101e2 (parent 764eef63, byte-identical 4 files to 09cd9234, old source, no Green edits).
+
+Correction (test geometry only, no product relaxation): rail-frame-check.ts takes an optional railClip (content box plus computed overflow per axis) and tests the visible portion of each item — raw box intersected with the clipping viewport — against the card, HUD, and mage keep-outs. Whenever clip data is present the helper also requires clipped overflow (never visible) and that each item fits the rail viewport so a scroll can reveal it whole. The rail box itself stays a hard keep-out; scene, mage, count, card-size, badge, active-into-view, and manual-scroll pins do not move. Legacy samplers without clip data keep the strict raw-box behavior (pinned by a unit fixture). Unit fixtures prove: offscreen clipped item accepted, visible overlap fails, unclipped overflow fails, unreachable item fails, legacy strictness stands.
+
+Failing-first proof in the isolated revision (heavy runner, --maxWorkers=1, timeout -k 10 300):
+- unit: exit 0, 10 passed.
+- views-layout-spec.test.ts on old source: exit 1, 2 failed, every failure an AssertionError, zero covers-the-spell-instruction lines. Remaining failures are real product defects: portrait scene share 39-47%, mages behind the HUD, wide rail not a side column with collapsed viewport and badge-own violations, 2D wide rail-box overlap.
+On Green's current uncommitted implementation the corrected spec exits 1 with 1 failed / 1 passed: 3D passes fully; only the legitimate 2D wide rail-box-over-card/answer overlap remains.
+Prettier exit 0 on touched test files; tsc exit 2 with the 51-error baseline and 0 owned.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+commits: 09cd9234
+tests_run: unit exit 0 (10 passed); isolated layout-spec exit 1 (2 failed, AssertionError only); mixed-tree layout-spec exit 1 (1 failed 1 passed, legitimate 2D wide rail defect); prettier exit 0; tsc exit 2 baseline 51 with 0 owned
+files_changed: tests/games/magic-defense/rail-frame-check.ts, tests/games/magic-defense/views-rail-frame-unit.test.ts, tests/games/magic-defense/views-layout-spec.test.ts, measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: noted the Option A contract clarification with proof summary under the layout-spec Green task (no new product decision)
+known_failures: layout-spec 3D and 2D in the isolated revision (scene share, mage/HUD, side-column, badge-own, 2D wide rail-box overlap — all AssertionError); on Green source only the 2D wide rail-box-over-card/answer overlap remains
+handoff: Green retries the layout-spec task on the corrected tests; the only remaining Green-side failure is the legitimate 2D wide rail-box-over-card/answer product defect; keep every committed Red test unchanged; the Phase 1 core stays unchanged; the PM-report task stays [ ]
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: sha256sum -c SHA256-green-r26.txt exit 0, six OK; role-gate exit 1, audit status fail and F1; current-HEAD tests not run because prerequisite HEAD binding failed
+files_changed: phase-acceptance-0d670aad.json; phase-acceptance-0d670aad.log
+plan_updates: none
+known_failures: F1 required prerequisite results target older HEADs; dd84dec6 changes production pack assets and pack-versions.ts; 76a7b547 and 0d670aad change the plan
+handoff: Run applicable Review A/C, adversarial and UX roles on the current HEAD, then rerun acceptance. Review B is not applicable per strategy. Route the listed Nits to tech debt. No product decision is necessary.
+END_MEASURE_AGENT_RESULT
+Final HEAD: 0d670aad51e62e1a7cb9098878183a6981636daa. Tracked tree clean. No matching browser or test process.

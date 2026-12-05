@@ -1,0 +1,46 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial.test.ts (16 tests | 2 failed) 130ms
+   ❯ ADV-V1: the 2D view falls back when the avatar assets are missing (3)
+     × a missing base still reaches the ready state with a fallback actor 12ms
+     × missing sheets resolve to the fallback instead of crashing 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial.test.ts > ADV-V1: the 2D view falls back when the avatar assets are missing > a missing base still reaches the ready state with a fallback actor
+TypeError: Cannot read properties of undefined (reading 'position')
+ ❯ fillGameCanvas src/games/magic-defense/view2d/game.ts:182:17
+    180|     const fillGameCanvas = (): void => {
+    181|       const style = gameCanvas.style;
+    182|       if (style.position === 'absolute' && style.width === '100%' && s…
+       |                 ^
+    183|       style.position = 'absolute';
+    184|       style.left = '0';
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:191:5
+ ❯ mount2dGame tests/games/magic-defense/views-adversarial.test.ts:469:22
+ ❯ tests/games/magic-defense/views-adversarial.test.ts:560:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial.test.ts > ADV-V1: the 2D view falls back when the avatar assets are missing > missing sheets resolve to the fallback instead of crashing
+TypeError: Cannot read properties of undefined (reading 'position')
+ ❯ fillGameCanvas src/games/magic-defense/view2d/game.ts:182:17
+    180|     const fillGameCanvas = (): void => {
+    181|       const style = gameCanvas.style;
+    182|       if (style.position === 'absolute' && style.width === '100%' && s…
+       |                 ^
+    183|       style.position = 'absolute';
+    184|       style.left = '0';
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:191:5
+ ❯ mount2dGame tests/games/magic-defense/views-adversarial.test.ts:469:22
+ ❯ tests/games/magic-defense/views-adversarial.test.ts:573:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  11:44:54
+   Duration  775ms (transform 43%, import 35%, tests 21%, worker 1%)
+

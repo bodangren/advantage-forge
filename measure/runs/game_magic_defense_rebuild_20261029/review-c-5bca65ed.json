@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "5bca65edc7496fd8c011a36215413ea1227e46aa",
+  "role_base_sha": "5bca65edc7496fd8c011a36215413ea1227e46aa",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "5bca65edc7496fd8c011a36215413ea1227e46aa",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "F1-F4 are resolved. F5 and F6 remain open because the 2D controls lack actual accessibility semantics and the 3D labels can enter the card region.",
+  "blocking_findings": [
+    "F5 [Blocker] review-c: The 3D controls now have correct names and a 44 CSS-pixel minimum. The 2D controls still have no accessible button or state. hud2d.ts:176-184 sets a Phaser object name, not a DOM accessibility name; game.ts:79-92 changes only the mute glyph. In the standalone host, main.ts:102 uses Composition3D without minimumTouchTargetPx. The 2D view uses a 44 game-pixel diameter with fitGameSize (game.ts:47,53; projection.ts:57-59; phaser-factory.ts:88-97). The 390x844 portrait image confirms an approximately 36 CSS-pixel icon, below the 44 CSS-pixel minimum. Fix: expose real accessible button semantics and state in the 2D view. Convert the required CSS-pixel size to rendered game pixels or use DOM controls. Verify both phone orientations and keyboard access.",
+    "F6 [Blocker] review-c: The 2D view now wraps and clamps its tags, but the 3D fix clamps only to the full screen, not the scene. hud.ts:94 uses keepX and hud/root.ts:147-153 uses the root width. The rightmost missile is at about x=607 in the 1280-wide scene, as the QC landscape 06-castle-hit.png shows. magic-defense.css:5 permits a tag up to 435 pixels wide, while the card begins near x=748 (hud.css:117-125). A long tag therefore enters the answer card area. At 844x390 the same bounds overlap. Fix: clamp and wrap against the actual free scene rectangle, with a margin from the card. In 2D subtract the extra clamp margins from wrapWidth at game.ts:148, so minX never exceeds maxX at lines 221-224. Test long meanings on both edge castles at the two phone sizes."
+  ],
+  "nonblocking_findings": [
+    "F7 [Nit] review-c: Green's decline is reasonable for this implementation round. The four newly committed frames still show the opening animation, not a stable answer round. The actual landscape frames are 1280x720 and apk3d-shot.ts:762-763 still does not run 844x390 with touch. The Green log's claim of both phone layouts is inaccurate. Fix: let the UX browser auditor capture settled rounds in normal and Helper modes at both phone sizes; correct the evidence description.",
+    "F8 [Nit] review-c: The disabled option now reaches Card2D and cannot be tapped. However, the active label replaces the old scale cue with color alone (view2d/game.ts:108-113), not the claimed non-color cue. White text on the new gold fill also has low contrast. Card2D:185 uses a strikethrough style that Phaser Text does not implement. Fix: add a visible active marker or border shape, use a dark fill with a contrasting frame, and draw a line over the disabled word if parity requires it.",
+    "F9 [Nit] review-c: Green's decline is reasonable for the implementation round, not as an accuracy claim. The design table still lists the old coordinates, ground height, camera height and 45-degree bake at docs/game-magic-defense-3d.md:75-85. The delivered projection is now 12 degrees, 896x522, and the pack is 1.4.1. Fix: record the final values before closeout.",
+    "F10 [Nit] review-c: The 2D replacement actor is now removed but its old Thai label remains during the new throw. view2d/game.ts:146-148 destroys the label only after stage.throwMissile completes; scene2d.ts:243-257 removes the old actor before the glide. Fix: destroy and delete the old label at the replacement boundary, then add the new label when the new missile is held.",
+    "F11 [Nit] review-c: The new minimum-size CSS at view/magic-defense.css:46 is a global .status button rule. It can change unrelated games after this stylesheet loads. Fix: scope this rule to .md-status button."
+  ],
+  "evidence": [
+    "F1 withdrawn: view/game.ts:150-156,204 and view2d/scene2d.ts:243,260-265 remove the old actor before replacing the map entry. Both views remove or replace the old label by the end of the throw.",
+    "F2 withdrawn: view/game.ts:138-143,202-214,251-265 uses explicit flight, held and impact states. view2d/scene2d.ts:256-257,302-317,346-355 adds a missile after flight and only bobs held missiles.",
+    "F3 withdrawn: scene.ts:28-35,51 aligns the castle and avatar positions with GRASS_SURFACE_M. Both new 3D images show the full avatar and castle bases above the grass.",
+    "F4 withdrawn: scripts/apk2d-bake.ts uses 12 degrees for Magic Defense only, projection.gen.ts matches, and both new 2D images show the sunset sun and ridge. The 2D view still reserves a flat orange space for the card, but the selected scene is now visible.",
+    "F5 partially fixed: view/hud.ts:41-56 supplies localized accessible names, mute state and CSS-pixel size in 3D. The 2D view still only sets internal Phaser names. The committed 780x1688 portrait image shows the 2D icons at about 72 image pixels, equivalent to 36 CSS pixels at DPR 2. Source and image evidence agree.",
+    "F6 partially fixed: view2d/game.ts:148,221-224 adds word wrap and horizontal clamp; 3D keepX constrains only the full root. The answer card occupies the right side of the scene in landscape.",
+    "F7 and F9 declines are valid Nit dispositions. Neither item warrants blocking implementation, but the evidence and design records still need correction. F8 is partially fixed as described in the nonblocking findings.",
+    "The four green-r2 PNGs match SHA256-r2.txt. All four were read against the c2 mockup. They show two castles in Helper mode, not four; the spec requires three in normal mode and two in Helper mode. The 3D grass and the 2D sunset have visibly improved.",
+    "The exact diff dc2442fd..HEAD changes both view adapters, shared 2D HUD and card components, the selected background and pack, the QC script, and the relevant tests. The Phase 1 core and driver are unchanged.",
+    "green-ee5c87cf.log records all 25 new Red cases passing. red-5bca65ed.log records the two old assertions reconciled with mutation proof. The independent VIEW_TEST_COMMAND at 5bca65ed passed all 260 tests.",
+    "The F5 and F6 Red tests in views-review.test.ts:279-343 inspect source strings, not actual browser accessibility or measured bounds. They permit the remaining defects. The C-F8 assertion at lines 385-389 permits a color-only active marker.",
+    "The Green QC logs show one wrong cast, one storm and no errors or diagnostics in both renderers. The command uses 390x844 touch portrait and 1280x720 non-touch landscape, not 844x390 touch."
+  ],
+  "commands": [
+    "git rev-parse HEAD (5bca65edc7496fd8c011a36215413ea1227e46aa at start and end)",
+    "git diff --stat dc2442fd..HEAD",
+    "git diff dc2442fd..HEAD -- src/games/magic-defense scripts/apk2d-bake.ts scripts/apk3d-shot.ts src/apk3d/view2d src/apk3d/contracts",
+    "git diff dc2442fd..HEAD -- measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0; 260 tests)",
+    "file measure/runs/game_magic_defense_rebuild_20261029/views/green-r2-*.png",
+    "sha256sum measure/runs/game_magic_defense_rebuild_20261029/views/green-r2-*.png"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-5bca65ed.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-5bca65ed.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F5: 2D accessibility semantics and CSS touch target minimum not satisfied", "F6: 3D label bounds do not exclude the answer card"],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "F1-F4 are fixed, but hud2d.ts:179-181 creates internal object names rather than accessible controls."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 260 tests pass, but views-review.test.ts:310-325 checks source strings rather than accessible buttons and measured CSS target sizes."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff confines implementation to views, pack contracts, QC and shared widget extensions, except the broad status CSS selector."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "All four new frame hashes match, but apk3d-shot.ts:762-763 uses desktop landscape rather than the claimed touch landscape."}
+  ]
+}

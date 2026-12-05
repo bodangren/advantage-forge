@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "role_base_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "7ac41e9a1e478cd9279a522861412b5455b6b711",
+  "status": "pass",
+  "summary": "The r26 cover and portrait reflow pass the exact size boundaries, fast rotations, and casts in progress. The shared canvas-only card path stays unchanged. No defect qualifies for Green.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-R26-BUSY-BUTTONS [Nit] Tech debt only. During a correct cast after portrait resize, two old native answers can appear enabled during feedback (edge-final.log). The completed pick closure prevents a second cast. The same setAnswersPaused and class observer exist at 917ee92f. No cover input or delivered state failure occurs. In a later track, keep native answer buttons disabled until the next card."
+  ],
+  "evidence": [
+    "Pre-adversarial HEAD, role base and both passing review artifacts bind to 0d71e7773e8192fad4994a7566f6ef3eb858fff8. Immutable phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506. Read the phase plan, metadata, spec, strategy, anti-pattern catalog and exact r26 source diff. The exact phase source, script and test diff is in /tmp/opencode/md-r26-phase.diff.",
+    "Only four source paths change since 917ee92f. The role commits only the new Playwright file at 7ac41e9a. No implementation, prior test, core or plan changes. git diff --check on the phase source, tests and scripts exits 0.",
+    "Live boundary case: 800x479 shows the full viewport cover with aria-hidden=false and zero enabled answers. The focused answer moves to the instruction. Five Tab and Enter pairs reach no game control and change no state. 800x480 and a 479x479 square hide the cover and enable three answers. 568x320 to 800x479 to 320x568 restores the exact state. The four rapid viewport writes also restore it.",
+    "Live 320x568 reflow at 150% Thai text: four samples after rotations and both casts show Thai 27 px, three chips inside the canvas, targets 131.75x44 CSS px, pairwise overlap 0 px², and 100% smaller-area match. No prompt, held missile, castle, score or other state changes solely because of a resize.",
+    "An actual wrong answer removes precisely one heart and adds one cast before the cover shows. The missile hit and card replacement finish at 800x479. Every new native answer remains disabled. A pointer tap on a covered answer and Enter do not change state. On portrait resume, the wrong choice stays disabled.",
+    "A correct answer adds one cast and coins and changes the active missile. The test resizes during feedback, then shows the cover while the next round settles. The complete post-cast state stays equal and zero answers are enabled under the cover. The next portrait sample reflows with three enabled answers. No page errors occur.",
+    "Monster Encounters mounts a real canvas-only Card2D at 390x844. Four option widths (212 game px each) and all four target centers stay identical after a live resize to 320x568. NativeAnswers stays false, and the DOM contains no native answers. The other five callers in current source use the default path; only Magic Defense opts in.",
+    "Build-graph search on the existing review-a-0719554 graph resolves Card2D and the existing capture tests. Current source search confirms six Card2D construction sites. No graph utility defect observed; checkpoint no-report-warranted.",
+    "A4: earlier adversarial-a0bc618.json records an all-[~] fixture with phase_counts and jr_green_phase_counts both (2,0,2,2,0). r26 changes no gate code, so this evidence carries. A7 has no applicable banned-term filter in the r26 implementation. A5: the Green r26 narrowing log shows 3 passed, and the per-file summary records all 22 view files exit 0. The new independent browser tests exit 0 separately.",
+    "First test setup used an unreviewed fixture unavailable in the selector. It timed out before mounting. The test switched to the reviewed pip-and-the-red-car fixture and passed. The two final logs record the seeded runs. This is not a product defect.",
+    "The browser tests call the shared browser-teardown helper in finally and its afterEach sweep. Both browser and Vite close in afterAll. The tracked worktree is clean after the explicit-path test commit. No process for this worktree remains in the final ps check.",
+    "Role gate exits 0 with PASS: adversarial-testing gate passed. PROJECT_TESTS overrides the configured grouped suite for this run only. It invokes each new browser case separately through the required heavy-run wrapper. The full grouped project gate did not run due to the absolute load restriction. The current adversarial role does not check the open PM-report task; phase acceptance still does.",
+    "Final ps after the role gate shows no md-views browser, Vite, or Vitest process. The other browser processes belong to advantage-mmorpg and lending-desk. HEAD remains 7ac41e9a and the tracked tree is clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 8e5e893d..HEAD; git diff 8e5e893d..HEAD -- src scripts tests; git show e69e0a82 -- src; git diff --check 8e5e893d..HEAD -- src scripts tests; git diff --name-only 917ee92f..HEAD -- src",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-r26.test.ts --maxWorkers=1 -t \"keeps input off\" --reporter=verbose' (exit 0, 1 passed, 1 skipped; edge-final.log)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-r26.test.ts --maxWorkers=1 -t \"non-Magic Defense\" --reporter=verbose' (exit 0, 1 passed, 1 skipped; foreign-final.log)",
+    "node_modules/.bin/prettier --check tests/games/magic-defense/views-adversarial-r26.test.ts (exit 0); git add tests/games/magic-defense/views-adversarial-r26.test.ts; git commit --only tests/games/magic-defense/views-adversarial-r26.test.ts (7ac41e9a)",
+    "repo-graph search measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554-graph.db Card2D --limit 15; rg new Card2D src/games; git show 917ee92f:src/apk3d/view2d/card2d.ts; git show 917ee92f:src/games/magic-defense/view2d/game.ts; ps -eo pid,ppid,args",
+    "PROJECT_TESTS=<two separate heavy-run invocations of the filtered browser cases, joined with &&> python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role adversarial-testing --track game_magic_defense_rebuild_20261029 --phase \"Phase 2: Views\" --baseline 0d71e7773e8192fad4994a7566f6ef3eb858fff8 --result-file measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777.json --log-file measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777.log (exit 0, bounded role gate; gate.log)"
+  ],
+  "changed_files": [
+    "tests/games/magic-defense/views-adversarial-r26.test.ts",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777-edge-final.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777-edge.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777-edge2.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777-edge3.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777-foreign-final.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777-foreign.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-0d71e777-gate.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The edge-final.log records the exact boundary, correct and wrong casts under the cover, and four overlap-free geometry samples."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The new browser case checks complete core state equality and real native button rectangles while the shared foreign case checks four canvas targets."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 0d71e777..7ac41e9a lists only the new test file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The two final logs record real Chromium samples and pass counts; the previous Green logs supply the broader regression record."
+    }
+  ]
+}

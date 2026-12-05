@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "audited_head_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "role_base_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "status": "fail",
+  "summary": "The 3D tag placement covers a held Thai meaning at 150% label text size after rotation to 480x320. Other sampled states and the selected suite pass. The follow-up confirms the same text overlap at the stated device floor of 568x320 at 150% text size.",
+  "blocking_findings": [
+    "ADV-V11 [Blocker] adversarial-testing: At 480x320 after rotation with three held labels and 150% label text size, the active tag covers the end of another Thai meaning. With raw seed 14, Helper off, pip-and-the-red-car and eight correct casts, the long tag is x=14.16..240.16, y=69.95..115.00. Its last text range is x=191.16..225.16, y=75.95..107.95. The later active tag is x=189.50..290.50, y=69.95..135.00. All four sampled frames overlap. The placement search in src/games/magic-defense/view/hud.ts:226-252 can fall back without preserving a readable tag. This is not the declined status overflow or blank card overlap. | Device-floor follow-up: at 568x320 and 150% label text size, all eight frames show the active tag covering a 34x32 CSS px text range (1088 px²); tag overlap is 50.66x45.05 CSS px. The defect meets the supplied blocker threshold."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The role base and pre-adversarial HEAD match 5188cb3c1636f1b57b1149a3c461e9b30a752d99. Both review artifacts pass at that HEAD.",
+    "The exact phase diff is recorded; the core, driver, QC bot, shared battle and shared HUD CSS have no phase diff.",
+    "The all-in-progress fixture produces (2,0,2,2,0) in both phase count functions; no vacuous pass.",
+    "The new Thai regression proves horizontal bounds and horizontal fresh equality. A-R12-TEST and the previous declined items are not reopened.",
+    "The current QC logs report no errors or diagnostics in either renderer across three orientations. These are cited records, not independent reruns.",
+    "The independent selected VIEW_TEST_COMMAND exits 0: 17 files and 327 tests pass in 473.50 seconds. ADV-V7 and the three Thai resize tests pass.",
+    "Independent browser probe: after eight correct casts, all three expected held tags are present. Eight rapid viewport changes ending at 390x844 preserve casts=8 and ten clean frames.",
+    "At base, 125% and 150% tag text sizes, four frames per viewport were sampled. All samples pass except 150% at 480x320, where every sample has two colliding tags and the active tag covers the last Thai word range. The 150% sample passes again after rotation back.",
+    "Chromium CDP measured 109 layouts, 109 style recalculations, 5.236 ms total layout and 3.132 ms style work across 109 stage frames. All frames have 27 projections (three tag centers plus 24 mage corners). This shows one layout per frame, not repeated reflows per mage. Stage time advances 1.8166 s.",
+    "During reader pause and eight viewport changes, casts remain 8 and no answers are enabled. The three held tags return cleanly after close. Wrong feedback during the same resize sequence increments casts exactly once (8 to 9) and changes castles from [3,3,3] to [3,2,3].",
+    "The storm reaches 100 mana through ten right answers, then eight viewport changes during the storm restore castles to [3,3,3], reset mana to 0, keep m-11 and m-12, and leave two clean tags.",
+    "Two 3D destroy/remount cycles keep one resize listener and one pending rAF. Lobby updaters remain 3 and game updaters remain 2. All tags disappear on destroy. Helper on holds two tags, Helper off three.",
+    "The real flat toggle switches to Phaser after resize with three native answers and casts=0. Double Enter produces one cast. Switching back starts a new 3D run and three tags. The one additional resize listener after the 2D route is the known ADV-V10 debt, not a 3D leak. No page errors; browser and server closed.",
+    "Build-graph scan at current HEAD: 121 nodes and 162 edges; inspected MagicHud. Direct source identifies its caller. The wrapper waits for another project before the scan succeeds.",
+    "All 11 r14 frame hashes match. Review C at the same HEAD records actual avatar fallback in both renderers and foreign layer isolation; the selected suite independently passes the associated regressions.",
+    "Late-finding rule: ADV-V11 gives a wrong visible result in a delivered file and concerns the changed tag placement. A fix round is subject to the orchestrator round limit. Do not reopen the declined items.",
+    "The durable live regression fails on exactly one assertion: the Thai meaning is covered by the active tag. The seed, all eight cast counts, the three tag labels, and the page load pass. Exit 1, duration 45.85 s.",
+    "The test-only commit 18421067d2bff1681f7f3a77d57fa89faa99ccfc adds views-adversarial-tag-overlap.test.ts. The audited product HEAD remains 5188cb3c; the tracked worktree is clean.",
+    "Frame CPU duration in the observed Chromium run: median 5.7 ms, p95 8.7 ms, max 9.4 ms. Mean layout time is 0.048 ms per frame. These are measurements on this host, not a device-floor benchmark.",
+    "The exact failed text range is x=191.16..225.16, fully inside the horizontally overlapping active tag interval x=189.50..290.50; the active tag has a 95% opaque background in magic-defense.css:29-32. The failure is more than a blank panel collision.",
+    "A7 does not apply to a changed filter: the architecture test uses TypeScript import declarations and has no English exclusion filter. A5 is satisfied for the selected-suite claim by the independent exit 0 before adding the failing test.",
+    "The live sample includes 91 frame observations and 267 tag observations; eight tag observations fail, all in the four 150%-text 480x320 frames.",
+    "The Helper toggle is a selector option, so the probe changes it between runs and resizes before remount. It does not simulate a nonexistent live Helper toggle.",
+    "Worktree and branch inspection: game-md-views stays active for the orchestrator. The release, shelf-sync, blender-trial, sprouts-cast, sprouts-redesign, teaser-live and wip/oct-skill-docs branches or worktrees remain untouched for their owners. No branch deletion or merge is in this role scope.",
+    "The adversarial role gate exits 1. It rejects the fail verdict and PROJECT_TESTS exits 1 with exactly ADV-V11. The final selected suite has 327 passing tests and one expected failing test. Duration 534.93 seconds.",
+    "The open PM-report task is still present. The adversarial role gate does not check phase task counts; it reports the audit status and selected test failure instead.",
+    "Final HEAD remains 18421067d2bff1681f7f3a77d57fa89faa99ccfc, with no tracked edits. The test-only commit leaves reviewed product source at 5188cb3c.",
+    "Device-floor follow-up on 18421067 with product source unchanged from 5188cb3c. The probe uses seed 7, Helper off, pip-and-the-red-car and eight correct casts. Each case rotates from its corresponding portrait viewport and samples eight settled frames. The same three held meanings and active meaning are verified.",
+    "Device-floor follow-up: 568x320 at 100%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 568x320 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 568x320 at 150%: tag overlap 50.66x45.05 CSS px; covered text range 34.00x32.00 CSS px; 8/8 frames with text overlap.",
+    "Device-floor follow-up: 640x360 at 100%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 640x360 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 640x360 at 150%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 667x375 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 667x375 at 150%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 480x320 at 100%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Device-floor follow-up: 480x320 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.",
+    "Follow-up verdict: BLOCKER under the supplied threshold because the 568x320 case at 150% covers a held text range. The active tag box is [233.50,65.875,334.50,130.921875] and the long tag box is [58.15625,65.875,284.15625,110.921875]. All ten cases completed with no page errors. Browser and server closed; no source or test edits and no new commit."
+  ],
+  "commands": [
+    "git diff 8e5e893d..5188cb3c; git diff --check 564bbe6a..5188cb3c -- src tests",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0, 327 passed)",
+    "Heavy runner: timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-probe.mjs (exit 0; measured geometry defect, no page errors)",
+    "Heavy runner: build-graph scan src/games/magic-defense and inspect MagicHud (exit 0)",
+    "sha256sum -c SHA256-r14.txt (11 OK)",
+    "Heavy runner: timeout -k 30 240 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts --maxWorkers=1 (exit 1, one expected assertion failure)",
+    "Role gate: HEAVY_MIN_AVAIL_MB=1500 PROJECT_TESTS=<VIEW_TEST_COMMAND without wrapper> python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role adversarial-testing --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase \"Phase 2: Views\" --baseline 5188cb3c1636f1b57b1149a3c461e9b30a752d99 --result-file measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3.json --log-file measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh (exit 1: fail verdict and 1 failed, 327 passed)",
+    "git worktree list; git branch -a; git show --stat 18421067; git diff --exit-code 5188cb3c..HEAD -- src; git diff --check 5188cb3c..HEAD -- tests (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-device-floor.mjs' (exit 0; 10 cases, 80 frames; one case overlaps)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-phase.diff",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-all-in-progress.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-vitest.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-probe.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-graph.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-graph.db",
+    "tests/games/magic-defense/views-adversarial-tag-overlap.test.ts",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-overlap-test.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-role-gate.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-device-floor.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-device-floor.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "ADV-V11: The later active meaning covers part of the held Thai meaning at 150% label text size in 480x320 landscape. The same defect occurs at 568x320 and 150% in eight of eight sampled frames."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The independent probe passes the main resize paths but reports four frames with overlapping Thai text at 150% at 480x320."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The new real Chromium regression fails the text-range overlap assertion; all 327 pre-existing selected tests pass."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The only role commit is test-only 18421067; the Phase 1 and shared battle source diff is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The stable live geometry, deterministic failing test, per-frame instrumentation, and exact selected-suite exit code support the finding."
+    }
+  ]
+}

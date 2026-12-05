@@ -1,0 +1,105 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts
+DIAG beforeAll start 1795924538824
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts
+DIAG beforeAll end 1795924539014
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG it start scene share three crowded keeps the scene and drops badges 1795924539016
+DIAG mountFreshPage start three crowded false 1795924539016
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG mountFreshPage end three crowded false 1795924561679
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG runCombo start 320x480 @ 150% three crowded Helper off 1795924561791
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG runCombo end 320x480 @ 150% three crowded Helper off 0 1795924565462
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG runCombo start 360x640 @ 150% three crowded Helper off 1795924565462
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG runCombo end 360x640 @ 150% three crowded Helper off 0 1795924568948
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG runRemoval start three crowded Helper off badge removal 1795924568948
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG runRemoval end three crowded Helper off badge removal 0 1795924577101
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges
+DIAG afterEach start 0 1795924577107
+DIAG afterEach end 1795924577107
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded Helper on keeps the scene at 320x480 @ 150%
+DIAG it start scene share three crowded Helper on keeps the scene at 320x480 @ 150% 1795924577108
+DIAG mountFreshPage start three crowded true 1795924577108
+
+ ✓ tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded keeps the scene and drops badges 38093ms
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded Helper on keeps the scene at 320x480 @ 150%
+DIAG mountFreshPage end three crowded true 1795924597545
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded Helper on keeps the scene at 320x480 @ 150%
+DIAG runCombo start 320x480 @ 150% three crowded Helper on 1795924597645
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded Helper on keeps the scene at 320x480 @ 150%
+DIAG runCombo end 320x480 @ 150% three crowded Helper on 0 1795924601161
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded Helper on keeps the scene at 320x480 @ 150%
+DIAG afterEach start 0 1795924601168
+DIAG afterEach end 1795924601168
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three seed-7 keeps the scene at 390x844 @ 100%
+DIAG it start scene share three seed-7 keeps the scene at 390x844 @ 100% 1795924601169
+DIAG mountFreshPage start three seed7 false 1795924601169
+
+ ✓ tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three crowded Helper on keeps the scene at 320x480 @ 150% 24061ms
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three seed-7 keeps the scene at 390x844 @ 100%
+DIAG mountFreshPage end three seed7 false 1795924624431
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three seed-7 keeps the scene at 390x844 @ 100%
+DIAG runCombo start 390x844 @ 100% three longest Helper off 1795924705050
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three seed-7 keeps the scene at 390x844 @ 100%
+DIAG runCombo end 390x844 @ 100% three longest Helper off 0 1795924708786
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three seed-7 keeps the scene at 390x844 @ 100%
+DIAG afterEach start 0 1795924708790
+DIAG afterEach end 1795924708790
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges
+DIAG it start scene share two crowded keeps the scene and drops badges 1795924708790
+DIAG mountFreshPage start phaser crowded false 1795924708790
+
+ ✓ tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share three seed-7 keeps the scene at 390x844 @ 100% 107622ms
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges
+DIAG mountFreshPage end phaser crowded false 1795924725192
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges
+DIAG runCombo start 320x480 @ 150% phaser crowded Helper off 1795924725458
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges
+DIAG runCombo end 320x480 @ 150% phaser crowded Helper off 0 1795924727707
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges
+DIAG runRemoval start phaser crowded Helper off badge removal 1795924727707
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges
+DIAG runRemoval end phaser crowded Helper off badge removal 0 1795924732559
+
+stderr | tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges
+DIAG afterEach start 0 1795924732563
+DIAG afterEach end 1795924732563
+
+ ✓ tests/games/magic-defense/views-rail-scene-diagnostic.test.ts > scene share two crowded keeps the scene and drops badges 23773ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:55:38
+   Duration  194.23s (tests 100%)
+

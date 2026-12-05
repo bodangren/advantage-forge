@@ -1,0 +1,62 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-overlay.test.ts (9 tests | 3 failed) 13ms
+   ❯ review C F15: game-level pause suppresses the 2D controls (5)
+     × game pause (not scene pause) disables the controls; resume restores them 6ms
+     × scene pause still suppresses the controls (existing path kept) 1ms
+     × shutdown disconnects the game-level listeners 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-overlay.test.ts > review C F15: game-level pause suppresses the 2D controls > game pause (not scene pause) disables the controls; resume restores them
+TypeError: canvasParent.getBoundingClientRect is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:110:39
+    108|      */
+    109|     const resizeCanvas = (): CanvasGeometry => {
+    110|       const parentRect = canvasParent.getBoundingClientRect();
+       |                                       ^
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:132:5
+ ❯ mount2d tests/games/magic-defense/views-overlay.test.ts:336:22
+ ❯ tests/games/magic-defense/views-overlay.test.ts:386:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/magic-defense/views-overlay.test.ts > review C F15: game-level pause suppresses the 2D controls > scene pause still suppresses the controls (existing path kept)
+TypeError: canvasParent.getBoundingClientRect is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:110:39
+    108|      */
+    109|     const resizeCanvas = (): CanvasGeometry => {
+    110|       const parentRect = canvasParent.getBoundingClientRect();
+       |                                       ^
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:132:5
+ ❯ mount2d tests/games/magic-defense/views-overlay.test.ts:336:22
+ ❯ tests/games/magic-defense/views-overlay.test.ts:411:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/magic-defense/views-overlay.test.ts > review C F15: game-level pause suppresses the 2D controls > shutdown disconnects the game-level listeners
+TypeError: canvasParent.getBoundingClientRect is not a function
+ ❯ resizeCanvas src/games/magic-defense/view2d/game.ts:110:39
+    108|      */
+    109|     const resizeCanvas = (): CanvasGeometry => {
+    110|       const parentRect = canvasParent.getBoundingClientRect();
+       |                                       ^
+    111|       const width = Math.max(1, Math.round(parentRect.width || scene.s…
+    112|       const height = Math.max(1, Math.round(parentRect.height || scene…
+ ❯ Proxy.create src/games/magic-defense/view2d/game.ts:132:5
+ ❯ mount2d tests/games/magic-defense/views-overlay.test.ts:336:22
+ ❯ tests/games/magic-defense/views-overlay.test.ts:425:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed (9)
+   Start at  16:12:11
+   Duration  497ms (transform 56%, import 39%, tests 3%, worker 1%)
+

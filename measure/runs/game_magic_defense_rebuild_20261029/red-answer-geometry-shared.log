@@ -1,0 +1,128 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps drawn answers and native buttons on one coordinate space through rotation
+LIVE_ANSWER_GEOMETRY first mount 390x844 crowded longest 2D answers {"viewport":{"width":390,"height":844},"canvas":{"left":0,"top":0,"right":390,"bottom":844},"rendering":{"width":480,"height":960,"bufferWidth":480,"bufferHeight":960},"aspectDrift":0.07582938388625593,"chips":[{"id":"0","box":{"left":19.5,"top":726.9355769230768,"right":190.75,"bottom":763.8605769230769}},{"id":"1","box":{"left":199.25000000000003,"top":726.9355769230768,"right":370.5,"bottom":763.8605769230769}},{"id":"2","box":{"left":19.5,"top":783.7432692307691,"right":190.75,"bottom":820.668269230769}}],"buttons":[{"id":"0","box":{"left":19.5,"top":666.875,"right":190.75,"bottom":710.875}},{"id":"1","box":{"left":199.25,"top":666.875,"right":370.5,"bottom":710.875}},{"id":"2","box":{"left":19.5,"top":719.375,"right":190.75,"bottom":763.375}}],"rail":{"left":0,"top":558.96875,"right":390,"bottom":616.96875},"items":[{"key":"m-9","active":true,"box":{"left":6,"top":564.96875,"right":384,"bottom":606.96875}},{"key":"m-11","active":false,"box":{"left":6,"top":610.96875,"right":384,"bottom":636.96875}},{"key":"m-12","active":false,"box":{"left":6,"top":640.96875,"right":384,"bottom":666.96875}}]}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps drawn answers and native buttons on one coordinate space through rotation
+LIVE_ANSWER_GEOMETRY 390x844 -> 844x390 crowded longest 2D answers {"viewport":{"width":844,"height":390},"canvas":{"left":0,"top":0,"right":844,"bottom":390},"rendering":{"width":480,"height":960,"bufferWidth":480,"bufferHeight":960},"aspectDrift":3.328205128205128,"chips":[{"id":"0","box":{"left":35.166666666666664,"top":294.40625,"right":405.7692307692308,"bottom":311.46875}},{"id":"1","box":{"left":442.55897435897435,"top":294.40625,"right":813.1615384615384,"bottom":311.46875}},{"id":"2","box":{"left":35.166666666666664,"top":346.90625,"right":405.7692307692308,"bottom":363.96875}}],"buttons":[{"id":"0","box":{"left":8.125,"top":280.9375,"right":93.75,"bottom":324.9375}},{"id":"1","box":{"left":102.25,"top":280.9375,"right":187.875,"bottom":324.9375}},{"id":"2","box":{"left":8.125,"top":333.4375,"right":93.75,"bottom":377.4375}}],"rail":{"left":472.625,"top":50,"right":837.984375,"bottom":390},"items":[{"key":"m-9","active":true,"box":{"left":478.625,"top":56,"right":831.984375,"bottom":98}},{"key":"m-11","active":false,"box":{"left":478.625,"top":102,"right":831.984375,"bottom":128}},{"key":"m-12","active":false,"box":{"left":478.625,"top":132,"right":831.984375,"bottom":158}}]}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps drawn answers and native buttons on one coordinate space through rotation
+LIVE_ANSWER_GEOMETRY 844x390 -> 1280x720 crowded longest 2D answers {"viewport":{"width":1280,"height":720},"canvas":{"left":0,"top":0,"right":1280,"bottom":720},"rendering":{"width":480,"height":960,"bufferWidth":480,"bufferHeight":960},"aspectDrift":2.5555555555555554,"chips":[{"id":"0","box":{"left":53.33333333333337,"top":606.5576923076924,"right":615.3846153846154,"bottom":638.0576923076924}},{"id":"1","box":{"left":645.6068376068376,"top":606.5576923076924,"right":1207.6581196581196,"bottom":638.0576923076924}},{"id":"2","box":{"left":53.33333333333337,"top":659.0576923076924,"right":615.3846153846154,"bottom":690.5576923076924}}],"buttons":[{"id":"0","box":{"left":15,"top":600.296875,"right":173.0625,"bottom":644.296875}},{"id":"1","box":{"left":181.5625,"top":600.296875,"right":339.625,"bottom":644.296875}},{"id":"2","box":{"left":15,"top":652.796875,"right":173.0625,"bottom":696.796875}}],"rail":{"left":716.796875,"top":50,"right":1273.984375,"bottom":720},"items":[{"key":"m-9","active":true,"box":{"left":722.796875,"top":56,"right":1267.984375,"bottom":82}},{"key":"m-11","active":false,"box":{"left":722.796875,"top":86,"right":1267.984375,"bottom":112}},{"key":"m-12","active":false,"box":{"left":722.796875,"top":116,"right":1267.984375,"bottom":142}}]}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY fresh mount 320x568 opening 2D answers {"viewport":{"width":320,"height":568},"canvas":{"left":0,"top":0,"right":320,"bottom":568},"rendering":{"width":480,"height":852,"bufferWidth":480,"bufferHeight":852},"aspectDrift":0,"chips":[{"id":"0","box":{"left":16,"top":464.3333333333333,"right":155.75,"bottom":492.3333333333333}},{"id":"1","box":{"left":164.25000000000003,"top":464.3333333333333,"right":304,"bottom":492.3333333333333}},{"id":"2","box":{"left":16,"top":516.8333333333333,"right":155.75,"bottom":544.8333333333333}}],"buttons":[{"id":"0","box":{"left":16,"top":456.328125,"right":155.75,"bottom":500.328125}},{"id":"1","box":{"left":164.25,"top":456.328125,"right":304,"bottom":500.328125}},{"id":"2","box":{"left":16,"top":508.828125,"right":155.75,"bottom":552.828125}}],"rail":{"left":0,"top":358.328125,"right":320,"bottom":400.328125},"items":[{"key":"m-1","active":false,"box":{"left":6,"top":342.328125,"right":314,"bottom":368.328125}},{"key":"m-2","active":true,"box":{"left":6,"top":372.328125,"right":314,"bottom":398.328125}},{"key":"m-3","active":false,"box":{"left":6,"top":402.328125,"right":314,"bottom":428.328125}}]}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY fresh mount 844x390 opening 2D answers {"viewport":{"width":844,"height":390},"canvas":{"left":0,"top":0,"right":844,"bottom":390},"rendering":{"width":998,"height":480,"bufferWidth":998,"bufferHeight":480},"aspectDrift":0.04085093263449973,"chips":[{"id":"0","box":{"left":16.91382765531062,"top":268.875,"right":106.36195467858795,"bottom":320.875}},{"id":"1","box":{"left":115.20918760598119,"top":277.8125,"right":204.6573146292585,"bottom":311.9375}},{"id":"2","box":{"left":16.91382765531062,"top":334.3125,"right":106.36195467858795,"bottom":368.4375}}],"buttons":[{"id":"0","box":{"left":16.25,"top":268.875,"right":102.1875,"bottom":320.875}},{"id":"1","box":{"left":110.6875,"top":272.875,"right":196.625,"bottom":316.875}},{"id":"2","box":{"left":16.25,"top":329.375,"right":102.1875,"bottom":373.375}}],"rail":{"left":472.625,"top":50,"right":837.984375,"bottom":390},"items":[{"key":"m-1","active":false,"box":{"left":478.625,"top":56,"right":831.984375,"bottom":82}},{"key":"m-2","active":true,"box":{"left":478.625,"top":86,"right":831.984375,"bottom":112}},{"key":"m-3","active":false,"box":{"left":478.625,"top":116,"right":831.984375,"bottom":142}}]}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY fresh mount 1280x720 opening 2D answers {"viewport":{"width":1280,"height":720},"canvas":{"left":0,"top":0,"right":1280,"bottom":720},"rendering":{"width":853,"height":480,"bufferWidth":853,"bufferHeight":480},"aspectDrift":0.00039077764751849805,"chips":[{"id":"0","box":{"left":30.011723329425546,"top":525.5,"right":192.32512700273543,"bottom":621.5}},{"id":"1","box":{"left":200.82844861273932,"top":542,"right":363.14185228604924,"bottom":605}},{"id":"2","box":{"left":30.011723329425546,"top":630,"right":192.32512700273543,"bottom":693}}],"buttons":[{"id":"0","box":{"left":30,"top":525.5,"right":192.25,"bottom":621.5}},{"id":"1","box":{"left":200.75,"top":542,"right":363,"bottom":605}},{"id":"2","box":{"left":30,"top":630,"right":192.25,"bottom":693}}],"rail":{"left":716.796875,"top":50,"right":1273.984375,"bottom":720},"items":[{"key":"m-1","active":false,"box":{"left":722.796875,"top":56,"right":1267.984375,"bottom":82}},{"key":"m-2","active":true,"box":{"left":722.796875,"top":86,"right":1267.984375,"bottom":112}},{"key":"m-3","active":false,"box":{"left":722.796875,"top":116,"right":1267.984375,"bottom":142}}]}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY 320x568 -> 844x390 opening 2D answers {"viewport":{"width":844,"height":390},"canvas":{"left":0,"top":0,"right":844,"bottom":390},"rendering":{"width":480,"height":852,"bufferWidth":480,"bufferHeight":852},"aspectDrift":2.8412820512820507,"chips":[{"id":"0","box":{"left":35.166666666666664,"top":292.80985915492954,"right":403.7572916666667,"bottom":312.0352112676056}},{"id":"1","box":{"left":436.408189102564,"top":292.80985915492954,"right":804.998814102564,"bottom":312.0352112676056}},{"id":"2","box":{"left":35.166666666666664,"top":345.30985915492954,"right":403.7572916666667,"bottom":364.5352112676056}}],"buttons":[{"id":"0","box":{"left":9.140625,"top":280.421875,"right":105.09375,"bottom":324.421875}},{"id":"1","box":{"left":113.609375,"top":280.421875,"right":209.5625,"bottom":324.421875}},{"id":"2","box":{"left":9.140625,"top":332.921875,"right":105.09375,"bottom":376.921875}}],"rail":{"left":472.625,"top":50,"right":837.984375,"bottom":390},"items":[{"key":"m-1","active":false,"box":{"left":478.625,"top":56,"right":831.984375,"bottom":82}},{"key":"m-2","active":true,"box":{"left":478.625,"top":86,"right":831.984375,"bottom":112}},{"key":"m-3","active":false,"box":{"left":478.625,"top":116,"right":831.984375,"bottom":142}}]}
+
+ ❯ tests/games/magic-defense/views-live-2d-answer-geometry.test.ts (2 tests | 2 failed) 132652ms
+   × keeps drawn answers and native buttons on one coordinate space through rotation 57529ms
+   × keeps the canvas aspect and the answer overlay on fresh mounts 74821ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps drawn answers and native buttons on one coordinate space through rotation
+AssertionError: drawn answers and native buttons share one coordinate space — failures:
+first mount 390x844 crowded longest 2D answers: the Phaser canvas is stretched (aspect drift 7.58%, over the 1% limit)
+first mount 390x844 crowded longest 2D answers: native button 0 centre (105.1,688.9) sits outside its drawn chip [19.5..190.8, 726.9..763.9]
+first mount 390x844 crowded longest 2D answers: native button 0 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)
+first mount 390x844 crowded longest 2D answers: native button 1 centre (284.9,688.9) sits outside its drawn chip [199.3..370.5, 726.9..763.9]
+first mount 390x844 crowded longest 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)
+first mount 390x844 crowded longest 2D answers: native button 2 centre (105.1,741.4) sits outside its drawn chip [19.5..190.8, 783.7..820.7]
+first mount 390x844 crowded longest 2D answers: native button 2 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)
+390x844 -> 844x390 crowded longest 2D answers: the Phaser canvas is stretched (aspect drift 332.82%, over the 1% limit)
+390x844 -> 844x390 crowded longest 2D answers: drawn answer 1 overlaps the rail by 5810.4 CSS px^2 (limit 0)
+390x844 -> 844x390 crowded longest 2D answers: native button 0 overlaps its drawn chip by 26.5% of the smaller area (limit 70%)
+390x844 -> 844x390 crowded longest 2D answers: native button 1 centre (145.1,302.9) sits outside its drawn chip [442.6..813.2, 294.4..311.5]
+390x844 -> 844x390 crowded longest 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)
+390x844 -> 844x390 crowded longest 2D answers: native button 2 overlaps its drawn chip by 26.5% of the smaller area (limit 70%)
+844x390 -> 1280x720 crowded longest 2D answers: the Phaser canvas is stretched (aspect drift 255.56%, over the 1% limit)
+844x390 -> 1280x720 crowded longest 2D answers: drawn answer 1 overlaps the rail by 15462.1 CSS px^2 (limit 0)
+844x390 -> 1280x720 crowded longest 2D answers: native button 0 overlaps its drawn chip by 54.2% of the smaller area (limit 70%)
+844x390 -> 1280x720 crowded longest 2D answers: native button 1 centre (260.6,622.3) sits outside its drawn chip [645.6..1207.7, 606.6..638.1]
+844x390 -> 1280x720 crowded longest 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)
+844x390 -> 1280x720 crowded longest 2D answers: native button 2 overlaps its drawn chip by 54.2% of the smaller area (limit 70%): expected [ …(19) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "first mount 390x844 crowded longest 2D answers: the Phaser canvas is stretched (aspect drift 7.58%, over the 1% limit)",
++   "first mount 390x844 crowded longest 2D answers: native button 0 centre (105.1,688.9) sits outside its drawn chip [19.5..190.8, 726.9..763.9]",
++   "first mount 390x844 crowded longest 2D answers: native button 0 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)",
++   "first mount 390x844 crowded longest 2D answers: native button 1 centre (284.9,688.9) sits outside its drawn chip [199.3..370.5, 726.9..763.9]",
++   "first mount 390x844 crowded longest 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)",
++   "first mount 390x844 crowded longest 2D answers: native button 2 centre (105.1,741.4) sits outside its drawn chip [19.5..190.8, 783.7..820.7]",
++   "first mount 390x844 crowded longest 2D answers: native button 2 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)",
++   "390x844 -> 844x390 crowded longest 2D answers: the Phaser canvas is stretched (aspect drift 332.82%, over the 1% limit)",
++   "390x844 -> 844x390 crowded longest 2D answers: drawn answer 1 overlaps the rail by 5810.4 CSS px^2 (limit 0)",
++   "390x844 -> 844x390 crowded longest 2D answers: native button 0 overlaps its drawn chip by 26.5% of the smaller area (limit 70%)",
++   "390x844 -> 844x390 crowded longest 2D answers: native button 1 centre (145.1,302.9) sits outside its drawn chip [442.6..813.2, 294.4..311.5]",
++   "390x844 -> 844x390 crowded longest 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)",
++   "390x844 -> 844x390 crowded longest 2D answers: native button 2 overlaps its drawn chip by 26.5% of the smaller area (limit 70%)",
++   "844x390 -> 1280x720 crowded longest 2D answers: the Phaser canvas is stretched (aspect drift 255.56%, over the 1% limit)",
++   "844x390 -> 1280x720 crowded longest 2D answers: drawn answer 1 overlaps the rail by 15462.1 CSS px^2 (limit 0)",
++   "844x390 -> 1280x720 crowded longest 2D answers: native button 0 overlaps its drawn chip by 54.2% of the smaller area (limit 70%)",
++   "844x390 -> 1280x720 crowded longest 2D answers: native button 1 centre (260.6,622.3) sits outside its drawn chip [645.6..1207.7, 606.6..638.1]",
++   "844x390 -> 1280x720 crowded longest 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)",
++   "844x390 -> 1280x720 crowded longest 2D answers: native button 2 overlaps its drawn chip by 54.2% of the smaller area (limit 70%)",
++ ]
+
+ ❯ tests/games/magic-defense/views-live-2d-answer-geometry.test.ts:569:5
+    567|     failures,
+    568|     `drawn answers and native buttons share one coordinate space — fai…
+    569|   ).toEqual([]);
+       |     ^
+    570| }, 280_000);
+    571|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+AssertionError: fresh mounts keep aspect and overlay — failures:
+fresh mount 844x390 opening 2D answers: the Phaser canvas is stretched (aspect drift 4.09%, over the 1% limit)
+320x568 -> 844x390 opening 2D answers: the Phaser canvas is stretched (aspect drift 284.13%, over the 1% limit)
+320x568 -> 844x390 opening 2D answers: drawn answer 1 overlaps the rail by 6390.0 CSS px^2 (limit 0)
+320x568 -> 844x390 opening 2D answers: native button 0 overlaps its drawn chip by 31.8% of the smaller area (limit 70%)
+320x568 -> 844x390 opening 2D answers: native button 1 centre (161.6,302.4) sits outside its drawn chip [436.4..805.0, 292.8..312.0]
+320x568 -> 844x390 opening 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)
+320x568 -> 844x390 opening 2D answers: native button 2 overlaps its drawn chip by 31.8% of the smaller area (limit 70%): expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fresh mount 844x390 opening 2D answers: the Phaser canvas is stretched (aspect drift 4.09%, over the 1% limit)",
++   "320x568 -> 844x390 opening 2D answers: the Phaser canvas is stretched (aspect drift 284.13%, over the 1% limit)",
++   "320x568 -> 844x390 opening 2D answers: drawn answer 1 overlaps the rail by 6390.0 CSS px^2 (limit 0)",
++   "320x568 -> 844x390 opening 2D answers: native button 0 overlaps its drawn chip by 31.8% of the smaller area (limit 70%)",
++   "320x568 -> 844x390 opening 2D answers: native button 1 centre (161.6,302.4) sits outside its drawn chip [436.4..805.0, 292.8..312.0]",
++   "320x568 -> 844x390 opening 2D answers: native button 1 overlaps its drawn chip by 0.0% of the smaller area (limit 70%)",
++   "320x568 -> 844x390 opening 2D answers: native button 2 overlaps its drawn chip by 31.8% of the smaller area (limit 70%)",
++ ]
+
+ ❯ tests/games/magic-defense/views-live-2d-answer-geometry.test.ts:625:96
+    623|     await closePage(rotated);
+    624|   }
+    625|   expect(failures, `fresh mounts keep aspect and overlay — failures:\n…
+       |                                                                                                ^
+    626| }, 280_000);
+    627|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:10:28
+   Duration  133.12s (tests 100%)
+

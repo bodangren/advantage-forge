@@ -1,0 +1,7 @@
+LONGEST false
+FRAME 2D 320x568@150 {"viewport":[320,568],"canvas":[0,320],"rendering":[480,852]}
+FRAME 2D 844x390 rotated {"viewport":[844,390],"canvas":[0,844],"rendering":[480,852]}
+FRAME 2D 1280x720 [1280,720]
+FRAME COVER 568x320 2D {"shown":true}
+FRAME 3D 320x568@150 [320,568]
+FRAME 3D 844x390 [844,390]

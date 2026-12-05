@@ -1,0 +1,439 @@
+{
+  "renderer": "phaser",
+  "dim": "390x844",
+  "mode": "resize",
+  "events": [
+    {
+      "key": "PROJECT_DEV_URL",
+      "value": "http://127.0.0.1:5394/"
+    },
+    {
+      "key": "ready",
+      "value": {
+        "buttons": [
+          {
+            "text": "🔊",
+            "label": "🔊 Sound",
+            "rect": [
+              44,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "⚡0/100",
+            "label": "⚡ Storm, Storm charging",
+            "rect": [
+              84,
+              44
+            ],
+            "disabled": true
+          },
+          {
+            "text": "📖",
+            "label": "📖 Story",
+            "rect": [
+              44,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "hit",
+            "label": "hit",
+            "rect": [
+              166.75,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "smile",
+            "label": "smile",
+            "rect": [
+              166.75,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "animal",
+            "label": "animal",
+            "rect": [
+              166.75,
+              44
+            ],
+            "disabled": false
+          }
+        ],
+        "tags": [
+          {
+            "text": "1หมี",
+            "size": "18px"
+          },
+          {
+            "text": "2สัตว์★",
+            "size": "18px"
+          },
+          {
+            "text": "3บอลลูน, ลูกโป่ง",
+            "size": "18px"
+          }
+        ],
+        "renderer": "phaser"
+      }
+    },
+    {
+      "key": "reader",
+      "value": {
+        "before": {
+          "casts": 0,
+          "castles": [
+            3,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-animal",
+            "prompt": "สัตว์",
+            "castle": 1,
+            "enemyId": "w1-l1-skeleton",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-hit",
+                "term": "hit",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-smile",
+                "term": "smile",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-animal",
+                "term": "animal",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-animal",
+              "prompt": "สัตว์",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-balloon",
+              "prompt": "บอลลูน, ลูกโป่ง",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-2",
+          "mana": 0,
+          "maxMana": 100
+        },
+        "after": {
+          "casts": 0,
+          "castles": [
+            3,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-animal",
+            "prompt": "สัตว์",
+            "castle": 1,
+            "enemyId": "w1-l1-skeleton",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-hit",
+                "term": "hit",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-smile",
+                "term": "smile",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-animal",
+                "term": "animal",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-animal",
+              "prompt": "สัตว์",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-balloon",
+              "prompt": "บอลลูน, ลูกโป่ง",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-2",
+          "mana": 0,
+          "maxMana": 100
+        },
+        "focus": {
+          "inReader": true,
+          "text": "🎧 Listen to the whole story"
+        },
+        "stillOpen": 1
+      }
+    },
+    {
+      "key": "resized",
+      "value": {
+        "buttons": [
+          {
+            "text": "🔊",
+            "label": "🔊 Sound",
+            "rect": [
+              44,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "⚡0/100",
+            "label": "⚡ Storm, Storm charging",
+            "rect": [
+              84,
+              44
+            ],
+            "disabled": true
+          },
+          {
+            "text": "📖",
+            "label": "📖 Story",
+            "rect": [
+              44,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "hit",
+            "label": "hit",
+            "rect": [
+              131.75,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "smile",
+            "label": "smile",
+            "rect": [
+              131.75,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "animal",
+            "label": "animal",
+            "rect": [
+              131.75,
+              44
+            ],
+            "disabled": false
+          }
+        ],
+        "tags": [
+          {
+            "text": "1หมี",
+            "size": "18px"
+          },
+          {
+            "text": "2สัตว์★",
+            "size": "18px"
+          },
+          {
+            "text": "3บอลลูน, ลูกโป่ง",
+            "size": "18px"
+          }
+        ],
+        "renderer": "phaser"
+      }
+    },
+    {
+      "key": "wrong",
+      "value": {
+        "choice": {
+          "idx": 0,
+          "term": "hit",
+          "x": 89.875,
+          "y": 475
+        },
+        "after": {
+          "casts": 1,
+          "castles": [
+            3,
+            2,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-animal",
+            "prompt": "สัตว์",
+            "castle": 1,
+            "enemyId": "w1-l1-skeleton",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-hit",
+                "term": "hit",
+                "blocked": true
+              },
+              {
+                "index": 1,
+                "wordId": "w-smile",
+                "term": "smile",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-animal",
+                "term": "animal",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-animal",
+              "prompt": "สัตว์",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-balloon",
+              "prompt": "บอลลูน, ลูกโป่ง",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-2",
+          "mana": 0,
+          "maxMana": 100
+        }
+      }
+    },
+    {
+      "key": "right",
+      "value": {
+        "choice": {
+          "idx": 2,
+          "term": "animal",
+          "x": 89.875,
+          "y": 527.5
+        },
+        "after": {
+          "casts": 2,
+          "castles": [
+            3,
+            2,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-bear",
+            "prompt": "หมี",
+            "castle": 0,
+            "enemyId": "w1-l0-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-funny",
+                "term": "funny",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-bear",
+                "term": "bear",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-bat",
+                "term": "bat",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-balloon",
+              "prompt": "บอลลูน, ลูกโป่ง",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            },
+            {
+              "id": "m-4",
+              "wordId": "w-floor",
+              "prompt": "พื้น",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            }
+          ],
+          "active": "m-1",
+          "mana": 10,
+          "maxMana": 100
+        }
+      }
+    }
+  ]
+}

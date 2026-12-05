@@ -1,0 +1,26 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-cover.test.ts (5 tests | 1 failed) 224326ms
+   × a reader-open rotation keeps the pause until the reader closes (A-R15-PAUSE) 45361ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-cover.test.ts > a reader-open rotation keeps the pause until the reader closes (A-R15-PAUSE)
+AssertionError: no meaning moves over 1 s with the reader open: expected 160.328125 to be less than or equal to 0.5
+ ❯ tests/games/magic-defense/views-cover.test.ts:315:69
+    313|       ...railBefore.flatMap((box, i) => box.map((v, k) => Math.abs(v -…
+    314|     );
+    315|     expect(drift, 'no meaning moves over 1 s with the reader open').to…
+       |                                                                     ^
+    316|     const castsBefore = (await page.evaluate(
+    317|       `(() => (window.__apk3dGame?.sim.state.casts ?? -1))()`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  05:33:59
+   Duration  224.71s (tests 100%)
+

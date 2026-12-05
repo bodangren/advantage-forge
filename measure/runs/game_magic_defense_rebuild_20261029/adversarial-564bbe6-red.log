@@ -1,0 +1,91 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts (1 test | 1 failed) 9517ms
+   × keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation 9516ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-compact.test.ts > keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation
+AssertionError: the sound target is inside the viewport: expected 365 to be less than or equal to 320
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts:43:74
+     41|     });
+     42|     expect.soft(before.width, 'the sound target keeps its touch width'…
+     43|     expect.soft(before.right, 'the sound target is inside the viewport…
+       |                                                                          ^
+     44|     expect.soft(before.hit, 'the sound target can receive a touch at i…
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-compact.test.ts > keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation
+AssertionError: the sound target can receive a touch at its center: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts:44:83
+     42|     expect.soft(before.width, 'the sound target keeps its touch width'…
+     43|     expect.soft(before.right, 'the sound target is inside the viewport…
+     44|     expect.soft(before.hit, 'the sound target can receive a touch at i…
+       |                                                                                   ^
+     45|
+     46|     await page.locator('.md-status [data-story]').focus();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-compact.test.ts > keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation
+AssertionError: keyboard focus must not scroll the HUD layer: expected 45 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 45
+
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts:58:83
+     56|       };
+     57|     });
+     58|     expect.soft(after.scrollLeft, 'keyboard focus must not scroll the …
+       |                                                                                   ^
+     59|     expect.soft(after.cardLeft, 'the answer card must remain in the vi…
+     60|     expect.soft(Math.min(...after.tagLefts), 'each held meaning must r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-compact.test.ts > keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation
+AssertionError: the answer card must remain in the viewport: expected -45 to be greater than or equal to 0
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts:59:80
+     57|     });
+     58|     expect.soft(after.scrollLeft, 'keyboard focus must not scroll the …
+     59|     expect.soft(after.cardLeft, 'the answer card must remain in the vi…
+       |                                                                                ^
+     60|     expect.soft(Math.min(...after.tagLefts), 'each held meaning must r…
+     61|     await page.keyboard.press('Enter');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-compact.test.ts > keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation
+AssertionError: each held meaning must remain in the viewport: expected -35 to be greater than or equal to 0
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts:60:95
+     58|     expect.soft(after.scrollLeft, 'keyboard focus must not scroll the …
+     59|     expect.soft(after.cardLeft, 'the answer card must remain in the vi…
+     60|     expect.soft(Math.min(...after.tagLefts), 'each held meaning must r…
+       |                                                                                               ^
+     61|     await page.keyboard.press('Enter');
+     62|     expect(await sound.getAttribute('aria-pressed')).toBe('true');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 313 passed (314)
+   Start at  03:10:31
+   Duration  15.62s (tests 87%, import 12%, transform 2%)
+
+    Isolate  15 workers spawned · ~70ms startup each (spawn + environment, per file)
+             at least ~981ms faster with isolate: false — reuses workers across files instead of one per file
+

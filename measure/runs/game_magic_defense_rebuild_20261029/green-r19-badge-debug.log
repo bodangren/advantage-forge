@@ -1,0 +1,82 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-association.test.ts (20 tests | 1 failed | 19 skipped) 46102ms
+   × marker association 320x480 @ 100% helper-off links each missile to one rail item 45959ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-association.test.ts > marker association 320x480 @ 100% helper-off links each missile to one rail item
+AssertionError: each held missile links to one rail item by a shared marker at 320x480 @ 100% helper-off association — failures:
+320x480 @ 100% helper-off association frame 0: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 0: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 0: the badge for m-11 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 1: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 1: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 1: the badge for m-11 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 2: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 2: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 2: the badge for m-11 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 3: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 3: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 3: the badge for m-11 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 4: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 4: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 4: the badge for m-11 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 5: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 5: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 5: the badge for m-11 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 6: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 6: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 6: the badge for m-11 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 7: the badge for m-9 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 7: the badge for m-10 sits 126.6 px from its own missile (limit 64)
+320x480 @ 100% helper-off association frame 7: the badge for m-11 sits 126.6 px from its own missile (limit 64): expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% helper-off association frame 0: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 0: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 0: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 1: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 1: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 1: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 2: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 2: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 2: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 3: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 3: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 3: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 4: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 4: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 4: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 5: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 5: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 5: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 6: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 6: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 6: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 7: the badge for m-9 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 7: the badge for m-10 sits 126.6 px from its own missile (limit 64)",
++   "320x480 @ 100% helper-off association frame 7: the badge for m-11 sits 126.6 px from its own missile (limit 64)",
++ ]
+
+ ❯ tests/games/magic-defense/views-association.test.ts:354:13
+    352|             failures,
+    353|             `each held missile links to one rail item by a shared mark…
+    354|           ).toEqual([]);
+       |             ^
+    355|         },
+    356|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+   Start at  22:36:56
+   Duration  46.52s (tests 99%, import 1%)
+

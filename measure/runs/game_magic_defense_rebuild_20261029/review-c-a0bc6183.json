@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159",
+  "role_base_sha": "a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "F15 is resolved. Independent Chromium checks pass the game-only pause, reader suppression, restore, and accessible control contract at all three layouts.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The audited HEAD is a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159. The phase base remains 8e5e893dba276cd65b2294eaaeb61e96314bc506. The remediation diff changes only the Magic Defense 2D view, its overlay test, plan and evidence.",
+    "F15 withdrawn: view2d/game.ts:118-151 now tracks game and scene pause, subscribes to both pause/resume event sources, and combines their state with the host reader. Lines 331-346 remove both event subscriptions and the observer at cleanup. The existing storm readiness check remains.",
+    "Independent Chromium proof: opened a settled normal-mode 2D round in each layout, captured the actual Vite-loaded Phaser Game through its real host pause call, and restored the temporary capture wrapper immediately. With the reader closed, invoked Game.pause followed by ScenePlugin.pause, the exact production factory order. Waited 500 ms before keyboard and pointer checks, then resumed in the factory order.",
+    "390x844: with gamePaused=true and readerOpen=false, controls.inert=true; all three buttons disabled=true and aria-disabled=true. Mute focus failed, Enter left aria-pressed=false, and mouse click left it false. Resume restored focus and controls; Enter changed pressed to true and click changed it back to false.",
+    "844x390: the same paused assertions and keyboard/click checks passed. Resume restored focus, Enter=true and click=false.",
+    "1280x720: the same paused assertions and keyboard/click checks passed. Resume restored focus, Enter=true and click=false.",
+    "Reader regression checks passed at each layout: the actual reader pause made controls inert and disabled, and hit testing each control center returned a reader element. Attempted focus failed and Enter and click did not change mute state. Closing the reader restored both enabled controls and left the charging Storm disabled.",
+    "All three viewports preserved localized Sound, Storm charging and Story names. Measured Sound and Story at 44x44 CSS px and Storm at 84x44 CSS px before pause, during reader and game pause, and after both restores. The independent browser checks returned no page errors or diagnostics.",
+    "Both green-r6 images were read and hashes match SHA256-r6.txt. The paused frame shows dimmed status controls; the resumed frame shows restored Sound and Story controls and a still-disabled charging Storm.",
+    "Red e376308c adds five cases, including four failing-first cases. views-overlay.test.ts mounts the real view with a fake game and scene emitter to check suppression, restoration, scene-pause guard and teardown. The independent browser proof additionally exercises the actual Phaser event order and DOM behavior.",
+    "The independent VIEW_TEST_COMMAND passed 12 files and 275 tests. Green logs record all six full QC runs with a deliberate wrong cast, storm, no page errors and no diagnostics. Green records unchanged type-check baseline and no owned diagnostics.",
+    "No regression found in the scoped remediation flow. Previously recorded nonblocking F7, F8, F12 and F14 remain outside this diff; no new fix round is warranted.",
+    "The Green role gate reports the PM report as the remaining incomplete task, not a failing test. Review C's contract verdict passes independently of that orchestrator step."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat b3b68e62..HEAD",
+    "git diff b3b68e62..HEAD -- src/games/magic-defense/view2d/game.ts tests/games/magic-defense/views-overlay.test.ts measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "sha256sum measure/runs/game_magic_defense_rebuild_20261029/views/green-r6-*.png",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0; 275 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<inline Vite and Chromium probe: settled normal-mode round at 390x844, 844x390 and 1280x720; real reader open/close; capture live Phaser Game; reproduce exact game-only pause and restore order; DOM rectangles, names, inert/disabled, focus, Enter and click; close browser and server>' (exit 0; all three passed)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-a0bc6183.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-a0bc6183.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The independent Chromium probe verified the original F15 failure no longer occurs at any of the three layouts."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-overlay.test.ts exercises the actual view with game and scene event emitters; the browser checks verify the real factory event order."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The implementation diff modifies only src/games/magic-defense/view2d/game.ts."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The 275-test run, three independent browser measurements, and two matching frame hashes support the remediation verdict."}
+  ]
+}

@@ -1,0 +1,64 @@
+# Red round: kit turn cover, tray keep-outs, missile association
+
+Role: measure-mid-red. Track: game_magic_defense_rebuild_20261029. Phase: Phase 2: Views.
+Role base: 3406b487c788f2033678370c74df8254673f9cc1 (HEAD at role start).
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506 (resolves; ancestor of HEAD).
+Working tree before edits: clean except untracked measure/runs logs (no tracked dirty paths).
+
+Scope decision (orchestrator 2026-11-28, reported to the PM): compact landscape
+(landscape viewport under 380 CSS px high) is out of play for Magic Defense. The game
+does what Rune Match does in the kit (its manifest says portrait, so a phone on its
+side shows the kit turn cover; PM accepted 2026-11-27): show the kit turn cover
+(rotate to portrait), pause, keep nothing under the cover interactive, resume on
+rotate with tags placed as a fresh mount. 844x390 and larger landscape stay playable.
+Kit mechanism pinned: `guardOrientation` in src/apk3d/factory/mount.ts wraps only
+manifests with orientation 'portrait' and shows `.apk3d-turn` (z-index 60) when
+`(orientation: landscape) and (max-height: 500px)` matches; Magic Defense manifest
+says 'any' at HEAD, so no cover exists yet. A-R14-TRAY, C-R14-1, C-R14-2 stay in
+play for playable sizes; A-R13-PIN closed by strengthening the contract test.
+
+## Tests (tests only, no src edits)
+
+- tests/games/magic-defense/views-tag-contract.test.ts (updated): playable matrix
+  only; 7 compact cover cases; visibility + keep-out coverage (A-R13-PIN); stress page
+  now captures the stage.
+- tests/games/magic-defense/views-adversarial-tag-overlap.test.ts (updated: 480x320
+  is out of play): turn-cover contract at 480x320 @ 150% plus resume.
+- tests/games/magic-defense/views-tray.test.ts (new): crowded 3x geometry forced
+  through the real layoutTags tray branch per playable size and scale.
+- tests/games/magic-defense/views-association.test.ts (new): nearest-own-missile
+  (or visible leader line) per playable size and scale; no cover on playable sizes.
+
+## Targeted Red evidence at HEAD (all AssertionError, no timeout/collection error)
+
+- views-adversarial-tag-overlap: 1 failed — no .apk3d-turn cover at 480x320.
+- views-tag-contract: 7 failed / 13 passed — all 7 compact cover cases fail
+  (no cover, controls uncovered and Tab-reachable); all 10 playable matrix cases,
+  the crowded stress, and the 2 controlled fixtures pass.
+- views-tray: 1 failed / 9 passed — 360x640 @ 150% tray tag overlaps a mage.
+- views-association: 4 failed / 6 passed — 320x480 @ 100%/@150%, 360x640 @ 150%,
+  390x844 @ 150% tags sit nearer another missile than their own.
+- prettier --check exits 0 on all four test files.
+- tsc exits 2 with 51 total diagnostics (the Red baseline) and 0 owned.
+
+## Commit
+
+dc6069df9c9094c8e42b89963f07dcc1870a4904 test(magic-defense): pin the kit turn
+cover, tray keep-outs, and missile association (track_id:
+game_magic_defense_rebuild_20261029). Explicit paths only: the four test files
+plus the plan note. Green task added as [~]; PM-report task left [ ].
+
+Gate: mid-red role gate PASS at dc6069df (baseline 3406b487). RED_TEST_COMMAND = VIEW_TEST_COMMAND via the heavy runner exits non-zero on the new failing cases.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: dc6069df
+tests_run: targeted Red runs (all AssertionError, no timeout/collection error) + mid-red role gate PASS (RED_TEST_COMMAND = VIEW_TEST_COMMAND via heavy runner, non-zero on the new failures)
+files_changed: tests/games/magic-defense/views-tag-contract.test.ts, tests/games/magic-defense/views-adversarial-tag-overlap.test.ts, tests/games/magic-defense/views-tray.test.ts (new), tests/games/magic-defense/views-association.test.ts (new); measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Red evidence + Green task)
+plan_updates: added Green task "Show the kit turn cover in compact landscape, reserve the tray strip, and keep each meaning next to its own missile (A-R14-TRAY, C-R14-1, C-R14-2)" as [~] with the orchestrator decision line; recorded Red evidence; PM-report task left [ ]
+known_failures: turn cover 480x320/568x320/640x360 (7 cases, no .apk3d-turn); overlap cover pin (1 case); forced tray 360x640 @ 150% (tray overlaps mage); association 320x480 @100%/@150%, 360x640 @150%, 390x844 @150% (tags nearer another missile)
+handoff: Green owns the [~] task: show the kit .apk3d-turn cover in landscape under 380 CSS px high (pause, uninterrupted, resume as fresh mount), keep 844x390+ playable, reserve the tray strip against the same keep-outs and containment, keep each floating tag nearer its own missile (or add a visible leader line). Do not edit committed Red tests. Changed tests and reasons: views-tag-contract (compact matrix replaced by cover cases; A-R13-PIN visibility/coverage), views-adversarial-tag-overlap (480x320 now expects the cover), views-tray + views-association (new pins). No other committed test drives compact landscape (views-thai-resize, views-compact-boundary, views-adversarial-compact use portrait or 844x390+ only).
+END_MEASURE_AGENT_RESULT

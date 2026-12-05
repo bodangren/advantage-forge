@@ -1,0 +1,40 @@
+Review C round 10. HEAD and role base c9dcb2920745b8311d368a46b41b0ef65662151e.
+Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+The selected test command passes: 15 files, 314 tests. SHA256-r13.txt verifies all 15 files. Read all 15 frames.
+Independent inline Chromium probe 1 exit 1: FAILURES ['360x640 controls', '390x844 tags']. PAGE ERRORS [].
+320x480: Sound [266,10,310,54]; Story 76x44; Storm 124x44. Answer card [0,254.21875,320,480]; answers 139x56.390625, gap 10. All scroll offsets zero.
+360x640 after resize: flex row, Sound [321,10,365,54]. Layer scroll zero. Card and answers inside. Target extends 5 px beyond viewport.
+390x844 after resize: longest Thai tag [-20.25,234.5625,138.75,269.25]. The other tag and answer card are inside.
+844x390 and 1280x720: flex row, no scroll, all answer targets and controls fit.
+3D pause: all answers disabled. Enter and Space do not cast. After resume, two Enter presses change casts 10 to 11.
+ISOLATION { cls: 'apk3d-layer apk3d-hud', overflow: 'visible', style: true }.
+2D blocked avatar sheets: ready round. Both status and answers fit at 320x480, 360x640, 390x844, 844x390 and 1280x720. Answer gaps 8.5, heights 44.
+2D pause: no cast. After resume, two Enter presses change casts 0 to 1. ME2D native answers 0.
+Independent inline Chromium probe 2 exit 0. Fresh 320x480, blocked 3D avatar GLB: answers ready. Sound centerline hit points=44.
+Longest Thai tag [214,111.9375,310,202]. Text ranges are fully inside the tag and viewport. All focus steps preserve these bounds.
+320 Tab order: BODY, Story, Sound, small, Teamwork, puppy, BODY. Layer scroll [0,0] throughout.
+320 charged Tab order: BODY, Storm, Story, Sound, broken, fix, small, BODY. Layer scroll [0,0] throughout.
+Accessibility snapshot: Wave 3/3; Castles; button Storm; button Story; button Sound.
+Fresh 360x640 after font readiness: flex row; place [10,10,72,79]; castles [80,10,209,52]; Storm [217,10,261,60]; Story [269,10,313,60]; Sound [321,10,365,54].
+Sound centerline hit points=38. After Story-to-Sound Tab, focus is Sound and layer scroll remains [0,0]. The button stays clipped.
+Fresh 390x844: Sound [336,10,380,54], centerline hit points=44. Longest Thai tag [10,102.15625,169,136.84375]. Its text ranges fit.
+The two independent probes close each browser and Vite server in finally. PAGE ERRORS [].
+C-R10-1 blocks: the current clip and breakpoint leave the same touch target defect at the adjacent required width. The 320 px case passes.
+C-R10-2 is nonblocking: the visual order differs from the native order, but keyboard navigation and the accessible names remain intact.
+C-R10-3 goes to debt: one resize placed a tag partly outside the viewport, while a fresh mount passes. The placement code is unchanged in this repair.
+ADV-V8 remains debt for zoom and safe-area coverage. ADV-V10 remains debt for route destroy cleanup. No wrong cast or stale live answer node was reported.
+No endpoint or network route changes. The final tracked tree is clean and HEAD matches.
+Role gate exit 1: FAIL: audit status must be pass, got 'fail'; C-R10-1 [Blocker] (the full finding is in the JSON).
+FAIL: current phase still has 1 non-deferred incomplete tasks.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Selected suite exit 0, 15 files and 314 tests; independent Chromium probe 1 exit 1, repeat exit 0; 15 frame hashes verify.
+files_changed: review-c-c9dcb29.json, review-c-c9dcb29.log
+plan_updates: none
+known_failures: C-R10-1 [Blocker] Sound target clips at 360x640. C-R10-2 and C-R10-3 nonblocking. ADV-V8 and ADV-V10 remain debt. Role gate exit 1 for the blocker and pending PM report.
+handoff: The 320x480 ADV-V7 case passes. Route the adjacent breakpoint defect to Green subject to the round-limit rule. Preserve the 360 px one-row contract and fit the full touch target. The orchestrator owns debt and the PM report task.
+END_MEASURE_AGENT_RESULT

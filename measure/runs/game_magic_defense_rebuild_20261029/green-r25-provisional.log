@@ -1,0 +1,17 @@
+Green provisional log. Role base 88d3ab4f81c170bd8eee4d516c335893435599a0. Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. The committed Red test is unchanged. The tracked tree was clean at role start. Existing untracked artifacts are preserved.
+
+The Red rerun exited 1 with the five recorded geometry failures. The implementation now resizes the Phaser buffer to the live layer and uses readCanvasGeometry for the stage, drawn chips, native buttons, and badges. The answer-geometry test and live-rotation test pass. The layout-spec run is pending. Remaining gates are pending.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: answer-geometry exit 1 before and exit 0 after; live-2D-rotation exit 0; layout-spec pending
+files_changed: src/apk3d/view2d/card2d.ts, src/apk3d/view2d/index.ts, src/games/magic-defense/view2d/game.ts, src/games/magic-defense/view2d/magic-defense-2d.css; provisional artifacts
+plan_updates: none
+known_failures: remaining gates pending
+handoff: Provisional record only. Do not accept until every required gate and frame is complete.
+dispositions: A-R24-2D-ANSWER-GEOMETRY=FIX
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,174 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (19 tests | 7 failed) 106571ms
+   × turn cover 480x320 @ 100% (compact landscape is out of play) 4809ms
+   × turn cover 480x320 @ 150% (compact landscape is out of play) 4779ms
+   × turn cover 568x320 @ 100% (compact landscape is out of play) 4768ms
+   × turn cover 568x320 @ 125% (compact landscape is out of play) 4764ms
+   × turn cover 568x320 @ 150% (compact landscape is out of play) 5284ms
+   × turn cover 640x360 @ 100% (compact landscape is out of play) 4770ms
+   × turn cover 640x360 @ 150% (compact landscape is out of play) 4762ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 100% — failures:
+480x320 @ 100%: control 5 sad at 66.3,372.6 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100%: control 5 sad at 66.3,372.6 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:590:11
+    588|           failures,
+    589|           `compact landscape shows the kit turn cover at ${label} — fa…
+    590|         ).toEqual([]);
+       |           ^
+    591|       },
+    592|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 150% — failures:
+480x320 @ 150%: control 5 sad at 66.3,372.6 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 150%: control 5 sad at 66.3,372.6 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:590:11
+    588|           failures,
+    589|           `compact landscape shows the kit turn cover at ${label} — fa…
+    590|         ).toEqual([]);
+       |           ^
+    591|       },
+    592|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 100% — failures:
+568x320 @ 100%: control 5 sad at 76.0,372.6 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 100%: control 5 sad at 76.0,372.6 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:590:11
+    588|           failures,
+    589|           `compact landscape shows the kit turn cover at ${label} — fa…
+    590|         ).toEqual([]);
+       |           ^
+    591|       },
+    592|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 125% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 125% — failures:
+568x320 @ 125%: control 5 sad at 76.0,372.6 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 125%: control 5 sad at 76.0,372.6 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:590:11
+    588|           failures,
+    589|           `compact landscape shows the kit turn cover at ${label} — fa…
+    590|         ).toEqual([]);
+       |           ^
+    591|       },
+    592|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 150% — failures:
+568x320 @ 150%: control 5 sad at 76.0,372.6 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 150%: control 5 sad at 76.0,372.6 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:590:11
+    588|           failures,
+    589|           `compact landscape shows the kit turn cover at ${label} — fa…
+    590|         ).toEqual([]);
+       |           ^
+    591|       },
+    592|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 100% — failures:
+640x360 @ 100%: control 5 sad at 83.9,365.4 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 100%: control 5 sad at 83.9,365.4 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:590:11
+    588|           failures,
+    589|           `compact landscape shows the kit turn cover at ${label} — fa…
+    590|         ).toEqual([]);
+       |           ^
+    591|       },
+    592|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 150% — failures:
+640x360 @ 150%: control 5 sad at 83.9,365.4 is not covered (hit ?): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 150%: control 5 sad at 83.9,365.4 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:590:11
+    588|           failures,
+    589|           `compact landscape shows the kit turn cover at ${label} — fa…
+    590|         ).toEqual([]);
+       |           ^
+    591|       },
+    592|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 12 passed (19)
+   Start at  05:25:06
+   Duration  107.41s (tests 99%, import 1%)
+

@@ -1,0 +1,49 @@
+Green r19 blocked result. Phase 2: Views.
+Role base: 852c78568cc9da54e4910d9c25a7f8888577134f.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+HEAD remains 852c7856. The implementation is uncommitted.
+
+## Gate table
+
+| Gate | Exit | Result |
+| --- | ---: | --- |
+| Nine Red files before implementation | 1 | 76 failed, 28 passed |
+| Nine Red files after implementation | 0 | 9 files, 104 tests passed |
+| Legacy source and unit guards | 0 | 4 files, 71 tests passed |
+| VIEW_TEST_COMMAND | 1 | 4 failed, 387 passed |
+| Wide suite | 1 | 4 failed, 2907 passed, 3 skipped |
+| Type check | 2 | 51 baseline diagnostics, 0 owned |
+
+The selected and wide suites fail on the same four cases:
+- `views-adversarial-tag-overlap.test.ts:87` requires three `.md-tag b` nodes.
+- Three `views-overlay.test.ts` cases throw because the fake parent has no `setAttribute`.
+
+The first failure contradicts the approved rail contract.
+`views-tag-contract.test.ts:260,381` requires zero `.md-tag` nodes.
+No production change can satisfy both selectors.
+Green did not edit the committed test.
+
+The second failure is a Green integration issue.
+A continuation can make MeaningRail tolerate the minimal fake DOM.
+The nine-file contract, cover, association, tray, resize, and compact cases already pass.
+
+No QC, compatibility probe, final frame pass, or role gate ran after the stop.
+No task changed to `[x]` or `[b]`.
+The assigned task remains `[~]`.
+The PM-report task remains `[ ]`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Nine-file Red rerun exit 1 (76 failed, 28 passed); nine-file Green rerun exit 0 (104 passed); legacy guards exit 0 (71 passed); VIEW_TEST_COMMAND exit 1 (4 failed, 387 passed); wide suite exit 1 (4 failed, 2907 passed, 3 skipped); tsc exit 2 with 51 baseline diagnostics and 0 owned
+files_changed: src/apk3d/factory/mount.ts; src/games/magic-defense/view/meaning-rail.ts; tag-layout.ts; hud.ts; game.ts; magic-defense.css; src/games/magic-defense/view2d/game.ts; uncommitted evidence and probes under measure/runs/game_magic_defense_rebuild_20261029/
+plan_updates: none; the assigned task stays [~], the PM-report task stays [ ], and no task is complete
+known_failures: Immutable views-adversarial-tag-overlap.test.ts requires .md-tag nodes forbidden by the rail contract; three views-overlay.test.ts cases hit MeaningRail setAttribute on a minimal fake parent; VIEW_TEST_COMMAND and wide suite each exit 1
+handoff: Request a Mid Red retry for tests/games/magic-defense/views-adversarial-tag-overlap.test.ts only. Replace its .md-tag b selectors and font selector with .md-rail-item .md-meaning, and keep every cover, pause, resume, and viewport assertion. Do not weaken the zero-.md-tag rail contract. Then resume Green in this same worktree, fix MeaningRail compatibility with the views-overlay fake parent, and rerun the selected, wide, QC, compatibility, frame, prettier, type, and role gates. The uncommitted source and green-r19-implementation.patch preserve the implementation. No final frames exist. phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha 852c78568cc9da54e4910d9c25a7f8888577134f; Green HEAD 852c78568cc9da54e4910d9c25a7f8888577134f. Facts changed: none.
+dispositions: A-R15-PAUSE=FIX; A-R14-TRAY=FIX; C-R14-1=FIX; C-R14-2=FIX; C-R15-1=FIX; C-R15-2=FIX
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL

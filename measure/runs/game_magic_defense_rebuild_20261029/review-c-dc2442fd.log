@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: VIEW_TEST_COMMAND through heavy-run.sh exit 0 (9 files, 233 tests); verified four committed view PNG checksums; inspected the c2 mockup and QC portrait frames.
+files_changed: review-c-dc2442fd.json, review-c-dc2442fd.log
+plan_updates: none
+known_failures: F1 extra missile actor; F2 flight overwritten by bob; F3 avatar partly underground; F4 missing 2D sunset; F5 control names and target sizes; F6 unbounded Thai labels. F7-F9 are nonblocking.
+handoff: Route F1-F6 to Green for bounded fixes; see review-c-dc2442fd.json. Re-run the applicable reviewers against the remediation HEAD. Ask the browser auditor to check stable rounds at 390x844 and 844x390.
+END_MEASURE_AGENT_RESULT

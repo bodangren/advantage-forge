@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "353b2f0f5293550cbdfec745828fbea5c85ee46b",
+  "role_base_sha": "353b2f0f5293550cbdfec745828fbea5c85ee46b",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "353b2f0f5293550cbdfec745828fbea5c85ee46b",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The cover pauses and resumes the game. It has no accessible rotate instruction, and Tab reaches the covered 3D card. The crowded tray still overlaps controls and mages. The crossing leader lines can obscure missile association. The selected suite timed out.",
+  "blocking_findings": [
+    "C-R15-1 [Blocker] review-c: The compact landscape cover contains only two icons and is aria-hidden. A screen reader cannot explain why the game stops or how to resume. The new game wiring activates this cover at src/games/magic-defense/index.ts:19 and src/apk3d/factory/mount.ts:184,292-297. Chromium has no rotate instruction in its accessibility tree on either renderer.",
+    "C-R15-2 [Blocker] review-c: Tab reaches the covered 3D spell card on all four compact landscape sizes. Buttons are disabled, but the cover does not make the underlying game inert. The contract requires nothing under the cover to be focusable. mount.ts:302-310 hides or shows the cover without an inert state; hud.css:106 permits card scrolling.",
+    "C-R14-2 [Blocker] review-c: The prior six-repeat crowded fixture still fails at playable 320x480 @150 with Helper off. The third tray tag overlaps the status controls and mage bounds in 40 of 40 frames. Its box is [98.61,57.59,221.39,114.14]; the middle mage extends to y=59.58. See review-c-353b2f0-forced-off-150-320x480-0.png. tag-layout.ts:299-303 returns the last placement even when the rows fail to fit; hud.ts:273-276 caps the reserved strip.",
+    "C-R14-1 [Blocker] review-c: The older compact-landscape association repro is covered by the approved rotation rule. At playable 360x640 @150 the same six-repeat fixture produces two crossing leader lines. In review-c-353b2f0-forced-off-150-360x640-5.png both lines meet at the upper tag; the middle missile line passes through that tag to the lower active tag. The student cannot follow it continuously. hud.ts:329-336 always draws a straight line from the tag bottom centre, including through other tags."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD matches the supplied SHA before and after testing. The tracked tree is clean. git diff lists both renderer routes and src/apk3d/factory/mount.ts; the phase base is an ancestor. The latest repair changes six production and four test files. No HTTP endpoint changes.",
+    "test-strategy.md:271 requires Review C. All five Green image hashes pass and all five images were viewed. The cover image green-r18-568x320-cover.png shows a phone icon and a turn arrow without text.",
+    "Independent Chromium cover observations at 480x320, 568x320, 640x360 and 667x375: visible cover, no visible game tags or enabled buttons, center hit on cover, frozen clock and casts. The accessibility tree contains no rotate instruction. Five of ten Tab presses focus an element in the 3D game layer at each size. The 2D cover at 568x320 has no AX rotate instruction. No Tab press focuses its game layer. Rotation back restores three answers on both renderers.",
+    "The two independent matrix runs measure 71 playable cases, 2840 frames and 7240 tag observations. All 32 seed-7 cases and all 31 regular crowded cases pass geometry. The crowded Helper-off 1280x720 @100 case did not finish before the original timeout; every other requested regular case ran.",
+    "The eight forced cases use six repeats of the existing fixture translations, as the prior review did. Seven pass geometry. The 320x480 @150 case has one failed tag per frame for 40 frames. The viewed frame confirms the tag covers the castle status and touches the mage. Thai text meets the 11 px limit: the minimum is 11.05 CSS px.",
+    "The 360x640 @150 forced case engages the tray after rotation. The two leaders end within 0.02 px of their respective projected anchors, but the viewed frame shows the active line crosses through another tag. The lines go to separate missiles but join visually at the upper tag. The middle line also crosses the castle status. The tag boxes pass geometry.",
+    "All sampled tags have zero coordinate spread across each 40-frame case. All regular rotation pairs restore their expected tags. The forced 360x640 tray is replaced by floating tags on rotation back from 640x360; both placements pass geometry. All sampled pairs preserve the held count.",
+    "The observed playable frames at 320x480, 360x640, 390x844, 844x390, 1280x720 show readable Thai glyphs and tone marks. Text-range bounds pass even in the forced case. The old compact-landscape wrong-lane and tray overlap cases no longer play because the cover shows.",
+    "The second matrix run exits 1 on the forced overlap with zero page errors. It closes Chromium and Vite. Its Rune Match frame at 568x320 shows the existing cover, and Monster Encounters 3D has no cover.",
+    "The regression retry exits 0 with zero page errors. Eight 3D control cases pass the 44 px and no-scroll checks. Both fallback routes show neutral avatars and three native answers. Reader pause suppresses all choices and casts. Two Enter presses after resume cast once. Monster Encounters 3D retains visible overflow and 2D has zero native answers. Viewed the fallback and both foreign frames.",
+    "The independent selected suite received SIGTERM from the tool after 950 seconds without a final test count. The initial matrix also timed out; the initial regression command timed out waiting for a slot. The retry completes both browser probes. The Green continuation plan cites its passing suite; this is not an independent pass.",
+    "views-tag-contract.test.ts:514-527 checks only buttons for Tab focus and does not examine the AX tree. views-association.test.ts:236-239,280 accepts the mere existence of a visible leader, not its path. These assertions miss the reported cover and leader defects.",
+    "No remaining process matches the audit probe or selected Vitest command. The final tracked HEAD remains 353b2f0f5293550cbdfec745828fbea5c85ee46b. The prior declines remain debt.",
+    "Role gate exits 1: FAIL: audit status must be pass, got 'fail'; all four blockers. FAIL: current phase still has 1 non-deferred incomplete tasks. plan.md:1290 is the PM report task."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only 8e5e893d..HEAD; git merge-base --is-ancestor 8e5e893d HEAD",
+    "sha256sum -c green-r18.sha256 (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (tool timeout, exit 143)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0-probe.mjs' (tool timeout, exit 143)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'REVIEW_REMAINING=1 timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0-probe.mjs' (exit 1, forced tray overlaps)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0-regress.mjs' (initial tool timeout waiting for slot, exit 143; retry exit 0)",
+    "git rev-parse HEAD; git status --porcelain -uno; git diff --check 3406b487..HEAD -- src tests",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 353b2f0f5293550cbdfec745828fbea5c85ee46b --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-353b2f0-regress.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-353b2f0-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["C-R15-1: The new turn cover has no accessible rotate instruction.", "C-R15-2: Tab focuses the 3D spell card under the cover.", "C-R14-2: The forced crowded tray overlaps controls and mages at 320x480 @150.", "C-R14-1: Crossing leader lines obscure the connection from a tag to its held missile at 360x640 @150."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The cover AX snapshots and the forced-off-150-320x480-0 frame show contract violations."},
+    {"axis":"test_meaning","score":3,"evidence":"views-tag-contract.test.ts:514-527 checks only buttons; views-association.test.ts:280 accepts a visible leader without tracing it."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 3406b487..HEAD -- src tests shows only the shared cover contract and the Magic Defense layout and tests."},
+    {"axis":"evidence_quality","score":4,"evidence":"The log has 2840 sampled frames and a passing route probe, but the selected suite timed out."}
+  ]
+}

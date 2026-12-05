@@ -1,0 +1,110 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-regress.test.ts (22 tests | 4 failed) 2136ms
+   ❯ A-R8-CSS: the scroll-clip rule is scoped to the Magic Defense layer (4)
+     × no top-level rule with the bare .apk3d-layer selector sets overflow 7ms
+     × every overflow rule on .apk3d-layer is scoped to the Magic Defense root marker 1ms
+     × the view adds the root marker to its mount element, so the scoped rule takes effect 1ms
+     × a .apk3d-layer outside the Magic Defense root keeps no overflow:hidden from this stylesheet 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R8-CSS: the scroll-clip rule is scoped to the Magic Defense layer > no top-level rule with the bare .apk3d-layer selector sets overflow
+AssertionError: bare .apk3d-layer overflow rules leak into every 3D game: expected [ { …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "declarations": "
++   overflow: hidden;
++ ",
++     "selectors": [
++       ".apk3d-layer",
++     ],
++   },
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1837:78
+    1835|       rule.selectors.some((selector) => selector === '.apk3d-layer'),
+    1836|     );
+    1837|     expect(bare, 'bare .apk3d-layer overflow rules leak into every 3D …
+       |                                                                              ^
+    1838|   });
+    1839|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R8-CSS: the scroll-clip rule is scoped to the Magic Defense layer > every overflow rule on .apk3d-layer is scoped to the Magic Defense root marker
+AssertionError: every .apk3d-layer overflow rule carries the Magic Defense root marker: expected [ { …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "declarations": "
++   overflow: hidden;
++ ",
++     "selectors": [
++       ".apk3d-layer",
++     ],
++   },
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1846:96
+    1844|       rule.selectors.some((selector) => !MD_ROOT_MARKER.test(selector)…
+    1845|     );
+    1846|     expect(unscoped, 'every .apk3d-layer overflow rule carries the Mag…
+       |                                                                                                ^
+    1847|   });
+    1848|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R8-CSS: the scroll-clip rule is scoped to the Magic Defense layer > the view adds the root marker to its mount element, so the scoped rule takes effect
+AssertionError: the stylesheet names a Magic Defense root marker for the clip: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1861:95
+    1859|       }
+    1860|     }
+    1861|     expect([...markers], 'the stylesheet names a Magic Defense root ma…
+       |                                                                                               ^
+    1862|     const attached = [...markers].filter((marker) => {
+    1863|       const token =
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R8-CSS: the scroll-clip rule is scoped to the Magic Defense layer > a .apk3d-layer outside the Magic Defense root keeps no overflow:hidden from this stylesheet
+AssertionError: no stylesheet rule gives a foreign .apk3d-layer an overflow: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".apk3d-layer { overflow: hidden; }",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1890:84
+    1888|       }
+    1889|     }
+    1890|     expect(matched, 'no stylesheet rule gives a foreign .apk3d-layer a…
+       |                                                                                    ^
+    1891|   });
+    1892| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 18 passed (22)
+   Start at  02:37:10
+   Duration  2.44s (tests 91%, import 6%, transform 3%)
+

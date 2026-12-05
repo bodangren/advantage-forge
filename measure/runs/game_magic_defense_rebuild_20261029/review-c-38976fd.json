@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "role_base_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The reserved rail fixes the old 3D overlap and crossing lines in all sampled cases. The cover passes the accessibility and pause probes. Two defects in the remediation prevent acceptance. The active meaning disappears at 320x480 with 150% text, and the Phaser route has no numbered missile badges. The selected suite timed out twice.",
+  "blocking_findings": [
+    "C-R16-1 [Blocker] review-c: Comprehension gap: At playable 320x480 with 150% text and Helper off, the seed-7 rail shows marker 2 and a star but no Thai meaning. The student cannot match the active meaning to the missile at a glance. The active text box is 46x26 px at 27 px font and its content is 93 px tall. The six-repeat crowded fixture also has a blank active item (46x24 px, content 962 px high). At 360x640 the active text is partially visible at the bottom of the box. The compact rail CSS at src/games/magic-defense/view/magic-defense.css:42-48,85-103 limits the text to the item height. See independent frames review-c-38976fd-seed7-off-150-320x480.png and review-c-38976fd-crowded-off-150-320x480.png. This is a defect in the replacement rail, not declined debt.",
+    "C-R16-2 [Blocker] review-c: Comprehension gap: The Phaser view renders numbered meaning items but no corresponding numbered badges on the missiles. src/games/magic-defense/view2d/game.ts:291 stores the returned badge but never attaches it to the DOM. MeaningRail.add at src/games/magic-defense/view/meaning-rail.ts:80-100 only appends the rail item. Independent Chromium at 390x844 reports three held missile ids, three rail items and zero badges. The frame review-c-38976fd-phaser-markers.png shows the unnumbered missiles. The shared learning contract fails on the 2D route."
+  ],
+  "nonblocking_findings": ["C-R16-3 [Nit] review-c: The six Green frame hashes in views/SHA256-green-r19.txt do not match the six current frames. Route this late record finding to debt, not to Green. Independent frames establish the 3D result."],
+  "evidence": [
+    "git rev-parse HEAD matches. The phase diff includes both renderer routes, src/games/magic-defense/view/meaning-rail.ts and src/apk3d/factory/mount.ts. The tracked tree is clean. The phase base is an ancestor.",
+    "test-strategy.md section 11 requires Review C. plan.md:1290 specifies that every held missile carries the same marker as exactly one rail item.",
+    "The 40 unique live cases cover both Helper settings, the seed-7 and six-repeat crowded fixtures, both text scales, and all five requested viewports. All 320 sampled frames pass the rail geometry check. No rail intersects the controls, mages or spell instruction. No floating tags or leader lines exist. The old C-R14-1 and C-R14-2 geometry repros pass.",
+    "The item order and id/marker mapping stay stable across all eight-frame samples. Every sampled 3D badge is nearest to its own anchor and no two badge boxes overlap. The 24 px badges have visible 13 px dark numbers on distinct bright colours. The active meaning has a star and a frame. Phone and desktop frames confirm the number contrast. The active Thai text is the remaining comprehension failure.",
+    "At 320x480 @150, marker 2 has zero visible text ranges before scrolling in both the seed-7 and crowded Helper-off cases. The seed-7 inner scroll position advances to 67 px and the crowded position to 200 px on wheel input. The layer scroll stays zero. At 360x640 @150, only parts of the active Thai text appear at the bottom of the scroll box. The minimum CSS font is 18 px; the font size alone does not establish glyph readability. Viewed the independent seed-7, crowded and Helper-on frames.",
+    "Both reader-open rotations have an AX dialog named Rotate your device to continue. Eight Tabs focus the cover only. Cast counts stay unchanged and answers remain disabled on rotation back with the reader open. Both direct-cover checks at 568x320 pass: center hit on the cover, ten Tabs outside the game layer, no additional cast on click or Enter. Both views resume after rotation. C-R15-1 and C-R15-2 pass.",
+    "The regression probe passes all eight 3D control cases. Every control is inside the viewport and at least 44 px wide and high. Tab reaches every enabled button with zero layer or window scroll. Both avatar fallback routes show three native answers and a neutral avatar. While the reader opens, Enter and Space cast nothing. After closing it, two Enter presses cast once on each route.",
+    "Monster Encounters 3D retains visible overflow and has no Magic Defense layer class. Monster Encounters 2D has zero native answers. The foreign frames were viewed. The Rune Match cover retains its original hidden icon-only path in mount.ts:295-302 and the threshold option is exclusive to Magic Defense. Green's compatibility probe confirms the existing cover boundary.",
+    "The independent regression probe reports MARKER PARITY phaser FAIL: held ids m-1, m-2, m-3, rail markers 1, 2, 3 and badges []. The three renderer passes the same check. Viewed the Phaser markers frame. The association test does not sample the 2D renderer.",
+    "The selected Phase 2 Vitest suite starts but both runs receive SIGTERM from the tool before the final count. The retry tool limit was 1600 s. No independent suite pass is claimed. The initial matrix tool timeout left ten complete cases; its continuation completes the remaining thirty and the Phaser reader-open check. Both completed Chromium probes close the server and browser with zero page errors.",
+    "sha256sum -c SHA256-green-r19.txt from the views directory reports six mismatches. The Green frame provenance is not established by these hashes. Independent frames and observations establish both blockers.",
+    "Final HEAD matches 38976fdd9917d9546272c50269998dffac43c2d8; the tracked tree is clean. No audit probe process remains. No HTTP endpoint changes. Prior declined debt remains debt.",
+    "Role gate exits 1: audit status must be pass, got 'fail'; both blockers. It also reports one non-deferred incomplete task: plan.md:1306, the PM report task."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506 HEAD; git merge-base --is-ancestor 8e5e893dba276cd65b2294eaaeb61e96314bc506 HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd-probe.mjs' (tool timeout after ten cases and reader-open cover)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'REVIEW_REMAINING=1 timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd-probe.mjs' (exit 0; measurements confirm readability blocker)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd-regress.mjs' (exit 1, Phaser marker parity only; zero page errors)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1500 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (initial and retry tool timeouts, exit 143)",
+    "sha256sum -c SHA256-green-r19.txt (from views directory; exit 1, six mismatches)",
+    "git diff --check 353b2f0f..HEAD -- src tests; git status --short --untracked-files=no; git rev-parse HEAD",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 38976fdd9917d9546272c50269998dffac43c2d8 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-38976fd-regress.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-38976fd-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["C-R16-1: The active rail meaning is not visible at 320x480 @150. The child cannot read it without searching within the item."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": ["C-R16-2: Phaser shows numbered rail items but no numbered scene badges."],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The independent 320x480 @150 frames show a blank active item; MARKER PARITY phaser reports zero badges."},
+    {"axis":"test_meaning","score":3,"evidence":"views-association.test.ts:315 checks matched badges in 3D, but does not test Phaser."},
+    {"axis":"scope_discipline","score":5,"evidence":"git show --stat 7879cdfc lists the seven owned view and mount files."},
+    {"axis":"evidence_quality","score":4,"evidence":"The probe records 320 frames, per-item text and scroll bounds, and the AX tree; the selected suite timed out."}
+  ]
+}

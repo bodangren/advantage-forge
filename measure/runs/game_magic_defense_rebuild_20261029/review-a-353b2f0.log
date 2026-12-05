@@ -1,0 +1,28 @@
+Review A round 15. HEAD at role start: 353b2f0f5293550cbdfec745828fbea5c85ee46b.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+Role base: 353b2f0f5293550cbdfec745828fbea5c85ee46b.
+The continuation logs report exit 0 and all five r18 frame hashes verify.
+The shared guard fails to retain a host pause when the viewport enters and leaves the cover.
+The real guard probe reports reader-open false, covered false, reader-still-open true for the running flag. One media query listener is removed on destroy.
+The live host probe confirms that the reader stays open while five game buttons and three tags re-enable after rotation.
+Magic Defense shows its cover at 844x379 and hides it at 844x380, 844x381 and 844x390. Rune Match and Alchemist's Synthesis retain the 500 px inclusive threshold. Dungeon Liberator has no cover. The probe closed the server and browser.
+The actual layoutTags probe returns the third tag at [110.426,164.926,249.574,254.963] over the middle mage at [150,80,210,210]. This controlled fixture uses 340x220 tags at 27 px, in a 360x352 free scene. The requested strip is 198.074 px; the HUD caps it at 105.6 px.
+The independent suite reaches its 900-second timeout (exit 124), with no final Vitest summary. The Green continuation logs report successful selected and wide suites.
+The crowded live probe uses seed 7 and Teamwork, introduce, park and comfort, with each translation repeated six times. It samples 360x640 with 150 percent text and both Helper settings.
+After one correct cast, the replacement meaning extends from x=-186.02 to 546.03 with Helper off. With Helper on the replacement extends from x=-350.5 to 710.5. The next cast also leaves a clipped meaning.
+All eight settled frames per state have identical tag boxes. No measured keep-out overlaps a tag in those samples. The camera strip changes between casts. The browser and server closed.
+No tracked change or commit was made. HEAD matches the supplied SHA.
+Role gate exit 1: audit status must be pass, got 'fail'; current phase still has 1 non-deferred incomplete tasks (the PM report).
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Independent selected suite exit 124 (900-second timeout, no summary); committed continuation logs exit 0; actual guard, controlled tray, four-game orientation and crowded live probes completed; two product defects reproduced
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-353b2f0.json, measure/runs/game_magic_defense_rebuild_20261029/review-a-353b2f0.log
+plan_updates: none
+known_failures: A-R15-PAUSE: nested reader pause lost on rotation; A-R14-TRAY: replacement meanings clip outside the viewport in both Helper modes; controlled tray can overlap a mage; independent suite timeout
+handoff: FAIL. Route the two blockers to Green. Keep the legacy turn-cover behavior for other cartridges. Pin nested pause and replacement tag containment. The PM report remains incomplete by instruction. All owned browser and server probes closed.
+END_MEASURE_AGENT_RESULT

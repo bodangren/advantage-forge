@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "1a1fe424e7b319c3998129745367b7f7d4b40cca",
+  "audited_head_sha": "848a2224dc28dc174563e17b0876105ee78341a1",
+  "status": "pass",
+  "summary": "The Red round commits only the new view regression tests and the plan note. The Phase 2 view command fails only in the new file, with 11 AssertionError cases and no collection error. Every pre-existing selected test passes. TypeScript has 0 owned diagnostics and the same 51-diagnostic baseline.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Role base is 1a1fe424e7b319c3998129745367b7f7d4b40cca and phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506.",
+    "Commit d8373d27 adds tests/games/magic-defense/views-regress.test.ts only.",
+    "Commit 848a2224 updates the track plan only and leaves the Green fix task [~].",
+    "VIEW_TEST_COMMAND exits 1 with 11 AssertionError failures and 294 passing tests; no TypeError or collection error occurs.",
+    "The wider tests/apk3d tests/games tests/old-browser tests/host command exits 1 only because of views-regress.test.ts; 2814 tests pass and 3 skip.",
+    "Prettier check on the new test file exits 0.",
+    "TypeScript exits 2 with 51 unrelated baseline diagnostics and 0 diagnostics in the owned test file."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 1, expected Red)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' (exit 1, only the new Red file fails)",
+    "node_modules/.bin/prettier --check tests/games/magic-defense/views-regress.test.ts (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 51 baseline diagnostics, 0 owned)"
+  ],
+  "changed_files": [
+    "tests/games/magic-defense/views-regress.test.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "commits": [
+    "d8373d27",
+    "848a2224"
+  ],
+  "known_failures": [
+    "F16 default Card2D leaves the host DOM unchanged",
+    "F16 Magic Defense passes nativeAnswers: true",
+    "F17 successful fake sheet load uses the real avatar texture",
+    "A-R7-3 resize keeps answers inside the viewport and preserves round and missiles",
+    "F18 390x844 answer gap",
+    "F18 844x390 answer gap",
+    "F19 wrong native state",
+    "F19 correct native state",
+    "F19 Magic Defense passes the right term",
+    "F19 native positions follow chips and clear feedback",
+    "F20 projected mage and tag rectangles stay disjoint"
+  ]
+}

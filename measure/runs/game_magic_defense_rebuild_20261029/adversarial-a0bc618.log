@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: 13 files and 276 tests passed; pixel comparisons and budgets passed; six live mount/rotation cases and two live round probes completed; hero-load mutant passed 135 tests.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/adversarial-a0bc618.json, adversarial-a0bc618.log
+plan_updates: none
+known_failures: ADV-V1 missing avatar-base stops both renderers; ADV-V2 keyboard cast changes 3D state while reader is open. Four nonblocking findings in JSON.
+handoff: Route ADV-V1 and ADV-V2 to Green under the late-finding wrong-result exception, subject to the round limit. Route ADV-V3 through ADV-V6 to tech debt. Preserve out/adversarial/live.mjs and rounds.mjs for durable Red tests. No implementation change or test commit. Audited HEAD a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159.
+END_MEASURE_AGENT_RESULT

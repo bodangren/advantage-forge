@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "cc114e99601da58011fd82bd84d440a22c517293",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "cc114e99601da58011fd82bd84d440a22c517293",
+  "audited_head_sha": "cc114e99601da58011fd82bd84d440a22c517293",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The original ADV-V11 cases pass. The new placement covers the spell instruction in compact landscape, and the fallback still covers a held meaning at 320x480. The five observed scaled tags remain readable.",
+  "blocking_findings": [
+    "C-R13-1 [Blocker] review-c: The new scan places held tags over the answer instruction at 640x360, 568x320 and 480x320 at all three text sizes. See src/games/magic-defense/view/hud.ts:203,261-274 and views/review-c-cc114e9-off-100-640x360-5.png. The previous review observed overlap with blank card space only. The new opaque labels cover the actual instruction. This is a regression in the remediation.",
+    "C-R13-2 [Blocker] review-c: At 320x480 with 150% text and three long meanings, the active tag covers a held Thai meaning in all 40 frames. The valid input uses four vocabulary entries from existing fixtures, with Helper off. The active tag at x=71..249, y=111.95..177 covers the other tag's text range at x=74..181, y=117.95..149.95. The screenshot views/review-c-cc114e9-stress-off-150-320x480-16.png confirms the obstruction. The full-size fallback at src/games/magic-defense/view/hud.ts:275-302 still permits this wrong result."
+  ],
+  "nonblocking_findings": [
+    "C-R10-2 [Nit] review-c: The compact DOM and visual row order differ. All enabled controls remain reachable. The plan retains this debt.",
+    "ADV-V8 [Nit] review-c: The previously declined font scale and safe-area issue remains outside the current repair.",
+    "ADV-V9 [Nit] review-c: The previously declined native answer feedback state remains outside the current repair.",
+    "ADV-V10 [Nit] review-c: The previously declined 2D resize listener cleanup issue remains outside the current repair."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirms cc114e99601da58011fd82bd84d440a22c517293. The tracked tree is clean.",
+    "The phase base resolves and is an ancestor of HEAD. Review C applies per test-strategy.md:271 and the phase diff of both renderer routes.",
+    "git diff 5188cb3c..HEAD -- src tests lists hud.ts and views-adversarial-tag-overlap.test.ts only.",
+    "The phase diff is empty for the host, factory, rules core, driver, shared HUD CSS and shared battle files.",
+    "Green's targeted log records the failing assertion before the fix and green-r16-view-tests.log records 328 tests passing after the fix. These are cited records, not independent runs.",
+    "Green's browser log reports zero tag overlaps at 568x320 and 480x320 at 150% text. It does not exercise the shrink branch.",
+    "The independent selected suite exits 0: 18 test files and 328 tests pass in 666.04 seconds.",
+    "The 640x360 base-size probe reports two tags crossing card text in all eight settled frames. There are no tag, button or mage collisions. Read the actual screenshot: the instruction is obscured.",
+    "The 568x320 and 480x320 150% cases report the long tag crossing the instruction in all 40 frames. The label text remains 27 CSS px. The screenshots confirm the instruction is obscured.",
+    "The original fixture probe completes 78 cases and 1072 frames with 2744 tag observations. All label sizes are 18, 22.5 or 27 CSS px at scale 1. All tag box coordinates have zero change within each settled sample.",
+    "All 11 failing original-fixture cases have card-text collisions only, including the 100%, 125% and 150% compact landscape cases with Helper off. There are no tag, HUD button or mage collisions.",
+    "The first long-label stress run stops before mount. The manifest requires at least four vocabulary entries, and the probe provided three. The browser and server close with no page errors. A corrected stress-only run uses four actual fixture vocabulary entries.",
+    "The regression probe exits 0 after a heavy-run lock wait. At widths 320, 360, 374, 375 and 390 at height 640, and at 844x390 and 1280x720, all six controls fit and meet the 44 CSS px minimum. Tab visits all enabled controls without scroll.",
+    "Both renderer fallback routes mount with three native answers. Both screenshot frames show a neutral avatar silhouette. Both reader pause checks report casts 0 before and during pause, zero enabled choices, and exactly one cast after two Enter presses following resume.",
+    "A same-document Monster Encounters 3D mount retains overflow visible despite the Magic Defense stylesheet. The Monster Encounters 2D mount has zero native answers. Read both foreign-game frames. The probe reports no failures or page errors and closes its browser and server.",
+    "The corrected stress probe mounts both Helper settings with four existing vocabulary entries: Teamwork, introduce, park, comfort. It completes 51 cases, 1272 frames and 3000 tag observations. It exits 1 with 13 failing Helper-off cases and no page errors. The browser and server close.",
+    "The stress probe detects five scale reductions. Case stress-off-125-320x480-9: active introduce at scale 0.7, 15.75 CSS px for 40 frames. Case stress-off-125-320x568-11: comfort at scale 0.85, 19.125 CSS px for eight frames.",
+    "Case stress-off-150-480x320-17 and stress-off-before-cast: comfort at scale 0.85, 22.95 CSS px for 40 frames each. Case stress-off-after-cast: Teamwork at scale 0.85, 22.95 CSS px for 40 frames.",
+    "Read all five scaled screenshots named by these cases. All observed scaled Thai meanings remain legible, with no clipped tone marks or vowels. No observed text falls below 11 CSS px. Helper on does not shrink any tag. The 0.55 branch was not observed.",
+    "After the next cast reduces the held count from three to two at 480x320 and 150%, Teamwork returns from 22.95 to 27 CSS px. It remains full size on rotation to 390x844. The stress-off-after-second-cast and stress-off-space-restored samples show this.",
+    "Across both probes, 129 cases contain 2344 settled frame samples and 5744 tag observations. Every coordinate spread is zero within its case. No scale flicker occurs. Both original 150% landscape cases have zero tag-to-tag, button or mage collisions in 40 frames.",
+    "The stress-off-150-320x480-16 case has 80 tag-overlap observations in 40 frames. The active tag covers a 107x32 CSS px Thai text range. The viewed screenshot confirms the held meaning is obscured. The full-size fallback preserves the wrong output on a supported compact phone viewport.",
+    "C-R12-1 was debt because the old tag entered blank card space. The new instruction obstruction is visible in nine compact landscape combinations and in the stress run. The earlier blank-card screenshot review-c-5188cb3-640-rotate.png shows the instruction intact.",
+    "The two blockers concern the remediation in hud.ts, not an unrelated late finding. The orchestrator owns the remediation round limit. No other declined item is reopened.",
+    "No HTTP endpoint or error response changed. Both renderer routes share the existing rules core and driver. The manifest still registers three and phaser.",
+    "The final HEAD remains cc114e99601da58011fd82bd84d440a22c517293. The tracked tree remains clean. All other branches and worktrees remain untouched.",
+    "Role gate exits 1: FAIL: audit status must be pass, got 'fail'; C-R13-1 and C-R13-2. FAIL: current phase still has 1 non-deferred incomplete tasks. The PM report task remains open."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log -6 --oneline",
+    "git diff --name-only 8e5e893d..HEAD; git diff 5188cb3c..HEAD -- src tests; git diff --check 5188cb3c..HEAD -- src tests",
+    "git merge-base --is-ancestor 8e5e893d HEAD",
+    "git diff --exit-code 8e5e893d..HEAD -- src/host src/apk3d/factory src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/apk3d/hud/hud.css src/games/shared/battle",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9-probe.mjs' (exit 1: card-text collisions and invalid stress input)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'REVIEW_STRESS_ONLY=1 timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9-probe.mjs' (exit 1: observed overlaps)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9-regress.mjs' (exit 0)",
+    "git rev-parse HEAD; git status --porcelain -uno",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline cc114e99601da58011fd82bd84d440a22c517293 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-cc114e9-regress.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-cc114e9-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "C-R13-1: The denser tag placement obscures the card instruction in compact landscape.",
+    "C-R13-2: The fallback obscures another held Thai meaning at 320x480 and 150% text."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The live probe resolves the original overlap, but two wrong visible results remain in views/review-c-cc114e9-off-100-640x360-5.png and views/review-c-cc114e9-stress-off-150-320x480-16.png."},
+    {"axis":"test_meaning","score":3,"evidence":"views-adversarial-tag-overlap.test.ts:113 proves the original text-overlap case but does not test card instruction collisions or the fallback under longer labels."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 5188cb3c..HEAD -- src tests lists only hud.ts and the targeted failing-first test."},
+    {"axis":"evidence_quality","score":5,"evidence":"The 328-test suite, 2344 frame samples, five viewed scaled frames, two viewed defect frames and independent route checks support the result."}
+  ]
+}

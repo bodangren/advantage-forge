@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 5bca65ed
+tests_run: VIEW_TEST_COMMAND exit 0 (10 files, 260 tests passed); wider apk3d+games+old-browser+host exit 0 (177 passed, 1 skipped files; 2780 passed, 3 skipped tests); prettier exit 0 on both test files; tsc exit 2 with 51 total diagnostics and 0 owned
+files_changed: tests/games/magic-defense/manifest.test.ts (budget row to hero:false with avatar-base), tests/games/magic-defense/scene.test.ts (castle row to GRASS_SURFACE_M within 0.005 m), measure/tracks/game_magic_defense_rebuild_20261029/plan.md (reconcile task with evidence)
+plan_updates: added and closed task Reconcile older Red rows with the c2 contract (Red); spec decision recorded (avatar rule + A-F2 for hero:false; FR-10 + C-F3/A-F3 for the grass surface); nonblocking list unchanged
+known_failures: none; the two reconciled rows now pass with Green 3763e339 and every other assertion of both files is unchanged
+red_kind: gap_closing
+gaps: stale manifest budget row pinning hero:true for magic-defense; stale scene castle row pinning y===0
+breakage_proof: mutation run reverting GAME_LOADS magic-defense to hero:true without avatar-base and castle y to 0, then vitest run tests/games/magic-defense/manifest.test.ts tests/games/magic-defense/scene.test.ts: exit 1, 2 failed (exactly the two reconciled rows), 9 passed; src/ restored after, git diff --exit-code -- src/ clean
+handoff: Both contradictions resolved in favor of the new c2 contract per the spec; Green can close its task and re-run its gates on the new HEAD. The e9cc1719 Red cases are untouched and still pass.
+END_MEASURE_AGENT_RESULT

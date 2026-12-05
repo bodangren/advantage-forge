@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: e9cc1719
+tests_run: VIEW_TEST_COMMAND exit 1: Test Files 1 failed, 9 passed (10); Tests 25 failed, 235 passed (260); all 25 failures AssertionError, no TypeError or collection error; prettier --check exit 0 on the new test; tsc exit 2 with 51 total diagnostics and 0 owned
+files_changed: tests/games/magic-defense/views-review.test.ts (new, 27 cases: 25 failing, 2 regression guards passing), measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Red task recorded with evidence)
+plan_updates: added and closed task Close Review A and C gaps (Red) under Phase 2 with failing case names, command evidence, and the Green/tech-debt list for A-F4, A-F5, C-F7, C-F9
+known_failures: the 25 new failing cases in tests/games/magic-defense/views-review.test.ts (F1 x2, F2 x5, F3 x2, F4 x2, F5 x6, F6 x2, A-F2 x3, C-F8 x2, A-F6 x1); raw logs measure/runs/game_magic_defense_rebuild_20261029/red-views-r2-vitest.log and red-views-r2-tsc.log, not committed
+handoff: Green owns the fix with no src edits from this role; per-finding contracts live in the test names and the plan evidence. F2/A-F1: track flight, held, impact explicitly and bob only held missiles (3D onFrame guard plus post-tween/post-reform state; 2D set-after-glide or in-flight skip). F3: raise avatar/castles to the grass-top surface (0.1782 m at scale 2.2). F4: re-bake the 2D backdrop with a side-view sunset (sky past the top 25%) and lower the 45-degree projection. F5: localize mute/storm names and mute state, store the 2D storm icon for ready state, size from minimumTouchTargetPx. F6: anchor 3D tags with keepX and clamp 2D labels to the battle rect. A-F2: GAME_LOADS lists avatar-base with hero false; keep other hero games binding preset heroes. Nonblocking without cheap tests (A-F4, A-F5, C-F7, C-F9) are recorded in plan.md for Green or tech-debt.
+END_MEASURE_AGENT_RESULT

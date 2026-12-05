@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "3c5ca322",
+  "role_base_sha": "3c5ca322b0b7a9f9c574bf2fd7e36748d4864db3",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "status": "pass",
+  "summary": "The rail keeps every wrapped meaning whole inside its strip, stops above the whole spell card in 2D, and holds the scene share when the card grows at the 320x568 @150% floor.",
+  "commits": [
+    "e09dbe5d7e22d50e2529cbb6e017085247d5b3d3",
+    "28b148dd8f2ab93f4db9e464c643defd39f06f5b"
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-tag-contract.test.ts --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-tall-card.test.ts --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-scroll.test.ts --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-scene.test.ts --maxWorkers=1'",
+    "VIEW_TEST_COMMAND: timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1",
+    "wide suite: timeout -k 30 1800 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1",
+    "node_modules/.bin/prettier --check <three owned source files>",
+    "timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit",
+    "timeout -k 30 900 node --import tsx scripts/apk3d-shot.ts both --game magic-defense",
+    "timeout -k 30 900 node --import tsx scripts/apk3d-shot.ts both --game magic-defense --2d",
+    "node measure/runs/game_magic_defense_rebuild_20261029/green-3c5ca32-frames.mjs",
+    "sha256sum -c views/SHA256-green-3c5ca32.txt",
+    "python3 -I ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role jr-green --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 3c5ca322b0b7a9f9c574bf2fd7e36748d4864db3 --result-file green-3c5ca32.json --log-file green-3c5ca32.log (exit 1: only the open PM-report task)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/magic-defense.css",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view2d/game.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

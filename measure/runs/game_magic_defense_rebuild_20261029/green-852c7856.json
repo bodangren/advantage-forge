@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "852c78568cc9da54e4910d9c25a7f8888577134f",
+  "role_base_sha": "852c78568cc9da54e4910d9c25a7f8888577134f",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "852c78568cc9da54e4910d9c25a7f8888577134f",
+  "status": "fail",
+  "summary": "The nine rewritten Red files pass, but the full selected suite holds an immutable `.md-tag` test that contradicts the approved zero-floating-tag rail contract. The 2D overlay fake also needs a small DOM compatibility fix. No commit was made.",
+  "blocking_findings": [
+    "MID-RED-RETRY [Blocker] test-contract: tests/games/magic-defense/views-adversarial-tag-overlap.test.ts:87 requires three `.md-tag b` nodes. The orchestrator decision and tests/games/magic-defense/views-tag-contract.test.ts:260,381 require zero `.md-tag` nodes. Both contracts cannot hold together.",
+    "GREEN-CONTINUATION [Blocker] implementation: MeaningRail assumes every fake DOM element has setAttribute. tests/games/magic-defense/views-overlay.test.ts uses a minimal parent without that method, so three 2D pause tests throw during mount."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Required nine-file Red rerun before implementation exited 1: 76 failed, 28 passed.",
+    "Required nine-file Green rerun exited 0: 9 files and 104 tests passed.",
+    "Legacy source and unit guards exited 0: 4 files and 71 tests passed, including F20/F21.",
+    "VIEW_TEST_COMMAND exited 1: 4 failed, 387 passed. Three failures are the MeaningRail fake-DOM assumption; one is the immutable `.md-tag` contradiction.",
+    "The wide suite exited 1 with the same four failures: 2907 passed, 3 skipped.",
+    "Type checking exited 2 with the 51-diagnostic baseline and 0 owned diagnostics.",
+    "The implementation remains uncommitted in the assigned worktree. green-r19-implementation.patch preserves the tracked diff and the new meaning-rail.ts file.",
+    "No coder changed a file because the session depth limit rejected delegation."
+  ],
+  "commands": [
+    "Nine-file Red rerun through heavy-run: exit 1 (76 failed, 28 passed).",
+    "Nine-file Green rerun through heavy-run: exit 0 (104 passed).",
+    "VIEW_TEST_COMMAND through heavy-run: exit 1 (4 failed, 387 passed).",
+    "Wide tests/apk3d tests/games tests/old-browser tests/host through heavy-run: exit 1 (4 failed, 2907 passed, 3 skipped).",
+    "Legacy source and unit guards through heavy-run: exit 0 (71 passed).",
+    "tsc --noEmit through heavy-run: exit 2, 51 baseline diagnostics, 0 owned."
+  ],
+  "changed_files": [
+    "src/apk3d/factory/mount.ts",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view/tag-layout.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/magic-defense.css",
+    "src/games/magic-defense/view2d/game.ts",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r19-implementation.patch",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r19-frames.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r19-cover-compat.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r19-badge-probe.mjs"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "The older overlap test requires floating `.md-tag` nodes that the approved rail decision removes."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_tests",
+  "confidence": "high"
+}

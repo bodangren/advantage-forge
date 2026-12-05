@@ -1,0 +1,154 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts (3 tests | 3 failed) 188448ms
+   × live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount 93232ms
+   × seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap 46702ms
+   × resize storm across five sizes ends with the rail equal to the fresh mount 48234ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount
+AssertionError: rail item stays inside the left edge after live resize 360x640 -> 390x844: 1: expected -356 to be greater than or equal to 0
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:184:8
+    182|     expect
+    183|       .soft(item.left, `rail item stays inside the left edge after ${c…
+    184|       .toBeGreaterThanOrEqual(0);
+       |        ^
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:235:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount
+AssertionError: rail item stays inside the right edge after live resize 360x640 -> 390x844: 3: expected 756 to be less than or equal to 390
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:187:8
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+    187|       .toBeLessThanOrEqual(width);
+       |        ^
+    188|   }
+    189|   const failed = items.filter((item) => item.left < 0 || item.right > …
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:235:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount
+AssertionError: every rail item is fully inside the viewport after live resize 360x640 -> 390x844, offscreen: 1@-356.00..12.00; 3@388.00..756.00: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:195:5
+    193|       .map((item) => `${item.marker}@${item.left.toFixed(2)}..${item.r…
+    194|       .join('; ')}`,
+    195|   ).toBe(0);
+       |     ^
+    196| }
+    197|
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:235:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap
+AssertionError: rail item stays inside the left edge after rotation back to 390x844: 1: expected -356 to be greater than or equal to 0
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:184:8
+    182|     expect
+    183|       .soft(item.left, `rail item stays inside the left edge after ${c…
+    184|       .toBeGreaterThanOrEqual(0);
+       |        ^
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:268:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap
+AssertionError: rail item stays inside the right edge after rotation back to 390x844: 3: expected 756 to be less than or equal to 390
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:187:8
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+    187|       .toBeLessThanOrEqual(width);
+       |        ^
+    188|   }
+    189|   const failed = items.filter((item) => item.left < 0 || item.right > …
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:268:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap
+AssertionError: every rail item is fully inside the viewport after rotation back to 390x844, offscreen: 1@-356.00..12.00; 3@388.00..756.00: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:195:5
+    193|       .map((item) => `${item.marker}@${item.left.toFixed(2)}..${item.r…
+    194|       .join('; ')}`,
+    195|   ).toBe(0);
+       |     ^
+    196| }
+    197|
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:268:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > resize storm across five sizes ends with the rail equal to the fresh mount
+AssertionError: rail item stays inside the left edge after resize storm ending at 390x844: 1: expected -356 to be greater than or equal to 0
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:184:8
+    182|     expect
+    183|       .soft(item.left, `rail item stays inside the left edge after ${c…
+    184|       .toBeGreaterThanOrEqual(0);
+       |        ^
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:306:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > resize storm across five sizes ends with the rail equal to the fresh mount
+AssertionError: rail item stays inside the right edge after resize storm ending at 390x844: 3: expected 756 to be less than or equal to 390
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:187:8
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+    187|       .toBeLessThanOrEqual(width);
+       |        ^
+    188|   }
+    189|   const failed = items.filter((item) => item.left < 0 || item.right > …
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:306:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > resize storm across five sizes ends with the rail equal to the fresh mount
+AssertionError: every rail item is fully inside the viewport after resize storm ending at 390x844, offscreen: 1@-356.00..12.00; 3@388.00..756.00: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:195:5
+    193|       .map((item) => `${item.marker}@${item.left.toFixed(2)}..${item.r…
+    194|       .join('; ')}`,
+    195|   ).toBe(0);
+       |     ^
+    196| }
+    197|
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:306:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  18:27:30
+   Duration  188.86s (tests 100%)
+

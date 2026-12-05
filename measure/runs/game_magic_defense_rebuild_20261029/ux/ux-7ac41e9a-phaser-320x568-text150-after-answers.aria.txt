@@ -1,0 +1,12 @@
+- list "☄ Missile":
+  - listitem "หมี":
+    - text: 1 หมี
+    - img "☄ Missile": ★
+  - listitem "เล็ก": 2 เล็ก
+  - listitem "ตลก, น่าขัน": 3 ตลก, น่าขัน
+- button "🔊 Sound": 🔊
+- button "⚡ Storm, Storm charging" [disabled]: ⚡10/100
+- button "📖 Story": 📖
+- button "bear"
+- button "bat"
+- button "funny"

@@ -1,0 +1,50 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tray.test.ts (22 tests | 1 failed) 154291ms
+   × crowded rail 390x844 @ 150% helper-off keeps every meaning clear 3059ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 390x844 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 390x844 @ 150% helper-off crowded rail:
+390x844 @ 150% helper-off crowded rail frame 0 marker "1" overlaps a mage
+390x844 @ 150% helper-off crowded rail frame 1 marker "1" overlaps a mage
+390x844 @ 150% helper-off crowded rail frame 2 marker "1" overlaps a mage
+390x844 @ 150% helper-off crowded rail frame 3 marker "1" overlaps a mage
+390x844 @ 150% helper-off crowded rail frame 4 marker "1" overlaps a mage
+390x844 @ 150% helper-off crowded rail frame 5 marker "1" overlaps a mage
+390x844 @ 150% helper-off crowded rail frame 6 marker "1" overlaps a mage
+390x844 @ 150% helper-off crowded rail frame 7 marker "1" overlaps a mage: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 150% helper-off crowded rail frame 0 marker \"1\" overlaps a mage",
++   "390x844 @ 150% helper-off crowded rail frame 1 marker \"1\" overlaps a mage",
++   "390x844 @ 150% helper-off crowded rail frame 2 marker \"1\" overlaps a mage",
++   "390x844 @ 150% helper-off crowded rail frame 3 marker \"1\" overlaps a mage",
++   "390x844 @ 150% helper-off crowded rail frame 4 marker \"1\" overlaps a mage",
++   "390x844 @ 150% helper-off crowded rail frame 5 marker \"1\" overlaps a mage",
++   "390x844 @ 150% helper-off crowded rail frame 6 marker \"1\" overlaps a mage",
++   "390x844 @ 150% helper-off crowded rail frame 7 marker \"1\" overlaps a mage",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  19:52:28
+   Duration  154.75s (tests 100%)
+

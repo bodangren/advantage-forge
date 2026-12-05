@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "audited_head_sha": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The Magic Defense clip remains effective and does not change the Monster Encounters layer. The earlier accessibility and layout checks still pass. No blocking contract defect remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The HEAD matches the brief. The tracked tree is clean. The exact phase diff includes both views, shared Card2D, model pack contracts and assets. test-strategy.md:271 requires Review C.",
+    "git diff 887394d1..HEAD -- src changes only hud.ts and magic-defense.css. hud.ts:82 adds md-game to the factory layer. magic-defense.css:60 clips only the marked layer. three-factory.ts:39-52 creates a new layer per mount and :78-87 removes it at teardown.",
+    "Independent Chromium port 5780, exit 0: 1035, 1128 and 1122 samples at 390x844, 844x390 and 1280x720. Every sample has app.scrollLeft=0, no app or document horizontal overflow, window.scrollX=0 and HUD bounds inside the viewport. The card has 11, 13 and 13 transition events and 141, 172 and 173 active-animation samples. It extends outside the viewport in 851 vertical, 903 horizontal and 897 horizontal samples respectively.",
+    "F21 remains resolved: the longest Thai label, การทำงานเป็นทีม, has zero intersections with progress, castles, Storm, Story, Sound and two projected mage bounds at each viewport. The label top is 193.609375, 151.5625 and 284.265625 CSS px. The lowest mage bottom is 183.309343, 141.252001 and 273.963992 CSS px.",
+    "A-R8-CSS resolved: in the same Chromium document, Magic Defense has computed layer overflow hidden. After navigation to Monster Encounters, its layer class is apk3d-layer apk3d-hud and computed overflow is visible. The CSSOM still contains .apk3d-layer.md-game { overflow: hidden; }. No page error.",
+    "F18 remains resolved: independent Chromium port 5778, exit 0. The unanswered round rotates portrait to landscape and back. Missile m-1, casts=0, both answer IDs and DOM nodes remain the same. Target sizes are 351x44, 175.5x44 and 351x44 CSS px, all within viewport, with 8.5 CSS px gaps. Desktop targets are 496.96875x63 and gap 8.5.",
+    "2D Sound, Storm and Story controls measure 44x44, 84x44 and 44x44 CSS px. The open reader disables the five buttons and makes the answer layer inert. Enter and Space leave casts=0. After close, two Enter presses yield one cast.",
+    "Independent port 5777 verifies 3D reader pause: both answer buttons are disabled, Enter and Space leave casts=0, and the reader stays open. The portrait label and both mages also have no collision.",
+    "In 2D, healthy avatar idle.png and cast.png return HTTP 200. Aborting all avatar sheet requests still gives an enabled answer round. Monster Encounters 2D has zero native answer buttons. The final 2D probe reports no page errors.",
+    "All 22 entries in views/SHA256-r12.txt match. Read all 22 frames. The three settled 3D frames show the long Thai label clear of controls and mages. The 2D avatar frames show the real avatar and fallback silhouette. All six QC result frames show 92% and +11 XP.",
+    "Independent Phase 2 suite: 14 files and 313 tests pass. views-regress.test.ts:1746-1892 contains the new CSS isolation tests. Green logs record four failing-first tests and six successful full QC runs. The existing live mid-slide resize coverage remains separate.",
+    "No endpoint or network route changes occur in the phase diff. Both renderers reach the same host result contract. Earlier debt remains with its owners. The first inline probes had a locator error and incorrect trace assertions; the corrected probes pass. Each probe closes its browser and server in a finally block.",
+    "Final HEAD matches the brief and the tracked working tree is clean. The role gate exits 1: FAIL: current phase still has 1 non-deferred incomplete tasks. plan.md:1131 identifies the PM report task, which the orchestrator owns after review and acceptance. The gate produces no audit payload error."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506..HEAD; git diff 887394d1..HEAD -- src tests; git show --stat 030fd0bd",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node --input-type=module -e \"$PROBE\"' (independent inline Chromium, ports 5776-5780; final 2D and 3D probes exit 0, prior pause assertion passes)",
+    "sha256sum -c SHA256-r12.txt (22 OK, from the views directory)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 564bbe6a535256f2ce41820e24ebcd997bb54f1d --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-564bbe6.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-564bbe6.log (exit 1, pending PM report task)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-564bbe6.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-564bbe6.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The independent Chromium probes show zero host scroll and zero tag collisions in all three sizes, with the foreign layer visible."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-regress.test.ts:1746-1892 pins the isolated selector, while independent Chromium checks prove the computed-style result."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat 030fd0bd lists only the two planned product files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Independent tests, 3285 scroll samples, live layer isolation and all 22 checked frame hashes support the result."}
+  ]
+}

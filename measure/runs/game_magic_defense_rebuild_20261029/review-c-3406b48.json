@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "audited_head_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "Both previous overlap repros and the selected suite pass. The new layout loses missile association in compact landscape. The crowded tray can overlap mages and controls. The earlier route and keyboard regression checks pass.",
+  "blocking_findings": [
+    "C-R14-1 [Blocker] review-c: At 480x320, the new placement puts the active middle-lane meaning at the far left and the right-lane meaning left of the left-lane meaning. At 640x360 the tray places the third meaning above the first two. FR-10 and docs/game-magic-defense-3d.md:89 require each held fireball to show its meaning. The frames review-c-3406b48-seed7-off-100-480x320-8.png and review-c-3406b48-seed7-off-100-640x360-5.png show no link from each tag to its missile. The previous 480x320 frame review-c-cc114e9-off-100-480x320-10.png had the correct lane order. The new tag area and tray in view/game.ts:76-79 and view/tag-layout.ts:192-241 cause this regression.",
+    "C-R14-2 [Blocker] review-c: The tray does not check mage rectangles or reject rows that do not fit. At 640x360 @100 with four existing fixture vocabulary entries and Helper off, the rightmost meaning overlaps a mage bounds rectangle in 40 of 40 confirmation frames. The first measured intersection is 9.82x1.60 CSS px. The forced tray has larger failures. With six repeats of each fixture translation, 480x320 @150 puts a tag at y=-44.01..37.95 and covers the HUD. At 390x844 the forced tray covers the mages. See tag-layout.ts:183-237,280 and the confirm-stress-off-100-640x360-2, forced-off-150-480x320-2 and forced-off-150-390x844-4 frames. This is a defect in the new tray branch."
+  ],
+  "nonblocking_findings": [
+    "C-R14-3 [Nit] review-c: The active Missile label shrinks to 6.75 CSS px at 480x320. The Thai meaning meets the 11 px floor, and the gold frame stays visible. The contract sets the floor for Thai, not the English label. Route to debt under the late-finding rule."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirms the supplied HEAD; phase diff changes both renderer routes.",
+    "test-strategy.md:271 explicitly requires Review C. The phase diff changes both view routes and model-pack bindings.",
+    "The tracked worktree is clean and the phase base is an ancestor of HEAD. The remediation diff changes game.ts, hud.ts, tag-layout.ts, and views-tag-contract.test.ts. No HTTP endpoint or response changed.",
+    "All four Green frame SHA-256 checks pass; the four frames were viewed. The 844x390 and 390x844 tags show clear lane order.",
+    "The live seed-7 Helper-off 640x360@100 tray places the rightmost missile tag at x=131.19..227.19, while its missile anchor x=446.93. Its center is nearer the left missile x=193.07. Forty frames have zero collisions or drift.",
+    "The viewed independent 480x320@100 and @150 frames place the highlighted active middle tag at x approximately 35 and the right tag at x approximately 73. The previous 480x320@100 screenshot shows the three labels on the correct lanes.",
+    "The independent probe exits 1 and closes its Chromium and Vite server with zero page errors. The log contains 92 cases, 1600 sampled frames and 4128 tag observations. The seed-7 cases use raw crypto seed 14 (host shifts to 7). The crowded fixture uses Teamwork, introduce, park and comfort. Helper off has three held tags and Helper on has two.",
+    "The 44 seed-7 cases (768 frames) pass geometry, with zero tag, card text, HUD control or mage overlaps. The 44 regular crowded cases (672 frames) show one mage bounds collision case at 640x360 @100. The four forced cases (160 frames) fail. The forced input repeats each of the four existing fixture translations six times. This is synthetic crowding.",
+    "All sampled cases have zero coordinate spread or scale variation per tag. Both rotation pairs return a full set of tags. Minimum Thai text is 11.05 CSS px. The 480x320 frame renders the active Missile label at 6.75 CSS px. The Thai label remains legible.",
+    "The independent 320x480 @150 crowded frame has three disjoint tags. The long right tag scales to 14.85 CSS px and the active tag to 22.95 CSS px. The text ranges stay inside each tag. The viewed screenshot shows no lost Thai glyph or tone mark. Both C-R13-1 and C-R13-2 repros pass at the requested 100/150 scales.",
+    "The real stress-off-100-640x360-5 tray is active and stable in all eight frames. The right tag box is [114.19,61.31,244.19,96]. The independent projected mesh bounds report a collision in all frames. The viewed screenshot shows the tag at the mage feet.",
+    "The confirmation probe exits 1 with this same overlap in 40 of 40 frames (confirm-stress-off-100-640x360-2). The first mage box is [234.36,24.11,262.74,62.91], intersection 9.82x1.60 CSS px. The last intersection is 9.13x1.65 CSS px. The other 17 confirmation cases pass geometry, including every 125% seed-7 and crowded case. All have zero coordinate drift. The browser and server close without page errors. Total: 110 cases, 2320 frames and 6288 tag observations.",
+    "The forced tray runs at 150% for 320x480, 480x320, 568x320 and 390x844. All have 40 stable frames; all fail. At 480x320 all three tags cover controls, two overlap mage bounds and one leaves the viewport in all 40 frames. The viewed screenshot shows clipped words and HUD occlusion. At 390x844 the top tray row covers the mages. core/content.ts:17-22 accepts any nonempty translation.",
+    "The controlled HUD fallback and shrink-floor cases in views-tag-contract.test.ts:479-603 check free bounds, tag separation, and font floor. They do not check tray clearance from the hard rectangles that force it. The fixture matrix does not test missile-to-tag association.",
+    "The independent regression probe exits 0 and closes its browser and server. All eight compact and desktop control cases pass the 44 CSS px target and no-scroll checks. Tab reaches every enabled control. 320x480 is included. Both renderer fallback routes show neutral avatar silhouettes and three native answers. Reader pause leaves casts at zero and disables choices. Two Enter presses after resume produce exactly one cast. A same-document Monster Encounters 3D mount retains visible overflow. The 2D route has zero native answers. All four frames were viewed.",
+    "The 480x320 answer card third choice is partly below the viewport in the new and previous round frames. This is unchanged by the tag repair. Prior declines C-R10-2, ADV-V8, ADV-V9 and ADV-V10 remain debt.",
+    "The independent selected suite exits 0: 19 test files and 349 tests pass in 756.59 seconds.",
+    "Final git rev-parse HEAD reports 3406b487c788f2033678370c74df8254673f9cc1. The tracked tree is clean. No other worktree or branch was changed.",
+    "Role gate exits 1: FAIL: audit status must be pass, got 'fail'; C-R14-1 and C-R14-2. FAIL: current phase still has 1 non-deferred incomplete tasks. The PM report task remains open."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only 8e5e893d..HEAD",
+    "git merge-base --is-ancestor 8e5e893d HEAD; git diff --check cc114e99..HEAD -- src tests",
+    "sha256sum -c green-r17.sha256 (cwd measure/runs/game_magic_defense_rebuild_20261029/views; exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48-probe.mjs' (exit 1: tray collisions)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48-regress.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48-confirm.mjs' (exit 1: 40 of 40 tray mage overlap)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "git rev-parse HEAD; git status --porcelain -uno; git diff --check cc114e99..HEAD -- src tests",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 3406b487c788f2033678370c74df8254673f9cc1 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48-regress.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-3406b48-confirm.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-3406b48-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "C-R14-1: The compact landscape view can associate a held meaning with the wrong missile.",
+    "C-R14-2: The new fallback can cover a mage or status control and clip a meaning outside the viewport."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The independent frames confirm the prior fixes but show wrong lane association and unsafe tray placement in review-c-3406b48-seed7-off-100-480x320-8.png and review-c-3406b48-forced-off-150-480x320-2.png."},
+    {"axis":"test_meaning","score":3,"evidence":"views-tag-contract.test.ts:479-603 proves the font and free bounds but does not assert mage clearance of the forced tray."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff cc114e99..HEAD -- src tests lists only Magic Defense tag layout, HUD, game wiring and the targeted Red test."},
+    {"axis":"evidence_quality","score":5,"evidence":"The selected suite, 2320 sampled frames, confirmation geometry, viewed screenshots and route probe support the findings."}
+  ]
+}

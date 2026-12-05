@@ -1,0 +1,43 @@
+Review C round 9. HEAD 564bbe6a535256f2ce41820e24ebcd997bb54f1d.
+Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. Role base equals audited HEAD.
+The Phase 2 test command passed: 14 files, 313 tests.
+SHA256-r12.txt: all 22 entries match. Read all 22 frames.
+Independent Chromium 2D probe, port 5778, exit 0. Rotation keeps m-1, casts=0, and the same IDs and DOM nodes.
+Targets: 351x44, 175.5x44, 351x44; gap=8.5 each. Desktop: 496.96875x63, gap=8.5.
+Controls: Sound 44x44, Storm 84x44, Story 44x44. The reader disables all five buttons and makes the answer layer inert.
+Enter and Space leave casts=0. After close, two Enter presses yield one cast.
+Healthy avatar idle.png and cast.png both 200. Blocked requests still give a ready round.
+Monster Encounters 2D native answers=0. PAGE_ERRORS [].
+Independent 3D pause probe, port 5777: both answers disabled, casts=0 after Enter and Space, reader stays open.
+The portrait geometry has two mages and zero collisions.
+The first live probe had a strict locator error. The next trace started after the first slide. The label was already present.
+Another trace proved zero scroll in 894 portrait samples and nine card transitions. Its assertion incorrectly expected a horizontal slide in portrait.
+The corrected trace counts both directions and card transitions. These probe errors do not show product defects.
+Independent Chromium 3D probe, port 5780, exit 0.
+390x844: 1035 samples; bad=[]; maxLeft=0; 851 vertical overflow card samples; 11 transition events; 141 active-animation samples.
+Thai tag top 193.609375; lowest mage bottom 183.309343; no collisions against controls or either mage.
+844x390: 1128 samples; bad=[]; maxLeft=0; 903 horizontal overflow card samples; 13 transition events; 172 active-animation samples.
+Thai tag top 151.5625; lowest mage bottom 141.252001; no collisions against controls or either mage.
+1280x720: 1122 samples; bad=[]; maxLeft=0; 897 horizontal overflow card samples; 13 transition events; 173 active-animation samples.
+Thai tag top 284.265625; lowest mage bottom 273.963992; no collisions against controls or either mage.
+All three sizes have zero host horizontal scroll and overflow. The clip computes to hidden.
+ISOLATION: Monster Encounters in the same document has apk3d-layer apk3d-hud and computed overflow visible.
+The CSSOM still holds .apk3d-layer.md-game { overflow: hidden; }. PAGE_ERRORS [].
+Each probe closes the browser and Vite server in a finally block.
+The two renderers show the same result contract in the six QC result images: 92% and +11 XP.
+No endpoint or network route changed. The product diff since round 8 contains only the two scoped view files.
+Final HEAD matches. The tracked tree is clean.
+Role gate exit 1: FAIL: current phase still has 1 non-deferred incomplete tasks.
+The open task at plan.md:1131 is the PM report. The orchestrator owns this task after review and acceptance.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Phase 2 suite exit 0, 14 files, 313 tests; final independent Chromium probes exit 0; 22 frame hashes verified.
+files_changed: review-c-564bbe6.json, review-c-564bbe6.log
+plan_updates: none
+known_failures: none in the reviewed product contract. Role gate exit 1: the PM report task remains incomplete.
+handoff: A-R8-CSS, F18, and F21 pass. No implementation remediation needed. The orchestrator owns the PM report task.
+END_MEASURE_AGENT_RESULT

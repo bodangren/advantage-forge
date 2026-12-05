@@ -1,0 +1,2010 @@
+diff --git a/src/apk3d/factory/mount.ts b/src/apk3d/factory/mount.ts
+index bf1ec9a1..30251d3f 100644
+--- a/src/apk3d/factory/mount.ts
++++ b/src/apk3d/factory/mount.ts
+@@ -182,7 +182,8 @@ export function createCartridgeMounter(
+     // A portrait cartridge gets the cover on any short landscape screen. A cartridge that names
+     // its own `turnCoverBelow` gets it below that height only, whatever its manifest says.
+     const { manifest, turnCoverBelow } = options.cartridge;
+-    if (turnCoverBelow !== undefined) return guardOrientation(options.container, game, turnCoverBelow - 0.02);
++    if (turnCoverBelow !== undefined)
++      return guardOrientation(options.container, game, turnCoverBelow - 0.02, true);
+     return manifest.orientation === 'portrait' ? guardOrientation(options.container, game) : game;
+   };
+ }
+@@ -277,36 +278,125 @@ const shortLandscape = (maxHeight: number): string =>
+   `(orientation: landscape) and (max-height: ${maxHeight}px)`;
+ 
+ /**
+- * A portrait game on a short landscape screen (a phone on its side) has no room for its layout:
+- * a cover shows a phone and a turn arrow (no words, so it needs no strings), and the game pauses
+- * until the student turns the device. A tablet or a computer in landscape is not short.
++ * A portrait game on a short landscape screen shows a turn cover and pauses.
++ * The explicit cartridge threshold also requests an accessible, inert cover.
+  */
+ export function guardOrientation(
+   container: HTMLElement,
+   game: MountedGame,
+   maxHeight = SHORT_LANDSCAPE_HEIGHT,
++  accessible = false,
+ ): MountedGame {
+   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return game;
+   const query = window.matchMedia(shortLandscape(maxHeight));
+   const cover = document.createElement('div');
+   cover.className = 'apk3d-turn';
+-  cover.setAttribute('aria-hidden', 'true');
+   cover.style.cssText =
+     'position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(18,26,44,0.94);color:#fff;font-size:64px;line-height:1;touch-action:none';
+-  cover.innerHTML =
+-    '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>';
++  if (accessible) {
++    cover.setAttribute('role', 'dialog');
++    cover.setAttribute('aria-label', 'Rotate your device to continue.');
++    cover.setAttribute('aria-live', 'polite');
++    cover.tabIndex = 0;
++    cover.innerHTML =
++      '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>' +
++      '<p style="max-width:28rem;margin:8px 16px 0;font:600 18px/1.3 system-ui,sans-serif;text-align:center">Rotate your device to continue.</p>';
++  } else {
++    cover.setAttribute('aria-hidden', 'true');
++    cover.innerHTML =
++      '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>';
++  }
+   if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
+   container.append(cover);
+-  // Only a pause the cover made is resumed (the host may pause the game for its own reasons).
++
++  // Host pause and cover pause have separate lifetimes.
+   let paused = false;
++  let hostPaused = false;
++  const saved = new Map<
++    HTMLElement,
++    { tabindex: string | null; ariaHidden: string | null; inert: string | null }
++  >();
++  const focusable = 'a[href],button,input,select,textarea,[tabindex],[contenteditable="true"]';
++  const remember = (el: HTMLElement): void => {
++    if (!saved.has(el))
++      saved.set(el, {
++        tabindex: el.getAttribute('tabindex'),
++        ariaHidden: el.getAttribute('aria-hidden'),
++        inert: el.getAttribute('inert'),
++      });
++  };
++  const protect = (): void => {
++    if (!accessible || !query.matches) return;
++    for (const child of [...container.children]) {
++      if (!(child instanceof HTMLElement) || child === cover) continue;
++      remember(child);
++      child.setAttribute('inert', '');
++      child.setAttribute('aria-hidden', 'true');
++      for (const el of child.querySelectorAll<HTMLElement>(focusable)) {
++        remember(el);
++        el.setAttribute('inert', '');
++        el.setAttribute('aria-hidden', 'true');
++        el.setAttribute('tabindex', '-1');
++      }
++    }
++  };
++  const restore = (): void => {
++    for (const [el, attrs] of saved) {
++      if (attrs.tabindex === null) el.removeAttribute('tabindex');
++      else el.setAttribute('tabindex', attrs.tabindex);
++      if (attrs.ariaHidden === null) el.removeAttribute('aria-hidden');
++      else el.setAttribute('aria-hidden', attrs.ariaHidden);
++      if (attrs.inert === null) el.removeAttribute('inert');
++      else el.setAttribute('inert', attrs.inert);
++    }
++    saved.clear();
++  };
++  const onKeyDown = (event: KeyboardEvent): void => {
++    if (!query.matches) return;
++    if (event.key === 'Tab') {
++      event.preventDefault();
++      cover.focus();
++    }
++  };
++  const onFocusIn = (event: FocusEvent): void => {
++    if (!query.matches || event.target === cover) return;
++    if (event.target instanceof Node && container.contains(event.target)) {
++      event.preventDefault();
++      cover.focus();
++    }
++  };
++  const onClick = (event: MouseEvent): void => {
++    if (!query.matches || event.target === cover) return;
++    if (event.target instanceof Node && container.contains(event.target)) {
++      event.preventDefault();
++      event.stopImmediatePropagation();
++    }
++  };
++  const observer =
++    accessible && typeof MutationObserver !== 'undefined' ? new MutationObserver(() => protect()) : null;
++  observer?.observe(container, { childList: true, subtree: true });
++  if (accessible) {
++    container.addEventListener('keydown', onKeyDown, true);
++    container.addEventListener('focusin', onFocusIn, true);
++    container.addEventListener('click', onClick, true);
++  }
++
+   const apply = (): void => {
+     cover.style.display = query.matches ? 'flex' : 'none';
++    if (accessible) {
++      cover.setAttribute('aria-hidden', String(!query.matches));
++      if (query.matches) {
++        if (document.activeElement instanceof HTMLElement && container.contains(document.activeElement))
++          cover.focus();
++        protect();
++      } else restore();
++    }
+     if (query.matches && !paused) {
+       paused = true;
+       game.pause();
+     } else if (!query.matches && paused) {
+       paused = false;
+-      game.resume();
++      if (!hostPaused) game.resume();
+     }
+   };
+   apply();
+@@ -314,15 +404,24 @@ export function guardOrientation(
+   return {
+     ...game,
+     pause: () => {
++      hostPaused = true;
+       paused = false;
+       game.pause();
+     },
+     resume: () => {
++      hostPaused = false;
+       if (!query.matches) game.resume();
+       else paused = true;
+     },
+     destroy: async () => {
+       query.removeEventListener('change', apply);
++      observer?.disconnect();
++      if (accessible) {
++        container.removeEventListener('keydown', onKeyDown, true);
++        container.removeEventListener('focusin', onFocusIn, true);
++        container.removeEventListener('click', onClick, true);
++      }
++      restore();
+       cover.remove();
+       await game.destroy();
+     },
+diff --git a/src/games/magic-defense/view/game.ts b/src/games/magic-defense/view/game.ts
+index efde9650..d0538017 100644
+--- a/src/games/magic-defense/view/game.ts
++++ b/src/games/magic-defense/view/game.ts
+@@ -1,7 +1,7 @@
+ /**
+  * Magic Defense as a 3D cartridge game on its own scene (./scene.ts, the picked look "c2"): the
+  * core decides everything; the driver (./driver.ts) plays each event in order. Skeleton mages on a
+- * far ridge throw fireballs that stop above the castles; each held fireball shows its Thai meaning;
++ * far ridge throw fireballs that stop above the castles; a reserved HTML rail holds each Thai meaning;
+  * the student's avatar answers with a counter spell. The HTML card holds the meaning and the spell
+  * buttons, and the run is reported once to the host (results, outcome, evidence).
+  */
+@@ -30,8 +30,8 @@ const SFX: Record<Sfx, string> = {
+   storm: 'spawn',
+ };
+ /** The part of the screen the card leaves free for the scene. */
+-const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0, 1, 0.55];
+-const FREE_WIDE: readonly [number, number, number, number] = [0, 0, 0.56, 1];
++const FREE_PORTRAIT: readonly [number, number, number, number] = [0, 0.22, 1, 0.42];
++const FREE_WIDE: readonly [number, number, number, number] = [0, 0.17, 0.56, 1];
+ const FIREBALL = 0xff8a2a;
+ 
+ interface CastleView {
+@@ -70,15 +70,14 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
+   const portrait = (): boolean => ctx.composition.profile === 'compact';
+   let free = portrait() ? FREE_PORTRAIT : FREE_WIDE;
+   /**
+-   * The strip at the bottom of the free scene that the tray of held meanings may use (px). The
+-   * scene (camera and mages) is placed in the free rect without the strip, so a mage never stands
+-   * in the tray. The meanings themselves use the whole free rect.
++   * The strip at the bottom of the free scene that the meaning rail uses (px). The scene
++   * camera and mages stay above it, so no mage stands in the reserved strip.
+    */
+-  let trayStrip = 0;
++  let railStrip = 0;
+   const sceneFree = (): readonly [number, number, number, number] => {
+     const height = Math.max(1, stage.size.height);
+     const room = free[3] - free[1];
+-    const bottom = Math.max(free[1] + room * 0.5, free[3] - trayStrip / height);
++    const bottom = Math.max(free[1] + room * 0.45, free[3] - railStrip / height);
+     return [free[0], free[1], free[2], bottom];
+   };
+   const placeScene = (): void => stage.setFreeArea(sceneFree());
+@@ -187,7 +186,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
+     const ys = points.map((p) => p.y);
+     return { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
+   };
+-  /** The screen rectangles of the mages: a held meaning must clear every one of them. */
++  /** The screen rectangles of the mages, measured once for every held badge. */
+   let mageRects: { left: number; top: number; right: number; bottom: number }[] = [];
+   let mageRectsReady = false;
+   stage.onFrame((_dt, time) => {
+@@ -196,9 +195,6 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
+       if (m.state !== 'held') continue;
+       m.actor.root.position.y = m.home.y + Math.sin(time * 2.2 + m.phase) * 0.07;
+     }
+-    // The zones of the mages, measured once per frame for every held meaning.
+-    mageRects = missiles.size > 0 ? [...mages.values()].map((mage) => actorRect(mage)) : [];
+-    mageRectsReady = true;
+   });
+ 
+   /** Grows an actor from nothing to its size (the root scale is a factor on the model scale). */
+@@ -218,14 +214,15 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
+     hud.clearMissiles();
+   };
+ 
+-  /** Screen point and actor rectangles the held meaning must avoid. */
++  /** Screen point and actor rectangles the numbered badge must avoid. */
+   const tagPoint = (m: MissileView) => () => {
+     const at = stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
+-    // Every mage is a zone: a meaning over the body of another lane's mage is unreadable.
+-    // Before the first frame the zones are measured here, so a host without a frame loop
+-    // still keeps the meanings clear of the mages.
+-    const zones = mageRectsReady ? mageRects : [...mages.values()].map((mage) => actorRect(mage));
+-    return { ...at, keepOut: zones };
++    // The HUD calls freeArea once per frame. The first badge then measures every mage once.
++    if (!mageRectsReady) {
++      mageRects = missiles.size > 0 ? [...mages.values()].map((mage) => actorRect(mage)) : [];
++      mageRectsReady = true;
++    }
++    return { ...at, keepOut: mageRects };
+   };
+ 
+   let pending: Promise<void> = Promise.resolve();
+@@ -293,7 +290,16 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
+       actor.root.scale.setScalar(1);
+       actor.root.position.copy(home);
+       view.state = 'held';
+-      hud.addMissile(enemy.id, missile.prompt, tagPoint(view), () => free);
++      hud.addMissile(
++        enemy.id,
++        missile.prompt,
++        tagPoint(view),
++        () => {
++          mageRectsReady = false;
++          return free;
++        },
++        missile.id,
++      );
+     },
+     showRound(r, cast) {
+       hud.showRound(r, cast);
+@@ -394,7 +400,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
+   });
+   hud.onStorm = () => void player?.storm();
+   hud.onReserve = (px) => {
+-    trayStrip = px;
++    railStrip = px;
+     placeScene();
+   };
+   (window as unknown as { __apk3dGame?: unknown }).__apk3dGame = { sim, story };
+diff --git a/src/games/magic-defense/view/hud.ts b/src/games/magic-defense/view/hud.ts
+index c4ff184a..2c7d9748 100644
+--- a/src/games/magic-defense/view/hud.ts
++++ b/src/games/magic-defense/view/hud.ts
+@@ -1,18 +1,15 @@
+-/**
+- * The Magic Defense overlay on the kit HUD: the status bar (wave, courage, story, sound), the
+- * Thai meaning of each held missile over its castle, banners, popups, and the card that holds the meaning to find.
+- * Every text comes from the game's catalog scope. Nothing here is timed.
+- */
++/** The Magic Defense HUD, reserved meaning rail, missile badges, and spell card. */
+ import type { ScopedI18n } from '../../../apk3d/contracts/index.js';
+ import type { AudioBus } from '../../../apk3d/audio/index.js';
+ import type { HostServices } from '../../../apk3d/factory/index.js';
+ import { esc, feedback, hasThai, type HudRoot, type PopKind } from '../../../apk3d/hud/index.js';
+ import type { Stage3D } from '../../../apk3d/stage/index.js';
+ import type { Round } from '../core/index.js';
+-import { layoutTags, trayStrip, type Box, type TagPlacement, type TagRequest } from './tag-layout.js';
++import { layoutBadge, type BadgeRequest, type BadgePlacement, type Box } from './tag-layout.js';
++import { MeaningRail } from './meaning-rail.js';
+ import './magic-defense.css';
+ 
+-/** A screen point of a held missile tag, with the actors the tag must avoid. */
++/** A missile screen point and the actor rectangles its badge must avoid. */
+ interface TagPoint {
+   x: number;
+   y: number;
+@@ -20,65 +17,27 @@ interface TagPoint {
+   keepOut?: readonly Box[];
+ }
+ 
+-/** The free scene rectangle as fractions of the HUD: left, top, right, bottom. */
+ type FreeRect = readonly [number, number, number, number];
+ 
+-/** The grid (px) the mage rectangles snap to before a tag is placed. */
+-const MAGE_GRID = 4;
+-
+-/** A Thai word iterator: break opportunities fall between words, never inside one. */
+-type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
+-const SegmenterCtor = (
+-  Intl as unknown as {
+-    Segmenter?: new (locale: string, options: { granularity: 'word' }) => ThaiSegmenter;
+-  }
+-).Segmenter;
+-
+-/** Escapes a label and inserts word break opportunities at Thai word boundaries. */
+-function markedText(value: string): string {
+-  if (!SegmenterCtor || !hasThai(value)) return esc(value);
+-  const segmenter = new SegmenterCtor('th', { granularity: 'word' });
+-  let out = '';
+-  for (const part of segmenter.segment(value))
+-    out += part.isWordLike ? `<wbr>${esc(part.segment)}` : esc(part.segment);
+-  return out;
+-}
+-
+ export class MagicHud {
+   private readonly status: HTMLElement;
+-  private readonly tags = new Map<string, HTMLElement>();
+-  /** Where each held tag is measured from, and the free scene they share. */
++  private readonly rail: MeaningRail;
++  private readonly resizeObserver: ResizeObserver | null;
++  private readonly badges = new Map<string, HTMLElement>();
+   private readonly points = new Map<string, () => TagPoint>();
+   private freeArea: () => FreeRect = () => [0, 0, 1, 1];
+-  /** The last placement of every tag, with the size it was placed at (see tag-layout.ts). */
+-  private placements = new Map<string, TagPlacement & { width: number; height: number; fontPx: number }>();
+-  /** The screen point of every tag in the last pass. */
++  private readonly placements = new Map<string, BadgePlacement>();
+   private readonly wanted = new Map<string, TagPoint>();
+-  /** The tags that read their place in this pass: a second read of one starts the next pass. */
+-  private readonly served = new Set<string>();
+   private dirty = true;
+-  /** The size of the HUD when the tags were last placed. */
+-  private placedSize = '';
+-  /** The tags went into the tray: they stay there until the layout changes. */
+-  private tray = false;
+-  private tagMaxWidth = '';
+-  /** The union of every rectangle each mage had since the layout started, per tag. */
+-  private readonly swept = new Map<string, Box[]>();
+-  /** The height of the tray strip the scene keeps free (px), and the last height the game was told. */
+   private reserved = 0;
+   private announced = 0;
+-  /**
+-   * The passes that place every tag afresh after the camera moved: the first pass measures the mages
+-   * while the camera still moves, so the second one starts from the settled scene.
+-   */
+-  private refresh = 0;
+   private paused = false;
+   private answerLocked = false;
+   private stormReady = false;
++  private activeKey: string | null = null;
+   readonly t: ScopedI18n['t'];
+-  /** Called when the student taps the storm button. */
+   onStorm: (() => void) | null = null;
+-  /** Called with the height (px) of the strip at the bottom of the free scene that the tray may use. */
++  /** The game reserves this strip before it places the camera and mages. */
+   onReserve: ((px: number) => void) | null = null;
+ 
+   constructor(
+@@ -93,7 +52,6 @@ export class MagicHud {
+     const t = this.t;
+     this.status = document.createElement('div');
+     this.status.className = 'status md-status';
+-    // Accessible controls stay at least as large as the composition's touch minimum.
+     this.status.style.setProperty('--md-touch', `${touchPx}px`);
+     this.status.innerHTML = `
+       <div class="place"><small>${esc(t('place'))}</small><span data-place></span></div>
+@@ -101,10 +59,16 @@ export class MagicHud {
+       <button class="book md-storm" data-storm aria-label="${esc(t('stormButton'))}" disabled><span data-mana></span> <span class="md-storm-name">${esc(t('stormButton'))}</span></button>
+       ${host.openStory ? `<button class="book" data-story aria-label="${esc(t('story'))}">${esc(t('story'))}</button>` : ''}
+       ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}, ${esc(t('unmuted'))}" aria-pressed="false">🔊</button>` : ''}`;
+-    // The Magic Defense root marker. The scroll-clip rule in this stylesheet names the marker,
+-    // so loading Magic Defense CSS leaves the layer of every other 3D game unchanged.
+     root.el.classList.add('md-game');
+     root.el.prepend(this.status);
++    this.rail = new MeaningRail(root.el, root.el, t('missile'));
++    this.resizeObserver =
++      typeof ResizeObserver === 'undefined'
++        ? null
++        : new ResizeObserver(() => {
++            this.arrange();
++          });
++    this.resizeObserver?.observe(root.el);
+     this.status.querySelector('[data-storm]')?.addEventListener('click', () => this.onStorm?.());
+     this.status.querySelector('[data-story]')?.addEventListener('click', () => host.openStory?.());
+     const mute = this.status.querySelector<HTMLButtonElement>('[data-mute]');
+@@ -126,15 +90,12 @@ export class MagicHud {
+     this.status.querySelector('[data-place]')!.textContent = this.t('progress', { wave, count, done, size });
+   }
+ 
+-  /** The hearts of each castle; a castle in ruins shows no heart. */
+   setCastles(castles: readonly number[], max: number): void {
+-    // One group of hearts for each castle (a gap between the groups, no brackets: it fits a phone).
+     this.status.querySelector('[data-castles]')!.innerHTML = castles
+       .map((h) => `<i>${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}</i>`)
+       .join('');
+   }
+ 
+-  /** The storm button shows the mana and wakes when the mana is full. */
+   setMana(value: number, max: number): void {
+     this.stormReady = value >= max;
+     this.status.querySelector('[data-mana]')!.textContent = `${value}/${max}`;
+@@ -143,18 +104,13 @@ export class MagicHud {
+     b.classList.toggle('ready', this.stormReady);
+   }
+ 
+-  /** Paused, including the host reader: stop pointer and keyboard input, then restore it. */
++  /** Paused input stops. The rail stays visible and stable under the turn cover. */
+   setPaused = (paused: boolean): void => {
+     this.paused = paused;
+     if (!paused) this.answerLocked = false;
+-    // The frame loop stops while paused, so the tags cannot follow a new screen size (the kit turn
+-    // cover shows on a phone on its side). They hide under the pause and come back placed afresh,
+-    // as on a new mount.
+-    for (const el of this.tags.values()) el.style.display = paused ? 'none' : '';
+-    if (!paused) {
+-      this.placedSize = '';
+-      this.dirty = true;
+-    }
++    for (const badge of this.badges.values()) badge.style.display = paused ? 'none' : '';
++    this.rail.el.style.pointerEvents = paused ? 'none' : '';
++    if (!paused) this.dirty = true;
+     const card = this.root.card;
+     card.el.style.pointerEvents = paused ? 'none' : '';
+     for (const b of card.el.querySelectorAll<HTMLButtonElement>('[data-choice]')) {
+@@ -165,67 +121,45 @@ export class MagicHud {
+     }
+   };
+ 
+-  // ---------------------------------------------------------------- the held missiles
++  // ---------------------------------------------------------------- held missiles
+ 
+-  /** Shows the meaning of a held missile over its place (`where` gives the screen point every frame). */
++  /** Adds one rail meaning and a badge at the missile screen point. */
+   addMissile(
+     key: string,
+     prompt: string,
+     where: () => TagPoint,
+     freeArea: () => FreeRect = () => [0, 0, 1, 1],
++    missileId = key,
+   ): void {
+     this.removeMissile(key);
+-    const el = document.createElement('div');
+-    const thai = hasThai(prompt);
+-    el.className = `md-tag ${thai ? 'th' : ''}`;
+-    el.innerHTML = `<b class="${thai ? 'th' : ''}">${markedText(prompt)}</b>`;
+-    // The tag is an absolute box: without a width of its own it shrinks to the space left to
+-    // the right of its left edge, so one meaning would change size with its placement, and a
+-    // tag near the right edge would be measured smaller than it is drawn.
+-    el.style.width = 'max-content';
+-    if (this.paused) el.style.display = 'none';
+-    this.tags.set(key, el);
+-    // `where().keepOut` lists the mage rectangles: arrange() keeps every tag clear of each one.
++    const badge = this.rail.add(key, prompt, missileId);
++    if (this.paused) badge.style.display = 'none';
++    this.badges.set(key, badge);
+     this.points.set(key, where);
+     this.freeArea = freeArea;
+     this.dirty = true;
+-    this.tray = false;
+-    this.root.anchor(el, () => this.spotOf(key), { spread: false });
++    // where().keepOut lists mage rectangles. The freeArea keeps badges over the scene.
++    this.arrange();
++    this.root.anchor(badge, () => this.spotOf(key), { spread: false });
+   }
+ 
+-  /** The screen point of one tag this frame; the first read of a pass places every tag. */
++  /** The first badge of a frame measures once for every held missile. */
+   private spotOf(key: string): TagPoint {
+-    if (this.dirty || this.served.has(key)) {
++    const first = this.points.keys().next().value as string | undefined;
++    if (this.dirty || key === first) {
+       this.arrange();
+-      this.served.clear();
+       this.dirty = false;
+     }
+-    this.served.add(key);
+     const spot = this.placements.get(key);
+     const at = this.wanted.get(key) ?? { x: 0, y: 0, visible: false };
+     return spot ? { x: spot.x, y: spot.y, visible: true } : { x: at.x, y: at.y, visible: false };
+   }
+ 
+-  /**
+-   * One pass for every tag of the frame: all measures first, then one layout, then the writes.
+-   * The keep-out list is the status controls, the answer card, the mages, and the tags placed
+-   * before (see tag-layout.ts).
+-   */
++  /** Measures the rail and every badge, then writes one placement per badge. */
+   private arrange(): void {
+     const rootEl = this.root.el;
+     const width = rootEl.clientWidth;
+     const height = rootEl.clientHeight;
+-    // A new screen size starts a fresh placement: the boxes of the old layout describe a screen
+-    // the player no longer has.
+-    const size = `${width}x${height}`;
+-    if (size !== this.placedSize) {
+-      this.placedSize = size;
+-      this.placements = new Map();
+-      this.swept.clear();
+-      this.tray = false;
+-      // The game holds the strip as a fraction of the screen height: tell it again on a new size.
+-      this.announced = -1;
+-    }
+     const [leftF, topF, rightF, bottomF] = this.freeArea();
+     const free: Box = {
+       left: width * leftF,
+@@ -233,139 +167,52 @@ export class MagicHud {
+       right: width * rightF,
+       bottom: height * bottomF,
+     };
+-    const maxWidth = `${Math.max(80, free.right - free.left - 20)}px`;
+-    if (maxWidth !== this.tagMaxWidth) {
+-      this.tagMaxWidth = maxWidth;
+-      for (const el of this.tags.values()) el.style.maxWidth = maxWidth;
+-    }
+-    const settling = this.refresh > 0;
+-    if (settling) {
+-      this.refresh -= 1;
+-      this.swept.clear();
+-    }
+-    const previous = settling
+-      ? new Map<string, TagPlacement & { width: number; height: number; fontPx: number }>()
+-      : this.placements;
+-    // Reads: the screen rectangles, then the size and the font of every tag.
+     const rootBox = rootEl.getBoundingClientRect();
+     const controls = this.statusRects(rootBox);
+     const card = this.cardRect();
+-    const requests: TagRequest[] = [];
++    const railFree: Box = {
++      ...free,
++      top: Math.max(free.top, ...controls.map((zone) => zone.bottom + 4)),
++    };
++    if (card && card.right > free.left && card.left < free.right && card.bottom > free.top) {
++      if (card.right - card.left >= (free.right - free.left) * 0.9)
++        railFree.bottom = Math.max(free.top + 44, Math.min(free.bottom, card.top - 4));
++      else railFree.right = Math.max(free.left + 44, Math.min(free.right, card.left - 4));
++    }
++    this.reserved = this.rail.measure(railFree, height);
++    this.announceReserve();
++    const room = Math.max(1, free.bottom - free.top);
++    const sceneBottom = Math.max(free.top + room * 0.45, railFree.bottom - this.reserved);
++    const scene: Box = { ...free, bottom: sceneBottom };
++    const solid = [...controls, ...(card ? [card] : [])];
++    const requests: BadgeRequest[] = [];
+     this.wanted.clear();
+-    for (const [key, el] of this.tags) {
+-      const at = this.points.get(key)!();
++    this.placements.clear();
++    for (const [key, where] of this.points) {
++      const at = where();
+       this.wanted.set(key, at);
+       if (!at.visible) continue;
+-      const meaning = el.querySelector('b');
++      const badge = this.badges.get(key);
++      if (!badge) continue;
+       requests.push({
+         key,
+         x: at.x,
+         y: at.y,
+-        width: el.offsetWidth,
+-        height: el.offsetHeight,
+-        fontPx: meaning ? parseFloat(getComputedStyle(meaning).fontSize) || 0 : 0,
+-        keepOut: this.sweep(key, at.keepOut ?? []),
++        width: badge.offsetWidth,
++        height: badge.offsetHeight,
++        keepOut: at.keepOut ?? [],
+       });
+     }
+-    // The tray strip is part of the free scene calculation: the game places the camera and the
+-    // mages above it, so a mage never stands where the tray goes. The strip depends only on the
+-    // tags held now, so a resized screen and a fresh mount hold the same scene.
+-    const need = Math.min(
+-      trayStrip(requests, free.right - free.left - 2 * 4),
+-      (free.bottom - free.top) * 0.3,
+-    );
+-    this.reserved = Math.ceil(need);
+-    // A new strip moves the camera, and with it every mage: the rectangles of this pass describe
+-    // the scene as it was, so the next pass places the tags afresh, as a fresh mount does.
+-    const moved = this.announceReserve();
+-    const layout = layoutTags({ requests, free, controls, card, previous, tray: this.tray });
+-    this.tray = layout.tray;
+-    this.placements = new Map();
+-    if (moved) this.refresh = 2;
+-    // Writes: the drawn size lives on the element. The origin is the bottom edge, so the box
+-    // still hangs above its anchor point when it is scaled.
+-    for (const request of requests) {
+-      const spot = layout.placements.get(request.key);
+-      const el = this.tags.get(request.key);
+-      if (!spot || !el) continue;
+-      this.placements.set(request.key, {
+-        ...spot,
+-        width: request.width,
+-        height: request.height,
+-        fontPx: request.fontPx,
+-      });
+-      this.drawLeader(el, request, spot);
+-      const transform = spot.scale === 1 ? '' : `translate(-50%, -100%) scale(${spot.scale})`;
+-      if (el.style.transform !== transform) el.style.transform = transform;
+-      const origin = spot.scale === 1 ? '' : '50% 100%';
+-      if (el.style.transformOrigin !== origin) el.style.transformOrigin = origin;
+-    }
++    for (const request of requests) this.placements.set(request.key, layoutBadge(request, scene, solid));
+   }
+ 
+-  /** Tells the game the tray strip height once per change; true when the strip changed. */
+-  private announceReserve(): boolean {
+-    if (this.reserved === this.announced) return false;
++  private announceReserve(): void {
++    if (this.reserved === this.announced) return;
+     this.announced = this.reserved;
+     this.onReserve?.(this.reserved);
+-    return true;
+-  }
+-
+-  /**
+-   * A tag that cannot sit nearer its own missile than another carries a line to its own missile.
+-   * The line lives in the tag, so it follows the tag and its drawn size.
+-   */
+-  private drawLeader(el: HTMLElement, request: TagRequest, spot: TagPlacement): void {
+-    let line = el.querySelector<HTMLElement>('.md-leader');
+-    if (!spot.leader) {
+-      line?.remove();
+-      return;
+-    }
+-    if (!line) {
+-      line = document.createElement('span');
+-      line.className = 'md-leader';
+-      line.setAttribute('aria-hidden', 'true');
+-      line.style.cssText =
+-        'position:absolute;left:50%;top:100%;height:3px;margin-top:-1px;border-radius:2px;background:#d9c4ff;transform-origin:0 50%;pointer-events:none';
+-      el.append(line);
+-    }
+-    const dx = request.x - spot.x;
+-    const dy = request.y - spot.y;
+-    const scale = spot.scale || 1;
+-    line.style.width = `${Math.hypot(dx, dy) / scale}px`;
+-    line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+   }
+ 
+-  /**
+-   * The area each mage has covered so far. A mage moves with its animation, and a tag that
+-   * followed every move would jump: the union only grows, so a settled tag keeps its spot.
+-   * A new mage count starts the union again.
+-   */
+-  private sweep(key: string, rects: readonly Box[]): Box[] {
+-    const before = this.swept.get(key);
+-    const next = rects.map((raw, i) => {
+-      // A mage idles by a pixel or two: the rectangle snaps outward to a 4 px grid, so a tag at
+-      // the edge of the clearance gets the same answer in every frame and on every mount.
+-      const rect = {
+-        left: Math.floor(raw.left / MAGE_GRID) * MAGE_GRID,
+-        top: Math.floor(raw.top / MAGE_GRID) * MAGE_GRID,
+-        right: Math.ceil(raw.right / MAGE_GRID) * MAGE_GRID,
+-        bottom: Math.ceil(raw.bottom / MAGE_GRID) * MAGE_GRID,
+-      };
+-      const old = before && before.length === rects.length ? before[i] : undefined;
+-      return old
+-        ? {
+-            left: Math.min(old.left, rect.left),
+-            top: Math.min(old.top, rect.top),
+-            right: Math.max(old.right, rect.right),
+-            bottom: Math.max(old.bottom, rect.bottom),
+-          }
+-        : { ...rect };
+-    });
+-    this.swept.set(key, next);
+-    return next;
+-  }
+-
+-  /** The displayed status controls and progress panel are excluded tag zones. */
++  /** The displayed status controls are solid badge zones. */
+   private statusRects(rootBox: DOMRect): Box[] {
+     const zones: Box[] = [];
+     for (const selector of ['.place', '.md-castles', '[data-storm]', '[data-story]', '[data-mute]']) {
+@@ -383,7 +230,7 @@ export class MagicHud {
+     return zones;
+   }
+ 
+-  /** The layout box of the answer card (its slide transform does not move it), or null. */
++  /** The answer card layout box, or null while it has no box. */
+   private cardRect(): Box | null {
+     const card = this.root.card.el;
+     if (card.offsetParent !== this.root.el || card.offsetWidth <= 0 || card.offsetHeight <= 0) return null;
+@@ -396,41 +243,42 @@ export class MagicHud {
+   }
+ 
+   removeMissile(key: string): void {
+-    const el = this.tags.get(key);
+-    if (!el) return;
+-    this.root.unanchor(el);
+-    this.tags.delete(key);
++    const badge = this.badges.get(key);
++    if (!badge) return;
++    this.root.unanchor(badge);
++    this.badges.delete(key);
+     this.points.delete(key);
+     this.placements.delete(key);
+-    this.swept.delete(key);
++    this.rail.remove(key);
+     this.dirty = true;
+-    this.tray = false;
++    this.arrange();
+   }
+ 
+-  /** The tag of the active missile (the one the card asks about) shows its label and a bright frame. */
++  /** The active rail item keeps a visible text mark in addition to its frame. */
+   setActive(key: string | null): void {
+-    for (const [k, el] of this.tags) {
+-      el.classList.toggle('active', k === key);
+-      el.querySelector('small')?.remove();
+-      if (k === key) el.insertAdjacentHTML('afterbegin', `<small>${esc(this.t('missile'))}</small>`);
+-    }
++    this.activeKey = key;
++    this.rail.setActive(key);
++    const mark = key ? this.rail.item(key)?.querySelector<HTMLElement>('.md-active-mark') : null;
++    if (mark) mark.textContent = '★';
++    this.dirty = true;
++    if (this.points.size > 0) this.arrange();
+   }
+ 
+   clearMissiles(): void {
+-    for (const el of this.tags.values()) this.root.unanchor(el);
+-    this.tags.clear();
++    for (const badge of this.badges.values()) this.root.unanchor(badge);
++    this.badges.clear();
+     this.points.clear();
+     this.placements.clear();
+-    this.swept.clear();
++    this.wanted.clear();
++    this.rail.clear();
++    this.activeKey = null;
+     this.dirty = true;
+-    this.tray = false;
+     this.reserved = 0;
+     this.announceReserve();
+   }
+ 
+-  // ---------------------------------------------------------------- the card
++  // ---------------------------------------------------------------- card
+ 
+-  /** The meaning to find, and one button per spell word. */
+   showRound(round: Round, cast: (choice: number) => void): void {
+     const t = this.t;
+     this.answerLocked = false;
+@@ -447,7 +295,6 @@ export class MagicHud {
+       `<div class="ask">${esc(t('castThe'))}</div><div class="prompt ${thai ? 'th' : ''}">${esc(round.prompt)}</div><div class="options md-spells">${buttons}</div>`,
+     );
+     card.el.onclick = (e) => {
+-      // A paused game (or an open reader) never casts from a hidden answer.
+       if (this.paused || this.answerLocked) return;
+       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-choice]');
+       if (!b || b.disabled) return;
+@@ -462,13 +309,13 @@ export class MagicHud {
+     this.root.card.hide();
+   }
+ 
+-  /** Marks the chosen spell on the card and on the missile label, then holds a short beat. */
++  /** Marks the chosen spell on the card and on the active rail item. */
+   async markCast(choice: number, correct: boolean): Promise<void> {
+     const card = this.root.card;
+     card.el
+       .querySelector<HTMLElement>(`[data-choice="${choice}"]`)
+       ?.classList.add(correct ? 'right' : 'wrong');
+-    const active = [...this.tags.values()].find((el) => el.classList.contains('active'));
++    const active = this.activeKey ? this.rail.item(this.activeKey) : undefined;
+     active?.classList.add(correct ? 'right' : 'failed');
+     if (!correct) setTimeout(() => active?.classList.remove('failed'), 900);
+     if (correct) await feedback(card, true, `<b>${esc(this.t('right'))}</b>`);
+@@ -495,7 +342,6 @@ export class MagicHud {
+     this.root.popup(at, text, kind);
+   }
+ 
+-  /** A popup over the middle of the card. */
+   popupOver(text: string, kind: PopKind = 'good'): void {
+     const r = this.root.card.el.getBoundingClientRect();
+     const o = this.root.el.getBoundingClientRect();
+@@ -507,7 +353,9 @@ export class MagicHud {
+   }
+ 
+   dispose(): void {
++    this.resizeObserver?.disconnect();
+     this.clearMissiles();
++    this.rail.dispose();
+     this.status.remove();
+     this.root.card.hide();
+   }
+diff --git a/src/games/magic-defense/view/magic-defense.css b/src/games/magic-defense/view/magic-defense.css
+index 991b8a2a..aa8ebf3e 100644
+--- a/src/games/magic-defense/view/magic-defense.css
++++ b/src/games/magic-defense/view/magic-defense.css
+@@ -1,42 +1,129 @@
+-/* Magic Defense 3D: the Thai meaning over each held missile, the spell buttons of the kit card, the storm button. */
+-.md-tag {
++/* Magic Defense: one reserved meaning rail, numbered missile badges, and the spell card. */
++.md-rail {
+   position: absolute;
+-  transform: translate(-50%, -100%);
+-  max-width: 34vw;
+-  padding: 4px 12px;
+-  border: 3px solid #b88cff;
+-  border-radius: 14px;
+-  background: rgba(30, 18, 52, 0.9);
+-  color: #fff;
+-  text-align: center;
+-  /* Thai breaks at word spaces only; a stable width keeps a long meaning readable. */
++  z-index: 8;
++  display: flex;
++  flex-wrap: wrap;
++  align-content: flex-start;
++  gap: 4px;
++  box-sizing: border-box;
++  margin: 0;
++  padding: 4px;
++  overflow: auto;
++  overscroll-behavior: contain;
++  border: 2px solid rgba(184, 140, 255, 0.8);
++  border-radius: 12px;
++  background: rgba(24, 16, 40, 0.94);
++  list-style: none;
++  pointer-events: auto;
++  scrollbar-width: thin;
++}
++.md-rail-item {
++  position: relative;
++  display: flex;
++  flex: 0 1 auto;
++  align-items: center;
++  gap: 5px;
++  box-sizing: border-box;
+   min-width: 96px;
+-  overflow-wrap: normal;
+-  word-break: keep-all;
+-  pointer-events: none;
+-}
+-.md-tag small {
+-  display: block;
+-  font-size: 11px;
+-  color: #d9c4ff;
+-}
+-.md-tag b {
+-  display: block;
++  max-width: 100%;
++  padding: 3px 6px;
++  overflow: hidden;
++  border: 2px solid #8f74c9;
++  border-radius: 9px;
++  background: #201631;
++  color: #fff;
+   font-size: 18px;
+   line-height: 1.15;
+   white-space: normal;
++  overflow-wrap: anywhere;
++  word-break: keep-all;
+ }
+-.md-tag.active {
++.md-rail-item .md-meaning {
++  min-width: 0;
++  max-height: 100%;
++  overflow-y: auto;
++  font-weight: 700;
++  scrollbar-width: thin;
++}
++.md-marker,
++.md-badge-number {
++  display: inline-grid;
++  flex: none;
++  place-items: center;
++  box-sizing: border-box;
++  min-width: 22px;
++  height: 22px;
++  padding: 0 3px;
++  border: 2px solid #fff;
++  border-radius: 50%;
++  background: var(--md-marker, #66d9ff);
++  color: #111;
++  font:
++    700 13px/1 system-ui,
++    sans-serif;
++}
++.md-active-mark {
++  display: none;
++  flex: none;
++  color: #ffd84a;
++  font-size: 13px;
++}
++.md-rail-item.active {
+   border-color: #ffd84a;
+-  background: rgba(60, 30, 20, 0.95);
+-  box-shadow: 0 0 14px rgba(255, 170, 60, 0.7);
++  box-shadow: 0 0 0 2px rgba(255, 216, 74, 0.45);
+ }
+-.md-tag.failed {
++.md-rail-item.active .md-active-mark {
++  display: inline-block;
++}
++.md-rail-item.failed {
+   border-color: #e0452f;
+ }
+-.md-tag.right {
++.md-rail-item.right {
+   border-color: #2fa84f;
+-  background: rgba(31, 107, 53, 0.92);
++}
++/* Crowded meanings scroll across the reserved strip instead of entering the card. */
++.md-rail.compact {
++  flex-wrap: nowrap;
++  align-items: stretch;
++  overflow-x: auto;
++  overflow-y: hidden;
++}
++.md-rail.compact .md-rail-item {
++  flex: 0 0 46%;
++  min-width: 96px;
++  max-width: none;
++  min-height: 0;
++  height: 100%;
++  padding: 2px 3px;
++  gap: 3px;
++}
++.md-rail.compact.many .md-rail-item {
++  flex-basis: 30%;
++}
++.md-badge {
++  position: absolute;
++  z-index: 9;
++  display: grid;
++  place-items: center;
++  box-sizing: border-box;
++  transform: translate(-50%, -50%);
++  border: 2px solid #fff;
++  border-radius: 50%;
++  background: var(--md-marker, #66d9ff);
++  color: #111;
++  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
++  pointer-events: none;
++}
++.md-game .md-badge {
++  transform: translate(-50%, -100%);
++}
++.md-badge-number {
++  border: 0;
++  background: transparent;
++}
++.md-badge-meaning {
++  display: none;
+ }
+ .card .md-spells {
+   margin-top: 10px;
+diff --git a/src/games/magic-defense/view/tag-layout.ts b/src/games/magic-defense/view/tag-layout.ts
+index c66b19f1..91ed4709 100644
+--- a/src/games/magic-defense/view/tag-layout.ts
++++ b/src/games/magic-defense/view/tag-layout.ts
+@@ -1,11 +1,4 @@
+-/**
+- * Where the held Thai meanings go. One pure function turns the measured sizes and the keep-out
+- * rectangles of a frame into the box of every tag. A box is accepted only when it is the box the
+- * HUD will draw (already clamped), inside the free scene, and clear of every keep-out and every
+- * tag placed before it. When no floating spot fits at a readable size, every held meaning goes
+- * into one fixed tray at the bottom of the free scene, which keeps the controls and the answer
+- * card clear by construction.
+- */
++/** Badge-only placement. Meaning text lives in the reserved rail, not at scene points. */
+ 
+ /** A screen rectangle. */
+ export interface Box {
+@@ -15,354 +8,95 @@ export interface Box {
+   bottom: number;
+ }
+ 
+-/** The size of one tag and the screen point it hangs above. */
+-export interface TagRequest {
++/** One measured missile badge and the point it belongs to. */
++export interface BadgeRequest {
+   key: string;
+-  /** The point the tag wants to hang above (the bottom centre of its box). */
+   x: number;
+   y: number;
+-  /** The drawn size of the tag at scale 1 (the layout size, before any transform). */
+   width: number;
+   height: number;
+-  /** The font size of the Thai meaning at scale 1. */
+-  fontPx: number;
+-  /** The rectangles of the mages: a meaning over a mage is unreadable. */
+   keepOut: readonly Box[];
+ }
+ 
+-/** Where one tag goes: the bottom centre of its box and the scale it is drawn at. */
+-export interface TagPlacement {
++/** The bottom centre used by the HUD anchor. */
++export interface BadgePlacement {
+   x: number;
+   y: number;
+-  scale: number;
+-  /** The tag sits in the tray. */
+-  tray: boolean;
+-  /** Another held missile is nearer than the own one: the HUD draws a line from the tag to its own missile. */
+-  leader: boolean;
+ }
+ 
+-export interface TagLayoutInput {
+-  requests: readonly TagRequest[];
+-  /** The free scene rectangle. */
+-  free: Box;
+-  /** The status controls: no tag covers one. */
+-  controls: readonly Box[];
+-  /** The answer card: a bottom sheet or a side panel, null while it has no box. */
+-  card: Box | null;
+-  /** The earlier placements of the same layout: a tag keeps its spot while the spot stays valid. */
+-  previous: ReadonlyMap<string, TagPlacement & { width: number; height: number; fontPx: number }>;
+-  /** Once the tray was needed it stays, until the layout changes. */
+-  tray: boolean;
+-}
+-
+-export interface TagLayout {
+-  placements: Map<string, TagPlacement>;
+-  tray: boolean;
+-}
+-
+-/** The clearance around the controls, the card, and every other tag. */
+-export const GAP = 3;
+-/** The clearance around a mage: a mage moves with its animation, so a new spot keeps more room. */
+-export const MAGE_GAP = 8;
+-/** A tag that already has a spot keeps it until a keep-out comes closer than this. */
+-export const STAY_GAP = 1;
+-/** The clearance between a tag and the edge of the free scene. */
+-export const EDGE = 4;
+-/** The rendered Thai text never goes below this size (CSS px); a hair over 11 absorbs rounding. */
+-export const MIN_TEXT_PX = 11.05;
+-/** The drawn sizes tried before the smallest readable one. */
+-const STEPS = [1, 0.85, 0.7, 0.55];
+-
+-/** The drawn sizes a tag may take, largest first, never below the readable floor. */
+-export function scalesOf(fontPx: number): number[] {
+-  const floor = fontPx > 0 ? Math.min(1, MIN_TEXT_PX / fontPx) : 1;
+-  const scales = STEPS.filter((s) => s > floor + 0.01);
+-  scales.push(floor);
+-  return scales;
+-}
+-
+-const hit = (a: Box, b: Box, gap: number): boolean =>
+-  a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
+-
+-const lastOf = (values: readonly number[]): number => values[values.length - 1]!;
+-
+-/**
+- * The box centre is nearer to the own missile than to any other held missile. The other missiles
+- * are the points of the other requests of the same layout.
+- */
+-function nearestOwn(box: Box, own: TagRequest, requests: readonly TagRequest[]): boolean {
+-  const cx = (box.left + box.right) / 2;
+-  const cy = (box.top + box.bottom) / 2;
+-  const ownDistance = Math.hypot(cx - own.x, cy - own.y);
+-  return requests.every((other) => other === own || Math.hypot(cx - other.x, cy - other.y) >= ownDistance);
+-}
++const EDGE = 2;
++const GAP = 2;
++const OWN_RADIUS = 64;
+ 
+ const clamp = (value: number, low: number, high: number): number => Math.max(low, Math.min(high, value));
+-
+-/** The box of a tag drawn at `scale` with its bottom centre at (x, y). */
+-const boxOf = (request: TagRequest, scale: number, x: number, y: number): Box => {
+-  const w = request.width * scale;
+-  const h = request.height * scale;
+-  return { left: x - w / 2, top: y - h, right: x + w / 2, bottom: y };
+-};
+-
+-/** The free scene without the edge clearance. */
+-const inner = (free: Box): Box => ({
+-  left: free.left + EDGE,
+-  top: free.top + EDGE,
+-  right: free.right - EDGE,
+-  bottom: free.bottom - EDGE,
+-});
+-
+-/** The bottom centre that puts the box of the tag inside the free scene, nearest to (x, y). */
+-function clampedSpot(
+-  request: TagRequest,
+-  scale: number,
+-  free: Box,
+-  x: number,
+-  y: number,
+-): { x: number; y: number } {
+-  const room = inner(free);
+-  const w = request.width * scale;
+-  const h = request.height * scale;
++const hit = (a: Box, b: Box): boolean =>
++  a.left < b.right + GAP && a.right > b.left - GAP && a.top < b.bottom + GAP && a.bottom > b.top - GAP;
++
++/** Clamps a badge centre inside the free scene. */
++function centerAt(request: BadgeRequest, free: Box, x: number, y: number): { x: number; y: number } {
++  const halfW = request.width / 2;
++  const halfH = request.height / 2;
++  const left = free.left + EDGE + halfW;
++  const right = free.right - EDGE - halfW;
++  const top = free.top + EDGE + halfH;
++  const bottom = free.bottom - EDGE - halfH;
+   return {
+-    x:
+-      room.right - room.left >= w
+-        ? clamp(x, room.left + w / 2, room.right - w / 2)
+-        : (free.left + free.right) / 2,
+-    y: room.bottom - room.top >= h ? clamp(y, room.top + h, room.bottom) : (free.top + free.bottom + h) / 2,
++    x: right >= left ? clamp(x, left, right) : (free.left + free.right) / 2,
++    y: bottom >= top ? clamp(y, top, bottom) : (free.top + free.bottom) / 2,
+   };
+ }
+ 
+-const insideFree = (box: Box, free: Box): boolean =>
+-  box.left >= free.left + EDGE - 0.01 &&
+-  box.top >= free.top + EDGE - 0.01 &&
+-  box.right <= free.right - EDGE + 0.01 &&
+-  box.bottom <= free.bottom - EDGE + 0.01;
+-
+-/** The floating search for one tag: the nearest accepted spot at the largest size that fits. */
+-function floatingSpot(
+-  request: TagRequest,
+-  requests: readonly TagRequest[],
+-  free: Box,
+-  solid: readonly Box[],
+-  mages: readonly Box[],
+-): (TagPlacement & { box: Box }) | null {
+-  // A spot that keeps the tag nearest its own missile wins at any readable size; only when none
+-  // exists does the tag take the nearest clear spot and carry a leader line to its own missile.
+-  for (const associated of [true, false]) {
+-    const spot = floatingSpotAt(request, requests, free, solid, mages, associated);
+-    if (spot) return spot;
+-  }
+-  return null;
+-}
++const boxAt = (request: BadgeRequest, center: { x: number; y: number }): Box => ({
++  left: center.x - request.width / 2,
++  top: center.y - request.height / 2,
++  right: center.x + request.width / 2,
++  bottom: center.y + request.height / 2,
++});
+ 
+-function floatingSpotAt(
+-  request: TagRequest,
+-  requests: readonly TagRequest[],
++/** Candidate centres keep the badge on its missile and outside every solid zone. */
++function candidates(
++  request: BadgeRequest,
+   free: Box,
+-  solid: readonly Box[],
+-  mages: readonly Box[],
+-  associated: boolean,
+-): (TagPlacement & { box: Box }) | null {
+-  for (const scale of scalesOf(request.fontPx)) {
+-    const w = request.width * scale;
+-    const h = request.height * scale;
+-    const room = inner(free);
+-    const xs = [request.x];
+-    const ys = [request.y];
+-    for (const [zones, gap] of [
+-      [solid, GAP],
+-      [mages, MAGE_GAP],
+-    ] as const) {
+-      for (const zone of zones) {
+-        xs.push(zone.left - gap - w / 2 - 0.01, zone.right + gap + w / 2 + 0.01);
+-        ys.push(zone.top - gap - 0.01, zone.bottom + gap + h + 0.01);
+-      }
+-    }
+-    for (let i = 0; i <= 8; i++) {
+-      xs.push(room.left + w / 2 + ((room.right - room.left - w) * i) / 8);
+-      ys.push(room.bottom - ((room.bottom - room.top - h) * i) / 8);
+-    }
+-    const seen = new Set<string>();
+-    const spots: { x: number; y: number; distance: number }[] = [];
+-    for (const wantedX of xs) {
+-      for (const wantedY of ys) {
+-        const spot = clampedSpot(request, scale, free, wantedX, wantedY);
+-        const id = `${spot.x.toFixed(1)},${spot.y.toFixed(1)}`;
+-        if (seen.has(id)) continue;
+-        seen.add(id);
+-        spots.push({ ...spot, distance: (spot.x - request.x) ** 2 + (spot.y - request.y) ** 2 });
+-      }
+-    }
+-    // The nearest spot first; the sort is stable, so equal distances keep their generated order.
+-    spots.sort((a, b) => a.distance - b.distance);
+-    for (const spot of spots) {
+-      const box = boxOf(request, scale, spot.x, spot.y);
+-      if (
+-        insideFree(box, free) &&
+-        solid.every((zone) => !hit(box, zone, GAP)) &&
+-        mages.every((zone) => !hit(box, zone, MAGE_GAP)) &&
+-        (!associated || nearestOwn(box, request, requests))
+-      ) {
+-        return {
+-          x: spot.x,
+-          y: spot.y,
+-          scale,
+-          tray: false,
+-          leader: !associated && !nearestOwn(box, request, requests),
+-          box,
+-        };
+-      }
++): { center: { x: number; y: number }; distance: number }[] {
++  const out: { center: { x: number; y: number }; distance: number }[] = [];
++  for (const radius of [0, 16, 32, 48, OWN_RADIUS]) {
++    for (let step = 0; step < 16; step += 1) {
++      const angle = -Math.PI / 2 + (step * Math.PI * 2) / 16;
++      const center = centerAt(
++        request,
++        free,
++        request.x + Math.cos(angle) * radius,
++        request.y - 10 + Math.sin(angle) * radius,
++      );
++      out.push({ center, distance: Math.hypot(center.x - request.x, center.y - request.y) });
+     }
+   }
+-  return null;
+-}
+-
+-/** The region the tray may use: the free scene above the answer card, below the status controls and the mages. */
+-function trayRegion(free: Box, controls: readonly Box[], card: Box | null, mages: readonly Box[]): Box {
+-  const room = inner(free);
+-  let { left, top, right, bottom } = room;
+-  const mid = free.top + (free.bottom - free.top) / 2;
+-  for (const control of controls) if (control.bottom <= mid) top = Math.max(top, control.bottom + GAP);
+-  if (card && card.right > free.left && card.left < free.right && card.bottom > free.top) {
+-    // A bottom sheet spans the screen: the tray stays above it. A side panel: the tray stays beside it.
+-    if (card.right - card.left >= (free.right - free.left) * 0.9) bottom = Math.min(bottom, card.top - GAP);
+-    else right = Math.min(right, card.left - GAP);
+-  }
+-  // The tray is a strip at the bottom: it starts under the lowest mage that reaches into it.
+-  for (const mage of mages) {
+-    if (mage.right > left && mage.left < right && mage.top < bottom && mage.bottom + MAGE_GAP > top)
+-      top = Math.min(bottom, Math.max(top, mage.bottom + MAGE_GAP));
+-  }
+-  return { left, top, right, bottom };
++  out.sort((a, b) => a.distance - b.distance);
++  return out;
+ }
+ 
+-/** The rows the tags make at one size: left to right in the order of their castles. */
+-function packRows(
+-  order: readonly TagRequest[],
+-  scale: number,
+-  room: number,
+-): { items: TagRequest[]; width: number; height: number }[] {
+-  const own = (r: TagRequest): number => Math.max(lastOf(scalesOf(r.fontPx)), Math.min(scale, 1));
+-  const rows: { items: TagRequest[]; width: number; height: number }[] = [];
+-  for (const request of order) {
+-    const w = request.width * own(request);
+-    const h = request.height * own(request);
+-    const row = rows[rows.length - 1];
+-    if (row && row.width + GAP + w <= room) {
+-      row.items.push(request);
+-      row.width += GAP + w;
+-      row.height = Math.max(row.height, h);
+-    } else rows.push({ items: [request], width: w, height: h });
++/** Places one numbered badge. Controls are solid; mages are a preferred keep-out. */
++export function layoutBadge(request: BadgeRequest, free: Box, solid: readonly Box[]): BadgePlacement {
++  let nearestSolid: { center: { x: number; y: number }; distance: number } | undefined;
++  for (const candidate of candidates(request, free)) {
++    if (candidate.distance > OWN_RADIUS + 0.01) continue;
++    const box = boxAt(request, candidate.center);
++    if (!solid.every((zone) => !hit(box, zone))) continue;
++    if (!nearestSolid) nearestSolid = candidate;
++    if (request.keepOut.every((zone) => !hit(box, zone)))
++      return { x: candidate.center.x, y: candidate.center.y + request.height / 2 };
+   }
+-  return rows;
+-}
+-
+-/**
+- * The height of the strip that holds every tag at the smallest readable size (rows, gaps, and
+- * the clearance to the edge and to the mages). The game reserves it before it places the camera,
+- * so the mages never stand in the strip.
+- */
+-export function trayStrip(requests: readonly TagRequest[], roomWidth: number): number {
+-  if (requests.length === 0) return 0;
+-  const order = [...requests].sort((a, b) => a.x - b.x);
+-  const floor = Math.min(...order.map((r) => lastOf(scalesOf(r.fontPx))));
+-  const rows = packRows(order, floor, Math.max(0, roomWidth));
+-  return rows.reduce((sum, row) => sum + row.height + GAP, 0) + EDGE + MAGE_GAP;
+-}
+-
+-/**
+- * Packs the tags into rows at the bottom of the region, at the largest size where the whole tray
+- * fits. At the smallest readable size the tray is used as it is.
+- */
+-function trayPlacements(requests: readonly TagRequest[], region: Box): Map<string, TagPlacement> {
+-  const order = [...requests].sort((a, b) => a.x - b.x);
+-  const floor = Math.min(...order.map((r) => lastOf(scalesOf(r.fontPx))));
+-  const scales = [...new Set([...STEPS.filter((s) => s > floor + 0.01), floor])];
+-  const room = region.right - region.left;
+-  let best = new Map<string, TagPlacement>();
+-  for (const scale of scales) {
+-    const own = (r: TagRequest): number => Math.max(lastOf(scalesOf(r.fontPx)), Math.min(scale, 1));
+-    const placements = new Map<string, TagPlacement>();
+-    let bottom = region.bottom;
+-    for (const row of packRows(order, scale, room)) {
+-      let left = region.left + (room - row.width) / 2;
+-      for (const request of row.items) {
+-        const s = own(request);
+-        const w = request.width * s;
+-        placements.set(request.key, { x: left + w / 2, y: bottom, scale: s, tray: true, leader: false });
+-        left += w + GAP;
+-      }
+-      bottom -= row.height + GAP;
++  if (nearestSolid) return { x: nearestSolid.center.x, y: nearestSolid.center.y + request.height / 2 };
++  // A very crowded scene gets the nearest point that stays clear of controls and the card.
++  let best: { center: { x: number; y: number }; distance: number } | undefined;
++  for (let y = free.top + EDGE + request.height / 2; y <= free.bottom - EDGE - request.height / 2; y += 24) {
++    for (let x = free.left + EDGE + request.width / 2; x <= free.right - EDGE - request.width / 2; x += 24) {
++      const center = { x, y };
++      if (!solid.every((zone) => !hit(boxAt(request, center), zone))) continue;
++      const distance = Math.hypot(x - request.x, y - request.y);
++      if (!best || distance < best.distance) best = { center, distance };
+     }
+-    best = placements;
+-    // The rows stop at the region top: this size fits, so it is the largest one that does.
+-    if (bottom + GAP >= region.top - 0.01) break;
+-  }
+-  return best;
+-}
+-
+-/** Places every tag: floating where a spot fits at a readable size, otherwise in the tray. */
+-export function layoutTags(input: TagLayoutInput): TagLayout {
+-  const { requests, free, controls, card, previous } = input;
+-  if (requests.length === 0) return { placements: new Map(), tray: false };
+-  const base = [...controls, ...(card ? [card] : [])];
+-  if (!input.tray) {
+-    const placements = new Map<string, TagPlacement>();
+-    const taken: Box[] = [];
+-    let fits = true;
+-    for (const request of requests) {
+-      const solid = [...base, ...taken];
+-      // A tag keeps its earlier spot while that spot is still the same size and still clear.
+-      const before = previous.get(request.key);
+-      let placed: (TagPlacement & { box: Box }) | null = null;
+-      if (
+-        before &&
+-        !before.tray &&
+-        before.width === request.width &&
+-        before.height === request.height &&
+-        before.fontPx === request.fontPx
+-      ) {
+-        const box = boxOf(request, before.scale, before.x, before.y);
+-        if (
+-          insideFree(box, free) &&
+-          solid.every((zone) => !hit(box, zone, STAY_GAP)) &&
+-          request.keepOut.every((zone) => !hit(box, zone, STAY_GAP)) &&
+-          (before.leader || nearestOwn(box, request, requests))
+-        ) {
+-          placed = { x: before.x, y: before.y, scale: before.scale, tray: false, leader: before.leader, box };
+-        }
+-      }
+-      if (!placed) placed = floatingSpot(request, requests, free, solid, request.keepOut);
+-      if (!placed) {
+-        fits = false;
+-        break;
+-      }
+-      placements.set(request.key, {
+-        x: placed.x,
+-        y: placed.y,
+-        scale: placed.scale,
+-        tray: false,
+-        leader: placed.leader,
+-      });
+-      taken.push(placed.box);
+-    }
+-    if (fits) return { placements, tray: false };
+-  }
+-  const mages = requests.flatMap((request) => request.keepOut);
+-  const placements = trayPlacements(requests, trayRegion(free, controls, card, mages));
+-  // A tray tag far from its own missile carries the leader line.
+-  for (const request of requests) {
+-    const spot = placements.get(request.key);
+-    if (!spot) continue;
+-    const w = request.width * spot.scale;
+-    const h = request.height * spot.scale;
+-    spot.leader = !nearestOwn(
+-      { left: spot.x - w / 2, top: spot.y - h, right: spot.x + w / 2, bottom: spot.y },
+-      request,
+-      requests,
+-    );
+   }
+-  return { placements, tray: true };
++  const center = best?.center ?? centerAt(request, free, request.x, request.y - 10);
++  return { x: center.x, y: center.y + request.height / 2 };
+ }
+diff --git a/src/games/magic-defense/view2d/game.ts b/src/games/magic-defense/view2d/game.ts
+index 953d5805..c100cb2a 100644
+--- a/src/games/magic-defense/view2d/game.ts
++++ b/src/games/magic-defense/view2d/game.ts
+@@ -3,8 +3,8 @@
+  * The same core decides everything (../core) and the same driver plays the events (../view/driver.ts);
+  * this view gives the driver a Phaser presentation on the same scene as the 3D view (../view/scene.ts,
+  * the picked look "c2"): the baked plain and ridge, the castles, the skeleton mages with their
+- * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. Each held fireball has
+- * a tag with its Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
++ * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. A reserved DOM rail
++ * holds each Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
+  * buttons. Nothing is timed. On a phone the scene is above the card; on a wide screen, beside it.
+  */
+ import type * as Phaser from 'phaser';
+@@ -13,8 +13,23 @@ import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/au
+ import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
+ import { createI18n } from '../../../apk3d/i18n/catalog.js';
+ import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
+-import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, textureKeyOf, type FigureSource, type Rect } from '../../../apk3d/view2d/index.js';
+-import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
++import {
++  banner,
++  Card2D,
++  fitGameSize,
++  popup,
++  registerSheetAnimations,
++  StatusBar2D,
++  textureKeyOf,
++  type FigureSource,
++  type Rect,
++} from '../../../apk3d/view2d/index.js';
++import {
++  createMagicDefense,
++  type MagicDefenseCommand,
++  type MagicDefenseInput,
++  type Round,
++} from '../core/index.js';
+ import { AVATAR_CLIPS_2D, FILES_2D } from '../manifest.js';
+ import strings from '../strings.en.js';
+ import { MagicDefensePlayer, type Presentation, type Sfx } from '../view/driver.js';
+@@ -22,9 +37,19 @@ import { SCENE_LAYOUT } from '../view/scene.js';
+ import { nextCommand } from '../qc/bot.js';
+ import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
+ import { MissileStage2D } from './scene2d.js';
++import { MeaningRail } from '../view/meaning-rail.js';
++import '../view/magic-defense.css';
+ import './magic-defense-2d.css';
+ 
+-const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
++const SFX: Record<Sfx, string> = {
++  pick: 'tap',
++  correct: 'correct',
++  wrong: 'wrong',
++  hit: 'hit',
++  defeat: 'defeat',
++  victory: 'victory',
++  storm: 'spawn',
++};
+ 
+ export interface MagicDefense2DTest {
+   state(): unknown;
+@@ -52,7 +77,16 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+   const needed = FILES_2D.filter((id) => edition.bindings[id]);
+   const [width, height] = fitGameSize();
+   const audio = ctx.audio ?? new AudioBus();
+-  wireChibiSounds(audio, ctx.soundBase, ['tap', 'correct', 'wrong', 'hit', 'defeat', 'victory', 'spawn', 'whoosh']);
++  wireChibiSounds(audio, ctx.soundBase, [
++    'tap',
++    'correct',
++    'wrong',
++    'hit',
++    'defeat',
++    'victory',
++    'spawn',
++    'whoosh',
++  ]);
+   const unlock = ctx.audio ? null : installAudioUnlock(audio);
+   let frame: ((time: number) => void) | null = null;
+ 
+@@ -68,7 +102,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+ 
+     // ---------------------------------------------------------------- layout: the battle and the card
+     const top = 66;
+-    const battle: Rect = portrait ? { x: 0, y: top, width: W, height: H * 0.6 - top } : { x: 0, y: top, width: W * 0.56, height: H - top };
++    const battle: Rect = portrait
++      ? { x: 0, y: top, width: W, height: Math.max(1, H * 0.5 - top - 6) }
++      : { x: 0, y: top, width: W * 0.56, height: H - top };
+     const cardArea = (): Rect => {
+       const { width, height } = scene.scale;
+       return height > width
+@@ -81,16 +117,30 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+       const file = edition.pack.files[`avatar-base.${clip}`];
+       return Boolean(file) && scene.textures.exists(textureKeyOf(edition, file!.id)) === true;
+     });
+-    const figure: FigureSource | null = launchFigure ?? (avatarReady ? null : {
+-      image: null,
+-      ready: Promise.resolve(false),
+-      size: 64,
+-      ppm: 64,
+-      origin: { x: 0.5, y: 0.85 },
+-      facing: 1,
+-    });
++    const figure: FigureSource | null =
++      launchFigure ??
++      (avatarReady
++        ? null
++        : {
++            image: null,
++            ready: Promise.resolve(false),
++            size: 64,
++            ppm: 64,
++            origin: { x: 0.5, y: 0.85 },
++            facing: 1,
++          });
+     const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
+-    const stage = new MissileStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, sim.state.castles.length, figure);
++    const railReserve = Math.ceil(battle.height * 0.48);
++    const sceneBattle = { ...battle, height: Math.max(1, battle.height - railReserve) };
++    const stage = new MissileStage2D(
++      scene,
++      edition,
++      PROJECTION,
++      BACKGROUND_FILE,
++      sceneBattle,
++      sim.state.castles.length,
++      figure,
++    );
+ 
+     // ---------------------------------------------------------------- HUD
+     const status = new StatusBar2D(scene, t('place'));
+@@ -98,6 +148,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+     // and sized in CSS pixels so the FIT scale cannot shrink them on a phone.
+     const canvasParent = scene.game.canvas.parentElement ?? document.body;
+     if (getComputedStyle(canvasParent).position === 'static') canvasParent.style.position = 'relative';
++    const rail = new MeaningRail(canvasParent, canvasParent, t('missile'));
+     const controls = document.createElement('div');
+     controls.className = 'md2d-controls';
+     canvasParent.append(controls);
+@@ -123,15 +174,13 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+         })
+       : null;
+     if (muteButton) muteButton.setAttribute('aria-pressed', String(muted));
+-    const stormButton = control(
+-      t('stormButton'),
+-      '⚡0/100',
+-      () => {
+-        if (stormReady) void player?.storm();
+-      },
+-    );
++    const stormButton = control(t('stormButton'), '⚡0/100', () => {
++      if (stormReady) void player?.storm();
++    });
+     const storyButton = ctx.host?.openStory ? control(t('story'), '📖', () => ctx.host?.openStory?.()) : null;
+-    const controlButtons = [muteButton, stormButton, storyButton].filter((b): b is HTMLButtonElement => Boolean(b));
++    const controlButtons = [muteButton, stormButton, storyButton].filter((b): b is HTMLButtonElement =>
++      Boolean(b),
++    );
+     let scenePaused = false;
+     let gamePaused = false;
+     let controlsBlocked = false;
+@@ -140,6 +189,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+     const syncControls = (): void => {
+       controlsBlocked = scenePaused || gamePaused || Boolean(document.querySelector('.reader.over-game'));
+       controls.inert = controlsBlocked;
++      rail.el.style.pointerEvents = controlsBlocked ? 'none' : '';
+       cardRef?.setAnswersPaused(controlsBlocked);
+       for (const button of controlButtons) {
+         button.disabled = controlsBlocked || (button === stormButton && !stormReady); // pause/reader-open suppress; resume/close restore
+@@ -169,47 +219,34 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+     scene.game.events.on('pause', onGamePause);
+     scene.game.events.on('resume', onGameResume);
+     const readerObserver = new MutationObserver(() => syncControls()); // reader open suppresses, reader close restores
+-    readerObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
++    readerObserver.observe(document.body, {
++      childList: true,
++      subtree: true,
++      attributes: true,
++      attributeFilter: ['class'],
++    });
+     let place = '';
+     let hearts = '';
+     const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
+-    const card = new Card2D(scene, cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top', 18_000, { nativeAnswers: true });
++    const card = new Card2D(scene, cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top', 18_000, {
++      nativeAnswers: true,
++    });
+     cardRef = card;
+     card.setAnswersPaused(controlsBlocked);
+     let awaiting: 'round' | null = null;
+     audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
+ 
+-    // The Thai meaning of each held missile, kept over its fireball every frame.
+-    const labels = new Map<string, Phaser.GameObjects.Container>();
++    // Numbered badges stay on their missiles; meanings stay in the reserved rail.
++    const labels = new Map<string, HTMLElement>();
+     const clearLabels = (): void => {
+-      for (const s of labels.values()) s.destroy();
++      rail.clear();
+       labels.clear();
+     };
+     let round: Round | null = null;
+     const markActive = (): void => {
+-      for (const [id, label] of labels) {
+-        const active = Boolean(round && id === round.enemyId);
+-        // A dark fill, a contrasting frame, and a named badge: the active cue is not color alone.
+-        recolorTag(label, active ? 0x2b1d3a : COLORS.tagFill, active ? 0xffd84a : 0xb88cff);
+-        const badge = label.list.find((o) => o.name === 'md-active') as Phaser.GameObjects.Text | undefined;
+-        if (active && !badge) {
+-          const made = scene.add
+-            .text(0, -label.height / 2 - 8, t('missile'), {
+-              fontFamily: 'Fredoka, Mitr, system-ui, sans-serif',
+-              fontSize: '13px',
+-              color: '#2b1d3a',
+-              backgroundColor: '#ffd84a',
+-              padding: { x: 6, y: 2 },
+-            })
+-            .setOrigin(0.5)
+-            .setName('md-active');
+-          label.add(made);
+-        } else if (active) {
+-          badge!.setText(t('missile'));
+-        } else if (badge) {
+-          badge.destroy();
+-        }
+-      }
++      rail.setActive(round?.enemyId ?? null);
++      for (const [id, badge] of labels)
++        badge.classList.toggle('active', Boolean(round && id === round.enemyId));
+     };
+ 
+     // ---------------------------------------------------------------- the game
+@@ -229,7 +266,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+         stormButton.disabled = !stormReady || controlsBlocked; // pause or the open reader keeps the storm disabled
+         stormButton.setAttribute('aria-disabled', String(stormButton.disabled));
+         stormButton.classList.toggle('ready', stormReady);
+-        stormButton.setAttribute('aria-label', `${t('stormButton')}, ${stormReady ? t('stormReady') : t('stormCharging')}`);
++        stormButton.setAttribute(
++          'aria-label',
++          `${t('stormButton')}, ${stormReady ? t('stormReady') : t('stormCharging')}`,
++        );
+         drawStatus();
+       },
+       setProgress: (wave, count, done, size) => {
+@@ -245,10 +285,10 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+       async throwMissile(missile, enemy) {
+         audio.play('whoosh');
+         // Remove the old meaning at the replacement boundary, before the new missile flies.
+-        labels.get(enemy.id)?.destroy();
++        rail.remove(enemy.id);
+         labels.delete(enemy.id);
+         await stage.throwMissile(enemy.id, missile.castle);
+-        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff, true, battle.width - 24).setDepth(17_000));
++        labels.set(enemy.id, rail.add(enemy.id, missile.prompt, missile.id));
+         markActive();
+       },
+       showRound(r, cast) {
+@@ -258,29 +298,31 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+         card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
+         card.line(r.prompt, 30);
+         awaiting = 'round';
+-        void card.choose(r.choices.map((c) => ({ id: String(c.index), text: c.term, disabled: c.blocked }))).then((id) => {
+-          awaiting = null;
+-          cast(Number(id));
+-        });
++        void card
++          .choose(r.choices.map((c) => ({ id: String(c.index), text: c.term, disabled: c.blocked })))
++          .then((id) => {
++            awaiting = null;
++            cast(Number(id));
++          });
+       },
+       hideRound: () => card.hide(),
+       async markCast(choice, correct) {
+         const active = round;
+-        const rightTerm = active ? active.choices.find((c) => c.wordId === active.wordId)?.term ?? '' : '';
++        const rightTerm = active ? (active.choices.find((c) => c.wordId === active.wordId)?.term ?? '') : '';
+         card.markChoice(String(choice), correct, rightTerm);
+         const label = round ? labels.get(round.enemyId) : undefined;
+-        if (label) recolorTag(label, correct ? COLORS.green : 0x5a2a2a, correct ? 0xffffff : COLORS.red);
++        label?.classList.add(correct ? 'right' : 'failed');
+         if (correct) await card.feedback(true, `<b>${t('right')}</b>`);
+         else await card.feedback(false, t('blocked'));
+         await stage.wait(correct ? 0.5 : 0.8);
+-        if (!correct && label) recolorTag(label, COLORS.tagFill, 0xb88cff);
++        if (!correct) label?.classList.remove('failed');
+       },
+       async castSpell(enemy, correct) {
+         audio.play('whoosh');
+         await stage.castSpell(enemy.id, correct);
+         if (correct) {
+           audio.play('hit');
+-          labels.get(enemy.id)?.destroy();
++          rail.remove(enemy.id);
+           labels.delete(enemy.id);
+         }
+       },
+@@ -290,7 +332,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+         const at = stage.castlePoint(castle, 1.9);
+         popup(scene, at.x, at.y, t('castleHit'), '', 17_800);
+         if (health <= 0) {
+-          labels.get(enemy.id)?.destroy();
++          rail.remove(enemy.id);
+           labels.delete(enemy.id);
+         }
+       },
+@@ -314,7 +356,13 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+       },
+       settle: () => pending,
+     };
+-    player = new MagicDefensePlayer({ sim, story, seed, presentation, complete: (r, o, e) => ctx.complete(r, o, e) });
++    player = new MagicDefensePlayer({
++      sim,
++      story,
++      seed,
++      presentation,
++      complete: (r, o, e) => ctx.complete(r, o, e),
++    });
+ 
+     // ---------------------------------------------------------------- frames and the QC hook
+     let last = 0;
+@@ -322,15 +370,47 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+       const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
+       last = time;
+       stage.update(dt);
++      const canvasRect = scene.game.canvas.getBoundingClientRect();
++      const parentRect = canvasParent.getBoundingClientRect();
++      const scaleX = canvasRect.width / Math.max(1, W);
++      const scaleY = canvasRect.height / Math.max(1, H);
++      const cssRect = (area: Rect): Rect => ({
++        ...area,
++        x: canvasRect.left - parentRect.left + area.x * scaleX,
++        y: canvasRect.top - parentRect.top + area.y * scaleY,
++        width: area.width * scaleX,
++        height: area.height * scaleY,
++      });
++      const railRect = cssRect(battle);
++      rail.measure(
++        {
++          left: railRect.x,
++          top: railRect.y,
++          right: railRect.x + railRect.width,
++          bottom: railRect.y + railRect.height,
++        },
++        parentRect.height,
++      );
++      const sceneRect = cssRect(sceneBattle);
+       for (const [id, label] of labels) {
+         const at = stage.missilePoint(id);
+         if (at) {
+-          // Keep a long Thai tag inside the battle rect, clear of the card and the screen edge.
+-          const half = (label.width * label.scaleX) / 2;
+-          const minX = battle.x + half + 2;
+-          const maxX = battle.x + battle.width - half - 2;
+-          const x = minX <= maxX ? Math.max(minX, Math.min(maxX, at.x)) : battle.x + battle.width / 2;
+-          label.setPosition(x, at.y);
++          // Keep each numbered badge inside the battle rect, clear of the card and screen edge.
++          const half = 12;
++          const minX = sceneRect.x + half + 2;
++          const maxX = sceneRect.x + sceneRect.width - half - 2;
++          const minY = sceneRect.y + half + 2;
++          const maxY = sceneRect.y + sceneRect.height - half - 2;
++          const x =
++            minX <= maxX
++              ? Math.max(minX, Math.min(maxX, canvasRect.left - parentRect.left + at.x * scaleX))
++              : sceneRect.x + sceneRect.width / 2;
++          const y =
++            minY <= maxY
++              ? Math.max(minY, Math.min(maxY, canvasRect.top - parentRect.top + at.y * scaleY))
++              : sceneRect.y + sceneRect.height / 2;
++          label.style.left = `${x}px`;
++          label.style.top = `${y}px`;
+         }
+       }
+     };
+@@ -358,6 +438,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
+       player?.destroy();
+       frame = null;
+       clearLabels();
++      rail.dispose();
+       card.hide();
+       readerObserver.disconnect();
+       scene.events.off('pause', onPause);
+diff --git a/src/games/magic-defense/view/meaning-rail.ts b/src/games/magic-defense/view/meaning-rail.ts
+new file mode 100644
+index 00000000..b686cb23
+--- /dev/null
++++ b/src/games/magic-defense/view/meaning-rail.ts
+@@ -0,0 +1,212 @@
++/** One reserved meaning list and one numbered badge for each held missile. */
++import { esc } from '../../../apk3d/hud/dom.js';
++
++export interface RailRect {
++  left: number;
++  top: number;
++  right: number;
++  bottom: number;
++}
++
++interface RailItem {
++  el: HTMLLIElement;
++  marker: HTMLSpanElement;
++  meaning: HTMLElement;
++  activeMark: HTMLSpanElement;
++  badge: HTMLDivElement;
++  badgeNumber: HTMLSpanElement;
++  prompt: string;
++  missileId: string;
++}
++
++const MARKER_COLORS = ['#66d9ff', '#ffd84a', '#ff8fc7', '#8cff9a', '#c7a2ff', '#ff9f66'];
++
++type ThaiSegmenter = { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
++const SegmenterCtor = (
++  Intl as unknown as {
++    Segmenter?: new (locale: string, options: { granularity: 'word' }) => ThaiSegmenter;
++  }
++).Segmenter;
++
++/** Escapes a meaning and keeps Thai wrap points between words. */
++function markedText(value: string): string {
++  if (!SegmenterCtor) return esc(value);
++  const segmenter = new SegmenterCtor('th', { granularity: 'word' });
++  let out = '';
++  for (const part of segmenter.segment(value))
++    out += part.isWordLike ? `<wbr>${esc(part.segment)}` : esc(part.segment);
++  return out;
++}
++
++/** The shared rail used by the 3D HUD and the Phaser view. */
++export class MeaningRail {
++  readonly el: HTMLUListElement;
++  private readonly items = new Map<string, RailItem>();
++  private active: string | null = null;
++  private layoutSignature = '';
++
++  constructor(
++    parent: HTMLElement,
++    badgeParent: HTMLElement,
++    private readonly activeLabel: string,
++  ) {
++    this.el = document.createElement('ul');
++    this.el.className = 'md-rail';
++    this.el.setAttribute('role', 'list');
++    this.el.setAttribute('aria-label', activeLabel);
++    this.el.style.display = 'none';
++    parent.append(this.el);
++  }
++
++  /** Adds one meaning in arrival order and returns its scene badge. */
++  add(key: string, prompt: string, missileId: string): HTMLElement {
++    this.remove(key);
++    const el = document.createElement('li');
++    el.className = 'md-rail-item';
++    el.setAttribute('data-missile', missileId);
++    el.title = prompt;
++    const marker = document.createElement('span');
++    marker.className = 'md-marker';
++    const meaning = document.createElement('b');
++    meaning.className = 'md-meaning';
++    meaning.innerHTML = markedText(prompt);
++    const activeMark = document.createElement('span');
++    activeMark.className = 'md-active-mark';
++    activeMark.setAttribute('role', 'img');
++    el.append(marker, meaning, activeMark);
++
++    const badge = document.createElement('div');
++    badge.className = 'md-badge';
++    badge.setAttribute('aria-hidden', 'true');
++    badge.style.width = '24px';
++    badge.style.height = '24px';
++    badge.innerHTML = `<span class="md-badge-number"></span><span class="md-badge-meaning" hidden>${esc(prompt)}</span>`;
++    const badgeNumber = badge.querySelector<HTMLSpanElement>('.md-badge-number')!;
++
++    this.el.append(el);
++    this.items.set(key, {
++      el,
++      marker,
++      meaning,
++      activeMark,
++      badge,
++      badgeNumber,
++      prompt,
++      missileId,
++    });
++    this.renumber();
++    return badge;
++  }
++
++  badge(key: string): HTMLElement | undefined {
++    return this.items.get(key)?.badge;
++  }
++
++  item(key: string): HTMLElement | undefined {
++    return this.items.get(key)?.el;
++  }
++
++  remove(key: string): void {
++    const item = this.items.get(key);
++    if (!item) return;
++    item.el.remove();
++    item.badge.remove();
++    this.items.delete(key);
++    this.layoutSignature = '';
++    this.renumber();
++  }
++
++  /** Marks the active meaning with a frame, a text symbol, and aria-current. */
++  setActive(key: string | null): void {
++    this.active = key;
++    for (const [id, item] of this.items) {
++      const active = id === key;
++      item.el.classList.toggle('active', active);
++      item.el.setAttribute('data-active', String(active));
++      item.activeMark.textContent = active ? '★' : '';
++      if (active) {
++        item.el.setAttribute('aria-current', 'true');
++        item.activeMark.setAttribute('aria-label', this.activeLabel);
++      } else {
++        item.el.removeAttribute('aria-current');
++        item.activeMark.removeAttribute('aria-label');
++      }
++    }
++    if (key) this.items.get(key)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
++  }
++
++  /** Numbers stay unique and match the badge attached to each missile. */
++  private renumber(): void {
++    let index = 0;
++    for (const item of this.items.values()) {
++      index += 1;
++      const marker = String(index);
++      const color = MARKER_COLORS[(index - 1) % MARKER_COLORS.length]!;
++      item.el.setAttribute('data-marker', marker);
++      item.marker.textContent = marker;
++      item.marker.style.setProperty('--md-marker', color);
++      item.badge.setAttribute('data-marker', marker);
++      item.badge.setAttribute('data-missile', item.missileId);
++      item.badgeNumber.textContent = marker;
++      item.badge.style.setProperty('--md-marker', color);
++    }
++    this.setActive(this.active);
++  }
++
++  /**
++   * Places the strip at the free-scene bottom and returns the height to reserve.
++   * Crowded text scrolls inside its item so every item box stays clear of the card.
++   */
++  measure(free: RailRect, viewportHeight: number): number {
++    if (this.items.size === 0) {
++      this.el.style.display = 'none';
++      return 0;
++    }
++    this.el.style.display = 'flex';
++    const width = Math.max(0, free.right - free.left - 8);
++    const maxHeight = Math.max(44, (free.bottom - free.top) * 0.48);
++    this.el.style.left = `${free.left + 4}px`;
++    this.el.style.width = `${width}px`;
++    this.el.style.bottom = `${Math.max(0, viewportHeight - free.bottom + 4)}px`;
++    this.el.style.maxHeight = `${maxHeight}px`;
++    const fonts = [...this.items.values()].map(
++      (item) => Number.parseFloat(getComputedStyle(item.meaning).fontSize) || 0,
++    );
++    const signature = `${width}|${maxHeight}|${fonts.join(',')}|${this.active}|${[...this.items]
++      .map(([key, item]) => `${key}:${item.missileId}:${item.prompt}`)
++      .join('|')}`;
++    if (signature !== this.layoutSignature) {
++      this.layoutSignature = signature;
++      this.el.scrollTop = 0;
++      this.el.scrollLeft = 0;
++      for (const item of this.items.values()) item.meaning.scrollTop = 0;
++      this.el.classList.remove('compact', 'many');
++      this.el.style.height = '';
++      const natural = Number(this.el.scrollHeight) || 0;
++      if (natural > maxHeight + 1) {
++        this.el.classList.add('compact');
++        this.el.classList.toggle('many', this.items.size > 2);
++        this.el.style.height = `${maxHeight}px`;
++      }
++    }
++    if (this.active) this.items.get(this.active)?.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
++    const height = Number(this.el.offsetHeight) || 0;
++    return height > 0 ? Math.ceil(height + 8) : 0;
++  }
++
++  clear(): void {
++    for (const item of this.items.values()) {
++      item.el.remove();
++      item.badge.remove();
++    }
++    this.items.clear();
++    this.active = null;
++    this.layoutSignature = '';
++    this.el.style.display = 'none';
++  }
++
++  dispose(): void {
++    this.clear();
++    this.el.remove();
++  }
++}

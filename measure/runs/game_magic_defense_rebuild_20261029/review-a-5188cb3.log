@@ -1,0 +1,31 @@
+Review A, round 12. Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. Role base and audited HEAD 5188cb3c1636f1b57b1149a3c461e9b30a752d99.
+The exact phase diff and the latest remediation diff were inspected. The tracked tree is clean. The latest product changes are limited to the 3D HUD and game. The other changes in the two files are formatting.
+Independent probe 1 exited 1 because it waited for enemyId to change. The corrected probe waits for wordId and a matching prompt. It asserts the cast count before each UI cast. It closes the browser and the server in finally.
+Independent probe 2: exit 0. STATE casts=8; round w-sad; missiles m-9 teamwork lane 0, m-10 sad lane 1, m-11 small lane 2. Mages=3, tags=3, status controls=5.
+The probe samples at 100, 500, 1000 and 1500 ms after each resize. For each sample it checks every tag box and Thai text Range in both axes. It checks each tag against all five controls and three projected mage rectangles after the first sample.
+Scale 1: minimum tag or text x by size: 320x480=10; 360x640=10; 390x844=10; 844x390=10; 390x844=10; 360x640=10; 640x360=113.5625; 360x640=10; 390x844=10. Every issue list was empty. The long Thai box at 390x844 was x=10..169 on each visit.
+Scale 1.25: the same size sequence passed. Minimum x at 640x360 was 97.5625. All other minimum x values were 10. The long Thai box at 390x844 was x=10..201 on each visit. This is a Thai label font-size emulation, not native browser zoom or a device-floor browser run.
+PAGE_ERRORS [] FAILURES [].
+Graph query: MagicHud is exported. The graph has only a contains edge and no caller results. Direct source grep identifies view/game.ts and the adversarial test as callers. The cartridge entry imports createGame.
+The current CSS, 2D view, shared kit and Phase 1 core match the previous review or the phase base as applicable. The scoped overflow rule and the 374px breakpoint remain. No additional frame or DOM event listener was registered. The original frame updater is cleared by stage.clear or stage.dispose after unmount.
+Static performance check: the new mapper measures each mage once per existing frame updater. It shares the rectangles with all held tags. The usual three-tag case keeps three precise Box3 measurements. With fewer held tags the mapper can measure more mages than before. HudRoot registers its updater before the game updater, so the cache may be one frame old. No settled output error was seen in the independent probe.
+Current Red test checks horizontal bounds and horizontal fresh equality, not text ranges or vertical positions. The mage assertion can skip a missing stage or empty mage list. The independent probe requires three mage rectangles and five controls.
+Both committed QC logs show diagnostics none and errors none at each of three layouts. The eleven round-14 frame hashes match. The selected suite is pending.
+Independent fresh-mount probe: exit 0. At 390x844, the long label was [10,193.61,169,228.30], and the active label was [147,62.31,243,111]. After 844x390 and back, they were [10,89.31,169,124] and [147,193.59,243,242.28]. Left and right edges match exactly; the top and bottom differ by 104.30 and 131.28 px. The 640x360 rotation also passed the bounds checks. The two frame updaters are the HUD placement and the existing game updater, in that order.
+The initial suite timed out (exit 124). The exact retry exits 0: Test Files 20 passed, 1 skipped (21); Tests 340 passed, 1 skipped (341); duration 443.86s.
+A-R12-TEST [Nit]: The horizontal regression is real, but the mage check permits an empty set and full box equality is not proved. The original wrong output is fixed. Record the test and plan-claim gap as debt under the late-finding rule.
+The prior ADV-V8 status text scaling issue and the other declined debt items stay debt. No new product blocker.
+Final tracked state is clean; HEAD remains 5188cb3c1636f1b57b1149a3c461e9b30a752d99.
+Role gate exit 1: FAIL: current phase still has 1 non-deferred incomplete tasks. No audit rejection.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Exact selected suite first exit 124, retry exit 0, 340 passed and one skipped. Independent seed-7 resize and font-size probe exit 0. Independent fresh-mount probe exit 0. Eleven frame hashes verify. Role gate exit 1 for the open PM report.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-5188cb3.json and review-a-5188cb3.log only
+plan_updates: none
+known_failures: No blocking finding. A-R12-TEST is nonblocking test and evidence debt. ADV-V8 remains debt. The PM report task remains open.
+handoff: Review A passes. DEBT-R10-THAI-RESIZE is fixed. The orchestrator owns the remaining PM report. Retain A-R12-TEST as debt and qualify the horizontal fresh-mount claim.
+END_MEASURE_AGENT_RESULT

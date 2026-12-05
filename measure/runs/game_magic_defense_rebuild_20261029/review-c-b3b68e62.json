@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "b3b68e62ea2c58dda01177807f10d3fbe9d4c1c5",
+  "role_base_sha": "b3b68e62ea2c58dda01177807f10d3fbe9d4c1c5",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "b3b68e62ea2c58dda01177807f10d3fbe9d4c1c5",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The reader overlay, restore and control sizes pass at all three layouts. The new pause suppression does not handle the production factory game-pause sequence without a reader.",
+  "blocking_findings": [
+    "F15 [Blocker] review-c: The pause part of A-R3-1 remains incomplete. view2d/game.ts:121-140 listens to scene pause and resume events, but phaser-factory.ts:111-118 pauses the whole game before queuing the scene pause. Phaser Game.step returns while isPaused (node_modules/phaser/src/core/Game.js:453-466), and ScenePlugin.pause queues its event (node_modules/phaser/src/scene/ScenePlugin.js:539-545). With no reader open, the controls remain active until the game resumes. A real 390x844 browser probe invoked the same order on the mounted Phaser game: gamePaused=true, sceneActive=[true], controls.inert=false, mute/story enabled. Focus on mute succeeded and Enter changed aria-pressed from false to true while paused. Fix: also subscribe to synchronous game-level pause/resume events. Keep separate game and scene pause states, combine them with reader state, preserve storm readiness, and remove both listeners on cleanup. Verify pause without reader, then resume, in the live browser."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The audited HEAD is b3b68e62ea2c58dda01177807f10d3fbe9d4c1c5. The phase base remains 8e5e893dba276cd65b2294eaaeb61e96314bc506. The exact remediation diff changes only the Magic Defense 2D controls, CSS, tests and evidence.",
+    "F13 withdrawn: the reader stacking defect is fixed. magic-defense-2d.css:7 now uses z-index 10 below host.css:978-980 at 20. Both committed green-r5 frames show the reader without controls above it, then the restored game controls.",
+    "Independent 2D browser checks on the current HEAD opened a settled normal-mode round at 390x844, 844x390 and 1280x720. In each case Sound and Story measured 44x44 CSS px and Storm measured 84x44 CSS px before, during and after lookback. Names remained localized.",
+    "Reader open at all three sizes: layer inert=true, all three buttons disabled=true and aria-disabled=true, each control center hit a reader element. Attempted mute focus failed, and Enter left aria-pressed=false. Closing the reader restored inert=false, enabled Sound and Story, kept the charging Storm disabled, and returned each hit target to its control. Enter on restored Sound set aria-pressed=true. No diagnostics or page errors.",
+    "The reader path combines host/main.ts:363-368 and 201-204, which pause and resume the mounted game, with the MutationObserver that tracks the reader class. This is why the reader test passes even when the game-level pause path alone does not.",
+    "Independent pause-without-reader browser proof: captured the real Phaser Game from the module already loaded by Vite, through a temporary wrapper of Game.prototype.pause that restored itself on capture. After opening and closing the reader, invoked the same Game.pause then ScenePlugin.pause order used by phaser-factory.ts:111-118. Result: pauseState={gamePaused:true,sceneActive:[true],readerOpen:false,inert:false,disabled:[false,true,false]}; after 500 ms later={inert:false,focusBlocked:false,pressed:\"false\",gamePaused:true,sceneActive:[true]}; Enter changed the pressed state to true. Resumed the game and closed the browser/server. No source file changed.",
+    "views-overlay.test.ts:47-75 checks text assignments and comments rather than the real pause event order. The three newly failing-first cases pass, but they do not exercise factory pause without a reader.",
+    "The new setMana path keeps the storm disabled during effective suppression and cleanup disconnects the observer and scene listeners at view2d/game.ts:192-199,318-331. The other status controls and the Phase 1 core are unchanged.",
+    "Both green-r5 images were read and their SHA-256 hashes match SHA256-r5.txt. The independently executed VIEW_TEST_COMMAND passed 12 files and 270 tests.",
+    "Green logs record all six QC runs with the deliberate wrong cast, storm, no page errors and no diagnostics. The type-check baseline remains unchanged and the PM report is the only task left open by the role gate.",
+    "Prior nonblocking F7, F8, F12 and F14 are outside the remediation diff and stay unchanged. No new unrelated finding is routed. F15 concerns the precise pause contract in the changed lines and the already-routed A-R3-1 remediation.",
+    "The remediation round limit applies. The orchestrator must send the remaining finding to the owner under the round-limit rule rather than automatically start another Green round."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat 0f3df319..HEAD",
+    "git diff 0f3df319..HEAD -- src tests measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "sha256sum measure/runs/game_magic_defense_rebuild_20261029/views/green-r5-*.png",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0; 270 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<inline Vite and Playwright probe: three viewport sizes, settled round, reader open/close, focus and Enter, getBoundingClientRect and hit test, stop server/browser>' (exit 0; all three reader checks passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<inline Vite and Playwright probe: capture actual Phaser Game, pause using the production factory order without reader, measure inert/disabled/focus and Enter, resume, close browser/server>' (exit 0; reproduced F15)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-b3b68e62.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-b3b68e62.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F15: Game pause without the story reader does not suppress the 2D status controls."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Three reader checks pass, but the game-pause browser probe shows mute can activate while the game is paused."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 270 tests pass, but views-overlay.test.ts:47-75 does not test the real factory pause order."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The implementation diff touches only the two assigned Magic Defense 2D view files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The findings have browser measurements, actual event order in Phaser source, and matching committed frame hashes."}
+  ]
+}

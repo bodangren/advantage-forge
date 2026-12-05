@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "1a1fe424e7b319c3998129745367b7f7d4b40cca",
+  "role_base_sha": "1a1fe424e7b319c3998129745367b7f7d4b40cca",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "1a1fe424e7b319c3998129745367b7f7d4b40cca",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "Reader suppression, game pause, keyboard and single-cast behavior, and blocked-asset startup pass. The remediation introduces visible regressions in the shared 2D card and normal avatar, and does not fully clear the mage.",
+  "blocking_findings": [
+    "F16 [Blocker] review-c: The shared Card2D now creates native answer overlays for every game (src/apk3d/view2d/card2d.ts:187-202,230-250), but their positioning and pointer CSS lives only in Magic Defense (view2d/magic-defense-2d.css:38-59). The host loads game cartridges lazily (src/host/registry.ts:87,267). An independent fresh Monster Encounters 2D page at 390x844 displayed native buttons with position:static at x=0,y=0 and x=0,y=44, although their intended inline top positions were 717.688 and 758.312. The buttons cover unrelated game content. Fix: make native answers an explicit opt-in for Magic Defense, or move the complete style, pause, feedback and lifecycle behavior to the shared component and verify all consumers.",
+    "F17 [Blocker] review-c: The 2D avatar is now the fallback even when the base assets load. view2d/game.ts:49-57 unconditionally constructs a neutral FigureSource when playerFigure returns null (no launch avatar). Actor2D uses that figure instead of its available sprite sheets (src/apk3d/view2d/actor.ts:70-79). An independent unblocked 390x844 run returned HTTP 200 for idle.png and cast.png but the actual actor texture was avatar-silhouette@64. The unblocked green-r7-2d-answers frames also show the grey silhouette. Fix: choose the avatar-base sprites after preload when their sheets exist; use the neutral figure only when the required asset is missing or failed. Keep the launch avatar path independent, and test loaded and missing assets.",
+    "F18 [Blocker] review-c: The new answer targets overlap on both phone sizes. Card2D:221-225 uses game-pixel row spacing, while lines 235-245 independently enlarge the native target to 44 CSS px. At 390x844 two native answers start at y=717.6875 and 758.3125, with heights 44; at 844x390 they start at 116.9375 and 157.5625, with heights 44. Both overlap by 3.375 CSS px. In an independent hit test at the first answer's bottom minus one pixel, elementFromPoint returned the second answer. A tap inside the displayed first choice can therefore cast the other word. Fix: reserve at least 44 CSS px plus a gap for each row after FIT scaling, and align the native layer and the canvas card to the same nonoverlapping layout.",
+    "F19 [Blocker] review-c: Native answers hide or contradict the correct/wrong choice feedback. Card2D:210-216 disables every native button after a choice, while .apk2d-answer:disabled strikes every word through (magic-defense-2d.css:55-58). Card2D:270-281 colors only the canvas chips, not the visible DOM buttons. Feedback also calls fit at lines 358-369, but the overlay position is recalculated only at lines 260-266. In an independent portrait wrong-cast probe both native choices retained the same purple background/border and line-through, and stayed at their pre-feedback y positions. Fix: keep native feedback states and card geometry synchronized, or remove the overlay during feedback and show the existing colored canvas choices; only previously blocked words should read as shut.",
+    "F20 [Blocker] review-c: The new 3D mage avoidance does not keep label rectangles clear of the mage. view/game.ts:164-171 uses fixed 90/70 CSS-pixel tests and moves only the anchor; HudRoot then shifts the tag below the status panel. In an independent settled 844x390 scene, the active tag rectangle [23.55,63.31,119.55,112] intersected the first mage's projected bounds [107.32,83.41,150.17,141.20]. The second tag [353.08,63.31,449.08,98] also intersected the second mage [325.86,83.49,367.47,141.24]. Fix: use the displayed tag dimensions and projected actor bounds together with the HUD/card exclusion regions; choose an unobstructed placement beside or above the mage. Verify actual nonintersection in settled phone layouts."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The audited HEAD is 1a1fe424e7b319c3998129745367b7f7d4b40cca. The phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506. The exact remediation diff changes the two views, shared avatar and Card2D helpers, HUD, QC script, new tests and evidence.",
+    "Independent 2D native answer input passed at 390x844, 844x390 and 1280x720: Tab moved focus to .apk2d-answer, Enter changed casts from 0 to 1, and a subsequent touch tap or desktop click changed casts from 1 to 2. Accessible names match the visible English choices. The phone answers measured 44px high and the desktop answers 63px high, but the phone rows overlap as F18 proves.",
+    "Earlier 2D status controls remain at 44x44 CSS px for Sound and Story and 84x44 for Storm at all three viewports. A separate independent Chromium probe captured the real Phaser Game. At each size reader-open and game-only pause made the status and new answer layers inert, all five buttons disabled and casts=0. Factory-order resume restored both layers and all controls except the charging storm. F15 remains resolved.",
+    "Independent 3D reader checks passed at 390x844, 844x390 and 1280x720: castsBefore=0, answer disabled=true, attempted focus failed, Enter/Space and native click left casts=0 with reader open; reader close restored the answer and a click changed casts to 1. The 3D pause and reader guard is implemented in view/game.ts:308-320 and view/hud.ts:106-118,191-200.",
+    "Independent settled 3D label measurements showed word-break=keep-all and wbr elements in all three sizes. No measured tag intersects the answer card. At 390x844 the card starts at y=464.20 and tag bottoms were 118 and 152. At 844x390 the card starts at x=460.64 and tag right edges were 119.55 and 449.08. At 1280x720 the card starts at x=748 and tag right edges were 156.75 and 656.03.",
+    "Independent mage bounds proof captured the actual Stage3D instance through a temporary wrapper of screenOfPoint that restored itself on capture. It projected the corners of Three.js Box3.setFromObject(actor.root,true). The 844x390 intersections are recorded in F20. At 390x844 a small active-label/mage overlap also occurred; at 1280x720 the measured tag rectangles were clear.",
+    "Independent fallback checks blocked the actual avatar-base GLB in 3D and the avatar-base sprite PNGs in 2D at all three sizes. Every page reached a round, with one blocked 3D request and six blocked 2D requests per layout. 3D emitted apk3d/avatar-fallback, 2D emitted no diagnostic, and none had a page exception. All four committed fallback images visibly show a neutral figure. The normal 2D avatar regression is distinct (F17).",
+    "All ten green-r7 PNGs and the c2 mockup were read. The ten SHA-256 values match SHA256-r7.txt. The two 2D answer frames show grey fallback figures without blocked assets. The three 3D Thai frames are opening transitions, not settled rounds, so the independent settled geometry measurements were necessary.",
+    "The independent Monster Encounters probe reproduced a production route regression without first loading Magic Defense. Its answer buttons had computed position:static despite inline positions; the shared Card2D overlay should not be unconditional.",
+    "The independent 390x844 Magic Defense edge probe read first answer floor and elementFromPoint at its bottom-minus-one returned funny. The wrong-cast feedback probe read unchanged purple backgrounds rgb(241,235,255), purple borders rgb(106,63,209), and line-through for both buttons after casts=1.",
+    "Independent VIEW_TEST_COMMAND passed 13 files and 291 tests. Green logs report all six QC runs complete with deliberate wrong cast, storm, no errors or diagnostics. The core and its results contract are unchanged; the shared Card2D and normal view regressions are not covered by those source-level and hook-driven checks.",
+    "The earlier 3D and 2D phase contracts outside the changed lines remain as reviewed. The role-gate remaining PM task is not a failing test. All five findings concern changed product lines and concrete wrong UI in a delivered or downstream game, not new record-only issues. Apply the remediation round limit; do not start another round automatically."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat a0bc6183..HEAD",
+    "git diff a0bc6183..HEAD -- src scripts/apk3d-shot.ts",
+    "sha256sum measure/runs/game_magic_defense_rebuild_20261029/views/green-r7-*.png",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0; 291 tests)",
+    "Heavy-run inline Vite/Chromium probes: 2D native answer geometry and Tab/Enter/tap at three sizes; 3D reader suppression and restored cast at three sizes; 3D settled label/card geometry and projected mage bounds at three sizes; blocked avatar startup in both renderers at three sizes; 2D game/reader pause at three sizes; fresh Monster Encounters regression; normal avatar texture inspection; answer edge hit and wrong feedback. Successful probes returned the measurements above and closed server/browser in finally blocks."
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-1a1fe424.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-1a1fe424.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F17: normal avatar replaced by fallback", "F18: overlapping answer targets can cast the wrong word", "F19: feedback native layer contradicts canvas choice state", "F20: projected mage and tag rectangles intersect"],
+  "prod_wiring_violations": ["F16: unconditional shared Card2D layer relies on Magic Defense-only stylesheet"],
+  "route_parity_violations": ["F17: normal 2D avatar is neutral while 3D loads avatar-base"],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "Independent browser probes reproduced a wrong answer hit, a normal avatar fallback, overlap with the mage and a shared route regression."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 291 tests pass but do not measure overlapping native answer targets or the fresh Monster Encounters consumer."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "card2d.ts:187-250 changes the behavior of every choose caller despite the Magic Defense-only CSS."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The blocking findings each cite an independent Chromium observation and the responsible changed lines."}
+  ]
+}

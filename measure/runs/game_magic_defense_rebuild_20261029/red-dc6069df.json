@@ -1,0 +1,36 @@
+{
+  "baseline_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "changed_files": [
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "tests/games/magic-defense/views-adversarial-tag-overlap.test.ts",
+    "tests/games/magic-defense/views-association.test.ts",
+    "tests/games/magic-defense/views-tag-contract.test.ts",
+    "tests/games/magic-defense/views-tray.test.ts"
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-tag-overlap.test.ts --maxWorkers=1' (exit 1, 1 failed AssertionError)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ... -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-tag-contract.test.ts --maxWorkers=1' (exit 1, 7 failed / 13 passed, all AssertionError)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ... -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-tray.test.ts --maxWorkers=1' (exit 1, 1 failed / 9 passed, AssertionError)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ... -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense/views-association.test.ts --maxWorkers=1' (exit 1, 4 failed / 6 passed, AssertionError)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash ... -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 51 total, 0 owned)",
+    "role-gate --role mid-red --baseline 3406b487 --result-file red-dc6069df.json --log-file red-dc6069df.log --runner heavy-run.sh (PASS)"
+  ],
+  "confidence": "high",
+  "evidence": [
+    "role base 3406b487c788f2033678370c74df8254673f9cc1 equals HEAD at role start; phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506 resolves",
+    "commit dc6069df holds only the four owned test files plus the plan note, with track_id game_magic_defense_rebuild_20261029",
+    "views-adversarial-tag-overlap: 1 failed with AssertionError (no .apk3d-turn at 480x320)",
+    "views-tag-contract: 7 failed / 13 passed; all 7 compact cover cases fail with AssertionError",
+    "views-tray: 1 failed / 9 passed; 360x640 @ 150% tray tag overlaps a mage (A-R14-TRAY)",
+    "views-association: 4 failed / 6 passed; tags nearer another missile at 320x480 @100%/@150%, 360x640 @150%, 390x844 @150% (C-R14-1)",
+    "prettier --check exits 0 on all four test files; tsc exits 2 with 51 total diagnostics (baseline) and 0 owned",
+    "mid-red role gate: PASS at dc6069df with baseline 3406b487"
+  ],
+  "phase": "Phase 2: Views",
+  "retry_recommendation": "retry_implementation",
+  "role": "measure-mid-red",
+  "role_base_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "status": "fail",
+  "summary": "Red tests committed at dc6069df pin the kit turn cover for compact landscape, the tray keep-outs, and missile association; each targeted run fails first with AssertionError; mid-red role gate PASS.",
+  "track": "game_magic_defense_rebuild_20261029"
+}

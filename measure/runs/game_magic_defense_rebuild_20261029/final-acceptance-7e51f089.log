@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: track review
+commits: none
+tests_run: Core and APK3D passed 619 tests with 2 skipped; WebGL retry passed narrowing 3, answer geometry 2, layout spec 2, and tag contract 19; tsc reported 53 baseline errors and 0 owned errors.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json and final-acceptance-7e51f089.log
+plan_updates: none
+known_failures: Doctor and generated status retain classified closeout errors; the status checker requires a done SHA on the closeout-prep task line.
+handoff: Final acceptance passes at 7e51f089. Route closeout. Cite e6333d99 or 55ab9d23 on the closeout-prep task line. Keep the 17 Phase 2 Nits for closeout debt.
+END_MEASURE_AGENT_RESULT

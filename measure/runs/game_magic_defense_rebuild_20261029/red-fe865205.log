@@ -1,0 +1,64 @@
+# Red retry: tray-pin test defect (Set iteration)
+
+Role: measure-mid-red (retry). Track: game_magic_defense_rebuild_20261029. Phase: Phase 2: Views.
+Role base: 7bc16ea88a83868793e14704e5f5c868ebd6eedf (HEAD at retry start).
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506 (resolves).
+Working tree before edits: clean except untracked measure/runs logs.
+
+## The defect
+
+Green r15 is blocked on committed `tests/games/magic-defense/views-tray.test.ts`:
+all 10 cases throw `TypeError: stage.actors.filter is not a function` because
+`Stage3D.actors` is a `Set`. The fix at line 266 is `[...stage.actors].filter(`.
+
+## Why the Red run did not hit the TypeError
+
+The committed file's `stage.actors.filter` line came from the mage-union hardening
+edit, which was added AFTER the last full tray run. The red-dc6069df.log evidence
+(1 failed / 9 passed, AssertionError on the 360x640 @ 150% tray-mage overlap) came
+from the pre-union version of the file, which sampled mages with Set-safe `for...of`
+only. After the union edit, only prettier and the association suite ran before
+commit; the tray file itself was never re-run, so the TypeError shipped untested.
+No wrong file was run and no cache was involved: the committed bytes simply differ
+from the bytes that produced the Red evidence. This retry re-proves the fixed bytes.
+
+## The fix (tests only, no src edit, no assertion change)
+
+- `tests/games/magic-defense/views-tray.test.ts` line 266:
+  `stage.actors.filter(` -> `[...stage.actors].filter(`.
+- Whole-file check: the only other `stage.actors` use is `for (const actor of
+  stage.actors ?? [])`, which is Set-safe. `state.missiles` is a core-state array
+  (`.find`, `.map` fine). All `querySelectorAll` results are spread before `.map`
+  or `.filter`. No other array method runs on a Set or Map.
+- `prettier --check` exits 0 on the file.
+
+## Proof
+
+- Temp worktree at `dc6069df` (Red sources) with the fixed test overlaid, removed
+  after the run: `timeout -k 30 900 node_modules/.bin/vitest run
+  tests/games/magic-defense/views-tray.test.ts --maxWorkers=1` exits 1,
+  `Test Files 1 failed (1)`, `Tests 1 failed | 9 passed (10)`. The single failure
+  is `forced tray 360x640 @ 150%` with an AssertionError (tray tag
+  [87.5..272.5 x 125.0..170.0] overlaps a mage) — the same case and reason as the
+  original Red evidence. No TypeError, timeout, or collection error.
+- Same command at HEAD `7bc16ea8` (Green sources): exit 0, `Test Files 1 passed
+  (1)`, `Tests 10 passed (10)`. Reported only; no attempt to change the outcome.
+
+## Commit
+
+fe865205 test(magic-defense): iterate the stage actor Set in the tray pin
+(track_id: game_magic_defense_rebuild_20261029). Explicit paths only: the test
+file plus one plan note line under the Red evidence of the [~] Green task.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: fe865205
+tests_run: fixed tray file in temp worktree at dc6069df sources (exit 1, 1 failed / 9 passed, AssertionError tray-mage overlap at 360x640 @ 150%); same file at HEAD 7bc16ea8 (exit 0, 10 passed); prettier --check exit 0
+files_changed: tests/games/magic-defense/views-tray.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md (defect note under the Red evidence)
+plan_updates: one plan note line under the Red evidence of the [~] Green task records the Set-iteration fix, why the Red run missed the TypeError, and both proof results
+known_failures: none in the fixed file at Green HEAD; at Red sources only the pinned 360x640 @ 150% tray-mage overlap (AssertionError)
+handoff: Green r18 unblocked on the tray file: the fixed bytes fail only on the pinned AssertionError at dc6069df and pass 10 of 10 at 7bc16ea8. No src file changed; no assertion changed. The temp proof worktree was removed.
+END_MEASURE_AGENT_RESULT

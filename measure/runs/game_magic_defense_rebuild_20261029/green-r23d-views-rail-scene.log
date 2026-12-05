@@ -1,0 +1,69 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts (4 tests | 2 failed) 224830ms
+   × scene share three crowded keeps the scene and drops badges 48201ms
+   × scene share two crowded keeps the scene and drops badges 28196ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scene.test.ts > scene share three crowded keeps the scene and drops badges
+AssertionError: the scene keeps its share and badges drop on removal (three crowded) — failures:
+360x640 @ 150% three crowded Helper off frame 0 marker "2" overlaps a mage
+360x640 @ 150% three crowded Helper off frame 0 marker "2" overlaps a mage
+360x640 @ 150% three crowded Helper off frame 0 marker "2" overlaps a mage: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "360x640 @ 150% three crowded Helper off frame 0 marker \"2\" overlaps a mage",
++   "360x640 @ 150% three crowded Helper off frame 0 marker \"2\" overlaps a mage",
++   "360x640 @ 150% three crowded Helper off frame 0 marker \"2\" overlaps a mage",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts:908:5
+    906|     failures,
+    907|     `the scene keeps its share and badges drop on removal (three crowd…
+    908|   ).toEqual([]);
+       |     ^
+    909| }, 240_000);
+    910|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scene.test.ts > scene share two crowded keeps the scene and drops badges
+AssertionError: the scene keeps its share and badges drop on removal (two crowded) — failures:
+320x568 @ 150% phaser crowded Helper off frame 0 marker "1" overlaps a mage
+320x568 @ 150% phaser crowded Helper off frame 0 marker "2" overlaps a mage
+320x568 @ 150% phaser crowded Helper off frame 0 marker "2" overlaps a mage
+320x568 @ 150% phaser crowded Helper off frame 0 marker "2" overlaps a mage: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% phaser crowded Helper off frame 0 marker \"1\" overlaps a mage",
++   "320x568 @ 150% phaser crowded Helper off frame 0 marker \"2\" overlaps a mage",
++   "320x568 @ 150% phaser crowded Helper off frame 0 marker \"2\" overlaps a mage",
++   "320x568 @ 150% phaser crowded Helper off frame 0 marker \"2\" overlaps a mage",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts:970:5
+    968|     failures,
+    969|     `the scene keeps its share and badges drop on removal (two crowded…
+    970|   ).toEqual([]);
+       |     ^
+    971| }, 240_000);
+    972|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  19:38:51
+   Duration  225.28s (tests 100%)
+

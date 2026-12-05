@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "c9dcb2920745b8311d368a46b41b0ef65662151e",
+  "role_base_sha": "c9dcb2920745b8311d368a46b41b0ef65662151e",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "c9dcb2920745b8311d368a46b41b0ef65662151e",
+  "status": "fail",
+  "summary": "ADV-V7 is fixed at 320 px. The new breakpoint leaves the Sound touch target clipped at 360 px. The selected tests pass.",
+  "blocking_findings": [
+    "A-R10-1 [Blocker] review-a: magic-defense.css:112 ends the new grid at 359 px, before the normal-mode status bar fits. At 360 × 480, Sound occupies x=321..365. Only 39 CSS px of its 44 px target is visible. The new clip prevents scrolling to the missing part. Preserve the one-row layout where it fits. Ensure that the full target fits at the breakpoint and add a live boundary test. This defect is in the remediation lines."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD and role base match c9dcb2920745b8311d368a46b41b0ef65662151e. The exact phase range starts at 8e5e893dba276cd65b2294eaaeb61e96314bc506. The previous passing audit covers the unchanged product diff through 564bbe6a.",
+    "The only new product change is Magic Defense CSS. The new test is adversarial commit 67f9791c. The Phase 1 core, driver, QC bot, shared battle and shared hud.css are unchanged from the phase base.",
+    "The independent compact test passes. green-r13-red-rerun.log records five named AssertionErrors on the same test before the fix: Sound extent, hit test, scrollLeft, card left and tag left. The test reaches a real game, asserts three labels and checks Tab and Enter. It does not prove every side of the tag rectangles or the width breakpoint.",
+    "Independent live width probe on the same non-Helper fixture: at 320, 350 and 359 px, the status display is grid. Sound ends at 310, 340 and 349 px. At 360 px the display is flex and Sound ends at 365 px. At 365, 375 and 390 px Sound ends at 365, 365 and 380 px. At each width direct scrollLeft and scrollTop assignments stay at zero with clip.",
+    "Independent Tab probe at 320 × 480 with the hidden fallback: Sound x=266..310, visible width 44, layer scrollLeft 0 and card left 0 before and after Tab. At 360 × 480 with clip and hidden, Sound x=321..365, visible width 39, layer scrollLeft 0 and card left 0 before and after Tab. The width boundary fails the full-target invariant, not the original 45 px focus-scroll symptom.",
+    "The device floor is Android WebView Chrome 80 and iOS 15 (docs/apk3d-cartridge.md:598-599 and src/apk3d/contracts/manifest.ts:20-23). No browserslist config was found. Overflow clip is unsupported in Chrome 80 and Safari 15. The preceding overflow hidden declaration remains the fallback at magic-defense.css:62-65. Hidden permits programmatic scrolling. Clip prohibits it. The 320 px fallback layout passes the independent settled Tab probe. No actual old browser was tested.",
+    "Every new CSS selector includes .apk3d-layer.md-game. MagicHud adds the marker at hud.ts:82; view/game.ts:46 is its only production caller. Green isolation log shows Magic Defense clip and Monster Encounters visible in the same document. The 320 px grid leaves all five controls within the layer and preserves DOM order. The storm button can precede the first-row Story and Sound controls in tab order when ready.",
+    "ADV-V8 remains nonblocking debt for phase scope. The 2× font override and emulated insets are outside the three specified UX layouts and normal-size compact regression. The clipped controls under that stress case are real. ADV-V10 remains debt under the late-finding rule: the measured three retained listeners are a lifecycle defect, but the probe found no wrong cast, retained answer node or page error. ADV-V9 remains debt: the Card2D choice closure prevents a second cast. A core change to repair the disabled state is not established. The Major labels on ADV-V8 and V10 cannot formally take DECLINE under contracts.md:106. Record their late debt disposition without changing severity.",
+    "Prior A-R8-CSS isolation holds. Green live probe shows unchanged 2D answer identities, 8.5 px gaps and no casts through rotation. It reports no control, mage or tag collisions at 390 × 844, 844 × 390 and 1280 × 720. Both avatar branches start; Monster Encounters has no native answers. Page errors are empty.",
+    "Independent suite including old-browser tests exits 0: 18 files passed, one skipped; 327 tests passed, one skipped. Green selected and wide logs report 314 and 2834 passing tests. Green type log has 51 labeled diagnostics and none in changed source or test paths. Both QC logs show all three layouts reach results, with wrong spell, storm, diagnostics none and errors none. All 15 SHA-256 frame hashes verify. The current plan test claims match the logs.",
+    "The prior graph database describes the unchanged MagicHud class; its caller query returns no results. Git grep establishes the single MagicHud caller and six Card2D callers. Only Magic Defense enables nativeAnswers. No new TypeScript export or caller changed in this remediation. No framework orchestration scripts, contract-test framework or registry changed; framework-wide A3/A4 probes do not apply. The PM report remains the only incomplete phase task.",
+    "The role gate exits 1. It reports the fail verdict with A-R10-1 and one incomplete phase task. It reports no identity or schema error."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain -uno; git log -8 --oneline; git diff --stat 8e5e893dba276cd65b2294eaaeb61e96314bc506..c9dcb2920745b8311d368a46b41b0ef65662151e; git diff 564bbe6a..HEAD -- src tests measure/tracks; git diff --check 564bbe6a..HEAD -- src tests (exit 0)",
+    "git diff --exit-code 8e5e893d..HEAD -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/games/shared/battle src/apk3d/hud/hud.css (exit 0); git grep for marker, callers and device floor",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/old-browser --maxWorkers=1' (exit 0, 327 passed, one skipped)",
+    "Heavy runner: inline Node/Playwright probe derived from green-r13-status-probe.mjs, widths 320, 350, 359, 360, 365, 375 and 390 at height 480. Measures status children, layer scroll and tag rectangles (exit 0). Initial command failed because the wrapper expanded the URL template; concatenation corrected it.",
+    "Heavy runner: inline Node/Playwright probe derived from green-r13-status-probe.mjs, measuring Sound rectangle, visible width, scrollLeft and card left before/after Tab at 320 hidden, 360 clip and 360 hidden (exit 0).",
+    "Heavy runner: build-graph inspect and callers measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-graph.db MagicHud (class found, callers exit 1); git grep for new MagicHud and new Card2D",
+    "sha256sum -c SHA256-r13.txt from views (exit 0, 15 OK)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-a --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline c9dcb2920745b8311d368a46b41b0ef65662151e --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-c9dcb29.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-c9dcb29.log (exit 1: fail verdict, one incomplete task)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/magic-defense.css",
+    "tests/games/magic-defense/views-adversarial-compact.test.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The live 360 px boundary probe measures a 39 px visible Sound target, below its 44 px minimum."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-adversarial-compact.test.ts fails five assertions before the fix and passes after it, but omits the breakpoint."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 564bbe6a..HEAD shows only magic-defense.css changed in product source."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent selected run passes 327 tests and the live width probe measures both sides of the new breakpoint."}
+  ]
+}

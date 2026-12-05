@@ -1,0 +1,50 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tray.test.ts (22 tests | 1 failed) 154156ms
+   × crowded rail 360x640 @ 150% helper-on keeps every meaning clear 2981ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 360x640 @ 150% helper-on keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 360x640 @ 150% helper-on crowded rail:
+360x640 @ 150% helper-on crowded rail frame 0 marker "1" overlaps a mage
+360x640 @ 150% helper-on crowded rail frame 1 marker "1" overlaps a mage
+360x640 @ 150% helper-on crowded rail frame 2 marker "1" overlaps a mage
+360x640 @ 150% helper-on crowded rail frame 3 marker "1" overlaps a mage
+360x640 @ 150% helper-on crowded rail frame 4 marker "1" overlaps a mage
+360x640 @ 150% helper-on crowded rail frame 5 marker "1" overlaps a mage
+360x640 @ 150% helper-on crowded rail frame 6 marker "1" overlaps a mage
+360x640 @ 150% helper-on crowded rail frame 7 marker "1" overlaps a mage: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "360x640 @ 150% helper-on crowded rail frame 0 marker \"1\" overlaps a mage",
++   "360x640 @ 150% helper-on crowded rail frame 1 marker \"1\" overlaps a mage",
++   "360x640 @ 150% helper-on crowded rail frame 2 marker \"1\" overlaps a mage",
++   "360x640 @ 150% helper-on crowded rail frame 3 marker \"1\" overlaps a mage",
++   "360x640 @ 150% helper-on crowded rail frame 4 marker \"1\" overlaps a mage",
++   "360x640 @ 150% helper-on crowded rail frame 5 marker \"1\" overlaps a mage",
++   "360x640 @ 150% helper-on crowded rail frame 6 marker \"1\" overlaps a mage",
++   "360x640 @ 150% helper-on crowded rail frame 7 marker \"1\" overlaps a mage",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  19:31:24
+   Duration  154.57s (tests 100%)
+

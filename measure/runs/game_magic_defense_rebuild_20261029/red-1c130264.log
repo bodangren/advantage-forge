@@ -1,0 +1,35 @@
+Red round retry for "Phase 2: Views" of track game_magic_defense_rebuild_20261029 (role base 353b2f0f5293550cbdfec745828fbea5c85ee46b, phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506, HEAD 1c130264cfba5eb89e6e5f19d99fa216415e7903).
+Base Red commit 852c7856 (rail contract, badges, cover). This retry fixes the one missed rail dependency: views-adversarial-tag-overlap.test.ts:87 still required three `.md-tag b` nodes while the rail contract requires zero `.md-tag` nodes (blocked Green r16).
+
+Orchestrator decision 2026-11-28 (reported to the PM as the default): Magic Defense stops floating Thai meaning tags in the scene. The meanings move into ONE reserved meaning rail (a DOM list in a strip the layout reserves before the scene, camera and mages are placed), at every playable size. Association is by a shared marker: each held missile shows a small marker badge attached to the missile (a number, plus a colour, never colour alone), and its meaning in the rail starts with the same marker. No leader lines.
+
+Owned test paths only (no src/ change): views-tag-contract.test.ts, views-tray.test.ts, views-association.test.ts rewritten to the rail; views-cover.test.ts new; views-thai-resize.test.ts, views-compact-boundary.test.ts, views-adversarial-compact.test.ts moved to the rail; views-access.test.ts and views-adversarial.test.ts widened with rail-tolerant selectors (no weakening). Plan note added under the new Green [~] task; PM-report task left [ ].
+
+Failing-first evidence (heavy runner, --maxWorkers=1):
+- views-cover.test.ts: exit 1, 4 failed / 1 passed (AssertionError only). Fails: accessible instruction (no role/name), inert Tab+click (Tab reaches the covered game), A-R15-PAUSE (no rail), resume (no rail). Passes: cover shows/fills compact sizes.
+- views-tag-contract.test.ts: exit 1, 18 failed (AssertionError only). All rail cases fail (no .md-rail); all compact cover cases fail on the rail pause sample.
+- views-association.test.ts: exit 1, 20 failed (AssertionError only).
+- views-tray.test.ts: exit 1, 20 failed in 116 s (AssertionError only).
+- views-thai-resize.test.ts: exit 1, 3 failed (AssertionError only).
+- views-compact-boundary.test.ts + views-adversarial-compact.test.ts: exit 1, 11 failed in 69 s (AssertionError only; restructured to one shared mount after per-width mounts played to victory and hung on the card wait).
+- views-access.test.ts + views-adversarial.test.ts: exit 0, 27 passed.
+- views-adversarial-tag-overlap.test.ts (retry fix): meaning and font probes moved to `.md-rail-item`/`.md-meaning`; cover, pause, resume, viewport assertions unchanged. Proof (1): temp tree at committed 852c7856 (old src) + fixed file exits 1 with one AssertionError (`the rail holds three held meanings: expected 0 to be 3`); temp tree removed. Proof (2): same file in md-views with Green's uncommitted implementation exits 0 (1 passed). Whole-folder grep: no other `.md-tag` dependency contradicts the rail contract (absence assertions, harmless scale rules, rail-tolerant patterns, one comment, dead FakeElement branch; F20/F21 drive 24px badges and keep passing).
+- VIEW_TEST_COMMAND: exit 1, Test Files 7 failed / 15 passed (22), Tests 76 failed / 315 passed (391). Only the 7 rail files fail; every pre-existing selected test passes.
+- prettier --check: exit 0 on all nine test files. tsc: exit 2, 51 total (baseline), 0 owned.
+
+Known failures (exact, all AssertionError, all expected until Green implements the rail): the 76 cases listed in the plan Red-evidence block (11 rail + 7 cover-compact + 20 association + 20 tray + 3 resize + 10 boundary + 1 compact + 4 cover).
+
+Handoff: Green implements the rail/badges/cover per the plan [~] task. Untouched source-pattern rows (regress F20/F21, review F6, access F5/F6) assert placement-clears-mages contracts the rail must keep satisfying. All browsers/servers closed. Dirty paths after commit: none tracked (only pre-existing untracked run logs).
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 852c7856, 1c130264
+tests_run: VIEW_TEST_COMMAND exit 1 (7 files failed, 76 tests failed, all AssertionError; 315 passed); targeted per-file Red runs exit 1 (cover 4/1, tag-contract 18, association 20, tray 20, resize 3, boundary+compact 11); overlap retry proof: temp tree at 852c7856 exits 1 with one AssertionError, same file with Green uncommitted code exits 0; access+adversarial exit 0 (27 passed); prettier exit 0 on the fixed test file; tsc unchanged (51 baseline, 0 owned)
+files_changed: tests/games/magic-defense/views-adversarial-tag-overlap.test.ts (rail probes, retry); measure/tracks/game_magic_defense_rebuild_20261029/plan.md (retry note)
+plan_updates: added Green [~] task with the orchestrator rail decision; recorded Red evidence with per-file exit codes, counts, and state-change reasons; PM-report task left [ ]
+known_failures: 76 failing rail/cover cases (all AssertionError): tag-contract 18, tray 20, association 20, cover 4, thai-resize 3, compact-boundary 10, adversarial-compact 1; 315 selected tests pass
+handoff: Green owns the plan [~] task: reserved meaning rail with missile markers, accessible inert cover, pause-state preservation; keep every committed Red test unchanged; Phase 1 core unchanged
+END_MEASURE_AGENT_RESULT

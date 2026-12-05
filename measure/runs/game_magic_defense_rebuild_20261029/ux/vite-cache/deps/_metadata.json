@@ -1,0 +1,50 @@
+{
+  "hash": "08f7af65",
+  "configHash": "dade45e1",
+  "lockfileHash": "daa719dd",
+  "browserHash": "7160657c",
+  "optimized": {
+    "phaser": {
+      "src": "../../../../../../../../advantage-forge/node_modules/.pnpm/phaser@4.2.1/node_modules/phaser/dist/phaser.esm.js",
+      "file": "phaser.js",
+      "fileHash": "5e63cfda",
+      "needsInterop": false
+    },
+    "three": {
+      "src": "../../../../../../../../advantage-forge/node_modules/.pnpm/three@0.187.0/node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "e68a2e55",
+      "needsInterop": false
+    },
+    "three/addons/libs/meshopt_decoder.module.js": {
+      "src": "../../../../../../../../advantage-forge/node_modules/.pnpm/three@0.187.0/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js",
+      "file": "three_addons_libs_meshopt___decoder__module__js.js",
+      "fileHash": "55f301b3",
+      "needsInterop": false
+    },
+    "three/addons/loaders/GLTFLoader.js": {
+      "src": "../../../../../../../../advantage-forge/node_modules/.pnpm/three@0.187.0/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "file": "three_addons_loaders_GLTFLoader__js.js",
+      "fileHash": "77d7238c",
+      "needsInterop": false
+    },
+    "three/addons/utils/SkeletonUtils.js": {
+      "src": "../../../../../../../../advantage-forge/node_modules/.pnpm/three@0.187.0/node_modules/three/examples/jsm/utils/SkeletonUtils.js",
+      "file": "three_addons_utils_SkeletonUtils__js.js",
+      "fileHash": "1a773ab0",
+      "needsInterop": false
+    },
+    "zod": {
+      "src": "../../../../../../../../advantage-forge/node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js",
+      "file": "zod.js",
+      "fileHash": "617fe01b",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "three.module-D8bueArH": {
+      "file": "three.module-D8bueArH.js",
+      "isDynamicEntry": false
+    }
+  }
+}

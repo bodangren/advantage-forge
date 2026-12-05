@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "7ac41e9a1e478cd9279a522861412b5455b6b711",
+  "role_base_sha": "7ac41e9a1e478cd9279a522861412b5455b6b711",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "0d670aad51e62e1a7cb9098878183a6981636daa",
+  "status": "pass",
+  "summary": "The bounded smoke pass found no delta blocker. The 7ac41e9a UX verdict carries forward.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F8 [Nit] ux-browser-review: At 320x568 with a 150% root font, Tab twice while the 3D reader is open focused the underlying meaning rail. Enter did not cast. Route to tech debt: keep keyboard focus within the reader.",
+    "F9 [Nit] ux-browser-review: At 320x568 and 390x844, 2D Sound and Storm controls overlap the wave and heart display. The game remains playable. Route to tech debt: separate the status text and controls."
+  ],
+  "evidence": [
+    "HEAD remained 0d670aad51e62e1a7cb9098878183a6981636daa; the tracked worktree was clean. Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.",
+    "The delta changes bookcase assets, pack manifests and versions, and plan records. No Magic Defense view source changed.",
+    "At 390x844 both renderers showed the meaning rail. Each accepted a wrong and a correct answer. Casts advanced to 2 and mana reached 10.",
+    "Each reader opened. Keyboard actions caused no cast or castle change. The 3D reader closed on Enter. The 2D reader remained open until Back.",
+    "At 844x390 the 2D cover requested device rotation. All seven new screenshots were inspected with Read.",
+    "All observed network responses were below 400. No request failed. The changed bookcase files were not requested in these Magic Defense flows.",
+    "Each probe closed its browser and Vite server. A process check found no matching probe or server. Unrelated browser processes were left untouched.",
+    "The previous full UX review covers desktop, small portrait and resize. Its known F8 and F9 issues remain tech debt.",
+    "The UX role gate passed with PROJECT_DEV_URL=http://127.0.0.1:5395/; exit 0."
+  ],
+  "commands": [
+    "Three sequential heavy-run invocations with timeout -k 10 300 and ux-0d670aad-probe.mjs: three 390x844 normal; phaser 390x844 normal; phaser 844x390 cover. All exited 0.",
+    "Network event scan: three event JSON files; no status >=400 or requestfailed.",
+    "git rev-parse HEAD; git status --short --untracked-files=no; ps -eo pid,ppid,args",
+    "PROJECT_DEV_URL=http://127.0.0.1:5395/ python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role ux-browser-review --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/ux-browser-review-0d670aad.json --log-file measure/runs/game_magic_defense_rebuild_20261029/ux-browser-review-0d670aad.log"
+  ],
+  "changed_files": [
+    "demo/public/assets/apk/primary-chibi-2d/v1/pack.json",
+    "demo/public/assets/apk/primary-chibi-2d/v1/props/bookcase.png",
+    "demo/public/models/bookcase.glb",
+    "demo/public/packs/library-furniture/1.0.1/bookcase.glb",
+    "demo/public/packs/library-furniture/1.0.2/bookcase.glb",
+    "demo/public/packs/library-furniture/1.0.2/pack.json",
+    "src/apk3d/contracts/pack-versions.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-390x844-normal-after-answers.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-390x844-normal-reader-after-key.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-390x844-normal-ready.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-844x390-cover-cover.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-three-390x844-normal-after-answers.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-three-390x844-normal-reader-after-key.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-three-390x844-normal-ready.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-390x844-normal-after-answers.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-390x844-normal-reader-after-key.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-390x844-normal-ready.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-844x390-cover-cover.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-three-390x844-normal-after-answers.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-three-390x844-normal-reader-after-key.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-three-390x844-normal-ready.aria.txt"
+    ],
+    "interactions": [
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-probe.mjs",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-390x844-normal.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-phaser-844x390-cover.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-three-390x844-normal.json"
+    ]
+  }
+}

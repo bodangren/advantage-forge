@@ -1,0 +1,16 @@
+three rapid {"casts":1,"resizeListeners":["() => {\n\tif (!mounted) frameLobby();\n}"],"reader":false,"answers":[{"id":"0","disabled":false},{"id":"1","disabled":false},{"id":"2","disabled":false}],"tags":["พัง","☄ Missileด้วยกัน","ชิ้น"]}
+three paused-after-answer {"casts":1,"resizeListeners":["() => {\n\tif (!mounted) frameLobby();\n}"],"reader":true,"answers":[{"id":"0","disabled":true},{"id":"1","disabled":true},{"id":"2","disabled":true}],"tags":["พัง","☄ Missileด้วยกัน","ชิ้น"]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.reader.over-game [data-next]')
+
+    at /home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-pause.mjs:8:363 {
+  log: [ "  - waiting for locator('.reader.over-game [data-next]')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

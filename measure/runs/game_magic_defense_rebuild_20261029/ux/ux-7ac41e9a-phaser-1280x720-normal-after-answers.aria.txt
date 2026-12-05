@@ -1,0 +1,12 @@
+- list "☄ Missile":
+  - listitem "มนุษย์ต่างดาว":
+    - text: 1 มนุษย์ต่างดาว
+    - img "☄ Missile": ★
+  - listitem "หมี": 2 หมี
+  - listitem "เล็ก": 3 เล็ก
+- button "🔊 Sound": 🔊
+- button "⚡ Storm, Storm charging" [disabled]: ⚡10/100
+- button "📖 Story": 📖
+- button "alien"
+- button "bear"
+- button "balloon"

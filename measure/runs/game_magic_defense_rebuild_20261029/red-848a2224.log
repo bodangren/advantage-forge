@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 1a1fe424e7b319c3998129745367b7f7d4b40cca
+commits: d8373d27, 848a2224
+tests_run: VIEW_TEST_COMMAND exit 1 (1 failed and 13 passed files; 11 failed and 294 passed tests; all 11 failures AssertionError, no TypeError, no collection error); wider tests/apk3d tests/games tests/old-browser tests/host exit 1 with only views-regress.test.ts failing (1 failed, 180 passed, 1 skipped files; 11 failed, 2814 passed, 3 skipped tests); prettier --check on views-regress.test.ts exit 0; tsc --noEmit exit 2 with 51 unrelated baseline diagnostics and 0 owned diagnostics
+files_changed: tests/games/magic-defense/views-regress.test.ts (new); measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: closed the Red task with test commit d8373d27 and command evidence; left the six-defect fix task [~] for Green; listed A-R7-4, A-R7-5, and A-R7-6 as remaining non-pinnable items
+known_failures: F16 default Card2D leaves the host DOM unchanged; F16 Magic Defense passes nativeAnswers: true; F17 successful fake sheet load uses the real avatar texture; A-R7-3 resize keeps answers inside the viewport and preserves round/missiles; F18 390x844 gap; F18 844x390 gap; F19 wrong native state; F19 correct native state; F19 Magic Defense passes the right term; F19 native positions follow chips and clear feedback; F20 projected mage/tag rectangles stay disjoint
+handoff: Green owns the fix with no src edits from this role. Card2D takes a final { nativeAnswers?: boolean } option, defaults false, and only Magic Defense passes true. Preserve the default canvas chips and unchanged host DOM. Select the 2D silhouette only after required avatar sheets fail. Reposition native answers on resize without resetting core state. Keep 44 CSS px targets and 8 CSS px gaps after FIT scaling. Sync native right/wrong class or data-state and aria text after card fit, pass the right term from Magic Defense, and keep buttons clear of feedback. For F20, project actual actor bounds through Stage3D.screenOfPoint, measure tag rectangles, and honor HUD status/card exclusions. Run live Chromium checks at 390x844, 844x390, and 1280x720. A-R7-4, A-R7-5, and A-R7-6 remain outside this Red round.
+END_MEASURE_AGENT_RESULT

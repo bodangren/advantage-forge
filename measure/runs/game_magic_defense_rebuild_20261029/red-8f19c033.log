@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 8f19c033
+tests_run: VIEW_TEST_COMMAND exit 1 (1 failed, 10 passed files; 8 failed, 258 passed tests; all 8 failures AssertionError, no TypeError or collection error); prettier --check exit 0 on both test files; tsc exit 2 with 51 total diagnostics and 0 owned
+files_changed: tests/games/magic-defense/views-access.test.ts (new, 11 cases: 8 failing, 3 guards passing), tests/games/magic-defense/views-review.test.ts (5 superseded rows removed, all other rows unchanged), measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Red task with evidence)
+plan_updates: added and closed task Pin the Review C F5, F6, and F8 gaps (Red) with failing case names, command evidence, and the supersession record
+known_failures: the 8 new failing cases in views-access.test.ts (F5 DOM buttons, names/states, 44 CSS px, FIT-scale conversion; F6 free-rect clamp, width-aware card margin, free vertical clamp; F8 non-color active marker); raw logs red-views-r3-vitest.log and red-views-r3-tsc.log, not committed
+handoff: Green owns the fix with no src edits from this role. Honest static limits: the no-intersection geometry is pinned as free-rect plus width-aware card-margin plus vertical clamps in the tag-placement path (reusing the anchor offsetWidth pattern); pixel-level proof belongs to Green's QC frames and the UX browser review at 390x844, 844x390, and 1280x720. The e9cc1719 cases and all other rows still pass.
+END_MEASURE_AGENT_RESULT

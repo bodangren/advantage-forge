@@ -1,0 +1,37 @@
+Provisional: delta audit in progress. HEAD 0d670aad51e62e1a7cb9098878183a6981636daa
+3D explicit old request rejected, same loader retries current; packed and legacy GLB equal: 67b84220e8cff090c0d633fba4cfe847df7034aaf65790368f99e2e723185074
+haunted-library packs/library-furniture/1.0.2/bookcase.glb 2D direct bookcase binding? false
+enchanted-library packs/library-furniture/1.0.2/bookcase.glb 2D direct bookcase binding? false
+shared current pack cache hit: 1 network manifest request
+2D entry prop.bookcase 1.4.2 6391 3bb11dae6d9ae968b4aac66b4a98d3d3a5b43d3eb8697adc5a3ddc10da4d9aa3 176 176
+all assertions passed; HTTP paths ["/packs/library-furniture/1.0.1/pack.json","/packs/library-furniture/1.0.2/pack.json","/packs/library-furniture/1.0.2/bookcase.glb","/packs/heroes/1.0.1/pack.json","/packs/dungeon-monsters/1.1.0/pack.json","/packs/potion-shop/1.1.0/pack.json","/packs/sunken-vault/1.0.0/pack.json","/assets/apk/primary-chibi-2d/v1/pack.json","/assets/apk/primary-chibi-2d/v1/props/bookcase.png"]
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: pack HTTP probe exit 0; browser regression pending in role gate
+files_changed: measure/runs evidence only
+plan_updates: none
+known_failures: no delta blocker found in pack probe
+handoff: Provisional block for role gate; final result follows completion.
+END_MEASURE_AGENT_RESULT
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: adversarial-testing gate passed
+role gate exit 0
+Existing cache limitation: explicit old version after current resolves to current without another fetch; no such production caller.
+
+Final: role gate exit 0, scoped PROJECT_TESTS executes one file, 2 passed. The full project gate is not run under the load restriction. The final tracked tree is clean, HEAD unchanged. No owned process remains.
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: two HTTP probes exit 0; views-adversarial-r26.test.ts 2 passed; scoped role gate exit 0
+files_changed: result JSON, audit log, regression log, phase diff under measure/runs
+plan_updates: none
+known_failures: no delta blocker; existing cache limitation, PM handoff and prior busy-button issue are nonblocking
+handoff: Proceed to acceptance at 0d670aad after the applicable UX evidence. Keep the PM handoff deferred and route nonblocking findings to tech debt.
+END_MEASURE_AGENT_RESULT

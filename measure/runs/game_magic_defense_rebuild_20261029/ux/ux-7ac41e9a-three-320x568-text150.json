@@ -1,0 +1,359 @@
+{
+  "renderer": "three",
+  "dim": "320x568",
+  "mode": "text150",
+  "events": [
+    {
+      "key": "PROJECT_DEV_URL",
+      "value": "http://127.0.0.1:5394/"
+    },
+    {
+      "key": "ready",
+      "value": {
+        "buttons": [
+          {
+            "text": "0/100 ⚡ Storm",
+            "label": "⚡ Storm",
+            "rect": [
+              124,
+              44
+            ],
+            "disabled": true
+          },
+          {
+            "text": "📖 Story",
+            "label": "📖 Story",
+            "rect": [
+              76,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "🔊",
+            "label": "🔊 Sound, Sound on",
+            "rect": [
+              44,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "hit",
+            "label": null,
+            "rect": [
+              139,
+              56.390625
+            ],
+            "disabled": false
+          },
+          {
+            "text": "smile",
+            "label": null,
+            "rect": [
+              139,
+              56.390625
+            ],
+            "disabled": false
+          },
+          {
+            "text": "scary",
+            "label": null,
+            "rect": [
+              139,
+              56.390625
+            ],
+            "disabled": false
+          }
+        ],
+        "tags": [
+          {
+            "text": "1หมี",
+            "size": "18px"
+          },
+          {
+            "text": "2มนุษย์ต่างดาว",
+            "size": "18px"
+          },
+          {
+            "text": "3ตี★",
+            "size": "18px"
+          }
+        ],
+        "renderer": "three"
+      }
+    },
+    {
+      "key": "reader",
+      "value": {
+        "before": {
+          "casts": 0,
+          "castles": [
+            3,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-hit",
+            "prompt": "ตี",
+            "castle": 2,
+            "enemyId": "w1-l2-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-hit",
+                "term": "hit",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-smile",
+                "term": "smile",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-scary",
+                "term": "scary",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-alien",
+              "prompt": "มนุษย์ต่างดาว",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-hit",
+              "prompt": "ตี",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-3",
+          "mana": 0,
+          "maxMana": 100
+        },
+        "after": {
+          "casts": 0,
+          "castles": [
+            3,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-hit",
+            "prompt": "ตี",
+            "castle": 2,
+            "enemyId": "w1-l2-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-hit",
+                "term": "hit",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-smile",
+                "term": "smile",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-scary",
+                "term": "scary",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-alien",
+              "prompt": "มนุษย์ต่างดาว",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-hit",
+              "prompt": "ตี",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-3",
+          "mana": 0,
+          "maxMana": 100
+        },
+        "focus": {
+          "inReader": false,
+          "text": "1หมี2มนุษย์ต่างดาว3ตี★"
+        },
+        "stillOpen": 1
+      }
+    },
+    {
+      "key": "wrong",
+      "value": {
+        "choice": {
+          "idx": 1,
+          "term": "smile"
+        },
+        "after": {
+          "casts": 1,
+          "castles": [
+            3,
+            3,
+            2
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-hit",
+            "prompt": "ตี",
+            "castle": 2,
+            "enemyId": "w1-l2-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-hit",
+                "term": "hit",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-smile",
+                "term": "smile",
+                "blocked": true
+              },
+              {
+                "index": 2,
+                "wordId": "w-scary",
+                "term": "scary",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-alien",
+              "prompt": "มนุษย์ต่างดาว",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-hit",
+              "prompt": "ตี",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-3",
+          "mana": 0,
+          "maxMana": 100
+        }
+      }
+    },
+    {
+      "key": "right",
+      "value": {
+        "choice": {
+          "idx": 0,
+          "term": "hit"
+        },
+        "after": {
+          "casts": 2,
+          "castles": [
+            3,
+            3,
+            2
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-alien",
+            "prompt": "มนุษย์ต่างดาว",
+            "castle": 1,
+            "enemyId": "w1-l1-skeleton",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-bat",
+                "term": "bat",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-funny",
+                "term": "funny",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-alien",
+                "term": "alien",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bear",
+              "prompt": "หมี",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-alien",
+              "prompt": "มนุษย์ต่างดาว",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-4",
+              "wordId": "w-funny",
+              "prompt": "ตลก, น่าขัน",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-2",
+          "mana": 10,
+          "maxMana": 100
+        }
+      }
+    }
+  ]
+}

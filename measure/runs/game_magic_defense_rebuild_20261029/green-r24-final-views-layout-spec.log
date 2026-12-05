@@ -1,0 +1,39 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+stderr | tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+[2m11:58:12 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled rejection] [1mTypeError[22m: Failed to fetch dynamically imported module: http://127.0.0.1:36103/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/phaser.js?v=ec48ac81
+[39m
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts (2 tests | 1 failed) 171274ms
+   × the layout spec holds in 2D at every screen class 22415ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+AssertionError: the opening 2D round never settles (labeled flag): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ mountGame tests/games/magic-defense/views-layout-spec.test.ts:164:101
+    162|     });
+    163|   } else {
+    164|     expect(await settledRound(page, renderer), 'the opening 2D round n…
+       |                                                                                                     ^
+    165|       true,
+    166|     );
+ ❯ mountFreshPage tests/games/magic-defense/views-layout-spec.test.ts:226:5
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:977:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  11:55:31
+   Duration  171.65s (tests 100%)
+

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "audited_head_sha": "0d670aad51e62e1a7cb9098878183a6981636daa",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The delta does not change the Review C verdict at 0d71e777. Both view smoke tests pass. The pack release changes only the bookcase and its pack versions. The full phase verdict carries forward.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-R26-PAPER-WIDE [Nit] review-c: Carry forward the paper content reflow debt from review-c-0d71e777.json.",
+    "C-R26-3D-DARK [Nit] review-c: Carry forward the existing 3D dark-rectangle frame debt from review-c-0d71e777.json.",
+    "C-R26-2D-BAND [Nit] review-c: Carry forward the baked-background band debt from review-c-0d71e777.json.",
+    "C-R26-WIDE-SCENE-MEASURE [Nit] review-c: Carry forward the wide scene measurement debt from review-c-0d71e777.json.",
+    "C-DELTA-NETWORK [Nit] review-c: Tech debt only. The two browser smoke files do not assert HTTP response status. The pack parity and budget tests verify the local paths.",
+    "C-DELTA-BOOKCASE-GLB [Nit] review-c: Tech debt only. The release log records the 3D build and 2D render. A separate visual render of the final packed GLB remains unverified."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirms 0d670aad51e62e1a7cb9098878183a6981636daa. The tracked tree is clean. Existing untracked evidence resides under measure/runs.",
+    "The phase diff includes src/games/magic-defense/view and view2d, src/apk3d/factory and contract files. test-strategy.md:243 and 271 require Review C. No Phase 1 core path changed.",
+    "The delta contains nine paths: one adversarial test, plan.md, the 2D manifest and bookcase sprite, loose bookcase GLB, old and new pack GLBs, the renamed pack manifest, and pack-versions.ts. No Magic Defense source or required 3D pack changed.",
+    "src/games/magic-defense/manifest.ts:42 declares missile-defense, flight-land and heroes. The bookcase is not a Magic Defense binding. src/apk3d/contracts/model-pack.ts:41,49 lists bookcase only in library-furniture and the five models in missile-defense.",
+    "The 2D manifest diff changes only version 1.4.1 to 1.4.2 and the bookcase size and existing hash. The root and all Magic Defense entries remain unchanged. The 3D manifest changes version, root, file and pack size, and source provenance. It adds no field.",
+    "src/apk3d/contracts/pack-versions.ts:14,19 contains library-furniture 1.0.2 and primary-chibi-2d 1.4.2. The 3D loader uses modelPackRoot and packVersion (stage/loader.ts:13-14). The 2D host uses spritePackRoot with its fixed v1 directory (src/host/main.ts:147-152).",
+    "tests/apk3d/sprite-parity.test.ts passes 101 tests. It parses the actual 3D and 2D manifests, verifies the 2D version and checks physical file existence and size. tests/apk3d/budget.test.ts passes 53 tests and checks the versioned 3D folder, root, manifest version, file size and absence of a new hash field.",
+    "docs/apk-port.md:97-104 describes per-pack patch versions and the fixed 2D root. scripts/monorepo-sync.ts:41-42,91-92,262-273 mirrors pack paths, removes superseded folders and copies the kit. The delta is compatible with this port procedure. The monorepo delivery itself remains a separate PM handoff.",
+    "Read the 176x176 bookcase.png: a complete colored bookcase with filled shelves and a clear silhouette. Its SHA-256 matches the manifest (3bb11dae6d9ae968b4aac66b4a98d3d3a5b43d3eb8697adc5a3ddc10da4d9aa3). The loose and packed GLBs have identical SHA-256 values (67b84220e8cff090c0d633fba4cfe847df7034aaf65790368f99e2e723185074).",
+    "green-pm-apk-release-commit.log:14-22,67-69 records the bookcase sprite build, the final model reduction to 8000 triangles and 175 KB, and the 2D render. Lines 76-77 record 326 release tests passing. This is release evidence, not an independent visual check of the final GLB.",
+    "views-live-2d-narrowing.test.ts: 3 passed in 158.60s. views-compact-boundary.test.ts: 10 passed in 20.18s. The latter mounts the real 3D host at lines 85-95 and plays correct casts. Both smoke runs use the actual demo packs. Neither instruments HTTP response status; unchanged paths and passing pack checks establish no delta-induced pack path failure.",
+    "The plan-only commits mark the PM task deferred:advantage-pr at plan.md:1641. No product change follows dd84dec6. The prior audit passed at 0d71e777; its four debt items remain nonblocking.",
+    "Role gate exit 0: PASS: review-c gate passed. Final HEAD is 0d670aad51e62e1a7cb9098878183a6981636daa. The tracked tree remains clean and ps finds no owned test process."
+  ],
+  "commands": [
+    "git rev-parse HEAD 0d71e777; git status --short --untracked-files=no; git diff --name-status 0d71e777..HEAD; git diff --name-status 8e5e893dba276cd65b2294eaaeb61e96314bc506..HEAD",
+    "git diff 0d71e777..HEAD -- demo/public/assets/apk/primary-chibi-2d/v1/pack.json demo/public/packs/library-furniture src/apk3d/contracts/pack-versions.ts",
+    "sha256sum demo/public/assets/apk/primary-chibi-2d/v1/props/bookcase.png demo/public/models/bookcase.glb demo/public/packs/library-furniture/1.0.2/bookcase.glb",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-narrowing.test.ts --maxWorkers=1' (pass, 3/3)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-compact-boundary.test.ts --maxWorkers=1' (exit 0, 10/10)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/sprite-parity.test.ts --maxWorkers=1' (exit 0, 101/101)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0, 53/53)",
+    "git diff --name-only 0d71e777..HEAD -- src/games/magic-defense demo/public/packs/missile-defense demo/public/packs/flight-land demo/public/packs/heroes; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506..HEAD -- src/games/magic-defense/core (both empty)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-0d670aad.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-0d670aad.log (exit 0)",
+    "git rev-parse HEAD; git status --short --untracked-files=no; ps -eo pid,ppid,args (final HEAD and process check)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0d670aad.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0d670aad.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Both browser smoke files pass and budget.test.ts confirms the pack paths, versions and bytes."},
+    {"axis": "test_meaning", "score": 4, "evidence": "sprite-parity.test.ts validates actual pack files, but the browser smoke files do not assert HTTP status."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 0d71e777..HEAD lists only the declared release, test and plan paths."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Four independent test runs pass; the final bookcase GLB has build evidence but no independent visual render."}
+  ]
+}

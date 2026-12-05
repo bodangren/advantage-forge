@@ -1,0 +1,6 @@
+FRAME 2D 390x844 portrait crowded longest {"viewport":[390,844],"canvas":[0,0,390,844],"rendering":{"width":390,"height":844},"aspectDrift":0,"railItems":3,"badges":3,"nativeAnswers":3,"coverShown":false}
+FRAME 2D 320x568 after resize from 390x844 {"viewport":[320,568],"canvas":[0,0,320,568],"rendering":{"width":320,"height":568},"aspectDrift":0,"railItems":3,"badges":3,"nativeAnswers":3,"coverShown":false}
+FRAME 2D cover 844 390 {"viewport":[844,390],"coverShown":true,"enabledAnswers":0}
+FRAME 2D cover 932 430 {"viewport":[932,430],"coverShown":true,"enabledAnswers":0}
+FRAME 2D 1024x768 after cover {"viewport":[1024,768],"canvas":[0,0,1024,768],"rendering":{"width":1024,"height":768},"aspectDrift":0,"railItems":3,"badges":3,"nativeAnswers":3,"coverShown":false}
+FRAME 2D 1280x720 {"viewport":[1280,720],"canvas":[0,0,1280,720],"rendering":{"width":1280,"height":720},"aspectDrift":0,"railItems":3,"badges":3,"nativeAnswers":3,"coverShown":false}

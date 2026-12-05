@@ -1,0 +1,37 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 18421067
+tests_run: Selected suite exit 0 (327 passed); live Chromium stress probe exit 0 with measured overlap; targeted overlap test exit 1 (one expected assertion failure); role gate exit 1 (327 pass, new test fails).
+files_changed: tests/games/magic-defense/views-adversarial-tag-overlap.test.ts; adversarial-5188cb3.json, .log and probe artifacts in measure/runs/game_magic_defense_rebuild_20261029/
+plan_updates: none
+known_failures: ADV-V11 [Blocker] A held Thai meaning is covered at 150% text size after rotation to 480x320. The targeted test fails its overlap assertion. Existing debt is unchanged.
+handoff: Route ADV-V11 to Green under the wrong-result exception, subject to the round limit. Preserve test-only commit 18421067. The audited product HEAD is 5188cb3c. The PM report remains open. Do not reopen declined debt. All probe browsers and servers closed. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+
+Device-floor follow-up (measurement only):
+568x320 at 100%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+568x320 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+568x320 at 150%: tag overlap 50.66x45.05 CSS px; covered text range 34.00x32.00 CSS px; 8/8 frames with text overlap.
+640x360 at 100%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+640x360 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+640x360 at 150%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+667x375 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+667x375 at 150%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+480x320 at 100%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+480x320 at 125%: tag overlap 0.00x0.00 CSS px; covered text range 0.00x0.00 CSS px; 0/8 frames with text overlap.
+BLOCKER: 568x320 at 150% meets the supplied threshold. No page errors. Browser and server closed. No new commit or source edit.
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Device-floor Chromium follow-up exit 0; 10 cases and 80 frames, one overlapping case.
+files_changed: adversarial-5188cb3.json, .log, -device-floor.mjs and -device-floor.log
+plan_updates: none
+known_failures: ADV-V11 [Blocker] At 568x320 and 150% label text size, the active tag covers 34x32 CSS px of another held meaning in eight of eight frames.
+handoff: The supplied blocker threshold is met. Route ADV-V11 to Green subject to the round limit. The existing failing test commit and reviewed product source are unchanged.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,16 @@
+review-c r25 provisional start (audited head 917ee92fae0e2cace02589cda642b614d593cd3a)
+PROVISIONAL verdict written before the browser probe. Refinement follows in this file.
+HEAD=917ee92fae0e2cace02589cda642b614d593cd3a matches the audited head.
+sha256sum -c SHA256-green-r25-final.txt exit 0, five OK.
+MEASURE_AGENT_RESULT
+role: review-c
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 917ee92f
+tests_run: provisional (browser probe pending)
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-c-917ee92f.json, measure/runs/game_magic_defense_rebuild_20261029/review-c-917ee92f.log
+plan_updates: none (audit-only)
+known_failures: pending
+handoff: provisional block; refined below after the probe
+END_MEASURE_AGENT_RESULT
