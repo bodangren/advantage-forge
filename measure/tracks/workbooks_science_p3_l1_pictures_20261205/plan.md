@@ -1,6 +1,6 @@
 # Implementation plan: Science Advantage P3 Book 1 lesson 1 pictures
 
-Status: completed (rework round 2026-12-05). The plan records execution state. Lane: light. One phase.
+Status: in progress (narrow fix round 2026-12-05). The plan records execution state. Lane: light. One phase.
 
 Track: `workbooks_science_p3_l1_pictures_20261205`.
 
@@ -33,7 +33,7 @@ role. Each task below is one result and one evidence line.
 
 ## Phase 1: The ten picture results and the hand-off
 
-- [x] Task 1: The opening scene. One big picture with a child and an animal together. Food, water
+- [~] Task 1: The opening scene. One big picture with a child and an animal together. Food, water
   and air are all visible at once.
   - Cast: one child of the workbook cast and Pip.
   - Done-when: the picture shows the child, the animal, the food, the water and the air in one
@@ -57,7 +57,7 @@ role. Each task below is one result and one evidence line.
     SHA-256 `b9ef997a6f5cdc8c9cb5b171d98f073a5868a2e41819bbcc0113e2996ac7db80`. Checks: no hand at
     the mouth; breath curls leave the mouth area for the pinwheel; eye edge clean. Source script
     commit `3f130e38`.
-- [x] Task 3: An animal that drinks water. One picture.
+- [ ] Task 3: An animal that drinks water. One picture.
   - Cast: Pip, or another workbook animal.
   - Done-when: the animal drinks. The water and the mouth read at book size.
   - Record: the file name, the pixel size, the SHA-256, and the look result.
@@ -94,7 +94,7 @@ role. Each task below is one result and one evidence line.
     `05a-vocabulary-food.png` 1500x1500
     `39c710a89d3f738c4b9d612129351d9e73a00e93d2f3889476ea8ce245273612`. Checks: whole board inside
     the canvas with even margin on all sides. Source script commit `3f130e38`.
-- [x] Task 6: The class survey. Three small pictures: a child answers, Teacher Kim writes the
+- [ ] Task 6: The class survey. Three small pictures: a child answers, Teacher Kim writes the
     answer, a tick table is filled.
   - Done-when: three files exist. Each shows one action. The tick table reads at book size.
   - Record: the three file names, the pixel sizes, the SHA-256 values, and the look results.
