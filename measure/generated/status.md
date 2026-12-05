@@ -1,15 +1,14 @@
 # Measure status
 
-Tracks: 72.
-Tracks by status: new: 25; in_progress: 46; completed: 1.
-Tracks by workstream: assets: 30; games: 38; foundation: 4.
+Tracks: 71.
+Tracks by status: new: 25; in_progress: 45; completed: 1.
+Tracks by workstream: assets: 29; games: 38; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
 | [asset_chibi_sprouts_r1_20261022](../tracks/asset_chibi_sprouts_r1_20261022/) | in_progress | assets | 29/39 | 22 | 12 |
 | [asset_covers_l5_9_layers_r5_20261129](../tracks/asset_covers_l5_9_layers_r5_20261129/) | in_progress | assets | 1/11 | 11 | 1 |
 | [asset_delivery_20260928](../tracks/asset_delivery_20260928/) | new | assets | 0/7 | 7 | — |
-| [asset_engine_backlog_20260928](../tracks/asset_engine_backlog_20260928/) | in_progress | assets | 0/5 | 5 | — |
 | [asset_p2_npcs_20260928](../tracks/asset_p2_npcs_20260928/) | in_progress | assets | 3/9 | 9 | — |
 | [asset_p2_wildlife_20260928](../tracks/asset_p2_wildlife_20260928/) | in_progress | assets | 4/9 | 9 | — |
 | [asset_p3_fx_geometry_20260928](../tracks/asset_p3_fx_geometry_20260928/) | in_progress | assets | 5/9 | 9 | — |
