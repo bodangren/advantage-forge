@@ -35,7 +35,7 @@ The rows `cave` and `labyrinth` also have seeded variants in `scenes/maps-seeded
 | locations/adventure/bandit-camp | map-mockups/bandit-camp.* | scenes/maps/bandit-camp.ts | assembled | — |
 | locations/adventure/boss-arena | map-mockups/boss-arena.* | scenes/maps/boss-arena.ts | assembled | — |
 | locations/adventure/bridge | map-mockups/bridge.* | scenes/maps/bridge.ts | assembled | — |
-| locations/adventure/catacombs | map-mockups/catacombs.* | scenes/maps/catacombs.ts | assembled | — |
+| locations/adventure/catacombs | map-mockups/catacombs.* | scenes/maps/catacombs.ts | assembled (selected in Cycle 3) | — |
 | locations/adventure/cave | map-mockups/cave.* | scenes/maps/cave.ts; scenes/maps-seeded/cave-1..3.ts | assembled | — |
 | locations/adventure/crypt | map-mockups/crypt.* | scenes/maps/crypt.ts | accepted (score 7.0; three torch glow pools leak outside the east wall in the 3q shot; bone piles read white; pillar caps read as blank squares from above; the side view is flat; see the track plan) | — |
 | locations/adventure/crystal-cave | map-mockups/crystal-cave.* | scenes/maps/crystal-cave.ts | assembled | — |
@@ -132,6 +132,65 @@ No asset addition is needed.
 | sandstone-wall | 31 | assets/sandstone-wall.ts |
 | statue | 1 | assets/statue.ts |
 | torch | 5 | assets/torch.ts |
+
+Needed additions: none.
+
+## Selected scene: catacombs (Cycle 3)
+
+The selected scene is `locations/adventure/catacombs`.
+The scene source is `scenes/maps/catacombs.ts` (295 placements).
+The mockup is `docs/map-mockups/catacombs.md` with the JPG and the two PNG views.
+The priority is P2.
+All remaining adventure rows have priority P2.
+The `dungeon` row has priority P0 and has status `accepted`.
+No assembled row has a game consumer after the labyrinth cycle.
+The catacombs serves the dungeon family games.
+Shadow Gate Dungeon and Dungeon Liberator build their room from the same kit.
+The catacombs shares that kit with the accepted Sunken Vault and the accepted crypt.
+The catacombs needs no new asset.
+All 19 distinct components exist in `out/`.
+18 of the 19 components come from the accepted crypt kit.
+Only `archway` is new to that kit, and it already exists in `out/`.
+
+### Ranking of the candidates
+
+The ranking uses three rules: catalog priority, reuse of an accepted kit, and few new components.
+The priority rule separates nothing, because every open row has priority P2.
+The kit rule and the component rule decide the row.
+
+| Row | Priority | Components | From the accepted kit | New components | Asset source needed |
+| --- | --- | ---: | ---: | ---: | --- |
+| catacombs | P2 | 19 | 18 | 1 | no |
+| mausoleum | P2 | 19 | 13 | 6 | no |
+| portal-chamber | P2 | 14 | 9 | 5 | no |
+| tomb | P2 | 24 | 13 | 11 | no |
+| sewer | P2 | 19 | 10 | 9 | no |
+
+The catacombs row reuses the accepted kit more than any other row.
+Its one new component, `archway`, already exists as an asset source and as a built model.
+No scene source of a shared asset changes in this cycle.
+
+| Component | Count | Source |
+| --- | ---: | --- |
+| altar | 1 | assets/altar.ts |
+| archway | 4 | assets/archway.ts |
+| bone-pile | 46 | assets/bone-pile.ts |
+| brazier | 8 | assets/brazier.ts |
+| candle-cluster | 47 | assets/candle-cluster.ts |
+| cell-bars | 1 | assets/cell-bars.ts |
+| chains | 6 | assets/chains.ts |
+| floor | 29 | assets/floor.ts |
+| floor-cracked | 10 | assets/floor-cracked.ts |
+| gravestone | 3 | assets/gravestone.ts |
+| iron-door | 4 | assets/iron-door.ts |
+| pillar | 8 | assets/pillar.ts |
+| rubble | 6 | assets/rubble.ts |
+| sarcophagus | 4 | assets/sarcophagus.ts |
+| skeleton | 5 | assets/skeleton.ts |
+| torch-sconce | 11 | assets/torch-sconce.ts |
+| urn | 3 | assets/urn.ts |
+| wall | 66 | assets/wall.ts |
+| wall-alcove | 33 | assets/wall-alcove.ts |
 
 Needed additions: none.
 
