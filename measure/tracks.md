@@ -321,7 +321,7 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
 
 - [x] Map variants and randomized maps: Piece color variants in maps and seeded randomized maps for the main map types, completed 2026-12-05. The final acceptance at `fafd435b` passed the four phases in one chain. The track seeds labyrinth, village, grove, cave, and tavern, commits the 45 seeded shots under `docs/map-mockups/`, and rebuilds the 109-card review page. The plan holds 53 done tasks, each with a commit SHA or a checkpoint. The open items are debt TD-82.
   *Link: [./archive/map_variants_randomized_20261003/](./archive/map_variants_randomized_20261003/)*
-  *Map variants and randomized maps*
+  *Piece color variants in maps and seeded randomized maps for the main map types*
 
 
 - [x] 2D look and lobby parity: the six heroes, the chosen look, and the still selector backdrop, completed 2026-12-03. The twenty `shownHero` games list six heroes and their preset sheets, the 2D views wear the chosen look, and the no-WebGL2 selector shows a still pack backdrop behind the complete selector DOM. The final acceptance at `c8c02e62` passed all four spec criteria, and the adversarial round killed the mutations M1 to M19 with M15 recorded as a substitution. The plan holds 16 done tasks, each with a commit SHA. The open limits are TD-70 to TD-77: the Potion Rush portrait frame, the accessibility tree, the missing-pack gate, the skin-colour-only champion look, the mid-red gate exception, the role-gate timeout crash, the doctor lifecycle error, and the worktree-only suite failures. The track moves to the archive.
