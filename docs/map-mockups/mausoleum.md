@@ -8,42 +8,40 @@ after docs/map-mockups/mausoleum.jpg.
 - Plinth: three cream marble steps in the centre, then a cream marble tomb with a wider lid.
   Four candle clusters stand beside the tomb on the top step.
 - Side tombs: two small cream tombs in the south half.
-- Balustrade: a low cream marble parapet (two courses, top at 0.3 m) on the south, west and
-  east, with grey stone pillars on the cap at the corners and every 2.7 m. A centre gap in
-  the south parapet carries three stone flights down from the terrace edge.
-- North wall: a grey stone arch arcade, five arches wide. The gate arch, right of centre,
-  stands on the gatehouse platform.
-- Gatehouse: a cream platform two courses tall, the dark iron gate, flanking pillars,
-  two urns on the platform, and two statues at its foot.
+- Balustrade: a low cream marble parapet (three courses, top at 0.45 m) on the south, west and
+  east, with pale marble slab pillars on the cap at the corners and every 2.7 m. A centre gap
+  in the south parapet carries two wide cream steps down from the terrace edge.
+- North wall: two courses of cream sandstone wall. The gate bay stands open under the upper
+  course. Marble jamb pillars flank the dark iron gate on its platform.
+- Gatehouse: a cream platform two courses tall, the dark iron gate, candle clusters on the
+  platform, and two statues at its foot.
 - Statues: pale grey knights at the plinth corners and along the side balustrades.
 
 ## Palette
-Cream marble floor, balustrade, plinth and tombs; mid grey stone pillars, arcade and urns;
-pale grey statues; one dark iron gate; warm candle flames. The mockup is pale cool grey-blue
-with white caps and soft pink accents. The kit has no pale stone wall and no pink piece.
+Cream marble floor, balustrade, pillars, plinth and tombs; cream sandstone north wall with a
+thin teal band; pale grey statues; one dark iron gate; warm candle flames. The mockup is pale
+cool grey-blue with white caps and soft pink accents. The kit has no pink piece.
 
 ## Limits
 No placed asset offers a colour slot. The palette comes from the choice of assets only.
 No pale stone wall exists. The plaster wall is timber framed with brown beams. The city wall
 is a full 3.1 m section with a back stair, so it blocks the hall cutaway. The sandstone wall
-is a solid warm cream wall, 1.5 m tall, with a teal band. The low balustrade is closer to
-the mockup than any solid wall, so the perimeter uses the balustrade.
-No pale pillar exists. The column and archway and urn are mid grey stone, about #6f7680.
-The pillar asset is darker blue-grey, about #4a5d75, so the pieces use the column.
+is the pale wall piece, so the north wall uses it and the low sides use the balustrade.
+No pale pillar piece exists. The column, the archway and the urn are mid grey stone on paper,
+about #6f7680. In the scene light they render dark blue-grey. The pillar asset is darker
+blue-grey still. So the pillars and jambs are stacks of cream marble slabs.
 No pale coffin exists. The sarcophagus is dark blue, so the three tombs use marble slabs.
-No pale urn exists, so the grey urn stands only at the gatehouse.
+No pale urn exists. The grey urn renders dark at map distance, so the gatehouse uses candles.
 No pink piece exists. Cream marble and warm candle flames carry the soft accents.
 The floor is warm cream marble. The mockup floor is pale blue-grey tile.
-The gatehouse gate is a bare iron portcullis in the arch opening, with no stone surround.
+The gate is a bare iron portcullis in a square opening, with no arch surround.
 The mockup spiral figures have no match. Pale knight statues stand in their place.
-The mockup caps are rounded pillow blocks. The column capitals carry that read only partly.
+The mockup caps are rounded pillow blocks. Slab caps carry that read only partly.
+The sandstone wall shows a thin teal band. The mockup has no teal band.
 
-## Tally (191 pieces)
-- marble-floor: 150
-- candle-cluster: 4
-- column: 14
-- archway: 5
+## Tally (291 pieces)
+- marble-floor: 261
+- candle-cluster: 6
+- sandstone-wall: 11
 - gate: 1
-- urn: 2
 - statue: 12
-- stairs-stone: 3
