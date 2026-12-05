@@ -31,7 +31,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Asset production
 
-- [ ] **Track: Define companion media production**
+- [~] **Track: Define companion media production**
   *Link: [./tracks/asset_companion_backlog_20260928/](./tracks/asset_companion_backlog_20260928/)*
 
 - [ ] **Track: Complete asset exports and game delivery**

@@ -4,7 +4,7 @@ Status: new. This plan owns execution status. Source documents retain design det
 
 ## Phase 1: Scope
 
-- [ ] Task: Map the companion categories to known game requirements.
+- [~] Task: Map the companion categories to known game requirements.
 
 ## Phase 2: Acceptance
 
