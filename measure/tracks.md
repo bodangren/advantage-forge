@@ -31,9 +31,6 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Asset production
 
-- [~] **Track: Define companion media production**
-  *Link: [./tracks/asset_companion_backlog_20260928/](./tracks/asset_companion_backlog_20260928/)*
-
 - [ ] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
 
@@ -318,6 +315,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
 ## Archived Tracks
+
+- [x] Define companion media production: the companion media plan with proposals for interface art, portraits, layered backgrounds, audio, music, fonts, and tile contracts, completed 2026-12-05. The plan at `docs/companion-media-plan.md` (78800ccb) names the consumers, the Forge derivation limit, the owner, the review checks, and the license checks per category. Each category has one bounded proposal with counts, outputs, and a done-when. No production track was created; each proposal waits for an approved separate track. No final acceptance role ran (light lane).
+  *Link: [./archive/asset_companion_backlog_20260928/](./archive/asset_companion_backlog_20260928/)*
 
 - [x] Map variants and randomized maps: Piece color variants in maps and seeded randomized maps for the main map types, completed 2026-12-05. The final acceptance at `fafd435b` passed the four phases in one chain. The track seeds labyrinth, village, grove, cave, and tavern, commits the 45 seeded shots under `docs/map-mockups/`, and rebuilds the 109-card review page. The plan holds 53 done tasks, each with a commit SHA or a checkpoint. The open items are debt TD-82.
   *Link: [./archive/map_variants_randomized_20261003/](./archive/map_variants_randomized_20261003/)*
