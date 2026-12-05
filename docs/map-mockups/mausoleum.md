@@ -8,13 +8,13 @@ after docs/map-mockups/mausoleum.jpg.
 - Plinth: three cream marble steps in the centre, then a cream marble tomb with a wider lid.
   Four candle clusters stand beside the tomb on the top step.
 - Side tombs: two small cream tombs in the south half.
-- Balustrade: a low cream marble parapet (two courses, top at 0.6 m) on the south, west and
-  east, with pale marble slab pillars on the cap every 1.35 m and a pair at the entry gap. A centre gap
-  in the south parapet carries two wide cream steps down from the terrace edge.
+- Balustrade: a regular cream marble post balustrade on the south, west and east. Posts are
+  0.6 m square stacks, 1.2 m tall with cap slabs, every 1.35 m. A low rail, top at 0.45 m,
+  joins each pair of posts. The south run keeps a centre gap for the front steps.
 - North wall: two courses of cream sandstone wall. The gate bay stands open under the upper
-  course. Marble jamb pillars flank the dark iron gate on its platform.
-- Gatehouse: a cream platform two courses tall, the dark iron gate, candle clusters on the
-  platform, and two statues at its foot.
+  course. Two pale marble piers taller than the wall flank the gate, with a lintel row across.
+- Gatehouse: a cream platform two courses tall, one pale step row below it, the dark iron
+  gate, candle clusters on the platform, and two statues flanking the steps.
 - Statues: pale grey knights at the plinth corners and along the side balustrades.
 
 ## Palette
@@ -29,18 +29,18 @@ is a full 3.1 m section with a back stair, so it blocks the hall cutaway. The sa
 is the pale wall piece, so the north wall uses it and the low sides use the balustrade.
 No pale pillar piece exists. The column, the archway and the urn are mid grey stone on paper,
 about #6f7680. In the scene light they render dark blue-grey. The pillar asset is darker
-blue-grey still. So the pillars and jambs are stacks of cream marble slabs.
+blue-grey still. So the posts and piers are stacks of cream marble slabs.
 No pale coffin exists. The sarcophagus is dark blue, so the three tombs use marble slabs.
 No pale urn exists. The grey urn renders dark at map distance, so the gatehouse uses candles.
 No pink piece exists. Cream marble and warm candle flames carry the soft accents.
 The floor is warm cream marble. The mockup floor is pale blue-grey tile.
-The gate is a bare iron portcullis in a square opening, with no arch surround.
+The gatehouse frame is square piers and a flat lintel, with no arch surround.
 The mockup spiral figures have no match. Pale knight statues stand in their place.
 The mockup caps are rounded pillow blocks. Slab caps carry that read only partly.
 The sandstone wall shows a thin teal band. The mockup has no teal band.
 
-## Tally (243 pieces)
-- marble-floor: 214
+## Tally (286 pieces)
+- marble-floor: 257
 - candle-cluster: 6
 - sandstone-wall: 11
 - gate: 1
