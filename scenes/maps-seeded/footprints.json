@@ -528,6 +528,11 @@
     "restHeight": 0.92,
     "kind": "prop"
   },
+  "wall": {
+    "radius": 1,
+    "restHeight": 1.2,
+    "kind": "wall"
+  },
   "wall-sconce": {
     "radius": 0.1,
     "restHeight": 0.37,

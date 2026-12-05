@@ -43,6 +43,7 @@ const WALL = [
   'plaster-wall-window',
   'rock-wall',
   'stone-wall',
+  'wall',
 ];
 
 // asset: [radius, restHeight]
@@ -148,6 +149,7 @@ const MEASURED = {
   'torch-sconce': [0.22, 1.2],
   'tree-stump': [0.46, 0.5],
   villager: [0.32, 0.92],
+  wall: [1, 1.2],
   'wall-sconce': [0.1, 0.37],
   'well-lite': [1, 2.64],
   'wildflowers-lite': [0.33, 0.49],
