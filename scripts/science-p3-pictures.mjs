@@ -16,24 +16,11 @@ const HANDOFF = path.join(process.env.HOME, 'Desktop/handoff/science-p3-b1-pictu
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 
 // Load a cut-out, trim empty borders. Warm remap light skin pixels toward tan for people.
-async function loadCut(file, { warm = false } = {}) {
-  let img = sharp(file);
-  const { width, height } = await img.metadata();
-  let trimmed = await sharp(file).trim().png().toBuffer();
-  if (warm) {
-    const { data, info } = await sharp(trimmed).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    for (let i = 0; i < data.length; i += 4) {
-      const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
-      if (a > 200 && r > 185 && g > 130 && b > 95 && r - b > 28 && r > g && g > b) {
-        data[i] = Math.min(255, Math.round(r * 0.93));
-        data[i + 1] = Math.round(g * 0.84);
-        data[i + 2] = Math.round(b * 0.72);
-      }
-    }
-    trimmed = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
-  }
+async function loadCut(file) {
+  const meta0 = await sharp(file).metadata();
+  const trimmed = await sharp(file).trim().png().toBuffer();
   const meta = await sharp(trimmed).metadata();
-  return { buf: trimmed, w: meta.width, h: meta.height, srcW: width, srcH: height };
+  return { buf: trimmed, w: meta.width, h: meta.height, srcW: meta0.width, srcH: meta0.height };
 }
 
 const svgBuf = (w, h, inner) =>
@@ -229,20 +216,18 @@ function smiley(kind) {
   return svgBuf(1500, 1500, `<rect width="1500" height="1500" fill="#ffffff"/>${face}${inner}`);
 }
 
-// ---------- load cast ----------
-const lily = await loadCut(path.join(PEOPLE, 'sprout-lily-kim/front-level.png'), { warm: true });
-const tom = await loadCut(path.join(PEOPLE, 'sprout-tom-kim/front-level.png'), { warm: true });
-const mia = await loadCut(path.join(PEOPLE, 'sprout-mia/front.png'), { warm: true });
-const ben = await loadCut(path.join(PEOPLE, 'sprout-ben/front.png'), { warm: true });
-const may = await loadCut(path.join(PEOPLE, 'sprout-may/front.png'), { warm: true });
-const teacher = await loadCut(path.join(PEOPLE, 'sprout-mom-kim/front-level.png'), { warm: true });
+// ---------- load cast (old Sprouts bases only; no -kim figures, no skin recolour) ----------
+const lilyReachRaw = await loadCut(path.join(GEST, 'sprout-lily/gesture-reach-1-three-quarter.png'));
+const lilyReachBuf = await sharp(lilyReachRaw.buf).flop().png().toBuffer();
+const lilyReachMeta = await sharp(lilyReachBuf).metadata();
+const lilyReach = { buf: lilyReachBuf, w: lilyReachMeta.width, h: lilyReachMeta.height };
+const maySide = await loadCut(path.join(PEOPLE, 'sprout-may/side.png'));
 const pip3q = await loadCut(path.join(PEOPLE, 'sprout-pip/three-quarter.png'));
 const pipFront = await loadCut(path.join(PEOPLE, 'sprout-pip/front.png'));
 const pipSide = await loadCut(path.join(PEOPLE, 'sprout-pip/side.png'));
 const pipSniffSide = await loadCut(path.join(GEST, 'sprout-pip/sniff-0.42-side.png'));
-const pipSniff3q = await loadCut(path.join(GEST, 'sprout-pip/sniff-0.42-three-quarter.png'));
-const miaNose = await loadCut(path.join(GEST, 'sprout-mia/gesture-touch-nose-1-front.png'), { warm: true });
-const benPoint = await loadCut(path.join(GEST, 'sprout-ben/gesture-point-forward-1-three-quarter.png'), { warm: true });
+const pipSniffFront = await loadCut(path.join(GEST, 'sprout-pip/sniff-0.42.png'));
+const benPoint = await loadCut(path.join(ROOT, 'out/science-p3-b1/gesturesTex/sprout-ben/gesture-point-forward-1-three-quarter.png'));
 const apple = await loadCut(path.join(PROPS, 'apple/three-quarter.png'));
 const bread = await loadCut(path.join(PROPS, 'bread/three-quarter.png'));
 const flower = await loadCut(path.join(ROOT, 'out/science-p3-b1/deskprops/flower/front.png'));
@@ -254,9 +239,9 @@ async function fitBox(img, box) {
   return { buf, w, h };
 }
 
-// ---------- Task 4 badge (Pip three-quarter, transparent) ----------
+// ---------- Task 4 badge (Pip front, transparent; tail hidden behind body) ----------
 {
-  const r = await fitBox(pip3q, 1400);
+  const r = await fitBox(pipFront, 1400);
   const buf = await sharp({ create: { width: 1500, height: 1500, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: r.buf, left: Math.round((1500 - r.w) / 2), top: Math.round((1500 - r.h) / 2) }]).png().toBuffer();
   results.badge = await save('04-pip-badge.png', buf);
@@ -272,8 +257,8 @@ results.smileyHelp = await save('09c-smiley-need-help.png', await smiley('help')
   const bg = `<rect width="1500" height="1500" fill="#ffffff"/>
   ${shadow(750, 1115, 850, 0.12)}`;
   results.vocabFood = await save('05a-vocabulary-food.png', await build(1500, 1500, bg, [
-    { img: apple, h: 460, cx: 585, bottom: 1075 },
-    { img: bread, h: 400, cx: 975, bottom: 1075 },
+    { img: apple, h: 400, cx: 545, bottom: 1075 },
+    { img: bread, h: 330, cx: 925, bottom: 1075 },
   ]));
 }
 {
@@ -296,33 +281,41 @@ results.smileyHelp = await save('09c-smiley-need-help.png', await smiley('help')
 // ---------- Task 2 air ----------
 {
   const bg = `<rect width="1500" height="1500" fill="#f7fbff"/>
-  <circle cx="810" cy="620" r="520" fill="#e3f2fb"/>
-  ${shadow(760, 1430, 620)}
-  <g fill="none" stroke="#5eb2e8" stroke-width="16" stroke-linecap="round">
-  <path d="M700 470 C 600 410 470 430 430 500 C 400 555 450 610 510 600 C 555 592 565 545 535 520"/>
-  <path d="M640 560 C 540 520 420 550 380 620 C 355 665 395 710 445 700" opacity=".7"/>
+  <circle cx="830" cy="640" r="500" fill="#e3f2fb"/>
+  ${shadow(900, 1435, 560)}
+  <g fill="none" stroke="#5eb2e8" stroke-width="15" stroke-linecap="round">
+  <path d="M655 675 C 580 640 520 640 485 615"/>
+  <path d="M660 720 C 590 695 535 695 500 665" opacity=".75"/>
+  <path d="M650 630 C 580 590 520 585 490 560" opacity=".55"/>
   </g>
-  ${wind(300, 900, 1.1)}
-  ${wind(250, 1150, 0.8, '#a8dcf5')}
-  ${leaves([[180, 980, -25, '#7cc46a'], [1240, 420, 35, '#f2b84b'], [1330, 760, -40, '#7cc46a']])}`;
+  ${leaves([[250, 300, -25, '#7cc46a'], [1240, 420, 35, '#f2b84b'], [1330, 760, -40, '#7cc46a']])}
+  <rect x="326" y="900" width="18" height="500" fill="#8a5a34"/>
+  ${pinwheel2(335, 395, 1.25)}`;
   results.air = await save('02-air-child-breath.png', await build(1500, 1500, bg, [
-    { img: miaNose, h: 1330, cx: 810, bottom: 1430 },
+    { img: maySide, h: 1310, cx: 910, bottom: 1435 },
   ]));
 }
 
 // ---------- Task 3 Pip drinks ----------
 {
-  const rot = await sharp(pipSniffSide.buf).rotate(-8, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-  const rm = await sharp(rot).metadata();
-  const pipDrink = { buf: rot, w: rm.width, h: rm.height };
+  // Sniff side pose lifted by the hind paws; a 15 degree clockwise turn about the
+  // front-paw ground contact levels hind and front paws on the same ground line.
+  const rotBuf = await sharp(pipSniffSide.buf).rotate(13, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).trim().png().toBuffer();
+  const rotMeta = await sharp(rotBuf).metadata();
+  const pipDrink = { buf: rotBuf, w: rotMeta.width, h: rotMeta.height };
   const bg = `<rect width="1500" height="1500" fill="#ffffff"/>
   <rect y="1180" width="1500" height="320" fill="#eef5ef"/>
   <path d="M0 1180 Q750 1120 1500 1180 L1500 1500 L0 1500 Z" fill="#dcefd8"/>
-  ${shadow(720, 1210, 760)}
-  ${waterBowl(390, 1225, 460)}
-  <path d="M360 880 q-16 44 14 62 q28 -20 12 -60" fill="#8fd0f2"/>`;
+  ${shadow(800, 1226, 900)}
+  <g>
+  <rect x="415" y="1085" width="290" height="28" rx="8" fill="#8a5a34"/>
+  <rect x="440" y="1113" width="28" height="109" fill="#6b4426"/>
+  <rect x="652" y="1113" width="28" height="109" fill="#6b4426"/>
+  <rect x="440" y="1165" width="240" height="18" fill="#6b4426"/>
+  </g>
+  ${waterBowl(560, 1085, 560)}`;
   results.drink = await save('03-pip-drinks-water.png', await build(1500, 1500, bg, [
-    { img: pipDrink, h: 900, cx: 820, bottom: 1215 },
+    { img: pipDrink, h: 980, cx: 830, bottom: 1222 },
   ]));
 }
 
@@ -356,7 +349,7 @@ results.smileyHelp = await save('09c-smiley-need-help.png', await smiley('help')
   ${glassWater(3390, 2620, 330, 470)}
   ${pinwheel2(3620, 1720, 1.7)}`;
   results.opening = await save('01-opening-child-pip-food-water-air.png', await build(4000, 3000, bg, [
-    { img: lily, h: 1920, cx: 1060, bottom: 2680 },
+    { img: lilyReach, h: 1850, cx: 1120, bottom: 2680 },
     { img: pip3q, h: 1010, cx: 2430, bottom: 2660 },
     { img: apple, h: 330, cx: 2480, bottom: 2600 },
     { img: bread, h: 360, cx: 2900, bottom: 2640 },
@@ -384,19 +377,28 @@ const classroom = `<rect width="1500" height="1500" fill="#fdf3e0"/>
 }
 {
   const bg = `${classroom}
-  ${shadow(520, 1430, 700)}
   <g>
-  <rect x="710" y="360" width="610" height="700" rx="26" fill="#ffffff" stroke="#8a6d42" stroke-width="16"/>
-  ${tickTable(750, 420, 530, 580, [[1, 1], [2, 2], [1, 3]])}
-  <path d="M755 1060 L710 1280 M1275 1060 L1320 1280" stroke="#8a6d42" stroke-width="22"/>
+  <rect x="740" y="280" width="660" height="800" rx="26" fill="#ffffff" stroke="#8a6d42" stroke-width="16"/>
+  ${tickTable(785, 325, 570, 710, [[1, 1], [2, 2], [1, 3]])}
+  <path d="M840 1080 L795 1320 M1300 1080 L1345 1320" stroke="#8a6d42" stroke-width="22"/>
+  </g>
+  <path d="M1128 622 L1168 658 L1242 572" fill="none" stroke="#2e9e4f" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1135 -40 L1105 360" stroke="#c9b48c" stroke-width="195" stroke-linecap="round" fill="none"/>
+  <path d="M1135 -40 L1105 360" stroke="#f2e7d0" stroke-width="172" stroke-linecap="round" fill="none"/>
+  <path d="M1112 300 L1105 360" stroke="#e6d3ae" stroke-width="182" stroke-linecap="round" fill="none"/>
+  <g transform="translate(1242 572) rotate(-28)">
+  <rect x="-27" y="-235" width="54" height="180" rx="12" fill="#2e9e4f" stroke="#1d6b34" stroke-width="6"/>
+  <rect x="-27" y="-235" width="54" height="44" rx="12" fill="#ffffff"/>
+  <path d="M-27 -55 L27 -55 L0 0 Z" fill="#33404f"/>
+  </g>
+  <g transform="translate(1118 415) rotate(-24)">
+  <rect x="-125" y="-100" width="250" height="195" rx="78" fill="#eab086" stroke="#b97f56" stroke-width="9"/>
+  <path d="M-82 -22 q40 60 78 8 M-10 -34 q40 62 78 10 M64 -22 q36 52 66 4" fill="none" stroke="#b97f56" stroke-width="8"/>
+  <ellipse cx="-112" cy="54" rx="45" ry="76" fill="#eab086" stroke="#b97f56" stroke-width="9" transform="rotate(24 -112 54)"/>
   </g>`;
-  const base = await build(1500, 1500, bg, [
-    { img: teacher, h: 1380, cx: 520, bottom: 1430 },
-  ]);
-  const pen = await svgBuf(1500, 1500, pencilAtTip(818, 795, -82, 1.29));
-  results.surveyTeacher = await save('06b-survey-teacher-writes.png',
-    await sharp(base).composite([{ input: pen, left: 0, top: 0 }]).png().toBuffer());
+  results.surveyTeacher = await save('06b-survey-teacher-writes.png', await build(1500, 1500, bg, []));
 }
+
 {
   const bg = `<rect width="1500" height="1500" fill="#ffffff"/>
   <rect x="180" y="300" width="1140" height="900" rx="30" fill="#ffffff"/>
@@ -434,16 +436,21 @@ const classroom = `<rect width="1500" height="1500" fill="#fdf3e0"/>
   <path d="M520 1215 l-60 30 M980 1215 l60 28 M520 1300 l-55 32 M980 1300 l55 30 M585 1355 l-50 30" stroke-width="11"/>
   </g>
   <ellipse cx="750" cy="1010" rx="460" ry="42" fill="#8a5a34"/>`;
-  results.drawingPlant = await save('08-drawing-box-plant-roots.png', await build(1500, 1500, bg, [
+  const base = await build(1500, 1500, bg, [
     { img: flower, h: 980, cx: 750, bottom: 1055 },
-  ]));
+  ]);
+  // Soil mound over the flower asset bulb: the stem runs straight into the soil.
+  const mound = await svgBuf(1500, 1500, `<ellipse cx="750" cy="965" rx="310" ry="115" fill="#8a5a34"/>
+  <rect x="335" y="965" width="830" height="130" fill="#8a5a34"/>`);
+  results.drawingPlant = await save('08-drawing-box-plant-roots.png',
+    await sharp(base).composite([{ input: mound, left: 0, top: 0 }]).png().toBuffer());
 }
 
 // ---------- Task 10 label picture: Pip parts ----------
 {
   const bg = `<rect width="1500" height="1500" fill="#ffffff"/>
   ${shadow(750, 1320, 950, 0.13)}`;
-  const fit = await fitBox(pip3q, 1250);
+  const fit = await fitBox(pipSide, 1320);
   results.labelPip = await save('10-label-pip-parts.png', await build(1500, 1500, bg, [
     { img: fit, h: fit.h, cx: 750, bottom: Math.round(750 + fit.h / 2 + 60) },
   ]));
