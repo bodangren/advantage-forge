@@ -8,6 +8,9 @@ export function keyLightPosition(sceneName: string, group: LightGroup): readonly
   // The catacombs mockup is a bright cutaway room with short soft shadows, so the sun stands
   // high. No other scene uses this key position.
   if (sceneName === 'catacombs') return [-8, 56, 12];
+  // The mausoleum mockup is a bright marble hall; the sun stands high over the aisle.
+  // No other scene uses this key position.
+  if (sceneName === 'mausoleum') return [-9, 52, 13];
   switch (group) {
     case 'dark': return [-5, 46, -3];
     case 'bright': return [-14, 26, 19];
