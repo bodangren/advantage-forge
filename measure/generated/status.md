@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 74.
-Tracks by status: new: 28; in_progress: 46; completed: 0.
-Tracks by workstream: assets: 32; games: 38; foundation: 4.
+Tracks: 73.
+Tracks by status: new: 28; in_progress: 45; completed: 0.
+Tracks by workstream: assets: 31; games: 38; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -58,7 +58,6 @@ Tracks by workstream: assets: 32; games: 38; foundation: 4.
 | [game_typing_duel_20261009](../tracks/game_typing_duel_20261009/) | new | games | 0/15 | 15 | — |
 | [game_village_guardian_20260928](../tracks/game_village_guardian_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | in_progress | games | 4/8 | 5 | — |
-| [map_variants_randomized_20261003](../tracks/map_variants_randomized_20261003/) | in_progress | assets | 0/22 | 22 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | new | games | 0/16 | 16 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | in_progress | foundation | 14/17 | 17 | 14 |
