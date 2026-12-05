@@ -1654,7 +1654,7 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   Send one status line to the PM. It names the Forge commit, the frames with SHA-256, and the
   handoff file. The PR session then rebuilds the game video, and the PM routes the cartridge sync.
 
-- [x] Closeout prep (RA-MD-5): merge master, regenerate facts, doctor.
+- [x] Closeout prep (RA-MD-5): merge master, regenerate facts, doctor. Merge commit `e6333d99`; facts commit `55ab9d23`.
   - Merge commit `e6333d9921f2d2ff8eddc640c51dfda294aa2769`; generated-facts commit `55ab9d232246b63ae29175aea296b8ab0dffbc29`.
   - Conflicts: `measure/tracks/game_magic_defense_rebuild_20261029/plan.md` resolved to the branch; `measure/generated/status.md` resolved to master.
   - `./measure/generate.sh` exited 0 and regenerated four facts. The generated-facts commit contains only `measure/generated/architecture.json`, `asset-inventory.json`, and `status.md`.
@@ -1671,3 +1671,11 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   - Post-merge per-file table, one file at a time through heavy-run with timeout -k 10 300 and --maxWorkers=1. Every file exits 0. No exit 75, no timeout, no rerun. Totals: 31 files, 327 tests passed, 0 failed.
   - bot.test.ts 0 25 1s; driver.test.ts 0 8 1s; manifest.test.ts 0 6 1s; replay.test.ts 0 5 0s; rules.adversarial.test.ts 0 14 1s; rules.test.ts 0 58 1s; scene.test.ts 0 5 1s; views-access.test.ts 0 11 1s; views-adversarial.test.ts 0 16 1s; views-adversarial-compact.test.ts 0 1 10s; views-adversarial-r26.test.ts 0 2 41s; views-adversarial-tag-overlap.test.ts 0 1 48s; views-association.test.ts 0 22 144s; views-browser-teardown.test.ts 0 12 1s; views-compact-boundary.test.ts 0 10 56s; views-cover.test.ts 0 5 230s; views-layout-spec.test.ts 0 2 222s; views-live-2d-answer-geometry.test.ts 0 2 128s; views-live-2d-narrowing.test.ts 0 3 108s; views-live-2d-rotation.test.ts 0 1 56s; views-overlay.test.ts 0 9 1s; views-rail-2d.test.ts 0 2 22s; views-rail-frame-unit.test.ts 0 10 1s; views-rail-scene.test.ts 0 4 201s; views-rail-scroll.test.ts 0 3 76s; views-rail-tall-card.test.ts 0 2 242s; views-regress.test.ts 0 22 141s; views-review.test.ts 0 22 1s; views-tag-contract.test.ts 0 19 134s; views-thai-resize.test.ts 0 3 248s; views-tray.test.ts 0 22 277s. Each triple is exit, passed tests, seconds.
   - No finding for Green: no merge-caused failure, so no product change.
+
+- [x] Task: Final acceptance of the whole track. Result file `measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json`; status pass; audited head `7e51f089`.
+  - The route was Kimi k3.1-pro, run 8077. The audit result is valid.
+  - The audited head `7e51f089` equals the pre-closeout HEAD of this branch.
+  - Phase 1 acceptance `phase-acceptance-p1-eb3ab812.json` and Phase 2 acceptance `phase-acceptance-eb3ab812.json` both pass.
+  - The blocking findings list is empty. The 17 open Nits move to the tech debt registry.
+- [x] Task: Closeout: merge game-md-views into master, record the 17 Phase 2 Nits and the open debt, archive the track (closeout steward). Closeout base `7e51f089`.
+  - The archive move, the debt rows, and the manifest land in the commits after this plan commit.
