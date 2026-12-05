@@ -1,0 +1,54 @@
+Green final log. Role base 88d3ab4f81c170bd8eee4d516c335893435599a0. Immutable phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. Final Green HEAD 917ee92fae0e2cace02589cda642b614d593cd3a. The tracked tree was clean at role start. Existing untracked artifacts were preserved.
+
+IMPLEMENTATION. Commit 76b498745abb8ef6c6c4f1da5daec5146c74a10e changes four source files. The Phaser buffer now matches the live canvas layer. The canvas uses its CSS size without a stretch. readCanvasGeometry is the single mapping for the stage, drawn answer chips, native answer buttons, rail, and missile badges. Card2D keeps its canvas-only default for other games.
+
+TARGETED RED RERUN. The committed Red command exited 1 before the fix. It reported 7.58 percent drift at 390x844, 332.82 percent after rotation to 844x390, 255.56 percent at 1280x720, 4.09 percent on a fresh 844x390 mount, and 284.13 percent after 320x568 rotation. The native buttons were detached from the drawn chips, and landscape chips entered the rail. The same command exited 0 after the fix. Raw logs: green-r25-target-red-before.log and green-r25-final-views-live-2d-answer-geometry.log.
+
+GATE TABLE
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| Answer geometry, before | exit 1 | green-r25-target-red-before.log |
+| Answer geometry, after | exit 0 | green-r25-final-views-live-2d-answer-geometry.log |
+| Live 2D rotation | exit 0 | green-r25-final-views-live-2d-rotation.log |
+| Layout spec | exit 0 | green-r25-final-views-layout-spec.log |
+| Other view files, each alone | exit 0 | green-r25-views-*.log |
+| VIEW_TEST_COMMAND | exit 0 | green-r25-view-tests-after-diagnosis.log |
+| Wide suite | exit 0 | green-r25-wide-tests.log |
+| Prettier | exit 0 | green-r25-prettier.log |
+| Type check | exit 2 at baseline, 0 owned | green-r25-tsc-final.log |
+| QC bot 3D | exit 0, diagnostics none, errors none | green-r25-qc-both.log |
+| QC bot 2D | exit 0, diagnostics none, errors none | green-r25-qc-2d.log |
+| Structural doctor | exit 1 on unrelated baseline errors | green-r25-doctor.log |
+| Final frames | exit 0 | green-r25-frames-after2.log |
+| Jr Green role gate | exit 1 only for the open PM-report task | green-r25-role-gate.log |
+
+LAYOUT DIAGNOSIS. The first full layout-spec run timed out under load. Scoped 2D and 3D runs passed. The full rerun passed. The first VIEW_TEST_COMMAND attempt also timed out under load. Every selected file had already passed alone. The diagnosed low-load retry passed. No unchanged rerun followed either timeout.
+
+INDIVIDUAL VIEW FILES. The final source passed each file alone through the heavy runner with timeout -k 10 300 and --maxWorkers=1: views-access, views-adversarial, views-adversarial-compact, views-adversarial-tag-overlap, views-association, views-browser-teardown, views-compact-boundary, views-cover, views-layout-spec, views-live-2d-answer-geometry, views-live-2d-rotation, views-overlay, views-rail-2d, views-rail-frame-unit, views-rail-scene, views-rail-scroll, views-rail-tall-card, views-regress, views-review, views-tag-contract, views-thai-resize, and views-tray.
+
+AGGREGATE GATES. VIEW_TEST_COMMAND exited 0 with 31 files and 434 tests passed. The wide suite exited 0 with 198 files passed, 1 skipped, 2954 tests passed, and 3 skipped. Prettier exited 0 on all changed source files. The type check exited 2 with the recorded 51-diagnostic baseline and no owned diagnostics. The structural doctor retains the unrelated broken archive link and three stale generated facts. The documented Green live gates pass.
+
+LIVE CHECKS. The QC bot exited 0 in 3D and 2D at portrait, landscape, and touch-landscape. Each run logged one deliberate wrong spell, the storm, diagnostics none, and errors none. No owned Chrome or Vitest process remains.
+
+FRAMES. The final source produced five 2D frames. Coverage is 320x568 at 150% text in portrait, 390x844 in portrait, 844x390 after rotation from portrait, 1280x720, and the 568x320 cover. No 3D frame was added in this round; the QC bot covers the 3D renderer. Every playable frame reports equal canvas and rendering sizes with no aspect drift. Each frame was read with the Read tool. views/SHA256-green-r25-final.txt was written last and verifies all five PNG hashes.
+
+ROLE GATE. The canonical jr-green role gate exited 1. Its only feedback line is `FAIL: current phase still has 1 non-deferred incomplete tasks`, the PM-report task held open by instruction. Raw log: green-r25-role-gate.log.
+
+PLAN EVIDENCE. Commit 917ee92fae0e2cace02589cda642b614d593cd3a flips A-R24-2D-ANSWER-GEOMETRY to [x] with implementation SHA 76b49874 and log references. No task changed to [b]. The PM-report task stays open by instruction.
+
+NEW FILES FOR REVIEW SCOPE. No production file or committed test was added. New run artifacts are green-r25-frames.mjs, green-r25-frames-after2.log, the five green-r25-final-*.png frames, views/SHA256-green-r25-final.txt, the per-file and aggregate green-r25-*.log files, and this result JSON and log. The committed Red test, Phase 1 core, QC bot, driver, and 3D renderer are unchanged.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 76b49874, 917ee92f
+tests_run: answer geometry exit 1 before and exit 0 after; every individual view file exit 0; VIEW_TEST_COMMAND exit 0; wide suite exit 0; prettier exit 0; tsc exit 2 at baseline with 0 owned; QC 3D and 2D exit 0 with diagnostics none and errors none; structural doctor exit 1 on unrelated baseline errors
+files_changed: src/apk3d/view2d/card2d.ts, src/apk3d/view2d/index.ts, src/games/magic-defense/view2d/game.ts, src/games/magic-defense/view2d/magic-defense-2d.css, measure/tracks/game_magic_defense_rebuild_20261029/plan.md; green-r25 run artifacts
+plan_updates: A-R24-2D-ANSWER-GEOMETRY flipped to [x] with implementation SHA 76b49874 and log references; PM-report task left open
+known_failures: PM-report task remains incomplete by instruction; structural doctor retains the unrelated broken archive link and three stale generated facts
+handoff: Review implementation commit 76b49874 and plan-evidence commit 917ee92f. Immutable phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506; role base 88d3ab4f81c170bd8eee4d516c335893435599a0; final Green HEAD 917ee92f. The targeted Red command failed before and passed after. New files are green-r25-frames.mjs, five green-r25-final-*.png frames, views/SHA256-green-r25-final.txt, and green-r25 logs and result JSON. No task changed to [b]. The PM-report task stays open.
+dispositions: A-R24-2D-ANSWER-GEOMETRY=FIX
+END_MEASURE_AGENT_RESULT

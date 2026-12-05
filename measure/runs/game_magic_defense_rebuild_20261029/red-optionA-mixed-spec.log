@@ -1,0 +1,42 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts (2 tests | 1 failed) 181274ms
+   × the layout spec holds in 2D at every screen class 67344ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+AssertionError: the layout spec holds in 2D — failures:
+844x390 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer
+844x390 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction
+1280x720 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer
+1280x720 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer",
++   "844x390 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction",
++   "1280x720 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer",
++   "1280x720 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:991:87
+    989|     openPages.delete(page);
+    990|   }
+    991|   expect(failures, `the layout spec holds in 2D — failures:\n${failure…
+       |                                                                                       ^
+    992| }, 290_000);
+    993|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  03:27:19
+   Duration  181.69s (tests 100%)
+

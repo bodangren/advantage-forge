@@ -1,0 +1,4 @@
+Checking formatting...
+[warn] src/games/magic-defense/view/layout.ts
+[warn] src/games/magic-defense/view2d/game.ts
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.

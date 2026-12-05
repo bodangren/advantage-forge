@@ -1,0 +1,24 @@
+Red retry log: extend the Option A railClip oracle to every rail sampler.
+Role base 5df85d6e980e7894531da8c7c976b63ea4ef0e71; phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+Committed Red correction in md-views: 5e60c86b (explicit paths only: rail-scene, rail-tall-card, tag-contract, tray, adversarial tests plus plan.md). No src changed; Green's implementation ca171ebe preserved untouched (never staged, stashed, reverted, or edited).
+Isolated clean revision for proof and gate: /tmp/md-red-clip2 at cb733895 (parent 09cd9234 = pre-Green source, byte-identical corrected files to 5e60c86b, old source, no Green edits).
+
+Corrections (test geometry/fixture only, no product change, no relaxation): rail-scene (3D+2D), rail-tall-card (3D+2D), and tag-contract samplers now provide railClip; tray applies the same visible-portion rule to its inline keep-outs with clipped-overflow and item-fits requirements. Reachability, raw internal meaning checks, card/scene/badge invariants, and the hard rail-box keep-out are unchanged. Cover hit-test skips out-of-viewport points (elementFromPoint cannot resolve them; Tab and tap pins stay and pass). Thai wrap source-pattern search covers meaning-rail.ts, which owns the Intl Segmenter and <wbr> insertion after Green's refactor (the product still segments; min-width: 0 is layout).
+
+Targeted runs on the Green implementation (heavy runner, --maxWorkers=1, timeout -k 10 300 per browser file): unit 10 passed; tray 22 passed; tag-contract 19 passed (after the control-skip fix); tall-card 2 passed; scene 4 passed; adversarial 16 passed (after the railSrc fix); regress 21 passed + 1 genuine F21 failure; cover 4 passed + 1 genuine A-R15-PAUSE failure. tsc exit 2, 51-error baseline, 0 owned.
+
+Genuine implementation failures reported separately for Green (not corrected here): (1) A-R15-PAUSE deterministic 160.33 px rail drift across the reader-open rotation cycle (identical value in the recorded gate and this round); (2) F21 enlarged Thai tags intersect projected mage rectangles at 390x844. The recorded F20/F21 TypeErrors are fixed by Green's fake-DOM guard; F20 passes.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+commits: 5e60c86b
+tests_run: unit exit 0 (10 passed); tray/tag-contract/tall-card/scene/adversarial exit 0 on Green source; regress 21+1 genuine F21; cover 4+1 genuine A-R15-PAUSE; prettier exit 0 on touched test files; tsc exit 2 baseline 51 with 0 owned; VIEW_TEST_COMMAND via mid-red role gate on isolated revision cb733895 (expect exit 1)
+files_changed: tests/games/magic-defense/views-rail-scene.test.ts, tests/games/magic-defense/views-rail-tall-card.test.ts, tests/games/magic-defense/views-tag-contract.test.ts, tests/games/magic-defense/views-tray.test.ts, tests/games/magic-defense/views-adversarial.test.ts, measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: added the Red task for this round with failing-first evidence and the two genuine Green failures recorded under it (no product decision)
+known_failures: cover A-R15-PAUSE deterministic drift and regress F21 enlarged-tag collisions on Green source (both AssertionError, both genuine); isolated revision is expected to fail the same classes plus retained pre-Green defects
+handoff: Green fixes the A-R15-PAUSE rotation scroll restoration (or suppresses layout scroll while paused) and the F21 enlarged-tag mage clearance; the corrected samplers already pass everywhere else; keep every committed Red test unchanged; the Phase 1 core stays unchanged; the PM-report task stays [ ]
+END_MEASURE_AGENT_RESULT

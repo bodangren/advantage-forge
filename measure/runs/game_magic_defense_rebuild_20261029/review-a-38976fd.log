@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: requested independent suite retry exit 0 (839 passed, 3 skipped); actual rail/cover probe exit 0; A4 fixture exit 0; crowded 3D probe exit 0; role gate exit 1
+files_changed: review-a-38976fd.json, review-a-38976fd.log
+plan_updates: none
+known_failures: A-R16-2D-MARKERS; A-R16-RAIL-SCROLL; six frame hash mismatches
+handoff: retry_implementation; attach and pin 2D badges and preserve manual rail scroll. Previous crowded containment and host pause defects pass independent probes. All independent probes closed their browsers and servers.
+END_MEASURE_AGENT_RESULT

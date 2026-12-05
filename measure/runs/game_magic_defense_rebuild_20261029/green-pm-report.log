@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: dd84dec6 (apk-release pack release), 76a7b547 (plan record)
+tests_run: apk-release.ts --check via heavy-run: exit 0, 1 stale model (bookcase); apk-release.ts --commit via heavy-run: exit 0, release tests 26 files 326 tests pass; monorepo-handoff.ts --target apk3d-port via heavy-run: exit 65 refused by PM deny rule 11-10 03:20; sha256sum -c views/SHA256-green-r26.txt: 6 of 6 OK; green-r26-qc-3d.log: diagnostics none, errors none
+files_changed: dd84dec6: demo/public models and packs, primary-chibi-2d assets, src/apk3d/contracts/pack-versions.ts (7 output files; library-furniture 1.0.1 to 1.0.2, primary-chibi-2d 1.4.1 to 1.4.2); 76a7b547: measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: Task "Send the report to the PM (Green)" is [b] (deferred:pm) with the apk-release result and commit, the branch apk3d-port (orchestrator default; PM did not name a branch), the frame list with SHA256 check result, and the handoff block reason
+known_failures: monorepo-handoff.ts was refused by heavy-run.sh (exit 65, PM rule 11-10 03:20, deny list ~/.config/ra-slots/heavy-deny.txt matched the script text). No handoff file was written. Green did not bypass the rule.
+handoff: phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role base 7ac41e9a1e478cd9279a522861412b5455b6b711; final Green HEAD 76a7b54745be448164a6a95319511b495aaf604e. The orchestrator must ask the PM for a deny-list exception or another host for monorepo-handoff.ts --target apk3d-port (the script reads git trees and writes only out/monorepo-sync/handoff-<sha>.md in this repo). The apk-release commit dd84dec6 moved the Forge HEAD after the reviewed 7ac41e9a; it changes only pack outputs and version files. The frame SHA256 file is measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-r26.txt (6 PNGs, all OK). The orchestrator sends the PM status line after phase acceptance.
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: dd84dec6 (apk-release pack release), 76a7b547 (plan record), 0d670aad (wait owner set to advantage-pr)
+tests_run: apk-release.ts --check via heavy-run: exit 0, 1 stale model (bookcase); apk-release.ts --commit via heavy-run: exit 0, release tests 26 files 326 tests pass; monorepo-handoff.ts --target apk3d-port via heavy-run: exit 65 refused by deny list rule 11-10 03:20 (false positive on script text); sha256sum -c views/SHA256-green-r26.txt: 6 of 6 OK; green-r26-qc-3d.log: diagnostics none, errors none
+files_changed: dd84dec6: 7 pack output and version files; 76a7b547 and 0d670aad: measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: Task "Send the report to the PM (Green)" is [b] (deferred:advantage-pr) with a Wait line: advantage-pr allows scripts/monorepo-handoff.ts in heavy-deny.txt or runs it, then the handoff runs with --target apk3d-port and the file path is recorded. The apk-release result, branch apk3d-port (orchestrator default; PM did not name a branch), and frame list with SHA256 check stay recorded.
+known_failures: monorepo-handoff.ts was refused by heavy-run.sh (exit 65). The deny list ~/.config/ra-slots/heavy-deny.txt matched the script text at line 323 or APP_PUBLIC at line 38. No handoff file was written. Green did not run it again and did not bypass the rule.
+handoff: phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role base 7ac41e9a1e478cd9279a522861412b5455b6b711; final Green HEAD 0d670aad51e62e1a7cb9098878183a6981636daa. The owner of the wait is deferred:advantage-pr. The orchestrator sent the request to the PM on 2026-12-02. The frame SHA256 file is measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-r26.txt (6 PNGs, all OK). The orchestrator sends the PM status line after phase acceptance.
+END_MEASURE_AGENT_RESULT

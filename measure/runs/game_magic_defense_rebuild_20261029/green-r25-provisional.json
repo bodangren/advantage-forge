@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "88d3ab4f81c170bd8eee4d516c335893435599a0",
+  "audited_head_sha": "88d3ab4f81c170bd8eee4d516c335893435599a0",
+  "status": "fail",
+  "summary": "Provisional Green record. The answer-geometry and live-rotation tests pass after resizing the Phaser buffer to the live layer. Remaining gates are pending.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Immutable phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506.",
+    "Role base: 88d3ab4f81c170bd8eee4d516c335893435599a0.",
+    "The tracked tree was clean at role start. Existing untracked run artifacts are preserved."
+  ],
+  "commands": [],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high"
+}

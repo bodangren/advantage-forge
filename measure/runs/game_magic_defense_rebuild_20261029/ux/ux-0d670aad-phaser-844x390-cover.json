@@ -1,0 +1,1800 @@
+{
+  "renderer": "phaser",
+  "dim": "844x390",
+  "mode": "cover",
+  "events": [
+    {
+      "key": "PROJECT_DEV_URL",
+      "value": "http://127.0.0.1:5395/"
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/?qc=1&renderer=phaser"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/main.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/main.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@vite/client"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/i18n/catalog.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/launch.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/device/gate.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/sheets.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/answer-audio.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/boss-screen.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/briefing.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/content.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/classBoss.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/gate-screen.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/lobby.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/persistence.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/reader.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/results.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/registry.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/router.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/selector.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/theme.css"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/client/env.mjs"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/host/host.css"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/apk.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/avatar.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/briefing.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/story-input.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/evidence.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/results.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/model-asset.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/model-pack.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/sprite-asset.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/listening.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/bus.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/chibi.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/speech.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/i18n.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/device.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/clip.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/starters.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/answer-choice.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/pack.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/actor.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/avatar.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/camera.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/fx.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/instanced.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/stage.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/loader.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/timeline.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/stage/walker.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/three-factory.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/phaser-factory.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/input.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/select.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/renderer-setting.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/mount.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/factory/types.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/device/tier.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/rng.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/measure/runs/game_magic_defense_rebuild_20261029/ux/vite-cache-0d670aad/deps/three.js?v=7160657c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/monster-encounters/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/monster-encounters/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rpg-battle/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rpg-battle/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/paladins-twin-soul/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/paladins-twin-soul/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/village-guardian/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/village-guardian/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/archers-revenge/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/archers-revenge/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/astral-mage/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/astral-mage/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/spellweavers-run/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/spellweavers-run/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/haunted-library/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/haunted-library/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/shadow-gate-dungeon/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/shadow-gate-dungeon/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/realm-carver/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/realm-carver/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/alchemists-synthesis/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/alchemists-synthesis/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/enchanted-library/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/enchanted-library/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/gryphon-patrol/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/gryphon-patrol/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-sky-joust/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-sky-joust/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/abyssal-well/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/abyssal-well/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-forge-chamber/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-forge-chamber/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-rider/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-rider/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-riders-escape/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/griffin-riders-escape/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/castle-defense/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/castle-defense/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/sorcerer-ziggurat/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/sorcerer-ziggurat/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/storm-castle-tower/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/storm-castle-tower/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-match/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/rune-match/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/labyrinth/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/labyrinth/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/potion-rush/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/potion-rush/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-flight/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dragon-flight/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dungeon-liberator/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/dungeon-liberator/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/devourer-slime/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/devourer-slime/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/hero-vs-zombie/manifest.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/hero-vs-zombie/strings.en.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/contracts/pack-versions.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/audio/chibi-events.gen.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/pack-version.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/measure/runs/game_magic_defense_rebuild_20261029/ux/vite-cache-0d670aad/deps/three_addons_utils_SkeletonUtils__js.js?v=7160657c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/compose.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/measure/runs/game_magic_defense_rebuild_20261029/ux/vite-cache-0d670aad/deps/zod.js?v=7160657c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/dom.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/joystick.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/drag.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/root.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/measure/runs/game_magic_defense_rebuild_20261029/ux/vite-cache-0d670aad/deps/three_addons_libs_meshopt___decoder__module__js.js?v=7160657c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/measure/runs/game_magic_defense_rebuild_20261029/ux/vite-cache-0d670aad/deps/three_addons_loaders_GLTFLoader__js.js?v=7160657c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/board.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/widgets.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/css.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/index-math.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/copy.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/motion.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/arena.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/simulation.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/sim/spread.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/hair.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/tint.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/hud.css"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/measure/runs/game_magic_defense_rebuild_20261029/ux/vite-cache-0d670aad/deps/three.module-D8bueArH.js?v=7160657c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/heroes/1.0.1/pack.json"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/stories/index.json"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/sunken-vault/1.0.0/pack.json"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/fonts/fredoka-latin.woff2"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/heroes/1.0.1/knight.glb"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/heroes/1.0.1/adventurer.glb"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/heroes/1.0.1/wizard.glb"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/heroes/1.0.1/cleric.glb"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/heroes/1.0.1/paladin.glb"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/heroes/1.0.1/ranger.glb"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/sunken-vault/1.0.0/brazier.glb"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/6681e535-72ea-4b61-bac0-44f849f34bc0"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/c070e4fc-ea20-4bfb-914d-05bb961b9a49"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/e9a1e331-aa64-4784-94a5-b2e698b5f906"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/e698badd-2421-41e4-9c3a-6f5822d703d8"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/81283314-2083-4299-ba59-a352acb6462b"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/363fd1cc-7fbc-4d20-a1c5-76e36596746d"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/aa2942e7-a1b3-46a5-946e-2b39507622aa"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/0a95c614-bee7-4173-a79c-a1c22bdf8bf3"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/e34eed0c-dbc4-4756-8c12-f7767e51482e"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/4bcdf7e9-ecb6-45d6-8f31-f2679e776204"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/4b67ebc5-2eff-4ffb-9c97-57e9e0a1f7ad"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/4b8c332d-36d3-4909-82e3-89fd8786e5d1"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/6dca002c-6646-4d71-b805-625e062fe27d"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/1879d651-51f6-4c55-aea3-408c8ba52866"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/1f5a1d6e-1c1e-48b2-b327-8e1fc8de5499"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/cf3dfd68-90e5-4080-8e4b-2efdb24a4ad0"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/601f11a8-bb7b-43d5-891e-505cc3cd7504"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/fd9fbddb-3964-427c-bbcb-8d07a30e48b6"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/e240c7eb-4859-49b7-8aa7-410f3c5ecc7a"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/48438710-eb51-41b3-80c3-4903a80d0823"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/2ee00866-66cf-4573-b76e-8f53ecf214c9"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/stories/mias-balloon-animals/story.json"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/stories/mias-balloon-animals/img-1.webp"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/stories/mia-is-a-big-bear/img-1.webp"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/stories/mias-balloon-animals/img-2.webp"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/stories/mias-balloon-animals/img-3.webp"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/hud/fonts/mitr-600-thai.woff2"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/briefing.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/game.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/game.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/qc/bot.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/driver.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/layout.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/scene.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/hud.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/portrait-of.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/index.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/projection.gen.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/scene2d.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/tag-layout.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/meaning-rail.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/magic-defense-2d.css"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view2d/turn-cover.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/magic-defense.css"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/types.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/projection.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/content.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/sim.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/core/evidence.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/figure.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/avatar/portrait.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/actor.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/hud2d.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/arena.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/card2d.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/joystick.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/apk3d/view2d/board2d.ts"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/pack.json"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/missile-defense/1.0.0/pack.json"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/packs/flight-land/1.0.0/pack.json"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/measure/runs/game_magic_defense_rebuild_20261029/ux/vite-cache-0d670aad/deps/phaser.js?v=7160657c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/audio/chibi/tap.ogg"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/audio/chibi/right.ogg"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/audio/chibi/wrong.ogg"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/audio/chibi/level-end.ogg"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/audio/chibi/pop.ogg"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/audio/chibi/whoosh.ogg"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/backgrounds/magic-defense.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/props/rampart.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/props/hill-slope.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/props/grass-ground.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/sprites/fireball/fly.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/sprites/avatar-base/idle.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/sprites/avatar-base/cast.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/3618f358-f55b-4c04-b2a2-8604273153fd"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/e7db40c7-6237-44a3-bd47-467459b6e98f"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/4af56474-4bfa-43a6-b46f-41928e7cd8af"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/76d58c6f-856b-4f27-ad91-3e3dd157bea5"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/65f7359d-443e-4215-b2e2-4b18352013ac"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/9b3a7ec4-30c6-4a0f-9571-f07d7f73758c"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/5ef94ab7-4055-4c19-bf4e-eed77f047e3e"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/idle.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/attack.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/hit.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "http://127.0.0.1:5395/assets/apk/primary-chibi-2d/v1/sprites/skeleton-mage/death.png"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/3bcfa41e-9f79-4aa0-9f72-7fb2a1d6281a"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/076fc881-4a6d-4c6b-929d-be0c524e1007"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/6f98942e-a6a3-4efc-a8e9-0e23f2a5fcc7"
+      }
+    },
+    {
+      "key": "network",
+      "value": {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:5395/c8ea673f-6188-4d27-bca9-843e85f82c4f"
+      }
+    },
+    {
+      "key": "cover",
+      "value": "📱\n↻\n\nRotate your device to continue.\n\n🔊\n⚡0/100\n📖"
+    }
+  ]
+}

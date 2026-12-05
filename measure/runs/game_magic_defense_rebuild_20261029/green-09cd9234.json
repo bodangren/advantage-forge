@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "09cd9234fdbea01456de0022291893fd73a3c8ea",
+  "audited_head_sha": "5df85d6e980e7894531da8c7c976b63ea4ef0e71",
+  "status": "inconclusive",
+  "summary": "The 2D wide rail overlap is fixed and the corrected layout-spec target passes, but the full VIEW_TEST_COMMAND still fails on three legacy samplers that use the strict raw-box rail oracle. Implementation and plan-evidence commits exist; the task stays [~].",
+  "blocking_findings": [
+    "FULL-GATE [Blocker] view-suite: VIEW_TEST_COMMAND exit 1 with 7 failed files, 30 failed tests and 2 errors. views-rail-scene, views-tag-contract and views-tray call checkRailFrame without railClip, so the strict raw-box oracle flags the clipped-out last rail item over the card at the 150% portrait floor. A clipped scroll child renders no pixel there; the Option A correction only supplied clip data to views-layout-spec. This needs a Red-side extension of railClip to those three samplers, which Green cannot make.",
+    "FAKE-DOM [fixed] hud.arrange called document.querySelectorAll unguarded in the fake DOM path; guarded in the implementation commit."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "green-09cd9234-targeted.log: HEAVY_MIN_AVAIL_MB=1500 heavy-run with timeout -k 10 300, vitest views-layout-spec.test.ts --maxWorkers=1, exit 0, 2 passed, 195.99 s.",
+    "green-r24-wide2d.mjs probe before the fix: 844x390 rail left 472.6, cardBox right 826.4, answer right 513.5; 1280x720 rail left 716.8, cardBox right 1253.3, answer right 799.6.",
+    "green-r24-wide2d.mjs probe after the fix: 844x390 rail left 517.9, cardBox right 449.4, answer right 511.9; 1280x720 rail left 805.6, cardBox right 681.6, answer right 799.6; both clear.",
+    "green-09cd9234-view-tests.log: EXIT=1, Test Files 7 failed | 21 passed (28), Tests 30 failed | 389 passed (419), 2 errors; failing files views-rail-scene, views-rail-tall-card, views-cover, views-tray, views-tag-contract, views-regress, views-adversarial.",
+    "Failure detail: tag-contract 'the reserved meaning rail holds the contract at 320x568 @ 150%' lists marker 3 covers the spell instruction on every frame; tray lists marker 3 overlaps the answer card and covers the spell instruction.",
+    "green-09cd9234-prettier.log / recheck: exit 0 on all owned source files after formatting; green-09cd9234-tsc.log: exit 2, 51 total diagnostics (baseline), 0 owned.",
+    "Implementation commit ca171ebe3f71aa7ee4c180f317d85fa7c30e2438; plan-evidence commit 5df85d6e980e7894531da8c7c976b63ea4ef0e71."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts --maxWorkers=1' -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' -> exit 1",
+    "node_modules/.bin/prettier --check src/games/magic-defense/view/{layout.ts,hud.ts} src/games/magic-defense/view2d/game.ts -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' -> exit 2, 51/0 owned"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/layout.ts",
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "src/games/magic-defense/view/magic-defense.css",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view2d/game.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

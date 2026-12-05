@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+  "audited_head_sha": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+  "status": "inconclusive",
+  "summary": "The remediation of the retained 3D layout blockers is confirmed by my own heavy-run-wrapped probe, but the PM stop order ended my browser verification before the retained 2D card blocker (A-R18-2D-CARD) could be cleared or confirmed. My 2D rail geometry at 320x568@150 differs from Green's recorded frame by 69.2 px with no documented cause, and the plan's frame claim is not backed by the recorded frames (one of six frames is 2D). The phase cannot be accepted on this audit's evidence.",
+  "blocking_findings": [
+    "A-R18-2D-CARD [Blocker] review-a: the retained 2D rendered-card keep-out is not demonstrated by any evidence this audit can accept. My independent 2D probe through heavy-run measured the rail at 282.109..385.109 (rail bottom 385.109) at 320x568 @ 150% with the longest prompt active, while Green's recorded frame for the same nominal size (measure/runs/game_magic_defense_rebuild_20261029/green-5e60c86-frames.log, line \"green-5e60c86-2d-320x568-150-crowded\") measures the rail at 351.328..400.328; the 69.2 px difference has no recorded cause. My own paper-pixel oracle for the same run is not decisive (it reads a near-white band as paper: at 320x480 it reports the paper bottom at 333.0 while the native answer buttons run to 466.5, and at 844x390 the band spans x 327..798, which is sky). views-layout-spec.test.ts prints its 2D card box only through Card2D fields (sampleLayout2D reads card2d.box, card2d.y and cardArea()), so no independent oracle exists in the delivered work. Rationale: the previous review failed this same contract on the nominal-versus-rendered card rectangle (review-a-28b148d.json, A-R18-2D-CARD), so the retained blocker needs one clean, independent measurement, which the PM stop order prevented. Route: the Red owner first proves renderer and game teardown stops the loops, then one heavy-run-wrapped single-file re-run of the 2D card and landscape geometry closes or keeps this item."
+  ],
+  "nonblocking_findings": [
+    "A-R18-FRAME-CLAIM [Nit] review-a: plan.md line 1515 (the layout-spec Green task) and green-5e60c86.json (evidence entry 8) both record \"Frames were read in both renderers at 320x568@150 crowded, 360x640@150 crowded, 390x844, 844x390 and the 568x320 cover\", but measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-5e60c86.txt lists six files of which only green-5e60c86-2d-320x568-150-crowded.png is a 2D frame. There is no 2D frame at 360x640, 390x844, 844x390, or the cover, and no 2D landscape frame, so the claim names sizes no recorded artifact covers. The hashes themselves verify (six OK). Rationale: an evidence claim that the recorded artifacts do not back is A5 false-claim text; it overstates the proof for the 2D landscape contract specifically. Send to measure/tech-debt.md."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = 45ad06a78a353b4067cf72be3fd5c0fceabe8967 equals audited_head_sha; the tree is clean and git reflog shows no HEAD move during this audit (45ad06a7 is the reflog head).",
+    "The orchestrator supplied no separate role base, so role_base_sha is the audit start HEAD, which equals the audited head. The audited range is the full phase: git log --oneline 8e5e893d..45ad06a7 lists 8 commits, every one tagged (track_id: game_magic_defense_rebuild_20261029), with Red 5e60c86b and Green 79c86d1e.",
+    "git diff --exit-code 5e60c86b..45ad06a7 -- tests exits 0: no committed Red test changed after the Red commit. git diff --exit-code 79c86d1e..45ad06a7 -- src exits 0: no source file changed after the Green implementation commit. git diff --check 8e5e893d..45ad06a7 -- src tests scripts exits 0.",
+    "Six frame hashes verify: sha256sum -c measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-5e60c86.txt from the repo root exits 0 with six OK lines.",
+    "My independent 3D probe (measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7-probe.mjs, renderer three) run through HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'timeout -k 10 600 node ...' exited 0 with no page error. It confirms the retained 3D blockers are closed: scene share 70.3% at 320x480@100, 58.8% at 320x568@150, 65.1% at 360x640@150, 78.0% at 390x844@150 (floor 55%); the rail bottom equals the rendered .card.on top to 0.1 px at every portrait size; every rail item fits the rail visible box and reveals whole through a plain scrollTop write (no item leaves its clip box, no item clips internally: scrollHeight equals clientHeight); mages draw 30 px at 844x390 and 75 px at 1280x720; the wide rail column starts at 472.6 px (0.56 of 844) with a 331 px height, and at 1280x720 at 716.8 px with 661 px, so the landscape scene does not collapse.",
+    "My independent 2D probe (same file, renderer phaser) run through the same heavy runner exited 0 with no page error. Its DOM facts confirm the 2D landscape contract: at 844x390 the rail is a right column at x 517.875 with a 340 px height and the mages draw 30 px; at 1280x720 the column starts at 805.625 with a 670 px height and the mages draw 57 px. The 2D rail items also show no internal clipping and reveal whole inside the visible box at every portrait size.",
+    "My 2D paper oracle is not decisive, so the 2D card numbers from that run are excluded from the verdict: at 320x480@100 it reports the paper bottom 333.0 while the native answer boxes run to 466.5, and at 844x390 the near-white band spans x 327..798, which is sunset sky, not paper. I record the contradictory measurements instead of a conclusion.",
+    "PM stop order (09:25): all browser runs stopped. I inspected my own process ownership: no node, vitest, playwright or chromium process from this session remains (ps grep for headless, md-views and magic-defense returns nothing; the chrome renderers listed all descend from the personal Chrome zygote 3111828 and are not mine). I left no owned process running.",
+    "Bypass disclosure: two of my commands ran a browser outside heavy-run and their results are excluded from this verdict. First, node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1 reported 2 files and 12 tests passed in 259.83 s. Second, a four-file group (views-rail-tall-card, views-rail-scroll, views-regress, views-cover) was killed at exit 143 before it produced a result. Both are invalid evidence under the new rule and I claim no verdict from them.",
+    "Green's recorded gates, read without a browser: green-5e60c86-view-tests.log exits 0 with 28 files and 419 tests; green-5e60c86-wide-tests.log exits 0; green-5e60c86-target-cover-before.log fails 1 of 5 views-cover cases with the 160.33 px A-R15-PAUSE rail drift and green-5e60c86-target-cover-after.log exits 0 with 5 passed; green-5e60c86-target-regress-before.log fails 1 of 22 F21 cases and green-5e60c86-target-regress-after2.log exits 0 with 22 passed; green-5e60c86-qc-3d.log and green-5e60c86-qc-2d.log report diagnostics none and errors none; green-5e60c86-tsc.log exits 2 at the 51-diagnostic baseline with 0 owned; green-5e60c86-prettier.log exits 0; green-5e60c86-role-gate.log records the jr-green gate exit 1 on the open PM-report task only.",
+    "Source review of the changed lines (no browser): src/games/magic-defense/view/layout.ts holds one pure computeLayout over three screen classes; the 2D keep-out is built in src/games/magic-defense/view2d/game.ts from the Card2D paper box (paper.box.x, paper.box.y, card.y) plus the widest native answer right edge, and the 3D keep-out from the rendered .card.on rect in src/games/magic-defense/view/hud.ts; the rail is one full-width vertical scroll column in src/games/magic-defense/view/meaning-rail.ts; the cover path hides the rail and the HUD reuses lastContent. The code reads the rendered card, not the nominal area, which is the shape of the fix the retained blocker asked for.",
+    "Anti-pattern review of the corrected tests (read only): rail-frame-check.ts requires clipped overflow and an item that fits the rail viewport whenever clip data exists, keeps the rail box a hard keep-out, and guards the empty keep-out and empty mage samples, so a missing keep-out fails instead of passing; visibleItemBox returning null skips only the overlap loop for an item that renders no pixel, while the fit and overflow requirements still fire. Count assertions use labeled expect(...).toBe(n) forms, so there is no bare-digit count matching. views-layout-spec.test.ts checkLayout refuses a sample with fewer than two held missiles, fewer than two rail items, no sampled card, no HUD box, or fewer mages than held missiles. I found no A4 vacuous pass, no A3 digit-only count, and no A5 test-claim mismatch in the changed test lines.",
+    "The canonical review-a role gate with the full phase base, this result file and this log exited 1 with two feedback lines: \"audit status must be pass, got 'inconclusive'\" and \"current phase still has 1 non-deferred incomplete tasks\" (the open PM-report task in plan.md, an orchestrator step that does not gate this audit). No artifact-format rejection occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain --untracked-files=no; git reflog -6 (HEAD equals 45ad06a7, clean, no HEAD advance)",
+    "git log --oneline 8e5e893d..45ad06a7 (8 commits, all tagged with this track id)",
+    "git diff --exit-code 5e60c86b..45ad06a7 -- tests (exit 0, no committed Red test changed after Red)",
+    "git diff --exit-code 79c86d1e..45ad06a7 -- src (exit 0, no source changed after Green)",
+    "git diff --check 8e5e893d..45ad06a7 -- src tests scripts (exit 0)",
+    "sha256sum -c measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-5e60c86.txt (exit 0, six OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 600 node measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7-probe.mjs three' (exit 0, no page error, 3D layout facts as recorded)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 900 node measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7-probe.mjs phaser' (exit 0, no page error, 2D DOM facts recorded; paper oracle inconclusive)",
+    "node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1 (BYOPASS OUTSIDE heavy-run: 12 passed in 259.83 s, excluded from the verdict)",
+    "node_modules/.bin/vitest run tests/games/magic-defense/views-rail-tall-card.test.ts tests/games/magic-defense/views-rail-scroll.test.ts tests/games/magic-defense/views-regress.test.ts tests/games/magic-defense/views-cover.test.ts --maxWorkers=1 (BYOPASS OUTSIDE heavy-run: killed at exit 143, no result, excluded)",
+    "ps -eo pid,ppid,args | grep -E 'headless|md-views|magic-defense' (no leftover process of this session)",
+    "tail of measure/runs/game_magic_defense_rebuild_20261029/green-5e60c86-view-tests.log, green-5e60c86-wide-tests.log, green-5e60c86-target-cover-before.log, green-5e60c86-target-cover-after.log, green-5e60c86-target-regress-before.log, green-5e60c86-target-regress-after2.log, green-5e60c86-qc-3d.log, green-5e60c86-qc-2d.log, green-5e60c86-tsc.log, green-5e60c86-prettier.log, green-5e60c86-role-gate.log (read, no browser)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase \"Phase 2: Views\" --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7.log (exit reported in the log)"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "infrastructure_retry",
+  "confidence": "medium",
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "My 3D probe confirms every portrait scene share at 58.8% or above and every 3D rail item whole inside the visible box at review-a-45ad06a7-probe.mjs output; the 2D card contract stays unverified."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "rail-frame-check.ts refuses empty keep-out and empty mage samples and requires clipped overflow plus an item that fits the rail viewport, so the corrected samplers cannot pass vacuously."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --exit-code 5e60c86b..45ad06a7 -- tests and git diff --exit-code 79c86d1e..45ad06a7 -- src both exit 0."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 2,
+      "evidence": "Six frame hashes verify but only one of the six frames is 2D, and the plan and green-5e60c86.json both claim both renderers at five sizes."
+    }
+  ]
+}

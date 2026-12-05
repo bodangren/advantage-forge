@@ -1,0 +1,359 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (19 tests | 12 failed) 108472ms
+   × meaning rail 320x480 @ 100% holds every held meaning 46316ms
+   × meaning rail 844x390 @ 100% holds every held meaning 2555ms
+   × meaning rail 844x390 @ 150% holds every held meaning 2616ms
+   × meaning rail 1280x720 @ 100% holds every held meaning 2421ms
+   × meaning rail 1280x720 @ 150% holds every held meaning 2408ms
+   × turn cover 480x320 @ 100% (compact landscape is out of play) 4870ms
+   × turn cover 480x320 @ 150% (compact landscape is out of play) 4867ms
+   × turn cover 568x320 @ 100% (compact landscape is out of play) 4867ms
+   × turn cover 568x320 @ 125% (compact landscape is out of play) 4867ms
+   × turn cover 568x320 @ 150% (compact landscape is out of play) 5365ms
+   × turn cover 640x360 @ 100% (compact landscape is out of play) 4900ms
+   × turn cover 640x360 @ 150% (compact landscape is out of play) 4849ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x480 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x480 @ 100% — failures:
+320x480 @ 100%: rail item marker "1" stays outside the rail after scrolling: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100%: rail item marker \"1\" stays outside the rail after scrolling",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 844x390 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 844x390 @ 100% — failures:
+844x390 @ 100% frame 0 marker "3" covers the spell instruction
+844x390 @ 100% frame 1 marker "3" covers the spell instruction
+844x390 @ 100% frame 2 marker "3" covers the spell instruction
+844x390 @ 100% frame 3 marker "3" covers the spell instruction
+844x390 @ 100% frame 4 marker "3" covers the spell instruction
+844x390 @ 100% frame 5 marker "3" covers the spell instruction
+844x390 @ 100% frame 6 marker "3" covers the spell instruction
+844x390 @ 100% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 844x390 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 844x390 @ 150% — failures:
+844x390 @ 150% frame 0 marker "3" covers the spell instruction
+844x390 @ 150% frame 1 marker "3" covers the spell instruction
+844x390 @ 150% frame 2 marker "3" covers the spell instruction
+844x390 @ 150% frame 3 marker "3" covers the spell instruction
+844x390 @ 150% frame 4 marker "3" covers the spell instruction
+844x390 @ 150% frame 5 marker "3" covers the spell instruction
+844x390 @ 150% frame 6 marker "3" covers the spell instruction
+844x390 @ 150% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 1280x720 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 1280x720 @ 100% — failures:
+1280x720 @ 100% frame 0 marker "3" covers the spell instruction
+1280x720 @ 100% frame 1 marker "3" covers the spell instruction
+1280x720 @ 100% frame 2 marker "3" covers the spell instruction
+1280x720 @ 100% frame 3 marker "3" covers the spell instruction
+1280x720 @ 100% frame 4 marker "3" covers the spell instruction
+1280x720 @ 100% frame 5 marker "3" covers the spell instruction
+1280x720 @ 100% frame 6 marker "3" covers the spell instruction
+1280x720 @ 100% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 1280x720 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 1280x720 @ 150% — failures:
+1280x720 @ 150% frame 0 marker "3" covers the spell instruction
+1280x720 @ 150% frame 1 marker "3" covers the spell instruction
+1280x720 @ 150% frame 2 marker "3" covers the spell instruction
+1280x720 @ 150% frame 3 marker "3" covers the spell instruction
+1280x720 @ 150% frame 4 marker "3" covers the spell instruction
+1280x720 @ 150% frame 5 marker "3" covers the spell instruction
+1280x720 @ 150% frame 6 marker "3" covers the spell instruction
+1280x720 @ 150% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 100% — failures:
+480x320 @ 100%: rail item 0 at -217.0,76.5 is not covered (hit ?)
+480x320 @ 100%: rail item 2 at 707.0,103.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100%: rail item 0 at -217.0,76.5 is not covered (hit ?)",
++   "480x320 @ 100%: rail item 2 at 707.0,103.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 150% — failures:
+480x320 @ 150%: rail item 0 at -217.0,99.0 is not covered (hit ?)
+480x320 @ 150%: rail item 2 at 707.0,104.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 150%: rail item 0 at -217.0,99.0 is not covered (hit ?)",
++   "480x320 @ 150%: rail item 2 at 707.0,104.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 100% — failures:
+568x320 @ 100%: rail item 0 at -261.0,108.0 is not covered (hit ?)
+568x320 @ 100%: rail item 2 at 839.0,108.0 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 100%: rail item 0 at -261.0,108.0 is not covered (hit ?)",
++   "568x320 @ 100%: rail item 2 at 839.0,108.0 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 125% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 125% — failures:
+568x320 @ 125%: rail item 0 at -261.0,106.8 is not covered (hit ?)
+568x320 @ 125%: rail item 2 at 839.0,106.8 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 125%: rail item 0 at -261.0,106.8 is not covered (hit ?)",
++   "568x320 @ 125%: rail item 2 at 839.0,106.8 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 150% — failures:
+568x320 @ 150%: rail item 0 at -261.0,104.5 is not covered (hit ?)
+568x320 @ 150%: rail item 2 at 839.0,104.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 150%: rail item 0 at -261.0,104.5 is not covered (hit ?)",
++   "568x320 @ 150%: rail item 2 at 839.0,104.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 100% — failures:
+640x360 @ 100%: rail item 0 at -297.0,125.0 is not covered (hit ?)
+640x360 @ 100%: rail item 2 at 947.0,125.0 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 100%: rail item 0 at -297.0,125.0 is not covered (hit ?)",
++   "640x360 @ 100%: rail item 2 at 947.0,125.0 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 150% — failures:
+640x360 @ 150%: rail item 0 at -297.0,121.5 is not covered (hit ?)
+640x360 @ 150%: rail item 2 at 947.0,121.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 150%: rail item 0 at -297.0,121.5 is not covered (hit ?)",
++   "640x360 @ 150%: rail item 2 at 947.0,121.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 7 passed (19)
+   Start at  18:23:02
+   Duration  108.91s (tests 100%)
+

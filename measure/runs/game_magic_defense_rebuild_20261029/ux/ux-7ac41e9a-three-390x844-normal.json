@@ -1,0 +1,359 @@
+{
+  "renderer": "three",
+  "dim": "390x844",
+  "mode": "normal",
+  "events": [
+    {
+      "key": "PROJECT_DEV_URL",
+      "value": "http://127.0.0.1:5394/"
+    },
+    {
+      "key": "ready",
+      "value": {
+        "buttons": [
+          {
+            "text": "0/100 ⚡ Storm",
+            "label": "⚡ Storm",
+            "rect": [
+              51.5,
+              50
+            ],
+            "disabled": true
+          },
+          {
+            "text": "📖 Story",
+            "label": "📖 Story",
+            "rect": [
+              51.5,
+              50
+            ],
+            "disabled": false
+          },
+          {
+            "text": "🔊",
+            "label": "🔊 Sound, Sound on",
+            "rect": [
+              44,
+              44
+            ],
+            "disabled": false
+          },
+          {
+            "text": "bat",
+            "label": null,
+            "rect": [
+              174,
+              56.390625
+            ],
+            "disabled": false
+          },
+          {
+            "text": "floor",
+            "label": null,
+            "rect": [
+              174,
+              56.390625
+            ],
+            "disabled": false
+          },
+          {
+            "text": "hold",
+            "label": null,
+            "rect": [
+              174,
+              56.390625
+            ],
+            "disabled": false
+          }
+        ],
+        "tags": [
+          {
+            "text": "1ค้างคาว★",
+            "size": "18px"
+          },
+          {
+            "text": "2ตี",
+            "size": "18px"
+          },
+          {
+            "text": "3ถือ, จับ",
+            "size": "18px"
+          }
+        ],
+        "renderer": "three"
+      }
+    },
+    {
+      "key": "reader",
+      "value": {
+        "before": {
+          "casts": 0,
+          "castles": [
+            3,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-bat",
+            "prompt": "ค้างคาว",
+            "castle": 0,
+            "enemyId": "w1-l0-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-bat",
+                "term": "bat",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-floor",
+                "term": "floor",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-hold",
+                "term": "hold",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bat",
+              "prompt": "ค้างคาว",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-hit",
+              "prompt": "ตี",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-hold",
+              "prompt": "ถือ, จับ",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-1",
+          "mana": 0,
+          "maxMana": 100
+        },
+        "after": {
+          "casts": 0,
+          "castles": [
+            3,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-bat",
+            "prompt": "ค้างคาว",
+            "castle": 0,
+            "enemyId": "w1-l0-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-bat",
+                "term": "bat",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-floor",
+                "term": "floor",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-hold",
+                "term": "hold",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bat",
+              "prompt": "ค้างคาว",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-hit",
+              "prompt": "ตี",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-hold",
+              "prompt": "ถือ, จับ",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-1",
+          "mana": 0,
+          "maxMana": 100
+        },
+        "focus": {
+          "inReader": true,
+          "text": "←"
+        },
+        "stillOpen": 0
+      }
+    },
+    {
+      "key": "wrong",
+      "value": {
+        "choice": {
+          "idx": 1,
+          "term": "floor"
+        },
+        "after": {
+          "casts": 1,
+          "castles": [
+            2,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-bat",
+            "prompt": "ค้างคาว",
+            "castle": 0,
+            "enemyId": "w1-l0-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-bat",
+                "term": "bat",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-floor",
+                "term": "floor",
+                "blocked": true
+              },
+              {
+                "index": 2,
+                "wordId": "w-hold",
+                "term": "hold",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-1",
+              "wordId": "w-bat",
+              "prompt": "ค้างคาว",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            },
+            {
+              "id": "m-2",
+              "wordId": "w-hit",
+              "prompt": "ตี",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-hold",
+              "prompt": "ถือ, จับ",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            }
+          ],
+          "active": "m-1",
+          "mana": 0,
+          "maxMana": 100
+        }
+      }
+    },
+    {
+      "key": "right",
+      "value": {
+        "choice": {
+          "idx": 0,
+          "term": "bat"
+        },
+        "after": {
+          "casts": 2,
+          "castles": [
+            2,
+            3,
+            3
+          ],
+          "phase": "playing",
+          "round": {
+            "wordId": "w-floor",
+            "prompt": "พื้น",
+            "castle": 0,
+            "enemyId": "w1-l0-mimic",
+            "choices": [
+              {
+                "index": 0,
+                "wordId": "w-hold",
+                "term": "hold",
+                "blocked": false
+              },
+              {
+                "index": 1,
+                "wordId": "w-floor",
+                "term": "floor",
+                "blocked": false
+              },
+              {
+                "index": 2,
+                "wordId": "w-alien",
+                "term": "alien",
+                "blocked": false
+              }
+            ]
+          },
+          "missiles": [
+            {
+              "id": "m-2",
+              "wordId": "w-hit",
+              "prompt": "ตี",
+              "castle": 1,
+              "enemyId": "w1-l1-skeleton"
+            },
+            {
+              "id": "m-3",
+              "wordId": "w-hold",
+              "prompt": "ถือ, จับ",
+              "castle": 2,
+              "enemyId": "w1-l2-mimic"
+            },
+            {
+              "id": "m-4",
+              "wordId": "w-floor",
+              "prompt": "พื้น",
+              "castle": 0,
+              "enemyId": "w1-l0-mimic"
+            }
+          ],
+          "active": "m-4",
+          "mana": 10,
+          "maxMana": 100
+        }
+      }
+    }
+  ]
+}

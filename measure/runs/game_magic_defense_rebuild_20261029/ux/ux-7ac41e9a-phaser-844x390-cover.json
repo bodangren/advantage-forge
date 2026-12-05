@@ -1,0 +1,15 @@
+{
+  "renderer": "phaser",
+  "dim": "844x390",
+  "mode": "cover",
+  "events": [
+    {
+      "key": "PROJECT_DEV_URL",
+      "value": "http://127.0.0.1:5394/"
+    },
+    {
+      "key": "cover",
+      "value": "📱\n↻\n\nRotate your device to continue.\n\n🔊\n⚡0/100\n📖"
+    }
+  ]
+}

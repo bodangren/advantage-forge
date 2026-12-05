@@ -1,0 +1,98 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-regress.test.ts (18 tests | 4 failed) 2009ms
+   ❯ A-R7-3/F18: unanswered rotation keeps usable answer geometry (1)
+     × an unanswered portrait-landscape-portrait rotation keeps separated targets and the same round 216ms
+   ❯ F18: answer targets keep 44 CSS px and an 8 CSS px FIT-scaled gap (3)
+     × answers at 1280x720 keep their minimum size and separation 1ms
+   ❯ A-R9-1: shutdown removes every Card2D resize listener (1)
+     × scene shutdown leaves no resize listener on the scale manager or window 12ms
+   ❯ F21: projected Thai tags clear HUD controls, progress, and mages (1)
+     × the longest Thai label clears every HUD and mage rectangle at all three viewports 720ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-3/F18: unanswered rotation keeps usable answer geometry > an unanswered portrait-landscape-portrait rotation keeps separated targets and the same round
+AssertionError: rotated landscape adjacent answers 0 and 1 keep an 8 CSS px gap: expected 0 to be greater than or equal to 8
+ ❯ assertLayout tests/games/magic-defense/views-regress.test.ts:1185:13
+    1183|             gapBetween(rectOf(active[index]!), rectOf(active[index + 1…
+    1184|             `${stage} adjacent answers ${index} and ${index + 1} keep …
+    1185|           ).toBeGreaterThanOrEqual(8);
+       |             ^
+    1186|         }
+    1187|       };
+ ❯ tests/games/magic-defense/views-regress.test.ts:1199:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F18: answer targets keep 44 CSS px and an 8 CSS px FIT-scaled gap > answers at 1280x720 keep their minimum size and separation
+AssertionError: answers 0 and 2 keep an 8 CSS px gap at 1280x720: expected 0 to be greater than or equal to 8
+ ❯ tests/games/magic-defense/views-regress.test.ts:1236:13
+    1234|             gapBetween(rects[i]!, rects[j]!),
+    1235|             `answers ${i} and ${j} keep an 8 CSS px gap at ${cssW}x${c…
+    1236|           ).toBeGreaterThanOrEqual(8);
+       |             ^
+    1237|         }
+    1238|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R9-1: shutdown removes every Card2D resize listener > scene shutdown leaves no resize listener on the scale manager or window
+AssertionError: shutdown removes the scale resize listener: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1256:105
+    1254|       expect(mounted.windowListenerCount('resize'), 'the window has a …
+    1255|       mounted.sceneEvents.emit('shutdown');
+    1256|       expect(mounted.scaleEvents.listenerCount('resize'), 'shutdown re…
+       |                                                                                                         ^
+    1257|         0,
+    1258|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F21: projected Thai tags clear HUD controls, progress, and mages > the longest Thai label clears every HUD and mage rectangle at all three viewports
+AssertionError: no displayed Thai tag intersects a HUD or mage rectangle: expected [ …(13) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 size=0 tag={\"x\":10,\"y\":22.53000515165084,\"left\":10,\"top\":22.53000515165084,\"width\":132.60000000000002,\"height\":49,\"right\":142.60000000000002,\"bottom\":71.53000515165084} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":266,\"height\":44,\"right\":276,\"bottom\":54}",
++   "390x844 size=0 tag={\"x\":247.39999999999998,\"y\":48.52702988846704,\"left\":247.39999999999998,\"top\":48.52702988846704,\"width\":132.60000000000002,\"height\":36,\"right\":380,\"bottom\":84.52702988846704} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":266,\"height\":44,\"right\":276,\"bottom\":54}",
++   "390x844 size=0 tag={\"x\":247.39999999999998,\"y\":48.52702988846704,\"left\":247.39999999999998,\"top\":48.52702988846704,\"width\":132.60000000000002,\"height\":36,\"right\":380,\"bottom\":84.52702988846704} Story={\"x\":284,\"y\":10,\"left\":284,\"top\":10,\"width\":44,\"height\":44,\"right\":328,\"bottom\":54}",
++   "390x844 size=0 tag={\"x\":247.39999999999998,\"y\":48.52702988846704,\"left\":247.39999999999998,\"top\":48.52702988846704,\"width\":132.60000000000002,\"height\":36,\"right\":380,\"bottom\":84.52702988846704} Sound={\"x\":336,\"y\":10,\"left\":336,\"top\":10,\"width\":44,\"height\":44,\"right\":380,\"bottom\":54}",
++   "390x844 size=1 tag={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":156.60000000000002,\"height\":61,\"right\":166.60000000000002,\"bottom\":71} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":266,\"height\":44,\"right\":276,\"bottom\":54}",
++   "390x844 size=1 tag={\"x\":223.39999999999998,\"y\":24.52702988846704,\"left\":223.39999999999998,\"top\":24.52702988846704,\"width\":156.60000000000002,\"height\":48,\"right\":380,\"bottom\":72.52702988846704} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":266,\"height\":44,\"right\":276,\"bottom\":54}",
++   "390x844 size=1 tag={\"x\":223.39999999999998,\"y\":24.52702988846704,\"left\":223.39999999999998,\"top\":24.52702988846704,\"width\":156.60000000000002,\"height\":48,\"right\":380,\"bottom\":72.52702988846704} Story={\"x\":284,\"y\":10,\"left\":284,\"top\":10,\"width\":44,\"height\":44,\"right\":328,\"bottom\":54}",
++   "390x844 size=1 tag={\"x\":223.39999999999998,\"y\":24.52702988846704,\"left\":223.39999999999998,\"top\":24.52702988846704,\"width\":156.60000000000002,\"height\":48,\"right\":380,\"bottom\":72.52702988846704} Sound={\"x\":336,\"y\":10,\"left\":336,\"top\":10,\"width\":44,\"height\":44,\"right\":380,\"bottom\":54}",
++   "844x390 size=0 tag={\"x\":10,\"y\":30.38962276333679,\"left\":10,\"top\":30.38962276333679,\"width\":192,\"height\":49,\"right\":202,\"bottom\":79.38962276333679} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":720,\"height\":44,\"right\":730,\"bottom\":54}",
++   "844x390 size=0 tag={\"x\":258.64000000000004,\"y\":43.38962276333679,\"left\":258.64000000000004,\"top\":43.38962276333679,\"width\":204,\"height\":36,\"right\":462.64000000000004,\"bottom\":79.38962276333679} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":720,\"height\":44,\"right\":730,\"bottom\":54}",
++   "844x390 size=1 tag={\"x\":10,\"y\":18.38962276333679,\"left\":10,\"top\":18.38962276333679,\"width\":216,\"height\":61,\"right\":226,\"bottom\":79.38962276333679} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":720,\"height\":44,\"right\":730,\"bottom\":54}",
++   "844x390 size=1 tag={\"x\":234.64000000000004,\"y\":31.38962276333679,\"left\":234.64000000000004,\"top\":31.38962276333679,\"width\":228,\"height\":48,\"right\":462.64000000000004,\"bottom\":79.38962276333679} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":720,\"height\":44,\"right\":730,\"bottom\":54}",
++   "1280x720 size=1 tag={\"x\":10,\"y\":48.932670097716624,\"left\":10,\"top\":48.932670097716624,\"width\":216,\"height\":61,\"right\":226,\"bottom\":109.93267009771662} progress={\"x\":10,\"y\":10,\"left\":10,\"top\":10,\"width\":1156,\"height\":44,\"right\":1166,\"bottom\":54}",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1744:84
+    1742|       }
+    1743|     }
+    1744|     expect(collisions, 'no displayed Thai tag intersects a HUD or mage…
+       |                                                                                    ^
+    1745|   }, 30000);
+    1746| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+   Start at  17:49:33
+   Duration  2.39s (tests 87%, transform 7%, import 6%)
+

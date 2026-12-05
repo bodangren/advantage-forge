@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0719554704cbcae3c4537dcac8809ef82a95c06d",
+  "audited_head_sha": "0719554704cbcae3c4537dcac8809ef82a95c06d",
+  "status": "fail",
+  "summary": "The independent rendered-card check closes A-R18-2D-CARD in portrait and landscape. However, the actual 2D landscape frame reopens A-R19-2D-LANDSCAPE. Two missile badges appear in empty space outside the game canvas. The strict cleanup gate passes.",
+  "blocking_findings": [
+    "A-R19-2D-LANDSCAPE [Blocker] review-a: The retained landscape scene contract fails after rotation from 320x568 to 844x390 at 150% text. The actual Phaser canvas spans x=312..531.70; badge 1 spans x=71.81..95.81 and badge 3 spans x=248.78..272.78. Both badges appear in empty space, outside the canvas. The scene is visibly small and centered, not the full left scene. See views/review-a-0719554-longest-landscape.png. src/games/magic-defense/view2d/game.ts:398-404 reads the first canvas and the initial W/H instead of the actual Phaser canvas and current rendering dimensions. tests/games/magic-defense/views-layout-spec.test.ts:551-595 uses the same first-canvas and hook-size oracle, so the nominal landscape geometry cannot establish the rendered association. This is the same delivered landscape contract as the prior A-R19-2D-LANDSCAPE finding, not a new requirement. Route to Green with a live actual-canvas and badge association check; apply the round-limit rule before implementation."
+  ],
+  "nonblocking_findings": [
+    "A-R18-FRAME-CLAIM [Nit] review-a: plan.md:1515 and green-5e60c86.json overstate frame coverage. The six verified hashes cover five 3D frames and one 2D frame at 320x568@150. They do not cover every claimed size in both renderers. Correct the record; route this record defect to tech debt."
+  ],
+  "evidence": [
+    "HEAD equals 0719554704cbcae3c4537dcac8809ef82a95c06d. The tracked tree is clean. The exact phase diff 8e5e893d..07195547 contains 377 files; git diff --check on src, tests and scripts exits 0. The 45ad06a7..HEAD diff contains only the teardown test changes, plan, and Red result artifacts. The diff on src, demo, scripts exits 0.",
+    "Read the routing index, selected registry row, spec, test strategy, current phase plan, previous Review A and C results, Green result and Red teardown result. The test strategy points to the PM registry for anti-patterns. No orchestration script or registry changed in the phase.",
+    "The new browser-teardown.ts:95-168 explicitly handles inspect, missing APIs, unmount, pause, verify and close failures. Lines 178-260 bound the operations and verify null renderer, absent hooks, absent Phaser canvas and paused Stage3D. The pure teardown test independently exits 0 with 12 passed. Red's isolated breakage proof reports 6 failed and 6 passed on 05367cb3. Red's four separate strict browser runs report 2, 3, 2 and 4 passed, respectively. No browser suite was grouped or rerun here.",
+    "A-R18-2D-CARD withdrawn: the independent audit probe intercepts actual paper Graphics.fillRoundedRect arguments and maps the drawn object through its world transform and actual Phaser canvas. It does not use Card2D.box, Card2D.y or cardArea. Visible screenshot pixels confirm the drawn paper edge to within 1 px in all three sampled frames.",
+    "At 320x568@150 with the opening prompt, the rail is y=351.328..400.328 and the actual paper is y=400.333..561.333. A contiguous 289-pixel paper band begins at y=401. All three native answer boxes have zero vertical overlap with the rail. Scene share is 86.01% using the actual HUD and paper top. The opening rail exactly reproduces Green's recorded rail; Green's frame is not the longest prompt.",
+    "At 320x568@150 after nine real correct casts, the longest repeated Thai prompt is active with three held missiles. Rail y=274..377; actual paper y=377..561.333. A contiguous 292-pixel paper band starts at y=378. All rail/answer overlaps are zero. Scene share is 68.50%, above the 55% floor. I read the screenshot and see the longest active meaning whole above the paper.",
+    "At 844x390@150 after rotation with the same longest prompt, actual paper x=314.746..428.992 and y=225.951..385.423. A contiguous 102-pixel paper band starts at y=226. Rail x=527.563..838, y=50..390; widest native answer right=521.563. Paper and all answers have zero horizontal overlap with the rail. The rail column itself passes. The actual screenshot does not support the prior landscape scene verdict: two of the three badges float outside the actual Phaser canvas. The prior 2D landscape DOM facts remain valid as DOM facts only, not proof of rendered scene clearance or association.",
+    "The initial probe reproduced the Green opening frame but timed out while reaching the longest prompt; its teardown verified renderer null, no hooks, Stage3D paused, Phaser destroy event, loop stopped and canvas removed. The changed probe allows one-held-missile intermediate states and drives real native answer clicks. It exits 0 for card clearance and cleanup; its screenshot reveals the separate landscape scene defect. Both runs report zero page errors. The final cleanup confirms renderer null, game layer absent, hooks absent, Stage3D paused, Phaser destroyed with loop not running and canvas disconnected. Page closed. No owned browser process remains.",
+    "Preserved prior independent 3D findings from review-a-45ad06a7.json because production is identical: portrait scene shares 70.3%, 58.8%, 65.1%, 78.0%; rail-card edges within 0.1 px; every meaning reachable; wide mages 30 and 75 px. These are carried evidence, not new browser runs.",
+    "Six Green frame hashes independently verify. Coverage is 3D at 320x568@150, 360x640@150, 390x844, 844x390, 568x320 cover; 2D only at 320x568@150. New audit frame SHA-256: opening portrait fd78c4678e9aae1a370c15136613d43ba9d68ac21d1d3390012744f7217a275c; longest portrait 0f87b1624c5590b12225f9469f955e86b470739319f8d44f70b0228c0082b25c; longest landscape 97c2b93723f9adacf8bcec22c09e293d0c397337d1fe10bab2b0af7cf840519c.",
+    "Green's earlier view and wide logs report 419 passed and 2939 passed plus 3 skipped, respectively. The earlier Review C result confirms the two routed cover and badge regressions are fixed. No earlier grouped browser command was rerun or counted as new verification. The 51-diagnostic baseline and zero owned diagnostics are carried from Green and Red.",
+    "Build graph scan reports 23545 nodes and 26491 edges. The caller query returns no results for runCleanup, closePage and computeLayout; direct search confirms runCleanup is used only by the test helper and unit tests. computeLayout has four production callers within Magic Defense. Card2D also has five non-Magic Defense game callers; its native answer changes are opt-in. The wide-suite evidence covers these callers.",
+    "The layout test has non-vacuous preconditions for held missiles, card, HUD and mage samples at lines 619-650. The teardown unit assertions use labeled counts and explicit statuses. The weakness is shared projection geometry, not a missing-deliverable or digit-only count check. No framework-wide anti-pattern check applies to this test-only advance.",
+    "The actual review-a role gate exits 1. It reports audit status must be pass, got 'fail', with A-R19-2D-LANDSCAPE; separately it reports current phase still has 1 non-deferred incomplete tasks. The latter is the pending PM-report task, not a product finding. No browser command ran inside the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --stat 8e5e893d..07195547; git diff --check 8e5e893d..HEAD -- src tests scripts; git diff --exit-code 45ad06a7..HEAD -- src demo scripts (production exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1' (exit 0, 12 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554-probe.mjs' (initial exit 1, bounded traversal timeout, explicit cleanup passed; changed traversal and native choice clicks exit 0, explicit cleanup passed, screenshots inspected)",
+    "sha256sum -c measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-5e60c86.txt (six OK); sha256sum measure/runs/game_magic_defense_rebuild_20261029/views/review-a-0719554-*.png",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 build-graph scan . measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554-graph.db' (scan complete); wrapped build-graph callers and deps; rg direct caller search",
+    "ps -eo pid,ppid,args | grep -E 'chrome-headless-shell|review-a-0719554-probe' (only inspection command and grep remained)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-0719554-graph.db",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-a-0719554-first-portrait.png",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-a-0719554-longest-portrait.png",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-a-0719554-longest-landscape.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":3,"evidence":"The actual longest portrait card clears the rail, but the 844x390 audit screenshot shows two badges outside the actual canvas."},
+    {"axis":"test_meaning","score":3,"evidence":"The 12 teardown tests pass, but views-layout-spec.test.ts:551-595 uses the same first-canvas projection as the product."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --exit-code 45ad06a7..HEAD -- src demo scripts exits 0."},
+    {"axis":"evidence_quality","score":4,"evidence":"The actual rendered Graphics bounds, pixel rows and verified cleanup are independent evidence; the prior frame claim remains overstated."}
+  ]
+}

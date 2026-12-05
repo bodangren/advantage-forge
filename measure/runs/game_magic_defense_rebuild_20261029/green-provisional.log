@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 3763e339
+tests_run: VIEW_TEST_COMMAND exit 1 (2 failed, 258 passed of 260; all 25 new Red cases pass); wider vitest exit 1 with the same 2 stale Red failures; TYPE_CHECK_COMMAND exit 2 at the 51-diagnostic baseline with 0 owned; QC bot 3D and 2D exit 0 in both phone layouts
+files_changed: src/games/magic-defense/view/{game.ts,hud.ts,magic-defense.css,scene.ts}, src/games/magic-defense/view2d/{game.ts,scene2d.ts,projection.gen.ts}, src/games/magic-defense/strings.en.ts, src/apk3d/contracts/{model-pack.ts,pack-versions.ts}, src/apk3d/view2d/{card2d.ts,hud2d.ts}, scripts/{apk2d-bake.ts,apk3d-shot.ts}, demo/public/assets/apk/primary-chibi-2d/v1/{pack.json,backgrounds/magic-defense.png}, tests/apk3d/pack-bindings.test.ts
+plan_updates: added the Green task with implementation and gate evidence; kept it [~] because two older committed Red tests contradict the new Red contract
+known_failures: tests/games/magic-defense/manifest.test.ts::"the proposed c2 model load fits the 6 MB game budget" (line 86 pins hero:true) and tests/games/magic-defense/scene.test.ts::"the shared 3D layout puts four castles in a row under a side camera and sunset" (line 156 pins castle y===0); both contradict e9cc1719 and cannot be satisfied at once
+handoff: Mid Red retry must reconcile those two older Red rows with the c2 contract; Green made no change to any committed Red test. Dispositions follow in the final log.
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=FIX; F6=FIX; A-F1=FIX; A-F2=FIX; A-F3=FIX; A-F4=DECLINE; A-F5=DECLINE; A-F6=FIX; C-F7=DECLINE; C-F8=FIX; C-F9=DECLINE
+END_MEASURE_AGENT_RESULT

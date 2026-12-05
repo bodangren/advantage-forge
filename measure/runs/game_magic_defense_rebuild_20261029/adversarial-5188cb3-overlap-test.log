@@ -1,0 +1,35 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial-tag-overlap.test.ts (1 test | 1 failed) 45291ms
+   × keeps all held Thai meanings readable at 150% text size after rotation to 480x320 45290ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-tag-overlap.test.ts > keeps all held Thai meanings readable at 150% text size after rotation to 480x320
+AssertionError: a later tag must not cover any held Thai text: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "การทำงานเป็นทีม is covered by ☄ Missileเศร้า",
++ ]
+
+ ❯ tests/games/magic-defense/views-adversarial-tag-overlap.test.ts:105:83
+    103|     });
+    104|     expect(observation.tags).toEqual(['การทำงานเป็นทีม', 'เศร้า', 'เล็…
+    105|     expect(observation.occluded, 'a later tag must not cover any held …
+       |                                                                                   ^
+    106|   } finally {
+    107|     await browser?.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:24:05
+   Duration  45.85s (tests 99%, import 1%)
+

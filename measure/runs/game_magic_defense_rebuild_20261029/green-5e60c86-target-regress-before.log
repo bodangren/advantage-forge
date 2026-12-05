@@ -1,0 +1,37 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-regress.test.ts (22 tests | 1 failed) 867ms
+   ❯ F21: projected Thai tags clear HUD controls, progress, and mages (1)
+     × the longest Thai label clears every HUD and mage rectangle at all three viewports 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F21: projected Thai tags clear HUD controls, progress, and mages > the longest Thai label clears every HUD and mage rectangle at all three viewports
+AssertionError: no displayed Thai tag intersects a HUD or mage rectangle: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 size=1 tag={\"x\":33.47334807473819,\"y\":115.59561613031633,\"left\":33.47334807473819,\"top\":115.59561613031633,\"width\":48,\"height\":36,\"right\":81.4733480747382,\"bottom\":151.59561613031633} mage0={\"x\":75.54146448537307,\"y\":129.5100377336309,\"left\":75.54146448537307,\"top\":129.5100377336309,\"width\":38.15168044597948,\"height\":53.28318895459566,\"right\":113.69314493135255,\"bottom\":182.79322668822655}",
++   "390x844 size=1 tag={\"x\":308.52665192526183,\"y\":115.59561613031633,\"left\":308.52665192526183,\"top\":115.59561613031633,\"width\":48,\"height\":36,\"right\":356.52665192526183,\"bottom\":151.59561613031633} mage1={\"x\":278.3646008270099,\"y\":129.50580247738495,\"left\":278.3646008270099,\"top\":129.50580247738495,\"width\":38.666070860550064,\"height\":53.27299495805576,\"right\":317.03067168755996,\"bottom\":182.7787974354407}",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1746:84
+    1744|       }
+    1745|     }
+    1746|     expect(collisions, 'no displayed Thai tag intersects a HUD or mage…
+       |                                                                                    ^
+    1747|   }, 30000);
+    1748| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  06:14:30
+   Duration  1.20s (tests 78%, import 13%, transform 8%)
+

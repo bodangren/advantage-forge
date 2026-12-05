@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0d670aad51e62e1a7cb9098878183a6981636daa",
+  "audited_head_sha": "0d670aad51e62e1a7cb9098878183a6981636daa",
+  "status": "fail",
+  "summary": "Acceptance cannot start on this HEAD. The release and plan commits invalidate the HEAD binding of the required reviews and tests.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: Review A and C target 0d71e777; adversarial and UX target 7ac41e9a. The range to 0d670aad contains a production and asset release plus two plan commits. The role permits only test-file and measure/runs changes after prerequisite audits. Run the applicable prerequisite roles again on the current source and plan before acceptance."
+  ],
+  "nonblocking_findings": [
+    "A-R26-BACKGROUND-BAND [Nit] review-a: Route the dark baked background band behind the 2D rail to tech debt.",
+    "A-R26-SCENE-ORACLE [Nit] review-a: Route the wide scene oracle that measures the full canvas height to tech debt.",
+    "A-R26-PROMPT-WRAP [Nit] review-a: Route Thai prompt width after resize to tech debt.",
+    "A-R26-PLAN-WORDING [Nit] review-a: The Green task names a global threshold change, but the evidence describes the 2D-only change. Route to tech debt.",
+    "C-R26-PAPER-WIDE [Nit] review-c: Same debt as A-R26-PROMPT-WRAP.",
+    "C-R26-3D-DARK [Nit] review-c: Retain the existing 3D dark rectangle in tech debt. This run did not reproduce it.",
+    "C-R26-2D-BAND [Nit] review-c: Same debt as A-R26-BACKGROUND-BAND.",
+    "C-R26-WIDE-SCENE-MEASURE [Nit] review-c: Same debt as A-R26-SCENE-ORACLE.",
+    "ADV-R26-BUSY-BUTTONS [Nit] adversarial-testing: Keep native answer buttons disabled during feedback in a debt track.",
+    "F8 [Nit] ux-browser-review: Keep keyboard focus inside the 3D reader. Route to tech debt.",
+    "F9 [Nit] ux-browser-review: Separate the 2D status display from the Sound and Storm controls. Route to tech debt."
+  ],
+  "evidence": [
+    "Initial HEAD is 0d670aad51e62e1a7cb9098878183a6981636daa on game-md-views. The tracked tree is clean. Untracked evidence and demo/measure/ predate this role.",
+    "Read all seven named prerequisite artifacts. The SHA fields in Review A and C match 0d71e777. Adversarial and UX match 7ac41e9a. The earlier Review A and C mechanical gates failed on the then-open PM report task.",
+    "7ac41e9a touches only tests/games/magic-defense/views-adversarial-r26.test.ts. It qualifies for the test-only exception. dd84dec6, 76a7b547 and 0d670aad do not.",
+    "dd84dec6 has the apk-release.ts commit message and the matching release log. The seven paths include src/apk3d/contracts/pack-versions.ts and the primary-chibi-2d manifest and bookcase sprite. The 2D manifest changes its version and bookcase metadata. The 3D library pack version also changes. No Magic Defense renderer source changes in this release. The mechanical release still changes production data and source outside the permitted exception.",
+    "test-strategy.md:271 excludes Review B unless the QC player opens another port. The phase diff of scripts/apk3d-shot.ts changes viewport selection and playback, not the Vite server setup. No new QC port is introduced. Review B is not required under this strategy.",
+    "The latest plan has a deferred:advantage-pr PM-report task with dd84dec6 evidence and the exit-65 handoff refusal. The previous Green artifacts describe the intended Red failures and later passes. The six r26 frame hashes verify.",
+    "A3, A4, A6 and A7 are not applicable. The phase changes no Measure framework contract test, filter or tracks registry. A5: the latest Green plan claims match the carried narrowing and per-file logs, and no literal PASS=N, FAIL=0 or all checks pass claim matches the plan search. Current-HEAD execution remains unverified because the prerequisite gate failed.",
+    "The user requested current-HEAD test reruns. The role precondition failed first, so this run does not certify implementation, current aggregate tests, task SHA completeness, or acceptance criteria. No browser or server was started.",
+    "The phase-acceptance role gate exits 1 because the audit status is fail and F1 is a blocker. It reports no other failure.",
+    "Final HEAD remains 0d670aad51e62e1a7cb9098878183a6981636daa. The tracked tree remains clean. The final process check finds no matching worktree browser, Vite, or Vitest process."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git branch --show-current",
+    "git log --format='%h %s' --name-only 0d71e777..HEAD; git diff --stat 8e5e893d..HEAD; git diff 0d71e777..HEAD -- src/apk3d/contracts/pack-versions.ts demo/public/assets/apk/primary-chibi-2d/v1/pack.json",
+    "git diff --name-only 8e5e893d..HEAD -- src scripts tests; git diff 8e5e893d..HEAD -- scripts/apk3d-shot.ts; git show -s --format=fuller dd84dec6; git show --stat --oneline 7ac41e9a",
+    "Read red-r26.log, green-r26.log, green-pm-report.log, review-a-0d71e777.json, review-c-0d71e777.json, adversarial-0d71e777.json, ux-browser-review-7ac41e9a.json, green-r26-t-summary.log, green-r26-narrowing.log and the release check and commit logs.",
+    "sha256sum -c SHA256-green-r26.txt (exit 0, six OK)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role phase-acceptance --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad.json --log-file measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad.log (exit 1, audit status fail and F1)",
+    "git rev-parse HEAD; git status --short --untracked-files=no; ps -eo pid,ppid,comm,args (filtered for worktree browser and test processes)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":3,"evidence":"The carried narrowing log and exact r26 scope support the verdict at 0d71e777, but this run did not repeat the live probe."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":3,"evidence":"The scope and six verified frame hashes support the verdict at 0d71e777, but the current HEAD lacks a UX contract review."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":3,"evidence":"Commit 7ac41e9a contains only the new test and the artifact records the two passing cases; the current HEAD lacks adversarial execution."}
+  ]
+}

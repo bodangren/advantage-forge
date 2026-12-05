@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "3c5ca322",
+  "role_base_sha": "3c5ca322",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "status": "partial",
+  "summary": "Provisional: the rail keeps its meanings whole, stops above the card, and yields the scene share. Full gates are still running.",
+  "commits": [],
+  "commands": [],
+  "changed_files": [
+    "src/games/magic-defense/view/magic-defense.css",
+    "src/games/magic-defense/view/meaning-rail.ts",
+    "src/games/magic-defense/view2d/game.ts"
+  ],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}

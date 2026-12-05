@@ -1,0 +1,19 @@
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: current phase still has 1 non-deferred incomplete tasks
+FAIL: GREEN_TEST_COMMAND failed (expected success, exit 124): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'
+FAIL: 
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+stderr | tests/games/magic-defense/views-rail-scene.test.ts > scene share two crowded keeps the scene and drops badges
+[2m2:03:38 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled rejection] [1mTypeError[22m: Failed to fetch dynamically imported module: http://127.0.0.1:46249/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/phaser.js?v=cb7d09a2
+[39m
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts (4 tests | 1 failed) 311897ms
+   × scene share two crowded keeps the scene and drops badges 130161ms
+stderr | tests/games/magic-defense/views-rail-tall-card.test.ts > the tallest card keeps the scene share in 2D
+[2m2:10:22 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled rejection] [1mTypeError[22m: Failed to fetch dynamically imported module: http://127.0.0.1:39737/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/phaser.js?v=8659ed37
+[39m
+
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts (2 tests | 1 failed) 244675ms
+   × the tallest card keeps the scene share in 2D 131411ms
+

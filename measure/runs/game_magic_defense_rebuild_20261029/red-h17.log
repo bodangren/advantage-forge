@@ -1,0 +1,38 @@
+# Red h17 closeout prep — DONE
+
+phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506 (Phase 2 base, resolves)
+role_base_sha: f5b30f32ab806640d439c3e0e44f79e22348cf8e (HEAD at round start, resolves)
+test_commit: c01faa089793ab6f587b554ab62549870dd6a302 (tests/games/magic-defense/rules.test.ts only)
+plan_commit: 7e51f089953132ef2dcdf0ab114c85a35ad22eaa (track plan.md only)
+final_head: 7e51f089953132ef2dcdf0ab114c85a35ad22eaa
+
+Task 1 (H17 strengthen):
+- Targeted rules.test.ts at HEAD: exit 0, 58 passed (~1 s).
+- M18 isolated-worktree proof (md-h17 at HEAD, constant identity castleOrder,
+  strengthened test copied in): exit 1, 1 failed / 57 passed. H17 fails at
+  rules.test.ts:471 with "seed 1: the pinned falls" (taken 0 instead of pinned 2).
+  Worktree removed with git worktree remove --force plus prune. Main worktree
+  never mutated.
+- Prettier: file keeps pre-existing HEAD drift; no new-line drift from this round.
+
+Task 2 (post-merge per-file table, serial, heavy-run, timeout -k 10 300):
+- 31 files, all exit 0, 327 tests passed, 0 failed, no 75, no timeout, no rerun.
+- No finding for Green.
+
+```MEASURE_AGENT_RESULT
+status: pass
+role: measure-mid-red
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views (closeout prep for carried Phase 1 items NB-MD-3/4/5)
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: f5b30f32ab806640d439c3e0e44f79e22348cf8e
+head_sha: 7e51f089953132ef2dcdf0ab114c85a35ad22eaa
+commits: c01faa08 (tests only), 7e51f089 (plan only)
+tests: tests/games/magic-defense/rules.test.ts (58 passed); full per-file table 31 files / 327 passed / 0 failed
+files_changed: tests/games/magic-defense/rules.test.ts, measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+failures_remaining: none (H17 strengthened and passing; per-file table clean; no Green finding)
+handoff: none needed (no Green follows unless a later change breaks the table)
+gaps: none
+breakage_proof: M18 constant-order mutant in isolated worktree fails H17 at rules.test.ts:471 (seed 1 pinned falls, taken 0 vs pinned 2); exit 1, 1 failed / 57 passed
+red_kind: standard
+```

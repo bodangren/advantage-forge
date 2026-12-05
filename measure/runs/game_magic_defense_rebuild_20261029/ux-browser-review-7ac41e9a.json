@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "7ac41e9a1e478cd9279a522861412b5455b6b711",
+  "role_base_sha": "7ac41e9a1e478cd9279a522861412b5455b6b711",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "7ac41e9a1e478cd9279a522861412b5455b6b711",
+  "status": "pass",
+  "summary": "Both renderers played a wrong answer, a right answer, and a desktop victory. The short 2D cover and live portrait resize worked. No finding met the bounded round stop rule.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F8 [Nit] ux-browser-review: At 320x568 with a 150% root font, Tab twice while the 3D reader is open focused the underlying meaning rail. Enter did not cast. Route to tech debt: keep keyboard focus within the reader.",
+    "F9 [Nit] ux-browser-review: At 320x568 and 390x844, 2D Sound and Storm controls overlap the wave and heart display. The game remains playable. Route to tech debt: separate the status text and controls."
+  ],
+  "evidence": [
+    "Initial and final HEAD: 7ac41e9a1e478cd9279a522861412b5455b6b711. The branch is game-md-views. Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.",
+    "PROJECT_DEV_URL was http://127.0.0.1:5394/. Each single-case probe started and stopped the local Vite demo inside heavy-run. Each launched the real host with qc=1 and selected Phaser explicitly for 2D.",
+    "F1: At all three 3D sizes, Tab twice and Enter during the reader produced no cast or heart change. At 390x844 Enter closed the reader. At 320x568 focus reached the rail, which is recorded as tech debt.",
+    "F2: Phaser answer buttons exposed their names in accessibility snapshots. Their measured dimensions were at least 44 CSS pixels high at 390x844, 320x568, 1280x720, and after live resize. Pointer activation produced the expected cast.",
+    "F3: Numbered badges identify each missile and the separate meaning rail. The rail uses 18px computed text in the observed cases. The desktop rail showed ตลก, น่าขัน without fragments. The rail does not cover the mages.",
+    "Both renderers ran at 390x844, 320x568 with a 150% root font, and 1280x720. Each run registered a wrong answer and a correct answer. Desktop runs reached victory after 13 casts, including one wrong cast.",
+    "At 844x390 the 2D cover displayed Rotate your device to continue. In a separate 2D session, resizing 390x844 to 320x568 preserved 44px named answers and both wrong and right casts worked.",
+    "The 150% case used an html font-size override. Fixed-pixel text does not necessarily scale with that override. This is not a browser text-only zoom emulation.",
+    "All new screenshots were opened with the Read tool. Some after-answer screenshots show the outgoing animation, rather than the settled card. The result screen for Phaser was captured during its transition.",
+    "The first attempt appended to ux/paused-key.log and replaced ux/three-390x844-reader-hidden-cast.png and ux/three-390x844-reader-hidden-cast.aria.txt. No other previous evidence was intentionally changed.",
+    "The probe closed each page, browser, and server in its finally block. The final process check found no matching probe or demo server. No unrelated pre-existing browser or server was stopped.",
+    "The role gate passed with PROJECT_DEV_URL set. The enclosing shell returned 1 because the final process search found no matching process."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-probe.mjs <renderer> <viewport> <mode>' (eight separate invocations; exit 0 each)",
+    "git rev-parse HEAD; ps -eo pid,ppid,args",
+    "PROJECT_DEV_URL=http://127.0.0.1:5394/ python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role ux-browser-review --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/ux-browser-review-7ac41e9a.json --log-file measure/runs/game_magic_defense_rebuild_20261029/ux-browser-review-7ac41e9a.log"
+  ],
+  "changed_files": ["src/apk3d/view2d/card2d.ts", "src/games/magic-defense/view/game.ts", "src/games/magic-defense/view/hud.ts", "src/games/magic-defense/view/meaning-rail.ts", "src/games/magic-defense/view2d/game.ts", "src/games/magic-defense/view2d/turn-cover.ts"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-390x844-normal-ready.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-320x568-text150-ready.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-1280x720-normal-ready.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-1280x720-normal-victory.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-390x844-normal-ready.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-320x568-text150-ready.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-1280x720-normal-ready.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-1280x720-normal-victory.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-844x390-cover-cover.png",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-390x844-resize-resized.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-320x568-text150-ready.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-320x568-text150-ready.aria.txt",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-390x844-normal-reader-after-key.aria.txt"
+    ],
+    "interactions": [
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-probe.mjs",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-390x844-normal.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-320x568-text150.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-three-1280x720-normal.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-390x844-normal.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-320x568-text150.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-1280x720-normal.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-844x390-cover.json",
+      "measure/runs/game_magic_defense_rebuild_20261029/ux/ux-7ac41e9a-phaser-390x844-resize.json"
+    ]
+  }
+}

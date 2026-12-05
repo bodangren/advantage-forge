@@ -1,0 +1,132 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (19 tests | 5 failed) 110295ms
+   × meaning rail 320x480 @ 100% holds every held meaning 48572ms
+   × meaning rail 320x568 @ 125% holds every held meaning 2385ms
+   × meaning rail 320x568 @ 150% holds every held meaning 2416ms
+   × meaning rail 360x640 @ 150% holds every held meaning 2459ms
+   × turn cover 480x320 @ 100% (compact landscape is out of play) 4867ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x480 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x480 @ 100% — failures:
+320x480 @ 100%: rail item marker "1" stays outside the rail after scrolling: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100%: rail item marker \"1\" stays outside the rail after scrolling",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x568 @ 125% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x568 @ 125% — failures:
+320x568 @ 125%: rail item marker "1" stays outside the rail after scrolling: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 125%: rail item marker \"1\" stays outside the rail after scrolling",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x568 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x568 @ 150% — failures:
+320x568 @ 150%: rail item marker "1" stays outside the rail after scrolling
+320x568 @ 150%: rail item marker "2" stays outside the rail after scrolling: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150%: rail item marker \"1\" stays outside the rail after scrolling",
++   "320x568 @ 150%: rail item marker \"2\" stays outside the rail after scrolling",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 360x640 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 360x640 @ 150% — failures:
+360x640 @ 150%: rail item marker "1" stays outside the rail after scrolling: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "360x640 @ 150%: rail item marker \"1\" stays outside the rail after scrolling",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 100% — failures:
+480x320 @ 100%: rail item 0 at -217.0,103.5 is not covered (hit ?)
+480x320 @ 100%: rail item 2 at 707.0,103.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100%: rail item 0 at -217.0,103.5 is not covered (hit ?)",
++   "480x320 @ 100%: rail item 2 at 707.0,103.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 14 passed (19)
+   Start at  19:29:31
+   Duration  110.96s (tests 100%)
+

@@ -1,0 +1,7 @@
+BASELINE {"registered":1,"calls":1,"schedules":0,"answers":0}
+MOUNT 1 {"registered":3,"calls":3,"schedules":2,"answers":2}
+AFTER_DESTROY 1 {"registered":2,"calls":2,"schedules":1,"answers":0}
+MOUNT 2 {"registered":4,"calls":4,"schedules":3,"answers":2}
+AFTER_DESTROY 2 {"registered":3,"calls":3,"schedules":2,"answers":0}
+MOUNT 3 {"registered":5,"calls":5,"schedules":4,"answers":2}
+AFTER_DESTROY 3 {"registered":4,"calls":4,"schedules":3,"answers":0}

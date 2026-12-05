@@ -1,0 +1,9 @@
+- heading "Well done!" [level=2]
+- text: "★★★ +11 XP Stars show how many you knew on the first try: 92%."
+- heading "Your answers" [level=3]
+- text: bat bear hit small scary floor animal smile alien hold funny balloon
+- heading "Practice these again" [level=3]
+- text: "hit ⭐ New look unlocked: Knight “royal”! It is on now; change it on the first screen."
+- button "Play again"
+- button "Another game"
+- button "Help your class ⚔️"

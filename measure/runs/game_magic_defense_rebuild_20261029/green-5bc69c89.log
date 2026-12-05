@@ -1,0 +1,40 @@
+Green r17 blocked result. Phase 2: Views.
+Role base: 5bc69c89ceb0d306d9e5220f79be78399cc95bb0.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+HEAD remains 5bc69c89. Green source edits remain uncommitted.
+
+## Gate table
+
+| Gate | Exit | Result |
+| --- | ---: | --- |
+| R16 rail scroll and 2D badges | 0 | 5 passed |
+| 320x480 tag contract | 0 | 3 passed, 15 skipped |
+| A4 rail frame unit | 1 | 2 failed, 1 passed |
+
+The two A4 failures are exact:
+- `views-rail-frame-unit.test.ts:89`: expected `[]` to not deeply equal `[]` for the empty keep-out sample.
+- `views-rail-frame-unit.test.ts:100`: expected `[]` to not deeply equal `[]` for the extra unmatched badge.
+
+Both failures live in the committed Red-owned `rail-frame-check.ts` helper.
+Green cannot edit that committed test helper.
+No production change can alter its direct import.
+
+The full selected, wide, QC, frame, hash, commit, and role gates did not run.
+No task changed to `[x]` or `[b]`.
+No final frame set exists.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: R16 rail scroll and 2D badges exit 0 (5 passed); 320x480 tag contract exit 0 (3 passed, 15 skipped); A4 rail frame unit exit 1 (2 failed, 1 passed)
+files_changed: src/games/magic-defense/view/game.ts; src/games/magic-defense/view/hud.ts; src/games/magic-defense/view/meaning-rail.ts; src/games/magic-defense/view/magic-defense.css
+plan_updates: none during the concurrent Red round; the R16 Green task remains [~]
+known_failures: Committed rail-frame-check.ts accepts empty keep-outs and an extra unmatched badge; views-rail-frame-unit.test.ts:89 and :100 fail
+handoff: Request a Red retry for tests/games/magic-defense/rail-frame-check.ts only. Add a failure when controls, texts, and mages are all empty, and add reverse badge-to-item parity so an unmatched badge fails. Keep the valid fixture passing. Then resume Green in this worktree and run the full selected, wide, QC, compatibility, frame, hash, prettier, type, commit, and role gates. The four source edits remain uncommitted. role_base_sha 5bc69c89ceb0d306d9e5220f79be78399cc95bb0; phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; Green HEAD 5bc69c89ceb0d306d9e5220f79be78399cc95bb0.
+dispositions: A-R16-2D-MARKERS=FIX; A-R16-RAIL-SCROLL=FIX; C-R16-1=FIX; C-R16-2=FIX
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL

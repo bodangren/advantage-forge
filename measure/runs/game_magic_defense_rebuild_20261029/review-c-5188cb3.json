@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "audited_head_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The routed Thai resize defect is fixed. Both rotation pairs, the compact controls, and both renderer routes pass. The 640x360 panel overlap is nonblocking debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-R10-2 [Nit] review-c: The compact DOM and visual row order differ. All enabled controls remain reachable. The plan retains this debt.",
+    "ADV-V8 [Nit] review-c: The previously declined font scale and safe-area issue remains outside the current repair.",
+    "ADV-V9 [Nit] review-c: The previously declined native answer feedback state remains outside the current repair.",
+    "ADV-V10 [Nit] review-c: The previously declined 2D resize listener cleanup issue remains outside the current repair.",
+    "C-R12-1 [Nit] review-c: At 640x360 the active tag enters the blank top of the answer card by 16 px. The meaning, prompt and choices remain readable. Late finding: tech debt, because this does not hide a wrong result."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches the supplied audited HEAD. The tracked tree is clean.",
+    "test-strategy.md:271 requires Review C; the phase diff changes both renderer views, pack contracts, and shared avatar and 2D card components.",
+    "The diff from e912deca changes two product files and adds the three-case Thai resize test. The core, driver, host, factory, shared HUD CSS, and shared battle files are unchanged across the phase.",
+    "Green's log records three assertion failures before the fix and three passing cases after the fix. Review A's previous log records the seed-7 sequence and the wrong text range at x=-5.25.",
+    "Independent selected suite exits 0: 17 files and 327 tests pass in 591.92 seconds.",
+    "Independent Chromium plays eight correct casts with raw seed 14 and Helper off. The core holds m-9 teamwork in lane 0, m-10 sad active in lane 1, and m-11 small in lane 2.",
+    "Twenty consecutive frame samples at each of eight viewport sizes show all tag and text rectangles inside the viewport and all three projected mage rectangles clear. The 390x844 tag is x=10..169 on both visits, with no coordinate variation.",
+    "The final probe checks 480 tag observations in 160 consecutive frames. All text rectangles and tag rectangles fit, with zero HUD button or mage collisions. Each coordinate varies by less than 1 CSS px after settling.",
+    "The active tag at 640x360 extends 16 px over the blank answer card background in all 20 frames. The screenshot shows the tag, prompt and choice text intact. The initial probe treated the whole card as a control.",
+    "Independent HUD measurements pass at widths 320, 360, 374, 375 and 390 at 640 high, and 844x390 and 1280x720. The six buttons fit and meet 44 CSS px; Tab visits all enabled buttons without scroll.",
+    "A same-document Monster Encounters 3D mount has overflow visible and retains the scoped stylesheet. The blocked 3D avatar GLB shows a neutral silhouette and three available choices.",
+    "Both blocked avatar paths reach a round with three native choices. Read the 3D and 2D fallback frames: both show a neutral silhouette.",
+    "Both renderers report casts 0 before and during the reader, zero enabled answers during the reader, the reader still open, and casts 1 after two Enter presses following close.",
+    "Monster Encounters 2D reports zero native answer elements. The final independent probe exits 0, with FAILURES [], PAGE_ERRORS [], and closed browser and Vite server.",
+    "Read all 12 final independent screenshots in views/review-c-5188cb3-*.png. The eight tag frames show readable labels and the two foreign-game frames show their original layouts.",
+    "The passing selected suite includes views-adversarial.test.ts:620 (Enter when not paused), views-overlay.test.ts:385 (game pause disables controls), views-regress.test.ts:1064 (no other game opts in to native answers), and the missing avatar cases in views-adversarial.test.ts:510-590.",
+    "No HTTP path or error-response contract changed. Manifest renderers remain three and phaser; the same core, presentation driver and factory handle both routes.",
+    "The 640x360 panel overlap is a new observation, not the routed offscreen-text defect. The tag is above the prompt text and the buttons. Do not start another fix round for this visual gap.",
+    "Both provenance SHAs resolve and the phase base is an ancestor. HEAD remains 5188cb3c1636f1b57b1149a3c461e9b30a752d99 and the tracked tree is clean.",
+    "Role gate exits 1 with only FAIL: current phase still has 1 non-deferred incomplete tasks. The PM report task remains open. No audit schema, provenance or finding rejection occurs."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain -uno; git diff --name-only 8e5e893d..HEAD; git diff -w e912deca..HEAD -- src tests; git diff --check e912deca..HEAD -- src tests",
+    "git diff --exit-code 8e5e893d..HEAD -- src/host src/apk3d/factory src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/apk3d/hud/hud.css src/games/shared/battle",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/review-c-5188cb3-probe.mjs' (earlier attempts had probe-only wait, import and locator errors; final exit 0 after lock wait)",
+    "git rev-parse HEAD; git status --porcelain -uno; git merge-base --is-ancestor 8e5e893dba276cd65b2294eaaeb61e96314bc506 5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 5188cb3c1636f1b57b1149a3c461e9b30a752d99 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-5188cb3.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-5188cb3.log (exit 1: one incomplete PM report task)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-5188cb3.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-5188cb3.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-5188cb3-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-5188cb3-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The 160 live frame samples show all tag text inside the viewport; the 640x360 active tag crosses the blank card background."},
+    {"axis":"test_meaning","score":4,"evidence":"views-thai-resize.test.ts has three failing-first assertions for the original clip, but does not check the answer card at 640x360."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff e912deca..HEAD -- src tests lists two production files and the targeted Red test."},
+    {"axis":"evidence_quality","score":5,"evidence":"The selected suite, independent 160-frame probe, route checks and 12 viewed screenshots support the verdict."}
+  ]
+}

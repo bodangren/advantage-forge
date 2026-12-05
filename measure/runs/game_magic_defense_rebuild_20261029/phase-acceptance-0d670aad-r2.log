@@ -1,0 +1,24 @@
+Provisional: acceptance in progress. HEAD 0d670aad51e62e1a7cb9098878183a6981636daa; tracked tree clean.
+Prerequisites pass at current HEAD. Four independent browser files: 3, 2, 2, 2 cases pass. Non-browser sweep in progress.
+
+Non-browser files: bot 25 passed, driver 8 passed, manifest 6 passed, replay 5 passed, rules.adversarial 14 passed, rules 58 passed, scene 5 passed, views-access 11 passed, views-adversarial 16 passed, views-overlay 9 passed, views-rail-frame-unit 10 passed, views-regress 22 passed, views-review 22 passed, views-browser-teardown 12 passed. All exit 0.
+Total: 18 files, 232 tests passed.
+Current tsc --noEmit exit 2. New owned diagnostics:
+tests/games/magic-defense/views-adversarial-r26.test.ts(274,12): error TS18046: 'before' is of type 'unknown'.
+tests/games/magic-defense/views-adversarial-r26.test.ts(275,12): error TS18046: 'before' is of type 'unknown'.
+Final HEAD matches audited SHA. Tracked tree clean; no owned processes.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: 18 individual Vitest files through heavy-run, 232 passed; tsc --noEmit exit 2, two new owned TS18046 errors
+files_changed: phase-acceptance-0d670aad-r2.json and .log
+plan_updates: none; report-only
+known_failures: F2, two owned type errors at views-adversarial-r26.test.ts:274-275; PM handoff remains deferred:advantage-pr
+handoff: Route the test-only fix to the adversarial test owner. Rerun acceptance at the resulting HEAD. Carry all 17 Nit IDs to tech debt.
+END_MEASURE_AGENT_RESULT
+
+Phase acceptance role gate exits 1: audit status must be pass, got fail; F2. No other failure was reported.

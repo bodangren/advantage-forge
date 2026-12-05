@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0719554704cbcae3c4537dcac8809ef82a95c06d",
+  "audited_head_sha": "9e322dfd0fbb641c706a36cc1fa1a8a05bf419f1",
+  "status": "fail",
+  "summary": "The final Red round pins A-R19-2D-LANDSCAPE against the actual Phaser canvas and current rendering size. Isolated runs fail with AssertionError in the new live rotation test and the corrected 2D layout oracle. No production file changed.",
+  "blocking_findings": [
+    "A-R19-2D-LANDSCAPE [Blocker] review-a: After live rotation at 150% text, badges m-9 and m-12 leave the actual Phaser canvas at 844x390, and m-12 is nearer m-9. The 1280x720 step repeats the defect.",
+    "A-R19-2D-LANDSCAPE [Blocker] review-a: The actual Phaser canvas remains 219.7 px wide at x=312.0 after rotation to 844x390, short of the full left scene ending at the rail x=527.6."
+  ],
+  "nonblocking_findings": [
+    "A-R18-FRAME-CLAIM [Nit] review-a: The prior evidence record overstates frame coverage. It has no product effect and stays tech debt."
+  ],
+  "evidence": [
+    "Role base 0719554704cbcae3c4537dcac8809ef82a95c06d resolves and matched the clean tracked tree at start. Phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506 resolves.",
+    "Failing-first proof used /tmp/opencode/md-red-live-0719554 at the role base with only the two owned test files overlaid. The shared tracked source was never reverted or mutated.",
+    "views-live-2d-rotation.test.ts: exit 1 with AssertionError. The 320x568 and 390x844 paths to 844x390 fail badge containment and nearest-own association. The 844x390 to 1280x720 step fails the same contract. The return to 390x844 passes.",
+    "views-layout-spec.test.ts: exit 1 with AssertionError in the 2D case. It reports badges outside the actual canvas at 844x390 and 1280x720 and the rendered portrait card keep-out. The 3D case passes.",
+    "An initial isolated layout run hit a Vite Phaser prebundle fetch timeout. The changed harness includes phaser in optimizeDeps and uses a bounded settle assertion. The next run produced the recorded AssertionError.",
+    "Prettier check on both owned test files exits 0. Type check exits 2 with 51 baseline diagnostics and 0 owned diagnostics.",
+    "git diff 07195547..HEAD -- src is empty. Both commits name this track."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-rotation.test.ts --maxWorkers=1' -> exit 1, AssertionError",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts --maxWorkers=1' -> exit 1, AssertionError in 2D",
+    "node_modules/.bin/prettier --check tests/games/magic-defense/views-live-2d-rotation.test.ts tests/games/magic-defense/views-layout-spec.test.ts -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' -> exit 2, 51 baseline diagnostics, 0 owned"
+  ],
+  "changed_files": [
+    "tests/games/magic-defense/views-live-2d-rotation.test.ts",
+    "tests/games/magic-defense/views-layout-spec.test.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "measure/tracks/game_magic_defense_rebuild_20261029/metadata.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/red-9e322dfd.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/red-9e322dfd.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/red-live-0719554-browser.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/red-live-0719554-layout.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/red-live-0719554-tsc.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "A-R19-2D-LANDSCAPE: rendered badges leave the actual Phaser canvas and one badge is nearer another missile after rotation."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "mechanical_gate": {
+    "command": "RED_TEST_COMMAND='timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-rotation.test.ts --maxWorkers=1' MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh HEAVY_MIN_AVAIL_MB=1500 python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role mid-red --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 0719554704cbcae3c4537dcac8809ef82a95c06d --result-file measure/runs/game_magic_defense_rebuild_20261029/red-9e322dfd.json --log-file measure/runs/game_magic_defense_rebuild_20261029/red-9e322dfd.log",
+    "exit_code": 0,
+    "output": "PASS: mid-red gate passed"
+  },
+  "skipped_files": [],
+  "production_files_changed": []
+}

@@ -1,0 +1,17 @@
+Green r23 provisional record (Phase 2: Views, game_magic_defense_rebuild_20261029).
+Role base and current HEAD at start: 3c5ca322. Phase base:
+8e5e893dba276cd65b2294eaaeb61e96314bc506. No tracked file was modified at
+role start; only untracked measure/runs artifacts were present.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none (provisional)
+tests_run: targeted rail-scroll exit 0 (3 passed); tall-card exit 0 (2 passed); rail-scene exit 0 (4 passed); prettier exit 0
+files_changed: src/games/magic-defense/view/magic-defense.css, src/games/magic-defense/view/meaning-rail.ts, src/games/magic-defense/view2d/game.ts
+plan_updates: none yet
+known_failures: full gates and frames pending
+handoff: provisional record only; the final log and JSON are named for the final Green HEAD
+END_MEASURE_AGENT_RESULT

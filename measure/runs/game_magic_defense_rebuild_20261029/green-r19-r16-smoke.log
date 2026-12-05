@@ -1,0 +1,438 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (18 tests | 3 failed) 111117ms
+   × meaning rail 320x480 @ 100% holds every held meaning 51565ms
+   × meaning rail 320x480 @ 125% holds every held meaning 2500ms
+   × meaning rail 320x480 @ 150% holds every held meaning 2415ms
+ ❯ tests/games/magic-defense/views-association.test.ts (20 tests | 3 failed) 148219ms
+   × marker association 320x480 @ 100% helper-off links each missile to one rail item 48850ms
+   × marker association 320x480 @ 150% helper-off links each missile to one rail item 2458ms
+   × marker association 320x480 @ 150% helper-on links each missile to one rail item 2494ms
+ ❯ tests/games/magic-defense/views-rail-scroll.test.ts (3 tests | 1 failed) 57526ms
+   × the active meaning stays visible at 320x480 with 150% text 46985ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-association.test.ts > marker association 320x480 @ 100% helper-off links each missile to one rail item
+AssertionError: each held missile links to one rail item by a shared marker at 320x480 @ 100% helper-off association — failures:
+320x480 @ 100% helper-off association frame 0: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 0: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 0: the badge for m-11 covers a HUD control
+320x480 @ 100% helper-off association frame 1: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 1: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 1: the badge for m-11 covers a HUD control
+320x480 @ 100% helper-off association frame 2: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 2: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 2: the badge for m-11 covers a HUD control
+320x480 @ 100% helper-off association frame 3: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 3: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 3: the badge for m-11 covers a HUD control
+320x480 @ 100% helper-off association frame 4: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 4: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 4: the badge for m-11 covers a HUD control
+320x480 @ 100% helper-off association frame 5: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 5: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 5: the badge for m-11 covers a HUD control
+320x480 @ 100% helper-off association frame 6: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 6: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 6: the badge for m-11 covers a HUD control
+320x480 @ 100% helper-off association frame 7: the badge for m-9 covers a HUD control
+320x480 @ 100% helper-off association frame 7: the badge for m-10 covers a HUD control
+320x480 @ 100% helper-off association frame 7: the badge for m-11 covers a HUD control: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% helper-off association frame 0: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 0: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 0: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 1: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 1: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 1: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 2: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 2: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 2: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 3: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 3: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 3: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 4: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 4: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 4: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 5: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 5: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 5: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 6: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 6: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 6: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 7: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 7: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% helper-off association frame 7: the badge for m-11 covers a HUD control",
++ ]
+
+ ❯ tests/games/magic-defense/views-association.test.ts:354:13
+    352|             failures,
+    353|             `each held missile links to one rail item by a shared mark…
+    354|           ).toEqual([]);
+       |             ^
+    355|         },
+    356|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/games/magic-defense/views-association.test.ts > marker association 320x480 @ 150% helper-off links each missile to one rail item
+AssertionError: each held missile links to one rail item by a shared marker at 320x480 @ 150% helper-off association — failures:
+320x480 @ 150% helper-off association frame 0: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 0: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 0: the badge for m-11 covers a HUD control
+320x480 @ 150% helper-off association frame 1: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 1: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 1: the badge for m-11 covers a HUD control
+320x480 @ 150% helper-off association frame 2: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 2: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 2: the badge for m-11 covers a HUD control
+320x480 @ 150% helper-off association frame 3: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 3: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 3: the badge for m-11 covers a HUD control
+320x480 @ 150% helper-off association frame 4: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 4: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 4: the badge for m-11 covers a HUD control
+320x480 @ 150% helper-off association frame 5: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 5: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 5: the badge for m-11 covers a HUD control
+320x480 @ 150% helper-off association frame 6: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 6: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 6: the badge for m-11 covers a HUD control
+320x480 @ 150% helper-off association frame 7: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-off association frame 7: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-off association frame 7: the badge for m-11 covers a HUD control: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 150% helper-off association frame 0: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 0: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 0: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 1: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 1: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 1: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 2: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 2: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 2: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 3: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 3: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 3: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 4: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 4: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 4: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 5: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 5: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 5: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 6: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 6: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 6: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 7: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 7: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-off association frame 7: the badge for m-11 covers a HUD control",
++ ]
+
+ ❯ tests/games/magic-defense/views-association.test.ts:354:13
+    352|             failures,
+    353|             `each held missile links to one rail item by a shared mark…
+    354|           ).toEqual([]);
+       |             ^
+    355|         },
+    356|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/games/magic-defense/views-association.test.ts > marker association 320x480 @ 150% helper-on links each missile to one rail item
+AssertionError: each held missile links to one rail item by a shared marker at 320x480 @ 150% helper-on association — failures:
+320x480 @ 150% helper-on association frame 0: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 0: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-on association frame 1: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 1: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-on association frame 2: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 2: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-on association frame 3: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 3: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-on association frame 4: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 4: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-on association frame 5: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 5: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-on association frame 6: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 6: the badge for m-10 covers a HUD control
+320x480 @ 150% helper-on association frame 7: the badge for m-9 covers a HUD control
+320x480 @ 150% helper-on association frame 7: the badge for m-10 covers a HUD control: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 150% helper-on association frame 0: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 0: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 1: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 1: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 2: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 2: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 3: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 3: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 4: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 4: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 5: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 5: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 6: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 6: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 7: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% helper-on association frame 7: the badge for m-10 covers a HUD control",
++ ]
+
+ ❯ tests/games/magic-defense/views-association.test.ts:354:13
+    352|             failures,
+    353|             `each held missile links to one rail item by a shared mark…
+    354|           ).toEqual([]);
+       |             ^
+    355|         },
+    356|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scroll.test.ts > the active meaning stays visible at 320x480 with 150% text
+AssertionError: the active meaning stays visible whenever the active item changes at 320x480 @ 150% active — failures:
+320x480 @ 150% active sample 0: the active meaning (marker "2") clips 93 px of text into a 56 px box — the student cannot read "เศร้า…" without scrolling inside the item
+320x480 @ 150% active sample 1: the active meaning (marker "1") clips 155 px of text into a 56 px box — the student cannot read "การทำงานเป็นทีม…" without scrolling inside the item: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 150% active sample 0: the active meaning (marker \"2\") clips 93 px of text into a 56 px box — the student cannot read \"เศร้า…\" without scrolling inside the item",
++   "320x480 @ 150% active sample 1: the active meaning (marker \"1\") clips 155 px of text into a 56 px box — the student cannot read \"การทำงานเป็นทีม…\" without scrolling inside the item",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scroll.test.ts:338:5
+    336|     failures,
+    337|     `the active meaning stays visible whenever the active item changes…
+    338|   ).toEqual([]);
+       |     ^
+    339| }, 240_000);
+    340|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x480 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x480 @ 100% — failures:
+320x480 @ 100% frame 0: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 0: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 0: the badge for m-11 covers a HUD control
+320x480 @ 100% frame 1: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 1: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 1: the badge for m-11 covers a HUD control
+320x480 @ 100% frame 2: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 2: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 2: the badge for m-11 covers a HUD control
+320x480 @ 100% frame 3: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 3: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 3: the badge for m-11 covers a HUD control
+320x480 @ 100% frame 4: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 4: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 4: the badge for m-11 covers a HUD control
+320x480 @ 100% frame 5: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 5: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 5: the badge for m-11 covers a HUD control
+320x480 @ 100% frame 6: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 6: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 6: the badge for m-11 covers a HUD control
+320x480 @ 100% frame 7: the badge for m-9 covers a HUD control
+320x480 @ 100% frame 7: the badge for m-10 covers a HUD control
+320x480 @ 100% frame 7: the badge for m-11 covers a HUD control: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% frame 0: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 0: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 0: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% frame 1: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 1: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 1: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% frame 2: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 2: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 2: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% frame 3: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 3: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 3: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% frame 4: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 4: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 4: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% frame 5: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 5: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 5: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% frame 6: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 6: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 6: the badge for m-11 covers a HUD control",
++   "320x480 @ 100% frame 7: the badge for m-9 covers a HUD control",
++   "320x480 @ 100% frame 7: the badge for m-10 covers a HUD control",
++   "320x480 @ 100% frame 7: the badge for m-11 covers a HUD control",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:391:11
+    389|           `the reserved meaning rail holds the contract at ${viewport.…
+    390|             ` — failures:\n${failures.join('\n')}`,
+    391|         ).toEqual([]);
+       |           ^
+    392|       },
+    393|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x480 @ 125% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x480 @ 125% — failures:
+320x480 @ 125% frame 0: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 0: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 0: the badge for m-11 covers a HUD control
+320x480 @ 125% frame 1: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 1: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 1: the badge for m-11 covers a HUD control
+320x480 @ 125% frame 2: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 2: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 2: the badge for m-11 covers a HUD control
+320x480 @ 125% frame 3: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 3: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 3: the badge for m-11 covers a HUD control
+320x480 @ 125% frame 4: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 4: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 4: the badge for m-11 covers a HUD control
+320x480 @ 125% frame 5: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 5: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 5: the badge for m-11 covers a HUD control
+320x480 @ 125% frame 6: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 6: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 6: the badge for m-11 covers a HUD control
+320x480 @ 125% frame 7: the badge for m-9 covers a HUD control
+320x480 @ 125% frame 7: the badge for m-10 covers a HUD control
+320x480 @ 125% frame 7: the badge for m-11 covers a HUD control: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 125% frame 0: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 0: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 0: the badge for m-11 covers a HUD control",
++   "320x480 @ 125% frame 1: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 1: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 1: the badge for m-11 covers a HUD control",
++   "320x480 @ 125% frame 2: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 2: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 2: the badge for m-11 covers a HUD control",
++   "320x480 @ 125% frame 3: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 3: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 3: the badge for m-11 covers a HUD control",
++   "320x480 @ 125% frame 4: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 4: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 4: the badge for m-11 covers a HUD control",
++   "320x480 @ 125% frame 5: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 5: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 5: the badge for m-11 covers a HUD control",
++   "320x480 @ 125% frame 6: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 6: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 6: the badge for m-11 covers a HUD control",
++   "320x480 @ 125% frame 7: the badge for m-9 covers a HUD control",
++   "320x480 @ 125% frame 7: the badge for m-10 covers a HUD control",
++   "320x480 @ 125% frame 7: the badge for m-11 covers a HUD control",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:391:11
+    389|           `the reserved meaning rail holds the contract at ${viewport.…
+    390|             ` — failures:\n${failures.join('\n')}`,
+    391|         ).toEqual([]);
+       |           ^
+    392|       },
+    393|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x480 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x480 @ 150% — failures:
+320x480 @ 150% frame 0: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 0: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 0: the badge for m-11 covers a HUD control
+320x480 @ 150% frame 1: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 1: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 1: the badge for m-11 covers a HUD control
+320x480 @ 150% frame 2: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 2: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 2: the badge for m-11 covers a HUD control
+320x480 @ 150% frame 3: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 3: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 3: the badge for m-11 covers a HUD control
+320x480 @ 150% frame 4: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 4: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 4: the badge for m-11 covers a HUD control
+320x480 @ 150% frame 5: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 5: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 5: the badge for m-11 covers a HUD control
+320x480 @ 150% frame 6: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 6: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 6: the badge for m-11 covers a HUD control
+320x480 @ 150% frame 7: the badge for m-9 covers a HUD control
+320x480 @ 150% frame 7: the badge for m-10 covers a HUD control
+320x480 @ 150% frame 7: the badge for m-11 covers a HUD control: expected [ …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 150% frame 0: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 0: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 0: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% frame 1: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 1: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 1: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% frame 2: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 2: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 2: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% frame 3: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 3: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 3: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% frame 4: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 4: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 4: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% frame 5: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 5: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 5: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% frame 6: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 6: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 6: the badge for m-11 covers a HUD control",
++   "320x480 @ 150% frame 7: the badge for m-9 covers a HUD control",
++   "320x480 @ 150% frame 7: the badge for m-10 covers a HUD control",
++   "320x480 @ 150% frame 7: the badge for m-11 covers a HUD control",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:391:11
+    389|           `the reserved meaning rail holds the contract at ${viewport.…
+    390|             ` — failures:\n${failures.join('\n')}`,
+    391|         ).toEqual([]);
+       |           ^
+    392|       },
+    393|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  3 failed | 2 passed (5)
+      Tests  7 failed | 56 passed (63)
+   Start at  03:14:12
+   Duration  487.77s (tests 100%)
+

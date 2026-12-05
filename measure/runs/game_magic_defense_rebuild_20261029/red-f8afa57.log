@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: f8afa57aa8aa335ab981607505d0226e507c3431
+commits: 78b9d582, 929f49ee
+tests_run: targeted views-regress exit 1 (4 AssertionError failures, 14 passed); VIEW_TEST_COMMAND exit 1 (4 failed, 305 passed); wider tests/apk3d tests/games tests/old-browser tests/host exit 1 with only views-regress failing (4 failed, 2825 passed, 3 skipped); prettier test check exit 0 and plan check exit 1 with pre-existing drift; tsc exit 2 with 51 baseline diagnostics and 0 owned; scoped mid-red role gate exit 0 (PASS: mid-red gate passed)
+files_changed: tests/games/magic-defense/views-regress.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: closed the Red task with test commit 78b9d582 and command evidence; left the Green fix task [~]; recorded A-R9-2 shared canvas-only card alignment as not pinned in this round
+known_failures: A-R7-3/F18 unanswered portrait-landscape-portrait rotation has 0 CSS px adjacent gap; F18 1280x720 answers have 0 CSS px gap; A-R9-1 shutdown leaves one scale resize listener; F21 longest Thai tags intersect measured HUD or mage rectangles
+handoff: Green owns the fix with no src edit from this role. Recompute native answer geometry from the current FIT scale, preserve the same unanswered round and held missiles, keep 44 CSS px targets and 8 CSS px gaps, exclude Story/Sound/progress and projected mages from Thai tags, and remove both resize listeners at shutdown. The 305 pre-existing selected tests pass. A-R9-2 needs a separate shared Card2D layout regression. Raw logs are under measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57-*.log.
+dispositions: A-R7-3=FIX; F18=FIX; F21=FIX; A-R9-1=FIX; A-R9-2=DECLINE
+END_MEASURE_AGENT_RESULT

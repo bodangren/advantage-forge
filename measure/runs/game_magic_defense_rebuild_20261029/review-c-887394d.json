@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "887394d1830c02c3efbf8203e2b3249cdc586915",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "887394d1830c02c3efbf8203e2b3249cdc586915",
+  "audited_head_sha": "887394d1830c02c3efbf8203e2b3249cdc586915",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "F18 and F21 pass on the audited HEAD. The independent Chromium probes confirm the answer geometry, Thai label clearance, and host scroll fix. No blocking contract defect remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matches 887394d1830c02c3efbf8203e2b3249cdc586915 before and after the probes. The tracked working tree is clean. The phase diff includes both views, shared Card2D, pack contracts and assets. test-strategy.md:271 explicitly makes Review C applicable.",
+    "F18 resolved: the independent Chromium probe rotates unanswered w-look-for, active missile m-2, from 390x844 to 844x390 and back. Both answer IDs and DOM nodes stay identical, casts stay at 0, and the gap is 8.5 CSS px at each stage. Targets are 351x44, 175.5x44, and 351x44 CSS px respectively. All target rectangles fit inside the viewport. Fresh 1280x720 targets are 496.96875x63 CSS px with an 8.5 CSS px gap.",
+    "F21 resolved: independent live 3D geometry at 390x844, 844x390 and 1280x720 includes the exact longest Thai label, การทำงานเป็นทีม, and two projected mage rectangles at each size. The tag rectangles have zero intersections with the progress panel, castles, storm, Story, Sound, and every mage. At 390x844 the lowest mage bottom is 183.2827 and the label top is 193.578125 CSS px. At 844x390 those values are 141.237 and 151.5. At 1280x720 they are 273.8816 and 284.1875.",
+    "The independent 25 ms trace records 463, 1497 and 1663 scroll samples respectively at the three sizes. Each sample has app.scrollLeft=0, no document or app horizontal overflow, window.scrollX=0, and HUD bounds inside the viewport. The samples span auto casts and the next card slide-in.",
+    "The 2D control measurements are Sound 44x44, Storm 84x44, Story 44x44 CSS px. All 3D status control buttons meet 44x44 CSS px in the live geometry. With the story reader open, all five 2D buttons are disabled and the answer layer is inert. Both 3D answer buttons are disabled. Enter leaves the reader open and casts=0 in both views.",
+    "After reader close in 2D, two consecutive Enter presses on the wrong answer produce exactly one cast. The feedback shows small, incorrect with red rgb(251,231,226) and broken, correct with green rgb(223,243,228). The two buttons retain their 8.5 CSS px gap. The core marks only the wrong choice blocked and keeps the same word. The next-round probe sampling still sees the feedback interval; the durable feedback and retry tests cover the transition.",
+    "The independent 2D healthy page loads idle.png and cast.png with HTTP 200. Blocking all avatar sheet requests still gives a ready round. The healthy and fallback frames show the real avatar and neutral silhouette respectively. Monster Encounters 2D has zero native answer buttons; views-regress.test.ts:993-1062 guards default Card2D canvas-only behavior and its Magic Defense opt-in.",
+    "All 23 SHA-256 entries in views/SHA256-r11.txt match and all 23 frames were read. The settled 3D frames show the long Thai label below the mages and clear of the status controls. The offset frame shows a card in transition; the independent trace confirms that the host no longer scrolls. The QC result frames show the same 92% and +11 XP contract on both routes.",
+    "Independent Phase 2 tests pass 14 files and 309 tests. views-regress.test.ts:1151-1243 checks same-round rotation, viewport, target size and gap, including desktop. The F21 test at :1662 checks measured status and mage exclusions. Green records six passing QC runs and 2829 passing wider tests with 3 skipped in green-baaab1e3.log.",
+    "No endpoint or network route changes in the phase diff. The renderer flow reaches the same host results contract in the QC frames. The debt items UX F4-F7, A-R7-4 to A-R7-6, and shared HUD overflow for other games do not produce a blocking result in these checks. No implementation, plan, or tests changed during this audit.",
+    "The inline Chromium probes ran through the heavy runner. Initial locator and actor collection errors were corrected. The successful runs had no page errors. Each probe closed the browser and Vite server in a finally block.",
+    "The review-c role gate exits 1: FAIL: current phase still has 1 non-deferred incomplete tasks. plan.md:1050 identifies the PM report task. The orchestrator owns that task after review and acceptance. The gate has no audit payload error."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506..HEAD; git diff f8afa57..HEAD -- src",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0, 309 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node --input-type=module -e \"$PROBE\"' (independent inline Chromium probes, Vite ports 5711-5715; final 2D and 3D probes exit 0; rotation samples precede an initial selector error)",
+    "cd measure/runs/game_magic_defense_rebuild_20261029/views && sha256sum -c SHA256-r11.txt (23 OK)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 887394d1830c02c3efbf8203e2b3249cdc586915 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-887394d.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-887394d.log (exit 1; PM report task remains incomplete)"
+  ],
+  "changed_files": ["measure/runs/game_magic_defense_rebuild_20261029/review-c-887394d.json", "measure/runs/game_magic_defense_rebuild_20261029/review-c-887394d.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The live rotation, desktop, projected mage, status exclusion, scroll, keyboard and pause measurements pass."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-regress.test.ts:1151-1243 and :1662 assert the routed geometry contracts; the live slide-in check is separate."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff f8afa57..HEAD -- src tests lists the three remediation source files and the regression tests only."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent Chromium measurements, 309 passing tests, and 23 verified frame hashes support the verdict."}
+  ]
+}

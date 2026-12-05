@@ -1,0 +1,31 @@
+Mid-red log: pin the live 2D answer geometry (A-R24-2D-ANSWER-GEOMETRY).
+Role base 17f7297ffbfa79117c07d7e60c57f7c243d07e85; phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+Committed Red tests in md-views: 88d3ab4f (explicit paths only: views-live-2d-answer-geometry.test.ts, plan.md, metadata.json). No src changed; git show --stat lists no src path. The Phase 1 core stays unchanged.
+
+Pin (tests only, real 2D view in Playwright with the committed browser-teardown helper): the test captures the live Card2D instance, maps each drawn chip through the live canvas rect and the live rendering size with separate X/Y scales, and checks chips inside the live canvas with 0 px rail/item overlap, native buttons centred on their own chips with >= 70% overlap of the smaller area and no button overlap and >= 44 CSS px targets, no button over any rail item or the active meaning, and canvas CSS aspect equal to the rendering aspect within 1%. Two its cover the crowded longest prompt through 390x844 (fresh) -> 844x390 -> 1280x720, plus fresh 320x568, fresh 844x390, fresh 1280x720, and 320x568 -> 844x390.
+
+Failing-first proof in a clean worktree at the role base (/tmp/opencode/md-answer-red, only the new test overlaid, worktree removed afterwards): exit 1, Test Files 1 failed (1), Tests 2 failed (2), both AssertionError, no TypeError/timeout/collection error.
+
+RED_TEST_COMMAND in this tree: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-answer-geometry.test.ts --maxWorkers=1'. Exit 1, Test Files 1 failed (1), Tests 2 failed (2). 2 AssertionError occurrences, zero TypeError/timeout/collection lines. Fresh 320x568 and fresh 1280x720 pass as guards. Raw log: measure/runs/game_magic_defense_rebuild_20261029/red-answer-geometry-shared.log (not committed).
+
+Failing cases: fresh 390x844 (aspect drift 7.58%, buttons 0% on chips, centres outside chips); 390x844 -> 844x390 (aspect drift 332.82%, drawn answer 1 overlaps the rail by 5810.4 CSS px^2, buttons 0-26.5% on chips); 844x390 -> 1280x720 (aspect drift 255.56%, drawn answer 1 overlaps the rail by 15462.1 CSS px^2, buttons 0-54.2% on chips); fresh 844x390 (aspect drift 4.09%); 320x568 -> 844x390 (aspect drift 284.13%, drawn answer 1 overlaps the rail by 6390.0 CSS px^2, buttons 0-31.8% on chips).
+
+Prettier exit 0 on the new test file. Type check exit 2 with the 51-error Red baseline and 0 owned diagnostics in src/games/magic-defense/ or tests/games/magic-defense/. Raw log: measure/runs/game_magic_defense_rebuild_20261029/red-answer-geometry-tsc.log (not committed).
+
+Dirty-path classification at role base: no modified tracked file; untracked measure/runs/* logs are generated/ignorable; demo/measure/ is unrelated user work and is preserved untouched.
+
+Plan updates: the Late finding A-R24-2D-ANSWER-GEOMETRY one-fix-round line under Phase 2; the metadata escalation now ends with " ; last bounded round for the 2D answer geometry (A-R24-2D-ANSWER-GEOMETRY), 2026-11-30"; a Green [~] task "Resize the Phaser scale to the layout rect so drawn answers and native buttons share one coordinate space, with no non-uniform stretch (A-R24-2D-ANSWER-GEOMETRY)"; the PM-report task stays [ ].
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+commits: 88d3ab4f
+tests_run: RED_TEST_COMMAND exit 1 (Test Files 1 failed, Tests 2 failed, all AssertionError); pristine-worktree proof exit 1 (same counts, AssertionError only); prettier exit 0; tsc exit 2 baseline 51 with 0 owned
+files_changed: tests/games/magic-defense/views-live-2d-answer-geometry.test.ts, measure/tracks/game_magic_defense_rebuild_20261029/plan.md, measure/tracks/game_magic_defense_rebuild_20261029/metadata.json
+plan_updates: Late finding one-fix-round line, Green resize-scale task as [~], metadata escalation suffix, and this Red evidence under the Green task; PM-report task stays [ ]
+known_failures: views-live-2d-answer-geometry.test.ts 2 failed (fresh 390x844 drift 7.58% with detached buttons; 390x844->844x390 drift 332.82% with 5810.4 px^2 rail overlap; 844x390->1280x720 drift 255.56% with 15462.1 px^2 rail overlap; fresh 844x390 drift 4.09%; 320x568->844x390 drift 284.13% with 6390.0 px^2 rail overlap — all AssertionError)
+handoff: Green resizes the Phaser scale to the layout rect so drawn answers and native buttons share one coordinate space, with no non-uniform stretch (A-R24-2D-ANSWER-GEOMETRY); keep every committed Red test unchanged; the Phase 1 core stays unchanged; the PM-report task stays [ ]; no further Red or Green round follows this fix — any new finding goes to tech debt, and if this round fails the 2D view narrows to portrait plus the cover below 380 px high
+END_MEASURE_AGENT_RESULT

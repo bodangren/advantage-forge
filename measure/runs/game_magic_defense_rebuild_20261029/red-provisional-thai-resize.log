@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: e912decac4488c00944ae5ff98d8c6b618b31ee3
+phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+audited_head_sha: provisional (pre-commit)
+commits: none yet (provisional)
+tests_run: targeted views-thai-resize.test.ts exit 1 (Tests 3 failed (3), every failure AssertionError, no TypeError or collection error); VIEW_TEST_COMMAND running; prettier --check on the new test exit 0; tsc exit 2 with 51 total diagnostics and 0 owned
+files_changed: tests/games/magic-defense/views-thai-resize.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: added [~] Green task Re-place the Thai HUD tags after every resize and rotation so they stay inside the viewport; PM-report task stays [ ]
+known_failures: live resize 360x640 -> 390x844 tag box 252.50..348.50 vs fresh 10.00..169.00 (stale placement); seed 7 rotation back to 390x844 tag at -20.25..138.75 (offscreen left edge); resize storm ending at 390x844 tag at -20.25..138.75 (offscreen left edge)
+handoff: Green re-places the Thai HUD tags after every resize and rotation in src/games/magic-defense/view/hud.ts so every tag stays inside the viewport and matches the fresh-mount placement; the pin never asserts the fix shape. Mid-red role gate to follow after the VIEW run and commit.
+END_MEASURE_AGENT_RESULT
+Provisional Red log for the Thai resize round (DEBT-R10-THAI-RESIZE, FR-10).
+Role base e912decac4488c00944ae5ff98d8c6b618b31ee3 resolves; phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506 resolves.
+The new test file uses the real 3D HUD in Playwright with the deterministic seed 7
+sequence (raw random value 14, Helper off, pip-and-the-red-car, eight correct casts).
+Case 1 (live resize 360x640 -> 390x844) fails on the stale box: 252.50..348.50 vs
+fresh 10.00..169.00. Case 2 (Review A repro: eight correct casts, Helper off, then
+390x844 -> 844x390 -> 390x844 with a 1500 ms settle) fails on the offscreen tag at
+x=-20.25..138.75. Case 3 (resize storm of 6 sizes ending 360x640 -> 390x844) fails on
+the same offscreen tag at x=-20.25..138.75. Every failure is an AssertionError.
+No TypeError, timeout, or collection error occurred.

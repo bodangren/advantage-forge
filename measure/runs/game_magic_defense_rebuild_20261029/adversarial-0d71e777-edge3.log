@@ -1,0 +1,62 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: 'apk3d-turn', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 480 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 479 479 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 568 320 cover true { focus: '', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: '', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":437.053125,"right":155.75,"bottom":479.053125},{"left":164.25,"top":437.053125,"right":296,"bottom":479.053125},{"left":24,"top":489.553125,"right":155.75,"bottom":531.553125}],"buttons":[{"left":24,"top":436.046875,"right":155.75,"bottom":480.046875},{"left":164.25,"top":436.046875,"right":296,"bottom":480.046875},{"left":24,"top":488.546875,"right":155.75,"bottom":532.546875}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":437.053125,"right":155.75,"bottom":479.053125},{"left":164.25,"top":437.053125,"right":296,"bottom":479.053125},{"left":24,"top":489.553125,"right":155.75,"bottom":531.553125}],"buttons":[{"left":24,"top":436.046875,"right":155.75,"bottom":480.046875},{"left":164.25,"top":436.046875,"right":296,"bottom":480.046875},{"left":24,"top":488.546875,"right":155.75,"bottom":532.546875}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: 'apk3d-turn', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 2 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":454,"right":155.75,"bottom":496},{"left":164.25,"top":454,"right":296,"bottom":496},{"left":24,"top":506.5,"right":155.75,"bottom":548.5}],"buttons":[{"left":24,"top":453,"right":155.75,"bottom":497},{"left":164.25,"top":453,"right":296,"bottom":497},{"left":24,"top":505.5,"right":155.75,"bottom":549.5}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 390 844 cover false { focus: '', enabled: 2 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: 'apk2d-answer right', enabled: 2 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: 'apk3d-turn', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":454,"right":155.75,"bottom":496},{"left":164.25,"top":454,"right":296,"bottom":496},{"left":24,"top":506.5,"right":155.75,"bottom":548.5}],"buttons":[{"left":24,"top":453,"right":155.75,"bottom":497},{"left":164.25,"top":453,"right":296,"bottom":497},{"left":24,"top":505.5,"right":155.75,"bottom":549.5}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+ ✓ tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast 28782ms
+ ↓ tests/games/magic-defense/views-adversarial-r26.test.ts > keeps a non-Magic Defense Card2D game on the canvas answer path
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  14:37:50
+   Duration  30.58s (tests 96%, transform 3%, import 1%)
+

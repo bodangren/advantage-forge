@@ -1,0 +1,25 @@
+
+- []
++ [
++   ".apk3d-layer { overflow: hidden; }",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1890:84
+    1888|       }
+    1889|     }
+    1890|     expect(matched, 'no stylesheet rule gives a foreign .apk3d-layer a…
+       |                                                                                    ^
+    1891|   });
+    1892| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  4 failed | 309 passed (313)
+   Start at  00:00:41
+   Duration  5.82s (tests 62%, import 30%, transform 7%, worker 1%)
+
+    Isolate  14 workers spawned · ~72ms startup each (spawn + environment, per file)
+             at least ~937ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "audited_head_sha": "0d71e7773e8192fad4994a7566f6ef3eb858fff8",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Both r26 blockers are fixed. The independent Chromium probes confirm the cover, preserved round state, live answer reflow, and playable guards.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-R26-PAPER-WIDE [Nit] review-c: Tech debt only. The long prompt extends beyond the paper on the 320x568 and wide Green frames. The prior 917ee92f 320x568 frame shows the same text clipping. Retain the paper content reflow debt.",
+    "C-R26-3D-DARK [Nit] review-c: Tech debt only. Retain the existing 3D dark-rectangle frame finding. This 2D review did not reproduce it independently.",
+    "C-R26-2D-BAND [Nit] review-c: Tech debt only. The Green 1024x768 frame shows a dark baked-background band behind the rail. Do not route to Green.",
+    "C-R26-WIDE-SCENE-MEASURE [Nit] review-c: Tech debt only. The wide guard in views-live-2d-narrowing.test.ts:664-675 measures the full canvas height, not the left scene rectangle. The crowded fresh 1280x720 sample has the same paper top and mage height as the prior accepted guard. Distinguish the painted scene from the full canvas in a future layout review."
+  ],
+  "evidence": [
+    "git rev-parse HEAD before and after the browser checks confirms 0d71e7773e8192fad4994a7566f6ef3eb858fff8. The exact phase diff includes src/apk3d/view2d/card2d.ts, src/games/magic-defense/view2d/game.ts and turn-cover.ts. test-strategy.md:271 explicitly requires Review C.",
+    "git diff f58dff1e HEAD changes the four implementation paths and the plan only. No committed Red test or Phase 1 core file changes in this range. The phase diff has no Phase 1 core changes.",
+    "sha256sum -c SHA256-green-r26.txt: all six frames OK. All six frames were read before or during the review. The cover frames show the instruction over the entire viewport.",
+    "C-R26-LANDSCAPE FIX verified. A real Chromium touch page reaches the longest tripled Thai prompt after nine correct casts with seed 7 and Helper off. At 844x390, 932x430 and 568x320, the cover fills the viewport and exposes the dialog name Rotate your device to continue. Each size has zero enabled answers and controls, rail pointer-events none, zero game focus stops in 18 Tabs, and no state change after a tap. The full round and three held missile objects remain identical after resume at 390x844.",
+    "A fresh 844x390 launch also shows the named cover with zero enabled answers and controls. After portrait resume, the probe casts nine correct answers to reach the longest prompt.",
+    "C-R26-LIVE-PORTRAIT FIX verified. The direct 390x844 to 320x568 resize at 150% rail text yields three drawn chips inside the canvas. Second chip x=164.25..296 rather than the former x=199.25..366. All native targets are 131.75x44 CSS px, with 100% smaller-area overlap, zero center offset and 0 px² native pair overlap. Scene share 58.63%, mages 34.71 px, Thai 27 px. The round and three held missiles stay unchanged.",
+    "The 390x844 to 844x390 cover to 320x568 chain keeps the same round and held missiles. On return, each chip is inside the canvas, each target is 131.75x44, overlap is 100%, center offset <=0.004 px and native pair overlap is 0 px². Scene share 57.88%, mages 28.07 px, Thai 27 px.",
+    "Fresh 390x844: three enabled answers, 166.75x44 targets, 100% overlap, zero offset, pair and rail overlap. Scene share 88.95%, mages 98.08 px, Thai 18 px. Fresh 320x568 at 150%: three enabled answers, 131.75x44 targets, 100% overlap, zero offset, pair and rail overlap. Scene share 58.63%, mages 34.71 px, Thai 27 px.",
+    "Fresh 1024x768 and 1280x720: three enabled answers each, no cover, 100% overlap, zero offset, pair and rail overlap. Minimum targets 106.75x44; mages 95.57 and 83.14 px respectively; Thai 18 px. The canvas equals the viewport, with no aspect drift. The wide guard measures canvas height/free height as 106.96% and 107.46%, respectively; minimum is 55%. The left scene height divided by viewport-minus-HUD is 51.39% and 47.91% for this crowded prompt. The 1280x720 mage height matches the previous accepted guard.",
+    "All six playable samples use equal CSS/rendering/buffer dimensions, scales 1/1, zero answer/rail overlap and zero mage/paper overlap. Each fresh mount advances nine rounds through native answer clicks.",
+    "The first probe's offsetTop-based scroll check gave false negatives. A separate real browser probe used scrollIntoView on each item and measured the visible item height. At 390x844 all three items are fully visible after scroll (42/26/26 px). At 320x568 @150% all three are fully visible (87/33/60 px). Text scrollHeight equals clientHeight for each item. A subsequent correct cast advances the round.",
+    "Both browser probes exit 0 with zero page errors. All five pages explicitly unmount, pause Stage3D, and verify renderer=null, paused=true, hook=false, canvas=false before close. Browser and Vite close in finally.",
+    "The r26 Red test has failing-first evidence in plan.md:1614-1617 and Green reports all three cases pass in green-r26-narrowing.log. This review uses independent browser probes, not a new durable test.",
+    "Final git status --short --untracked-files=no is empty. The final ps check finds no owned browser or Vite process. The other Chrome processes belong to unrelated quest-build and lending-desk work.",
+    "Role gate exit 1: FAIL: current phase still has 1 non-deferred incomplete tasks. plan.md:1641 identifies the open PM-report task. The gate reports no audit artifact or finding failure."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506 HEAD; git diff f58dff1e HEAD -- src; git diff --name-only f58dff1e HEAD -- tests src/games/magic-defense/core (exit 0)",
+    "cd measure/runs/game_magic_defense_rebuild_20261029/views && sha256sum -c SHA256-green-r26.txt (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node --input-type=module -e <inline independent Chromium cover/reflow and four fresh mounts probe>' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node --input-type=module -e <inline fresh landscape and scrollIntoView probe>' (exit 0)",
+    "git rev-parse HEAD; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506 HEAD -- src/games/magic-defense/core; git status --short --untracked-files=no; ps -eo pid,ppid,args (exit 0)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-0d71e777.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-0d71e777.log (exit 1, open PM-report task)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0d71e777.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0d71e777.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Six live playable samples have centered answers and zero pair overlap, and all three cover sizes preserve state."},
+    {"axis": "test_meaning", "score": 4, "evidence": "views-live-2d-narrowing.test.ts has two failing-first cases and one passing guard; the wide scene oracle measures the full canvas."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff f58dff1e HEAD lists four source paths and the plan, with no Red test or Phase 1 core changes."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Two sequential Chromium probes return live geometry, accessibility snapshots, state equality, scroll reachability and verified teardown."}
+  ]
+}

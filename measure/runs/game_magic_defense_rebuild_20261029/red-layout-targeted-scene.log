@@ -1,0 +1,36 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts (4 tests | 1 failed) 204053ms
+   × scene share two crowded keeps the scene and drops badges 26775ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scene.test.ts > scene share two crowded keeps the scene and drops badges
+AssertionError: the scene keeps its share and badges drop on removal (two crowded) — failures:
+320x568 @ 150% phaser crowded Helper off: the scene keeps 43.1% of the free height (scene 154.0 px of 357.4 px free), below the 55% floor — the rail takes most of the free height: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% phaser crowded Helper off: the scene keeps 43.1% of the free height (scene 154.0 px of 357.4 px free), below the 55% floor — the rail takes most of the free height",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts:977:5
+    975|     failures,
+    976|     `the scene keeps its share and badges drop on removal (two crowded…
+    977|   ).toEqual([]);
+       |     ^
+    978| }, 240_000);
+    979|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  01:04:30
+   Duration  204.49s (tests 100%)
+

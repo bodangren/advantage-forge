@@ -1,0 +1,13 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  181 passed | 1 skipped (182)
+      Tests  2829 passed | 3 skipped (2832)
+   Start at  20:59:40
+   Duration  50.59s (tests 52%, import 42%, transform 5%, worker 2%)
+
+     Import  768 modules were evaluated 973 times · 14.69s total, 42% of tracked time
+             ~3.10s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

@@ -1,0 +1,31 @@
+MID-RED RESULT, helper-tightening retry (unblocks Green r17)
+role: measure-mid-red
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+role_base_sha: 38976fdd9917d9546272c50269998dffac43c2d8 (parent round)
+phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+commit: 211f7a4a (2 files, no src: rail-frame-check.ts + plan.md note)
+src untouched: game.ts, hud.ts, meaning-rail.ts, magic-defense.css stay
+uncommitted (Green ses_ddd718f42ffeAnGfnOGOFW1quc); never stashed/reverted/edited/staged/committed by this role
+change: checkRailFrame now reports (1) empty keep-outs with heldCount>0 and
+(2) badge<->item parity both ways (extra badge; item without exactly one badge)
+
+(1) shared tree, unit file: 3 passed (3) — Green r17 unblocked
+(2) temp worktree at 5bc69c89 + fixed helper (old src): tag-contract 18
+passed (18) — no invented failures on valid live samples; Red state
+preserved by the scroll/2D pins (not imported by the helper; r1 pristine
+proof had them failing: scroll 66->0, badges 0)
+(3) shared tree (Green's code): tag-contract 18 + unit 3 = 21 passed (21) — PASS
+prettier: helper passes; plan.md keeps pre-existing drift
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 211f7a4a
+tests_run: unit 3/3 (shared); tag-contract 18/18 (old-src worktree + fixed helper); tag-contract 18/18 + unit 3/3 (shared, Green code)
+files_changed: tests/games/magic-defense/rail-frame-check.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: new [x] helper-tightening task with proofs; Green task still [~]; PM-report [ ]
+known_failures: none remaining in this retry (unit pins now pass by strengthened helper; scroll/2D pins stand as Green gates)
+handoff: Green r17 proceeds; C-R16-3 frame hashes last; PM-report stays open
+END_MEASURE_AGENT_RESULT

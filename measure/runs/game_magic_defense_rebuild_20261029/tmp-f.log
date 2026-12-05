@@ -1,0 +1,34 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-regress.test.ts (19 tests | 1 failed | 18 skipped) 364ms
+   ❯ F19: native feedback stays synchronized with the card (4)
+     × native buttons stay inside the viewport after feedback 363ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F19: native feedback stays synchronized with the card > native buttons stay inside the viewport after feedback
+AssertionError: feedback keeps buttons inside 390x844 (got 244,8,212,44): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1084:11
+    1082|           left >= 0 && top >= 0 && left + width <= 390 && top + height…
+    1083|           `feedback keeps buttons inside 390x844 (got ${left},${top},$…
+    1084|         ).toBe(true);
+       |           ^
+    1085|       }
+    1086|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  15:20:48
+   Duration  628ms (tests 67%, import 23%, transform 10%, worker 1%)
+

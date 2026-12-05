@@ -1,0 +1,698 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts (3 tests | 3 failed) 186101ms
+   × live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount 91243ms
+   × seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap 46746ms
+   × resize storm across five sizes ends with the rail equal to the fresh mount 47891ms
+ ❯ tests/games/magic-defense/views-tray.test.ts (22 tests | 4 failed) 153337ms
+   × crowded rail 844x390 @ 100% helper-off keeps every meaning clear 3135ms
+   × crowded rail 844x390 @ 150% helper-off keeps every meaning clear 3035ms
+   × crowded rail 1280x720 @ 100% helper-off keeps every meaning clear 3046ms
+   × crowded rail 1280x720 @ 150% helper-off keeps every meaning clear 3093ms
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (19 tests | 11 failed) 108717ms
+   × meaning rail 844x390 @ 100% holds every held meaning 2409ms
+   × meaning rail 844x390 @ 150% holds every held meaning 2379ms
+   × meaning rail 1280x720 @ 100% holds every held meaning 2405ms
+   × meaning rail 1280x720 @ 150% holds every held meaning 2427ms
+   × turn cover 480x320 @ 100% (compact landscape is out of play) 4832ms
+   × turn cover 480x320 @ 150% (compact landscape is out of play) 4769ms
+   × turn cover 568x320 @ 100% (compact landscape is out of play) 4836ms
+   × turn cover 568x320 @ 125% (compact landscape is out of play) 4781ms
+   × turn cover 568x320 @ 150% (compact landscape is out of play) 5416ms
+   × turn cover 640x360 @ 100% (compact landscape is out of play) 4802ms
+   × turn cover 640x360 @ 150% (compact landscape is out of play) 4835ms
+ ❯ tests/games/magic-defense/views-regress.test.ts (22 tests | 2 failed) 2453ms
+   ❯ F20: projected mage rectangles and measured Thai tags stay disjoint (1)
+     × the longest Thai label clears every mage at all three viewports and measured sizes 902ms
+   ❯ F21: projected Thai tags clear HUD controls, progress, and mages (1)
+     × the longest Thai label clears every HUD and mage rectangle at all three viewports 867ms
+ ❯ tests/games/magic-defense/views-adversarial.test.ts (16 tests | 1 failed) 49ms
+   ❯ UX F3: long Thai labels wrap without mid-word breaks and clear the mage (3)
+     × held tags never break mid-word 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial.test.ts > UX F3: long Thai labels wrap without mid-word breaks and clear the mage > held tags never break mid-word
+AssertionError: Thai labels wrap at word boundaries or size up front: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-adversarial.test.ts:764:98
+    762|       /Intl\.Segmenter|segment\(|<wbr|\\u200b|wordBreak/i.test(game3d …
+    763|       /min-width\s*:\s*\d+px/i.test(tagBlock);
+    764|     expect(!arbitraryBreak || segmented, 'Thai labels wrap at word bou…
+       |                                                                                                  ^
+    765|   });
+    766|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+AssertionError: no displayed Thai tag intersects a projected mage rectangle: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 size=1 tag={\"x\":2,\"y\":124.4,\"left\":2,\"top\":124.4,\"width\":48,\"height\":36,\"right\":50,\"bottom\":160.4} mage0={\"x\":48.51460321598445,\"y\":88.44306791339434,\"left\":48.51460321598445,\"top\":88.44306791339434,\"width\":103.05979225699737,\"height\":140.3676457319417,\"right\":151.57439547298182,\"bottom\":228.81071364533605}",
++   "1280x720 size=1 tag={\"x\":666.8000000000001,\"y\":124.4,\"left\":666.8000000000001,\"top\":124.4,\"width\":48,\"height\":36,\"right\":714.8000000000001,\"bottom\":160.4} mage1={\"x\":570.539294549494,\"y\":88.21140599786672,\"left\":570.539294549494,\"top\":88.21140599786672,\"width\":104.70075099960809,\"height\":140.52256259788743,\"right\":675.2400455491021,\"bottom\":228.73396859575416}",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1660:87
+    1658|       }
+    1659|     }
+    1660|     expect(collisions, 'no displayed Thai tag intersects a projected m…
+       |                                                                                       ^
+    1661|   }, 30000);
+    1662| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F21: projected Thai tags clear HUD controls, progress, and mages > the longest Thai label clears every HUD and mage rectangle at all three viewports
+AssertionError: no displayed Thai tag intersects a HUD or mage rectangle: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 size=1 tag={\"x\":2,\"y\":124.4,\"left\":2,\"top\":124.4,\"width\":48,\"height\":36,\"right\":50,\"bottom\":160.4} mage0={\"x\":48.51460321598445,\"y\":88.44306791339434,\"left\":48.51460321598445,\"top\":88.44306791339434,\"width\":103.05979225699737,\"height\":140.3676457319417,\"right\":151.57439547298182,\"bottom\":228.81071364533605}",
++   "1280x720 size=1 tag={\"x\":666.8000000000001,\"y\":124.4,\"left\":666.8000000000001,\"top\":124.4,\"width\":48,\"height\":36,\"right\":714.8000000000001,\"bottom\":160.4} mage1={\"x\":570.539294549494,\"y\":88.21140599786672,\"left\":570.539294549494,\"top\":88.21140599786672,\"width\":104.70075099960809,\"height\":140.52256259788743,\"right\":675.2400455491021,\"bottom\":228.73396859575416}",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1746:84
+    1744|       }
+    1745|     }
+    1746|     expect(collisions, 'no displayed Thai tag intersects a HUD or mage…
+       |                                                                                    ^
+    1747|   }, 30000);
+    1748| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 844x390 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 844x390 @ 100% — failures:
+844x390 @ 100% frame 0 marker "3" covers the spell instruction
+844x390 @ 100% frame 1 marker "3" covers the spell instruction
+844x390 @ 100% frame 2 marker "3" covers the spell instruction
+844x390 @ 100% frame 3 marker "3" covers the spell instruction
+844x390 @ 100% frame 4 marker "3" covers the spell instruction
+844x390 @ 100% frame 5 marker "3" covers the spell instruction
+844x390 @ 100% frame 6 marker "3" covers the spell instruction
+844x390 @ 100% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 844x390 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 844x390 @ 150% — failures:
+844x390 @ 150% frame 0 marker "3" covers the spell instruction
+844x390 @ 150% frame 1 marker "3" covers the spell instruction
+844x390 @ 150% frame 2 marker "3" covers the spell instruction
+844x390 @ 150% frame 3 marker "3" covers the spell instruction
+844x390 @ 150% frame 4 marker "3" covers the spell instruction
+844x390 @ 150% frame 5 marker "3" covers the spell instruction
+844x390 @ 150% frame 6 marker "3" covers the spell instruction
+844x390 @ 150% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "844x390 @ 150% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 1280x720 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 1280x720 @ 100% — failures:
+1280x720 @ 100% frame 0 marker "3" covers the spell instruction
+1280x720 @ 100% frame 1 marker "3" covers the spell instruction
+1280x720 @ 100% frame 2 marker "3" covers the spell instruction
+1280x720 @ 100% frame 3 marker "3" covers the spell instruction
+1280x720 @ 100% frame 4 marker "3" covers the spell instruction
+1280x720 @ 100% frame 5 marker "3" covers the spell instruction
+1280x720 @ 100% frame 6 marker "3" covers the spell instruction
+1280x720 @ 100% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 1280x720 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 1280x720 @ 150% — failures:
+1280x720 @ 150% frame 0 marker "3" covers the spell instruction
+1280x720 @ 150% frame 1 marker "3" covers the spell instruction
+1280x720 @ 150% frame 2 marker "3" covers the spell instruction
+1280x720 @ 150% frame 3 marker "3" covers the spell instruction
+1280x720 @ 150% frame 4 marker "3" covers the spell instruction
+1280x720 @ 150% frame 5 marker "3" covers the spell instruction
+1280x720 @ 150% frame 6 marker "3" covers the spell instruction
+1280x720 @ 150% frame 7 marker "3" covers the spell instruction: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "1280x720 @ 150% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 100% — failures:
+480x320 @ 100%: rail item 0 at -217.0,103.5 is not covered (hit ?)
+480x320 @ 100%: rail item 2 at 707.0,103.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100%: rail item 0 at -217.0,103.5 is not covered (hit ?)",
++   "480x320 @ 100%: rail item 2 at 707.0,103.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 150% — failures:
+480x320 @ 150%: rail item 0 at -217.0,104.5 is not covered (hit ?)
+480x320 @ 150%: rail item 2 at 707.0,104.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 150%: rail item 0 at -217.0,104.5 is not covered (hit ?)",
++   "480x320 @ 150%: rail item 2 at 707.0,104.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 100% — failures:
+568x320 @ 100%: rail item 0 at -261.0,108.0 is not covered (hit ?)
+568x320 @ 100%: rail item 2 at 839.0,108.0 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 100%: rail item 0 at -261.0,108.0 is not covered (hit ?)",
++   "568x320 @ 100%: rail item 2 at 839.0,108.0 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 125% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 125% — failures:
+568x320 @ 125%: rail item 0 at -261.0,106.8 is not covered (hit ?)
+568x320 @ 125%: rail item 2 at 839.0,106.8 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 125%: rail item 0 at -261.0,106.8 is not covered (hit ?)",
++   "568x320 @ 125%: rail item 2 at 839.0,106.8 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 150% — failures:
+568x320 @ 150%: rail item 0 at -261.0,104.5 is not covered (hit ?)
+568x320 @ 150%: rail item 2 at 839.0,104.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 150%: rail item 0 at -261.0,104.5 is not covered (hit ?)",
++   "568x320 @ 150%: rail item 2 at 839.0,104.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 100% — failures:
+640x360 @ 100%: rail item 0 at -297.0,125.0 is not covered (hit ?)
+640x360 @ 100%: rail item 2 at 947.0,125.0 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 100%: rail item 0 at -297.0,125.0 is not covered (hit ?)",
++   "640x360 @ 100%: rail item 2 at 947.0,125.0 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 150% — failures:
+640x360 @ 150%: rail item 0 at -297.0,121.5 is not covered (hit ?)
+640x360 @ 150%: rail item 2 at 947.0,121.5 is not covered (hit ?): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 150%: rail item 0 at -297.0,121.5 is not covered (hit ?)",
++   "640x360 @ 150%: rail item 2 at 947.0,121.5 is not covered (hit ?)",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount
+AssertionError: rail item stays inside the left edge after live resize 360x640 -> 390x844: 1: expected -356 to be greater than or equal to 0
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:184:8
+    182|     expect
+    183|       .soft(item.left, `rail item stays inside the left edge after ${c…
+    184|       .toBeGreaterThanOrEqual(0);
+       |        ^
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:235:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount
+AssertionError: rail item stays inside the right edge after live resize 360x640 -> 390x844: 3: expected 756 to be less than or equal to 390
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:187:8
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+    187|       .toBeLessThanOrEqual(width);
+       |        ^
+    188|   }
+    189|   const failed = items.filter((item) => item.left < 0 || item.right > …
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:235:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount
+AssertionError: every rail item is fully inside the viewport after live resize 360x640 -> 390x844, offscreen: 1@-356.00..12.00; 3@388.00..756.00: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:195:5
+    193|       .map((item) => `${item.marker}@${item.left.toFixed(2)}..${item.r…
+    194|       .join('; ')}`,
+    195|   ).toBe(0);
+       |     ^
+    196| }
+    197|
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:235:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap
+AssertionError: rail item stays inside the left edge after rotation back to 390x844: 1: expected -356 to be greater than or equal to 0
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:184:8
+    182|     expect
+    183|       .soft(item.left, `rail item stays inside the left edge after ${c…
+    184|       .toBeGreaterThanOrEqual(0);
+       |        ^
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:268:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap
+AssertionError: rail item stays inside the right edge after rotation back to 390x844: 3: expected 756 to be less than or equal to 390
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:187:8
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+    187|       .toBeLessThanOrEqual(width);
+       |        ^
+    188|   }
+    189|   const failed = items.filter((item) => item.left < 0 || item.right > …
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:268:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap
+AssertionError: every rail item is fully inside the viewport after rotation back to 390x844, offscreen: 1@-356.00..12.00; 3@388.00..756.00: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:195:5
+    193|       .map((item) => `${item.marker}@${item.left.toFixed(2)}..${item.r…
+    194|       .join('; ')}`,
+    195|   ).toBe(0);
+       |     ^
+    196| }
+    197|
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:268:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > resize storm across five sizes ends with the rail equal to the fresh mount
+AssertionError: rail item stays inside the left edge after resize storm ending at 390x844: 1: expected -356 to be greater than or equal to 0
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:184:8
+    182|     expect
+    183|       .soft(item.left, `rail item stays inside the left edge after ${c…
+    184|       .toBeGreaterThanOrEqual(0);
+       |        ^
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:306:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > resize storm across five sizes ends with the rail equal to the fresh mount
+AssertionError: rail item stays inside the right edge after resize storm ending at 390x844: 3: expected 756 to be less than or equal to 390
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:187:8
+    185|     expect
+    186|       .soft(item.right, `rail item stays inside the right edge after $…
+    187|       .toBeLessThanOrEqual(width);
+       |        ^
+    188|   }
+    189|   const failed = items.filter((item) => item.left < 0 || item.right > …
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:306:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+
+ FAIL  tests/games/magic-defense/views-thai-resize.test.ts > resize storm across five sizes ends with the rail equal to the fresh mount
+AssertionError: every rail item is fully inside the viewport after resize storm ending at 390x844, offscreen: 1@-356.00..12.00; 3@388.00..756.00: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectInsideViewport tests/games/magic-defense/views-thai-resize.test.ts:195:5
+    193|       .map((item) => `${item.marker}@${item.left.toFixed(2)}..${item.r…
+    194|       .join('; ')}`,
+    195|   ).toBe(0);
+       |     ^
+    196| }
+    197|
+ ❯ tests/games/magic-defense/views-thai-resize.test.ts:306:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 844x390 @ 100% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 844x390 @ 100% helper-off crowded rail:
+844x390 @ 100% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+844x390 @ 100% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+844x390 @ 100% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+844x390 @ 100% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+844x390 @ 100% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+844x390 @ 100% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+844x390 @ 100% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+844x390 @ 100% helper-off crowded rail frame 7 marker "3" overlaps the answer card: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 100% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "844x390 @ 100% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "844x390 @ 100% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "844x390 @ 100% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "844x390 @ 100% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "844x390 @ 100% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "844x390 @ 100% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "844x390 @ 100% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 844x390 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 844x390 @ 150% helper-off crowded rail:
+844x390 @ 150% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 7 marker "3" overlaps the answer card: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 150% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 1280x720 @ 100% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 1280x720 @ 100% helper-off crowded rail:
+1280x720 @ 100% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+1280x720 @ 100% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+1280x720 @ 100% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+1280x720 @ 100% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+1280x720 @ 100% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+1280x720 @ 100% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+1280x720 @ 100% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+1280x720 @ 100% helper-off crowded rail frame 7 marker "3" overlaps the answer card: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 @ 100% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "1280x720 @ 100% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "1280x720 @ 100% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "1280x720 @ 100% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "1280x720 @ 100% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "1280x720 @ 100% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "1280x720 @ 100% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "1280x720 @ 100% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/27]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 1280x720 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 1280x720 @ 150% helper-off crowded rail:
+1280x720 @ 150% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+1280x720 @ 150% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+1280x720 @ 150% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+1280x720 @ 150% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+1280x720 @ 150% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+1280x720 @ 150% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+1280x720 @ 150% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+1280x720 @ 150% helper-off crowded rail frame 7 marker "3" overlaps the answer card: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 @ 150% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "1280x720 @ 150% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "1280x720 @ 150% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "1280x720 @ 150% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "1280x720 @ 150% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "1280x720 @ 150% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "1280x720 @ 150% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "1280x720 @ 150% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/27]⎯
+
+
+ Test Files  5 failed | 22 passed (27)
+      Tests  21 failed | 391 passed (412)
+   Start at  17:49:23
+   Duration  1335.29s (tests 100%)
+

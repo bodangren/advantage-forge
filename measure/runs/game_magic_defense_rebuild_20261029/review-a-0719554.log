@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Pure teardown test exit 0, 12 passed; initial single-file browser probe exit 1 on traversal timeout, cleanup verified; revised single-file probe exit 0 on card clearance and cleanup, rendered landscape scene fails visual contract; six Green hashes verify; review-a role gate exit 1.
+files_changed: Audit JSON, log, probe, graph and three audit PNGs under measure/runs.
+plan_updates: none
+known_failures: A-R19-2D-LANDSCAPE reopens: two badges outside actual Phaser canvas at 844x390; prior frame claim overstates coverage; pending PM-report task.
+handoff: A-R18-2D-CARD is closed by actual draw geometry and visible pixels. Route A-R19-2D-LANDSCAPE to Green under the round-limit rule. Production is unchanged. No owned browser process remains.
+END_MEASURE_AGENT_RESULT
+
+MECHANICAL_GATE_EXIT=1
+FAIL: audit status must be pass, got 'fail'; A-R19-2D-LANDSCAPE
+FAIL: current phase still has 1 non-deferred incomplete tasks
+The incomplete task is the pending PM-report task.

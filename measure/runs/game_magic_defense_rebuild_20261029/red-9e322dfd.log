@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 0719554704cbcae3c4537dcac8809ef82a95c06d
+head_sha: 9e322dfd0fbb641c706a36cc1fa1a8a05bf419f1
+commits: 574198d1, 9e322dfd
+tests_run: Isolated views-live-2d-rotation.test.ts exit 1 with AssertionError; isolated views-layout-spec.test.ts exit 1 with AssertionError in 2D; Prettier check on both owned test files exit 0; tsc exit 2 with 51 baseline diagnostics and 0 owned; mid-red role gate exit 0 with PASS: mid-red gate passed.
+files_changed: tests/games/magic-defense/views-live-2d-rotation.test.ts; tests/games/magic-defense/views-layout-spec.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; measure/tracks/game_magic_defense_rebuild_20261029/metadata.json; untracked red-9e322dfd.log and red-9e322dfd.json plus raw evidence logs.
+plan_updates: Completed the Red task with isolated failing-first evidence. Added both late-finding records and the escalation reason. Added the Green task as [~]. The PM-report task stays [ ].
+known_failures: Expected Red failures remain at 844x390 and 1280x720: badges leave the actual Phaser canvas, the canvas does not fill the left scene, and badge m-12 is nearer m-9. The corrected 2D layout oracle also reports the rendered portrait card keep-out. No TypeError, timeout, or collection error remains in the recorded runs.
+handoff: Green owns A-R19-2D-LANDSCAPE. Read the actual Phaser canvas and current rendering size, preserve the crowded longest prompt through rotation, and keep every badge nearest its own missile. Keep all committed Red tests unchanged. A-R18-FRAME-CLAIM stays tech debt with no product effect. No production file changed.
+dispositions: A-R19-2D-LANDSCAPE=FIX; A-R18-FRAME-CLAIM=DECLINE
+END_MEASURE_AGENT_RESULT
+
+MECHANICAL_GATE_COMMAND: RED_TEST_COMMAND="timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-rotation.test.ts --maxWorkers=1" MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh HEAVY_MIN_AVAIL_MB=1500 python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role mid-red --track game_magic_defense_rebuild_20261029 --phase "Phase 2: Views" --baseline 0719554704cbcae3c4537dcac8809ef82a95c06d --result-file measure/runs/game_magic_defense_rebuild_20261029/red-9e322dfd.json --log-file measure/runs/game_magic_defense_rebuild_20261029/red-9e322dfd.log
+MECHANICAL_GATE_EXIT=0
+MECHANICAL_GATE_OUTPUT:
+PASS: mid-red gate passed

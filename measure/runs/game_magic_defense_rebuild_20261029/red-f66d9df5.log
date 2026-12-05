@@ -1,0 +1,58 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 887394d1830c02c3efbf8203e2b3249cdc586915
+commits: bfafce98, f66d9df5
+tests_run: targeted views-regress exit 1 (4 AssertionError failures, 18 passed); VIEW_TEST_COMMAND exit 1 (4 failed, 309 passed); wider tests/apk3d tests/games tests/old-browser tests/host exit 1 with only views-regress failing (4 failed, 2829 passed, 3 skipped); prettier test check exit 0; tsc exit 2 with 51 baseline diagnostics and 0 owned; scoped mid-red role gate pending at log time
+files_changed: tests/games/magic-defense/views-regress.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: closed the Red pin task with test commit bfafce98 and command evidence; left the Green scope-the-clip task [~] and the PM report task [ ]; recorded A-R8-PROBE as not pinnable with the fake scene helpers
+known_failures: no bare .apk3d-layer selector sets overflow; every .apk3d-layer overflow rule is scoped to the Magic Defense root marker; the view adds the root marker to its mount element; a foreign .apk3d-layer keeps no overflow from this stylesheet
+handoff: Green owns the fix with no src edit from this role. Scope the clip to a Magic Defense root class or data attribute (for example .md-game on the HUD layer), add that marker to the mount element in view/hud.ts or view/game.ts, and keep the clip in force inside the game. The 309 pre-existing selected tests pass. A-R8-PROBE mid-slide timing stays with the live browser probe. Raw logs are under measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-*.log.
+dispositions: A-R8-CSS=FIX; A-R8-PROBE=DECLINE
+END_MEASURE_AGENT_RESULT
+
+Final note (2026-11-28, role measure-mid-red, role base 887394d1, phase base 8e5e893d).
+Review A at 887394d1 FAILED with blocker A-R8-CSS; Review C at the same HEAD passed.
+Test commit bfafce98 changes only tests/games/magic-defense/views-regress.test.ts (4 new
+cases appended, header comment extended). Plan commit f66d9df5 changes only the track plan
+(Red evidence, Green fix task left [~], PM report task left [ ]).
+
+Targeted command: HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1'.
+Exit code: 1. Test Files: 1 failed (1). Tests: 4 failed, 18 passed (22).
+Every failure is an AssertionError naming the leaking `.apk3d-layer { overflow: hidden; }`
+declaration. No TypeError or collection error occurred.
+Raw log: measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-targeted.log.
+
+VIEW_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+tests/apk3d/budget.test.ts --maxWorkers=1'. Exit code: 1. Test Files: 1 failed, 13 passed
+(14). Tests: 4 failed, 309 passed (313). All 309 pre-existing selected tests pass.
+Raw log: measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-view.log.
+
+Wider command: vitest run tests/apk3d tests/games tests/old-browser tests/host
+--maxWorkers=1 through the same heavy runner. Exit code: 1, only because
+views-regress.test.ts fails. Tests: 4 failed, 2829 passed, 3 skipped (2836).
+Raw log: measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-wide.log.
+
+Prettier: node_modules/.bin/prettier --check
+tests/games/magic-defense/views-regress.test.ts. Exit code: 0 (reformatted once with
+--write before the test commit; plan.md keeps its pre-existing drift).
+
+Type check: HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node
+node_modules/typescript/bin/tsc --noEmit'. Exit code: 2. Total diagnostics: 51 (the Red
+baseline). Owned diagnostics: 0 in src/games/magic-defense/ and
+tests/games/magic-defense/ (no output line names magic-defense).
+Raw log: measure/runs/game_magic_defense_rebuild_20261029/red-a-r8-tsc.log.
+
+A-R8-PROBE is not pinned: the fake scene harness defines no requestAnimationFrame, so
+Card2D.onResize reflows synchronously and the settled rotation geometry already passes per
+A-R7-3. No mid-slide resize case fails now for the right reason with these helpers.
+Mid-slide timing stays with the live browser probe that Review C already ran at 887394d1
+(zero scroll, 8.5 CSS px gaps, same nodes and round across rotations).

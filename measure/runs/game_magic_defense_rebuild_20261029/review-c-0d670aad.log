@@ -1,0 +1,26 @@
+Review C delta: 0d71e7773e8192fad4994a7566f6ef3eb858fff8..0d670aad51e62e1a7cb9098878183a6981636daa
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+HEAD confirmed. Tracked tree clean.
+The prior Review C pass carries forward. The delta changes no Magic Defense UI source or required 3D pack. The shared 2D pack retains the v1 root and every Magic Defense entry.
+The 3D and 2D pack versions and manifests match the version table. The bookcase PNG shows the complete filled bookcase. Its SHA-256 matches the manifest. The loose and packed GLBs match.
+Release log: bookcase model 8000 triangles, 175 KB; sprite rendered; 326 tests passed. The final packed GLB has no separate visual check.
+Sequential heavy runner test results:
+views-live-2d-narrowing.test.ts: 3 passed; 158.60s.
+views-compact-boundary.test.ts: 10 passed; 20.18s; exit 0.
+sprite-parity.test.ts: 101 passed; exit 0.
+budget.test.ts: 53 passed; exit 0.
+The browser smoke files do not assert HTTP status. The pack path checks pass.
+No delta blocker. Existing debt carries forward.
+Role gate exit 0: PASS: review-c gate passed. HEAD remains current, the tracked tree is clean and no owned test process remains.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: views-live-2d-narrowing 3/3; views-compact-boundary 10/10; sprite-parity 101/101; budget 53/53; role gate exit 0
+files_changed: review-c-0d670aad.json; review-c-0d670aad.log
+plan_updates: none
+known_failures: none in audited delta
+handoff: Carry forward prior Review C pass at 0d71e777. No Green action; retain debt and continue with acceptance.
+END_MEASURE_AGENT_RESULT

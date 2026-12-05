@@ -1,0 +1,17 @@
+- text: The Castle Plain Wave 1/3 · 0/4 Castles ❤❤❤❤❤❤❤❤❤
+- button "⚡ Storm" [disabled]: 0/100 ⚡ Storm
+- button "📖 Story"
+- button "🔊 Sound, Sound on": 🔊
+- status:
+  - heading "New mages climb the ridge!" [level=3]
+  - paragraph
+- text: Cast the spell word with this meaning เล็ก
+- button "small"
+- button "animal"
+- button "scary"
+- list "☄ Missile":
+  - listitem "ตลก, น่าขัน": 1 ตลก, น่าขัน
+  - listitem "พื้น": 2 พื้น
+  - listitem "เล็ก":
+    - text: 3 เล็ก
+    - img "☄ Missile": ★

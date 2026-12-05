@@ -1,0 +1,36 @@
+Green final log, role base 5e60c86b7eaed371c109ff16a87c5b3531215db3, phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506, final Green head 45ad06a78a353b4067cf72be3fd5c0fceabe8967. All committed Red tests stay unchanged. The Phase 1 core stays unchanged.
+
+IMPLEMENTATION. Commit 79c86d1edf9dfc07a8912ded9288d630f0746a71 changes two owned source files: src/games/magic-defense/view/hud.ts and src/games/magic-defense/view/game.ts.
+
+A-R15-PAUSE. The cover hides the rail with display:none. The first arrange after the return reads item offsetHeight as zero. computeLayout then allocates the maximum rail height, which moves every held meaning up. The HUD now keeps the last measured rail content and reuses it while the rail is hidden. The rail keeps its place across the reader-open rotation.
+
+F21. Badge placement cached mage rectangles before the camera was framed. The cached boxes went stale, and an enlarged Thai tag could land on a mage. The 3D game now reads the current camera projection on every arrange. The HUD re-arranges when a badge grows, and it treats projected mage rectangles as a hard keep-out. The enlarged tag clears both mages at 390x844.
+
+TARGETED RED RERUN. Before the fix, views-cover.test.ts exit 1 with the 160.328125 px rail drift, and views-regress.test.ts exit 1 with two enlarged-tag mage collisions. After the fix, both files exit 0. Raw logs: green-5e60c86-target-cover-before.log, green-5e60c86-target-cover-after.log, green-5e60c86-target-regress-before.log, green-5e60c86-target-regress-after2.log.
+
+GATES. VIEW_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'. Exit 0, 28 files passed and 419 tests passed. Raw log green-5e60c86-view-tests.log.
+WIDE SUITE: the same wrapper around 'timeout -k 30 1800 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1'. Exit 0, 195 files passed and 1 skipped, 2939 tests passed and 3 skipped. Raw log green-5e60c86-wide-tests.log.
+PRETTIER: --check on both changed source files, exit 0. Raw log green-5e60c86-prettier.log.
+TYPE CHECK: heavy-run around 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'. Exit 2, the recorded baseline total with 0 owned diagnostics. Raw log green-5e60c86-tsc.log.
+STRUCTURAL DOCTOR: bash measure/doctor.sh --structural-only exit 1. The four errors are the unrelated broken archive link and stale generated facts recorded in earlier rounds. Raw log green-5e60c86-doctor.log.
+
+LIVE CHECKS. QC bot 3D and 2D both exit 0. Each ends with diagnostics none and errors none at portrait, landscape and touch-landscape. Raw logs green-5e60c86-qc-3d.log and green-5e60c86-qc-2d.log.
+Frames were captured after the final code in both renderers at 320x568@150 crowded, 360x640@150 crowded, 390x844, 844x390 and the 568x320 cover. The six PNGs were read before hashing. green-5e60c86-frames.log holds their measured boxes. views/SHA256-green-5e60c86.txt was written last and sha256sum -c verifies all six hashes.
+
+PLAN EVIDENCE. Commit eea7edddb34719ce5c7a7b66a5867c83c3232fe8 flips the layout-spec task to [x] with implementation SHA 79c86d1e and log refs. Commit 45ad06a78a353b4067cf72be3fd5c0fceabe8967 records the already-committed Red SHA 5e60c86b on its plan task line so every completed task carries SHA evidence. The PM-report task stays [ ] by instruction. No task changed to [b].
+
+CANONICAL ROLE GATE. Command: `GREEN_TEST_COMMAND` with the full view gate through the heavy runner, `measure_interphase_checks.py role-gate --role jr-green --baseline 5e60c86b --result-file green-5e60c86.json --log-file green-5e60c86.log`. Exit 1. The only feedback line is `FAIL: current phase still has 1 non-deferred incomplete tasks`, the PM-report task held open by instruction. Raw log `green-5e60c86-role-gate.log`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 79c86d1e, eea7eddd, 45ad06a7
+tests_run: targeted views-cover and views-regress exit 1 before and exit 0 after; VIEW_TEST_COMMAND exit 0 via the heavy runner; wide suite exit 0 via the heavy runner; prettier exit 0; tsc exit 2 at the recorded baseline with 0 owned; structural doctor exit 1 on four unrelated baseline errors
+files_changed: src/games/magic-defense/view/game.ts, src/games/magic-defense/view/hud.ts, measure/tracks/game_magic_defense_rebuild_20261029/plan.md; result JSON, this log, logs, frames script, six PNGs and the SHA-256 file under measure/runs/game_magic_defense_rebuild_20261029/
+plan_updates: layout-spec task flipped to [x] with implementation SHA 79c86d1e and explicit log refs; PM-report task left open
+known_failures: PM-report task remains incomplete by instruction; structural doctor keeps four unrelated baseline errors
+handoff: Review the two owned source files. Immutable phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506; role base 5e60c86b7eaed371c109ff16a87c5b3531215db3; implementation SHA 79c86d1e; final Green head 45ad06a7. New files for review scope: green-5e60c86-frames.mjs, green-5e60c86-frames.log, green-5e60c86-cover-probe.mjs, green-5e60c86-cover-probe2.mjs and their logs, green-5e60c86 target/gate logs, six green-5e60c86-*.png frames and views/SHA256-green-5e60c86.txt. The PM-report task stays open.
+dispositions: A-R15-PAUSE=FIX; F21=FIX
+END_MEASURE_AGENT_RESULT

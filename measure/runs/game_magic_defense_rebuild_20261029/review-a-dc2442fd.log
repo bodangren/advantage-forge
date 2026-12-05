@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: expanded view gate exit 0 (335 tests); wide gate exit 0 (2753 passed, 3 skipped); tsc exit 2 (unrelated baseline); affectedGames probe false; GLB and pack checks passed
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-dc2442fd.json and .log
+plan_updates: none
+known_failures: F1 missile height override; F2 avatar-base missing from GAME_LOADS
+handoff: Route F1 and F2 to Green; see JSON for fixes and nonblocking findings. Review the new HEAD after remediation.
+END_MEASURE_AGENT_RESULT

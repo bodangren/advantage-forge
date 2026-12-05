@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159",
+  "role_base_sha": "a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159",
+  "status": "fail",
+  "summary": "Two live defects prevent acceptance. An unavailable avatar base stops both renderers. A keyboard answer changes the 3D game while the story reader is open. The frame comparison, budgets, and settled missile labels pass.",
+  "blocking_findings": [
+    "ADV-V1 [Blocker] Both views fail to start when the base avatar asset returns 404 and the launch has no avatar option. The 3D view rejects mount (view/game.ts:49-52; stage/avatar.ts:208). The 2D view crashes in Actor2D.refresh (view2d/scene2d.ts:91-98). Fix: select a neutral silhouette on missing or failed base assets in both views. Test a missing GLB, a missing idle sheet, and a missing cast sheet independently.",
+    "ADV-V2 [Blocker] A student can cast a spell while the 3D story reader is open. The first Tab reached Sound, the second Tab reached an underlying answer, and Enter increased casts from 0 to 1. view/game.ts leaves pause and resume as no-ops. view/hud.ts:150-165 accepts the input. Fix: suppress all 3D game controls on pause and while the reader is open. Restore them on resume. Add a live Tab and Enter regression case."
+  ],
+  "nonblocking_findings": [
+    "ADV-V3 [Major] Rotating 2D from 390x844 to 844x390 leaves the 480x960 portrait canvas at 195x390 CSS pixels. The answers and tags shrink, and most of the screen stays unused. A pointer answer still works. Fix: recompose the stage and card on orientation change without resetting the core (view2d/game.ts:66-76,312-315).",
+    "ADV-V4 [Major] The pack and budget gates pass when the Archer’s Revenge load changes to hero:false. The 135 selected tests pass under a Vite transform of the single load row. The shared check uses the same hero flag as the budget it checks (pack-bindings.test.ts:104-108). The pre-phase check had the same dependency. Fix: test an independent expected preset-hero list for all applicable games.",
+    "ADV-V5 [Major] The QC bot asserts that cast count increased and mana reached zero. It does not assert the actual heart loss, castle restoration, or final absence of console errors and diagnostics (apk3d-shot.ts:690-725,829-843). Fix: compare the relevant state before and after each action. Fail the QC command on unexpected errors and diagnostics.",
+    "ADV-V6 [Major] The 2D card has canvas-only answer targets. The native controls cover Sound, Storm and Story, but no answer is keyboard-focusable. Card2D.choose registers pointerup only (card2d.ts:155-189). Fix: expose equivalent accessible answer controls with the same blocked and busy states."
+  ],
+  "evidence": [
+    "HEAD, role base and audited HEAD all equal a0bc61839fb3f0d5fc2ca1bc48e80ced32f31159. Phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506. The exact phase diff is in out/adversarial-phase.diff. Both routing reviews pass at this HEAD.",
+    "Frames: read the ten-frame montage and the updated Magic Defense frame. All twelve local comparison hashes and all six r4 frame hashes match. The left scene ROI (0..50% width, 14..95% height) differs at every pixel for every other game. Initial and r4 mean absolute channel differences range from 59.57 to 86.69 on a 0..255 scale. The sunset and plain are distinct from the vault scene. The c2 source layout has four places; the live core intentionally uses three or two.",
+    "Live failure probe: out/adversarial/live.mjs and live.log. At 390x844 a local 404 for packs/missile-defense/1.0.0/avatar-base.glb left renderer null and no game hook. The console reported an unhandled Apk3dError. A 404 for avatar-base idle and cast sheets left a Phaser canvas with no game hook. Phaser threw Cannot read properties of undefined (reading duration). Both settled waits expired.",
+    "The explicit launch avatar case behaves correctly. A local 404 for avatar-pack/1.1.0/catalog.json produced apk3d/avatar-fallback in both renderers. Both reached a two-castle round. Read 3d-missing-avatar-helper.png and 2d-missing-avatar-helper.png: each shows a neutral figure, not a preset hero.",
+    "Normal 3D portrait-to-landscape rotation kept three castles, the same three Thai labels and the same active meaning. Two rapid Enter presses produced one wrong cast and one lost heart. In 2D the same rotation kept the state and card targets but rendered a narrow portrait canvas. A pointer answer produced one wrong cast. Neither normal run reported an error.",
+    "Live round probe: out/adversarial/rounds.mjs and rounds.log. In 3D, the actual Story button opened the reader, then keyboard Tab, Tab, Enter selected an underlying answer. Core casts changed 0 to 1 before closing the reader. In 2D, 18 Tab presses remained within the reader and casts stayed at 0.",
+    "The round probe compares actual DOM or Phaser text objects with state.missiles at each settled round. Three castles, wrong casts, blocked choices, rapid duplicate dispatch, a castle at zero hearts and the next wave passed in both views. The active label equaled the round prompt in every sampled round. Both runs reported zero page errors and diagnostics. Read the fall and wave captures in out/adversarial/.",
+    "Actual model bytes for six required IDs total 1,334,868. All manifest-required 2D files total 284,391 bytes. Rampart GLB has 191,884 bytes and 2,000 indexed triangles. Hill-slope GLB has 100,528 bytes and 1,500 indexed triangles. The current models fit the 6 MB budget and both set pieces fit 200 KB.",
+    "Unmodified VIEW_TEST_COMMAND plus shared battle test passes 13 files and 276 tests. A Vite transform mutates just Archer’s Revenge hero:true to hero:false without modifying tracked files. Four selected files and 135 tests still pass. The mutation log confirms the transformed module ran.",
+    "QC source confirms both deliberate actions are checked for occurrence, but the ordinary success path only prints diagnostics and errors. Earlier Green r6 logs record both actions and no diagnostics or errors at all three sizes. This audit did not rerun the six full QC runs.",
+    "Graph scan of the Magic Defense folder: 117 nodes and 158 edges. The throwMissile caller search returned no matches; direct source inspection traces the driver through both presentations.",
+    "A4 fixture: phase_counts and jr_green_phase_counts both return (2,0,2,2,0) for two all-[~] tasks, so both remain incomplete. A7 has no applicable banned-term filter in this phase. A5: the current unmodified view and shared-battle gate exits zero.",
+    "No tracked file changed. The phase plan assigns Red the view tests and has no adversarial test task in progress. Preserve the local Playwright probes for Red to convert into durable tests under the owned test path after the orchestrator routes the blockers.",
+    "Late-finding rule: ADV-V1 and ADV-V2 meet the wrong-result exception because they change delivered behavior for a student. ADV-V3 through ADV-V6 go to tech debt; the orchestrator owns the round limit and plan records."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 8e5e893d..HEAD; git diff 8e5e893d..HEAD -- src scripts tests; git diff --exit-code",
+    "Heavy runner: timeout -k 15 240 node out/adversarial/live.mjs (exit 0; six probe cases, two failed mount cases recorded)",
+    "Heavy runner: timeout -k 15 210 node out/adversarial/rounds.mjs (exit 0; settled label assertions pass; 3D reader keyboard defect recorded)",
+    "Heavy runner: timeout -k 15 120 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/games/shared/battle.test.ts --maxWorkers=1 (exit 0)",
+    "Heavy runner: timeout -k 15 120 node_modules/.bin/vitest run tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/games/shared/battle.test.ts tests/games/magic-defense/views-review.test.ts --config out/adversarial/mutation.config.ts --maxWorkers=1 (exit 0)",
+    "Heavy runner: graph scan of src/games/magic-defense and caller query for throwMissile (117 nodes, 158 edges; no matches)",
+    "sha256sum -c out/frames/SHA256.txt (local comparison files only); sha256sum -c measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-r4.txt (six match)",
+    "Python PIL ImageChops pixel comparison in scene ROI; Python GLB JSON and file size checks; phase_counts fixture probe (out/adversarial/all-in-progress.md)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-a0bc618.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-a0bc618.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "ADV-V1: The missing avatar base stops both renderers in a real launch without an avatar option.",
+    "ADV-V2: A keyboard answer changes core state while the 3D reader pauses the game."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "live.log records both missing-base mount failures and rounds.log records a cast while the 3D reader is open."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The 276 current tests pass but the Archer’s Revenge load mutation also passes 135 tests."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The phase diff keeps the rules core and shared battle source unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The live logs, frame hashes, pixel differences, budget byte counts and mutation support the verdict."
+    }
+  ]
+}

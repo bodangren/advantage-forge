@@ -1,0 +1,5 @@
+BEFORE open {"items":[{"top":554.81,"h":26,"minH":"20px","scrollH":20,"font":"18px"},{"top":584.81,"h":26,"minH":"20px","scrollH":20,"font":"18px"}],"railTop":548.81,"railH":42,"statusBottom":79,"scrollY":0}
+AFTER open {"items":[{"top":554.81,"h":26,"minH":"20px","scrollH":20,"font":"18px"},{"top":584.81,"h":26,"minH":"20px","scrollH":20,"font":"18px"}],"railTop":548.81,"railH":42,"statusBottom":79,"scrollY":0}
+COVER {"items":[{"top":0,"h":0,"minH":"20px","scrollH":0,"font":"18px"},{"top":0,"h":0,"minH":"20px","scrollH":0,"font":"18px"}],"railTop":0,"railH":0,"statusBottom":54,"scrollY":0}
+BACK {"items":[{"top":372.48,"h":26,"minH":"20px","scrollH":20,"font":"18px"},{"top":402.48,"h":26,"minH":"20px","scrollH":20,"font":"18px"}],"railTop":366.48,"railH":224.31,"statusBottom":79,"scrollY":0}
+AFTER +1s {"items":[{"top":372.48,"h":26,"minH":"20px","scrollH":20,"font":"18px"},{"top":402.48,"h":26,"minH":"20px","scrollH":20,"font":"18px"}],"railTop":366.48,"railH":224.31,"statusBottom":79,"scrollY":0}

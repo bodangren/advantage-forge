@@ -1,0 +1,85 @@
+Green r19 final record. Phase 2: Views.
+Role base: 1c130264cfba5eb89e6e5f19d99fa216415e7903.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+Implementation commit: 7879cdfc (7879cdfccfdda2d2d734f5b576c81a85222cb7d2).
+Plan-evidence commit: 38976fdd (38976fdd9917d9546272c50269998dffac43c2d8).
+Final Green HEAD: 38976fdd9917d9546272c50269998dffac43c2d8.
+
+The committed Red change is inside phase_base_sha..HEAD (HEAD 1c130264 changed
+views-adversarial-tag-overlap.test.ts and plan.md). No committed test was edited.
+
+MeaningRail fake-DOM compatibility: the constructor feature-detects setAttribute
+before calling it, so a minimal fake parent cannot throw. This change was applied
+at 23:58:16, before the final targeted run at 23:58:44. The change is minimal;
+no other design was introduced.
+
+Gate table (commands through HEAVY_MIN_AVAIL_MB=1500 heavy-run unless noted):
+- Targeted 11 files (9 Red pins + views-adversarial-tag-overlap + views-overlay),
+  timeout -k 30 1500, --maxWorkers=1: exit 0; 11 files and 114 tests passed.
+  green-r19-targeted.log holds a fresh 114-passed run at 01:00:00 on the
+  committed source; an earlier identical run at 23:58:44 followed the last edit.
+- VIEW_TEST_COMMAND (vitest run tests/games/magic-defense plus the two apk3d
+  gates, --maxWorkers=1): VIEW_EXIT=0; 22 files and 391 tests passed at 00:14:30.
+  green-r19-selected-wide.log holds VIEW_EXIT=0, WIDE_EXIT=0, HEAVY_EXIT=0.
+  The role gate re-ran this command on the committed HEAD and reported no gate
+  failure. A redundant leftover run truncated the detailed view-tests log after
+  the pass; it was stopped before it could overwrite the other evidence logs.
+- Wide suite (vitest run tests/apk3d tests/games tests/old-browser tests/host):
+  WIDE_EXIT=0; 190 files (189 passed, 1 skipped); 2911 passed, 3 skipped.
+  green-r19-wide-tests.log; HEAVY_EXIT=0.
+- Legacy source and unit guards (views-regress, views-review, views-access,
+  views-adversarial): exit 0; 4 files and 71 tests passed. green-r19-source-guards.log.
+- live rail and accessible-cover smoke cases: exit 0.
+- prettier --check on the seven changed source files: exit 0. green-r19-prettier.log.
+- tsc --noEmit: exit 2 with the 51-error baseline and 0 owned diagnostics.
+  green-r19-tsc.log.
+- measure/doctor.sh --structural-only: exit 1 on pre-existing unrelated items
+  (another track's broken link and stale generated facts owned by another
+  session). The documented Green gate passes. green-r19-doctor.log.
+- QC bot 3D magic-defense: exit 0, diagnostics none, errors none.
+  green-r19-qc-3d.log.
+- QC bot 2D magic-defense: exit 0, diagnostics none, errors none.
+  green-r19-qc-2d.log.
+- QC bot 3D dungeon-liberator (shared kit, other game): exit 0; diagnostics none, errors none in portrait, landscape, and touch landscape. green-r19-qc-other-3d.log.
+
+Frames (captured at seed 14; viewed with the Read tool; SHA-256 in
+measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-r19.txt):
+green-r19-390x844.png, green-r19-844x390.png, green-r19-320x480-150.png,
+green-r19-360x640-150-crowded.png, green-r19-568x320-cover.png, and
+green-r19-2d-390x844.png. Each 3D/2D frame shows one reserved rail with numbered
+markers and badges and zero floating tags; the cover frame shows the dialog role
+and its instruction over an inert game layer. green-r19-frames.log and
+green-r19-frames.mjs hold the capture probe and its facts.
+
+Role gate: exit 1 with exactly one FAIL line, `current phase still has 1
+non-deferred incomplete tasks`, which is the PM-report task left at [ ] for the
+orchestrator. The gate reported no GREEN_TEST_COMMAND failure.
+green-r19-role-gate.log.
+
+Worktree note: a cancelled-session process wrote a two-line change to
+meaning-rail.ts at 00:58:56, after both Green commits. It was not part of the
+gated implementation. The file was restored to the committed version, so src/
+and plan.md are clean on final HEAD 38976fdd.
+
+Files changed in the implementation commit (explicit paths only):
+src/apk3d/factory/mount.ts, src/games/magic-defense/view/meaning-rail.ts (new),
+src/games/magic-defense/view/tag-layout.ts,
+src/games/magic-defense/view/hud.ts,
+src/games/magic-defense/view/game.ts,
+src/games/magic-defense/view/magic-defense.css,
+src/games/magic-defense/view2d/game.ts.
+Plan evidence is in a separate commit. No .patch file was committed.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 7879cdfc (implementation), 38976fdd (plan evidence)
+tests_run: Targeted 11-file run exit 0 (114 passed); VIEW_TEST_COMMAND exit 0 (391 passed, 22 files); wide suite exit 0 (2911 passed, 3 skipped); legacy guards exit 0 (71 passed); prettier exit 0; tsc exit 2 with 51 baseline and 0 owned; QC bots 3D and 2D for magic-defense and 3D for dungeon-liberator
+files_changed: src/apk3d/factory/mount.ts; src/games/magic-defense/view/meaning-rail.ts; tag-layout.ts; hud.ts; game.ts; magic-defense.css; src/games/magic-defense/view2d/game.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: The assigned rail-and-cover task flipped from [~] to [x] with the 7879cdf implementation SHA and a Green evidence line; the PM-report task stays [ ].
+known_failures: The role gate is expected to report only the PM-report task as an incomplete later-role task. doctor.sh --structural-only exits 1 on pre-existing unrelated items.
+handoff: Green r19 finished the stalled implementation. The rail, badges, accessible inert cover, and pause-across-cover behavior are implemented and gate-verified. phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha 1c130264cfba5eb89e6e5f19d99fa216415e7903; final Green HEAD 38976fdd9917d9546272c50269998dffac43c2d8. The seven source files were not edited after the final targeted run.
+dispositions: A-R15-PAUSE=FIX; A-R14-TRAY=FIX; C-R14-1=FIX; C-R14-2=FIX; C-R15-1=FIX; C-R15-2=FIX
+END_MEASURE_AGENT_RESULT

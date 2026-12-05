@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: track review
+commits: none
+tests_run: PROJECT_LINT 1; PROJECT_CHECKS 1; full doctor 1; PROJECT_TESTS queue stopped 143; role-gate twice stopped 143 while waiting for lint; isolated browser files not run.
+files_changed: final-acceptance-eb3ab812.json and .log
+plan_updates: none
+known_failures: Missing Phase 1 acceptance; lint and generated checks fail; no fresh application test result.
+handoff: Recover or obtain Phase 1 acceptance. Route the doctor deferred-task parsing defect and stale facts to remediation. Run the configured gates and each Magic Defense browser test alone after a heavy slot becomes available. Keep the PM handoff deferred and retain all 17 Nits as debt.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

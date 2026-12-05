@@ -1,0 +1,10 @@
+/home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/green-r25-frames.mjs:161
+  if (!(await longestActive(page))) throw new Error('crowded longest prompt did not become active');
+                                          ^
+
+Error: crowded longest prompt did not become active
+    at <anonymous> (/home/daniebo/Desktop/forge-worktrees/md-views/measure/runs/game_magic_defense_rebuild_20261029/green-r25-frames.mjs:161:43)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:502:9)
+
+Node.js v24.19.0

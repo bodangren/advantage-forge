@@ -1,0 +1,1418 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts (4 tests | 3 failed) 205058ms
+   × scene share three crowded keeps the scene and drops badges 42211ms
+   × scene share three seed-7 keeps the scene at 390x844 @ 100% 113962ms
+   × scene share two crowded keeps the scene and drops badges 24852ms
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts (2 tests | 2 failed) 156411ms
+   × the tallest card keeps the scene share in 3D 99353ms
+   × the tallest card keeps the scene share in 2D 56876ms
+ ❯ tests/games/magic-defense/views-cover.test.ts (5 tests | 1 failed) 223898ms
+   × a reader-open rotation keeps the pause until the reader closes (A-R15-PAUSE) 45330ms
+ ❯ tests/games/magic-defense/views-tray.test.ts (22 tests | 7 failed) 153121ms
+   × crowded rail 320x480 @ 100% helper-off keeps every meaning clear 46405ms
+   × crowded rail 320x568 @ 100% helper-off keeps every meaning clear 2975ms
+   × crowded rail 320x568 @ 150% helper-off keeps every meaning clear 2963ms
+   × crowded rail 360x640 @ 100% helper-off keeps every meaning clear 2970ms
+   × crowded rail 360x640 @ 150% helper-off keeps every meaning clear 2964ms
+   × crowded rail 390x844 @ 100% helper-off keeps every meaning clear 2986ms
+   × crowded rail 390x844 @ 150% helper-off keeps every meaning clear 2981ms
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts (19 tests | 14 failed) 105946ms
+   × meaning rail 320x480 @ 100% holds every held meaning 45889ms
+   × meaning rail 320x568 @ 125% holds every held meaning 2352ms
+   × meaning rail 320x568 @ 150% holds every held meaning 2348ms
+   × meaning rail 360x640 @ 100% holds every held meaning 2351ms
+   × meaning rail 360x640 @ 150% holds every held meaning 2348ms
+   × meaning rail 390x844 @ 100% holds every held meaning 2351ms
+   × meaning rail 390x844 @ 150% holds every held meaning 2349ms
+   × turn cover 480x320 @ 100% (compact landscape is out of play) 4778ms
+   × turn cover 480x320 @ 150% (compact landscape is out of play) 4766ms
+   × turn cover 568x320 @ 100% (compact landscape is out of play) 4771ms
+   × turn cover 568x320 @ 125% (compact landscape is out of play) 4762ms
+   × turn cover 568x320 @ 150% (compact landscape is out of play) 5300ms
+   × turn cover 640x360 @ 100% (compact landscape is out of play) 4767ms
+   × turn cover 640x360 @ 150% (compact landscape is out of play) 4770ms
+ ❯ tests/games/magic-defense/views-regress.test.ts (22 tests | 2 failed) 10717ms
+   ❯ F20: projected mage rectangles and measured Thai tags stay disjoint (1)
+     × the longest Thai label clears every mage at all three viewports and measured sizes 5029ms
+   ❯ F21: projected Thai tags clear HUD controls, progress, and mages (1)
+     × the longest Thai label clears every HUD and mage rectangle at all three viewports 5011ms
+ ❯ tests/games/magic-defense/views-adversarial.test.ts (16 tests | 1 failed) 44ms
+   ❯ UX F3: long Thai labels wrap without mid-word breaks and clear the mage (3)
+     × held tags never break mid-word 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial.test.ts > UX F3: long Thai labels wrap without mid-word breaks and clear the mage > held tags never break mid-word
+AssertionError: Thai labels wrap at word boundaries or size up front: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-adversarial.test.ts:764:98
+    762|       /Intl\.Segmenter|segment\(|<wbr|\\u200b|wordBreak/i.test(game3d …
+    763|       /min-width\s*:\s*\d+px/i.test(tagBlock);
+    764|     expect(!arbitraryBreak || segmented, 'Thai labels wrap at word bou…
+       |                                                                                                  ^
+    765|   });
+    766|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  tests/games/magic-defense/views-cover.test.ts > a reader-open rotation keeps the pause until the reader closes (A-R15-PAUSE)
+AssertionError: no meaning moves over 1 s with the reader open: expected 160.328125 to be less than or equal to 0.5
+ ❯ tests/games/magic-defense/views-cover.test.ts:315:69
+    313|       ...railBefore.flatMap((box, i) => box.map((v, k) => Math.abs(v -…
+    314|     );
+    315|     expect(drift, 'no meaning moves over 1 s with the reader open').to…
+       |                                                                     ^
+    316|     const castsBefore = (await page.evaluate(
+    317|       `(() => (window.__apk3dGame?.sim.state.casts ?? -1))()`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scene.test.ts > scene share three crowded keeps the scene and drops badges
+AssertionError: the scene keeps its share and badges drop on removal (three crowded) — failures:
+320x568 @ 150% three crowded Helper off frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three crowded Helper off frame 0 marker "3" covers the spell instruction
+360x640 @ 150% three crowded Helper off frame 0 marker "3" covers the spell instruction
+360x640 @ 150% three crowded Helper off frame 0 marker "3" covers the spell instruction: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% three crowded Helper off frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three crowded Helper off frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% three crowded Helper off frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% three crowded Helper off frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts:915:5
+    913|     failures,
+    914|     `the scene keeps its share and badges drop on removal (three crowd…
+    915|   ).toEqual([]);
+       |     ^
+    916| }, 240_000);
+    917|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scene.test.ts > scene share three seed-7 keeps the scene at 390x844 @ 100%
+AssertionError: the scene keeps its share (three seed-7) — failures:
+390x844 @ 100% three longest Helper off frame 0 marker "3" covers the spell instruction
+390x844 @ 100% three longest Helper off frame 0 marker "3" covers the spell instruction: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 100% three longest Helper off frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% three longest Helper off frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts:955:100
+    953|     openPages.delete(page);
+    954|   }
+    955|   expect(failures, `the scene keeps its share (three seed-7) — failure…
+       |                                                                                                    ^
+    956|     [],
+    957|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scene.test.ts > scene share two crowded keeps the scene and drops badges
+AssertionError: the scene keeps its share and badges drop on removal (two crowded) — failures:
+320x568 @ 150% phaser crowded Helper off frame 0 marker "3" covers the spell instruction: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% phaser crowded Helper off frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scene.test.ts:977:5
+    975|     failures,
+    976|     `the scene keeps its share and badges drop on removal (two crowded…
+    977|   ).toEqual([]);
+       |     ^
+    978| }, 240_000);
+    979|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-tall-card.test.ts > the tallest card keeps the scene share in 3D
+AssertionError: the tallest card keeps the scene share (three) — failures:
+320x568 @ 150% three longest active frame 0 marker "2" covers the spell instruction
+320x568 @ 150% three longest active frame 0 marker "2" covers the spell instruction
+320x568 @ 150% three longest active frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active frame 0 marker "3" covers the spell instruction
+360x640 @ 150% three longest active frame 0 marker "2" covers the spell instruction
+360x640 @ 150% three longest active frame 0 marker "2" covers the spell instruction
+360x640 @ 150% three longest active frame 0 marker "3" covers the spell instruction
+360x640 @ 150% three longest active frame 0 marker "3" covers the spell instruction
+360x640 @ 150% three longest active frame 0 marker "3" covers the spell instruction: expected [ …(11) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% three longest active frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% three longest active frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% three longest active frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% three longest active frame 0 marker \"2\" covers the spell instruction",
++   "360x640 @ 150% three longest active frame 0 marker \"2\" covers the spell instruction",
++   "360x640 @ 150% three longest active frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% three longest active frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% three longest active frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts:790:5
+    788|     failures,
+    789|     `the tallest card keeps the scene share (three) — failures:\n${fai…
+    790|   ).toEqual([]);
+       |     ^
+    791| }, 240_000);
+    792|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-tall-card.test.ts > the tallest card keeps the scene share in 2D
+AssertionError: the tallest card keeps the scene share (two) — failures:
+320x568 @ 150% phaser longest active frame 0 marker "2" covers the spell instruction
+320x568 @ 150% phaser longest active frame 0 marker "3" overlaps a HUD control or answer
+320x568 @ 150% phaser longest active frame 0 marker "3" overlaps a HUD control or answer
+320x568 @ 150% phaser longest active frame 0 marker "3" covers the spell instruction
+360x640 @ 150% phaser longest active frame 0 marker "2" covers the spell instruction
+360x640 @ 150% phaser longest active frame 0 marker "3" covers the spell instruction: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% phaser longest active frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% phaser longest active frame 0 marker \"3\" overlaps a HUD control or answer",
++   "320x568 @ 150% phaser longest active frame 0 marker \"3\" overlaps a HUD control or answer",
++   "320x568 @ 150% phaser longest active frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% phaser longest active frame 0 marker \"2\" covers the spell instruction",
++   "360x640 @ 150% phaser longest active frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts:813:5
+    811|     failures,
+    812|     `the tallest card keeps the scene share (two) — failures:\n${failu…
+    813|   ).toEqual([]);
+       |     ^
+    814| }, 240_000);
+    815|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+TypeError: document.querySelectorAll is not a function or its return value is not iterable
+ ❯ MagicHud.arrange src/games/magic-defense/view/hud.ts:170:32
+    168|     const hudBottom = Math.max(0, status.bottom - rootBox.top);
+    169|     const cardViewport = this.cardViewportRect(rootBox);
+    170|     const fonts = [...document.querySelectorAll<HTMLElement>('.md-rail…
+       |                                ^
+    171|       .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) ||…
+    172|       .filter((px) => px > 0);
+ ❯ MagicHud.removeMissile src/games/magic-defense/view/hud.ts:291:10
+ ❯ dropMissile src/games/magic-defense/view/game.ts:243:9
+ ❯ clearMissiles src/games/magic-defense/view/game.ts:248:44
+ ❯ Object.destroy src/games/magic-defense/view/game.ts:463:7
+ ❯ tests/games/magic-defense/views-regress.test.ts:1655:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F21: projected Thai tags clear HUD controls, progress, and mages > the longest Thai label clears every HUD and mage rectangle at all three viewports
+TypeError: document.querySelectorAll is not a function or its return value is not iterable
+ ❯ MagicHud.arrange src/games/magic-defense/view/hud.ts:170:32
+    168|     const hudBottom = Math.max(0, status.bottom - rootBox.top);
+    169|     const cardViewport = this.cardViewportRect(rootBox);
+    170|     const fonts = [...document.querySelectorAll<HTMLElement>('.md-rail…
+       |                                ^
+    171|       .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) ||…
+    172|       .filter((px) => px > 0);
+ ❯ MagicHud.removeMissile src/games/magic-defense/view/hud.ts:291:10
+ ❯ dropMissile src/games/magic-defense/view/game.ts:243:9
+ ❯ clearMissiles src/games/magic-defense/view/game.ts:248:44
+ ❯ Object.destroy src/games/magic-defense/view/game.ts:463:7
+ ❯ tests/games/magic-defense/views-regress.test.ts:1741:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x480 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x480 @ 100% — failures:
+320x480 @ 100% frame 0 marker "3" covers the spell instruction
+320x480 @ 100% frame 0 marker "3" covers the spell instruction
+320x480 @ 100% frame 1 marker "3" covers the spell instruction
+320x480 @ 100% frame 1 marker "3" covers the spell instruction
+320x480 @ 100% frame 2 marker "3" covers the spell instruction
+320x480 @ 100% frame 2 marker "3" covers the spell instruction
+320x480 @ 100% frame 3 marker "3" covers the spell instruction
+320x480 @ 100% frame 3 marker "3" covers the spell instruction
+320x480 @ 100% frame 4 marker "3" covers the spell instruction
+320x480 @ 100% frame 4 marker "3" covers the spell instruction
+320x480 @ 100% frame 5 marker "3" covers the spell instruction
+320x480 @ 100% frame 5 marker "3" covers the spell instruction
+320x480 @ 100% frame 6 marker "3" covers the spell instruction
+320x480 @ 100% frame 6 marker "3" covers the spell instruction
+320x480 @ 100% frame 7 marker "3" covers the spell instruction
+320x480 @ 100% frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 7 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x568 @ 125% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x568 @ 125% — failures:
+320x568 @ 125% frame 0 marker "3" covers the spell instruction
+320x568 @ 125% frame 0 marker "3" covers the spell instruction
+320x568 @ 125% frame 1 marker "3" covers the spell instruction
+320x568 @ 125% frame 1 marker "3" covers the spell instruction
+320x568 @ 125% frame 2 marker "3" covers the spell instruction
+320x568 @ 125% frame 2 marker "3" covers the spell instruction
+320x568 @ 125% frame 3 marker "3" covers the spell instruction
+320x568 @ 125% frame 3 marker "3" covers the spell instruction
+320x568 @ 125% frame 4 marker "3" covers the spell instruction
+320x568 @ 125% frame 4 marker "3" covers the spell instruction
+320x568 @ 125% frame 5 marker "3" covers the spell instruction
+320x568 @ 125% frame 5 marker "3" covers the spell instruction
+320x568 @ 125% frame 6 marker "3" covers the spell instruction
+320x568 @ 125% frame 6 marker "3" covers the spell instruction
+320x568 @ 125% frame 7 marker "3" covers the spell instruction
+320x568 @ 125% frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 125% frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 1 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 1 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 2 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 2 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 3 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 3 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 4 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 4 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 5 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 5 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 6 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 6 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 7 marker \"3\" covers the spell instruction",
++   "320x568 @ 125% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 320x568 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 320x568 @ 150% — failures:
+320x568 @ 150% frame 0 marker "3" covers the spell instruction
+320x568 @ 150% frame 0 marker "3" covers the spell instruction
+320x568 @ 150% frame 1 marker "3" covers the spell instruction
+320x568 @ 150% frame 1 marker "3" covers the spell instruction
+320x568 @ 150% frame 2 marker "3" covers the spell instruction
+320x568 @ 150% frame 2 marker "3" covers the spell instruction
+320x568 @ 150% frame 3 marker "3" covers the spell instruction
+320x568 @ 150% frame 3 marker "3" covers the spell instruction
+320x568 @ 150% frame 4 marker "3" covers the spell instruction
+320x568 @ 150% frame 4 marker "3" covers the spell instruction
+320x568 @ 150% frame 5 marker "3" covers the spell instruction
+320x568 @ 150% frame 5 marker "3" covers the spell instruction
+320x568 @ 150% frame 6 marker "3" covers the spell instruction
+320x568 @ 150% frame 6 marker "3" covers the spell instruction
+320x568 @ 150% frame 7 marker "3" covers the spell instruction
+320x568 @ 150% frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 7 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 360x640 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 360x640 @ 100% — failures:
+360x640 @ 100% frame 0 marker "3" covers the spell instruction
+360x640 @ 100% frame 0 marker "3" covers the spell instruction
+360x640 @ 100% frame 1 marker "3" covers the spell instruction
+360x640 @ 100% frame 1 marker "3" covers the spell instruction
+360x640 @ 100% frame 2 marker "3" covers the spell instruction
+360x640 @ 100% frame 2 marker "3" covers the spell instruction
+360x640 @ 100% frame 3 marker "3" covers the spell instruction
+360x640 @ 100% frame 3 marker "3" covers the spell instruction
+360x640 @ 100% frame 4 marker "3" covers the spell instruction
+360x640 @ 100% frame 4 marker "3" covers the spell instruction
+360x640 @ 100% frame 5 marker "3" covers the spell instruction
+360x640 @ 100% frame 5 marker "3" covers the spell instruction
+360x640 @ 100% frame 6 marker "3" covers the spell instruction
+360x640 @ 100% frame 6 marker "3" covers the spell instruction
+360x640 @ 100% frame 7 marker "3" covers the spell instruction
+360x640 @ 100% frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "360x640 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 7 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 360x640 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 360x640 @ 150% — failures:
+360x640 @ 150% frame 0 marker "3" covers the spell instruction
+360x640 @ 150% frame 0 marker "3" covers the spell instruction
+360x640 @ 150% frame 1 marker "3" covers the spell instruction
+360x640 @ 150% frame 1 marker "3" covers the spell instruction
+360x640 @ 150% frame 2 marker "3" covers the spell instruction
+360x640 @ 150% frame 2 marker "3" covers the spell instruction
+360x640 @ 150% frame 3 marker "3" covers the spell instruction
+360x640 @ 150% frame 3 marker "3" covers the spell instruction
+360x640 @ 150% frame 4 marker "3" covers the spell instruction
+360x640 @ 150% frame 4 marker "3" covers the spell instruction
+360x640 @ 150% frame 5 marker "3" covers the spell instruction
+360x640 @ 150% frame 5 marker "3" covers the spell instruction
+360x640 @ 150% frame 6 marker "3" covers the spell instruction
+360x640 @ 150% frame 6 marker "3" covers the spell instruction
+360x640 @ 150% frame 7 marker "3" covers the spell instruction
+360x640 @ 150% frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "360x640 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 7 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 390x844 @ 100% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 390x844 @ 100% — failures:
+390x844 @ 100% frame 0 marker "3" covers the spell instruction
+390x844 @ 100% frame 0 marker "3" covers the spell instruction
+390x844 @ 100% frame 1 marker "3" covers the spell instruction
+390x844 @ 100% frame 1 marker "3" covers the spell instruction
+390x844 @ 100% frame 2 marker "3" covers the spell instruction
+390x844 @ 100% frame 2 marker "3" covers the spell instruction
+390x844 @ 100% frame 3 marker "3" covers the spell instruction
+390x844 @ 100% frame 3 marker "3" covers the spell instruction
+390x844 @ 100% frame 4 marker "3" covers the spell instruction
+390x844 @ 100% frame 4 marker "3" covers the spell instruction
+390x844 @ 100% frame 5 marker "3" covers the spell instruction
+390x844 @ 100% frame 5 marker "3" covers the spell instruction
+390x844 @ 100% frame 6 marker "3" covers the spell instruction
+390x844 @ 100% frame 6 marker "3" covers the spell instruction
+390x844 @ 100% frame 7 marker "3" covers the spell instruction
+390x844 @ 100% frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 1 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 2 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 3 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 4 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 5 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 6 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 7 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > meaning rail 390x844 @ 150% holds every held meaning
+AssertionError: the reserved meaning rail holds the contract at 390x844 @ 150% — failures:
+390x844 @ 150% frame 0 marker "3" covers the spell instruction
+390x844 @ 150% frame 0 marker "3" covers the spell instruction
+390x844 @ 150% frame 1 marker "3" covers the spell instruction
+390x844 @ 150% frame 1 marker "3" covers the spell instruction
+390x844 @ 150% frame 2 marker "3" covers the spell instruction
+390x844 @ 150% frame 2 marker "3" covers the spell instruction
+390x844 @ 150% frame 3 marker "3" covers the spell instruction
+390x844 @ 150% frame 3 marker "3" covers the spell instruction
+390x844 @ 150% frame 4 marker "3" covers the spell instruction
+390x844 @ 150% frame 4 marker "3" covers the spell instruction
+390x844 @ 150% frame 5 marker "3" covers the spell instruction
+390x844 @ 150% frame 5 marker "3" covers the spell instruction
+390x844 @ 150% frame 6 marker "3" covers the spell instruction
+390x844 @ 150% frame 6 marker "3" covers the spell instruction
+390x844 @ 150% frame 7 marker "3" covers the spell instruction
+390x844 @ 150% frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 1 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 2 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 3 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 4 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 5 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 6 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 7 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:395:11
+    393|           `the reserved meaning rail holds the contract at ${viewport.…
+    394|             ` — failures:\n${failures.join('\n')}`,
+    395|         ).toEqual([]);
+       |           ^
+    396|       },
+    397|       180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 100% — failures:
+480x320 @ 100%: control 5 sad at 66.3,372.6 is not covered (hit ?)
+480x320 @ 100% resumed frame 0 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 0 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 1 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 1 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 2 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 2 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 3 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 3 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 4 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 4 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 5 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 5 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 6 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 6 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 7 marker "3" covers the spell instruction
+480x320 @ 100% resumed frame 7 marker "3" covers the spell instruction: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 100%: control 5 sad at 66.3,372.6 is not covered (hit ?)",
++   "480x320 @ 100% resumed frame 0 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 0 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 1 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 1 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 2 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 2 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 3 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 3 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 4 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 4 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 5 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 5 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 6 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 6 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 7 marker \"3\" covers the spell instruction",
++   "480x320 @ 100% resumed frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 480x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 480x320 @ 150% — failures:
+480x320 @ 150%: control 5 sad at 66.3,372.6 is not covered (hit ?)
+480x320 @ 150% resumed frame 0 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 0 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 1 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 1 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 2 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 2 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 3 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 3 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 4 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 4 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 5 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 5 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 6 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 6 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 7 marker "3" covers the spell instruction
+480x320 @ 150% resumed frame 7 marker "3" covers the spell instruction: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "480x320 @ 150%: control 5 sad at 66.3,372.6 is not covered (hit ?)",
++   "480x320 @ 150% resumed frame 0 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 0 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 1 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 1 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 2 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 2 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 3 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 3 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 4 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 4 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 5 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 5 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 6 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 6 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 7 marker \"3\" covers the spell instruction",
++   "480x320 @ 150% resumed frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 100% — failures:
+568x320 @ 100%: control 5 sad at 76.0,372.6 is not covered (hit ?)
+568x320 @ 100% resumed frame 0 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 0 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 1 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 1 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 2 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 2 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 3 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 3 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 4 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 4 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 5 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 5 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 6 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 6 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 7 marker "3" covers the spell instruction
+568x320 @ 100% resumed frame 7 marker "3" covers the spell instruction: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 100%: control 5 sad at 76.0,372.6 is not covered (hit ?)",
++   "568x320 @ 100% resumed frame 0 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 0 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 1 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 1 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 2 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 2 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 3 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 3 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 4 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 4 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 5 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 5 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 6 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 6 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 7 marker \"3\" covers the spell instruction",
++   "568x320 @ 100% resumed frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 125% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 125% — failures:
+568x320 @ 125%: control 5 sad at 76.0,372.6 is not covered (hit ?)
+568x320 @ 125% resumed frame 0 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 0 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 1 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 1 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 2 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 2 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 3 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 3 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 4 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 4 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 5 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 5 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 6 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 6 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 7 marker "3" covers the spell instruction
+568x320 @ 125% resumed frame 7 marker "3" covers the spell instruction: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 125%: control 5 sad at 76.0,372.6 is not covered (hit ?)",
++   "568x320 @ 125% resumed frame 0 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 0 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 1 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 1 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 2 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 2 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 3 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 3 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 4 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 4 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 5 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 5 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 6 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 6 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 7 marker \"3\" covers the spell instruction",
++   "568x320 @ 125% resumed frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 568x320 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 568x320 @ 150% — failures:
+568x320 @ 150%: control 5 sad at 76.0,372.6 is not covered (hit ?)
+568x320 @ 150% resumed frame 0 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 0 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 1 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 1 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 2 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 2 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 3 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 3 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 4 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 4 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 5 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 5 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 6 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 6 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 7 marker "3" covers the spell instruction
+568x320 @ 150% resumed frame 7 marker "3" covers the spell instruction: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "568x320 @ 150%: control 5 sad at 76.0,372.6 is not covered (hit ?)",
++   "568x320 @ 150% resumed frame 0 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 0 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 1 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 1 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 2 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 2 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 3 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 3 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 4 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 4 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 5 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 5 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 6 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 6 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 7 marker \"3\" covers the spell instruction",
++   "568x320 @ 150% resumed frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 100% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 100% — failures:
+640x360 @ 100%: control 5 sad at 83.9,365.4 is not covered (hit ?)
+640x360 @ 100% resumed frame 0 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 0 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 1 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 1 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 2 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 2 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 3 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 3 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 4 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 4 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 5 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 5 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 6 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 6 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 7 marker "3" covers the spell instruction
+640x360 @ 100% resumed frame 7 marker "3" covers the spell instruction: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 100%: control 5 sad at 83.9,365.4 is not covered (hit ?)",
++   "640x360 @ 100% resumed frame 0 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 0 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 1 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 1 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 2 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 2 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 3 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 3 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 4 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 4 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 5 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 5 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 6 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 6 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 7 marker \"3\" covers the spell instruction",
++   "640x360 @ 100% resumed frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tag-contract.test.ts > turn cover 640x360 @ 150% (compact landscape is out of play)
+AssertionError: compact landscape shows the kit turn cover at 640x360 @ 150% — failures:
+640x360 @ 150%: control 5 sad at 83.9,365.4 is not covered (hit ?)
+640x360 @ 150% resumed frame 0 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 0 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 1 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 1 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 2 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 2 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 3 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 3 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 4 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 4 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 5 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 5 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 6 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 6 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 7 marker "3" covers the spell instruction
+640x360 @ 150% resumed frame 7 marker "3" covers the spell instruction: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "640x360 @ 150%: control 5 sad at 83.9,365.4 is not covered (hit ?)",
++   "640x360 @ 150% resumed frame 0 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 0 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 1 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 1 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 2 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 2 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 3 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 3 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 4 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 4 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 5 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 5 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 6 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 6 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 7 marker \"3\" covers the spell instruction",
++   "640x360 @ 150% resumed frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tag-contract.test.ts:582:11
+    580|           failures,
+    581|           `compact landscape shows the kit turn cover at ${label} — fa…
+    582|         ).toEqual([]);
+       |           ^
+    583|       },
+    584|       240_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 320x480 @ 100% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 320x480 @ 100% helper-off crowded rail:
+320x480 @ 100% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+320x480 @ 100% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+320x480 @ 100% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+320x480 @ 100% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+320x480 @ 100% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+320x480 @ 100% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+320x480 @ 100% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+320x480 @ 100% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+320x480 @ 100% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "320x480 @ 100% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 320x568 @ 100% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 320x568 @ 100% helper-off crowded rail:
+320x568 @ 100% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+320x568 @ 100% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+320x568 @ 100% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+320x568 @ 100% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+320x568 @ 100% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+320x568 @ 100% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+320x568 @ 100% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+320x568 @ 100% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+320x568 @ 100% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 100% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 100% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "320x568 @ 100% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "320x568 @ 100% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "320x568 @ 100% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "320x568 @ 100% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "320x568 @ 100% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "320x568 @ 100% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "320x568 @ 100% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 320x568 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 320x568 @ 150% helper-off crowded rail:
+320x568 @ 150% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+320x568 @ 150% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+320x568 @ 150% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+320x568 @ 150% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+320x568 @ 150% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+320x568 @ 150% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+320x568 @ 150% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+320x568 @ 150% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+320x568 @ 150% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 @ 150% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "320x568 @ 150% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 360x640 @ 100% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 360x640 @ 100% helper-off crowded rail:
+360x640 @ 100% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+360x640 @ 100% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+360x640 @ 100% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+360x640 @ 100% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+360x640 @ 100% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+360x640 @ 100% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+360x640 @ 100% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+360x640 @ 100% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+360x640 @ 100% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "360x640 @ 100% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "360x640 @ 100% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "360x640 @ 100% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 360x640 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 360x640 @ 150% helper-off crowded rail:
+360x640 @ 150% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+360x640 @ 150% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+360x640 @ 150% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+360x640 @ 150% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+360x640 @ 150% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+360x640 @ 150% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+360x640 @ 150% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+360x640 @ 150% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+360x640 @ 150% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "360x640 @ 150% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "360x640 @ 150% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "360x640 @ 150% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 390x844 @ 100% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 390x844 @ 100% helper-off crowded rail:
+390x844 @ 100% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+390x844 @ 100% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+390x844 @ 100% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+390x844 @ 100% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+390x844 @ 100% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+390x844 @ 100% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+390x844 @ 100% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+390x844 @ 100% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+390x844 @ 100% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 100% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "390x844 @ 100% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "390x844 @ 100% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/30]⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 390x844 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 390x844 @ 150% helper-off crowded rail:
+390x844 @ 150% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 0 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 1 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 2 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 3 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 4 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 5 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 6 marker "3" covers the spell instruction
+390x844 @ 150% helper-off crowded rail frame 7 marker "3" overlaps the answer card
+390x844 @ 150% helper-off crowded rail frame 7 marker "3" covers the spell instruction: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "390x844 @ 150% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 1 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 2 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 3 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 4 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 5 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 6 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++   "390x844 @ 150% helper-off crowded rail frame 7 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/30]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: document.querySelectorAll is not a function or its return value is not iterable
+ ❯ MagicHud.arrange src/games/magic-defense/view/hud.ts:170:32
+    168|     const hudBottom = Math.max(0, status.bottom - rootBox.top);
+    169|     const cardViewport = this.cardViewportRect(rootBox);
+    170|     const fonts = [...document.querySelectorAll<HTMLElement>('.md-rail…
+       |                                ^
+    171|       .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) ||…
+    172|       .filter((px) => px > 0);
+ ❯ MagicHud.addMissile src/games/magic-defense/view/hud.ts:146:10
+ ❯ Object.throwMissile src/games/magic-defense/view/game.ts:329:11
+ ❯ MagicDefensePlayer.show src/games/magic-defense/view/driver.ts:164:20
+ ❯ MagicDefensePlayer.play src/games/magic-defense/view/driver.ts:123:9
+ ❯ MagicDefensePlayer.start src/games/magic-defense/view/driver.ts:101:5
+
+This error originated in "tests/games/magic-defense/views-regress.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "the longest Thai label clears every mage at all three viewports and measured sizes". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: document.querySelectorAll is not a function or its return value is not iterable
+ ❯ MagicHud.arrange src/games/magic-defense/view/hud.ts:170:32
+    168|     const hudBottom = Math.max(0, status.bottom - rootBox.top);
+    169|     const cardViewport = this.cardViewportRect(rootBox);
+    170|     const fonts = [...document.querySelectorAll<HTMLElement>('.md-rail…
+       |                                ^
+    171|       .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) ||…
+    172|       .filter((px) => px > 0);
+ ❯ MagicHud.addMissile src/games/magic-defense/view/hud.ts:146:10
+ ❯ Object.throwMissile src/games/magic-defense/view/game.ts:329:11
+ ❯ MagicDefensePlayer.show src/games/magic-defense/view/driver.ts:164:20
+ ❯ MagicDefensePlayer.play src/games/magic-defense/view/driver.ts:123:9
+ ❯ MagicDefensePlayer.start src/games/magic-defense/view/driver.ts:101:5
+
+This error originated in "tests/games/magic-defense/views-regress.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "the longest Thai label clears every HUD and mage rectangle at all three viewports". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  7 failed | 21 passed (28)
+      Tests  30 failed | 389 passed (419)
+     Errors  2 errors
+   Start at  04:12:45
+   Duration  1588.62s (tests 100%)
+

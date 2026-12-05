@@ -1,0 +1,242 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+stdout | tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+TAG_DEBUG 390 844 missileด้วยกัน {
+  x: 10,
+  y: 63,
+  left: 10,
+  top: 63,
+  width: 132.60000000000002,
+  height: 49,
+  right: 142.60000000000002,
+  bottom: 112
+} [
+  {
+    x: 76.70195742002569,
+    y: 130.53000515165084,
+    left: 76.70195742002569,
+    top: 130.53000515165084,
+    width: 37.75900559593026,
+    height: 52.75407604465289,
+    right: 114.46096301595595,
+    bottom: 183.28408119630373
+  },
+  {
+    x: 277.57689486271937,
+    y: 130.52702988846704,
+    left: 277.57689486271937,
+    top: 130.52702988846704,
+    width: 38.266736965795474,
+    height: 52.74298840541408,
+    right: 315.84363182851484,
+    bottom: 183.27001829388112
+  }
+]
+TAG_DEBUG 390 844 การทำงานเป็นทีม {
+  x: 247.39999999999998,
+  y: 63,
+  left: 247.39999999999998,
+  top: 63,
+  width: 132.60000000000002,
+  height: 36,
+  right: 380,
+  bottom: 99
+} [
+  {
+    x: 76.70195742002569,
+    y: 130.53000515165084,
+    left: 76.70195742002569,
+    top: 130.53000515165084,
+    width: 37.75900559593026,
+    height: 52.75407604465289,
+    right: 114.46096301595595,
+    bottom: 183.28408119630373
+  },
+  {
+    x: 277.57689486271937,
+    y: 130.52702988846704,
+    left: 277.57689486271937,
+    top: 130.52702988846704,
+    width: 38.266736965795474,
+    height: 52.74298840541408,
+    right: 315.84363182851484,
+    bottom: 183.27001829388112
+  }
+]
+
+stdout | tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+TAG_DEBUG 844 390 missileด้วยกัน {
+  x: 10,
+  y: 63,
+  left: 10,
+  top: 63,
+  width: 192,
+  height: 49,
+  right: 202,
+  bottom: 112
+} [
+  {
+    x: 107.11758816733351,
+    y: 83.20723413049915,
+    left: 107.11758816733351,
+    top: 83.20723413049915,
+    width: 41.981455781820074,
+    height: 58.00428074611794,
+    right: 149.09904394915358,
+    bottom: 141.2115148766171
+  },
+  {
+    x: 325.76284163892876,
+    y: 83.16329889271799,
+    left: 325.76284163892876,
+    top: 83.16329889271799,
+    width: 42.59186237607918,
+    height: 58.025432743263025,
+    right: 368.35470401500794,
+    bottom: 141.18873163598101
+  }
+]
+TAG_DEBUG 844 390 การทำงานเป็นทีม {
+  x: 258.64000000000004,
+  y: 63,
+  left: 258.64000000000004,
+  top: 63,
+  width: 204,
+  height: 36,
+  right: 462.64000000000004,
+  bottom: 99
+} [
+  {
+    x: 107.11758816733351,
+    y: 83.20723413049915,
+    left: 107.11758816733351,
+    top: 83.20723413049915,
+    width: 41.981455781820074,
+    height: 58.00428074611794,
+    right: 149.09904394915358,
+    bottom: 141.2115148766171
+  },
+  {
+    x: 325.76284163892876,
+    y: 83.16329889271799,
+    left: 325.76284163892876,
+    top: 83.16329889271799,
+    width: 42.59186237607918,
+    height: 58.025432743263025,
+    right: 368.35470401500794,
+    bottom: 141.18873163598101
+  }
+]
+
+ ↓ tests/games/magic-defense/views-regress.test.ts > A-R7-2/F16: native answers are opt-in for Magic Defense only > a default Card2D leaves the host DOM unchanged and keeps canvas targets
+ ↓ tests/games/magic-defense/views-regress.test.ts > A-R7-2/F16: native answers are opt-in for Magic Defense only > the nativeAnswers opt-in creates the overlay and shutdown detaches it
+ ↓ tests/games/magic-defense/views-regress.test.ts > A-R7-2/F16: native answers are opt-in for Magic Defense only > Magic Defense passes nativeAnswers: true at its Card2D construction
+ ↓ tests/games/magic-defense/views-regress.test.ts > A-R7-2/F16: native answers are opt-in for Magic Defense only > no other game passes the nativeAnswers opt-in
+ ↓ tests/games/magic-defense/views-regress.test.ts > A-R7-1/F17: only failed avatar sheets select the 2D silhouette > a successful fake sheet load uses the real avatar texture
+ ↓ tests/games/magic-defense/views-regress.test.ts > A-R7-1/F17: only failed avatar sheets select the 2D silhouette > a failed fake sheet load uses the neutral silhouette
+ ↓ tests/games/magic-defense/views-regress.test.ts > A-R7-3: resize repositions answers without resetting the round > portrait to landscape and back keeps the round and held missiles inside the viewport
+ ↓ tests/games/magic-defense/views-regress.test.ts > F18: answer targets keep 44 CSS px and an 8 CSS px FIT-scaled gap > answers at 390x844 keep their minimum size and separation
+ ↓ tests/games/magic-defense/views-regress.test.ts > F18: answer targets keep 44 CSS px and an 8 CSS px FIT-scaled gap > answers at 844x390 keep their minimum size and separation
+ ↓ tests/games/magic-defense/views-regress.test.ts > F19: native feedback matches the canvas card > a wrong answer marks the picked button wrong and the right button right
+ ↓ tests/games/magic-defense/views-regress.test.ts > F19: native feedback matches the canvas card > a correct answer marks only the picked button right
+ ↓ tests/games/magic-defense/views-regress.test.ts > F19: native feedback matches the canvas card > feedback moves native buttons with the chips and never covers the feedback marker
+stdout | tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+TAG_DEBUG 1280 720 missileด้วยกัน {
+  x: 12.76444343885261,
+  y: 81.51095089977076,
+  left: 12.76444343885261,
+  top: 81.51095089977076,
+  width: 192,
+  height: 49,
+  right: 204.7644434388526,
+  bottom: 130.51095089977076
+} [
+  {
+    x: 150.51577385998831,
+    y: 180.93267009771662,
+    left: 150.51577385998831,
+    top: 180.93267009771662,
+    width: 66.88025669825984,
+    height: 92.97899043847653,
+    right: 217.39603055824816,
+    bottom: 273.91166053619315
+  },
+  {
+    x: 502.9825281126616,
+    y: 180.89841579187055,
+    left: 502.9825281126616,
+    top: 180.89841579187055,
+    width: 67.81218258918102,
+    height: 92.98318392115772,
+    right: 570.7947107018426,
+    bottom: 273.88159971302827
+  }
+]
+TAG_DEBUG 1280 720 การทำงานเป็นทีม {
+  x: 502.80000000000007,
+  y: 94.51095089977076,
+  left: 502.80000000000007,
+  top: 94.51095089977076,
+  width: 204,
+  height: 36,
+  right: 706.8000000000001,
+  bottom: 130.51095089977076
+} [
+  {
+    x: 150.51577385998831,
+    y: 180.93267009771662,
+    left: 150.51577385998831,
+    top: 180.93267009771662,
+    width: 66.88025669825984,
+    height: 92.97899043847653,
+    right: 217.39603055824816,
+    bottom: 273.91166053619315
+  },
+  {
+    x: 502.9825281126616,
+    y: 180.89841579187055,
+    left: 502.9825281126616,
+    top: 180.89841579187055,
+    width: 67.81218258918102,
+    height: 92.98318392115772,
+    right: 570.7947107018426,
+    bottom: 273.88159971302827
+  }
+]
+
+ × tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes 99ms
+   → no displayed Thai tag intersects a projected mage rectangle: expected [ …(4) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+AssertionError: no displayed Thai tag intersects a projected mage rectangle: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 size=0 tag={\"x\":10,\"y\":63,\"left\":10,\"top\":63,\"width\":192,\"height\":49,\"right\":202,\"bottom\":112} mage0={\"x\":107.11758816733351,\"y\":83.20723413049915,\"left\":107.11758816733351,\"top\":83.20723413049915,\"width\":41.981455781820074,\"height\":58.00428074611794,\"right\":149.09904394915358,\"bottom\":141.2115148766171}",
++   "844x390 size=0 tag={\"x\":258.64000000000004,\"y\":63,\"left\":258.64000000000004,\"top\":63,\"width\":204,\"height\":36,\"right\":462.64000000000004,\"bottom\":99} mage1={\"x\":325.76284163892876,\"y\":83.16329889271799,\"left\":325.76284163892876,\"top\":83.16329889271799,\"width\":42.59186237607918,\"height\":58.025432743263025,\"right\":368.35470401500794,\"bottom\":141.18873163598101}",
++   "844x390 size=1 tag={\"x\":10,\"y\":63,\"left\":10,\"top\":63,\"width\":216,\"height\":61,\"right\":226,\"bottom\":124} mage0={\"x\":107.11758816733351,\"y\":83.20723413049915,\"left\":107.11758816733351,\"top\":83.20723413049915,\"width\":41.981455781820074,\"height\":58.00428074611794,\"right\":149.09904394915358,\"bottom\":141.2115148766171}",
++   "844x390 size=1 tag={\"x\":234.64000000000004,\"y\":63,\"left\":234.64000000000004,\"top\":63,\"width\":228,\"height\":48,\"right\":462.64000000000004,\"bottom\":111} mage1={\"x\":325.76284163892876,\"y\":83.16329889271799,\"left\":325.76284163892876,\"top\":83.16329889271799,\"width\":42.59186237607918,\"height\":58.025432743263025,\"right\":368.35470401500794,\"bottom\":141.18873163598101}",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1493:87
+    1491|       }
+    1492|     }
+    1493|     expect(collisions, 'no displayed Thai tag intersects a projected m…
+       |                                                                                       ^
+    1494|   }, 30000);
+    1495| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  15:45:47
+   Duration  520ms (transform 38%, tests 31%, import 31%, worker 1%)
+

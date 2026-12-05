@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "88d3ab4f81c170bd8eee4d516c335893435599a0",
+  "audited_head_sha": "917ee92fae0e2cace02589cda642b614d593cd3a",
+  "status": "pass",
+  "summary": "Green resized the Phaser buffer to the live layer and unified the canvas mapping for drawn chips, native answers, the stage, rail, and badges. The committed Red geometry test, every individual view file, the view gate, and the wide suite pass. Frames show no stretch or detached answers.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The structural doctor retains the unrelated broken archive link and stale generated facts.",
+    "The PM-report task remains open by instruction."
+  ],
+  "evidence": [
+    "Immutable phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506. Role base: 88d3ab4f81c170bd8eee4d516c335893435599a0. The tracked tree was clean at role start.",
+    "Implementation commit 76b498745abb8ef6c6c4f1da5daec5146c74a10e changes src/apk3d/view2d/card2d.ts, src/apk3d/view2d/index.ts, src/games/magic-defense/view2d/game.ts, and src/games/magic-defense/view2d/magic-defense-2d.css only.",
+    "Plan-evidence commit 917ee92fae0e2cace02589cda642b614d593cd3a flips A-R24-2D-ANSWER-GEOMETRY to [x] with implementation SHA 76b49874 and log references. The PM-report task stays open.",
+    "readCanvasGeometry reads the current canvas rect and Phaser rendering size. Card2D uses it for chip layout and native button placement. The 2D game uses it for the stage, card keep-out, rail layout, and missile badges.",
+    "resizeCanvas calls Phaser scale.resize when the live layer size changes. It positions the canvas at the layer origin and sets its CSS size to the same dimensions. No CSS stretch remains.",
+    "green-r25-target-red-before.log exits 1 with the committed Red failures. green-r25-final-views-live-2d-answer-geometry.log exits 0 with 2 passed.",
+    "green-r25-final-views-live-2d-rotation.log exits 0 with 1 passed. green-r25-final-views-layout-spec.log exits 0 with 2 passed. The first full layout attempt timed out under load; scoped 2D and 3D diagnostic runs passed before the full rerun.",
+    "Every other tests/games/magic-defense/views-*.test.ts file ran alone through the heavy runner and exited 0. The per-file green-r25-views-*.log files preserve the results.",
+    "green-r25-view-tests-after-diagnosis.log: VIEW_TEST_COMMAND exit 0, 31 files passed, 434 tests passed. The first aggregate attempt timed out under load; the diagnosed low-load retry passed.",
+    "green-r25-wide-tests.log: tests/apk3d tests/games tests/old-browser tests/host exit 0, 198 files passed and 1 skipped, 2954 tests passed and 3 skipped.",
+    "green-r25-prettier.log exits 0 on all changed source files. green-r25-tsc-final.log exits 2 at the recorded 51-diagnostic baseline with 0 owned diagnostics.",
+    "green-r25-qc-both.log and green-r25-qc-2d.log exit 0. Each layout logs one deliberate wrong spell, the storm, diagnostics none, and errors none.",
+    "green-r25-doctor.log exits 1 on the unrelated broken archive link and three stale generated facts. The documented Green live gates pass.",
+    "The canonical jr-green role gate exits 1 with only the open PM-report task as feedback. Raw log: green-r25-role-gate.log.",
+    "Five 2D frames were read after the last source change: 320x568@150 portrait, 390x844 portrait, 844x390 after portrait rotation, 1280x720, and the 568x320 cover. green-r25-frames-after2.log records equal canvas and rendering sizes with no aspect drift at every playable size.",
+    "views/SHA256-green-r25-final.txt was written after the frame reads and verifies all five PNG hashes.",
+    "No committed Red test, Phase 1 core file, QC bot, driver, or 3D renderer file changed. No task changed to [b]."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-answer-geometry.test.ts --maxWorkers=1' -> exit 1 before, exit 0 after",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-rotation.test.ts --maxWorkers=1' -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts --maxWorkers=1' -> first attempt exit 124 under load; scoped diagnostics passed; final full run exit 0",
+    "Each remaining views-*.test.ts file through the same heavy runner with timeout -k 10 300 and --maxWorkers=1 -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' -> first attempt exit 124 under load; final run exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' -> exit 0",
+    "node_modules/.bin/prettier --check src/apk3d/view2d/card2d.ts src/apk3d/view2d/index.ts src/games/magic-defense/view2d/game.ts src/games/magic-defense/view2d/magic-defense-2d.css -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' -> exit 2 at baseline, 0 owned diagnostics",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node --import tsx scripts/apk3d-shot.ts both --game magic-defense' -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node --import tsx scripts/apk3d-shot.ts --2d --game magic-defense' -> exit 0",
+    "bash measure/doctor.sh --structural-only -> exit 1 on four unrelated baseline errors",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node --import tsx measure/runs/game_magic_defense_rebuild_20261029/green-r25-frames.mjs' -> exit 0",
+    "GREEN_TEST_COMMAND=<VIEW_TEST_COMMAND through heavy-run> python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role jr-green --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 88d3ab4f81c170bd8eee4d516c335893435599a0 --result-file measure/runs/game_magic_defense_rebuild_20261029/green-76b49874.json --log-file measure/runs/game_magic_defense_rebuild_20261029/green-76b49874.log -> exit 1 only for the open PM-report task"
+  ],
+  "changed_files": [
+    "src/apk3d/view2d/card2d.ts",
+    "src/apk3d/view2d/index.ts",
+    "src/games/magic-defense/view2d/game.ts",
+    "src/games/magic-defense/view2d/magic-defense-2d.css",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

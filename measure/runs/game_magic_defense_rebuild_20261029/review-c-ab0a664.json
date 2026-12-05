@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "ab0a664ec5b59fbe1af4d7114fd55cc3559fa82b",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "ab0a664ec5b59fbe1af4d7114fd55cc3559fa82b",
+  "audited_head_sha": "ab0a664ec5b59fbe1af4d7114fd55cc3559fa82b",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The sampled 3D badges now match their missiles. The original crowded scene still fails the 55% floor. The new rail clips Thai meanings and covers the 2D spell instruction.",
+  "blocking_findings": [
+    "C-R17-1 [Blocker] review-c: The original six-repeat crowded 3D fixture at 320x480 @150 still fails the scene floor. The scene is 36.1% of the free height, not 55%. Mages measure 33 px but overlap the top HUD and each other. Missiles are only about 7-10 px wide, and the avatar is about 10x14 px. The frame shows the mages behind the status controls. The new MIN_RAIL_HEIGHT floor in meaning-rail.ts:186-189 overrides the scene minimum when the available height is small. Badge ownership now passes; the scene remains unplayable. See views/review-c-ab0a664-three-crowded-off-150-320x480.png.",
+    "C-R18-1 [Blocker] review-c: At 320x480 @150, the new tight grid hides both inactive Thai meanings, even with the exact three-repeat Green fixture. Independent Chromium measures 14 px of text height for markers 1 and 3, with 32 px text ranges and no visible complete ranges. Wheel scrolling changes each scroll position but cannot show a full line. CSS at magic-defense.css:105-118 splits the 56 px rail into two short rows and hides overflow. At line 138, a 27 px font has a 25.65 px line height. This prevents the student from matching each meaning to its missile. See views/review-c-ab0a664-green-fixture-three-crowded-off-150-320x480.png. This is a defect in the remediation lines.",
+    "C-R18-2 [Blocker] review-c: In 2D at 390x844, the new rail covers the spell instruction and active Thai prompt in the answer card. The independent normal-text fallback frame shows the rail directly over the card text. The older fallback frame at the same size shows both texts clearly. In view2d/game.ts:394-411, the new free-bottom calculation considers native answer buttons but not the canvas card instruction or prompt. The verified Green 2D 320x480 crowded frame also covers these texts. See views/review-c-ab0a664-phaser-fallback.png, views/review-c-38976fd-phaser-fallback.png, and views/green-r22-2d-320x480-150-crowded.png. This is a defect in the remediation lines."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returns the supplied SHA. git status --porcelain --untracked-files=no has no output. The phase base is an ancestor.",
+    "The phase diff includes both game routes, the meaning rail, and the shared mount cover. test-strategy.md section 11 makes Review C applicable. The phase adds no HTTP endpoint or network response contract.",
+    "sha256sum -c SHA256-green-r22.txt reports OK for all six committed frames.",
+    "The verified Green 3D crowded 320x480 @150 frame shows both inactive rail items with their numbered markers but no readable meanings. The new tight grid has two rows inside a 56 px rail.",
+    "The independent exact Green three-repeat fixture exits 0 with no page errors. At 320x480 @150 the scene share is 57.29%, and the mage bounds are about 30.7 px high. All badges are nearest their own missile. Markers 1 and 3 have 14 px text viewports, zero visible text ranges, and 32 px text range height. Their scroll positions change and hold, but the viewport cannot display a full line. Viewed the independent frame.",
+    "The independent original six-repeat fixture exits 0 with no page errors, and provides ten samples at both scales and five sizes. At 320x480 @150 the scene share is 36.14%, the mages project to y82.6..116.2 with the HUD ending at y102, and the avatar is 10.1x14.1 px. All badges are nearest their own missile. At 100% the scene share remains 36.14%, the inactive meanings have 14 px viewports and 22 px text ranges. Viewed the independent frame at 150%.",
+    "At 360x640 and 390x844, the original crowded 3D fixture has 64.40% and 67.91% scene shares, respectively. The badges remain nearest their own missile, and the rail does not overlap the mage or controls. The horizontal and vertical wheel checks retain their new positions after 400-500 ms.",
+    "The independent regression probe exits 0 with no failures or page errors. Eight 3D control sizes pass the 44 px and zero layer-scroll checks. Both direct 568x320 covers expose the named dialog, intercept clicks, hold ten Tab presses on the cover, and prevent casts. Both routes resume after rotation. Both fallback routes show three native answers; the reader blocks Enter and Space, and two Enter presses after closing it give one cast. Monster Encounters 3D keeps overflow visible and no md-game class; its 2D route has zero native answers.",
+    "The independent 2D fallback screenshot at 390x844 shows the meaning rail over the instruction and prompt. The prior fallback screenshot at 38976fd shows the same card text unobstructed. The current Green 2D 320x480 frame also shows only the rail and answer buttons, without the instruction and prompt. The new keep-out query in view2d/game.ts:395 reads only controls and native answers.",
+    "The remaining seven browser groups waited behind the heavy lock for more than 600 seconds. The selected test suite started but did not return a test summary. After the confirmed blockers, I terminated only my two remaining job groups. The matrix exits 143 and Vitest exits 124 through the wrapper. No pass is claimed for those cases.",
+    "The 640x360 live cover, prior-pause restoration, and remaining 2D and Helper matrix cases were not independently completed. The 568x320 cover and earlier control checks passed.",
+    "Final HEAD matches ab0a664ec5b59fbe1af4d7114fd55cc3559fa82b. The tracked tree is clean and both remaining audit process groups are gone.",
+    "The role gate exits 1 with the three blockers and one non-deferred incomplete task (the PM-report task)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain --untracked-files=no; git merge-base --is-ancestor 8e5e893d HEAD; git diff --name-only 8e5e893d HEAD; git diff --check 30f36880 HEAD -- src tests",
+    "sha256sum -c SHA256-green-r22.txt (six OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664-probe.mjs' (exit 0, ten samples, no page errors)",
+    "REVIEW_FOCUSED=1 REVIEW_GREEN_FIXTURE=1 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664-probe.mjs' (exit 0, exact Green fixture, no page errors)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664-regress.mjs' (exit 0, all regression checks pass)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 124 after own termination; no test summary)",
+    "Remaining matrix using REVIEW_RENDERER, REVIEW_STRESS, REVIEW_HELPER with the same probe and 300-second inner timeout (lock wait over 600 seconds; own termination exit 143)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline ab0a664ec5b59fbe1af4d7114fd55cc3559fa82b --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664-regress.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-ab0a664-green-fixture.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-ab0a664-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "C-R17-1: The original crowded scene fails the 55% floor at 320x480 and the mages overlap the HUD.",
+    "C-R18-1: The tight rail does not show readable inactive meanings at 320x480 @150.",
+    "C-R18-2: The 2D rail covers the instruction and active prompt in the answer card."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The two independent 320x480 crowded frames show the clipped inactive meanings, and the original fixture gives 36.14% scene share."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The views-rail-scene.test.ts covers scene share and badge ownership but the sampled Green fixture does not assert complete visible inactive Thai lines."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat 0857c070 lists seven owned view files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Independent Chromium samples, viewed frames, verified hashes, and regression logs support the findings."}
+  ]
+}

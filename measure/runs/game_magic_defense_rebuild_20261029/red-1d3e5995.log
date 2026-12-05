@@ -1,0 +1,55 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: e912decac4488c00944ae5ff98d8c6b618b31ee3
+phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+audited_head_sha: 1d3e59950af361367ba56492a85ab698a134860a
+commits: 1d3e5995 (test plus plan note)
+tests_run: targeted views-thai-resize.test.ts exit 1 (Tests 3 failed (3), every failure AssertionError on the offscreen or stale tag position); VIEW_TEST_COMMAND exit 1 (Test Files 1 failed, 16 passed (17); Tests 3 failed, 324 passed (327); only views-thai-resize.test.ts fails); prettier --check on the new test exit 0; tsc exit 2 with 51 baseline diagnostics and 0 owned
+files_changed: tests/games/magic-defense/views-thai-resize.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: added [~] Green task Re-place the Thai HUD tags after every resize and rotation so they stay inside the viewport with the Red evidence; PM-report task stays [ ]
+known_failures: live resize 360x640 -> 390x844 tag box 252.50..348.50 vs fresh 10.00..169.00 (stale placement); seed 7 rotation 390x844 -> 844x390 -> 390x844 tag at -20.25..138.75 (offscreen left edge, first text range at -5.25); resize storm ending at 390x844 tag at -20.25..138.75 (offscreen left edge)
+handoff: Green re-places the Thai HUD tags after every resize and rotation in src/games/magic-defense/view/hud.ts so every tag stays inside the viewport and matches the fresh-mount placement; the pin never asserts the fix shape. All three cases use the real 3D HUD in Playwright with seed 7 (raw 14, Helper off, pip-and-the-red-car, eight correct casts). Mid-red role gate passes subject to the open PM-report task.
+END_MEASURE_AGENT_RESULT
+Final Red log for the Thai resize round (DEBT-R10-THAI-RESIZE, FR-10).
+Role base e912decac4488c00944ae5ff98d8c6b618b31ee3 and phase base
+8e5e893dba276cd65b2294eaaeb61e96314bc506 both resolve. Commit 1d3e5995 holds only
+the new test file and the track plan note; no file in src/ changed.
+Targeted command: HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense/views-thai-resize.test.ts
+--maxWorkers=1'. Exit 1. Tests 3 failed (3). Every failure is an AssertionError on
+the offscreen or stale tag position. No TypeError, timeout, or collection error.
+Case 1 (live resize 360x640 -> 390x844): the longest Thai tag
+(การทำงานเป็นทีม) settles at 252.50..348.50 while the fresh 390x844 mount of the
+same game state puts it at 10.00..169.00 (diff far above the 1 CSS px tolerance).
+Case 2 (Review A repro: seed 7, eight correct casts, Helper off, then rotate
+390x844 -> 844x390 -> 390x844 with a 1500 ms settle): every tag is measured after
+the rotation back, and the longest tag sits at x=-20.25..138.75 with its first text
+range starting offscreen; the control-overlap and mage-overlap assertions ride on
+the same failing state. Case 3 (resize storm of 6 sizes among 320x480, 360x640,
+390x844, 844x390, 1280x720, mounted at 320x480 and ending with the 360x640 ->
+390x844 step): the longest tag ends at x=-20.25..138.75. An earlier storm ending
+with the 1280x720 -> 390x844 step passed at this HEAD, so the storm keeps the
+failing last step; all three contract cases fail at this HEAD, none had to be
+dropped.
+VIEW_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts
+tests/apk3d/budget.test.ts --maxWorkers=1'. Exit 1. Test Files 1 failed, 16
+passed (17). Tests 3 failed, 324 passed (327). Only views-thai-resize.test.ts
+fails; every pre-existing selected test passes.
+Prettier: node_modules/.bin/prettier --check
+tests/games/magic-defense/views-thai-resize.test.ts exits 0.
+Type check through the heavy runner exits 2 with 51 total diagnostics (the Red
+baseline) and 0 owned diagnostics in src/games/magic-defense/ or
+tests/games/magic-defense/.
+A first version of case 2 imported the stage module inside page.evaluate, which
+vitest rewrote to __vite_ssr_dynamic_import__ and failed with a ReferenceError;
+the committed pin runs the browser import from a string so the browser uses its
+native import. The mage-overlap assertion only runs when the live stage yields
+projected mage rectangles, so a missing stage can never fail the case with a
+TypeError.

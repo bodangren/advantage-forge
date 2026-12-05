@@ -1,0 +1,61 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-regress.test.ts (22 tests | 2 failed) 2534ms
+   ❯ F20: projected mage rectangles and measured Thai tags stay disjoint (1)
+     × the longest Thai label clears every mage at all three viewports and measured sizes 922ms
+   ❯ F21: projected Thai tags clear HUD controls, progress, and mages (1)
+     × the longest Thai label clears every HUD and mage rectangle at all three viewports 938ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+AssertionError: no displayed Thai tag intersects a projected mage rectangle: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 size=1 tag={\"x\":2,\"y\":124.4,\"left\":2,\"top\":124.4,\"width\":48,\"height\":36,\"right\":50,\"bottom\":160.4} mage0={\"x\":48.51460321598445,\"y\":88.44306791339434,\"left\":48.51460321598445,\"top\":88.44306791339434,\"width\":103.05979225699737,\"height\":140.3676457319417,\"right\":151.57439547298182,\"bottom\":228.81071364533605}",
++   "1280x720 size=1 tag={\"x\":666.8000000000001,\"y\":124.4,\"left\":666.8000000000001,\"top\":124.4,\"width\":48,\"height\":36,\"right\":714.8000000000001,\"bottom\":160.4} mage1={\"x\":570.539294549494,\"y\":88.21140599786672,\"left\":570.539294549494,\"top\":88.21140599786672,\"width\":104.70075099960809,\"height\":140.52256259788743,\"right\":675.2400455491021,\"bottom\":228.73396859575416}",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1660:87
+    1658|       }
+    1659|     }
+    1660|     expect(collisions, 'no displayed Thai tag intersects a projected m…
+       |                                                                                       ^
+    1661|   }, 30000);
+    1662| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F21: projected Thai tags clear HUD controls, progress, and mages > the longest Thai label clears every HUD and mage rectangle at all three viewports
+AssertionError: no displayed Thai tag intersects a HUD or mage rectangle: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "1280x720 size=1 tag={\"x\":2,\"y\":124.4,\"left\":2,\"top\":124.4,\"width\":48,\"height\":36,\"right\":50,\"bottom\":160.4} mage0={\"x\":48.51460321598445,\"y\":88.44306791339434,\"left\":48.51460321598445,\"top\":88.44306791339434,\"width\":103.05979225699737,\"height\":140.3676457319417,\"right\":151.57439547298182,\"bottom\":228.81071364533605}",
++   "1280x720 size=1 tag={\"x\":666.8000000000001,\"y\":124.4,\"left\":666.8000000000001,\"top\":124.4,\"width\":48,\"height\":36,\"right\":714.8000000000001,\"bottom\":160.4} mage1={\"x\":570.539294549494,\"y\":88.21140599786672,\"left\":570.539294549494,\"top\":88.21140599786672,\"width\":104.70075099960809,\"height\":140.52256259788743,\"right\":675.2400455491021,\"bottom\":228.73396859575416}",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1746:84
+    1744|       }
+    1745|     }
+    1746|     expect(collisions, 'no displayed Thai tag intersects a HUD or mage…
+       |                                                                                    ^
+    1747|   }, 30000);
+    1748| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  20:11:49
+   Duration  3.11s (tests 84%, transform 10%, import 6%)
+

@@ -438,6 +438,23 @@ describe('the run', () => {
         : items.flatMap((item, i) => orders([...items.slice(0, i), ...items.slice(i + 1)]).map((rest) => [item, ...rest]));
 
     const castles = Array.from({ length: TUNING.castles }, (_, i) => i);
+
+    /** The castle orders that explain the falls, sorted so the first is the one derived order of the seed. */
+    const fitsOf = (observations: { fallen: number; taken: number }[]): number[][] =>
+      orders(castles)
+        .filter((order) => observations.every((o) => order.find((c) => c !== o.fallen) === o.taken))
+        .sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1));
+
+    /**
+     * The pinned seed-to-order mapping (NB-MD-4): the two falls and the single derived castle
+     * order for three named seeds with pairwise different orders, so a core with one constant
+     * order (mutation M18) fails the pins. Recorded at HEAD, where the product is right.
+     */
+    const PINNED: Record<number, { obs: { fallen: number; taken: number }[]; order: number[] }> = {
+      1: { obs: [{ fallen: 0, taken: 1 }, { fallen: 1, taken: 2 }], order: [1, 2, 0] },
+      2: { obs: [{ fallen: 1, taken: 0 }, { fallen: 0, taken: 2 }], order: [0, 2, 1] },
+      3: { obs: [{ fallen: 2, taken: 1 }, { fallen: 1, taken: 0 }], order: [1, 0, 2] },
+    };
     const perSeed = SEEDS.map((seed) => ({ seed, obs: scenario(seed), again: scenario(seed) }));
     const orderSets: string[] = [];
     const taken = new Map<number, Set<number>>();
@@ -445,7 +462,15 @@ describe('the run', () => {
     for (const { seed, obs, again } of perSeed) {
       expect(obs, `seed ${seed} made two falls`).toHaveLength(2);
       expect(again, `seed ${seed} takes the same place again`).toEqual(obs);
-      const fits = orders(castles).filter((order) => obs.every((o) => order.find((c) => c !== o.fallen) === o.taken));
+      const fits = fitsOf(obs);
+      // NB-MD-3: one derived castle order per seed, compared exactly across both runs of the seed.
+      const derived = fits[0] as number[];
+      expect(fitsOf(again)[0], `seed ${seed}: the same run derives the same castle order`).toEqual(derived);
+      const pinned = PINNED[seed];
+      if (pinned) {
+        expect(obs, `seed ${seed}: the pinned falls`).toEqual(pinned.obs);
+        expect(derived, `seed ${seed}: the pinned castle order`).toEqual(pinned.order);
+      }
       expect(fits.length, `seed ${seed}: the falls follow one fixed castle order`).toBeGreaterThan(0);
       orderSets.push(JSON.stringify(fits));
       for (const o of obs) {

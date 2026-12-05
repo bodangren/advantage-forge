@@ -1,0 +1,23 @@
+Provisional result: inconclusive. HEAD matches the brief. The tracked tree is clean. The delta review is in progress.
+
+Final audit verdict: pass. The full phase Review A verdict at 0d71e777 carries forward after the independent delta review.
+The immutable phase diff has 389 paths. The role diff has nine changed paths. No Magic Defense implementation or asset changed in the role diff.
+The release commit matches apk-release.ts and its logs. The model and sprite pack versions and file paths agree. Both bookcase GLB copies have matching SHA-256 and size. The 2D sprite hash and size match its manifest.
+The 14 non-browser files pass separately (294 tests). The live narrowing smoke check exits 0 (3 passed, 162.85 s). All 15 test files ran at 0d670aad, one at a time through the required heavy runner.
+The six frame hashes verify. The PM task has a deferred:advantage-pr wait with the reported exit-65 handoff refusal. The previous four debt findings remain. The new stale pack version in the design document goes to debt.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: 14 non-browser files and 1 live narrowing file, each through heavy-run, timeout -k 10 300, maxWorkers=1; all exit 0, 297 tests passed
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-0d670aad.json and .log
+plan_updates: none; report-only
+known_failures: PM handoff remains deferred to advantage-pr; no delta blocker
+handoff: Carry the Review A pass at 0d71e777 to audited HEAD 0d670aad. Route the five nonblocking findings to tech debt. The PM handoff remains a separate wait.
+END_MEASURE_AGENT_RESULT
+
+Role gate result: PASS: review-a gate passed (exit 0).
+Final HEAD: 0d670aad51e62e1a7cb9098878183a6981636daa. The tracked tree is clean. The process check finds no matching browser or test process.

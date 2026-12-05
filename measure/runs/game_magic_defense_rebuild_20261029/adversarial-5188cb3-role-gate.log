@@ -1,0 +1,38 @@
+FAIL: audit status must be pass, got 'fail'; ADV-V11 [Blocker] adversarial-testing: At 480x320 after rotation with three held labels and 150% label text size, the active tag covers the end of another Thai meaning. With raw seed 14, Helper off, pip-and-the-red-car and eight correct casts, the long tag is x=14.16..240.16, y=69.95..115.00. Its last text range is x=191.16..225.16, y=75.95..107.95. The later active tag is x=189.50..290.50, y=69.95..135.00. All four sampled frames overlap. The placement search in src/games/magic-defense/view/hud.ts:226-252 can fall back without preserving a readable tag. This is not the declined status overflow or blank card overlap.
+FAIL: PROJECT_TESTS failed (expected success, exit 1): timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1
+FAIL: 
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial-tag-overlap.test.ts (1 test | 1 failed) 45585ms
+   × keeps all held Thai meanings readable at 150% text size after rotation to 480x320 45584ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-tag-overlap.test.ts > keeps all held Thai meanings readable at 150% text size after rotation to 480x320
+AssertionError: a later tag must not cover any held Thai text: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "การทำงานเป็นทีม is covered by ☄ Missileเศร้า",
++ ]
+
+ ❯ tests/games/magic-defense/views-adversarial-tag-overlap.test.ts:113:83
+    111|     });
+    112|     expect(observation.tags).toEqual(['การทำงานเป็นทีม', 'เศร้า', 'เล็…
+    113|     expect(observation.occluded, 'a later tag must not cover any held …
+       |                                                                                   ^
+    114|   } finally {
+    115|     await browser?.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 327 passed (328)
+   Start at  08:26:30
+   Duration  534.93s (tests 99%, import 1%)
+
+

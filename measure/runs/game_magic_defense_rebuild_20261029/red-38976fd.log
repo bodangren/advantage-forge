@@ -1,0 +1,83 @@
+MID-RED RESULT (final)
+role: measure-mid-red
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+role_base_sha: 38976fdd9917d9546272c50269998dffac43c2d8 (HEAD equals role base)
+phase_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506 (resolves; role base is its descendant)
+red_kind: standard (failing-first; NOT gap-closing)
+
+Scope: test files + Measure docs only. No src/scripts/assets edit by this role.
+Committed paths (explicit): tests/games/magic-defense/rail-frame-check.ts (new),
+tests/games/magic-defense/views-rail-2d.test.ts (new),
+tests/games/magic-defense/views-rail-frame-unit.test.ts (new),
+tests/games/magic-defense/views-rail-scroll.test.ts (new),
+tests/games/magic-defense/views-tag-contract.test.ts (import-only refactor),
+measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Red task [~]->[x], Green task [~]).
+
+CONTAMINATION (preserved, not mine): at ~19:11 UTC 2026-11-28 an uncommitted
+2-line edit appeared in src/games/magic-defense/view/meaning-rail.ts
+(badgeParent kept + appended in add(): the A-R16-2D-MARKERS fix). For the badge
+Red proof this role ran `git stash push -- <that file>`, ran views-rail-2d
+(2 failed, badge reasons, 12s), then `git stash pop` and verified the diff is
+byte-identical before/after. Scroll/C-R16-1/unit pins use untouched code paths.
+
+Targeted Red results (each through heavy-run.sh, AssertionError only):
+1. views-rail-frame-unit.test.ts: 2 failed / 1 passed.
+   - FAIL `an empty keep-out sample makes checkRailFrame report failures`
+     (failures [] vs non-empty).
+   - FAIL `an extra badge makes checkRailFrame report failures` (same).
+   - PASS `a complete sample with exact badge parity reports no failures`
+     (fixture-sanity guard).
+2. views-rail-scroll.test.ts: 2 failed / 1 passed (56s).
+   - FAIL `a manual rail scroll persists across frames`: manual scroll 66px,
+     after 10 measures 0px (per-frame scrollIntoView reset; want persist).
+   - FAIL `the active meaning stays visible at 320x480 with 150% text`:
+     active meaning clips 93/155/31px of text into a 26px box (scrollHeight >
+     clientHeight); font 27px >= 11 floor holds; item-in-rail holds.
+   - PASS `an active change scrolls the new active item into view` (Green guard).
+3. views-rail-2d.test.ts: at pristine src 2 failed (12s), each
+   `marker "N" for m-N matches 0 attached badges` at 390x844 and 360x640
+   (initial round, 3 held, 3 rail items, 0 badges — Review C's observation).
+   In the current tree (foreign badge fix present) the same file passes 2/2.
+4. views-tag-contract.test.ts after checkRailFrame extraction: 18 passed —
+   extraction is behavior-preserving; live Red rows for the A4 gaps now live
+   in views-rail-frame-unit.test.ts.
+
+Type check (heavy runner): exit 2, 51 total diagnostics (Red baseline), 0 in
+src/games/magic-defense/ or tests/games/magic-defense/ (grep clean).
+Prettier: all 5 test files pass; plan.md keeps its pre-existing drift (fails
+at HEAD too, lines 37-49 region; my block adds no drift).
+
+Failing-first record (pristine worktree at role base, removed afterwards):
+command through the heavy runner with inner `timeout -k 30 900`:
+`vitest run views-rail-frame-unit views-rail-2d views-rail-scroll
+views-tag-contract --maxWorkers=1`. Exit code 1.
+`Test Files: 3 failed, 1 passed (4)`. `Tests: 6 failed, 20 passed (26)`.
+All 6 failures are `AssertionError` (6 occurrences); no `TypeError`, timeout,
+or collection error. Raw log: `red-38976fd-pristine.log` (untracked).
+The shared-tree VIEW_TEST_COMMAND is Green-contaminated and is not the Red
+record; its partial background output is superseded by the pristine run.
+
+Unpinned observations for Green/PM (no failing test): (a) a DOM tap while the
+driver is busy is dropped silently (driver.ts cast early-return; 2D answers
+stay enabled while busy) — the 2D test waits on the busy() hook; (b) after
+wave transitions under DOM-cast driving the 2D rail once showed 1 item for 3
+held missiles (enemy-map skip suspect) — the 2D test samples the initial
+round only, matching Review C; wave-transition sync stays with Green.
+
+Green handoff: Green task [~] in plan (attach badges, persist manual scroll,
+active meaning visible; C-R16-3 frame hashes AFTER last source change +
+SHA256 file last). PM-report task stays [ ].
+status: pass (role gate next; commit 5bc69c89 holds only the 6 owned test/plan paths, no src)
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 5bc69c89
+tests_run: pristine worktree at role base, 4 files: 6 failed / 20 passed (26); tag-contract 18/18 pass
+files_changed: tests/games/magic-defense/rail-frame-check.ts, views-rail-2d.test.ts, views-rail-frame-unit.test.ts, views-rail-scroll.test.ts, views-tag-contract.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: Red task [x] with evidence; Green task [~]; PM-report task [ ]
+known_failures: 6, all AssertionError at role base: 2D badges x2, rail scroll persistence, C-R16-1 active clipping, empty keep-outs, extra badge
+handoff: Green owns badge/scroll/visibility fixes; uncommitted src edits preserved untouched; Red proof from removed pristine worktree
+END_MEASURE_AGENT_RESULT

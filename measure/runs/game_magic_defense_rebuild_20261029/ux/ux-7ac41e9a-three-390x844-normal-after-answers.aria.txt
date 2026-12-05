@@ -1,0 +1,17 @@
+- text: Wave 1/3 · 1/4 Castles ❤❤♡❤❤❤❤❤❤
+- button "⚡ Storm" [disabled]: ⚡ 10/100
+- button "📖 Story"
+- button "🔊 Sound, Sound on": 🔊
+- status:
+  - heading "New mages climb the ridge!" [level=3]
+  - paragraph
+- text: Cast the spell word with this meaning พื้น
+- button "hold"
+- button "floor"
+- button "alien"
+- list "☄ Missile":
+  - listitem "ตี": 1 ตี
+  - listitem "ถือ, จับ": 2 ถือ, จับ
+  - listitem "พื้น":
+    - text: 3 พื้น
+    - img "☄ Missile": ★

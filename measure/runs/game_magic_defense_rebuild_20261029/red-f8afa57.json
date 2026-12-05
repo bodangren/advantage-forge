@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "f8afa57aa8aa335ab981607505d0226e507c3431",
+  "audited_head_sha": "929f49eee4ea6633977a0df6f5932221ffb3ff8c",
+  "status": "pass",
+  "summary": "The Red round commits only the view regression tests and the plan note. Four new or tightened contracts fail for the expected geometry and cleanup reasons. Every pre-existing selected test passes, and no collection error occurs.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-R9-2 [Nit] review-a: Shared canvas-only card alignment needs a separate shared Card2D layout regression and is not pinned in this round."
+  ],
+  "evidence": [
+    "Role base is f8afa57aa8aa335ab981607505d0226e507c3431 and phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506.",
+    "Commit 78b9d582 changes tests/games/magic-defense/views-regress.test.ts only. Commit 929f49ee changes the track plan only and leaves the Green fix task [~].",
+    "The targeted file exits 1 with four AssertionError failures and 14 passing tests. No TypeError or collection error occurs.",
+    "VIEW_TEST_COMMAND exits 1 with four failed and 305 passed tests. All 305 pre-existing selected tests pass.",
+    "The wider tests/apk3d tests/games tests/old-browser tests/host command exits 1 only because views-regress.test.ts fails; 2825 tests pass and 3 skip.",
+    "The unanswered rotation case snapshots state, preserves answer-node identity, uses Phaser FIT letterbox geometry, and fails on the rotated adjacent gap.",
+    "The F21 case measures real Story, Sound, and progress elements plus projected mage rectangles at 390x844, 844x390, and 1280x720. It records 13 collisions at the current HEAD.",
+    "Prettier exits 0 for the owned test file. The plan check exits 1 with pre-existing formatting drift.",
+    "TypeScript exits 2 with 51 baseline diagnostics and 0 diagnostics in src/games/magic-defense or tests/games/magic-defense."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1' (exit 1, expected Red)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 1, expected Red)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' (exit 1, only views-regress.test.ts fails)",
+    "node_modules/.bin/prettier --check tests/games/magic-defense/views-regress.test.ts measure/tracks/game_magic_defense_rebuild_20261029/plan.md (exit 1; test file passes, plan has pre-existing drift)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 51 baseline diagnostics, 0 owned)",
+    "RED_TEST_COMMAND=timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1 MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh HEAVY_MIN_AVAIL_MB=1500 python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role mid-red --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline f8afa57aa8aa335ab981607505d0226e507c3431 --result-file measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57.json --log-file measure/runs/game_magic_defense_rebuild_20261029/red-f8afa57.log (exit 0, PASS: mid-red gate passed)"
+  ],
+  "changed_files": [
+    "tests/games/magic-defense/views-regress.test.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "commits": [
+    "78b9d582",
+    "929f49ee"
+  ],
+  "known_failures": [
+    "A-R7-3/F18: an unanswered portrait-landscape-portrait rotation keeps separated targets and the same round",
+    "F18: answers at 1280x720 keep their minimum size and separation",
+    "A-R9-1: scene shutdown leaves no resize listener on the scale manager or window",
+    "F21: the longest Thai label clears every HUD and mage rectangle at all three viewports"
+  ]
+}

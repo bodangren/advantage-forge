@@ -1,0 +1,12 @@
+- list "☄ Missile":
+  - listitem "หมี": 1 หมี
+  - listitem "สัตว์":
+    - text: 2 สัตว์
+    - img "☄ Missile": ★
+  - listitem "บอลลูน, ลูกโป่ง": 3 บอลลูน, ลูกโป่ง
+- button "🔊 Sound": 🔊
+- button "⚡ Storm, Storm charging" [disabled]: ⚡0/100
+- button "📖 Story": 📖
+- button "hit"
+- button "smile"
+- button "animal"

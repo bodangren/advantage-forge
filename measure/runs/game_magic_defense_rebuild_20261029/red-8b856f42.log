@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+head_sha: 8b856f426f723da9310dd570e1461ef07a829e8c
+commits: 72be75e1, 8b856f42
+tests_run: VIEW_TEST_COMMAND exited 1 with 8 failed and 223 passed tests; all failures are expected AssertionErrors and no collection error occurred. Prettier check exited 0. TYPE_CHECK_COMMAND exited 2 with 51 diagnostics and 0 diagnostics in the owned source and test paths. The mid-red role gate passed at HEAD 8b856f42.
+files_changed: tests/games/magic-defense/manifest.test.ts; tests/games/magic-defense/scene.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: Marked the Red task in progress, recorded the c2 contract and exact Red evidence, then marked the task complete with test commit 72be75e1.
+known_failures: manifest still lists vault models, lacks c2 pack bindings, and lists Monster Encounters sprites; V1 finds stage3d imports in view/game.ts and view/hud.ts and a stage2d import in view2d/game.ts; both views lack SCENE_LAYOUT imports; BACKGROUND_FILE remains background.monster-encounters; view/scene.ts is absent.
+handoff: Green owns the eight expected failures. Add the shared c2 scene contract, rebuild both views on it, update the manifest and packs, and regenerate the 2D projection. The spec gives no numeric camera or palette values, so the tests pin side-view and warm-sunset invariants without float tolerances. Another session must remove Magic Defense from the shared battle-stage test before the Green gate.
+END_MEASURE_AGENT_RESULT

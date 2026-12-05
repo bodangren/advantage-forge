@@ -1,0 +1,34 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial.test.ts (16 tests | 1 failed | 15 skipped) 10ms
+   ❯ UX F2: 2D answers are native DOM buttons with a 44 CSS px minimum (3)
+     × answer buttons are keyboard-operable DOM controls with disabled states 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial.test.ts > UX F2: 2D answers are native DOM buttons with a 44 CSS px minimum > answer buttons are keyboard-operable DOM controls with disabled states
+AssertionError: two DOM answer buttons exist (labeled count): expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/games/magic-defense/views-adversarial.test.ts:721:82
+    719|       ]);
+    720|       const doc = fakeDocument as unknown as { buttons: FakeButton[] };
+    721|       expect(doc.buttons.length, 'two DOM answer buttons exist (labele…
+       |                                                                                  ^
+    722|       const [cat, dog] = doc.buttons as [FakeButton, FakeButton];
+    723|       expect(cat!.tag, 'answers are native buttons').toBe('button');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  17:12:45
+   Duration  356ms (import 48%, transform 47%, tests 4%, worker 1%)
+

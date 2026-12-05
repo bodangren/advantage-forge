@@ -1,0 +1,183 @@
+
+ RUN  v5.1.1 /tmp/md-red-optionA
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts (2 tests | 2 failed) 187444ms
+   × the layout spec holds in 3D at every screen class 121122ms
+   × the layout spec holds in 2D at every screen class 66073ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 3D at every screen class
+AssertionError: the layout spec holds in 3D — failures:
+320x480 @ 100% three longest active portrait: mage 0 starts at 90.9, above the HUD bottom (102.0)
+320x480 @ 100% three longest active portrait: mage 1 starts at 90.9, above the HUD bottom (102.0)
+320x480 @ 100% three longest active portrait: mage 2 starts at 90.9, above the HUD bottom (102.0)
+320x480 @ 100% three longest active portrait marker "1" stands 42.0 px tall in a 29.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+320x480 @ 100% three longest active portrait frame 0 marker "1" stands 42.0 px tall in a 29.0 px rail viewport, so no scroll can reveal the whole meaning
+320x480 @ 100% three longest active portrait marker "1" still leaves the rail visible box after a vertical scroll (top 146.0 vs rail 160.6)
+320x480 @ 100% three longest active portrait marker "2" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0)
+320x480 @ 100% three longest active portrait marker "3" still leaves the rail visible box after a vertical scroll (right 912.0 vs rail 316.0)
+320x568 @ 150% three longest active portrait marker "1" stands 87.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+320x568 @ 150% three longest active portrait marker "3" stands 60.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+320x568 @ 150% three longest active portrait frame 0 marker "1" stands 87.0 px tall in a 51.0 px rail viewport, so no scroll can reveal the whole meaning
+320x568 @ 150% three longest active portrait frame 0 marker "3" stands 60.0 px tall in a 51.0 px rail viewport, so no scroll can reveal the whole meaning
+320x568 @ 150% three longest active portrait marker "1" still leaves the rail visible box after a vertical scroll (top 169.0 vs rail 206.5)
+320x568 @ 150% three longest active portrait marker "2" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0)
+320x568 @ 150% three longest active portrait marker "3" still leaves the rail visible box after a vertical scroll (top 196.0 vs rail 206.5)
+390x844 @ 150% three longest active portrait marker "2" still leaves the rail visible box after a vertical scroll (right 750.0 vs rail 386.0)
+390x844 @ 150% three longest active portrait marker "3" still leaves the rail visible box after a vertical scroll (right 1122.0 vs rail 386.0)
+844x390 @ 100% three longest active wide: the rail starts at x=4.0, left of the side column (column starts at 422.0); a bottom strip would starve the scene
+844x390 @ 100% three longest active wide: the rail top (260.0) starts below the free top (59.0); the column must fill the free height
+844x390 @ 100% three longest active wide: mage 0 ends at x=182.3, inside the rail column (column starts at 4.0)
+844x390 @ 100% three longest active wide: mage 1 ends at x=249.9, inside the rail column (column starts at 4.0)
+844x390 @ 100% three longest active wide: mage 2 ends at x=320.2, inside the rail column (column starts at 4.0)
+1280x720 @ 100% three longest active wide: the rail starts at x=4.0, left of the side column (column starts at 640.0); a bottom strip would starve the scene
+1280x720 @ 100% three longest active wide: the rail top (644.0) starts below the free top (59.0); the column must fill the free height
+1280x720 @ 100% three longest active wide: mage 0 ends at x=231.7, inside the rail column (column starts at 4.0)
+1280x720 @ 100% three longest active wide: mage 1 ends at x=387.7, inside the rail column (column starts at 4.0)
+1280x720 @ 100% three longest active wide: mage 2 ends at x=547.9, inside the rail column (column starts at 4.0): expected [ …(27) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% three longest active portrait: mage 0 starts at 90.9, above the HUD bottom (102.0)",
++   "320x480 @ 100% three longest active portrait: mage 1 starts at 90.9, above the HUD bottom (102.0)",
++   "320x480 @ 100% three longest active portrait: mage 2 starts at 90.9, above the HUD bottom (102.0)",
++   "320x480 @ 100% three longest active portrait marker \"1\" stands 42.0 px tall in a 29.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"1\" stands 42.0 px tall in a 29.0 px rail viewport, so no scroll can reveal the whole meaning",
++   "320x480 @ 100% three longest active portrait marker \"1\" still leaves the rail visible box after a vertical scroll (top 146.0 vs rail 160.6)",
++   "320x480 @ 100% three longest active portrait marker \"2\" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0)",
++   "320x480 @ 100% three longest active portrait marker \"3\" still leaves the rail visible box after a vertical scroll (right 912.0 vs rail 316.0)",
++   "320x568 @ 150% three longest active portrait marker \"1\" stands 87.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "320x568 @ 150% three longest active portrait marker \"3\" stands 60.0 px tall in a 51.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"1\" stands 87.0 px tall in a 51.0 px rail viewport, so no scroll can reveal the whole meaning",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" stands 60.0 px tall in a 51.0 px rail viewport, so no scroll can reveal the whole meaning",
++   "320x568 @ 150% three longest active portrait marker \"1\" still leaves the rail visible box after a vertical scroll (top 169.0 vs rail 206.5)",
++   "320x568 @ 150% three longest active portrait marker \"2\" still leaves the rail visible box after a vertical scroll (right 610.0 vs rail 316.0)",
++   "320x568 @ 150% three longest active portrait marker \"3\" still leaves the rail visible box after a vertical scroll (top 196.0 vs rail 206.5)",
++   "390x844 @ 150% three longest active portrait marker \"2\" still leaves the rail visible box after a vertical scroll (right 750.0 vs rail 386.0)",
++   "390x844 @ 150% three longest active portrait marker \"3\" still leaves the rail visible box after a vertical scroll (right 1122.0 vs rail 386.0)",
++   "844x390 @ 100% three longest active wide: the rail starts at x=4.0, left of the side column (column starts at 422.0); a bottom strip would starve the scene",
++   "844x390 @ 100% three longest active wide: the rail top (260.0) starts below the free top (59.0); the column must fill the free height",
++   "844x390 @ 100% three longest active wide: mage 0 ends at x=182.3, inside the rail column (column starts at 4.0)",
++   "844x390 @ 100% three longest active wide: mage 1 ends at x=249.9, inside the rail column (column starts at 4.0)",
++   "844x390 @ 100% three longest active wide: mage 2 ends at x=320.2, inside the rail column (column starts at 4.0)",
++   "1280x720 @ 100% three longest active wide: the rail starts at x=4.0, left of the side column (column starts at 640.0); a bottom strip would starve the scene",
++   "1280x720 @ 100% three longest active wide: the rail top (644.0) starts below the free top (59.0); the column must fill the free height",
++   "1280x720 @ 100% three longest active wide: mage 0 ends at x=231.7, inside the rail column (column starts at 4.0)",
++   "1280x720 @ 100% three longest active wide: mage 1 ends at x=387.7, inside the rail column (column starts at 4.0)",
++   "1280x720 @ 100% three longest active wide: mage 2 ends at x=547.9, inside the rail column (column starts at 4.0)",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:969:87
+    967|     openPages.delete(page);
+    968|   }
+    969|   expect(failures, `the layout spec holds in 3D — failures:\n${failure…
+       |                                                                                       ^
+    970| }, 290_000);
+    971|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+AssertionError: the layout spec holds in 2D — failures:
+320x480 @ 100% phaser longest active portrait: the scene keeps 42.2% of the free height (scene 110.0 px of 260.5 px free), below the 55% floor
+320x480 @ 100% phaser longest active portrait marker "2" still leaves the rail visible box after a vertical scroll (right 490.0 vs rail 276.0)
+320x480 @ 100% phaser longest active portrait marker "3" still leaves the rail visible box after a vertical scroll (right 712.0 vs rail 276.0)
+320x568 @ 150% phaser longest active portrait: the scene keeps 39.5% of the free height (scene 132.3 px of 335.1 px free), below the 55% floor
+320x568 @ 150% phaser longest active portrait marker "2" still leaves the rail visible box after a vertical scroll (right 556.0 vs rail 298.0)
+320x568 @ 150% phaser longest active portrait marker "3" still leaves the rail visible box after a vertical scroll (right 822.0 vs rail 298.0)
+390x844 @ 150% phaser longest active portrait: the scene keeps 47.2% of the free height (scene 265.0 px of 561.2 px free), below the 55% floor
+390x844 @ 150% phaser longest active portrait marker "2" still leaves the rail visible box after a vertical scroll (right 750.0 vs rail 386.0)
+390x844 @ 150% phaser longest active portrait marker "3" still leaves the rail visible box after a vertical scroll (right 1122.0 vs rail 386.0)
+844x390 @ 100% phaser longest active wide: the rail starts at x=328.0, left of the side column (column starts at 422.0); a bottom strip would starve the scene
+844x390 @ 100% phaser longest active wide: the rail top (121.1) starts below the free top (50.0); the column must fill the free height
+844x390 @ 100% phaser longest active wide: mage 0 ends at x=338.4, inside the rail column (column starts at 328.0)
+844x390 @ 100% phaser longest active wide: mage 1 ends at x=474.8, inside the rail column (column starts at 328.0)
+844x390 @ 100% phaser longest active wide: mage 2 ends at x=611.2, inside the rail column (column starts at 328.0)
+844x390 @ 100% phaser longest active wide marker "1" stands 222.0 px tall in a 62.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+844x390 @ 100% phaser longest active wide marker "3" stands 96.0 px tall in a 62.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+844x390 @ 100% phaser longest active wide frame 0 marker "1" stands 222.0 px tall in a 62.0 px rail viewport, so no scroll can reveal the whole meaning
+844x390 @ 100% phaser longest active wide frame 0 marker "3" stands 96.0 px tall in a 62.0 px rail viewport, so no scroll can reveal the whole meaning
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 106.7 px from its own missile (limit 64)
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 106.7 px from its own missile but 38.8 px from m-12, so it reads as the wrong missile
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 107.7 px from its own missile (limit 64)
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 107.7 px from its own missile but 38.0 px from m-12, so it reads as the wrong missile
+844x390 @ 100% phaser longest active wide marker "1" still leaves the rail visible box after a vertical scroll (top -41.0 vs rail 121.1)
+844x390 @ 100% phaser longest active wide marker "2" still leaves the rail visible box after a vertical scroll (right 530.0 vs rail 515.0)
+844x390 @ 100% phaser longest active wide marker "3" still leaves the rail visible box after a vertical scroll (top 85.0 vs rail 121.1)
+1280x720 @ 100% phaser longest active wide: the rail starts at x=464.0, left of the side column (column starts at 640.0); a bottom strip would starve the scene
+1280x720 @ 100% phaser longest active wide: the rail top (222.1) starts below the free top (50.0); the column must fill the free height
+1280x720 @ 100% phaser longest active wide: mage 0 ends at x=508.2, inside the rail column (column starts at 464.0)
+1280x720 @ 100% phaser longest active wide: mage 1 ends at x=717.6, inside the rail column (column starts at 464.0)
+1280x720 @ 100% phaser longest active wide: mage 2 ends at x=926.9, inside the rail column (column starts at 464.0)
+1280x720 @ 100% phaser longest active wide marker "1" stands 204.0 px tall in a 126.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+1280x720 @ 100% phaser longest active wide frame 0 marker "1" stands 204.0 px tall in a 126.0 px rail viewport, so no scroll can reveal the whole meaning
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 152.1 px from its own missile (limit 64)
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 152.1 px from its own missile but 62.9 px from m-12, so it reads as the wrong missile
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 152.1 px from its own missile (limit 64)
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 152.1 px from its own missile but 62.9 px from m-12, so it reads as the wrong missile
+1280x720 @ 100% phaser longest active wide marker "1" still leaves the rail visible box after a vertical scroll (top 142.0 vs rail 222.1): expected [ …(37) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% phaser longest active portrait: the scene keeps 42.2% of the free height (scene 110.0 px of 260.5 px free), below the 55% floor",
++   "320x480 @ 100% phaser longest active portrait marker \"2\" still leaves the rail visible box after a vertical scroll (right 490.0 vs rail 276.0)",
++   "320x480 @ 100% phaser longest active portrait marker \"3\" still leaves the rail visible box after a vertical scroll (right 712.0 vs rail 276.0)",
++   "320x568 @ 150% phaser longest active portrait: the scene keeps 39.5% of the free height (scene 132.3 px of 335.1 px free), below the 55% floor",
++   "320x568 @ 150% phaser longest active portrait marker \"2\" still leaves the rail visible box after a vertical scroll (right 556.0 vs rail 298.0)",
++   "320x568 @ 150% phaser longest active portrait marker \"3\" still leaves the rail visible box after a vertical scroll (right 822.0 vs rail 298.0)",
++   "390x844 @ 150% phaser longest active portrait: the scene keeps 47.2% of the free height (scene 265.0 px of 561.2 px free), below the 55% floor",
++   "390x844 @ 150% phaser longest active portrait marker \"2\" still leaves the rail visible box after a vertical scroll (right 750.0 vs rail 386.0)",
++   "390x844 @ 150% phaser longest active portrait marker \"3\" still leaves the rail visible box after a vertical scroll (right 1122.0 vs rail 386.0)",
++   "844x390 @ 100% phaser longest active wide: the rail starts at x=328.0, left of the side column (column starts at 422.0); a bottom strip would starve the scene",
++   "844x390 @ 100% phaser longest active wide: the rail top (121.1) starts below the free top (50.0); the column must fill the free height",
++   "844x390 @ 100% phaser longest active wide: mage 0 ends at x=338.4, inside the rail column (column starts at 328.0)",
++   "844x390 @ 100% phaser longest active wide: mage 1 ends at x=474.8, inside the rail column (column starts at 328.0)",
++   "844x390 @ 100% phaser longest active wide: mage 2 ends at x=611.2, inside the rail column (column starts at 328.0)",
++   "844x390 @ 100% phaser longest active wide marker \"1\" stands 222.0 px tall in a 62.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "844x390 @ 100% phaser longest active wide marker \"3\" stands 96.0 px tall in a 62.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "844x390 @ 100% phaser longest active wide frame 0 marker \"1\" stands 222.0 px tall in a 62.0 px rail viewport, so no scroll can reveal the whole meaning",
++   "844x390 @ 100% phaser longest active wide frame 0 marker \"3\" stands 96.0 px tall in a 62.0 px rail viewport, so no scroll can reveal the whole meaning",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 106.7 px from its own missile (limit 64)",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 106.7 px from its own missile but 38.8 px from m-12, so it reads as the wrong missile",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 107.7 px from its own missile (limit 64)",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 107.7 px from its own missile but 38.0 px from m-12, so it reads as the wrong missile",
++   "844x390 @ 100% phaser longest active wide marker \"1\" still leaves the rail visible box after a vertical scroll (top -41.0 vs rail 121.1)",
++   "844x390 @ 100% phaser longest active wide marker \"2\" still leaves the rail visible box after a vertical scroll (right 530.0 vs rail 515.0)",
++   "844x390 @ 100% phaser longest active wide marker \"3\" still leaves the rail visible box after a vertical scroll (top 85.0 vs rail 121.1)",
++   "1280x720 @ 100% phaser longest active wide: the rail starts at x=464.0, left of the side column (column starts at 640.0); a bottom strip would starve the scene",
++   "1280x720 @ 100% phaser longest active wide: the rail top (222.1) starts below the free top (50.0); the column must fill the free height",
++   "1280x720 @ 100% phaser longest active wide: mage 0 ends at x=508.2, inside the rail column (column starts at 464.0)",
++   "1280x720 @ 100% phaser longest active wide: mage 1 ends at x=717.6, inside the rail column (column starts at 464.0)",
++   "1280x720 @ 100% phaser longest active wide: mage 2 ends at x=926.9, inside the rail column (column starts at 464.0)",
++   "1280x720 @ 100% phaser longest active wide marker \"1\" stands 204.0 px tall in a 126.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "1280x720 @ 100% phaser longest active wide frame 0 marker \"1\" stands 204.0 px tall in a 126.0 px rail viewport, so no scroll can reveal the whole meaning",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 152.1 px from its own missile (limit 64)",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 152.1 px from its own missile but 62.9 px from m-12, so it reads as the wrong missile",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 152.1 px from its own missile (limit 64)",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 152.1 px from its own missile but 62.9 px from m-12, so it reads as the wrong missile",
++   "1280x720 @ 100% phaser longest active wide marker \"1\" still leaves the rail visible box after a vertical scroll (top 142.0 vs rail 222.1)",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:991:87
+    989|     openPages.delete(page);
+    990|   }
+    991|   expect(failures, `the layout spec holds in 2D — failures:\n${failure…
+       |                                                                                       ^
+    992| }, 290_000);
+    993|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  03:23:46
+   Duration  187.84s (tests 100%)
+

@@ -1,0 +1,65 @@
+Green final record. Phase 2: Views (track game_magic_defense_rebuild_20261029).
+Role base and committed Red HEAD at start: 3c5ca322b0b7a9f9c574bf2fd7e36748d4864db3.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506. The Red commit 3c5ca322 is
+inside phase_base_sha..HEAD, and its diff holds only the owned Red tests and plan.md.
+Implementation commit: e09dbe5d7e22d50e2529cbb6e017085247d5b3d3.
+Plan evidence commit: 28b148dd8f2ab93f4db9e464c643defd39f06f5b.
+Final Green HEAD before this artifact: 28b148dd8f2ab93f4db9e464c643defd39f06f5b.
+
+The cancelled session left three uncommitted source files. Its last gate run showed a
+real assertion failure, not a timeout, in views-tag-contract at 320x480 @ 100%.
+That failure reproduced independently. A probe measured the rail at that size: the
+rail content box was 45 px high while the wrapped side-by-side item was 60 px high;
+bottom alignment put its top 9 px above the rail, and the rail could not scroll it
+back. The fix compares the tallest item with the rail's real usable content height
+and drops side-by-side layout when the item cannot fit. The item then becomes one
+full-width, horizontally reachable row. The 2D keep-out now uses the full rendered
+card bounds, so the rail stops above the spell instruction.
+
+## Gate table
+
+| Gate | Exit | Result |
+| --- | ---: | --- |
+| Targeted views-tag-contract (before fix) | 1 | One AssertionError: marker 1 stayed outside the rail at 320x480 @ 100% |
+| Targeted views-tag-contract (after fix) | 0 | 19 passed |
+| Targeted views-rail-tall-card | 0 | 2 passed |
+| Targeted views-rail-scroll | 0 | 3 passed |
+| Targeted views-rail-scene | 0 | 4 passed |
+| VIEW_TEST_COMMAND | 0 | 27 files, 412 passed |
+| Wide suite | 0 | 194 files passed, 1 skipped; 2932 passed, 3 skipped |
+| Prettier | 0 | Three owned source files clean |
+| Type check | 2 | 51 baseline diagnostics, 0 owned |
+| QC 3D | 0 | diagnostics none, errors none |
+| QC 2D | 0 | diagnostics none, errors none |
+| Frames and SHA-256 | 0 | Six frames viewed; all six hashes verify |
+| Structural doctor | 1 | Unrelated broken archive link and stale generated facts only |
+| Role gate | 1 | Only the incomplete PM-report task; no other failure |
+
+Every gate command ran through HEAVY_MIN_AVAIL_MB=1500 with the heavy-run wrapper.
+The four targeted Red files used timeout -k 10 300 inside the wrapper. The view and
+wide suites used timeout -k 30 1800 inside the wrapper. No exit 75 hold occurred.
+
+New artifacts this round (all untracked under measure/runs/game_magic_defense_rebuild_20261029/):
+green-3c5ca32.log, green-3c5ca32.json, the green-3c5ca32-target-*.log set,
+green-3c5ca32-view-tests.log, green-3c5ca32-wide-tests.log,
+green-3c5ca32-prettier.log, green-3c5ca32-tsc.log, green-3c5ca32-qc-3d.log,
+green-3c5ca32-qc-2d.log, green-3c5ca32-reveal-probe.mjs and its two logs,
+green-3c5ca32-frames.mjs, green-3c5ca32-frames.log, six green-3c5ca32-*.png
+frames, and views/SHA256-green-3c5ca32.txt. No committed Red test was edited.
+No other source file changed.
+
+The R18 floor task changed to [x] with implementation SHA e09dbe5d.
+No task changed to [b]. The PM-report task stays [ ].
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: implementation e09dbe5d7e22d50e2529cbb6e017085247d5b3d3; plan evidence 28b148dd8f2ab93f4db9e464c643defd39f06f5b
+tests_run: targeted views-tag-contract exit 1 before fix and exit 0 after fix (19 passed); targeted tall-card exit 0 (2 passed); scroll exit 0 (3 passed); scene exit 0 (4 passed); VIEW_TEST_COMMAND exit 0 (27 files, 412 passed); wide suite exit 0 (194 files passed, 1 skipped; 2932 passed, 3 skipped); prettier exit 0; tsc exit 2 with 51 baseline diagnostics and 0 owned; QC 3D and 2D exit 0; frames and SHA-256 exit 0; role gate exit 1 only for the incomplete PM-report task
+files_changed: src/games/magic-defense/view/{magic-defense.css,meaning-rail.ts}; src/games/magic-defense/view2d/game.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; green-3c5ca32 logs, probe, frame script, six frames, and views/SHA256-green-3c5ca32.txt
+plan_updates: the R18 rail floor task flipped [~] -> [x] with implementation SHA e09dbe5d; no task flipped to [b]; the PM-report task stays [ ]
+known_failures: PM-report task remains incomplete by instruction; structural doctor keeps unrelated baseline errors
+handoff: Review implementation e09dbe5d and plan evidence 28b148dd. New production behavior: a whole rail item never exceeds the strip's usable height; crowded meanings become full-width rows that scroll horizontally; the 2D rail stops above the whole rendered card. Frames viewed: green-3c5ca32-3d-320x568-150-crowded.png, green-3c5ca32-3d-360x640-150-crowded.png, green-3c5ca32-2d-320x568-150-crowded.png, green-3c5ca32-3d-390x844.png, green-3c5ca32-3d-844x390.png, green-3c5ca32-3d-568x320-cover.png. Hashes: views/SHA256-green-3c5ca32.txt. Immutable phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha 3c5ca322b0b7a9f9c574bf2fd7e36748d4864db3; final Green HEAD 28b148dd8f2ab93f4db9e464c643defd39f06f5b.
+END_MEASURE_AGENT_RESULT

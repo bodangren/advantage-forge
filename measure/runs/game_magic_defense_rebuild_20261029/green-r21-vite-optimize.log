@@ -1,0 +1,5 @@
+[33mmanually calling optimizeDeps is deprecated. This is done automatically and does not need to be called manually.[39m
+[2m9:34:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+[32mOptimizing dependencies:
+  [33mphaser, three, three/addons/libs/meshopt_decoder.module.js, three/addons/loaders/GLTFLoader.js, three/addons/utils/SkeletonUtils.js, zod[32m[39m
+[2m9:34:28 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] bundling dependencies...

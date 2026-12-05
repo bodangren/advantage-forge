@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 67f9791c
+tests_run: Selected suite exit 0 before the regression test (313 passed). Selected suite exit 1 after the regression test (313 passed, one failure). Live Chromium boundary, remount, pause and cleanup probes completed. Role gate exit 1 for fail verdict and failing selected test.
+files_changed: tests/games/magic-defense/views-adversarial-compact.test.ts; measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6.json and .log; local probe artifacts
+plan_updates: none
+known_failures: ADV-V7 [Blocker] compact 3D HUD clips Sound and scrolls the layer on Tab; the card and a held Thai meaning leave the viewport. The new test fails five assertions. ADV-V8, ADV-V9 and ADV-V10 are nonblocking.
+handoff: Route ADV-V7 to Green under the wrong-result exception, subject to the round limit. Preserve the test-only commit 67f9791c. The audited product HEAD remains 564bbe6a. Route the additional late findings to debt; the 2D destroy leak is measured in cleanup.log. No implementation changed. The PM report is the only plan gap.
+END_MEASURE_AGENT_RESULT

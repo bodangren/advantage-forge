@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: PROVISIONAL — implementation commit pending
+tests_run: PROVISIONAL — the targeted regression views-adversarial-tag-overlap.test.ts exits 1 before the fix (one AssertionError, the held Thai meaning covered by the active tag); the remaining gates run after the implementation commit
+files_changed: PROVISIONAL — expected src/games/magic-defense/view/hud.ts, measure/tracks/game_magic_defense_rebuild_20261029/plan.md, and the final log/json files
+plan_updates: PROVISIONAL
+known_failures: none
+handoff: Provisional artifact written before the long runs, per the round brief. ADV-V11 (adversarial blocker): at 150% label text on small landscape screens (568x320, 480x320) the active held tag covers another held Thai meaning. Role base 18421067d2bff1681f7f3a77d57fa89faa99ccfc (the adversarial test-only commit), phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506. The targeted Red command was rerun first and exits 1 with exactly one AssertionError ("การทำงานเป็นทีม is covered by ☄ Missileเศร้า"). The fix goes in src/games/magic-defense/view/hud.ts. This artifact is refined into green-<short-head>.log and green-<short-head>.json after the implementation commit.
+dispositions: ADV-V11=FIX
+END_MEASURE_AGENT_RESULT
+Provisional Green log for the ADV-V11 tag-overlap round (r16). Written before the heavy gates so a
+step limit still leaves a valid artifact. Refined after the implementation commit.

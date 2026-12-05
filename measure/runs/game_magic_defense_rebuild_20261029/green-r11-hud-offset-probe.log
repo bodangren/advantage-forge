@@ -1,0 +1,216 @@
+BEFORE {
+ "winScroll": {
+  "x": 0,
+  "y": 0
+ },
+ "docScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 1280,
+  "clientWidth": 1280
+ },
+ "bodyScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 1280,
+  "clientWidth": 1280
+ },
+ "cardScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 520,
+  "clientWidth": 520
+ },
+ "bodyOverflow": "visible",
+ "htmlOverflow": "visible",
+ "rects": {
+  "app": {
+   "left": 0,
+   "top": 0,
+   "right": 1280,
+   "w": 1280
+  },
+  "screen": null,
+  "hud": {
+   "left": 0,
+   "top": 0,
+   "right": 1280,
+   "w": 1280
+  },
+  "status": {
+   "left": 10,
+   "top": 10,
+   "right": 1270,
+   "w": 1260
+  },
+  "place": {
+   "left": 10,
+   "top": 10,
+   "right": 876,
+   "w": 866
+  },
+  "card": {
+   "left": 1320,
+   "top": 64,
+   "right": 1840,
+   "w": 520
+  },
+  "tag": {
+   "left": 61,
+   "top": 284,
+   "right": 157,
+   "w": 96
+  }
+ },
+ "transforms": {
+  "app": "none",
+  "screen": null,
+  "hud": "none",
+  "status": "none",
+  "card": "matrix(1, 0, 0, 1, 572, 0)"
+ }
+}
+AFTER {
+ "winScroll": {
+  "x": 0,
+  "y": 0
+ },
+ "docScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 1280,
+  "clientWidth": 1280
+ },
+ "bodyScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 1280,
+  "clientWidth": 1280
+ },
+ "cardScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 520,
+  "clientWidth": 520
+ },
+ "bodyOverflow": "visible",
+ "htmlOverflow": "visible",
+ "rects": {
+  "app": {
+   "left": 0,
+   "top": 0,
+   "right": 1280,
+   "w": 1280
+  },
+  "screen": null,
+  "hud": {
+   "left": -10,
+   "top": 0,
+   "right": 1270,
+   "w": 1280
+  },
+  "status": {
+   "left": 0,
+   "top": 10,
+   "right": 1260,
+   "w": 1260
+  },
+  "place": {
+   "left": 0,
+   "top": 10,
+   "right": 858,
+   "w": 858
+  },
+  "card": {
+   "left": 981,
+   "top": 64,
+   "right": 1501,
+   "w": 520
+  },
+  "tag": {
+   "left": 19,
+   "top": 284,
+   "right": 178,
+   "w": 159
+  }
+ },
+ "transforms": {
+  "app": "none",
+  "screen": null,
+  "hud": "none",
+  "status": "none",
+  "card": "matrix(1, 0, 0, 1, 242.753, 0)"
+ }
+}
+RESET {
+ "winScroll": {
+  "x": 0,
+  "y": 0
+ },
+ "docScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 1280,
+  "clientWidth": 1280
+ },
+ "bodyScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 1280,
+  "clientWidth": 1280
+ },
+ "cardScroll": {
+  "x": 0,
+  "y": 0,
+  "scrollWidth": 520,
+  "clientWidth": 520
+ },
+ "bodyOverflow": "visible",
+ "htmlOverflow": "visible",
+ "rects": {
+  "app": {
+   "left": 0,
+   "top": 0,
+   "right": 1280,
+   "w": 1280
+  },
+  "screen": null,
+  "hud": {
+   "left": -10,
+   "top": 0,
+   "right": 1270,
+   "w": 1280
+  },
+  "status": {
+   "left": 0,
+   "top": 10,
+   "right": 1260,
+   "w": 1260
+  },
+  "place": {
+   "left": 0,
+   "top": 10,
+   "right": 858,
+   "w": 858
+  },
+  "card": {
+   "left": 929,
+   "top": 64,
+   "right": 1449,
+   "w": 520
+  },
+  "tag": {
+   "left": 19,
+   "top": 284,
+   "right": 178,
+   "w": 159
+  }
+ },
+ "transforms": {
+  "app": "none",
+  "screen": null,
+  "hud": "none",
+  "status": "none",
+  "card": "matrix(1, 0, 0, 1, 190.849, 0)"
+ }
+}

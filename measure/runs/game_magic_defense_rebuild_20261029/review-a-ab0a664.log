@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Broad Vitest exit 143; rail-frame unit exit 0 (five passed); scene file exit 0 (four passed, 248.46 s); six frame hashes verify; recorded Green gates pass; role gate exit 1; additional rotation probe exit 143 with no output
+files_changed: review-a-ab0a664.json and review-a-ab0a664.log
+plan_updates: none
+known_failures: A-R18-2D-CARD; A-R18-TIGHT-RAIL; A-R17-SCENE; independent broad run and long-meaning rotation probe incomplete
+handoff: retry_implementation; route the three view findings to Green. Keep test-only and prior scope debt separate. The PM-report task remains incomplete.
+END_MEASURE_AGENT_RESULT

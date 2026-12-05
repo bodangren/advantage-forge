@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 37175f8343f5b2db741eec41b4f6cf842158cbe4
+commits: 2c9cf69d
+tests_run: baseline UX F2 target exit 1 (expected 0 buttons versus 2); fixed UX F2 target exit 0; VIEW_TEST_COMMAND exit 0 (14 files, 305 tests passed); wider tests/apk3d tests/games tests/old-browser tests/host exit 0 (181 files passed, 1 skipped; 2825 tests passed, 3 skipped); prettier --check tests/games/magic-defense/views-adversarial.test.ts exit 0; scoped mid-red role gate exit 1 because RED_TEST_COMMAND is unset
+files_changed: tests/games/magic-defense/views-adversarial.test.ts (UX F2 Card2D construction passes depth 18000 and { nativeAnswers: true })
+plan_updates: none; the existing Green task remains [~], and this retry changes tests only
+known_failures: none
+handoff: No failing test remains. This is a tests-only contradiction fix. F16 and every views-regress case stay unchanged. Role gate output: FAIL: RED_TEST_COMMAND is required but unset. The standard gate cannot accept this zero-failing contradiction fix.
+END_MEASURE_AGENT_RESULT

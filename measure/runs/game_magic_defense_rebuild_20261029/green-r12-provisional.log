@@ -1,0 +1,31 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none yet
+tests_run: targeted views-regress rerun exit 1 (4 failed, 18 passed) before the fix; VIEW_TEST_COMMAND, prettier, tsc, QC bot, live probe pending
+files_changed: none yet
+plan_updates: none yet
+known_failures: the four A-R8-CSS cases still fail; the scoped clip is not implemented yet
+handoff: provisional log written before the source edit. The Red rerun of tests/games/magic-defense/views-regress.test.ts exits 1 with 4 AssertionError failures and 18 passes. Every failure names the bare .apk3d-layer overflow rule. Next step is the scoped marker in src/games/magic-defense/view/hud.ts and magic-defense.css.
+dispositions: A-R8-CSS=FIX; A-R8-PROBE=DECLINE
+END_MEASURE_AGENT_RESULT
+
+Provisional Green log (2026-11-28, role `measure-jr-green`, route minimax-cn-coding-plan/MiniMax-M3.1-Flash).
+Role base 887394d1, phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506, HEAD at role start f66d9df5.
+The Red commit bfafce98 and the Red plan commit f66d9df5 sit inside the phase range.
+
+Red rerun (before the fix): HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600
+node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1'.
+Exit code 1. Test Files: 1 failed (1). Tests: 4 failed, 18 passed (22). Every failure is an
+AssertionError that names the bare `.apk3d-layer { overflow: hidden; }` rule. Raw log:
+measure/runs/game_magic_defense_rebuild_20261029/green-r12-red-rerun.log.
+
+Plan of the fix: the Magic Defense view marks its own HUD root element with the class `md-game`,
+and the stylesheet clips only the layer that carries both classes. The HUD root element is the
+factory layer element (src/apk3d/factory/three-factory.ts creates it and passes it to
+`new HudRoot(layer, stage)`), so the marker and the layer are the same element. A descendant
+selector such as `.md-game .apk3d-layer` would never match and would bring the 320 px host-shell
+scroll back, so the rule is a compound selector on the same element.

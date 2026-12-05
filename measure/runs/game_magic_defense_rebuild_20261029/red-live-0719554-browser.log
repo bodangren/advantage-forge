@@ -1,0 +1,70 @@
+
+ RUN  v5.1.1 /tmp/opencode/md-red-live-0719554
+
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_FRAME 320x568 -> 844x390 @ 150% crowded longest 2D {"viewport":{"width":844,"height":390},"canvas":{"left":312,"top":0,"right":531.703125,"bottom":390},"rendering":{"width":480,"height":852,"bufferWidth":480,"bufferHeight":852},"rail":{"left":527.5625,"top":50,"right":838,"bottom":390},"controls":[{"left":643,"top":6,"right":836,"bottom":50},{"left":643,"top":6,"right":687,"bottom":50},{"left":693,"top":6,"right":786,"bottom":50},{"left":792,"top":6,"right":836,"bottom":50},{"left":321.140625,"top":280.421875,"right":417.09375,"bottom":324.421875},{"left":425.609375,"top":280.421875,"right":521.5625,"bottom":324.421875},{"left":321.140625,"top":332.921875,"right":417.09375,"bottom":376.921875}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":71.8125,"top":147.53125,"right":95.8125,"bottom":171.53125}},{"missileId":"m-11","marker":"2","box":{"left":425.734375,"top":147.53125,"right":449.734375,"bottom":171.53125}},{"missileId":"m-12","marker":"3","box":{"left":248.78125,"top":147.53125,"right":272.78125,"bottom":171.53125}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":333.81999407996176,"y":137.542795905753},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":425.9488579731336,"y":137.542795905753},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":379.88442602654766,"y":137.542795905753}],"mages":[{"left":316.7478690822139,"top":109.59295932762647,"right":350.8921190777096,"bottom":143.73956921503148},{"left":362.8123010287998,"top":109.59295932762647,"right":396.95655102429555,"bottom":143.73956921503148},{"left":408.8767329753857,"top":109.59295932762647,"right":443.0209829708815,"bottom":143.73956921503148}],"heldCount":3,"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_FRAME 844x390 -> 390x844 @ 150% crowded longest 2D {"viewport":{"width":390,"height":844},"canvas":{"left":0,"top":75,"right":390,"bottom":767.25},"rendering":{"width":480,"height":852,"bufferWidth":480,"bufferHeight":852},"rail":{"left":0,"top":477.15625,"right":390,"bottom":580.15625},"controls":[{"left":189,"top":6,"right":382,"bottom":50},{"left":189,"top":6,"right":233,"bottom":50},{"left":239,"top":6,"right":332,"bottom":50},{"left":338,"top":6,"right":382,"bottom":50},{"left":19.5,"top":647.53125,"right":189.8125,"bottom":691.53125},{"left":198.3125,"top":647.53125,"right":368.625,"bottom":691.53125},{"left":19.5,"top":700.03125,"right":189.8125,"bottom":744.03125}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":64,"top":303.65625,"right":88,"bottom":327.65625}},{"missileId":"m-11","marker":"2","box":{"left":301.984375,"top":303.65625,"right":325.984375,"bottom":327.65625}},{"missileId":"m-12","marker":"3","box":{"left":183,"top":303.65625,"right":207,"bottom":327.65625}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":76.01483139946619,"y":302.7421611403984},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":313.98516860053377,"y":302.7421611403984},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":195,"y":302.7421611403984}],"mages":[{"left":31.917257948829736,"top":230.5522731543682,"right":120.11240485010264,"bottom":318.7474200556411},{"left":150.90242654936355,"top":230.5522731543682,"right":239.09757345063645,"bottom":318.7474200556411},{"left":269.8875951498973,"top":230.5522731543682,"right":358.0827420511702,"bottom":318.7474200556411}],"heldCount":3,"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_FRAME 390x844 -> 844x390 @ 150% crowded longest 2D {"viewport":{"width":844,"height":390},"canvas":{"left":312,"top":0,"right":531.703125,"bottom":390},"rendering":{"width":480,"height":852,"bufferWidth":480,"bufferHeight":852},"rail":{"left":527.5625,"top":50,"right":838,"bottom":390},"controls":[{"left":643,"top":6,"right":836,"bottom":50},{"left":643,"top":6,"right":687,"bottom":50},{"left":693,"top":6,"right":786,"bottom":50},{"left":792,"top":6,"right":836,"bottom":50},{"left":321.140625,"top":280.421875,"right":417.09375,"bottom":324.421875},{"left":425.609375,"top":280.421875,"right":521.5625,"bottom":324.421875},{"left":321.140625,"top":332.921875,"right":417.09375,"bottom":376.921875}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":71.8125,"top":147.53125,"right":95.8125,"bottom":171.53125}},{"missileId":"m-11","marker":"2","box":{"left":425.734375,"top":147.53125,"right":449.734375,"bottom":171.53125}},{"missileId":"m-12","marker":"3","box":{"left":248.78125,"top":147.53125,"right":272.78125,"bottom":171.53125}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":333.81999407996176,"y":137.542795905753},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":425.9488579731336,"y":137.542795905753},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":379.88442602654766,"y":137.542795905753}],"mages":[{"left":316.7478690822139,"top":109.59295932762647,"right":350.8921190777096,"bottom":143.73956921503148},{"left":362.8123010287998,"top":109.59295932762647,"right":396.95655102429555,"bottom":143.73956921503148},{"left":408.8767329753857,"top":109.59295932762647,"right":443.0209829708815,"bottom":143.73956921503148}],"heldCount":3,"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_FRAME 844x390 -> 1280x720 @ 150% crowded longest 2D {"viewport":{"width":1280,"height":720},"canvas":{"left":437,"top":0,"right":842.625,"bottom":720},"rendering":{"width":480,"height":852,"bufferWidth":480,"bufferHeight":852},"rail":{"left":822.6875,"top":50,"right":1274,"bottom":720},"controls":[{"left":1079,"top":6,"right":1272,"bottom":50},{"left":1079,"top":6,"right":1123,"bottom":50},{"left":1129,"top":6,"right":1222,"bottom":50},{"left":1228,"top":6,"right":1272,"bottom":50},{"left":453.890625,"top":599.34375,"right":631.03125,"bottom":643.34375},{"left":639.546875,"top":599.34375,"right":816.6875,"bottom":643.34375},{"left":453.890625,"top":651.84375,"right":631.03125,"bottom":695.84375}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":119.25,"top":294.28125,"right":143.25,"bottom":318.28125}},{"missileId":"m-11","marker":"2","box":{"left":673.421875,"top":294.28125,"right":697.421875,"bottom":318.28125}},{"missileId":"m-12","marker":"3","box":{"left":396.34375,"top":294.28125,"right":420.34375,"bottom":318.28125}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":478.5934682573591,"y":276.29065623750034},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":654.2103342328752,"y":276.29065623750034},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":566.4019012451172,"y":276.29065623750034}],"mages":[{"left":446.0504305930365,"top":223.01495320931252,"right":511.13650592168176,"bottom":288.1024410268427},{"left":533.8588635807946,"top":223.01495320931252,"right":598.9449389094398,"bottom":288.1024410268427},{"left":621.6672965685526,"top":223.01495320931252,"right":686.7533718971979,"bottom":288.1024410268427}],"heldCount":3,"coverShown":false}
+
+ ❯ tests/games/magic-defense/views-live-2d-rotation.test.ts (1 test | 1 failed) 55903ms
+   × keeps every crowded 2D badge on its missile through live rotations at 150% text 55663ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+AssertionError: every crowded 2D badge stays on its missile after live rotation — failures:
+320x568 -> 844x390 @ 150% crowded longest 2D: the actual canvas is 219.7 px wide at x=312.0, short of the full left scene ending at x=527.6
+320x568 -> 844x390 @ 150% crowded longest 2D: badge m-9 [71.8..95.8] leaves the actual Phaser canvas [312.0..531.7]
+320x568 -> 844x390 @ 150% crowded longest 2D: badge m-12 [248.8..272.8] leaves the actual Phaser canvas [312.0..531.7]
+320x568 -> 844x390 @ 150% crowded longest 2D: badge m-12 is 121.1 px from its missile but 76.3 px from m-9
+390x844 -> 844x390 @ 150% crowded longest 2D: the actual canvas is 219.7 px wide at x=312.0, short of the full left scene ending at x=527.6
+390x844 -> 844x390 @ 150% crowded longest 2D: badge m-9 [71.8..95.8] leaves the actual Phaser canvas [312.0..531.7]
+390x844 -> 844x390 @ 150% crowded longest 2D: badge m-12 [248.8..272.8] leaves the actual Phaser canvas [312.0..531.7]
+390x844 -> 844x390 @ 150% crowded longest 2D: badge m-12 is 121.1 px from its missile but 76.3 px from m-9
+844x390 -> 1280x720 @ 150% crowded longest 2D: the actual canvas is 405.6 px wide at x=437.0, short of the full left scene ending at x=822.7
+844x390 -> 1280x720 @ 150% crowded longest 2D: badge m-9 [119.3..143.3] leaves the actual Phaser canvas [437.0..842.6]
+844x390 -> 1280x720 @ 150% crowded longest 2D: badge m-12 [396.3..420.3] leaves the actual Phaser canvas [437.0..842.6]
+844x390 -> 1280x720 @ 150% crowded longest 2D: badge m-12 is 160.9 px from its missile but 76.4 px from m-9: expected [ …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x568 -> 844x390 @ 150% crowded longest 2D: the actual canvas is 219.7 px wide at x=312.0, short of the full left scene ending at x=527.6",
++   "320x568 -> 844x390 @ 150% crowded longest 2D: badge m-9 [71.8..95.8] leaves the actual Phaser canvas [312.0..531.7]",
++   "320x568 -> 844x390 @ 150% crowded longest 2D: badge m-12 [248.8..272.8] leaves the actual Phaser canvas [312.0..531.7]",
++   "320x568 -> 844x390 @ 150% crowded longest 2D: badge m-12 is 121.1 px from its missile but 76.3 px from m-9",
++   "390x844 -> 844x390 @ 150% crowded longest 2D: the actual canvas is 219.7 px wide at x=312.0, short of the full left scene ending at x=527.6",
++   "390x844 -> 844x390 @ 150% crowded longest 2D: badge m-9 [71.8..95.8] leaves the actual Phaser canvas [312.0..531.7]",
++   "390x844 -> 844x390 @ 150% crowded longest 2D: badge m-12 [248.8..272.8] leaves the actual Phaser canvas [312.0..531.7]",
++   "390x844 -> 844x390 @ 150% crowded longest 2D: badge m-12 is 121.1 px from its missile but 76.3 px from m-9",
++   "844x390 -> 1280x720 @ 150% crowded longest 2D: the actual canvas is 405.6 px wide at x=437.0, short of the full left scene ending at x=822.7",
++   "844x390 -> 1280x720 @ 150% crowded longest 2D: badge m-9 [119.3..143.3] leaves the actual Phaser canvas [437.0..842.6]",
++   "844x390 -> 1280x720 @ 150% crowded longest 2D: badge m-12 [396.3..420.3] leaves the actual Phaser canvas [437.0..842.6]",
++   "844x390 -> 1280x720 @ 150% crowded longest 2D: badge m-12 is 160.9 px from its missile but 76.4 px from m-9",
++ ]
+
+ ❯ tests/games/magic-defense/views-live-2d-rotation.test.ts:526:5
+    524|     failures,
+    525|     `every crowded 2D badge stays on its missile after live rotation —…
+    526|   ).toEqual([]);
+       |     ^
+    527| }, 280_000);
+    528|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:53:36
+   Duration  56.36s (tests 99%, import 1%)
+

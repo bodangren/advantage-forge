@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "e912decac4488c00944ae5ff98d8c6b618b31ee3",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "e912decac4488c00944ae5ff98d8c6b618b31ee3",
+  "audited_head_sha": "e912decac4488c00944ae5ff98d8c6b618b31ee3",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The compact control repair passes all requested sizes. Both renderers preserve keyboard, pause, and route contracts. The nonactive Thai tag can clip during a portrait resize, but the tested phone rotations and the active label pass. This remains nonblocking debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-R10-3 [Nit] review-c: NONBLOCKING. At cast 9 with the nonactive Thai tag held, resize 320x480 to 360x640, then 390x844 without casting. The tag can alternate between valid placement and x=-20.25..138.75. Text starts at x=-5.25 in 15 of 30 sampled frames. A browser user can reach this resize path. Both phone rotation pairs pass at casts 9 and 10, and the active card and controls fit. The earlier plan disposition remains debt; placement code is outside the changed breakpoint.",
+    "C-R10-2 [Nit] review-c: The compact DOM and visual row order differ. The control sequence stays reachable. The plan declines this item to debt.",
+    "ADV-V8 [Nit, existing declined debt] The prior 2x font and safe-area limitation remains outside this breakpoint repair.",
+    "ADV-V9 [Nit, existing declined debt] The prior answer feedback state remains outside this breakpoint repair.",
+    "ADV-V10 [Nit, existing declined debt] The prior Phaser resize-listener cleanup issue remains outside this breakpoint repair."
+  ],
+  "evidence": [
+    "HEAD equals e912decac4488c00944ae5ff98d8c6b618b31ee3. The tracked tree is clean. The exact phase diff includes both views and shared view and pack contracts. test-strategy.md:271 requires Review C.",
+    "git diff c9dcb292..HEAD -- src tests lists only the breakpoint CSS and the new Red test.",
+    "Selected suite: 16 files, 324 tests passed in 269.35 s.",
+    "Independent Chromium sweep: 20 viewport sizes passed; all active targets reachable by Tab, no document or layer scroll, and Sound centerline receives all 44 hit points.",
+    "All 11 frame hashes match. Read all 11 frames. Seven status frames show the full bar; the 320 px 3D QC frame shows a victory animation, not the result pane.",
+    "Independent mobile Chromium uses isMobile=true, DPR 2, and CDP screen orientation. At cast 9, with the longest Thai tag nonactive, live portrait resize 360x640 to 390x844 gives tag x=-20.25..138.75 and text x=-5.25..123.75 in 15 of 30 sampled frames. At the next cast, the active tag fits.",
+    "At casts 9 and 10, all 30 samples at each direction of 390x844 <-> 844x390 and 360x640 <-> 640x360 show the Thai tag and text fully inside the horizontal viewport. The mobile probe timed out only when advancing the last prompt after these measurements.",
+    "C-R10-1 resolved: Sound x=306..350 at 360x480 and 360x640, x=320..364 at 374 px, and x=321..365 at 375 px. Each is 44x44, has all 44 centerline hit points, and retains 10 px right inset.",
+    "At 844x390 and 1280x720 the flex mode and all target sizes fit, with zero scroll. The breakpoint changes only widths below 375 px.",
+    "Red rerun green-r14-red-rerun.log: 360 and 361 fail at x=365 before the CSS repair. green-r14-targeted.log: all 10 boundary tests pass after the repair.",
+    "Independent final Chromium regression exits 0. At 320x480 with charged Storm, all six named buttons fit. Storm is 124x44. Tab reaches all six, with zero layer or window scroll.",
+    "3D blocked avatar GLB and 2D blocked avatar sheets both reach an answer round. The 2D fallback displays three native answers. At 320x480, 360x640, 390x844, 844x390, and 1280x720 the 2D controls fit, all targets have at least 44 CSS px in both dimensions, Tab visits every enabled answer and control, and scroll stays zero.",
+    "Both renderers: casts 0 before opening Story; casts 0 during the reader, with zero enabled answers. The reader stays open during Enter and Space. After closing the reader, two Enter presses cast once (casts=1).",
+    "Same-document 3D Monster Encounters mount retains apk3d-layer apk3d-hud, computed overflow visible, and the scoped stylesheet in CSSOM. 2D Monster Encounters has zero native answer nodes. The final regression reports FAILURES [] PAGE_ERRORS [].",
+    "No network endpoint or HTTP error-response changes in the exact phase diff. The host, factory, shared HUD CSS and rules core are unchanged. The pack binding and budget tests pass in the selected suite.",
+    "All browser probes use finally to close the browser and Vite server; the final retry completes with no page errors. Tracked HEAD remains current.",
+    "Late-finding disposition: C-R10-3 is an existing declined Nit (plan.md:1224-1232), not a new defect in the breakpoint. The tested real phone rotation path passes. A browser resize can display the incomplete nonactive tag; the answer card stays usable. Retain debt rather than reopen the remediation.",
+    "Role gate exits 1 only for the open PM report task: FAIL: current phase still has 1 non-deferred incomplete tasks. No audit schema, provenance, or contract rejection."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only 8e5e893dba276cd65b2294eaaeb61e96314bc506..HEAD; git diff c9dcb292..HEAD -- src tests; git diff --check c9dcb292..HEAD -- src tests",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "Independent Chromium sweep through heavy-run, inline Node probe (exit 1 after all 20 size checks: later prompt wait timed out)",
+    "Independent mobile Chromium with CDP orientation, inline Node probe through heavy-run (exit 1: last prompt wait timed out after all requested rotation samples)",
+    "sha256sum -c SHA256-r14.txt (11 OK)",
+    "Independent Chromium route/keyboard initial attempt through heavy-run (exit 1: the reader focus navigated away; repeat isolated keyboard focus)",
+    "Independent Chromium final route/keyboard/fallback probe through heavy-run (exit 0)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role review-c --track game_magic_defense_rebuild_20261029 --phase Phase 2: Views --baseline e912decac4488c00944ae5ff98d8c6b618b31ee3 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-e912dec.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-e912dec.log (exit 1: current phase still has 1 non-deferred incomplete tasks)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-e912dec.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-e912dec.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Independent Chromium passes the full 20-size sweep and all route checks, but the nonactive Thai tag clips on one portrait resize."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "views-compact-boundary.test.ts fails first at 360 and 361 px and passes after the repair; it does not pin the portrait-resize tag."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff c9dcb292..HEAD -- src tests lists only the breakpoint CSS and Red boundary test."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Selected suite, independent geometry and orientation samples, final Chromium rerun, and 11 verified frames support the verdict."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "917ee92fae0e2cace02589cda642b614d593cd3a",
+  "audited_head_sha": "917ee92fae0e2cace02589cda642b614d593cd3a",
+  "status": "fail",
+  "summary": "The canvas stretch is gone, and both committed geometry tests pass. Two live probes show remaining answer geometry and landscape layout failures at supported sizes.",
+  "blocking_findings": [
+    "A-R24-2D-ANSWER-GEOMETRY [Blocker] review-a: Card2D.choose creates chips for the current card width at card2d.ts:429-432. layoutNative repositions them without changing their widths at lines 195-245. placeAnswers clamps native buttons to the new canvas at lines 252-266. On a real 390x844 to 320x568 resize, the unchanged round w-friend has a drawn chip extending to x=366. Native buttons 0 and 1 occupy x=24..190.75 and x=153.25..320, with identical y=453..497. They overlap by 1650 CSS px², and the second chip leaves the canvas by 46 px. The same defect recurs after rotation to 844x390 and back to 320x568. This breaks the answer geometry contract at plan.md:1593-1602. The initial stretch is fixed, but the answer geometry finding remains open. Reflow the current card for the new width, including the chips and native targets. Preserve the round and the minimum target size.",
+    "A-R25-2D-SCENE-HEIGHT [Blocker] review-a: The changed buffer geometry at view2d/game.ts:109-133 makes the crowded paper 259 CSS px tall. At 844x390 after rotation, the HUD ends at y=50 and the paper begins at y=121. The actual MissileStage2D area is x=0, y=50, width=466.64, height=65. This is 19.12% of the 340 px below the HUD. Plan.md:1551 requires at least 55% of that height (187 px). The verified Green frame green-r25-final-2d-844x390-rotated.png shows the small battlefield above the card. The paper width becomes 250 px, but its second native answer extends 36 px past the paper. The Thai prompt also extends past it. computeLayout at view/layout.ts:149-157 stops the scene at the paper top. The new rendering size exposes this layout defect. views-layout-spec.test.ts:712-721 tests the rail height, not the scene height. Keep the actual wide scene above the specified height floor. Lay out the card content within its paper."
+  ],
+  "nonblocking_findings": [
+    "A-R25-TEST-COVERAGE [Nit] review-a: Route to tech debt. The new browser test samples the real Card2D, but its resize chains do not move from a wider portrait viewport to the 320 px floor. It records bufferWidth and bufferHeight at lines 323-324 but does not assert them. The layout test checks the height of the wide rail instead of the height of the stage. Add a narrower return and direct buffer and scene-height assertions.",
+    "A-R25-2D-HUD [Nit] review-a: Route to tech debt. The verified Green portrait frames show the progress and heart text behind the native HUD controls. The final frame proof does not establish a clear status row."
+  ],
+  "evidence": [
+    "HEAD matches 917ee92fae0e2cace02589cda642b614d593cd3a. The exact phase range 8e5e893dba276cd65b2294eaaeb61e96314bc506..917ee92fae0e2cace02589cda642b614d593cd3a contains 381 files. The source, test, and script diff passes git diff --check. The tracked tree is clean. The implementation range 88d3ab4f..HEAD contains only four source files and plan.md. No Red test or Phase 1 core, QC bot, driver, or 3D renderer changed in that range.",
+    "Read the Measure routing index, registry row, current phase plan, spec, metadata, test-strategy.md, prior audit, and Green result. No orchestration script, framework contract test, or registry changed. The framework-wide anti-pattern checks do not apply. The new test uses positive labeled counts and rejects absent canvas, chips, buttons, rail, or items.",
+    "C-R24-2D-CANVAS withdrawn: resizeCanvas at view2d/game.ts:109-133 calls scale.resize on size changes and sets the CSS dimensions to the resulting integer dimensions. No 100% stretch remains. Independent probe samples at 320x568, 390x844, 844x390, 1280x720, and return sizes have identical canvas, parent, Phaser scale, and actual canvas buffer dimensions, with aspect drift zero.",
+    "One mapping at card2d.ts:40-66 reads the current canvas and render size. Card2D.answerScale and game.ts:417-569 use it for the chips, native buttons, rail, stage, and badge projection. With equal X and Y scale, the mapping itself is correct. The defect is the old card content width, which survives the resize. The scene height is also too small at the crowded landscape size.",
+    "The committed views-live-2d-answer-geometry.test.ts runs Playwright against real Phaser. It wraps Card2D.choose only to capture the live instance and calls the original function. It drives real answer clicks, maps chip bounds independently from production helpers, reads actual DOM bounds, and compares ids and geometry. The Green target Red log reports two AssertionError failures. The independent rerun at HEAD passes both tests in 138.82 s. No mock of layout or canvas occurs.",
+    "Independent probe 1 captures Graphics.fillRoundedRect calls and the actual stage area. It uses real clicks to reach w-teamwork, with three held missiles. At 844x390, actual canvas and buffer are 844x390, paper [6,121,256,380], rail [472.625,50,837.984375,390], HUD bottom 50, stage height 65. The battle height ratio is 65/340=0.19118. Native button 1 is [160.25,275,292,319]. At 1280x720, stage height 395 and ratio 0.58955. At 320x568@150, the rail top is 196 and the paper top is 299. The 390x844 return and 320x568 return preserve the current prompt and equal buffer dimensions. The cover shows at 568x320.",
+    "Independent probe 2 mounts the opening w-friend at 390x844. Its button 1 and drawn chip 1 initially end at x=366. At 320x568, the native button clamps to x=153.25..320 while its chip remains x=199.25..366. Button 0 remains x=24..190.75; the 37.5 px overlap times 44 px height equals 1650 CSS px². The same result repeats after 844x390 and back to 320x568. No answer was cast during this resize chain. Both probes exit 0 as measurement harnesses, not as acceptance assertions. Each verifies host unmount, stage pause, Phaser destroy, stopped loop, disconnected canvas, and page close. Neither left an owned browser or server.",
+    "All five SHA-256 hashes in views/SHA256-green-r25-final.txt verify. Read each image. The two wide frames show aligned native answers without the earlier nonuniform stretch. The 844x390 frame independently shows the shrunken battle area and paper overflow. The 320x568 and 390x844 frames show HUD text under the native control row. The 568x320 frame shows the turn cover. The known 3D dark-rectangle finding is not raised again.",
+    "Current Green plan evidence matches raw logs: final answer geometry 2 passed; rotation 1 passed; layout 2 passed; view command 31 files and 434 tests passed; wide command 198 files passed, 1 skipped, 2954 tests passed, 3 skipped. Prettier reports all files formatted. Type check has 51 diagnostics and zero in the touched shared view2d and Magic Defense paths. Doctor lists four unrelated errors. QC logs end with diagnostics none and errors none. These are carried logs, not independent reruns. The prior aggregate timeout is recorded. The plan claims match the recorded test results, but the tests do not prove the two failed layout cases.",
+    "Build-graph read-only immutable SQLite query of review-a-0719554-graph.db lists the shared index importers. Source search confirms Card2D callers are Magic Defense, RPG Battle, Castle Defense, Monster Encounters, Paladin's Twin Soul, and Archer's Revenge. Only Magic Defense opts in to nativeAnswers. Card2D.choose at line 394 sends the other five directly to unchanged chooseCanvas; the shared index adds exports only. The existing views-regress test at lines 1060-1071 also checks the opt-in. The wide Green suite covers the other games. Graph checkpoint: no-report-warranted; no graph utility defect was observed.",
+    "The canonical review-a role gate exits 1 for the two blocking findings and the one incomplete PM-report task. The late-finding exception applies only to the two demonstrated product failures. All other new findings go to tech debt."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short -uno; git diff --stat 8e5e893d..917ee92f; git diff --name-only 8e5e893d..917ee92f; git diff --check 8e5e893d..917ee92f -- src tests scripts; git diff 17f7297..HEAD -- src; git diff --name-only 88d3ab4f..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-answer-geometry.test.ts --maxWorkers=1' (exit 0, 2 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node --input-type=module -e \"$REVIEW_PROBE\"' (two independent measurement probes; both exit 0, report wrong scene and answer geometry, verify teardown). Initial positional argument attempt produced no output and ran no browser; changed to exported inline code.",
+    "cd measure/runs/game_magic_defense_rebuild_20261029/views && sha256sum -c SHA256-green-r25-final.txt (exit 0, five OK)",
+    "python3 sqlite3 immutable read-only graph query of review-a-0719554-graph.db; rg source caller and nativeAnswers search; raw Green log inspection; ps process check (no owned residual browser or server)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-917ee92f.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-917ee92f.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-917ee92f.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-917ee92f.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"A real resize probe shows 1650 CSS px² of native answer overlap and a drawn chip 46 px outside the canvas at 320x568."},
+    {"axis":"test_meaning","score":3,"evidence":"views-live-2d-answer-geometry.test.ts passes both real browser cases but has no wider-to-narrower portrait resize."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only 88d3ab4f..HEAD lists four assigned source files and the plan."},
+    {"axis":"evidence_quality","score":4,"evidence":"Five frame hashes verify, raw Green logs agree with the plan, and two live measurements expose its untested geometry."}
+  ]
+}

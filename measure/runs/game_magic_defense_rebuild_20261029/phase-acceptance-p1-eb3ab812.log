@@ -1,0 +1,23 @@
+phase-acceptance log: Phase 1 (Rules core), track game_magic_defense_rebuild_20261029, HEAD eb3ab812eaccd1b4cab137d02189c86a21ed6314
+baseline 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451; role base eb3ab812eaccd1b4cab137d02189c86a21ed6314
+HEAD confirmed before and after every step (git rev-parse HEAD = eb3ab812); branch game-md-views; tracked tree clean.
+Phase 1 commits verified: 51d52a0b (5 test paths), 2645b063 (6 source files), 8b1fb6e0 + ba47b241 (rules.test.ts only), 9b015077 (rules.adversarial.test.ts only), d3906bba + 143e26ff (plan.md only).
+At 9b015077: 6 test files + helpers.ts, matching the closing claim of 6 files / 116 tests.
+Core tests byte-identical 9b015077..eb3ab812; only sim.ts codemods (1dcc1043, 9440c572: structuredClone to deepCopy, import merge), behavior-preserving.
+Phase 1 core suite at HEAD: exit 0, 6 files passed, 116 tests passed (matches closing counts exactly).
+Whole-folder brief command (300 s budget) exits 124 on Phase 2 browser-heavy views tests; not a Phase 1 signal; no rerun per role rules.
+A5 verified: H8 limit choices.length * 2 at rules.test.ts:346 with recorded message at :349; castRightToEnd bounds at :69; all SHAs resolve.
+Carried: RA-MD-3 closed (Phase 2 rebuild + F1 cases); RA-MD-4 absent at HEAD (content.ts roundOf consumes all rng draws); NB-2/ADV-MD-2 closed (plan line 455); ADV-MD-4 closed (adversarial rows 182-226). Open debt: NB-MD-3/4/5, RA-MD-5, NB-1 (rides deferred PM report [b] deferred:advantage-pr).
+A3/A4/A6/A7 not applicable: track Phase 1 commits touch no framework surface. Final-acceptance fail at eb3ab812 was solely the missing Phase 1 record; this file supplies it.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 1: Rules core
+commits: none
+tests_run: Phase 1 core six-file suite at eb3ab812 exits 0 (6 passed, 116 passed); whole-folder brief command exits 124 on Phase 2 views tests (budget artifact, no rerun)
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-p1-eb3ab812.json and phase-acceptance-p1-eb3ab812.log
+plan_updates: none (audit only; plan.md Phase 1 record verified as true)
+known_failures: none for Phase 1; open debt NB-MD-3/4/5, RA-MD-5, NB-1 (deferred PM report)
+handoff: Phase 1 passes at eb3ab812; final acceptance can consume this record; PM report task stays [b] deferred:advantage-pr
+END_MEASURE_AGENT_RESULT

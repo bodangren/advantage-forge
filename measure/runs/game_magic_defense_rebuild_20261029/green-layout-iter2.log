@@ -1,0 +1,125 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts (2 tests | 2 failed) 194541ms
+   × the layout spec holds in 3D at every screen class 126530ms
+   × the layout spec holds in 2D at every screen class 67837ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 3D at every screen class
+AssertionError: the layout spec holds in 3D — failures:
+320x480 @ 100% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "2" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "2" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "3" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "3" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "3" covers the spell instruction: expected [ …(21) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"2\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"2\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"3\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"3\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:950:87
+    948|     openPages.delete(page);
+    949|   }
+    950|   expect(failures, `the layout spec holds in 3D — failures:\n${failure…
+       |                                                                                       ^
+    951| }, 290_000);
+    952|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+AssertionError: the layout spec holds in 2D — failures:
+320x480 @ 100% phaser longest active portrait frame 0 marker "2" covers the spell instruction
+320x480 @ 100% phaser longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% phaser longest active portrait frame 0 marker "2" covers the spell instruction
+320x568 @ 150% phaser longest active portrait frame 0 marker "3" overlaps a HUD control or answer
+320x568 @ 150% phaser longest active portrait frame 0 marker "3" overlaps a HUD control or answer
+320x568 @ 150% phaser longest active portrait frame 0 marker "3" covers the spell instruction
+390x844 @ 150% phaser longest active portrait frame 0 marker "2" covers the spell instruction
+390x844 @ 150% phaser longest active portrait frame 0 marker "3" covers the spell instruction
+844x390 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer
+844x390 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction
+1280x720 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer
+1280x720 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction
+568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker "2" covers the spell instruction
+568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker "3" covers the spell instruction: expected [ …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% phaser longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x480 @ 100% phaser longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"3\" overlaps a HUD control or answer",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"3\" overlaps a HUD control or answer",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% phaser longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "390x844 @ 150% phaser longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer",
++   "844x390 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction",
++   "1280x720 @ 100% phaser longest active wide frame 0: the rail overlaps a HUD control or answer",
++   "1280x720 @ 100% phaser longest active wide frame 0: the rail covers the spell instruction",
++   "568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker \"2\" covers the spell instruction",
++   "568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:972:87
+    970|     openPages.delete(page);
+    971|   }
+    972|   expect(failures, `the layout spec holds in 2D — failures:\n${failure…
+       |                                                                                       ^
+    973| }, 290_000);
+    974|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  02:58:29
+   Duration  194.94s (tests 100%)
+

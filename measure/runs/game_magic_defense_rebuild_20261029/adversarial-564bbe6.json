@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "role_base_sha": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "564bbe6a535256f2ce41820e24ebcd997bb54f1d",
+  "status": "fail",
+  "summary": "At 320 × 480, the 3D HUD places Sound outside the viewport. Keyboard focus scrolls the clipped HUD and hides part of the answer card and a Thai meaning.",
+  "blocking_findings": [
+    "ADV-V7 [Blocker] adversarial-testing: At 320 × 480 with Helper off, Sound occupies x=321..365. Tab to Sound scrolls the Magic Defense HUD 45 px and moves the answer card to x=-45 and a held label to x=-35. The student cannot touch Sound and loses part of the card and meaning during keyboard navigation. The scoped layer clip in src/games/magic-defense/view/magic-defense.css:60 permits programmatic scroll. The status layout must fit and keyboard focus must not move the HUD."
+  ],
+  "nonblocking_findings": [
+    "ADV-V8 [Major] adversarial-testing: A 2× font-size override with simulated safe-area insets at 390 × 844 places Story and Sound beyond the viewport. Include text scaling and inset constraints in the compact HUD layout fix.",
+    "ADV-V9 [Nit] adversarial-testing: The 2D reader observer can re-enable the native answers during feedback. The Card2D pick closure still rejects a second choice. The two Enter presses produced one cast. Preserve the busy disabled state in a later coverage task.",
+    "ADV-V10 [Major] adversarial-testing: Card2D registers its window resize cleanup only for scene shutdown (src/apk3d/view2d/card2d.ts:105-111). The real Phaser route destroy leaves one listener per mount. Three mounts leave three extra callbacks and schedule three extra rAF jobs on every resize. Answers are removed and no wrong cast or page error occurs. Route this late cleanup finding to debt."
+  ],
+  "evidence": [
+    "Pre-adversarial HEAD and role base match 564bbe6a535256f2ce41820e24ebcd997bb54f1d. Phase base is 8e5e893dba276cd65b2294eaaeb61e96314bc506. Both reviews pass at the audited product HEAD. The test-only commit is 67f9791c63306ed21eb5b75833a4114c2c1d4a79.",
+    "Independent Chromium probe adversarial-564bbe6-probe.log: three held missiles and 320 × 480. Sound is fully outside the layer. Both renderers retain the round through five viewport changes and two Enter presses produce one cast.",
+    "adversarial-564bbe6-boundary.log records the defect twice, with separate mounts. Tab from Story to Sound changes the layer scrollLeft from 0 to 45. Card left moves from 0 to -45 and the smallest tag left moves from 10 to -35. Enter still mutes.",
+    "The live test views-adversarial-compact.test.ts fails on exactly five geometry and hit-test assertions. The Sound keyboard activation and 44px width assertions pass. The original 313 tests passed and still pass in the failing-first suite.",
+    "Both views mount when the 3D avatar base GLB or the 2D cast sheet request fails. The live probe reaches native answers, no page errors. Remounts start with casts=0; Monster Encounters has no native answer layer in 2D and has overflow visible in 3D after the Magic Defense stylesheet is duplicated.",
+    "The 2D answer buttons at 320 × 480 measure approximately 140 × 44 px with 8.5 px gaps. After rapid resize to 480 × 320 they remain within the viewport and are hit-testable. Double Enter increments casts from 0 to 1.",
+    "The boundary probe uses Chromium safe-area inset emulation and an explicit 2× CSS font-size override. The 390 × 844 status controls reach x=501, so two controls are offscreen. A zero-sized HUD root restores its geometry without page errors. The 480 × 320 orientation can overlap a tag with the card; no claim of all short landscape tags remaining clear.",
+    "Git diff confirms the Phase 1 core, driver, QC module, shared battle source, and shared HUD CSS are unchanged from the phase base. The exact phase diff is saved in adversarial-564bbe6-phase.diff.",
+    "Graph scan: 121 nodes and 162 edges; createMagicDefense caller query has no matches, so direct source inspection traces both renderer calls.",
+    "Existing source-oriented tests include broad regex checks; the live test supplies geometry and hit testing. A4 fixture counts (2,0,2,2,0) for both phase count variants, so the all-in-progress fixture is incomplete. A7 does not apply to this phase. A5 selected command exits 0 before adding the new regression test.",
+    "Late-finding rule: ADV-V7 meets the wrong-result exception and concerns the current clip remedy. Route to Green subject to the round limit. Treat the other observations as debt unless the same compact layout fix covers them. Do not reopen the previously declined items.",
+    "The corrected pause probe records exactly one cast after two pointer clicks and after reader Tab/Enter in both views. All three answers are disabled while the reader is open. The first probe used the wrong close selector; the retry uses data-back and exits 0.",
+    "Actual Phaser route destruction leaks a Card2D listener. The instrumented cleanup probe preserves real callbacks and counts synchronous scheduling during an actual resize event. Baseline is one listener and zero rAF schedules. After three destroys there are four listeners and three rAF schedules, with zero answer nodes. ADV-V10 is a late finding without a demonstrated wrong student result, so no failing test is committed for it.",
+    "The 3D wrong-answer timeout can still touch a detached tag after disposal. Inspection finds no live visible mutation from it. Resize callbacks queued before 2D hide return when the chip list is empty. The cleanup probe establishes a separate persistent listener defect.",
+    "All 22 current frame hashes verify in views/SHA256-r12.txt. The previous frame comparison was on the earlier HEAD; the current independent reviews establish the current frame evidence.",
+    "The role gate exits 1 for the fail verdict and the same five failed assertions. The supplied selected command ran as PROJECT_TESTS via the heavy runner. The PM report is the only incomplete plan task; the adversarial role gate does not check phase task completion.",
+    "Final HEAD is 67f9791c63306ed21eb5b75833a4114c2c1d4a79. The tracked working tree is clean; the only new commit contains the failing test. The underlying product remains at 564bbe6a."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 8e5e893d..HEAD; git diff 8e5e893d..564bbe6a -- src scripts tests; git diff --exit-code 8e5e893d..HEAD -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/games/shared/battle src/apk3d/hud/hud.css (exit 0)",
+    "Heavy runner: timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1 (exit 0 before the new test; exit 1 after it, 313 pass and one expected failure)",
+    "Heavy runner: timeout -k 15 240 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-probe.mjs (exit 0)",
+    "Heavy runner: timeout -k 15 120 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-boundary.mjs (exit 0)",
+    "Heavy runner: build-graph scan src/games/magic-defense and callers createMagicDefense (scan completes; query no matches)",
+    "git commit --only -- tests/games/magic-defense/views-adversarial-compact.test.ts (67f9791c)",
+    "Heavy runner: timeout -k 15 90 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-pause.mjs (exit 0 after correcting the reader close selector)",
+    "Heavy runner: timeout -k 15 90 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-cleanup.mjs (exit 0, three leaked callbacks measured)",
+    "sha256sum -c SHA256-r12.txt (all 22 match)",
+    "HEAVY_MIN_AVAIL_MB=1500 PROJECT_TESTS=<supplied selected command> python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role adversarial-testing --track game_magic_defense_rebuild_20261029 --phase \"Phase 2: Views\" --baseline 564bbe6a535256f2ce41820e24ebcd997bb54f1d --result-file measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6.json --log-file measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh (exit 1, fail verdict and failing regression)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6.log",
+    "tests/games/magic-defense/views-adversarial-compact.test.ts",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-all-in-progress.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-boundary.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-boundary.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-cleanup.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-cleanup.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-graph.db",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-pause-retry.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-pause.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-pause.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-phase.diff",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-probe.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-red.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-role-gate.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-vitest.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "ADV-V7: A keyboard focus event moves the HUD, hides part of the answer card and clips the Thai meaning. A touch cannot reach the Sound button."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The boundary probe reports the offscreen Sound button and 45 px layer scroll during Tab navigation."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The original 313 tests pass and the new real Chromium regression fails five assertions."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The test-only commit adds one test and the core and shared battle diff is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The independent browser geometry, hit-test assertion and failing-first run support the blocker."
+    }
+  ]
+}

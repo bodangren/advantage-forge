@@ -1,0 +1,128 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-rail-scroll.test.ts (3 tests | 1 failed) 54704ms
+   × the active meaning stays visible at 320x480 with 150% text 45652ms
+ ❯ tests/games/magic-defense/views-regress.test.ts (22 tests | 2 failed) 10686ms
+   ❯ F20: projected mage rectangles and measured Thai tags stay disjoint (1)
+     × the longest Thai label clears every mage at all three viewports and measured sizes 5020ms
+   ❯ F21: projected Thai tags clear HUD controls, progress, and mages (1)
+     × the longest Thai label clears every HUD and mage rectangle at all three viewports 5017ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scroll.test.ts > the active meaning stays visible at 320x480 with 150% text
+AssertionError: the active meaning stays visible whenever the active item changes at 320x480 @ 150% active — failures:
+320x480 @ 150% active sample 0: the active meaning (marker "2") clips 29 px of text into a 27 px box — the student cannot read "เศร้า…" without scrolling inside the item
+320x480 @ 150% active sample 1: the active meaning (marker "1") clips 56 px of text into a 39 px box — the student cannot read "การทำงานเป็นทีม…" without scrolling inside the item: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 150% active sample 0: the active meaning (marker \"2\") clips 29 px of text into a 27 px box — the student cannot read \"เศร้า…\" without scrolling inside the item",
++   "320x480 @ 150% active sample 1: the active meaning (marker \"1\") clips 56 px of text into a 39 px box — the student cannot read \"การทำงานเป็นทีม…\" without scrolling inside the item",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scroll.test.ts:338:5
+    336|     failures,
+    337|     `the active meaning stays visible whenever the active item changes…
+    338|   ).toEqual([]);
+       |     ^
+    339| }, 240_000);
+    340|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F20: projected mage rectangles and measured Thai tags stay disjoint > the longest Thai label clears every mage at all three viewports and measured sizes
+AssertionError: settled tags and card at 390x844: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ waitFor tests/games/magic-defense/views-regress.test.ts:964:64
+    962|   const start = Date.now();
+    963|   while (!check()) {
+    964|     if (Date.now() - start > timeoutMs) expect(check(), label).toBe(tr…
+       |                                                                ^
+    965|     await new Promise((resolve) => setTimeout(resolve, 10));
+    966|   }
+ ❯ tests/games/magic-defense/views-regress.test.ts:1613:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F21: projected Thai tags clear HUD controls, progress, and mages > the longest Thai label clears every HUD and mage rectangle at all three viewports
+AssertionError: settled tags and card at 390x844: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ waitFor tests/games/magic-defense/views-regress.test.ts:964:64
+    962|   const start = Date.now();
+    963|   while (!check()) {
+    964|     if (Date.now() - start > timeoutMs) expect(check(), label).toBe(tr…
+       |                                                                ^
+    965|     await new Promise((resolve) => setTimeout(resolve, 10));
+    966|   }
+ ❯ tests/games/magic-defense/views-regress.test.ts:1695:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+ReferenceError: requestAnimationFrame is not defined
+ ❯ resetMageFit src/games/magic-defense/view/game.ts:89:25
+     87|     mageRectsReady = false;
+     88|     for (const mage of mages.values()) mage.model.scale.setScalar(SCAL…
+     89|     if (mages.size > 0) mageFrame = requestAnimationFrame(fitMages);
+       |                         ^
+     90|   };
+     91|   const sceneFree = (): readonly [number, number, number, number] => {
+ ❯ Object.spawnWave src/games/magic-defense/view/game.ts:285:7
+ ❯ MagicDefensePlayer.show src/games/magic-defense/view/driver.ts:159:9
+ ❯ MagicDefensePlayer.play src/games/magic-defense/view/driver.ts:123:9
+ ❯ MagicDefensePlayer.start src/games/magic-defense/view/driver.ts:101:5
+
+This error originated in "tests/games/magic-defense/views-regress.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "the longest Thai label clears every mage at all three viewports and measured sizes". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+ReferenceError: requestAnimationFrame is not defined
+ ❯ resetMageFit src/games/magic-defense/view/game.ts:89:25
+     87|     mageRectsReady = false;
+     88|     for (const mage of mages.values()) mage.model.scale.setScalar(SCAL…
+     89|     if (mages.size > 0) mageFrame = requestAnimationFrame(fitMages);
+       |                         ^
+     90|   };
+     91|   const sceneFree = (): readonly [number, number, number, number] => {
+ ❯ Object.spawnWave src/games/magic-defense/view/game.ts:285:7
+ ❯ MagicDefensePlayer.show src/games/magic-defense/view/driver.ts:159:9
+ ❯ MagicDefensePlayer.play src/games/magic-defense/view/driver.ts:123:9
+ ❯ MagicDefensePlayer.start src/games/magic-defense/view/driver.ts:101:5
+
+This error originated in "tests/games/magic-defense/views-regress.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "the longest Thai label clears every HUD and mage rectangle at all three viewports". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed | 24 passed (26)
+      Tests  3 failed | 402 passed (405)
+     Errors  2 errors
+   Start at  11:06:54
+   Duration  1237.91s (tests 100%)
+

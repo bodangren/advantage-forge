@@ -1,0 +1,11 @@
+- text: Wave 1/3 · 0/4 Castles ❤❤❤❤❤❤
+- button "⚡ Storm" [disabled]: ⚡ 0/100
+- button "📖 Story"
+- button "🔊 Sound, Sound on": 🔊
+- status:
+  - heading "New mages climb the ridge!" [level=3]
+  - paragraph
+- text: Cast the spell word with this meaning บอลลูน, ลูกโป่ง
+- button "balloon"
+- button "animal"
+- text: ☄ Missile บอลลูน, ลูกโป่ง ตลก, น่าขัน

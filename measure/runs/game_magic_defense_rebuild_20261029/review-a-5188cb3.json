@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "audited_head_sha": "5188cb3c1636f1b57b1149a3c461e9b30a752d99",
+  "status": "pass",
+  "summary": "The routed Thai clipping defect is fixed in the independent live reproduction. The selected suite passes. The fresh-mount tests prove horizontal equality, not full box equality; this remains nonblocking evidence debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-R12-TEST [Nit] review-a: The new regression tests check only horizontal tag bounds and horizontal fresh-mount equality, and the mage assertion skips an empty mage list (views-thai-resize.test.ts:205-228,244-285,341-356). The independent probe finds full box inequality after rotation: the long tag moves up 104.30 px and the active tag moves down 131.28 px versus a fresh 390x844 mount. All text remains visible and clear of controls and mages in the sampled settled frames. Correct the claim about full box equality and require nonempty mage data in future test work. Late-finding disposition: tech debt because the original visible failure is fixed and this concerns test and evidence accuracy.",
+    "ADV-V8 [Nit, existing debt] The earlier status-control text scaling and safe-area limitation stays declined. The new probe scales Thai label text only; it does not establish general zoom support."
+  ],
+  "evidence": [
+    "HEAD matches audited_head_sha; role baseline is HEAD at role start.",
+    "Exact phase range 8e5e893d..5188cb3; tracked tree clean. Core, shared battle stage, driver, QC bot, shared HUD CSS and other game sources have no phase diff.",
+    "Word diff 1d3e5995..755651f9 shows only the three stated changes and formatting. The exported contracts are unchanged.",
+    "Independent Chromium probe confirms casts=8, m-9 teamwork in lane 0, m-10 sad active in lane 1, and m-11 small in lane 2. All three mage rectangles and five control rectangles exist.",
+    "At 1x and 1.25x Thai label text size, nine consecutive sizes per scale and four samples per size pass the tag and text range bounds checks. The normal 390x844 long tag is x=10..169 after both rotations. The scaled tag is x=10..201. No control or mage overlaps or page errors occur at the settled samples.",
+    "The first probe waited for enemyId to change, which is not a round-change condition, and timed out. The corrected independent probe uses wordId and asserts casts at each step; it exits 0.",
+    "The existing graph identifies MagicHud but has no caller edge. Source grep confirms view/game.ts is its sole production caller.",
+    "The latest 3D and 2D QC logs each show diagnostics none and errors none at portrait, landscape and touch-landscape. All eleven r14 frame hashes verify.",
+    "The phase plan has one open PM report task. No framework script, registry, or framework contract test changed.",
+    "Independent fresh mount at 390x844 after eight correct casts: long tag [10,193.61,169,228.30], active tag [147,62.31,243,111]. After 844x390 and back: long tag [10,89.31,169,124], active tag [147,193.59,243,242.28]. Horizontal bounds match exactly; vertical bounds differ. This limits the plan.md:1245 claim to horizontal equality.",
+    "Red log records three assertion failures at the pre-fix commit. The cases require the long label to exist before resize and a nonempty Thai tag set after resize. The exact regression is not vacuous. Mage and full-box subclaims have the gaps in A-R12-TEST.",
+    "The new width rule uses CSS max-content, supported by Chromium 80 and iOS Safari 15. The same rule already exists at src/apk3d/hud/hud.css:383. The added TypeScript uses existing DOM and ES APIs. No device-floor browser was run; the compatibility suite is a source/helper check.",
+    "game.ts:179-188 measures mage rectangles once per existing frame updater and shares them at 213-214. HudRoot registers before the game updater (root.ts:48, three-factory.ts:52), so a cache from the preceding frame can be used. The live fresh probe confirms the two updater order. With fewer held tags, the new code may measure more mages than before. No additional resize listener or repeated DOM write-read cycle is added by this change. The stage clears updaters at stage.ts:113-117 and 127-135 on teardown.",
+    "The 2D rotation test, shutdown listener test, ADV-V7 compact keyboard test and compact boundary cases pass in the selected suite. The scoped overflow rule and 374px breakpoint are unchanged. The earlier real route-destroy issue remains ADV-V10 debt; C-R10-2 and ADV-V9 remain debt.",
+    "First selected suite attempt timed out at 600 seconds (exit 124). The retry of the exact command exits 0: 20 files passed, one skipped; 340 tests passed, one skipped, duration 443.86 seconds. The count is consistent with three new Red tests over the preceding 337 passing tests.",
+    "The Green record reports 327 selected and 2847 wider passing tests, with 51 baseline type diagnostics and zero owned. The independent selected retry verifies the current selected suite and the old-browser cases. The wider suite and type check are not rerun in this audit.",
+    "The framework-wide A3 and A4 checks do not apply because framework scripts, contract tests and registry did not change. The current-phase test/QC claims agree with the cited logs and the independent selected suite. The plan full-box claim is qualified in A-R12-TEST.",
+    "Final git rev-parse HEAD equals 5188cb3c1636f1b57b1149a3c461e9b30a752d99; no tracked edits. All browser probe finally blocks close the browser and Vite server.",
+    "Role gate exit 1: FAIL: current phase still has 1 non-deferred incomplete tasks. The open PM report is the only gate failure; the audit status, schema and result block pass."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-only 8e5e893d..HEAD; git diff --stat 8e5e893d..HEAD -- src tests scripts docs; git diff --word-diff=porcelain 1d3e5995..755651f9 -- src/games/magic-defense/view/game.ts src/games/magic-defense/view/hud.ts; git diff --check e912deca..HEAD",
+    "git diff --exit-code 8e5e893d..HEAD -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/games/shared/battle src/apk3d/hud/hud.css (exit 0)",
+    "git diff --exit-code e912deca..HEAD -- src/games/magic-defense/view/magic-defense.css src/games/magic-defense/view2d src/apk3d (exit 0)",
+    "sha256sum -c SHA256-r14.txt (11 OK)",
+    "Heavy runner build-graph inspect, callers and deps MagicHud on adversarial-564bbe6-graph.db; source grep confirms caller.",
+    "Heavy runner independent inline Playwright probe: raw seed 14, Helper off, eight correct UI casts. First attempt waits for enemyId and exits 1 timeout. Corrected probe waits for wordId and asserts exact casts, counts every tag, five controls and three mage projections, checks nine resize steps at scales 1 and 1.25, exits 0.",
+    "Heavy runner independent fresh-mount Playwright probe: start at 390x844, exact eight casts, compare all four edges after both rotations. Exit 0; horizontal equality and vertical difference are recorded.",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/old-browser --maxWorkers=1' (first exit 124; retry exit 0, 340 passed and one skipped)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase Phase 2: Views --baseline 5188cb3c1636f1b57b1149a3c461e9b30a752d99 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-5188cb3.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-5188cb3.log (exit 1)"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "tests/games/magic-defense/views-thai-resize.test.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The independent seed-7 resize probe reports no tag or text clipping at 18 size/scale combinations, but fresh vertical placement can differ."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "views-thai-resize.test.ts fails three cases at Red; the mage check at line 341 can skip empty data and the fresh check covers horizontal edges only."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff e912deca..HEAD -- src tests lists only the two owned view files and the new regression test."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The exact selected suite retry passes 340 tests and two independent live probes establish resize behavior and its limits."
+    }
+  ]
+}

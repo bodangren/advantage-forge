@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "cc114e99601da58011fd82bd84d440a22c517293",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "cc114e99601da58011fd82bd84d440a22c517293",
+  "audited_head_sha": "cc114e99601da58011fd82bd84d440a22c517293",
+  "status": "fail",
+  "summary": "ADV-V11 is fixed in both live reproductions, and the selected suite passes. The changed search has a separate fallback defect. A controlled HUD fixture puts a held tag outside the free scene even when a full-size clear point exists.",
+  "blocking_findings": [
+    "A-R13-FALLBACK [Blocker] review-a: hud.ts:244-277 builds the existing guesses but does not search them against all keep-outs. At lines 277 and 299-302 the fallback checks clamped y but applies raw y. A controlled 568x320 HUD fixture has free bounds [0,0,568,176], two 96x35 tags at desired (183,166), and hard rectangles [0,0,125,176] and [233,0,568,176]. A full-size clear point exists at (183,121). The new code puts the second tag at x=135..231, y=186.31..221 in each of five frames, outside the free scene and in the answer-card region. This is a defect in the changed lines, not a reopening of earlier debt. Restore the all-zone guessed-point search and retain the clamped fallback position. Add a regression for both cases."
+  ],
+  "nonblocking_findings": [
+    "A-R13-PIN [Nit] review-a: The new test proves the specific 480x320 text collision but checks neither a nonempty visible text range for every tag nor any scaled tag state. The shrink and fallback behavior have no durable regression. Late finding: test debt.",
+    "A-R13-MERGE [Nit] review-a: The generated facts are current in this worktree. master modifies the same Magic Defense row of measure/generated/status.md. Regenerate managed facts after integration.",
+    "A-R13-FONT [Nit] review-a: The 0.55 floor reduces an 18 px Thai meaning to 9.9 CSS px. A controlled 568x320 screen with a 20 px free vertical band between hard rectangles (y=90..110) triggers this scale in all five frames. The tag returns to 18 px on a larger root. No sampled live seed-7 game case needs the shrink. Record the readability limit and the missing shrink-state test as debt."
+  ],
+  "evidence": [
+    "HEAD is cc114e99601da58011fd82bd84d440a22c517293. Exact phase range is 8e5e893d..cc114e99; prior reviewed range 8e5e893d..5188cb3c is unchanged.",
+    "Only production change since the prior review is hud.ts. Green does not edit the new Red test. Core, shared battle, shared HUD CSS and other games have no phase diff.",
+    "The Red log records one overlap AssertionError and exit 1. Green logs record exit 0 for 328 selected and 2848 wider tests (3 skipped). Both QC logs record no errors or diagnostics across three layouts.",
+    "The generator check exits 0 (4 files). cc114e99 changes three generated files only. master also changes status.md at the same track row; regenerate on integration.",
+    "Static review: the dense scan has at most 54 candidate points per scale, with four scales. The search reads no DOM geometry inside candidate loops.",
+    "The previous Review A artifact records the exact prior phase diff and the independent resize and listener checks. The new round changes no public signature or caller. Source grep identifies view/game.ts:59 as the only production MagicHud construction.",
+    "The new regression asserts exact casts 0 through 7 and the three expected Thai meanings before and after rotation. It checks actual text ranges but does not require a nonempty range for each meaning or exercise the shrink path. The failing-first proof remains meaningful for ADV-V11.",
+    "The r14 image hash file verifies all eleven files. No framework script, registry or framework contract test changes in the exact phase diff.",
+    "The new search only uses geometry arithmetic after measuring the tag. The legacy HudRoot reads offsetWidth again in locate; the current change adds no geometry read. The four steps recompute from full size on every call, rather than reading a stored scale. The stored keep-outs still use the unscaled tag rectangle.",
+    "New static finding: hud.ts:244-260 constructs the legacy guesses but never searches them against hard plus soft zones. The next check is the dense scan at 266-273. The only guesses.find at 277 uses hard zones only. This contradicts the current plan claim that the old guessed spots remain first preference.",
+    "The 0.55 effective Thai font is 18 × 0.55 = 9.9 CSS px; the active tag small label is 11 × 0.55 = 6.05 px. At 150% Thai text the effective size is 14.85 px.",
+    "Independent exact selected suite exits 0: 21 files passed, 1 skipped; 341 tests passed, 1 skipped; 558.47 s. Earlier A-R8-CSS, compact breakpoint, Thai resize, listener and ADV-V7 regressions pass.",
+    "Independent rerun of adversarial-5188cb3-probe.mjs exits 0. At 480x320 and 150% all four samples have zero bad geometry. All sampled seed-7 rotations at 100%, 125% and 150% have no overlap. The three expected Thai labels remain present after eight correct UI casts.",
+    "Independent rerun of adversarial-5188cb3-device-floor.mjs exits 0. At 568x320 at 150% all eight samples show zero tag and text-range overlap. The active tag is [289.375,100.953125,390.375,166]. All ten device-floor cases have zero reported active/other collision. No page errors. Both servers and browsers close.",
+    "The prior adversarial stress probe also confirms that pause and resize preserve casts=8 and zero enabled answers. A wrong cast changes castles [3,3,3] to [3,2,3] and casts 8 to 9. Storm resets mana and restores all castles, preserving held ids m-11 and m-12. Two destroy/remount cycles keep one resize listener and one rAF. The 2D route adds the already declined extra listener. The real 2D switch and single cast pass.",
+    "Performance: 96 stage frames, 27 projections per frame, two layouts and two style recalculations (0.3 ms total layout). The new scan has up to 54 grid candidates per scale and four scales, plus the bounded hard-only guesses. The search does not read geometry per candidate. The measured frame duration is at most 10.1 ms on this host.",
+    "Controlled Playwright fixture loads the actual MagicHud module through Vite, with a measured 568x320 root and injected keep-out rectangles. The two 96x35 px Thai tags at x=183 have a valid full-size spot at y=121. The second is instead drawn in [135,186.3125,231,221] for all five frames. The free scene ends at 176. This proves the missing guess and raw-y fallback defects without claiming a live story reproduction.",
+    "Controlled shrink fixture uses the actual MagicHud at 568x320, normal 18 px text, hard zones y=0..90 and 110..176 across the root, desired point (284,110). Every one of five frames uses scale 0.55 and draws [257.60,90.92,310.40,110], effective 9.9 px. At a 1280x720 root it resets to scale 1 and 18 px on the next frame. No oscillation occurs in this fixed fixture. Deterministic candidate order does not prove convergence for all changing zones.",
+    "The controlled fixture exits 0 and closes its Vite server and Chromium. A first inline live matrix failed because the wrapper expanded template variables. A first controlled fixture timed out under lock contention and the next attempt used the wrong module URL. The successful alternative probes supply the evidence above. The final process check finds no matching audit server or browser.",
+    "Build-graph inspect on the existing prior graph resolves exported MagicHud; callers returns no result. Source grep identifies view/game.ts:59 as sole production construction and views-adversarial.test.ts:636 as a test caller. No signature changed in this round.",
+    "The new test is unchanged since 18421067. The original ADV-V11 Red and Green counts and the current independent suite agree. The plan claim that guessed spots are unchanged and that the search never overlaps is too broad because the fallback behavior differs. This is an implementation defect in changed code, not record drift alone.",
+    "The previous declined C-R10-2, ADV-V8/V9/V10, A-R12-TEST and C-R12-1 remain debt. The current plan still has the open PM report task. No framework-wide A3/A4 audit applies because orchestration scripts, registry and framework contract tests did not change.",
+    "Final HEAD is cc114e99601da58011fd82bd84d440a22c517293 with no tracked changes. No production, test, plan or registry edits and no commit.",
+    "Role gate exit 1: audit status must be pass, got fail (A-R13-FALLBACK). Current phase still has one non-deferred incomplete task (PM report)."
+  ],
+  "commands": [
+    "git diff 8e5e893d..HEAD; git diff 5188cb3c..HEAD; git diff --check 8e5e893d..HEAD -- src scripts tests",
+    "node measure/tools/generate.mjs --check (exit 0)",
+    "git diff --exit-code 18421067..9c1f61ed -- tests (exit 0)",
+    "git diff --exit-code 8e5e893d..HEAD -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/apk3d/hud/hud.css src/games/shared/battle (exit 0); sha256sum -c SHA256-r14.txt (11 OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/old-browser --maxWorkers=1' (exit 0; 341 passed, 1 skipped)",
+    "Heavy runner: timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-probe.mjs (exit 0)",
+    "Heavy runner: timeout -k 30 600 node measure/runs/game_magic_defense_rebuild_20261029/adversarial-5188cb3-device-floor.mjs (exit 0)",
+    "Heavy runner: inline Playwright controlled fixture importing /@fs/home/daniebo/Desktop/forge-worktrees/md-views/src/games/magic-defense/view/hud.ts (exit 0; fallback and font measurements above)",
+    "Heavy runner: build-graph inspect and callers on adversarial-5188cb3-graph.db (inspect success; callers no results, exit 1); git grep MagicHud",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline cc114e99601da58011fd82bd84d440a22c517293 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-cc114e9.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-cc114e9.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-cc114e9.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-cc114e9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The two live ADV-V11 cases pass, but hud.ts:277,301 puts a controlled held tag outside the free scene."},
+    {"axis": "test_meaning", "score": 3, "evidence": "views-adversarial-tag-overlap.test.ts fails first, but the shrink and fallback branches have no regression."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 5188cb3c..HEAD -- src tests lists only hud.ts and the regression."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent suite passes 341 tests and the controlled browser fixture proves the fallback defect."}
+  ]
+}

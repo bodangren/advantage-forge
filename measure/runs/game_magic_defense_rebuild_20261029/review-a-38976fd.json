@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "audited_head_sha": "38976fdd9917d9546272c50269998dffac43c2d8",
+  "status": "fail",
+  "summary": "The selected independent suite passes. Phaser does not attach missile badges, and the actual rail resets manual scroll on the next measurement. The crowded 3D rail and cover fallback pass the independent probes.",
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "blocking_findings": [
+    "A-R16-2D-MARKERS [Blocker] review-a: src/games/magic-defense/view2d/game.ts:285-292 saves the badge returned by MeaningRail.add but never appends it to the DOM. meaning-rail.ts:80-100 creates a detached badge. The Green live frame log reports three rail rows and zero badges in Phaser. Students cannot associate the meanings with the missiles in 2D. Append the badges in the 2D view and pin their presence, geometry, association and removal in a live 2D test.",
+    "A-R16-RAIL-SCROLL [Blocker] review-a: meaning-rail.ts:194 calls scrollIntoView on the active row every measure. The 3D HUD calls measure per frame at hud.ts:147-182, and the 2D frame calls it at view2d/game.ts:385. A manual scroll away from an active row is undone on the next frame. For example, a playable 480x390 landscape 2D viewport leaves at most 269 px for the battle; the compact rail needs at least 304 px for three 96 px items, gaps and padding. Long meanings can trigger compact mode, so another row can remain beyond the fold. Scroll to the active row on an active change or layout change, not every frame; test persistent scroll to the off-screen row. The independent browser probe on the actual MeaningRail returns clientWidth 238, scrollWidth 304, scrollLeft 66 after manual scrolling and scrollLeft 4 after one more measure. This confirms the defect."
+  ],
+  "nonblocking_findings": [
+    "A-R16-PLAN [Nit] review-a: The earlier generated commit cc114e99 is still on the branch. No generated file changes in this remediation. This is the previously reported scope debt.",
+    "A-R16-PIN [Nit] review-a: views-tag-contract.test.ts:446-453 checks marker metadata, not the displayed numeral or colour, and does not reject an extra unmatched badge. The 2D badge omission passes the current test matrix. The missing 2D behavior is a blocker above; record remaining new test-only gaps as debt. The A4 fixture confirms that the primary check also accepts empty controls, texts, and mages, and accepts an extra badge. Require nonempty keep-outs in the live fixture and exact badge/held cardinality; route these test-only gaps as debt under the late-finding rule.",
+    "A-R16-EVIDENCE [Nit] review-a: plan.md:1291 cites SHA256-green-r19.txt, but sha256sum -c fails for all six images. The images have later modification times than the manifest. Repair the record in the next evidence update; this late finding does not require an implementation round.",
+    "A-R16-COUNT [Nit] review-a: plan.md:1291 and Green’s result cite 71 legacy guard passes, but green-r19-source-guards.log reports 58. Both runs report success. Replace the volatile count with a true raw log reference; this is evidence debt, not a product defect."
+  ],
+  "evidence": [
+    "HEAD and role-start base match 38976fdd. git status --porcelain -uno is empty; only existing untracked measure/runs artifacts appear. The phase tree diff is 8e5e893d..38976fdd.",
+    "git diff --name-only 8e5e893d..HEAD -- src/games/magic-defense/core src/apk3d/hud/hud.css prints no paths; git diff --check on src tests scripts passes.",
+    "green-r19-frames.log 2D 390x844 reports three rows with markers 1, 2, 3 and badges:[]; Green frames script only checks rail length and absence of floating tags and leaders.",
+    "3D root.anchor attaches badges at hud.ts:144; 2D frame only updates styles on the detached labels at view2d/game.ts:394-411. The new MeaningRail badgeParent parameter is unused.",
+    "Only Magic Defense sets turnCoverBelow; other portrait manifests use the separate default cover branch. The host calls pause on reader entry and resume on reader close; guardOrientation has separate hostPaused and cover flags.",
+    "green-r19-selected-wide.log reports VIEW_EXIT=0 and WIDE_EXIT=0; green-r19-wide-tests.log reports 2911 passed, 3 skipped. The first independent test invocation hit the tool timeout after 120 seconds (exit 143); the longer invocation later exited 0 with 839 passed and 3 skipped.",
+    "The referenced 2D screenshot shows three numbered rail rows, three fireballs without badges, and a large unused scene area. Its manifest hash is stale; the Green frame log and current source independently prove the missing badges.",
+    "sha256sum -c SHA256-green-r19.txt reports all six files FAILED (exit 1). The manifest is dated 00:52, while the 2D frame is dated 00:58. This invalidates the hash evidence in plan.md:1291.",
+    "green-r19-targeted.log records 114 passed; green-r19-qc-2d.log and green-r19-qc-3d.log end with diagnostics none and errors none. These QC runs do not detect the absent 2D markers.",
+    "The older build-graph database returns no guardOrientation match and locates MagicHud in hud.ts. Source search resolves the current MeaningRail callers to hud.ts and view2d/game.ts; layoutBadge has one caller in hud.ts; the kit mounter reaches src/host/main.ts and factory tests.",
+    "No layoutTags, trayStrip, md-tag or md-leader symbol remains in production Magic Defense. tag-layout.ts contains only badge placement. The phase leaves the core, driver, bot, shared battle stage and shared HUD CSS unchanged.",
+    "The current Green source change does not alter the committed Red tests. Red logs record real assertion failures for missing rail and missing cover accessibility. No framework script or registry change is in the current remediation.",
+    "Role gate exit 1: audit status must be pass, got fail; current phase still has one non-deferred incomplete task (PM report).",
+    "A5: Green’s final log states that each 3D/2D frame shows badges, but green-r19-frames.log reports badges:[] for 2D. The frame script does not assert badge presence. The defect is A-R16-2D-MARKERS.",
+    "Plan.md:1291 records 71 legacy guard passes. The cited green-r19-source-guards.log actually reports 58 passed (4 files); both report a passing exit. The earlier provisional record reports 71. The count lacks matching final raw evidence.",
+    "The type-check log has 51 error TS lines and none in the Magic Defense source/test paths or mount.ts. The doctor log reports the recorded broken link and three stale generated facts.",
+    "Green compatibility log shows Rune Match’s old cover at 500 and 320 px, hidden at 501 px; Monster Encounters has no cover. The Dungeon Liberator QC log ends with diagnostics none and errors none.",
+    "The 2D rail width is at most 0.56 times viewport width (view2d/game.ts:106-109). CSS compact items have 96 px minimum width and 4 px gaps. MeaningRail.measure requests active scrolling unconditionally after the signature check. The current scroll test reads the result immediately after scrollIntoView, before a subsequent animation frame.",
+    "Independent actual MeaningRail Chromium probe: three long items in a 250 px free strip, client width 238 and scroll width 304; manual scrollLeft 66 reverts to 4 on the next measure. The command exited 0; the printed geometry proves the scroll defect.",
+    "Independent guardOrientation probe suppresses native inert attributes to exercise the fallback. Host pause, cover, uncover produces [pause,pause] with no resume until the host explicitly resumes. Covered button click count 0, focus and Tab both land on apk3d-turn, inert attribute absent. Destroy completes; browser and Vite report CLOSED.",
+    "A4 controlled fixture runs the actual checkRailFrame from views-tag-contract.test.ts with a missing rail and with a missing badge. Both report failures. A sample with all keep-outs absent, or an extra unmatched badge, reports no failures. The tray test separately asserts a nonempty mage sample, but the primary rail contract does not require nonempty controls, instruction text, or mage arrays.",
+    "Independent live 3D crowded probe (seed 7, fixture translations repeated six times, 150 percent font): 360x640 before and after one correct cast, and 320x480 after replacement, both Helper modes. All six samples show the rail contained, all held item boxes contained at 27 px, and zero overlap against nonempty mage, control, and instruction samples. Helper off held count 3, Helper on 2. The previous A-R14-TRAY containment failure is resolved in these cases. The command exits 0 and prints CLOSED.",
+    "Independent requested Vitest suite exits 0: Test Files 58 passed, 1 skipped (59); Tests 839 passed, 3 skipped (842); duration 1079.63 s. This proves the selected test gate passes but does not detect the two live defects."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 8e5e893d..38976fdd; git diff --check 8e5e893d..HEAD -- src tests scripts; git log --oneline 8e5e893d..HEAD -- measure/generated",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 1500 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d tests/old-browser --maxWorkers=1\" (first try exit 143, second exit 0, 839 passed, 3 skipped)",
+    "sha256sum -c SHA256-green-r19.txt (exit 1, six mismatches)",
+    "heavy-run: build-graph callers old graph guardOrientation; build-graph deps old graph MagicHud (no guard match, HUD file found)",
+    "git diff --exit-code 8e5e893d..HEAD -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/apk3d/hud/hud.css src/games/shared/battle (exit 0)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase Phase 2: Views --baseline 38976fdd9917d9546272c50269998dffac43c2d8 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-38976fd.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-38976fd.log (exit 1)",
+    "Heavy-run Chromium/Vite inline actual MeaningRail and guardOrientation probe: exit 0 after slot wait; rail scroll reset 66→4; inert fallback click 0 and Tab on cover; host pause preserved; CLOSED.",
+    "Heavy-run Node/TypeScript extracted checkRailFrame fixture: exit 0; missing rail fails; missing badge fails; empty keep-outs and extra badge pass.",
+    "Heavy-run Vite/Chromium actual crowded game probe through extracted views-tray helpers (six repetitions, seed 7, 360x640 before/after correct cast, 320x480 after cast, Helper both): exit 0, six contained and nonoverlapping samples, CLOSED."
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-38976fd.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-38976fd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "The 2D frame log shows zero badges for three held rail items; meaning-rail.ts:194 also resets manual scroll each frame."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The independent 839-pass suite and A4 fixtures show missing rail and badge checks fail, but 2D absence and empty keep-outs pass."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The remediation touches seven scoped source files; its phase diff leaves the core and shared HUD CSS unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 2,
+      "evidence": "Green logs report passing tests, but all six frame hashes mismatch and the 2D frame claim contradicts the recorded count."
+    }
+  ]
+}

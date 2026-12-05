@@ -1,0 +1,127 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-rail-scroll.test.ts (3 tests | 2 failed) 54594ms
+   × a manual rail scroll persists across frames 8774ms
+   × the active meaning stays visible at 320x480 with 150% text 45637ms
+ ❯ tests/games/magic-defense/views-rail-2d.test.ts (2 tests | 2 failed) 27977ms
+   × 2D rail badges 390x844 link every missile to one item 27020ms
+   × 2D rail badges 360x640 link every missile to one item 804ms
+ ❯ tests/games/magic-defense/views-rail-frame-unit.test.ts (3 tests | 2 failed) 12ms
+   × an empty keep-out sample makes checkRailFrame report failures 9ms
+   × an extra badge makes checkRailFrame report failures 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-rail-2d.test.ts > 2D rail badges 390x844 link every missile to one item
+AssertionError: the longest Thai label is held at 390x844 2D: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-rail-2d.test.ts:269:9
+    267|             at.box.left >= canvas.left - 0.5 &&
+    268|             at.box.top >= canvas.top - 0.5 &&
+    269|             at.box.right <= canvas.right + 0.5 &&
+       |         ^
+    270|             at.box.bottom <= canvas.bottom + 0.5;
+    271|           if (!insideCanvas) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-2d.test.ts > 2D rail badges 360x640 link every missile to one item
+AssertionError: the longest Thai label is held at 360x640 2D: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-rail-2d.test.ts:269:9
+    267|             at.box.left >= canvas.left - 0.5 &&
+    268|             at.box.top >= canvas.top - 0.5 &&
+    269|             at.box.right <= canvas.right + 0.5 &&
+       |         ^
+    270|             at.box.bottom <= canvas.bottom + 0.5;
+    271|           if (!insideCanvas) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-frame-unit.test.ts > an empty keep-out sample makes checkRailFrame report failures
+AssertionError: with 2 held missiles and no controls, spell instruction, or mages, the overlap checks pass vacuously, so checkRailFrame must report the empty keep-out sample: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-rail-frame-unit.test.ts:89:9
+     87|     'with 2 held missiles and no controls, spell instruction, or mages…
+     88|       ' the overlap checks pass vacuously, so checkRailFrame must repo…
+     89|   ).not.toEqual([]);
+       |         ^
+     90| });
+     91|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-frame-unit.test.ts > an extra badge makes checkRailFrame report failures
+AssertionError: badge marker "9" matches no rail item, so checkRailFrame must report the unmatched badge: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-rail-frame-unit.test.ts:100:9
+     98|     failures,
+     99|     'badge marker "9" matches no rail item, so checkRailFrame must rep…
+    100|   ).not.toEqual([]);
+       |         ^
+    101| });
+    102|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scroll.test.ts > a manual rail scroll persists across frames
+AssertionError: a manual scroll of 66 px persists across 10 measures (rail scrolls to the active item only when the active item changes, not every frame); got 0: expected 0 to be greater than 64
+ ❯ tests/games/magic-defense/views-rail-scroll.test.ts:214:5
+    212|     `a manual scroll of ${probe.before} px persists across 10 measures…
+    213|       ` active item only when the active item changes, not every frame…
+    214|   ).toBeGreaterThan(probe.before - 2);
+       |     ^
+    215| }, 180_000);
+    216|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-scroll.test.ts > the active meaning stays visible at 320x480 with 150% text
+AssertionError: the active meaning stays visible whenever the active item changes at 320x480 @ 150% active — failures:
+320x480 @ 150% active sample 0: the active meaning (marker "2") clips 93 px of text into a 26 px box — the student cannot read "เศร้า…" without scrolling inside the item
+320x480 @ 150% active sample 1: the active meaning (marker "1") clips 155 px of text into a 26 px box — the student cannot read "การทำงานเป็นทีม…" without scrolling inside the item
+320x480 @ 150% active sample 2: the active meaning (marker "2") clips 31 px of text into a 26 px box — the student cannot read "ลูกสุนัข…" without scrolling inside the item: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 150% active sample 0: the active meaning (marker \"2\") clips 93 px of text into a 26 px box — the student cannot read \"เศร้า…\" without scrolling inside the item",
++   "320x480 @ 150% active sample 1: the active meaning (marker \"1\") clips 155 px of text into a 26 px box — the student cannot read \"การทำงานเป็นทีม…\" without scrolling inside the item",
++   "320x480 @ 150% active sample 2: the active meaning (marker \"2\") clips 31 px of text into a 26 px box — the student cannot read \"ลูกสุนัข…\" without scrolling inside the item",
++ ]
+
+ ❯ tests/games/magic-defense/views-rail-scroll.test.ts:338:5
+    336|     failures,
+    337|     `the active meaning stays visible whenever the active item changes…
+    338|   ).toEqual([]);
+       |     ^
+    339| }, 240_000);
+    340|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 22 passed (25)
+      Tests  6 failed | 393 passed (399)
+   Start at  02:30:17
+   Duration  1024.78s (tests 100%)
+

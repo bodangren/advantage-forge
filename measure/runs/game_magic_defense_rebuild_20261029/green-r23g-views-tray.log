@@ -1,0 +1,50 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-tray.test.ts (22 tests | 1 failed) 153517ms
+   × crowded rail 844x390 @ 150% helper-off keeps every meaning clear 3062ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-tray.test.ts > crowded rail 844x390 @ 150% helper-off keeps every meaning clear
+AssertionError: the crowded rail keeps every meaning clear at 844x390 @ 150% helper-off crowded rail:
+844x390 @ 150% helper-off crowded rail frame 0 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 1 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 2 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 3 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 4 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 5 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 6 marker "3" overlaps the answer card
+844x390 @ 150% helper-off crowded rail frame 7 marker "3" overlaps the answer card: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "844x390 @ 150% helper-off crowded rail frame 0 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 1 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 2 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 3 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 4 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 5 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 6 marker \"3\" overlaps the answer card",
++   "844x390 @ 150% helper-off crowded rail frame 7 marker \"3\" overlaps the answer card",
++ ]
+
+ ❯ tests/games/magic-defense/views-tray.test.ts:439:13
+    437|             failures,
+    438|             `the crowded rail keeps every meaning clear at ${label}:\n…
+    439|           ).toEqual([]);
+       |             ^
+    440|         },
+    441|         180_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  20:27:07
+   Duration  153.93s (tests 100%)
+

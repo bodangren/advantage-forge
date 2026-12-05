@@ -1,0 +1,26 @@
+Green r19 provisional record. Phase 2: Views.
+Role base: 852c78568cc9da54e4910d9c25a7f8888577134f.
+Phase base: 8e5e893dba276cd65b2294eaaeb61e96314bc506.
+
+The required nine-file Red rerun exited 1 with 76 failures and 28 passes.
+Legacy source and unit guards exited 0 with 71 passes.
+The live rail and accessible-cover smoke cases exited 0.
+The crowded 320x480 at 150 percent Helper-off case exited 0.
+Type checking reports the 51-error baseline with 0 owned errors.
+Two intermediate nine-file runs were stopped during source correction and are not gate evidence.
+The final preflight passes: 71 legacy guards, the crowded 320x480 case, and 0 owned type errors.
+The full nine-file Green rerun is active on stable source. No commit exists yet.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Nine-file Red rerun exit 1 (76 failed, 28 passed); legacy guards exit 0 (71 passed); live smoke exit 0 (2 passed); tsc exit 2 with 51 baseline diagnostics and 0 owned; full nine-file Green rerun pending
+files_changed: src/apk3d/factory/mount.ts; src/games/magic-defense/view/meaning-rail.ts; tag-layout.ts; hud.ts; game.ts; magic-defense.css; src/games/magic-defense/view2d/game.ts
+plan_updates: none yet; the assigned task remains [~] and the PM-report task remains [ ]
+known_failures: full Green gate, wide suite, QC, compatibility probe, frames, and role gate remain pending
+handoff: Green r19 started at 852c7856. The rail, badges, and cover are implemented. The coder route was unavailable at the session depth limit, so no delegated edit occurred. phase_base_sha 8e5e893dba276cd65b2294eaaeb61e96314bc506; role_base_sha 852c78568cc9da54e4910d9c25a7f8888577134f.
+dispositions: A-R15-PAUSE=FIX; A-R14-TRAY=FIX; C-R14-1=FIX; C-R14-2=FIX; C-R15-1=FIX; C-R15-2=FIX
+END_MEASURE_AGENT_RESULT

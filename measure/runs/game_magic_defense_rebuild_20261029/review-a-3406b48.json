@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "audited_head_sha": "3406b487c788f2033678370c74df8254673f9cc1",
+  "status": "fail",
+  "summary": "The selected suite passes, and the original clamping defect is fixed. The new tray fallback covers a mage and a status control with longer valid input in compact landscape. The new contract test does not prove all its keep-outs or all held tags.",
+  "blocking_findings": [
+    "A-R14-TRAY [Blocker] review-a: tag-layout.ts:183-237,280 returns the tray without checking mages, every control, or final containment. Use the seed-7 crowded fixture at views-tag-contract.test.ts:434-452. In the route response, repeat each existing translation three times with / separators. Mount at 390x844 with Helper off, apply 150% text, then rotate to 320x480, 480x320, and 568x320. At 480x320 the third tag draws [83.48,32.17,185.30,76.02] over the left mage [164.42,21.71,189.58,55.96] and a HUD control in all eight settled frames. At 568x320 the same tag also covers a mage in all eight frames. The pure fallback also returns a negative top when the rows cannot fit. Reserve adequate space or arrange the tray against the same keep-outs and containment as floating tags; do not return an invalid row. Add a reachable regression for the tray itself."
+  ],
+  "nonblocking_findings": [
+    "A-R13-PIN [Nit] review-a: views-tag-contract.test.ts:228-241,283-322,426-477,526-549,595-599 does not prove the full declared contract. The crowded page never captures the stage, so its mage list is empty. The controlled shrink test checks only font size; it passes even when its tag is in a hard keep-out. The matrix checks neither exact held count nor visibility and positive box geometry per tag. An in-memory checkFrame fixture passes with one hidden tag and empty keep-outs. Strengthen the existing pin with actual counts, visibility and measured zones, including the fallback case. Late test finding: debt unless needed to pin A-R14-TRAY.",
+    "A-R14-FONT [Nit] review-a: hud.ts:253 scales the whole tag. The active English label renders at 9.075 px at 150% with scale 0.55 (6.75 px at the 11.05 Thai floor). The Thai meaning remains readable. Keep the English label readable in a separate text treatment or record debt.",
+    "A-R14-SWEEP [Nit] review-a: hud.ts:199-203,235,265-278 clears the union on resize, but HudRoot.place runs before game.ts:187-195 updates mageRects. The first post-resize sample can seed the new union with an old-size rectangle. It can force smaller tags or the tray until another resize or missile change. No settled overlap from this path was reproduced with the standard crowded fixture; record the stale-geometry risk as debt.",
+    "A-R14-WIDTH [Nit] review-a: hud.ts:212-216 updates maxWidth only when the free width changes, not when addMissile adds a new tag. A new tag then uses the CSS default 34vw while its peers retain the prior inline limit. Record debt unless this contributes to A-R14-TRAY.",
+    "A-R13-MERGE [Nit] review-a: node measure/tools/generate.mjs --check now reports stale architecture.json, status.md and asset-inventory.json. The prior generated commit cc114e99 predates the new module and plan change. Regenerate managed facts during integration, not as a new implementation round."
+  ],
+  "evidence": [
+    "HEAD matches 3406b487c788f2033678370c74df8254673f9cc1 at role start. The exact phase diff is 8e5e893d..3406b487.",
+    "The phase diff leaves the core, QC bot, driver, shared battle stage, shared HUD CSS and other game source files unchanged. The round diff contains game.ts, hud.ts, tag-layout.ts, and the new Red test; Green changes no test after 78b55082.",
+    "The committed Green logs match the current plan: Red exits 1 with 10 failures; target exits 0 with 21 passes; view exits 0 with 349 passes; wide exits 0 with 2869 passes and 3 skips. Both QC logs record exit 0 and no diagnostics or errors. The type-check log contains 51 diagnostics and none in the owned paths. All four r17 frame hashes match.",
+    "An independent browser probe imports the real Stage3D module from the loaded URL and projects the actual mage bounds. The crowded fixture at 150% passes eight frames per case for Helper off and on, across 320x480, 480x320, 568x320, 640x360, 844x390 and 1280x720, including rotation back to 320x480; mage count is 3 or 2 respectively. No page errors; browser and server closed.",
+    "tag-layout.ts:137-179 has bounded scale and coordinate lists. The floating branch checks the same clamped box that it returns. The tray branch at lines 202-237 does not read keepOut and returns its last candidate even if it does not fit.",
+    "The stress test at views-tag-contract.test.ts:426-477 never calls captureStage, so sampleFrame returns an empty mage list on that page. checkFrame only requires at least one Thai tag and does not require visibility, positive geometry, a matching missile count, or nonempty keep-out lists.",
+    "The larger valid practice input is accepted by storyVocabularySchema (story-input.ts:57-69, no length maximum). The live repeated-label probe closed both browsers and the server without page errors. Helper on passes the same matrix; Helper off fails only 480x320 and 568x320.",
+    "Pure layoutTags probe: original 96x35 controlled fallback returns two scale 0.85 floating boxes [142.2,136.25,223.8,166] and [142.2,103.49,223.8,133.24] clear of the hard zones. A-R13-FALLBACK original clamping defect is fixed.",
+    "The controlled shrink floor selects the tray at scale 1, box [236,137,332,172], overlapping the second supplied hard zone [0,110,568,176]. The 11 px Thai floor itself holds; the tray trades overlap for font size. A-R13-FONT Thai part is fixed.",
+    "A pure three-tag fixture at 480x320, free [0,0,268.8,176], card [0,90,480,320], top control [0,0,268.8,50], and 240x130 tags at 27 px returns a third tag with top -22.4074. This is a controlled overflow counterexample, not a live viewport measurement.",
+    "An in-memory transpiled copy of the committed checkFrame returns a failure for zero tags, but no failures for a single remaining tag with empty keep-outs or a single hidden tag with the same box and text. Thus the total absence check works; partial absence and hidden output can pass.",
+    "The previous graph resolves MagicHud only to hud.ts; Card2D has no nodes in this focused graph. Source search confirms view/game.ts:59 and :290 as the only production MagicHud callers, and hud.ts:238 as the sole layoutTags caller. The shared Card2D constructor remains opt-in, with only Magic Defense passing nativeAnswers:true.",
+    "The generated facts commit cc114e99 exists in the phase history, but no generated file changes since cc114e99. The current audit creates no generated commit. No orchestration script, registry, or framework contract test changes in the phase diff.",
+    "Role gate exit 1: audit status must be pass, got fail (A-R14-TRAY); current phase still has one non-deferred incomplete task, the PM report.",
+    "A separate live probe uses the four longest real vocabulary entries from demo/public/stories/aunt-anna-and-the-band/story.json and lilys-toy-box/story.json in the same controlled story. The initial held sets pass 320x480, 480x320, 568x320 and 844x390 at 150% for both Helper settings. This narrows the reproduced failure to the larger valid stress input, not those sampled real entries. No errors; closed.",
+    "Independent selected vitest completes: 22 files passed, 1 skipped; 362 tests passed, 1 skipped; 825.32 s. Earlier CSS isolation, compact boundary, ADV-V7, ADV-V11, Thai resize, and listener cleanup regression files pass in this suite.",
+    "The audit checks the current plan claims against the actual Red and Green command exits. There is no false green test-count claim, but the tray reservation claim is false for the reproduced stress input.",
+    "No tracked file changed during this audit. The last HEAD check matches the supplied SHA. The probes closed their own Chromium and Vite instances. No commit was made."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log; git diff 8e5e893..3406b487; git diff cc114e99..3406b487; git diff --check 8e5e893..HEAD -- src scripts tests (exit 0)",
+    "git diff --exit-code 8e5e893..HEAD -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/apk3d/hud/hud.css src/games/shared/battle; git diff --exit-code 78b55082..HEAD -- tests (exit 0)",
+    "sha256sum -c measure/runs/game_magic_defense_rebuild_20261029/views/green-r17.sha256 (from views directory; four OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts tests/old-browser --maxWorkers=1' (first call 1 s tool timeout, exit 143; full rerun exit 0: 22 files passed, 1 skipped; 362 tests passed, 1 skipped; 825.32 s)",
+    "Heavy runner: inline Playwright probe derived from review-c-cc114e9-probe.mjs, without file writes or screenshots. Seed raw 14; original crowded fixture; 150%; portrait and compact/wide landscape; Helper off/on; eight frames each (no geometry violations).",
+    "Heavy runner: same live probe with translations repeated three times using / separators (16 bad frames in two Helper-off compact landscape sizes; no page errors; closed).",
+    "Heavy runner: node --import tsx --input-type=module -e, import layoutTags and run the three controlled inputs detailed in evidence (exit 0; two invalid tray results).",
+    "Heavy runner: node --input-type=module -e, transpile checkFrame from views-tag-contract.test.ts and invoke on empty, partial and hidden samples (exit 0; only empty case fails).",
+    "Heavy runner: build-graph deps measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-graph.db MagicHud; build-graph deps same DB Card2D (first resolves; second no matches, exit 1); rg callers on current source.",
+    "Heavy runner: same inline Playwright probe, four longest real entries from aunt-anna-and-the-band and lilys-toy-box; both Helper modes and four sizes, zero flagged frames.",
+    "node measure/tools/generate.mjs --check (exit 1, stale architecture.json, status.md, asset-inventory.json)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 3406b487c788f2033678370c74df8254673f9cc1 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-3406b48.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-3406b48.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-3406b48.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-3406b48.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "The live 480x320 repeated-label probe reports mage and control overlap on each of eight frames."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "views-tag-contract.test.ts:426-477 never captures the actual stage on its stress page."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff cc114e99..HEAD -- src tests contains only the new layout module, HUD wiring, and the contract test."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The independent selected suite passes 362 tests; the Green logs and all four frame hashes also verify."
+    }
+  ]
+}

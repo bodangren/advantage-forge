@@ -1,0 +1,4 @@
+$ node_modules/.bin/prettier --check src/games/magic-defense/view2d/game.ts
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0

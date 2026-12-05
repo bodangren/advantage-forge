@@ -1,0 +1,29 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts (1 test | 1 failed) 9028ms
+   × keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation 9028ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-adversarial-compact.test.ts > keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation
+AssertionError: each held meaning must remain in the viewport: expected -588 to be greater than or equal to 0
+ ❯ tests/games/magic-defense/views-adversarial-compact.test.ts:62:8
+     60|     expect
+     61|       .soft(Math.min(...after.tagLefts), 'each held meaning must remai…
+     62|       .toBeGreaterThanOrEqual(0);
+       |        ^
+     63|     expect(after.tagLefts.length, 'held rail items exist (labeled coun…
+     64|     await page.keyboard.press('Enter');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 193 passed | 1 skipped (195)
+      Tests  1 failed | 2931 passed | 3 skipped (2935)
+   Start at  21:52:07
+   Duration  1417.23s (tests 99%, import 1%)
+
+    Isolate  195 workers spawned · ~77ms startup each (spawn + environment, per file)
+             at least ~14.86s faster with isolate: false — reuses workers across files instead of one per file
+

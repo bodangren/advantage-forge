@@ -1,0 +1,26 @@
+Green resumed log, role base 09cd9234fdbea01456de0022291893fd73a3c8ea, phase base 8e5e893dba276cd65b2294aaaeb61e96314bc506, final head 5df85d6e980e7894531da8c7c976b63ea4ef0e71. All committed Red tests are unchanged.
+
+IMPLEMENTATION. Commit ca171ebe3f71aa7ee4c180f317d85fa7c30e2438 holds six owned source paths. The shared layout now starts the wide rail column at the class floor or just right of the rendered card keep-out, whichever is further. The 2D view reads the displayed layer canvas to classify portrait versus landscape, keeps the paper inside the left half of its portrait game buffer in landscape, and includes its native answer boxes in the keep-out passed to the shared layout. The hud fake-DOM query is guarded. Prettier formatting is clean; type check keeps the 51-error baseline with 0 owned diagnostics.
+
+TARGETED RED. Command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts --maxWorkers=1'. Exit 0, 2 passed, 195.99 s. Raw log green-09cd9234-targeted.log.
+
+GEOMETRY PROBES. Before: 844x390 rail left 472.6 against cardBox right 826.4 and answer right 513.5. After: rail left 517.9 against cardBox right 449.4 and answer right 511.9. At 1280x720: rail left 805.6 against cardBox right 681.6 and answer right 799.6. The wide rail no longer overlaps the paper or the answers.
+
+FULL GATE. Command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'. Exit 1. Test Files 7 failed | 21 passed (28); Tests 30 failed | 389 passed (419); 2 errors. Raw log green-09cd9234-view-tests.log. The rail failures are in views-rail-scene, views-tag-contract and views-tray: those samplers call checkRailFrame without railClip, so the strict raw-box oracle still flags the clipped-out last item over the card at the 150% portrait floor. The Option A correction supplied railClip only to views-layout-spec. Green cannot change committed tests. The task stays [~]. No task was flipped to [x] or [b]. The PM-report task stays open. QC runs, fresh frames and SHA-256 framing were not produced because the full gate did not pass.
+
+PLAN EVIDENCE. Commit 5df85d6e980e7894531da8c7c976b63ea4ef0e71 records the implementation SHA, the passing targeted run, the full-gate failure counts and the oracle-scope gap without flipping the marker.
+
+ROLE GATE. Command: GREEN_TEST_COMMAND with the full VIEW_TEST_COMMAND through the heavy runner, measure_interphase_checks.py role-gate --role jr-green --baseline 09cd9234 --result-file green-09cd9234.json --log-file green-09cd9234.log. Exit 1. Feedback: FAIL current phase still has 2 non-deferred incomplete tasks (the [~] layout-spec task and the open PM-report task); FAIL GREEN_TEST_COMMAND exit 1 with 7 failed files | 21 passed, 29 failed tests | 390 passed (419). Raw log green-09cd9234-role-gate.log.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: ca171ebe, 5df85d6e
+tests_run: corrected views-layout-spec exit 0 (2 passed) via heavy runner; full VIEW_TEST_COMMAND exit 1 (7 files failed, 30 tests failed, 2 errors); prettier exit 0; tsc exit 2 with the 51-error baseline and 0 owned
+files_changed: six owned view source files in ca171ebe; plan.md in 5df85d6e; result JSON and this log under measure/runs/game_magic_defense_rebuild_20261029/
+plan_updates: recorded implementation SHA ca171ebe and full-gate evidence under the [~] layout-spec task; no marker flip; PM-report task unchanged
+known_failures: full view suite fails in views-rail-scene, views-rail-tall-card, views-cover, views-tray, views-tag-contract, views-regress and views-adversarial; the three legacy rail samplers lack railClip and keep the strict raw-box oracle
+handoff: Red-side retry needed. Extend Option A railClip sampling to the legacy samplers in views-rail-scene.test.ts, views-tag-contract.test.ts and views-tray.test.ts so a clipped-out scroll child is not a false overlap, then Green re-runs the full suite. The 2D wide rail fix and the hud fake-DOM guard are in commit ca171ebe and need no rework. Immutable phase base 8e5e893dba276cd65b2294aaaeb61e96314bc506; role base 09cd9234fdbea01456de0022291893fd73a3c8ea; final Green head 5df85d6e980e7894531da8c7c976b63ea4ef0e71. No frames or frame hashes were produced; PM report remains open.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Green frame hashes 5/5 OK; independent Chromium probe first exit 1 selector interpolation, corrected exit 0; two product blockers in measured geometry; no page errors; all four mounts unmounted and paused before close; role gate exit 1 (audit fail and one open PM-report task)
+files_changed: review-c-917ee92f-r2.json, review-c-917ee92f-r2.log
+plan_updates: none
+known_failures: C-R26-LIVE-PORTRAIT: chip extends 46 px beyond viewport, native buttons overlap 1650 px². C-R26-LANDSCAPE: fresh 844x390 mage bounds overlap paper and scene collapses to 32 px
+handoff: Route both layout/geometry blockers to Green. The portrait-plus-cover fallback removes C-R26-LANDSCAPE only; the live portrait resize still fails. Route both Nit entries to tech debt, not Green. No implementation or plan changes.
+END_MEASURE_AGENT_RESULT

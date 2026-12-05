@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: 9e322dfd0fbb641c706a36cc1fa1a8a05bf419f1
+head_sha: 17f7297ffbfa79117c07d7e60c57f7c243d07e85
+commits: 47b7bf4 (implementation), 17f7297 (plan evidence)
+tests_run: Targeted live 2D rotation before exit 1 with the recorded badge-outside-canvas AssertionError, after exit 0 (green-r24-final-views-live-2d-rotation.log). Layout spec before exit 1 in the committed Red evidence, after exit 0 (green-r24-final-views-layout-spec3.log). Each other browser file ran alone through the heavy runner with exit 0. VIEW_TEST_COMMAND exit 0 (green-r24-view-tests-attempt2.log). Wide suite exit 0 (green-r24-wide-tests.log). Prettier exit 0 (green-r24-prettier.log). tsc exit 2 at the 51-error baseline with 0 owned (green-r24-tsc-final.log). QC bot 3D and 2D exit 0 with diagnostics none and errors none. Role gate: GREEN_TEST_COMMAND exit 0 on the final attempt; the only gate failure is the deliberately open PM-report task (green-r24-role-gate-attempt2.log). Doctor exit 1 on the known unrelated archive link and stale generated facts.
+files_changed: src/games/magic-defense/view2d/game.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md; result artifacts under measure/runs/game_magic_defense_rebuild_20261029/
+plan_updates: Flipped the A-R19-2D-LANDSCAPE Green task from [~] to [x] with implementation SHA 47b7bf4 and log refs. PM-report task stays [ ]. No [b] task added. No test count is written in the plan.
+known_failures: measure/doctor.sh reports one unrelated broken archive link and three stale generated facts, carried from earlier rounds. The role gate reports the PM-report task as the one non-deferred incomplete task. No owned test or type failure.
+handoff: The 2D view reads the live Phaser canvas and the current rendering size on every frame. The canvas fills the game layer after rotation; the scene, rail, and badges share one CSS geometry. Frames were read after the last source change with exact coverage: 2D at 320x568 @150 portrait, 844x390 after rotation, and 1280x720; 3D at 320x568 @150 and 844x390; the 568x320 cover in 2D. views/SHA256-green-r24-final.txt was written last and verifies all six hashes. Two Vite prebundle fetch races and one fake-DOM style crash were diagnosed and corrected without editing a committed test. Phase 1 core, the 3D renderer, and every committed Red test are unchanged.
+dispositions: A-R19-2D-LANDSCAPE=FIX; A-R18-FRAME-CLAIM=FIX
+END_MEASURE_AGENT_RESULT

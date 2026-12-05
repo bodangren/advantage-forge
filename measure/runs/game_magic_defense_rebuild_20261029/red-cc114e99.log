@@ -1,0 +1,34 @@
+Mid-Red final (role base cc114e99601da58011fd82bd84d440a22c517293, phase base 8e5e893dba276cd65b2294eaaeb61e96314bc506, Red commit 78b55082).
+
+The contract file tests/games/magic-defense/views-tag-contract.test.ts pins ONE placement
+contract over the viewport x text-scale matrix with the real 3D HUD in Playwright (seed 7,
+Helper off, pip-and-the-red-car, eight correct casts, rotation for landscape sizes, longest
+Thai holds, 8 settled frames per case) plus Review A controlled HUD fixtures for the
+fallback and shrink paths. One shared mount walks the matrix, so the file runs in ~100 s.
+No file in src/ changed. The plan adds the Green placement task as [~]; the PM report stays [ ].
+
+Targeted: exit 1, 1 failed file, 10 failed / 11 passed tests, all AssertionError, 100.6 s.
+VIEW_TEST_COMMAND: exit 1, 18 passed / 1 failed files, 339 passed / 10 failed tests (587 s);
+only the new contract file fails; the 328 pre-existing selected tests pass.
+Prettier on the new file: exit 0. Type check: exit 2, 51 baseline diagnostics, 0 owned.
+Raw logs (untracked, not committed): red-cc114e99-targeted.log, red-cc114e99-view.log,
+red-cc114e99-tsc.log.
+
+Failing cases: 480x320 @100%/150%, 568x320 @100%/125%/150%, 640x360 @100%/150% (spell
+instruction cover, C-R13-1); 320x480 @150% crowded stress (Thai-on-Thai, C-R13-2);
+controlled fallback escape (A-R13-FALLBACK); 9.9 px shrink floor (A-R13-FONT).
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+baseline_sha: 8e5e893dba276cd65b2294eaaeb61e96314bc506
+role_base_sha: cc114e99601da58011fd82bd84d440a22c517293
+commits: 78b55082
+tests_run: targeted exit 1 (10 failed, 11 passed, all AssertionError); VIEW_TEST_COMMAND exit 1 (10 failed, 339 passed; only the new file fails); prettier exit 0; tsc exit 2 (51 baseline, 0 owned)
+files_changed: tests/games/magic-defense/views-tag-contract.test.ts (new), measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Green placement task [~] + evidence)
+plan_updates: added Green task [~] "Replace the Thai tag placement patchwork with a contract-safe placement and a fixed-row fallback (C-R13-1, C-R13-2, A-R13-FALLBACK, A-R13-FONT)"; PM-report task stays [ ]
+known_failures: C-R13-1 (7 compact-landscape cases cover the spell instruction); C-R13-2 (320x480 @150% stress Thai-on-Thai); A-R13-FALLBACK (controlled second tag 186.00..221.00 vs free bottom 176); A-R13-FONT (controlled 9.9 CSS px vs 11 floor)
+handoff: Green replaces the placement patchwork with a contract-safe placement and a deterministic fixed-row fallback; no tray position is asserted, only the contract. No src/ change in this round.
+END_MEASURE_AGENT_RESULT

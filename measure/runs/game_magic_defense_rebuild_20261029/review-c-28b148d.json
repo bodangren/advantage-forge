@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "28b148dd8f2ab93f4db9e464c643defd39f06f5b",
+  "role_base_sha": "28b148dd8f2ab93f4db9e464c643defd39f06f5b",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "28b148dd8f2ab93f4db9e464c643defd39f06f5b",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The crowded rail still hides Thai meanings at the required portrait floors. The new 2D card keep-out also collapses the playable landscape scene.",
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "blocking_findings": [
+    "C-R18-1 [Blocker] review-c: Whole-width rows still clip the meanings in both renderers at 320x568 @150, 360x640 @150 and 320x480 @100. The exact Green three-repeat 3D fixture also fails when the longest prompt is active: only 3/12, 7/12 and 5/12 complete text ranges are visible, respectively. At the floor, the active 87 px item sits in a 55.5 px rail. Horizontal swipes reach other items but cannot reveal clipped tops, numbers or the active star. CSS flex-end and the max-height cap in meaning-rail.ts:183-253 and magic-defense.css:2-17 cause the clipping. See views/review-c-28b148d-green-probe-three-tallest-320x568-150.png and views/review-c-28b148d-probe-phaser-tallest-320x568-150.png. This is the existing finding in changed remediation lines.",
+    "C-R17-1 [Blocker] review-c: The scene share now passes, but the original crowded fixture at 320x480 @100 still puts the mages behind the top HUD. The mage bounds start at y90 and the HUD ends at y102. The avatar is approximately 16x23 px. The last answer also falls below the viewport at the required 320x568 @150 floor. See views/review-c-28b148d-probe-three-crowded-320x568-150.png.",
+    "C-R19-1 [Blocker] review-c: The 2D landscape scene collapses at 844x390 and 1280x720. The rail is 12 px high, the avatar is about 5x5 px, and all three meaning texts are unreadable. The new card box is unconditional at view2d/game.ts:410-415, although the landscape card sits to the right of the battle area. The free bottom becomes the card's top, which collapses the scene height to its 32 px fallback. See views/review-c-28b148d-landscape-probe-phaser-crowded-844x390-100.png and the 1280x720 frame. This is a new defect in the changed remediation lines."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matches the supplied SHA. The tracked tree is clean. The phase base is an ancestor.",
+    "The phase diff changes both renderer routes, shared mount controls, the meaning rail and pack contracts. Test strategy section 11 requires Review C. No HTTP endpoint contract changes.",
+    "All six Green frame hashes verify. The 320x568 and 360x640 Green frames show a full active short item. Only a narrow sliver of its preceding row is visible; no scroll instruction, arrow or scrollbar is visible.",
+    "Independent 3D Chromium probe exits 0 with no page errors. Original six-repeat fixture: scene shares 64.1%, 64.4%, and 58.8% at the revised portrait floors. The rail does not cross the card, and badge identity and nearest ownership pass. But complete active text ranges visible at those sizes are 0/18, 4/18 and 6/18 respectively. At the tallest prompt these are 3/24, 0/25, 3/24. The rail item itself has an equal scrollHeight and clientHeight, which does not prove visibility within the rail.",
+    "The 320x568 active item box spans y84..225, but the rail viewport spans y191..229. At 360x640 the tallest active item spans y87..255 and the rail viewport spans y215..259. Horizontal touch swipes reach both ends. Programmatic item alignment also fails to reveal the upper text. The first and third meanings can have zero complete visible text ranges. Thai is 27 px at 150%, but the rail clips the text.",
+    "The exact Green three-repeat fixture opens with all short meanings reachable by swiping, but the only cue is a 6 px sliver of the previous row. At the longest prompt, the 320x568 rail clips the top 40 px of the active item and clips the inactive third item. At 360x640, the top 14 px of the active item is clipped. The viewed frames show the missing active star and number. At 320x480 @100, the longest prompt also puts mages behind the HUD.",
+    "The new tests check scrollHeight versus clientHeight on the meaning element, but not the clipping by its rail ancestor. The exact fixture at 320x568 gives 83 px for both values while the rail content viewport is 51 px. The rail-frame-check.ts:188-193 helper permits an item outside the viewport when either axis scrolls.",
+    "At 320x480 @100 the mages project to y90..122 with the HUD ending at y102. Scene share passes, but the HUD still covers part of the mages. The avatar is approximately 16x23 px. The 320x568 @150 scene avatar is approximately 19x27 px.",
+    "The initial 2D probe has a Vite dependency cache conflict. A subsequent direct landscape probe uses an isolated Vite cache and exits 0 with no page errors.",
+    "Independent Chromium direct 2D landscape probe gives a 12 px high rail and an 8 px content viewport at 844x390 and 1280x720. There are zero complete visible text ranges and no horizontal scroll range. The mages overlap, and the avatar measures 5.3x5.1 px at 844x390 and 5.2x6.1 px at 1280x720. Both viewed screenshots show the game scene reduced to a strip.",
+    "Independent regression probe exits 0. Eight 3D sizes pass the 44 px controls and zero layer-scroll checks. Both renderers show an accessible dialog at 568x320 and 640x360, trap Tab, intercept pointer events and prevent casts. Both resume after rotation. The avatar fallback, marker parity, reader pause, keyboard Enter once, Monster Encounters 3D isolation and Monster Encounters 2D zero native answers checks pass.",
+    "The independent prior-pause probe also exits 0. Both renderers keep the reader open and answers disabled through 568x320, 640x360 and back to portrait. Closing the reader restores input; two Enter presses give exactly one cast.",
+    "C-R18-2 withdrawn: the independent 390x844 2D fallback frame shows both the spell instruction and the prompt below the rail. All six crowded and tallest 2D portrait samples have the rail bottom 8 px above the full card area. The separate landscape regression is C-R19-1.",
+    "The isolated 2D portrait retry exits 0 with no page errors. At 320x568, 360x640 and 320x480 the scene shares are 56.5%, 56.3% and 56.9%. But the complete visible text ranges for the original crowded active item are 6/18, 9/18 and 9/18 respectively. At the tallest prompt they are 0/24, 11/24 and 11/24. The longest active rail item at 320x568 is 222 px high in a 93.7 px rail; its number and star are hidden. Viewed both the opening and longest-active frames.",
+    "The Phase 2 Vitest command starts and runs for about 9.5 minutes. It produces no test result before I terminate only my test process group after the verified blockers. The heavy runner exits 124. No independent suite pass is claimed.",
+    "Role gate exits 1: audit status is fail, three blockers, and one non-deferred incomplete task (the PM-report task). Final HEAD matches the supplied SHA, the tracked tree is clean, and the audit browser and test jobs have exited."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git merge-base --is-ancestor 8e5e893d HEAD; git diff --name-only 8e5e893d HEAD; git diff --check ab0a664e HEAD -- src tests",
+    "sha256sum -c SHA256-green-3c5ca32.txt (six OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-probe.mjs' (3D exit 0)",
+    "REVIEW_RENDERER=phaser same command (exit 1, dependency cache conflict)",
+    "REVIEW_RENDERER=phaser REVIEW_LANDSCAPE=1 same command (exit 0, no page errors; both landscape samples fail visually)",
+    "REVIEW_GREEN_FIXTURE=1 same command (exit 0, no page errors; longest prompt still clipped)",
+    "REVIEW_RENDERER=phaser same command with isolated Vite cache (exit 0, no page errors; all three portrait sizes clip the meanings)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-regress.mjs' (exit 0)",
+    "REVIEW_PAUSED_ROTATION=1 REVIEW_C_ROUTE_ONLY=1 same regression command (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 124 after own termination; no test summary)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 28b148dd8f2ab93f4db9e464c643defd39f06f5b --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-probe.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-probe.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-regress.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-regress.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-paused.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-landscape-probe.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d-green-probe.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/views/review-c-28b148d-*.png"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "C-R18-1: The meaning rail cannot display the complete meanings at the required portrait floors.",
+    "C-R17-1: The original crowded fixture still puts the mages behind the top HUD at 320x480 @100.",
+    "C-R19-1: The 2D landscape route collapses the scene at both required landscape sizes."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [
+    "C-R19-1: The 2D landscape view collapses the scene while 3D retains space for the scene."
+  ],
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The exact three-repeat tall-card frame shows clipped Thai and the direct 2D landscape frames show the scene collapsed."},
+    {"axis": "test_meaning", "score": 3, "evidence": "views-rail-tall-card.test.ts compares item scroll dimensions but does not prove that the ancestor rail exposes all text ranges."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat e09dbe5d lists only three owned view files, and the Red tests remain unchanged after 3c5ca32."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Independent touch swipes, projected actor bounds, viewed Chromium frames and verified hashes support the findings."}
+  ]
+}

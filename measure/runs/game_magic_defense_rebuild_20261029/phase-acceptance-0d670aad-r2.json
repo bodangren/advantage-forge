@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0d670aad51e62e1a7cb9098878183a6981636daa",
+  "audited_head_sha": "0d670aad51e62e1a7cb9098878183a6981636daa",
+  "status": "fail",
+  "summary": "All 18 requested files pass (232 tests). The type check fails the phase acceptance criterion with two new owned diagnostics in the adversarial test. The prior prerequisite blocker is resolved.",
+  "blocking_findings": [
+    "F2 [Blocker] phase-acceptance: tests/games/magic-defense/views-adversarial-r26.test.ts:274-275 adds two TS18046 diagnostics because page.evaluate returns unknown for the string expression. The spec acceptance requires zero owned diagnostics and no increase above the phase baseline. Commit 7ac41e9a introduced both errors. Route to the adversarial test owner to type the sampled value without weakening its assertions, then rerun acceptance at the new HEAD."
+  ],
+  "nonblocking_findings": [
+    "A-R26-BACKGROUND-BAND [Nit] review-a: Route to tech debt. The verified green-r26-2d-1024x768.png shows a dark background band behind the right rail. The band does not block the game controls.",
+    "A-R26-SCENE-ORACLE [Nit] review-a: Route to tech debt. views-live-2d-narrowing.test.ts:663-674 compares the full canvas height to the free height in wide layouts, not the actual stage area. The passing wide frames show an adequate scene, but the test does not measure that area.",
+    "A-R26-PROMPT-WRAP [Nit] review-a: Route to tech debt. The verified green-r26-2d-320x568-resized.png, green-r26-2d-1024x768.png, and green-r26-2d-1280x720.png show the prior Thai prompt width outside the resized paper. Card2D.line still wraps at creation time. The chip fix does not change this path, and no regression from 917ee92f is established.",
+    "A-R26-PLAN-WORDING [Nit] review-a: Route to tech debt. plan.md:1620 still names a change from 380 to 480 in index.ts. The next evidence lines correctly describe the 2D-only change.",
+    "A-DELTA-DOC-VERSION [Nit] review-a: Route to tech debt. docs/game-magic-defense-3d.md:85 still names sprite pack version 1.4.1. The release changes the version to 1.4.2 but does not change the Magic Defense background or its path.",
+    "C-R26-PAPER-WIDE [Nit] review-c: Carry forward the paper content reflow debt from review-c-0d71e777.json.",
+    "C-R26-3D-DARK [Nit] review-c: Carry forward the existing 3D dark-rectangle frame debt from review-c-0d71e777.json.",
+    "C-R26-2D-BAND [Nit] review-c: Carry forward the baked-background band debt from review-c-0d71e777.json.",
+    "C-R26-WIDE-SCENE-MEASURE [Nit] review-c: Carry forward the wide scene measurement debt from review-c-0d71e777.json.",
+    "C-DELTA-NETWORK [Nit] review-c: Tech debt only. The two browser smoke files do not assert HTTP response status. The pack parity and budget tests verify the local paths.",
+    "C-DELTA-BOOKCASE-GLB [Nit] review-c: Tech debt only. The release log records the 3D build and 2D render. A separate visual render of the final packed GLB remains unverified.",
+    "ADV-R26-BUSY-BUTTONS [Nit] adversarial-testing: Carry the earlier finding to tech debt. Two native answers can appear enabled during cast feedback. The completed pick closure prevents a second cast.",
+    "ADV-DELTA-CACHE-KEY [Nit] adversarial-testing: ModelLoader.fetchPacks caches by pack id, not version (src/apk3d/stage/loader.ts:60-69). An explicit old-version request after a current-version request returns the current manifest. This implementation predates the delta, and no production caller supplies a version. Route to tech debt, not Green.",
+    "ADV-DELTA-PORT [Nit] adversarial-testing: The separate monorepo branch forge/filled-shelves-sync keeps a matching library-furniture 1.0.1 table and pack. The named apk3d-port ref is absent locally. Keep the planned PM handoff deferred and resolve the target before sync. This is not a Forge runtime defect.",
+    "ADV-DELTA-2D-CACHE [Nit] adversarial-testing: The 2D manifest and sprite retain the v1 URLs by contract. A deployment that serves those URLs as immutable could retain old bytes. No such local cache policy was found. Review the deployment cache policy during the separate port.",
+    "F8 [Nit] ux-browser-review: At 320x568 with a 150% root font, Tab twice while the 3D reader is open focused the underlying meaning rail. Enter did not cast. Route to tech debt: keep keyboard focus within the reader.",
+    "F9 [Nit] ux-browser-review: At 320x568 and 390x844, 2D Sound and Storm controls overlap the wave and heart display. The game remains playable. Route to tech debt: separate the status text and controls."
+  ],
+  "evidence": [
+    "Initial HEAD matches the brief. The tracked tree is clean. Pre-existing run artifacts and Vite caches are untracked.",
+    "F1 withdrawn: all four current prerequisite JSONs bind audited_head_sha to 0d670aad and report pass with gate exit 0. Review B is excluded by test-strategy.md:271; the QC player adds no port.",
+    "The four current reviews carry the earlier scope and explicitly audit the delta. The prior test-only commit 7ac41e9a adds one adversarial file; dd84dec6 and both plan commits are separately reviewed at the current HEAD.",
+    "Independent current-HEAD browser tests passed: narrowing 3/3, answer geometry 2/2, adversarial r26 2/2, layout spec 2/2.",
+    "The phase diff has 389 paths, no Phase 1 core, driver or bot changes, and no Measure framework contract tests, filters or registry changes. Source, tests and script diff-check exits 0.",
+    "Phase 2 records 44 completed markers and one deferred:advantage-pr. The frame evidence commit is 9d4f802b; the R18 floor Red task commit is 3c5ca322, which adds the task and seven tests and is named as the next Green role base.",
+    "The six r26 frame hashes verify. The four original frame and compare hashes match the plan. Opened the compare sheet; both Magic Defense scenes differ from the four vault scenes.",
+    "The Red and r26 Green type logs contain 51 labeled errors each, none in the owned source, scripts or test paths. The release tests list 26 files and 326 tests passed. Current Review C reports budget 53/53 and sprite parity 101/101.",
+    "The PM handoff remains deferred; exit 65 and no handoff file are recorded. The separation of local completion and monorepo port is in spec.md.",
+    "All 14 requested non-browser files pass individually at the audited HEAD (223 tests). The four browser files pass (9 tests). No skip or timeout occurred in these runs.",
+    "The fresh type check exits 2. It has the 51 prior diagnostics plus two TS18046 errors on the new adversarial test at lines 274 and 275: before is of type unknown. The 7ac41e9a test-only commit adds the file, and no subsequent commit touches it. The phase acceptance criterion for owned type errors fails.",
+    "A5: the r26 per-file summary is corroborated by the raw Vitest logs. The reported historical Green aggregate gates show 419, 432 and 434 passes and no failures in their respective final logs. No literal all-checks-pass claim masks the current type failure. A3, A4, A6 and A7 do not apply because the phase changes no corresponding framework surface.",
+    "Scene and manifest checks pass at current HEAD; both renderers import the same createMagicDefense and MagicDefensePlayer. Current Review A reports pack-bindings 59/59, budget 53/53 and physical pack checks. The source search finds no old shared battle stage or background import. The prior full QC logs show results, storm, wrong cast, diagnostics none and errors none on both renderers. These QC logs are carried evidence, not fresh acceptance runs; the current live UX tests and browser test files prove actual input behavior separately.",
+    "The plan lists the current R18 Red SHA 3c5ca32 as the next Green role base, and the commit adds the completed task and its tests. The frame row names the successor of 23de33f9, verified as 9d4f802b. Other task evidence resolves to the phase range. The sole deferred wait has an explicit project owner and no claim of a completed handoff.",
+    "Final HEAD is 0d670aad51e62e1a7cb9098878183a6981636daa on game-md-views. The tracked tree remains clean. There are pre-existing untracked run artifacts and Vite caches, not source edits. The final ps check finds no owned test, browser or Vite process.",
+    "Phase acceptance role gate exits 1: audit status must be pass, got fail; F2. No other failure was reported."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --check 8e5e893d..HEAD -- src scripts tests; git diff --name-only 8e5e893d..HEAD; git show --stat --oneline 3c5ca322 9d4f802b dd84dec6",
+    "sha256sum -c SHA256-green-r26.txt; sha256sum magic-defense-3d-landscape.png magic-defense-2d-landscape.png compare-landscape.png mockup-vs-3d.png (all hashes match)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-narrowing.test.ts --maxWorkers=1' (exit 0; 3 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-live-2d-answer-geometry.test.ts --maxWorkers=1' (exit 0; 2 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial-r26.test.ts --maxWorkers=1' (exit 0; 2 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts --maxWorkers=1' (exit 0; 2 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/bot.test.ts --maxWorkers=1' (exit 0; 25 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/driver.test.ts --maxWorkers=1' (exit 0; 8 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/manifest.test.ts --maxWorkers=1' (exit 0; 6 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/replay.test.ts --maxWorkers=1' (exit 0; 5 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/rules.adversarial.test.ts --maxWorkers=1' (exit 0; 14 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/rules.test.ts --maxWorkers=1' (exit 0; 58 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/scene.test.ts --maxWorkers=1' (exit 0; 5 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-access.test.ts --maxWorkers=1' (exit 0; 11 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial.test.ts --maxWorkers=1' (exit 0; 16 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-overlay.test.ts --maxWorkers=1' (exit 0; 9 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1' (exit 0; 10 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1' (exit 0; 22 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-review.test.ts --maxWorkers=1' (exit 0; 22 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1' (exit 0; 12 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/tsc --noEmit' (exit 2; new owned TS18046 errors at views-adversarial-r26.test.ts:274-275)",
+    "git rev-parse HEAD; git status --short --untracked-files=no; git branch --show-current; ps -eo pid,ppid,comm,args (filtered for worktree processes)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/md-views --role phase-acceptance --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad-r2.json --log-file measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad-r2.log (exit 1, F2)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad-r2.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-0d670aad-r2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_tests",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 2,
+      "evidence": "Current delta review confirms pack bindings but misses the two new owned type errors at lines 274-275."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 2,
+      "evidence": "Current delta review confirms real browser behavior but misses the new test type errors."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 1,
+      "evidence": "Current adversarial result passes the two runtime cases but fails to detect the new test diagnostics."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Earlier 0d71e777 verdict predates the test commit; its live reflow assertions pass again."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Earlier 0d71e777 verdict predates the test commit; the current live layout and geometry tests pass."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 1,
+      "evidence": "Earlier adversarial result at 7ac41e9a introduced the two type errors in the new test."
+    }
+  ],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Both r26 geometry files, the adversarial browser file and the layout spec pass at 0d670aad."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "views-adversarial-r26.test.ts:155-259 checks actual state and native input; the foreign-card case has two type errors and the narrowing wide scene oracle measures canvas height."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff shows no Phase 1 core changes and 7ac41e9a touches only the new test file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "All 18 requested files pass and the fresh type check exposes two owned errors that earlier results missed."
+    }
+  ]
+}

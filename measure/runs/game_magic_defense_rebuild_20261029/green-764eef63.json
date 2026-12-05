@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "764eef6357ad13dab3daa00c97b468c1a57c271d",
+  "audited_head_sha": "764eef6357ad13dab3daa00c97b468c1a57c271d",
+  "status": "inconclusive",
+  "summary": "Blocked before implementation commit. The committed Red layout-spec and tall-card tests pin three mutually unsatisfiable geometry constraints at the 320x568 @150% portrait floor; no playable layout can pass them. Mid Red retry requested.",
+  "blocking_findings": [
+    "LAYOUT-CONTRADICTION [Blocker] layout-spec: at 320x568 @150% the Red test requires the scene to keep >=55% of the free height between the rendered card top and the 102 px HUD, AND requires every rail item box to overlap the rendered card by 0 px, AND requires all three crowded meanings to stay whole inside the rail. Measured items are 87+33+60=180 px; card top 352.2 px; free height 250.2 px; rail ceiling 45% = 112.6 px. A vertical stack needs about 195 px and a horizontal row needs at least 514 px of rail width. No geometry satisfies all three."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Probe green-r24-itemgeom.mjs (PROBE_RENDERER=three): 320x568 @150 hudBottom=102, cardTop=352.2, cardH=215.8, rail clientH=99, items 87/33/60 px with natural heights (clearing the minHeight hack changes them by 2 px only).",
+    "Probe green-layout-longest.mjs (PROBE_RENDERER=three): same sizes, item tops 255.2/346.2/383.2 vs rail bottom 352.2; markers 2 and 3 sit inside the card.",
+    "Targeted rerun green-r24-targeted-red.log: vitest views-layout-spec.test.ts --maxWorkers=1 exit 1, 2 failed, all failures 'marker 2/3 covers the spell instruction' in the three portrait classes and the cover-resumed class; 2D has the same item-card failures plus the wide-rail-over-card failures.",
+    "Red proof red-layout-targeted-tall-card.log: on the pre-change code the same items failed 'marker 2/3 still leaves the rail visible box after a vertical scroll (right 610 vs rail 316)', so the new check forbids both the old horizontal overflow and the new vertical overflow.",
+    "Layout spec plan.md lines 1507-1519 pins the 55% scene floor, the 0 px card keep-out for items, and the vertical reveal together."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 10 300 env PROBE_RENDERER=three node measure/runs/game_magic_defense_rebuild_20261029/green-r24-itemgeom.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-layout-spec.test.ts --maxWorkers=1' (exit 1, 2 failed)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/green-764eef63.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-764eef63.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r24-itemgeom.mjs",
+    "measure/runs/game_magic_defense_rebuild_20261029/green-r24-targeted-red.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "role": "jr-green",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "5e60c86b7eaed371c109ff16a87c5b3531215db3",
+  "audited_head_sha": "45ad06a78a353b4067cf72be3fd5c0fceabe8967",
+  "status": "pass",
+  "summary": "Green fixed the two genuine Red regressions in shared view logic. Both targeted files pass, the view gate and the wide suite pass, QC bot and live frames are clean, and the layout-spec task is closed with implementation SHA evidence.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Implementation commit 79c86d1edf9dfc07a8912ded9288d630f0746a71 changes hud.ts and game.ts only. Committed Red tests and the Phase 1 core are unchanged.",
+    "A-R15-PAUSE: the cover hides the rail, so arrange read item offsetHeight as zero and allocated the maximum rail height. The HUD reuses the last measured rail content while the rail is hidden. green-5e60c86-target-cover-before.log failed with 160.328125 px drift; green-5e60c86-target-cover-after.log exits 0.",
+    "F21: mage rectangles were cached before camera framing and went stale. The 3D game reads the current projection each arrange, the HUD re-arranges when a badge grows, and mage rectangles are a hard keep-out. green-5e60c86-target-regress-before.log failed with two enlarged-tag collisions; green-5e60c86-target-regress-after2.log exits 0.",
+    "green-5e60c86-view-tests.log: VIEW_TEST_COMMAND through the heavy runner, exit 0, 28 files passed, 419 tests passed.",
+    "green-5e60c86-wide-tests.log: tests/apk3d tests/games tests/old-browser tests/host through the heavy runner, exit 0, 195 files passed and 1 skipped, 2939 tests passed and 3 skipped.",
+    "green-5e60c86-prettier.log: prettier --check on both changed source files, exit 0. green-5e60c86-tsc.log: tsc --noEmit exit 2 at the recorded baseline with 0 owned diagnostics.",
+    "green-5e60c86-qc-3d.log and green-5e60c86-qc-2d.log: QC bot both renderers, diagnostics none and errors none at three layouts.",
+    "Six frames were read in both renderers across 320x568@150, 360x640@150, 390x844, 844x390 and 568x320 cover. views/SHA256-green-5e60c86.txt was written last and sha256sum -c verified all six hashes.",
+    "Plan-evidence commit eea7edddb34719ce5c7a7b66a5867c83c3232fe8 closes the layout-spec task with SHA 79c86d1e and log refs. Commit 45ad06a78a353b4067cf72be3fd5c0fceabe8967 records the already-committed Red SHA 5e60c86b on its plan task line. The PM-report task stays open.",
+    "green-5e60c86-doctor.log: structural doctor exit 1 on four unrelated baseline errors (broken archive link and stale generated facts), unchanged by this round.",
+    "Canonical jr-green role gate exit 1 with one feedback line: the PM-report task held open by instruction. green-5e60c86-role-gate.log."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-cover.test.ts --maxWorkers=1' -> exit 1 before, exit 0 after",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1' -> exit 1 before, exit 0 after",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 1800 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1' -> exit 0",
+    "node_modules/.bin/prettier --check src/games/magic-defense/view/hud.ts src/games/magic-defense/view/game.ts -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/md-views && timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' -> exit 2, baseline total, 0 owned",
+    "bash measure/doctor.sh --structural-only -> exit 1, four unrelated baseline errors"
+  ],
+  "changed_files": [
+    "src/games/magic-defense/view/game.ts",
+    "src/games/magic-defense/view/hud.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

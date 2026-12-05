@@ -1,0 +1,255 @@
+=== FILE tests/games/magic-defense/views-access.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  13:08:23
+   Duration  238ms (import 56%, transform 35%, tests 7%, worker 2%)
+
+=== EXIT tests/games/magic-defense/views-access.test.ts 0
+=== FILE tests/games/magic-defense/views-adversarial-compact.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:08:23
+   Duration  9.58s (tests 97%, import 3%)
+
+=== EXIT tests/games/magic-defense/views-adversarial-compact.test.ts 0
+=== FILE tests/games/magic-defense/views-adversarial-tag-overlap.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:08:34
+   Duration  47.51s (tests 99%, import 1%)
+
+=== EXIT tests/games/magic-defense/views-adversarial-tag-overlap.test.ts 0
+=== FILE tests/games/magic-defense/views-adversarial.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  13:09:22
+   Duration  500ms (transform 46%, import 38%, tests 16%, worker 1%)
+
+=== EXIT tests/games/magic-defense/views-adversarial.test.ts 0
+=== FILE tests/games/magic-defense/views-association.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  13:09:23
+   Duration  143.30s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-association.test.ts 0
+=== FILE tests/games/magic-defense/views-browser-teardown.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  13:11:46
+   Duration  430ms (import 64%, transform 19%, tests 16%, worker 1%)
+
+=== EXIT tests/games/magic-defense/views-browser-teardown.test.ts 0
+=== FILE tests/games/magic-defense/views-compact-boundary.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:11:47
+   Duration  36.31s (tests 99%, import 1%)
+
+=== EXIT tests/games/magic-defense/views-compact-boundary.test.ts 0
+=== FILE tests/games/magic-defense/views-cover.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:12:24
+   Duration  228.56s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-cover.test.ts 0
+=== FILE tests/games/magic-defense/views-layout-spec.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:16:13
+   Duration  231.54s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-layout-spec.test.ts 0
+=== FILE tests/games/magic-defense/views-live-2d-answer-geometry.test.ts
+heavy-run: load hold — load 19.43 over 18
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:20:53
+   Duration  169.93s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-live-2d-answer-geometry.test.ts 0
+=== FILE tests/games/magic-defense/views-live-2d-narrowing.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:25:39
+   Duration  132.85s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-live-2d-narrowing.test.ts 0
+=== FILE tests/games/magic-defense/views-live-2d-rotation.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:27:53
+   Duration  59.12s (tests 99%, import 1%)
+
+=== EXIT tests/games/magic-defense/views-live-2d-rotation.test.ts 0
+=== FILE tests/games/magic-defense/views-overlay.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  13:28:53
+   Duration  1.45s (transform 75%, import 21%, tests 3%)
+
+=== EXIT tests/games/magic-defense/views-overlay.test.ts 0
+=== FILE tests/games/magic-defense/views-rail-2d.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:28:55
+   Duration  24.19s (tests 98%, import 2%)
+
+=== EXIT tests/games/magic-defense/views-rail-2d.test.ts 0
+=== FILE tests/games/magic-defense/views-rail-frame-unit.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:34:49
+   Duration  139ms (import 34%, tests 31%, transform 22%, worker 13%)
+
+=== EXIT tests/games/magic-defense/views-rail-frame-unit.test.ts 0
+=== FILE tests/games/magic-defense/views-rail-scene.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:34:50
+   Duration  238.61s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-rail-scene.test.ts 0
+=== FILE tests/games/magic-defense/views-rail-scroll.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:38:49
+   Duration  79.80s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-rail-scroll.test.ts 0
+=== FILE tests/games/magic-defense/views-rail-tall-card.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:40:10
+   Duration  166.75s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-rail-tall-card.test.ts 0
+=== FILE tests/games/magic-defense/views-regress.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  13:42:57
+   Duration  4.23s (tests 94%, import 4%, transform 3%)
+
+=== EXIT tests/games/magic-defense/views-regress.test.ts 0
+=== FILE tests/games/magic-defense/views-review.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  13:43:02
+   Duration  281ms (import 63%, transform 23%, tests 12%, worker 2%)
+
+=== EXIT tests/games/magic-defense/views-review.test.ts 0
+=== FILE tests/games/magic-defense/views-tag-contract.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  13:43:03
+   Duration  136.61s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-tag-contract.test.ts 0
+=== FILE tests/games/magic-defense/views-thai-resize.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:45:20
+   Duration  249.34s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-thai-resize.test.ts 0
+=== FILE tests/games/magic-defense/views-tray.test.ts
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  13:49:30
+   Duration  171.28s (tests 100%)
+
+=== EXIT tests/games/magic-defense/views-tray.test.ts 0
+=== SWEEP DONE

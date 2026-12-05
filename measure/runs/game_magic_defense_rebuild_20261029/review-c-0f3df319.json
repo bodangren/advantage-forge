@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "0f3df31919015183092fcd021e7b48847ffd6b5a",
+  "role_base_sha": "0f3df31919015183092fcd021e7b48847ffd6b5a",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "audited_head_sha": "0f3df31919015183092fcd021e7b48847ffd6b5a",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The two remaining blockers are resolved for the observed phone and desktop layouts. All 266 targeted tests pass. Native status controls and settled-round geometry passed an independent browser check.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F7 [Nit] review-c: The QC script now reaches all three sizes, but the committed green-r4 frames are still animation frames, not settled answer rounds. The 3D card is partly offscreen and the 2D card is absent. scripts/apk3d-shot.ts:668-669,683-684 still waits on core state and fixed delays. Fix: record these as transition frames; the UX browser auditor should retain settled card captures. The independent browser check did wait for a settled normal-mode round.",
+    "F8 [Nit] review-c: The active marker and contrast are fixed. The disabled 2D choice is correctly inactive and dimmed, but the optional strikethrough style in card2d.ts:185 is not part of Phaser Text. Fix: draw the line if visual parity with the 3D disabled word is required. This does not affect the blocked-choice rule.",
+    "F12 [Nit] review-c: The new 3D clamp uses a fractional scene boundary, not the measured card rectangle. At 844x390 its right limit is 462.64 CSS px; the actual card starts at 460.64 CSS px. The measured tags do not intersect the card, and the possible two-pixel difference affects the border, not the meaning. Fix: derive the margin from the actual settled card rectangle, and include the label frame and padding in width limits. Route this late geometry refinement to tech debt.",
+    "F13 [Nit] review-c: The new 2D controls use z-index 30 (magic-defense-2d.css:7), while the standalone lookback reader uses z-index 20 (host.css:978-980). The game-layer does not establish its own stacking context. Controls can remain above the reader during lookback. Fix: isolate the game overlay in the game layer or hide and restore its controls during lookback. Route this late observation to tech debt.",
+    "F14 [Nit] review-c: The new 2D mute control initializes muted to false at view2d/game.ts:99 without reading the supplied AudioBus. The standalone host preserves the same bus across runs. A replay after mute can initially display the wrong state. Fix: initialize the glyph and accessible state from the bus; keep them synchronized with host changes. Route this late edge case to tech debt."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirms 0f3df31919015183092fcd021e7b48847ffd6b5a at start and end. The exact phase diff contains the views, HUD, manifest, pack contracts and QC player. Review C remains applicable.",
+    "F1-F4 remain closed: the prior replacement and flight-state fixes are unchanged; fresh frames show the full grounded avatar and a sunset ridge in both views.",
+    "F5 withdrawn: view2d/game.ts:80-116 creates real native buttons and localized names. Lines 168-174 set the storm disabled and ready states. magic-defense-2d.css:11-17 sets minimum 44 CSS pixels, independent of the FIT canvas. Cleanup removes the controls at line 298.",
+    "F5 independent browser check: in normal mode at 390x844, 844x390 and 1280x720, 2D mute/story measured 44x44 CSS px and storm measured 84x44 at each size. All three were native buttons with tabIndex 0; storm was disabled while charging. Enter on the Sound button set aria-pressed=true and the localized Sound muted name in each case.",
+    "F5 independent 3D control measurements: at 390x844, storm/story 51.5x50 and sound 44x44 CSS px; at 844x390 and 1280x720, storm 118x44, story 76x44 and sound 44x44. Enter on Sound toggled aria-pressed and the name in all cases.",
+    "F6 withdrawn: view/game.ts:214 passes the current scene-free fractions to view/hud.ts:98-123. The tag position is width-aware, wraps and bounds both axes. 2D game.ts:192,265-269 wraps and centers or clamps against the battle width. The remaining marginal border geometry issue is recorded as F12.",
+    "F6 independent settled 3D round at 390x844 with three castles: tag rectangles [21.75,88.16,96.75,136.84], [138.5,102.16,251.5,136.84], [301.73,102.16,359.73,136.84]; card rectangle [0,464.2,390,844]. No intersections.",
+    "F6 independent settled 3D round at 844x390 with three castles: tag rectangles [34.05,63.31,109.05,112], [194.81,63.31,277.81,98], [360.58,63.31,441.58,98]; card [460.64,64,832,378]. No intersections.",
+    "F6 independent settled 3D round at 1280x720 with three castles: tag rectangles [52.25,150.14,165.25,184.83], [290.39,136.14,426.39,184.83], [582.03,150.14,634.03,184.83]; card [748,64,1268,708]. No intersections. Rectangles use CSS pixels, ordered left/top/right/bottom.",
+    "For each 2D viewport the independent browser check waited for card targets and an idle player in normal mode. All three had three castles and three card targets. Phaser labels use canvas coordinates, so the DOM measurement does not measure their rectangles. The 2D frame evidence and clamp source support the contract; exact long-label canvas bounds remain for the UX browser role.",
+    "F7 improved: scripts/apk3d-shot.ts:762-763 provides actual 844x390 touch landscape and logs green-r4-qc-touch-2d.log and green-r4-qc-touch-3d.log record wrong cast, storm, results, no errors and no diagnostics. The four previous-size logs also record successful runs.",
+    "F8 active marker resolved: view2d/game.ts:131-153 uses a dark tag with a named text badge. All three green-r4-2d frames show the named badge. Disabled choices remain noninteractive in Card2D.",
+    "F9 withdrawn: docs/game-magic-defense-3d.md:75-85 matches the delivered grass height, castle positions, ridge, camera, 12-degree projection, 896x522 backdrop and pack 1.4.1. The plan records the old intermediate size and corrected value.",
+    "F10 withdrawn: view2d/game.ts:186-192 removes the old label and deletes its map entry before the new throw.",
+    "F11 withdrawn: view/magic-defense.css:46 scopes the button sizing to .md-status.",
+    "All six green-r4 PNGs were read against the c2 mockup. The SHA-256 values match SHA256-r4.txt. The sunset, row of castles, avatar, mages, held Thai meanings and active marker are visible. The images show two castles in Helper mode; the independent browser check exercised normal mode with three castles.",
+    "The independent browser check opened six pages through heavy-run.sh, using a local Vite server and Chromium, then closed both in a finally block. All six returned no diagnostics and no page errors. Its first attempt stopped on a strict locator that matched multiple paragraphs; the corrected locator passed.",
+    "The optional extra full bot run was denied by shell permission and was not run. The committed Green full QC logs provide the run evidence instead.",
+    "The independent VIEW_TEST_COMMAND passed 11 files and 266 tests. The Red log records eight failing-first cases, and Green records no owned type diagnostics. The Green role gate's remaining incomplete task is the PM report, not a failed test.",
+    "Round limit: all new residual findings are nonblocking refinements, not a new fix round. The primary accessibility and label contracts pass the measured cases. The dedicated browser role owns broader interaction and long-label coverage."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat 5bca65ed..HEAD",
+    "git diff 5bca65ed..HEAD -- src/games/magic-defense scripts/apk3d-shot.ts docs/game-magic-defense-3d.md tests/games/magic-defense",
+    "sha256sum measure/runs/game_magic_defense_rebuild_20261029/views/green-r4-*.png",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<inline Node Playwright and Vite probe: six viewports/renderers; wait for settled round; getBoundingClientRect; Enter on Sound; close browser and server>' (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0f3df319.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0f3df319.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The independent browser probe measured six normal-mode settled rounds and correct native control sizes, with no 3D tag-card intersections."},
+    {"axis": "test_meaning", "score": 3, "evidence": "views-access.test.ts proves failing-first source contracts but does not itself measure real browser rectangles."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The final diff confines the view changes to the named controls, tag placement, active cue, QC layout and design."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Six frame hashes and the independent browser measurements support the contract, but the committed frames are not settled cards."}
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "353b2f0f5293550cbdfec745828fbea5c85ee46b",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "353b2f0f5293550cbdfec745828fbea5c85ee46b",
+  "audited_head_sha": "353b2f0f5293550cbdfec745828fbea5c85ee46b",
+  "status": "fail",
+  "summary": "The continuation logs pass. The turn cover resumes a game that the reader still has paused. The tray clips a replacement meaning in both Helper modes.",
+  "blocking_findings": [
+    "A-R15-PAUSE [Blocker] review-a: src/apk3d/factory/mount.ts:301-323 loses the host pause when the student opens the reader before rotation. The change at mount.ts:185 makes Magic Defense use this guard. A host pause clears the local flag, but entering the cover sets it again. Leaving the cover then resumes the game while the reader remains open. The actual guard probe reports reader-still-open true for the running state. Keep the host pause and the cover pause separate. Preserve the prior behavior for cartridges without the new field.",
+    "A-R14-TRAY [Blocker] review-a: src/games/magic-defense/view/tag-layout.ts:280-304 still returns the tray even when a row cannot fit. hud.ts:235-238 applies the cached max-width only to tags present when the width changes. In a live 360x640 game at 150 percent, use seed 7 and the four crowded vocabulary entries Teamwork, introduce, park and comfort, with each translation repeated six times using slash separators. After one correct cast, the replacement tag measures 1331 px and draws from x=-186.02 to 546.03 in Helper off. In Helper on, the replacement measures 1061 px and draws from x=-350.5 to 710.5. Both meanings are clipped in all eight sampled frames. Apply the width limit to every new tag and validate the final tray against all hard zones and containment. The controlled tray probe also returns a mage overlap when the rows exceed the reserved strip."
+  ],
+  "nonblocking_findings": [
+    "A-R15-PIN [Nit] review-a: views-tag-contract.test.ts:575-589 measures hidden tag boxes rather than the running stage clock. views-association.test.ts:272-284 accepts any nonzero leader box without checking its endpoint. The tag contract still does not compare the displayed count with the held count. Pin the nested pause and replacement steps as part of the blockers. Record the other test gaps as debt."
+  ],
+  "evidence": [
+    "HEAD at role start matches the supplied audited HEAD. The exact phase diff is 8e5e893d..353b2f0.",
+    "The phase leaves the Phase 1 core, driver, QC bot, shared battle stage, and shared HUD CSS unchanged. The remediation does not change generated files. An earlier generated commit cc114e99 remains in the phase history.",
+    "The three continuation logs green-fe865205-targeted.log, green-fe865205-view-tests.log and green-fe865205-wide-tests.log report exit 0. The initial Green log records the failed Set iteration before the Red retry. All five r18 frame hashes verify.",
+    "The only new turnCoverBelow caller is Magic Defense. The no-option portrait branch constructs the same max-height: 500px query, and the no-option nonportrait path returns the same game.",
+    "The reader opens with mounted.pause() at src/host/main.ts:365 and closes with mounted.resume() at line 204. guardOrientation uses one local flag for both reasons to pause. The host pause then cover then uncover sequence calls game.resume() while the reader is open.",
+    "The independent actual guard probe reports reader-open false, covered false, reader-still-open true for the running flag. It removes its one media query listener after repeated cover cycles.",
+    "The corrected four-game live probe exits 0. Magic Defense at 844x379 has a visible cover, zero enabled buttons, and three hidden tags. At 844x380, 844x381 and 844x390 it has no cover, five enabled buttons, and three visible tags. Repeated cover cycles leave casts at 0.",
+    "The same live probe opens the Magic Defense reader in portrait, rotates to 844x379, and returns to 390x844. The reader remains open, but all five buttons re-enable and all three tags become visible. This confirms A-R15-PAUSE in the actual host.",
+    "Rune Match and Alchemist's Synthesis show the cover through 500 px and hide it at 501 px. Dungeon Liberator has no cover at any sampled width or height. The live probe reports no page errors and closes its server and browser.",
+    "The independent actual layoutTags probe uses a 360x352 free scene, three 340x220 tags at font 27, and three mage boxes spanning y=80..210. It returns the third tag [110.426,164.926,249.574,254.963] over the middle mage [150,80,210,210]. It requests 198.074 px of strip; the HUD caps this at 105.6 px. This is a controlled input, not a live measurement. Story vocabulary text has no maximum length at story-input.ts:45,57-69.",
+    "The independent live crowded probe uses four actual vocabulary entries with six repeated translations, seed 7, 360x640 and 150 percent text. The first tray is contained in both Helper modes. After one correct cast, the new tag overflows the viewport at x=-186.02..546.03 with Helper off and x=-350.5..710.5 with Helper on. The next cast leaves similarly clipped tags. Every sampled keep-out is clear, but the meanings are not contained.",
+    "The same crowded probe measures eight settled frames per state. All six sampled states are stable. The reservation changes from 106 to 102 px with Helper off and from 80 to 102 px with Helper on. Named tag replacement removes the prior leader when the new tag does not need one. The probe exits 0 and closes its server and browser. Its printed geometry, not the command exit, establishes the containment failure.",
+    "Review C's concurrent live log independently reports an unchanged stage clock and cast count across repeated cover cycles at 480x320, 568x320, 640x360, and 667x375. The 2D cover also suppresses enabled controls and restores three native answers. This corroborates the ordinary cover pause; the nested host pause remains broken.",
+    "The independent selected test command reached its 900-second timeout (exit 124) with no final Vitest summary. The Green continuation logs independently record selected and wide runs at exit 0. No test failure was observed in the timed-out output.",
+    "The earlier build-graph database does not resolve guardOrientation and resolves MagicHud to hud.ts. Source search finds createCartridgeMounter in host/main.ts and the factory tests, MagicHud in view/game.ts, and layoutTags and trayStrip in hud.ts. The graph covers Magic Defense only.",
+    "Independent browser probe attempts: the first waited 600 seconds for a shared slot and ended with exit 143. The second stopped with an invalid URL because heavy-run expanded the JavaScript template variable. The second closed its browser and server. The corrected third attempt passed its execution and produced the live observations above.",
+    "The role gate exits 1: audit status must be pass, got fail; current phase still has 1 non-deferred incomplete task (the PM report)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 8e5e893d..353b2f0; git diff 3406b487..353b2f0 -- src; git diff --check 8e5e893d..HEAD -- src tests scripts (exit 0)",
+    "git diff --exit-code 8e5e893d..353b2f0 -- src/games/magic-defense/core src/games/magic-defense/view/driver.ts src/games/magic-defense/qc src/apk3d/hud/hud.css src/games/shared/battle (exit 0)",
+    "sha256sum -c green-r18.sha256 (five OK, from the views directory)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 900 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d tests/old-browser --maxWorkers=1' (exit 124 after 900 seconds, no summary)",
+    "Heavy runner: node --import tsx --input-type=module -e, import guardOrientation and layoutTags/trayStrip from HEAD. Actual guard and controlled layout probe results confirm both defects. The initial two attempts expired waiting for the shared slot.",
+    "Heavy runner: build-graph callers measure/runs/game_magic_defense_rebuild_20261029/adversarial-564bbe6-graph.db guardOrientation; build-graph deps same DB MagicHud; rg callers on HEAD.",
+    "Heavy runner: inline Vite and Playwright probe for four games (first exit 143; second exit 1, closed; corrected attempt exit 0, closed).",
+    "Heavy runner: inline Vite and Playwright probe for crowded 360x640 at 150 percent, both Helper modes and correct casts (exit 0, closed; measured replacement tag containment fails).",
+    "git rev-parse HEAD; git status --short --untracked-files=no (HEAD unchanged and tracked tree clean).",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase 'Phase 2: Views' --baseline 353b2f0f5293550cbdfec745828fbea5c85ee46b --result-file measure/runs/game_magic_defense_rebuild_20261029/review-a-353b2f0.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-a-353b2f0.log (exit 1)."
+  ],
+  "changed_files": ["measure/runs/game_magic_defense_rebuild_20261029/review-a-353b2f0.json", "measure/runs/game_magic_defense_rebuild_20261029/review-a-353b2f0.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The live guard resumes with the reader open and the crowded replacement tags extend beyond the viewport in both Helper modes."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The new tray Red pin fails before Green, but views-tag-contract.test.ts:575-589 measures hidden tag boxes instead of the stage clock."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The remediation introduces one optional kit field and makes only Magic Defense set it."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "All five frame hashes and the continuation gate logs verify, but the independent suite times out."}
+  ]
+}

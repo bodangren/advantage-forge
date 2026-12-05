@@ -1,0 +1,234 @@
+
+=== 320x480 @ 100% BEFORE ===
+{
+  "viewport": [
+    320,
+    480
+  ],
+  "rail": [
+    4,
+    189.2,
+    316,
+    246
+  ],
+  "railStyle": {
+    "classes": "md-rail side-by-side compact many",
+    "maxHeight": "56.8px",
+    "height": "",
+    "left": "4px",
+    "bottom": "234px",
+    "width": "312px"
+  },
+  "scroll": {
+    "left": 0,
+    "top": 0,
+    "width": 308,
+    "height": 53,
+    "clientWidth": 308,
+    "clientHeight": 53
+  },
+  "items": [
+    {
+      "marker": "1",
+      "active": "false",
+      "box": [
+        10,
+        180,
+        107.3,
+        240
+      ],
+      "offsetHeight": 60,
+      "minHeight": "56px",
+      "meaningScrollHeight": 56,
+      "meaningClientHeight": 56,
+      "meaningFont": "18px"
+    },
+    {
+      "marker": "2",
+      "active": "true",
+      "box": [
+        111.3,
+        216,
+        208.7,
+        240
+      ],
+      "offsetHeight": 24,
+      "minHeight": "20px",
+      "meaningScrollHeight": 20,
+      "meaningClientHeight": 20,
+      "meaningFont": "18px"
+    },
+    {
+      "marker": "3",
+      "active": "false",
+      "box": [
+        212.7,
+        216,
+        310,
+        240
+      ],
+      "offsetHeight": 24,
+      "minHeight": "20px",
+      "meaningScrollHeight": 20,
+      "meaningClientHeight": 20,
+      "meaningFont": "18px"
+    }
+  ]
+}
+--- reveal marker 1 (was outside): {"box":[10,180,107.3,240],"rail":[4,189.2,316,246],"scroll":{"left":0,"top":0,"width":308,"height":53,"clientWidth":308,"clientHeight":53}}
+
+=== 320x568 @ 100% BEFORE ===
+{
+  "viewport": [
+    320,
+    568
+  ],
+  "rail": [
+    4,
+    232,
+    316,
+    304
+  ],
+  "railStyle": {
+    "classes": "md-rail side-by-side compact many",
+    "maxHeight": "74.368px",
+    "height": "",
+    "left": "4px",
+    "bottom": "264px",
+    "width": "312px"
+  },
+  "scroll": {
+    "left": 0,
+    "top": 0,
+    "width": 308,
+    "height": 68,
+    "clientWidth": 308,
+    "clientHeight": 68
+  },
+  "items": [
+    {
+      "marker": "1",
+      "active": "false",
+      "box": [
+        10,
+        238,
+        107.3,
+        298
+      ],
+      "offsetHeight": 60,
+      "minHeight": "56px",
+      "meaningScrollHeight": 56,
+      "meaningClientHeight": 56,
+      "meaningFont": "18px"
+    },
+    {
+      "marker": "2",
+      "active": "true",
+      "box": [
+        111.3,
+        274,
+        208.7,
+        298
+      ],
+      "offsetHeight": 24,
+      "minHeight": "20px",
+      "meaningScrollHeight": 20,
+      "meaningClientHeight": 20,
+      "meaningFont": "18px"
+    },
+    {
+      "marker": "3",
+      "active": "false",
+      "box": [
+        212.7,
+        274,
+        310,
+        298
+      ],
+      "offsetHeight": 24,
+      "minHeight": "20px",
+      "meaningScrollHeight": 20,
+      "meaningClientHeight": 20,
+      "meaningFont": "18px"
+    }
+  ]
+}
+
+=== 320x568 @ 150% BEFORE ===
+{
+  "viewport": [
+    320,
+    568
+  ],
+  "rail": [
+    4,
+    259,
+    316,
+    304
+  ],
+  "railStyle": {
+    "classes": "md-rail compact many",
+    "maxHeight": "74.368px",
+    "height": "",
+    "left": "4px",
+    "bottom": "264px",
+    "width": "312px"
+  },
+  "scroll": {
+    "left": 296,
+    "top": 0,
+    "width": 910,
+    "height": 41,
+    "clientWidth": 308,
+    "clientHeight": 41
+  },
+  "items": [
+    {
+      "marker": "1",
+      "active": "false",
+      "box": [
+        -286,
+        265,
+        12,
+        298
+      ],
+      "offsetHeight": 33,
+      "minHeight": "29px",
+      "meaningScrollHeight": 29,
+      "meaningClientHeight": 29,
+      "meaningFont": "27px"
+    },
+    {
+      "marker": "2",
+      "active": "true",
+      "box": [
+        16,
+        265,
+        314,
+        298
+      ],
+      "offsetHeight": 33,
+      "minHeight": "29px",
+      "meaningScrollHeight": 29,
+      "meaningClientHeight": 29,
+      "meaningFont": "27px"
+    },
+    {
+      "marker": "3",
+      "active": "false",
+      "box": [
+        318,
+        265,
+        616,
+        298
+      ],
+      "offsetHeight": 33,
+      "minHeight": "29px",
+      "meaningScrollHeight": 29,
+      "meaningClientHeight": 29,
+      "meaningFont": "27px"
+    }
+  ]
+}
+--- reveal marker 1 (was outside): {"box":[6,265,304,298],"rail":[4,259,316,304],"scroll":{"left":4,"top":0,"width":910,"height":41,"clientWidth":308,"clientHeight":41}}
+--- reveal marker 3 (was outside): {"box":[16,265,314,298],"rail":[4,259,316,304],"scroll":{"left":598,"top":0,"width":910,"height":41,"clientWidth":308,"clientHeight":41}}

@@ -1,0 +1,35 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+stderr | tests/games/magic-defense/views-rail-tall-card.test.ts > the tallest card keeps the scene share in 2D
+[2m9:15:30 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled rejection] [1mTypeError[22m: Failed to fetch dynamically imported module: http://127.0.0.1:33987/@fs/home/daniebo/Desktop/forge-worktrees/md-views/node_modules/.vite/deps/phaser.js?v=91723da3
+[39m
+
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts (2 tests | 1 failed) 238945ms
+   × the tallest card keeps the scene share in 2D 129763ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-rail-tall-card.test.ts > the tallest card keeps the scene share in 2D
+TimeoutError: page.waitForSelector: Timeout 120000ms exceeded.
+Call log:
+  - waiting for locator('.apk2d-answer:not(:disabled)') to be visible
+
+ ❯ mountGame tests/games/magic-defense/views-rail-tall-card.test.ts:139:16
+    137|     });
+    138|   } else {
+    139|     await page.waitForSelector('.apk2d-answer:not(:disabled)', { timeo…
+       |                ^
+    140|   }
+    141| }
+ ❯ mountFreshPage tests/games/magic-defense/views-rail-tall-card.test.ts:199:5
+ ❯ tests/games/magic-defense/views-rail-tall-card.test.ts:732:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 411 passed (412)
+   Start at  21:02:12
+   Duration  1508.17s (tests 99%)
+

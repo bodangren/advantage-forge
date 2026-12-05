@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Independent Chromium original 3D and 2D, exact Green 3D, direct 2D landscape, regression and prior-pause probes exit 0; visual contracts fail. Six hashes verify. Phase 2 Vitest exits 124 after own termination; no summary. Role gate exits 1.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-c-28b148d* and views/review-c-28b148d-*.png only
+plan_updates: none
+known_failures: C-R18-1 full-width rail clips meanings; C-R17-1 mages behind HUD and answer outside viewport; C-R19-1 2D landscape scene collapses.
+handoff: Route blocking findings to Green. Apply the card keep-out only when it intersects the scene width. Make every meaning and marker reachable without clipping. Provide a visible scroll cue. Preserve scene space and controls at the approved floor. C-R18-2 is fixed in portrait.
+END_MEASURE_AGENT_RESULT

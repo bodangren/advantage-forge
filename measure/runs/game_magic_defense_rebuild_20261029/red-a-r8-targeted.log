@@ -1,0 +1,40 @@
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1861:95
+    1859|       }
+    1860|     }
+    1861|     expect([...markers], 'the stylesheet names a Magic Defense root ma…
+       |                                                                                               ^
+    1862|     const attached = [...markers].filter((marker) => {
+    1863|       const token =
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R8-CSS: the scroll-clip rule is scoped to the Magic Defense layer > a .apk3d-layer outside the Magic Defense root keeps no overflow:hidden from this stylesheet
+AssertionError: no stylesheet rule gives a foreign .apk3d-layer an overflow: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".apk3d-layer { overflow: hidden; }",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1890:84
+    1888|       }
+    1889|     }
+    1890|     expect(matched, 'no stylesheet rule gives a foreign .apk3d-layer a…
+       |                                                                                    ^
+    1891|   });
+    1892| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 18 passed (22)
+   Start at  00:00:06
+   Duration  2.74s (tests 85%, transform 9%, import 6%)
+

@@ -1,0 +1,45 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-rail-frame-unit.test.ts (3 tests | 2 failed) 15ms
+   × an empty keep-out sample makes checkRailFrame report failures 10ms
+   × an extra badge makes checkRailFrame report failures 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-rail-frame-unit.test.ts > an empty keep-out sample makes checkRailFrame report failures
+AssertionError: with 2 held missiles and no controls, spell instruction, or mages, the overlap checks pass vacuously, so checkRailFrame must report the empty keep-out sample: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-rail-frame-unit.test.ts:89:9
+     87|     'with 2 held missiles and no controls, spell instruction, or mages…
+     88|       ' the overlap checks pass vacuously, so checkRailFrame must repo…
+     89|   ).not.toEqual([]);
+       |         ^
+     90| });
+     91|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-rail-frame-unit.test.ts > an extra badge makes checkRailFrame report failures
+AssertionError: badge marker "9" matches no rail item, so checkRailFrame must report the unmatched badge: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-rail-frame-unit.test.ts:100:9
+     98|     failures,
+     99|     'badge marker "9" matches no rail item, so checkRailFrame must rep…
+    100|   ).not.toEqual([]);
+       |         ^
+    101| });
+    102|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  03:46:07
+   Duration  147ms (tests 40%, import 30%, transform 21%, worker 8%)
+

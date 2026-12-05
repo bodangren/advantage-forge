@@ -1,0 +1,5 @@
+BEFORE reader open {"items":[[6,554.81]],"railTop":548.81,"railDisplay":"flex","railScrollTop":0,"cardTop":590.81,"cardBottom":844,"scrollY":0,"docScroll":0,"rootScroll":0,"innerHeight":844}
+AFTER reader open {"items":[[6,554.81]],"railTop":548.81,"railDisplay":"flex","railScrollTop":0,"cardTop":590.81,"cardBottom":844,"scrollY":0,"docScroll":0,"rootScroll":0,"innerHeight":844}
+COVER {"items":[[0,0]],"railTop":0,"railDisplay":"none","railScrollTop":0,"cardTop":145.61,"cardBottom":312,"scrollY":0,"docScroll":0,"rootScroll":0,"innerHeight":320}
+BACK portrait {"items":[[6,372.48]],"railTop":366.48,"railDisplay":"flex","railScrollTop":0,"cardTop":590.81,"cardBottom":844,"scrollY":0,"docScroll":0,"rootScroll":0,"innerHeight":844}
+AFTER +1s {"items":[[6,372.48]],"railTop":366.48,"railDisplay":"flex","railScrollTop":0,"cardTop":590.81,"cardBottom":844,"scrollY":0,"docScroll":0,"rootScroll":0,"innerHeight":844}

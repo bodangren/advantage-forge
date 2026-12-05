@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none (audit-only)
+tests_run: HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'timeout -k 10 600 node measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7-probe.mjs three' (exit 0); same with 'phaser' and timeout -k 10 900 (exit 0); two direct browser vitest runs outside heavy-run (12 passed in 259.83s; a four-file group killed at exit 143) are excluded as invalid under the PM stop order; Green logs read without a browser
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7.json; measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7.log; measure/runs/game_magic_defense_rebuild_20261029/review-a-45ad06a7-probe.mjs
+plan_updates: none
+known_failures: A-R18-2D-CARD retained blocker is unverified: my 2D rail geometry at 320x568@150 is 282.109..385.109 while Green's recorded frame is 351.328..400.328 (69.2 px unexplained), and my paper-pixel oracle is not decisive; the 2D card contract is therefore neither cleared nor confirmed
+handoff: 3D remediation confirmed by my own heavy-run-wrapped probe (scene 58.8-78.0% at every portrait size, rail bottom equal to the rendered card top, every item whole and revealable by a vertical scroll, mages 30-75 px, wide column at 472.6/844 and 716.8/1280 with a 331/661 px height). 2D landscape is not collapsed (rail column x 517.875 with 340 px height at 844x390, mages 30 px). The PM stop order ended my browser verification; I disclosed my two out-of-wrapper browser runs and excluded their results, and I left no owned process running (ps shows no node, vitest, playwright or chromium process of this session). Order for the next step: the Red owner first proves renderer and game teardown stops the loops, then one heavy-run-wrapped single-file re-run of the 2D rendered-card and landscape geometry closes or keeps A-R18-2D-CARD. Nonblocking A5 evidence overstatement goes to measure/tech-debt.md: plan.md line 1515 and green-5e60c86.json claim frames read in both renderers at five sizes, while SHA256-green-5e60c86.txt records six frames of which only one is 2D. The PM report task in plan.md is an orchestrator step and does not gate this audit.
+END_MEASURE_AGENT_RESULT

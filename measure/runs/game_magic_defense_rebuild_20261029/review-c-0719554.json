@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "Phase 2: Views",
+  "baseline_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "phase_base_sha": "8e5e893dba276cd65b2294eaaeb61e96314bc506",
+  "role_base_sha": "0719554704cbcae3c4537dcac8809ef82a95c06d",
+  "audited_head_sha": "0719554704cbcae3c4537dcac8809ef82a95c06d",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The Review C production verdict at 45ad06a7 remains valid at 07195547. The production files are identical. The four rail browser tests preserve their UX assertions and use stricter cleanup. All six Green frame hashes match. The independent pure test run passes. No new blocking or nonblocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-R10-2 [Nit] review-c: The compact 320 px DOM and visual row order differ. All enabled controls remain reachable. Retained tech debt.",
+    "ADV-V8 [Nit] review-c: The previously declined font scale and safe-area issue remains outside the current repair.",
+    "ADV-V9 [Nit] review-c: The previously declined native answer feedback state remains outside the current repair.",
+    "ADV-V10 [Nit] review-c: The previously declined 2D resize listener cleanup issue remains outside the current repair.",
+    "C-R12-1 [Nit] review-c: At 640x360 the active tag extends 16 px over the blank answer-card background. The meaning, prompt, and choices remain readable. Retained tech debt."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returns 0719554704cbcae3c4537dcac8809ef82a95c06d. git status --porcelain --untracked-files=no returns no entries.",
+    "test-strategy.md:255-274 requires Review C for Phase 2. The exact phase diff includes src/games/magic-defense/view/, view2d/, manifest.ts and src/apk3d/factory/mount.ts, so the contract applies.",
+    "git diff --quiet 45ad06a7..HEAD -- src exits 0. The complete stat lists nine files: six test files, the plan and two Red evidence files. No other production path changes.",
+    "The four rail browser test diffs change only imports, teardown setup, page registration, cleanup hooks and close calls. All expectations, viewport cases, test data, thresholds, measurements and failure conditions remain unchanged.",
+    "browser-teardown.ts:60-74 captures the stage and forwards the original frame method. Lines 95-169 perform unmount, pause, verify and close in order and collect failures. Lines 178-254 use bounded operations and throw on cleanup failure. Lines 258-273 sweep registered pages after each case.",
+    "red-teardown-ef2aa1be.json and .log record strict browser runs at ef2aa1be: 2D 2 passed, scroll 3 passed, tall-card 2 passed, scene 4 passed. All four used separate heavy-run commands. The old helper failed six new execution tests. The final type check had zero owned diagnostics.",
+    "git diff ef2aa1be..HEAD --stat lists only the plan and two Red evidence files. Thus the final Red test evidence applies to this HEAD.",
+    "Independent pure test run: views-browser-teardown.test.ts and views-rail-frame-unit.test.ts pass (2 files, 22 tests, exit 0). No browser ran in this review.",
+    "sha256sum -c views/SHA256-green-5e60c86.txt exits 0; all six entries report OK, including both 320x568@150 crowded frames.",
+    "Prior Review C artifact review-c-45ad06a.json records A-R15-PAUSE cover probe exit 0. Rail items and geometry remain stable through reader-open rotation. hud.ts:194 retains the last measured rail content.",
+    "Prior Review C records F21 fixed and views-cover and views-regress passing (27 tests). hud.ts:245-253 and game.ts:256 use the current projected mage rectangles as badge keep-outs.",
+    "Prior Review C records passing layout, cover, keyboard and touch checks and zero owned type diagnostics. The plan at lines 1513-1515 records the passing Green view and wide gates and both QC routes without diagnostics or errors. These are inherited results, not new browser runs.",
+    "plan.md:1579-1585 keeps the PM-report task open until review and acceptance. The task is an orchestrator handoff, not a product defect.",
+    "The canonical Review C role gate exits 1: FAIL: current phase still has 1 non-deferred incomplete tasks. The PM-report task is the remaining task. The audit verdict remains pass.",
+    "After the gate, HEAD still matches 0719554704cbcae3c4537dcac8809ef82a95c06d and the tracked tree remains clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain --untracked-files=no; git diff --quiet 45ad06a7..HEAD -- src; git diff --stat 45ad06a7..HEAD",
+    "git diff --name-only 8e5e893d..HEAD -- src",
+    "git diff 45ad06a7..HEAD -- tests/games/magic-defense/views-rail-2d.test.ts tests/games/magic-defense/views-rail-scene.test.ts tests/games/magic-defense/views-rail-scroll.test.ts tests/games/magic-defense/views-rail-tall-card.test.ts",
+    "git log --oneline 45ad06a7..HEAD; git diff ef2aa1be..HEAD --stat",
+    "sha256sum -c measure/runs/game_magic_defense_rebuild_20261029/views/SHA256-green-5e60c86.txt (exit 0, six OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1' (exit 0, 22 passed)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-c --repo /home/daniebo/Desktop/forge-worktrees/md-views --track game_magic_defense_rebuild_20261029 --phase \"Phase 2: Views\" --baseline 8e5e893dba276cd65b2294eaaeb61e96314bc506 --result-file measure/runs/game_magic_defense_rebuild_20261029/review-c-0719554.json --log-file measure/runs/game_magic_defense_rebuild_20261029/review-c-0719554.log (exit 1)"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0719554.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0719554.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota pick review-c run 6739; independent of Green hy4 and Red muse/hungerg)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The prior cover and regress results remain valid because git diff --quiet 45ad06a7..HEAD -- src exits 0."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The four rail test diffs preserve every UX assertion and the pure teardown and rail-frame tests pass."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The stat from 45ad06a7 lists only the six test files and three Measure records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The six frame hashes verify and the Red four-file evidence applies through the evidence-only final commit."}
+  ]
+}

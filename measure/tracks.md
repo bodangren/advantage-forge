@@ -19,10 +19,6 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Rebuild Magic Defense as a missile defense game**
-  *Link: [./tracks/game_magic_defense_rebuild_20261029/](./tracks/game_magic_defense_rebuild_20261029/)*
-  *QUEUE item 3 (A-28): mockup c2 picked by the PM on 2026-11-27; one rebuild track at a time, first.*
-
 - [ ] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
@@ -332,6 +328,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
 - [x] Rebuild Paladin's Twin Soul as a chapel shooter, completed 2026-12-04. Final acceptance passed at 549d874c with both phases accepted. The chapel scene ships with one rules core and a 3D and a 2D view. The open findings moved to debt TD-78; the Phase 1 finding RA-PT-3 closed at TD-80 in the debt archive.
   *Link: [./archive/game_paladins_twin_soul_rebuild_20261029/](./archive/game_paladins_twin_soul_rebuild_20261029/)*
   *Rebuild Paladin's Twin Soul as a shooter in a haunted chapel with its own scene, off the Monster Encounters battle stage and without the battle monsters, with one rules core and a 3D and a 2D view*
+
+- [x] Rebuild Magic Defense as a missile defense game, completed 2026-12-05. Final acceptance passed at 7e51f089 with both phases accepted. The side-view missile defense game ships with one rules core and a 3D and a 2D view. The 17 open Nits moved to debt TD-81.
+  *Link: [./archive/game_magic_defense_rebuild_20261029/](./archive/game_magic_defense_rebuild_20261029/)*
+  *Rebuild Magic Defense as a side-view missile defense game with its own scene, off the Monster Encounters battle stage, with one rules core and a 3D and a 2D view*
 
 - [x] Test drift on master: every failure named, Forge causes fixed, and other owners recorded, completed 2026-11-30. The baseline held 9 failed files and 27 failed tests; the final full suite had 0 failed tests, 3761 passed and 38 skipped of 3799. The fix commits are 4b1b7337 (runner path), 762650a8 (tree hash scope and the two new Quest shelves), and 23d08a5f (named skips and debt rows). Workbooks owns TD-40 (picture list v7, commit 95043edc); the handoff owner owns TD-69 (cover brief moved to _old). TD-54 stays open with an inspection note. No final acceptance role ran (light lane).
   *Link: [./archive/test_drift_master_20261130/](./archive/test_drift_master_20261130/)*

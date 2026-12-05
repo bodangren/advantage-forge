@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: none
+tests_run: Playwright real host at three sizes in both renderers and both modes; 12 wrong/right pairs passed; desktop victory and Storm passed in both views; hidden cast during reader pause failed; 2D touch target height failed; 3D Thai label readability failed.
+files_changed: measure/runs/game_magic_defense_rebuild_20261029/ux-browser-review-a0bc6183.json, same stem .log, ux/ evidence and probe scripts
+plan_updates: none
+known_failures: F1 covered 3D answer casts while reader is open; F2 2D touch targets below 44 CSS px and lack answer semantics; F3 narrow rightmost Thai tag fragments words and covers actor.
+handoff: UX verdict FAIL. Route F1 through F3 to Green with the fixes in the JSON, subject to the late-finding and round-limit rules. The c2 composition differences are acceptable under the existing scene and core contract. No implementation or plan edits.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

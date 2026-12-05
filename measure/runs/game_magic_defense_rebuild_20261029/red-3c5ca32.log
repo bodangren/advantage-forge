@@ -1,0 +1,107 @@
+Mid Red round R18-floor for Phase 2: Views (track game_magic_defense_rebuild_20261029).
+Role base ab0a664e (HEAD at start, no modified tracked files; only untracked
+measure/runs artifacts). Phase base 8e5e893d (ancestor of HEAD, verified with
+git merge-base --is-ancestor). No src/, scripts/, or assets/ file changed.
+
+ORCHESTRATOR DECISION 2026-11-29 (reported to the PM as the default): the portrait
+floor for 150% text is 320x568, the smallest iOS 15 phone (iPhone SE 1st gen),
+matching the landscape floor 568x320 already used for the cover. 320x480 is below
+every iOS 15 phone: it stays in the matrix at 100% text only. No assertion is
+weakened at or above the floor.
+
+CHANGES (tests only) and why each one exists:
+
+1. tests/games/magic-defense/views-tag-contract.test.ts — matrix
+   {320,480} [100,125,150] becomes {320,480} [100] plus {320,568} [100,125,150].
+   Why: the 150% (and 125%) portrait coverage moves to the new floor instead of
+   being dropped; 320x480 stays only at 100%. The 3D sampler also adds the full
+   `.card.on` box to the spell-instruction keep-out, so a rail item can no longer
+   overlap card chrome outside the prompt/ask rects (part of pin (a)).
+
+2. tests/games/magic-defense/views-tray.test.ts — matrix {320,480} [100,150]
+   becomes {320,480} [100] plus {320,568} [100,150]. Why: same floor move; the
+   crowded rail assertions are unchanged.
+
+3. tests/games/magic-defense/views-association.test.ts — same matrix move as (2).
+   Why: same floor move; the badge-ownership assertions are unchanged.
+
+4. tests/games/magic-defense/views-rail-scroll.test.ts — the live case moves
+   320x480 @ 150% to 320x568 @ 150% and now samples EVERY rail item per round
+   (scrollIntoView, then meaning scrollHeight/Width <= client + 1, Thai >= 11 px)
+   instead of only the active item. Why: C-R18-1/A-R18-TIGHT-RAIL clip inactive
+   meanings; the old active-only check passed while inactive rows were unreadable.
+
+5. tests/games/magic-defense/views-rail-scene.test.ts — the three crowded combos
+   move 320x480 @ 150% to 320x568 @ 150%; the 3D sampler adds the full `.card.on`
+   box to the texts keep-out; the 2D sampler reads the full rendered card bounds
+   through the live Card2D area() (prototype-patched after navigation so the
+   module specifier resolves, before any card begins; mapped with the same FIT
+   scale the view uses for its badges) with a cardCaptured flag that fails loudly
+   instead of passing vacuously (A-R18-2D-CARD, C-R18-2). The scale-less
+   badge-removal viewport stays at 320x480 (effectively 100%). Why: the old 2D
+   sampler used texts: [] and answer buttons as the bottom keep-out, so the
+   rail-over-card defect passed vacuously.
+
+6. tests/games/magic-defense/views-rail-frame-unit.test.ts — label strings move to
+   "320x568 @ 150% unit" (cosmetic; the fixtures already use a 390x844 viewport).
+   Why: keep the matrix language consistent; no behavior change.
+
+7. tests/games/magic-defense/views-rail-tall-card.test.ts (new) — pin (c): plays
+   correct casts until the longest fixture prompt is active (bounded: 12 casts,
+   then an AssertionError instead of a hang) and samples 320x568 @ 150% and
+   360x640 @ 150%, crowded, in 3D and in 2D, asserting scene share >= 55%, mages
+   >= 24 px, rail/items vs full card 0 px overlap, whole meanings, and the shared
+   checkRailFrame contract. Why: A-R17-SCENE/C-R17-1 let the hard rail minimum
+   override the scene floor when the card grows; the tallest card is the case
+   that must hold the floor.
+
+FAILING-FIRST EVIDENCE (each through the heavy runner, timeout -k 10 300,
+--maxWorkers=1; every failure an AssertionError; no TypeError, timeout, or
+collection error):
+
+- views-rail-tall-card.test.ts: exit 1, 2 failed (188.78 s). 3D: markers 1-3 clip
+  105/156/233 px of text into 38/14/14 px boxes at 320x568 and 93/93/186 px into
+  61 px boxes at 360x640 with the longest prompt active (tight-rail defect at the
+  new floor). 2D: the rail and all three items cover the answer card at both
+  sizes (rail bottom 449.1 px vs card top 284.0 px class), plus one clipped item.
+  Scene share and mage size hold at these floor sizes and stay as passing guards.
+- views-rail-scroll.test.ts: exit 1, 1 failed 2 passed (55.91 s). Markers 1 and 3
+  clip 124 px and 62 px into 54 px boxes at 320x568 @ 150%.
+- views-rail-scene.test.ts: exit 1, 1 failed 3 passed (252.66 s). 2D crowded at
+  320x568 @ 150%: rail bottom 449.1 px passes the card top 284.0 px and covers the
+  spell instruction; the three 3D floor combos hold as guards.
+- views-rail-frame-unit.test.ts: exit 0, 5 passed (no browser; label-only change).
+- views-tag-contract.test.ts: exit 0, 19 passed (109.03 s), incl. the new 320x568
+  cases and the strengthened 3D card keep-out.
+- views-tray.test.ts: exit 0, 22 passed (155.76 s). views-association.test.ts:
+  exit 0, 22 passed (145.17 s).
+- prettier --check exit 0 on all seven touched test files (plan.md keeps its
+  pre-existing prettier drift, verified present at HEAD via a temp copy; not
+  reformatted).
+- tsc --noEmit exit 2 with 51 total diagnostics (the Red baseline) and 0 owned in
+  src/games/magic-defense/ and tests/games/magic-defense/.
+
+The full VIEW_TEST_COMMAND result is the mid-red gate run below: it fails only on
+the four cases above (tall-card 3D, tall-card 2D, scroll whole-meanings, scene 2D
+card overlap).
+
+GREEN NEXT (committed as [~] in plan.md): Keep the rail off the spell card, show
+every rail meaning whole, and hold the scene share when the card grows
+(A-R18-2D-CARD, A-R18-TIGHT-RAIL, A-R17-SCENE, C-R18-1, C-R18-2). Owned paths:
+src/games/magic-defense/view/, src/games/magic-defense/view2d/, and the plan.
+Keep every committed Red test unchanged; the Phase 1 core stays unchanged.
+Orchestrator decision 2026-11-29: portrait floor for 150% text is 320x568;
+320x480 at 100% only. The PM-report task stays [ ].
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: Phase 2: Views
+commits: 3c5ca32
+tests_run: views-rail-tall-card.test.ts exit 1 (2 failed); views-rail-scroll.test.ts exit 1 (1 failed, 2 passed); views-rail-scene.test.ts exit 1 (1 failed, 3 passed); views-rail-frame-unit.test.ts exit 0 (5 passed); views-tag-contract.test.ts exit 0 (19 passed); views-tray.test.ts exit 0 (22 passed); views-association.test.ts exit 0 (22 passed); prettier exit 0; tsc exit 2 with 51 baseline diagnostics and 0 owned
+files_changed: tests/games/magic-defense/views-rail-tall-card.test.ts (new), views-rail-scene.test.ts, views-rail-scroll.test.ts, views-tag-contract.test.ts, views-tray.test.ts, views-association.test.ts, views-rail-frame-unit.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+plan_updates: Red task [x] with failing-first evidence; Green floor task [~] with the 2026-11-29 floor decision; PM-report task stays [ ]
+known_failures: tall-card 3D longest-active meaning clipping (3 markers x 2 sizes); tall-card 2D rail/items cover the answer card (both sizes); scroll whole-meaning clipping (markers 1, 3 at 320x568 @ 150%); scene 2D rail covers the spell instruction at 320x568 @ 150%
+handoff: Green owns src/games/magic-defense/view/ and view2d/; keep all committed Red tests unchanged and the Phase 1 core unchanged; the four failing cases above are the fix targets; the passing floor cases (3D share/mages/card, 19 tag-contract, 22 tray, 22 association, 5 unit) are regression guards
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,195 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts (2 tests | 2 failed) 192479ms
+   × the layout spec holds in 3D at every screen class 126056ms
+   × the layout spec holds in 2D at every screen class 66237ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 3D at every screen class
+AssertionError: the layout spec holds in 3D — failures:
+320x480 @ 100% three longest active portrait: mage 0 draws 9.5 CSS px tall, below the 24 px floor
+320x480 @ 100% three longest active portrait: mage 1 draws 9.5 CSS px tall, below the 24 px floor
+320x480 @ 100% three longest active portrait: mage 2 draws 9.5 CSS px tall, below the 24 px floor
+320x480 @ 100% three longest active portrait marker "1" stands 42.0 px tall in a 35.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+320x480 @ 100% three longest active portrait frame 0 marker "1" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x480 @ 100% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x480 @ 100% three longest active portrait marker "1" still leaves the rail visible box after a vertical scroll (bottom 204.8 vs rail 201.6)
+320x568 @ 150% three longest active portrait: mage 0 draws 16.8 CSS px tall, below the 24 px floor
+320x568 @ 150% three longest active portrait: mage 1 draws 16.8 CSS px tall, below the 24 px floor
+320x568 @ 150% three longest active portrait: mage 2 draws 16.8 CSS px tall, below the 24 px floor
+320x568 @ 150% three longest active portrait marker "1" stands 87.0 px tall in a 66.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+320x568 @ 150% three longest active portrait frame 0 marker "1" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "1" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% three longest active portrait marker "1" still leaves the rail visible box after a vertical scroll (bottom 287.5 vs rail 270.2)
+390x844 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "2" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+390x844 @ 150% three longest active portrait frame 0 marker "3" covers the spell instruction
+844x390 @ 100% three longest active wide: mage 0 draws 22.2 CSS px tall, below the 24 px floor
+844x390 @ 100% three longest active wide: mage 1 draws 22.2 CSS px tall, below the 24 px floor
+844x390 @ 100% three longest active wide: mage 2 draws 22.3 CSS px tall, below the 24 px floor
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "2" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "2" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "3" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "3" covers the spell instruction
+568x320 three cover resumed 390x844 @ 100% three frame 0 marker "3" covers the spell instruction: expected [ …(37) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% three longest active portrait: mage 0 draws 9.5 CSS px tall, below the 24 px floor",
++   "320x480 @ 100% three longest active portrait: mage 1 draws 9.5 CSS px tall, below the 24 px floor",
++   "320x480 @ 100% three longest active portrait: mage 2 draws 9.5 CSS px tall, below the 24 px floor",
++   "320x480 @ 100% three longest active portrait marker \"1\" stands 42.0 px tall in a 35.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"1\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x480 @ 100% three longest active portrait marker \"1\" still leaves the rail visible box after a vertical scroll (bottom 204.8 vs rail 201.6)",
++   "320x568 @ 150% three longest active portrait: mage 0 draws 16.8 CSS px tall, below the 24 px floor",
++   "320x568 @ 150% three longest active portrait: mage 1 draws 16.8 CSS px tall, below the 24 px floor",
++   "320x568 @ 150% three longest active portrait: mage 2 draws 16.8 CSS px tall, below the 24 px floor",
++   "320x568 @ 150% three longest active portrait marker \"1\" stands 87.0 px tall in a 66.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"1\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"1\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% three longest active portrait marker \"1\" still leaves the rail visible box after a vertical scroll (bottom 287.5 vs rail 270.2)",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% three longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% three longest active wide: mage 0 draws 22.2 CSS px tall, below the 24 px floor",
++   "844x390 @ 100% three longest active wide: mage 1 draws 22.2 CSS px tall, below the 24 px floor",
++   "844x390 @ 100% three longest active wide: mage 2 draws 22.3 CSS px tall, below the 24 px floor",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"2\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"2\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"3\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"3\" covers the spell instruction",
++   "568x320 three cover resumed 390x844 @ 100% three frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:950:87
+    948|     openPages.delete(page);
+    949|   }
+    950|   expect(failures, `the layout spec holds in 3D — failures:\n${failure…
+       |                                                                                       ^
+    951| }, 290_000);
+    952|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+AssertionError: the layout spec holds in 2D — failures:
+320x480 @ 100% phaser longest active portrait frame 0 marker "2" covers the spell instruction
+320x480 @ 100% phaser longest active portrait frame 0 marker "3" covers the spell instruction
+320x568 @ 150% phaser longest active portrait frame 0 marker "2" covers the spell instruction
+320x568 @ 150% phaser longest active portrait frame 0 marker "3" overlaps a HUD control or answer
+320x568 @ 150% phaser longest active portrait frame 0 marker "3" overlaps a HUD control or answer
+320x568 @ 150% phaser longest active portrait frame 0 marker "3" covers the spell instruction
+390x844 @ 150% phaser longest active portrait frame 0 marker "3" covers the spell instruction
+844x390 @ 100% phaser longest active wide: the rail starts at x=0.0, left of the side column (column starts at 422.0); a bottom strip would starve the scene
+844x390 @ 100% phaser longest active wide: the rail top (156.4) starts below the free top (50.0); the column must fill the free height
+844x390 @ 100% phaser longest active wide: mage 0 ends at x=332.1, inside the rail column (column starts at 0.0)
+844x390 @ 100% phaser longest active wide: mage 1 ends at x=474.9, inside the rail column (column starts at 0.0)
+844x390 @ 100% phaser longest active wide: mage 2 ends at x=617.7, inside the rail column (column starts at 0.0)
+844x390 @ 100% phaser longest active wide marker "1" stands 78.0 px tall in a 72.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning
+844x390 @ 100% phaser longest active wide frame 0 marker "1" covers the spell instruction
+844x390 @ 100% phaser longest active wide frame 0 marker "2" covers the spell instruction
+844x390 @ 100% phaser longest active wide frame 0 marker "3" covers the spell instruction
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 111.5 px from its own missile (limit 64)
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 111.5 px from its own missile but 40.1 px from m-12, so it reads as the wrong missile
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 112.5 px from its own missile (limit 64)
+844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 112.5 px from its own missile but 39.2 px from m-12, so it reads as the wrong missile
+844x390 @ 100% phaser longest active wide marker "1" still leaves the rail visible box after a vertical scroll (bottom 234.4 vs rail 232.6)
+1280x720 @ 100% phaser longest active wide: the rail starts at x=0.0, left of the side column (column starts at 640.0); a bottom strip would starve the scene
+1280x720 @ 100% phaser longest active wide: the rail top (453.0) starts below the free top (50.0); the column must fill the free height
+1280x720 @ 100% phaser longest active wide: mage 0 ends at x=366.7, inside the rail column (column starts at 0.0)
+1280x720 @ 100% phaser longest active wide: mage 1 ends at x=801.0, inside the rail column (column starts at 0.0)
+1280x720 @ 100% phaser longest active wide: mage 2 ends at x=1235.2, inside the rail column (column starts at 0.0)
+1280x720 @ 100% phaser longest active wide frame 0 marker "2" covers the spell instruction
+1280x720 @ 100% phaser longest active wide frame 0 marker "3" covers the spell instruction
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 314.4 px from its own missile (limit 64)
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 314.4 px from its own missile but 127.9 px from m-12, so it reads as the wrong missile
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 314.4 px from its own missile (limit 64)
+1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 314.4 px from its own missile but 127.9 px from m-12, so it reads as the wrong missile
+568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker "3" covers the spell instruction: expected [ …(33) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "320x480 @ 100% phaser longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x480 @ 100% phaser longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"2\" covers the spell instruction",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"3\" overlaps a HUD control or answer",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"3\" overlaps a HUD control or answer",
++   "320x568 @ 150% phaser longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "390x844 @ 150% phaser longest active portrait frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% phaser longest active wide: the rail starts at x=0.0, left of the side column (column starts at 422.0); a bottom strip would starve the scene",
++   "844x390 @ 100% phaser longest active wide: the rail top (156.4) starts below the free top (50.0); the column must fill the free height",
++   "844x390 @ 100% phaser longest active wide: mage 0 ends at x=332.1, inside the rail column (column starts at 0.0)",
++   "844x390 @ 100% phaser longest active wide: mage 1 ends at x=474.9, inside the rail column (column starts at 0.0)",
++   "844x390 @ 100% phaser longest active wide: mage 2 ends at x=617.7, inside the rail column (column starts at 0.0)",
++   "844x390 @ 100% phaser longest active wide marker \"1\" stands 78.0 px tall in a 72.0 px rail viewport, so a vertical rail scroll can never reveal the whole meaning",
++   "844x390 @ 100% phaser longest active wide frame 0 marker \"1\" covers the spell instruction",
++   "844x390 @ 100% phaser longest active wide frame 0 marker \"2\" covers the spell instruction",
++   "844x390 @ 100% phaser longest active wide frame 0 marker \"3\" covers the spell instruction",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 111.5 px from its own missile (limit 64)",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 111.5 px from its own missile but 40.1 px from m-12, so it reads as the wrong missile",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 112.5 px from its own missile (limit 64)",
++   "844x390 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 112.5 px from its own missile but 39.2 px from m-12, so it reads as the wrong missile",
++   "844x390 @ 100% phaser longest active wide marker \"1\" still leaves the rail visible box after a vertical scroll (bottom 234.4 vs rail 232.6)",
++   "1280x720 @ 100% phaser longest active wide: the rail starts at x=0.0, left of the side column (column starts at 640.0); a bottom strip would starve the scene",
++   "1280x720 @ 100% phaser longest active wide: the rail top (453.0) starts below the free top (50.0); the column must fill the free height",
++   "1280x720 @ 100% phaser longest active wide: mage 0 ends at x=366.7, inside the rail column (column starts at 0.0)",
++   "1280x720 @ 100% phaser longest active wide: mage 1 ends at x=801.0, inside the rail column (column starts at 0.0)",
++   "1280x720 @ 100% phaser longest active wide: mage 2 ends at x=1235.2, inside the rail column (column starts at 0.0)",
++   "1280x720 @ 100% phaser longest active wide frame 0 marker \"2\" covers the spell instruction",
++   "1280x720 @ 100% phaser longest active wide frame 0 marker \"3\" covers the spell instruction",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 314.4 px from its own missile (limit 64)",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-9 sits 314.4 px from its own missile but 127.9 px from m-12, so it reads as the wrong missile",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 314.4 px from its own missile (limit 64)",
++   "1280x720 @ 100% phaser longest active wide frame 0: the badge for m-11 sits 314.4 px from its own missile but 127.9 px from m-12, so it reads as the wrong missile",
++   "568x320 phaser cover resumed 390x844 @ 100% phaser frame 0 marker \"3\" covers the spell instruction",
++ ]
+
+ ❯ tests/games/magic-defense/views-layout-spec.test.ts:972:87
+    970|     openPages.delete(page);
+    971|   }
+    972|   expect(failures, `the layout spec holds in 2D — failures:\n${failure…
+       |                                                                                       ^
+    973| }, 290_000);
+    974|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  02:45:14
+   Duration  192.96s (tests 100%)
+

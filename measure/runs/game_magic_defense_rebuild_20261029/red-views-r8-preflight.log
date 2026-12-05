@@ -1,0 +1,1275 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/md-views
+
+ ❯ tests/games/magic-defense/views-regress.test.ts (19 tests | 14 failed) 810ms
+   ❯ A-R7-3: native answers reposition on resize without resetting the round (3)
+     × the game listens for viewport or orientation change 7ms
+     × resizing keeps the round and moves the answers inside the new viewport 31ms
+   ❯ F18: answer targets keep an 8 CSS px gap at 44 CSS px minimum (2)
+     × answers at 390x844 keep 44 CSS px with an 8 CSS px gap 26ms
+     × answers at 844x390 keep 44 CSS px with an 8 CSS px gap 27ms
+   ❯ F16/A-R7-2: native answers are opt-in for Magic Defense only (5)
+     × the shared Card2D gates native answers behind an explicit opt-in 2ms
+     × a default Card2D creates zero DOM and keeps its canvas chips 2ms
+     × Magic Defense opts in where it builds its card 1ms
+   ❯ F17/A-R7-1: the neutral fallback applies only when avatar sheets are missing (3)
+     × the fallback is conditioned on unreadable avatar sheets 1ms
+     × healthy sheets use the real avatar texture, not the silhouette 1ms
+   ❯ F19: native feedback stays synchronized with the card (4)
+     × markChoice reflects the correct and wrong state on the native buttons 0ms
+     × a wrong answer marks only the picked button wrong and the right one right 352ms
+     × native buttons stay inside the viewport after feedback 353ms
+   ❯ F20: 3D labels are placed from projected actor rectangles and measured tag sizes (2)
+     × tag placement measures the tag instead of using a fixed point 1ms
+     × tag placement compares projected mage rectangles, not fixed pixels 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-3: native answers reposition on resize without resetting the round > the game listens for viewport or orientation change
+AssertionError: a resize or orientation path exists: expected '/**\n * Magic Defense in 2D (Phaser):…' to match /resize|orientation|recompose|apRecom…/i
+
+- Expected:
+/resize|orientation|recompose|apRecompose/i
+
++ Received:
+"/**
+ * Magic Defense in 2D (Phaser): the fallback for old phones and the renderer a player may choose.
+ * The same core decides everything (../core) and the same driver plays the events (../view/driver.ts);
+ * this view gives the driver a Phaser presentation on the same scene as the 3D view (../view/scene.ts,
+ * the picked look \"c2\"): the baked plain and ridge, the castles, the skeleton mages with their
+ * fireballs, and the student's avatar, all from the `primary-chibi-2d` pack. Each held fireball has
+ * a tag with its Thai meaning, and the paper card (`Card2D`) holds the meaning and the spell
+ * buttons. Nothing is timed. On a phone the scene is above the card; on a wide screen, beside it.
+ */
+import type * as Phaser from 'phaser';
+import { preloadAssetBindings, type PracticeInput } from '../../../apk3d/contracts/index.js';
+import { AudioBus, installAudioUnlock, wireChibiSounds } from '../../../apk3d/audio/index.js';
+import { SESSION_OPTIONS_DEFAULT, type Game2DContext } from '../../../apk3d/factory/index.js';
+import { createI18n } from '../../../apk3d/i18n/catalog.js';
+import { playerFigure } from '../../../apk3d/avatar/portrait-of.js';
+import { banner, Card2D, COLORS, fitGameSize, popup, recolorTag, registerSheetAnimations, StatusBar2D, tag, type FigureSource, type Rect } from '../../../apk3d/view2d/index.js';
+import { createMagicDefense, type MagicDefenseCommand, type MagicDefenseInput, type Round } from '../core/index.js';
+import { FILES_2D } from '../manifest.js';
+import strings from '../strings.en.js';
+import { MagicDefensePlayer, type Presentation, type Sfx } from '../view/driver.js';
+import { SCENE_LAYOUT } from '../view/scene.js';
+import { nextCommand } from '../qc/bot.js';
+import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
+import { MissileStage2D } from './scene2d.js';
+import './magic-defense-2d.css';
+
+const SFX: Record<Sfx, string> = { pick: 'tap', correct: 'correct', wrong: 'wrong', hit: 'hit', defeat: 'defeat', victory: 'victory', storm: 'spawn' };
+
+export interface MagicDefense2DTest {
+  state(): unknown;
+  /** What the card waits for, and its tappable elements in game pixels (the QC driver taps them). */
+  card(): { awaiting: 'round' | null; targets: unknown[] };
+  size(): { width: number; height: number };
+  busy(): boolean;
+  dispatch(command: unknown): void;
+  tick(): void;
+  /** QC only: plays one correct move when the game waits for input; true when it moved. */
+  auto(): boolean;
+}
+
+export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, unknown>> {
+  if (Array.isArray(ctx.input)) throw new Error('Magic Defense needs a practice input.');
+  const story = ctx.input as PracticeInput;
+  const i18n = ctx.i18n ?? createI18n([strings]).scope('magicDefense');
+  const t = i18n.scope('hud').t;
+  const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
+  // CSS px, not FIT-scaled game px: 44 game px renders at about 36 CSS px on a portrait phone.
+  const touchPx = ctx.composition?.minimumTouchTargetPx ?? 44;
+  /** Missing avatar sheets select a neutral silhouette fallback, so the view still reaches ready. */
+  const figure: FigureSource = playerFigure(ctx) ?? {
+    image: null,
+    ready: Promise.resolve(false),
+    size: 64,
+    ppm: 64,
+    origin: { x: 0.5, y: 0.85 },
+    facing: 1,
+  };
+  const edition = ctx.edition;
+  const seed = ctx.seed ?? Date.now() >>> 1;
+  const needed = FILES_2D.filter((id) => edition.bindings[id]);
+  const [width, height] = fitGameSize();
+  const audio = ctx.audio ?? new AudioBus();
+  wireChibiSounds(audio, ctx.soundBase, ['tap', 'correct', 'wrong', 'hit', 'defeat', 'victory', 'spawn', 'whoosh']);
+  const unlock = ctx.audio ? null : installAudioUnlock(audio);
+  let frame: ((time: number) => void) | null = null;
+
+  function preload(this: Phaser.Scene): void {
+    preloadAssetBindings(this.load, edition, needed, ctx.resolveUrl);
+  }
+
+  function create(this: Phaser.Scene): void {
+    const scene = this;
+    const { width: W, height: H } = scene.scale;
+    const portrait = H > W;
+    for (const id of needed) registerSheetAnimations(scene.anims, edition, id);
+
+    // ---------------------------------------------------------------- layout: the battle and the card
+    const top = 66;
+    const battle: Rect = portrait ? { x: 0, y: top, width: W, height: H * 0.6 - top } : { x: 0, y: top, width: W * 0.56, height: H - top };
+    const cardArea: Rect = portrait ? { x: 10, y: H * 0.5, width: W - 20, height: H * 0.5 - 10 } : { x: W * 0.56 + 6, y: top, width: W * 0.44 - 16, height: H - top - 8 };
+    scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.sunset.skyHorizon);
+    const sim = createMagicDefense(story as MagicDefenseInput, { seed, helper: options.helper });
+    const stage = new MissileStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, battle, sim.state.castles.length, figure);
+
+    // ---------------------------------------------------------------- HUD
+    const status = new StatusBar2D(scene, t('place'));
+    // Native DOM buttons over the canvas: keyboard-focusable, named from the game catalog,
+    // and sized in CSS pixels so the FIT scale cannot shrink them on a phone.
+    const canvasParent = scene.game.canvas.parentElement ?? document.body;
+    if (getComputedStyle(canvasParent).position === 'static') canvasParent.style.position = 'relative';
+    const controls = document.createElement('div');
+    controls.className = 'md2d-controls';
+    canvasParent.append(controls);
+    const control = (label: string, glyph: string, onTap: () => void): HTMLButtonElement => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'md2d-control';
+      button.textContent = glyph;
+      button.setAttribute('aria-label', label);
+      button.style.minWidth = `${touchPx}px`;
+      button.style.minHeight = `${touchPx}px`;
+      button.addEventListener('click', onTap);
+      controls.append(button);
+      return button;
+    };
+    let muted = false;
+    const muteButton = ctx.host?.toggleMute
+      ? control(t('mute'), '🔊', () => {
+          muted = ctx.host?.toggleMute?.() ?? false;
+          muteButton!.textContent = muted ? '🔇' : '🔊';
+          muteButton!.setAttribute('aria-label', `${t('mute')}, ${muted ? t('muted') : t('unmuted')}`);
+          muteButton!.setAttribute('aria-pressed', String(muted));
+        })
+      : null;
+    if (muteButton) muteButton.setAttribute('aria-pressed', String(muted));
+    const stormButton = control(
+      t('stormButton'),
+      '⚡0/100',
+      () => {
+        if (stormReady) void player?.storm();
+      },
+    );
+    const storyButton = ctx.host?.openStory ? control(t('story'), '📖', () => ctx.host?.openStory?.()) : null;
+    const controlButtons = [muteButton, stormButton, storyButton].filter((b): b is HTMLButtonElement => Boolean(b));
+    let scenePaused = false;
+    let gamePaused = false;
+    let controlsBlocked = false;
+    let cardRef: Card2D | null = null;
+    /** The reader, a paused scene, or a paused game suppress pointer and keyboard input. */
+    const syncControls = (): void => {
+      controlsBlocked = scenePaused || gamePaused || Boolean(document.querySelector('.reader.over-game'));
+      controls.inert = controlsBlocked;
+      cardRef?.setAnswersPaused(controlsBlocked);
+      for (const button of controlButtons) {
+        button.disabled = controlsBlocked || (button === stormButton && !stormReady); // pause/reader-open suppress; resume/close restore
+        button.setAttribute('aria-disabled', String(button.disabled));
+      }
+    };
+    const onPause = (): void => {
+      scenePaused = true;
+      syncControls(); // pause suppresses pointer and keyboard input
+    };
+    const onResume = (): void => {
+      scenePaused = false;
+      syncControls(); // resume restores pointer and keyboard input
+    };
+    scene.events.on('pause', onPause);
+    scene.events.on('resume', onResume);
+    // The factory pauses the whole game first; the scene event can be queued until resume.
+    const onGamePause = (): void => {
+      gamePaused = true;
+      syncControls(); // game pause suppresses pointer and keyboard input before the scene event fires
+    };
+    const onGameResume = (): void => {
+      gamePaused = false;
+      scenePaused = false;
+      syncControls(); // game resume restores pointer and keyboard input with its scenes
+    };
+    scene.game.events.on('pause', onGamePause);
+    scene.game.events.on('resume', onGameResume);
+    const readerObserver = new MutationObserver(() => syncControls()); // reader open suppresses, reader close restores
+    readerObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    let place = '';
+    let hearts = '';
+    const drawStatus = (): void => status.set(`${place} ${hearts}`, '');
+    const card = new Card2D(scene, () => cardArea, () => audio.play('tap'), portrait ? 'bottom' : 'top');
+    cardRef = card;
+    card.setAnswersPaused(controlsBlocked);
+    let awaiting: 'round' | null = null;
+    audio.defineSfx('whoosh', (s) => s.noise(0.2, 0.12, 1800));
+
+    // The Thai meaning of each held missile, kept over its fireball every frame.
+    const labels = new Map<string, Phaser.GameObjects.Container>();
+    const clearLabels = (): void => {
+      for (const s of labels.values()) s.destroy();
+      labels.clear();
+    };
+    let round: Round | null = null;
+    const markActive = (): void => {
+      for (const [id, label] of labels) {
+        const active = Boolean(round && id === round.enemyId);
+        // A dark fill, a contrasting frame, and a named badge: the active cue is not color alone.
+        recolorTag(label, active ? 0x2b1d3a : COLORS.tagFill, active ? 0xffd84a : 0xb88cff);
+        const badge = label.list.find((o) => o.name === 'md-active') as Phaser.GameObjects.Text | undefined;
+        if (active && !badge) {
+          const made = scene.add
+            .text(0, -label.height / 2 - 8, t('missile'), {
+              fontFamily: 'Fredoka, Mitr, system-ui, sans-serif',
+              fontSize: '13px',
+              color: '#2b1d3a',
+              backgroundColor: '#ffd84a',
+              padding: { x: 6, y: 2 },
+            })
+            .setOrigin(0.5)
+            .setName('md-active');
+          label.add(made);
+        } else if (active) {
+          badge!.setText(t('missile'));
+        } else if (badge) {
+          badge.destroy();
+        }
+      }
+    };
+
+    // ---------------------------------------------------------------- the game
+    let player: MagicDefensePlayer | null = null;
+    let stormReady = false;
+    let pending: Promise<void> = Promise.resolve();
+
+    const presentation: Presentation = {
+      setCastles: (castles, max) => {
+        hearts = castles.map((h) => `${'❤'.repeat(h)}${'♡'.repeat(Math.max(0, max - h))}`).join('  ');
+        stage.setCastles(castles);
+        drawStatus();
+      },
+      setMana: (v, max) => {
+        stormReady = v >= max;
+        stormButton.textContent = `⚡${v}/${max}`;
+        stormButton.disabled = !stormReady || controlsBlocked; // pause or the open reader keeps the storm disabled
+        stormButton.setAttribute('aria-disabled', String(stormButton.disabled));
+        stormButton.classList.toggle('ready', stormReady);
+        stormButton.setAttribute('aria-label', `${t('stormButton')}, ${stormReady ? t('stormReady') : t('stormCharging')}`);
+        drawStatus();
+      },
+      setProgress: (wave, count, done, size) => {
+        place = t('progress', { wave, count, done, size });
+        drawStatus();
+      },
+      async spawnWave(_wave, _count, enemies) {
+        clearLabels();
+        audio.music('battle');
+        audio.play('spawn');
+        await Promise.all([banner(scene, t('intro'), '', 2.2), stage.spawn(enemies)]);
+      },
+      async throwMissile(missile, enemy) {
+        audio.play('whoosh');
+        // Remove the old meaning at the replacement boundary, before the new missile flies.
+        labels.get(enemy.id)?.destroy();
+        labels.delete(enemy.id);
+        await stage.throwMissile(enemy.id, missile.castle);
+        labels.set(enemy.id, tag(scene, missile.prompt, 18, COLORS.tagFill, 0xb88cff, true, battle.width - 24).setDepth(17_000));
+        markActive();
+      },
+      showRound(r, cast) {
+        round = r;
+        markActive();
+        card.begin();
+        card.line(t('castThe'), 16, '#6a5a8a', { bold: false });
+        card.line(r.prompt, 30);
+        awaiting = 'round';
+        void card.choose(r.choices.map((c) => ({ id: String(c.index), text: c.term, disabled: c.blocked }))).then((id) => {
+          awaiting = null;
+          cast(Number(id));
+        });
+      },
+      hideRound: () => card.hide(),
+      async markCast(choice, correct) {
+        card.markChoice(String(choice), correct, '');
+        const label = round ? labels.get(round.enemyId) : undefined;
+        if (label) recolorTag(label, correct ? COLORS.green : 0x5a2a2a, correct ? 0xffffff : COLORS.red);
+        if (correct) await card.feedback(true, `<b>${t('right')}</b>`);
+        else await card.feedback(false, t('blocked'));
+        await stage.wait(correct ? 0.5 : 0.8);
+        if (!correct && label) recolorTag(label, COLORS.tagFill, 0xb88cff);
+      },
+      async castSpell(enemy, correct) {
+        audio.play('whoosh');
+        await stage.castSpell(enemy.id, correct);
+        if (correct) {
+          audio.play('hit');
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
+        }
+      },
+      async castleHit(enemy, _hero, castle, health) {
+        await stage.hitCastle(enemy.id, castle, health);
+        audio.play('hit');
+        const at = stage.castlePoint(castle, 1.9);
+        popup(scene, at.x, at.y, t('castleHit'), '', 17_800);
+        if (health <= 0) {
+          labels.get(enemy.id)?.destroy();
+          labels.delete(enemy.id);
+        }
+      },
+      rest: () => banner(scene, t('rest.title'), t('rest.text'), 2.4),
+      async storm() {
+        stage.storm();
+        await banner(scene, t('storm.title'), t('storm.text'), 1.8);
+      },
+      async clearWave(enemies) {
+        clearLabels();
+        await stage.clearWave(enemies.map((e) => e.id));
+      },
+      cardPopup: (value) => popup(scene, cardArea.x + cardArea.width / 2, cardArea.y + 40, value, 'good', 19_500),
+      sfx: (name) => audio.play(SFX[name]),
+      async victory() {
+        audio.music('calm');
+        await Promise.all([stage.victory(), banner(scene, t('victory.title'), t('victory.text'), 2.2)]);
+      },
+      settle: () => pending,
+    };
+    player = new MagicDefensePlayer({ sim, story, seed, presentation, complete: (r, o, e) => ctx.complete(r, o, e) });
+
+    // ---------------------------------------------------------------- frames and the QC hook
+    let last = 0;
+    frame = (time: number) => {
+      const dt = Math.min(0.1, last ? (time - last) / 1000 : 0);
+      last = time;
+      stage.update(dt);
+      for (const [id, label] of labels) {
+        const at = stage.missilePoint(id);
+        if (at) {
+          // Keep a long Thai tag inside the battle rect, clear of the card and the screen edge.
+          const half = (label.width * label.scaleX) / 2;
+          const minX = battle.x + half + 2;
+          const maxX = battle.x + battle.width - half - 2;
+          const x = minX <= maxX ? Math.max(minX, Math.min(maxX, at.x)) : battle.x + battle.width / 2;
+          label.setPosition(x, at.y);
+        }
+      }
+    };
+    const hook: MagicDefense2DTest = {
+      state: () => sim.state,
+      card: () => ({ awaiting, targets: card.targets }),
+      size: () => ({ width: W, height: H }),
+      busy: () => player?.isBusy ?? false,
+      dispatch: (command) => {
+        if (!command || typeof command !== 'object' || !player || player.isBusy) return;
+        void player.play(sim.dispatch(command as MagicDefenseCommand));
+      },
+      tick: () => undefined,
+      auto: () => {
+        if (!player || player.isBusy || player.finished) return false;
+        const command = nextCommand(sim.state);
+        if (!command) return false;
+        void player.play(sim.dispatch(command));
+        return true;
+      },
+    };
+    const qc = window as unknown as { __apk3dView2d?: MagicDefense2DTest };
+    qc.__apk3dView2d = hook;
+    const cleanup = (): void => {
+      player?.destroy();
+      frame = null;
+      clearLabels();
+      card.hide();
+      readerObserver.disconnect();
+      scene.events.off('pause', onPause);
+      scene.events.off('resume', onResume);
+      scene.game.events.off('pause', onGamePause);
+      scene.game.events.off('resume', onGameResume);
+      controls.remove();
+      if (qc.__apk3dView2d === hook) delete qc.__apk3dView2d;
+      unlock?.();
+    };
+    scene.events.once('shutdown', cleanup);
+    scene.events.once('destroy', cleanup);
+
+    drawStatus();
+    void player.start();
+  }
+
+  function update(this: Phaser.Scene, time: number): void {
+    frame?.(time);
+  }
+
+  return {
+    width,
+    height,
+    backgroundColor: '#0c1118',
+    render: { antialias: true, roundPixels: false },
+    scene: { key: 'magic-defense', preload, create, update },
+  };
+}
+
+/**
+ * The challenge card of a 2D view, the Phaser twin of the HTML card widgets (`hud/widgets.ts`):
+ * a paper card in a screen rectangle that stacks a turn pill, text, and one interaction at a
+ * time: pick one option (`choose`), tap words into order (`arrange`), or read feedback with
+ * action buttons (`feedback`). Nothing is timed; each interaction resolves when the student acts.
+ *
+ * The card grows downward from the top of its rectangle (or, anchored at the bottom, upward from
+ * its bottom, as a phone's bottom sheet) and moves up when its content is taller.
+ * `targets` lists the center of every tappable element (game pixels) for the QC driver.
+ */
+import type * as Phaser from 'phaser';
+import { COLORS, FONT, text } from './hud2d.js';
+
+export interface Rect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface CardOption {
+  id: string;
+  text: string;
+  /** A word already shut by a wrong cast: shown struck through, never tappable. */
+  disabled?: boolean;
+}
+
+export interface CardAction {
+  id: string;
+  label: string;
+  /** A secondary (soft) button. */
+  soft?: boolean;
+}
+
+export interface ArrangeLabels {
+  empty: string;
+  clear: string;
+  check: string;
+}
+
+/** A tappable element of the card: its kind, its id, and its center in game pixels. */
+export interface CardTarget {
+  kind: 'option' | 'token' | 'tray' | 'clear' | 'check' | 'action';
+  id: string;
+  x: number;
+  y: number;
+}
+
+const PAD = 14;
+const GAP = 8;
+const INK = '#2b1d3a';
+
+type Chip = Phaser.GameObjects.Container;
+
+export class Card2D {
+  private box: Phaser.GameObjects.Container | null = null;
+  private bg: Phaser.GameObjects.Graphics | null = null;
+  private y = PAD;
+  private readonly options = new Map<string, { chip: Chip; label: Phaser.GameObjects.Text }>();
+  /** Tappable elements in card coordinates. */
+  private local: CardTarget[] = [];
+  /** Native answer buttons over the canvas, so a keyboard user can reach every choice. */
+  private answerLayer: HTMLDivElement | null = null;
+  private answerButtons: HTMLButtonElement[] = [];
+  private answersPaused = false;
+
+  constructor(
+    private readonly scene: Phaser.Scene,
+    /** The screen rectangle of the card (read at each `begin`, so a view can change it). */
+    private readonly area: () => Rect,
+    private readonly tap: () => void = () => undefined,
+    private readonly anchor: 'top' | 'bottom' = 'top',
+    private readonly depth = 18_000,
+  ) {}
+
+  private get width(): number {
+    return this.area().width;
+  }
+
+  /** Every tappable element now on the card, with its center in game pixels. */
+  get targets(): CardTarget[] {
+    const box = this.box;
+    return box ? this.local.map((t) => ({ ...t, x: t.x + box.x, y: t.y + box.y })) : [];
+  }
+
+  /** Starts a new card (the old one goes). */
+  begin(): void {
+    this.hide();
+    const a = this.area();
+    this.bg = this.scene.add.graphics();
+    this.box = this.scene.add.container(a.x, a.y, [this.bg]).setScrollFactor(0).setDepth(this.depth);
+    this.y = PAD;
+    this.local = [];
+    this.options.clear();
+  }
+
+  /** Pause or resume the native answers with the rest of the game's controls. */
+  setAnswersPaused(paused: boolean): void {
+    this.answersPaused = paused;
+    if (this.answerLayer) this.answerLayer.inert = paused;
+    for (const b of this.answerButtons) b.disabled = paused || b.dataset.blocked === '1';
+  }
+
+  hide(): void {
+    this.answerLayer?.remove();
+    this.answerLayer = null;
+    this.answerButtons = [];
+    this.box?.destroy();
+    this.box = null;
+    this.bg = null;
+    this.local = [];
+    this.options.clear();
+  }
+
+  /**
+   * A colored pill (\"Knight's turn\") and an optional note beside it (\"Try this one again\").
+   * `icon` is a texture key drawn as a round 26 px image at the start (the student's face); a
+   * key that is not loaded yet is left out.
+   */
+  pill(value: string, color: number, note = '', icon?: string): void {
+    const label = text(this.scene, 0, 0, value, 16).setOrigin(0, 0.5);
+    const lead = icon && this.scene.textures.exists(icon) ? 26 : 0;
+    const w = label.width + 22 + lead;
+    const g = this.scene.add.graphics().fillStyle(color, 1).fillRoundedRect(0, -15, w, 30, 15);
+    const parts: Phaser.GameObjects.GameObject[] = [g, label.setX(11 + lead)];
+    if (lead) parts.push(this.scene.add.image(17, 0, icon!).setDisplaySize(26, 26));
+    const pill = this.scene.add.container(PAD, this.y + 15, parts);
+    this.add(pill);
+    if (note) this.add(text(this.scene, PAD + w + 10, this.y + 15, note, 14, '#b4541a').setOrigin(0, 0.5));
+    this.y += 30 + GAP;
+  }
+
+  /** A wrapped line of text. */
+  line(value: string, size: number, color = INK, options: { bold?: boolean; center?: boolean } = {}): void {
+    const t = this.scene.add
+      .text(options.center ? this.width / 2 : PAD, this.y, value, {
+        fontFamily: FONT,
+        fontSize: `${size}px`,
+        fontStyle: options.bold === false ? '500' : '700',
+        color,
+        align: options.center ? 'center' : 'left',
+        wordWrap: { width: this.width - 2 * PAD, useAdvancedWrap: true },
+      })
+      .setResolution(2)
+      .setOrigin(options.center ? 0.5 : 0, 0);
+    this.add(t);
+    this.y += t.height + GAP;
+  }
+
+  /** Text with `<b>…</b>` parts in bold and `\\n` line breaks, wrapped word by word. */
+  rich(markup: string, size: number, color = INK): void {
+    const lineH = size + 8;
+    let x = PAD;
+    for (const [n, row] of markup.split('\\n').entries()) {
+      if (n > 0) {
+        x = PAD;
+        this.y += lineH;
+      }
+      const parts = row.split(/(<b>.*?<\\/b>)/u).filter(Boolean);
+      for (const part of parts) {
+        const bold = part.startsWith('<b>');
+        for (const word of part.replace(/<\\/?b>/gu, '').split(/\\s+/u).filter(Boolean)) {
+          const t = text(this.scene, 0, 0, word, size, bold ? '#1f7a3a' : color, bold).setOrigin(0, 0);
+          if (x + t.width > this.width - PAD && x > PAD) {
+            x = PAD;
+            this.y += lineH;
+          }
+          t.setPosition(x, this.y);
+          x += t.width + 6;
+          this.add(t);
+        }
+      }
+    }
+    this.y += lineH + GAP / 2;
+  }
+
+  /**
+   * One button per option; resolves with the tapped option's id. Short options sit in two
+   * columns (as the 3D card), long ones get the full width.
+   */
+  choose(options: readonly CardOption[]): Promise<string> {
+    const columns = options.length >= 3 && options.every((o) => o.text.length <= 14) ? 2 : 1;
+    const w = (this.width - 2 * PAD - GAP * (columns - 1)) / columns;
+    return new Promise((resolve) => {
+      let done = false;
+      let rowH = 0;
+      // The canvas keeps its chips for pointer play; a DOM layer makes the same choices usable
+      // by keyboard and assistive technology. Sizes are CSS pixels, so FIT cannot shrink them.
+      const canvas = this.scene.game.canvas as (HTMLCanvasElement & { getBoundingClientRect?: () => DOMRect }) | undefined;
+      const parent = canvas?.parentElement ?? document.body;
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      const layer = document.createElement('div');
+      layer.className = 'apk2d-answers';
+      layer.style.position = 'absolute';
+      layer.style.left = '0';
+      layer.style.top = '0';
+      layer.style.pointerEvents = 'none';
+      layer.style.zIndex = '15';
+      layer.inert = this.answersPaused;
+      parent.append(layer);
+      this.answerLayer = layer;
+      this.answerButtons = [];
+      const display = this.scene.scale.displaySize?.width;
+      const scale = display && this.scene.scale.width ? display / this.scene.scale.width : 1;
+      const canvasRect = typeof canvas?.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : null;
+      const parentRect = typeof parent.getBoundingClientRect === 'function' ? parent.getBoundingClientRect() : null;
+      const ox = canvasRect && parentRect ? canvasRect.left - parentRect.left : 0;
+      const oy = canvasRect && parentRect ? canvasRect.top - parentRect.top : 0;
+      const a = this.area();
+      const pick = (id: string): void => {
+        if (done) return;
+        done = true;
+        this.tap();
+        for (const { chip: c } of this.options.values()) c.disableInteractive();
+        for (const b of this.answerButtons) b.disabled = true;
+        resolve(id);
+      };
+      for (const [i, o] of options.entries()) {
+        const chip = this.chip(o.text, 20, 0xf1ebff, COLORS.purple, w);
+        const col = i % columns;
+        const centerY = this.y + chip.height / 2;
+        chip.setPosition(PAD + col * (w + GAP) + w / 2, centerY);
+        rowH = Math.max(rowH, chip.height);
+        if (col === columns - 1 || i === options.length - 1) {
+          this.y += rowH + GAP;
+          rowH = 0;
+        }
+        this.add(chip);
+        this.options.set(o.id, { chip, label: chip.list[1] as Phaser.GameObjects.Text });
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'apk2d-answer';
+        button.textContent = o.text;
+        button.setAttribute('aria-label', o.text);
+        button.style.minWidth = '44px';
+        button.style.minHeight = '44px';
+        button.style.width = `${Math.max(44, w * scale)}px`;
+        button.style.height = `${Math.max(44, chip.height * scale)}px`;
+        button.dataset.blocked = o.disabled ? '1' : '0';
+        button.dataset.localY = String(centerY);
+        button.disabled = Boolean(o.disabled) || this.answersPaused;
+        const bx = (a.x + PAD + col * (w + GAP)) * scale + ox;
+        const by = (a.y + centerY) * scale + oy;
+        button.style.left = `${bx}px`;
+        button.style.top = `${by - Math.max(44, chip.height * scale) / 2}px`;
+        button.addEventListener('click', () => {
+          if (!button.disabled) pick(o.id);
+        });
+        layer.append(button);
+        this.answerButtons.push(button);
+        if (o.disabled) {
+          chip.disableInteractive();
+          chip.setAlpha(0.45);
+          (chip.list[1] as Phaser.GameObjects.Text).setStyle({ strikethrough: true });
+        } else {
+          this.target('option', o.id, chip);
+          chip.on('pointerup', () => pick(o.id));
+        }
+      }
+      this.fit();
+      // The card can grow upward from a bottom sheet; align the DOM answers to its final box.
+      const boxY = this.box?.y ?? a.y;
+      for (const b of this.answerButtons) {
+        const height = Number.parseFloat(b.style.height) || 44;
+        b.style.top = `${(boxY + Number(b.dataset.localY ?? 0)) * scale + oy - height / 2}px`;
+      }
+    });
+  }
+
+  /** Colors the picked option (green when right, red when wrong) and the right option green. */
+  markChoice(pickedId: string, correct: boolean, correctText: string): void {
+    for (const [id, { chip, label }] of this.options) {
+      const right = label.text === correctText;
+      const color = id === pickedId ? (correct ? COLORS.green : COLORS.red) : right ? COLORS.green : null;
+      if (color === null) {
+        chip.setAlpha(0.55);
+        continue;
+      }
+      this.paint(chip, color, color);
+      label.setColor('#ffffff');
+    }
+  }
+
+  /** Tap the tokens into the tray in order; resolves with the token ids when all are placed and checked. */
+  arrange(tokens: readonly CardOption[], labels: ArrangeLabels): Promise<string[]> {
+    const chosen: string[] = [];
+    const top = this.y;
+    let parts: Phaser.GameObjects.GameObject[] = [];
+    return new Promise((resolve) => {
+      const redraw = (): void => {
+        parts.forEach((p) => p.destroy());
+        parts = [];
+        this.local = this.local.filter((t) => t.kind !== 'token' && t.kind !== 'tray' && t.kind !== 'clear' && t.kind !== 'check');
+        this.y = top;
+        // The tray: the words in the order the student tapped them.
+        const trayTop = this.y;
+        const trayBg = this.scene.add.graphics();
+        this.add(trayBg);
+        parts.push(trayBg);
+        this.y += 8;
+        if (!chosen.length) {
+          const hint = text(this.scene, this.width / 2, this.y + 16, labels.empty, 15, '#8a7fa6', false).setOrigin(0.5);
+          this.add(hint);
+          parts.push(hint);
+          this.y += 40;
+        } else {
+          const placed = this.flow(chosen.map((id) => tokens.find((t) => t.id === id)!), 0xffffff, (t) => {
+            chosen.splice(chosen.indexOf(t.id), 1);
+            this.tap();
+            redraw();
+          }, 'tray');
+          parts.push(...placed);
+        }
+        trayBg.fillStyle(0xf3eee0, 1).fillRoundedRect(PAD - 4, trayTop, this.width - 2 * PAD + 8, this.y - trayTop + 2, 12);
+        trayBg.lineStyle(2, 0xd8cfb8, 1).strokeRoundedRect(PAD - 4, trayTop, this.width - 2 * PAD + 8, this.y - trayTop + 2, 12);
+        this.y += GAP + 4;
+        // The words still to place.
+        const left = tokens.filter((t) => !chosen.includes(t.id));
+        parts.push(...this.flow(left, 0xffffff, (t) => {
+          chosen.push(t.id);
+          this.tap();
+          redraw();
+        }, 'token'));
+        this.y += 4;
+        // Clear and Check.
+        const half = (this.width - 2 * PAD - GAP) / 2;
+        const clear = this.chip(labels.clear, 18, 0xe9e4f5, COLORS.purple, half);
+        const ready = chosen.length === tokens.length;
+        const check = this.chip(labels.check, 18, ready ? COLORS.green : 0xb9d9c2, 0xffffff, half);
+        clear.setPosition(PAD + half / 2, this.y + clear.height / 2);
+        check.setPosition(PAD + half + GAP + half / 2, this.y + check.height / 2);
+        this.add(clear);
+        this.add(check);
+        parts.push(clear, check);
+        this.target('clear', 'clear', clear);
+        this.target('check', 'check', check);
+        this.y += clear.height + PAD;
+        clear.on('pointerup', () => {
+          chosen.length = 0;
+          this.tap();
+          redraw();
+        });
+        check.on('pointerup', () => {
+          if (chosen.length !== tokens.length) return;
+          this.tap();
+          resolve([...chosen]);
+        });
+        this.fit();
+      };
+      redraw();
+    });
+  }
+
+  /**
+   * A feedback box under the content: green for right, red for wrong. With actions it resolves
+   * with the tapped action's id; with none it resolves at once.
+   */
+  feedback(good: boolean, markup: string, actions: readonly CardAction[] = []): Promise<string | null> {
+    const top = this.y;
+    const back = this.scene.add.graphics();
+    this.add(back);
+    this.y += 10;
+    this.rich(markup, 17, good ? '#1f6b35' : '#8a2a1c');
+    const bottom = this.y;
+    back.fillStyle(good ? 0xe3f6e8 : 0xfbe7e2, 1).fillRoundedRect(PAD - 4, top, this.width - 2 * PAD + 8, bottom - top, 12);
+    this.y += GAP;
+    if (!actions.length) {
+      this.fit();
+      return Promise.resolve(null);
+    }
+    return this.buttons(actions);
+  }
+
+  /** A row of action buttons under the content; resolves with the tapped action's id (the row goes). */
+  buttons(actions: readonly CardAction[]): Promise<string> {
+    this.local = this.local.filter((t) => t.kind !== 'action');
+    return new Promise((resolve) => {
+      const top = this.y;
+      const w = (this.width - 2 * PAD - GAP * (actions.length - 1)) / actions.length;
+      const chips = actions.map((a, i) => {
+        const chip = this.chip(a.label, 17, a.soft ? 0xe9e4f5 : COLORS.gold, a.soft ? COLORS.purple : COLORS.tagFill, w);
+        chip.setPosition(PAD + i * (w + GAP) + w / 2, this.y + chip.height / 2);
+        this.add(chip);
+        this.target('action', a.id, chip);
+        chip.on('pointerup', () => {
+          this.tap();
+          chips.forEach((c) => c.destroy());
+          this.local = this.local.filter((t) => t.kind !== 'action');
+          this.y = top;
+          resolve(a.id);
+        });
+        return chip;
+      });
+      this.y += Math.max(...chips.map((c) => c.height)) + PAD;
+      this.fit();
+    });
+  }
+
+  /** Word chips that flow and wrap from the cursor; returns the chips. */
+  private flow(list: readonly CardOption[], fill: number, onTap: (t: CardOption) => void, kind: 'token' | 'tray'): Chip[] {
+    let x = PAD;
+    let rowH = 0;
+    const chips = list.map((t) => {
+      const chip = this.chip(t.text, 19, fill, INK, undefined, 0xcfc6e6);
+      if (x + chip.width > this.width - PAD && x > PAD) {
+        x = PAD;
+        this.y += rowH + 6;
+        rowH = 0;
+      }
+      chip.setPosition(x + chip.width / 2, this.y + chip.height / 2);
+      x += chip.width + 6;
+      rowH = Math.max(rowH, chip.height);
+      this.add(chip);
+      this.target(kind, t.id, chip);
+      chip.on('pointerup', () => onTap(t));
+      return chip;
+    });
+    this.y += rowH + 6;
+    return chips;
+  }
+
+  /** A rounded, tappable box with a label (wrapped to `width` when given). */
+  private chip(value: string, size: number, fill: number, color: number | string, width?: number, border?: number): Chip {
+    const label = this.scene.add
+      .text(0, 0, value, {
+        fontFamily: FONT,
+        fontSize: `${size}px`,
+        fontStyle: '700',
+        color: typeof color === 'number' ? `#${color.toString(16).padStart(6, '0')}` : color,
+        align: 'center',
+        ...(width ? { wordWrap: { width: width - 24, useAdvancedWrap: true } } : {}),
+      })
+      .setResolution(2)
+      .setOrigin(0.5);
+    const w = width ?? Math.max(44, label.width + 22);
+    const h = Math.max(42, label.height + 16);
+    const g = this.scene.add.graphics();
+    const chip = this.scene.add.container(0, 0, [g, label]).setSize(w, h);
+    chip.setData('fill', fill).setData('border', border ?? fill);
+    this.paint(chip, fill, border ?? fill);
+    chip.setInteractive({ useHandCursor: true });
+    return chip;
+  }
+
+  private paint(chip: Chip, fill: number, border: number): void {
+    const g = chip.list[0] as Phaser.GameObjects.Graphics;
+    const w = chip.width;
+    const h = chip.height;
+    g.clear();
+    g.fillStyle(0x000000, 0.12).fillRoundedRect(-w / 2, -h / 2 + 3, w, h, 12);
+    g.fillStyle(fill, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 12);
+    g.lineStyle(2, border, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 12);
+  }
+
+  private target(kind: CardTarget['kind'], id: string, obj: Chip): void {
+    this.local.push({ kind, id, x: obj.x, y: obj.y });
+  }
+
+  private add(obj: Phaser.GameObjects.GameObject): void {
+    this.box?.add(obj);
+  }
+
+  /** Draws the paper to fit the content and keeps the card inside the screen (it moves up). */
+  private fit(): void {
+    if (!this.box || !this.bg) return;
+    const a = this.area();
+    const h = this.y;
+    const screenH = this.scene.scale.height;
+    const top = this.anchor === 'bottom' ? Math.max(8, a.y + a.height - h) : Math.max(8, Math.min(a.y, screenH - 8 - h));
+    this.box.setPosition(a.x, top);
+    this.bg.clear();
+    this.bg.fillStyle(0x000000, 0.3).fillRoundedRect(0, 5, this.width, h, 18);
+    this.bg.fillStyle(COLORS.paper, 0.98).fillRoundedRect(0, 0, this.width, h, 18);
+  }
+}
+"
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:754:60
+    752|   it('the game listens for viewport or orientation change', () => {
+    753|     const sources = [game2dSrc, card2dSrc].join('\n');
+    754|     expect(sources, 'a resize or orientation path exists').toMatch(
+       |                                                            ^
+    755|       /resize|orientation|recompose|apRecompose/i,
+    756|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > A-R7-3: native answers reposition on resize without resetting the round > resizing keeps the round and moves the answers inside the new viewport
+ReferenceError: scaleEvents is not defined
+ ❯ Object.fireResize tests/games/magic-defense/views-regress.test.ts:693:5
+    691|     for (const fn of windowListeners.get('resize') ?? []) fn();
+    692|     (scene.events as FakeEvents).emit('resize', { width: gw, height: g…
+    693|     scaleEvents.emit('resize', { width: gw, height: gh });
+       |     ^
+    694|   };
+    695|   return {
+ ❯ tests/games/magic-defense/views-regress.test.ts:779:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F18: answer targets keep an 8 CSS px gap at 44 CSS px minimum > answers at 390x844 keep 44 CSS px with an 8 CSS px gap
+AssertionError: answer stays inside 390 CSS px: expected 456 to be less than or equal to 390
+ ❯ tests/games/magic-defense/views-regress.test.ts:835:66
+    833|       expect(left, 'answer stays on screen (labeled px)').toBeGreaterT…
+    834|       expect(top, 'answer stays on screen (labeled px)').toBeGreaterTh…
+    835|       expect(left + width, `answer stays inside ${cssW} CSS px`).toBeL…
+       |                                                                  ^
+    836|       expect(top + height, `answer stays inside ${cssH} CSS px`).toBeL…
+    837|       return { top, height };
+ ❯ tests/games/magic-defense/views-regress.test.ts:826:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F18: answer targets keep an 8 CSS px gap at 44 CSS px minimum > answers at 844x390 keep 44 CSS px with an 8 CSS px gap
+AssertionError: answer stays inside 844 CSS px: expected 974 to be less than or equal to 844
+ ❯ tests/games/magic-defense/views-regress.test.ts:835:66
+    833|       expect(left, 'answer stays on screen (labeled px)').toBeGreaterT…
+    834|       expect(top, 'answer stays on screen (labeled px)').toBeGreaterTh…
+    835|       expect(left + width, `answer stays inside ${cssW} CSS px`).toBeL…
+       |                                                                  ^
+    836|       expect(top + height, `answer stays inside ${cssH} CSS px`).toBeL…
+    837|       return { top, height };
+ ❯ tests/games/magic-defense/views-regress.test.ts:826:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F16/A-R7-2: native answers are opt-in for Magic Defense only > the shared Card2D gates native answers behind an explicit opt-in
+AssertionError: an explicit opt-in gates the native layer: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:873:92
+    871| describe('F16/A-R7-2: native answers are opt-in for Magic Defense only…
+    872|   it('the shared Card2D gates native answers behind an explicit opt-in…
+    873|     expect(foundOptIns(strippedCard2d()), 'an explicit opt-in gates th…
+       |                                                                                            ^
+    874|   });
+    875|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F16/A-R7-2: native answers are opt-in for Magic Defense only > a default Card2D creates zero DOM and keeps its canvas chips
+AssertionError: a default Card2D creates no DOM (labeled nodes): expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:887:75
+    885|       const domCount =
+    886|         fakeDocument.buttons.length + fakeDocument.createdElements.fil…
+    887|       expect(domCount, 'a default Card2D creates no DOM (labeled nodes…
+       |                                                                           ^
+    888|       expect(card.targets.length, 'canvas targets stay for pointer inp…
+    889|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F16/A-R7-2: native answers are opt-in for Magic Defense only > Magic Defense opts in where it builds its card
+AssertionError: Magic Defense passes the opt-in: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:896:74
+    894|   it('Magic Defense opts in where it builds its card', () => {
+    895|     const stripped = game2dSrc.replace(/\/\*[\s\S]*?\*\//g, '').replac…
+    896|     expect(foundOptIns(stripped), 'Magic Defense passes the opt-in').n…
+       |                                                                          ^
+    897|   });
+    898|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F17/A-R7-1: the neutral fallback applies only when avatar sheets are missing > the fallback is conditioned on unreadable avatar sheets
+AssertionError: the neutral fallback exists for missing sheets: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:952:98
+    950|       /bindings|pack\.files|anims\.exists|textures\.exists|missing|fai…
+    951|     );
+    952|     expect(/fallback|silhouette/i.test(block), 'the neutral fallback e…
+       |                                                                                                  ^
+    953|     expect(/playerFigure\(ctx\)\s*\?\?\s*\{/.test(block), 'the fallbac…
+    954|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F17/A-R7-1: the neutral fallback applies only when avatar sheets are missing > healthy sheets use the real avatar texture, not the silhouette
+AssertionError: no neutral figure is composed when sheets load (labeled keys): expected [ 'avatar-silhouette@64' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "avatar-silhouette@64",
++ ]
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:966:9
+    964|         mounted.textureKeys.filter((k) => /silhouette/i.test(k)),
+    965|         'no neutral figure is composed when sheets load (labeled keys)…
+    966|       ).toEqual([]);
+       |         ^
+    967|       expect(
+    968|         mounted.spriteKeys.some((k) => k.includes('avatar-base')),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F19: native feedback stays synchronized with the card > markChoice reflects the correct and wrong state on the native buttons
+AssertionError: feedback reaches the native buttons: expected '{\n    for (const [id, { chip, label …' to match /answerButtons|domButton|nativeButton/
+
+- Expected:
+/answerButtons|domButton|nativeButton/
+
++ Received:
+"{
+    for (const [id, { chip, label }] of this.options) {
+      const right = label.text === correctText;
+      const color = id === pickedId ? (correct ? COLORS.green : COLORS.red) : right ? COLORS.green : null;
+      if (color === null) {
+        chip.setAlpha(0.55);
+        continue;
+      }
+      this.paint(chip, color, color);
+      label.setColor('#ffffff');
+    }
+  }"
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:994:57
+    992|   it('markChoice reflects the correct and wrong state on the native bu…
+    993|     const body = fnBody(card2dSrc, 'markChoice(');
+    994|     expect(body, 'feedback reaches the native buttons').toMatch(/answe…
+       |                                                         ^
+    995|     expect(body, 'wrong and right states are marked').toMatch(/wrong|i…
+    996|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F19: native feedback stays synchronized with the card > a wrong answer marks only the picked button wrong and the right one right
+AssertionError: the picked answer shows the wrong state: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1041:81
+    1039|         b.getAttribute('data-state') === 'right' ||
+    1040|         /right|correct|good/i.test(b.getAttribute('aria-label') ?? '');
+    1041|       expect(hasWrong(wrongButton!), 'the picked answer shows the wron…
+       |                                                                                 ^
+    1042|       const rightButton = buttons.find((b) => b.textContent === right.…
+    1043|       expect(rightButton, 'the right answer keeps a native button (lab…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F19: native feedback stays synchronized with the card > native buttons stay inside the viewport after feedback
+AssertionError: feedback keeps buttons inside 390x844 (got 244,8,212,44): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1084:11
+    1082|           left >= 0 && top >= 0 && left + width <= 390 && top + height…
+    1083|           `feedback keeps buttons inside 390x844 (got ${left},${top},$…
+    1084|         ).toBe(true);
+       |           ^
+    1085|       }
+    1086|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F20: 3D labels are placed from projected actor rectangles and measured tag sizes > tag placement measures the tag instead of using a fixed point
+AssertionError: the tag anchor reads measured tag dimensions: expected '{\n    const at = stage.screenOfPoint…' to match /offsetWidth|offsetHeight|clientWidth|…/
+
+- Expected:
+/offsetWidth|offsetHeight|clientWidth|clientHeight|getBoundingClientRect/
+
++ Received:
+"{
+    const at = stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
+    const mage = mages.get(mageId);
+    if (mage) {
+      const mageAt = stage.screenOfPoint(mage.root.position.clone().add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0)));
+      // Move the tag above the mage when their rectangles overlap (clear of the actor).
+      if (Math.abs(at.x - mageAt.x) < 90 && at.y > mageAt.y - 70) return { ...at, y: mageAt.y - 70 };
+    }
+    return at;
+  }"
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1095:70
+    1093|   it('tag placement measures the tag instead of using a fixed point', …
+    1094|     const tagPoint = fnBody(game3dSrc, 'const tagPoint');
+    1095|     expect(tagPoint, 'the tag anchor reads measured tag dimensions').t…
+       |                                                                      ^
+    1096|       /offsetWidth|offsetHeight|clientWidth|clientHeight|getBoundingCl…
+    1097|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  tests/games/magic-defense/views-regress.test.ts > F20: 3D labels are placed from projected actor rectangles and measured tag sizes > tag placement compares projected mage rectangles, not fixed pixels
+AssertionError: mages are projected as rectangles: expected '{\n    const at = stage.screenOfPoint…' to match /Box3|fromObject|getBoundingBox|bounds/i
+
+- Expected:
+/Box3|fromObject|getBoundingBox|bounds/i
+
++ Received:
+"{
+    const at = stage.screenOfPoint(new THREE.Vector3(m.home.x, m.home.y + 0.55, m.home.z));
+    const mage = mages.get(mageId);
+    if (mage) {
+      const mageAt = stage.screenOfPoint(mage.root.position.clone().add(new THREE.Vector3(0, 0.9 * SCALES.mage, 0)));
+      // Move the tag above the mage when their rectangles overlap (clear of the actor).
+      if (Math.abs(at.x - mageAt.x) < 90 && at.y > mageAt.y - 70) return { ...at, y: mageAt.y - 70 };
+    }
+    return at;
+  }addMissile(key: string, prompt: string, where: () => TagPoint, freeArea: () => FreeRect = () => [0, 0, 1, 1]): void {
+    this.removeMissile(key);
+    const el = document.createElement('div');
+    const thai = hasThai(prompt);
+    el.className = `md-tag ${thai ? 'th' : ''}`;
+    el.innerHTML = `<b class=\"${thai ? 'th' : ''}\">${markedText(prompt)}</b>`;
+    this.tags.set(key, el);
+    /** Clamp the tag to the free scene, not the whole root or the answer card. */
+    const freePoint = (): TagPoint => {
+      const p = where();
+      const box = this.root.el.getBoundingClientRect();
+      const [leftF, topF, rightF, bottomF] = freeArea();
+      const freeRect = {
+        left: box.width * leftF,
+        top: box.height * topF,
+        right: box.width * rightF,
+        bottom: box.height * bottomF,
+      };
+      const freeWidth = freeRect.right - freeRect.left;
+      const freeHeight = freeRect.bottom - freeRect.top;
+      // The card margin keeps the whole tag clear of the answer card at either orientation.
+      const cardMargin = 10;
+      const halfWidth = el.offsetWidth / 2;
+      const minX = freeRect.left + halfWidth + cardMargin;
+      const maxX = freeRect.right - halfWidth - cardMargin;
+      const x = minX <= maxX ? Math.max(minX, Math.min(maxX, p.x)) : freeRect.left + freeWidth / 2;
+      const height = el.offsetHeight;
+      const minY = freeRect.top + height + cardMargin;
+      const maxY = freeRect.bottom - cardMargin;
+      const y = minY <= maxY ? Math.max(minY, Math.min(maxY, p.y)) : freeRect.top + freeHeight / 2 + height / 2;
+      el.style.maxWidth = `${Math.max(80, freeWidth - 2 * cardMargin)}px`;
+      return { x, y, visible: p.visible };
+    };
+    this.root.anchor(el, freePoint, { spread: true, keepX: true });
+  }
+
+  removeMissile(key: string): void {
+    const el = this.tags.get(key);
+    if (!el) return;
+    this.root.unanchor(el);
+    this.tags.delete(key);
+  }
+
+  /** The tag of the active missile (the one the card asks about) shows its label and a bright frame. */
+  setActive(key: string | null): void {
+    for (const [k, el] of this.tags) {
+      el.classList.toggle('active', k === key);
+      el.querySelector('small')?.remove();
+      if (k === key) el.insertAdjacentHTML('afterbegin', `<small>${esc(this.t('missile'))}</small>`);
+    }
+  }
+
+  clearMissiles(): void {
+    for (const el of this.tags.values()) this.root.unanchor(el);
+    this.tags.clear();
+  }
+
+  // ---------------------------------------------------------------- the card
+
+  /** The meaning to find, and one button per spell word. */
+  showRound(round: Round, cast: (choice: number) => void): void {
+    const t = this.t;
+    this.answerLocked = false;
+    this.setActive(round.enemyId);
+    const thai = hasThai(round.prompt);
+    const buttons = round.choices
+      .map((c) => `<button class=\"opt md-spell${c.blocked ? ' blocked' : ''}\" data-choice=\"${c.index}\" ${c.blocked ? 'disabled' : ''}>${esc(c.term)}</button>`)
+      .join('');
+    const card = this.root.card;
+    card.show(`<div class=\"ask\">${esc(t('castThe'))}</div><div class=\"prompt ${thai ? 'th' : ''}\">${esc(round.prompt)}</div><div class=\"options md-spells\">${buttons}</div>`);
+    card.el.onclick = (e) => {
+      // A paused game (or an open reader) never casts from a hidden answer.
+      if (this.paused || this.answerLocked) return;
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-choice]');
+      if (!b || b.disabled) return;
+      this.answerLocked = true;
+      b.classList.add('picked');
+      this.tap();
+      cast(Number(b.dataset.choice));
+    };
+  }
+
+  hideCard(): void {
+    this.root.card.hide();
+  }
+
+  /** Marks the chosen spell on the card and on the missile label, then holds a short beat. */
+  async markCast(choice: number, correct: boolean): Promise<void> {
+    const card = this.root.card;
+    card.el.querySelector<HTMLElement>(`[data-choice=\"${choice}\"]`)?.classList.add(correct ? 'right' : 'wrong');
+    const active = [...this.tags.values()].find((el) => el.classList.contains('active'));
+    active?.classList.add(correct ? 'right' : 'failed');
+    if (!correct) setTimeout(() => active?.classList.remove('failed'), 900);
+    if (correct) await feedback(card, true, `<b>${esc(this.t('right'))}</b>`);
+    else await feedback(card, false, esc(this.t('blocked')));
+    await this.stage.timeline.wait(correct ? 0.5 : 0.8);
+  }
+
+  // ---------------------------------------------------------------- messages
+
+  banner(key: 'rest' | 'victory' | 'storm' | null, title: string, text: string, seconds = 2.2): Promise<void> {
+    return this.root.banner.show(key ? this.t(`${key}.title`) : title, key ? this.t(`${key}.text`) : text, seconds);
+  }
+
+  popup(at: { x: number; y: number; visible: boolean }, text: string, kind: PopKind = ''): void {
+    this.root.popup(at, text, kind);
+  }
+
+  /** A popup over the middle of the card. */
+  popupOver(text: string, kind: PopKind = 'good'): void {
+    const r = this.root.card.el.getBoundingClientRect();
+    const o = this.root.el.getBoundingClientRect();
+    this.root.popup({ x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, visible: true }, text, kind);
+  }
+
+  dispose(): void {
+    this.clearMissiles();
+    this.status.remove();
+    this.root.card.hide();
+  }
+}
+"
+
+ ❯ tests/games/magic-defense/views-regress.test.ts:1103:60
+    1101|     const tagPoint = fnBody(game3dSrc, 'const tagPoint');
+    1102|     const placement = tagPoint + hud3dSrc.slice(hud3dSrc.indexOf('addM…
+    1103|     expect(placement, 'mages are projected as rectangles').toMatch(/Bo…
+       |                                                            ^
+    1104|     expect(placement, 'tag and mage rectangles are compared').toMatch(
+    1105|       /intersect|overlap|contains|inside|clamp/i,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 5 passed (19)
+   Start at  15:31:37
+   Duration  1.11s (tests 80%, import 13%, transform 7%)
+
