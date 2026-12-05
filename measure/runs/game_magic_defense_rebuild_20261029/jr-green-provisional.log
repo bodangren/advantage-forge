@@ -1,0 +1,10 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_magic_defense_rebuild_20261029
+phase: P1
+status: in_progress
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 5e8582e0efaa941b38c6b57f6cf73ec19d96c702
+red_rerun: exit 1; Test Files 4 failed, 1 passed (5); Tests 78 failed, 23 passed (101)
+handoff: Implementation and gates remain in progress.
+END_MEASURE_AGENT_RESULT

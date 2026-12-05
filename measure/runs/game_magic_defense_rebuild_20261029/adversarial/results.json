@@ -1,0 +1,144 @@
+[
+  {
+    "id": "control",
+    "exit": 0,
+    "failed": 0,
+    "passed": 116,
+    "valid": true
+  },
+  {
+    "id": "M6",
+    "exit": 1,
+    "row": "H5",
+    "row_observed": true,
+    "failed": 1,
+    "passed": 115,
+    "valid": true
+  },
+  {
+    "id": "M18",
+    "exit": 1,
+    "row": "H17",
+    "row_observed": true,
+    "failed": 2,
+    "passed": 114,
+    "valid": true
+  },
+  {
+    "id": "A1",
+    "exit": 1,
+    "row": "H2",
+    "row_observed": true,
+    "failed": 7,
+    "passed": 109,
+    "valid": true
+  },
+  {
+    "id": "A2",
+    "exit": 1,
+    "row": "H3",
+    "row_observed": true,
+    "failed": 2,
+    "passed": 114,
+    "valid": true
+  },
+  {
+    "id": "A3",
+    "exit": 1,
+    "row": "H4",
+    "row_observed": true,
+    "failed": 83,
+    "passed": 33,
+    "valid": true
+  },
+  {
+    "id": "A4",
+    "exit": 1,
+    "row": "H6",
+    "row_observed": true,
+    "failed": 47,
+    "passed": 69,
+    "valid": true
+  },
+  {
+    "id": "A5",
+    "exit": 1,
+    "row": "H7",
+    "row_observed": true,
+    "failed": 11,
+    "passed": 105,
+    "valid": true
+  },
+  {
+    "id": "A6",
+    "exit": 1,
+    "row": "H10",
+    "row_observed": true,
+    "failed": 3,
+    "passed": 113,
+    "valid": true
+  },
+  {
+    "id": "A7",
+    "exit": 1,
+    "row": "H11",
+    "row_observed": true,
+    "failed": 3,
+    "passed": 113,
+    "valid": true
+  },
+  {
+    "id": "A8",
+    "exit": 1,
+    "row": "H12",
+    "row_observed": true,
+    "failed": 9,
+    "passed": 107,
+    "valid": true
+  },
+  {
+    "id": "A9",
+    "exit": 1,
+    "row": "H13",
+    "row_observed": true,
+    "failed": 32,
+    "passed": 84,
+    "valid": true
+  },
+  {
+    "id": "A10",
+    "exit": 1,
+    "row": "H14",
+    "row_observed": true,
+    "failed": 1,
+    "passed": 115,
+    "valid": true
+  },
+  {
+    "id": "A11",
+    "exit": 1,
+    "row": "H15",
+    "row_observed": true,
+    "failed": 1,
+    "passed": 115,
+    "valid": true
+  },
+  {
+    "id": "A12",
+    "exit": 1,
+    "row": "H16",
+    "row_observed": true,
+    "failed": 34,
+    "passed": 82,
+    "valid": true
+  },
+  {
+    "id": "A13",
+    "exit": 1,
+    "row": "H17",
+    "row_observed": true,
+    "failed": 1,
+    "passed": 115,
+    "valid": true
+  }
+]

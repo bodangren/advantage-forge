@@ -1,0 +1,66 @@
+# Closeout log: game_magic_defense_rebuild_20261029
+
+Date: 2026-12-05. Role: measure-closeout. Branch: game-md-views. Worktree: /home/daniebo/Desktop/forge-worktrees/md-views.
+
+## Pre-closeout state
+
+- Final acceptance: measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json, status pass, audited head 7e51f089953132ef2dcdf0ab114c85a35ad22eaa. The audited head equals the pre-closeout HEAD.
+- Phase 1 acceptance: phase-acceptance-p1-eb3ab812.json, status pass, audited head eb3ab812eaccd1b4cab137d02189c86a21ed6314.
+- Phase 2 acceptance: phase-acceptance-eb3ab812.json, status pass, audited head eb3ab812eaccd1b4cab137d02189c86a21ed6314.
+- Plan task lines: 56, all [x]. No [~], [ ], or [b] task line remains.
+
+## Plan records
+
+- The closeout-prep task line now cites its merge e6333d99 and its facts commit 55ab9d23 on the line. This answers final acceptance finding D2.
+- The plan gained the final acceptance result line with the result file and the audited head 7e51f089.
+- The plan gained the closeout task line with the closeout base 7e51f089, the archive commit 7195013c, the facts commit a2035aed, and the master merge d8202d16.
+
+## Archive and registry
+
+- The track moved from measure/tracks/ to measure/archive/game_magic_defense_rebuild_20261029/.
+- metadata.json reads status done, updated_at 2026-12-05, completed 2026-12-05, and actual_tasks 56.
+- The archived spec.md link to the old track reads ../../tracks/game_magic_defense_20260928/spec.md. The archive move broke the old relative path.
+- measure/tracks.md drops the active Magic Defense row. The archived row carries the metadata description.
+- The archived registry entry sits after the archived Paladin entry. The Workbooks card row and the map variants row stay.
+
+## Debt
+
+- measure/tech-debt.md gains TD-81 with all 17 finding ids of the Phase 2 acceptance. The closing prose line moved into the opening line to keep the file at 50 lines. Every master row stays.
+- The number TD-81 is free: the open rows end at TD-78 and the archive holds TD-80.
+
+## A9 check
+
+- The grep for measure/tracks/game_magic_defense_rebuild_20261029/ found no test or script that resolves the path. The six hits under tests/games/magic-defense/ are header comments. One hit in docs/game-magic-defense-3d.md names the pre-archive plan path in backticks. The run logs and JSON records name the path in their historical file lists. The repo holds no tests/_lib, so no track_dir_resolve helper exists.
+
+## Gates in the main checkout
+
+- ./measure/doctor.sh: exit 0. Output: 'Measure doctor found no structural errors.'
+- node measure/tools/generate.mjs --check: exit 0. Output: 'Measure facts are current (4 files).'
+- closeout checker: exit 0. Output: 'PASS: closeout checks passed'
+- role-gate --role closeout: exit 0. Output: 'PASS: closeout gate passed'
+
+## Commits
+
+- 13d66dcc: the plan lines for the final acceptance and the closeout (branch).
+- 7195013c: the archive move, the metadata, the registry change, debt TD-81, and the run files of this track (branch).
+- a2035aed: the regenerated facts (branch).
+- cd5ae3cf: the closeout manifest (branch).
+- d8202d16: the master merge.
+
+## Cleanup
+
+- The worktree holds the stray probe folder demo/measure/. It holds probe temp folders and a Vite dependency cache only. The closeout leaves it in place because the bulk delete rule names the orchestrator as its owner.
+- The orchestrator runs the worktree removal, the prune, and the branch deletion.
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: track review
+commits: 13d66dcc (plan lines), 7195013c (archive, metadata, registry, debt TD-81, run files), a2035aed (facts), cd5ae3cf (manifest), d8202d16 (master merge)
+tests_run: ./measure/doctor.sh exit 0; node measure/tools/generate.mjs --check exit 0; closeout checker exit 0 (PASS: closeout checks passed); role-gate --role closeout exit 0 (PASS: closeout gate passed); no test command ran because the closeout changes Measure records only
+files_changed: measure/archive/game_magic_defense_rebuild_20261029/ (plan.md, metadata.json, spec.md, automation-supervisor-closeout-manifest.json), measure/tracks.md, measure/tech-debt.md, measure/generated/status.md, measure/runs/game_magic_defense_rebuild_20261029/ (run files, closeout-d8202d16.json, closeout-d8202d16.log), tests/games/magic-defense/rules.test.ts (branch commit c01faa08)
+plan_updates: the closeout-prep line cites e6333d99 and 55ab9d23; the plan gained the final acceptance line with final-acceptance-7e51f089.json and 7e51f089; the plan gained the closeout line with 7e51f089, 7195013c, a2035aed, and d8202d16
+known_failures: none; the 17 Phase 2 Nits stay open as debt TD-81, and the monorepo handoff waits for its apk3d-port target under ADV-DELTA-PORT
+handoff: the track sits in measure/archive/game_magic_defense_rebuild_20261029/ with status done and completion date 2026-12-05. The master merge d8202d16 holds the archive, the registry move, debt TD-81, and the run files. The orchestrator removes the worktree /home/daniebo/Desktop/forge-worktrees/md-views, prunes it, and deletes the branch game-md-views. The stray demo/measure/ folder in the worktree holds probe temp folders and a Vite dependency cache only; the orchestrator owns the bulk delete.
+END_MEASURE_AGENT_RESULT

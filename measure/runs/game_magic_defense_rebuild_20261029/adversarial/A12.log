@@ -1,0 +1,1447 @@
+mutation: A12
+file: src/games/magic-defense/core/sim.ts
+required_row: H16
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -182,7 +182,7 @@
+       events.push({ type: 'waveCleared', wave: state.wave, enemies: copyEnemies() });
+       if (state.wave >= state.waveCount) {
+         state.phase = 'victory';
+-        state.round = null;
++        // Mutation: the card stays after the victory.
+         state.activeMissileId = null;
+         state.enemies = [];
+         events.push({ type: 'victory' });
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 33 failed) 656ms
+     × H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled 32ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 20ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 21ms
+     × H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 8ms
+     × H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 8ms
+     × H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts (14 tests | 1 failed) 112ms
+     × one word in a run of three castles: the free places stay free and the run ends in victory 22ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 34 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > the cases of the strategy, section 9 > one word in a run of three castles: the free places stay free and the run ends in victory
+AssertionError: expected { wordId: 'w-1', prompt: 'แมว', …(3) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "cat",
+      "wordId": "w-1",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "แมว",
+  "wordId": "w-1",
+}
+
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:84:29
+     82|     expect(sim.state.phase).toBe('victory');
+     83|     expect(missilesOf(sim)).toEqual([]);
+     84|     expect(sim.state.round).toBeNull();
+       |                             ^
+     85|     expect(sim.state.activeMissileId).toBeNull();
+     86|     expect(sim.state.targets.every((t) => t.solved)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled
+AssertionError: no card after the victory: expected { wordId: 'w-comes-near', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "comfort",
+      "wordId": "w-comfort",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "comes near",
+      "wordId": "w-comes-near",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "pets",
+      "wordId": "w-pets",
+    },
+  ],
+  "enemyId": "w3-l1-skeleton",
+  "prompt": "เข้ามาใกล้",
+  "wordId": "w-comes-near",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:167:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+AssertionError: no card after the victory: expected { wordId: 'w-comes-near', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "comfort",
+      "wordId": "w-comfort",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "comes near",
+      "wordId": "w-comes-near",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "pets",
+      "wordId": "w-pets",
+    },
+  ],
+  "enemyId": "w3-l1-skeleton",
+  "prompt": "เข้ามาใกล้",
+  "wordId": "w-comes-near",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:227:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+AssertionError: no card after the victory: expected { wordId: 'w-comfort', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "comfort",
+      "wordId": "w-comfort",
+    },
+    {
+      "blocked": true,
+      "index": 1,
+      "term": "feeling",
+      "wordId": "w-feeling",
+    },
+  ],
+  "enemyId": "w3-l1-skeleton",
+  "prompt": "ความสบายใจ",
+  "wordId": "w-comfort",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:485:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 2,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l2-mimic",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-soil', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "ดิน",
+  "wordId": "w-soil",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-seed', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "เมล็ด",
+  "wordId": "w-seed",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-harvest', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 2,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l2-mimic",
+  "prompt": "เก็บเกี่ยว",
+  "wordId": "w-harvest",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-garden', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "สวน",
+  "wordId": "w-garden",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-harvest', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "เก็บเกี่ยว",
+  "wordId": "w-harvest",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-soil', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "ดิน",
+  "wordId": "w-soil",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-seed', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "เมล็ด",
+  "wordId": "w-seed",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-soil', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "ดิน",
+  "wordId": "w-soil",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-seed', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "เมล็ด",
+  "wordId": "w-seed",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-soil', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "ดิน",
+  "wordId": "w-soil",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-seed', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 2,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l2-mimic",
+  "prompt": "เมล็ด",
+  "wordId": "w-seed",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-garden', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "สวน",
+  "wordId": "w-garden",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-harvest', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "เก็บเกี่ยว",
+  "wordId": "w-harvest",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-seed', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "เมล็ด",
+  "wordId": "w-seed",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-soil', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "ดิน",
+  "wordId": "w-soil",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-garden', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "garden",
+      "wordId": "w-garden",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "สวน",
+  "wordId": "w-garden",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-seed', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 2,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l2-mimic",
+  "prompt": "เมล็ด",
+  "wordId": "w-seed",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-soil', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 2,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "water",
+      "wordId": "w-water",
+    },
+  ],
+  "enemyId": "w1-l2-mimic",
+  "prompt": "ดิน",
+  "wordId": "w-soil",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-soil', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "ดิน",
+  "wordId": "w-soil",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-harvest', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 0,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "harvest",
+      "wordId": "w-harvest",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "seed",
+      "wordId": "w-seed",
+    },
+    {
+      "blocked": false,
+      "index": 2,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+  ],
+  "enemyId": "w1-l0-mimic",
+  "prompt": "เก็บเกี่ยว",
+  "wordId": "w-harvest",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/34]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: no card after the victory: expected { wordId: 'w-water', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "castle": 1,
+  "choices": [
+    {
+      "blocked": false,
+      "index": 0,
+      "term": "water",
+      "wordId": "w-water",
+    },
+    {
+      "blocked": false,
+      "index": 1,
+      "term": "soil",
+      "wordId": "w-soil",
+    },
+  ],
+  "enemyId": "w1-l1-skeleton",
+  "prompt": "น้ำ",
+  "wordId": "w-water",
+}
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:134:50
+    132|     expect(list, 'no held missile after the victory').toEqual([]);
+    133|     expect(s.activeMissileId, 'no active missile after the victory').t…
+    134|     expect(s.round, 'no card after the victory').toBeNull();
+       |                                                  ^
+    135|     return;
+    136|   }
+ ❯ tests/games/magic-defense/rules.test.ts:590:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/34]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  34 failed | 82 passed (116)
+   Start at  13:29:52
+   Duration  4.97s (transform 1.22s, setup 0ms, import 2.64s, tests 1.04s, environment 1ms)
+

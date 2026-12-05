@@ -1,0 +1,139 @@
+mutation: M10
+file: src/games/magic-defense/core/sim.ts
+required_row: H8
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -145,7 +145,7 @@
+     const base = { type: 'cast', choice: choice.index, wordId: choice.wordId, correct, castle: round.castle, enemyId: round.enemyId, correctText: word.term } as const;
+ 
+     if (!correct) {
+-      choice.blocked = true;
++      choice.blocked = false;
+       state.streak = 0;
+       events.push({ ...base, streak: 0 });
+       state.castles[round.castle] = Math.max(0, state.castles[round.castle]! - 1);
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-green-r3
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 5 failed) 1330ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 12ms
+     × H8 (ASM-3): the right word never shuts, so every meaning can be broken 2ms
+     × H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word 2ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 276ms
+     × H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words 2ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 1 failed) 68ms
+     × H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/driver.test.ts:171:79
+    169|     expect(again.round.wordId).toBe(round.wordId);
+    170|     expect(again.round.wordId).toBe(active(h.sim).wordId);
+    171|     expect(again.round.choices.find((c) => c.index === wrong.index)!.b…
+       |                                                                               ^
+    172|   });
+    173|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/rules.test.ts:328:79
+    326|     expect(active(sim), 'the same missile stays above its standing cas…
+    327|     expect(heldCopy(sim), 'no held missile changes').toEqual(held);
+    328|     expect(sim.state.round!.choices.find((c) => c.index === choice)!.b…
+       |                                                                               ^
+    329|     expect(types(sim.dispatch({ type: 'cast', choice }))).toEqual(['re…
+    330|     expect(sim.state.targets.find((t) => t.id === hit.wordId)).toMatch…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): the right word never shuts, so every meaning can be broken
+Error: the row did not shut every wrong word in 6 casts
+ ❯ tests/games/magic-defense/rules.test.ts:349:38
+    347|     let wrongCasts = 0;
+    348|     while (hasWrong(sim)) {
+    349|       if (wrongCasts >= limit) throw new Error(`the row did not shut e…
+       |                                      ^
+    350|       castWrong(sim);
+    351|       wrongCasts += 1;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word
+AssertionError: the shut word stays shut: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/rules.test.ts:380:109
+    378|       expect(missilesOf(sim).some((m) => m.castle === hit.castle), 'th…
+    379|       expect(ofType(events, 'missileThrown').some((e) => e.missile.wor…
+    380|       expect(sim.state.round!.choices.find((c) => c.index === choice)!…
+       |                                                                                                             ^
+    381|       expect(types(sim.dispatch({ type: 'cast', choice }))).toEqual(['…
+    382|       expectThrown(before, events, sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+Error: the run did not end in 400 steps
+ ❯ tests/games/magic-defense/rules.test.ts:473:27
+    471|     let fallen = 0;
+    472|     for (let i = 0; sim.state.phase === 'playing'; i++) {
+    473|       if (i >= 400) throw new Error('the run did not end in 400 steps'…
+       |                           ^
+    474|       const before = heldCopy(sim);
+    475|       const events = hasWrong(sim) ? castWrong(sim) : castRight(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/games/magic-defense/rules.test.ts:501:18
+    499|     const activeId = sim.state.activeMissileId;
+    500|     const shut = sim.state.round!.choices.filter((c) => c.blocked).map…
+    501|     expect(shut).toHaveLength(1);
+       |                  ^
+    502|     const events = sim.dispatch({ type: 'storm' });
+    503|     expect(types(events)).toEqual(['stormCast', 'roundShown']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  6 failed | 96 passed (102)
+   Start at  12:13:42
+   Duration  6.80s (transform 2.72s, setup 0ms, import 4.17s, tests 1.58s, environment 1ms)
+
+
+exit_code: 1
+required_row_observed: True

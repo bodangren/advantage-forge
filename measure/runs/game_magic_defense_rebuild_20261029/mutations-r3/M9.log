@@ -1,0 +1,277 @@
+mutation: M9
+file: src/games/magic-defense/core/sim.ts
+required_row: H8
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -146,6 +146,7 @@
+ 
+     if (!correct) {
+       choice.blocked = true;
++      state.missiles = state.missiles.filter((m) => m.wordId !== word.id);
+       state.streak = 0;
+       events.push({ ...base, streak: 0 });
+       state.castles[round.castle] = Math.max(0, state.castles[round.castle]! - 1);
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-green-r3
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 36 failed) 779ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 18ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 2ms
+     × H8 (ASM-3): the right word never shuts, so every meaning can be broken 1ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 2ms
+     × H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words 4ms
+     × H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H11: the evidence counts the casts of a word only while it is active 1ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 1 failed) 69ms
+     × H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word 10ms
+ ❯ tests/games/magic-defense/replay.test.ts (5 tests | 2 failed) 50ms
+     × H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed 10ms
+     × the recorder replays the commands to the same snapshot 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 39 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word
+AssertionError: activeMissileId m-3 names a held missile: expected undefined to be defined
+ ❯ active tests/games/magic-defense/helpers.ts:103:73
+    101|   expect(typeof id, 'state.activeMissileId names the active missile').…
+    102|   const missile = list.find((m) => m.id === id);
+    103|   expect(missile, `activeMissileId ${String(id)} names a held missile`…
+       |                                                                         ^
+    104|   return missile!;
+    105| }
+ ❯ tests/games/magic-defense/driver.test.ts:170:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/39]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed
+AssertionError: the mix has a storm: expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/replay.test.ts:51:73
+     49|     expect(ofType(a.events, 'rejected').length, 'the mix has rejected …
+     50|     expect(ofType(a.events, 'castleHit').length, 'the mix has wrong ca…
+     51|     expect(ofType(a.events, 'stormCast').length, 'the mix has a storm'…
+       |                                                                         ^
+     52|     expect(ofType(a.events, 'missileThrown').length, 'the run throws h…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/39]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > the recorder replays the commands to the same snapshot
+AssertionError: expected 8 to be greater than 10
+ ❯ tests/games/magic-defense/replay.test.ts:69:33
+     67|       rec.tick();
+     68|     }
+     69|     expect(rec.commands.length).toBeGreaterThan(10);
+       |                                 ^
+     70|     const replayed = rec.replay((s) => createMagicDefense(STORY, { see…
+     71|     expect(replayed).toEqual(rec.snapshot());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/games/magic-defense/rules.test.ts:222:83
+    220|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    221|         if (i >= 400) throw new Error(`seed ${seed}: the run did not e…
+    222|         expect(missilesOf(sim).filter((m) => m.id === sim.state.active…
+       |                                                                                   ^
+    223|         expectHeld(sim);
+    224|         if (chaos.next() < 0.3 && hasWrong(sim)) castWrong(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: activeMissileId m-2 names a held missile: expected undefined to be defined
+ ❯ active tests/games/magic-defense/helpers.ts:103:73
+    101|   expect(typeof id, 'state.activeMissileId names the active missile').…
+    102|   const missile = list.find((m) => m.id === id);
+    103|   expect(missile, `activeMissileId ${String(id)} names a held missile`…
+       |                                                                         ^
+    104|   return missile!;
+    105| }
+ ❯ tests/games/magic-defense/rules.test.ts:326:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): the right word never shuts, so every meaning can be broken
+AssertionError: activeMissileId m-2 names a held missile: expected undefined to be defined
+ ❯ active tests/games/magic-defense/helpers.ts:103:73
+    101|   expect(typeof id, 'state.activeMissileId names the active missile').…
+    102|   const missile = list.find((m) => m.id === id);
+    103|   expect(missile, `activeMissileId ${String(id)} names a held missile`…
+       |                                                                         ^
+    104|   return missile!;
+    105| }
+ ❯ tests/games/magic-defense/rules.test.ts:353:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:485:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words
+AssertionError: expected [ 'stormCast', 'missileThrown', …(1) ] to deeply equal [ 'stormCast', 'roundShown' ]
+
+- Expected
++ Received
+
+  [
+    "stormCast",
++   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:503:27
+    501|     expect(shut).toHaveLength(1);
+    502|     const events = sim.dispatch({ type: 'storm' });
+    503|     expect(types(events)).toEqual(['stormCast', 'roundShown']);
+       |                           ^
+    504|     expect(sim.state.mana).toBe(0);
+    505|     expect(sim.state.castles.every((h) => h === TUNING.castleHealth)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:584:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:584:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/39]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > H11: the evidence counts the casts of a word only while it is active
+AssertionError: activeMissileId m-3 names a held missile: expected undefined to be defined
+ ❯ active tests/games/magic-defense/helpers.ts:103:73
+    101|   expect(typeof id, 'state.activeMissileId names the active missile').…
+    102|   const missile = list.find((m) => m.id === id);
+    103|   expect(missile, `activeMissileId ${String(id)} names a held missile`…
+       |                                                                         ^
+    104|   return missile!;
+    105| }
+ ❯ tests/games/magic-defense/rules.test.ts:656:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/39]⎯
+
+
+ Test Files  3 failed | 2 passed (5)
+      Tests  39 failed | 63 passed (102)
+   Start at  12:13:36
+   Duration  5.63s (transform 2.06s, setup 0ms, import 3.43s, tests 1.06s, environment 1ms)
+
+
+exit_code: 1
+required_row_observed: True

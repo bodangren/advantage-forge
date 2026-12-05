@@ -1,0 +1,501 @@
+mutation: A4
+file: src/games/magic-defense/core/sim.ts
+required_row: H6
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -100,7 +100,7 @@
+     for (let castle = 0; castle < castleCount; castle++) {
+       if (state.castles[castle]! <= 0 || state.missiles.some((m) => m.castle === castle)) continue;
+       const word = unheldWord();
+-      if (word) throwMissile(word, castle, events);
++      if (word) throwMissile(word, (castle + 1) % castleCount, events);
+     }
+   };
+ 
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 41 failed) 308ms
+     × H1: start shows the first formation, one held missile per standing castle, and the first card, once 20ms
+     × H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled 7ms
+     × H2: a held missile keeps its castle, meaning, word, and thrower until an answer 9ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 13ms
+     × H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle 2ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 2ms
+     × H17: the castle that takes the place of a fallen castle comes from a fixed seeded order 4ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 2ms
+     × H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words 2ms
+     × H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle 2ms
+     × H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle 2ms
+     × H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts (14 tests | 4 failed) 102ms
+     × two words with the same term: the card shows one word of each term and one cast solves one word 12ms
+     × every castle falls twice in one run 11ms
+     × a storm at full mana mends a fallen castle and keeps the other missiles and the shut words 4ms
+     × H17: the place of a fallen castle depends on the seed and the fallen castle, not on the number of casts 2ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 2 failed) 69ms
+     × H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm 14ms
+     × H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 47 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm
+AssertionError: expected [ 'cast', 'castleHit', …(8) ] to deeply equal [ 'cast', 'castleHit', …(9) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,10 @@
+  [
+    "cast",
+    "castleHit",
+    "missileThrown",
+    "rejected",
+-   "rest",
+    "roundShown",
+    "scored",
+    "stormCast",
+    "victory",
+    "waveAppeared",
+
+ ❯ tests/games/magic-defense/driver.test.ts:182:30
+    180|       for (const e of events) seen.add(e.type);
+    181|     });
+    182|     expect([...seen].sort()).toEqual([...MAGIC_DEFENSE_EVENT_TYPES].so…
+       |                              ^
+    183|   });
+    184|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/47]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower
+AssertionError: the mix emits rest: expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/driver.test.ts:204:52
+    202|       if (type === 'rejected' || type === 'roundShown') continue;
+    203|       const made = perType.get(type) ?? [];
+    204|       expect(made.length, `the mix emits ${type}`).toBeGreaterThan(0);
+       |                                                    ^
+    205|       expect(made.every((n) => n > 0), `every ${type} event makes a re…
+    206|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > the cases of the strategy, section 9 > two words with the same term: the card shows one word of each term and one cast solves one word
+AssertionError: FR-1: at most one missile per castle: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:138:91
+    136|   }
+    137|   expect(new Set(list.map((m) => m.id)).size, 'the missile ids are uni…
+    138|   expect(new Set(list.map((m) => m.castle)).size, 'FR-1: at most one m…
+       |                                                                                           ^
+    139|   expect(new Set(list.map((m) => m.wordId)).size, 'FR-1: one missile p…
+    140|   for (const m of list) {
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:118:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > the cases of the strategy, section 9 > every castle falls twice in one run
+AssertionError: FR-1: castle 0 under missile m-7 is standing: expected 0 to be greater than 0
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:141:95
+    139|   expect(new Set(list.map((m) => m.wordId)).size, 'FR-1: one missile p…
+    140|   for (const m of list) {
+    141|     expect(s.castles[m.castle], `FR-1: castle ${m.castle} under missil…
+       |                                                                                               ^
+    142|     const word = s.targets.find((t) => t.id === m.wordId);
+    143|     expect(word, `missile ${m.id} holds a word of the run`).toBeDefine…
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:145:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > the cases of the strategy, section 9 > a storm at full mana mends a fallen castle and keeps the other missiles and the shut words
+AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
++   2,
+  ]
+
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:174:74
+    172|     expect(sim.state.mana).toBe(0);
+    173|     expect(sim.state.castles.every((h) => h === TUNING.castleHealth)).…
+    174|     expect(ofType(events, 'missileThrown').map((e) => e.missile.castle…
+       |                                                                          ^
+    175|     for (const m of before) expect(missilesOf(sim), `missile ${m.id} s…
+    176|     expect(sim.state.activeMissileId).toBe(activeId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > determinism > H17: the place of a fallen castle depends on the seed and the fallen castle, not on the number of casts
+AssertionError: seed 1: the place of the fallen castle does not move with the cast count: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:328:106
+    326|         return now.castle;
+    327|       };
+    328|       expect(place(1), `seed ${seed}: the place of the fallen castle d…
+       |                                                                                                          ^
+    329|     }
+    330|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1: start shows the first formation, one held missile per standing castle, and the first card, once
+AssertionError: expected [ 'waveAppeared', …(3) ] to deeply equal [ 'waveAppeared', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "waveAppeared",
+    "missileThrown",
+    "missileThrown",
+-   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:141:29
+    139|       expect(sim.state.waveSize, 'pip-is-brave wave 1 has more words t…
+    140|       const events = sim.dispatch({ type: 'start' });
+    141|       expect(types(events)).toEqual(['waveAppeared', ...thrownTimes(ca…
+       |                             ^
+    142|       expect(ofType(events, 'waveAppeared')[0]).toMatchObject({ wave: …
+    143|       expect(ofType(events, 'waveAppeared')[0]!.enemies).toHaveLength(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:161:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H2: a held missile keeps its castle, meaning, word, and thrower until an answer
+AssertionError: expected [ { id: 'm-7', …(4) }, …(2) ] to deeply equal [ { id: 'm-7', …(4) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -11,6 +11,13 @@
+      "enemyId": "w2-l2-skeleton",
+      "id": "m-8",
+      "prompt": "กล้าหาญ",
+      "wordId": "w-brave",
+    },
++   {
++     "castle": 2,
++     "enemyId": "w2-l2-skeleton",
++     "id": "m-9",
++     "prompt": "ลูกสุนัข",
++     "wordId": "w-puppy",
++   },
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:212:29
+    210|     const before = structuredClone(missilesOf(sim));
+    211|     expect(types(sim.dispatch({ type: 'storm' }))[0]).toBe('stormCast'…
+    212|     expect(missilesOf(sim)).toEqual(before);
+       |                             ^
+    213|   });
+    214|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+AssertionError: FR-1: at most one missile per castle: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:138:91
+    136|   }
+    137|   expect(new Set(list.map((m) => m.id)).size, 'the missile ids are uni…
+    138|   expect(new Set(list.map((m) => m.castle)).size, 'FR-1: at most one m…
+       |                                                                                           ^
+    139|   expect(new Set(list.map((m) => m.wordId)).size, 'FR-1: one missile p…
+    140|   for (const m of list) {
+ ❯ tests/games/magic-defense/rules.test.ts:223:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle
+AssertionError: a missile takes the free place above the same castle: expected undefined to be defined
+ ❯ tests/games/magic-defense/rules.test.ts:274:78
+    272|       expect(list.some((m) => m.id === hit.id || m.wordId === hit.word…
+    273|       const placed = list.find((m) => m.castle === hit.castle);
+    274|       expect(placed, 'a missile takes the free place above the same ca…
+       |                                                                              ^
+    275|       expect(placed!.wordId, 'ASM-4: the next unheld word of the wave'…
+    276|       expect(placed!.prompt).toBe(next!.translation);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:332:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H17: the castle that takes the place of a fallen castle comes from a fixed seeded order
+AssertionError: every standing castle holds a missile before the fall: expected [ +0, 1 ] to deeply equal [ +0, 1, 2 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    1,
+-   2,
+  ]
+
+ ❯ fall tests/games/magic-defense/rules.test.ts:398:9
+    396|         byCastle(missilesOf(sim)).map((m) => m.castle),
+    397|         'every standing castle holds a missile before the fall',
+    398|       ).toEqual(standing);
+       |         ^
+    399|       const before = heldCopy(sim);
+    400|       sim.state.castles[missile.castle] = 1;
+ ❯ scenario tests/games/magic-defense/rules.test.ts:427:20
+ ❯ tests/games/magic-defense/rules.test.ts:441:55
+ ❯ tests/games/magic-defense/rules.test.ts:441:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:485:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words
+AssertionError: expected [ 'stormCast', 'missileThrown', …(1) ] to deeply equal [ 'stormCast', 'roundShown' ]
+
+- Expected
++ Received
+
+  [
+    "stormCast",
++   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:503:27
+    501|     expect(shut).toHaveLength(1);
+    502|     const events = sim.dispatch({ type: 'storm' });
+    503|     expect(types(events)).toEqual(['stormCast', 'roundShown']);
+       |                           ^
+    504|     expect(sim.state.mana).toBe(0);
+    505|     expect(sim.state.castles.every((h) => h === TUNING.castleHealth)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle
+AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
++   2,
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:531:76
+    529|       expect(sim.state.activeMissileId).toBe(activeId);
+    530|       expect(sim.state.round!.choices.filter((c) => c.blocked).map((c)…
+    531|       expect(ofType(events, 'missileThrown').map((e) => e.missile.cast…
+       |                                                                            ^
+    532|       expectThrown(before, events, sim);
+    533|       expectHeld(sim, { full: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle
+AssertionError: expected [ 'cast', 'scored', …(5) ] to deeply equal [ 'cast', 'scored', …(6) ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,7 @@
+    "scored",
+    "waveCleared",
+    "waveAppeared",
+    "missileThrown",
+    "missileThrown",
+-   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:558:25
+    556|     const next = sim.state.waveSize;
+    557|     expect(next, 'pip-is-brave wave 2 has at least as many words as ca…
+    558|     expect(types(last)).toEqual(['cast', 'scored', 'waveCleared', 'wav…
+       |                         ^
+    559|     expect(ofType(last, 'waveCleared')[0]!.enemies.map((e) => e.id)).t…
+    560|     expect(sim.state.wave).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:576:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/47]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:576:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/47]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  47 failed | 69 passed (116)
+   Start at  13:29:04
+   Duration  4.65s (transform 1.07s, setup 0ms, import 2.50s, tests 658ms, environment 1ms)
+

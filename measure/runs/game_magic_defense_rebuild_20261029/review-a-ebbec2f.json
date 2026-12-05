@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness (report only)",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "P1: Rules core",
+  "phase_base_sha": "0c5e7ea2",
+  "role_base_sha": "ebbec2f3",
+  "audited_head": "ebbec2f3",
+  "audited_head_sha": "ebbec2f3",
+  "model": "deepseek/deepseek-flash#high",
+  "status": "pass",
+  "summary": "Review A round 2 passes. RA-MD-1 and RA-MD-2 are closed. The delta 63fea8c..ebbec2f3 changes two files on the track paths: tests/games/magic-defense/rules.test.ts (+88, -1) and measure/tracks/game_magic_defense_rebuild_20261029/plan.md (+52). No file of src/games/magic-defense/ changed after 2645b063. The new row H17 constrains the replacement castle to one fixed order per seed over 30 seeds with two falls each. A core with a constant castle order fails the row, because the order must depend on the seed. The mutation run that made the order constant exited 1 and failed H17. The H8 loop now returns after 50 wrong casts with a message. The worst case of the correct core is 3 wrong choices, so the bound cannot fail a correct core. The M10 mutant exits 1 in 2 ms with the stated message; the clean control exits 0. The plan claims match jr-green-01998be4.log and the mutation records. No mutation run used a -t scope.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "NB-MD-1 (low, owner Red, next round): the literal limit 50 of the H8 loop at tests/games/magic-defense/rules.test.ts:331 is not derived from the number of choices. The correct core can reach 2 wrong casts, because TUNING.choices gives one right choice and 2 wrong choices, and the card cache keeps the blocked flags per wordId. A tuning change that raises TUNING.choices above 51 makes the row fail falsely. Bind the limit to round.choices.length + a margin.",
+    "NB-MD-2 (low, owner Red, next round): two earlier loops still have no bound: tests/games/magic-defense/rules.test.ts:522 and :607 run `while (sim.state.phase === 'playing') castRight(sim)`. Both are pre-existing lines, unchanged at 63fea8c, and no recorded mutant M1 to M17 hung on them. They hold the same hang hazard class as RA-MD-2.",
+    "NB-MD-3 (low, owner Red, next round): H17 compares `JSON.stringify(fits)` between seeds, not a canonical derived order. A correct core could fail in principle if all 30 seeds produced the same set of fitting orders while the observed mapping varied. Derive one order per seed, for example the first fit, and compare that value.",
+    "NB-MD-4 (informational, no owner): H17 accepts any fixed permutation per seed. It does not pin the seed-to-order mapping. The accepted rule (spec.md FR-3, plan.md line 125) fixes only that the order is fixed and seeded, so this is a limit of the rule, not a test gap.",
+    "NB-MD-5 (informational, no owner): the H17 row was never red against the unmodified core, because the core already met the rule and no source change was needed. The red evidence is the constant-order mutation run. The plan records this fact, so the evidence chain is honest."
+  ],
+  "evidence": [
+    "HEAD equals ebbec2f3. The delta 63fea8c..ebbec2f3 on the track paths changed only tests/games/magic-defense/rules.test.ts (+88/-1) and measure/tracks/game_magic_defense_rebuild_20261029/plan.md (+52).",
+    "git log 2645b063..ebbec2f3 -- src/games/magic-defense/ returned no commit. No production source changed in this round.",
+    "The delta commits on the track paths: 8b1fb6e0 (Red tests), 7026b6cb (Red plan evidence), 01998be4 (Green plan evidence).",
+    "RA-MD-1 closed: the new row at tests/games/magic-defense/rules.test.ts:369 makes the active castle fall over 30 seeds with two falls each and a storm between the falls. It asserts at :431 `fits.length > 0` against `order.find((c) => c !== o.fallen) === o.taken`, which is the accepted rule of src/games/magic-defense/core/sim.ts:55 (seeded shuffle of the castle list) and :159-160 (the first standing castle in that order takes the place).",
+    "RA-MD-1 teeth: measure/runs/game_magic_defense_rebuild_20261029/jr-green-01998be4.log:21 records the mutation that replaced the seeded shuffle with the sorted list: exit 1, 1 failed, 101 passed, H17 failed because the replacement castle did not depend on the seed. The observed mapping was `0->1 1->0 2->0` (plan.md:142). A per-fall re-shuffle fails the per-seed consistency check with probability 1 - 2^-30.",
+    "RA-MD-2 closed: the H8 loop at tests/games/magic-defense/rules.test.ts:330 counts the wrong casts and throws `the row did not shut every wrong word in 50 casts` at 50 (line 331). The diff adds only the counter and the throw. No assertion of the row is removed or loosened.",
+    "The bound cannot fail a correct core: content.ts:66 roundOf makes choiceCount choices (TUNING.choices = 3 at sim.ts:26), one is right, and the card cache at sim.ts:109-116 keeps the blocked flags per wordId, so 2 wrong choices shut every wrong word. The margin is 50 against 2.",
+    "A4 check of the new row: `obs.every` on an empty list would pass vacuously and make all 6 orders fit. The guard `expect(obs).toHaveLength(2)` at :428 stops that case. `expect(taken.size).toBe(TUNING.castles)` at :440 stops a row that saw no fall on some castle. `expect(displaced).toBeDefined()` stops the undefined read before `displaced!`.",
+    "A3 check: the delta holds no count assertion that parses bare digits. A5 check: every plan.md claim matches its log: M10 exit 1, 6 failed and 96 passed, H8 failed in 2 ms with the stated message, not timeout 124 (jr-green-01998be4.log:20); constant-order mutation exit 1, 1 failed and 101 passed (line 21); clean gate exit 0, 5 files and 102 tests (line 26); type check exit 2, 31 total, 0 owned (line 28).",
+    "No -t scope hides a gap: grep of ` -t ` over measure/runs/game_magic_defense_rebuild_20261029/*.log, *.sh and *.py returned no match. The mutation runs use the full suite `vitest run tests/games/magic-defense --maxWorkers=1` or the probe config (mid-red-7026b6cb.log:112-116, jr-green-01998be4.log:33).",
+    "The probe control holds: mid-red-7026b6cb.log:113 records the mutant run as exit 1, 1 failed and 101 passed, duration 5.91 s; line 117 records the real suite as exit 0, 5 files and 102 tests. No run waited for the build lock.",
+    "Item 6: no src/games/magic-defense/ file changed after 2645b063, so there is no source delta to audit.",
+    "Remaining unbounded loops at tests/games/magic-defense/rules.test.ts:522 and :607 existed at 63fea8c (old lines 435 and 520) and are not part of this delta."
+  ],
+  "commands": [
+    "git rev-parse --short=8 HEAD",
+    "git diff --stat 63fea8c..ebbec2f3 -- tests/games/magic-defense/ src/games/magic-defense/ measure/tracks/game_magic_defense_rebuild_20261029/",
+    "git log --oneline 63fea8c..ebbec2f3",
+    "git log --oneline 2645b063..ebbec2f3 -- src/games/magic-defense/",
+    "git show 8b1fb6e0 -- tests/games/magic-defense/rules.test.ts",
+    "git show 01998be4 -- measure/tracks/game_magic_defense_rebuild_20261029/plan.md",
+    "git show 63fea8c:tests/games/magic-defense/rules.test.ts | grep -n \"while (sim.state.phase === 'playing')\"",
+    "grep -rn \"while (\\|for (;;\" tests/games/magic-defense/",
+    "grep -rn -- \" -t \" measure/runs/game_magic_defense_rebuild_20261029/*.log measure/runs/game_magic_defense_rebuild_20261029/*.sh measure/runs/game_magic_defense_rebuild_20261029/*.py",
+    "sed -n '1,40p' measure/runs/game_magic_defense_rebuild_20261029/mid-red-7026b6cb.log",
+    "tail -25 measure/runs/game_magic_defense_rebuild_20261029/jr-green-01998be4.log"
+  ],
+  "changed_files": [
+    "tests/games/magic-defense/rules.test.ts",
+    "measure/tracks/game_magic_defense_rebuild_20261029/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "deviations": [
+    "No test, type check, or build ran in this role. The gates ran; this role read the logs and the diff.",
+    "The instruction to construct a missing-deliverable fixture for A4 applies to marker and deliverable checks. The delta holds no such check. The A4 review covers the new row's vacuous-pass paths by reading the code.",
+    "Review B does not apply for this phase."
+  ],
+  "handoff": "Pass. RA-MD-1 and RA-MD-2 are closed with mutation evidence. Four nonblocking notes go to Red for the next round: bind the H8 limit to the choice count, bound the two `while (phase === 'playing')` loops at lines 522 and 607, compare a derived order in H17 instead of the fit-set JSON, and keep the H17 mapping limit in mind. No question for the owner. If the orchestrator wants the two pre-existing unbounded loops fixed before the phase closes, the default is to defer them to the next round as a Red task.",
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

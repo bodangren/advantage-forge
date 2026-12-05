@@ -1,0 +1,8 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: in_progress
+track: game_magic_defense_rebuild_20261029
+phase: P1 "Phase 1: Rules core"
+role_base_sha: bc75ba0ab2b0a916e8838c734feb98f4d3d37e7d
+note: provisional block; the role writes the type-check baseline and the strategy next.
+END_MEASURE_AGENT_RESULT

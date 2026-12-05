@@ -1,0 +1,31 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green, plan-evidence round 4
+track: game_magic_defense_rebuild_20261029
+phase: P1 — Rules core
+role_base_sha: 8793db90ee2067cfd126868a40ed09e3c2730f3d
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+models:
+  Red r1: claude-code/claude-opus-5-5[1m]#high
+  Red r2 and r3: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+  Green r1: openai/gpt-6.1-sol#high
+  Green r2, r3, and r4: openai/gpt-6-luna#high
+  Coder: none
+gate_run:
+  command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+  exit_code: 0
+  output:
+    Test Files  6 passed (6)
+    Tests  116 passed (116)
+  hold_code_retry: none
+plan_commit: 86b7157c790fefa08c37c89eb0f2600009fdeaf7
+final_green_head: 86b7157c790fefa08c37c89eb0f2600009fdeaf7
+production_source_changed: none
+implementation_owned_test_changed: none
+committed_red_test_changed: none
+plan_evidence: Added the Phase 1 closing evidence block. Historical gate counts remain unchanged.
+closed_items_recorded: RA-MD-1 and RA-MD-2 by 8b1fb6e0; NB-MD-1 and NB-MD-2 by ba47b241; ADV-MD-1 and ADV-MD-3 by 9b015077.
+open_items_carried_to_phase_2: RA-MD-3, RA-MD-4, RA-MD-5, NB-MD-3, NB-MD-4, NB-MD-5, NB-1, NB-2/ADV-MD-2, ADV-MD-4, with owners recorded in plan.md.
+new_test_file_from_red: tests/games/magic-defense/rules.adversarial.test.ts (commit 9b015077; not changed in this role)
+new_files_added_by_this_role: none committed; this log is uncommitted evidence.
+handoff: Phase 1 closing evidence is ready for phase acceptance. The adversarial Red commit is inside phase_base_sha..HEAD. No task status changed. No doctor gate ran in this plan-evidence-only round.
+END_MEASURE_AGENT_RESULT

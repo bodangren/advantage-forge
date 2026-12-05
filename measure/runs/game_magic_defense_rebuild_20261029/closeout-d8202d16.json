@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Closeout passes at the master merge d8202d16. The track sits in measure/archive/game_magic_defense_rebuild_20261029/ with metadata status done and the completion date 2026-12-05. The plan holds 56 task lines, all [x] with a commit SHA. The registry entry sits in Archived Tracks with the metadata description. The final acceptance passed at 7e51f089, which equals the pre-closeout HEAD. The 17 Phase 2 Nits are recorded as debt TD-81. The doctor exits 0, and the closeout checker prints PASS.",
+  "role": "closeout",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "track review",
+  "baseline_sha": "7e51f089953132ef2dcdf0ab114c85a35ad22eaa",
+  "role_base_sha": "7e51f089953132ef2dcdf0ab114c85a35ad22eaa",
+  "audited_head_sha": "7e51f089953132ef2dcdf0ab114c85a35ad22eaa",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Final acceptance: measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json, status pass, audited head 7e51f089953132ef2dcdf0ab114c85a35ad22eaa, blocking_findings empty, route kimi-code-plan-cn/k3.1-pro#high",
+    "Phase 1 acceptance: measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-p1-eb3ab812.json, status pass, audited head eb3ab812eaccd1b4cab137d02189c86a21ed6314",
+    "Phase 2 acceptance: measure/runs/game_magic_defense_rebuild_20261029/phase-acceptance-eb3ab812.json, status pass, audited head eb3ab812eaccd1b4cab137d02189c86a21ed6314",
+    "The closeout plan check reports 0 feedback: measure/archive/game_magic_defense_rebuild_20261029/plan.md holds 56 task lines, all [x], and no [~], [ ], or [b] task line",
+    "The archived metadata reads status done, completed 2026-12-05, and actual_tasks 56",
+    "The archived registry entry carries the metadata description in measure/tracks.md",
+    "Debt TD-81 in measure/tech-debt.md holds all 17 finding ids of the Phase 2 acceptance",
+    "The closeout manifest is measure/archive/game_magic_defense_rebuild_20261029/automation-supervisor-closeout-manifest.json"
+  ],
+  "commands": [
+    "./measure/generate.sh: 'Generated 4 Measure facts'; measure/generated/status.md changed and was committed in a2035aed on the branch and in the merge d8202d16",
+    "node measure/tools/generate.mjs --check: 'Measure facts are current (4 files)'; exit 0",
+    "./measure/doctor.sh in the main checkout: exit 0; 'Measure doctor found no structural errors.'",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/advantage-forge --track game_magic_defense_rebuild_20261029: 'PASS: closeout checks passed'; exit 0",
+    "MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/advantage-forge --role closeout --track game_magic_defense_rebuild_20261029 --result-file measure/runs/game_magic_defense_rebuild_20261029/closeout-d8202d16.json --log-file measure/runs/game_magic_defense_rebuild_20261029/closeout-d8202d16.log: 'PASS: closeout gate passed'; exit 0"
+  ],
+  "changed_files": [
+    "measure/archive/game_magic_defense_rebuild_20261029/plan.md",
+    "measure/archive/game_magic_defense_rebuild_20261029/metadata.json",
+    "measure/archive/game_magic_defense_rebuild_20261029/spec.md",
+    "measure/archive/game_magic_defense_rebuild_20261029/automation-supervisor-closeout-manifest.json",
+    "measure/tracks.md",
+    "measure/tech-debt.md",
+    "measure/generated/status.md",
+    "measure/runs/game_magic_defense_rebuild_20261029/",
+    "tests/games/magic-defense/rules.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+}

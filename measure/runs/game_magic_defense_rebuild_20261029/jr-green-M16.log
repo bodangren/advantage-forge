@@ -1,0 +1,99 @@
+mutation: M16
+file: src/games/magic-defense/view/driver.ts
+required_row: H14
+--- src/games/magic-defense/view/driver.ts (clean)
++++ src/games/magic-defense/view/driver.ts (mutated)
+@@ -159,11 +159,6 @@
+         await p.spawnWave(ev.wave, ev.waveCount, list);
+         break;
+       }
+-      case 'missileThrown': {
+-        const enemy = this.enemies.get(ev.missile.enemyId);
+-        if (enemy) await p.throwMissile(ev.missile, enemy);
+-        break;
+-      }
+       case 'roundShown':
+         // The round is shown by `showInput` once the events are played.
+         break;
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 5 failed) 71ms
+     × H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word 28ms
+     × H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word 10ms
+     × H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word 13ms
+     × H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word 2ms
+     × H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word
+AssertionError: one throwMissile call per story word: expected [] to have a length of 5 but got +0
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/games/magic-defense/driver.test.ts:149:62
+    147|     expect(h.log.filter((l) => l.startsWith('clear:'))).toHaveLength(h…
+    148|     expect(h.log.filter((l) => l.startsWith('spawn:'))).toHaveLength(h…
+    149|     expect(h.thrown, 'one throwMissile call per story word').toHaveLen…
+       |                                                              ^
+    150|     expect(new Set(h.thrown.map((t) => t.missile.wordId))).toEqual(new…
+    151|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word
+AssertionError: start throws one missile per held place: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ tests/games/magic-defense/driver.test.ts:156:72
+    154|     const h = harness(5);
+    155|     await h.player.start();
+    156|     expect(h.thrown.length, 'start throws one missile per held place')…
+       |                                                                        ^
+    157|     expect(h.thrown.length).toBeGreaterThan(0);
+    158|     const { round, cast } = h.ask()!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower
+AssertionError: every missileThrown event makes a recorder call: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/driver.test.ts:205:85
+    203|       const made = perType.get(type) ?? [];
+    204|       expect(made.length, `the mix emits ${type}`).toBeGreaterThan(0);
+    205|       expect(made.every((n) => n > 0), `every ${type} event makes a re…
+       |                                                                                     ^
+    206|     }
+    207|     expect(thrownEvents.length, 'the run throws held missiles').toBeGr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  5 failed | 96 passed (101)
+   Start at  13:36:19
+   Duration  5.11s (transform 1.16s, setup 0ms, import 2.58s, tests 1.23s, environment 1ms)
+
+
+exit_code: 1

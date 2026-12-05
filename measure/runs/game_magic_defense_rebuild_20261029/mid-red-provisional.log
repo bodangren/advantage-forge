@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_magic_defense_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+status: in_progress
+baseline_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 9c0b400e023665d3d66b8b8d044d7b4f69876772
+head: 9c0b400e023665d3d66b8b8d044d7b4f69876772
+commits: []
+tests: []
+files: []
+remaining_failures: not measured yet
+handoff:
+  - Provisional block. The role started. The Red task is [~] in plan.md (not committed yet).
+END_MEASURE_AGENT_RESULT

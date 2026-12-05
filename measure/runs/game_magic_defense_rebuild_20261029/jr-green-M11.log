@@ -1,0 +1,84 @@
+mutation: M11
+file: src/games/magic-defense/core/sim.ts
+required_row: H9
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -152,7 +152,7 @@
+       if (state.castles[round.castle] === 0) {
+         state.missiles = state.missiles.filter((m) => m.id !== state.activeMissileId);
+         if (state.castles.every((h) => h === 0)) {
+-          state.castles = full();
++          state.castles = [...state.castles];
+           events.push({ type: 'rest', castles: [...state.castles] });
+         }
+         const standing = castleOrder.filter((castle) => state.castles[castle]! > 0);
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/rules.test.ts (57 tests | 1 failed) 926ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 16ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 2 failed) 62ms
+     × H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm 8ms
+     × H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ throwMissile src/games/magic-defense/core/sim.ts:91:60
+     89|       prompt: word.translation,
+     90|       castle,
+     91|       enemyId: state.enemies.find((e) => e.lane === castle)!.id,
+       |                                                            ^
+     92|     };
+     93|     state.missiles.push(missile);
+ ❯ cast src/games/magic-defense/core/sim.ts:161:18
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:222:18
+ ❯ runMix tests/games/magic-defense/driver.test.ts:125:24
+ ❯ tests/games/magic-defense/driver.test.ts:179:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ throwMissile src/games/magic-defense/core/sim.ts:91:60
+     89|       prompt: word.translation,
+     90|       castle,
+     91|       enemyId: state.enemies.find((e) => e.lane === castle)!.id,
+       |                                                            ^
+     92|     };
+     93|     state.missiles.push(missile);
+ ❯ cast src/games/magic-defense/core/sim.ts:161:18
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:222:18
+ ❯ runMix tests/games/magic-defense/driver.test.ts:125:24
+ ❯ tests/games/magic-defense/driver.test.ts:189:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ throwMissile src/games/magic-defense/core/sim.ts:91:60
+     89|       prompt: word.translation,
+     90|       castle,
+     91|       enemyId: state.enemies.find((e) => e.lane === castle)!.id,
+       |                                                            ^
+     92|     };
+     93|     state.missiles.push(missile);
+ ❯ cast src/games/magic-defense/core/sim.ts:161:18
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:222:18
+ ❯ castWrong tests/games/magic-defense/helpers.ts:71:84
+ ❯ tests/games/magic-defense/rules.test.ts:370:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  3 failed | 98 passed (101)
+   Start at  13:35:45
+   Duration  4.78s (transform 1.05s, setup 0ms, import 2.42s, tests 1.21s, environment 1ms)
+
+
+exit_code: 1

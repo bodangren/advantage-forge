@@ -1,0 +1,45 @@
+mutation: M6
+file: src/games/magic-defense/core/sim.ts
+required_row: H5
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -115,7 +115,7 @@
+     card.enemyId = missile.enemyId;
+     state.round = card;
+   };
+-  const pickActive = (): void => activate(rng.pick(state.missiles));
++  const pickActive = (): void => activate([...state.missiles].sort((a, b) => a.castle - b.castle)[0]!);
+ 
+   // Prepare the initial card for callers before start. Start publishes every initial throw.
+   const opening: MagicDefenseEvent[] = [];
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-green-r3
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 1 failed) 1086ms
+     × H5 (ASM-1): the core picks the active missile in a seeded order 105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H5 (ASM-1): the core picks the active missile in a seeded order
+AssertionError: two seeds give different orders: expected 1 to be greater than or equal to 2
+ ❯ tests/games/magic-defense/rules.test.ts:248:99
+    246|     const runs = SEEDS.map(order);
+    247|     SEEDS.forEach((seed, i) => expect(order(seed), `seed ${seed} repla…
+    248|     expect(new Set(runs.map((r) => r.castles.join(','))).size, 'two se…
+       |                                                                                                   ^
+    249|     expect(runs.some((r) => r.notLowest > 0), 'the active missile is n…
+    250|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 101 passed (102)
+   Start at  12:13:17
+   Duration  5.46s (transform 1.75s, setup 0ms, import 3.06s, tests 1.34s, environment 1ms)
+
+
+exit_code: 1
+required_row_observed: True

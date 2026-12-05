@@ -1,0 +1,27 @@
+REAL_SUITE — Red r3, Magic Defense rules core, the committed tests with the real core
+
+Track: game_magic_defense_rebuild_20261029
+Phase: P1 (Phase 1: Rules core)
+Role: measure-mid-red (Red r3), minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Date: 2026-10-30
+
+Purpose
+  The committed tests must pass with the real core. The count of the tests must stay the count of
+  the run before the change of this round.
+
+Command
+  bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+
+Result
+  exit: 0
+  timed_out: false
+  lock wait over 600 s: not present.
+  wall_seconds: 245. The heavy lock waited for another job; the test time was 5.17 s.
+  Test Files  5 passed (5)
+  Tests  102 passed (102)
+  duration: 5.17 s (transform 1.49 s, import 2.80 s, tests 1.35 s)
+
+The count of 102 tests is the count of jr-green-01998be4.log, before the change of this round.
+The new limits fail no row of the correct core.
+
+The raw output is in real-suite-raw.txt of this folder.

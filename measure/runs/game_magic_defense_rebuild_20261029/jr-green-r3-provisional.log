@@ -1,0 +1,15 @@
+Measure Jr Green r3 provisional log
+Track: game_magic_defense_rebuild_20261029
+Phase: P1 Rules core
+role_base_sha: 143e26ff
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+Red models: r1 claude-code/claude-opus-5-5[1m]#high; r2 and r3 minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Green model: openai/gpt-6-luna#high
+No coder delegation.
+
+Initial status confirmed before edits. The worktree has unrelated modified and untracked files.
+I will preserve them and commit only the Phase 1 plan by explicit path.
+The Red test commit ba47b241 is in phase_base_sha..HEAD.
+
+This round checks the section 5 mutation set on an isolated scratch copy. It changes no production
+source or committed Red test. Scratch mutation results and final gate evidence will be added below.

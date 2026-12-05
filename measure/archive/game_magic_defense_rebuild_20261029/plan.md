@@ -1678,5 +1678,7 @@ Cover: landscape below 380 px height (480x320, 568x320, 640x360 and below at any
   - The audited head `7e51f089` equals the pre-closeout HEAD of this branch.
   - Phase 1 acceptance `phase-acceptance-p1-eb3ab812.json` and Phase 2 acceptance `phase-acceptance-eb3ab812.json` both pass.
   - The blocking findings list is empty. The 17 open Nits move to the tech debt registry.
-- [x] Task: Closeout: merge game-md-views into master, record the 17 Phase 2 Nits and the open debt, archive the track (closeout steward). Closeout base `7e51f089`.
-  - The archive move, the debt rows, and the manifest land in the commits after this plan commit.
+- [x] Task: Closeout: merge game-md-views into master, record the 17 Phase 2 Nits and the open debt, archive the track (closeout steward). Closeout base `7e51f089`; archive commit `7195013c`; facts commit `a2035aed`; master merge `d8202d16`.
+  - The branch commits hold the archive move, the debt row TD-81, the registry change, the manifest `cd5ae3cf`, and the run files of this track.
+  - The master merge `d8202d16` keeps the Workbooks card row and the map variants row. The merged debt file keeps every master row and adds TD-81 at 50 lines.
+  - The final acceptance result file is `measure/runs/game_magic_defense_rebuild_20261029/final-acceptance-7e51f089.json`, with the audited head `7e51f089`.

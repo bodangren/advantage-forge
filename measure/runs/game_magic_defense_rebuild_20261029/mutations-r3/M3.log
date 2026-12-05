@@ -1,0 +1,820 @@
+mutation: M3
+file: src/games/magic-defense/core/sim.ts
+required_row: H2
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -169,6 +169,7 @@
+     word.solved = true;
+     cards.delete(word.id);
+     state.missiles = state.missiles.filter((m) => m.id !== state.activeMissileId);
++    if (state.missiles[0]) state.missiles[0].castle = (state.missiles[0].castle + 1) % castleCount;
+     events.push({ ...base, streak: state.streak + 1 });
+     const coins = TUNING.coins + Math.min(TUNING.maxStreakBonus, state.streak * TUNING.streakCoins);
+     state.coins += coins;
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-green-r3
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 35 failed) 516ms
+     × H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled 28ms
+     × H2: a held missile keeps its castle, meaning, word, and thrower until an answer 6ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 5ms
+     × H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle 4ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 3ms
+     × H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+     × H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 35 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-little\",\"เล็ก\",2,\"w1-l1-skeleton\"]",
+    "[\"m-4\",\"w-afraid\",\"กลัว\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-hand\",\"มือ\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:166:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H2: a held missile keeps its castle, meaning, word, and thrower until an answer
+AssertionError: missile m-1 stays as it was: expected [ { id: 'm-1', …(4) }, …(2) ] to deep equally contain { id: 'm-1', wordId: 'w-afraid', …(3) }
+
+- Expected:
+{
+  "castle": 0,
+  "enemyId": "w1-l0-mimic",
+  "id": "m-1",
+  "prompt": "กลัว",
+  "wordId": "w-afraid",
+}
+
++ Received:
+[
+  {
+    "castle": 1,
+    "enemyId": "w1-l0-mimic",
+    "id": "m-1",
+    "prompt": "กลัว",
+    "wordId": "w-afraid",
+  },
+  {
+    "castle": 2,
+    "enemyId": "w1-l2-mimic",
+    "id": "m-3",
+    "prompt": "เล็ก",
+    "wordId": "w-little",
+  },
+  {
+    "castle": 0,
+    "enemyId": "w1-l0-mimic",
+    "id": "m-4",
+    "prompt": "ได้ยิน",
+    "wordId": "w-hears",
+  },
+]
+
+ ❯ tests/games/magic-defense/rules.test.ts:203:90
+    201|       const others = structuredClone(missilesOf(sim).filter((m) => m.i…
+    202|       castRight(sim);
+    203|       for (const o of others) expect(missilesOf(sim), `missile ${o.id}…
+       |                                                                                          ^
+    204|       kept += others.length;
+    205|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+AssertionError: FR-1: at most one missile per castle: expected 3 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 3
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:138:91
+    136|   }
+    137|   expect(new Set(list.map((m) => m.id)).size, 'the missile ids are uni…
+    138|   expect(new Set(list.map((m) => m.castle)).size, 'FR-1: at most one m…
+       |                                                                                           ^
+    139|   expect(new Set(list.map((m) => m.wordId)).size, 'FR-1: one missile p…
+    140|   for (const m of list) {
+ ❯ tests/games/magic-defense/rules.test.ts:223:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle
+AssertionError: ASM-4: the next unheld word of the wave: expected 'w-afraid' to be 'w-hears' // Object.is equality
+
+Expected: "w-hears"
+Received: "w-afraid"
+
+ ❯ tests/games/magic-defense/rules.test.ts:275:73
+    273|       const placed = list.find((m) => m.castle === hit.castle);
+    274|       expect(placed, 'a missile takes the free place above the same ca…
+    275|       expect(placed!.wordId, 'ASM-4: the next unheld word of the wave'…
+       |                                                                         ^
+    276|       expect(placed!.prompt).toBe(next!.translation);
+    277|       expect(ofType(events, 'missileThrown').map((e) => e.missile)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-dark\",\"มืด\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-little\",\"เล็ก\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:484:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-harvest\",\"เก็บเกี่ยว\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-garden\",\"สวน\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-soil\",\"ดิน\",1,\"w1-l0-mimic\"]",
+    "[\"m-3\",\"w-garden\",\"สวน\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-soil\",\"ดิน\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-garden\",\"สวน\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-water\",\"น้ำ\",1,\"w1-l0-mimic\"]",
+    "[\"m-3\",\"w-garden\",\"สวน\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-soil\",\"ดิน\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-water\",\"น้ำ\",2,\"w1-l2-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-water\",\"น้ำ\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-seed\",\"เมล็ด\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-water\",\"น้ำ\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-seed\",\"เมล็ด\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-harvest\",\"เก็บเกี่ยว\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-seed\",\"เมล็ด\",2,\"w1-l1-skeleton\"]",
+    "[\"m-4\",\"w-water\",\"น้ำ\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-garden\",\"สวน\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-water\",\"น้ำ\",2,\"w1-l1-skeleton\"]",
+    "[\"m-4\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-soil\",\"ดิน\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-soil\",\"ดิน\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-harvest\",\"เก็บเกี่ยว\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-harvest\",\"เก็บเกี่ยว\",2,\"w1-l1-skeleton\"]",
+    "[\"m-4\",\"w-seed\",\"เมล็ด\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-soil\",\"ดิน\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-garden\",\"สวน\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-water\",\"น้ำ\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-soil\",\"ดิน\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-seed\",\"เมล็ด\",2,\"w1-l2-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-soil\",\"ดิน\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-harvest\",\"เก็บเกี่ยว\",2,\"w1-l1-skeleton\"]",
+    "[\"m-4\",\"w-garden\",\"สวน\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-water\",\"น้ำ\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-water\",\"น้ำ\",1,\"w1-l0-mimic\"]",
+    "[\"m-3\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-harvest\",\"เก็บเกี่ยว\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-seed\",\"เมล็ด\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-garden\",\"สวน\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-harvest\",\"เก็บเกี่ยว\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-water\",\"น้ำ\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-seed\",\"เมล็ด\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-soil\",\"ดิน\",2,\"w1-l2-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-seed\",\"เมล็ด\",1,\"w1-l0-mimic\"]",
+    "[\"m-3\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-soil\",\"ดิน\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-harvest\",\"เก็บเกี่ยว\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-soil\",\"ดิน\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-garden\",\"สวน\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-garden\",\"สวน\",1,\"w1-l0-mimic\"]",
+    "[\"m-4\",\"w-water\",\"น้ำ\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-1\",\"w-water\",\"น้ำ\",1,\"w1-l0-mimic\"]",
+    "[\"m-3\",\"w-seed\",\"เมล็ด\",0,\"w1-l0-mimic\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-harvest\",\"เก็บเกี่ยว\",2,\"w1-l1-skeleton\"]",
+    "[\"m-4\",\"w-garden\",\"สวน\",0,\"w1-l0-mimic\"]",
+    "[\"m-5\",\"w-soil\",\"ดิน\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-seed\",\"เมล็ด\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-water\",\"น้ำ\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/35]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "[\"m-2\",\"w-garden\",\"สวน\",0,\"w1-l1-skeleton\"]",
+    "[\"m-3\",\"w-seed\",\"เมล็ด\",1,\"w1-l1-skeleton\"]",
+  ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:587:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/35]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  35 failed | 67 passed (102)
+   Start at  12:12:58
+   Duration  5.10s (transform 1.74s, setup 0ms, import 3.12s, tests 767ms, environment 1ms)
+
+
+exit_code: 1
+required_row_observed: True

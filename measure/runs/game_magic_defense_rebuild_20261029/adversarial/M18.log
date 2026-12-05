@@ -1,0 +1,56 @@
+mutation: M18
+file: src/games/magic-defense/core/sim.ts
+required_row: H17
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -52,7 +52,7 @@
+   const waveCount = targets.reduce((n, t) => Math.max(n, t.wave), 0);
+   const sizeOf = (wave: number): number => targets.filter((t) => t.wave === wave).length;
+   const full = (): number[] => Array.from({ length: castleCount }, () => TUNING.castleHealth);
+-  const castleOrder = rng.shuffle(Array.from({ length: castleCount }, (_, i) => i));
++  const castleOrder = Array.from({ length: castleCount }, (_, i) => i);
+   const cards = new Map<string, Round>();
+   let missileCount = 0;
+ 
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 1 failed) 1095ms
+     × H17: the castle that takes the place of a fallen castle comes from a fixed seeded order 167ms
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts (14 tests | 1 failed) 103ms
+     × a different seed gives a different castle order for the place of a fallen castle 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > determinism > a different seed gives a different castle order for the place of a fallen castle
+AssertionError: the castle order differs between seeds: expected 1 to be greater than 1
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:364:98
+    362|
+    363|     const list = SEEDS.map(canonical);
+    364|     expect(new Set(list.map((o) => o.join(','))).size, 'the castle ord…
+       |                                                                                                  ^
+    365|     expect(canonical(1), 'the same seed gives the same order').toEqual…
+    366|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H17: the castle that takes the place of a fallen castle comes from a fixed seeded order
+AssertionError: the castle that takes the place depends on the seed (0->1 1->0 2->0): expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/rules.test.ts:463:7
+    461|       [...taken.values()].filter((set) => set.size > 1).length,
+    462|       `the castle that takes the place depends on the seed (${summary}…
+    463|     ).toBeGreaterThan(0);
+       |       ^
+    464|     expect(new Set(orderSets).size, 'the castle order differs between …
+    465|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 114 passed (116)
+   Start at  13:28:41
+   Duration  5.19s (transform 1.09s, setup 0ms, import 2.50s, tests 1.43s, environment 1ms)
+

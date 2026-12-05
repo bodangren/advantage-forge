@@ -1,0 +1,216 @@
+mutation: A1
+file: src/games/magic-defense/core/sim.ts
+required_row: H2
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -135,7 +135,7 @@
+   const cast = (index: number): MagicDefenseEvent[] => {
+     const round = state.round;
+     const choice = round?.choices.find((c) => c.index === index);
+-    if (!state.started || !round || !choice || choice.blocked) return [{ type: 'rejected', command: 'cast' }];
++    if (!state.started || !round || !choice || choice.blocked) { state.missiles = state.missiles.filter((m) => m.id !== state.activeMissileId); return [{ type: 'rejected', command: 'cast' }]; }
+     const word = state.targets.find((t) => t.id === round.wordId)!;
+     const correct = choice.wordId === word.id;
+     const events: MagicDefenseEvent[] = [];
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 4 failed) 1118ms
+     × H1: start shows the first formation, one held missile per standing castle, and the first card, once 16ms
+     × H2: a held missile keeps its castle, meaning, word, and thrower until an answer 6ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 3ms
+     × H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word 2ms
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts (14 tests | 2 failed) 124ms
+     × 200 rejected commands in a row change no state and grow no counter 35ms
+     × a cast with a missing, wrong, or out-of-range choice gives a rejected event and changes no state 7ms
+ ❯ tests/games/magic-defense/replay.test.ts (5 tests | 1 failed) 49ms
+     × H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed
+AssertionError: the mix has a storm: expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/replay.test.ts:51:73
+     49|     expect(ofType(a.events, 'rejected').length, 'the mix has rejected …
+     50|     expect(ofType(a.events, 'castleHit').length, 'the mix has wrong ca…
+     51|     expect(ofType(a.events, 'stormCast').length, 'the mix has a storm'…
+       |                                                                         ^
+     52|     expect(ofType(a.events, 'missileThrown').length, 'the run throws h…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > the cases of the strategy, section 9 > 200 rejected commands in a row change no state and grow no counter
+AssertionError: the state does not change: expected { phase: 'playing', …(20) } to deeply equal { phase: 'playing', …(20) }
+
+- Expected
++ Received
+
+@@ -42,17 +42,10 @@
+        "enemyId": "w1-l1-skeleton",
+        "id": "m-2",
+        "prompt": "เสียง",
+        "wordId": "w-sound",
+      },
+-     {
+-       "castle": 2,
+-       "enemyId": "w1-l2-mimic",
+-       "id": "m-3",
+-       "prompt": "ความสบายใจ",
+-       "wordId": "w-comfort",
+-     },
+    ],
+    "phase": "playing",
+    "round": {
+      "castle": 2,
+      "choices": [
+
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:199:57
+    197|       expect(types(events), `command ${i} is rejected`).toEqual(['reje…
+    198|     }
+    199|     expect(sim.snapshot(), 'the state does not change').toEqual(before…
+       |                                                         ^
+    200|     expect(sim.state.casts).toBe(0);
+    201|     expect(sim.state.coins).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > hostile commands > a cast with a missing, wrong, or out-of-range choice gives a rejected event and changes no state
+AssertionError: the command {"type":"cast"} changes no state: expected { phase: 'playing', …(20) } to deeply equal { phase: 'playing', …(20) }
+
+- Expected
++ Received
+
+@@ -36,17 +36,10 @@
+        "id": "m-1",
+        "prompt": "ลูบ",
+        "wordId": "w-pets",
+      },
+      {
+-       "castle": 1,
+-       "enemyId": "w1-l1-skeleton",
+-       "id": "m-2",
+-       "prompt": "เล็ก",
+-       "wordId": "w-little",
+-     },
+-     {
+        "castle": 2,
+        "enemyId": "w1-l2-mimic",
+        "id": "m-3",
+        "prompt": "มืด",
+        "wordId": "w-dark",
+
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:236:89
+    234|       const events = sim.dispatch(command);
+    235|       expect(types(events), `the command ${JSON.stringify(command)} is…
+    236|       expect(sim.snapshot(), `the command ${JSON.stringify(command)} c…
+       |                                                                                         ^
+    237|     }
+    238|     expect(sim.state.casts, 'no cast was counted').toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1: start shows the first formation, one held missile per standing castle, and the first card, once
+AssertionError: expected [ { id: 'm-1', …(4) }, …(1) ] to have a length of 3 but got 2
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/games/magic-defense/rules.test.ts:145:20
+    143|       expect(ofType(events, 'waveAppeared')[0]!.enemies).toHaveLength(…
+    144|       const list = missilesOf(sim);
+    145|       expect(list).toHaveLength(castles);
+       |                    ^
+    146|       expect(list.map((m) => m.castle).sort()).toEqual(Array.from({ le…
+    147|       expect(byCastle(ofType(events, 'missileThrown').map((e) => e.mis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H2: a held missile keeps its castle, meaning, word, and thrower until an answer
+AssertionError: expected [ { id: 'm-1', …(4) }, …(1) ] to deeply equal [ { id: 'm-1', …(4) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -5,17 +5,10 @@
+      "id": "m-1",
+      "prompt": "กลัว",
+      "wordId": "w-afraid",
+    },
+    {
+-     "castle": 1,
+-     "enemyId": "w1-l1-skeleton",
+-     "id": "m-2",
+-     "prompt": "มืด",
+-     "wordId": "w-dark",
+-   },
+-   {
+      "castle": 2,
+      "enemyId": "w1-l2-mimic",
+      "id": "m-3",
+      "prompt": "เล็ก",
+      "wordId": "w-little",
+
+ ❯ tests/games/magic-defense/rules.test.ts:193:31
+    191|       const activeId = sim.state.activeMissileId;
+    192|       expect(types(sim.dispatch(command))).toEqual(['rejected']);
+    193|       expect(missilesOf(sim)).toEqual(before);
+       |                               ^
+    194|       expect(sim.state.activeMissileId).toBe(activeId);
+    195|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:332:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word
+AssertionError: one missileThrown event per missile that enters the state: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[\"m-4\",\"w-family\",\"ครอบครัว\",1,\"w1-l1-skeleton\"]",
++ ]
+
+ ❯ expectThrown tests/games/magic-defense/helpers.ts:177:79
+    175|   const entered = missilesOf(sim).filter((m) => !old.has(key(m))).map(…
+    176|   const thrown = ofType(events, 'missileThrown').map((e) => key(e.miss…
+    177|   expect(thrown, 'one missileThrown event per missile that enters the …
+       |                                                                               ^
+    178| }
+    179|
+ ❯ tests/games/magic-defense/rules.test.ts:382:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  7 failed | 109 passed (116)
+   Start at  13:28:47
+   Duration  5.72s (transform 1.53s, setup 0ms, import 2.97s, tests 1.49s, environment 1ms)
+

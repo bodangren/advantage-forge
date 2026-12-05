@@ -1,0 +1,53 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_magic_defense_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+status: blocked
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 5e8582e0efaa941b38c6b57f6cf73ec19d96c702
+head_sha: e13b835bd351d4dfbb672b2347a9bcbda12d14b2
+commits: none; required mutation gates remain incomplete
+tasks_completed: none; all three Green tasks remain [~]
+tasks_deferred: none; the shared lock is an infrastructure block, not a human action
+files:
+  - src/games/magic-defense/core/types.ts
+  - src/games/magic-defense/core/sim.ts
+  - src/games/magic-defense/qc/bot.ts
+  - src/games/magic-defense/view/driver.ts
+  - src/games/magic-defense/view/game.ts
+  - src/games/magic-defense/view2d/game.ts
+  - measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+new_files:
+  - No production file or test file was added.
+  - Untracked run artifacts: jr-green-provisional.log, jr-green-red-rerun.log, jr-green-tests.log, jr-green-tsc.log.
+  - Untracked mutation logs: jr-green-M1.log through jr-green-M4.log.
+  - Untracked mutation helper: run-green-mutation.sh.
+  - Untracked clean copies: clean/sim.ts, clean/bot.ts, clean/driver.ts.
+  - This result log: jr-green-e13b835.log.
+tests:
+  command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+  red_rerun: exit 1; Test Files 4 failed, 1 passed (5); Tests 78 failed, 23 passed (101)
+  green: exit 0; Test Files 5 passed (5); Tests 0 failed, 101 passed (101)
+  type_check_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'
+  type_check: exit 2; total 99; owned source 0; owned tests 0; baseline 31 unchanged
+  other_errors: tests/games/castle-defense/bot.test.ts 3; driver.test.ts 17; helpers.ts 4; replay.test.ts 3; rules.test.ts 41
+  mutations: M1 exit 1, H9 fails, Tests 6 failed/95 passed; M2 exit 1, H1 fails, Tests 43 failed/58 passed; M3 exit 1, H2 fails, Tests 35 failed/66 passed
+  interrupted_mutation: M4; lock wait over 600 s; the shell tool stopped the wait at 1200 seconds; no gate exit code
+  pending: M4 to M17; shared battle gate; doctor
+  red_immutable: git diff --quiet 51d52a0b -- tests/games/magic-defense exited 0
+  diff_check: git diff --check on the owned source and plan exited 0
+handoff:
+  - Resume Green after the shared lock becomes available. Do not start the review roles yet.
+  - All implementation edits remain uncommitted in the six source paths above. Preserve them.
+  - All temporary mutations are removed. The clean copy differs only by a trailing blank line in sim.ts.
+  - M4 never started Vitest. No process from this role remains.
+  - Run M4 to M17, then rerun the clean Green command and the shared battle gate.
+  - Commit implementation by explicit paths after the required gates pass.
+  - Record that implementation SHA in a separate plan-evidence commit. Mark tasks complete only after the gates pass.
+  - The old views retain the battle stage. Their empty throwMissile methods are temporary Phase 1 adapters.
+  - Graph-aware mode is disabled. No graph artifact needs an update.
+  - No registry, metadata, generated file, shared battle file, or committed Red test changed in this role.
+  - The coder tool rejected delegation because this session reached the depth limit. No child session started.
+  - Worktrees: only the main checkout on master. Remote branches: origin/master and origin/gh-pages. Preserve both.
+facts_changed: []
+END_MEASURE_AGENT_RESULT

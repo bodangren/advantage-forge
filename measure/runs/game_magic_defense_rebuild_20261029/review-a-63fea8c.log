@@ -1,0 +1,50 @@
+Review A (correctness and architecture), track game_magic_defense_rebuild_20261029, Phase 1 (Rules core).
+Audited commit 63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee against phase base 0c5e7ea2.
+The audited head equals HEAD at the start of the review.
+
+Gates:
+- Green gate: exit 0, Test Files 5 passed (5), Tests 101 passed (101). This matches the plan.
+- Type check: read from jr-green-final-tsc.log, 31 errors, all in the baseline paths, 0 in the owned paths.
+- Red rerun: exit 1, Tests 78 failed and 23 passed (101). This matches the plan.
+- The Red test files did not change since the Red commit 51d52a0b.
+
+The core follows the accepted product rules of 2026-10-29:
+- The active missile comes from the seeded RNG (sim.ts:118).
+- A wrong word takes one heart from the castle of the active missile (sim.ts:151).
+- The failed word stays shut and the meaning stays active (sim.ts:148, 165).
+- The waves stay (sim.ts:181 to 196).
+- A fall gives the place to a castle of the seeded order and the evicted word goes back to the unheld words (sim.ts:159 to 164).
+- The storm fills a free place above a mended castle (sim.ts:208).
+- The core has no Math.random, no Date, and no timer.
+
+Probes under measure/runs/game_magic_defense_rebuild_20261029/probe/:
+- Mutant (constant castle order, same random draws): exit 0, Tests 101 passed (101).
+- Control (same mutant with MD_PROBE_CONTROL=1): exit 1, Tests 7 failed and 94 passed (101), stack in core/sim.ts:162.
+- The control proves that the alias reaches the core, so the passing mutant run is a real result.
+
+Blocking:
+- RA-MD-1: no test proves that the castle which takes the place of a fallen castle comes from a seeded order. A mutant with a constant castle order passes all 101 tests.
+- RA-MD-2: the loop 'while (hasWrong(sim)) castWrong(sim);' at rules.test.ts:327 has no limit. It blocked the event loop and hung the M10 run for 300 s (exit 124).
+
+Nonblocking:
+- RA-MD-3: the views still show one meaning only, and the battle stage items stay in Phase 2.
+- RA-MD-4: roundOf draws a castle and an enemy that activate overwrites.
+- RA-MD-5: the doctor found 15 structural errors for the closeout role.
+
+Both fixes are test changes, so Red owns both.
+
+MEASURE_AGENT_RESULT
+role: measure-review-a
+track: game_magic_defense_rebuild_20261029
+phase: P1
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee
+audited_head_sha: 63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee
+status: fail
+verdict: fail
+result_json: measure/runs/game_magic_defense_rebuild_20261029/review-a-63fea8c.json
+blocking: RA-MD-1 (no test for the seeded castle order; the mutant passes 101 of 101 and the control fails 7), RA-MD-2 (unbounded loop at rules.test.ts:327 hung the M10 run for 300 s, exit 124)
+nonblocking: RA-MD-3 (Phase 2 view and battle stage items), RA-MD-4 (dead seeded draws in roundOf), RA-MD-5 (doctor errors for the closeout role)
+retry_recommendation: retry_implementation
+handoff: Red owns both fixes. RA-MD-1: add a row that makes a castle fall over many seeds and asserts that the relocation castle follows the seeded order and differs between seeds, and add a mutation for that order. RA-MD-2: bound the loop at rules.test.ts:327 with a step limit and fail the row when the limit is reached. Green then runs the M10 mutation with the unbounded fault again. Default for both: a step limit of 50 casts and a clear failure message. The positive probe rules-probe.mts was written but not run; the permission layer rejected the shell pipe that saved its output.
+END_MEASURE_AGENT_RESULT

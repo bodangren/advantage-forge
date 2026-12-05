@@ -1,0 +1,7 @@
+Role: measure-jr-green, plan-evidence round 4
+Track: game_magic_defense_rebuild_20261029
+Phase: P1 — Rules core
+role_base_sha: 8793db90ee2067cfd126868a40ed09e3c2730f3d
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+Models: Red r1 claude-code/claude-opus-5-5[1m]#high; Red r2 and r3 minimax-cn-coding-plan/MiniMax-M3.1-Flash; Green r1 openai/gpt-6.1-sol#high; Green r2, r3, and r4 openai/gpt-6-luna#high. Coder: none.
+Provisional state: recording evidence only; no production source or test changes.

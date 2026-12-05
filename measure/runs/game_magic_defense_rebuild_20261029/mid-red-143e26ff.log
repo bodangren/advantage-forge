@@ -1,0 +1,107 @@
+Red r3 result — Magic Defense rules core, Review A gaps NB-MD-1 and NB-MD-2
+
+Track: game_magic_defense_rebuild_20261029 (short id magic_defense_rebuild)
+Phase: P1 (Phase 1: Rules core)
+Role: measure-mid-red (Red r3)
+Session name: Red · P1 · magic_defense_rebuild · r3
+Date: 2026-10-30
+
+Base commits
+
+- Immutable phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451. It resolves, and it is an
+  ancestor of the role base.
+- role_base_sha: 014514f055e81b05db6fb8c64fd45e012d5adedd. It resolves, and it was the HEAD at
+  the start of this round.
+- Test commit: ba47b2416d83e94ba7f8d59e92736865015279ac (short ba47b241).
+- Plan commit: 143e26ff1fc60c1e3365fcd7c29fdd1acff15fa4 (short 143e26ff).
+- The worktree held many modified and untracked paths of other sessions at the start. This role
+  preserved them. It committed only `tests/games/magic-defense/rules.test.ts` and the track plan,
+  each by an explicit path.
+
+Models
+
+- Red r1: claude-code/claude-opus-5-5[1m]#high.
+- Red r2: minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+- Green r1: openai/gpt-6.1-sol#high.
+- Green r2: openai/gpt-6-luna#high.
+- Review A r2: deepseek/deepseek-flash#high.
+- Red r3, this role: minimax-cn-coding-plan/MiniMax-M3.1-Flash. The route was
+  `ra-quota pick red --not-family openai`.
+
+Findings closed
+
+- NB-MD-2, the two loops without a limit at the rows `the mana never passes its maximum` and
+  `one item per word with the attempts and the first-try flag; the score is the coins`. Both loops
+  now count the casts through the helper `castRightToEnd`. The helper throws at the limit with a
+  message that names the row and the fault: `the run did not end after N right casts`. The limit of
+  the mana row is `STORY.vocabulary.length * 2`, which is 26 casts. The limit of the evidence row
+  is `SHORT_STORY.vocabulary.length * 2`, which is 10 casts. A correct run casts the right word
+  once per word of the fixture, so the margin is one more fixture.
+- NB-MD-1, the bare limit 50 of the H8 loop. The limit is now `sim.state.round!.choices.length *
+  2`, which is 6 casts with `TUNING.choices = 3`. The card carries one right word and two wrong
+  words, and every wrong word shuts after one cast, so the correct core needs two casts. A change
+  of `TUNING.choices` no longer fails the row falsely.
+- The M10 mutation of the earlier round now fails the H8 row with `the row did not shut every wrong
+  word in 6 casts`. The plan records this fact. The recorded run of that round keeps its message.
+- NB-MD-3 and every other item of the Review A JSON stay untouched.
+- No assertion was removed or loosened. No file in `src/` changed. The type check did not run; the
+  committed suite proves that the test file transpiles and runs.
+
+The three runs
+
+- PROBE_RED. Command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30
+  300 node_modules/.bin/vitest run --config
+  measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-victory.config.ts --maxWorkers=1'`.
+  Exit code 1. The gate did not end with 124. Test Files: 3 failed, 2 passed (5). Tests: 74 failed,
+  28 passed (102). Duration 15.48 s. The two bounded rows failed fast with their own messages:
+  `the mana never passes its maximum: the run did not end after 26 right casts` and `one item per
+  word with the attempts and the first-try flag; the score is the coins: the run did not end after
+  10 right casts`.
+- PROBE_CONTROL. Command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30
+  300 node_modules/.bin/vitest run --config
+  measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-control-r3.config.ts
+  --maxWorkers=1'`. Exit code 0. Test Files: 5 passed (5). Tests: 0 failed, 102 passed (102).
+  Duration 5.35 s.
+- REAL_SUITE. Command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300
+  node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'`. Exit code 0. Test Files:
+  5 passed (5). Tests: 0 failed, 102 passed (102). Duration 5.17 s. The count of 102 tests is the
+  count of `jr-green-01998be4.log`, before this change.
+- Every command ran through heavy-run.sh, one at a time. No run held. The line `lock wait over
+  600 s` did not appear. The wall time of each run was longer than the test time, because the
+  heavy lock waited for another job.
+
+The probe files of this round
+
+- measure/runs/game_magic_defense_rebuild_20261029/probe/sim-mutant-never-ends.ts: a copy of
+  `src/games/magic-defense/core/sim.ts`. The fault keeps the run in the phase `playing`: a right
+  cast never solves its word, so the wave never clears and the card stays open.
+- measure/runs/game_magic_defense_rebuild_20261029/probe/index-mutant-never-ends.ts: the barrel of
+  the mutant.
+- measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-victory.config.ts: the alias that
+  points the core import of the tests at the mutant.
+- measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-control-r3.config.ts: the same
+  alias pattern pointed at the real core.
+- The earlier probe files of this track stay in the folder.
+
+MEASURE_AGENT_RESULT
+status: complete
+role: measure-mid-red (Red r3)
+track: game_magic_defense_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 014514f055e81b05db6fb8c64fd45e012d5adedd
+final_head: 143e26ff1fc60c1e3365fcd7c29fdd1acff15fa4
+test_commit: ba47b2416d83e94ba7f8d59e92736865015279ac
+plan_commit: 143e26ff1fc60c1e3365fcd7c29fdd1acff15fa4
+models: Red r1 claude-code/claude-opus-5-5[1m]#high; Red r2 minimax-cn-coding-plan/MiniMax-M3.1-Flash; Green r1 openai/gpt-6.1-sol#high; Green r2 openai/gpt-6-luna#high; Review A r2 deepseek/deepseek-flash#high; Red r3 minimax-cn-coding-plan/MiniMax-M3.1-Flash
+findings_closed: NB-MD-2 the two loops of the rules test now count the casts and throw at a limit of 26 and 10 right casts; NB-MD-1 the H8 limit now comes from the count of the choices of the card with a margin, 6 casts
+findings_left: NB-MD-3 and every other item of review-a-ebbec2f.json stay untouched by the order of the orchestrator
+probe_red: exit 1; 3 files failed and 2 passed; 74 failed and 28 passed of 102; 15.48 s; not timeout 124; both bounded rows failed with their messages
+probe_control: exit 0; 5 files passed; 102 tests passed; 5.35 s
+real_suite: exit 0; 5 files passed; 102 tests passed; 5.17 s; the same count as jr-green-01998be4.log
+production_source_changed: none
+files_changed: tests/games/magic-defense/rules.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+new_files: measure/runs/game_magic_defense_rebuild_20261029/mid-red-r3-provisional.log; measure/runs/game_magic_defense_rebuild_20261029/mid-red-143e26ff.log; measure/runs/game_magic_defense_rebuild_20261029/probe/sim-mutant-never-ends.ts; measure/runs/game_magic_defense_rebuild_20261029/probe/index-mutant-never-ends.ts; measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-victory.config.ts; measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-control-r3.config.ts; measure/runs/game_magic_defense_rebuild_20261029/probe/probe-red-r3.log; measure/runs/game_magic_defense_rebuild_20261029/probe/probe-control-r3.log; measure/runs/game_magic_defense_rebuild_20261029/probe/real-suite-r3.log
+remaining_failures: none in the committed suite; the mutant run fails 74 rows on purpose
+handoff: the adversarial role can run mutations on the full suite. The M10 mutation now reports `the row did not shut every wrong word in 6 casts`. The next review should check that the two limits stay derived from the fixture and the choices.
+END_MEASURE_AGENT_RESULT

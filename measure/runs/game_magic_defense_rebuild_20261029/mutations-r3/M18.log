@@ -1,0 +1,45 @@
+mutation: M18
+file: src/games/magic-defense/core/sim.ts
+required_row: H17
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -52,7 +52,7 @@
+   const waveCount = targets.reduce((n, t) => Math.max(n, t.wave), 0);
+   const sizeOf = (wave: number): number => targets.filter((t) => t.wave === wave).length;
+   const full = (): number[] => Array.from({ length: castleCount }, () => TUNING.castleHealth);
+-  const castleOrder = rng.shuffle(Array.from({ length: castleCount }, (_, i) => i));
++  const castleOrder = Array.from({ length: castleCount }, (_, i) => i);
+   const cards = new Map<string, Round>();
+   let missileCount = 0;
+ 
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-green-r3
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 1 failed) 1122ms
+     × H17: the castle that takes the place of a fallen castle comes from a fixed seeded order 171ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H17: the castle that takes the place of a fallen castle comes from a fixed seeded order
+AssertionError: the castle that takes the place depends on the seed (0->1 1->0 2->0): expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/rules.test.ts:463:7
+    461|       [...taken.values()].filter((set) => set.size > 1).length,
+    462|       `the castle that takes the place depends on the seed (${summary}…
+    463|     ).toBeGreaterThan(0);
+       |       ^
+    464|     expect(new Set(orderSets).size, 'the castle order differs between …
+    465|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 101 passed (102)
+   Start at  12:14:34
+   Duration  5.00s (transform 1.26s, setup 0ms, import 2.54s, tests 1.37s, environment 1ms)
+
+
+exit_code: 1
+required_row_observed: True

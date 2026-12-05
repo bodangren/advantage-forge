@@ -1,0 +1,64 @@
+# Red round 2 (provisional): close the Review A gaps of Magic Defense Phase 1
+
+Role: `measure-mid-red`. Track: `game_magic_defense_rebuild_20261029`. Phase: `P1: Rules core`.
+Remediation round: `r2`, after Review A (`review-a-63fea8c.json`).
+
+- Phase base SHA: `0c5e7ea2d62aa67bbb00694da56fa0573eb3b451`.
+- Role base SHA: `63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee`.
+- Red commit of round 1: `51d52a0b`. Green commits: `2645b063`, `8789e45b`.
+- Model of this role: `minimax-cn-coding-plan/MiniMax-M3.1-Flash`.
+- Model of the Green role: `openai/gpt-6.1-sol` (`#high`).
+- Model of the round 1 Red role: `claude-code/claude-opus-5-5` (`#high`).
+- Deviation: the binding route tool gave this role a model of another family than the Green role.
+  The role still owns the Red tests only.
+
+## Findings that this round closes
+
+- RA-MD-1 (high): no test proved that the castle that takes the place of a fallen castle comes
+  from a fixed seeded order. The probe of the reviewer shows that a core with a constant castle
+  order passes all 101 tests.
+- RA-MD-2 (high): the H8 row had an unbounded loop. The loop blocked the event loop, so the test
+  timeout never fired. The M10 mutation hung the gate for 300 seconds.
+
+## Change 1: the new row H17 (RA-MD-1)
+
+File: `tests/games/magic-defense/rules.test.ts`. New row: `H17: the castle that takes the place of a
+fallen castle comes from a fixed seeded order`.
+
+The row forces the active castle to fall, over 30 seeds, twice per seed. A storm between the two
+falls gives three standing castles again. Each fall records the fallen castle and the castle that
+takes the place. The row then states four facts.
+
+1. Every standing castle holds a missile before each fall. This is the precondition of the
+   accepted rule.
+2. The meaning keeps its word and its Thai word. The displaced word goes back to the unheld words.
+3. The falls of one seed follow one fixed castle order. The row finds the orders of the castles
+   that fit the falls and fails when no order fits.
+4. The castle that takes the place depends on the seed. The row fails when one fallen castle always
+   takes the same place. A core with a constant order fails this fact.
+
+Fact 4 is the fact that the probe mutant breaks. The mutant keeps the random draws but sorts the
+castle order. Its mapping is `0->1 1->0 2->0` for every seed.
+
+## Change 2: the bounded loop (RA-MD-2)
+
+File: `tests/games/magic-defense/rules.test.ts`. The row `H8 (ASM-3): the right word never shuts, so
+every meaning can be broken` had the loop `while (hasWrong(sim)) castWrong(sim);`. The loop now has
+a limit of 50 casts. The row fails with the message `the row did not shut every wrong word in 50
+casts` when the limit is reached. The row no longer hangs the gate.
+
+## Commands and results
+
+- Real suite (expected to pass):
+  `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'`.
+  Exit code 0. Test Files: 5 passed (5). Tests: 0 failed, 102 passed (102).
+- Mutant suite (expected to fail, the RED_TEST_COMMAND of this round):
+  `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest.config.ts --maxWorkers=1'`.
+  Exit code 1. Test Files: 1 failed, 4 passed (5). Tests: 1 failed, 101 passed (102).
+  The failing row is `H17: the castle that takes the place of a fallen castle comes from a fixed
+  seeded order`. The message is `the castle that takes the place depends on the seed (0->1 1->0
+  2->0): expected 0 to be greater than 0`.
+
+## Status
+
+Provisional. The type check and the commits follow in this log file.

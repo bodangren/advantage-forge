@@ -1,0 +1,30 @@
+PROBE_CONTROL — Red r3, Magic Defense rules core, the same alias pattern with the real core
+
+Track: game_magic_defense_rebuild_20261029
+Phase: P1 (Phase 1: Rules core)
+Role: measure-mid-red (Red r3), minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Date: 2026-10-30
+
+Purpose
+  The control uses the same alias pattern as PROBE_RED, but it points at the real core. The suite
+  must pass, so the failures of the probe come from the mutant copy and not from the alias.
+
+Command
+  bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-control-r3.config.ts --maxWorkers=1'
+
+Config chain
+  probe/vitest-control-r3.config.ts -> src/games/magic-defense/core/index.ts
+
+Result
+  exit: 0
+  timed_out: false
+  lock wait over 600 s: not present.
+  wall_seconds: 598. The heavy lock waited for another job; the test time was 5.35 s.
+  Test Files  5 passed (5)
+  Tests  102 passed (102)
+  duration: 5.35 s (transform 1.30 s, import 2.69 s, tests 1.38 s)
+
+The count of 102 tests is the count of the run before the change of this round
+(jr-green-01998be4.log). The new limits do not fail any row of the correct core.
+
+The raw output is in probe-control-raw.txt of this folder.

@@ -1,0 +1,59 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: P1 "Phase 1: Rules core"
+role_base_sha: bc75ba0ab2b0a916e8838c734feb98f4d3d37e7d
+head_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+strategy_commit: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+note_head: another session committed 4007148a after the strategy commit; phase_base_sha is the strategy commit 0c5e7ea2
+commits:
+  - 0c5e7ea2 docs(measure): plan the Magic Defense rebuild test strategy
+files:
+  - measure/tracks/game_magic_defense_rebuild_20261029/test-strategy.md (committed)
+  - measure/runs/game_magic_defense_rebuild_20261029/strategy-tsc-baseline.log (not committed)
+  - measure/runs/game_magic_defense_rebuild_20261029/strategy-provisional.log (not committed)
+row_ids:
+  tests: H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  mutations: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14 M15 M16 M17
+  anti_patterns: A1 A3 A4 A5 A6 A7 A9 A10 (A2 and A8 do not apply)
+  phase2_outline: V1 V2 V3 V4 V5
+risk:
+  P1: high
+  P2: high
+gate_commands:
+  RED_TEST_COMMAND: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+  GREEN_TEST_COMMAND: the same command; it must exit 0
+  VIEW_TEST_COMMAND: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1'
+  TYPE_CHECK_COMMAND: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'
+  closeout_extra: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/shared/battle.test.ts --maxWorkers=1'
+type_check_baseline:
+  ran_at: 2026-10-29T02:44:41Z to 2026-10-29T02:51:13Z, at bc75ba0a
+  exit: 2
+  total_errors: 31
+  src_games_magic_defense_errors: 0
+  tests_games_magic_defense_errors: 0
+  gate: owned errors 0 after Green; total not above 31
+review_applicability_P1:
+  review_a: yes (rows H1-H16 against FR-1 to FR-9, the event order note, the core imports, the mutations)
+  review_b_security: no (no network, secret, file, storage, or parse surface)
+  review_c_ux_api: yes, for the API (new state fields, missileThrown event, Presentation.throwMissile)
+  adversarial_testing: yes (M1-M17 and the edge runs of section 9)
+  ux_browser_review: no (Phase 1 has no browser surface)
+decisions_recorded_in_strategy:
+  - Proposed contract: HeldMissile, state.missiles, state.activeMissileId, event missileThrown, Presentation.throwMissile. state.round stays the card of the active missile. Red may rename; the rows stay.
+  - Every held missile enters the state through one missileThrown event.
+deviations:
+  - measure/anti-patterns.md does not exist in this repository. The strategy uses ~/Desktop/advantage-pr/measure/anti-patterns.md (A1 to A10).
+  - The first turn ended while the type check waited in the heavy.lock queue. The orchestrator resumed the role. The type check ran once and was not repeated.
+  - This role ran no vitest, no build, no render, and no push.
+handoff:
+  - phase_base_sha: the orchestrator uses the strategy commit 0c5e7ea2 (orchestrator brief: the phase_base_sha is the strategy commit), captured before Red writes the first test line. The strategy names no SHA for it.
+  - "Question for Daniel (ASM-1, spec open question 1): does the student choose the held missile? Options: (a) no, the core picks the active missile in a seeded order [default, in use]; (b) yes, the student taps a missile."
+  - "Question for Daniel (ASM-2): a wrong word costs one heart from which castle? Options: (a) the castle of the active missile [default, in use]; (b) another castle."
+  - "Engineering default for the PM to confirm (ASM-3): after a wrong word the same meaning stays active with its failed word shut. Option (b): the next held missile becomes active."
+  - "Engineering default for the PM to confirm (ASM-4): the waves stay; a free place takes the next unheld word of the current wave, else it stays free. Option (b): drop the waves."
+  - Phase 2 risk: tests/games/shared/battle.test.ts lists magicDefense in STAGE_GAMES. Another session owns tests/games/shared/. The PM must route the removal before the Phase 2 Green gate.
+  - Phase 2: scripts/apk3d-shot.ts has no Magic Defense player. Phase 2 adds one.
+  - The registry entry and the generator run stay closeout items. Another session owns measure/tracks.md and measure/generated/*.
+END_MEASURE_AGENT_RESULT

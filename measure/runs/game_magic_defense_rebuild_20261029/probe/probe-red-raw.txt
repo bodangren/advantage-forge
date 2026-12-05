@@ -1,0 +1,765 @@
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 44 failed) 8910ms
+     × accepts the APK VocabularyInput too 30ms
+     × H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled 384ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 315ms
+     × H5 (ASM-1): the core picks the active missile in a seeded order 42ms
+     × H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle 8ms
+     × a right spell scores coins that grow with the streak, fills the mana, and shows the next missile 5ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 3ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 287ms
+     × the mana never passes its maximum 1ms
+     × H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle 2ms
+     × H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 269ms
+     × H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 237ms
+     × H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 271ms
+     × H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 234ms
+     × H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 275ms
+     × H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 231ms
+     × H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 307ms
+     × H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 237ms
+     × H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 261ms
+     × H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 224ms
+     × H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 269ms
+     × H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 235ms
+     × H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 264ms
+     × H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 228ms
+     × H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 271ms
+     × H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 229ms
+     × H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 268ms
+     × H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 228ms
+     × H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 271ms
+     × H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 226ms
+     × H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 261ms
+     × H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 221ms
+     × H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 268ms
+     × H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 226ms
+     × H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 258ms
+     × H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 226ms
+     × H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 305ms
+     × H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 225ms
+     × H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 261ms
+     × H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 235ms
+     × commands after the victory do nothing 8ms
+     × only declared event types appear 7ms
+     × one item per word with the attempts and the first-try flag; the score is the coins 1ms
+     × H11: the evidence counts the casts of a word only while it is active 50ms
+ ❯ tests/games/magic-defense/bot.test.ts (25 tests | 25 failed) 305ms
+     × H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 21ms
+     × H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 11ms
+     × H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 8ms
+     × H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 13ms
+     × H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 8ms
+     × H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 13ms
+     × H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 8ms
+     × H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 5ms
+     × H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 14ms
+     × H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 5ms
+     × H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 5ms
+     × H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over 109ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 5 failed) 1172ms
+     × H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word 322ms
+     × H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word 305ms
+     × H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word 306ms
+     × H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm 17ms
+     × H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower 199ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 74 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the run did not end in 400 steps
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:77:27
+     75|   const events: MagicDefenseEvent[] = [...sim.dispatch({ type: 'start'…
+     76|   for (let i = 0; sim.state.phase === 'playing'; i++) {
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+       |                           ^
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/74]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over
+Error: the run did not end in 400 steps
+ ❯ tests/games/magic-defense/bot.test.ts:47:27
+     45|     let casts = 0;
+     46|     for (let i = 0; sim.state.phase === 'playing'; i++) {
+     47|       if (i >= 400) throw new Error('the run did not end in 400 steps'…
+       |                           ^
+     48|       const c = nextCommand(structuredClone(sim.state));
+     49|       expect(nextCommand(sim.state), 'the bot reads the state alone').…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/74]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word
+AssertionError: expected 'playing' to be 'victory' // Object.is equality
+
+Expected: "victory"
+Received: "playing"
+
+ ❯ tests/games/magic-defense/driver.test.ts:143:31
+    141|       await settle();
+    142|     }
+    143|     expect(h.sim.state.phase).toBe('victory');
+       |                               ^
+    144|     expect(h.done).toHaveLength(1);
+    145|     expect(h.log.filter((l) => l === 'victory')).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/74]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm
+Error: the mix did not end in 400 steps
+ ❯ runMix tests/games/magic-defense/driver.test.ts:124:28
+    122|   let rested = false;
+    123|   for (let step = 0; sim.state.phase === 'playing'; step++) {
+    124|     if (step >= 400) throw new Error('the mix did not end in 400 steps…
+       |                            ^
+    125|     const events = sim.dispatch(mixCommand(sim, step, rested));
+    126|     if (events.some((e) => e.type === 'rest')) rested = true;
+ ❯ tests/games/magic-defense/driver.test.ts:179:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/74]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower
+Error: the mix did not end in 400 steps
+ ❯ runMix tests/games/magic-defense/driver.test.ts:124:28
+    122|   let rested = false;
+    123|   for (let step = 0; sim.state.phase === 'playing'; step++) {
+    124|     if (step >= 400) throw new Error('the mix did not end in 400 steps…
+       |                            ^
+    125|     const events = sim.dispatch(mixCommand(sim, step, rested));
+    126|     if (events.some((e) => e.type === 'rest')) rested = true;
+ ❯ tests/games/magic-defense/driver.test.ts:189:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > content > accepts the APK VocabularyInput too
+Error: the run did not end in 400 steps
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:77:27
+     75|   const events: MagicDefenseEvent[] = [...sim.dispatch({ type: 'start'…
+     76|   for (let i = 0; sim.state.phase === 'playing'; i++) {
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+       |                           ^
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+ ❯ tests/games/magic-defense/rules.test.ts:102:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled
+Error: pip-is-brave seed 1: the run did not end in 400 steps
+ ❯ tests/games/magic-defense/rules.test.ts:163:31
+    161|         expectHeld(sim, { full: true });
+    162|         for (let i = 0; sim.state.phase === 'playing'; i++) {
+    163|           if (i >= 400) throw new Error(`${id} seed ${seed}: the run d…
+       |                               ^
+    164|           before = heldCopy(sim);
+    165|           const events = sim.dispatch(nextCommand(sim.state)!);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+Error: seed 1: the run did not end in 400 steps
+ ❯ tests/games/magic-defense/rules.test.ts:221:29
+    219|       sim.dispatch({ type: 'start' });
+    220|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    221|         if (i >= 400) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    222|         expect(missilesOf(sim).filter((m) => m.id === sim.state.active…
+    223|         expectHeld(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H5 (ASM-1): the core picks the active missile in a seeded order
+Error: seed 1: the run did not end in 400 steps
+ ❯ order tests/games/magic-defense/rules.test.ts:238:29
+    236|       let notLowest = 0;
+    237|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    238|         if (i >= 400) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    239|         const a = active(sim);
+    240|         castles.push(a.castle);
+ ❯ tests/games/magic-defense/rules.test.ts:246:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle
+AssertionError: expected [ 'cast', 'scored', 'roundShown' ] to deeply equal [ 'cast', 'scored', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "cast",
+    "scored",
+-   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:265:29
+    263|
+    264|       const events = castRight(sim);
+    265|       expect(types(events)).toEqual(['cast', 'scored', 'missileThrown'…
+       |                             ^
+    266|       expect(ofType(events, 'cast')[0]).toMatchObject({ correct: true,…
+    267|       expect(sim.state.coins - coins).toBe(TUNING.coins + Math.min(TUN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > a right spell scores coins that grow with the streak, fills the mana, and shows the next missile
+AssertionError: expected { id: 'w-dark', term: 'dark', …(5) } to match object { solved: true, attempts: 1, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "attempts": 1,
+    "correctFirstTry": true,
+-   "solved": true,
++   "solved": false,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:292:59
+    290|     expect(ofType(a, 'cast')[0]).toMatchObject({ correct: true, streak…
+    291|     expect(ofType(a, 'scored')[0]).toMatchObject({ coins: TUNING.coins…
+    292|     expect(sim.state.targets.find((t) => t.id === first)).toMatchObjec…
+       |                                                           ^
+    293|     expect(sim.state.round!.wordId).not.toBe(first);
+    294|     expect(ofType(castRight(sim), 'scored')[0]!.coins).toBe(TUNING.coi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: expected { id: 'w-dark', term: 'dark', …(5) } to match object { attempts: 2, …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "attempts": 2,
+    "correctFirstTry": false,
+-   "solved": true,
++   "solved": false,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:334:64
+    332|     expectHeld(sim, { full: true });
+    333|     castRight(sim);
+    334|     expect(sim.state.targets.find((t) => t.id === hit.wordId)).toMatch…
+       |                                                                ^
+    335|   });
+    336|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+Error: the run did not end in 400 steps
+ ❯ tests/games/magic-defense/rules.test.ts:473:27
+    471|     let fallen = 0;
+    472|     for (let i = 0; sim.state.phase === 'playing'; i++) {
+    473|       if (i >= 400) throw new Error('the run did not end in 400 steps'…
+       |                           ^
+    474|       const before = heldCopy(sim);
+    475|       const events = hasWrong(sim) ? castWrong(sim) : castRight(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > the mana never passes its maximum
+Error: the mana never passes its maximum: the run did not end after 26 right casts
+ ❯ castRightToEnd tests/games/magic-defense/rules.test.ts:69:31
+     67|   let casts = 0;
+     68|   while (sim.state.phase === 'playing') {
+     69|     if (casts >= limit) throw new Error(`${row}: the run did not end a…
+       |                               ^
+     70|     castRight(sim);
+     71|     casts += 1;
+ ❯ tests/games/magic-defense/rules.test.ts:544:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle
+AssertionError: expected [ 'cast', 'scored', 'roundShown' ] to deeply equal [ 'cast', 'scored', …(6) ]
+
+- Expected
++ Received
+
+  [
+    "cast",
+    "scored",
+-   "waveCleared",
+-   "waveAppeared",
+-   "missileThrown",
+-   "missileThrown",
+-   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:558:25
+    556|     const next = sim.state.waveSize;
+    557|     expect(next, 'pip-is-brave wave 2 has at least as many words as ca…
+    558|     expect(types(last)).toEqual(['cast', 'scored', 'waveCleared', 'wav…
+       |                         ^
+    559|     expect(ofType(last, 'waveCleared')[0]!.enemies.map((e) => e.id)).t…
+    560|     expect(sim.state.wave).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 1: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 2: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 3: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 4: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 5: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 6: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 7: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 8: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 9: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 10: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 11: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 12: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 13: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 14: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 15: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 16: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 17: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 18: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 19: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 20: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 21: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 22: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 23: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 24: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 25: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 26: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 27: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 28: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 29: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+Error: seed 30: the run did not end in 300 steps
+ ❯ tests/games/magic-defense/rules.test.ts:580:29
+    578|       let free = 0;
+    579|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    580|         if (i >= 300) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    581|         if (card % 3 === 2 && hasWrong(sim)) {
+    582|           const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > commands after the victory do nothing
+Error: the run did not end in 400 steps
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:77:27
+     75|   const events: MagicDefenseEvent[] = [...sim.dispatch({ type: 'start'…
+     76|   for (let i = 0; sim.state.phase === 'playing'; i++) {
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+       |                           ^
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+ ❯ tests/games/magic-defense/rules.test.ts:605:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > only declared event types appear
+Error: the run did not end in 400 steps
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:77:27
+     75|   const events: MagicDefenseEvent[] = [...sim.dispatch({ type: 'start'…
+     76|   for (let i = 0; sim.state.phase === 'playing'; i++) {
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+       |                           ^
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+ ❯ tests/games/magic-defense/rules.test.ts:612:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > one item per word with the attempts and the first-try flag; the score is the coins
+Error: one item per word with the attempts and the first-try flag; the score is the coins: the run did not end after 10 right casts
+ ❯ castRightToEnd tests/games/magic-defense/rules.test.ts:69:31
+     67|   let casts = 0;
+     68|   while (sim.state.phase === 'playing') {
+     69|     if (casts >= limit) throw new Error(`${row}: the run did not end a…
+       |                               ^
+     70|     castRight(sim);
+     71|     casts += 1;
+ ❯ tests/games/magic-defense/rules.test.ts:633:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/74]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > H11: the evidence counts the casts of a word only while it is active
+Error: seed 3: the run did not end in 400 steps
+ ❯ tests/games/magic-defense/rules.test.ts:655:29
+    653|       let heldNotActive = 0;
+    654|       for (let i = 0; sim.state.phase === 'playing'; i++) {
+    655|         if (i >= 400) throw new Error(`seed ${seed}: the run did not e…
+       |                             ^
+    656|         const a = active(sim);
+    657|         wasActive.add(a.wordId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/74]⎯
+
+
+ Test Files  3 failed | 2 passed (5)
+      Tests  74 failed | 28 passed (102)
+   Start at  11:25:36
+   Duration  15.48s (transform 1.69s, setup 0ms, import 3.07s, tests 10.50s, environment 1ms)
+

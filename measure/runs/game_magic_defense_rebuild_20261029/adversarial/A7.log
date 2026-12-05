@@ -1,0 +1,103 @@
+mutation: A7
+file: src/games/magic-defense/core/sim.ts
+required_row: H11
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -141,7 +141,7 @@
+     const events: MagicDefenseEvent[] = [];
+     state.casts += 1;
+     word.attempts += 1;
+-    if (word.attempts === 1) word.correctFirstTry = correct;
++    word.correctFirstTry = true;
+     const base = { type: 'cast', choice: choice.index, wordId: choice.wordId, correct, castle: round.castle, enemyId: round.enemyId, correctText: word.term } as const;
+ 
+     if (!correct) {
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 3 failed) 1119ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 15ms
+     × one item per word with the attempts and the first-try flag; the score is the coins 5ms
+     × H11: the evidence counts the casts of a word only while it is active 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: expected { id: 'w-dark', term: 'dark', …(5) } to match object { attempts: 1, …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "attempts": 1,
+-   "correctFirstTry": false,
++   "correctFirstTry": true,
+    "solved": false,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:330:64
+    328|     expect(sim.state.round!.choices.find((c) => c.index === choice)!.b…
+    329|     expect(types(sim.dispatch({ type: 'cast', choice }))).toEqual(['re…
+    330|     expect(sim.state.targets.find((t) => t.id === hit.wordId)).toMatch…
+       |                                                                ^
+    331|     expect(sim.state.streak).toBe(0);
+    332|     expectHeld(sim, { full: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > one item per word with the attempts and the first-try flag; the score is the coins
+AssertionError: expected { itemId: 'w-harvest', …(5) } to match object { attempts: 2, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "attempts": 2,
+-   "correctFirstTry": false,
++   "correctFirstTry": true,
+    "solved": true,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:638:20
+    636|     expect(evidence.items).toHaveLength(SHORT_STORY.vocabulary.length);
+    637|     const missed = evidence.items.find((i) => i.itemId === wrongWord)!;
+    638|     expect(missed).toMatchObject({ attempts: 2, correctFirstTry: false…
+       |                    ^
+    639|     expect(evidence.items.filter((i) => i.correctFirstTry)).toHaveLeng…
+    640|     const { results, outcome } = resultsOf(sim.state, SHORT_STORY, 8, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > H11: the evidence counts the casts of a word only while it is active
+AssertionError: expected { attempts: 2, …(2) } to deeply equal { attempts: 2, …(2) }
+
+- Expected
++ Received
+
+  {
+    "attempts": 2,
+-   "correctFirstTry": false,
++   "correctFirstTry": true,
+    "solved": true,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:679:105
+    677|         const e = expected.get(item.itemId)!;
+    678|         expect(item.itemKind).toBe('word');
+    679|         expect({ attempts: item.attempts, correctFirstTry: item.correc…
+       |                                                                                                         ^
+    680|           attempts: e.attempts,
+    681|           correctFirstTry: e.first,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  3 failed | 113 passed (116)
+   Start at  13:29:22
+   Duration  5.23s (transform 1.10s, setup 0ms, import 2.49s, tests 1.46s, environment 1ms)
+

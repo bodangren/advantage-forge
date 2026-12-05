@@ -1,0 +1,34 @@
+Adversarial testing log for game_magic_defense_rebuild_20261029, HEAD 9ffb1f8a5ebd64b3b3326a6df3b96325eb47beea.
+Verdict: pass. The Phase 1 rules core holds against the attacks of the test strategy, section 9.
+The test commit is 9b01507717beb31cb473f406a5f035404b442554. It holds one file: tests/games/magic-defense/rules.adversarial.test.ts (+367).
+Gate: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'. Exit 0. 6 test files. 116 tests passed, 0 failed. 5.08 s.
+The first gate run failed on one row of the new file. The row every castle falls twice asserted that the fallen castle stays at 0 hearts. The core rests when every castle falls at once and restores every castle. The assertion was wrong. The row now reads the health of the castleHit event and checks the restore of the rest.
+The five cases of section 9 pass: one word in a run of three castles, two words with the same term, every castle falls twice, a storm at full mana with a fallen castle, and 200 rejected commands in a row. The state stays the same for the 200 rejected commands, and no counter grows.
+The hostile commands pass: an unknown type, a missing choice, a choice of the wrong type, NaN, Infinity, a negative index, an index past the end, a float choice, and a storm without full mana. Each gives a rejected event or no event, and the snapshot stays deep equal. An extra field gives the same events as the plain cast. A cast after the victory changes nothing.
+The determinism rows pass: the same seed and the same commands give the same events, the same snapshot, and the same evidence. Another seed gives another run. The derived castle order differs between seeds.
+The mutation set ran in the scratch copy /tmp/opencode/md-adv through one command of heavy-run.sh. The control exits 0 with 116 passed. 15 mutations each exit 1 with their row.
+M6 and M18 are the two mutations of the Green r3 set that die in one row only. M6 exits 1 with H5 and 1 failed. M18 exits 1 with H17 and 2 failed.
+A1 to A13 are new. A1 breaks the missile on a rejected cast (H2). A2 clears the active missile on tick (H3). A3 always picks the first held missile (H4). A4 refills a free place above another castle (H6). A5 takes the heart from the first held missile (H7). A6 mends the castles by one heart less (H10). A7 makes the first-try flag always true (H11). A8 counts the simulations in the seed (H12). A9 makes the bot cast the word of the first held missile (H13). A10 shows another castle to throwMissile (H14). A11 marks every cast as correct (H15). A12 keeps the card after the victory (H16). A13 takes the place of a fallen castle from the cast count (H17).
+A13 exited 0 on the first run with 116 tests passed. The mutant survived the suite. The reason is the shape of the row H17: the second fall of the scenario always happens at the castle where the meaning landed, so the order [taken, taken again, the third castle] always fits and the assertion can never fail. The new row H17 of the file forces the same fall of castle 0 after a different number of casts and compares the place. A13 now exits 1 with that row failed.
+The rules of section 4 with one detection point in the Green r3 set are H2, H3, H4, H6, H7, H10, H11, H12, H13, H14, and H16. The rule H15 has no detection point at all. A1 to A12 cover the eleven rules and H15. A13 covers H17. Each new mutation changes a different line than the mutation of the Green set for the same rule.
+No file in src/games/magic-defense/ changed. The diff of that path is empty after the mutation runs. No file of measure/runs/ was committed.
+A4 check: every new row asserts a positive count. The fall row needs 6 falls and 2 per castle. The hostile row needs 7 rejected events. The rejected row needs 200 events and 0 casts. The castle order row needs 30 seeds and 2 different orders. No row passes without a case.
+A7 check: no new row reads an event or a state by a text match. The rows compare the type field, the ids, the castles, and the named numbers.
+Every loop of the new file has a limit that throws.
+Findings: ADV-MD-1 (medium, test gap, Red, closed by 9b015077) the row H17 cannot fail its own rule; A13 survived the first run and the new row closes the gap. ADV-MD-2 (low, robustness, Green, Phase 2) the QC hooks throw a TypeError on a null command; the judgment of Archer's Revenge ADV-AR-2 is kept. ADV-MD-3 (low, test gap, Red, closed by 9b015077) the five cases of section 9, the hostile commands, the null command, and the determinism had no row. ADV-MD-4 (low, robustness, Green, Phase 2) an unknown command type gives no event and an extra field is ignored; the state stays the same.
+No blocking finding. No implementation defect. The verdict is pass and the retry recommendation is none.
+MEASURE_AGENT_RESULT
+{
+  "status": "pass",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "P1: Rules core",
+  "phase_base_sha": "0c5e7ea2d62aa67bbb00694da56fa0573eb3b451",
+  "role_base_sha": "9ffb1f8a5ebd64b3b3326a6df3b96325eb47beea",
+  "audited_head_sha": "9ffb1f8a5ebd64b3b3326a6df3b96325eb47beea",
+  "test_commit_sha": "9b01507717beb31cb473f406a5f035404b442554",
+  "blocking_findings": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "handoff": "The phase passes the adversarial gate. The gate exits 0 with 6 test files and 116 tests. The commit 9b015077 holds only the new test file. Four findings, none blocking. Red owns two: the row H17 cannot fail its own rule, and the cases of section 9, the hostile commands, the null command, and the determinism had no row. Both are closed by the new file. Green owns two Phase 2 items: the QC hooks throw a TypeError on a null command, and an unknown command type gives no event. Red owns the plan count. No question for the owner."
+}
+END_MEASURE_AGENT_RESULT

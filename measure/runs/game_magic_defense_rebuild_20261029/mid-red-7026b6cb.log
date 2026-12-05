@@ -1,0 +1,140 @@
+# Red round 2: close the Review A gaps of Magic Defense Phase 1
+
+Role: `measure-mid-red`. Track: `game_magic_defense_rebuild_20261029`. Phase: `P1: Rules core`.
+Remediation round: `r2`, after Review A (`review-a-63fea8c.json`, status `fail`).
+
+- Phase base SHA: `0c5e7ea2d62aa67bbb00694da56fa0573eb3b451`.
+- Role base SHA: `63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee`.
+- Test commit of this round: `8b1fb6e0`. Plan commit of this round: `7026b6cb`.
+- Red commit of round 1: `51d52a0b`. Green commits: `2645b063`, `8789e45b`.
+- Model of this role: `minimax-cn-coding-plan/MiniMax-M3.1-Flash`.
+- Model of the round 1 Red role: `claude-code/claude-opus-5-5` (`#high`).
+- Model of the Green role: `openai/gpt-6.1-sol` (`#high`).
+- Deviation: the binding route tool gave this role a model of another family than the Green role.
+  The role still owns the Red tests and the Measure docs of this phase only.
+
+## Findings that this round closes
+
+- RA-MD-1 (high): no test proved that the castle that takes the place of a fallen castle comes
+  from a fixed seeded order. The probe of the reviewer shows that a core with a constant castle
+  order passes all 101 tests.
+- RA-MD-2 (high): the H8 row had an unbounded loop. The loop blocked the event loop, so the test
+  timeout never fired. The M10 mutation hung the gate for 300 seconds.
+
+## Change 1: the new row H17 (RA-MD-1)
+
+File: `tests/games/magic-defense/rules.test.ts`. New row: `H17: the castle that takes the place of a
+fallen castle comes from a fixed seeded order`.
+
+The row forces the active castle to fall. The row runs 30 seeds with two falls per seed. A storm
+between the two falls gives three standing castles again. Each fall records the fallen castle and
+the castle that takes the place. The row states four facts.
+
+1. Every standing castle holds a missile before each fall. This is the precondition of the
+   accepted rule.
+2. The meaning keeps its word and its Thai word. The displaced word goes back to the unheld words.
+3. The falls of one seed follow one fixed castle order. The row finds the orders of the castles
+   that fit the falls. It fails when no order fits.
+4. The castle that takes the place depends on the seed. The row fails when one fallen castle always
+   takes the same place. A core with a constant order fails this fact.
+
+Fact 4 is the fact that the probe mutant breaks. The mutant keeps the random draws but sorts the
+castle order. Its mapping is `0->1 1->0 2->0` for every seed.
+
+The row is a guard against the review finding. It also proves that the core already follows the
+accepted rule of 2026-10-29.
+
+## Change 2: the bounded loop (RA-MD-2)
+
+File: `tests/games/magic-defense/rules.test.ts`. The row `H8 (ASM-3): the right word never shuts, so
+every meaning can be broken` had the loop `while (hasWrong(sim)) castWrong(sim);`. The loop now has
+a limit of 50 casts. The row fails with the message `the row did not shut every wrong word in 50
+casts` when the limit is reached. The gate no longer waits for the timeout of 300 seconds.
+
+## Commands and results
+
+- Real suite, expected to pass:
+  `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'`.
+  Exit code 0. Test Files: 5 passed (5). Tests: 0 failed, 102 passed (102). Duration 5.37 s.
+- Mutant suite, the RED_TEST_COMMAND of this round, expected to fail:
+  `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest.config.ts --maxWorkers=1'`.
+  Exit code 1. Test Files: 1 failed, 4 passed (5). Tests: 1 failed, 101 passed (102). Duration 5.91 s.
+  The failing row is `H17: the castle that takes the place of a fallen castle comes from a fixed
+  seeded order`. The message is `the castle that takes the place depends on the seed (0->1 1->0
+  2->0): expected 0 to be greater than 0`.
+- Type check:
+  `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'`.
+  Exit code 2. Total errors: 31. Owned errors: 0 in `src/games/magic-defense/` and 0 in
+  `tests/games/magic-defense/`. The 31 errors are the baseline: `assets/rowboat.ts` 8,
+  `assets/airship.ts` 7, `assets/plank.ts` 6, `assets/waterskin.ts` 3, `assets/mushroom-cap.ts` 3,
+  `assets/wool.ts` 1, `assets/merchant-cart.ts` 1, `assets/longship.ts` 1, and `tests/part.test.ts` 1.
+
+No run waited for the lock for more than 600 seconds. No run returned the exit code 75.
+
+## Proof that the new row has meaning
+
+The mutant suite fails only on the new row H17. Every other row of the 102 tests passes under the
+mutant, and every row passes in the real suite. The mutant changes the castle order only. The
+real core already follows the seeded order, so the new row is a guard and not a new rule.
+
+The exploratory run that the role used to design the row is in `/tmp/opencode/md-order.mts`. It
+printed 9 different castle orders over 30 seeds. The row finds the same variety.
+
+## Commits
+
+- `8b1fb6e0` test(magic-defense): close the Review A gaps RA-MD-1 and RA-MD-2. The commit holds
+  only `tests/games/magic-defense/rules.test.ts`.
+- `7026b6cb` docs(game_magic_defense_rebuild_20261029): record the Red round 2 evidence. The
+  commit holds only `measure/tracks/game_magic_defense_rebuild_20261029/plan.md`.
+
+The logs of this round are not committed, as for the earlier logs of this track.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+model_family: MiniMax
+model: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: P1 "Phase 1: Rules core"
+baseline_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee
+head_sha: 7026b6cb48d08eb50b7ea72113c7d27b7cfe6392
+commits:
+  - 8b1fb6e0 test(magic-defense): close the Review A gaps RA-MD-1 and RA-MD-2
+  - 7026b6cb docs(game_magic_defense_rebuild_20261029): record the Red round 2 evidence
+files_changed:
+  - tests/games/magic-defense/rules.test.ts (new row H17 for RA-MD-1; the loop of the H8 row has a limit of 50 casts for RA-MD-2; the import of the type MagicDefenseSimulation)
+  - measure/tracks/game_magic_defense_rebuild_20261029/plan.md (the Red task "Close Review A gaps RA-MD-1 and RA-MD-2 (Red)" is [x] with the evidence; the Green task "Rerun the M10 mutation with the unbounded fault on the bounded loop and the gates (Green)" is [~])
+  - measure/runs/game_magic_defense_rebuild_20261029/mid-red-r2-provisional.log (provisional log, not committed)
+  - measure/runs/game_magic_defense_rebuild_20261029/mid-red-7026b6cb.log (this log, not committed)
+  - No production source changed. The probe files did not change.
+tests_run:
+  - RED_TEST_COMMAND of this round (mutant): bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest.config.ts --maxWorkers=1'
+    result: exit 1; Test Files 1 failed | 4 passed (5); Tests 1 failed | 101 passed (102); duration 5.91 s; no lock wait over 600 s.
+    failing_row: H17: the castle that takes the place of a fallen castle comes from a fixed seeded order
+    failure_message: the castle that takes the place depends on the seed (0->1 1->0 2->0): expected 0 to be greater than 0
+  - Real suite (GREEN_TEST_COMMAND): bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+    result: exit 0; Test Files 5 passed (5); Tests 0 failed | 102 passed (102); duration 5.37 s; no lock wait over 600 s.
+  - TYPE_CHECK_COMMAND: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'
+    result: exit 2; total errors 31; owned errors 0 (src/games/magic-defense/ 0, tests/games/magic-defense/ 0); the 31 errors are the baseline.
+row_status:
+  new_row: H17 (seeded castle order). It passes in the real suite. It fails under the mutant.
+  changed_row: H8 (the right word never shuts). The loop has a limit of 50 casts. The row still passes in the real suite.
+  unchanged_rows: 101 rows of round 1. All 101 pass in the real suite.
+remaining_failures:
+  - None in the real suite. The mutant suite fails on the row H17 by design.
+  - Green must run the M10 mutation with the unbounded fault. The run must fail the H8 row with the message about 50 casts. The run must not reach the timeout of 300 seconds.
+deviations:
+  - The binding route tool gave this role the model minimax-cn-coding-plan/MiniMax-M3.1-Flash. The Green role used openai/gpt-6.1-sol. The models are of different families.
+  - The role wrote an exploratory script in /tmp/opencode/md-order.mts. It read the repository and wrote nothing in it. The role ran it through heavy-run.sh.
+  - The role did not change measure/tracks/game_magic_defense_rebuild_20261029/test-strategy.md. The mutation for the seeded castle order is written in the plan as a task for Green.
+  - The role did not run the doctor. The closeout role owns the doctor errors of RA-MD-5.
+  - Other sessions commit at the same time. The role staged and committed explicit paths only.
+handoff:
+  - Green: the plan holds the task "Rerun the M10 mutation with the unbounded fault on the bounded loop and the gates (Green)" as [~]. Apply the fault of M10 without the bound of the retry, run GREEN_TEST_COMMAND, and record the exit code. The run must exit 1, fail the row "H8 (ASM-3): the right word never shuts, so every meaning can be broken", and stop at 50 casts.
+  - Green: add a mutation for the seeded castle order to the list of the strategy. The mutation makes the castle order a constant list. The run must exit 1 and fail the row H17.
+  - Green: run GREEN_TEST_COMMAND and TYPE_CHECK_COMMAND again after the mutations. The owned errors must stay 0.
+  - The core needs no change for RA-MD-1. The core already follows the accepted rule of 2026-10-29.
+  - RA-MD-3 stays in Phase 2. RA-MD-4 is optional for Green. RA-MD-5 belongs to the closeout role.
+  - facts changed: none (no price, date, status, number, or name for the company changed).
+END_MEASURE_AGENT_RESULT

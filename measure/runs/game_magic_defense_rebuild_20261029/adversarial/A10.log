@@ -1,0 +1,56 @@
+mutation: A10
+file: src/games/magic-defense/view/driver.ts
+required_row: H14
+--- src/games/magic-defense/view/driver.ts (clean)
++++ src/games/magic-defense/view/driver.ts (mutated)
+@@ -161,7 +161,7 @@
+       }
+       case 'missileThrown': {
+         const enemy = this.enemies.get(ev.missile.enemyId);
+-        if (enemy) await p.throwMissile(ev.missile, enemy);
++        if (enemy) await p.throwMissile({ ...ev.missile, castle: ev.missile.castle === 0 ? 1 : 0 }, enemy);
+         break;
+       }
+       case 'roundShown':
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 1 failed) 68ms
+     × H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower
+AssertionError: expected { id: 'm-1', wordId: 'w-family', …(3) } to deeply equal { id: 'm-1', wordId: 'w-family', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
++   "castle": 1,
+    "enemyId": "w1-l0-mimic",
+    "id": "m-1",
+    "prompt": "ครอบครัว",
+    "wordId": "w-family",
+  }
+
+ ❯ tests/games/magic-defense/driver.test.ts:210:25
+    208|     expect(h.thrown, 'one throwMissile call per missileThrown event').…
+    209|     h.thrown.forEach((t, i) => {
+    210|       expect(t.missile).toEqual(thrownEvents[i]);
+       |                         ^
+    211|       expect(t.enemy.id, 'the thrower is the enemy of the missile').to…
+    212|       expect(t.enemy.lane, 'the thrower stands in the lane of the cast…
+ ❯ tests/games/magic-defense/driver.test.ts:209:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 115 passed (116)
+   Start at  13:29:40
+   Duration  5.33s (transform 1.13s, setup 0ms, import 2.56s, tests 1.45s, environment 1ms)
+

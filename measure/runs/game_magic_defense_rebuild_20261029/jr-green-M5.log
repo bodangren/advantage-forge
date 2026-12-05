@@ -1,0 +1,1241 @@
+mutation: M5
+file: src/games/magic-defense/core/sim.ts
+required_row: H4
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -112,7 +112,7 @@
+     }
+     card.castle = missile.castle;
+     card.enemyId = missile.enemyId;
+-    state.round = card;
++    state.round = roundOf(state.targets, state.missiles[0]!.wordId, state.enemies, state.castles, choiceCount, rng);
+   };
+   const pickActive = (): void => activate(rng.pick(state.missiles));
+ 
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/replay.test.ts (5 tests | 2 failed) 77ms
+     × H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed 23ms
+     × the recorder replays the commands to the same snapshot 2ms
+ ❯ tests/games/magic-defense/rules.test.ts (57 tests | 46 failed) 506ms
+     × accepts the APK VocabularyInput too 14ms
+     × H1: start shows the first formation, one held missile per standing castle, and the first card, once 13ms
+     × H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled 9ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 7ms
+     × H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle 7ms
+     × a right spell scores coins that grow with the streak, fills the mana, and shows the next missile 3ms
+     × H7 (ASM-2): a wrong cast takes one heart from the castle of the active missile and from no other castle 4ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 4ms
+     × H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word 6ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 8ms
+     × H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle 12ms
+     × H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle 8ms
+     × H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 9ms
+     × H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 8ms
+     × H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 9ms
+     × H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 5ms
+     × H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 7ms
+     × H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 11ms
+     × H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 12ms
+     × H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 6ms
+     × H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × commands after the victory do nothing 1ms
+     × only declared event types appear 2ms
+     × one item per word with the attempts and the first-try flag; the score is the coins 8ms
+     × H11: the evidence counts the casts of a word only while it is active 3ms
+ ❯ tests/games/magic-defense/bot.test.ts (25 tests | 25 failed) 140ms
+     × H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 34ms
+     × H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 5ms
+     × H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 15ms
+     × H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 5ms
+     × H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 4ms
+     × H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over 18ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 4 failed) 62ms
+     × H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word 21ms
+     × H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word 3ms
+     × H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word 3ms
+     × H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 77 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 2
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/77]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 0
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/77]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 1
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/77]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 4
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/77]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over
+AssertionError: expected null to match object { type: 'cast' }
+
+- Expected:
+{
+  "type": "cast",
+}
+
++ Received:
+null
+
+ ❯ tests/games/magic-defense/bot.test.ts:50:17
+     48|       const c = nextCommand(structuredClone(sim.state));
+     49|       expect(nextCommand(sim.state), 'the bot reads the state alone').…
+     50|       expect(c).toMatchObject({ type: 'cast' });
+       |                 ^
+     51|       const choice = sim.state.round!.choices.find((x) => x.index === …
+     52|       expect(choice.wordId, 'the bot casts the right word of the activ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/77]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word
+AssertionError: the card shows the active missile: expected 'w-harvest' to be 'w-soil' // Object.is equality
+
+Expected: "w-soil"
+Received: "w-harvest"
+
+ ❯ tests/games/magic-defense/driver.test.ts:139:65
+    137|     for (let i = 0; i < 200 && !h.player.finished; i++) {
+    138|       const { round, cast } = h.ask()!;
+    139|       expect(round.wordId, 'the card shows the active missile').toBe(a…
+       |                                                                 ^
+    140|       cast(round.choices.find((c) => c.wordId === round.wordId)!.index…
+    141|       await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/77]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word
+AssertionError: the card shows the active missile: expected 'w-soil' to be 'w-harvest' // Object.is equality
+
+Expected: "w-harvest"
+Received: "w-soil"
+
+ ❯ tests/games/magic-defense/driver.test.ts:139:65
+    137|     for (let i = 0; i < 200 && !h.player.finished; i++) {
+    138|       const { round, cast } = h.ask()!;
+    139|       expect(round.wordId, 'the card shows the active missile').toBe(a…
+       |                                                                 ^
+    140|       cast(round.choices.find((c) => c.wordId === round.wordId)!.index…
+    141|       await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/77]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word
+AssertionError: expected 'w-soil' to be 'w-garden' // Object.is equality
+
+Expected: "w-garden"
+Received: "w-soil"
+
+ ❯ tests/games/magic-defense/driver.test.ts:160:26
+    158|     const { round, cast } = h.ask()!;
+    159|     const hit = structuredClone(active(h.sim));
+    160|     expect(round.wordId).toBe(hit.wordId);
+       |                          ^
+    161|     const wrong = round.choices.find((c) => c.wordId !== round.wordId)…
+    162|     cast(wrong.index);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/77]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed
+AssertionError: the mix has a storm: expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/replay.test.ts:51:73
+     49|     expect(ofType(a.events, 'rejected').length, 'the mix has rejected …
+     50|     expect(ofType(a.events, 'castleHit').length, 'the mix has wrong ca…
+     51|     expect(ofType(a.events, 'stormCast').length, 'the mix has a storm'…
+       |                                                                         ^
+     52|     expect(ofType(a.events, 'missileThrown').length, 'the run throws h…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/77]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > the recorder replays the commands to the same snapshot
+AssertionError: expected 3 to be greater than 10
+ ❯ tests/games/magic-defense/replay.test.ts:69:33
+     67|       rec.tick();
+     68|     }
+     69|     expect(rec.commands.length).toBeGreaterThan(10);
+       |                                 ^
+     70|     const replayed = rec.replay((s) => createMagicDefense(STORY, { see…
+     71|     expect(replayed).toEqual(rec.snapshot());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > content > accepts the APK VocabularyInput too
+Error: the bot found no command at step 1
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/rules.test.ts:88:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1: start shows the first formation, one held missile per standing castle, and the first card, once
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-afraid', …(3) } to deeply equal { wordId: 'w-dark', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 1,
+    "enemyId": "w1-l1-skeleton",
+-   "prompt": "มืด",
+-   "wordId": "w-dark",
++   "prompt": "กลัว",
++   "wordId": "w-afraid",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-little', …(3) } to deeply equal { wordId: 'w-afraid', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
+-   "prompt": "กลัว",
+-   "wordId": "w-afraid",
++   "castle": 2,
++   "enemyId": "w1-l2-mimic",
++   "prompt": "เล็ก",
++   "wordId": "w-little",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:153:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-little', …(3) } to deeply equal { wordId: 'w-afraid', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
+-   "prompt": "กลัว",
+-   "wordId": "w-afraid",
++   "castle": 2,
++   "enemyId": "w1-l2-mimic",
++   "prompt": "เล็ก",
++   "wordId": "w-little",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:209:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle
+AssertionError: expected { type: 'cast', choice: +0, …(6) } to match object { correct: true, …(4) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "castle": 1,
+    "correct": true,
+    "enemyId": "w1-l1-skeleton",
+    "streak": 1,
+-   "wordId": "w-dark",
++   "wordId": "w-afraid",
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:252:41
+    250|       const events = castRight(sim);
+    251|       expect(types(events)).toEqual(['cast', 'scored', 'missileThrown'…
+    252|       expect(ofType(events, 'cast')[0]).toMatchObject({ correct: true,…
+       |                                         ^
+    253|       expect(sim.state.coins - coins).toBe(TUNING.coins + Math.min(TUN…
+    254|       expect(sim.state.streak).toBe(streak + 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > a right spell scores coins that grow with the streak, fills the mana, and shows the next missile
+AssertionError: expected 'w-afraid' not to be 'w-afraid' // Object.is equality
+ ❯ tests/games/magic-defense/rules.test.ts:279:41
+    277|     expect(ofType(a, 'scored')[0]).toMatchObject({ coins: TUNING.coins…
+    278|     expect(sim.state.targets.find((t) => t.id === first)).toMatchObjec…
+    279|     expect(sim.state.round!.wordId).not.toBe(first);
+       |                                         ^
+    280|     expect(ofType(castRight(sim), 'scored')[0]!.coins).toBe(TUNING.coi…
+    281|     for (let i = 0; i < 4 && sim.state.phase === 'playing'; i++) castR…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H7 (ASM-2): a wrong cast takes one heart from the castle of the active missile and from no other castle
+AssertionError: expected { type: 'cast', choice: +0, …(6) } to match object { correct: false, choice: +0, …(3) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
++   "castle": 2,
+    "choice": 0,
+    "correct": false,
+-   "enemyId": "w1-l0-mimic",
++   "enemyId": "w1-l2-mimic",
+    "streak": 0,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:295:41
+    293|       const events = sim.dispatch({ type: 'cast', choice });
+    294|       expect(types(events)).toEqual(['cast', 'castleHit', 'roundShown'…
+    295|       expect(ofType(events, 'cast')[0]).toMatchObject({ correct: false…
+       |                                         ^
+    296|       expect(ofType(events, 'castleHit')).toEqual([{ type: 'castleHit'…
+    297|       expect(sim.state.castles[hit.castle]).toBe(before[hit.castle]! -…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: expected { id: 'w-dark', term: 'dark', …(5) } to match object { attempts: 1, …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 1,
++   "attempts": 0,
+    "correctFirstTry": false,
+    "solved": false,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:316:64
+    314|     expect(sim.state.round!.choices.find((c) => c.index === choice)!.b…
+    315|     expect(types(sim.dispatch({ type: 'cast', choice }))).toEqual(['re…
+    316|     expect(sim.state.targets.find((t) => t.id === hit.wordId)).toMatch…
+       |                                                                ^
+    317|     expect(sim.state.streak).toBe(0);
+    318|     expectHeld(sim, { full: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word
+AssertionError: the shut word stays shut: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/rules.test.ts:355:109
+    353|       expect(missilesOf(sim).some((m) => m.castle === hit.castle), 'th…
+    354|       expect(ofType(events, 'missileThrown').some((e) => e.missile.wor…
+    355|       expect(sim.state.round!.choices.find((c) => c.index === choice)!…
+       |                                                                                                             ^
+    356|       expect(types(sim.dispatch({ type: 'cast', choice }))).toEqual(['…
+    357|       expectThrown(before, events, sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-afraid', …(3) } to deeply equal { wordId: 'w-afraid', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 1,
++   "enemyId": "w1-l1-skeleton",
+    "prompt": "กลัว",
+    "wordId": "w-afraid",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:380:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-dark', …(3) } to deeply equal { wordId: 'w-family', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 1,
+-   "enemyId": "w1-l1-skeleton",
+-   "prompt": "ครอบครัว",
+-   "wordId": "w-family",
++   "castle": 2,
++   "enemyId": "w1-l2-mimic",
++   "prompt": "มืด",
++   "wordId": "w-dark",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:428:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle
+AssertionError: expected [ 'cast', 'scored', …(4) ] to deeply equal [ 'cast', 'scored', …(6) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,7 @@
+    "cast",
+    "scored",
+    "waveCleared",
+    "waveAppeared",
+    "missileThrown",
+-   "missileThrown",
+-   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:449:25
+    447|     const next = sim.state.waveSize;
+    448|     expect(next, 'pip-is-brave wave 2 has at least as many words as ca…
+    449|     expect(types(last)).toEqual(['cast', 'scored', 'waveCleared', 'wav…
+       |                         ^
+    450|     expect(ofType(last, 'waveCleared')[0]!.enemies.map((e) => e.id)).t…
+    451|     expect(sim.state.wave).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-harvest', …(3) } to deeply equal { wordId: 'w-soil', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 1,
+    "enemyId": "w1-l1-skeleton",
+-   "prompt": "ดิน",
+-   "wordId": "w-soil",
++   "prompt": "เก็บเกี่ยว",
++   "wordId": "w-harvest",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-soil', …(3) } to deeply equal { wordId: 'w-harvest', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 1,
+-   "enemyId": "w1-l1-skeleton",
+-   "prompt": "เก็บเกี่ยว",
+-   "wordId": "w-harvest",
++   "castle": 0,
++   "enemyId": "w1-l0-mimic",
++   "prompt": "ดิน",
++   "wordId": "w-soil",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-water', …(3) } to deeply equal { wordId: 'w-soil', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 1,
+    "enemyId": "w1-l1-skeleton",
+-   "prompt": "ดิน",
+-   "wordId": "w-soil",
++   "prompt": "น้ำ",
++   "wordId": "w-water",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-soil', …(3) } to deeply equal { wordId: 'w-garden', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 2,
+    "enemyId": "w1-l2-mimic",
+-   "prompt": "สวน",
+-   "wordId": "w-garden",
++   "prompt": "ดิน",
++   "wordId": "w-soil",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-harvest', …(3) } to deeply equal { wordId: 'w-harvest', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 1,
++   "enemyId": "w1-l1-skeleton",
+    "prompt": "เก็บเกี่ยว",
+    "wordId": "w-harvest",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-water', …(3) } to deeply equal { wordId: 'w-seed', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 1,
+-   "enemyId": "w1-l1-skeleton",
+-   "prompt": "เมล็ด",
+-   "wordId": "w-seed",
++   "castle": 0,
++   "enemyId": "w1-l0-mimic",
++   "prompt": "น้ำ",
++   "wordId": "w-water",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-water', …(3) } to deeply equal { wordId: 'w-water', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 1,
++   "enemyId": "w1-l1-skeleton",
+    "prompt": "น้ำ",
+    "wordId": "w-water",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-soil', …(3) } to deeply equal { wordId: 'w-soil', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 1,
++   "enemyId": "w1-l1-skeleton",
+    "prompt": "ดิน",
+    "wordId": "w-soil",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-garden', …(3) } to deeply equal { wordId: 'w-garden', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 1,
++   "enemyId": "w1-l1-skeleton",
+    "prompt": "สวน",
+    "wordId": "w-garden",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-harvest', …(3) } to deeply equal { wordId: 'w-garden', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 2,
+    "enemyId": "w1-l2-mimic",
+-   "prompt": "สวน",
+-   "wordId": "w-garden",
++   "prompt": "เก็บเกี่ยว",
++   "wordId": "w-harvest",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:481:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-garden', …(3) } to deeply equal { wordId: 'w-garden', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 1,
+-   "enemyId": "w1-l1-skeleton",
++   "castle": 0,
++   "enemyId": "w1-l0-mimic",
+    "prompt": "สวน",
+    "wordId": "w-garden",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:481:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-soil', …(3) } to deeply equal { wordId: 'w-water', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 2,
+    "enemyId": "w1-l2-mimic",
+-   "prompt": "น้ำ",
+-   "wordId": "w-water",
++   "prompt": "ดิน",
++   "wordId": "w-soil",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-seed', …(3) } to deeply equal { wordId: 'w-seed', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 1,
++   "enemyId": "w1-l1-skeleton",
+    "prompt": "เมล็ด",
+    "wordId": "w-seed",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-soil', …(3) } to deeply equal { wordId: 'w-soil', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 2,
++   "enemyId": "w1-l2-mimic",
+    "prompt": "ดิน",
+    "wordId": "w-soil",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-water', …(3) } to deeply equal { wordId: 'w-garden', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 1,
+-   "enemyId": "w1-l1-skeleton",
+-   "prompt": "สวน",
+-   "wordId": "w-garden",
++   "castle": 0,
++   "enemyId": "w1-l0-mimic",
++   "prompt": "น้ำ",
++   "wordId": "w-water",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-harvest', …(3) } to deeply equal { wordId: 'w-soil', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 1,
+-   "enemyId": "w1-l1-skeleton",
+-   "prompt": "ดิน",
+-   "wordId": "w-soil",
++   "castle": 2,
++   "enemyId": "w1-l2-mimic",
++   "prompt": "เก็บเกี่ยว",
++   "wordId": "w-harvest",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-garden', …(3) } to deeply equal { wordId: 'w-harvest', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
+-   "prompt": "เก็บเกี่ยว",
+-   "wordId": "w-harvest",
++   "castle": 1,
++   "enemyId": "w1-l1-skeleton",
++   "prompt": "สวน",
++   "wordId": "w-garden",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:481:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-water', …(3) } to deeply equal { wordId: 'w-garden', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 2,
+    "enemyId": "w1-l2-mimic",
+-   "prompt": "สวน",
+-   "wordId": "w-garden",
++   "prompt": "น้ำ",
++   "wordId": "w-water",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-seed', …(3) } to deeply equal { wordId: 'w-soil', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 1,
+    "enemyId": "w1-l1-skeleton",
+-   "prompt": "ดิน",
+-   "wordId": "w-soil",
++   "prompt": "เมล็ด",
++   "wordId": "w-seed",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-soil', …(3) } to deeply equal { wordId: 'w-water', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 1,
+    "enemyId": "w1-l1-skeleton",
+-   "prompt": "น้ำ",
+-   "wordId": "w-water",
++   "prompt": "ดิน",
++   "wordId": "w-soil",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-soil', …(3) } to deeply equal { wordId: 'w-garden', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 0,
+    "enemyId": "w1-l0-mimic",
+-   "prompt": "สวน",
+-   "wordId": "w-garden",
++   "prompt": "ดิน",
++   "wordId": "w-soil",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:481:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-garden', …(3) } to deeply equal { wordId: 'w-harvest', …(3) }
+
+- Expected
++ Received
+
+  {
+    "castle": 1,
+    "enemyId": "w1-l1-skeleton",
+-   "prompt": "เก็บเกี่ยว",
+-   "wordId": "w-harvest",
++   "prompt": "สวน",
++   "wordId": "w-garden",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: H4: the card is the card of the active missile: expected { wordId: 'w-seed', …(3) } to deeply equal { wordId: 'w-seed', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "castle": 0,
+-   "enemyId": "w1-l0-mimic",
++   "castle": 2,
++   "enemyId": "w1-l2-mimic",
+    "prompt": "เมล็ด",
+    "wordId": "w-seed",
+  }
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:162:5
+    160|     { wordId: round!.wordId, prompt: round!.prompt, castle: round!.cas…
+    161|     'H4: the card is the card of the active missile',
+    162|   ).toEqual({ wordId: a.wordId, prompt: a.prompt, castle: a.castle, en…
+       |     ^
+    163|   expect(round!.choices.filter((c) => c.wordId === a.wordId), 'the rig…
+    164|   expect(round!.choices.find((c) => c.wordId === a.wordId)!.blocked, '…
+ ❯ tests/games/magic-defense/rules.test.ts:467:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > commands after the victory do nothing
+Error: the bot found no command at step 1
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/rules.test.ts:496:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > only declared event types appear
+Error: the bot found no command at step 0
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/rules.test.ts:503:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > one item per word with the attempts and the first-try flag; the score is the coins
+AssertionError: expected [ { itemId: 'w-water', …(5) }, …(2) ] to have a length of 5 but got 3
+
+- Expected
++ Received
+
+- 5
++ 3
+
+ ❯ tests/games/magic-defense/rules.test.ts:523:28
+    521|     const evidence = evidenceOf(sim.state, SHORT_STORY, 8, 12_345);
+    522|     expect(storyGameEvidenceSchema.parse(evidence)).toEqual(evidence);
+    523|     expect(evidence.items).toHaveLength(SHORT_STORY.vocabulary.length);
+       |                            ^
+    524|     const missed = evidence.items.find((i) => i.itemId === wrongWord)!;
+    525|     expect(missed).toMatchObject({ attempts: 2, correctFirstTry: false…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/77]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > H11: the evidence counts the casts of a word only while it is active
+AssertionError: held word w-brave was never active: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/games/magic-defense/rules.test.ts:548:120
+    546|           if (wasActive.has(m.wordId)) continue;
+    547|           heldNotActive += 1;
+    548|           expect(sim.state.targets.find((t) => t.id === m.wordId)!.att…
+       |                                                                                                                        ^
+    549|         }
+    550|         const wrong = chaos.next() < 0.35 && hasWrong(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/77]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  77 failed | 24 passed (101)
+   Start at  13:30:07
+   Duration  6.91s (transform 1.72s, setup 0ms, import 3.75s, tests 835ms, environment 2ms)
+
+
+exit_code: 1

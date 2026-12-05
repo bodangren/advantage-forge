@@ -1,0 +1,222 @@
+mutation: M8
+file: src/games/magic-defense/core/sim.ts
+required_row: H7
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -148,7 +148,7 @@
+       choice.blocked = true;
+       state.streak = 0;
+       events.push({ ...base, streak: 0 });
+-      state.castles[round.castle] = Math.max(0, state.castles[round.castle]! - 1);
++      state.castles[0] = Math.max(0, state.castles[0]! - 1);
+       events.push({ type: 'castleHit', castle: round.castle, enemyId: round.enemyId, health: state.castles[round.castle]! });
+       if (state.castles[round.castle] === 0) {
+         state.missiles = state.missiles.filter((m) => m.id !== state.activeMissileId);
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-green-r3
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 6 failed) 840ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 32ms
+     × H7 (ASM-2): a wrong cast takes one heart from the castle of the active missile and from no other castle 8ms
+     × H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word 4ms
+     × H17: the castle that takes the place of a fallen castle comes from a fixed seeded order 4ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 18ms
+     × H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle 3ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 3 failed) 72ms
+     × H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word 14ms
+     × H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm 5ms
+     × H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word
+AssertionError: expected [ 'hit:cleric:2:3' ] to deeply equal [ 'hit:cleric:2:2' ]
+
+- Expected
++ Received
+
+  [
+-   "hit:cleric:2:2",
++   "hit:cleric:2:3",
+  ]
+
+ ❯ tests/games/magic-defense/driver.test.ts:166:55
+    164|     expect(h.log).toContain('mark:false');
+    165|     expect(h.log).toContain('spell:false');
+    166|     expect(h.log.filter((l) => l.startsWith('hit:'))).toEqual([`hit:${…
+       |                                                       ^
+    167|     expect(h.sim.state.castles.reduce((a, b) => a + b, 0)).toBe(h.sim.…
+    168|     const again = h.ask()!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm
+AssertionError: expected [ 'cast', 'castleHit', …(8) ] to deeply equal [ 'cast', 'castleHit', …(9) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,10 @@
+  [
+    "cast",
+    "castleHit",
+    "missileThrown",
+    "rejected",
+-   "rest",
+    "roundShown",
+    "scored",
+    "stormCast",
+    "victory",
+    "waveAppeared",
+
+ ❯ tests/games/magic-defense/driver.test.ts:182:30
+    180|       for (const e of events) seen.add(e.type);
+    181|     });
+    182|     expect([...seen].sort()).toEqual([...MAGIC_DEFENSE_EVENT_TYPES].so…
+       |                              ^
+    183|   });
+    184|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower
+AssertionError: the mix emits rest: expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/driver.test.ts:204:52
+    202|       if (type === 'rejected' || type === 'roundShown') continue;
+    203|       const made = perType.get(type) ?? [];
+    204|       expect(made.length, `the mix emits ${type}`).toBeGreaterThan(0);
+       |                                                    ^
+    205|       expect(made.every((n) => n > 0), `every ${type} event makes a re…
+    206|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+AssertionError: FR-1: castle 0 under missile m-10 is standing: expected 0 to be greater than 0
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:141:95
+    139|   expect(new Set(list.map((m) => m.wordId)).size, 'FR-1: one missile p…
+    140|   for (const m of list) {
+    141|     expect(s.castles[m.castle], `FR-1: castle ${m.castle} under missil…
+       |                                                                                               ^
+    142|     const word = s.targets.find((t) => t.id === m.wordId);
+    143|     expect(word, `missile ${m.id} holds a word of the run`).toBeDefine…
+ ❯ tests/games/magic-defense/rules.test.ts:223:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H7 (ASM-2): a wrong cast takes one heart from the castle of the active missile and from no other castle
+AssertionError: expected [ { type: 'castleHit', …(3) } ] to deeply equal [ { type: 'castleHit', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "castle": 2,
+      "enemyId": "w1-l2-mimic",
+-     "health": 2,
++     "health": 3,
+      "type": "castleHit",
+    },
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:310:43
+    308|       expect(types(events)).toEqual(['cast', 'castleHit', 'roundShown'…
+    309|       expect(ofType(events, 'cast')[0]).toMatchObject({ correct: false…
+    310|       expect(ofType(events, 'castleHit')).toEqual([{ type: 'castleHit'…
+       |                                           ^
+    311|       expect(sim.state.castles[hit.castle]).toBe(before[hit.castle]! -…
+    312|       const others = (list: readonly number[]) => list.reduce((sum, h,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): when the castle of the meaning falls, the meaning comes back above a standing castle with its shut word
+AssertionError: expected [ { type: 'castleHit', …(3) } ] to deeply equal [ { type: 'castleHit', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "castle": 1,
+      "enemyId": "w1-l1-skeleton",
+-     "health": 0,
++     "health": 1,
+      "type": "castleHit",
+    },
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:369:43
+    367|       const choice = wrongChoice(sim);
+    368|       const events = sim.dispatch({ type: 'cast', choice });
+    369|       expect(ofType(events, 'castleHit')).toEqual([{ type: 'castleHit'…
+       |                                           ^
+    370|       expect(ofType(events, 'rest')).toHaveLength(0);
+    371|       expect(sim.state.castles[hit.castle]).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H17: the castle that takes the place of a fallen castle comes from a fixed seeded order
+AssertionError: the castle of the missile falls: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ fall tests/games/magic-defense/rules.test.ts:403:84
+    401|       const events = sim.dispatch({ type: 'cast', choice: wrongChoice(…
+    402|       expect(ofType(events, 'castleHit')).toHaveLength(1);
+    403|       expect(sim.state.castles[missile.castle], 'the castle of the mis…
+       |                                                                                    ^
+    404|
+    405|       const now = active(sim);
+ ❯ scenario tests/games/magic-defense/rules.test.ts:430:16
+ ❯ tests/games/magic-defense/rules.test.ts:441:55
+ ❯ tests/games/magic-defense/rules.test.ts:441:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+AssertionError: the run rested at least once: expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/rules.test.ts:488:51
+    486|       expect(sim.state.castles.some((h) => h > 0)).toBe(true);
+    487|     }
+    488|     expect(rests, 'the run rested at least once').toBeGreaterThan(0);
+       |                                                   ^
+    489|     expect(fallen, 'the run saw a fallen castle before a rest').toBeGr…
+    490|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/games/magic-defense/rules.test.ts:519:39
+    517|       sim.state.castles[fell] = 1;
+    518|       castWrong(sim);
+    519|       expect(sim.state.castles[fell]).toBe(0);
+       |                                       ^
+    520|       sim.state.mana = sim.state.maxMana;
+    521|       const before = heldCopy(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  9 failed | 93 passed (102)
+   Start at  12:13:30
+   Duration  4.85s (transform 1.38s, setup 0ms, import 2.71s, tests 1.09s, environment 1ms)
+
+
+exit_code: 1
+required_row_observed: True

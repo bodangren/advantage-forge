@@ -1,0 +1,44 @@
+PROBE_RED — Red r3, Magic Defense rules core, mutant that never ends the run
+
+Track: game_magic_defense_rebuild_20261029
+Phase: P1 (Phase 1: Rules core)
+Role: measure-mid-red (Red r3), minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Date: 2026-10-30
+
+Purpose
+  The mutant copy of the core never ends the run: the phase stays `playing` and the card stays
+  open. The two bounded loops of `rules.test.ts` must stop their rows fast, each with a message
+  that names the row. Before the fix of this round the same mutant left both loops without an end,
+  and the gate ended with exit 124.
+
+Command
+  bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest-victory.config.ts --maxWorkers=1'
+
+Config chain
+  probe/vitest-victory.config.ts -> probe/index-mutant-never-ends.ts -> probe/sim-mutant-never-ends.ts
+  The alias replaces `../../../src/games/magic-defense/core/index.js` with the probe barrel.
+  The pattern does not match the four-level-up specifier of the mutant itself.
+
+Result
+  exit: 1
+  timed_out: false. The gate did not end with 124.
+  lock wait over 600 s: not present.
+  wall_seconds: 594. The heavy lock waited for another job; the test time was 15.48 s.
+  Test Files  3 failed | 2 passed (5)
+  Tests  74 failed | 28 passed (102)
+  duration: 15.48 s (transform 1.69 s, import 3.07 s, tests 10.50 s)
+
+The two bounded rows failed fast, each with its own message
+  the run > the mana never passes its maximum
+    Error: the mana never passes its maximum: the run did not end after 26 right casts (1 ms)
+  evidence > one item per word with the attempts and the first-try flag; the score is the coins
+    Error: one item per word with the attempts and the first-try flag; the score is the coins:
+    the run did not end after 10 right casts
+
+The other failed rows
+  74 rows failed. They are the rows that expect a victory, a cleared wave, a solved word, or a
+  finished run: the 30 H16 seed rows, the 25 H13 bot rows, the 5 driver rows, the H11 evidence
+  row, the H14 rows, the H15 seed rows, and the rules rows that expect a victory. Every one of
+  them stops at its own limit. No row hangs.
+
+The raw output is in probe-red-raw.txt of this folder.

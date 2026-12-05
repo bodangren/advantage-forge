@@ -1,0 +1,89 @@
+mutation: A6
+file: src/games/magic-defense/core/sim.ts
+required_row: H10
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -204,6 +204,7 @@
+     if (!state.started || !state.round || state.mana < TUNING.maxMana) return [{ type: 'rejected', command: 'storm' }];
+     state.mana = 0;
+     state.castles = full();
++    state.castles = state.castles.map((h) => Math.max(0, h - 1));
+     const events: MagicDefenseEvent[] = [{ type: 'stormCast', castles: [...state.castles] }];
+     fillPlaces(events);
+     events.push(showRound());
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 2 failed) 1186ms
+     × H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words 13ms
+     × H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle 3ms
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts (14 tests | 1 failed) 168ms
+     × a storm at full mana mends a fallen castle and keeps the other missiles and the shut words 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > the cases of the strategy, section 9 > a storm at full mana mends a fallen castle and keeps the other missiles and the shut words
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:173:71
+    171|     expect(types(events)).toEqual(['stormCast', 'missileThrown', 'roun…
+    172|     expect(sim.state.mana).toBe(0);
+    173|     expect(sim.state.castles.every((h) => h === TUNING.castleHealth)).…
+       |                                                                       ^
+    174|     expect(ofType(events, 'missileThrown').map((e) => e.missile.castle…
+    175|     for (const m of before) expect(missilesOf(sim), `missile ${m.id} s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/rules.test.ts:505:71
+    503|     expect(types(events)).toEqual(['stormCast', 'roundShown']);
+    504|     expect(sim.state.mana).toBe(0);
+    505|     expect(sim.state.castles.every((h) => h === TUNING.castleHealth)).…
+       |                                                                       ^
+    506|     expect(missilesOf(sim)).toEqual(before);
+    507|     expect(sim.state.activeMissileId).toBe(activeId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/rules.test.ts:527:73
+    525|       expect(types(events)[0]).toBe('stormCast');
+    526|       expect(types(events).at(-1)).toBe('roundShown');
+    527|       expect(sim.state.castles.every((h) => h === TUNING.castleHealth)…
+       |                                                                         ^
+    528|       for (const m of before) expect(missilesOf(sim), `missile ${m.id}…
+    529|       expect(sim.state.activeMissileId).toBe(activeId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 113 passed (116)
+   Start at  13:29:15
+   Duration  5.64s (transform 1.14s, setup 0ms, import 2.63s, tests 1.60s, environment 1ms)
+

@@ -1,0 +1,46 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_magic_defense_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+status: complete
+baseline_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 9c0b400e023665d3d66b8b8d044d7b4f69876772
+head: 4df94644
+commits:
+  - 51d52a0bab6768cd88b272bdc03f1b629169a8b3 test(magic-defense): add the failing held-missile tests (Red) (the five owned test paths only)
+  - 4df94644 docs(measure): record the Magic Defense Phase 1 Red evidence (plan.md only; the Red task is [x] with the test commit SHA on its first line)
+files:
+  - tests/games/magic-defense/helpers.ts (missilesOf, active, expectHeld, expectThrown, heldCopy, byCastle, standingCount, unsolvedInWave, hasWrong, NEW_STUDENT; playToEnd throws at its limit)
+  - tests/games/magic-defense/rules.test.ts (H1, H2, H4 to H11, H16)
+  - tests/games/magic-defense/replay.test.ts (H3, H12)
+  - tests/games/magic-defense/bot.test.ts (H13)
+  - tests/games/magic-defense/driver.test.ts (H14, H15)
+  - measure/tracks/game_magic_defense_rebuild_20261029/plan.md (Red evidence)
+  - not committed: measure/runs/game_magic_defense_rebuild_20261029/mid-red-vitest.log, mid-red-tsc.log, mid-red-provisional.log, this file
+tests:
+  red_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+  ran_at: 2026-10-29T03:03:37Z to 03:04:28Z
+  exit: 1
+  test_files: 4 failed, 1 passed (5)
+  tests: 78 failed, 23 passed (101)
+  failure_class: AssertionError only (no TypeError, no load error)
+  failed_per_row: H1 2, H2 1, H3 1, H4 1, H5 1, H6 2, H7 1, H8 3, H9 1, H10 2, H11 1, H12 1, H13 25, H14 2, H15 4, H16 30
+  passing: 23 rows of today that the strategy keeps; manifest.test.ts passes (6)
+  type_check_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'
+  type_check: exit 2; total 136; owned src/games/magic-defense 0; owned tests/games/magic-defense 35 (contract names only); baseline 31 unchanged (assets 30, tests/part.test.ts 1); other sessions: tests/games/castle-defense 68, src/storytime/book-pictures.ts 2
+  feasibility: a throwaway prototype core in /tmp/md-proto (outside the repository) passed 95 of 95 rule, replay, bot, and driver tests; tsc on the tests against it gave 0 errors; mutations M6, M8, M12, M15 made H5, H7, H10, H13 fail
+remaining_failures:
+  - The 78 Red failures above. Green clears them in src/games/magic-defense/core/, qc/bot.ts, and view/driver.ts.
+  - The 35 owned type errors in tests/games/magic-defense/ clear when Green adds HeldMissile (exported from core/index.ts), state.missiles, state.activeMissileId, the missileThrown event and its entry in MAGIC_DEFENSE_EVENT_TYPES, and Presentation.throwMissile(missile, enemy).
+deviations:
+  - H7 and H11 fail at Red. The strategy expected them to pass in part. Both rows read the active missile through the helper active(), so they need state.activeMissileId. The rows stay guards after Green.
+  - The H1 rows assert the full count (the smaller of the standing castles and the unsolved words of the wave) after every command. H10 asserts the same after a storm, so the storm fills a free place. The strategy text says the storm "can" fill. This Red reads ASM-4 as a rule for every free place.
+  - Old rows replaced: the wrong-spell row (now H7 and H8), the rest row (now H9), the direct-write fallen-castle row (now H9 with real casts), the storm row (now H10), the seed row (now H16), the start row (now H1), the wave row (now H6 with missileThrown), the bot rows and the driver tap rows (now H13 and H15 with more checks).
+  - roundShown is exempt from the per-event recorder count of H14, as rejected is. The driver shows the card through showInput after the events of a command, as today.
+handoff:
+  - Green: the plan Red evidence lists the rules that the tests fix. Every held missile enters the state through one missileThrown event (expectThrown). After a wrong cast with no fall, the same missile stays with the same id.
+  - "Question for the PM (default in use, Red continued): when the castle of the active meaning falls and every standing castle holds a missile, which missile gives its place? Options: (a) Green picks, for example a seeded standing castle, and that word goes back to the unheld words [default; the tests do not fix it]; (b) the meaning waits off the field until a place is free (this breaks ASM-3 and needs new tests)."
+  - "Question for the PM (default in use): does the storm fill a free place above a mended castle? Options: (a) yes, by ASM-4 [default; H10 asserts it]; (b) no, the place waits for the next right cast (change H10 and the full check after a storm)."
+  - ASM-1 to ASM-4 stay open for Daniel, as the strategy lists them. A changed answer changes only the rows with the tag.
+  - /tmp/md-proto is a throwaway copy with a prototype core. It is not a deliverable, and Green must not copy it as evidence.
+END_MEASURE_AGENT_RESULT

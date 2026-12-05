@@ -1,0 +1,42 @@
+mutation: A11
+file: src/games/magic-defense/view/driver.ts
+required_row: H15
+--- src/games/magic-defense/view/driver.ts (clean)
++++ src/games/magic-defense/view/driver.ts (mutated)
+@@ -170,7 +170,7 @@
+       case 'cast': {
+         const enemy = this.enemies.get(ev.enemyId);
+         p.sfx('pick');
+-        await p.markCast(ev.choice, ev.correct);
++        await p.markCast(ev.choice, true);
+         p.hideRound();
+         p.sfx(ev.correct ? 'correct' : 'wrong');
+         if (enemy) await p.castSpell(enemy, ev.correct);
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 1 failed) 96ms
+     × H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 (ASM-2, ASM-3): a wrong tap fizzles, the missile hits its castle, and the next card shows the same meaning with the shut word
+AssertionError: expected [ 'castles:3,3,3', 'mana:0', …(10) ] to include 'mark:false'
+ ❯ tests/games/magic-defense/driver.test.ts:164:19
+    162|     cast(wrong.index);
+    163|     await settle();
+    164|     expect(h.log).toContain('mark:false');
+       |                   ^
+    165|     expect(h.log).toContain('spell:false');
+    166|     expect(h.log.filter((l) => l.startsWith('hit:'))).toEqual([`hit:${…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 115 passed (116)
+   Start at  13:29:46
+   Duration  5.94s (transform 1.01s, setup 0ms, import 2.56s, tests 1.82s, environment 2ms)
+

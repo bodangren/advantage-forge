@@ -1,0 +1,98 @@
+mutation: M4
+file: src/games/magic-defense/core/sim.ts
+required_row: H3
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -226,7 +226,7 @@
+           return [];
+       }
+     },
+-    tick: () => [],
++    tick: () => { state.missiles.shift(); return []; },
+     snapshot: () => structuredClone(state),
+   };
+ }
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/replay.test.ts (5 tests | 2 failed) 100ms
+     × the recorder replays the commands to the same snapshot 10ms
+     × H3: tick() changes nothing; 500 ticks return [], the snapshot stays equal, and no held missile leaves without a cast 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > the recorder replays the commands to the same snapshot
+AssertionError: expected 5 to be greater than 10
+ ❯ tests/games/magic-defense/replay.test.ts:69:33
+     67|       rec.tick();
+     68|     }
+     69|     expect(rec.commands.length).toBeGreaterThan(10);
+       |                                 ^
+     70|     const replayed = rec.replay((s) => createMagicDefense(STORY, { see…
+     71|     expect(replayed).toEqual(rec.snapshot());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > H3: tick() changes nothing; 500 ticks return [], the snapshot stays equal, and no held missile leaves without a cast
+AssertionError: expected { phase: 'playing', …(20) } to deeply equal { phase: 'playing', …(20) }
+
+- Expected
++ Received
+
+@@ -27,33 +27,11 @@
+    ],
+    "helper": false,
+    "mana": 10,
+    "maxCastleHealth": 3,
+    "maxMana": 100,
+-   "missiles": [
+-     {
+-       "castle": 0,
+-       "enemyId": "w1-l0-mimic",
+-       "id": "m-1",
+-       "prompt": "กล้าหาญ",
+-       "wordId": "w-brave",
+-     },
+-     {
+-       "castle": 1,
+-       "enemyId": "w1-l1-skeleton",
+-       "id": "m-2",
+-       "prompt": "ความสบายใจ",
+-       "wordId": "w-comfort",
+-     },
+-     {
+-       "castle": 2,
+-       "enemyId": "w1-l2-mimic",
+-       "id": "m-4",
+-       "prompt": "เสียง",
+-       "wordId": "w-sound",
+-     },
+-   ],
++   "missiles": [],
+    "phase": "playing",
+    "round": {
+      "castle": 2,
+      "choices": [
+        {
+
+ ❯ tests/games/magic-defense/replay.test.ts:81:28
+     79|     const before = sim.snapshot();
+     80|     for (let i = 0; i < 500; i++) expect(sim.tick()).toEqual([]);
+     81|     expect(sim.snapshot()).toEqual(before);
+       |                            ^
+     82|     const held = missilesOf(sim).map((m) => m.id);
+     83|     expect(held.length, 'the run holds missiles while it ticks').toBeG…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 99 passed (101)
+   Start at  13:29:58
+   Duration  7.35s (transform 1.48s, setup 0ms, import 3.54s, tests 2.06s, environment 2ms)
+
+
+exit_code: 1

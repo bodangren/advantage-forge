@@ -1,0 +1,245 @@
+mutation: A9
+file: src/games/magic-defense/qc/bot.ts
+required_row: H13
+--- src/games/magic-defense/qc/bot.ts (clean)
++++ src/games/magic-defense/qc/bot.ts (mutated)
+@@ -9,6 +9,6 @@
+   if (!state.started) return { type: 'start' };
+   const round = state.round;
+   const missile = state.missiles.find((m) => m.id === state.activeMissileId);
+-  const choice = round?.choices.find((c) => c.wordId === missile?.wordId && !c.blocked);
++  const choice = round?.choices.find((c) => c.wordId === state.missiles[0]?.wordId && !c.blocked);
+   return choice ? { type: 'cast', choice: choice.index } : null;
+ }
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-adv
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 4 failed) 891ms
+     × accepts the APK VocabularyInput too 12ms
+     × H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled 7ms
+     × commands after the victory do nothing 1ms
+     × only declared event types appear 1ms
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts (14 tests | 1 failed) 106ms
+     × a cast after the run ended does nothing and changes no state 8ms
+ ❯ tests/games/magic-defense/replay.test.ts (5 tests | 2 failed) 51ms
+     × H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed 9ms
+     × the recorder replays the commands to the same snapshot 2ms
+ ❯ tests/games/magic-defense/bot.test.ts (25 tests | 25 failed) 57ms
+     × H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 12ms
+     × H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over 9ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 1
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/32]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 0
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/32]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 5
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/32]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: the bot found no command at step 2
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/32]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over
+AssertionError: expected null to match object { type: 'cast' }
+
+- Expected:
+{
+  "type": "cast",
+}
+
++ Received:
+null
+
+ ❯ tests/games/magic-defense/bot.test.ts:50:17
+     48|       const c = nextCommand(structuredClone(sim.state));
+     49|       expect(nextCommand(sim.state), 'the bot reads the state alone').…
+     50|       expect(c).toMatchObject({ type: 'cast' });
+       |                 ^
+     51|       const choice = sim.state.round!.choices.find((x) => x.index === …
+     52|       expect(choice.wordId, 'the bot casts the right word of the activ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/32]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed
+AssertionError: the mix has a storm: expected 0 to be greater than 0
+ ❯ tests/games/magic-defense/replay.test.ts:51:73
+     49|     expect(ofType(a.events, 'rejected').length, 'the mix has rejected …
+     50|     expect(ofType(a.events, 'castleHit').length, 'the mix has wrong ca…
+     51|     expect(ofType(a.events, 'stormCast').length, 'the mix has a storm'…
+       |                                                                         ^
+     52|     expect(ofType(a.events, 'missileThrown').length, 'the run throws h…
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/32]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > the recorder replays the commands to the same snapshot
+AssertionError: expected 3 to be greater than 10
+ ❯ tests/games/magic-defense/replay.test.ts:69:33
+     67|       rec.tick();
+     68|     }
+     69|     expect(rec.commands.length).toBeGreaterThan(10);
+       |                                 ^
+     70|     const replayed = rec.replay((s) => createMagicDefense(STORY, { see…
+     71|     expect(replayed).toEqual(rec.snapshot());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/32]⎯
+
+ FAIL  tests/games/magic-defense/rules.adversarial.test.ts > hostile commands > a cast after the run ended does nothing and changes no state
+Error: the bot found no command at step 0
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/rules.adversarial.test.ts:263:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/32]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > content > accepts the APK VocabularyInput too
+Error: the bot found no command at step 1
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/rules.test.ts:102:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/32]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled
+TypeError: Cannot read properties of null (reading 'type')
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:219:23
+    217|     dispatch(command) {
+    218|       if (state.phase !== 'playing') return [];
+    219|       switch (command.type) {
+       |                       ^
+    220|         case 'start':
+    221|           return start();
+ ❯ tests/games/magic-defense/rules.test.ts:165:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/32]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > commands after the victory do nothing
+Error: the bot found no command at step 1
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/rules.test.ts:605:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/32]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > only declared event types appear
+Error: the bot found no command at step 0
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:79:19
+     77|     if (i >= limit) throw new Error(`the run did not end in ${limit} s…
+     78|     const c = nextCommand(sim.state);
+     79|     if (!c) throw new Error(`the bot found no command at step ${i}`);
+       |                   ^
+     80|     events.push(...sim.dispatch(c));
+     81|   }
+ ❯ tests/games/magic-defense/rules.test.ts:612:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/32]⎯
+
+
+ Test Files  4 failed | 2 passed (6)
+      Tests  32 failed | 84 passed (116)
+   Start at  13:29:34
+   Duration  5.09s (transform 982ms, setup 0ms, import 2.37s, tests 1.22s, environment 1ms)
+

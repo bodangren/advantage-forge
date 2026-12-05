@@ -1,0 +1,171 @@
+mutation: M12
+file: src/games/magic-defense/core/sim.ts
+required_row: H10
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -203,6 +203,7 @@
+   const storm = (): MagicDefenseEvent[] => {
+     if (!state.started || !state.round || state.mana < TUNING.maxMana) return [{ type: 'rejected', command: 'storm' }];
+     state.mana = 0;
++    state.missiles = [];
+     state.castles = full();
+     const events: MagicDefenseEvent[] = [{ type: 'stormCast', castles: [...state.castles] }];
+     fillPlaces(events);
+
+command: timeout -k 30 300 /home/daniebo/Desktop/advantage-forge/node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /tmp/opencode/md-green-r3
+
+ ❯ tests/games/magic-defense/rules.test.ts (58 tests | 4 failed) 1077ms
+     × H2: a held missile keeps its castle, meaning, word, and thrower until an answer 26ms
+     × H17: the castle that takes the place of a fallen castle comes from a fixed seeded order 4ms
+     × H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words 2ms
+     × H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H2: a held missile keeps its castle, meaning, word, and thrower until an answer
+AssertionError: expected [ { id: 'm-10', …(4) }, …(2) ] to deeply equal [ { id: 'm-7', …(4) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "castle": 1,
+-     "enemyId": "w2-l1-mimic",
+-     "id": "m-7",
++     "castle": 0,
++     "enemyId": "w2-l0-skeleton",
++     "id": "m-10",
+      "prompt": "เข้ามาใกล้",
+      "wordId": "w-comes-near",
+    },
+    {
+-     "castle": 2,
+-     "enemyId": "w2-l2-skeleton",
+-     "id": "m-8",
++     "castle": 1,
++     "enemyId": "w2-l1-mimic",
++     "id": "m-11",
+      "prompt": "กล้าหาญ",
+      "wordId": "w-brave",
+    },
+    {
+-     "castle": 0,
+-     "enemyId": "w2-l0-skeleton",
+-     "id": "m-9",
++     "castle": 2,
++     "enemyId": "w2-l2-skeleton",
++     "id": "m-12",
+      "prompt": "ลูกสุนัข",
+      "wordId": "w-puppy",
+    },
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:212:29
+    210|     const before = structuredClone(missilesOf(sim));
+    211|     expect(types(sim.dispatch({ type: 'storm' }))[0]).toBe('stormCast'…
+    212|     expect(missilesOf(sim)).toEqual(before);
+       |                             ^
+    213|   });
+    214|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H17: the castle that takes the place of a fallen castle comes from a fixed seeded order
+AssertionError: activeMissileId m-4 names a held missile: expected undefined to be defined
+ ❯ active tests/games/magic-defense/helpers.ts:103:73
+    101|   expect(typeof id, 'state.activeMissileId names the active missile').…
+    102|   const missile = list.find((m) => m.id === id);
+    103|   expect(missile, `activeMissileId ${String(id)} names a held missile`…
+       |                                                                         ^
+    104|   return missile!;
+    105| }
+ ❯ fall tests/games/magic-defense/rules.test.ts:393:39
+ ❯ scenario tests/games/magic-defense/rules.test.ts:430:16
+ ❯ tests/games/magic-defense/rules.test.ts:441:55
+ ❯ tests/games/magic-defense/rules.test.ts:441:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10: the storm needs full mana; it mends every castle and keeps the held missiles and the shut words
+AssertionError: expected [ 'stormCast', 'missileThrown', …(3) ] to deeply equal [ 'stormCast', 'roundShown' ]
+
+- Expected
++ Received
+
+  [
+    "stormCast",
++   "missileThrown",
++   "missileThrown",
++   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:503:27
+    501|     expect(shut).toHaveLength(1);
+    502|     const events = sim.dispatch({ type: 'storm' });
+    503|     expect(types(events)).toEqual(['stormCast', 'roundShown']);
+       |                           ^
+    504|     expect(sim.state.mana).toBe(0);
+    505|     expect(sim.state.castles.every((h) => h === TUNING.castleHealth)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H10 (ASM-4): a storm after a fall keeps the held missiles and fills the free place above the mended castle
+AssertionError: missile m-4 stays as it was: expected [ { id: 'm-5', …(4) }, …(2) ] to deep equally contain { id: 'm-4', wordId: 'w-family', …(3) }
+
+- Expected:
+{
+  "castle": 1,
+  "enemyId": "w1-l1-skeleton",
+  "id": "m-4",
+  "prompt": "ครอบครัว",
+  "wordId": "w-family",
+}
+
++ Received:
+[
+  {
+    "castle": 0,
+    "enemyId": "w1-l0-mimic",
+    "id": "m-5",
+    "prompt": "ครอบครัว",
+    "wordId": "w-family",
+  },
+  {
+    "castle": 1,
+    "enemyId": "w1-l1-skeleton",
+    "id": "m-6",
+    "prompt": "เล็ก",
+    "wordId": "w-little",
+  },
+  {
+    "castle": 2,
+    "enemyId": "w1-l2-mimic",
+    "id": "m-7",
+    "prompt": "มืด",
+    "wordId": "w-dark",
+  },
+]
+
+ ❯ tests/games/magic-defense/rules.test.ts:528:90
+    526|       expect(types(events).at(-1)).toBe('roundShown');
+    527|       expect(sim.state.castles.every((h) => h === TUNING.castleHealth)…
+    528|       for (const m of before) expect(missilesOf(sim), `missile ${m.id}…
+       |                                                                                          ^
+    529|       expect(sim.state.activeMissileId).toBe(activeId);
+    530|       expect(sim.state.round!.choices.filter((c) => c.blocked).map((c)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  4 failed | 98 passed (102)
+   Start at  12:13:56
+   Duration  5.04s (transform 1.25s, setup 0ms, import 2.65s, tests 1.33s, environment 1ms)
+
+
+exit_code: 1
+required_row_observed: True

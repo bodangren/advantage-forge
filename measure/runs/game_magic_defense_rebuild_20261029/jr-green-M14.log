@@ -1,0 +1,768 @@
+mutation: M14
+file: src/games/magic-defense/core/sim.ts
+required_row: H5
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -114,7 +114,7 @@
+     card.enemyId = missile.enemyId;
+     state.round = card;
+   };
+-  const pickActive = (): void => activate(rng.pick(state.missiles));
++  const pickActive = (): void => activate(state.missiles[Math.floor(Math.random() * state.missiles.length)]!);
+ 
+   // Prepare the initial card for callers before start. Start publishes every initial throw.
+   const opening: MagicDefenseEvent[] = [];
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/rules.test.ts (57 tests | 1 failed) 1015ms
+     × H5 (ASM-1): the core picks the active missile in a seeded order 66ms
+ ❯ tests/games/magic-defense/replay.test.ts (5 tests | 3 failed) 103ms
+     × same seed -> same targets, waves, and first round 26ms
+     × H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed 37ms
+     × the recorder replays the commands to the same snapshot 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > same seed -> same targets, waves, and first round
+AssertionError: expected { phase: 'playing', …(20) } to deeply equal { phase: 'playing', …(20) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "activeMissileId": "m-3",
++   "activeMissileId": "m-2",
+    "bestStreak": 0,
+    "castles": [
+      3,
+      3,
+      3,
+@@ -52,34 +52,34 @@
+        "wordId": "w-puppy",
+      },
+    ],
+    "phase": "playing",
+    "round": {
+-     "castle": 2,
++     "castle": 1,
+      "choices": [
+        {
+          "blocked": false,
+          "index": 0,
+-         "term": "little",
+-         "wordId": "w-little",
++         "term": "puppy",
++         "wordId": "w-puppy",
+        },
+        {
+          "blocked": false,
+          "index": 1,
+          "term": "feeling",
+          "wordId": "w-feeling",
+        },
+        {
+          "blocked": false,
+          "index": 2,
+-         "term": "puppy",
+-         "wordId": "w-puppy",
++         "term": "little",
++         "wordId": "w-little",
+        },
+      ],
+-     "enemyId": "w1-l2-mimic",
+-     "prompt": "ลูกสุนัข",
+-     "wordId": "w-puppy",
++     "enemyId": "w1-l1-skeleton",
++     "prompt": "เล็ก",
++     "wordId": "w-little",
+    },
+    "started": false,
+    "streak": 0,
+    "targetCount": 13,
+    "targets": [
+
+ ❯ tests/games/magic-defense/replay.test.ts:15:35
+     13|   it('same seed -> same targets, waves, and first round', () => {
+     14|     const a = create(42).snapshot();
+     15|     expect(create(42).snapshot()).toEqual(a);
+       |                                   ^
+     16|     const c = create(43).snapshot();
+     17|     expect(c.targets.map((t) => t.id)).not.toEqual(a.targets.map((t) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed
+AssertionError: expected [ …(76) ] to deeply equal [ …(76) ]
+
+- Expected
++ Received
+
+@@ -51,11 +51,11 @@
+      },
+      "type": "missileThrown",
+    },
+    {
+      "round": {
+-       "castle": 0,
++       "castle": 1,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+            "term": "comes near",
+@@ -68,43 +68,43 @@
+            "wordId": "w-hand",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "sound",
+-           "wordId": "w-sound",
++           "term": "afraid",
++           "wordId": "w-afraid",
+          },
+        ],
+-       "enemyId": "w1-l0-mimic",
+-       "prompt": "เสียง",
+-       "wordId": "w-sound",
++       "enemyId": "w1-l1-skeleton",
++       "prompt": "กลัว",
++       "wordId": "w-afraid",
+      },
+      "type": "roundShown",
+    },
+    {
+      "command": "cast",
+      "type": "rejected",
+    },
+    {
+-     "castle": 0,
++     "castle": 1,
+      "choice": 2,
+      "correct": true,
+-     "correctText": "sound",
+-     "enemyId": "w1-l0-mimic",
++     "correctText": "afraid",
++     "enemyId": "w1-l1-skeleton",
+      "streak": 1,
+      "type": "cast",
+-     "wordId": "w-sound",
++     "wordId": "w-afraid",
+    },
+    {
+      "coins": 10,
+      "mana": 10,
+      "type": "scored",
+    },
+    {
+      "missile": {
+-       "castle": 0,
+-       "enemyId": "w1-l0-mimic",
++       "castle": 1,
++       "enemyId": "w1-l1-skeleton",
+        "id": "m-4",
+        "prompt": "มือ",
+        "wordId": "w-hand",
+      },
+      "type": "missileThrown",
+@@ -184,25 +184,25 @@
+            "wordId": "w-dark",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "afraid",
+-           "wordId": "w-afraid",
++           "term": "hand",
++           "wordId": "w-hand",
+          },
+        ],
+        "enemyId": "w1-l1-skeleton",
+-       "prompt": "กลัว",
+-       "wordId": "w-afraid",
++       "prompt": "มือ",
++       "wordId": "w-hand",
+      },
+      "type": "roundShown",
+    },
+    {
+      "castle": 1,
+      "choice": 0,
+      "correct": false,
+-     "correctText": "afraid",
++     "correctText": "hand",
+      "enemyId": "w1-l1-skeleton",
+      "streak": 0,
+      "type": "cast",
+      "wordId": "w-pets",
+    },
+@@ -229,29 +229,29 @@
+            "wordId": "w-dark",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "afraid",
+-           "wordId": "w-afraid",
++           "term": "hand",
++           "wordId": "w-hand",
+          },
+        ],
+        "enemyId": "w1-l1-skeleton",
+-       "prompt": "กลัว",
+-       "wordId": "w-afraid",
++       "prompt": "มือ",
++       "wordId": "w-hand",
+      },
+      "type": "roundShown",
+    },
+    {
+      "castle": 1,
+      "choice": 2,
+      "correct": true,
+-     "correctText": "afraid",
++     "correctText": "hand",
+      "enemyId": "w1-l1-skeleton",
+      "streak": 1,
+      "type": "cast",
+-     "wordId": "w-afraid",
++     "wordId": "w-hand",
+    },
+    {
+      "coins": 10,
+      "mana": 30,
+      "type": "scored",
+@@ -261,12 +261,12 @@
+        "castle": 0,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+-           "term": "hand",
+-           "wordId": "w-hand",
++           "term": "sound",
++           "wordId": "w-sound",
+          },
+          {
+            "blocked": false,
+            "index": 1,
+            "term": "pets",
+@@ -278,12 +278,12 @@
+            "term": "puppy",
+            "wordId": "w-puppy",
+          },
+        ],
+        "enemyId": "w1-l0-mimic",
+-       "prompt": "มือ",
+-       "wordId": "w-hand",
++       "prompt": "เสียง",
++       "wordId": "w-sound",
+      },
+      "type": "roundShown",
+    },
+    {
+      "command": "storm",
+@@ -291,15 +291,15 @@
+    },
+    {
+      "castle": 0,
+      "choice": 0,
+      "correct": true,
+-     "correctText": "hand",
++     "correctText": "sound",
+      "enemyId": "w1-l0-mimic",
+      "streak": 2,
+      "type": "cast",
+-     "wordId": "w-hand",
++     "wordId": "w-sound",
+    },
+    {
+      "coins": 15,
+      "mana": 40,
+      "type": "scored",
+@@ -475,106 +475,106 @@
+      },
+      "type": "missileThrown",
+    },
+    {
+      "round": {
+-       "castle": 0,
++       "castle": 1,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+-           "term": "dark",
+-           "wordId": "w-dark",
++           "term": "brave",
++           "wordId": "w-brave",
+          },
+          {
+            "blocked": false,
+            "index": 1,
+            "term": "afraid",
+            "wordId": "w-afraid",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "brave",
+-           "wordId": "w-brave",
++           "term": "dark",
++           "wordId": "w-dark",
+          },
+        ],
+-       "enemyId": "w2-l0-skeleton",
+-       "prompt": "กล้าหาญ",
+-       "wordId": "w-brave",
++       "enemyId": "w2-l1-mimic",
++       "prompt": "มืด",
++       "wordId": "w-dark",
+      },
+      "type": "roundShown",
+    },
+    {
+-     "castle": 0,
++     "castle": 1,
+      "choice": 0,
+      "correct": false,
+-     "correctText": "brave",
+-     "enemyId": "w2-l0-skeleton",
++     "correctText": "dark",
++     "enemyId": "w2-l1-mimic",
+      "streak": 0,
+      "type": "cast",
+-     "wordId": "w-dark",
++     "wordId": "w-brave",
+    },
+    {
+-     "castle": 0,
+-     "enemyId": "w2-l0-skeleton",
+-     "health": 2,
++     "castle": 1,
++     "enemyId": "w2-l1-mimic",
++     "health": 1,
+      "type": "castleHit",
+    },
+    {
+      "round": {
+-       "castle": 0,
++       "castle": 1,
+        "choices": [
+          {
+            "blocked": true,
+            "index": 0,
+-           "term": "dark",
+-           "wordId": "w-dark",
++           "term": "brave",
++           "wordId": "w-brave",
+          },
+          {
+            "blocked": false,
+            "index": 1,
+            "term": "afraid",
+            "wordId": "w-afraid",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "brave",
+-           "wordId": "w-brave",
++           "term": "dark",
++           "wordId": "w-dark",
+          },
+        ],
+-       "enemyId": "w2-l0-skeleton",
+-       "prompt": "กล้าหาญ",
+-       "wordId": "w-brave",
++       "enemyId": "w2-l1-mimic",
++       "prompt": "มืด",
++       "wordId": "w-dark",
+      },
+      "type": "roundShown",
+    },
+    {
+-     "castle": 0,
++     "castle": 1,
+      "choice": 2,
+      "correct": true,
+-     "correctText": "brave",
+-     "enemyId": "w2-l0-skeleton",
++     "correctText": "dark",
++     "enemyId": "w2-l1-mimic",
+      "streak": 1,
+      "type": "cast",
+-     "wordId": "w-brave",
++     "wordId": "w-dark",
+    },
+    {
+      "coins": 10,
+      "mana": 70,
+      "type": "scored",
+    },
+    {
+      "round": {
+-       "castle": 1,
++       "castle": 2,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+-           "term": "dark",
+-           "wordId": "w-dark",
++           "term": "hears",
++           "wordId": "w-hears",
+          },
+          {
+            "blocked": false,
+            "index": 1,
+            "term": "brave",
+@@ -585,34 +585,34 @@
+            "index": 2,
+            "term": "comfort",
+            "wordId": "w-comfort",
+          },
+        ],
+-       "enemyId": "w2-l1-mimic",
+-       "prompt": "มืด",
+-       "wordId": "w-dark",
++       "enemyId": "w2-l2-skeleton",
++       "prompt": "ได้ยิน",
++       "wordId": "w-hears",
+      },
+      "type": "roundShown",
+    },
+    {
+-     "castle": 1,
++     "castle": 2,
+      "choice": 0,
+      "correct": true,
+-     "correctText": "dark",
+-     "enemyId": "w2-l1-mimic",
++     "correctText": "hears",
++     "enemyId": "w2-l2-skeleton",
+      "streak": 2,
+      "type": "cast",
+-     "wordId": "w-dark",
++     "wordId": "w-hears",
+    },
+    {
+      "coins": 15,
+      "mana": 80,
+      "type": "scored",
+    },
+    {
+      "round": {
+-       "castle": 2,
++       "castle": 0,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+            "term": "afraid",
+@@ -625,29 +625,29 @@
+            "wordId": "w-hand",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "hears",
+-           "wordId": "w-hears",
++           "term": "brave",
++           "wordId": "w-brave",
+          },
+        ],
+-       "enemyId": "w2-l2-skeleton",
+-       "prompt": "ได้ยิน",
+-       "wordId": "w-hears",
++       "enemyId": "w2-l0-skeleton",
++       "prompt": "กล้าหาญ",
++       "wordId": "w-brave",
+      },
+      "type": "roundShown",
+    },
+    {
+-     "castle": 2,
++     "castle": 0,
+      "choice": 2,
+      "correct": true,
+-     "correctText": "hears",
+-     "enemyId": "w2-l2-skeleton",
++     "correctText": "brave",
++     "enemyId": "w2-l0-skeleton",
+      "streak": 3,
+      "type": "cast",
+-     "wordId": "w-hears",
++     "wordId": "w-brave",
+    },
+    {
+      "coins": 20,
+      "mana": 90,
+      "type": "scored",
+@@ -765,11 +765,11 @@
+      "wordId": "w-comfort",
+    },
+    {
+      "castle": 0,
+      "enemyId": "w3-l0-mimic",
+-     "health": 1,
++     "health": 2,
+      "type": "castleHit",
+    },
+    {
+      "round": {
+        "castle": 0,
+@@ -824,11 +824,11 @@
+      },
+      "type": "missileThrown",
+    },
+    {
+      "round": {
+-       "castle": 2,
++       "castle": 0,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+            "term": "afraid",
+@@ -841,17 +841,17 @@
+            "wordId": "w-feeling",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "comfort",
+-           "wordId": "w-comfort",
++           "term": "puppy",
++           "wordId": "w-puppy",
+          },
+        ],
+-       "enemyId": "w3-l2-mimic",
+-       "prompt": "ความสบายใจ",
+-       "wordId": "w-comfort",
++       "enemyId": "w3-l0-mimic",
++       "prompt": "ลูกสุนัข",
++       "wordId": "w-puppy",
+      },
+      "type": "roundShown",
+    },
+    {
+      "castles": [
+@@ -861,11 +861,11 @@
+      ],
+      "type": "stormCast",
+    },
+    {
+      "round": {
+-       "castle": 2,
++       "castle": 0,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+            "term": "afraid",
+@@ -878,73 +878,73 @@
+            "wordId": "w-feeling",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+-           "term": "comfort",
+-           "wordId": "w-comfort",
++           "term": "puppy",
++           "wordId": "w-puppy",
+          },
+        ],
+-       "enemyId": "w3-l2-mimic",
+-       "prompt": "ความสบายใจ",
+-       "wordId": "w-comfort",
++       "enemyId": "w3-l0-mimic",
++       "prompt": "ลูกสุนัข",
++       "wordId": "w-puppy",
+      },
+      "type": "roundShown",
+    },
+    {
+-     "castle": 2,
++     "castle": 0,
+      "choice": 2,
+      "correct": true,
+-     "correctText": "comfort",
+-     "enemyId": "w3-l2-mimic",
++     "correctText": "puppy",
++     "enemyId": "w3-l0-mimic",
+      "streak": 2,
+      "type": "cast",
+-     "wordId": "w-comfort",
++     "wordId": "w-puppy",
+    },
+    {
+      "coins": 15,
+      "mana": 10,
+      "type": "scored",
+    },
+    {
+      "round": {
+-       "castle": 0,
++       "castle": 2,
+        "choices": [
+          {
+            "blocked": false,
+            "index": 0,
+            "term": "sound",
+            "wordId": "w-sound",
+          },
+          {
+            "blocked": false,
+            "index": 1,
+-           "term": "puppy",
+-           "wordId": "w-puppy",
++           "term": "comfort",
++           "wordId": "w-comfort",
+          },
+          {
+            "blocked": false,
+            "index": 2,
+            "term": "hears",
+            "wordId": "w-hears",
+          },
+        ],
+-       "enemyId": "w3-l0-mimic",
+-       "prompt": "ลูกสุนัข",
+-       "wordId": "w-puppy",
++       "enemyId": "w3-l2-mimic",
++       "prompt": "ความสบายใจ",
++       "wordId": "w-comfort",
+      },
+      "type": "roundShown",
+    },
+    {
+-     "castle": 0,
++     "castle": 2,
+      "choice": 1,
+      "correct": true,
+-     "correctText": "puppy",
+-     "enemyId": "w3-l0-mimic",
++     "correctText": "comfort",
++     "enemyId": "w3-l2-mimic",
+      "streak": 3,
+      "type": "cast",
+-     "wordId": "w-puppy",
++     "wordId": "w-comfort",
+    },
+    {
+      "coins": 20,
+      "mana": 20,
+      "type": "scored",
+
+ ❯ tests/games/magic-defense/replay.test.ts:47:22
+     45|     const a = run();
+     46|     const b = run();
+     47|     expect(a.events).toEqual(b.events);
+       |                      ^
+     48|     expect(a.snapshot).toEqual(b.snapshot);
+     49|     expect(ofType(a.events, 'rejected').length, 'the mix has rejected …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > the recorder replays the commands to the same snapshot
+AssertionError: expected { phase: 'victory', …(20) } to deeply equal { phase: 'victory', …(20) }
+
+- Expected
++ Received
+
+@@ -109,12 +109,12 @@
+        "term": "brave",
+        "translation": "กล้าหาญ",
+        "wave": 3,
+      },
+      {
+-       "attempts": 2,
+-       "correctFirstTry": false,
++       "attempts": 1,
++       "correctFirstTry": true,
+        "id": "w-hand",
+        "solved": true,
+        "term": "hand",
+        "translation": "มือ",
+        "wave": 3,
+@@ -127,12 +127,12 @@
+        "term": "puppy",
+        "translation": "ลูกสุนัข",
+        "wave": 3,
+      },
+      {
+-       "attempts": 1,
+-       "correctFirstTry": true,
++       "attempts": 2,
++       "correctFirstTry": false,
+        "id": "w-comes-near",
+        "solved": true,
+        "term": "comes near",
+        "translation": "เข้ามาใกล้",
+        "wave": 3,
+
+ ❯ tests/games/magic-defense/replay.test.ts:71:22
+     69|     expect(rec.commands.length).toBeGreaterThan(10);
+     70|     const replayed = rec.replay((s) => createMagicDefense(STORY, { see…
+     71|     expect(replayed).toEqual(rec.snapshot());
+       |                      ^
+     72|   });
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H5 (ASM-1): the core picks the active missile in a seeded order
+AssertionError: seed 1 replays the same order: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "castles": [
+-     2,
+-     0,
+-     2,
+      1,
+-     0,
+      2,
+      1,
++     2,
+      0,
++     1,
+      2,
++     0,
++     1,
+      2,
+      0,
+      2,
+      1,
+    ],
+-   "notLowest": 7,
++   "notLowest": 8,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:233:91
+    231|     };
+    232|     const runs = SEEDS.map(order);
+    233|     SEEDS.forEach((seed, i) => expect(order(seed), `seed ${seed} repla…
+       |                                                                                           ^
+    234|     expect(new Set(runs.map((r) => r.castles.join(','))).size, 'two se…
+    235|     expect(runs.some((r) => r.notLowest > 0), 'the active missile is n…
+ ❯ tests/games/magic-defense/rules.test.ts:233:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 97 passed (101)
+   Start at  13:36:05
+   Duration  6.28s (transform 2.14s, setup 0ms, import 3.47s, tests 1.31s, environment 1ms)
+
+
+exit_code: 1

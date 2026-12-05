@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a",
+  "track": "game_magic_defense_rebuild_20261029",
+  "phase": "P1: Rules core",
+  "phase_base_sha": "0c5e7ea2d62aa67bbb00694da56fa0573eb3b451",
+  "role_base_sha": "63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee",
+  "audited_head": "63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee",
+  "audited_head_sha": "63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee",
+  "model": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "status": "fail",
+  "summary": "The gates pass: the Green gate gives 5 files and 101 tests, the owned type errors are 0, and the plan counts match the logs. The core follows the accepted product rules: the seeded active order, one heart from the castle of the active missile, the shut word that stays with its meaning, the waves that stay, the seeded relocation after a fall, and the storm that fills a free place above a mended castle. Two gaps block the phase. No test proves that the castle which takes the place of a fallen castle comes from a seeded order, and a mutant with a constant castle order passes all 101 tests. The H8 row has an unbounded loop that hangs the gate for 300 s when the blocked rule changes. Both fixes are test changes, so Red owns them.",
+  "blocking_findings": [
+    "RA-MD-1 (high, A4): No committed test proves that the castle which takes the place of a fallen castle comes from a fixed seeded order. Evidence: the accepted rule of 2026-10-29 says that when a castle falls and every standing castle holds a missile, a castle from a fixed seeded order gives its place and its word goes back to the unheld words. The core does this at src/games/magic-defense/core/sim.ts:159-162, where castleOrder is a seeded shuffle. The tests do not check it. tests/games/magic-defense/rules.test.ts:351 asserts only that the meaning moves to another castle, and line 352 asserts only that the new castle stands. The helper expectHeld in tests/games/magic-defense/helpers.ts:128-165 checks the count of the missiles, and that count holds for any castle. No mutation M1 to M17 touches castleOrder. The probe proves the gap: measure/runs/game_magic_defense_rebuild_20261029/probe/rng-mutant.ts keeps the same random draws but sorts a list of numbers in ascending order, so the castle order is the same for every seed. The committed suite passes with the mutant: exit 0, Test Files 5 passed (5), Tests 101 passed (101). The control run with the same mutant and MD_PROBE_CONTROL=1 gives 7 failed and 94 passed, and the stack points into src/games/magic-defense/core/sim.ts:162, so the alias reaches the core. A core without a seeded order passes the whole gate. Remediation: Red adds a row that makes a castle fall over many seeds and asserts that the relocation castle differs between seeds and follows the seeded order. Owner: Red.",
+    "RA-MD-2 (high): The H8 row in tests/games/magic-defense/rules.test.ts:327 has an unbounded loop, 'while (hasWrong(sim)) castWrong(sim);'. The loop is synchronous, so it blocks the event loop and the Vitest test timeout never fires. The M10 mutation, which clears the blocked flag of a failed choice, made this loop run until the outer timeout of 300 s. The log measure/runs/game_magic_defense_rebuild_20261029/jr-green-M10-timeout.log ends with exit_code: 124. The Green role did not bound the loop. It weakened the mutation instead, and the plan records that the M10 retry clears only the first failed choice. The strategy at section 4 says that a silent loop is not a pass, and playToEnd keeps a limit of 400 steps, but this loop has no limit. A later change of the blocked rule can hang the gate for 300 s and return exit 124, which reads as a hold and not as a failure. Remediation: Red bounds the loop with a step limit and fails the row when the limit is reached. Then Green runs the M10 mutation with the unbounded fault again. Owner: Red."
+  ],
+  "nonblocking_findings": [
+    "RA-MD-3 (medium, Phase 2): The two views still show one meaning only. The method throwMissile is an empty adapter in src/games/magic-defense/view/game.ts:53 and in src/games/magic-defense/view2d/game.ts:125. The 3D view still imports BattleStage from src/games/shared/battle/stage3d.ts and the 2D view still imports BattleStage2D from src/games/shared/battle/stage2d.ts. The manifest still lists background.monster-encounters in FILES_2D. tests/games/shared/battle.test.ts still lists magicDefense in STAGE_GAMES, and scripts/apk3d-shot.ts has no player for this game. The plan assigns all of these to Phase 2, and the shared battle gate passed. Owner: Green, Phase 2.",
+    "RA-MD-4 (low): The function roundOf in src/games/magic-defense/core/content.ts:66 draws a castle and an enemy from the seeded RNG, and the function activate in src/games/magic-defense/core/sim.ts:107 overwrites both with the castle and the enemy of the missile. The two draws change the random stream but have no effect on the state. The seeded rules stay correct and the replay stays equal. Remediation: Green removes the dead draws or notes that they are kept for the stream. Owner: Green, optional.",
+    "RA-MD-5 (low): The doctor found 15 structural errors at the end of Phase 1. Six track plans hold started tasks with new metadata, five tracks have no registry link, measure/lessons-learned.md has 52 lines against a limit of 50, and three generated files are stale. The plan and the Green log record these errors, and they sit outside the write scope of Green. The closeout role must repair them before the track closes. Owner: closeout."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gave 63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee at the start of the review. The audited head and the role base are the same commit.",
+    "The audited diff of the phase base 0c5e7ea2 to the head 63fea8c5 over the owned paths changes 6 source files, 5 test files, and the plan of the track. The Red test commit 51d52a0b and the Green commits 2645b063 and 8789e45b are inside this range. The commits of other tracks between them are outside the review.",
+    "Green gate: exit 0, Test Files 5 passed (5), Tests 101 passed (101). This matches the claim of the plan and the log jr-green-final-tests.log.",
+    "The Red rerun log jr-green-red-rerun.log gives exit 1, Test Files 4 failed and 1 passed (5), Tests 78 failed and 23 passed (101). This matches the plan.",
+    "git diff --stat 51d52a0b..63fea8c5 -- tests/games/magic-defense is empty. The committed Red tests are unchanged since the Red commit.",
+    "The type-check log jr-green-final-tsc.log holds 31 error lines. The per-file counts are assets/airship.ts 7, longship.ts 1, merchant-cart.ts 1, mushroom-cap.ts 3, plank.ts 6, rowboat.ts 8, waterskin.ts 3, wool.ts 1, and tests/part.test.ts 1. The strategy baseline log holds the same 31. The plan and the Green log state 31, so the counts agree.",
+    "The rules of the core, read in src/games/magic-defense/core/sim.ts: the active missile comes from rng.pick over the held missiles at line 118, the wrong cast takes one heart from the castle of the active missile at line 151, the failed choice is shut at line 148, the same missile stays active when the castle stands at line 165, the castle order is a seeded shuffle at line 55, the fall relocates the meaning and sends the evicted word back to the unheld words at lines 153 to 164, the wave words stay in place after a right cast at lines 197 to 198, and the storm fills the free places at line 208.",
+    "The wave count never changes during a run. The core counts the solved words of the wave and moves to the next wave when the count reaches the size of the wave, so the waves stay.",
+    "The core has no Math.random, no Date, and no timer. The only random source is the seeded Rng of createMagicDefense at src/games/magic-defense/core/sim.ts:48. The function tick returns an empty list at line 230.",
+    "The mutant probe passes: exit 0, Test Files 5 passed (5), Tests 101 passed (101). The command was the Green gate command with the config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest.config.ts. The alias replaces src/apk3d/sim/index.js with probe/rng-mutant.ts for the three-level-up specifiers of the core and of the tests.",
+    "The control probe fails as expected: exit 1, Test Files 2 failed and 3 passed (5), Tests 7 failed and 94 passed (101). The failure stack points into src/games/magic-defense/core/sim.ts:162, in the function throwMissile. This proves that the alias reaches the core and that the mutant was in effect during the passing run.",
+    "The mutant changes only the castle order. The core shuffles a list of numbers once, for castleOrder. The other shuffles of the run work on words and on targets, and the mutant keeps every random draw, so the rest of the run stays the same.",
+    "The mutation logs M1 to M17 hold the mutation name, the diff, the command, the output, and the exit code. No mutation of the seventeen changes castleOrder, and the log of M6 shows that the active order is the only seeded order that a mutation checks.",
+    "The log jr-green-M10-timeout.log holds the diff that sets choice.blocked to false, the command with the outer timeout of 300 s, and the line exit_code: 124. The log jr-green-M10.log holds the bounded retry and gives exit 1 with 4 failed and 97 passed, and it fails the rows H8 and H10.",
+    "The plan evidence agrees with the logs. The plan states the exit codes, the test counts, the owned error counts, the total error count, and the doctor result. The review found no false claim of the type A5.",
+    "The callers of the changed exports are the bot at src/games/magic-defense/qc/bot.ts, the driver at src/games/magic-defense/view/driver.ts, and the two views. The bot reads the active missile and casts its right word. The driver plays the event missileThrown and calls throwMissile with the missile and its thrower. The driver test checks that every event type makes a recorder call and that the guard row compares the declared types with the types of a full run.",
+    "The evidence contract does not change. The schema of the evidence is the same, and the row H11 checks that the attempts count the casts of a word only while it is active."
+  ],
+  "commands": [
+    "git rev-parse HEAD (63fea8c5db3be3d84f9d815294cd9a49aa7ac2ee)",
+    "git log --oneline 0c5e7ea2..63fea8c5 -- src/games/magic-defense tests/games/magic-defense measure/tracks/game_magic_defense_rebuild_20261029",
+    "git diff --stat 0c5e7ea2..63fea8c5 -- src/games/magic-defense tests/games/magic-defense measure/tracks/game_magic_defense_rebuild_20261029",
+    "git diff --stat 51d52a0b..63fea8c5 -- tests/games/magic-defense (empty)",
+    "git show --stat 2645b063 and git show --stat 8789e45b and git show --stat 3323fd75",
+    "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1' (exit 0, 5 files, 101 passed)",
+    "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest.config.ts --maxWorkers=1' (mutant, exit 0, 5 files, 101 passed)",
+    "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'MD_PROBE_CONTROL=1 timeout -k 30 300 node_modules/.bin/vitest run --config measure/runs/game_magic_defense_rebuild_20261029/probe/vitest.config.ts --maxWorkers=1' (control, exit 1, 7 failed, 94 passed)",
+    "grep -cE '^[^ ].*error TS[0-9]+' measure/runs/game_magic_defense_rebuild_20261029/jr-green-final-tsc.log (31) and the per-file counts of the same log and of strategy-tsc-baseline.log",
+    "grep of the exit code and the failed counts of measure/runs/game_magic_defense_rebuild_20261029/jr-green-M6.log, jr-green-M10.log, jr-green-M10-timeout.log, and jr-green-M17.log"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-63fea8c.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-63fea8c.log",
+    "measure/runs/game_magic_defense_rebuild_20261029/probe/probe-readme.txt",
+    "measure/runs/game_magic_defense_rebuild_20261029/probe/rng-mutant.ts",
+    "measure/runs/game_magic_defense_rebuild_20261029/probe/vitest.config.ts",
+    "measure/runs/game_magic_defense_rebuild_20261029/probe/rules-probe.mts"
+  ],
+  "test_strategy_violations": [
+    "Section 4 of the strategy says that a silent loop is not a pass, and the helper playToEnd keeps a limit of 400 steps. The loop at tests/games/magic-defense/rules.test.ts:327 has no limit, and it hung the M10 run for 300 s (RA-MD-2).",
+    "The strategy row H8 says that the tests do not fix which castle takes the place of a fallen meaning. The accepted rule of 2026-10-29 says that the castle comes from a fixed seeded order. No row of the strategy covers the seeded order (RA-MD-1).",
+    "The mutation list M1 to M17 of the strategy has no mutation for the seeded castle order. The probe shows that a mutant with a constant castle order passes every row (RA-MD-1)."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "deviations": [
+    "The positive probe measure/runs/game_magic_defense_rebuild_20261029/probe/rules-probe.mts was written but not run. The shell pipe that saved its output was rejected by the permission layer. The finding RA-MD-1 rests on the mutation probe, on the control run, and on the code.",
+    "The permission layer rejected the copy of the repository sources to a temporary folder. The probe uses an alias in a Vitest config inside the run folder instead, so no file of the repository changed.",
+    "The review did not run the type check. It read the log of the Green run and counted the error lines of that log and of the strategy baseline.",
+    "Other sessions commit at the same time. The review read the tree at 63fea8c5 and did not change any file outside the run folder of this track."
+  ],
+  "handoff": "Red owns both fixes. RA-MD-1: add a row that makes a castle fall over many seeds and asserts that the castle which takes the place follows the seeded order and differs between seeds. Add a mutation for the seeded castle order to the list of the strategy. RA-MD-2: bound the loop 'while (hasWrong(sim)) castWrong(sim);' in tests/games/magic-defense/rules.test.ts:327 with a step limit, and fail the row when the limit is reached. Green then runs the M10 mutation with the unbounded fault again, and records its exit code. Default for both fixes: the step limit is 50 casts and the row fails with a clear message. Green may also remove the dead draws of roundOf (RA-MD-4) and keeps the Phase 2 items (RA-MD-3) in Phase 2. The closeout role repairs the doctor errors (RA-MD-5).",
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high"
+}

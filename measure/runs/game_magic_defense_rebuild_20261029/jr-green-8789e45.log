@@ -1,0 +1,68 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_magic_defense_rebuild_20261029
+phase: P1 (Phase 1: Rules core)
+status: complete
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 5e8582e0efaa941b38c6b57f6cf73ec19d96c702
+head_sha: 8789e45b519f892773daf74cfcb61b3e7792fd90
+commits:
+  - 2645b063c7336780ccfa10c77d40e7511adb46d6: implementation; six assigned source files only
+  - 8789e45b519f892773daf74cfcb61b3e7792fd90: plan evidence; plan.md only
+tasks_completed:
+  - Add the held missile per castle to the core (Green): [x], evidence 2645b063c7336780ccfa10c77d40e7511adb46d6
+  - Update the QC bot for the new core (Green): [x], evidence 2645b063c7336780ccfa10c77d40e7511adb46d6
+  - Keep the old views compiling and run the gates (Green): [x], evidence 2645b063c7336780ccfa10c77d40e7511adb46d6
+tasks_deferred: none; no task changed to [b]
+files:
+  - src/games/magic-defense/core/types.ts: HeldMissile, missiles, activeMissileId, missileThrown; core/index.ts exports the type through its existing wildcard export
+  - src/games/magic-defense/core/sim.ts: held missiles, seeded active selection, fixed seeded relocation, refill, preserved choices, event order note
+  - src/games/magic-defense/qc/bot.ts: read the active missile and cast its right word
+  - src/games/magic-defense/view/driver.ts: Presentation.throwMissile and the missileThrown case
+  - src/games/magic-defense/view/game.ts: temporary Phase 1 adapter
+  - src/games/magic-defense/view2d/game.ts: temporary Phase 1 adapter
+  - measure/tracks/game_magic_defense_rebuild_20261029/plan.md: task status and verification evidence
+new_files:
+  - No tracked file, production file, or test file was added.
+  - All new artifacts are untracked under measure/runs/game_magic_defense_rebuild_20261029/.
+  - Logs: jr-green-provisional.log, jr-green-e13b835.log, jr-green-red-rerun.log, jr-green-tests.log, jr-green-tsc.log.
+  - Mutation logs: jr-green-M1.log through jr-green-M17.log, jr-green-M10-timeout.log, jr-green-mutation-batch.log.
+  - Final logs: jr-green-finish.log, jr-green-final-tests.log, jr-green-final-tsc.log, jr-green-shared-battle.log, jr-green-doctor.log, jr-green-8789e45.log.
+  - Helpers: run-green-mutation.sh, green-mutation-batch.py, run-green-batch.sh, run-green-final-gates.sh, run-green-finish.sh.
+  - Clean copies: clean/sim.ts, clean/bot.ts, clean/driver.ts.
+tests:
+  red_and_green_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+  red_rerun: exit 1; Test Files 4 failed, 1 passed (5); Tests 78 failed, 23 passed (101)
+  final_green: exit 0; Test Files 5 passed (5); Tests 0 failed, 101 passed (101)
+  type_check_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'
+  final_type_check: exit 2; total 31; owned source 0; owned tests 0; baseline 31 unchanged
+  baseline_paths: assets/airship.ts 7; longship.ts 1; merchant-cart.ts 1; mushroom-cap.ts 3; plank.ts 6; rowboat.ts 8; waterskin.ts 3; wool.ts 1; tests/part.test.ts 1
+  earlier_other_errors: tests/games/castle-defense/bot.test.ts 3; driver.test.ts 17; helpers.ts 4; replay.test.ts 3; rules.test.ts 41; the final run has none
+  shared_battle_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/shared/battle.test.ts --maxWorkers=1'
+  shared_battle: exit 0; Test Files 1 passed (1); Tests 0 failed, 1 passed (1)
+  mutation_exits: M1 to M17 each exited 1 and failed a required row; every log contains its diff, command, and exit code
+  mutation_rows: M1 H9; M2 H1; M3 H2; M4 H3; M5 H4; M6 H5; M7 H6; M8 H7; M9 H8; M10 H8; M11 H9; M12 H10; M13 H11; M14 H5 and H12; M15 H13; M16 H14; M17 H16
+  mutation_failed_counts: M1 6; M2 43; M3 35; M4 2; M5 77; M6 1; M7 75; M8 8; M9 39; M10 4; M11 3; M12 3; M13 28; M14 4; M15 25; M16 5; M17 33
+  doctor_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh'
+  doctor: exit 1; 15 structural errors; the strategy's Phase 1 live gate passed
+  immutable_red: Red commit 51d52a0b is inside phase_base_sha..HEAD; git diff --quiet 51d52a0b -- tests/games/magic-defense exited 0
+  final_owned_status: clean; all temporary mutations are removed
+deviations:
+  - The first M4 attempt stopped during a lock wait. The orchestrator then authorized continued waits and one mutation batch.
+  - The unconditional M10 fault kept the Red hasWrong loop running. Its external timeout exited 124; jr-green-M10-timeout.log preserves that result.
+  - The bounded M10 retry cleared the first failed choice only. It exited 1 and failed H8. No committed Red test changed.
+  - The doctor found six new-status tracks with started tasks, five missing registry links, a 52-line lessons file, and three stale generated files.
+  - The doctor errors remain outside this role's write scope. The role changed no metadata, registry, generated file, lesson, or shared battle file.
+  - Graph-aware mode is disabled and no graph database exists. No graph update was required.
+  - The coder tool rejected delegation at the session depth limit. No coder session started.
+handoff:
+  - Review Phase 1 from the immutable phase base through Green HEAD 8789e45b519f892773daf74cfcb61b3e7792fd90.
+  - The PM-accepted seeded selection, active meaning after a wrong cast, seeded relocation, and storm refill rules are implemented.
+  - Audit the M10 timeout and bounded retry as separate evidence. The clean final run passed 101 tests.
+  - Route metadata, registry, lesson-budget, and generated-fact repairs to their owning sessions or the closeout role.
+  - The old scenes remain on the battle stage. Their empty throwMissile adapters are intentional Phase 1 limits, not completed scene work.
+  - Phase 2 still waits for Daniel's look selection. This role did not archive the track or change final closeout metadata.
+  - The mutation batch and the final batch recorded lock wait over 600 s. Neither needed a 75/201 retry. No command remains running.
+  - Worktrees: only the main checkout on master. Remote branches: origin/master and origin/gh-pages. Preserve both.
+facts_changed: []
+END_MEASURE_AGENT_RESULT

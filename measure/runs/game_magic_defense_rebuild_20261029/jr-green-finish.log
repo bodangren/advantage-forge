@@ -1,0 +1,44 @@
+attempt: 1
+heavy-run: lock wait over 600 s — holder PID 2383628: flock -w 600 -E 201 /home/daniebo/Desktop/primary-parity-progress/heavy.lock /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --locked -c cd /home/daniebo/Desktop/advantage-mmorpg && GUILD_VALE_E2E_API_PORT=3120 CI=true pnpm test:e2e --workers=1 
+M10: start
+M10: exit 1; required row H8: True
+M10: restored
+mutations_completed: 1; evidence_gaps: []
+green_exit_code: 0
+
+
+ Test Files  5 passed (5)
+      Tests  101 passed (101)
+   Start at  14:20:50
+   Duration  5.39s (transform 1.21s, setup 0ms, import 2.73s, tests 1.34s, environment 1ms)
+
+shared_battle_exit_code: 0
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:20:57
+   Duration  1.13s (transform 624ms, setup 0ms, import 882ms, tests 8ms, environment 0ms)
+
+type_check_exit_code: 2
+Total errors: 31
+Owned errors: 0
+7 assets/airship.ts
+1 assets/longship.ts
+1 assets/merchant-cart.ts
+3 assets/mushroom-cap.ts
+6 assets/plank.ts
+8 assets/rowboat.ts
+3 assets/waterskin.ts
+1 assets/wool.ts
+1 tests/part.test.ts
+doctor_exit_code: 1
+error: measure/tracks.md: missing registry link for game_archers_revenge_rebuild_20261029
+error: measure/tracks.md: missing registry link for game_castle_defense_rebuild_20261029
+error: measure/tracks.md: missing registry link for game_magic_defense_rebuild_20261029
+error: measure/tracks.md: missing registry link for game_paladins_twin_soul_rebuild_20261029
+error: measure/lessons-learned.md: 52 lines exceeds 50
+error: measure/generated/architecture.json: stale generated fact
+error: measure/generated/status.md: stale generated fact
+error: measure/generated/asset-inventory.json: stale generated fact
+finish_exit_code: 0

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "control",
+    "exit": 0,
+    "expected": "0; 102 tests",
+    "valid": true
+  },
+  {
+    "id": "M1",
+    "exit": 1,
+    "row": "H9",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M2",
+    "exit": 1,
+    "row": "H1",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M3",
+    "exit": 1,
+    "row": "H2",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M4",
+    "exit": 1,
+    "row": "H3",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M5",
+    "exit": 1,
+    "row": "H4",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M6",
+    "exit": 1,
+    "row": "H5",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M7",
+    "exit": 1,
+    "row": "H6",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M8",
+    "exit": 1,
+    "row": "H7",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M9",
+    "exit": 1,
+    "row": "H8",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M10",
+    "exit": 1,
+    "row": "H8",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M11",
+    "exit": 1,
+    "row": "H9",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M12",
+    "exit": 1,
+    "row": "H10",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M13",
+    "exit": 1,
+    "row": "H11",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M14",
+    "exit": 1,
+    "row": "H5",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M15",
+    "exit": 1,
+    "row": "H13",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M16",
+    "exit": 1,
+    "row": "H14",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M17",
+    "exit": 1,
+    "row": "H16",
+    "row_observed": true,
+    "valid": true
+  },
+  {
+    "id": "M18",
+    "exit": 1,
+    "row": "H17",
+    "row_observed": true,
+    "valid": true
+  }
+]

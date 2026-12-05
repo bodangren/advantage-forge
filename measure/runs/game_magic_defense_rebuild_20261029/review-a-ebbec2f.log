@@ -1,0 +1,156 @@
+# Review A round 2: Magic Defense Phase 1 (Rules core)
+
+Role: measure-review-a-correctness (report only). Session: `Review A · P1 · magic_defense_rebuild · r2`.
+Model: `deepseek/deepseek-flash#high`.
+Track: `game_magic_defense_rebuild_20261029`. Phase: `P1: Rules core`.
+
+- phase_base_sha: `0c5e7ea2`. role_base_sha: `ebbec2f3`. audited_head_sha: `ebbec2f3`. HEAD equals the audited head.
+- Prior round: `review-a-63fea8c.json` (status fail, RA-MD-1 and RA-MD-2).
+- Delta: `63fea8c..ebbec2f3` on the track paths. Two files changed:
+  `tests/games/magic-defense/rules.test.ts` (+88, -1) and
+  `measure/tracks/game_magic_defense_rebuild_20261029/plan.md` (+52).
+  Commits: `8b1fb6e0` (Red tests), `7026b6cb` (Red plan evidence), `01998be4` (Green plan evidence).
+- No file of `src/games/magic-defense/` changed after `2645b063`. The `git log` of that path over
+  `2645b063..ebbec2f3` is empty.
+
+## Verdict: pass
+
+No blocking finding. Blocking ids continue at RA-MD-7; this round adds no blocking finding.
+`retry_recommendation: none`. Confidence: high.
+
+## 1. RA-MD-1 is closed
+
+The new row `H17: the castle that takes the place of a fallen castle comes from a fixed seeded
+order` starts at `tests/games/magic-defense/rules.test.ts:369`. The row runs 30 seeds. Each seed
+makes the active castle fall twice, with a storm between the falls. The row asserts four facts.
+
+1. Every standing castle holds a missile before each fall. This is the precondition of the rule.
+2. The meaning keeps its word and its Thai word. The displaced word goes back to the unheld words.
+3. Some order of the castles explains both falls of a seed: the taken castle is the first castle of
+   the order that is not the fallen castle.
+4. The mapping depends on the seed: one fallen castle takes more than one place across the seeds,
+   and the fitting order sets differ between seeds.
+
+The rule in the core matches fact 3. `src/games/magic-defense/core/sim.ts:55` makes `castleOrder`
+with a seeded shuffle. Line 159-160 takes the first standing castle of that order. The review
+fixture makes every standing castle hold a missile, so no free place exists and the fallback is the
+same line.
+
+A core with a constant order fails. The mutation that replaced the shuffle with the sorted list
+exited 1 and failed H17 (`jr-green-01998be4.log:21`, `plan.md:142`, mapping `0->1 1->0 2->0`). A
+core that re-shuffles the order after each fall fails the per-seed consistency check with
+probability `1 - 2^-30`.
+
+The row does not pin the seed-to-order mapping. The accepted rule does not pin it either
+(`spec.md` FR-3 and `plan.md:125` say only "fixed seeded order"). This is a limit of the rule, not
+a test gap. Recorded as NB-MD-4.
+
+## 2. RA-MD-2 is closed
+
+The loop at `rules.test.ts:330` now counts the wrong casts and throws
+`the row did not shut every wrong word in 50 casts` at 50 (line 331). The diff adds only the
+counter and the throw. The row keeps every earlier assertion: the same word stays active, and every
+wrong choice is blocked except the right one.
+
+The bound cannot fail a correct core. `roundOf` at `src/games/magic-defense/core/content.ts:66`
+makes `choiceCount` choices, and `TUNING.choices` is 3 (`sim.ts:26`). One choice is right, so the
+correct core shuts every wrong word with 2 wrong casts. The card cache at `sim.ts:109-116` keeps the
+blocked flags per word, so the count does not restart. The margin is 50 against 2.
+
+A wrong core now fails with a message. The M10 mutant exits 1 in 2 ms with the stated message
+(`jr-green-01998be4.log:20`). Before this change the same mutant hung the gate for 300 seconds.
+
+## 3. The probe logs prove the bound
+
+- Mutant run: exit 1, 1 failed and 101 passed, duration 5.91 s (`mid-red-7026b6cb.log:113`).
+- Real suite: exit 0, 5 files and 102 tests (`mid-red-7026b6cb.log:117`).
+- No run waited for the build lock, and no run returned exit code 75.
+- The mutant of M10 fails H8 in 2 ms, so the bound is the cause of the failure, not the timeout.
+
+## 4. The Green round 2 evidence in plan.md is true
+
+| Plan claim | Log source | Match |
+| --- | --- | --- |
+| M10 exit 1; 6 failed and 96 passed; H8 in 2 ms with the message; not 124 | `jr-green-01998be4.log:20` | yes |
+| Constant-order mutation exit 1; 1 failed and 101 passed; H17 failed | `jr-green-01998be4.log:21` | yes |
+| Source restored; `git diff --exit-code` exit 0 | `jr-green-01998be4.log:22` | yes |
+| Clean gate exit 0; 5 files and 102 tests | `jr-green-01998be4.log:26` | yes |
+| Type check exit 2; 31 total; 0 owned | `jr-green-01998be4.log:28` | yes |
+
+No `-t` scope hides a gap. A search for ` -t ` in the logs, the scripts, and the batch file found
+no match. Every mutation run uses the full suite `vitest run tests/games/magic-defense` or the probe
+config (`mid-red-7026b6cb.log:112-116`, `jr-green-01998be4.log:33`).
+
+The round 1 probe control with `MD_PROBE_CONTROL=1` was not rerun this round. The clean gate serves
+as the control, and it exits 0.
+
+## 5. Other loops
+
+`grep "while ("` and `grep "for (;;"` over `tests/games/magic-defense/` find two loops without a
+bound: `rules.test.ts:522` and `rules.test.ts:607`. Both run
+`while (sim.state.phase === 'playing') castRight(sim);`. Both lines exist at `63fea8c` (old lines
+435 and 520) and are not part of this delta. No recorded mutant M1 to M17 hung on them. Recorded as
+NB-MD-2 for Red in the next round.
+
+`playToEnd` in `tests/games/magic-defense/helpers.ts:74` keeps its limit of 400 steps.
+
+## 6. Source after 2645b063
+
+No file of `src/games/magic-defense/` changed after `2645b063`. There is no source delta to audit.
+
+## 7. Framework-wide anti-pattern checks
+
+- A4 (vacuous pass): `obs.every` on an empty list would pass and make all 6 orders fit. The guard
+  `expect(obs).toHaveLength(2)` stops that case. `expect(taken.size).toBe(TUNING.castles)` stops a
+  row that saw no fall on a castle. `expect(displaced).toBeDefined()` stops the undefined read. The
+  delta holds no marker or deliverable check, so no missing-deliverable fixture exists to break.
+- A3 (digit-only count): the delta holds no count assertion that parses bare digits.
+- A5 (false claim): every plan claim matches its log, as the table in section 4 shows.
+
+## Nonblocking findings
+
+1. NB-MD-1 (low, Red): the literal 50 is not derived from the number of choices. Bind it to
+   `round.choices.length` plus a margin.
+2. NB-MD-2 (low, Red): the two unbounded `phase === 'playing'` loops at lines 522 and 607.
+3. NB-MD-3 (low, Red): H17 compares the JSON of the fitting order sets between seeds. Derive one
+   order per seed and compare that value.
+4. NB-MD-4 (informational): H17 accepts any fixed permutation per seed, because the rule pins no
+   mapping.
+5. NB-MD-5 (informational): the H17 row was never red against the unmodified core. The mutation run
+   is the red evidence. The plan records this fact.
+
+## Deviations
+
+- No test, type check, or build ran here. Read-only git and grep only.
+- The A4 review reads the code. No fixture ran, per the role rules.
+- Review B does not apply for this phase.
+
+## Handoff
+
+Pass. RA-MD-1 and RA-MD-2 are closed. Four work items go to Red for the next round; none blocks
+this phase. No owner question. The default is to defer the two pre-existing unbounded loops to the
+next round.
+
+MEASURE_AGENT_RESULT
+status: pass
+schema_version: 1
+track: game_magic_defense_rebuild_20261029
+phase: P1
+phase_base_sha: 0c5e7ea2
+role_base_sha: ebbec2f3
+audited_head_sha: ebbec2f3
+model: deepseek/deepseek-flash#high
+verdict: pass
+blocking_findings: none (RA-MD-1 and RA-MD-2 closed; next id is RA-MD-7)
+nonblocking_findings: NB-MD-1 (low, Red); NB-MD-2 (low, Red); NB-MD-3 (low, Red); NB-MD-4 (informational); NB-MD-5 (informational)
+changed_files: tests/games/magic-defense/rules.test.ts; measure/tracks/game_magic_defense_rebuild_20261029/plan.md
+test_strategy_violations: none
+live_contract_violations: none
+prod_wiring_violations: none
+route_parity_violations: none
+retry_recommendation: none
+confidence: high
+result: measure/runs/game_magic_defense_rebuild_20261029/review-a-ebbec2f.json
+log: measure/runs/game_magic_defense_rebuild_20261029/review-a-ebbec2f.log
+handoff: Pass. Red takes NB-MD-1, NB-MD-2, and NB-MD-3 in the next round. No owner question.
+END_MEASURE_AGENT_RESULT

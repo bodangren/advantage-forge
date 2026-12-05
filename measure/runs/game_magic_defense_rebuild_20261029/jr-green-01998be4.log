@@ -1,0 +1,63 @@
+Green r2 result
+
+Phase: P1, Rules core.
+Track: game_magic_defense_rebuild_20261029.
+Immutable phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451.
+role_base_sha: 7026b6cb48d08eb50b7ea72113c7d27b7cfe6392.
+Red test commit: 8b1fb6e0. Red plan commit: 7026b6cb.
+Final Green HEAD: 01998be46f076b284c99fb81860fcab363c33f81.
+Red commit and phase base were both ancestors of the starting HEAD.
+
+Task status
+
+- The M10 rerun task changed from [~] to [x]. Plan evidence cites Red commit 8b1fb6e0 because no production source change was needed.
+- No task changed to [b].
+- No production file or implementation-owned test was added or changed.
+- The plan evidence commit is 01998be46f076b284c99fb81860fcab363c33f81.
+
+Mutation results
+
+- M10 cleared the blocked flag for every failed choice. GREEN_TEST_COMMAND exited 1, before the 300-second timeout. Test Files: 2 failed, 3 passed (5). Tests: 6 failed, 96 passed (102). H8 failed in 2 ms with `the row did not shut every wrong word in 50 casts`.
+- Constant castle-order mutation replaced the seeded shuffle with the ordered castle list. The suite exited 1. Test Files: 1 failed, 4 passed (5). Tests: 1 failed, 101 passed (102). H17 failed because the replacement castle did not depend on the seed.
+- I restored the core after each mutation. `git diff --exit-code -- src/games/magic-defense` exited 0 before the next mutation and after the last restore.
+
+Clean gates
+
+- GREEN_TEST_COMMAND exited 0. Test Files: 5 passed (5). Tests: 102 passed (102).
+- Shared battle gate exited 0. Test Files: 1 passed (1). Tests: 1 passed (1).
+- TYPE_CHECK_COMMAND exited 2. Total TypeScript errors: 31; owned source errors: 0; owned test errors: 0. The 31 errors equal the recorded baseline: 30 in assets and 1 in tests/part.test.ts.
+- No source commit was required. The plan-only commit used explicit path `measure/tracks/game_magic_defense_rebuild_20261029/plan.md`.
+
+Commands
+
+- Mutation and clean suite command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'`.
+- Shared battle command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/shared/battle.test.ts --maxWorkers=1'`.
+- Type check command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit'`.
+
+Models and deviation
+
+- Red r2 model: minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+- First Red model: claude-code/claude-opus-5-5[1m]#high.
+- Green model: openai/gpt-6-luna#high. This differs from both Red model families.
+- Deviation: the handoff did not state phase_base_sha. I used the value recorded in the plan and Review A, then verified ancestry. The provisional log records this initial omission and its resolution.
+- The worktree had many unrelated modified and untracked paths. I preserved them and committed only the assigned plan path.
+
+MEASURE_AGENT_RESULT
+status: complete
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+role_base_sha: 7026b6cb48d08eb50b7ea72113c7d27b7cfe6392
+final_green_head: 01998be46f076b284c99fb81860fcab363c33f81
+implementation_commit: none; no source change required
+plan_evidence_commit: 01998be46f076b284c99fb81860fcab363c33f81
+tasks_completed: M10 unbounded rerun and gates; [x] evidence uses Red test commit 8b1fb6e0
+tasks_deferred: none
+targeted_red_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'
+targeted_red_clean_exit: 0; 5 files passed; 102 tests passed
+m10_mutation: exit 1; H8 failed within 2 ms; 6 failed; 96 passed; not timeout 124
+constant_castle_order_mutation: exit 1; H17 failed; 1 failed; 101 passed
+shared_battle_gate: exit 0; 1 file passed; 1 test passed
+type_check: exit 2; 31 total; 0 owned source; 0 owned tests; total equals baseline
+new_files: measure/runs/game_magic_defense_rebuild_20261029/jr-green-r2-provisional.log; measure/runs/game_magic_defense_rebuild_20261029/jr-green-01998be4.log
+deviation: phase_base_sha omitted from handoff; recovered from plan and Review A and verified before proceeding
+handoff: Review roles should audit the r2 mutation observations and plan evidence. Green r2 changed no production source and preserved unrelated worktree changes.
+END_MEASURE_AGENT_RESULT

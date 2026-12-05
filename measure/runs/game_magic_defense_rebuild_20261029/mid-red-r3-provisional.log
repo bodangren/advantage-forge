@@ -1,0 +1,60 @@
+Red r3 provisional log — Magic Defense rules core, Review A gaps NB-MD-1 and NB-MD-2
+
+Track: game_magic_defense_rebuild_20261029
+Phase: P1 (Phase 1: Rules core)
+Role: measure-mid-red (Red r3)
+Session name: Red · P1 · magic_defense_rebuild · r3
+Date: 2026-10-30
+
+Base commits
+
+- Immutable phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451. It resolves and it is an
+  ancestor of the role base.
+- role_base_sha: 014514f055e81b05db6fb8c64fd45e012d5adedd. It resolves and it is the HEAD at the
+  start of this round.
+- The start of the round: `git status --short` showed many modified and untracked paths of other
+  sessions. They are unrelated user work. This role preserves them and commits only
+  `tests/games/magic-defense/rules.test.ts` and the track plan.
+
+Models of this track
+
+- Red r1: claude-code/claude-opus-5-5[1m]#high.
+- Red r2: minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+- Green r1: openai/gpt-6.1-sol#high.
+- Green r2: openai/gpt-6-luna#high.
+- Review A r2: deepseek/deepseek-flash#high.
+- Red r3 (this role): minimax-cn-coding-plan/MiniMax-M3.1-Flash. The route was
+  `ra-quota pick red --not-family openai`.
+
+Reason for this round
+
+- Review A r2 passed (measure/runs/game_magic_defense_rebuild_20261029/review-a-ebbec2f.json) and
+  listed two test gaps as nonblocking. The orchestrator closed them before the adversarial role
+  runs mutations on the full suite.
+- NB-MD-2: the loops at tests/games/magic-defense/rules.test.ts:522 and :607 have no step limit.
+  A core that never ends the run hangs the file. The loop is synchronous, so the Vitest timeout
+  never fires and the gate ends with exit 124, which reads as a hold.
+- NB-MD-1: the limit 50 of the H8 loop at rules/games/magic-defense/rules.test.ts:330-331 is a
+  bare number. It must come from the count of the choices of the card with a margin.
+- NB-MD-3 and every other item of the Review A JSON stay untouched.
+
+Planned work
+
+1. Bound the two loops of NB-MD-2. The limit comes from the fixture: a correct run casts the
+   right word once per word of the fixture. The margin is one more fixture of that length. At the
+   limit the row throws an error that names the row and the fault.
+2. Bind the limit of NB-MD-1 to the count of the choices of the card, with a margin, and say why
+   in a short comment.
+3. Only tests/games/magic-defense/rules.test.ts changes. No file in src/ changes. No assertion is
+   removed or loosened.
+4. Prove the bounds with a mutant copy of the core that never ends the run, the method of Red r2
+   and of the sister track Archer's Revenge
+   (measure/runs/game_archers_revenge_rebuild_20261029/probe/ and probe-run-r2.log).
+5. Run the three commands one at a time through heavy-run.sh: PROBE_RED (exit 1, not 124),
+   PROBE_CONTROL (exit 0), and REAL_SUITE (exit 0, 102 tests, the count of
+   jr-green-01998be4.log).
+6. Commit the test change by explicit path, then the plan by explicit path.
+7. Write the final log mid-red-<short SHA of the plan commit>.log.
+
+Status at the end of this provisional log: the work has not started. The plan task for this round
+is marked `[~]`.

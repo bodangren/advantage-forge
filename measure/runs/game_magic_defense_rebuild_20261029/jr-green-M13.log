@@ -1,0 +1,194 @@
+mutation: M13
+file: src/games/magic-defense/core/sim.ts
+required_row: H11
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -139,6 +139,7 @@
+     const correct = choice.wordId === word.id;
+     const events: MagicDefenseEvent[] = [];
+     state.casts += 1;
++    for (const held of state.missiles) state.targets.find((t) => t.id === held.wordId)!.attempts += 1;
+     word.attempts += 1;
+     if (word.attempts === 1) word.correctFirstTry = correct;
+     const base = { type: 'cast', choice: choice.index, wordId: choice.wordId, correct, castle: round.castle, enemyId: round.enemyId, correctText: word.term } as const;
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/rules.test.ts (57 tests | 4 failed) 966ms
+     × a right spell scores coins that grow with the streak, fills the mana, and shows the next missile 16ms
+     × H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut 4ms
+     × one item per word with the attempts and the first-try flag; the score is the coins 5ms
+     × H11: the evidence counts the casts of a word only while it is active 2ms
+ ❯ tests/games/magic-defense/bot.test.ts (25 tests | 24 failed) 266ms
+     × H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 30ms
+     × H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 9ms
+     × H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 8ms
+     × H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 16ms
+     × H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 11ms
+     × H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 4ms
+     × H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 20ms
+     × H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 8ms
+     × H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 11ms
+     × H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 7ms
+     × H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 14ms
+     × H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 4ms
+     × H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 6ms
+     × H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 16ms
+     × H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/games/magic-defense/bot.test.ts:20:97
+     18|       const events = playToEnd(sim);
+     19|       expect(sim.state.phase).toBe('victory');
+     20|       expect(sim.state.targets.every((t) => t.solved && t.correctFirst…
+       |                                                                                                 ^
+     21|       expect(ofType(events, 'rejected')).toHaveLength(0);
+     22|       expect(ofType(events, 'castleHit')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > a right spell scores coins that grow with the streak, fills the mana, and shows the next missile
+AssertionError: expected { id: 'w-dark', term: 'dark', …(5) } to match object { solved: true, attempts: 1, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 1,
+-   "correctFirstTry": true,
++   "attempts": 2,
++   "correctFirstTry": false,
+    "solved": true,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:278:59
+    276|     expect(ofType(a, 'cast')[0]).toMatchObject({ correct: true, streak…
+    277|     expect(ofType(a, 'scored')[0]).toMatchObject({ coins: TUNING.coins…
+    278|     expect(sim.state.targets.find((t) => t.id === first)).toMatchObjec…
+       |                                                           ^
+    279|     expect(sim.state.round!.wordId).not.toBe(first);
+    280|     expect(ofType(castRight(sim), 'scored')[0]!.coins).toBe(TUNING.coi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H8 (ASM-3): after a wrong cast the same missile stays active with its failed word shut
+AssertionError: expected { id: 'w-dark', term: 'dark', …(5) } to match object { attempts: 1, …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 1,
++   "attempts": 2,
+    "correctFirstTry": false,
+    "solved": false,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:316:64
+    314|     expect(sim.state.round!.choices.find((c) => c.index === choice)!.b…
+    315|     expect(types(sim.dispatch({ type: 'cast', choice }))).toEqual(['re…
+    316|     expect(sim.state.targets.find((t) => t.id === hit.wordId)).toMatch…
+       |                                                                ^
+    317|     expect(sim.state.streak).toBe(0);
+    318|     expectHeld(sim, { full: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > one item per word with the attempts and the first-try flag; the score is the coins
+AssertionError: expected { itemId: 'w-harvest', …(5) } to match object { attempts: 2, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "attempts": 2,
++   "attempts": 4,
+    "correctFirstTry": false,
+    "solved": true,
+  }
+
+ ❯ tests/games/magic-defense/rules.test.ts:525:20
+    523|     expect(evidence.items).toHaveLength(SHORT_STORY.vocabulary.length);
+    524|     const missed = evidence.items.find((i) => i.itemId === wrongWord)!;
+    525|     expect(missed).toMatchObject({ attempts: 2, correctFirstTry: false…
+       |                    ^
+    526|     expect(evidence.items.filter((i) => i.correctFirstTry)).toHaveLeng…
+    527|     const { results, outcome } = resultsOf(sim.state, SHORT_STORY, 8, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > H11: the evidence counts the casts of a word only while it is active
+AssertionError: held word w-brave was never active: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/games/magic-defense/rules.test.ts:548:120
+    546|           if (wasActive.has(m.wordId)) continue;
+    547|           heldNotActive += 1;
+    548|           expect(sim.state.targets.find((t) => t.id === m.wordId)!.att…
+       |                                                                                                                        ^
+    549|         }
+    550|         const wrong = chaos.next() < 0.35 && hasWrong(sim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  28 failed | 73 passed (101)
+   Start at  13:35:56
+   Duration  7.25s (transform 1.89s, setup 0ms, import 4.01s, tests 1.53s, environment 1ms)
+
+
+exit_code: 1

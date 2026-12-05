@@ -1,0 +1,22 @@
+mutation: M10
+file: src/games/magic-defense/core/sim.ts
+required_row: H8
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -144,7 +144,7 @@
+     const base = { type: 'cast', choice: choice.index, wordId: choice.wordId, correct, castle: round.castle, enemyId: round.enemyId, correctText: word.term } as const;
+ 
+     if (!correct) {
+-      choice.blocked = true;
++      choice.blocked = false;
+       state.streak = 0;
+       events.push({ ...base, streak: 0 });
+       state.castles[round.castle] = Math.max(0, state.castles[round.castle]! - 1);
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+
+exit_code: 124

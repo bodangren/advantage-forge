@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "track": "game_magic_defense_rebuild_20261029",
+  "status": "blocked",
+  "confidence": "high",
+  "retry_recommendation": "escalate_human",
+  "contract_applicability": "applicable",
+  "ux_applicability": "not_applicable: Phase 1 has no browser surface. No page was opened.",
+  "phase_base_sha": "0c5e7ea2",
+  "role_base_sha": "0e9af0f7",
+  "audited_head": "0e9af0f78f479a59ded2f85dbabea6c3116f01d8",
+  "audited_head_sha": "0e9af0f78f479a59ded2f85dbabea6c3116f01d8",
+  "audited_head_is_current": false,
+  "current_head_sha": "b53cab6358f43150b34481225c3ca486c5c7e6b7",
+  "head_evidence": "git rev-parse HEAD returned b53cab6358f43150b34481225c3ca486c5c7e6b7 on master. git rev-list --count 0e9af0f..HEAD returned 64. git log -1 for 0e9af0f returned a filled-shelves commit, not a Magic Defense commit. Repository HEAD also moved during this audit because other sessions commit to master.",
+  "applicability_evidence": [
+    "test-strategy.md section 9 gives Review C the scope 'Yes, for the API' for Phase 1.",
+    "git diff --stat 0e9af0f..HEAD for the Magic Defense paths shows plan.md, tests/games/magic-defense/rules.test.ts, and tests/games/magic-defense/rules.adversarial.test.ts changed after the audited head."
+  ],
+  "blocking_findings": [
+    "The audited head 0e9af0f7 is not current. HEAD is b53cab63 and is 64 commits ahead. The Magic Defense paths (plan.md, rules.test.ts, rules.adversarial.test.ts) changed after 0e9af0f7, so an audit of 0e9af0f7 would not describe the current phase state. The orchestrator must supply the current Magic Defense audited head. A Review C result for 9ffb1f8a already exists as review-c-9ffb1f8.json with status pass."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git log --oneline for the Magic Defense paths lists 86b7157c as the newest commit (Phase 1 closing evidence), after 9b015077, d3906bba, and 8789e45b.",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-a-0e9af0f.gate.log has size 0, so no gate result exists for 0e9af0f7.",
+    "git status for the Magic Defense paths shows only the untracked measure/runs directory. No source change is pending."
+  ],
+  "commands": [
+    "git log --oneline -6",
+    "git rev-parse HEAD",
+    "git worktree list",
+    "git log -1 --format=%H%n%s 0e9af0f78f479a59ded2f85dbabea6c3116f01d8",
+    "git diff --stat 0e9af0f78f479a59ded2f85dbabea6c3116f01d8 HEAD -- src/games/magic-defense tests/games/magic-defense docs/apk-port.md measure/tracks/game_magic_defense_rebuild_20261029",
+    "git rev-list --count 0e9af0f78f479a59ded2f85dbabea6c3116f01d8..HEAD",
+    "git log --oneline -12 -- src/games/magic-defense tests/games/magic-defense measure/tracks/game_magic_defense_rebuild_20261029 measure/runs/game_magic_defense_rebuild_20261029"
+  ],
+  "changed_files": [
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0e9af0f.json",
+    "measure/runs/game_magic_defense_rebuild_20261029/review-c-0e9af0f.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "deviations": [
+    "The gate command was not started. The head check failed first, and a gate on a stale head gives no valid evidence.",
+    "Two compound shell commands were rejected by the permission layer. The audit used single commands after that."
+  ],
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "accessibility_snapshots": [],
+    "interactions": [],
+    "screenshots": []
+  },
+  "summary": "Review C is blocked because the audited head 0e9af0f7 is stale. HEAD is 64 commits ahead, and the Magic Defense plan and tests changed after 0e9af0f7. No contract audit ran. The orchestrator must give a current audited head. The existing review-c-9ffb1f8.json passed on 9ffb1f8a."
+}

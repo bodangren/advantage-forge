@@ -1,0 +1,73 @@
+Measure Jr Green r3 final log
+Track: game_magic_defense_rebuild_20261029
+Phase: P1 Rules core
+role_base_sha: 143e26ff
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+Final Green HEAD: d3906bba22dac4e7cdc4a094eaac9bd5951350fc
+Plan evidence commit: d3906bba22dac4e7cdc4a094eaac9bd5951350fc
+Models: Red r1 claude-code/claude-opus-5-5[1m]#high; Red r2 and r3 minimax-cn-coding-plan/MiniMax-M3.1-Flash; Green r3 openai/gpt-6-luna#high.
+No coder delegation occurred.
+
+Pre-edit evidence:
+- `git status --short` showed unrelated work. I preserved it.
+- Red test commit `ba47b241` is in `phase_base_sha..HEAD`.
+- The immutable phase base is `0c5e7ea2d62aa67bbb00694da56fa0573eb3b451`.
+- The Red tests remain immutable. No source or test path changed.
+
+Mutation batch:
+- Command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-r3.py'`.
+- The runner uses `/tmp/opencode/md-green-r3/`. It copies the Magic Defense source and tests, links dependencies, and changes only the copy.
+- Scratch control: exit 0; 102 tests passed.
+- M1: exit 1; H9.
+- M2: exit 1; H1.
+- M3: exit 1; H2.
+- M4: exit 1; H3.
+- M5: exit 1; H4.
+- M6: exit 1; H5.
+- M7: exit 1; H6.
+- M8: exit 1; H7.
+- M9: exit 1; H8.
+- M10: exit 1; H8. Output: `Error: the row did not shut every wrong word in 6 casts`.
+- M11: exit 1; H9.
+- M12: exit 1; H10.
+- M13: exit 1; H11.
+- M14: exit 1; H5.
+- M15: exit 1; H13.
+- M16: exit 1; H14.
+- M17: exit 1; H16.
+- M18, constant castle order: exit 1; H17.
+- Each mutant ran against the full test folder with `timeout -k 30 300`; no test scope filter was used.
+- `results.json` records all 18 mutation exits and rows. Per-mutation logs are in `mutations-r3/`.
+
+Required Green gate:
+- Command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'`.
+- Exit 0. Test Files: 5 passed (5). Tests: 102 passed (102).
+- `git diff --exit-code -- src/games/magic-defense tests/games/magic-defense` exited 0.
+- No Phase 1 task changed status in this evidence round. No task changed to `[b]`.
+- No production file or test file was added or changed.
+- The plan evidence commit changes only `measure/tracks/game_magic_defense_rebuild_20261029/plan.md`.
+
+New uncommitted evidence files: `green-mutation-r3.py`, `jr-green-r3-provisional.log`,
+`mutations-r3/control.log`, `mutations-r3/M1.log` through `mutations-r3/M18.log`,
+`mutations-r3/results.json`, and this final log. These files are not committed.
+
+MEASURE_AGENT_RESULT
+status: complete
+track: game_magic_defense_rebuild_20261029
+phase: P1 Rules core
+role_base_sha: 143e26ff
+phase_base_sha: 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451
+final_green_head: d3906bba22dac4e7cdc4a094eaac9bd5951350fc
+implementation_commit: none; no implementation changes were required
+plan_evidence_commit: d3906bba22dac4e7cdc4a094eaac9bd5951350fc
+tasks_flipped_to_x: none; Phase 1 task statuses were already [x]
+tasks_flipped_to_b: none
+targeted_red_command: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1'`
+targeted_red_output: exit 0; Test Files 5 passed (5); Tests 102 passed (102)
+scratch_control: exit 0; 102 tests passed
+mutation_results: M1 exit 1 H9; M2 exit 1 H1; M3 exit 1 H2; M4 exit 1 H3; M5 exit 1 H4; M6 exit 1 H5; M7 exit 1 H6; M8 exit 1 H7; M9 exit 1 H8; M10 exit 1 H8 with `the row did not shut every wrong word in 6 casts`; M11 exit 1 H9; M12 exit 1 H10; M13 exit 1 H11; M14 exit 1 H5; M15 exit 1 H13; M16 exit 1 H14; M17 exit 1 H16; M18 constant castle order exit 1 H17
+green_gate: exit 0; Test Files 5 passed (5); Tests 102 passed (102)
+owned_source_test_diff: exit 0
+new_files: green-mutation-r3.py; jr-green-r3-provisional.log; mutations-r3/control.log; mutations-r3/M1.log through M18.log; mutations-r3/results.json; jr-green-d3906bba.log. All are uncommitted run evidence.
+handoff: Review roles can inspect the isolated mutation logs and results. No production change was made. The committed Red tests were not changed.
+END_MEASURE_AGENT_RESULT

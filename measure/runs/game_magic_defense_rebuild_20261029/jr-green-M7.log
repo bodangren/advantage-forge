@@ -1,0 +1,679 @@
+mutation: M7
+file: src/games/magic-defense/core/sim.ts
+required_row: H6
+--- src/games/magic-defense/core/sim.ts (clean)
++++ src/games/magic-defense/core/sim.ts (mutated)
+@@ -193,7 +193,6 @@
+       state.enemies = formationOf(state.wave, castleCount);
+       events.push({ type: 'waveAppeared', wave: state.wave, waveCount: state.waveCount, enemies: copyEnemies() });
+     }
+-    fillPlaces(events);
+     pickActive();
+     events.push(showRound());
+     return events;
+
+outer_command: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 measure/runs/game_magic_defense_rebuild_20261029/green-mutation-batch.py'
+command: timeout -k 30 300 node_modules/.bin/vitest run tests/games/magic-defense --maxWorkers=1
+
+ RUN  v4.1.10 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/magic-defense/rules.test.ts (57 tests | 43 failed) 269ms
+     × H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled 25ms
+     × H2: a held missile keeps its castle, meaning, word, and thrower until an answer 8ms
+     × H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile 8ms
+     × H5 (ASM-1): the core picks the active missile in a seeded order 3ms
+     × H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle 5ms
+     × a right spell scores coins that grow with the streak, fills the mana, and shows the next missile 2ms
+     × H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place 4ms
+     × the mana never passes its maximum 1ms
+     × H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle 1ms
+     × H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 4ms
+     × H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 3ms
+     × H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 8ms
+     × H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains 2ms
+     × commands after the victory do nothing 1ms
+     × only declared event types appear 1ms
+     × one item per word with the attempts and the first-try flag; the score is the coins 1ms
+     × H11: the evidence counts the casts of a word only while it is active 2ms
+ ❯ tests/games/magic-defense/bot.test.ts (25 tests | 25 failed) 101ms
+     × H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 18ms
+     × H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 5ms
+     × H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 12ms
+     × H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 3ms
+     × H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 2ms
+     × H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command 1ms
+     × H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command 4ms
+     × H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over 15ms
+ ❯ tests/games/magic-defense/replay.test.ts (5 tests | 2 failed) 90ms
+     × H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed 15ms
+     × the recorder replays the commands to the same snapshot 4ms
+ ❯ tests/games/magic-defense/driver.test.ts (8 tests | 5 failed) 51ms
+     × H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word 23ms
+     × H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word 4ms
+     × H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word 5ms
+     × H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm 2ms
+     × H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 75 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-is-brave seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: squeaky-the-small-mouse seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-and-the-red-car seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: fun-day-at-the-beach seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pips-happy-night seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: pip-sees-colors seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-new-student seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 1 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 2 helper true: victory, one evidence item per word, one thrown missile per word, no rejected command
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: the-school-garden seed 3 helper false: victory, one evidence item per word, one thrown missile per word, no rejected command
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:80:24
+ ❯ tests/games/magic-defense/bot.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/75]⎯
+
+ FAIL  tests/games/magic-defense/bot.test.ts > bot > H13: starts the run first, casts the right word of the active missile from the state alone, and returns null when the run is over
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ tests/games/magic-defense/bot.test.ts:53:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/75]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word
+AssertionError: activeMissileId m-3 names a held missile: expected undefined to be defined
+ ❯ active tests/games/magic-defense/helpers.ts:103:73
+    101|   expect(typeof id, 'state.activeMissileId names the active missile').…
+    102|   const missile = list.find((m) => m.id === id);
+    103|   expect(missile, `activeMissileId ${String(id)} names a held missile`…
+       |                                                                         ^
+    104|   return missile!;
+    105| }
+ ❯ tests/games/magic-defense/driver.test.ts:139:70
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/75]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word
+AssertionError: activeMissileId m-1 names a held missile: expected undefined to be defined
+ ❯ active tests/games/magic-defense/helpers.ts:103:73
+    101|   expect(typeof id, 'state.activeMissileId names the active missile').…
+    102|   const missile = list.find((m) => m.id === id);
+    103|   expect(missile, `activeMissileId ${String(id)} names a held missile`…
+       |                                                                         ^
+    104|   return missile!;
+    105| }
+ ❯ tests/games/magic-defense/driver.test.ts:139:70
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/75]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14 guard: MAGIC_DEFENSE_EVENT_TYPES lists missileThrown and equals the types of a full run with wrong casts and a storm
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ runMix tests/games/magic-defense/driver.test.ts:125:24
+ ❯ tests/games/magic-defense/driver.test.ts:179:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/75]⎯
+
+ FAIL  tests/games/magic-defense/driver.test.ts > driver > H14: every event type makes a recorder call; missileThrown calls throwMissile with the missile and its thrower
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ runMix tests/games/magic-defense/driver.test.ts:125:24
+ ❯ tests/games/magic-defense/driver.test.ts:189:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/75]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > H12: same seed + same commands -> same events and snapshot; right, wrong, rejected, and storm commands mixed
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ run tests/games/magic-defense/replay.test.ts:34:37
+ ❯ tests/games/magic-defense/replay.test.ts:45:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/75]⎯
+
+ FAIL  tests/games/magic-defense/replay.test.ts > replay > the recorder replays the commands to the same snapshot
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ Object.dispatch src/apk3d/sim/simulation.ts:219:18
+ ❯ tests/games/magic-defense/replay.test.ts:61:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H1 (ASM-4): in every story and mode, each standing castle holds at most one missile, and every free place is filled
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:153:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H2: a held missile keeps its castle, meaning, word, and thrower until an answer
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ tests/games/magic-defense/rules.test.ts:188:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H4 (ASM-1): exactly one held missile is active, and the card is the card of that missile
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ tests/games/magic-defense/rules.test.ts:211:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H5 (ASM-1): the core picks the active missile in a seeded order
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ order tests/games/magic-defense/rules.test.ts:228:9
+ ❯ tests/games/magic-defense/rules.test.ts:232:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): a right cast breaks the active missile, and the next unheld word takes the free place above the same castle
+AssertionError: expected [ 'cast', 'scored', 'roundShown' ] to deeply equal [ 'cast', 'scored', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "cast",
+    "scored",
+-   "missileThrown",
+    "roundShown",
+  ]
+
+ ❯ tests/games/magic-defense/rules.test.ts:251:29
+    249|
+    250|       const events = castRight(sim);
+    251|       expect(types(events)).toEqual(['cast', 'scored', 'missileThrown'…
+       |                             ^
+    252|       expect(ofType(events, 'cast')[0]).toMatchObject({ correct: true,…
+    253|       expect(sim.state.coins - coins).toBe(TUNING.coins + Math.min(TUN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > a right spell scores coins that grow with the streak, fills the mana, and shows the next missile
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ tests/games/magic-defense/rules.test.ts:281:66
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H9: a fallen castle holds no missile until the rest; the rest restores every castle and fills every free place
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:380:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > the mana never passes its maximum
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ tests/games/magic-defense/rules.test.ts:435:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H6 (ASM-4): the formation falls when the words of the wave are done; the next wave marches in and throws one missile per castle
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ tests/games/magic-defense/rules.test.ts:446:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 1: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 3: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 5: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 7: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 9: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 11: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 13: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 15: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 17: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 19: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 21: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 23: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 25: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 27: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 29: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:481:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 2: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 4: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 6: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 8: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 10: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 12: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 14: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 16: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 18: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 20: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 22: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 24: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 26: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 28: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > H16 seed 30: the run ends only in victory with wrong casts on every third card; no missile, card, or active missile remains
+AssertionError: ASM-4: every standing castle holds a missile while the wave has a free word: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectHeld tests/games/magic-defense/helpers.ts:152:104
+    150|   expect(list.length, 'FR-1: no more missiles than standing castles').…
+    151|   if (opts.full) {
+    152|     expect(list.length, 'ASM-4: every standing castle holds a missile …
+       |                                                                                                        ^
+    153|       Math.min(standingCount(s), unsolvedInWave(s)),
+    154|     );
+ ❯ tests/games/magic-defense/rules.test.ts:481:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > commands after the victory do nothing
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:80:24
+ ❯ tests/games/magic-defense/rules.test.ts:496:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > the run > only declared event types appear
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ playToEnd tests/games/magic-defense/helpers.ts:80:24
+ ❯ tests/games/magic-defense/rules.test.ts:503:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > one item per word with the attempts and the first-try flag; the score is the coins
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ tests/games/magic-defense/rules.test.ts:520:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/75]⎯
+
+ FAIL  tests/games/magic-defense/rules.test.ts > evidence > H11: the evidence counts the casts of a word only while it is active
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ castRight tests/games/magic-defense/helpers.ts:70:84
+ ❯ tests/games/magic-defense/rules.test.ts:556:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/75]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 5 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ MagicDefensePlayer.cast src/games/magic-defense/view/driver.ts:107:30
+ ❯ src/games/magic-defense/view/driver.ts:141:57
+ ❯ tests/games/magic-defense/driver.test.ts:140:7
+ ❯ node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "tests/games/magic-defense/driver.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "H15 seed 1: the student taps through to victory; complete is called once; one thrown missile per word". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ MagicDefensePlayer.cast src/games/magic-defense/view/driver.ts:107:30
+ ❯ src/games/magic-defense/view/driver.ts:141:57
+ ❯ tests/games/magic-defense/driver.test.ts:140:7
+ ❯ node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "tests/games/magic-defense/driver.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "H15 seed 2: the student taps through to victory; complete is called once; one thrown missile per word". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ MagicDefensePlayer.cast src/games/magic-defense/view/driver.ts:107:30
+ ❯ src/games/magic-defense/view/driver.ts:141:57
+ ❯ tests/games/magic-defense/driver.test.ts:140:7
+ ❯ node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "tests/games/magic-defense/driver.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "H15 seed 3: the student taps through to victory; complete is called once; one thrown missile per word". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ MagicDefensePlayer.cast src/games/magic-defense/view/driver.ts:107:30
+ ❯ src/games/magic-defense/view/driver.ts:141:57
+ ❯ tests/games/magic-defense/driver.test.ts:223:7
+ ❯ node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "tests/games/magic-defense/driver.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "the storm button works only with full mana, then mends the castles". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: rng.pick: empty list
+ ❯ Object.pick src/apk3d/sim/rng.ts:46:37
+     44|     range: (lo, hi) => lo + int(hi - lo + 1),
+     45|     pick: (items) => {
+     46|       if (items.length === 0) throw new Error('rng.pick: empty list');
+       |                                     ^
+     47|       return items[int(items.length)]!;
+     48|     },
+ ❯ pickActive src/games/magic-defense/core/sim.ts:117:47
+ ❯ cast src/games/magic-defense/core/sim.ts:196:5
+ ❯ Object.dispatch src/games/magic-defense/core/sim.ts:221:18
+ ❯ MagicDefensePlayer.cast src/games/magic-defense/view/driver.ts:107:30
+ ❯ src/games/magic-defense/view/driver.ts:141:57
+ ❯ tests/games/magic-defense/driver.test.ts:223:7
+ ❯ node_modules/.pnpm/@vitest+runner@4.1.10/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "tests/games/magic-defense/driver.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "the storm button works only with full mana, then mends the castles". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  75 failed | 26 passed (101)
+     Errors  5 errors
+   Start at  13:30:23
+   Duration  5.06s (transform 1.15s, setup 0ms, import 2.62s, tests 540ms, environment 1ms)
+
+
+exit_code: 1

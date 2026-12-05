@@ -1,0 +1,3 @@
+Status: provisional; superseded by jr-green-01998be4.log.
+
+The orchestrator handoff omitted phase_base_sha. The track plan and Review A both record the immutable phase base as 0c5e7ea2d62aa67bbb00694da56fa0573eb3b451. I verified that it is an ancestor of HEAD and that Red commit 8b1fb6e0 is an ancestor of HEAD. The role base is 7026b6cb48d08eb50b7ea72113c7d27b7cfe6392. The initial git status check found extensive unrelated modified and untracked work. I preserved that work and changed no source during the initial check.
