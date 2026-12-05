@@ -1,0 +1,38 @@
+phase-acceptance P1 map_variants_randomized_20261003
+route: claude-agent/sonnet#xhigh
+phase base: f1b3425987f4da82341745cb4c9fabb582444060
+audited HEAD: c18778cf951ad15c6c26e3fb2b828bbc38ae2461 (confirmed at start and at end; branch map-variants)
+allowed test-only commit: c18778cf (tests/maps/place-variant.test.ts, tests/maps/seeded-route.test.ts; 4 new tests)
+prerequisites: review-a, review-c, ux-browser at 202453b0 (pass); adversarial at c18778cf (pass); Review B not applicable to Phase 1
+
+checks (each run once, through heavy-run):
+- unit gate tests/maps: exit 0, 5 files, 38 passed
+- regression set (8 files): exit 0, 104 passed
+- tsc: exit 2, 53 error lines, 0 in a file of the phase diff (0 owned)
+- project suite (a) tests/apk3d tests/host: 44 files, 659 passed, 2 skipped, 0 failed
+- project suite (b) tests/games: 134 files, 2169 passed, 0 failed
+- project suite (c) tests/maps tests/old-browser tests/*.test.ts: 107 files, 1022 passed, 57 failed in 23 files, 28 skipped
+- base comparison in a detached copy of f1b34259 (removed after): the 57 failures also fail at base (59 at base); no failure only at HEAD
+- A1 git diff --exit-code ae22b8e9 on the 9 authored paths: exit 0
+- red walls: crystal-cave 24 of 24, quarry 23 of 23, all on rock-wall lines; base has the same counts and no variant
+
+classification of the 57 failures: pre-existing. Causes: out/ renders absent from the worktree, and the sibling runner ../advantage-pr/scripts/jobs/heavy-run.sh absent. None of the 23 files reaches a module that the phase changed.
+
+findings: no blocker. Nits for closeout: F1 tintScale.map adapter has no production reader (Review A F7); F2 crystal-cave shot pair differs by more than the variant, and the build used ./forge build (Review A F6); F3 missing-seed status has no live status semantics (UX F1); F4 six assets of the authored-cave control are unbuilt in the worktree out/; F5 N4 title claims a default placement is cut (Review A F8).
+
+not run by this role: node measure/tools/generate.mjs --check and ./measure/doctor.sh (outside the command class list). No browser run.
+note: the phase-acceptance role gate does not run PROJECT_TESTS. The verdict comes from the three parts above.
+side effect: the suite run wrote gitignored files under out/ (out/sprout-mom-kim, out/storytime, out/chibi-sprouts).
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 1: Variants
+commits: none (audit only; accepted HEAD c18778cf951ad15c6c26e3fb2b828bbc38ae2461 and allowed the test-only commit c18778cf)
+tests_run: tests/maps unit gate exit 0 (5 files, 38 passed); regression set exit 0 (8 files, 104 passed); tsc exit 2 from 53 pre-existing errors, 0 owned; project suite part a exit 0 (659 passed, 2 skipped), part b exit 0 (2169 passed), part c exit 1 (1022 passed, 57 failed in 23 files, all pre-existing and all failing at base f1b34259); A1 git diff exit 0
+files_changed: measure/runs/map_variants_randomized_20261003/phase-acceptance-p1-c18778cf.json, phase-acceptance-p1-c18778cf.log, suite-p1-c18778cf-a.json, -b.json, -c.json, and five suite-p1-c18778cf-base-*.json files
+plan_updates: none (gate-only role)
+known_failures: 57 failures in 23 test files of project suite part c, all pre-existing (out/ renders absent from the worktree, or the sibling runner ../advantage-pr absent); all 57 also fail at the phase base; no blocker in the phase scope
+handoff: Phase 1 passes. Nits for closeout: F1 remove the tintScale.map adapter and read tintScale.value in the two tests; F2 rerun the L1 render gate in the main checkout after the merge (D9); F3 add role=status to the missing-seed status paragraph; F4 six unbuilt control-map assets in the worktree out/; F5 correct the N4 title. The final-acceptance PROJECT_TESTS from this worktree will show the same 23 failing files; run it in the main checkout where out/ and ../advantage-pr exist. The role did not run node measure/tools/generate.mjs --check or the doctor.
+END_MEASURE_AGENT_RESULT

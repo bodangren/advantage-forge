@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0",
+  "audited_head_sha": "5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "Fix round 3 removes the generic banner from the five room scenes that hold a fireplace. Each of the five keeps a door and a lit fireplace landmark, so the room still reads. The road branch and the seeded scenes do not change. The review page and all 45 seeded shots are unchanged since 9a48880b. The unit gate passes 19 of 19. The five earlier findings stay open and nonblocking. One new late finding records the free-standing wood-door that the library gets.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Major] review-c: the exit portal-frame at [5.4,0,-3.92] in scenes/maps-seeded/tavern-1.ts:34 has footprint radius 1.0, so its 2.0 x 1.0 base spans x 4.4 to 6.4 and z -4.42 to -3.42 against bounds x<=6 and z>=-4. The east pillar centre sits at x 6.1, off the floor, and all nine tavern shots show the base over the north floor edge. Rule outside (scripts/lib/map-seed.mjs:105-108) reads the anchor only, and rule floating (lines 112-120) reads floor support under the anchor only. Rationale: the defect is a recorded follow-up (plan.md:785-786, look items 10) and a footprint-extent rule belongs in tech-debt; it does not block the seeded route.",
+    "F3 [Major] review-c: the tavern tables stay bare in every re-rendered 3q shot. Rule R1 gives a table or counter no support height, so no mug or bottle can rest on it. Rationale: plan.md:769-771 records follow-up 3 (tabletop and bar dressing support); this review adds no new claim.",
+    "F4 [Nit] review-c: the stool and barrel contact of 0.044 m in seeded-tavern-3-3q.png still reads as touching, not piercing, and no solid piece passes through another in the nine tavern shots. Rationale: plan.md:783-784 records follow-up 9 (close contacts); inspect only, tighten only if a shot reads as broken.",
+    "F5 [Major] review-c: docs/map-review.html holds no instruction for the reject file, the CLI, and the rebuild. The header shows only the title, the count, the filter, Export JSON, and Copy TSV; the Reject seed button downloads reject-<slug>-<seed>.json with no on-page next step. The workflow exists only in scripts/map-review-page.mjs:1-11 and the plan. Rationale: a reviewer cannot complete the reject loop from the page alone. Fix round 3 did not touch the page, so the finding stays open.",
+    "F6 [Nit] review-c: scripts/map-review-page.mjs:216 rebuilds the complete grid on each decision (grid.textContent=''), and the file holds no focus restore or focus target, so keyboard focus returns to the body after Accept or Reject. Rationale: the page works with a mouse; focus restore is a polish item. Fix round 3 did not touch the page.",
+    "F7 [Nit] review-c: src/scene/sign-language.ts:39 adds a wood-door at [0, 0, -3.85] to a room that holds no door. The library holds no door asset, and its only walls stand at z=-5 and x=-6 (scenes/maps/library.ts:35-45), so the added door stands about 1.15 m from the north wall, in the open floor in front of the bookcases. assets/wood-door.ts:132-136 describes a door that fills a wall doorway. Rationale: the door line is unchanged by fix round 3 and comes from commit 5b4c6470 of another track, so this is a late finding of round 3. Route it to measure/tech-debt.md."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returns 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0 before the inspection and again after I write these files. The audited HEAD is current.",
+    "git diff --name-status 9a48880b..HEAD lists only src/scene/sign-language.ts, tests/maps/seeded-sign-bounds.test.ts, tests/sign-language.test.ts, plan.md, metadata.json, and status.md. The diff carries the room sign language, so Review C applies.",
+    "src/scene/sign-language.ts:31 defines ROOM_LANDMARKS as LANDMARKS plus fireplace, and line 41 reads it in the room branch. The road branch at line 44 still reads LANDMARKS, so no road scene changes.",
+    "A scan of every room scene file finds seven scenes with a fireplace: library, alchemy-lab, inn, bakery, throne-room, guild-hall, and the authored tavern. throne-room and guild-hall already carry a banner in the file, so exactly five rooms lose the banner. This matches the brief.",
+    "Each of the five rooms keeps a door. tavern, bakery, and inn carry plaster-wall-door in the scene file (scenes/tavern-interior.ts:28, scenes/maps/bakery.ts, scenes/maps/inn.ts). alchemy-lab and library hold no door, so sign-language.ts:39 adds the wood-door at [0, 0, -3.85].",
+    "Each of the five rooms keeps a lit fireplace against a wall: tavern at [-3,0,-3.92], alchemy-lab at [2.5,0,-3.94], bakery at [-1.5,0,-2.78] scale 1.15, inn at [-1,0,-4.74], library at [-5.55,0,4] yaw 90. assets/fireplace.ts:27-29 sizes the piece 1.6 x 1.5 m and the build gives it emissive flames.",
+    "I read docs/map-mockups/alchemy-lab-3q.png, docs/map-mockups/library-3q.png, docs/map-mockups/inn-3q.png, docs/map-mockups/bakery-3q.png, and docs/tavern-mockups/render-3q.png with the Read tool. Each room shows the glowing hearth, and inn, bakery, and tavern also show a door. The mockups hold the raw scene places; the transform runs only at src/scene/main.ts:334.",
+    "scenes/maps-seeded/*.ts hold a fireplace only in tavern-1/2/3, and those three already carry portal-frame, a landmark of both sets. A-F11-5 in tests/maps/seeded-sign-bounds.test.ts pins that seeds 1 to 3 get no added piece. No seeded scene changes.",
+    "git diff 9a48880b..HEAD -- docs/ returns nothing. git log -1 -- docs/map-review.html returns 0abb1109, which sits before the audited range, so the page and the shots are unchanged.",
+    "The MAPS array of docs/map-review.html parses to 109 cards, 15 of them seeded at seeds 1, 2, and 3 for cave, grove, labyrinth, tavern, and village. All 45 seeded image paths docs/map-mockups/seeded-<slug>-<seed>-{side,3q,top}.png exist on disk.",
+    "The unit gate exits 0: tests/maps/seeded-sign-bounds.test.ts and tests/sign-language.test.ts run 19 tests and 19 pass. green-p4-fix3.log records the Red run with 4 failed and 15 passed before the fix, so the pins fail first.",
+    "plan.md:930-949 records the fix, the five affected scenes, and the two unchanged scenes. plan.md:906-929 records the Red pins and the guards. The record matches the code I read.",
+    "scenes/maps/library.ts holds 11 wall lines only, at z=-5 and x=-6. The added wood-door at z=-3.85 therefore stands free in the floor. This is F7, a late finding of round 3.",
+    "measure/anti-patterns.md does not exist in this worktree. I read the canonical catalog at /home/daniebo/.agents/skills/measure-orchestrator/references/anti-pattern-catalog.md instead. A5 and A6 do not apply: the plan claims match the runs I reproduced."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after; matches 5b21e4e1)",
+    "git log --oneline cd9e03dd..HEAD",
+    "git diff --name-status 9a48880b..HEAD",
+    "git diff 9a48880b..HEAD -- docs/ out/",
+    "grep of scenes/maps/*.ts and scenes/tavern-interior.ts for fireplace, door, and landmark assets",
+    "Read with the Read tool: docs/map-mockups/{alchemy-lab,library,inn,bakery}-3q.png, docs/map-mockups/cave-3q.png, docs/tavern-mockups/render-3q.png",
+    "python3 parse of docs/map-review.html: 109 cards, 15 seeded, 0 missing image paths",
+    "HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 0, 19 passed)",
+    "measure_interphase_checks.py role-gate --role review-c (run after the final write)"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-c-5b21e4e1.json",
+    "measure/runs/map_variants_randomized_20261003/review-c-5b21e4e1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/mimo-v2.6-flash-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "src/scene/sign-language.ts:41 drops the banner only for the seven scenes that hold a fireplace, and each of the five affected rooms keeps a door and a lit hearth; no render could confirm the in-app view."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "A-F11-1 to A-F11-7 in tests/maps/seeded-sign-bounds.test.ts and tests/sign-language.test.ts pin the five rooms and keep three guards, and green-p4-fix3.log shows 4 pins failing before the fix."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 9a48880b..HEAD lists one product file, two test files, and three measure files, nothing else."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "plan.md:906-949, green-p4-fix3.log, the heavy wrapper run of 19 tests, and six mockup PNGs back the claims; no render ran, so the in-app view stays inferred."
+    }
+  ],
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  }
+}

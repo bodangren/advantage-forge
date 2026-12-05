@@ -1,0 +1,24 @@
+final green-p4-fix1: Phase 4 fix round 1 Green complete, HEAD 76df5a8761cc53c9ebe168bc676f69fccaa7d5f0
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+phase_base_sha: cd9e03dd3b5fa38d1572625aad662de3272619f3
+role_base_sha: 0bbeb1e3eea20ebbfdf265ac6d65b38d32d81f61
+head_sha: 76df5a8761cc53c9ebe168bc676f69fccaa7d5f0
+commits:
+- c2c38f7c check script validates every rejected.json entry (validateRejected in scripts/lib/map-seed.mjs)
+- be4b8551 review page: input validation, DOM nodes, reconciled marks, side shot, --maps with cards and images
+- 76df5a8761cc53c9ebe168bc676f69fccaa7d5f0 plan.md evidence (plan only)
+tasks_x: Phase 4 fix round 1 (Green) (c2c38f7c, be4b8551)
+tasks_open_by_design: "Task (Green): seed display and the reject control" (reopened by the orchestrator: render and real page not done) and "Closeout (blocking)" (45 shots and page rebuild in the main checkout after the merge); neither can run in this worktree (53 of 74 assets missing from out/)
+changed_files: scripts/map-review-page.mjs, scripts/check-map-seeds.mjs, scripts/lib/map-seed.mjs, scripts/lib/map-seed.d.mts
+targeted_output: UNIT tests/maps exit 0, 24 files, 325 tests; BROWSER map-review.browser.test.ts exit 0, 11 of 11
+check_gates (50 seeds, exit 0, 0 failures each): dungeon, village, forest, cave, tavern
+gates: TYPE tsc 53 (baseline), 0 owned; A1 exit 0; no browser or server left
+failures: []
+notes: no Red test or fixture edited; page script repeats the rejected.json rule because the tests copy it alone
+END_MEASURE_AGENT_RESULT
+
+role-gate note: the gate failed twice. First run: the unit command was killed (exit 137) while the host had 376 MB free; rerun by hand passed (24 files, 325 tests, 89 s). Second run: only "current phase still has 2 non-deferred incomplete tasks" remained: Task (Green) seed display and the reject control (reopened) and Closeout (blocking), both open by design until the render in the main checkout after the merge.

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "audited_head_sha": "166a8924b3c4585fedcf50e69c334b45cdf5491a",
+  "status": "fail",
+  "summary": "All 319 map unit tests and eight browser tests pass. Five blockers remain in the closeout records, seeded image paths, custom fixture input, rejection table validation and repo-root test coverage. The download payload matches the actual spec.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: measure/tracks/map_variants_randomized_20261003/plan.md:699-719 marks the render/page task complete although its 45 shots and real page do not exist. Lines 722 and 745-749 list these deliverables as a nonblocking follow-up. D9 permits the render in the main checkout after merge, but L2/L3 and D18 still require it. Independent inspection finds zero seeded shots and zero seeded cards in the committed page. doctor.sh --structural-only at the audited HEAD reports an owned error: in_progress track has no unchecked task, contrary to plan.md:757-759. Split the after-merge render, page rebuild and live proof into an explicit unchecked closeout task with a blocking gate. Update the managed facts and doctor evidence. Do not claim actual shots or real page acceptance before that task passes.",
+    "F2 [Blocker] review-a: scripts/map-review-page.mjs:127 requests seeded-<slug>-<seed>.jpg as the third seeded image. D18 and L3 require seeded-<slug>-<seed>-side.png. The planned closeout command following D18 produces a different filename, so the production page cannot display that shot. Fixtures use .jpg placeholder names and therefore mask the mismatch. Use -side.png for seeded cards, retain .jpg for old cards, and test exact URLs and all three loaded views. Align the closeout record to the canonical names.",
+    "F3 [Blocker] review-a: scripts/map-review-page.mjs:65,85-94 uses --maps only for cards.json, while line 127 always references repository docs/map-mockups. The strategy calls --maps a fixture or real-input directory holding cards and images. Passing the fixture directory directly does not use its images; the browser test at map-review.browser.test.ts:58-83 copies them separately into the repository-root mockups directory. The fixture cards.json also equals the default 15-card list exactly, so ignoring --maps entirely passes the current card assertions. Use the supplied input directory for its images and cards, or define the documented seam explicitly. Add a distinct subset fixture, prove card/image paths from it, and reject a missing or malformed required input file rather than silently showing the default cards.",
+    "F4 [Blocker] review-a: scripts/map-review-page.mjs:30-55 validates only the outer rejected.json object, not the slug keys or uint32 number values. The required G2 table is {slug: uint32}. With current code an existing {cave: \"2\"}, {cave: 4294967296}, or {unknown: 2} survives a valid new rejection and exits 0. The first case silently fails to skip cave seed 2 because both consumers compare numbers strictly; the second causes the checker data-read failure. Validate each existing key and value before writing or building. Report exit 2 and preserve bytes for a malformed table; test invalid entries as well as invalid JSON and arrays.",
+    "F5 [Blocker] review-a: tests/maps/review-reject.test.ts:101-121 runs every copied script with cwd equal to its own repository root, so a mutant that writes relative to cwd passes the repo-root write contract. The realSeededDir helper compares only filenames, not bytes; plan.md:682-683 claims a byte-equal real seeded tree. The browser fixtures also omit before/after real rejected.json byte checks required in test-strategy.md section 1. Add a copied-script invocation from a different cwd and assert the write occurs only under the script root. Record the actual real rejection file bytes or absence before and after each relevant case. Correct the false evidence claim."
+  ],
+  "nonblocking_findings": [
+    "F6 [Major] review-a: scripts/map-review-page.mjs:16,49-50 repeats the canonical uint32 seed parser from scripts/lib/map-seed.mjs. The independent sample agrees for zero, maximum, and invalid texts today, but this creates drift risk. Reuse parseSeed and adapt the isolated fixtures to copy the helper. Add successful lower and upper boundary cases for all CLIs.",
+    "F7 [Major] review-a: scripts/map-review-page.mjs:52-55 always rewrites the rejection file even when the same seed is already stored. A valid noncanonical file {\"cave\":2} becomes formatted JSON on --reject cave-2, so a repeated rejection is not a byte-preserving no-op. C3 checks only the canonical output from the first CLI run. Return without writing when the existing numeric value equals the requested seed. Add the noncanonical-file control.",
+    "F8 [Major] review-a: tests/maps/map-review.browser.test.ts:98-101,241-254 only records requests and tests the initial load. Strategy section 8 requires blocking and recording every request, including actions. B6 could miss a request triggered by Reject seed or Export. Also B2 at lines 217-223 checks one card outerHTML, not persisted state. The delivered page has no remote request source and the action code returns before changing state on a repeated reject. Strengthen the browser guards to include the action path and compare the storage bytes.",
+    "F9 [Nit] review-a: spec.md:91-94 and 117-119 still say generators read rejected.json, superseded by the explicit D-REJ decision in the Phase 3 plan. Align the historical spec at closeout. D10 already states {slug, seed}; its payload requires no correction."
+  ],
+  "evidence": [
+    "HEAD equals 166a8924b3c4585fedcf50e69c334b45cdf5491a at entry and after the tests. The exact phase diff cd9e03dd..166a8924 contains 56 files and seven commits. Green adds only the page builder changes and the track records after Red. The tracked worktree is clean.",
+    "D10 at spec.md:99-105 explicitly says the Reject seed control downloads {slug, seed}, not {type, seed}. D19 also says the slug is used in files, cards, queries and --reject. The current page at line 131 emits the correct object with a numeric seed. B1 downloads and parses both labyrinth-2 and tavern-3 objects. No code or payload correction is needed for that claimed discrepancy.",
+    "Independent one-file unit runs confirm all 24 map unit files, 319 tests, pass. The Phase 4 review-reject file has seven passing cases. The browser file runs alone with vitest.browser.config.ts and passes all eight tests. No full suite was run. Independent tsc reports 53 baseline errors and zero owned.",
+    "Independent source-body simulation uses the actual fail/readRejected/reject functions with mocked file operations, without touching the real rejection file. For null, array and invalid JSON values, exit 2 occurs with zero writes. Existing numeric-string, out-of-range and unknown-slug entries are each retained after a new valid rejection and exit 0 (F4). A repeated valid rejection rewrites a noncanonical but semantically unchanged file (F7).",
+    "The parser samples for seed texts 0, 1, 42 and 4294967295 agree with parseSeed and exit 0. Texts 007, -1, 1e3, a trailing newline and 4294967296 are rejected with exit 2. The current canonical grammar is correct, but it duplicates the shared parser (F6).",
+    "The production write root at map-review-page.mjs:13-17 is the parent of the script directory, not cwd. The early reject dispatch at lines 60-61 calls exit before the page builder, so --reject skips build. C0, C3 and C4 prove creation, same-slug replacement and other-slug preservation; J0 proves CHECK skips the numeric seed. F5 is a test and evidence gap rather than a current production root bug.",
+    "The browser tests cover 15 cards, three loaded fixture images per card, exact payload for two different cards, no repeated download, rejected-card removal, original card accept/reject and export keys, storage key and Vitest config split. The fixture card list equals the hardcoded default cards, and the fixture image copy happens separately. These facts substantiate F2/F3 and the guard limitations in F8.",
+    "Independent real-file inventory confirms 15 seed maps place 74 assets; the worktree lacks 53 corresponding GLBs. Zero seeded shot files exist under docs/map-mockups and zero seeded cards exist in docs/map-review.html. The D9 after-merge render deferral is justified. It is not valid as a completed or nonblocking render task. No render, real-page build or real-page acceptance was performed by this audit.",
+    "A1 authored-path diff against ae22b8e9 and git diff --check exit 0. node measure/tools/generate.mjs --check reports all four facts current. Independent doctor.sh --structural-only returns the known archive link error and an additional owned error: in_progress track has no unchecked task. The latter proves the closeout task record drift (F1).",
+    "The follow-up list at plan.md:723-749 records the other map types, play-time seed use, prior tabletop support and visual issues, F16/F18/F19/F20/F21, and the superseded F17 threshold. These items are complete relative to the prior audit and are appropriately nonblocking, except the unfulfilled render/page deliverable in F1. F17 remains superseded by D-R10e.",
+    "No framework orchestration script, framework contract test or registry changed. The generated facts are current. The current-phase plan claims were independently checked, including the missing deliverable and false doctor claim. No graph database exists and the page script exports no changed TypeScript contract. Source and caller inspection establish the dependency scope. build-graph checkpoint: no-report-warranted.",
+    "The role gate returns FAIL for F1-F5. HEAD remains 166a8924b3c4585fedcf50e69c334b45cdf5491a after the gate, with clean tracked status."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --stat cd9e03dd..166a8924; git log --oneline cd9e03dd..166a8924; git diff cd9e03dd..166a8924 -- scripts/map-review-page.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/maps/review-reject.test.ts --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\"",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/maps/map-review.browser.test.ts --maxWorkers=1\"",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\" (23 remaining single map unit files)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\"",
+    "node --input-type=module -e: evaluate reject/readRejected with mocked file operations, compare canonical seed parser cases, compare fixture cards to defaults, and inventory actual seed map assets and shots",
+    "git diff --check cd9e03dd..166a8924; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts; node measure/tools/generate.mjs --check; ./measure/doctor.sh --structural-only",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 4: Review and close\" --baseline cd9e03dd3b5fa38d1572625aad662de3272619f3 --result-file measure/runs/map_variants_randomized_20261003/review-a-166a8924.json --log-file measure/runs/map_variants_randomized_20261003/review-a-166a8924.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-166a8924.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-166a8924.log"
+  ],
+  "test_strategy_violations": [
+    "F1: L2/L3 render and real-page deliverables lack an open blocking closeout task; current doctor reports the resulting owned error.",
+    "F2: the seeded side image filename differs from D18 and L3.",
+    "F3: the --maps fixture does not independently prove the alternate card and image source.",
+    "F4: the G2 rejection table accepts malformed keys and values.",
+    "F5: the repo-root and real rejection byte-preservation claims are not tested."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The seven CLI and eight browser tests pass, but malformed existing tables are retained and the seeded side image path differs from D18."},
+    {"axis": "test_meaning", "score": 3, "evidence": "B1 proves exact payload and J0 proves numeric rejection, but the default-equivalent fixture and cwd-equal test cannot prove the --maps and root contracts."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The 56-file diff contains the planned page script and fixture work, but records the required render task as nonblocking."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "All 319 map tests and eight browser tests pass, but the current doctor reports an owned error absent from plan evidence."}
+  ]
+}

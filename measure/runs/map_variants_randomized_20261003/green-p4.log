@@ -1,0 +1,25 @@
+final green-p4: Phase 4 Green complete, HEAD 166a8924b3c4585fedcf50e69c334b45cdf5491a
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+phase_base_sha: cd9e03dd3b5fa38d1572625aad662de3272619f3
+role_base_sha: e16c03c4ab265a7c2fa8072a576d3172be602196
+head_sha: 166a8924b3c4585fedcf50e69c334b45cdf5491a
+commits:
+- 640dcae9 review page: seed cards, Reject seed control, --reject CLI, --maps (scripts/map-review-page.mjs)
+- c955c501 plan.md follow-up list
+- 70531a1f managed facts regenerated (measure/generated)
+- 67e1c11867f4d6423ecebb0c4e50f6226341d48d plan.md evidence, three tasks [x]
+- 166a8924b3c4585fedcf50e69c334b45cdf5491a managed facts refreshed
+tasks_x: three Phase 4 Green tasks (640dcae9, c955c501, 70531a1f)
+tasks_b: none
+changed_files: scripts/map-review-page.mjs
+targeted_output: UNIT tests/maps exit 0, 24 files, 319 tests (review-reject 7 of 7); BROWSER map-review.browser.test.ts exit 0, 8 of 8
+gates: TYPE tsc 53 (baseline), 0 owned; A1 exit 0; generate --check exit 0
+doctor: ./measure/doctor.sh --structural-only exit 1, one error: the known archive link measure/archive/chibi_sprouts_redesign_20261123/spec.md -> ../../../out/storytime-review/muse-cast/teacher-kim-sheet.png (the worktree has no out/); no error for this track
+render: not run here; 53 of 74 assets the seeded maps place are missing from out/ (49 Phase 1 assets only); the 45 shots and the docs/map-review.html rebuild are a closeout item for the main checkout after the merge (D9)
+failures: []
+notes: no Red test or fixture edited; the control downloads {slug, seed} as the tests pin (not {type, seed}); docs/map-review.html not rebuilt now
+END_MEASURE_AGENT_RESULT

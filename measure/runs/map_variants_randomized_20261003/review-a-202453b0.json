@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 1: Variants",
+  "baseline_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "phase_base_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "role_base_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "audited_head_sha": "202453b04be172dac1c3f307b6994f9e29634647",
+  "status": "pass",
+  "summary": "F1 through F5 no longer block acceptance. All 138 unit tests pass. The previous portrait metadata contract is restored, and the variant tests now detect the specified mutations.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Nit] review-a: The previous crystal-cave shot evidence still has a dressing difference. The before shot lacks a banner and sign that the after shot contains. The Green log also records forge build instead of forge all. Record these limits at phase acceptance.",
+    "F7 [Major] review-a: src/apk3d/avatar/compose.ts:167-189 adds a map method to the tintScale uniform wrapper only to satisfy N1 and A-F5. It is not a hidden self-alias and it restores the existing value readers. No production reader uses map. The helper is unnecessary production code for a test representation. In a later cleanup, make the two tests read tintScale.value and remove the adapter. There is no observed wrong result.",
+    "F8 [Nit] review-a: tests/maps/instanced-variant.test.ts:206-243 now proves M13 and red cutaway restoration. Its title also claims a default placement is hidden and restored, but the default placements remain outside the box. Add a default cut and restoration or correct the title. The named mutation is detectable."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 202453b04be172dac1c3f307b6994f9e29634647 at the start and after the test runs. The phase base remains f1b3425987f4da82341745cb4c9fabb582444060.",
+    "The exact phase diff contains 20 files. The fix delta contains 11 files, four commits, and no changes to the generated maps or their generators. The original phase source and artifact audit remains applicable to unchanged files.",
+    "F1 withdrawn: compose.ts:182-189 restores tintMask.value and tintScale.value. The production portrait reader at portraits.ts:126 receives the texture again. portrait-mask.test.ts:39-49 asserts texture identity and four scales. avatar-compose.test.ts:179 also passes with the old scale path.",
+    "F2 withdrawn: N3 now supplies a valid table, mask, and textured source; N3b supplies a valid variant with no map. N4 cuts the actual tinted group and restores its matrix. A skip-variant mutation now fails the zero-scale assertions. The default-hide title gap is F8.",
+    "F3 withdrawn: tint.ts:56-58 uses a NUL separator so a variant key cannot equal a valid file name. K2 tests the exact earlier collision. K0 and K1 pass.",
+    "F4 withdrawn: instanced.ts:126-135 tracks material copies and lines 158-160 dispose them. A-F4 observes one owned disposal and zero source disposals.",
+    "F5 withdrawn: A-F5 at instanced-variant.test.ts:246-275 proves two red placements share one mesh and checks both red matrices and the default matrix.",
+    "The Red log records four failing-first pins (portrait-mask F1, K2, seededStatus and A-F4) and passing guard rows with force-tint, skip-variant, and group-by-asset breakage proofs. Source inspection confirms the named mutations contradict the assertions. The audit did not edit code to rerun mutations.",
+    "The map method is not a hidden or circular alias. It delegates to the same scale array as value. Only tests/maps/instanced-variant.test.ts:140 and :266 call it. The production portrait reader reads tintMask.value; avatar-compose reads tintScale.value. The shader uses uniform.value as before.",
+    "C-F2: main.ts:330-333 selects only the seeded glob file for a seeded route. Lines 405-413 report the missing seed with its slug and seed. The pure test covers ready and missing-seed.",
+    "All five Phase 1 unit files pass independently: instanced-variant 8, rock-wall-variant 3, place-variant 16, seeded-route 6, portrait-mask 1. Total 34.",
+    "All eight regression files pass independently: avatar-compose 7, imports 4, pack-bindings 59, labyrinth view 15, archers-revenge manifest 5, castle-defense manifest 6, magic-defense manifest 6, paladins-twin-soul manifest 2. Total 104.",
+    "A1 against ae22b8e9 is empty. git diff --check f1b34259..202453b0 is clean. The map outputs still have only the 24 and 23 red wall changes verified in round 1.",
+    "The fix plan and Green log agree with the independently verified unit counts. The type gate reports 53 existing errors with none owned; no type or render command was rerun by this role. The C-F3 arithmetic matches the slot-table multiplier contract at asset.ts:449-455 and the existing shader, but no rendered pixel-equivalence proof exists.",
+    "The prior re-export boundary and legacy caller analysis remain valid. No graph database exists, so the audit uses source scans. No orchestration or registry files changed.",
+    "PASS: review-a gate passed. HEAD still matches the audited SHA."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat a1b2143c..202453b0; git diff --stat f1b34259..202453b0",
+    "git diff a1b2143c..202453b0 -- src scenes/chibi-quest.ts tests/maps measure/tracks/map_variants_randomized_20261003/plan.md",
+    "git diff --check f1b34259..202453b0; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts",
+    "git diff --exit-code a1b2143c..202453b0 -- scenes/maps/crystal-cave.ts scenes/maps/quarry.ts scripts/design-crystal-cave.mjs scripts/design-quarry.mjs",
+    "rg -n 'userData.*tint|tintScale\\.map|TintState|TintScales|new InstancedSet|seededStatus|__hamletSeeded' src tests scripts",
+    "git show f1b34259:src/apk3d/avatar/compose.ts; git diff --name-only 1cd3f56d..202453b0 -- tests",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (13 independent runs; files and counts in evidence)",
+    "git rev-parse HEAD",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase 'Phase 1: Variants' --baseline f1b3425987f4da82341745cb4c9fabb582444060 --result-file measure/runs/map_variants_randomized_20261003/review-a-202453b0.json --log-file measure/runs/map_variants_randomized_20261003/review-a-202453b0.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-202453b0.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-202453b0.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The portrait-mask pin and the owned disposal test now pass with the corrected production code."},
+    {"axis": "test_meaning", "score": 4, "evidence": "N3 and N4 now exercise variant metadata and detect M13, but N4 no longer hides a default placement."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The fix-round delta addresses the routed items, but compose.ts:186 adds a test-only adapter."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Thirteen independent unit runs pass, and the Red log records failing pins and guard proofs."}
+  ]
+}

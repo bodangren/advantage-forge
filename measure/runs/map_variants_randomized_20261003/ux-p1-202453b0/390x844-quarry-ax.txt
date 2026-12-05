@@ -1,0 +1,6 @@
+- banner:
+  - heading "Chibi Quest hamlet" [level=1]
+  - paragraph: 236 pieces.
+  - button "Map"
+  - button "Top"
+  - button "South"

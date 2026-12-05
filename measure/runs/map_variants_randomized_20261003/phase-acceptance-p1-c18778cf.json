@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 1: Variants",
+  "baseline_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "phase_base_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "role_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "audited_head_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "allowed_test_only_commits": [
+    "c18778cf951ad15c6c26e3fb2b828bbc38ae2461: tests/maps/place-variant.test.ts and tests/maps/seeded-route.test.ts only (20 insertions, 4 new tests)"
+  ],
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "pass",
+  "summary": "Phase 1 passes acceptance at HEAD c18778cf. Each of the four Phase 1 tasks and the two fix-round tasks matches its commit and its recorded evidence. The unit gate (38 passed), the regression set (104 passed), and the type gate (53 errors, 0 owned) match the plan. The project suite has 57 failures in 23 files. All 57 also fail at the phase base f1b34259, and none of the 23 files reaches a changed module. No blocker. Five Nits go to closeout.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] phase-acceptance: src/apk3d/avatar/compose.ts:186 adds a `map` method to the `tintScale` wrapper. Only tests/maps/instanced-variant.test.ts reads it. No production code reads it. Cleanup: read `tintScale.value` in those two tests and remove the adapter. Same as Review A F7.",
+    "F2 [Nit] phase-acceptance: shots-p1/crystal-cave-after.png shows a sign and a banner that shots-p1/crystal-cave-before.png lacks, so that pair differs by more than the variant. The quarry pair differs only by the walls. The Green log and the plan record `./forge build`, not `./forge all`. Rerun the render gate in the main checkout after the merge (D9). Same as Review A F6.",
+    "F3 [Nit] phase-acceptance: the missing-seed status paragraph of the viewer has no live status semantics, so assistive technology may not announce it. Add `role=\"status\"` to it. Same as UX review F1.",
+    "F4 [Nit] phase-acceptance: the worktree `out/` lacks six assets of the authored-cave control map: bone-pile, chest, monster-bone, river-rock, stepping-stone and torch-sconce. The control rendered without them. Build them or run the control in the main checkout. Source: UX review evidence.",
+    "F5 [Nit] phase-acceptance: the title of N4 at tests/maps/instanced-variant.test.ts:207 says a default placement is hidden and restored. The cut box [3, -1, 5, 1] covers only the red placement at x=4. Correct the title or put a default piece inside the box. Same as Review A F8."
+  ],
+  "evidence": [
+    "HEAD was c18778cf951ad15c6c26e3fb2b828bbc38ae2461 on branch map-variants at the start and at the end. The phase base f1b34259 is an ancestor of HEAD. git status shows no change to a tracked file outside measure/runs/.",
+    "Prerequisites: review-a-202453b0, review-c-202453b0 and ux-browser-p1-202453b0 carry audited_head_sha 202453b04be172dac1c3f307b6994f9e29634647 (rg -F match). adversarial-p1-c18778cf carries c18778cf951ad15c6c26e3fb2b828bbc38ae2461 (rg -F match). All four have status pass and no blocking finding.",
+    "Allowed test-only commit: c18778cf is the only commit between 202453b0 and HEAD. `git diff --stat 202453b0 c18778cf` lists tests/maps/place-variant.test.ts (11 lines) and tests/maps/seeded-route.test.ts (9 lines) only. It adds four tests: V5 adversarial, K1 adversarial, RQ1 adversarial, RQ4 adversarial. The Review A, Review C and UX results still apply to the unchanged implementation.",
+    "Review B is not applicable to Phase 1: plan.md line 8 and test-strategy.md section 10 limit it to the Phase 4 --reject CLI.",
+    "Unit gate `vitest run tests/maps --exclude \"**/*.browser.test.ts\" --maxWorkers=1` through heavy-run: exit 0, 5 files, 38 tests passed. The `it(` count at HEAD is 38: place-variant 18, seeded-route 8, instanced-variant 8, rock-wall-variant 3, portrait-mask 1.",
+    "Regression set (8 files named in the brief) through heavy-run: exit 0, 8 files, 104 tests passed. The plan records 104.",
+    "Type gate `tsc --noEmit` through heavy-run: exit 2 from 53 error lines (counted one by one). The files are assets/airship, longship, merchant-cart, mushroom-cap, plank, rowboat, storytime-crayon-box, storytime-nut, storytime-picture-book, waterskin and wool, plus tests/games/castle-defense/rules.adversarial, tests/part, tests/primary-covers-muse and tests/storytime-faces-r2-guards. None of the 53 sits in a file of the phase diff, so 0 are owned. The plan records 53 and 0.",
+    "Project suite part (a) tests/apk3d and tests/host: 44 files, 661 tests, 659 passed, 2 skipped, 0 failed. The 2 skips are in tests/apk3d/audio-files.adversarial-r2.test.ts, which the phase did not touch. Report: suite-p1-c18778cf-a.json.",
+    "Project suite part (b) tests/games: 134 files, 2169 tests, 2169 passed, 0 failed. Report: suite-p1-c18778cf-b.json.",
+    "Project suite part (c) tests/maps, tests/old-browser and tests/*.test.ts: 107 files, 1107 tests, 1022 passed, 57 failed in 23 files, 28 skipped. Report: suite-p1-c18778cf-c.json. Parts a, b and c cover 285 files, the whole default config.",
+    "Failure classification, pre-existing: the 23 files are mom-kim-sheet (4), preset-colour, proportion-cast-options, render-options (5), sprout-child-base, sprout-dad-kim, sprout-grandma-kim, sprout-grandpa-kim, sprout-lily-kim, sprout-mom-kim, sprout-tom-kim, and storytime-card-specs, storytime-cover-specs, storytime-family-word-specs, storytime-u2-family-words, storytime-u2-specs. They read out/ renders that the worktree lacks, or they run the runner at ../advantage-pr/scripts/jobs/heavy-run.sh. That sibling path does not exist from /home/daniebo/Desktop/forge-worktrees.",
+    "Base comparison: a detached copy of f1b34259 ran proportion-cast-options, render-options.validation, sprout-mom-kim and storytime-u2-family-words one at a time, then the other 19 failing files in one run. Base shows 59 failed assertions. HEAD shows 57. HEAD-only failures: none. The 2 base-only failures (one in proportion-cast-options, one in sprout-mom-kim) pass at HEAD and fail at base. The base copy has no out/ directory, so the cause is the environment and not the phase diff. Reports: suite-p1-c18778cf-base-*.json. The copy was removed with git worktree remove and prune, and git worktree list no longer names it.",
+    "No failing file reaches the phase diff: rg of the changed module names (apk3d/avatar, apk3d/stage, scene/main, scene/variant, chibi-quest, crystal-cave, quarry, rock-wall, instanced, tintScales, applyTint) in the 23 files finds no match. scripts/preset-colour-check.mjs imports only fs, path, url and sharp. The test files that import the changed modules (tests/apk3d/*, tests/games/filled-shelves.test.ts) passed in parts a and b.",
+    "Task 1 (Red e8cf62e5) and Task 2 (Red e8cf62e5): the commit holds four test files only. src/scene/variant.ts does not exist at e8cf62e5. The `it(` counts at e8cf62e5 are place-variant 15 (plan: 12 failed, 3 passed), seeded-route 5 (RQ0 to RQ4), instanced-variant 5 (N0 to N4) and rock-wall-variant 3. quarry.ts has no `variant` at that commit. This matches the plan.",
+    "Task 3 (Green 4e04b015): the commit changes scenes/chibi-quest.ts, src/apk3d/avatar/compose.ts, src/apk3d/avatar/tint.ts, src/apk3d/stage/instanced.ts, src/scene/main.ts and src/scene/variant.ts. This is the plan file list plus tint.ts, and the plan note names tint.ts as the home of resolveVariant and variantKey. The three Phase 1 files hold 25 `it(` at that commit; the plan records 25 passed.",
+    "Task 4 (Green 19d4a811): crystal-cave.ts, quarry.ts, design-crystal-cave.mjs, design-quarry.mjs and the four shots. At HEAD crystal-cave has 24 rock-wall lines and 24 `variant: 'red'` lines, all on rock-wall lines. quarry has 23 and 23. The base ae22b8e9 has the same rock-wall counts and no variant. The diff of each generator adds only the variant key to `put`, to the wall call, and to the line formatter. The four Phase 1 files hold 28 `it(` at that commit; the plan records 28.",
+    "Fix round (Red 1cd3f56d, Green 5879ff1a): tests only, then src only. Five files hold 34 `it(` at 5879ff1a and at 202453b0; the plan records 34. HEAD holds 34 plus the 4 adversarial tests, 38.",
+    "Code matches the plan claims. tint.ts:resolveVariant applies the rules in the documented order with an own-property check. tint.ts:variantKey uses the asset name for the default look and length, name, NUL, length, variant for a variant look. instanced.ts groups by variantKey, clones one material per look, and disposes only the copies it owns. compose.ts exports applyTint and keeps `userData.tint` as {tintMask: {value}, tintScale: {value, map}}. src/avatar-review/portraits.ts:126 reads tintMask.value. variant.ts:seededStatus gives ready or missing-seed. main.ts:330-333 never falls back to the authored map for a seeded route, and main.ts:405-413 writes the status line and window.__hamletSeeded.",
+    "The plan colour numbers check out by hand: #7d7468 is (0.20508, 0.17465, 0.13843) linear, #b5593a is (0.46208, 0.09990, 0.04231), and the ratio is (2.2532, 0.5720, 0.3056). assets/rock-wall.ts:75 holds both colors. src/asset.ts:204 and :449-455 hold the default-option bake and the linear option colors that the plan cites.",
+    "A1: `git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts` exits 0 at HEAD.",
+    "A5 (plan claims against reality): the type gate 53 errors and 0 owned, the 104-pass regression set, the 25, 28 and 34 pass counts at their commits, the A1 exit 0, and the 24 and 23 counts are all true. Every `[x]` task line in Phase 1 and in the fix-round block names a commit that exists and changes the files the line names. No stale claim found.",
+    "A3, A4, A6 and A7 do not apply: the exact phase diff changed no framework contract test, no banned-term filter, and not measure/tracks.md (`git diff --stat` over measure/tracks.md, tests/dsh, measure/tools and measure/generated is empty). The product tests still follow the intent: VM0 uses the named constants 24 and 23 and equals the base count, VM1 requires at least one other piece, and VM2 fails when ae22b8e9 is absent instead of skipping.",
+    "No fake-gate masking: rg over tests/maps finds no skip, todo, fails, only, catch, early return, snapshot or toBeTruthy. No stale intentional-red test: all tests/maps files pass inside the aggregate run of part (c). The Red guard rows (N0, N2 to N4, PL0, V3b, VM1, VM2) pass by design with recorded breakage proofs.",
+    "Missing caller updates: none. Place gains one optional field. InstancedSet gains one optional fourth argument, and its two other callers (src/games/shared/battle/stage3d.ts, src/games/labyrinth/view/maze.ts) compile with 0 owned type errors. The loadAsset return type changed, and tsc shows no owned error in src/scene/main.ts.",
+    "Shots: the four PNGs exist under shots-p1/, are tracked in git, are 868281 to 1333083 bytes, and have four different sha256 sums. The role viewed them. Both -after shots show red walls and both -before shots show brown-grey walls. The pixel counts and red-over-blue means in the plan come from the Green log (render_evidence); the role did not recompute them because no image tool is in its command class. No browser run, as the brief requires.",
+    "Role gate note: in measure_interphase_checks.py the phase-acceptance gate checks the result JSON, the log block, and the phase task counts. It runs PROJECT_TESTS only for adversarial-testing and final-acceptance. The role gate therefore did not run PROJECT_TESTS as one call, and the verdict comes from the three parts.",
+    "Not run by this role (outside its command class list): `node measure/tools/generate.mjs --check` and ./measure/doctor.sh. The strategy lists the generate check in the Phase 1 closeout gate. The orchestrator or closeout runs it.",
+    "Side effect: the part (c) run wrote gitignored files under out/ in the worktree (out/sprout-mom-kim, out/storytime, out/chibi-sprouts). No tracked file changed. No process of this role remains: `ps` shows only another project's vitest and the user's Chrome."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline f1b34259..HEAD; git diff --stat 202453b0 c18778cf; git diff --name-only f1b34259 HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 0, 38 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/pack-bindings.test.ts tests/apk3d/imports.test.ts tests/apk3d/avatar-compose.test.ts tests/games/labyrinth/view.test.ts tests/games/archers-revenge/manifest.test.ts tests/games/castle-defense/manifest.test.ts tests/games/magic-defense/manifest.test.ts tests/games/paladins-twin-soul/manifest.test.ts --maxWorkers=1' (exit 0, 104 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 53 error lines, 0 owned)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1100 node_modules/.bin/vitest run tests/apk3d tests/host --maxWorkers=1 --reporter=json --outputFile=measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-a.json' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1100 node_modules/.bin/vitest run tests/games --maxWorkers=1 --reporter=json --outputFile=measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-b.json' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1100 node_modules/.bin/vitest run tests/maps tests/old-browser tests/*.test.ts --maxWorkers=1 --reporter=json --outputFile=measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-c.json' (exit 1, 57 failed in 23 files, all pre-existing)",
+    "git worktree add --detach measure/runs/map_variants_randomized_20261003/base-f1b34259 f1b3425987f4da82341745cb4c9fabb582444060; five heavy-run vitest runs from that copy (render-options.validation, proportion-cast-options, sprout-mom-kim, storytime-u2-family-words, then the other 19 failing files); git worktree remove --force; git worktree prune",
+    "git diff --exit-code ae22b8e9 -- <9 authored paths> (exit 0); rg and git show counts of rock-wall and variant lines at HEAD and at ae22b8e9; git show <sha>:<file> counts of `it(` at e8cf62e5, 4e04b015, 19d4a811, 5879ff1a, 202453b0 and c18778cf; git diff f1b34259 HEAD over each product file; rg scans of tests/maps and of the 23 failing files; sha256sum and ls of shots-p1; Read of the four shots; ps",
+    "PROJECT_GATE_TIMEOUT_SECONDS=10800 MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role phase-acceptance --track map_variants_randomized_20261003 --phase 'Phase 1: Variants' --baseline f1b3425987f4da82341745cb4c9fabb582444060 --result-file measure/runs/map_variants_randomized_20261003/phase-acceptance-p1-c18778cf.json --log-file measure/runs/map_variants_randomized_20261003/phase-acceptance-p1-c18778cf.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p1-c18778cf.json",
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p1-c18778cf.log",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-a.json",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-b.json",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-c.json",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-base-render-validation.json",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-base-proportion.json",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-base-sprout-mom.json",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-base-u2fw.json",
+    "measure/runs/map_variants_randomized_20261003/suite-p1-c18778cf-base-rest19.json"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The unit gate passes 38 of 38 and the code matches D1 to D5 and D11 (src/apk3d/avatar/tint.ts resolveVariant, src/apk3d/stage/instanced.ts grouping); the variant skips the non-instanced path by design (D3), and the crystal-cave shot pair differs by more than the variant."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Every acceptance claim has a hand-valued test (tests/maps/rock-wall-variant.test.ts VM0 to VM2) and none skips; the N4 title at tests/maps/instanced-variant.test.ts:207 claims more than it tests."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff f1b34259 HEAD lists 16 files outside measure/runs, all named in the plan or its notes; the extras are the tintScale.map adapter at src/apk3d/avatar/compose.ts:186 and the `looks` counter in src/scene/main.ts."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim in this result names a command result (vitest 38 and 104 passed, tsc 53 errors, A1 exit 0) or a file and line, and the 57 suite failures are each matched against the phase base."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Re-checked F7 (rg: compose.ts:186 defines `map`, only tests/maps read it) and F8 (tests/maps/instanced-variant.test.ts:207-245 cuts only the red placement); F6 matches the shots I viewed."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The pass verdict holds: seededStatus wiring at src/scene/main.ts:405-413 and the red option numbers (assets/rock-wall.ts:75) check out by hand; the review ran no test or render, so its evidence is source reading only."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The four added tests exist in c18778cf with hand-written expected values and pass at HEAD (38 passed); its base counts 18, 8 and 8 equal the `it(` counts I took; M9, M12, M13 and M15 reuse earlier Red logs instead of fresh runs."
+    }
+  ]
+}

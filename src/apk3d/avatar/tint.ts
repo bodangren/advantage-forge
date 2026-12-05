@@ -24,6 +24,44 @@ export type TintChoice = string | Readonly<Record<string, string>>;
 
 const CHANNELS: readonly TintChannel[] = ['R', 'G', 'B', 'A'];
 
+/** True when the object holds the key itself (a name from the data, not from the prototype). */
+function holds(object: object, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(object, key);
+}
+
+/**
+ * The tint choice of a variant name, or null for the default colors.
+ *
+ * The rules, in order:
+ * - An asset with presets takes a preset name. An option name falls back.
+ * - An asset without presets and with exactly one color slot takes an option of that
+ *   slot. A slot name falls back.
+ * - An asset with two slots or more falls back, and so does a name from the prototype
+ *   chain, an empty name, and an asset without a tint mask.
+ */
+export function resolveVariant(table: VariantTable | null, variant: string | undefined): TintChoice | null {
+  if (!table || !variant || table.mask === null) return null;
+  if (Object.keys(table.presets).length > 0) return holds(table.presets, variant) ? variant : null;
+  const slots = Object.keys(table.slots);
+  if (slots.length !== 1) return null;
+  const slot = slots[0]!;
+  return holds(table.slots[slot]!.options, variant) ? { [slot]: variant } : null;
+}
+
+/**
+ * The grouping key of one look of one asset. Two placements of the same asset and the
+ * same variant share the key.
+ *
+ * The default look of an asset uses the asset name itself. A variant look uses the length
+ * of the asset name, the name, a NUL, and the length of the variant, the variant. An asset
+ * name is a file name, so it holds no NUL: the two forms never collide, whatever the names
+ * are.
+ */
+export function variantKey(asset: string, variant: string | undefined): string {
+  if (!variant) return asset;
+  return `${asset.length}:${asset}\u0000${variant.length}:${variant}`;
+}
+
 /**
  * The color multipliers of the four mask channels (R, G, B, A): option / default per channel for
  * each chosen slot, 1 elsewhere. `choice` is a preset name or an option per slot; an unknown slot

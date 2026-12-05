@@ -1,0 +1,24 @@
+final green-p3-fix2: Phase 3 fix round 2 Green complete, HEAD 2dafa701c799955e737fce3384edd9b6498dd15f
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+phase_base_sha: 89206a7f7df63287676d1b9353d25a3610d8c076
+role_base_sha: 276512184ddc455108cf1d033a68264c23afd6a3
+head_sha: 2dafa701c799955e737fce3384edd9b6498dd15f
+commits:
+- 37e97edf rules and engine: overlap threshold 0.4 m (table or scaled radius), portal prop with a goal exception for R7, exit clearance enforced in generation; footprints.json
+- 16c3c297 labyrinth: portal cell open on four sides, entrance on the +Z edge; seeds 1 to 3
+- 17921298 tavern: no bottle or mug; seeds 1 to 3
+- ba84190d village and grove seeds regenerated
+- 2dafa701c799955e737fce3384edd9b6498dd15f plan.md evidence (plan only)
+tasks_x: Phase 3 fix round 2 (Green)
+tasks_b: none
+new_files: none
+targeted_output: UNIT tests/maps exit 0, 23 files, 285 tests passed
+check_gates (50 seeds, exit 0, 0 failures each): dungeon, village, forest, cave, tavern
+gates: TYPE tsc 53 (baseline), 0 owned; A1 exit 0
+failures: []
+notes: no Red test or fixture edited; no pinned element moved; R7 goal exception is a constant list (portal) in scripts/lib/map-seed.mjs because footprints.json allows no extra key
+END_MEASURE_AGENT_RESULT

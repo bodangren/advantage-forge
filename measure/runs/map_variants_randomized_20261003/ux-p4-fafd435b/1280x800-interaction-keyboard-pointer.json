@@ -1,0 +1,42 @@
+{
+  "filterFocus": "filter",
+  "filterSteps": [
+    {
+      "key": "ArrowDown",
+      "label": "Undecided",
+      "value": "undecided",
+      "cards": 109,
+      "countText": "109 shown · 0 accepted · 0 rejected · 109 undecided"
+    },
+    {
+      "key": "ArrowDown",
+      "label": "Accepted",
+      "value": "accept",
+      "cards": 0,
+      "countText": "0 shown · 0 accepted · 0 rejected · 109 undecided"
+    },
+    {
+      "key": "ArrowDown",
+      "label": "Rejected",
+      "value": "reject",
+      "cards": 0,
+      "countText": "0 shown · 0 accepted · 0 rejected · 109 undecided"
+    }
+  ],
+  "filterBackToAll": {
+    "value": "all",
+    "cards": 109
+  },
+  "pointerExport": {
+    "filename": "map-review.json",
+    "rows": 109
+  },
+  "pointerCopy": {
+    "calls": 1,
+    "lines": 109
+  },
+  "pointerNote": {
+    "n": "pointer note"
+  },
+  "consoleErrors": []
+}

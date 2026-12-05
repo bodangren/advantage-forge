@@ -1,0 +1,6 @@
+- banner:
+  - heading "Chibi Quest hamlet" [level=1]
+  - paragraph: Seeded map labyrinth-1 is missing.
+  - button "Map"
+  - button "Top"
+  - button "South"

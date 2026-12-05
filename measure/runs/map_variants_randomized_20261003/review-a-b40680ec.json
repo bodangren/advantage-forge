@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "29b636072f6f49db3452ae2955cb5144e86f3296",
+  "audited_head_sha": "b40680ecdad9627e0aa354323f4d65c6d91bb4ae",
+  "status": "fail",
+  "summary": "All 267 map tests pass. The isolation, CLI, cycle, pool, and tavern exit changes work. Five blockers remain: the movement matcher depends on order, the portal floor classification hides collisions, one cave exit lacks clearance, the labyrinth entrance is on the wrong edge, and tavern bottles still stand on the floor.",
+  "blocking_findings": [
+    "F3 [Blocker] review-a: tests/maps/dungeon-seed.test.ts:71-99 and the four equivalent T1 helpers now reject 1 mm jitter, but use a greedy nearest match. The result still depends on input order. With same-asset X positions [0,0.9] and [0.4,-0.6], the current algorithm reports 0.5 moved; reversing the first list reports 0. A deletion-only fixture [0,5,10,15] versus [0,5,10] reports 0.25 moved. This violates D-MOVE and the original no-order/count-only requirement. Use an order-independent matching rule and controls for reordered lists and count-only changes. The real generated pairs pass a maximum matching audit at 1 m.",
+    "F11 [Blocker] review-a: scripts/build-footprints.mjs:24-32 and footprints.json:365 classify the 2.28 m-tall portal as floor. This is not only a path exception. map-seed.mjs:92,108-134 skips portal wall and overlap checks and lets the portal act as a raised support. A torch above an unsupported portal now passes R1; a portal at a wall centre passes R3 and R10. In the actual dungeon seeds, restoring the prop kind detects portal collisions in 51 of 52 layouts, including seed 1 against hedges at (1,0) and (0,1). Keep the portal a prop; clear its solid footprint, and use a documented narrow R7 exception for reaching the portal focal cell. Do not exempt the portal from support, wall, or overlap checks.",
+    "F12 [Blocker] review-a: scripts/design-cave-seeded.mjs:118-122 and scripts/lib/seeded-map.mjs:65-68 reserve only the normal path margin, not the 0.5 m exit clearance required by D-EXIT. Cave seed 22 has exit world (8,-6) and a rock wall at (7.82,-4.76), leaving 0.253 m clearance. checkRules and the current reports accept it. tests/maps/exit-clearance.test.ts:54-63 scans only seeds 1-3. Enforce the exit clearance in generation and check all 50 seeds. Preserve the fixed exit cell.",
+    "F13 [Blocker] review-a: scripts/design-labyrinth-seeded.mjs:98-110 puts the entry gate at z=-9 and leaves the stone wall at (2,9). D-LAB requires the south edge. The authored labyrinth opens its south gate at positive Z (scripts/design-labyrinth.mjs:27,60); scenes/tavern-interior.ts:6 states -Z is north. tests/maps/labyrinth-entrance.test.ts:31 uses minZ and therefore pins the wrong edge. Put the entrance at the south edge in the entry column, preserve the fixed cells, and test the correct world convention. Keep the portal focal target reachable.",
+    "F14 [Blocker] review-a: D-TAV at plan.md:421-422 says not bottles on the floor. scripts/design-tavern-seeded.mjs:70-71 scatters eight bottles and four mugs with default y=0. All 52 audited tavern layouts contain eight floor bottles. The Red test at tests/maps/tavern-dressing.test.ts:26-38 invents a bar-radius exemption absent from D-TAV. Use the specified floor-appropriate props and keep table support unchanged, or obtain an explicit decision that bar-floor bottles are allowed. The current bar-only placement does not implement the written decision."
+  ],
+  "nonblocking_findings": [
+    "F15 [Nit] review-a: tests/maps/seeded-engine.test.ts:49-63 compares two successful retry results that never consume rng. It proves the attempt count and exhaustion, but not the deterministic retry stream itself. The engine is unchanged in that respect and the prior audit verified the actual stream. Add rng-consumption checks when extending this test.",
+    "F16 [Nit] review-a: tests/maps/exit-clearance.test.ts:68-79 checks the marker only in the tavern. D-EXIT specifies a marker or landmark for the exit cell. The existing tests do not establish a marker for village, forest and cave. Confirm the intended landmarks in Phase 4 visual review; use the agreed marker definition for those types."
+  ],
+  "evidence": [
+    "HEAD equals b40680ecdad9627e0aa354323f4d65c6d91bb4ae at entry and after independent tests. The exact phase diff begins at 89206a7f and contains 62 files. The remediation commits and plan evidence agree with Red and Green logs. No tracked changes remain. A1 and git diff --check pass.",
+    "All 22 map files pass independently through heavy-run, one file per run: sidecar-isolation 6, seeded-cli 3, seeded-engine 4, overlap-rule 10, exit-clearance 7, cave-pool 50, labyrinth-entrance 2, tavern-dressing 2, dungeon-seed 16, village/forest/cave/tavern-seed 14 each, check-map-seeds 41, map-seed 14, move-fixed 12, footprints-schema 6, instanced-variant 8, place-variant 18, portrait-mask 1, rock-wall-variant 3, seeded-route 8. Total 267, exactly as Green records. No full suite was run. Independent tsc has 53 baseline errors and zero owned errors.",
+    "F1 withdrawn: seeded-map.mjs:256-273 deep-copies sidecar bounds, entry, exit, focal cells and path. All five sidecar mutation controls and the pristine control pass. The generated placement arrays remain new Layout data per call.",
+    "F2 withdrawn: seeded-map.mjs:297-317 catches parseSeed errors before any write, prints the usage and canonical range, and sets exitCode 2. The isolated CLI test exercises all five generators with three invalid inputs, valid seed 5 and import-only calls. All three tests pass. Phase 2 parseSeed tests still cover the complete input table.",
+    "F3 partially fixed: D-MOVE defines 1 m and the new jitter control passes. The Red log records the 0.0005 m mutation failing. An independent maximum bipartite match per asset for review seeds 1-3 gives moved fractions dungeon 0.938/0.969/0.844, village 0.964/0.893/0.929, forest 0.516/0.613/0.548, cave 0.833/0.833/0.667, tavern 0.469/0.469/0.281. All exceed 0.25. The independent two-list and deletion fixtures in F3 expose the remaining matcher contract defect.",
+    "F4 withdrawn for the tavern: exit remains at fixed cell (2,-2), world (4,-4). The wall at (5,-4) is replaced by portal-frame at (5.4,-3.92), marker distance 1.402 m, within the Red 2.5 m marker range. All 52 audited tavern seeds meet 0.5 m wall clearance. This resolves the original wall-edge endpoint without breaking T4; the fixed pin is preferable to moving it. D-EXIT is satisfied for the tavern under the agreed landmark test. F12 records a separate cave violation.",
+    "F5 withdrawn: D-REJ in the plan explicitly supersedes the earlier read requirement. Generators do not read rejected.json and still write any valid seed. The checker retains its skip logic. No rejection file exists, and all five current reports have skipped []. The Phase 4 reject flow remains planned.",
+    "F6 withdrawn: dungeon-seed.test.ts:215-242 and corresponding tests parse the full header integer, reject the seed-10 prefix example, and assert exact seed values. All five files pass.",
+    "F7 withdrawn: seeded-engine.test.ts now checks failure then success, immediate success, and 60-attempt exhaustion. The four tests pass. The previous audit independently checked 60 distinct deterministic retry stream heads; F15 records only a minor coverage refinement.",
+    "F8 withdrawn: check-map-seeds.mjs:10-13 re-exports checkRules from lib/map-seed.mjs. seeded-map.mjs imports that pure module directly, and the CLI main guard at lines 154-155 runs synchronously. The cycle and setImmediate workaround are gone. All 41 existing Phase 2 checker tests, dungeon load tests and five current reports pass.",
+    "F9 withdrawn: the five type tests now scan the shared engine source for authored design imports after stripping comments. T8 and the shared-engine scan pass; A1 confirms no authored file changes.",
+    "F10 remains open as F14: the new D-TAV is stronger than the original nonblocking visual concern. The bar box restricts bottles geographically but does not raise them or remove them. They still stand on the floor. Nothing on tables and R1 remain correct.",
+    "D-R10: map-seed.mjs:126-141 and seeded-map.mjs:75-84 use the base footprint threshold of 0.5 m, scaled radii for distance, strict 0.85 sum, and wall-wall exemption, matching Red. All 10 overlap tests pass. However the portal floor classification exempts a solid prop and invalidates the general rule for actual dungeon layouts (F11).",
+    "D-CAVE: all 50 cave pool tests pass, and the audit checks the full square tile bounds, finding zero nonwater piece centres inside water tiles for seeds 1-50. The cave builder enforces a linked group of at least four, a path exclusion and a veto for subsequent placements. The pool decision passes.",
+    "D-LAB: the portal cell (0,0) is now a focal target on the guaranteed route, but the entrance location uses the wrong Z edge. In seed 1 the portal frame is at (2,0,-9), and a stone wall remains at (2,0,9). F13 records the decision and test mismatch. The authored layout remains byte equal.",
+    "Independent in-memory audit of all five types for seeds 1-50 plus 0 and UINT32_MAX (260 layouts). All pass current checkRules and fixedViolations; the loaded and generated values match for seeds 1-50, including every committed seed. Counts: dungeon 219, village 282, forest 205-207, cave 188, tavern 94. All five stored check reports independently read as 50 checked, zero skipped and zero failures. The audit did not overwrite them. The same scan independently tests exit wall clearance and finds the single cave seed 22 defect, and tests portal-as-prop collisions in 51 of 52 dungeon layouts.",
+    "The direct portal fixtures use the current footprint table and a copy with portal kind prop. Both the unsupported torch at y=2.28 and the portal at the wall centre pass with kind floor. With kind prop, the respective floating and in-wall/overlap failures appear. The classification weakens R1, R3, R7 and R10 for any map using the shared table, even though the current non-dungeon seeded maps do not place portal. The source asset assets/portal.ts:19 is a stone ring on a two-step base, not a floor.",
+    "No new framework script or registry changes. No graph database exists; the current source import reads establish the checker cycle is removed and the re-export preserves the existing test callers. The audit write scope forbids a graph scan. build-graph checkpoint: no-report-warranted.",
+    "The role gate returns FAIL on F3 and F11-F14. HEAD remains b40680ecdad9627e0aa354323f4d65c6d91bb4ae after the gate; tracked worktree status is clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --stat 89206a7f..b40680ec; git diff 29b63607..b40680ec -- scripts measure/tracks/map_variants_randomized_20261003",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\" (22 independent file runs, counts in evidence)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\"",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c: timeout -k 30 600 node --input-type=module -e (260 generated layouts, fixed pins, 1 m maximum matching, exit clearance, portal comparisons, floor bottle counts)",
+    "node --input-type=module -e: direct greedy matcher fixture, square water tile occupancy scan, cave seed 22 wall, tavern marker distance, labyrinth wall sign",
+    "git diff --check 89206a7f..b40680ec; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 3: Map types\" --baseline 89206a7f7df63287676d1b9353d25a3610d8c076 --result-file measure/runs/map_variants_randomized_20261003/review-a-b40680ec.json --log-file measure/runs/map_variants_randomized_20261003/review-a-b40680ec.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-b40680ec.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-b40680ec.log"
+  ],
+  "test_strategy_violations": [
+    "F3: T1 remains order-dependent and counts deletions as movement under D-MOVE.",
+    "F11: the portal kind change masks current solid overlap failures and weakens the shared geometry rules.",
+    "F12: the D-EXIT scan checks only committed seeds, missing the cave seed 22 clearance failure.",
+    "F13: the D-LAB test selects minZ when the south edge is maxZ.",
+    "F14: the D-TAV test exempts floor bottles in the bar without a written decision."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The 260 layouts pass the current checker, but the portal kind masks 51 dungeon collisions and cave seed 22 misses the exit clearance."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "All 267 tests pass, but the independent greedy matcher and north/south fixtures expose false claims."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The remediation implements the planned decisions except the undocumented portal floor and bar-floor exemptions."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Twenty-two individual test runs, 260 independent generated layouts and exact plan comparisons establish the findings."
+    }
+  ]
+}

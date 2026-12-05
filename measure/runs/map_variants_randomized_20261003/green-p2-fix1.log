@@ -1,0 +1,21 @@
+final green-p2-fix1: Phase 2 fix round 1 Green complete, HEAD 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 2: Seeded generator core
+phase_base_sha: c18778cf951ad15c6c26e3fb2b828bbc38ae2461
+role_base_sha: e1f2c1198dbe86b60210c80f9fca1eafdb65196b
+head_sha: 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9
+commits:
+- f62925a1 fix: scripts/check-map-seeds.mjs + .d.mts, scripts/build-footprints.mjs, scenes/maps-seeded/footprints.json
+- 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9 docs: plan.md fix round 1 Green [x] (plan only)
+tasks_x: Phase 2 fix round 1 (Green) (f62925a1)
+tasks_b: none
+findings_addressed: A-F2, A-F3=C-F1, A-F4, A-F5=C-F2, A-F8, C-F3, C-F4, C-F5, A-F9
+targeted_output: UNIT tests/maps (heavy-run, maxWorkers=1) exit 0, 9 files, 106 tests passed, 2 s (15 Red pins included)
+gates: TYPE 53 error lines (baseline), 0 owned, 22 s; A1 guard exit 0
+new_files: none
+failures: []
+notes: no Red test or test data edited; no server or browser
+END_MEASURE_AGENT_RESULT

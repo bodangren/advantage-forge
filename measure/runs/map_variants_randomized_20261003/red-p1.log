@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: map_variants_randomized_20261003
+phase: Phase 1: Variants
+commits: e8cf62e5 test(map-variants) Phase 1 Red contracts; 7b1343b0 docs(measure) Phase 1 Red evidence and wording
+tests_run: gate 1.1 UNIT tests/maps/place-variant.test.ts tests/maps/seeded-route.test.ts exit 1 (12 failed, 3 passed); gate 1.2 UNIT tests/maps/rock-wall-variant.test.ts tests/maps/instanced-variant.test.ts exit 1 (2 failed, 6 passed); tsc 58 errors, 5 owned Red-state
+files_changed: tests/maps/place-variant.test.ts; tests/maps/seeded-route.test.ts; tests/maps/rock-wall-variant.test.ts; tests/maps/instanced-variant.test.ts; measure/tracks/map_variants_randomized_20261003/plan.md
+plan_updates: Task 1.1 [x] and Task 1.2 [x] with shas and per-file evidence; N1 wording failing-first; Light gates adversarial scope per phase (Phase 1 M1-M15)
+known_failures: V0-V8, K0-K1 fail at the unresolved import of src/scene/variant.ts; W1 fails on missing main.ts calls; RQ0-RQ4 fail at the same import; VM0 fails (no variant red yet); N1 fails (1 mesh, 1 material); Y0 fails at TYPE (Place has no variant)
+handoff: Red complete. Green 1.3 builds src/scene/variant.ts, wires main.ts, extends Place/Placement/InstancedSet per the seam comment in instanced-variant.test.ts; Green 1.4 adds variant red through the two design scripts. Guards pass with isolated-worktree breakage proofs (N0 shared material; N2 first-only; N3 tint-everywhere; N4 skip-last; VM1 stray variant; VM2 moved coordinate; V3b red removed; PL0 variant dropped).
+baseline_sha: f1b3425987f4da82341745cb4c9f811582444060
+END_MEASURE_AGENT_RESULT

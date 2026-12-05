@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 2: Seeded generator core",
+  "baseline_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "phase_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "role_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "audited_head_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "status": "pass",
+  "summary": "Phase 2 passes at 89206a7f. All 111 map tests pass. The checker and guard contracts match the phase tasks. Type errors and aggregate suite failures predate the phase.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] phase-acceptance: Review C F6 remains. scripts/check-map-seeds.mjs:175 accepts string seed values in the rejection table, but line 227 compares numbers. Phase 4 owns rejection-table validation. Valid numeric rejection data passes."
+  ],
+  "allowed_test_only_commits": ["89206a7f7df63287676d1b9353d25a3610d8c076: tests/maps/check-map-seeds.test.ts only (94 added lines)."],
+  "evidence": [
+    "Initial git rev-parse HEAD matches audited HEAD. The phase base is an ancestor, and git log lists all phase commits. No tracked worktree changes exist.",
+    "Review A and C pass at e1f640ab13498403b68612ab4334e4d7c2053a10; adversarial testing passes at 89206a7f7df63287676d1b9353d25a3610d8c076. All three bind to the phase base c18778cf. The only intervening commit is 89206a7f, which adds 94 test lines in one file. Strategy section 10 excludes Review B and UX browser review for Phase 2.",
+    "The exact phase diff has 13 files: six new product files, five test files and two track records. No framework contract test, filter or registry changed. A3, A4, A6 and A7 framework checks do not apply.",
+    "Unit gate: 9 files, 111 tests passed, exit 0. The new phase contributes 14 helper, 12 move/fixed, 6 footprint and 41 checker tests, total 73. The prior phase contributes 38.",
+    "Type gate: exit 2, 53 pre-existing errors, zero owned. The files and error counts match the Phase 1 acceptance evidence. A1 and git diff --check exit 0.",
+    "Task 2.1 Red f8e19182 adds the helper test before map-seed.mjs exists. The Red log records exit 1 at import. Task 2.2 Green b8bad7c2 adds the helper and declarations only. map-seed.mjs:7-56 implements independent mulberry32 streams, canonical uint32 parsing and four-neighbor connectivity. Tests cover seeds 0 and max, stream isolation, invalid inputs and missing, diagonal and cyclic paths.",
+    "Task 2.3 Red f8e19182 adds the move/fixed table and guard only. The Red log has eight passing tests and the gap_closing proof. Current move-fixed.test.ts:61-190 checks five types, authored pins, nonempty movable lists, walkable fixed pieces and positive/negative guard controls. These are fixture and authored-data checks, not proof of Phase 3 output.",
+    "Tasks 2.4 and 2.5: f8e19182 has four footprint tests before the table exists; its Red log names four existence failures. Green 851842a5 adds build-footprints.mjs and footprints.json. Independent labeled counts at HEAD: 110 entries, 12 floor, 7 wall, 91 prop, five estimated. footprints-schema.test.ts:67-128 tests schema, per-type coverage and corrected radii. Generator coverage remains Phase 3.",
+    "Tasks 2.6 and 2.7: f8e19182 has 19 checker tests before the module exists. The Red log records an unresolved import. e06fecd1 adds the checker and declarations without changing tests. check-map-seeds.mjs:50-124 implements the eight geometric and coverage rules; lines 145-161 load committed seeds 1-3 and call generate for later seeds. Lines 181-251 implement the default 50, report, guard, skip and exit contracts.",
+    "Correction 2c7bd664 changes the first max-seed value to 0.8964226141106337 and replaces the real dungeon loader test with bad type and slug assertions. Strategy S1 and current tests agree. Plan Phase 3 explicitly owns the deferred committed and generated dungeon tests (U1). The correction touches tests only.",
+    "Fix round 1 Red 1c8a0123 changes test code only. The log records 15 failing pins and 39 passing, and the guard breakage proofs. Green f62925a1 changes four product files only: scaled radius and support, rounding-safe boundary, per-rule aggregation, own-entry lookup, data-read guard, coordinates, usage and corrected tree radii. Current tests exercise these fixes, including a focal-only cut and mixed floor count. Review A F1, F7, F9 and F12 remained after this round.",
+    "Fix round 2 Red 1e748b25 changes three test files only. fixedViolations requires placed at move-fixed-data.ts:141-159; its empty-list and moved-piece controls pass. All five Phase 3 T4 plan lines and strategy T4 pass the required argument. U1 at check-map-seeds.test.ts:508-546 supplies valid footprint data, asserts exact usage and absence of a report, and F7 at 549-574 reaches the report with a load failure. F12 uses full coordinates at 400-401. F9's actual dungeon missing-seed CLI control is explicitly in Phase 3. The Red log records 108 passing tests and three breakage proofs.",
+    "A5: git show at each milestone gives Phase 2 test counts 14/8/4/19 after 2c7bd664, 14/11/6/37 after f62925a1 and 14/12/6/38 after 1e748b25. With 38 Phase 1 tests these total 83, 106 and 108. The active plan corrects the historical Green log's checker count 18 to 19. The current 41 checker tests include three adversarial additions; total 111. Every Phase 2 checked task names the commit that changed its assigned files. Red type errors are attributed to the two missing modules (55 total in the Red log). No current false pass claim.",
+    "Adversarial M16 and M20-M31 evidence names each mutation and its failed assertion. The surviving boundary, generated-rule exit and rejection-skip mutations fail after new tests in 89206a7f. check-map-seeds.test.ts:655-704 invokes the copied checker in real child processes with committed fixtures and an in-memory generator. It checks exact reports, clean exit 0, rule exit 1 and numeric rejection skip. Real Phase 3 generators are not claimed as tested. Prior Red logs supply the remaining reused proofs.",
+    "CLI no-argument and bad-seed exits: U1 in the 111-pass run verifies exit 2 for both, including the full invalid seed table, with no report. A separate direct run is unnecessary because U1 runs the copied actual script and its dependency. U0 verifies import has no output or report.",
+    "No stale intentional-red files or fake gate: rg found no it/test/describe skip, todo, fails or only in tests/maps. The aggregate map tests pass. The check fixture has a valid-invocation control and no artifact-only claim of live generator behavior. No caller changes are missing; rg identifies the new modules only in the phase test and checker surfaces.",
+    "Project suite: rg finds imports of the changed scripts and data only in tests/maps. Reuse Phase 1 reports (a) 659 passed, 2 skipped, 0 failed and (b) 2169 passed, 0 failed. Part (c) includes the new imports, so reran it: exit 1, 111 files, 84 passed, 23 failed, four skipped; 1097 tests passed, 55 failed, 28 skipped in 147.73 seconds.",
+    "Compared every unique failed test title in part (c) output to the Phase 1 JSON: all 55 appear among its 57 failures. Two prior proportion-cast-options titles no longer fail. The same 23 files fail from missing out/ assets or the missing sibling heavy-run path. None imports the phase changes. No new failed test. The prior acceptance base comparison independently classified these failures.",
+    "The test strategy lists the generate check for closeout. It is outside the supplied acceptance command classes. The orchestrator must run it at closeout; this role claims no result for it.",
+    "HEAD still matches 89206a7f after unit, type, project suite and source checks; tracked status is clean. ps shows no remaining test process of this role.",
+    "The requested role gate returned PASS: phase-acceptance gate passed. The final git rev-parse HEAD matches 89206a7f7df63287676d1b9353d25a3610d8c076 and tracked status is clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline c18778cf..HEAD; git diff --stat c18778cf..HEAD; git show --stat --oneline 89206a7f",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 0, 111 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node node_modules/typescript/bin/tsc --noEmit' (exit 2, 53 baseline errors, zero owned)",
+    "git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts (exit 0); git diff --check c18778cf..HEAD (exit 0)",
+    "rg -n 'map-seed|check-map-seeds|build-footprints|maps-seeded|move-fixed-data' tests/maps tests/old-browser tests/*.test.ts; rg equivalent across tests scripts src (outside tests/maps no consumer of changed files)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 1100 node_modules/.bin/vitest run tests/maps tests/old-browser tests/*.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 1, 55 prior failures)",
+    "rg -o labeled suite counts and failed fullName entries in suite-p1-c18778cf reports; rg '^ FAIL ' in current tool output; compare failed names",
+    "git show --stat for f8e19182 b8bad7c2 851842a5 e06fecd1 2c7bd664 1c8a0123 f62925a1 1e748b25 89206a7f; git show each milestone test file with rg -c '^\\s*it\\('; git show 2c7bd664 -- tests/maps/map-seed.test.ts tests/maps/check-map-seeds.test.ts",
+    "rg -c each labeled footprint kind, radius and estimated flag; git diff c18778cf..HEAD -- test-strategy.md; git diff --exit-code f62925a1..HEAD -- scripts scenes src assets; rg prior review findings and Red/Green logs; rg test registration anti-patterns; git rev-parse HEAD; git status --short --untracked-files=no; ps",
+    "PROJECT_GATE_TIMEOUT_SECONDS=10800 MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role phase-acceptance --track map_variants_randomized_20261003 --phase \"Phase 2: Seeded generator core\" --baseline c18778cf951ad15c6c26e3fb2b828bbc38ae2461 --result-file measure/runs/map_variants_randomized_20261003/phase-acceptance-p2-89206a7f.json --log-file measure/runs/map_variants_randomized_20261003/phase-acceptance-p2-89206a7f.log (PASS)"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p2-89206a7f.json",
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p2-89206a7f.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "check-map-seeds.mjs:50-124 implements the planned rules; the malformed rejection-value finding remains for Phase 4."},
+    {"axis": "test_meaning", "score": 5, "evidence": "All 111 map tests pass, including the adversarial child process tests with exact report comparisons."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff contains only the six planned product files, five test files and two track records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent suite and type gates confirm the plan, with earlier Red mutation and baseline evidence reused."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The e1f640ab verdict matches the required placed list, U1 report control and passing 111-map-test gate."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The e1f640ab verdict matches the unchanged product, and check-map-seeds.mjs:175,227 confirms F6."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The three added tests in 89206a7f match the recorded surviving mutations and pass at audited HEAD."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The 24dc25ec findings match the fixes in f62925a1 and the later required guard and usage corrections."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The 24dc25ec boundary and inherited-entry findings match the corrected expressions at check-map-seeds.mjs:36,81."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The 264f869b guard and masking findings match the concrete test and strategy changes in 1e748b25."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The 264f869b remaining nonblocking F6 still matches the current rejection table comparison."}
+  ]
+}

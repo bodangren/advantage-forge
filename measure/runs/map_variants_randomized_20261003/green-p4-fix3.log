@@ -1,0 +1,69 @@
+Phase 4 fix round 3 Green: a fireplace is a room landmark.
+
+Baseline: role_base_sha 04e9f0a198b628dcd3158742788cf46a03eaffab (the Red head of this round).
+The committed Red change (a35dbb35, the two test files, and 04e9f0a1, the plan) sits inside
+phase_base_sha 9a48880ba2aaa704ec26270814bbb9b7efbd771e..04e9f0a1. No Red assertion changed
+here.
+
+Red command before the fix:
+  HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c
+  'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-sign-bounds.test.ts
+  tests/sign-language.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1'
+  -> exit 1, 4 failed | 15 passed (19). The failing pins: A-F11-1 (authored tavern banners,
+  expected [] to equal [{asset: banner, at: [-3,0,-3.4]}]), A-F11-2 (added pieces in the
+  fireplace footprint: banner@-3,0,-3.4), A-F11-3 (the fireplace room fixture adds the banner),
+  A-F11-7 (alchemy-lab banners: banner present). The guards A-F11-4, A-F11-5, and A-F11-6 pass.
+
+Fix: src/scene/sign-language.ts adds a set ROOM_LANDMARKS, which holds the names of LANDMARKS
+plus 'fireplace'. The room branch reads that set, so a room that holds a fireplace keeps the
+fireplace as its landmark and gets no banner. The road branch still reads LANDMARKS, so a road
+scene keeps its obelisk. The room-only set follows the orchestrator decision that a fireplace
+counts as a room landmark.
+
+The alternative, 'fireplace' inside the shared LANDMARKS, would also silence the obelisk of
+quest-hero-home (scenes/maps/quest-hero-home.ts), the one road scene that holds a fireplace.
+That scene keeps its signpost and its obelisk under the room-only change. No road scene changes.
+
+Affected scenes (a scan of every scene file, old rule beside new rule): 5 rooms lose their
+banner. tavern (scenes/tavern-interior.ts) loses the banner at [-3, 0, -3.4]. alchemy-lab,
+bakery, inn, and library lose their banner as well; alchemy-lab and library keep the wood-door
+at [0, 0, -3.85]. guild-hall and throne-room hold a fireplace but already carry a banner, so
+they do not change. The seeded tavern files take the slug 'tavern' and already hold a
+portal-frame, so they do not change.
+
+Gates:
+  red pins  timeout -k 30 300 node_modules/.bin/vitest run
+            tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts --exclude
+            "**/*.browser.test.ts" --maxWorkers=1 -> exit 0, 19 passed
+  unit      timeout -k 30 300 node_modules/.bin/vitest run tests/maps
+            tests/sign-language.test.ts tests/quest-world-hub.test.ts --exclude
+            "**/*.browser.test.ts" --maxWorkers=1 -> exit 0, 27 files, 347 tests
+  type      timeout -k 30 300 node_modules/.bin/tsc --noEmit -p tsconfig.json -> 53 errors,
+            0 owned (none names src/scene/sign-language.ts or the two Red test files)
+  A1        git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts
+            scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts
+            scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs
+            assets/rock-wall.ts -> exit 0
+  doctor    ./measure/doctor.sh --structural-only -> 2 known errors (the archive link and the
+            "in_progress track has no unchecked task" error)
+
+No render ran and no browser test ran, because no tracked shot shows these authored scenes.
+
+Cleanup: no dev server, browser, or test process remains.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+baseline_sha: 04e9f0a198b628dcd3158742788cf46a03eaffab
+role_base_sha: 04e9f0a198b628dcd3158742788cf46a03eaffab
+phase_base_sha: 9a48880ba2aaa704ec26270814bbb9b7efbd771e
+head_sha: 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0
+commits: 0cf2bed0 (the fix: src/scene/sign-language.ts adds the set ROOM_LANDMARKS and the room branch reads it), 2fff96c6 (plan.md alone: the Phase 4 fix round 3 Green task [x] with the commit SHA and the evidence), 5b21e4e1 (the regenerated measure/generated/status.md)
+tests_run: the targeted Red command on tests/maps/seeded-sign-bounds.test.ts and tests/sign-language.test.ts exits 0 after the fix (it exited 1 before it, with the pins A-F11-1, A-F11-2, A-F11-3, and A-F11-7 failing); the unit gate `vitest run tests/maps tests/sign-language.test.ts tests/quest-world-hub.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1` exits 0, 27 files, 347 tests; the type gate `tsc --noEmit -p tsconfig.json` reports 53 errors, 0 owned; the A1 guard `git diff --exit-code ae22b8e9` on the five authored maps, the three authored design scripts, and assets/rock-wall.ts exits 0; the doctor reports two known errors
+files_changed: src/scene/sign-language.ts; measure/tracks/map_variants_randomized_20261003/plan.md; measure/generated/status.md
+plan_updates: the Phase 4 fix round 3 Green task is now [x] with commit 0cf2bed0 on the task line and the evidence under it (the choice of a room-only landmark set and why, the five affected scenes and the unchanged road scene, the gates, the doctor state, and the log path); the closeout task keeps its [b] marker and deferred:closeout-steward; no Red test or fixture was edited
+known_failures: none. The doctor reports two known errors: the archive link measure/archive/chibi_sprouts_redesign_20261123/spec.md (a broken local link; this worktree has no out/) and "in_progress track has no unchecked task", because every task of the track is now [x] or [b]; the second error stays until the closeout steward archives the track, and the same error is recorded in measure/archive/game_2d_parity_20260928/plan.md and measure/archive/chibi_sprouts_cast_20261125/plan.md
+handoff: the immutable phase_base_sha is 9a48880ba2aaa704ec26270814bbb9b7efbd771e and the role_base_sha is 04e9f0a198b628dcd3158742788cf46a03eaffab; the final Green HEAD is 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0. Tasks flipped to [x]: the Phase 4 fix round 3 Green task (commit 0cf2bed0). Tasks flipped to [b]: none this round; the closeout task stays [b] with deferred:closeout-steward. New files for the audit scope: none; the change adds one set and one changed line in src/scene/sign-language.ts. The decision: 'fireplace' joins the room landmark set only, so the road branch keeps the obelisk; the alternative would change quest-hero-home, the one road scene that holds a fireplace, and it is unchanged here. The five rooms that lose their banner are tavern, alchemy-lab, bakery, inn, and library; guild-hall and throne-room hold a fireplace but already carry a banner. No render and no browser test ran, because no tracked shot shows these authored scenes. The look items F5 and F9 stay in the follow-up list.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,32 @@
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+baseline_sha: 29b636072f6f49db3452ae2955cb5144e86f3296
+role_base_sha: 29b636072f6f49db3452ae2955cb5144e86f3296
+head_sha: e04c0805
+commits:
+- 7ce9aa7c test(map-variants): fix1 Red isolation, engine, CLI pins
+- 43dccc09 test(map-variants): fix1 Red R10, exit, pool, labyrinth, dressing pins
+- d085cc99 test(map-variants): fix1 Red T1/T6/T8 strengthenings
+- e04c0805 test(map-variants): fix1 Red evidence, decisions D-R10..D-CLI, Green task open (plan.md only)
+tests:
+- tests/maps/sidecar-isolation.test.ts (5 failed / 1 passed: A-F1 mutations fail, control passes)
+- tests/maps/seeded-cli.test.ts (1 failed / 2 passed: exit 1 not 2)
+- tests/maps/overlap-rule.test.ts (7 failed / 3 passed: 2 checkRules pins + 5 scans)
+- tests/maps/exit-clearance.test.ts (3 failed / 4 passed: dungeon+tavern clearance, tavern marker)
+- tests/maps/cave-pool.test.ts (50 failed)
+- tests/maps/labyrinth-entrance.test.ts (2 failed)
+- tests/maps/tavern-dressing.test.ts (1 failed / 1 passed)
+- tests/maps/seeded-engine.test.ts (4 passed)
+- tests/maps/dungeon-seed.test.ts (16 passed), village/forest/cave/tavern-seed.test.ts (14 passed each)
+files:
+- measure/tracks/map_variants_randomized_20261003/plan.md (fix round 1 decisions D-R10..D-CLI, Red task [x] with sha + evidence, Green task open)
+per-file table: see tests lines above (UNIT gate, heavy-run, --maxWorkers=1)
+tsc: 54 error headers (53 baseline in untouched files, 1 named Red-state TS7016 on missing scripts/lib/seeded-map.d.mts in seeded-engine.test.ts)
+breakage_proof: isolated worktree (added detached at HEAD, restored clean, removed and pruned): MOVE_TOLERANCE_M 0.0005 fails only the A-F3 jitter control; exit/dressing/engine reruns identical
+failures: []
+notes: no src/scripts/scenes/assets edits; decisions recorded under Phase 3 as Fix round 1 decisions; D-REJ plan line amended; Green task stays [ ] (flipped to [~] in working tree only during the gate, then restored)
+gate: role-gate mid-red with RED_TEST_COMMAND = sidecar-isolation UNIT alone (exit 1)
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "2dafa701c799955e737fce3384edd9b6498dd15f",
+  "audited_head_sha": "2dafa701c799955e737fce3384edd9b6498dd15f",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "The square-table overlap is fixed. The regenerated taverns retain recognizable furniture and no drink vessels on the floor. The labyrinth gates and solid portal match the new decisions. No blocking finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Major] review-c: Phase 4 look item only. The tavern now has no bottles or mugs, which fixes the incorrect floor dressing. Its tables and bar remain empty (scenes/maps-seeded/tavern-1.ts:39-48,49-91). Review the room's ambience in the Phase 4 shots; do not add unsupported tabletop pieces.",
+    "F9 [Major] review-c: Phase 4 look item only. The 2.4 m rune-lit dungeon gate at scripts/design-tavern-seeded.mjs:41 remains a recognizable exit but contrasts with the 1.5 m plaster wall kit (assets/portal-frame.ts:4-19; assets/plaster-wall.ts:7-9). Check its scale and style in the shots."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 2dafa701c799955e737fce3384edd9b6498dd15f before and after inspection. The role started at this HEAD.",
+    "The exact phase diff retains the five generator contracts, shared engine, declarations and fifteen seed pairs. Review C remains applicable per test-strategy.md:344.",
+    "F8 closed: scenes/maps-seeded/tavern-1.ts:47-48 now places the square tables at (4.89,2.3) and (3.34,3.14), 1.76 m apart instead of 0.67 m. Their 0.95 m tops cannot intersect at this separation. scripts/lib/map-seed.mjs:128-145 and scripts/lib/seeded-map.mjs:79-87 now include the 0.48 m table radius in R10.",
+    "The read-only furniture comparison found no major-furniture pair below summed curated radii in tavern-1 or tavern-2. Tavern-3 has a round-table and square-table pair at 0.997 m (lines 46,48), approximately the sum of their top half-widths. Its bench/table pair is near, but their tops are at different heights. Neither establishes a visibly broken intersection like F8. Phase 4 can check these close placements in the shots.",
+    "Village-3.ts:199-203 retains the minimum cottage center separation of 3.18 m. Village-1 and village-2 retain five cottages each and their sand lanes. No recurrence of the previously intersecting cottage pair was found.",
+    "All three taverns contain 24 wood-floor tiles, a hearth, a counter, five round tables, two square tables, 24 stools, six chairs, two benches, and storage props. This reads as a tavern from its placement data. The lack of tabletop dressing is a look preference, retained as F5.",
+    "F5 floor-dressing defect closed: scripts/design-tavern-seeded.mjs:53-69 no longer places bottles or mugs. All three committed tavern maps have zero drink vessels. tests/maps/tavern-dressing.test.ts:24-38 checks the new contract across 50 seeds.",
+    "F6 remains closed: all three labyrinth maps at lines 185-189 contain the portal and gate frames at (2,9) and (6,9). All sidecars retain focal (0,0) on the path. scripts/design-labyrinth-seeded.mjs opens the +Z wall and clears the four sides of the portal cell.",
+    "footprints.json:365-369 classifies the portal as prop again. scripts/lib/map-seed.mjs:163-172 makes the goal exception only in the R7 focal-cell check; R1, R3 and R10 still see the portal. The generator now enforces exit clearance at scripts/lib/seeded-map.mjs:257-267,281-288.",
+    "The grove seeds retain their fixed central tree, altar and obelisk, with 187, 188 and 190 pieces and differing tree and crystal positions. The three cave seed pairs are unchanged and each retains four edge-linked water tiles.",
+    "All fifteen seed files retain the correct header, seed export and sidecar seed. F2, F3, F4 and F7 remain closed; their fixes were not removed by this delta.",
+    "plan.md:474-529 records the second-round decisions, failures and Green verification. green-p3-fix2.log records 285 passing map tests across 23 files, five passing 50-seed checks, and zero owned type errors. This role ran no tests or renders.",
+    "Round 3: no new blocking wrong result was identified. The two existing visual items stay with Phase 4; no additional fix round is requested.",
+    "The supplied role gate reports PASS. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status b40680ecdad9627e0aa354323f4d65c6d91bb4ae..HEAD",
+    "git diff --stat 89206a7f7df63287676d1b9353d25a3610d8c076..HEAD",
+    "git diff b40680ecdad9627e0aa354323f4d65c6d91bb4ae..HEAD -- scripts/lib/map-seed.mjs scripts/lib/seeded-map.mjs scripts/design-labyrinth-seeded.mjs scripts/design-tavern-seeded.mjs scripts/build-footprints.mjs",
+    "python3 -B read-only extraction of all fifteen committed placement lists and sidecars, including cottage and table separations.",
+    "python3 -B read-only comparison of major-furniture center separations and curated radii in the three tavern seeds.",
+    "Read exact placement lines, footprint entries, rule and engine lines, plan decisions and green-p3-fix2.log.",
+    "measure_interphase_checks.py role-gate --role review-c (PASS); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-2dafa701.json", "measure/runs/map_variants_randomized_20261003/review-c-2dafa701.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Tavern-1.ts:47-48 now separates the original overlapping square tables, and the generator includes them in R10."},
+    {"axis": "test_meaning", "score": 4, "evidence": "plan.md:491-529 records the failing square-table pin and the 285 passing map tests after the fix."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff contains the rule, generator, seed, test and plan changes for the routed findings."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The committed coordinates establish the repaired separation; visual assessment stays with the Phase 4 shots."}
+  ]
+}

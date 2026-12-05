@@ -1,0 +1,20 @@
+Initial HEAD confirmed: 202453b04be172dac1c3f307b6994f9e29634647. Audit in progress.
+Read the spec, plan, strategy, earlier review C result, and exact user-facing diff. PROJECT_DEV_URL is unset. The audit will serve hamlet.html with the project Vite config and no watcher.
+The viewer offers Map, Top and South camera controls, not a cutaway control. The available GLBs cover the two variant maps. The authored cave gives a default-color rock-wall control with six unbuilt assets. The missing-seed route uses labyrinth-1.
+Heavy-run browser harness exit 0. Eight routes reached ready. Both variant maps had zero page errors, console errors or failed responses at both sizes. The control cave had six 404 responses for unbuilt GLBs, but no uncaught page error. The visible rock walls remained grey. Both missing-seed routes reported the correct explicit status and did not display the authored labyrinth.
+Read all twelve new screenshots, four prior before/after shots and accessibility evidence. The red walls keep contours and shadows. No other piece shows a tint change. The HUD fits both viewport widths. The existing narrow-view camera crops map edges. Tab and Enter activate Top, and clicking Map returns to Map. The new missing-seed status has no live-region semantics (Nit).
+HEAD after browser run: 202453b04be172dac1c3f307b6994f9e29634647. No product edit in git status. The parallel adversarial role has test and plan edits in progress. The harness closed its browser and server.
+Role gate: PASS with the actual URL. HEAD after the gate: 202453b04be172dac1c3f307b6994f9e29634647.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 1: Variants
+commits: none
+tests_run: heavy-run Chromium harness, 8 route loads at 1280x720 and 390x844 (pass); screenshot and accessibility review (pass); role gate (pass)
+files_changed: audit JSON, log, browser harness and evidence under measure/runs/map_variants_randomized_20261003/
+plan_updates: none
+known_failures: none blocking; control cave has six unbuilt GLBs; one accessibility Nit
+handoff: The variant and missing-seed UX passes. F1 is a nonblocking status semantics recommendation. No viewer cutaway control exists.
+END_MEASURE_AGENT_RESULT

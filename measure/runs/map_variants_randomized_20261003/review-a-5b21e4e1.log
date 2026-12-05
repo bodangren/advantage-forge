@@ -1,0 +1,29 @@
+review-a re-review, Phase 4 fix round 3, map_variants_randomized_20261003
+audited_head_sha 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0 (= HEAD before and after this run)
+phase_base_sha cd9e03dd3b5fa38d1572625aad662de3272619f3
+
+F11 is closed. The authored tavern added set is now empty. The pre-fix function at 04e9f0a1
+adds banner@[-3,0,-3.4]. Exactly five scenes change: tavern, alchemy-lab, bakery, inn and
+library. guild-hall and throne-room already carry banners, so they do not change. The road
+scene quest-hero-home does not change.
+
+The new rows fail before 0cf2bed0: red-p4-fix3.log records 4 failed | 15 passed of 19, with
+A-F11-1, A-F11-2, A-F11-3 and A-F11-7 failing. At HEAD the unit gate passes 27 files and 347
+tests. A1 exits 0.
+
+Three new record Nits (F13, F14, F15) go to tech-debt. F7, F9, F10 and F12 stay open.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: none (audit only; reviewed a35dbb35, 04e9f0a1, 0cf2bed0, 2fff96c6, 5b21e4e1)
+tests_run: vitest run tests/maps tests/sign-language.test.ts tests/quest-world-hub.test.ts (--exclude **/*.browser.test.ts, --maxWorkers=1) -> exit 0, 27 files, 347 tests; A1 guard exit 0; git diff --check exit 0
+files_changed: measure/runs/map_variants_randomized_20261003/review-a-5b21e4e1.json; measure/runs/map_variants_randomized_20261003/review-a-5b21e4e1.log
+plan_updates: none (audit only)
+known_failures: none blocking; F7, F9, F10 and F12 stay open as nonblocking, plus new nonblocking Nits F13, F14 and F15
+handoff: F11 is closed. The fix removes the room banner from the five fireplace rooms and leaves the road branch alone. The two-file Red command fails before 0cf2bed0 and passes after, and the unit gate matches the plan. Three new record findings are late: F13 claims no tracked shot shows the authored scenes, but docs/map-mockups holds inn-3q.png and five more; F14 claims a road scene keeps its obelisk, but the obelisk push is unreachable because LANDMARKS holds signpost; F15 names guild-hall and throne-room as affected, but they already carry banners and do not change. Route F13 to F15 to measure/tech-debt.md. The previous Major F7 (map-review-page.mjs:72 writes rejected.json on every --reject) and the Nits F9, F10 and F12 are still open. No product file beyond src/scene/sign-language.ts changed in this round.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS

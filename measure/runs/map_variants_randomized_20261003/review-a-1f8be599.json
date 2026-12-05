@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "2dafa701c799955e737fce3384edd9b6498dd15f",
+  "audited_head_sha": "1f8be5998e52ba30f12ea053b6b13ff6e40c7e16",
+  "status": "pass",
+  "summary": "F3 is closed. Both-side movement fractions are correctly normalized. An independent scan of all 1,225 tavern seed pairs confirms the minimum movement is 35 percent. All 290 map tests pass, with no regression in the prior rule or fixed-placement checks.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD equals 1f8be5998e52ba30f12ea053b6b13ff6e40c7e16 at entry and after all checks. The exact phase base remains 89206a7f7df63287676d1b9353d25a3610d8c076. The final remediation diff 2dafa701..1f8be599 contains 11 files and four commits: five test files, the tavern generator, three tavern seed files, and two track records. No unrelated tracked changes remain.",
+    "F3 withdrawn: all five T1 test helpers retain the order-independent maximum matching and now compute (a.length - matched) / a.length and (b.length - matched) / b.length separately. Both sides must reach 0.25. The fractions cannot exceed 1, and the deletion control gives 0.25 and 0 rather than double-counting. The 25 percent and 24 percent controls, reorder and jitter controls pass. The Red log records the old formula failing the 24 percent proof and the original tavern pair failing with the corrected formula.",
+    "The tavern generator places 20 stools on distinct integer XZ positions (design-tavern-seeded.mjs:60-74). It selects candidates near a table or the bar and still uses Layout.fits. All 52 independently generated tavern layouts have 20 distinct integer stool positions, no bottle or mug, 82 pieces, and every fixed placement. No authored file changes.",
+    "Independent general maximum matching, with same-asset distance strictly below 1 m, gives both-side fractions for all committed review pairs (1,2), (1,3), (2,3). Dungeon: 0.844/0.938/0.906; village: 0.929/0.929/0.893; forest: 0.581/0.581/0.548; cave: 0.833/0.833/0.667; tavern: 0.600/0.550/0.700. Both sides are equal in each of these pairs. Every pair meets the actual 25 percent criterion.",
+    "The independent tavern scan checks all 1,225 distinct pairs of seeds 1-50. Maximum matching agrees with exact shared integer position counts on every pair. The minimum fraction is 0.350 for seeds 15 and 50. The consecutive-pair minimum is 0.450. These results exactly confirm the Green scan and plan claims.",
+    "Independent in-memory verification generates seeds 0, 1-50 and UINT32_MAX for each of the five types (260 layouts). Every layout passes checkRules, fixedViolations, and loaded/generated equality for seeds 1-50. This includes all 15 committed seed pairs. Count ranges are dungeon 219, village 282, forest 187-195, cave 188, tavern 82. Minimum exit clearances: dungeon 1.236 m, village and forest no walls, cave 0.601 m, tavern 2 m. No regression in F11-F14.",
+    "All 23 map tests ran in separate one-file heavy-run invocations: dungeon 19, village/forest/cave/tavern 17 each, portal-solid 5, overlap-rule 12, exit-clearance 7, labyrinth-entrance 2, tavern-dressing 2, seeded-engine 5, sidecar-isolation 6, seeded-cli 3, cave-pool 50, check-map-seeds 41, map-seed 14, move-fixed 12, footprints-schema 6, instanced-variant 8, place-variant 18, portrait-mask 1, rock-wall-variant 3, seeded-route 8. Total 290; all exit 0. No full suite ran.",
+    "Independent tsc reports 53 baseline error headers and none in owned files. A1 and git diff --check exit 0. The five stored CLI reports have exact seed count 50, checked seeds 1-50, skipped [], and failures []. The independent in-memory scan confirms the layout and fixed claims without overwriting those reports.",
+    "The metadata escalation key has a nonempty reason for the authorized third remediation. The plan has the exact Late finding A-F3: one-fix-round record and lists the normalized both-side criterion and verified scan. The Red and Green logs match the plan and commit scope. Green changes no Red test.",
+    "The previously resolved Phase 3 findings remain closed. F16-F19 remain documented nonblocking debt from the prior audit, with no new wrong result found. No framework orchestration script, framework contract test, or registry changes. The graph database remains absent; the changed guard and generator have no new product callers. build-graph checkpoint: no-report-warranted.",
+    "The requested role gate returns PASS: review-a gate passed. HEAD remains 1f8be5998e52ba30f12ea053b6b13ff6e40c7e16 after the gate; tracked status is clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --stat 2dafa701..1f8be599; git diff 2dafa701..1f8be599 -- scripts/design-tavern-seeded.mjs tests/maps/tavern-seed.test.ts measure/tracks/map_variants_randomized_20261003/plan.md measure/tracks/map_variants_randomized_20261003/metadata.json",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c: timeout -k 30 600 node --input-type=module -e (260 generated-layout checks, both-side maximum matching and exact stool-grid comparison over all 1225 tavern pairs)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\" (23 individual file runs, counts in evidence)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\"",
+    "git diff --check 89206a7f..1f8be599; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 3: Map types\" --baseline 89206a7f7df63287676d1b9353d25a3610d8c076 --result-file measure/runs/map_variants_randomized_20261003/review-a-1f8be599.json --log-file measure/runs/map_variants_randomized_20261003/review-a-1f8be599.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-1f8be599.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-1f8be599.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 260 independent layout checks pass, and all 1225 tavern pairs exceed the 25 percent movement criterion."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The corrected T1 controls reject the old 24 percent false pass and the Red log proves the original tavern pair fails."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The 11-file final remediation contains only the agreed T1, tavern generator, seed and escalation changes."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Twenty-three independent unit runs and an exact all-pairs scan confirm the Green numbers."}
+  ]
+}

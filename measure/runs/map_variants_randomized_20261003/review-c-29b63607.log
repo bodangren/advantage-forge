@@ -1,0 +1,22 @@
+HEAD matches 29b636072f6f49db3452ae2955cb5144e86f3296 before and after inspection.
+Read all fifteen map and sidecar pairs. Generator names and signatures match. No tests or renders ran.
+F1 [Blocker] village-3.ts:199,203 and tavern-3.ts:45-46: solid structures and tabletops intersect. Shared placement clearance at seeded-map.mjs:76 permits this.
+F2 [Blocker] seeded-map.mjs:273-278: invalid seed exits 1 instead of 2.
+F3 [Major] cave-1 and cave-3 have no pool; cave-2 has one water tile with a grass stepping-stone tile on top.
+F4 [Major] tavern exit is not a recognizable exit.
+F5 [Major] tavern tables lack dressing; all bottles stand on the floor.
+F6 [Major] labyrinth lacks a visible entrance and its guaranteed route does not target the portal.
+F7 [Major] generate returns shared mutable sidecar fields.
+Role gate: FAIL (audit verdict fail; F1 and F2). HEAD after gate matches 29b636072f6f49db3452ae2955cb5144e86f3296.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+commits: none
+tests_run: none (static contract and placement review only, as assigned)
+files_changed: measure/runs/map_variants_randomized_20261003/review-c-29b63607.json and .log
+plan_updates: none
+known_failures: F1 intersecting solid objects; F2 generator CLI exit; F3 to F7 nonblocking findings
+handoff: Green owns F1 and F2. Route F3 to F7 as nonblocking improvements, and verify appearance in Phase 4.
+END_MEASURE_AGENT_RESULT

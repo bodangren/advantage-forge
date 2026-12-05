@@ -1,0 +1,84 @@
+{
+  "viewport": "1280x720",
+  "name": "crystal-cave",
+  "url": "http://127.0.0.1:5199/hamlet.html?scene=crystal-cave",
+  "initialStatus": "",
+  "state": {
+    "status": "216 pieces.",
+    "seeded": null,
+    "missing": [],
+    "instanced": {
+      "staticPieces": 216,
+      "separatePieces": 0,
+      "instancedMeshes": 49,
+      "looks": 17
+    },
+    "stats": {
+      "calls": 96,
+      "triangles": 1360328,
+      "pixelRatio": 1,
+      "shadowMap": 4096
+    },
+    "scrollWidth": 1280,
+    "width": 1280,
+    "statusRect": {
+      "x": 12,
+      "y": 52.390625,
+      "width": 173.6875,
+      "height": 31.59375,
+      "top": 52.390625,
+      "right": 185.6875,
+      "bottom": 83.984375,
+      "left": 12
+    },
+    "buttons": [
+      {
+        "text": "Map",
+        "rect": {
+          "x": 1086.421875,
+          "y": 12,
+          "width": 55.171875,
+          "height": 29.59375,
+          "top": 12,
+          "right": 1141.59375,
+          "bottom": 41.59375,
+          "left": 1086.421875
+        }
+      },
+      {
+        "text": "Top",
+        "rect": {
+          "x": 1147.59375,
+          "y": 12,
+          "width": 49.890625,
+          "height": 29.59375,
+          "top": 12,
+          "right": 1197.484375,
+          "bottom": 41.59375,
+          "left": 1147.59375
+        }
+      },
+      {
+        "text": "South",
+        "rect": {
+          "x": 1203.484375,
+          "y": 12,
+          "width": 64.515625,
+          "height": 29.59375,
+          "top": 12,
+          "right": 1268,
+          "bottom": 41.59375,
+          "left": 1203.484375
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "first": "Map",
+    "second": "Top",
+    "restored": "Map"
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedResponses": []
+}

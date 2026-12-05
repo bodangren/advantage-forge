@@ -1,0 +1,50 @@
+Review C, Phase 4: Review and close, track map_variants_randomized_20261003.
+Audited HEAD 9a48880ba2aaa704ec26270814bbb9b7efbd771e; phase base cd9e03dd3b5fa38d1572625aad662de3272619f3.
+git rev-parse HEAD matched before and after the inspection.
+
+Scope. The phase diff from the previous Review C head f690cee1 adds the Phase 4 fix
+round 2: one line in src/scene/sign-language.ts, tests/maps/seeded-sign-bounds.test.ts,
+the 9 re-rendered seeded tavern shots, and the plan and generated facts. I read all nine
+tavern PNGs with the Read tool. I re-checked the page findings and the recorded debt.
+I ran the unit gate and the role gate.
+
+Result of the look review.
+- Seeded-tavern-{1,2,3}-{3q,top,side}.png: the road signpost at [0,0,6] is gone in every
+  shot. Nothing new is wrong. The room, bar, hearth, barrels, crates, tables, and stools
+  read as before.
+- The portal-frame base still crosses the north floor edge (recorded F2).
+- The tavern tables are still bare (recorded F3).
+- The seed 3 stool and barrel touch without piercing (recorded F4).
+- The authored tavern side effect is intended: the road signpost and the obelisk at
+  [-4,0,-4] go, and a banner appears at [-3,0,-3.4]. plan.md:887-893 records it.
+
+Why F1 is closed. src/scene/sign-language.ts:15 lists 'tavern' in ROOMS, and the room
+branch adds nothing for a seeded tavern because plaster-wall-door satisfies DOORS and
+portal-frame satisfies LANDMARKS. src/scene/main.ts:80 passes seededRoute.slug as the
+scene name, so a seeded tavern route takes the fixed branch. tests/maps/seeded-sign-bounds.test.ts
+pins the bounds for every seeded slug and seed, the tavern room row, and an authored
+road-map guard.
+
+Page and debt.
+- docs/map-review.html: 109 cards, 15 seeded, and all 45 seeded image paths exist.
+- F5 stays open: the page shows no reject-file, CLI, or rebuild instruction; the only
+  record is the header comment at scripts/map-review-page.mjs:1-11.
+- F6 stays open: scripts/map-review-page.mjs:216 clears the grid and rebuilds it, and
+  the file holds no focus restore.
+- F2, F3, and F4 stay recorded at plan.md:769-771, 783-784, and 785-786.
+
+Gates. heavy wrapper vitest run tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts
+exit 0, 2 files, 13 tests. The role gate reports PASS.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: 9a48880b audited; 3e75ce15 fix; 3d2416ce shots; 7572ec41 test
+tests_run: heavy wrapper vitest seeded-sign-bounds.test.ts and sign-language.test.ts, exit 0, 13 passed
+files_changed: measure/runs/map_variants_randomized_20261003/review-c-9a48880b.json, measure/runs/map_variants_randomized_20261003/review-c-9a48880b.log
+plan_updates: none; this audit writes only its result artifacts
+known_failures: none blocking; F2 portal-frame overhang, F3 bare tables, F4 stool and barrel contact are recorded debt; F5 no page instruction and F6 no focus restore stay open nonblocking
+handoff: The Phase 4 gate can pass. The orchestrator may route F5 and F6 as follow-ups if the review page must be self-service; F2, F3, and F4 remain in the follow-up list. Proceed to closeout.
+END_MEASURE_AGENT_RESULT

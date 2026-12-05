@@ -1,0 +1,18 @@
+Provisional: acceptance audit in progress. Initial HEAD matches 89206a7f7df63287676d1b9353d25a3610d8c076.
+Prerequisites pass at the reviewed HEAD and the permitted test-only commit. Units: exit 0, 9 files, 111 tests. Review B and UX do not apply to this phase.
+Type gate: exit 2, 53 existing errors, zero owned. A1 and git diff --check pass. U1 checks exit 2 in a temporary script copy for no arguments and bad seeds. Reuse parts (a) and (b). Part (c) includes the new tests and their imports, so rerun it.
+Part (c): exit 1, 1097 passed, 55 failed, 28 skipped; 23 failed files. All 55 failed test names appear in the prior 57 failures. No map test failed. No test process remains.
+The historical test counts 83, 106 and 108 match the commit test counts and logs. The current map suite has 111 passed. The six product paths, Red corrections, both fix rounds and Phase 3 call sites in the plan match the source and test evidence. F6 remains a nonblocking Phase 4 item. The closeout generate check is outside the supplied command classes.
+Role gate: PASS: phase-acceptance gate passed. Final HEAD 89206a7f7df63287676d1b9353d25a3610d8c076, tracked status clean.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 2: Seeded generator core
+commits: none
+tests_run: maps 111 passed; CLI U0/U1 exit assertions pass; tsc 53 baseline errors, zero owned; A1 pass; project suite a/b reused, c 1097 passed, 55 prior failures, 28 skipped
+files_changed: phase-acceptance-p2-89206a7f.json and .log only
+plan_updates: none
+known_failures: 53 existing type errors and 55 existing suite failures; Review C F6 nonblocking
+handoff: Accept HEAD 89206a7f. Review B and UX not applicable. Run the closeout generate check; Phase 3 owns the real dungeon U1 and F9 cases; Phase 4 owns F6.
+END_MEASURE_AGENT_RESULT

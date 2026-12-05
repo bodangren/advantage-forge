@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 2: Seeded generator core",
+  "baseline_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "phase_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "role_base_sha": "e1f640ab13498403b68612ab4334e4d7c2053a10",
+  "audited_head_sha": "e1f640ab13498403b68612ab4334e4d7c2053a10",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "The prior review verdict remains valid. The product files have no change. The delta strengthens CLI and report tests and aligns the Phase 3 guard contract.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Major] review-c: scripts/check-map-seeds.mjs:175,227 validates rejection values with parseSeed, which accepts canonical strings, but the skip comparison requires numbers. A malformed rejection table with a string seed passes validation and does not skip that seed. Reject non-number values to match the numeric table contract (strategy G2), or normalize consistently. The Phase 4 writer supplies numbers, so valid rejection data is unaffected."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches e1f640ab13498403b68612ab4334e4d7c2053a10 before and after inspection.",
+    "git diff --stat 264f869b..e1f640ab -- scripts src scenes assets is empty. The full delta names only three test files, plan.md and test-strategy.md.",
+    "The exact phase diff still includes the six product files assessed by Review C. test-strategy.md:344 still assigns the API and CLI contracts to this role.",
+    "review-c-264f869b.json binds the earlier pass and closure of F1 to F5 to the unchanged product files. F6 is carried forward without a change in severity.",
+    "The test delta at tests/maps/check-map-seeds.test.ts:386-390,518-560 verifies full coordinates, exact usage text and the report location in a valid fixture invocation.",
+    "test-strategy.md T4 and the five Phase 3 Red plan tasks now require the placed list for fixedViolations. No checker API changes.",
+    "The Phase 2 fix round 2 Red plan evidence records 108 passing map tests and zero owned type errors. This role ran no tests.",
+    "The supplied role gate reports PASS. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --stat 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9..e1f640ab13498403b68612ab4334e4d7c2053a10 -- scripts src scenes assets (empty)",
+    "git diff --name-status 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9..HEAD",
+    "git diff --name-status c18778cf951ad15c6c26e3fb2b828bbc38ae2461..HEAD",
+    "git log -2 --oneline",
+    "git diff 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9..HEAD -- tests/maps/check-map-seeds.test.ts measure/tracks/map_variants_randomized_20261003/plan.md",
+    "git diff 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9..HEAD -- measure/tracks/map_variants_randomized_20261003/test-strategy.md",
+    "measure_interphase_checks.py role-gate --role review-c (PASS); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-e1f640ab.json", "measure/runs/map_variants_randomized_20261003/review-c-e1f640ab.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The empty product diff preserves the previous verdict, including the malformed rejection-value gap at check-map-seeds.mjs:175,227."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/maps/check-map-seeds.test.ts:518-560 adds exact CLI text and a fixture report control."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta contains only three related test files and two track records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The empty product diff and the plan record of 108 passing tests support this delta refresh."}
+  ]
+}

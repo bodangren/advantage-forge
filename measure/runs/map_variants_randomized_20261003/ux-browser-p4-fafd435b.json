@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+  "audited_head_sha": "fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+  "status": "pass",
+  "summary": "The owner-facing review page works in real Chromium at 1280x800 and 390x844. It shows 109 cards, 15 of them seeded, and each seeded card shows Seed N and three views. All 45 seeded PNGs return HTTP 200 and draw. Filter, Accept, Reject seed, Note, Export JSON and Copy TSV work by keyboard and by pointer. Reject seed downloads one file with {slug, seed}; a repeat click is a no-op. The page makes no remote request and reports no console error. The two recorded items are confirmed: F5, the page gives no next step for a rejection, and F6, focus falls to the body after a decision. One new nonblocking Nit records the accessible names of the shared page chrome. No blocking defect appeared.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Major] ux-browser-review: the review page gives no next step after Reject seed. The header holds the title, the count, the filter, Export JSON and Copy TSV only. A Reject seed click downloads reject-<slug>-<seed>.json and turns the card red. At 1280x800 the click wrote reject-cave-2.json with {slug: cave, seed: 2}. After a reload the red mark is gone, because the page keeps a mark only while scenes/maps-seeded/rejected.json names that seed (scripts/map-review-page.mjs:207-210). The page tells the reviewer neither how to write rejected.json nor how to rebuild the page. Rationale: this confirms the recorded Review C F5 with browser evidence; Accept and the export still work, so the phase is not blocked.",
+    "F6 [Nit] ux-browser-review: focus falls to the document body after each decision. Enter on Accept at seeded-cave-1 left document.activeElement on BODY at 1280x800, and Enter on Accept at seeded-village-2 did the same at 390x844. Enter on Reject seed at seeded-labyrinth-3 also left BODY, because the page rebuilds the whole grid on a decision (scripts/map-review-page.mjs:215). The count line is a plain span with no live-region role, so the change is also silent to a screen reader. A keyboard user loses the place in a 109-card grid. Rationale: this confirms the recorded Review C F6; the page works with a mouse and with the keyboard, so this is polish.",
+    "UX-P4-1 [Nit] ux-browser-review: the shared review chrome lacks accessible names and announcements on the cards the phase adds. The accessible tree shows `combobox:` with its six options and no name, because the filter holds no label element and no aria-label. The count line has no live-region role. Every card names its small top view `top view`, so the name repeats 109 times. The zoom overlay has no dialog role, no Escape handler (Escape left display:flex) and no focusable trigger: a seeded card holds the three control nodes only (BUTTON.a, BUTTON.r, INPUT.note), so the three views zoom by pointer only. Rationale: the phase builds the seeded cards with this chrome, so the finding covers them; each item is cosmetic or assistive and none blocks the owner review."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned fafd435bd830e119d5ee538535c6b0d9bbc4ff3c before the browser work and again after it. The audited HEAD is current. git status --porcelain holds only untracked files under measure/runs/ at both points, so no product, test, script or plan file changed.",
+    "Read spec.md, plan.md (Phase 4 and the closeout), test-strategy.md, Review C 5b21e4e1, and the exact page diff cd9e03dd..HEAD. The diff touches docs/map-review.html and scripts/map-review-page.mjs, adds the 45 seeded shots, and changes src/scene/sign-language.ts for fix round 3; the following Red commit fafd435b adds tests only.",
+    "Served the worktree with python3 -m http.server 5199 --bind 127.0.0.1 and opened http://127.0.0.1:5199/docs/map-review.html in Playwright headless Chromium (playwright 1.65.1) through heavy-run. Two runs exited 0. The first run stopped on a harness bug in the zoom step and was rerun whole after the fix; no product file was touched by a run.",
+    "The page shows 109 cards and the count line reads 109 shown, 0 accepted, 0 rejected, 109 undecided. The 15 seeded cards are seeded-<slug>-<seed> for labyrinth, village, grove, cave and tavern at seeds 1 to 3. Each shows a meta line of the form `Seed 1 · cave`, the buttons Accept and Reject seed, and a Note box.",
+    "Every seeded card holds three images: <id>-3q.png, <id>-top.png and <id>-side.png. All 45 exist, answered HTTP 200 in a direct request, and drew at 1500x950 with naturalWidth above 0. No broken image and no 4xx or 5xx response appeared in either viewport run.",
+    "At 1280x800 the run logged 746 requests, all to http://127.0.0.1:5199, with 328 unique paths. Non-local requests are an empty list. Console errors, page errors, failed requests and bad responses are all empty lists at both sizes.",
+    "Keyboard order from the body is the filter, Export JSON, Copy TSV, then Accept, Reject and Note of the first card. ArrowDown on the focused filter changed the value to undecided, accept and reject, and re-rendered the grid each time. Enter on Export JSON downloaded map-review.json with 109 rows, 15 of them seeded. Enter on Copy TSV copied 109 tab-separated lines, and navigator.clipboard.readText returned the same text; a pointer click did the same in one call.",
+    "A pointer click on Accept at seeded-cave-1 gave the card class `card accept` and the count 1 accepted; a second click cleared it. Enter on the focused Accept button did the same. Typing a note and tabbing away stored {d: accept, n: cave 1 has a wide junction}, and a pointer click plus a click on the heading stored the note as well. Reload kept the accept mark and the note.",
+    "A pointer click on Reject seed at seeded-cave-2 produced one download, reject-cave-2.json with {slug: cave, seed: 2}. A second click produced no download in 1200 ms and left the stored mark at reject. Enter on the focused Reject seed button at seeded-labyrinth-3 produced reject-labyrinth-3.json with {slug: labyrinth, seed: 3}. The mobile run repeated the check at seeded-grove-2 with the payload {slug: grove, seed: 2} and the same no-op.",
+    "After a reload the two reject marks were empty, because rejected.json is unchanged on disk and scripts/map-review-page.mjs:207-210 drops a mark that the file does not list. The accept mark and both notes survived. This is the F5 loop gap in browser evidence, not a lost save.",
+    "The filter Rejected shows 0 shown over an empty grid before any decision, and the count line says 0 shown. The empty area holds no message, but the count states the result, so the screen is not ambiguous. The filter counts after the decisions were undecided 108, accept 1, reject 0.",
+    "At 390x844 the document scrollWidth equals the 390 px viewport, so no horizontal scroll appears. The header is 181 px tall and wraps to three rows. The filter sits at x 16 to 249, Export JSON at 259 to 367 and Copy TSV at 16 to 103 on the next row, all inside the viewport. A seeded card is 358 px wide, its control row 332 px wide, and all 45 seeded images drew again.",
+    "The seeded cards sit after the 94 authored cards, and the filter holds no seeded option. Each card names its seed in the meta line, so the seeded group is findable by scroll. This is a discoverability observation, not a finding, because spec.md D8 asks only that a seed show on the page.",
+    "F5 is confirmed: no instruction for the reject file, the CLI or a rebuild appears on the page (read of docs/map-review.html and scripts/map-review-page.mjs:1-13, plus the pointer and keyboard reject runs). F6 is confirmed: focusAfter is BODY after Accept at both sizes and after Reject seed (recorded in the 1280x800 and 390x844 interaction files).",
+    "Visual review of the screenshots: the sticky header keeps the title, count and controls in view; the two-column grid at 1280 and the one-column grid at 390 keep clear spacing; a seeded card shows the 3q view large with the top and side views stacked beside it; the accept state (green border, filled Accept) and the reject state (red border, filled Reject seed) are distinct; the note focus ring is visible.",
+    "The side view reads as a thin band at card size, because the 1500x950 shot holds a low, wide map. The zoom overlay shows the full shot. This is a presentation note, not a defect: plan.md D18 asks for the three views and they are present.",
+    "Limit: the live seeded 3D route ?map=seeded/<slug>-<seed> needs WebGL and the owner's desktop session, which this run does not have. The audit did not open it. The 45 committed shots are its visual evidence, and Review C read them.",
+    "Limit: the audit did not rebuild docs/map-review.html, because a rebuild writes a product file. It read the committed page beside the generator template and found the same render code, data shape and reject branch. Review C checked the 109 cards and 15 seeded cards against the builder.",
+    "Teardown: the static server is stopped, port 5199 is free, and no Playwright browser from this audit remains. The chrome-headless-shell processes that remain belong to a vitest browser run of another session (parent 2515008)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain (before and after the browser work)",
+    "git diff --stat cd9e03dd..HEAD; git diff cd9e03dd -- docs/map-review.html",
+    "python3 -m http.server 5199 --bind 127.0.0.1 (worktree root; stopped at the end)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b.mjs' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b-controls.mjs' (exit 0)",
+    "ss -ltnp | grep 5199 (none after teardown); pgrep chrome-headless-shell (only another session's vitest browser)",
+    "PROJECT_DEV_URL=http://127.0.0.1:5199/docs/map-review.html python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role ux-browser-review --track map_variants_randomized_20261003 --phase 'Phase 4: Review and close' --baseline cd9e03dd3b5fa38d1572625aad662de3272619f3 --result-file measure/runs/map_variants_randomized_20261003/ux-browser-p4-fafd435b.json --log-file measure/runs/map_variants_randomized_20261003/ux-browser-p4-fafd435b.log (PASS)"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/ux-browser-p4-fafd435b.json",
+    "measure/runs/map_variants_randomized_20261003/ux-browser-p4-fafd435b.log",
+    "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b.mjs",
+    "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b-controls.mjs",
+    "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-top.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-seeded-labyrinth-1.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-seeded-tavern-3.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-seeded-cave-2-rejected.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-accepted.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-filter-rejected-empty.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-filter-rejected-2.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-tab-focus.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-keyboard-filter-rejected.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-zoom-open.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-zoom-closed.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-top.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-seeded-labyrinth-1.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-seeded-tavern-3.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-accepted.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-seeded-grove-2-rejected.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-header.aria.yml",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-seeded-labyrinth-1.aria.yml",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-header.aria.yml",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-seeded-labyrinth-1.aria.yml"
+    ],
+    "interactions": [
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/1280x800-interaction-keyboard-pointer.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/390x844-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/run-summary.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/download-reject-cave-2.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/download-reject-labyrinth-3.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/download-reject-grove-2.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/download-export-map-review.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/download-export-map-review-after.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/download-export-pointer.json"
+    ]
+  }
+}

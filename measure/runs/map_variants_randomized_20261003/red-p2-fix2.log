@@ -1,0 +1,26 @@
+final red-p2-fix2: Phase 2 fix round 2 (Red) complete, HEAD e1f640ab13498403b68612ab4334e4d7c2053a10
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 2: Seeded generator core
+baseline_sha: 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9
+role_base_sha: 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9
+head_sha: e1f640ab13498403b68612ab4334e4d7c2053a10
+commits:
+- 1e748b252ed95cdfa47a4c02e205395226f0954d test(map-variants): Phase 2 fix round 2 Red, required placed list and exact CLI usage proofs (tests + test data only)
+- e1f640ab13498403b68612ab4334e4d7c2053a10 docs(map-variants): Phase 2 fix round 2 Red evidence [x] and T4 alignment (plan.md + test-strategy.md T4 line)
+tests:
+- tests/maps/move-fixed-data.ts (placed is required, no default)
+- tests/maps/move-fixed.test.ts (placedOf passed everywhere; empty-placed dungeon test)
+- tests/maps/check-map-seeds.test.ts (valid-footprints fixture, exact usage assertions, valid-invocation control, full-coordinate aggregation)
+files:
+- measure/tracks/map_variants_randomized_20261003/test-strategy.md (T4 three-argument call)
+- measure/tracks/map_variants_randomized_20261003/plan.md (five Phase 3 Red lines aligned; missing-seed control on dungeon line; fix round 2 task [x])
+- measure/runs/map_variants_randomized_20261003/red-p2-fix2.log
+per-file table (heavy-run, tests/maps, --maxWorkers=1): exit 0, 9 files passed, 108 tests passed
+tsc: 53 error lines total (pre-existing baseline), 0 owned errors in the changed files
+breakage_proof: isolated worktree (detached at Red HEAD, restored clean, removed and pruned): a two-argument fixedViolations call throws TypeError (was [] with the default); a permissive seed parser fails the U1 usage test on '007'; a coordinate-dropping outside detail fails the A-F4 aggregation test
+failures: []
+notes: every new assertion passes against Green's current code; no failing test at HEAD, so no role gate per brief; no src/scripts/scenes/assets edits
+END_MEASURE_AGENT_RESULT

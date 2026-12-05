@@ -1,0 +1,28 @@
+{
+  "track_id": "map_variants_randomized_20261003",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-10-03T00:00:00Z",
+  "updated_at": "2026-12-05T00:00:00Z",
+  "description": "Piece color variants in maps and seeded randomized maps for the main map types",
+  "estimated_tasks": 26,
+  "actual_tasks": 53,
+  "deviation_notes": "None.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "scenes/chibi-quest.ts",
+    "scripts/design-cliff-village.mjs",
+    "docs/map-review.html",
+    "bench/sonnet/briefs/map-p2-rules.md",
+    "bench/sonnet/log.tsv"
+  ],
+  "dependencies": [],
+  "escalation": {
+    "date": "2026-12-05",
+    "by": "orchestrator",
+    "reason": "Phase 4 fix round 3 under the wrong-result exception: A-F11 authored tavern banner over the fireplace; Phase 3 fix rounds 3 to 5 under the wrong-result exception: A-F3 tavern movement, C-F10 and C-F11 furniture overlaps (root cause: R10 size threshold)",
+    "rounds": 6
+  },
+  "completed": "2026-12-05"
+}

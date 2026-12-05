@@ -1,0 +1,69 @@
+# UX browser review log, Phase 4, HEAD fafd435b
+
+Role: ux-browser-review (audit only)
+Track: map_variants_randomized_20261003
+Phase: Phase 4: Review and close
+Baseline (phase_base_sha): cd9e03dd3b5fa38d1572625aad662de3272619f3
+Role base = audited HEAD: fafd435bd830e119d5ee538535c6b0d9bbc4ff3c
+Route: opencode/deepseek-v4.1-flash#high
+
+## Entry state
+
+- `git rev-parse HEAD` returned fafd435bd830e119d5ee538535c6b0d9bbc4ff3c.
+- `git status --porcelain` holds only untracked files under `measure/runs/`. No product, test, script or plan file is dirty.
+- Port 5199 was free.
+
+## Inputs read
+
+- `measure/tracks/map_variants_randomized_20261003/spec.md` (D5, D8, D10, D18, D23), `plan.md` (Phase 4 and the closeout), and `test-strategy.md`.
+- `measure/runs/map_variants_randomized_20261003/review-c-5b21e4e1.json`, which records F5 and F6.
+- `git diff cd9e03dd..HEAD -- docs/map-review.html` and the full `scripts/map-review-page.mjs`.
+- The routing artifacts named in the brief. `PROJECT_DEV_URL` was unset at entry, so this log records the URL that the run served.
+
+## Browser run
+
+The worktree served on `http://127.0.0.1:5199` with `python3 -m http.server 5199 --bind 127.0.0.1`. The page is static and needs no WebGL.
+
+Playwright 1.65.1 headless Chromium opened `http://127.0.0.1:5199/docs/map-review.html` at 1280x800 and 390x844. The harness wrote screenshots, aria snapshots, interaction records and download payloads under `measure/runs/map_variants_randomized_20261003/ux-p4-fafd435b/`.
+
+The first harness run stopped on a bug in the zoom step, not on the page. The zoom overlay stayed open because Escape does not close it, so the next image click was intercepted. The harness now closes the overlay with a click. The whole run then exited 0. A second harness checked the keyboard filter, the pointer Export, the pointer Copy and the pointer Note, and exited 0.
+
+## What the page did
+
+- 109 cards, 15 of them seeded (`seeded-<slug>-<seed>`, seeds 1 to 3 for labyrinth, village, grove, cave and tavern).
+- Each seeded card reads `Seed N · <slug>` and holds three images: 3q, top and side.
+- All 45 seeded PNGs answered HTTP 200 and drew at 1500x950.
+- No console error, page error, failed request or 4xx or 5xx response at either size. Every request went to 127.0.0.1:5199.
+- Filter, Accept, Reject seed, Note, Export JSON and Copy TSV worked by keyboard and by pointer.
+- Reject seed downloaded `{slug, seed}` once. A repeat click made no request and no download.
+- After a reload the reject marks were empty, because `rejected.json` is unchanged. The accept mark and the notes survived.
+- The mobile viewport had no horizontal overflow, and every header control stayed inside the viewport.
+- F5 and F6 are confirmed. One new Nit records the accessible names of the shared chrome.
+
+## Limits
+
+- The live seeded 3D route `?map=seeded/<slug>-<seed>` needs WebGL and the owner's desktop session. The audit did not open it. The 45 committed shots are its visual evidence, and Review C read them.
+- The audit did not rebuild `docs/map-review.html`, because a rebuild writes a product file.
+
+## Teardown
+
+The static server is stopped and port 5199 is free. No Playwright browser from this audit remains. The remaining chrome-headless-shell processes belong to a vitest browser run of another session.
+
+## Verdict
+
+Pass. No blocking finding. F5 is a Major recorded item and stays open. F6 and UX-P4-1 are Nits.
+
+Role gate: PASS with PROJECT_DEV_URL set to the audit URL. HEAD after the gate: fafd435bd830e119d5ee538535c6b0d9bbc4ff3c.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: none
+tests_run: heavy-run Playwright run at 1280x800 and 390x844 (exit 0); heavy-run keyboard and pointer control run (exit 0); role gate (PASS)
+files_changed: audit JSON, log, two harness scripts and evidence under measure/runs/map_variants_randomized_20261003/
+plan_updates: none
+known_failures: none blocking; F5 confirmed open; F6 confirmed; one new accessibility Nit (UX-P4-1)
+handoff: The review page passes the phase UX check. F5 needs a page note for the reject file and the rebuild, and F6 needs a focus restore; both are recorded debt. The seeded 3D route was not opened because WebGL and the owner's desktop session were not available.
+END_MEASURE_AGENT_RESULT

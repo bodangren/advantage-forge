@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "29b636072f6f49db3452ae2955cb5144e86f3296",
+  "audited_head_sha": "29b636072f6f49db3452ae2955cb5144e86f3296",
+  "status": "fail",
+  "contract_applicability": "applicable",
+  "summary": "All five generator signatures, seed names and headers match the contract. The committed layouts vary, but two contain intersecting major objects. The generator CLI also uses the wrong exit code for invalid seeds.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: scripts/lib/seeded-map.mjs:76 permits prop centers to be only half the sum of their radii apart. In scenes/maps-seeded/village-3.ts:199,203 two cottage centers are 1.34 m apart. Their solid wall bodies are 2.0 by 1.8 m (assets/cottage.ts:17-18,134-145), so the houses intersect. In tavern-3.ts:45-46 two full-size round-table centers are 0.77 m apart, but each tabletop is 1.05 m across (assets/round-table.ts:26,50). The two tabletops intersect at the same height. These are visibly broken structures, not just a preference for more space. Require clearance between solid furniture and buildings, preserve intentional asset combinations, and regenerate the affected seed files.",
+    "F2 [Blocker] review-c: scripts/lib/seeded-map.mjs:273-278 lets parseSeed throw from the generator CLI without a catch. Node exits 1 on an uncaught error, not the usage exit 2 that spec.md D12 requires. Handle invalid seed arguments before writing files and print the accepted seed range and usage."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-c: scripts/design-cave-seeded.mjs:35-55,77-82 allows a route to remove the entire pool. scenes/maps-seeded/cave-1.ts:6-85 and cave-3.ts:6-85 have no water tiles. cave-2.ts:58,191 has one water tile with a full-size grass stepping-stone tile on top (assets/stepping-stone.ts:7-9). The authored cave identifies the central pool as a focal feature (scripts/design-cave.mjs:3-6). Keep a visible contiguous pool off the reserved path and use suitable stepping stones. The cave still reads as a cave, so classify this as a look issue.",
+    "F4 [Major] review-c: scripts/design-tavern-seeded.mjs:22,37-46 and scenes/maps-seeded/tavern-1.json:13-16 put the exit at world (4,-4). The plain north wall at (5,-4) reaches this position, and no doorway marks the exit (tavern-1.ts:34,37-40). The other seeds share this placement. It reads as a back corner, not an exit. Mark the intended endpoint with an existing suitable opening or landmark before the owner reviews the shots.",
+    "F5 [Major] review-c: scripts/design-tavern-seeded.mjs:52-69 creates empty tables and scatters eight bottles on the floor in every committed seed (tavern-1.ts:88-95). The room still has the hearth, bar and seating, but loses the authored dining activity (scenes/tavern-interior.ts:30-33,50-60,64-78). Use existing support-aware dressing or floor-appropriate props to preserve a tavern ambience.",
+    "F6 [Major] review-c: scripts/design-labyrinth-seeded.mjs:20-22,93-106,108-121 encloses every outer edge and excludes the portal cell from the routes. The authored maze has a visible south entrance and a portal goal (scripts/design-labyrinth.mjs:2-3,24-25,59-62). The new lattice itself reads as a maze, but no entrance gate remains, and the guaranteed route ends at a chest and statue rather than the portal. Give the portal an explicit approach and retain a recognizable entrance without changing the approved fixed positions.",
+    "F7 [Major] review-c: scripts/design-labyrinth-seeded.mjs:19-22,130-133 returns the shared mutable bounds, entry, exit and focal objects. The four other generators do the same; scripts/check-map-seeds.d.mts:15-21 declares these fields mutable. Changes by one API caller can alter a later generated sidecar. Return fresh sidecar objects for each call to preserve the pure generator contract."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 29b636072f6f49db3452ae2955cb5144e86f3296 before and after inspection. The role started at this HEAD.",
+    "The exact phase diff adds five generators, five declarations, a shared engine, fifteen map and sidecar pairs and the associated tests. test-strategy.md:344 assigns the generator and sidecar contracts to Review C.",
+    "scripts/design-*-seeded.d.mts:4-6 all expose generate(seed: number): { map: PlacedPiece[]; sidecar: Sidecar }. Each generator delegates to generateSeeded, which parses the seed and uses a local seeded RNG at scripts/lib/seeded-map.mjs:245-254.",
+    "A read-only extraction of the fifteen committed TS placement lists and JSON sidecars confirms the slug, header, seed export and sidecar seed for each pair. The writer at scripts/lib/seeded-map.mjs:256-269 matches this format.",
+    "The three labyrinths have 81 floors, 36 stone walls, 64 hedges and the same portal, statue and fixed chest. Their sidecars contain 15, 27 and 13 cells respectively. The different corridors and dressing are substantial, and the even-centered lattice does not by itself make the type wrong.",
+    "The three villages each contain a well, two stalls, barn, two fields, five cottages, 22 trees and a sand lane. The barn shifts slightly, cottages change positions substantially, and the sand lane changes from a southern route to a central route. Village identity remains clear; F1 concerns the actual overlap.",
+    "The three groves each have an ancient tree, altar, obelisks, 30 cobble tiles, mushrooms, crystals and edge vegetation. The main composition stays fixed, while trees and giant crystals change sides. Grove-2 and grove-3 have identical path cells but visibly different large-prop positions. This meets the intended dressing variation without a new visual defect.",
+    "All three caves have 32 rock walls, eight boulders, twelve stalagmites, two campfires and a chest. The routes and rock positions change, but the extracted sea-water counts are 0, 1 and 0. F3 records the missing focal feature.",
+    "All three taverns have 24 wood floors, a fireplace, counter, five round tables, two square tables and 20 stools. Table positions differ considerably, with F1 recording intersecting examples. The room reads as a tavern despite the dressing and exit limitations F4 and F5.",
+    "scripts/check-map-seeds.mjs:250-254 defers its main call until module loading finishes, which permits the shared engine to import checkRules. green-p3.log records 50 checked seeds per type with no rule failures, 168 passing map tests and zero owned type errors. Those rules do not detect the solid-object intersection in F1 or require the pool in F3.",
+    "The plan and the unchanged authored asset sources give geometry evidence only. This role did not run tests, generators, renders or a browser. Phase 4 owns screenshot verification.",
+    "The supplied role gate reports FAIL on the audit verdict and F1 and F2. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status 89206a7f7df63287676d1b9353d25a3610d8c076..HEAD",
+    "git diff 89206a7f7df63287676d1b9353d25a3610d8c076..HEAD -- scripts/check-map-seeds.mjs",
+    "Read line-numbered five generators, shared engine, declarations, plan, spec, strategy and Green log.",
+    "python3 -B read-only extraction of the fifteen committed TS placement lists and their JSON sidecars (counts, asset groups, paths, headers, seed identifiers and selected positions).",
+    "Read authored map code and cottage, round-table, plaster-wall, portal, hedge, sea-water and stepping-stone asset sources; inspected exact affected placement lines with rg and nl.",
+    "measure_interphase_checks.py role-gate --role review-c (FAIL: audit status must be pass, got 'fail'; F1 and F2); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-29b63607.json", "measure/runs/map_variants_randomized_20261003/review-c-29b63607.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The five generate signatures match D12, but village-3.ts:199,203 and tavern-3.ts:45-46 contain intersecting solid objects."},
+    {"axis": "test_meaning", "score": 3, "evidence": "green-p3.log records 168 passes and five successful 50-seed checks, which do not cover the visual clearance and pool defects."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff contains the five planned generators, data, tests, shared engine and integration change."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The committed coordinates and asset dimensions prove F1 without a render; subjective appearance remains for Phase 4."}
+  ]
+}

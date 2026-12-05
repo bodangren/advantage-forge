@@ -156,11 +156,35 @@ export function positiveHalf(geometry: THREE.BufferGeometry): THREE.BufferGeomet
   return out;
 }
 
-/** Recolors a material through a tint mask: texel *= mix(1, scale, mask channel) per channel. */
-function applyTint(material: THREE.MeshStandardMaterial, mask: THREE.Texture, scales: readonly (readonly [number, number, number])[]): void {
-  const uniforms = {
+/** The four channel scales of a tint, one vector per mask channel. */
+export type TintScales = THREE.Vector3[];
+
+/**
+ * The tint state of a material: the mask texture and the four channel scales. Both parts
+ * keep the three.js uniform shape (`value`), which the portrait renderer reads
+ * (`src/avatar-review/portraits.ts`).
+ */
+export interface TintState {
+  readonly tintMask: { readonly value: THREE.Texture };
+  /** The channel scales. `map` maps over them, the way the array in `value` does. */
+  readonly tintScale: {
+    readonly value: TintScales;
+    map<R>(fn: (scale: THREE.Vector3, index: number, scales: TintScales) => R): R[];
+  };
+}
+
+/**
+ * Recolors a material through a tint mask: texel *= mix(1, scale, mask channel) per channel.
+ * The state stays on `material.userData.tint`: the mask texture and the four channel scales.
+ */
+export function applyTint(material: THREE.MeshStandardMaterial, mask: THREE.Texture, scales: readonly (readonly [number, number, number])[]): void {
+  const tintScale = scales.map((s) => new THREE.Vector3(...s));
+  const uniforms: TintState = {
     tintMask: { value: mask },
-    tintScale: { value: scales.map((s) => new THREE.Vector3(...s)) },
+    tintScale: {
+      value: tintScale,
+      map: <R>(fn: (scale: THREE.Vector3, index: number, scales: TintScales) => R): R[] => tintScale.map(fn),
+    },
   };
   material.userData.tint = uniforms;
   material.onBeforeCompile = (shader) => {

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "9a48880ba2aaa704ec26270814bbb9b7efbd771e",
+  "audited_head_sha": "9a48880ba2aaa704ec26270814bbb9b7efbd771e",
+  "status": "pass",
+  "summary": "Fix round 2 is correct for the seeded maps. Adding 'tavern' to ROOMS removes the out-of-bounds signpost at [0, 0, 6] from every tavern seed, and the 9 re-rendered tavern shots match the new code. The new test fails before 3e75ce15 (tavern bounds maxZ 4) and passes 8 of 8 at HEAD. Unit gates match the plan: tests/maps 25 files and 333 tests, the six scene sign files 64 tests, A1 exit 0. One new nonblocking Major: the authored tavern gains the generic room banner at [-3, 0, -3.4], which stands over its fireplace at (-3, -3.92) and hides the hearth; no test covers the authored tavern composition, and the plan's check-shot claim says 'next to the hearth'. F7, F9 and F10 stay open, and a new Nit notes that the main.ts guard checks the call text only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F11 [Major] review-a: src/scene/sign-language.ts:34 pushes the room banner at [-3, 0, -3.4]. The authored tavern puts the fireplace at (-3, -3.92) (scenes/tavern-interior.ts:31) with a 0.48 m depth (assets/fireplace.ts:6), so the fireplace front face is z=-3.44. The banner pole reaches z=-3.444 and the cloth hangs over the firebox, so ?scene=tavern shows the banner on the hearth. The untracked check shot bench/runs/green-p4/fix2/authored-tavern-after.png shows the banner centered on the hearth, and no tracked image or test covers the authored tavern composition (tests/maps/seeded-sign-bounds.test.ts:90-96 covers the seeded tavern only, which keeps its portal-frame landmark). plan.md:887-889 and green-p4-fix2.log call it 'next to the hearth, with no overlap'. Rationale: a shipped scene gains a visible defect, and the only proof is an untracked shot that misses ten assets. Suggested fix: treat 'fireplace' as a room landmark, or keep the authored tavern unchanged, and add one tracked assertion on the authored tavern places.",
+    "F7 [Major] review-a: scripts/map-review-page.mjs:72 still writes rejected.json on every --reject, so a noncanonical {\"cave\":2} becomes formatted JSON on a repeat. tests/maps/review-reject.test.ts:241-258 (C3) proves only that a canonical repeat keeps the same bytes. spec.md:94 (D8) says a repeated rejection is a no-op. Rationale: a byte-preserving no-op is the stated contract, and the current test cannot see the difference.",
+    "F9 [Nit] review-a: spec.md:92-93 (D8) still says the generators read rejected.json, and spec.md:118-119 (D12) says a generator writes a listed seed. The Phase 3 D-REJ decision says the generators do not read rejected.json. Rationale: align the historical spec at closeout so the record has one meaning.",
+    "F10 [Nit] review-a: plan.md:706 still says the Phase 4 shots go to measure/runs/map_variants_randomized_20261003/shots-p4/, and that directory is absent. The 45 shots are committed under docs/map-mockups. Rationale: a closeout record should not name an absent path.",
+    "F12 [Nit] review-a: tests/maps/seeded-sign-bounds.test.ts:108-114 asserts only that main.ts contains 'withSignLanguage(sceneName, rawPlaces)'. The row title says main.ts passes the seeded slug, but the assertion never checks that sceneName comes from seededRoute?.slug (main.ts:80). Rationale: a text guard should pin both halves of the claim it names, or the title should narrow to the call shape."
+  ],
+  "evidence": [
+    "The fix is one product line: git diff f690cee1..3e75ce15 -- src/scene/sign-language.ts adds 'tavern' to ROOMS. The seeded tavern has plaster-wall-door (DOORS) and portal-frame (LANDMARKS), so withSignLanguage('tavern', raw) returns raw unchanged: a probe printed 'tavern added: []'. The pre-fix code took the road branch and pushed a signpost at [0, 0, 6], beyond tavern maxZ 4 in scenes/maps-seeded/tavern-1.json, so the new pins fail before the fix. red-p4-fix2.log records '2 failed | 6 passed' for the same reason.",
+    "Seeded pieces added per slug at HEAD (tsx probe): labyrinth -> wood-door at [0,0,-3.85]; cave -> wood-door plus banner at [-3,0,-3.4]; grove -> signpost at [0,0,6]; village -> none; tavern -> none. Every added piece is inside the sidecar bounds, and the tavern no-signpost row is the meaningful pin. The bounds rows for village and tavern are empty today, so their loop asserts nothing; the file still fails pre-fix on tavern.",
+    "seeded-sign-bounds.test.ts exits 0 with 8 of 8 at HEAD; the tavern bounds row and the tavern no-signpost row were the two pre-fix failures recorded in red-p4-fix2.log. The guard 'an authored road map still gets its road signpost' uses village with signpost and obelisk removed, then expects exactly one signpost.",
+    "A4: no deliverable-present check exists in the new test; a missing sidecar or seeded module fails at import. A3: the counts are named arrays (SLUGS.length, SEEDS [1,2,3]) with no bare-digit parsing. A5: the 333-test, 64-test and 8-test claims match the runs; the only overstated claim is 'next to the hearth, with no overlap' in plan.md:887-889 and green-p4-fix2.log.",
+    "Visible defect: bench/runs/green-p4/fix2/authored-tavern-after.png shows the blue banner centered over the fireplace; the stone surround shows on both sides and the firebox is hidden. docs/tavern-mockups/render-3q.png shows the hearth clear in the older reference render. No test asserts the authored tavern places.",
+    "The 9 re-rendered tavern PNGs changed in 3d2416ce and match the new code: docs/map-mockups/seeded-tavern-1-3q.png shows no signpost outside the room. All 45 seeded PNGs have a valid PNG signature (sizes 93,371 to 1,592,651 bytes). docs/map-review.html holds 109 cards, 15 seeded, every seeded image path exists, and no authored tavern card exists.",
+    "Scope: A1 exits 0 for scenes/maps/labyrinth.ts, scenes/village.ts, scenes/maps/grove.ts, scenes/maps/cave.ts, scenes/tavern-interior.ts, scripts/design-labyrinth.mjs, scripts/design-grove.mjs, scripts/design-cave.mjs and assets/rock-wall.ts. git diff --check cd9e03dd..9a48880b exits 0. The phase diff adds no other product file beyond the one set entry.",
+    "Managed facts: 9a48880b regenerates measure/generated/status.md only. Plan markers: every Phase 4 task is [x] except the [b] closeout with deferred:closeout-steward, and the role gate ignores a [b] task.",
+    "Test runs at HEAD 9a48880b: heavy-run vitest run tests/maps --exclude '**/*.browser.test.ts' --maxWorkers=1 -> exit 0, 25 files, 333 tests; the six scene sign files -> exit 0, 64 tests; seeded-sign-bounds -> exit 0, 8 of 8. The tracked tree stayed clean and HEAD did not move.",
+    "The browser 11/11 and tsc 53/0 claims were not re-run in this pass. scripts/map-review-page.mjs and all type files are unchanged since f690cee1 (git diff f690cee1..9a48880b lists only the 9 tavern PNGs, sign-language.ts, the new test, plan.md and status.md), and the browser suite does not import sign-language, so the earlier results still bound those claims.",
+    "Carried findings still hold at HEAD: map-review-page.mjs:72 writes rejected.json unconditionally; spec.md:92-93 and 118-119 still describe generators that read rejected.json; plan.md:706 still names the absent shots-p4 directory."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain; git log --oneline -12",
+    "git diff --stat cd9e03dd..9a48880b; git diff --name-status cd9e03dd..9a48880b",
+    "git diff f690cee1..9a48880b -- src/scene/sign-language.ts tests/maps/seeded-sign-bounds.test.ts",
+    "git show --stat 7572ec41 3e75ce15 3d2416ce 16dc231b 9a48880b",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/map-variants && timeout -k 30 300 node_modules/.bin/vitest run tests/maps --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/map-variants && timeout -k 30 300 node_modules/.bin/vitest run tests/sign-language.test.ts tests/quest-world-hub.test.ts tests/maps/place-variant.test.ts tests/maps/tavern-seed.test.ts tests/maps/footprints-schema.test.ts tests/maps/move-fixed.test.ts --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/forge-worktrees/map-variants && timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-sign-bounds.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1 --reporter=verbose'",
+    "node_modules/.bin/tsx -e: call withSignLanguage with each seeded slug and print the added pieces",
+    "python3: read docs/map-review.html MAPS, count 109 cards and 15 seeded cards, check every seeded image path and PNG signature, list sizes",
+    "git diff --exit-code ae22b8e9 -- the five authored maps, three design scripts, assets/rock-wall.ts; git diff --check cd9e03dd..9a48880b",
+    "git rev-parse HEAD after the runs"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-9a48880b.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-9a48880b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "withSignLanguage('tavern', raw) adds nothing and seeded-tavern-1-3q.png shows the signpost gone; the authored tavern banner hides the fireplace (bench/runs/green-p4/fix2/authored-tavern-after.png)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/maps/seeded-sign-bounds.test.ts fails before 3e75ce15 (tavern z=6 over maxZ 4) and passes 8 of 8; the authored tavern path has no tracked assertion."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff adds one product line in src/scene/sign-language.ts:15 and the planned shots and records; the same line changes the authored tavern appearance."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The 333-test, 64-test and 8-test claims and A1 match the commands; plan.md:887-889 calls the banner 'next to the hearth' while the shot shows it on the hearth."}
+  ]
+}

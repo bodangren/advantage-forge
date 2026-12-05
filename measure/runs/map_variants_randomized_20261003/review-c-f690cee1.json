@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "a278895916fa823c6f021fdd2e7285628682ff56",
+  "audited_head_sha": "f690cee116ca3225eed8500492bb52dfa51c39fc",
+  "status": "fail",
+  "contract_applicability": "applicable",
+  "summary": "The 15 seeded 3q shots read as their five map types, and no placed piece pierces another. One new blocker: every tavern shot and the live seeded tavern route show a road signpost at [0,0,6], two metres beyond the last floor tile on black, because 'tavern' is missing from the ROOMS set of the viewer sign language. The portal-frame exit overhangs the floor edge; the two check rules test the anchor only and cannot catch that. The review page holds 15 seeded cards and all 45 image paths load. Earlier page findings F4 and F5 stay open.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: docs/map-mockups/seeded-tavern-{1,2,3}-{3q,top,side}.png and the live route ?map=seeded/tavern-N show a signpost that stands 2 m beyond the last floor tile, on empty black. It is not a placed piece: scenes/maps-seeded/tavern-1.ts holds 0 signpost entries, and the bounds end at z=4 (scenes/maps-seeded/tavern-1.json). src/scene/sign-language.ts:12-22 omits 'tavern' from ROOMS, so line 36 treats the room as a road and adds {asset:'signpost',at:[0,0,6]}. The top shot puts it at x about 0.3, z about 6.2. A player sees a road marker inside a room, in the void. Fix: add 'tavern' to ROOMS; the room branch then adds nothing because plaster-wall-door satisfies DOORS and portal-frame satisfies LANDMARKS. Then re-render the 9 tavern shots through the tracked scripts/shoot-map.mjs, rebuild docs/map-review.html, and pin the rule in a unit test."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-c: the exit portal-frame at [5.4,0,-3.92] in scenes/maps-seeded/tavern-1.ts:29 has footprint radius 1.0 (scenes/maps-seeded/footprints.json), so its 2.0 x 1.0 base spans x 4.4 to 6.4 and z -4.42 to -3.42 against bounds x<=6 and z>=-4. The east pillar centre sits at x 6.1, off the floor. In seeded-tavern-1-3q.png it reads as a free standing arch at the room edge. Rule outside (scripts/lib/map-seed.mjs:105-108) tests the anchor only, and rule floating (lines 112-120) tests floor support under the anchor only, so neither catches a footprint overhang. Keep this as the recorded F9 debt (plan.md:785-786); a footprint-extent rule belongs in tech-debt.",
+    "F3 [Major] review-c: the tavern tables stay bare in all three 3q shots (F5). Rule R1 gives a table no support height, so no mug or bottle can rest on it. Plan.md:769-771 already records this as follow-up 3. Debt, not a new finding.",
+    "F4 [Major] review-c: the stool and barrel contact of 0.044 m in seeded-tavern-3-3q.png reads as touching, not piercing. No solid piece passes through another in the 15 3q shots. Plan.md:783-784 records the close-contact check; no change is due.",
+    "F5 [Major] review-c: scripts/map-review-page.mjs:215-238 still gives no sequence for the downloaded reject file, the CLI and the rebuild; docs/map-review.html has no instruction text. The page still shows only Filter, Export JSON, Copy TSV, Accept, Reject seed and Note. The earlier F4 stays open.",
+    "F6 [Major] review-c: scripts/map-review-page.mjs:232-234 rebuilds the complete grid on each decision and restores no focus; docs/map-review.html holds no focus call. The selected decision also stays without a programmatic focus target. The earlier F5 stays open."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f690cee116ca3225eed8500492bb52dfa51c39fc before the inspection and again after it. The audited HEAD is current.",
+    "git diff --name-status cd9e03dd3b5fa38d1572625aad662de3272619f3..f690cee116ca3225eed8500492bb52dfa51c39fc lists the 45 seeded PNGs: cave, grove, labyrinth, tavern and village seeds 1 to 3, top, 3q and side. The phase diff carries the shots and the rebuilt page, so Review C is applicable.",
+    "I looked at the 3q shot of all 15 seeds with the Read tool: seeded-{cave,grove,labyrinth,tavern,village}-{1,2,3}-3q.png, and at the top shot of each tavern seed. Each layout reads as its type: rock cave, grass graveyard grove, hedge maze, market village, and plank-floor tavern.",
+    "No placed piece stands outside its room or off its floor in the cave, grove, labyrinth and village shots. No solid piece pierces another in the 15 3q shots. The tavern tables are bare (F5), and the tavern-3 stool and barrel touch without piercing (F12).",
+    "F12 evidence in one piece: the signpost is absent from scenes/maps-seeded/tavern-1.ts, -2.ts and -3.ts (grep count 0 in each). It comes from src/scene/sign-language.ts:36 with [0,0,6]; tavern bounds end at z=4. The same post appears at the same place in all nine tavern shots and in the tavern top views.",
+    "The exit portal-frame at [5.4,0,-3.92] is in tavern-1.ts:29; its footprint entry is {radius:1, restHeight:2.45, kind:prop}. Its base overhangs the east and north floor edges by 0.4 m each. The outside rule reads piece.at only (scripts/lib/map-seed.mjs:105-108), and the floating rule reads floor support under the anchor only (lines 112-120).",
+    "The real page: docs/map-review.html holds 109 cards, 15 of them seeded, slugs cave, grove, labyrinth, tavern and village at seeds 1, 2 and 3. Every seeded card names the three paths seeded-<slug>-<seed>-{3q,top,side}.png, and all 45 files exist on disk. The card label reads 'Seed N'.",
+    "The page script at scripts/map-review-page.mjs:215-238 still rebuilds the grid on each decision and holds no focus restore. It also holds no instruction text, so earlier findings F4 and F5 remain open.",
+    "scenes/maps-seeded/tavern-1.json gives bounds minX -6, maxX 6, minZ -4, maxZ 4. The roadside signpost at z=6 would fail rule outside if it were a placed piece, but the viewer adds it after the check.",
+    "Plan.md:769-771, 783-786 and 785-786 record the tabletop support, close-contact and look items as follow-ups. This review adds no claim about them.",
+    "The supplied role gate reports FAIL, because this audit reports status fail with one blocker. git rev-parse HEAD still matches f690cee116ca3225eed8500492bb52dfa51c39fc."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after the inspection; matches f690cee1)",
+    "git diff --name-status cd9e03dd3b5fa38d1572625aad662de3272619f3..f690cee116ca3225eed8500492bb52dfa51c39fc",
+    "git log --oneline -4",
+    "grep -c signpost scenes/maps-seeded/tavern-{1,2,3}.ts (0 in each)",
+    "python3 check of docs/map-review.html: 109 cards, 15 seeded, 0 missing image paths",
+    "Read with the Read tool: 15 seeded 3q PNGs and 3 tavern top PNGs, plus seeded-tavern-1-side.png",
+    "measure_interphase_checks.py role-gate --role review-c (FAIL on status fail)"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-c-f690cee1.json",
+    "measure/runs/map_variants_randomized_20261003/review-c-f690cee1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash-free#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "All 15 3q shots read as their map type, but seeded-tavern-1-3q.png shows a signpost at [0,0,6] outside the z=4 bounds."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The 45 shots are the visual proof and the unit and browser gates pass, but no test pins the viewer sign language for a room scene."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "Commit 0abb1109 adds the 45 shots, the page and the plan records; the signpost defect is a pre-existing viewer gap."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Plan.md:769-786 and green-p4-render2.log record the gates; the look claim rests on the 18 PNG reads and the page path check."
+    }
+  ]
+}

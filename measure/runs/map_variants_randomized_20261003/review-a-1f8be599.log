@@ -1,0 +1,16 @@
+Review A re-review of 89206a7f..1f8be599. HEAD confirmed.
+F3 is closed. Independent both-side 1 m maximum matching and exact stool-grid intersection agree across 1,225 tavern seed pairs. Minimum movement is 0.350 for seeds 15 and 50; committed pairs are 0.600, 0.550, 0.700. The new T1 formula counts moves once per side. All 290 map tests pass in 23 independent single-file runs. Independent validation of 260 layouts passes all current rule and fixed-placement checks, loaded/generated equality, and exit clearance. Tsc reports 53 baseline errors and zero owned. A1 and diff check pass.
+Prior F16-F19 remain nonblocking debt. No new player-visible wrong result was established. The metadata escalation and plan evidence match the final fix. The role gate passes. HEAD remains unchanged and tracked status is clean.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+commits: none
+tests_run: 23 individual map unit files, 290 passed; 260 in-memory layouts pass rules and fixed checks; 1225 tavern pairs pass movement, minimum 0.350; tsc 53 baseline errors, 0 owned; A1 and diff check pass
+files_changed: measure/runs/map_variants_randomized_20261003/review-a-1f8be599.json and .log
+plan_updates: none
+known_failures: none owned; prior debt remains nonblocking
+handoff: F3 is closed. The committed tavern pairs score 0.600, 0.550 and 0.700. Proceed to the remaining Phase 3 gates. No full suite ran.
+END_MEASURE_AGENT_RESULT

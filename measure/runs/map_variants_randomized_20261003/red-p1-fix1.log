@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: map_variants_randomized_20261003
+phase: Phase 1: Variants
+commits: 1cd3f56d test(map-variants) fix round 1 Red pins; 9e0cf39f docs(measure) fix round 1 task lines
+tests_run: unit gate exit 1 (portrait-mask F1 failed; place-variant K2 failed; seeded-route C-F2 TypeError; instanced-variant A-F4 failed, N3/N3b/N4/A-F5 pass); tsc 54 errors, 1 new owned (seededStatus TS2305, expected Red-state)
+files_changed: tests/maps/portrait-mask.test.ts; tests/maps/place-variant.test.ts; tests/maps/seeded-route.test.ts; tests/maps/instanced-variant.test.ts; measure/tracks/map_variants_randomized_20261003/plan.md
+plan_updates: Phase 1 fix round 1 (Red) [x] with sha and evidence; Phase 1 fix round 1 (Green) [ ] open
+known_failures: F1 tintMask.value undefined (raw texture at HEAD); K2 key collision; C-F2 missing pure helper; A-F4 owned materials not disposed
+handoff: Green fix round 1 restores the tint wrapper contract (keep avatar-compose tintScale.value reads working), adopts a disjoint key encoding (keep K0/K1 passing), tracks and disposes owned variant materials only, adds seededStatus(slug, seed, available) and wires the missing-seed status in main.ts. Note: K0 pins variantKey(a, undefined) toBe a; a full re-encoding must keep it. Breakage proofs: N3 force-tint; N4 M13 skip-variant; A-F5 M9 group-by-asset (isolated worktree, restored clean).
+baseline_sha: a1b2143c1b70ce3232ae79466b655a77e4a21fc8
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,656 @@
+[
+  {
+    "map": "abandoned-fort",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "alchemy-lab",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "ancient-ruin",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "apothecary",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "arcane-sanctum",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "archive",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "arena",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "armory",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "bakery",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "bandit-camp",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "bank",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "barracks",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "bathhouse",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "beach",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "boss-arena",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "bridge",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "canyon",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "castle",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "catacombs",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "cathedral",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "cave",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "cemetery",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "clearing",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "cliff",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "cliff-village",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "coast",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "coral-reef",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "courthouse",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "crypt",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "crystal-cave",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "desert-city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "desert-oasis",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "floating-city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "forest-village",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "fortified-city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "fortress",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "gatehouse",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "general-store",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "glacier",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "goblin-camp",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "granary",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "grassland",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "grove",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.2"
+  },
+  {
+    "map": "guild-hall",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "harbor",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "ice-cave",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "inn",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "island",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "labyrinth",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "lake-shore",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "lava-cave",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "library",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "lighthouse",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "market-square",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "marsh",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "mausoleum",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "meadow",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.2"
+  },
+  {
+    "map": "mill",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "mine",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "monastery",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "mountain-city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "mountain-pass",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "observatory",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "orc-camp",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "palace",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "pirate-cove",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "port-city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "portal-chamber",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "prison",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "quarry",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "riverbank",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "ruined-city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "school",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "sewer",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "shipwreck",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "shrine",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "stable",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "swamp",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "temple",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "theater",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "throne-room",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "tomb",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "town",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "town-hall",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "treasure-vault",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "tundra",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "underground-city",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "volcanic-field",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "warehouse",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "watchtower",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "waterfall",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "witch-hut",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "wizard-tower",
+    "decision": "",
+    "note": "",
+    "agentRating": "7.0"
+  },
+  {
+    "map": "seeded-labyrinth-1",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-labyrinth-2",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-labyrinth-3",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-village-1",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-village-2",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-village-3",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-grove-1",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-grove-2",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-grove-3",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-cave-1",
+    "decision": "accept",
+    "note": "cave 1 has a wide junction",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-cave-2",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-cave-3",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-tavern-1",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-tavern-2",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  },
+  {
+    "map": "seeded-tavern-3",
+    "decision": "",
+    "note": "",
+    "agentRating": ""
+  }
+]

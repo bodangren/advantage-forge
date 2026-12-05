@@ -16917,6 +16917,81 @@
       "source_present": true
     },
     {
+      "id": "cave-1",
+      "source_path": "scenes/maps-seeded/cave-1.ts",
+      "source_present": true
+    },
+    {
+      "id": "cave-2",
+      "source_path": "scenes/maps-seeded/cave-2.ts",
+      "source_present": true
+    },
+    {
+      "id": "cave-3",
+      "source_path": "scenes/maps-seeded/cave-3.ts",
+      "source_present": true
+    },
+    {
+      "id": "grove-1",
+      "source_path": "scenes/maps-seeded/grove-1.ts",
+      "source_present": true
+    },
+    {
+      "id": "grove-2",
+      "source_path": "scenes/maps-seeded/grove-2.ts",
+      "source_present": true
+    },
+    {
+      "id": "grove-3",
+      "source_path": "scenes/maps-seeded/grove-3.ts",
+      "source_present": true
+    },
+    {
+      "id": "labyrinth-1",
+      "source_path": "scenes/maps-seeded/labyrinth-1.ts",
+      "source_present": true
+    },
+    {
+      "id": "labyrinth-2",
+      "source_path": "scenes/maps-seeded/labyrinth-2.ts",
+      "source_present": true
+    },
+    {
+      "id": "labyrinth-3",
+      "source_path": "scenes/maps-seeded/labyrinth-3.ts",
+      "source_present": true
+    },
+    {
+      "id": "tavern-1",
+      "source_path": "scenes/maps-seeded/tavern-1.ts",
+      "source_present": true
+    },
+    {
+      "id": "tavern-2",
+      "source_path": "scenes/maps-seeded/tavern-2.ts",
+      "source_present": true
+    },
+    {
+      "id": "tavern-3",
+      "source_path": "scenes/maps-seeded/tavern-3.ts",
+      "source_present": true
+    },
+    {
+      "id": "village-1",
+      "source_path": "scenes/maps-seeded/village-1.ts",
+      "source_present": true
+    },
+    {
+      "id": "village-2",
+      "source_path": "scenes/maps-seeded/village-2.ts",
+      "source_present": true
+    },
+    {
+      "id": "village-3",
+      "source_path": "scenes/maps-seeded/village-3.ts",
+      "source_present": true
+    },
+    {
       "id": "abandoned-fort",
       "source_path": "scenes/maps/abandoned-fort.ts",
       "source_present": true
@@ -19724,6 +19799,10 @@
     },
     {
       "source_path": "src/scene/sign-language.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/scene/variant.ts",
       "source_present": true
     },
     {

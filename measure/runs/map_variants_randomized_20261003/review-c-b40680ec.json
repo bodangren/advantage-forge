@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "b40680ecdad9627e0aa354323f4d65c6d91bb4ae",
+  "audited_head_sha": "b40680ecdad9627e0aa354323f4d65c6d91bb4ae",
+  "status": "fail",
+  "contract_applicability": "applicable",
+  "summary": "The original cottage and round-table overlaps are fixed. The CLI, cave pools, exit marker, labyrinth gates and sidecar isolation are improved. A new regenerated tavern seed still contains intersecting square tables.",
+  "blocking_findings": [
+    "F8 [Blocker] review-c: scenes/maps-seeded/tavern-1.ts:47-48 puts two full-size square tables at (4.89,2.3) and (4.23,2.2). The centers are 0.67 m apart, but both tops measure 0.95 m across at the same height (assets/table.ts:40-43,61-71). Their tops intersect. The new clearance rule excludes table because its curated radius is 0.48 m (footprints.json:496-500; scripts/lib/map-seed.mjs:126-134; scripts/lib/seeded-map.mjs:77-84). The new rule meets D-R10, but the generated product still has broken solid furniture. Add specific furniture clearance in the generator or extend the rule, then regenerate the affected seed."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] review-c: scripts/design-tavern-seeded.mjs:70-71 restricts bottles and mugs to the bar area, but all remain at floor height. scenes/maps-seeded/tavern-1.ts:88-99 shows twelve drink vessels on the floor near the counter. D-TAV says no bottles on the floor. The room reads as a tavern, but the bar still needs floor-appropriate dressing or proper support. The revised test checks only bottles outside the bar area (tests/maps/tavern-dressing.test.ts:26-38).",
+    "F9 [Major] review-c: scripts/design-tavern-seeded.mjs:42 places a 2.4 m rune-lit dungeon gate at (5.4,-3.92) in a room with 1.5 m plaster walls (assets/portal-frame.ts:4-19; assets/plaster-wall.ts:7-9). The opening is recognizable as an exit, so F4 is functionally closed. Its scale and stone-and-rune treatment contrast with the tavern kit, and the frame extends past the floor edge at x=6. Keep this as a Phase 4 look-review item, not a broken route."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches b40680ecdad9627e0aa354323f4d65c6d91bb4ae before and after inspection. The role started at this HEAD.",
+    "The exact phase diff still includes the five generators, declarations, shared engine and fifteen seed pairs. The contracts remain applicable per test-strategy.md:344.",
+    "F1 original examples fixed: village-3.ts:199-203 now has a minimum cottage center separation of 3.18 m. Tavern-3.ts:43-48 has a minimum full-size round-table pair separation of 1.78 m. The formerly intersecting pairs are gone. The new F8 finding concerns a square-table pair in regenerated tavern-1.",
+    "F2 closed: scripts/lib/seeded-map.mjs:297-317 parses all arguments before writing, catches parse errors, prints usage, the range and defaults, and sets exit 2. tests/maps/seeded-cli.test.ts:61-105 pins invalid and valid invocations.",
+    "F3 closed: cave-1.ts:17-26 and cave-3.ts:17-26 each have a 2 by 2 water block. Cave-2.ts:48,56-58 has four edge-linked tiles. All three have stepping-stone centers on dry tiles. scripts/design-cave-seeded.mjs:44-108,133-139 enforces a linked pool and places the bank stones.",
+    "F4 functionally closed: all three tavern maps have the frame at line 34 and no plain wall at x=5. All three sidecars retain exit (2,-2). The new marker meets D-EXIT as a landmark. The asset style is the separate F9 look issue.",
+    "F5 partially fixed: all eight bottles and four mugs are now in the bar area in each seed. Every vessel still has y=0. D-TAV at plan.md:421-422 states that bottles should not stand on the floor.",
+    "F6 closed: labyrinth-1.ts:185-189 and the corresponding seed 2 and 3 lines contain the central portal and two gate frames at the outer edges. All three sidecars now include focal (0,0) in their guaranteed path. The new lattice still clearly reads as a maze.",
+    "F7 closed: scripts/lib/seeded-map.mjs:254-273 copies bounds, entry, exit, focal cells and path cells before returning. tests/maps/sidecar-isolation.test.ts covers all five generator types.",
+    "The read-only extraction confirms all fifteen headers, seed exports and sidecar seed identifiers remain consistent. The grove retains its central tree, altar and edge vegetation. Village and grove layouts retain substantial variation.",
+    "plan.md:405-424 records the remediation decisions. Lines 438-472 record failing Red pins, 267 passing Green map tests, zero owned type errors and five successful 50-seed checks. green-p3-fix1.log confirms the results. The R10 scan excludes the square-table asset by design, so these results do not disprove F8.",
+    "This role ran no tests or renders. The geometry judgment uses committed positions and unchanged asset dimensions. Phase 4 owns actual shot inspection.",
+    "The supplied role gate reports FAIL on the audit verdict and F8. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status 29b636072f6f49db3452ae2955cb5144e86f3296..HEAD",
+    "git diff --stat 89206a7f7df63287676d1b9353d25a3610d8c076..HEAD",
+    "git diff 29b636072f6f49db3452ae2955cb5144e86f3296..HEAD -- scripts/lib/seeded-map.mjs scripts/lib/map-seed.mjs scripts/check-map-seeds.mjs scripts/design-{cave,labyrinth,tavern}-seeded.mjs scripts/build-footprints.mjs",
+    "python3 -B read-only extraction of all fifteen placement lists and sidecars (headers, counts, focal cells, selected positions and pair distances).",
+    "Read exact placement lines, asset dimensions, overlap and dressing fixtures, plan decisions and green-p3-fix1.log.",
+    "measure_interphase_checks.py role-gate --role review-c (FAIL: audit status must be pass, got 'fail'; F8); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-b40680ec.json", "measure/runs/map_variants_randomized_20261003/review-c-b40680ec.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Tavern-1.ts:47-48 contains a new tangible overlap despite the repaired original examples."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/maps/overlap-rule.test.ts:40-58,125-138 checks the approved R10 formula but excludes the smaller solid table."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff only changes the generator engine, maps, related fixtures and plan decisions."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The committed positions and assets/table.ts:40-43,61-71 prove the remaining overlap without a render."}
+  ]
+}

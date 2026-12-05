@@ -1,0 +1,46 @@
+review-c re-review (fix round 3) start
+role: review-c
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+baseline: cd9e03dd3b5fa38d1572625aad662de3272619f3
+role_base / audited head: 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0
+route: opencode/mimo-v2.6-flash-free
+prior review: review-c-9a48880b.json (pass)
+remediation under review: 0cf2bed0 (src/scene/sign-language.ts, room landmark set)
+
+Evidence collected:
+- HEAD matches the audited sha before and after the write; no product file is dirty.
+- Range 9a48880b..HEAD touches sign-language.ts, two test files, plan.md, metadata.json, status.md.
+- sign-language.ts:31 ROOM_LANDMARKS = LANDMARKS + fireplace; line 41 reads it in the room branch;
+  line 44 road branch still reads LANDMARKS, so no road scene changes.
+- Scenes with a fireplace: library, alchemy-lab, inn, bakery, throne-room, guild-hall, tavern.
+  throne-room and guild-hall already carry a banner, so exactly five rooms lose the banner.
+- Doors after the change: tavern, bakery, inn carry plaster-wall-door; alchemy-lab and library
+  get the wood-door at [0,0,-3.85].
+- Landmarks after the change: each of the five keeps a lit fireplace against a wall, 1.6 x 1.5 m
+  with emissive flames (assets/fireplace.ts:27-29).
+- Read with the Read tool: alchemy-lab-3q, library-3q, inn-3q, bakery-3q (docs/map-mockups) and
+  tavern-mockups/render-3q. The hearth glows in all five; the mockups hold raw scene places.
+- Seeded scenes: only tavern-1/2/3 hold a fireplace, and they already carry portal-frame.
+  No seeded scene changes. Test A-F11-5 pins that.
+- docs/ is unchanged since 9a48880b; docs/map-review.html last changed at 0abb1109.
+  The page holds 109 cards, 15 seeded, and all 45 seeded image paths exist.
+- Unit gate exit 0: 19 tests passed. green-p4-fix3.log shows 4 failed before the fix.
+- measure/anti-patterns.md does not exist; the canonical anti-pattern-catalog.md was read instead.
+- New late finding F7: the added wood-door stands free in the library, whose only walls are at
+  z=-5 and x=-6 (scenes/maps/library.ts:35-45).
+
+Verdict: pass. No blocking finding. Five earlier findings carry forward as nonblocking.
+F7 is a new nonblocking late finding for measure/tech-debt.md.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: none (audit only; audited HEAD 5b21e4e1)
+tests_run: HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'vitest run tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' -> exit 0, 19 of 19 passed; role-gate --role review-c -> PASS
+files_changed: measure/runs/map_variants_randomized_20261003/review-c-5b21e4e1.json; measure/runs/map_variants_randomized_20261003/review-c-5b21e4e1.log
+plan_updates: none (audit only; F7 needs a late-finding line for measure/tech-debt.md by the orchestrator)
+known_failures: none in the tested gate; 53 pre-existing type errors stay unowned, as green-p4-fix3.log records
+handoff: verdict pass. The five rooms keep a door and a lit fireplace landmark after 0cf2bed0, and no road or seeded scene changes. docs/map-review.html and the 45 seeded shots are unchanged since 9a48880b. Carry F2, F3, F4 (recorded debt) and F5, F6 (page instructions, focus) forward as nonblocking. New F7 is a late finding of round 3: the wood-door added at [0,0,-3.85] stands free in the library; route it to measure/tech-debt.md, not to Green. No render ran, so the in-app view of the five rooms stays inferred from code and mockups.
+END_MEASURE_AGENT_RESULT

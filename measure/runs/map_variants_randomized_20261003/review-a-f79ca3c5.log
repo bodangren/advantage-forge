@@ -1,0 +1,17 @@
+Review A final re-review of 89206a7f..f79ca3c5. HEAD confirmed.
+The approved 14 decor assets match the footprint table exactly. All furniture remains prop. D-R10e applies to prop-prop pairs of any size, and the portal-wall exception remains. Independent tests of 260 layouts find no R10 violations or decor-covered path cells. Direct fixtures confirm tiny-prop overlap, portal-wall overlap, and R1/R3 on decor.
+F3 and C-F10 remain closed. The five 1,225-pair movement scans report minima 0.65625, 0.7142857, 0.3225806, 0.5833333 and 0.300 for dungeon, village, forest, cave and tavern. All 52 tavern samples have positive stool-table clearance (minimum 0.00111026 m). All 299 map tests pass in 23 individual file runs. Tsc reports 53 baseline errors and zero owned. A1 and diff check pass.
+F17 is superseded by D-R10e. F16/F18/F19 and new F20/F21 are debt. No new player-visible wrong result was established. The final audit does not claim Phase 4 visual proof. The role gate passes, HEAD remains unchanged, and tracked status is clean.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+commits: none
+tests_run: 23 individual map unit files, 299 passed; 260 in-memory layouts pass rules, R10 geometry and fixed checks; 6125 movement pairs pass; 52 tavern stool-table checks pass; tsc 53 baseline errors, 0 owned; A1 and diff check pass
+files_changed: measure/runs/map_variants_randomized_20261003/review-a-f79ca3c5.json and .log
+plan_updates: none
+known_failures: none owned; F16, F18-F21 nonblocking debt
+handoff: F3 and C-F10 remain closed; C-F11 passes. R10 and the portal-wall exception pass independent checks. The forest minimum is 0.323 and tavern 0.300. No sixth fix round is warranted. No full suite ran.
+END_MEASURE_AGENT_RESULT

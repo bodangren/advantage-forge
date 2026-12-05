@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 2: Seeded generator core",
+  "baseline_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "phase_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "role_base_sha": "264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9",
+  "audited_head_sha": "e1f640ab13498403b68612ab4334e4d7c2053a10",
+  "status": "pass",
+  "summary": "The two remaining blockers and both nonblocking findings are closed. All 108 map tests pass. The second remediation changes tests and records only; the verified checker is unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD equals e1f640ab13498403b68612ab4334e4d7c2053a10 at entry and after all tests. The exact c18778cf..e1f640ab phase diff contains 13 files. The remediation diff changes three test files and two track records only. The product-path diff against 264f869b is empty.",
+    "F1 withdrawn: tests/maps/move-fixed-data.ts:141-145 requires placed with no default. All existing test calls pass an explicit list. An independent two-argument call throws TypeError, and an explicit empty list returns fixed:portal, fixed:statue, fixed:chest. The new empty-list test passes. T4 at test-strategy.md:134 and all five Phase 3 Red tasks require the generated placed list.",
+    "F7 withdrawn: check-map-seeds.test.ts:450-459 copies the valid footprint table to the actual script root. U1 at lines 518-532 requires the usage heading, range and report path for each invalid invocation, and asserts absence of the measure directory. The positive invocation at lines 538-565 reaches the report and returns exit 1 for missing seed data, so a permissive parser cannot pass the invalid-input test. Red records the permissive parser mutation failing on 007 in red-p2-fix2.log. The prior audit independently verified that this mutation returns exit 1 with valid footprint data. All 38 current rule tests pass.",
+    "F9 withdrawn: the new real CLI control parses check-dungeon.json and checks exit 1, type, slug, requested seed count, checked and skipped lists, and one load failure for seed 1. The Phase 3 dungeon plan at lines 340-347 also explicitly names the missing-seed CLI/report control.",
+    "F12 withdrawn: check-map-seeds.test.ts:389-390 requires both full coordinates (-10.01, 0) and (10.01, 0). Independent checkRules output contains both in a single outside entry. Dropping the second detail fails the new substring pair; the first detail alone matches only the first coordinate. Red records the failing coordinate-dropping mutation.",
+    "The previous review closed F2-F6, F8, F10 and F11. The unchanged product diff preserves the checker and footprint fixes. No new blocking finding qualifies under the late-finding rule.",
+    "Independent unit runs: map-seed 14, move-fixed 12, footprints-schema 6, check-map-seeds 38, instanced-variant 8, place-variant 18, portrait-mask 1, rock-wall-variant 3, seeded-route 8. All nine runs exit 0, total 108. This matches red-p2-fix2.log and the fix-round evidence at plan.md:319-330.",
+    "Independent tsc reports the same 53 baseline errors and no owned errors. A1 authored-path guard and git diff --check exit 0. No tracked worktree changes remain. No framework orchestration, registry or framework contract test changed, so framework-wide anti-pattern checks do not apply.",
+    "No graph scan is required: the changed guard is test-only, and rg/source review in the previous audit established its planned consumer. The new T4 recipe names the required argument. No existing product export changes. build-graph checkpoint: no-report-warranted.",
+    "The requested role gate returns PASS: review-a gate passed. HEAD remains e1f640ab13498403b68612ab4334e4d7c2053a10 after the gate, with clean tracked status."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --stat c18778cf..e1f640ab; git diff 264f869b..e1f640ab; git diff --stat 264f869b..e1f640ab -- scripts src scenes assets",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\" (nine independent file runs; counts in evidence)",
+    "node --input-type=module -e: direct fixedViolations missing and empty list checks, and checkRules aggregate full-coordinate test",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\"",
+    "git diff --check c18778cf..e1f640ab; git diff --exit-code 264f869b..e1f640ab -- scripts src scenes assets; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 2: Seeded generator core\" --baseline c18778cf951ad15c6c26e3fb2b828bbc38ae2461 --result-file measure/runs/map_variants_randomized_20261003/review-a-e1f640ab.json --log-file measure/runs/map_variants_randomized_20261003/review-a-e1f640ab.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-e1f640ab.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-e1f640ab.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The checker product-path diff is empty, and all 38 rule tests pass on the previously verified implementation."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The new fixed list and valid CLI controls fail the prior bypasses; the Red log records their breakage proofs."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The second remediation changes three test files and two track records, with no product changes."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Nine independent unit runs confirm 108 tests, and tsc reports no owned errors."
+    }
+  ]
+}

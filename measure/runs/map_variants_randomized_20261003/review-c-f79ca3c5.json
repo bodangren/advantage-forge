@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "f79ca3c546a52ab2e996402d8f4d7e6b43969c98",
+  "audited_head_sha": "f79ca3c546a52ab2e996402d8f4d7e6b43969c98",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "F11 is closed. All fifteen regenerated layouts retain their type identity, and every solid prop pair meets the new R10 clearance. Minor edge contacts remain a visual review item, not a new blocking result.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Major] review-c: Phase 4 look item only. The tavern has no bottles or mugs, which fixes the incorrect floor dressing. Its tables and bar remain empty (scenes/maps-seeded/tavern-1.ts:39-48,49-87). Review the room's ambience in the Phase 4 shots; do not add unsupported tabletop pieces.",
+    "F9 [Major] review-c: Phase 4 look item only. The 2.4 m rune-lit dungeon gate at scripts/design-tavern-seeded.mjs:41 remains a recognizable exit but contrasts with the 1.5 m plaster wall kit (assets/portal-frame.ts:4-19; assets/plaster-wall.ts:7-9). Check its scale and style in the shots.",
+    "F12 [Nit] review-c: Late debt only. The approved 0.85 R10 factor permits small edge contacts. For example, tavern-3.ts:74,80 gives a stool/barrel separation of 0.471 m against actual seat-height radii totaling about 0.515 m. The approximately 0.044 m edge contact is much smaller than F11 and does not establish a visibly broken seat at map scale without a render. Inspect close contacts in Phase 4. No sixth fix round."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches f79ca3c546a52ab2e996402d8f4d7e6b43969c98 before and after inspection. The role started at this HEAD.",
+    "The exact delta regenerates all fifteen map files, adjusts the checker, engine, footprint schema and labyrinth gate fit, and changes related tests. The generator and layout contracts remain applicable.",
+    "F11 closed: tavern-2 now has a closest stool/barrel separation of 0.570 m (lines 72,82), compared with 0.328 m before the fix. The new distance exceeds the actual 0.515 m combined seat-height radii. The original intersecting pair is absent.",
+    "F10 remains closed: the minimum stool-to-table clearance from summed curated radii is 0.005, 0.066 and 0.249 m in tavern seeds 1, 2 and 3. The original scaled-hearth intersection does not recur.",
+    "scripts/lib/map-seed.mjs:129-145 and scripts/lib/seeded-map.mjs:75-82 check prop pairs of any size. The read-only comparison of prop pairs in all fifteen files found no pair below 0.85 times the summed scaled radii. The few close edges above this factor need actual shots for visual judgment.",
+    "The footprint extraction finds exactly the fourteen approved decor assets. scripts/build-footprints.mjs:168-187, scripts/lib/map-seed.d.mts and the CLI usage document the new kind. R1 and R3 still apply to decor at map-seed.mjs:118-125; R7 excludes it at lines 165-172.",
+    "Decor contacts match the intended placement groups: labyrinth-1.ts:215 puts moss near the portal; grove-2.ts:169 puts moss near roots; cave-1.ts:156 puts glowing mushrooms by a rock cluster; village-2.ts:285 puts wildflowers by rocks. Such edge contacts are consistent with dressing rather than rigid furniture piercing. No tavern map uses decor as a furniture exemption.",
+    "All three labyrinths retain 81 floors, 34 stone walls, 64 hedges, a portal and two +Z gate frames. Their path lengths differ (19, 15, 21 cells). The entry column opens on both sides in scripts/design-labyrinth-seeded.mjs, and all three retain the portal focal target.",
+    "All three villages retain the well, market stalls, barn, fields, five cottages and sand lanes. Cottage and lane positions vary between seeds. Village-3 retains the previously fixed cottage separation.",
+    "The three groves retain the central tree, altar, obelisks, cobble clearing, mushrooms and crystal groups. Tree and crystal positions differ. Their restored decor density keeps the intended grove identity.",
+    "Each cave retains four linked water tiles, rock-wall edges, stalagmites, campfires and treasure. Rock and campfire positions differ, and cave-2 has a different pool location.",
+    "Each tavern retains 24 wood-floor tiles, one fireplace, counter, five round tables, two square tables, 20 stools, six chairs, two benches and storage props. The tables and stool patterns vary, and no bottles or mugs are present. The room still reads as a tavern.",
+    "All fifteen headers, seed exports and sidecar seed identifiers remain consistent. No new route or generator API change invalidates the earlier findings that closed.",
+    "plan.md:590-600,659-670 records the final decor and R10 decisions. green-p3-fix5.log reports 299 passing map tests, five successful 50-seed checks, zero owned type errors and movement minima above 0.25 for all types.",
+    "This role read committed placement data and asset dimensions only. No tests or renders ran. No new visibly broken result comparable to F1, F8, F10 or F11 was established. F12 goes to debt under the final-round stop rule.",
+    "The supplied role gate reports PASS. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status 23c52f91a6b0486532494e215d478f09b1abecaf..HEAD",
+    "git diff 23c52f91a6b0486532494e215d478f09b1abecaf..HEAD -- scripts/lib/map-seed.mjs scripts/lib/seeded-map.mjs scripts/build-footprints.mjs scripts/design-labyrinth-seeded.mjs scripts/check-map-seeds.mjs scripts/lib/map-seed.d.mts",
+    "python3 -B read-only extraction of all fifteen committed map and sidecar pairs, asset counts, focal positions and prop center separations.",
+    "python3 -B read-only comparison of decor contacts and stool/table clearances across the committed seed files.",
+    "Read exact rule and placement lines, plan decisions and green-p3-fix5.log.",
+    "measure_interphase_checks.py role-gate --role review-c (PASS); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-f79ca3c5.json", "measure/runs/map_variants_randomized_20261003/review-c-f79ca3c5.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Tavern-2.ts:72,82 now gives 0.570 m minimum stool/barrel separation, and all prop pairs meet the approved R10 factor."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/maps/overlap-rule.test.ts:145-213 pins the actual F11 pair, small stools and decor controls."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation delta changes the footprint classification, rule and fit behavior, regenerated maps and their tests."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The placement extraction and green-p3-fix5.log support the contract verdict, with pixel-level look verification deferred to Phase 4."}
+  ]
+}

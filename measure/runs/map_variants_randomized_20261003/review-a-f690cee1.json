@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "audited_head_sha": "f690cee116ca3225eed8500492bb52dfa51c39fc",
+  "status": "pass",
+  "summary": "Round 2 re-review: F1 to F5 are closed. The 45 seeded shots exist and are real PNGs, the rebuilt page holds 109 cards (94 authored, 15 seeded), and all 45 seeded images decode in a browser. The page uses -side.png, --maps supplies cards and images, every rejected.json entry is validated, and the cwd and real-byte guards are tested. The two Phase 4 test files pass (13 unit, 11 browser). Three nonblocking items remain: the repeated-reject rewrite (F7), the stale spec wording (F9), and the absent shots-p4 render record.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F7 [Major] review-a: scripts/map-review-page.mjs:69-72 still writes rejected.json on every --reject, so a noncanonical {\"cave\":2} becomes formatted JSON on a repeat. tests/maps/review-reject.test.ts:241-258 (C3) proves only that a canonical repeat keeps the same bytes. Round 1 F7 remains open. Rationale: a byte-preserving no-op is the stated contract, and the current test cannot see the difference.",
+    "F9 [Nit] review-a: measure/tracks/map_variants_randomized_20261003/spec.md:91-94 (D8) still says the generators read rejected.json, and spec.md:117-119 (D12) says a generator still writes a listed seed. The Phase 3 D-REJ decision says the generators do not read rejected.json. Rationale: align the historical spec at closeout so the record has one meaning.",
+    "F10 [Nit] review-a: the Phase 4 task text says the review shots go to measure/runs/map_variants_randomized_20261003/shots-p4/, but that directory is absent. The 45 shots are committed under docs/map-mockups and green-p4-render2.log lists them, so the deliverable is present and the record instruction is stale. Rationale: a closeout record should not name an absent path."
+  ],
+  "evidence": [
+    "F1 withdrawn: the 45 seeded PNGs exist under docs/map-mockups with 45 distinct byte sizes (95 KB to 1.59 MB); every file has a valid PNG signature and IHDR width and height above 0. docs/map-review.html holds 109 cards, 15 of them seeded, and every seeded image path exists. A Playwright load of the real page decoded 3 images per seeded card (naturalWidth 1500) with zero page errors. plan.md marks the render and page tasks [x] with commit 0abb1109 and keeps only the archive move as a [b] deferred:closeout-steward task at plan.md:850-855.",
+    "F2 withdrawn: scripts/map-review-page.mjs:226 uses -side.png with a side-view alt for a seeded card and keeps .jpg for an old card. tests/maps/map-review.browser.test.ts:254-257 asserts the -side.png path and the side label. The 15 fixture placeholders are renamed to -side.png, and castle.jpg stays.",
+    "F3 withdrawn: scripts/map-review-page.mjs:116-159 reads cards.json from --maps, validates every card, and copies the seeded-<slug>-<seed>-{3q,top,side}.png shots from the input directory. tests/maps/map-review.browser.test.ts:267-279 builds the two-card fixtures-subset directly and asserts two cards and three loaded images each. An independent fixture with seeded-cave-1-side.png removed makes the builder exit 2, name the file, and write no page; the full subset control exits 0 and builds the page.",
+    "F4 withdrawn: scripts/lib/map-seed.mjs validateRejected rejects an unknown slug and a seed that is not a uint32 integer; scripts/check-map-seeds.mjs:79 applies it to the rejected table; scripts/map-review-page.mjs:50-58 validates every entry on both --reject and the page build. tests/maps/review-reject.test.ts:348-403 covers an unknown slug, a string seed, a seed above 2^32, and a negative seed for the CLI, the page build, and the checker; each exits 2, names the entry, and preserves the bytes.",
+    "F5 withdrawn: tests/maps/review-reject.test.ts:330-346 runs --reject from a different cwd and asserts the write lands under the script root and nothing lands under the invocation cwd. realTreeBytes (tests/maps/review-reject.test.ts:162-175) compares the real rejected.json bytes or absence before and after every case. tests/maps/map-review.browser.test.ts:187-217 records the real bytes before the suite and asserts them after, and B3 and C-F1 assert them after their flows.",
+    "Tests: HEAVY_MIN_AVAIL_MB=1500 heavy-run vitest run tests/maps/review-reject.test.ts exit 0, 13 of 13; the browser config file alone exit 0, 11 of 11. The plan claims 325 unit tests and 11 browser tests; review-reject grew from 7 to 13, so 319 plus 6 gives 325.",
+    "A4: the missing-deliverable fixture fails as required. Removing one subset shot gives exit 2, no docs/map-review.html, and a stderr that names the missing file. The control with all six shots gives exit 0 and a page. The browser B0 and A-F3 rows assert naturalWidth above 0 for all three images, so a missing image cannot pass.",
+    "A3: the new counts are named constants (EXPECTED_CARDS 15, SEEDS_PER_SLUG 3, IMAGES_PER_CARD 3) and SUBSET_CARDS.length; no bare-digit scan is used. A5: the 45-shot claim matches 45 committed PNGs, and the 11-browser claim matches the run. The render log is a summary that lists the shots and their sizes; it does not carry the raw per-command shot lines, but the committed PNGs and the real-page load corroborate the render.",
+    "A1 exits 0 for the five authored maps, the three authored design scripts, and assets/rock-wall.ts; node measure/tools/generate.mjs --check exits 0; git diff --check cd9e03dd..f690cee1 exits 0. doctor.sh --structural-only reports the known archive link error and the known 'in_progress track has no unchecked task' error, both documented at plan.md:751-757.",
+    "The new [b] closeout task is honest: it names the archive move, the measure/tracks.md row, the metadata status, and the merge as closeout-steward work. The role gate phase_counts ignores a [b] task, so the deferred task does not count as incomplete.",
+    "The review-a role gate returns PASS (exit 0) on this result and log at f690cee1; the deferred [b] closeout task does not count as incomplete.",
+    "HEAD is f690cee116ca3225eed8500492bb52dfa51c39fc at entry and after the tests. The tracked worktree is clean; only untracked measure/runs files exist. The audited diff cd9e03dd..f690cee1 changes the page script, the check script and its shared lib, two test files, the fixtures, the 45 shots, the rebuilt page, the plan, and the generated facts; no authored map or design script changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline cd9e03dd..f690cee1",
+    "git diff --stat cd9e03dd..f690cee1; git diff --name-status cd9e03dd..f690cee1",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run tests/maps/review-reject.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/maps/map-review.browser.test.ts --maxWorkers=1'",
+    "node --input-type=module -e: parse docs/map-review.html MAPS, check 109 cards and every seeded and authored image path on disk, validate all 45 seeded PNG IHDR headers, and load the real page with Playwright to read naturalWidth for every seeded image",
+    "node --input-type=module -e: build a subset fixture with one shot removed and with cards.json removed; assert exit 2, no page, and the missing filename in stderr; assert the full control exits 0",
+    "node measure/tools/generate.mjs --check; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts; git diff --check cd9e03dd..f690cee1; ./measure/doctor.sh --structural-only",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 4: Review and close\" --baseline cd9e03dd3b5fa38d1572625aad662de3272619f3 --result-file measure/runs/map_variants_randomized_20261003/review-a-f690cee1.json --log-file measure/runs/map_variants_randomized_20261003/review-a-f690cee1.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-f690cee1.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-f690cee1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The real page loads 15 seeded cards with 3 decoded images each (naturalWidth 1500, zero page errors); F7's repeated-reject rewrite is the remaining edge gap."},
+    {"axis": "test_meaning", "score": 4, "evidence": "review-reject 13/13 and browser 11/11 pass; the removed-shot fixture exits 2, but C3 at review-reject.test.ts:241-258 cannot see a noncanonical rewrite."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "A1 exits 0 for the authored maps and scripts; the phase diff adds only the planned page, check, test, fixture, shot, and record files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every claim has a file:line or a command result; the render log is a summary and the planned shots-p4 directory is absent, though the 45 committed PNGs and the real-page load prove the deliverable."}
+  ]
+}

@@ -1,0 +1,48 @@
+Review A round 2: Phase 4 re-review on f690cee1 (baseline cd9e03dd)
+
+Entry and exit HEAD: f690cee116ca3225eed8500492bb52dfa51c39fc.
+Tracked worktree clean; only untracked measure/runs files exist.
+The audited diff cd9e03dd..f690cee1 has 112 files and 15 commits.
+
+F1 to F5 closed:
+- F1: 45 seeded PNGs under docs/map-mockups, 45 distinct sizes (95 KB to 1.59 MB), all valid
+  IHDR; docs/map-review.html has 109 cards (94 authored, 15 seeded); every seeded path
+  exists; a Playwright load of the real page decoded 3 images per seeded card
+  (naturalWidth 1500) with zero page errors. The render and page tasks are [x] on
+  0abb1109; the archive move is the [b] deferred:closeout-steward task.
+- F2: map-review-page.mjs:226 uses -side.png and a side label for seeded cards; the browser
+  test asserts the path and label at lines 254-257.
+- F3: map-review-page.mjs:116-159 reads cards.json from --maps, validates it, and copies the
+  shots; the two-card fixtures-subset builds directly and loads 3 images per card. A
+  missing subset shot exits 2 with no page.
+- F4: validateRejected rejects an unknown slug and a non-uint32 seed; the check script uses
+  it; the page validates every entry; the CLI, page, and checker cases pass.
+- F5: --reject from another cwd writes under the script root; the real rejected.json bytes
+  are recorded before and after each case and the browser suite.
+
+Tests: review-reject 13/13 pass; browser file alone 11/11 pass.
+A4: the removed-shot fixture fails (exit 2, no page, filename in stderr).
+A3: counts are named constants.
+A5: 325 unit and 11 browser claims match the test counts; 45 shots match 45 files.
+A1 exit 0; generate --check exit 0; diff --check exit 0.
+Doctor reports the two documented errors (archive link, in_progress track has no unchecked
+task). The [b] task is ignored by the role gate phase_counts.
+
+Nonblocking: F7 repeated --reject rewrites a noncanonical file; F9 spec D8/D12 still say the
+generators read rejected.json; F10 the planned shots-p4 directory is absent while the shots
+are committed under docs/map-mockups.
+
+Role gate: PASS, exit 0. HEAD remains f690cee1 after the gate.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: none (audit only); audited f690cee116ca3225eed8500492bb52dfa51c39fc
+tests_run: review-reject 13/13 pass (heavy-run vitest, unit config); map-review.browser.test.ts 11/11 pass (heavy-run vitest, browser config)
+files_changed: measure/runs/map_variants_randomized_20261003/review-a-f690cee1.json, measure/runs/map_variants_randomized_20261003/review-a-f690cee1.log
+plan_updates: none (audit only); F1 to F5 are closed, and the [b] closeout task is honest
+known_failures: none blocking; nonblocking F7 (repeated reject rewrites a noncanonical file), F9 (spec D8/D12 stale wording), F10 (shots-p4 record absent); doctor reports the known archive link and in_progress-track errors
+handoff: Phase 4 passes Review A on f690cee1. The render and page deliverable exists and loads; the [b] deferred:closeout-steward task covers the archive move, tracks.md, metadata, and merge. The three nonblocking items go to tech-debt or the closeout steward; no Green round is needed.
+END_MEASURE_AGENT_RESULT

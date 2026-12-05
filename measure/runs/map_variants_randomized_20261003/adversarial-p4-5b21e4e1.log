@@ -1,0 +1,61 @@
+Adversarial Phase 4 (restart by kimi-code-plan-cn; the mimo run stopped at its usage limit before any work).
+HEAD 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0; phase base cd9e03dd3b5fa38d1572625aad662de3272619f3.
+All mutations ran in the isolated detached worktree /tmp/map-adv-p4 at 5b21e4e1, restored with git checkout after each run. The main worktree was never mutated.
+
+Baselines (unmutated, /tmp/map-adv-p4):
+- review-reject + seeded-sign-bounds + sign-language: exit 0, 32 passed.
+- check-map-seeds: exit 0, 42 passed.
+
+Mutation results (19 runs; each edit restored):
+- P1 M34a type-name slug accepted: C1 fails. Killed.
+- P2 M34b parseInt seed: C2 fails. Killed.
+- P3 M35a whole-file replace: C4, C5+F6, A-F4 CLI fail. Killed.
+- P4 M35b --reject builds the page: C0 fails. Killed.
+- P5 M36 first seed kept: C3 fails. Killed.
+- P6 readRejected slug check removed: A-F4 CLI + A-F4 page fail. Killed.
+- P7 isSeed accepts strings: A-F4 CLI + A-F4 page fail. Killed.
+- P8 isSeed range removed: A-F4 CLI + A-F4 page fail. Killed.
+- P9 cards slug check removed: SURVIVED (13 of 13). The B-F1 node rows give malicious cards no images, so the missing-image exit 2 hides the mutant. Killed by new P4-ADV-1.
+- P10 cards SAFE_TITLE check removed: SURVIVED (13 of 13), same cause. Killed by new P4-ADV-2.
+- P11 cards unknown-key check removed: SURVIVED (13 of 13). Killed by new P4-ADV-3.
+- P12 safeJson '<' escape removed: SURVIVED (32 of 32). Killed by new P4-ADV-4 (bench-log note with </script> leaves exactly one closing tag).
+- L1 validateRejected slug check removed: A-F4 checker fails. Killed.
+- L2 validateRejected accepts strings: A-F4 checker fails. Killed.
+- L3 validateRejected non-object guard removed: SURVIVED (55 of 55); readTable pre-checks, so the guard is unreachable from the only caller. Killed by new P4-ADV-5.
+- S1 fireplace out of ROOM_LANDMARKS: A-F11-1/2/3/7 fail. Killed.
+- S2 tavern out of ROOMS: tavern bounds row, no-signpost row, A-F11-5 fail. Killed.
+- S3 storytime- skip removed: Sprouts row fails. Killed.
+- S4 signpost at [0,0,60]: grove bounds row fails. Killed.
+
+Browser-only mutations M32, M33, M37: the role brief forbids browser tests, so the kills are static.
+B6 asserts request schemes in {file:, data:, blob:} and no download without a click; B7 asserts localStorage
+keys equal ['map-review-v1'] with empty sessionStorage and cookies; B1 asserts payload toEqual {slug, seed}
+with a number seed for two named cards. A load-time request or download, a new storage key, a first-card
+payload, or a string seed each fails the named row. The phase-acceptance browser gate runs the file live.
+
+New tests: tests/maps/review-page-adversarial.test.ts (5 tests), commit fafd435bd830e119d5ee538535c6b0d9bbc4ff3c.
+Each passes unmutated and kills its survivor (P9 -> P4-ADV-1, P10 -> P4-ADV-2, P11 -> P4-ADV-3,
+P12 -> P4-ADV-4, L3 -> P4-ADV-5). No production code changed; no implementation defect found.
+
+Gates at the audited HEAD fafd435b:
+- Unit: vitest run tests/maps tests/sign-language.test.ts tests/quest-world-hub.test.ts: exit 0, 28 files, 352 tests.
+- Type: tsc --noEmit: 53 errors (known baseline), 0 naming the new file.
+- The /tmp/map-adv-p4 worktree is removed and pruned.
+
+Late findings (this pass is a late round; both go to debt, neither hides a wrong result):
+- A-P4-1 [Nit] tech-debt: M32/M33/M37 verified statically only (browser tests forbidden in this role); the live run belongs to the phase-acceptance browser gate.
+- A-P4-2 [Nit] tech-debt: the safeJson '>', '&', and U+2029 escapes stay unpinned; no wrong result is possible without '<' (pinned by P4-ADV-4).
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: fafd435b
+tests_run: 19 mutation runs in /tmp/map-adv-p4 (14 killed by the existing suite, 5 survivors killed by the new tests); unit gate at fafd435b exit 0, 28 files, 352 tests; tsc 53 errors, 0 owned
+files_changed: tests/maps/review-page-adversarial.test.ts; measure/runs/map_variants_randomized_20261003/adversarial-p4-5b21e4e1.json and .log
+plan_updates: none
+known_failures: none
+handoff: Phase 4 surfaces hold. 5 test-gap mutants (cards.json slug/title/unknown-key validation hidden behind the missing-image exit, the safeJson '<' escape, the validateRejected non-object guard) are killed by the committed tests. M32/M33/M37 verified statically only (A-P4-1, tech-debt); the phase-acceptance browser gate covers the live run. safeJson '>'/'&'/U+2029 escapes unpinned (A-P4-2, tech-debt). No implementation defect; nothing routed to Green.
+dispositions: none
+END_MEASURE_AGENT_RESULT

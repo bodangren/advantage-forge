@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "9a48880ba2aaa704ec26270814bbb9b7efbd771e",
+  "audited_head_sha": "9a48880ba2aaa704ec26270814bbb9b7efbd771e",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "The Phase 4 fix closes Review C F1. All nine re-rendered seeded tavern shots show no road signpost, and no new visual defect appears. The authored tavern side effect is intended and recorded at plan.md:887-893. The portal-frame overhang, the bare tavern tables, and the stool and barrel contact stay recorded debt. The two page findings stay open and are nonblocking: no reject-file instruction on docs/map-review.html, and no focus restore after a decision. The page holds 15 seeded cards and all 45 seeded image paths exist. The unit gate passes 13 of 13.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Major] review-c: the exit portal-frame at [5.4,0,-3.92] in scenes/maps-seeded/tavern-1.ts:34 has footprint radius 1.0, so its 2.0 x 1.0 base spans x 4.4 to 6.4 and z -4.42 to -3.42 against bounds x<=6 and z>=-4. The east pillar centre sits at x 6.1, off the floor, and all nine tavern shots show the base over the north floor edge. Rule outside (scripts/lib/map-seed.mjs:105-108) reads the anchor only, and rule floating (lines 112-120) reads floor support under the anchor only. Rationale: the defect is a recorded follow-up (plan.md:785-786, look items 10) and a footprint-extent rule belongs in tech-debt; it does not block the seeded route.",
+    "F3 [Major] review-c: the tavern tables stay bare in every re-rendered 3q shot. Rule R1 gives a table or counter no support height, so no mug or bottle can rest on it. Rationale: plan.md:769-771 records follow-up 3 (tabletop and bar dressing support); this review adds no new claim.",
+    "F4 [Nit] review-c: the stool and barrel contact of 0.044 m in seeded-tavern-3-3q.png still reads as touching, not piercing, and no solid piece passes through another in the nine tavern shots. Rationale: plan.md:783-784 records follow-up 9 (close contacts); inspect only, tighten only if a shot reads as broken.",
+    "F5 [Major] review-c: docs/map-review.html holds no instruction for the reject file, the CLI, and the rebuild. The header shows only the title, the count, the filter, Export JSON, and Copy TSV; the Reject seed button downloads reject-<slug>-<seed>.json with no on-page next step. The workflow exists only in scripts/map-review-page.mjs:1-11 and the plan. Rationale: a reviewer cannot complete the reject loop from the page alone. Fix round 2 did not touch the page, so the finding stays open.",
+    "F6 [Nit] review-c: scripts/map-review-page.mjs:216 rebuilds the complete grid on each decision (grid.textContent=''), and the file holds no focus restore or focus target, so keyboard focus returns to the body after Accept or Reject. Rationale: the page works with a mouse; focus restore is a polish item. Fix round 2 did not touch the page."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 9a48880ba2aaa704ec26270814bbb9b7efbd771e before the inspection. I re-check it after writing the artifacts; the audited HEAD is current.",
+    "git diff --name-status f690cee116ca3225eed8500492bb52dfa51c39fc..9a48880ba2aaa704ec26270814bbb9b7efbd771e lists the 9 seeded tavern PNGs, src/scene/sign-language.ts, tests/maps/seeded-sign-bounds.test.ts, plan.md, and measure/generated/status.md. The phase diff carries the seeded shots and the page, so Review C is applicable.",
+    "I looked at all nine re-rendered tavern shots with the Read tool: seeded-tavern-{1,2,3}-{3q,top,side}.png. No signpost stands beyond the floor edge on black in any shot. Nothing new is wrong: the room, bar, hearth, barrels, crates, tables, and stools read as before. The portal-frame base still crosses the north floor edge (F2), the tables are bare (F3), and the seed 3 stool and barrel touch without piercing (F4).",
+    "src/scene/sign-language.ts:15 now lists 'tavern' in ROOMS. For a seeded tavern the room branch adds nothing: plaster-wall-door satisfies DOORS and portal-frame satisfies LANDMARKS (scenes/maps-seeded/tavern-{1,2,3}.ts:34,37). The authored tavern side effect is intended: the road signpost and the obelisk at [-4,0,-4] go, and a banner appears at [-3,0,-3.4]. plan.md:887-893 records it, plus a check shot in bench/runs/green-p4/fix2/.",
+    "Src/scene/main.ts:80 sets sceneName = seededRoute?.slug ?? params.get('scene') ?? 'hamlet', and line 334 calls withSignLanguage(sceneName, rawPlaces). A seeded tavern route therefore passes the slug 'tavern', the fixed branch. The new test pins the bounds for every seeded slug and a guard for an authored road map (tests/maps/seeded-sign-bounds.test.ts:66-114).",
+    "Heavy wrapper unit gate: vitest run tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts --maxWorkers=1, exit 0, 2 files, 13 tests passed. The Red file already failed first at HEAD f690cee1 per plan.md:859-865.",
+    "docs/map-review.html parsed from its inline MAPS JSON: 109 cards, 15 seeded cards for cave, grove, labyrinth, tavern, and village at seeds 1, 2, 3. Every seeded card names seeded-<slug>-<seed>-{3q,top,side}.png; all 45 files exist on disk. The card label reads 'Seed N'.",
+    "scripts/map-review-page.mjs:1-11 documents the reject workflow in a header comment only. The built page at docs/map-review.html has no instruction text: the header holds h1, count, filter, Export JSON, and Copy TSV. F5 stands.",
+    "scripts/map-review-page.mjs:216 starts render() with grid.textContent='' and rebuilds every card. The file holds no focus() call and no focus target. F6 stands.",
+    "plan.md:769-771 records follow-up 3 (tabletop support), plan.md:783-784 records follow-up 9 (close contacts), and plan.md:785-786 records follow-up 10 (look items, portal frame). F2, F3, and F4 remain debt, not blockers.",
+    "The supplied role gate reports PASS for this audit (status pass, no blocking findings, HEAD unchanged)."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after; matches 9a48880b)",
+    "git log --oneline -12",
+    "git diff --name-status f690cee116ca3225eed8500492bb52dfa51c39fc..9a48880ba2aaa704ec26270814bbb9b7efbd771e",
+    "git show 3e75ce15 -- src/scene/sign-language.ts",
+    "Read with the Read tool: 9 seeded-tavern-{1,2,3}-{3q,top,side}.png",
+    "python3 parse of docs/map-review.html: 109 cards, 15 seeded, 0 missing image paths",
+    "HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1' (exit 0, 13 passed)",
+    "measure_interphase_checks.py role-gate --role review-c (PASS)"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-c-9a48880b.json",
+    "measure/runs/map_variants_randomized_20261003/review-c-9a48880b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All nine re-rendered tavern shots show the signpost gone, and src/scene/sign-language.ts:15 puts tavern in ROOMS; the portal-frame overhang remains recorded debt."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "tests/maps/seeded-sign-bounds.test.ts:66-114 pins bounds per slug and seed with a road-map guard, and the Red run failed first at f690cee1; the main.ts row is a text-only call-shape check."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Commit 3e75ce15 changes one line in src/scene/sign-language.ts; the 9 shots and the plan evidence sit in their own commits."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "plan.md:887-900 records the authored-tavern side effect and the render commands, green-p4-fix2.log records the run, and the heavy wrapper unit gate exited 0 with 13 tests."
+    }
+  ]
+}

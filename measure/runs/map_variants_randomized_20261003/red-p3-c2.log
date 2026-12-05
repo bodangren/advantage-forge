@@ -1,0 +1,22 @@
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+baseline_sha: 8def4a38c6974d287674e49f4f82f9fe9ab723f9
+role_base_sha: 8def4a38c6974d287674e49f4f82f9fe9ab723f9
+head_sha: acd3b88a
+commits:
+- 0df05e4f test(map-variants): align check fixtures with the decor kind (test file alone)
+- acd3b88a test(map-variants): Red correction 2 evidence (plan.md alone)
+tests:
+- tests/maps/check-map-seeds.test.ts (fixture torch kind prop -> decor; R7 boundary torch 0.14/0.16 m -> barrel 0.39/0.41 m)
+files:
+- measure/tracks/map_variants_randomized_20261003/plan.md (Phase 3 Red correction 2 task [x] with sha + evidence)
+per-file table: tests/maps gate exit 0, 23 files, 299 passed (heavy-run, --maxWorkers=1)
+tsc: 53 error headers total, all baseline in untouched files, 0 owned
+breakage_proof: none (correction round, no failing test; rows keep their written rule lists)
+failures: []
+notes: Red correction of Phase 2/3 fixtures after D-R10e; no Green round; no role gate (a correction has no failing test); rows R1, R5, A-F6, A-F4, C-F3, M30, M31 pass with their written expectations; R7 boundary still tests path blockage at the radius with a non-decor prop
+gate: none (correction has no failing test)
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,26 @@
+final green-p3: Phase 3 Green complete, HEAD 29b636072f6f49db3452ae2955cb5144e86f3296
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+phase_base_sha: 89206a7f7df63287676d1b9353d25a3610d8c076
+role_base_sha: be83bd995c6abc73ecf7948010d1f774bd56f32d
+head_sha: 29b636072f6f49db3452ae2955cb5144e86f3296
+commits:
+- d3a49bb5 labyrinth generator + shared engine scripts/lib/seeded-map.mjs + check-map-seeds main deferred with setImmediate
+- ed9b50ab village generator
+- db0ae875 grove generator
+- 4444e913 cave generator (engine gains Layout.veto)
+- a672a3b3 tavern generator
+- 6f5a187f plan.md evidence; 29b636072f6f49db3452ae2955cb5144e86f3296 plan.md sha fix on the Red task lines (plan only)
+new_files: scripts/lib/seeded-map.mjs, scripts/design-{labyrinth,village,grove,cave,tavern}-seeded.mjs and .d.mts, scenes/maps-seeded/{labyrinth,village,grove,cave,tavern}-{1,2,3}.{ts,json}
+changed_files: scripts/check-map-seeds.mjs (the CLI main runs through setImmediate: a generator required by loadMapData imports this module for checkRules, and a module still loading cannot be imported), measure/tracks/.../plan.md
+tasks_x: five Phase 3 Green tasks (d3a49bb5, ed9b50ab, db0ae875, 4444e913, a672a3b3)
+tasks_b: none
+targeted_output: UNIT tests/maps exit 0, 14 files, 168 tests passed
+check_gates (50 seeds, exit 0, 0 failures each): dungeon, village, forest, cave, tavern; reports measure/runs/map_variants_randomized_20261003/check-<type>.json
+gates: TYPE tsc 53 error lines (baseline), 0 owned; A1 guard exit 0; G1 scenes/maps-seeded holds 30 seed files plus footprints.json (31)
+failures: []
+notes: no Red test or fixture edited; no server or browser; footprints.json unchanged; tavern items stand on the floor (the rules give a table no support height); labyrinth uses a lattice of cell centres on even coordinates, not the authored odd-centred maze, so that every sidecar cell is a real walkable cell
+END_MEASURE_AGENT_RESULT

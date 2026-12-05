@@ -1,0 +1,26 @@
+Phase acceptance, Phase 4: Review and close. Route claude-agent/sonnet#xhigh.
+Initial HEAD fafd435bd830e119d5ee538535c6b0d9bbc4ff3c, tracked status clean. Phase base cd9e03dd3b5fa38d1572625aad662de3272619f3.
+fafd435b is the only commit after the reviews at 5b21e4e1. It adds tests/maps/review-page-adversarial.test.ts alone (174 insertions), so reviews A, B and C still apply.
+Prerequisites: review A, B, C pass at 5b21e4e1. Adversarial passes (audited head fafd435b). UX browser review passes at fafd435b. Earlier rounds: every blocker closed (review A F1-F5, review B F1-F2, review C F1-F3 and the signpost F1, review A F11).
+Plan: every Phase 4 task is [x] with a commit that exists and touches the named files. The [b] Closeout task with deferred:closeout-steward is expected.
+Unit gate: 28 files, 352 tests passed. Browser file alone: 11 of 11 passed. tsc: 53 errors, 0 owned. A1 exit 0. git diff --check exit 0. generate.sh --check: facts current. doctor: the two known errors.
+Checker: all 250 seeds pass in memory at HEAD; the saved reports match (seeds 50, checked 50, skipped [], failures 0). No rejected.json exists, as intended.
+Shots: 45 tracked unique PNG files, all 1500 by 950, all over 90 KB. Page: 109 cards (94 authored, 15 seeded), all image paths exist, built after the last builder change.
+Added checks (the roles left these gaps): dark-slug luminance ratio 0.64 to 0.98 (limit 0.6 to 1.67); four strategy viewports show no overflow, 45 of 45 images, reachable Reject seed, 0 errors, 0 remote requests.
+Fix round 3 probe: exactly five authored scenes change (library, alchemy-lab, inn, tavern, bakery). No road scene ever gets an obelisk (A-F14 holds, also at plan.md:888-889).
+A5 holds: no false pass count. A3, A4, A6, A7 do not apply (no framework surface in the phase diff). Stale record text: A-F10, A-F13, A-F14, A-F15, PA-1. Record gap: PA-2.
+No browser, server or test process of this role remains. Port 5199 is free. HEAD and tracked status are unchanged.
+Role gate: PASS: phase-acceptance gate passed. Final HEAD fafd435bd830e119d5ee538535c6b0d9bbc4ff3c, tracked status clean.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: none
+tests_run: unit gate (tests/maps, sign-language, quest-world-hub) 28 files, 352 passed; browser map-review.browser.test.ts 11 of 11 passed; tsc 53 errors, 0 owned; A1 exit 0; git diff --check exit 0; generate.sh --check exit 0; doctor 2 known errors; 250 seeds pass in memory; luminance and four-viewport checks pass; role gate below
+files_changed: phase-acceptance-p4-fafd435b.json and .log only
+plan_updates: none
+known_failures: none blocking. Open nonblocking items: A-F7, A-F9, A-F10, A-F12, A-F13, A-F14, A-F15, B-F3, C-F2 to C-F7, UX-P4-1, A-P4-2, PA-1, PA-2. The doctor error in_progress track has no unchecked task stays until the closeout steward archives the track. 53 baseline type errors are not owned.
+handoff: Accept HEAD fafd435b for Phase 4; allowed test-only commit fafd435b. No blocker. The closeout steward should (1) write one measure/tech-debt.md row for the open nonblocking items, (2) drop follow-up item 7 (F20 test exists at footprints-schema.test.ts:103-107), (3) fix the false text at plan.md:888-889, 935-936, 959-960 and sign-language.ts:28-29, (4) correct the shots-p4 path text at plan.md:706 and test-strategy.md section 9.4, (5) add Late finding lines for review C F1 and the tech-debt calls, (6) align spec.md D8 and D12 with D-REJ. The merge brings the 45 shots and the page to master. No facts changed that are company-facing.
+END_MEASURE_AGENT_RESULT

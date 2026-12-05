@@ -1,0 +1,29 @@
+final green-p2: Phase 2 Green complete, HEAD 24dc25ece11e8b5ab339917e17e35d2cbd87dd91
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 2: Seeded generator core
+phase_base_sha: c18778cf951ad15c6c26e3fb2b828bbc38ae2461
+role_base_sha: baff25648c1eddd5b9bd86fe9bc017b9a1ff43b2
+head_sha: 24dc25ece11e8b5ab339917e17e35d2cbd87dd91
+commits:
+- b8bad7c2 feat: scripts/lib/map-seed.mjs + .d.mts
+- 851842a5 feat: scripts/build-footprints.mjs + scenes/maps-seeded/footprints.json
+- e06fecd1 feat: scripts/check-map-seeds.mjs + .d.mts
+- 40f36474 docs: plan.md evidence (first round, two rows blocked on Red)
+- 24dc25ece11e8b5ab339917e17e35d2cbd87dd91 docs: plan.md tasks 2.2 and 2.7 to [x] (plan only)
+red_corrections_used: 2c7bd664 (S1 constant, dungeon loadMapData case moved to Phase 3), 6bff0aa5 (plan)
+new_files: scripts/lib/map-seed.mjs, scripts/lib/map-seed.d.mts, scripts/build-footprints.mjs, scenes/maps-seeded/footprints.json, scripts/check-map-seeds.mjs, scripts/check-map-seeds.d.mts
+tasks_x:
+- 2.2 helper (b8bad7c2): map-seed.test.ts 14/14
+- 2.5 footprints (851842a5): footprints-schema.test.ts 4/4
+- 2.7 check script (e06fecd1): check-map-seeds.test.ts 18/18
+tasks_b: none
+targeted_output: UNIT tests/maps (heavy-run, maxWorkers=1) exit 0, 9 files passed, 83 tests passed, 2 s
+gates:
+- TYPE tsc: 53 error lines total (baseline), 0 owned
+- A1 guard: exit 0
+failures: []
+notes: no Red test or fixture edited; no server or browser; Phase 3 generators and seeded files are not part of this phase
+END_MEASURE_AGENT_RESULT
