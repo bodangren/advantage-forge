@@ -168,8 +168,9 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   The sandstone wall shows a thin teal band. Urns and pink accents have no pale match.
   Tests: 28 files, 352 passed. Five seed checkers: 50 checked each, 0 failures.
   A `gate` footprint entry was added. No placed asset offers a colour variant.
-- [~] Task: Record acceptance and refresh the blueprint status.
+- [x] Task: Record acceptance and refresh the blueprint status.
   Orchestrator look 2026-12-06 on 2d3e81f9: 6.3; one last fix round.
+  Orchestrator look 2026-12-06 on 9a297421: not accepted (6.7, P2 bar 7.0); asset gap: no pale cool stone post/balustrade, urn, arch/gatehouse, or cool grey wall. Mausoleum stays mockup-needed.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
@@ -180,3 +181,8 @@ One `forge-sonnet-medium` agent per map worked from a brief (`bench/sonnet/brief
 | dungeon | Sunken Vault | `scripts/design-sunken-vault.mjs` -> `scenes/sunken-vault.ts` | `docs/dungeon-mockups/vault-3q.png`, `vault-top.png` | 7.5 | Floor tops one step darker toward the slate canon; a floor run outside the gate; one story per room; wall-alcove grafted; warm point lights at the torches, braziers, and candles of dark maps. 221 pieces. |
 
 The P2 rows of this group remain `mockup-needed`.
+
+## Shelved 2026-12-06
+
+Decision D-shelve (orchestrator, 2026-12-06): this track is shelved, not done. Four of 34 adventure rows are accepted. Reopen this track when a game needs a scene or a pale stone kit exists.
+- [ ] Task: Reopen when a game needs a scene or a pale stone kit exists.

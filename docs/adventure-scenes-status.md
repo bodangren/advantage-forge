@@ -48,7 +48,7 @@ The rows `cave` and `labyrinth` also have seeded variants in `scenes/maps-seeded
 | locations/adventure/labyrinth | map-mockups/labyrinth.* | scenes/maps/labyrinth.ts; scenes/maps-seeded/labyrinth-1..3.ts | accepted (score 7.0; marble veins read formal for a maze; the ring is warm cream, not grey, and thin; hedges stay lime and rounded (no colour slot); the seeded labyrinth shots are stale against the new outdoor light; see the track plan) | Labyrinth Goblin King |
 | locations/adventure/lava-cave | map-mockups/lava-cave.* | scenes/maps/lava-cave.ts | assembled | — |
 | locations/adventure/lighthouse | map-mockups/lighthouse.* | scenes/maps/lighthouse.ts | assembled | — |
-| locations/adventure/mausoleum | map-mockups/mausoleum.* | scenes/maps/mausoleum.ts | assembled | — |
+| locations/adventure/mausoleum | map-mockups/mausoleum.* | scenes/maps/mausoleum.ts | assembled, not accepted (score 6.7; asset gap: no pale cool stone post/balustrade, urn, arch/gatehouse, or cool grey wall; see the track plan) | — |
 | locations/adventure/mine | map-mockups/mine.* | scenes/maps/mine.ts | assembled | — |
 | locations/adventure/observatory | map-mockups/observatory.* | scenes/maps/observatory.ts | assembled | — |
 | locations/adventure/orc-camp | map-mockups/orc-camp.* | scenes/maps/orc-camp.ts | assembled | — |

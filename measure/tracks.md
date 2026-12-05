@@ -37,10 +37,6 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Harden production coordination**
   *Link: [./tracks/asset_production_controls_20260928/](./tracks/asset_production_controls_20260928/)*
 
-- [~] **Track: Plan and accept adventure scenes**
-  *Link: [./tracks/asset_scenes_adventure_20260928/](./tracks/asset_scenes_adventure_20260928/)*
-  *Status: in progress (documentation phases 1 and 2; assembly waits for the orchestrator look review).*
-
 ## Games
 
 - [ ] **Track: Make monorepo master CI green before the cutover**
@@ -112,6 +108,10 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 ## Shelved Tracks
 
 These tracks are not worked now. Their folders stay in `measure/tracks/`.
+
+- [~] **Track: Plan and accept adventure scenes**
+  *Link: [./tracks/asset_scenes_adventure_20260928/](./tracks/asset_scenes_adventure_20260928/)*
+  *Status: shelved, not done (orchestrator 2026-12-06: 4 of 34 rows accepted; the mausoleum is not accepted at 6.7 because of an asset gap; reopen when a game needs a scene or a pale stone kit exists).*
 
 - [~] **Track: Explicit state machines: audit the highest-risk flows and fix the top three**
   *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
