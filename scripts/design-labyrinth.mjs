@@ -51,10 +51,10 @@ const P = (asset, x, z, yaw = 0, scale, y = 0) => out.push({ asset, at: [+x.toFi
 const tally = {};
 const add = (...a) => { P(...a); tally[a[0]] = (tally[a[0]] ?? 0) + 1; };
 // ground
-for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) add('stone-floor', cx(c), cz(r));
+for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) add('marble-floor', cx(c), cz(r));
 // walls
-for (let r = 0; r <= N; r++) for (let c = 0; c < N; c++) if (H[r][c]) add(r === 0 || r === N ? 'wall' : 'hedge', cx(c), (r - 4) * 2, 0);
-for (let r = 0; r < N; r++) for (let c = 0; c <= N; c++) if (V[r][c]) add(c === 0 || c === N ? 'wall' : 'hedge', (c - 4) * 2, cz(r), 90);
+for (let r = 0; r <= N; r++) for (let c = 0; c < N; c++) if (H[r][c]) add(r === 0 || r === N ? 'sandstone-wall' : 'hedge', cx(c), (r - 4) * 2, 0);
+for (let r = 0; r < N; r++) for (let c = 0; c <= N; c++) if (V[r][c]) add(c === 0 || c === N ? 'sandstone-wall' : 'hedge', (c - 4) * 2, cz(r), 90);
 // goal + start
 add('portal', 0, 0.3, 0);
 add('portal-frame', cx(3), 8, 0);
@@ -109,4 +109,4 @@ for (let r = 0; r <= N; r++) {
   if (r < N) asc += Array.from({ length: N + 1 }, (_, c) => (V[r][c] ? '|' : ' ') + (c < N ? (onPath.has(id(c, r)) ? '()' : '  ') : '')).join('') + '\n';
 }
 console.log(asc, out.length, tally);
-writeFileSync('docs/map-mockups/labyrinth.md', `# Labyrinth map\n\n16 m x 16 m maze, 8x8 cells of 2 m on stone-floor. Kit wall outer ring, hedge inner walls, start gate (portal-frame, torches) south, portal goal in the centre 2x2 chamber. Path cells marked ().\n\n\`\`\`\n${asc}\`\`\`\n\nPieces: ${out.length}\n\nTally: ${JSON.stringify(tally)}\n\nNotes: dead ends hold one statue (farthest), chests, bone piles, moss; torches at path turns.\n`);
+writeFileSync('docs/map-mockups/labyrinth.md', `# Labyrinth map\n\n16 m x 16 m maze, 8x8 cells of 2 m on marble-floor. Sandstone wall outer ring, hedge inner walls, start gate (portal-frame, torches) south, portal goal in the centre 2x2 chamber. Path cells marked ().\n\n\`\`\`\n${asc}\`\`\`\n\nPieces: ${out.length}\n\nTally: ${JSON.stringify(tally)}\n\nNotes: dead ends hold one statue (farthest), chests, bone piles, moss; torches at path turns.\n`);

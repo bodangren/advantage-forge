@@ -290,6 +290,11 @@
     "restHeight": 0.84,
     "kind": "prop"
   },
+  "marble-floor": {
+    "radius": 1,
+    "restHeight": 0,
+    "kind": "floor"
+  },
   "meat": {
     "radius": 0.15,
     "restHeight": 0.16,
@@ -427,6 +432,11 @@
     "radius": 0.18,
     "restHeight": 0.44,
     "kind": "prop"
+  },
+  "sandstone-wall": {
+    "radius": 1,
+    "restHeight": 1.5,
+    "kind": "wall"
   },
   "sea-water": {
     "radius": 1,

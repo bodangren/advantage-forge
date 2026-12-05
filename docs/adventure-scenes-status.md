@@ -125,13 +125,13 @@ No asset addition is needed.
 | bone-pile | 6 | assets/bone-pile.ts |
 | chest | 6 | assets/chest.ts |
 | hedge | 48 | assets/hedge.ts |
+| marble-floor | 64 | assets/marble-floor.ts |
 | moss-tuft | 19 | assets/moss-tuft.ts |
 | portal | 1 | assets/portal.ts |
 | portal-frame | 1 | assets/portal-frame.ts |
+| sandstone-wall | 31 | assets/sandstone-wall.ts |
 | statue | 1 | assets/statue.ts |
-| stone-floor | 64 | assets/stone-floor.ts |
 | torch | 5 | assets/torch.ts |
-| wall | 31 | assets/wall.ts |
 
 Needed additions: none.
 
