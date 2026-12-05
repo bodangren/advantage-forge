@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "track": "map_variants_randomized_20261003",
+  "archived_at": "2026-12-05T00:00:00Z",
+  "track_base_sha": "ae22b8e9a58a0ee94e7f9d623b897daa10a3589f",
+  "track_final_sha": "fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+  "pre_closeout_head": "fafd435bd830e119d5ee538535c6b0d9bbc4ff3c (the head before the closeout commits 09d707c5, 323c303e, 308f7b6d, 66b339c6, and this manifest commit; the final acceptance audited_head_sha equals it)",
+  "phase_acceptance_results": [
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p1-c18778cf.json (status pass, Phase 1: Variants, audited head c18778cf)",
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p2-89206a7f.json (status pass, Phase 2: Seeded generator core, audited head 89206a7f)",
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p3-cd9e03dd.json (status pass, Phase 3: Map types, audited head cd9e03dd)",
+    "measure/runs/map_variants_randomized_20261003/phase-acceptance-p4-fafd435b.json (status pass, Phase 4: Review and close, audited head fafd435bd830e119d5ee538535c6b0d9bbc4ff3c)"
+  ],
+  "completed_phases": [
+    { "id": "Phase 1", "title": "Phase 1: Variants", "checkpoint": "c18778cf" },
+    { "id": "Phase 2", "title": "Phase 2: Seeded generator core", "checkpoint": "89206a7f" },
+    { "id": "Phase 3", "title": "Phase 3: Map types", "checkpoint": "cd9e03dd" },
+    { "id": "Phase 4", "title": "Phase 4: Review and close", "checkpoint": "fafd435b" }
+  ],
+  "final_acceptance": "pass: measure/runs/map_variants_randomized_20261003/final-acceptance-fafd435b.json (status pass, audited head fafd435bd830e119d5ee538535c6b0d9bbc4ff3c, blocking_findings empty, route kimi-code-plan-cn/k3.1-pro#high). The audited head equals the pre-closeout HEAD. The pre-closeout plan holds 52 [x] task lines and one [b] Closeout task with deferred:closeout-steward; no [~] and no [ ] task line remains.",
+  "gates": {
+    "PROJECT_LINT": "not rerun at closeout: the closeout changes Measure records only. The final acceptance records the doctor result at fafd435b: two known errors, the in-progress closeout marker and the worktree-only archive link of another track. The archive move clears the marker.",
+    "PROJECT_CHECKS": "pass: ./measure/generate.sh printed 'Generated 4 Measure facts' on the branch; measure/generated/status.md changed and the facts commit 66b339c6 holds it.",
+    "PROJECT_TESTS": "not rerun at closeout: the closeout changes Measure records only, and the orchestrator allowed no tests. The final acceptance re-ran the prescribed checks at fafd435b: 987 tests passed with 2 skipped, the browser file passed 11 tests, and all 250 seeds passed the checker. TypeScript held 53 baseline errors and 0 owned errors.",
+    "GENERATED_CHECK_COMMAND": "regenerated on the branch in 66b339c6 and again in the main checkout after the master merge",
+    "SECRET_SCAN": "not run: no secret-bearing file was added. The closeout adds Measure markdown, JSON records, logs, and UX screenshots only.",
+    "source": "measure/runs/map_variants_randomized_20261003/final-acceptance-fafd435b.json and final-acceptance-fafd435b.log"
+  },
+  "antipatterns_clean": [
+    "A5 false claim - every plan task line is [x] with a commit SHA or a checkpoint after commit 323c303e. The closeout corrected the false record text the Phase 4 acceptance named: the obelisk sentences (A-F14), the shots-p4 path (A-F10), the tracked-shot sentence (A-F13), the affected-scene list (A-F15), and follow-up item 7 (PA-1; the F20 test exists at tests/maps/footprints-schema.test.ts:103-107).",
+    "A6 registry overstatement - the archived registry entry names the final acceptance sha, the four phases, the shipped scope, and debt TD-82. It claims no adversarial state.",
+    "A9 archived track paths - before the move, grep for measure/tracks/map_variants_randomized_20261003/ in tests/, scripts/, and docs/ found no hit. No test resolves the old path, and the repo holds no tests/_lib, so no track_dir_resolve helper exists to add. The hits in run logs and in this manifest are record text only.",
+    "A10 generated-facts drift - ./measure/generate.sh ran after the archive move and after the registry edit. The regenerated facts match the committed measure/generated/ files, so no drift remains on the branch."
+  ],
+  "antipatterns_known_limitations": [
+    "final acceptance finding D1 is closed by this closeout: the doctor no longer reports the in-progress track, and the generated status no longer lists the track",
+    "the stale comment at src/scene/sign-language.ts:28-29 stays in product code by the orchestrator instruction; debt TD-82 holds it under A-F14",
+    "the open findings stay open as debt TD-82; the closeout does not repair them"
+  ],
+  "deferred": [],
+  "deferred_note": "No plan task stays open. Every plan task line is [x] and no [b], [~], or [ ] task line remains in the archived plan. The [~], [ ], and [b] strings that remain in the plan are prose inside task evidence.",
+  "tech_debt": [
+    "TD-82 (open, 2026-12-05): one row for the open map variants findings: P1-F1, P1-F2, P1-F3, P1-F4, P1-F5, A-F7, A-F9, A-F10, A-F12, A-F13, A-F14 (with the sign-language.ts:28-29 comment), A-F15, A-P4-2, B-F3, C-F2, C-F3, C-F4, C-F5, C-F6, C-F7 (the free-standing library wood-door), UX-P4-1, PA-2. The plan follow-up items 1 to 6 and 8 to 11 stand in the row next step as a pointer to the archived plan. Owner: the map scene owner of this track."
+  ],
+  "tech_debt_note": "The number TD-82 is free: master holds TD-81 as its highest open row, and the archive holds TD-80. To keep measure/tech-debt.md within its own 50-line rule, the two 2D parity rows TD-76 and TD-77 merge into one row TD-76 on the branch, with every finding and every id kept. No other row of another track was removed. No lesson file change is warranted.",
+  "lessons_learned": "No new lesson is warranted. The closeout adds no lesson to measure/lessons-learned.md.",
+  "generated_facts": "committed alone on the branch: chore(measure): regenerate facts after the map variants closeout (66b339c6). The closeout ran ./measure/generate.sh again in the main checkout after the master merge.",
+  "artifact_cleanup": "no bulky run artifact was deleted; the orchestrator identified none. The committed runs hold the results, logs, and frames of this track, including the final acceptance and closeout evidence. No file of another track or of the main checkout was staged, reverted, stashed, or deleted.",
+  "commands": [
+    "git status, git diff, git log, git rev-parse: read the branch state and confirm HEAD fafd435bd830e119d5ee538535c6b0d9bbc4ff3c",
+    "./measure/generate.sh in the worktree: 'Generated 4 Measure facts'; measure/generated/status.md changed and was committed in 66b339c6",
+    "grep for measure/tracks/map_variants_randomized_20261003/ in tests, scripts, and docs: no hit, so A9 needs no fix",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/advantage-forge --track map_variants_randomized_20261003: recorded in closeout_checker"
+  ],
+  "test_gate": "A9 duty only: the archive move changes no file under src/, tests/, assets/, or scripts/. The grep for the fixed path found no test or script that resolves it, and the repo holds no tests/_lib, so no reference needs a fix. The closeout role ran no test command, because the orchestrator allowed no tests. The final acceptance re-ran the prescribed gates at fafd435b.",
+  "closeout_checker": "recorded in the closeout result file and the MEASURE_AGENT_RESULT block of this closeout",
+  "commits": {
+    "closeout_record_fixes": "09d707c5536d9bf842e54636ee065dfdd021166d (docs(measure): record map variants closeout text fixes; drops follow-up item 7, corrects the obelisk and shots-p4 text, aligns spec D8 and D12 with D-REJ, and adds the Phase 4 late-finding lines)",
+    "closeout_plan_lines": "323c303e099548bc82eeaa94f664cfa677ebe557 (docs(measure): close out the map variants Closeout task and add debt TD-82; the Closeout task line cites 09d707c5)",
+    "closeout_archive": "308f7b6d0f8494456aff2718dfefe27ca2ca037e (docs(measure): close out map variants and randomized maps; archive the track, move the registry entry, and commit the run files of this track)",
+    "generated_facts": "66b339c664013fd3f76f85bf6fb24dd94ba936dd (chore(measure): regenerate facts after the map variants closeout)",
+    "closeout_manifest": "this commit (the commit that adds this file; its sha is in the git log for this path)"
+  },
+  "records_edits": [
+    "kept: the archived plan.md drops follow-up item 7, because the F20 exact decor-set test exists at tests/maps/footprints-schema.test.ts:103-107 (PA-1)",
+    "kept: the archived plan.md corrects the obelisk text at the fix round 2 and fix round 3 evidence: the road branch never adds an obelisk, because the signpost push comes first and signpost is in LANDMARKS (A-F14)",
+    "kept: the archived plan.md and test-strategy.md correct the shots-p4 path: the 45 delivered shots are tracked under docs/map-mockups/ (A-F10)",
+    "kept: the archived plan.md corrects the tracked-shot sentence (A-F13) and lists guild-hall and throne-room as unchanged (A-F15)",
+    "kept: the archived plan.md adds the Phase 4 late-finding lines for C-F1 (one-fix-round, fixed in 3e75ce15) and for every tech-debt call (PA-2)",
+    "kept: the archived spec.md aligns D8 and D12 with D-REJ: the generators do not read rejected.json; the check script and the page skip it (A-F9)",
+    "kept: the stale comment at src/scene/sign-language.ts:28-29 was not edited, because it is product code; debt TD-82 holds it",
+    "kept: the Closeout task line is [x] and cites 09d707c5; metadata.json gains status done, completed 2026-12-05, and actual_tasks 53",
+    "kept: measure/tracks.md drops the active map variants row and adds the archived row with the metadata description",
+    "kept: measure/tech-debt.md gains TD-82 with all 24 finding ids, and rows TD-76 and TD-77 merge into TD-76 to hold the 50-line rule"
+  ],
+  "evidence_classes": {
+    "person_reviewed": "the owner words of the plan and the final acceptance record; no new person review ran in this closeout",
+    "model_evidence_not_acceptance": "the final acceptance, phase acceptance, review, adversarial, and UX records under measure/runs/map_variants_randomized_20261003/",
+    "workbooks_acceptance": "none recorded"
+  },
+  "merge_note": "The master merge holds the archive move, debt TD-82, the registry change, the run files of this track, and the regenerated facts. Conflicts resolve as recorded in the closeout result: measure/tracks.md keeps every master row and applies the archive move; measure/tech-debt.md keeps master rows TD-78 and TD-81, adds TD-82, and holds the TD-76/TD-77 merge at 50 lines; measure/generated/ regenerates after the merge.",
+  "cleanup": "recorded in the closeout result block after the worktree removal",
+  "model_routes": "final acceptance on kimi-code-plan-cn/k3.1-pro#high (run 8094). This closeout ran on opencode/tinsel-alpha-free (run 8100)."
+}
