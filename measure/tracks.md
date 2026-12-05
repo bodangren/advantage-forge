@@ -31,28 +31,19 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Asset production
 
-- [~] **Track: Complete asset exports and game delivery**
-  *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
-
-- [ ] **Track: Harden production coordination**
-  *Link: [./tracks/asset_production_controls_20260928/](./tracks/asset_production_controls_20260928/)*
-
 ## Games
-
-- [ ] **Track: Make monorepo master CI green before the cutover**
-  *Link: [./tracks/monorepo_master_ci_20261006/](./tracks/monorepo_master_ci_20261006/)*
 
 - [ ] **Track: Review Thai story content**
   *Link: [./tracks/game_thai_localization_20260928/](./tracks/game_thai_localization_20260928/)*
 
-- [ ] **Track: Typing Duel: a typing game for saved words and sentences (keyboard and touch)**
+- [~] **Track: Typing Duel: a typing game for saved words and sentences (keyboard and touch)**
   *Link: [./tracks/game_typing_duel_20261009/](./tracks/game_typing_duel_20261009/)*
 
 ## Riven Lands pack
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
 
-- [ ] **Track: Riven Lands pack layout stage 1: packs/riven-lands and the --pack option**
+- [~] **Track: Riven Lands pack layout stage 1: packs/riven-lands and the --pack option**
   *Link: [./tracks/riven_pack_layout_20261009/](./tracks/riven_pack_layout_20261009/)*
 
 - [ ] **Track: Riven Lands base character, fit contract, and porting recipe**
@@ -108,6 +99,18 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 ## Shelved Tracks
 
 These tracks are not worked now. Their folders stay in `measure/tracks/`.
+
+- [~] **Track: Complete asset exports and game delivery**
+  *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
+  *Status: shelved, not done (orchestrator 2026-12-06: the second spec review failed with 2 Blockers and 11 Majors, measure/runs/asset_delivery_20260928/spec-review-4b2f05f3.json; the remaining work is bookkeeping with no consumer; TD-04 and TD-10 stay open in tech-debt.md).*
+
+- [~] **Track: Harden production coordination**
+  *Link: [./tracks/asset_production_controls_20260928/](./tracks/asset_production_controls_20260928/)*
+  *Status: shelved, not done (orchestrator 2026-12-06: spec review measure/runs/asset_production_controls_20260928/spec-review-71dc9ff6.json found criteria 2 and 4 delivered by later work and criteria 1 and 3 partly delivered; the four open gaps are in TD-06; reopen only if the OpenCode batch pipeline restarts).*
+
+- [~] **Track: Make monorepo master CI green before the cutover**
+  *Link: [./tracks/monorepo_master_ci_20261006/](./tracks/monorepo_master_ci_20261006/)*
+  *Status: shelved, not done (orchestrator 2026-12-06: the CI and every fix live in the monorepo, which Forge does not write; the monorepo session owns it through the PM).*
 
 - [~] **Track: Plan and accept adventure scenes**
   *Link: [./tracks/asset_scenes_adventure_20260928/](./tracks/asset_scenes_adventure_20260928/)*

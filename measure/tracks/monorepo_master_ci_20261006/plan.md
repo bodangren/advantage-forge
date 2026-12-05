@@ -30,3 +30,8 @@ The monorepo session owns the fix commits. This Forge track records the plan and
 - [ ] Task: Ask the owner question Q1 in the specification. Record the answer and the date.
 - [ ] Task: Close TD-25 in `measure/tech-debt.md`, or link it to the remaining debt rows.
 - [ ] Task: Run `./measure/generate.sh` and `./measure/doctor.sh`.
+
+## Shelved 2026-12-06
+
+Decision D-shelve (orchestrator, 2026-12-06): this track is shelved, not done. The CI and every fix live in the monorepo. Forge does not write in the monorepo. The monorepo session owns the work through the PM.
+- [ ] Task: Reopen only if the PM routes the work back to Forge.

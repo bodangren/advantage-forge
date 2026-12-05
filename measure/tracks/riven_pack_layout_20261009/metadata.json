@@ -1,7 +1,7 @@
 {
   "track_id": "riven_pack_layout_20261009",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-10-09T12:00:00Z",
   "updated_at": "2026-10-09T12:00:00Z",
   "description": "Riven Lands pack layout stage 1: packs/riven-lands and the --pack option",

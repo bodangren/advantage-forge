@@ -95,7 +95,7 @@ holds:
 
 ## Phase 1: Contract
 
-- [~] Task (Red): the record contract in `tests/apk3d/delivery-record.test.ts`. Cases: DR1 the
+- [ ] Task (Red): the record contract in `tests/apk3d/delivery-record.test.ts`. Cases: DR1 the
   record parses with `schemaVersion` 1, `camera`, `packs`, `reviews`, and `scaleMismatches`; DR2 a
   3D pack row holds the `source` and the `forgeCommit` of the manifest `provenance`; DR3 a 2D pack
   row holds the source path of the model and the forge commit of that source; DR4 a forge commit of
@@ -172,3 +172,8 @@ holds:
 - [ ] Task: record the acceptance and run the Measure commands. Record the commit of each file and
   the evidence of each sample in this plan. Run `./measure/generate.sh` and then `./measure/doctor.sh`.
   The doctor must exit 0. Commit the generated facts of `measure/generated/`.
+
+## Shelved 2026-12-06
+
+Decision D-shelve (orchestrator, 2026-12-06): this track is shelved, not done. The second spec review failed with 2 Blockers and 11 Majors. The review file is `measure/runs/asset_delivery_20260928/spec-review-4b2f05f3.json`. The remaining work is bookkeeping with no consumer. TD-04 and TD-10 stay open in `tech-debt.md`.
+- [ ] Task: Reopen when a consumer needs P2 and P3 provenance; answer findings F1 and F10 to F23 first.

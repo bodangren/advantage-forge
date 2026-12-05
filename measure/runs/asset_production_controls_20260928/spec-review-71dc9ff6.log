@@ -1,0 +1,92 @@
+spec-review asset_production_controls_20260928 round 1
+role: spec-review (report only)
+route: claude-agent/sonnet#xhigh (ra-quota pick spec-review, run_id 8372; no author family excluded)
+date: 2026-12-06
+baseline (role_base_sha): 71dc9ff67215bd1375b7e07ae782c972d037e3ec
+audited_head_sha: 71dc9ff67215bd1375b7e07ae782c972d037e3ec
+HEAD check: git rev-parse HEAD = 71dc9ff67215bd1375b7e07ae782c972d037e3ec at the start and at the end. It equals the baseline. git diff <baseline> HEAD -- measure/tracks/asset_production_controls_20260928/ is empty.
+deviation: the spec and plan came from the 2026-09-28 Measure import, commit 6b70d6f5. The author model is unknown. The working tree holds no change under measure/tracks/asset_production_controls_20260928/.
+note: the first attempt to write the provisional artifacts through the shell was denied. The provisional files were written with the write tool, then replaced by these final files.
+
+=== Round 1 report (the three reviewer subsections) ===
+
+### What this track proposes
+The track hardens the production coordination of Forge asset batches. It writes a contract for trial directories, ownership rules, concurrency limits, and retry states. It then adds checks for path escape, duplicate source names, and invalid output, and adds scheduler and import safeguards where the scripts lack them. One failed trial and one successful import must show the result without unrelated changes. The four criteria are: trials do not overwrite unrelated sources, concurrent runs respect measured memory and build capacity, failed providers and held jobs have retry conditions, and commits hold only assigned paths.
+
+### How the current system works, per this spec
+Per the spec, the current system is the overnight pipeline of 2026-09-27: PLAN.md (design and notes), scheduler.sh (the trial queue runner), and graft.sh (the import of a reviewed trial). The scheduler and review paths stay stable, and the spec records no current limit or failure beyond the four criteria. Verified at HEAD, this pipeline is stopped and stale: the scheduler stopped on 2026-09-28, and no commit changed these scripts after that day. Other code delivered most of the four criteria: the ./forge build slots, scripts/heavy-lock.ts, checkAssetName in src/pipeline.ts, and the path-scoped commit rules.
+
+### Findings
+- F1 [Blocker] plan.md Phases 1-4: Each phase has one task of one sentence. The plan names no file to create or change, no schema, no command shape, and no test case. The implementer must choose where the contract lives, which script holds each check, what the retry states are, and how the shell scripts get tests. No test in tests/ references graft.sh, scheduler.sh, trial-one.sh, or queue-hold.tsv, so no test harness exists for them. Rationale: the zero-decision check fails on schema, API or CLI shape, dependency, edge-case behavior, and file location. A phase that no test can check is a Blocker. Fix: name the contract file, the fields of a retry state, the check script and its command, the test file, and the normal and edge cases of each phase.
+- F2 [Major] spec.md Purpose and Acceptance criteria: Later work delivered most of the four criteria, and the spec cites none of it. Criterion 1: bench/overnight/graft.sh refuses an existing assets/<asset>.ts at lines 17-19 and commits only its own paths at line 59. src/pipeline.ts checkAssetName refuses a traversal name, and tests/render-options.validation.test.ts pins it. Criterion 2: the ./forge entry script holds FORGE_SLOTS build slots (default 2) at lines 5-36. scripts/heavy-lock.ts holdHeavyLock serves scripts/apk-release.ts and scripts/storytime-book-pictures.ts. measure/workflow.md line 144 gives heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500. Criterion 3: bench/trial-one.sh lines 60-76 resume a dropped provider (TRIAL_RESUMES, default 3). bench/overnight/release-hold.sh, release-at.sh, and release-at2.sh release held rows. Criterion 4: graft.sh line 59, measure/workflow.md lines 85-92, and the track-scope rule of the role gates (contracts.md, Track scope). Rationale: the zoom-out check requires reuse of existing code and a fix of the root problem. As written, Green rebuilds delivered controls. Fix: cite each symbol and list only the open gaps.
+- F3 [Major] spec.md Purpose: The track hardens a pipeline that has stopped and that no session may restart. The scheduler stopped on 2026-09-28 (bench/overnight/PLAN.md line 80). bench/overnight/scheduler.pid names pid 1821135, which does not run. The last scheduler.log line is 17:45 of that day. No commit changed scheduler.sh, graft.sh, or trial-one.sh after 2026-09-28. All 22 rows in queue.tsv (3) and queue-hold.tsv (19) name an asset that has assets/<name>.ts at HEAD, so graft.sh would refuse each one. The four external trials (giant-crystal, palm-tree, silo, wall-gate) and samurai have a source too. measure/asset-roadmap.md lines 75-81 still list these rows as a handoff. bench/trial-one.sh lines 31, 85, and 87 run the opencode command. Section 4a of the global OpenCode instructions forbids that command in a shell, because a second server ran session turns twice on 2026-11-08 and 2026-11-19. Later production ran through role briefs (bench/sonnet/briefs/healer-rework.md line 13: 'Never commit. Only edit assets/healer.ts'). Rationale: the zoom-out check rates a safeguard for work that nobody runs as a speculative feature or a premature optimization. The TD-06 exit condition says 'before restarting batches'. Fix: record an owner decision that the pipeline is retired and close the track. Or record the owner exception to rule 4a and the restart plan that justify the work.
+- F4 [Major] spec.md Acceptance criteria: Comprehension gap: Five terms have no definition. 'Measured memory and build capacity' names no figure, no source of the measure, and no limit. The repository holds three different values: FORGE_SLOTS default 2 (forge), HEAVY_MIN_AVAIL_MB=1500 (measure/workflow.md line 144), and a scheduler limit of 5 to 7 (PLAN.md lines 48, 63, and 73). 'Explicit retry conditions' names no set of states and no field. The rows of queue-hold.tsv hold asset, model, prompt, refs, and root only. 'Held jobs' does not say if it means a row of queue-hold.tsv, a running trial, or a role session. 'Unrelated project sources' does not separate the own asset file of a trial from other files. 'Assigned paths' does not say who assigns the paths or where the assignment is written. Rationale: an undefined project-specific term is Major, and each term leaves an edge-case rule to the implementer. Fix: define each term in spec.md and name the record that holds it.
+- F5 [Major] plan.md Phase 2: Comprehension gap: The terms 'path escape', 'duplicate source names', and 'invalid output' have no definition, and existing code covers part of each. Path escape: src/pipeline.ts checkAssetName refuses an absolute path, a separator, and a dot-dot name, and tests/render-options.validation.test.ts pins it. The trial escapes were models that wrote an absolute path in a workspace (PLAN.md lines 53 and 59). checkAssetName does not see those writes. Duplicate source names: a file name is unique in assets/, graft.sh lines 17-19 refuses a name that exists at HEAD, and src/asset.ts line 215 uses the defineAsset name only as the root node name. The plan must say which duplicate it means: a catalog ID across families (measure/lessons-learned.md line 9) or a name field. Invalid output: bench/overnight/meshcount.mjs (an empty mesh, used at graft.sh lines 45-49) and scripts/typecheck-asset.mjs (TD-32: it prints 'typecheck ok' when tsc cannot start) already check two forms. Rationale: an undefined term is Major, and new checks duplicate cited code. Fix: define each term with one example, and say which existing check each new check extends.
+- F6 [Major] plan.md Phase 4: The verification cannot run as written. 'Exercise a failed trial' means run bench/trial-one.sh, which starts opencode (lines 31, 85, 87) and breaks section 4a of the global instructions. 'Exercise a successful import' means run bench/overnight/graft.sh. That script runs forge all and commits to the current branch (graft.sh lines 33 and 55-59). Its guard refuses every name that already has a source. The task names no sandbox, no test asset, no evidence path, and no check for 'without unrelated changes'. Rationale: a phase without named normal and edge test cases is Major. Fix: name a stubbed trial command, a temporary repository, a test asset name with no source at HEAD, the evidence file under measure/runs/asset_production_controls_20260928/, and the exact unrelated-change check (git status before and after).
+- F7 [Nit] spec.md Sources and plan.md Phase 4: The Sources list names PLAN.md, scheduler.sh, and graft.sh. PLAN.md is a historical log (its header says it retains its original design and historical notes), not a requirement source. The list omits bench/trial-one.sh, bench/lib.ts, bench/overnight/release-hold.sh, the queue files, ./forge, scripts/heavy-lock.ts, and the section 'Concurrent work and commits' of measure/workflow.md. The sentence 'Catalog IDs define scope; filename matches indicate source coverage only' in Scope control comes from the asset template and says nothing about this track. The last Phase 4 task does not name the commands. Rationale: wording and format; the implementer builds the same thing. Fix: add the sources, drop the template sentence, and name ./measure/generate.sh and ./measure/doctor.sh.
+- F8 [Nit] spec.md Purpose and metadata.json: TD-06 covers two controls: production controls and the dependency launcher (measure/tech-debt.md line 10). This spec covers the first control only. The track measure_dependency_launcher_20260928 owns the second control, and the PM shelved it on 2026-11-27. This track cannot close TD-06 alone, and the spec does not say so. metadata.json lists three evidence files and no link to the debt row. Rationale: closeout wording; a reader could close TD-06 when this track ends. Fix: state in the spec that TD-06 stays Open for the launcher half, or split the row.
+
+=== Answers to the orchestrator's review questions ===
+
+Parts that later tracks already delivered (file and symbol):
+- Criterion 1, trials do not overwrite unrelated sources: delivered in part.
+  - bench/overnight/graft.sh lines 17-19: refuses assets/<asset>.ts when it exists at HEAD.
+  - graft.sh line 59: 'git commit -- assets/<asset>.ts $extra' (own paths only).
+  - bench/lib.ts copyRepo, EXCLUDE, allowed, and bench/grade.ts lines 22-35: the workspace copy and the file contract of the Podman bench.
+  - bench/trial-one.sh lines 42-49: the trial runs in a workspace copy.
+  - src/pipeline.ts checkAssetName (lines 33-42), pinned by tests/render-options.validation.test.ts line 142.
+  - bench/overnight/watch3.sh: detects a repo change outside expected.txt (detection only).
+- Criterion 2, concurrent runs respect measured memory and build capacity: delivered.
+  - ./forge lines 5-36: FORGE_SLOTS flock slots, default 2, machine-wide.
+  - scripts/heavy-lock.ts holdHeavyLock (lines 44-53), used by scripts/apk-release.ts line 134 and scripts/storytime-book-pictures.ts line 72. tests/apk3d/monorepo-handoff.test.ts line 223 pins lockHolders.
+  - measure/workflow.md line 144 and measure/gates.json: heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500.
+  - measure/lessons-learned.md line 27: the PM load rule of 2026-11-11.
+  - bench/overnight/scheduler.sh lines 21-22, 32, 40: the limit and the per-provider limit (arguments). PLAN.md line 73 records the measure: 9 trials gave 0.5 GB free, so the limit became 7.
+- Criterion 3, failed providers and held jobs have retry conditions: delivered in part.
+  - bench/trial-one.sh lines 60-76: resume after a dropped provider (TRIAL_RESUMES, default 3, ended_with_message).
+  - bench/overnight/release-hold.sh, release-at.sh, release-at2.sh, and queue-hold.tsv (19 rows): hold and timed release by hand.
+  - Outside this repository: ra-quota pick chooses a route by quota; contracts.md maps an inconclusive result to infrastructure_retry.
+- Criterion 4, commits contain only assigned paths: delivered.
+  - graft.sh line 59; measure/workflow.md lines 85-92; AGENTS.md 'Commit only assigned paths during concurrent work'.
+  - The role gates sort commits by track (measure_interphase_checks.py, Track scope in contracts.md) and the spec-review gate rejects a file outside measure/runs/ (line 1446).
+  - Role briefs: bench/sonnet/briefs/healer-rework.md line 13 ('Never commit. Only edit assets/healer.ts').
+  - The incident of 2026-09-28 (PLAN.md line 58) was fixed in graft.sh the same day.
+
+Real open remainder (five gaps, all small):
+1. bench/trial-one.sh line 48 links the shared node_modules into the trial workspace. No step checks that a trial wrote only inside its workspace. watch3.sh detects a repo change by hand only. The link bench/runs/ov-ext (PLAN.md line 59) does not exist at HEAD.
+2. The rows of queue-hold.tsv carry no retry time or condition. release-at.sh and release-at2.sh take a typed time. scheduler.sh line 56 logs a nonzero exit and never requeues the row.
+3. scheduler.sh reads no memory value. Its limit is a command argument.
+4. No test covers graft.sh, scheduler.sh, or trial-one.sh.
+5. The dependency half of TD-06 is the shelved track measure_dependency_launcher_20260928.
+Gaps 1 to 4 matter only if the OpenCode batch pipeline restarts. Section 4a of the global instructions forbids the opencode command that the pipeline runs, and all 22 queued names already have a source.
+
+Does the remainder justify a track? No, not as written. The four phases and five tasks cover work that HEAD already delivers (criteria 2 and 4) or that nobody runs (criteria 1 and 3). No split is needed: the dependency half already has its own track.
+Recommended default: close the track as delivered and superseded. Write the per-criterion evidence above into the close note. Keep gaps 1 to 4 in the TD-06 row as a reopen trigger ('a session restarts scheduler.sh or trial-one.sh, or an owner exception to rule 4a allows it'). Do not give this track the In progress slot.
+Alternative, only if the owner wants the OpenCode batch pipeline restarted: rewrite the track as one phase for gaps 1 to 4, with the files, the retry-state fields, and the normal and edge test cases that F1, F4, F5, and F6 ask for.
+
+Test commands that apply: none for a spec review. The track names none. measure/gates.json holds PROJECT_TESTS (node node_modules/vitest/vitest.mjs run --maxWorkers=1), run through heavy-run.sh. No test file covers the scripts of this track.
+
+=== Commands run (read only) ===
+git rev-parse HEAD; git rev-parse --short=8 HEAD; git log --oneline 71dc9ff6..HEAD; git diff <baseline> HEAD --stat -- measure/tracks/asset_production_controls_20260928/
+git log of bench/overnight/scheduler.sh, graft.sh, bench/trial-one.sh, env.sh, lib.ts; git log of bench/overnight, bench/trials, bench/trial-one.sh, bench/orchestrator.mjs
+wc, head, cut, tail of the overnight queue and log files; ls /proc/1821135; git check-ignore on the overnight runtime files
+test -f assets/<name>.ts for each of the 22 queued names and for giant-crystal, palm-tree, silo, wall-gate, samurai
+grep of FORGE_SLOTS, heavy-lock, holdHeavyLock, graft.sh, scheduler.sh, trial-one.sh, queue-hold, opencode in src/, scripts/, tests/, bench/, measure/
+reads of the four track files, the three source files, bench/trial-one.sh, bench/lib.ts, bench/grade.ts, bench/README.md, ./forge, scripts/heavy-lock.ts, scripts/typecheck-asset.mjs, src/pipeline.ts, and the measure records named in the evidence list
+reads of the spec-review standard, contracts.md, and the asset_delivery spec-review artifacts (schema)
+
+=== Gate ===
+The role gate (measure_interphase_checks.py role-gate --role spec-review) was not run. The brief allows only read-only git, grep, and file reads. The orchestrator runs the gate. The result JSON uses the schema of measure/runs/asset_delivery_20260928/spec-review-e8891582.json. The verdict is fail, so the gate prints a failure on the audit status by design.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: asset_production_controls_20260928
+phase: track setup
+commits: none
+tests_run: no project tests (review role); role gate not run (brief allows read-only commands only)
+files_changed: measure/runs/asset_production_controls_20260928/spec-review-71dc9ff6.json, measure/runs/asset_production_controls_20260928/spec-review-71dc9ff6.log
+plan_updates: none (report only)
+known_failures: audit verdict fail: F1 Blocker (the plan names no file, schema, command shape, or test case); F2-F6 Major (delivered work not cited, stopped pipeline, undefined terms, Phase 4 not executable); F7-F8 Nit
+handoff: Verdict fail, retry_recommendation escalate_human. HEAD 71dc9ff6 equals the baseline; the track files did not change. HEAD already delivers criteria 2 and 4 (./forge FORGE_SLOTS, scripts/heavy-lock.ts holdHeavyLock, graft.sh path-scoped commit, measure/workflow.md rules) and part of criteria 1 and 3 (graft.sh guard, checkAssetName in src/pipeline.ts, trial-one.sh resume loop). The overnight pipeline stopped on 2026-09-28; all 22 queued names have a source; trial-one.sh runs opencode, which rule 4a forbids. Open remainder: five small gaps (shared node_modules link and no escape check, no retry condition in queue-hold.tsv, no memory read in scheduler.sh, no tests for the three scripts, the dependency half of TD-06 in its own shelved track). Question for the orchestrator, with my default: does the owner want the OpenCode batch pipeline restarted? Default: no. Close the track as delivered and superseded, keep gaps 1 to 4 in TD-06 as a reopen trigger, and do not give this track the In progress slot. If yes, rewrite the track as one phase that answers F1, F4, F5, and F6. No split.
+END_MEASURE_AGENT_RESULT

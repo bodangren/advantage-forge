@@ -1,18 +1,18 @@
 # Measure status
 
 Tracks: 71.
-Tracks by status: new: 23; in_progress: 47; completed: 1.
+Tracks by status: new: 19; in_progress: 51; completed: 1.
 Tracks by workstream: assets: 29; games: 38; foundation: 4.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
 | [asset_chibi_sprouts_r1_20261022](../tracks/asset_chibi_sprouts_r1_20261022/) | in_progress | assets | 29/39 | 22 | 12 |
 | [asset_covers_l5_9_layers_r5_20261129](../tracks/asset_covers_l5_9_layers_r5_20261129/) | in_progress | assets | 1/11 | 11 | 1 |
-| [asset_delivery_20260928](../tracks/asset_delivery_20260928/) | in_progress | assets | 0/8 | 8 | — |
+| [asset_delivery_20260928](../tracks/asset_delivery_20260928/) | in_progress | assets | 0/9 | 8 | — |
 | [asset_p2_npcs_20260928](../tracks/asset_p2_npcs_20260928/) | in_progress | assets | 3/9 | 9 | — |
 | [asset_p2_wildlife_20260928](../tracks/asset_p2_wildlife_20260928/) | in_progress | assets | 4/9 | 9 | — |
 | [asset_p3_fx_geometry_20260928](../tracks/asset_p3_fx_geometry_20260928/) | in_progress | assets | 5/9 | 9 | — |
-| [asset_production_controls_20260928](../tracks/asset_production_controls_20260928/) | new | assets | 0/5 | 5 | — |
+| [asset_production_controls_20260928](../tracks/asset_production_controls_20260928/) | in_progress | assets | 0/6 | 5 | — |
 | [asset_quality_20260928](../tracks/asset_quality_20260928/) | in_progress | assets | 4/10 | 10 | — |
 | [asset_review_audit_20261005](../tracks/asset_review_audit_20261005/) | in_progress | assets | 4/15 | 10 | — |
 | [asset_scenes_adventure_20260928](../tracks/asset_scenes_adventure_20260928/) | in_progress | assets | 18/19 | 9 | — |
@@ -53,11 +53,11 @@ Tracks by workstream: assets: 29; games: 38; foundation: 4.
 | [game_spellweavers_run_20260928](../tracks/game_spellweavers_run_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_storm_castle_tower_20260928](../tracks/game_storm_castle_tower_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_thai_localization_20260928](../tracks/game_thai_localization_20260928/) | new | games | 0/5 | 5 | — |
-| [game_typing_duel_20261009](../tracks/game_typing_duel_20261009/) | new | games | 0/15 | 15 | — |
+| [game_typing_duel_20261009](../tracks/game_typing_duel_20261009/) | in_progress | games | 0/15 | 15 | — |
 | [game_village_guardian_20260928](../tracks/game_village_guardian_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [legacy_games_removal_20261006](../tracks/legacy_games_removal_20261006/) | in_progress | games | 4/8 | 5 | — |
 | [measure_dependency_launcher_20260928](../tracks/measure_dependency_launcher_20260928/) | in_progress | foundation | 1/6 | 6 | — |
-| [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | new | games | 0/16 | 16 | — |
+| [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | in_progress | foundation | 14/17 | 17 | 14 |
 | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_base_character_20261009](../tracks/riven_base_character_20261009/) | new | assets | 0/15 | 15 | — |
@@ -71,7 +71,7 @@ Tracks by workstream: assets: 29; games: 38; foundation: 4.
 | [riven_monsters_20261009](../tracks/riven_monsters_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_nature_20261009](../tracks/riven_nature_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_npcs_20261009](../tracks/riven_npcs_20261009/) | new | assets | 0/9 | 9 | — |
-| [riven_pack_layout_20261009](../tracks/riven_pack_layout_20261009/) | new | foundation | 0/11 | 11 | — |
+| [riven_pack_layout_20261009](../tracks/riven_pack_layout_20261009/) | in_progress | foundation | 0/11 | 11 | — |
 | [riven_props_20261009](../tracks/riven_props_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
