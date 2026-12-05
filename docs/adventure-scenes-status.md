@@ -194,6 +194,61 @@ No scene source of a shared asset changes in this cycle.
 
 Needed additions: none.
 
+## Selected scene: mausoleum (Cycle 4)
+
+The selected scene is `locations/adventure/mausoleum`.
+The scene source is `scenes/maps/mausoleum.ts` (158 placements).
+The mockup is `docs/map-mockups/mausoleum.md` with the JPG and the two PNG views.
+The priority is P2.
+All remaining adventure rows have priority P2.
+The catacombs row is accepted, so no assembled row has a game consumer.
+The mausoleum is a tomb room for the dungeon family.
+It reuses 13 of its 19 components from the accepted kits: Sunken Vault, crypt, labyrinth and catacombs.
+Six components are new to those kits: banner, candelabra, column, rug, stairs-stone and stone-floor.
+All 19 exist as asset sources and as built models in `out/`.
+No asset addition is needed.
+
+### Ranking of the candidates
+
+The ranking uses three rules: catalog priority, reuse of an accepted kit, and few new components.
+The priority rule separates nothing, because every open row has priority P2.
+The kit rule and the component rule decide the row.
+
+| Row | Priority | Components | From the accepted kits | New components | Asset source needed |
+| --- | --- | ---: | ---: | ---: | --- |
+| mausoleum | P2 | 19 | 13 | 6 | no |
+| tomb | P2 | 24 | 13 | 11 | no |
+| sewer | P2 | 19 | 12 | 7 | no |
+| portal-chamber | P2 | 14 | 9 | 5 | no |
+
+The mausoleum and the tomb reuse the accepted kits most (13 each).
+The mausoleum needs fewer new components than the tomb (6 against 11).
+The portal-chamber needs one fewer new component (5), but it reuses four fewer accepted components (9).
+
+| Component | Count | Source |
+| --- | ---: | --- |
+| arch | 3 | assets/arch.ts |
+| banner | 4 | assets/banner.ts |
+| brazier | 4 | assets/brazier.ts |
+| candelabra | 6 | assets/candelabra.ts |
+| candle-cluster | 10 | assets/candle-cluster.ts |
+| cell-bars | 1 | assets/cell-bars.ts |
+| column | 4 | assets/column.ts |
+| floor-cracked | 7 | assets/floor-cracked.ts |
+| iron-door | 1 | assets/iron-door.ts |
+| pillar | 20 | assets/pillar.ts |
+| rug | 2 | assets/rug.ts |
+| sarcophagus | 8 | assets/sarcophagus.ts |
+| stairs-stone | 1 | assets/stairs-stone.ts |
+| statue | 7 | assets/statue.ts |
+| stone-floor | 45 | assets/stone-floor.ts |
+| urn | 4 | assets/urn.ts |
+| wall | 19 | assets/wall.ts |
+| wall-alcove | 6 | assets/wall-alcove.ts |
+| wall-corner | 6 | assets/wall-corner.ts |
+
+Needed additions: none.
+
 ## Fit checks
 
 ### Shared scale
