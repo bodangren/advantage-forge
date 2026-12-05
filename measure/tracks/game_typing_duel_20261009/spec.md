@@ -82,6 +82,9 @@ A reversal changes this section and the affected section below in the same commi
 - D10: no monorepo task belongs to this track.
 - D10: the real phone check follows the PM waiver of the other games, named in FR-13 and the plan.
 - D10: the Nits F15 to F17 of the review are fixed in this revision.
+- D11 Phone check (orchestrator decision, 2026-12-06): the PM emulated-phone waiver of 2026-11-27 covers this game.
+- D11: the touch-landscape and keyboard runs of `scripts/apk3d-shot.ts` are the phone evidence.
+- D11: no real phone check runs in this track, and the plan holds no `[b]` line for it.
 
 Follow-up note, not a task: a later track adds the `memory` field to `practiceWordSchema` and `practiceSentenceSchema` after the monorepo adds the same field, and then maps FSRS states to harder cues.
 
@@ -206,7 +209,8 @@ Follow-up note, not a task: a later track adds the `memory` field to `practiceWo
 - FR-13: the model load sets `hero: false` and lists the avatar-base model.
 - FR-13: English strings live in `strings.en.ts` only in stage 1.
 - FR-13: Thai strings wait for the `[b]` gate line in the plan (D8).
-- FR-13: the real phone check follows the PM emulated-phone waiver of 2026-11-27 for the other games, for example `game_storm_castle_tower_20260928`.
+- FR-13: the PM emulated-phone waiver of 2026-11-27 covers this game (orchestrator decision, 2026-12-06, D11).
+- FR-13: the touch-landscape and keyboard runs of `scripts/apk3d-shot.ts` are the phone evidence; no real phone check runs.
 
 ## Round, attempt, and evidence rules
 
@@ -747,7 +751,7 @@ Helpers:
 - Browser QC passes in 3D and in 2D on desktop with a keyboard.
 - Browser QC passes in touch-landscape at 844 × 390 in tile mode.
 - No page errors occur and no legacy model path loads in QC.
-- The real phone and Chromebook keyboard check follows the PM emulated-phone waiver of 2026-11-27.
+- The PM emulated-phone waiver of 2026-11-27 covers this game (D11); task TD-PHONE in the plan records the `scripts/apk3d-shot.ts` touch-landscape and keyboard runs as the phone evidence.
 - `./measure/generate.sh` and `./measure/doctor.sh` exit 0.
 
 ## Out of scope
@@ -783,7 +787,7 @@ Review: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json` (stat
 | F13 Thai text gate | D8: English catalog only; one `[b]` line `deferred:thai Task <id>` in the plan; the track closes without Thai. |
 | F14 reuse list | The Reuse section names the file and symbol for the core pattern, RNG, results, avatar, 2D kit, scene, driver, keydown, layout, tile fit, courage, QC player, and bake. |
 | F15 counts loose | Purpose now says 29 current manifests and the 30th manifest; Acceptance names `tests/apk3d/contracts.test.ts`, the full suite, and the pack and budget tests; no contract change means no new kit-check answer. |
-| F16 waits without owners | The plan marks the port, the Thai text, and the phone-check waiver with `[b]` owner lines; the waiver of 2026-11-27 is named in FR-13. |
+| F16 waits without owners | The plan marks the port `[b] deferred:reading-advantage-monorepo Task TD-PORT` and the Thai text `[b] deferred:thai Task TD-THAI`; the phone check is decided (D11): the 2026-11-27 waiver covers this game and task TD-PHONE records the shot evidence, with no `[b]` line. |
 | F17 status line and family count | The plan status line reads `in_progress`; the Phase 1 task fixes the five-families sentence in `docs/apk-2d3d-program.md` (the table lists six, Typing Duel is the seventh per the roadmap). |
 
 ## Evidence
