@@ -1,0 +1,33 @@
+final red-p2: Phase 2 mid-red complete, HEAD baff25648c1eddd5b9bd86fe9bc017b9a1ff43b2
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 2: Seeded generator core
+baseline_sha: c18778cf951ad15c6c26e3fb2b828bbc38ae2461
+role_base_sha: c18778cf951ad15c6c26e3fb2b828bbc38ae2461
+head_sha: baff25648c1eddd5b9bd86fe9bc017b9a1ff43b2
+commits:
+- f8e191824a29ee059e07f4885ccf22a207f7c5c6 test(map-variants): Phase 2 Red contracts (tests only)
+- baff25648c1eddd5b9bd86fe9bc017b9a1ff43b2 docs(map-variants): Phase 2 Red evidence, tasks [x] (plan.md only)
+tests:
+- tests/maps/map-seed.test.ts
+- tests/maps/move-fixed-data.ts
+- tests/maps/move-fixed.test.ts
+- tests/maps/footprints-schema.test.ts
+- tests/maps/check-map-seeds.test.ts
+files:
+- measure/tracks/map_variants_randomized_20261003/plan.md (tasks 2.1/2.3/2.4/2.6 [x] with sha + evidence)
+per-file table (UNIT gate, heavy-run, --maxWorkers=1):
+- tests/maps/map-seed.test.ts: exit 1, 0 passed / 0 collected, fails at unresolved import of scripts/lib/map-seed.mjs
+- tests/maps/move-fixed.test.ts: exit 0, 8 passed / 0 failed (gap_closing)
+- tests/maps/footprints-schema.test.ts: exit 1, 0 passed / 4 failed, AssertionError on missing scenes/maps-seeded/footprints.json
+- tests/maps/check-map-seeds.test.ts: exit 1, 0 passed / 0 collected, fails at unresolved import of scripts/check-map-seeds.mjs
+tsc: 55 error lines total (53 pre-existing baseline unchanged, 2 owned Red-state TS2307 on the two missing .mjs modules; TS7006 fixed by typing callbacks)
+red_kind: gap_closing
+gaps: M0, M1, M2, M3
+breakage_proof: isolated worktree (detached at Red HEAD, restored clean, removed and pruned): one-cell edit of the dungeon pinned entry fails M1; moved statue fixed piece fails M1; in-test moved entry/exit/focal/path-end fixtures each fail the guard with the named violation
+failures: []
+notes: no src/scripts/scenes/assets edits; unrelated work preserved (only untracked measure/runs logs left alone)
+gate: role-gate mid-red PASS with RED_TEST_COMMAND = move-fixed UNIT alone (exit 0, gap_closing); the three failing-first rows were proven by exit-1 runs recorded above and in plan.md evidence
+END_MEASURE_AGENT_RESULT

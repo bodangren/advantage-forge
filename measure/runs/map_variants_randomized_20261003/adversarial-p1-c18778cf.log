@@ -1,0 +1,982 @@
+Provisional: inconclusive. HEAD 202453b04be172dac1c3f307b6994f9e29634647; phase base f1b34259.
+
+M1: place-variant, exit 1, 2.16s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (16 tests | 7 failed) 24ms
+   ❯ resolveVariant (9)
+     × V1: unknown variants give null, no throw 8ms
+     × V3: core case: option red on a one-slot asset with no presets 1ms
+     × V4: an option name on an asset with presets falls back 1ms
+     × V5: two slots and no presets fall back 1ms
+     × V6: a null table resolves to null 1ms
+     × V7: a table with a null mask resolves to null 1ms
+     × V8: prototype names give null, no throw 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V1: unknown variants give null, no throw
+AssertionError: expected 'nope' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"nope"
+
+ ❯ tests/maps/place-variant.test.ts:71:43
+     69|     const { resolveVariant } = await import(VARIANT_URL);
+     70|     for (const raw of ['nope', 'RED', ' red']) {
+     71|       expect(resolveVariant(T_ROCK, raw)).toBe(null);
+       |                                           ^
+     72|       expect(resolveVariant(T_PRESET, raw)).toBe(null);
+     73|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V3: core case: option red on a one-slot asset with no presets
+AssertionError: expected 'red' to deeply equal { rock: 'red' }
+
+- Expected:
+{
+  "rock": "red",
+}
+
++ Received:
+"red"
+
+ ❯ tests/maps/place-variant.test.ts:85:43
+     83|   it('V3: core case: option red on a one-slot asset with no presets', …
+     84|     const { resolveVariant } = await import(VARIANT_URL);
+     85|     expect(resolveVariant(T_ROCK, 'red')).toEqual({ rock: 'red' });
+       |                                           ^
+     86|     const ratio: readonly [number, number, number] = [
+     87|       RED[0]! / GREY[0]!,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V4: an option name on an asset with presets falls back
+AssertionError: expected 'b' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"b"
+
+ ❯ tests/maps/place-variant.test.ts:104:43
+    102|   it('V4: an option name on an asset with presets falls back', async (…
+    103|     const { resolveVariant } = await import(VARIANT_URL);
+    104|     expect(resolveVariant(T_PRESET, 'b')).toBe(null);
+       |                                           ^
+    105|   });
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V5: two slots and no presets fall back
+AssertionError: expected 'red' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"red"
+
+ ❯ tests/maps/place-variant.test.ts:109:42
+    107|   it('V5: two slots and no presets fall back', async () => {
+    108|     const { resolveVariant } = await import(VARIANT_URL);
+    109|     expect(resolveVariant(T_TWO, 'red')).toBe(null);
+       |                                          ^
+    110|     expect(resolveVariant(T_TWO, 'body')).toBe(null);
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V6: a null table resolves to null
+AssertionError: expected 'red' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"red"
+
+ ❯ tests/maps/place-variant.test.ts:115:41
+    113|   it('V6: a null table resolves to null', async () => {
+    114|     const { resolveVariant } = await import(VARIANT_URL);
+    115|     expect(resolveVariant(null, 'red')).toBe(null);
+       |                                         ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V7: a table with a null mask resolves to null
+AssertionError: expected 'red' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"red"
+
+ ❯ tests/maps/place-variant.test.ts:120:51
+    118|   it('V7: a table with a null mask resolves to null', async () => {
+    119|     const { resolveVariant } = await import(VARIANT_URL);
+    120|     expect(resolveVariant(T_ROCK_NO_MASK, 'red')).toBe(null);
+       |                                                   ^
+    121|   });
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V8: prototype names give null, no throw
+AssertionError: expected 'constructor' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"constructor"
+
+ ❯ tests/maps/place-variant.test.ts:126:43
+    124|     const { resolveVariant } = await import(VARIANT_URL);
+    125|     for (const raw of ['constructor', '__proto__', 'toString', 'hasOwn…
+    126|       expect(resolveVariant(T_ROCK, raw)).toBe(null);
+       |                                           ^
+    127|       expect(resolveVariant(T_PRESET, raw)).toBe(null);
+    128|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 9 passed (16)
+   Start at  02:13:58
+   Duration  206ms (transform 62%, tests 24%, import 11%, worker 3%)
+
+
+
+M2: place-variant, exit 1, 2.04s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (16 tests | 1 failed) 18ms
+   ❯ resolveVariant (9)
+     × V4: an option name on an asset with presets falls back 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V4: an option name on an asset with presets falls back
+AssertionError: expected { body: 'b' } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "body": "b",
+}
+
+ ❯ tests/maps/place-variant.test.ts:104:43
+    102|   it('V4: an option name on an asset with presets falls back', async (…
+    103|     const { resolveVariant } = await import(VARIANT_URL);
+    104|     expect(resolveVariant(T_PRESET, 'b')).toBe(null);
+       |                                           ^
+    105|   });
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  02:14:00
+   Duration  217ms (transform 67%, tests 17%, import 11%, worker 4%)
+
+
+
+M3: place-variant, exit 0, 0.93s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  02:14:02
+   Duration  159ms (transform 41%, import 28%, tests 25%, worker 6%)
+
+
+
+M4: place-variant, exit 1, 1.96s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (16 tests | 1 failed) 20ms
+   ❯ resolveVariant (9)
+     × V7: a table with a null mask resolves to null 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V7: a table with a null mask resolves to null
+AssertionError: expected { rock: 'red' } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "rock": "red",
+}
+
+ ❯ tests/maps/place-variant.test.ts:120:51
+    118|   it('V7: a table with a null mask resolves to null', async () => {
+    119|     const { resolveVariant } = await import(VARIANT_URL);
+    120|     expect(resolveVariant(T_ROCK_NO_MASK, 'red')).toBe(null);
+       |                                                   ^
+    121|   });
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  02:14:03
+   Duration  162ms (transform 50%, tests 28%, import 17%, worker 5%)
+
+
+
+M5: place-variant, exit 1, 1.93s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (16 tests | 1 failed) 16ms
+   ❯ resolveVariant (9)
+     × V8: prototype names give null, no throw 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V8: prototype names give null, no throw
+AssertionError: expected { rock: 'constructor' } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "rock": "constructor",
+}
+
+ ❯ tests/maps/place-variant.test.ts:126:43
+    124|     const { resolveVariant } = await import(VARIANT_URL);
+    125|     for (const raw of ['constructor', '__proto__', 'toString', 'hasOwn…
+    126|       expect(resolveVariant(T_ROCK, raw)).toBe(null);
+       |                                           ^
+    127|       expect(resolveVariant(T_PRESET, raw)).toBe(null);
+    128|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  02:14:05
+   Duration  143ms (transform 43%, tests 30%, import 20%, worker 6%)
+
+
+
+M6: place-variant, exit 1, 1.99s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (16 tests | 1 failed) 14ms
+   ❯ resolveVariant (9)
+     × V6: a null table resolves to null 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V6: a null table resolves to null
+Error: no table
+ ❯ resolveVariant src/apk3d/avatar/tint.ts:43:21
+     41|  */
+     42| export function resolveVariant(table: VariantTable | null, variant: st…
+     43|   if (!table) throw new Error("no table");
+       |                     ^
+     44|   if (!variant || table.mask === null) return null;
+     45|   if (Object.keys(table.presets).length > 0) return holds(table.preset…
+ ❯ tests/maps/place-variant.test.ts:115:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  02:14:07
+   Duration  139ms (transform 41%, tests 30%, import 21%, worker 7%)
+
+
+
+M7-dash: place-variant, exit 1, 1.94s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (16 tests | 1 failed) 15ms
+   ❯ variantKey (3)
+     × K1: no join collision across separators 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > variantKey > K1: no join collision across separators
+AssertionError: expected 'a-b-c' not to be 'a-b-c' // Object.is equality
+ ❯ tests/maps/place-variant.test.ts:144:47
+    142|     const { variantKey } = await import(VARIANT_URL);
+    143|     for (const sep of ['-', ':', '/', '|', '@', '#', ' ']) {
+    144|       expect(variantKey(`a${sep}b`, 'c')).not.toBe(variantKey('a', `b$…
+       |                                               ^
+    145|     }
+    146|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  02:14:09
+   Duration  165ms (transform 55%, tests 24%, import 16%, worker 5%)
+
+
+
+M7-none: place-variant, exit 0, 0.96s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  02:14:11
+   Duration  151ms (transform 45%, tests 29%, import 20%, worker 6%)
+
+
+
+M8-zero: seeded-route, exit 1, 2.05s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/seeded-route.test.ts (6 tests | 1 failed) 9ms
+   ❯ resolveSeededRoute (6)
+     × RQ0: a valid seeded query resolves to slug and number seed 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/seeded-route.test.ts > resolveSeededRoute > RQ0: a valid seeded query resolves to slug and number seed
+AssertionError: expected null to deeply equal { slug: 'labyrinth', seed: +0 }
+
+- Expected:
+{
+  "seed": 0,
+  "slug": "labyrinth",
+}
+
++ Received:
+null
+
+ ❯ tests/maps/seeded-route.test.ts:39:66
+     37|     for (const slug of SLUGS) {
+     38|       for (const seed of SEEDS) {
+     39|         expect(resolveSeededRoute(`map=seeded/${slug}-${seed}`)).toEqu…
+       |                                                                  ^
+     40|         expect(resolveSeededRoute(`?map=seeded/${slug}-${seed}`)).toEq…
+     41|         expect(resolveSeededRoute(`clean&map=seeded/${slug}-${seed}`))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  02:14:12
+   Duration  294ms (transform 66%, import 16%, tests 13%, worker 5%)
+
+
+
+M8-parse: seeded-route, exit 1, 1.91s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/seeded-route.test.ts (6 tests | 1 failed) 9ms
+   ❯ resolveSeededRoute (6)
+     × RQ2: invalid seeds resolve to null 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/seeded-route.test.ts > resolveSeededRoute > RQ2: invalid seeds resolve to null
+AssertionError: expected { slug: 'labyrinth', seed: 1 } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "seed": 1,
+  "slug": "labyrinth",
+}
+
+ ❯ tests/maps/seeded-route.test.ts:63:65
+     61|   it('RQ2: invalid seeds resolve to null', () => {
+     62|     for (const raw of INVALID_SEEDS) {
+     63|       expect(resolveSeededRoute(`map=seeded/labyrinth-${raw}`)).toBe(n…
+       |                                                                 ^
+     64|     }
+     65|     expect(resolveSeededRoute('map=seeded/labyrinth-1-2')).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  02:14:14
+   Duration  147ms (transform 52%, import 21%, tests 20%, worker 7%)
+
+
+
+M8-type: seeded-route, exit 0, 5.06s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  02:14:20
+   Duration  142ms (transform 44%, import 34%, tests 15%, worker 7%)
+
+
+
+M8-scene: seeded-route, exit 0, 0.92s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  02:14:21
+   Duration  127ms (transform 50%, import 25%, tests 17%, worker 8%)
+
+
+
+M10: instanced-variant, exit 1, 2.02s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/instanced-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/instanced-variant.test.ts (8 tests | 1 failed) 17ms
+   ❯ InstancedSet variants (8)
+     × N0 guard: the legacy call builds one mesh per part with shared materials 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > N0 guard: the legacy call builds one mesh per part with shared materials
+AssertionError: expected 1 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 1
+
+ ❯ tests/maps/instanced-variant.test.ts:98:29
+     96|     ]) {
+     97|       const meshes = instancedMeshes(set);
+     98|       expect(meshes.length).toBe(MESH_COUNT);
+       |                             ^
+     99|       expect(new Set(meshes.map((m) => m.material as THREE.Material)).…
+    100|       expect(set.placementsOf('a')).toEqual(list.slice(0, 2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  02:14:22
+   Duration  214ms (transform 43%, import 38%, tests 16%, worker 3%)
+
+
+
+M11: instanced-variant, exit 1, 6.17s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/instanced-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/instanced-variant.test.ts (8 tests | 5 failed) 26ms
+   ❯ InstancedSet variants (8)
+     × N0 guard: the legacy call builds one mesh per part with shared materials 10ms
+     × N3 guard: an unknown variant with a valid table and mask builds the untinted default 9ms
+     × N4 guard: cutaway hides and restores a tinted red placement and a default one 1ms
+     × A-F5: two red placements share one mesh and one material with the right matrices 1ms
+     × A-F4: dispose releases owned variant materials and keeps shared sources 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > N0 guard: the legacy call builds one mesh per part with shared materials
+AssertionError: expected 7 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 7
+
+ ❯ tests/maps/instanced-variant.test.ts:98:29
+     96|     ]) {
+     97|       const meshes = instancedMeshes(set);
+     98|       expect(meshes.length).toBe(MESH_COUNT);
+       |                             ^
+     99|       expect(new Set(meshes.map((m) => m.material as THREE.Material)).…
+    100|       expect(set.placementsOf('a')).toEqual(list.slice(0, 2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > N3 guard: an unknown variant with a valid table and mask builds the untinted default
+AssertionError: expected MeshStandardMaterial{ …(82) } to be MeshStandardMaterial{ …(82) } // Object.is equality
+
+- Expected
++ Received
+
+@@ -112,11 +112,11 @@
+      },
+    ],
+    "toneMapped": true,
+    "transparent": false,
+    "type": "MeshStandardMaterial",
+-   "uuid": "8d7373c3-ec89-4149-8165-826aa4692ef1",
++   "uuid": "253c923b-a6d5-447d-8ed2-c2612f953084",
+    "vertexColors": false,
+    "visible": true,
+    "wireframe": false,
+    "wireframeLinecap": "round",
+    "wireframeLinejoin": "round",
+
+ ❯ tests/maps/instanced-variant.test.ts:184:51
+    182|     expect(meshes.length).toBe(1);
+    183|     expect(meshes[0]!.count).toBe(1);
+    184|     expect(meshes[0]!.material as THREE.Material).toBe(sourceMaterial);
+       |                                                   ^
+    185|     expect((meshes[0]!.material as THREE.Material).userData.tint).toBe…
+    186|     set!.dispose();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > N4 guard: cutaway hides and restores a tinted red placement and a default one
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/maps/instanced-variant.test.ts:218:27
+    216|     const set = new InstancedSet(list, models as never, new Set(), sea…
+    217|     const meshes = instancedMeshes(set);
+    218|     expect(meshes.length).toBe(2);
+       |                           ^
+    219|     const red = meshes.find((m) => (m.material as THREE.Material).user…
+    220|     const plain = meshes.find((m) => (m.material as THREE.Material).us…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > A-F5: two red placements share one mesh and one material with the right matrices
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/maps/instanced-variant.test.ts:258:27
+    256|     const set = new InstancedSet(list, models as never, new Set(), sea…
+    257|     const meshes = instancedMeshes(set);
+    258|     expect(meshes.length).toBe(2);
+       |                           ^
+    259|     const red = meshes.find((m) => (m.material as THREE.Material).user…
+    260|     const plain = meshes.find((m) => (m.material as THREE.Material).us…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > A-F4: dispose releases owned variant materials and keeps shared sources
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/maps/instanced-variant.test.ts:299:27
+    297|     });
+    298|     set.dispose();
+    299|     expect(ownedDisposed).toBe(1);
+       |                           ^
+    300|     expect(sourceDisposed).toBe(0);
+    301|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  02:14:28
+   Duration  232ms (import 38%, transform 35%, tests 23%, worker 3%)
+
+
+
+M3: place-variant, exit 1, 47.44s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (18 tests | 1 failed) 19ms
+   ❯ resolveVariant (10)
+     × V5 adversarial: an option of either slot on a two-slot asset falls back 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > resolveVariant > V5 adversarial: an option of either slot on a two-slot asset falls back
+AssertionError: expected { body: 'b' } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "body": "b",
+}
+
+ ❯ tests/maps/place-variant.test.ts:115:40
+    113|   it('V5 adversarial: an option of either slot on a two-slot asset fal…
+    114|     const { resolveVariant } = await import(VARIANT_URL);
+    115|     expect(resolveVariant(T_TWO, 'b')).toBe(null);
+       |                                        ^
+    116|     expect(resolveVariant(T_TWO, 'y')).toBe(null);
+    117|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  02:16:11
+   Duration  159ms (transform 46%, tests 30%, import 18%, worker 6%)
+
+
+
+M7-none: place-variant, exit 1, 1.98s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/place-variant.test.ts (18 tests | 1 failed) 16ms
+   ❯ variantKey (4)
+     × K1 adversarial: adjacent names cannot collide without a separator 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/place-variant.test.ts > variantKey > K1 adversarial: adjacent names cannot collide without a separator
+AssertionError: expected 'abc' not to be 'abc' // Object.is equality
+ ❯ tests/maps/place-variant.test.ts:156:39
+    154|   it('K1 adversarial: adjacent names cannot collide without a separato…
+    155|     const { variantKey } = await import(VARIANT_URL);
+    156|     expect(variantKey('ab', 'c')).not.toBe(variantKey('a', 'bc'));
+       |                                       ^
+    157|   });
+    158|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  02:16:13
+   Duration  119ms (tests 44%, import 28%, transform 18%, worker 9%)
+
+
+
+M8-type: seeded-route, exit 1, 105.85s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/seeded-route.test.ts (8 tests | 1 failed) 10ms
+   ❯ resolveSeededRoute (8)
+     × RQ1 adversarial: type names are invalid even in a complete seeded route 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/seeded-route.test.ts > resolveSeededRoute > RQ1 adversarial: type names are invalid even in a complete seeded route
+AssertionError: expected { slug: 'dungeon', seed: 1 } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "seed": 1,
+  "slug": "dungeon",
+}
+
+ ❯ tests/maps/seeded-route.test.ts:62:56
+     60|
+     61|   it('RQ1 adversarial: type names are invalid even in a complete seede…
+     62|     expect(resolveSeededRoute('map=seeded/dungeon-1')).toBe(null);
+       |                                                        ^
+     63|     expect(resolveSeededRoute('map=seeded/forest-1')).toBe(null);
+     64|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  02:17:58
+   Duration  260ms (transform 86%, import 6%, tests 6%, worker 2%)
+
+
+
+M8-scene: seeded-route, exit 1, 3.23s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/seeded-route.test.ts (8 tests | 1 failed) 11ms
+   ❯ resolveSeededRoute (8)
+     × RQ4 adversarial: a seeded value under scene is not a seeded map route 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/seeded-route.test.ts > resolveSeededRoute > RQ4 adversarial: a seeded value under scene is not a seeded map route
+AssertionError: expected { slug: 'labyrinth', seed: 1 } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "seed": 1,
+  "slug": "labyrinth",
+}
+
+ ❯ tests/maps/seeded-route.test.ts:86:60
+     84|
+     85|   it('RQ4 adversarial: a seeded value under scene is not a seeded map …
+     86|     expect(resolveSeededRoute('scene=seeded/labyrinth-1')).toBe(null);
+       |                                                            ^
+     87|   });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  02:18:01
+   Duration  177ms (tests 34%, import 34%, transform 22%, worker 10%)
+
+
+
+base-place-variant: place-variant, exit 0, 0.80s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/place-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  02:18:04
+   Duration  116ms (tests 38%, import 32%, transform 20%, worker 10%)
+
+
+
+base-seeded-route: seeded-route, exit 0, 0.77s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  02:18:05
+   Duration  107ms (import 40%, tests 27%, transform 21%, worker 12%)
+
+
+
+M8-1abc: seeded-route, exit 1, 154.02s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-route.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/seeded-route.test.ts (8 tests | 1 failed) 9ms
+   ❯ resolveSeededRoute (8)
+     × RQ2: invalid seeds resolve to null 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/seeded-route.test.ts > resolveSeededRoute > RQ2: invalid seeds resolve to null
+AssertionError: expected { slug: 'labyrinth', seed: 1 } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "seed": 1,
+  "slug": "labyrinth",
+}
+
+ ❯ tests/maps/seeded-route.test.ts:68:65
+     66|   it('RQ2: invalid seeds resolve to null', () => {
+     67|     for (const raw of INVALID_SEEDS) {
+     68|       expect(resolveSeededRoute(`map=seeded/labyrinth-${raw}`)).toBe(n…
+       |                                                                 ^
+     69|     }
+     70|     expect(resolveSeededRoute('map=seeded/labyrinth-1-2')).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  02:20:59
+   Duration  129ms (transform 48%, tests 23%, import 21%, worker 7%)
+
+
+
+M14: instanced-variant, exit 1, 1.89s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/instanced-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+ ❯ tests/maps/instanced-variant.test.ts (8 tests | 2 failed) 18ms
+   ❯ InstancedSet variants (8)
+     × N2 guard: placementsOf keeps both placements in input order 6ms
+     × A-F5: two red placements share one mesh and one material with the right matrices 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > N2 guard: placementsOf keeps both placements in input order
+AssertionError: expected [ { asset: 'rock-wall', …(1) } ] to deeply equal [ { asset: 'rock-wall', …(1) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -5,15 +5,6 @@
+        0,
+        0,
+        0,
+      ],
+    },
+-   {
+-     "asset": "rock-wall",
+-     "at": [
+-       2,
+-       0,
+-       0,
+-     ],
+-     "variant": "red",
+-   },
+  ]
+
+ ❯ tests/maps/instanced-variant.test.ts:152:43
+    150|     const { models } = modelMap([]);
+    151|     const set = new InstancedSet(list, models as never);
+    152|     expect(set.placementsOf('rock-wall')).toEqual(list);
+       |                                           ^
+    153|     const meshes = instancedMeshes(set);
+    154|     expect(meshes.reduce((n, m) => n + m.count, 0)).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/maps/instanced-variant.test.ts > InstancedSet variants > A-F5: two red placements share one mesh and one material with the right matrices
+TypeError: Cannot read properties of undefined (reading 'yaw')
+ ❯ expectedMatrix tests/maps/instanced-variant.test.ts:62:32
+     60|   const q = new THREE.Quaternion().setFromAxisAngle(
+     61|     new THREE.Vector3(0, 1, 0),
+     62|     THREE.MathUtils.degToRad(p.yaw ?? 0),
+       |                                ^
+     63|   );
+     64|   return new THREE.Matrix4().compose(
+ ❯ tests/maps/instanced-variant.test.ts:271:58
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  02:21:01
+   Duration  186ms (import 46%, transform 29%, tests 21%, worker 4%)
+
+
+
+base-instanced-variant: instanced-variant, exit 0, 0.86s wall
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/instanced-variant.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1' 
+
+ RUN  v5.1.1 /home/daniebo/Desktop/forge-worktrees/map-adv
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  02:21:03
+   Duration  159ms (import 46%, transform 33%, tests 17%, worker 4%)
+
+
+
+Mutation summary and reused proofs:
+M1: tint.ts returns the variant string without validation; V1/V4/V5/V8 fail.
+M2: tint.ts checks a one-slot option before the presets; V4 fails.
+M3: tint.ts accepts the first slot when multiple slots exist; initially survives. The new V5 test fails at tests/maps/place-variant.test.ts:115.
+M4: tint.ts omits the null-mask guard; V7 fails.
+M5: tint.ts uses the in operator instead of the own-property guard; V8 fails.
+M6: tint.ts throws on a null table; V6 fails.
+M7: tint.ts joins with a dash or concatenates names. K1 detects the dash. The concatenation survives until the new K1 test at tests/maps/place-variant.test.ts:156.
+M8: variant.ts rejects seed zero, accepts partial decimal text, adds dungeon and forest to the allowlist, or reads scene as a fallback. RQ0/RQ2 detect the first two. The new RQ1/RQ4 tests detect the last two survivors.
+M9: reuse red-p1-fix1.log, A-F5 group-by-asset proof. N1/A-F5 detect the loss of separate variant groups.
+M10: instanced.ts groups all placements by variant before choosing a model; N0 detects the loss of assets. A key-only change within the existing per-asset loop is equivalent, so this mutation moves grouping outside it.
+M11: instanced.ts creates a group and material copy for each placement. N0 and A-F5 fail. The earlier N0 shared-material proof tested the opposite change, so this is a distinct run.
+M12: reuse red-p1-fix1.log, N3 force-tint proof.
+M13: reuse red-p1-fix1.log, N4 skip-variant proof.
+M14: instanced.ts filters variant placements from placementsOf. N2 fails. The earlier first-only proof is reused as corroboration, not rerun.
+M15: reuse red-p1.log, PL0 dropped-variant proof.
+Four initial survivors now fail on the new assertions. All three mapped files pass with restored production code. No product defect was observed in this scope.
+The prior Red proofs for N0, N2-N4, VM1, VM2, V3b and PL0 are retained. Their logs do not give per-file times.
+No graph database exists in the worktree. Source scans identify the viewer caller and the two legacy callers. A graph scan was outside the unit-only brief. Build-graph checkpoint: no-report-warranted; no tool defect was observed.
+A1 and git diff --check pass. The final commit changes two test files only. No browser, render, full suite or role gate ran.
+No markers-consistent or banned-term filter check exists in these mapped unit files. A4 and A7 infrastructure probes are outside this phase scope. No exact PASS=N, FAIL=0 or all checks pass claim was present in the plan.
+The prior review-a and review-c results bind to 202453b0. The only subsequent commit adds four tests; there is no production delta. The orchestrator brief preserves these reviews.
+The prior review-a F6-F8 are unchanged; this role did not rerun rendering or alter the uniform representation or default-cutaway coverage.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 1: Variants
+commits: c18778cf
+tests_run: 20 isolated mutation runs and 3 restored-code unit runs through heavy-run; 34 mapped unit tests pass; M9/M12/M13/M15 use prior Red proofs
+files_changed: tests/maps/place-variant.test.ts; tests/maps/seeded-route.test.ts; measure/runs/map_variants_randomized_20261003/adversarial-p1-c18778cf.json and .log
+plan_updates: none committed; removed temporary in-progress marker
+known_failures: none in the prescribed mutation scope; prior review-a nonblocking findings unchanged
+handoff: All M1-M15 are detected after four additional tests. No Green fix is required. Reviews remain valid under the supplied test-only commit rule.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

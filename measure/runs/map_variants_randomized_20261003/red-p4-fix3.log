@@ -1,0 +1,20 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+baseline_sha: 9a48880ba2aaa704ec26270814bbb9b7efbd771e
+role_base_sha: 9a48880ba2aaa704ec26270814bbb9b7efbd771e
+head_sha: 04e9f0a198b628dcd3158742788cf46a03eaffab
+unit_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1'
+unit_result: exit 1; failing pins A-F11-1 (authored tavern banners: expected [{asset: banner, at: [-3,0,-3.4]}] to deeply equal []), A-F11-2 (added pieces in the fireplace footprint: [banner@-3,0,-3.4]), A-F11-3 (fireplace room fixture adds the banner), A-F11-7 (alchemy-lab banners: banner present) | guards pass A-F11-4, A-F11-5, A-F11-6, the five seeded bounds rows, the seeded-tavern room row, the village signpost guard, the main.ts call-shape row, and the other sign-language rows (4 failed | 15 passed of 19)
+tsc_total: 53
+tsc_owned: 0
+breakage_proof: isolated worktree at 9a48880b (added detached, mutant applied, restored clean, removed and pruned): a mutant that drops the room banner push fails both banner guards, A-F11-4 and A-F11-6 (banner added: expected +0 to be 1); main worktree src/scenes/assets/scripts diff empty after the run
+affected_rooms_with_fireplace: authored scenes in ROOMS holding a fireplace (grep scenes/): tavern (scenes/tavern-interior.ts), alchemy-lab, library, bakery, guild-hall, throne-room, inn; quest-hero-home holds one but its scene name is not in ROOMS; scenes/maps-seeded/tavern-1.ts, tavern-2.ts, tavern-3.ts hold one too and already get no banner (portal-frame landmark)
+files: tests/maps/seeded-sign-bounds.test.ts, tests/sign-language.test.ts, measure/tracks/map_variants_randomized_20261003/plan.md, measure/tracks/map_variants_randomized_20261003/metadata.json
+commits: a35dbb35 (tests), 04e9f0a1 (plan)
+plan_updates: Late finding A-F11 one-fix-round line; Red task [x] a35dbb35 with evidence; Green task [~] open (add fireplace to the room landmark check); metadata.json escalation date 2026-12-05, rounds 6, reason keeps the earlier text after a semicolon
+known_failures: A-F11-1, A-F11-2, A-F11-3, A-F11-7 (failing-first; closed by the Green fix)
+handoff: none
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,21 @@
+Verdict: PASS.
+Phase base and supplied role-gate baseline: f1b3425987f4da82341745cb4c9fabb582444060.
+Audited HEAD: 202453b04be172dac1c3f307b6994f9e29634647, confirmed before and after.
+F1-F5 are closed. The old portrait mask and scale paths work again. N3 and N4 detect the specified variant-path mutations. K2, A-F4 and A-F5 pass.
+The map method is a test-only adapter, not a hidden self-alias. No production reader depends on it. Record its removal as nonblocking cleanup.
+N4 proves red cutaway and restoration, but does not hide a default placement. The title overstates the test. M13 is detectable.
+The previous shot evidence limit remains. The fix does not change the maps or generators.
+Thirteen independent unit files pass: 34 phase tests and 104 regression tests. A1 passes. No browser, render, mutation or type rerun in this role.
+Role gate: PASS. HEAD still matches the audited SHA.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 1: Variants
+commits: none
+tests_run: Five Phase 1 unit files, 34 passed; eight regression files, 104 passed; A1 passes.
+files_changed: measure/runs/map_variants_randomized_20261003/review-a-202453b0.json and .log
+plan_updates: none
+known_failures: none blocking
+handoff: F1-F5 closed. Three nonblocking items remain in the JSON. No implementation retry required.
+END_MEASURE_AGENT_RESULT

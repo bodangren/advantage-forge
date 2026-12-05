@@ -1,0 +1,22 @@
+final red-p2-c1: Phase 2 Red correction complete, HEAD 6bff0aa5988468d688a7f4e028c5a267faefc307
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 2: Seeded generator core
+baseline_sha: c18778cf951ad15c6c26e3fb2b828bbc38ae2461
+role_base_sha: c18778cf951ad15c6c26e3fb2b828bbc38ae2461
+head_sha: 6bff0aa5988468d688a7f4e028c5a267faefc307
+commits:
+- 2c7bd664f79a2a59d06d4867fb16d6d1c0c1f096 test(map-variants): correct the seed constant and move the dungeon load case to Phase 3 (tests only)
+- 6bff0aa5988468d688a7f4e028c5a267faefc307 docs(map-variants): Phase 2 Red correction task [x] (plan.md only)
+tests:
+- tests/maps/map-seed.test.ts (SEED_MAX_FIRST_THREE[0] 0.8964226142606337 -> 0.8964226141106337)
+- tests/maps/check-map-seeds.test.ts (dungeon loadMapData case removed; bad-type and slug-throws kept)
+files:
+- measure/tracks/map_variants_randomized_20261003/plan.md (moved U1 case named under Phase 3 dungeon Red task; Red correction task [x])
+per-file table (UNIT gate, heavy-run, tests/maps, --maxWorkers=1):
+- 9 files passed, 83 tests passed, exit 0, 1.42s
+failures: []
+notes: correction only; nothing else weakened; no role gate per brief
+END_MEASURE_AGENT_RESULT

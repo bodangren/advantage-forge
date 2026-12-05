@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+baseline_sha: 166a8924b3c4585fedcf50e69c334b45cdf5491a
+role_base_sha: 166a8924b3c4585fedcf50e69c334b45cdf5491a
+head_sha: 0bbeb1e3eea20ebbfdf265ac6d65b38d32d81f61
+unit_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/review-reject.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1'
+unit_result: exit 1; 5 failed (A-F4 CLI, A-F4 page, A-F4 checker, A-F3 node, B-F1 node) | 8 passed (C0, C1, C2, C3, C4, C5+F6, J0, A-F5)
+browser_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/maps/map-review.browser.test.ts --maxWorkers=1'
+browser_result: exit 1; 4 failed (B0+A-F2, A-F3 subset, C-F1 stale mark, B-F1 payload) | 7 passed (B1, B2, B3, B4, B6, B7, H1)
+tsc_total: 53
+tsc_owned: 0
+breakage_proof: isolated worktree at 166a8924 (added detached, restored clean, removed and pruned): cwd-relative REJECTED_FILE mutant fails A-F5 with ENOENT under the script root; names-only real-tree comparison is blind to a byte-only table change while the byte guard catches it
+files: tests/maps/review-reject.test.ts, tests/maps/map-review.browser.test.ts, tests/maps/fixtures/ (15 renamed -side.png), tests/maps/fixtures-subset/ (new, 7 files)
+commits: d9b90175 (tests+fixtures), 0bbeb1e3 (plan)
+remaining_failures: unit A-F4 CLI/page/checker, A-F3 node, B-F1 node; browser B0+A-F2, A-F3 subset, C-F1, B-F1
+END_MEASURE_AGENT_RESULT

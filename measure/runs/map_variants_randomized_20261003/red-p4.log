@@ -1,0 +1,22 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+baseline_sha: cd9e03dd3b5fa38d1572625aad662de3272619f3
+role_base_sha: cd9e03dd3b5fa38d1572625aad662de3272619f3
+head_sha: e16c03c4ab265a7c2fa8072a576d3172be602196
+unit_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/review-reject.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1'
+unit_result: exit 1; 7 failed (C0, C1, C2, C3, C4, C5+F6, J0), each at the missing --reject contract (exit 1 crash on the bench log, not exit 0/2)
+browser_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/maps/map-review.browser.test.ts --maxWorkers=1'
+browser_result: exit 1; 4 failed (B0 seed display, B1 no download, B2 no first download, B3 15 cards not 14) | 4 passed (B4, B6, B7, H1 guards)
+tsc_total: 53
+tsc_owned: 0
+files:
+  tests/maps/review-reject.test.ts
+  tests/maps/map-review.browser.test.ts
+  tests/maps/fixtures/cards.json
+  tests/maps/fixtures/seeded-<slug>-<seed>-{top,3q}.png + .jpg (45 placeholders)
+  tests/maps/fixtures/castle-{top,3q}.png + castle.jpg (old-format card)
+commits: 7f72a74a (tests), e16c03c4 (plan)
+remaining_failures: C0, C1, C2, C3, C4, C5+F6, J0 (unit); B0, B1, B2, B3 (browser)
+END_MEASURE_AGENT_RESULT

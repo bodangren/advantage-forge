@@ -1,0 +1,12 @@
+- banner:
+  - heading "Map review" [level=1]
+  - text: 109 shown · 0 accepted · 0 rejected · 109 undecided
+  - combobox:
+    - option "All maps" [selected]
+    - option "Undecided"
+    - option "Accepted"
+    - option "Rejected"
+    - option "Reserve (agent)"
+    - option "Not viewed by orchestrator"
+  - button "Export JSON"
+  - button "Copy TSV"

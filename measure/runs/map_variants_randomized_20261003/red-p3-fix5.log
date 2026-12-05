@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+baseline_sha: 23c52f91a6b0486532494e215d478f09b1abecaf
+role_base_sha: 23c52f91a6b0486532494e215d478f09b1abecaf
+head_sha: 9d7815fc
+commits:
+- c36af199 test(map-variants): fix5 refine2 D-R10e prop-only pins, wall control (tests alone)
+- 9d7815fc test(map-variants): fix5 refine2 D-R10e decision and evidence (plan.md alone)
+tests:
+- tests/maps/overlap-rule.test.ts (7 failed / 11 passed: stool and stool/barrel checkRules pins; all five 50-seed scans fail on prop-prop furniture overlaps; cottage/round-table/square-table pins, separated, decor, and wall controls pass)
+files:
+- measure/tracks/map_variants_randomized_20261003/plan.md (D-R10e recorded with D-R10d marked superseded for wall contact, Red round 5 line updated with the new sha, Green task open)
+per-file table: see tests line above (UNIT gate, heavy-run, --maxWorkers=1)
+scans_failing: dungeon 5/50 (chest vs chest/portal-frame/statue, e.g. seed 19 chest vs chest d=0.48), village 50/50 (cottage vs barrel, shop-stall vs crate), forest 50/50 (obelisk vs crystal-cluster, crystal-cluster vs giant-crystal), cave 34/50 (rock-cluster vs crystal-cluster d=0.41), tavern 50/50 (stool/barrel, chair vs stool d=0.21, counter vs barrel)
+tsc: 53 error headers total, all baseline in untouched files, 0 owned
+breakage_proof: isolated worktree (added detached at HEAD, restored clean, removed and pruned): D-R10d helper flags the stool-against-wall control while D-R10e passes it and still flags the stool/barrel pair
+failures: []
+notes: tests and plan.md only (metadata escalation key unchanged this round); Green task stays [ ] (flipped to [~] in working tree only during the gate, then restored)
+gate: role-gate mid-red PASS with RED_TEST_COMMAND = overlap-rule UNIT alone (exit 1)
+END_MEASURE_AGENT_RESULT

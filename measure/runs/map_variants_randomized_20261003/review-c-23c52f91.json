@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "23c52f91a6b0486532494e215d478f09b1abecaf",
+  "audited_head_sha": "23c52f91a6b0486532494e215d478f09b1abecaf",
+  "status": "fail",
+  "contract_applicability": "applicable",
+  "summary": "F10 is closed for every tabletop. The taverns retain their identity. The regenerated tavern-2 nevertheless contains a visible new stool and barrel intersection.",
+  "blocking_findings": [
+    "F11 [Blocker] review-c: scenes/maps-seeded/tavern-2.ts:74,77 places a stool at (2,-1) and a barrel at (2.07,-1.32), only 0.328 m apart. At stool-seat height y=0.411 the solid barrel body has a radius of about 0.325 m (assets/barrel.ts:29,39-44). The stool seat radius is 0.19 m (assets/stool.ts:23-25,57-64). The stool seat therefore penetrates the barrel body by about 0.187 m. This is visibly broken furniture in the regenerated map, not a clearance preference. The revised stool spot filter at scripts/design-tavern-seeded.mjs:71-76 excludes tables only, and later barrel placement at line 81 still uses the generic half-radius fit. The authorized round limit has ended. Escalate this changed-product defect to the orchestrator; do not start another automatic fix round."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] review-c: Phase 4 look item only. The tavern has no bottles or mugs, which fixes the incorrect floor dressing. Its tables and bar remain empty (scenes/maps-seeded/tavern-1.ts:39-48,49-87). Review the room's ambience in the Phase 4 shots; do not add unsupported tabletop pieces.",
+    "F9 [Major] review-c: Phase 4 look item only. The 2.4 m rune-lit dungeon gate at scripts/design-tavern-seeded.mjs:41 remains a recognizable exit but contrasts with the 1.5 m plaster wall kit (assets/portal-frame.ts:4-19; assets/plaster-wall.ts:7-9). Check its scale and style in the shots."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 23c52f91a6b0486532494e215d478f09b1abecaf before and after inspection. The role started at this HEAD.",
+    "The delta from 1f8be599 changes only the tavern generator, three tavern map files, a related test and two track records. Review C remains applicable.",
+    "F10 closed: the read-only placement comparison of all 60 stools against all 21 tables finds minimum clearances from summed curated radii of 0.005, 0.066 and 0.131 m for tavern seeds 1, 2 and 3 respectively. The two stools at (-3,-2) are gone.",
+    "scripts/design-tavern-seeded.mjs:71-76 now rejects stool centers within the summed table and stool radii. tests/maps/tavern-dressing.test.ts:58-75 pins the reported hearth pair and scans 50 seeds.",
+    "All three seeds retain a hearth, bar, seven tables, 20 unique whole-metre stools, six chairs, two benches and storage props. They contain no bottles or mugs. Some stools sit near the bar and others around tables, so the tavern identity remains clear.",
+    "The other-furniture comparison finds no stool center inside a wall or hearth. A stool 0.60 m from the counter center clears its actual 0.55 m depth. F11 instead has overlapping bodies at the same height, based on exact asset geometry.",
+    "Tavern-2.ts:74,77 contains the new stool and barrel pair. At the seat rim height of 0.411 m the barrel's radius function gives approximately 0.3248 m. The sum of the barrel and stool seat radii is approximately 0.5148 m, greater than the center separation of 0.3276 m.",
+    "The previous F8 square-table positions remain separated. All other map types and sidecars are unchanged from the prior audit.",
+    "plan.md:558-578 and green-p3-fix4.log record the failing-first stool-through-table pin, 292 passing map tests, five successful 50-seed checks, and the committed movement fractions of 60, 55 and 70 percent. The new pin checks tables, not the later storage props.",
+    "This role ran no tests or renders. F11 is a defect in regenerated product lines, not a new preference. The final round limit means there is no automatic additional fix round.",
+    "The supplied role gate reports FAIL on the audit verdict and F11. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status 1f8be5998e52ba30f12ea053b6b13ff6e40c7e16..HEAD",
+    "git diff 1f8be5998e52ba30f12ea053b6b13ff6e40c7e16..HEAD -- scripts/design-tavern-seeded.mjs tests/maps/tavern-dressing.test.ts",
+    "Read all three tavern placement lists, barrel, stool, chair and counter dimensions, plan.md and green-p3-fix4.log.",
+    "python3 -B read-only comparison of all 60 stool positions against all tables and other solid placement centers.",
+    "measure_interphase_checks.py role-gate --role review-c (FAIL: audit status must be pass, got 'fail'; F11); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-23c52f91.json", "measure/runs/map_variants_randomized_20261003/review-c-23c52f91.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Tavern-2.ts:74,77 places a stool seat through a barrel, although the table defect is fixed."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/maps/tavern-dressing.test.ts:58-75 pins the exact table defect across 50 seeds but does not cover storage-prop collisions."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta changes only the tavern generator, its three seed maps, test and track records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The exact placement and solid-geometry dimensions establish the intersection without a render."}
+  ]
+}

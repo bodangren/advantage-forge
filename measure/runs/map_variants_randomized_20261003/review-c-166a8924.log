@@ -1,0 +1,20 @@
+HEAD matches 166a8924b3c4585fedcf50e69c334b45cdf5491a before and after inspection.
+Static page and CLI audit. No tests, browser or renders ran.
+F1 [Blocker] replacement of a persisted rejection leaves the returning card with a stale local reject mark.
+F2 [Blocker] seeded side image uses .jpg, not the required -side.png.
+F3 [Blocker] rejection-table entry validation is inconsistent across the page and checker.
+F4-F7 nonblocking: pending rejection instructions, keyboard focus and state, render-pending placeholder, explicit input errors.
+The plan clearly defers the 45 real shots and HTML rebuild. Phase 3 F5, F9 and F12 are in the closeout follow-up list.
+Role gate: FAIL (audit verdict fail; F1 to F3). HEAD after gate matches 166a8924b3c4585fedcf50e69c334b45cdf5491a.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: none
+tests_run: none (static contract review only, as assigned)
+files_changed: measure/runs/map_variants_randomized_20261003/review-c-166a8924.json and .log
+plan_updates: none
+known_failures: F1 stale rejection state; F2 wrong seeded side path; F3 rejection-table validation; F4 to F7 nonblocking
+handoff: Green owns F1 to F3. Route F4 to F7 as nonblocking improvements. Carry Phase 3 F5, F9 and F12 to the main-checkout closeout shots.
+END_MEASURE_AGENT_RESULT

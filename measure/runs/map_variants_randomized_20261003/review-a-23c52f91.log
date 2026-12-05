@@ -1,0 +1,16 @@
+Review A delta re-review of 1f8be599..23c52f91, phase base 89206a7f. HEAD confirmed.
+C-F10 is closed. The old maps show actual negative stool-table footprint gaps, while the new 52-layout scan gives minimum clearance 0.00230945 m. The test fixture brackets the 0.508 m required combined radius. The production filter covers every table, including the hearth.
+F3 remains closed. Independent maximum matching and exact stool position comparison agree on all 1,225 pairs. Minimum movement is 0.300 for seeds 11 and 18, consecutive minimum 0.450, and committed pairs give 0.600, 0.550 and 0.700. All 260 independent layout checks pass, as do all 292 map tests in 23 one-file runs. Tsc reports 53 baseline errors and zero owned. A1 and diff check pass. No new player-visible wrong result was established in this delta audit. The role gate passes and HEAD remains unchanged. A concurrent Red fix 5 edit in tests/maps/overlap-rule.test.ts appeared after tests completed; it is outside the audited diff and was left untouched.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+commits: none
+tests_run: 23 individual map unit files, 292 passed; 260 in-memory layouts pass rules and fixed checks; 52 tavern clearance checks pass; 1225 movement pairs pass, minimum 0.300; tsc 53 baseline errors, 0 owned; A1 and diff check pass
+files_changed: measure/runs/map_variants_randomized_20261003/review-a-23c52f91.json and .log
+plan_updates: none
+known_failures: none owned; prior debt remains nonblocking
+handoff: C-F10 is closed and F3 remains closed. The committed tavern pair scores remain 0.600, 0.550 and 0.700. Proceed to the remaining Phase 3 gates. No full suite ran.
+END_MEASURE_AGENT_RESULT

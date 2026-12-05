@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 1: Variants",
+  "baseline_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "phase_base_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "role_base_sha": "202453b04be172dac1c3f307b6994f9e29634647",
+  "audited_head_sha": "202453b04be172dac1c3f307b6994f9e29634647",
+  "status": "pass",
+  "summary": "Both variant maps render red rock walls with contours and shadows at both requested sizes. The default walls remain grey. The missing seed displays an explicit status. No blocking UX defect observed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] ux-browser-review: The new missing-seed status appears in an ordinary paragraph. It has no live status semantics, so assistive technology may not announce the result when loading finishes. Add status semantics to the status paragraph."
+  ],
+  "evidence": [
+    "HEAD matched the assigned SHA before and after the browser run. The parallel adversarial role had test and plan edits in progress after the run. No product edit appeared in git status.",
+    "Read the spec, phase plan, strategy, earlier review C result and exact product diff against f1b34259. D1 specifies the asset's own red option; D3 covers the default instanced viewer.",
+    "PROJECT_DEV_URL was unset at entry. The harness served the actual hamlet.html at http://127.0.0.1:5199/hamlet.html using the project Vite config, with the watcher and HMR disabled.",
+    "Chromium loaded crystal-cave at 1280x720 and 390x844. Both showed 216 pieces, 49 instanced meshes and no page errors, console errors or failed responses. The red rim retained the rock contours, dark sides and shadow detail.",
+    "Chromium loaded quarry at both sizes. Both showed 236 pieces, 110 instanced meshes and no page errors, console errors or failed responses. The red terrace walls retained contours and cast visible shadows.",
+    "Read all twelve new screenshots and the four committed L1 before/after shots. The before/after comparison shows the tint on the walls only. The floor, crystals, water, vegetation, crates, carts and stairs retain their colors. The map source diff adds variant only to 24 and 23 rock-wall placements respectively.",
+    "The authored cave is an unchanged map without variants. Both viewport shots show its rock walls in the original grey color, not red. Six other assets have no local GLBs: bone-pile, chest, monster-bone, river-rock, stepping-stone and torch-sconce. Those requests returned 404; the available 179 pieces rendered with no uncaught page error. This limits the control to available pieces.",
+    "Both missing-seed routes show the full text 'Seeded map labyrinth-1 is missing.' and window status missing-seed with slug labyrinth and seed 1. Only the pre-existing sign dressing (door and banner) appears; no authored labyrinth appears. No page error, console error or failed response occurred.",
+    "All eight routes reached ready. The initial status is blank during loading. The final status is readable at both sizes, including the wrapped missing-seed status on the narrow viewport.",
+    "All routes have scrollWidth equal to the viewport width. The HUD controls remain within the viewport. The existing fixed camera framing crops map edges on narrow screens; it is unchanged in the phase diff.",
+    "Tab selects Map, then Top. Enter selects the top camera, and the screenshots show the focus ring and changed view. Clicking Map returns to that control. The viewer offers no cutaway control or cutaway call in main.ts, so no browser cutaway test applies.",
+    "Accessibility snapshots expose a banner, heading, status paragraph, and named Map, Top and South buttons. The new missing-seed message is present in the tree. The status has no live-region semantics.",
+    "The harness closed each page, Chromium and Vite. The process check found no audit server or browser process. Other sessions had unrelated processes.",
+    "The role gate passed with PROJECT_DEV_URL set to the actual audit URL. HEAD still matched the assigned SHA after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after browser run)",
+    "git diff f1b3425987f4da82341745cb4c9fabb582444060..202453b0 -- src scenes scripts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node measure/runs/map_variants_randomized_20261003/ux-p1-202453b0.mjs' (exit 0)",
+    "Read twelve new viewport screenshots, four prior L1 shots and accessibility snapshots",
+    "git status --short; ps -eo pid,ppid,args (teardown and product scope check)",
+    "PROJECT_DEV_URL=http://127.0.0.1:5199/hamlet.html python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role ux-browser-review --track map_variants_randomized_20261003 --phase 'Phase 1: Variants' --baseline f1b3425987f4da82341745cb4c9fabb582444060 --result-file measure/runs/map_variants_randomized_20261003/ux-browser-p1-202453b0.json --log-file measure/runs/map_variants_randomized_20261003/ux-browser-p1-202453b0.log (PASS)"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/ux-browser-p1-202453b0.json",
+    "measure/runs/map_variants_randomized_20261003/ux-browser-p1-202453b0.log",
+    "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0.mjs",
+    "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-crystal-cave.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-quarry.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-cave-default.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-missing-seed.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-crystal-cave.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-quarry.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-cave-default.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-missing-seed.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-crystal-cave-top.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-quarry-top.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-crystal-cave-top.png",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-quarry-top.png"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-crystal-cave-ax.txt",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-quarry-ax.txt",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-cave-default-ax.txt",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-missing-seed-ax.txt",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-crystal-cave-ax.txt",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-quarry-ax.txt",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-cave-default-ax.txt",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-missing-seed-ax.txt"
+    ],
+    "interactions": [
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-crystal-cave-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-quarry-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-cave-default-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/1280x720-missing-seed-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-crystal-cave-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-quarry-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-cave-default-interaction.json",
+      "measure/runs/map_variants_randomized_20261003/ux-p1-202453b0/390x844-missing-seed-interaction.json"
+    ]
+  }
+}

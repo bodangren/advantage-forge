@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "166a8924b3c4585fedcf50e69c334b45cdf5491a",
+  "audited_head_sha": "166a8924b3c4585fedcf50e69c334b45cdf5491a",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "The reject CLI validates arguments and uses a fixed repository path. The new card input can inject browser markup or script. The rejection table lacks entry validation.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: scripts/map-review-page.mjs:85-94,117,125-127,131 accepts unvalidated card JSON and inserts its values into HTML and inline script. An unsafe card file can cause script execution in the review page and break the static, offline contract. Validate each card with the slug allow-list and numeric uint32 range. Serialize data safely for HTML script context. Use textContent and safe DOM attribute assignment for card fields. Add coverage for malformed card data and inert text.",
+    "F2 [Blocker] review-b: scripts/map-review-page.mjs:30-55 validates only the rejection table container. It preserves unknown keys and invalid seed values, reports success, and writes a table that violates strategy G2. The downstream checker validates seed values at scripts/check-map-seeds.mjs:74-79 and can reject this output. Validate every existing entry against the five slugs and numeric uint32 range before writing. Reject invalid tables without changing their bytes."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] review-b: scripts/map-review-page.mjs:32-35,54-55 reads the complete local file and overwrites it directly. Large files can exhaust memory. Concurrent writes or interrupted writes can lose rejections. The fixed path also follows filesystem links. This requires local filesystem control, not a CLI argument. Consider a size bound, atomic replacement, and an explicit filesystem link policy."
+  ],
+  "evidence": [
+    "HEAD at audit start and after source inspection: 166a8924b3c4585fedcf50e69c334b45cdf5491a. The phase base is an ancestor. The role base is the HEAD observed when this role started. No tracked working-tree changes exist.",
+    "Security is applicable: test-strategy.md:343 explicitly requires Review B in Phase 4. The phase diff changes scripts/map-review-page.mjs and adds tests/maps/review-reject.test.ts and tests/maps/map-review.browser.test.ts.",
+    "scripts/map-review-page.mjs:13-17,45-57 requires exactly one reject argument, a listed lowercase slug and canonical decimal seed below 2^32. The path uses the script location, not the cwd or an argument. No child process or shell is invoked. Rejection returns before page generation.",
+    "scripts/map-review-page.mjs:31-42 rejects malformed JSON, arrays, null and non-object values with exit 2. It does not validate keys or values in objects. JSON.parse treats special property names as own data properties. The fixed slug assignment and Object.hasOwn at line 91 prevent inherited-property access. There is no direct prototype merge, but unexpected keys remain in persisted output.",
+    "scripts/map-review-page.mjs:63-66,85-88 permits absolute or relative --maps directories. It reads only the cards.json name under that directory. The option cannot set the output path at lines 142-143. Missing cards.json silently selects the defaults. Parse and shape errors in card input have no controlled diagnostic.",
+    "scripts/map-review-page.mjs:117,126-127 already had unsafe sinks for old map metadata. The phase introduces a new file input and includes its values in both sinks. F1 covers this new flow. The default cards use known slugs and numbers.",
+    "scripts/map-review-page.mjs:118-119,129-139 uses the existing localStorage key. The ordinary reject handler downloads a JSON Blob with slug and seed. It does not write the repository or call fetch. No new network API or storage key exists. F1 means unvalidated input can invalidate that guarantee.",
+    "scripts/map-review-page.mjs:131,137 uses browser download attributes rather than a filesystem or shell API. The user must run the separate validated CLI to persist a rejection.",
+    "tests/maps/review-reject.test.ts:124-275 covers valid writes, invalid inputs, replacement, accumulation, malformed JSON, array JSON and checker integration. It does not test invalid entries in an otherwise valid JSON object. Browser tests B1, B6 and B7 cover normal download and offline/storage behavior with valid card fixtures only.",
+    "green-p4.log reports the CLI and browser tests passing at this HEAD. This role did not rerun tests, per the brief. A2 does not apply: no publication gate or named-subject data is involved. measure/tracks.md:59-60 lists the track as in progress and the phase diff does not change the registry. No A6 overstatement is present.",
+    "Local developer CLI and static review page only. No authentication, tenant boundary, secret input, database or migration changes exist in the phase diff.",
+    "The requested role gate returned FAIL for the audit status and F1/F2. HEAD still equals 166a8924b3c4585fedcf50e69c334b45cdf5491a after the gate, with no tracked changes."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-status cd9e03dd3b5fa38d1572625aad662de3272619f3..166a8924b3c4585fedcf50e69c334b45cdf5491a",
+    "git diff cd9e03dd3b5fa38d1572625aad662de3272619f3..HEAD -- scripts/map-review-page.mjs; nl -ba scripts/map-review-page.mjs",
+    "Read spec D10/D22, Phase 4 plan, test-strategy.md, both Phase 4 test files and green-p4.log; inspect downstream checker and registry",
+    "git status --short --untracked-files=no; git merge-base --is-ancestor cd9e03dd3b5fa38d1572625aad662de3272619f3 HEAD; git rev-parse HEAD",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-b --track map_variants_randomized_20261003 --phase \"Phase 4: Review and close\" --baseline cd9e03dd3b5fa38d1572625aad662de3272619f3 --result-file measure/runs/map_variants_randomized_20261003/review-b-166a8924.json --log-file measure/runs/map_variants_randomized_20261003/review-b-166a8924.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-b-166a8924.json",
+    "measure/runs/map_variants_randomized_20261003/review-b-166a8924.log"
+  ],
+  "test_strategy_violations": [
+    "F1: the B6 offline guarantee is not enforced for the new card input.",
+    "F2: G2 requires the rejection file to contain only listed slugs and uint32 seeds."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "scripts/map-review-page.mjs:45-57 handles valid arguments, but lines 31-42 and 85-94 omit entry validation."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "C0-C5 and B1/B6/B7 cover normal inputs, but omit the malformed entry classes in F1 and F2."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The phase diff changes the planned page builder and adds the planned CLI and browser tests with fixtures."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The audited HEAD, source lines and Green test log support the findings, but this role did not rerun tests."
+    }
+  ]
+}

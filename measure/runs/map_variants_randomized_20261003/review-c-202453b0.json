@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 1: Variants",
+  "baseline_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "phase_base_sha": "f1b3425987f4da82341745cb4c9fabb582444060",
+  "role_base_sha": "202453b04be172dac1c3f307b6994f9e29634647",
+  "audited_head_sha": "202453b04be172dac1c3f307b6994f9e29634647",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "All five earlier findings are closed. The fixes preserve the portrait mask contract and report missing seeds. The red walls use the asset's specified tint.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD matches 202453b04be172dac1c3f307b6994f9e29634647 before and after inspection. The role started at this commit.",
+    "The exact phase diff still changes the placement contract, tint API, instancing and viewer route. Review C remains applicable per test-strategy.md:64-98,338-345.",
+    "F1 withdrawn: src/apk3d/avatar/compose.ts:180-189 restores tintMask.value and tintScale.value. The unchanged caller at src/avatar-review/portraits.ts:126 reads the real texture. tests/maps/portrait-mask.test.ts:39-50 pins the texture identity.",
+    "F2 withdrawn: src/scene/main.ts:330-333 prevents the authored fallback. Lines 405-413 report missing-seed with its slug and seed in the status line and window state. tests/maps/seeded-route.test.ts:80-85 pins missing and available file states.",
+    "F3 withdrawn: assets/rock-wall.ts:75 defines red #b5593a, and src/asset.ts:449-455 defines the linear RGB multiplier. src/apk3d/avatar/tint.ts:70-82 computes that multiplier. The shader color operation is unchanged. The original shots show recognizable rock walls with visible shade detail. A different color is an asset-track decision, not a fix to the map variant contract. No independent baked-red pixel comparison is claimed.",
+    "F4 withdrawn: src/apk3d/avatar/tint.ts:50-62 uses a NUL separator in the variant form and documents the filename domain. A filename cannot contain NUL. tests/maps/place-variant.test.ts:148-150 pins the original collision.",
+    "F5 withdrawn: scenes/chibi-quest.ts:20-25 and src/apk3d/stage/instanced.ts:6-12,38-62 document preset precedence, one-slot fallback and the optional variant data. The constructor argument is now variants.",
+    "git diff --exit-code confirms that the four shot files, both variant maps and assets/rock-wall.ts are unchanged from the preceding audited HEAD. The asset also has no diff from the phase base.",
+    "green-p1-fix1.log:10 reports 34 Phase 1 unit passes, 104 regression passes and no owned type errors. plan.md:162-176 records failing-first pins. This role did not run tests or renders."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status a1b2143c1b70ce3232ae79466b655a77e4a21fc8 202453b04be172dac1c3f307b6994f9e29634647",
+    "git diff a1b2143c1b70ce3232ae79466b655a77e4a21fc8 HEAD -- src scenes tests",
+    "git diff --name-status f1b3425987f4da82341745cb4c9fabb582444060 HEAD",
+    "git diff --exit-code f1b3425987f4da82341745cb4c9fabb582444060 HEAD -- assets/rock-wall.ts (pass)",
+    "git diff --exit-code a1b2143c1b70ce3232ae79466b655a77e4a21fc8 HEAD -- measure/runs/map_variants_randomized_20261003/shots-p1 scenes/maps/crystal-cave.ts scenes/maps/quarry.ts assets/rock-wall.ts (pass)",
+    "rg -n for repaired API symbols, callers and test pins",
+    "Read green-p1-fix1.log, plan.md and src/asset.ts",
+    "measure_interphase_checks.py role-gate --role review-c (PASS); subsequent git rev-parse HEAD matches."
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-c-202453b0.json",
+    "measure/runs/map_variants_randomized_20261003/review-c-202453b0.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The repaired tint state at compose.ts:183-189 and route selection at main.ts:330-333 satisfy the earlier contracts."},
+    {"axis": "test_meaning", "score": 4, "evidence": "plan.md:162-176 records failing-first pins for the mask, collision and missing seed; the route integration has static evidence."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The fix diff leaves both generated maps, the four shots and the asset definition unchanged."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-p1-fix1.log:10,14 records test results and tint math, without an independent baked-red pixel comparison."}
+  ]
+}

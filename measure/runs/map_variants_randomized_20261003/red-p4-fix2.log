@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+baseline_sha: f690cee116ca3225eed8500492bb52dfa51c39fc
+role_base_sha: f690cee116ca3225eed8500492bb52dfa51c39fc
+head_sha: 34d28dff82cd2046dd8eba11e9555ce14824ea68
+unit_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/seeded-sign-bounds.test.ts --exclude "**/*.browser.test.ts" --maxWorkers=1'
+unit_result: exit 1; 2 failed (tavern bounds z=6>4; tavern signpost present) | 6 passed (labyrinth/village/grove/cave bounds, 2 guards)
+tsc_total: 53
+tsc_owned: 0
+breakage_proof: isolated worktree at f690cee1 (added detached, restored clean, removed and pruned): a mutant that never pushes the road signpost fails the guard (authored road map signposts: expected 0 to be 1)
+files: tests/maps/seeded-sign-bounds.test.ts
+commits: 7572ec41 (tests), 34d28dff (plan)
+remaining_failures: tavern bounds row; tavern no-signpost row
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 2: Seeded generator core",
+  "baseline_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "phase_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "role_base_sha": "24dc25ece11e8b5ab339917e17e35d2cbd87dd91",
+  "audited_head_sha": "264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9",
+  "status": "fail",
+  "summary": "All 106 map tests pass. The checker fixes and new path pins work. Two test contract gaps remain: optional placed data bypasses the fixed guard, and missing fixture data masks invalid CLI input acceptance.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: tests/maps/move-fixed-data.ts:139-155 now checks fixed placements, but defaults the placed argument to pinned.fixed. The T4 strategy still instructs callers to pass only sidecar and pinned (test-strategy.md:134). An in-memory call with no third argument returns [], whereas the same sidecar with an empty placed list returns all three missing dungeon pieces. Thus the planned Phase 3 caller can pass without reading the generated map. Require the placed list, update the existing guard tests, and align T4 with the three-argument signature. The path pin conflicts themselves are fixed.",
+    "F7 [Blocker] review-a: tests/maps/check-map-seeds.test.ts:492-518 creates the U1 fixture without footprints.json. A checker that accepts invalid seed text can then fail in readTable at scripts/check-map-seeds.mjs:170-174, returning exit 2, nonempty stderr, and no report. All current U1 assertions pass. An in-memory run of the actual main body with a permissive Number parser accepts 007, then returns precisely that data-read error. Supply valid fixture footprints and assert the usage error, not just nonempty stderr. Include a valid invocation control that reaches the report path. The isolation, cleanup, and input list fixes are correct."
+  ],
+  "nonblocking_findings": [
+    "F9 [Nit] review-a: scripts/check-map-seeds.d.mts:31-36 documents load, and an independent in-memory main run produces exit 1 and the correct report. The Phase 3 plan still names only positive loading cases at plan.md:331-333. Add the deferred missing-seed CLI/report assertion there.",
+    "F12 [Nit] review-a: tests/maps/check-map-seeds.test.ts:389-390 checks the substrings -10.01 and 10.01. The first detail contains both, so the test accepts a report that drops the second detail. The actual checker joins both details correctly. Assert both full coordinates in the aggregate detail."
+  ],
+  "evidence": [
+    "HEAD equals the immutable 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9 at entry and after the tests. The exact c18778cf..264f869b diff has 12 files; the remediation diff 24dc25ec..264f869b has 9 files and four commits. No tracked worktree changes remain.",
+    "F1 partially fixed: the dungeon entry, village entry and focal, forest focal, and tavern exit pins change. The fixed asset positions do not change. move-fixed.test.ts:151-178 checks R7 for the fixed pieces and each new pin; all 11 tests pass. The optional placed argument and unchanged T4 recipe leave the fixed-piece assertion bypassable, as shown by the direct call in F1.",
+    "F2 withdrawn: scripts/check-map-seeds.mjs:39-42,57,74-88,106-109 applies horizontal scale to footprint radii and vertical scale to support heights. Four new scalar fixtures pass (lines 317-351). Independent nonuniform fixtures verify both the larger X and larger Z cases, reject a scaled wall collision, ignore Y for radius, and accept or reject scaled floor support based on Y.",
+    "F3 withdrawn: check-map-seeds.mjs:81 compares y to support plus 0.05 plus 1e-9. Both raised boundary pairs at 0.1 and 0.35 m pass and reject the above-boundary control (check-map-seeds.test.ts:355-379).",
+    "F4 withdrawn: check-map-seeds.mjs:51-55,123-124 uses a Map to aggregate one entry per rule. The repeated-outside and two-rule fixtures pass (check-map-seeds.test.ts:383-401). F12 records a minor gap in the detail substring assertion, not the original duplicate rule defect.",
+    "F5 withdrawn: check-map-seeds.mjs:36,56,62-64 uses Object.hasOwn. The constructor and __proto__ absent-entry fixtures both pass (check-map-seeds.test.ts:405-418).",
+    "F6 withdrawn: check-map-seeds.test.ts:176-180 puts a torch at nonzero distance inside the wall; lines 234-247 count floor pieces; lines 301-313 retain the reachable exit while removing the focal cell. The two-rule fixture at lines 393-401 requires both rule IDs. These assertions distinguish the named R3, R5, R9 and M29 mutations. Red records breakage proofs in red-p2-fix1.log; this audit checks their fixtures and reruns the Green tests, not the isolated mutation worktrees.",
+    "F7 partially fixed: the fixture copies both actual modules, uses the temp root, asserts no measure folder, removes the fixture, and covers the full seed text table. The missing-footprints data error masks invalid argument acceptance. The in-memory test executes the current main body with a substituted parser and mocked file operations; both the real and permissive parser return code 2 and no writes on 007. The permissive parser returns code 1 when a valid table exists. No disk file changes are necessary.",
+    "F8 withdrawn: scripts/build-footprints.mjs:157-166 and footprints.json use the source trunk base radii, including pine 0.5, oak 0.46 and willow 0.32. The five entries retain estimated true. footprints-schema.test.ts:122-128 pins the source values. The 105 measured dimensions from the prior audit do not change.",
+    "F9 documentation fixed: the declaration and usage text list load. The in-memory main test with a valid table and missing map returns 1, records checked [1], skipped [], and one load failure for seed 1 at the specified report path. The deferred real CLI assertion remains a Phase 3 follow-up.",
+    "F10 withdrawn: plan.md:283 corrects 19 of 19 for the initial implementation. The fix-round account lists 37 rule tests and 106 map tests. Independent unit runs confirm map-seed 14, move-fixed 11, footprints-schema 6, check-map-seeds 37, instanced-variant 8, place-variant 18, portrait-mask 1, rock-wall-variant 3, seeded-route 8. All nine runs exit 0. The 15 failing Red pins and 39 passing tests in the Red log total 54, consistent with the three changed test files.",
+    "F11 withdrawn: footprints-schema.test.ts:113-118 iterates the five authored map functions and asserts each list is nonempty. All six schema tests pass. The Red log records the neutralized village guard proof.",
+    "Independent tsc output has 53 baseline errors and no owned error. A1 diff against ae22b8e9 and git diff --check exit 0. Green changes only the checker, its declarations, builder and footprint data plus the plan. No Red assertion changes in f62925a1. No framework script or registry changes, so framework-wide checks do not apply.",
+    "The map helper and existing call sites are unchanged from the first audit. No graph database exists; source references establish the only new contract consumer is the planned Phase 3 T4 call. No graph scan is necessary or permitted by the audit write limit. build-graph checkpoint: no-report-warranted.",
+    "The requested role gate rejects the fail status and F1/F7. HEAD still equals 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9 after the gate; tracked status is clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --stat c18778cf..264f869b; git log --oneline 24dc25ec..264f869b; git diff 24dc25ec..264f869b",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\" (nine independent file runs; counts in evidence)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\"",
+    "git diff --check c18778cf..264f869b; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts",
+    "node --input-type=module -e: evaluate actual checkRules with six tuple-scale fixtures, fixedViolations with and without a placed list, and the current main body with mocked file operations for U1 and load",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 2: Seeded generator core\" --baseline c18778cf951ad15c6c26e3fb2b828bbc38ae2461 --result-file measure/runs/map_variants_randomized_20261003/review-a-264f869b.json --log-file measure/runs/map_variants_randomized_20261003/review-a-264f869b.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-264f869b.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-264f869b.log"
+  ],
+  "test_strategy_violations": [
+    "F1: T4 can pass without the generated map because the placed parameter defaults to the expected pins.",
+    "F7: U1 can pass when invalid seed syntax is accepted because missing footprint data gives the same asserted exit and output properties."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Six in-memory tuple-scale fixtures and all 37 rule tests confirm the corrected rule semantics."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The in-memory U1 permissive-parser case returns the same asserted result as a valid usage error, and T4 can omit the placed list."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The nine-file remediation diff contains only the planned test, checker, footprint and plan fixes."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Nine independent unit runs confirm 106 tests and tsc reports 53 unchanged baseline errors."
+    }
+  ]
+}

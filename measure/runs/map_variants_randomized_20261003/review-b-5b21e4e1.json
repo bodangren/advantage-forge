@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0",
+  "audited_head_sha": "5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "B-F1 and B-F2 stay fixed in scripts/map-review-page.mjs, unchanged since be4b8551. The rebuilt docs/map-review.html uses DOM nodes and textContent, escapes inline JSON, loads only local images, and writes no network request. The diff since a2788959 touches no new security surface beyond that page rebuild, which this audit inspected.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD is 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0 at role start, before the test run, and after the gate. The phase base stays cd9e03dd3b5fa38d1572625aad662de3272619f3. No tracked working-tree change exists.",
+    "Security applies: measure/tracks/map_variants_randomized_20261003/test-strategy.md:343 names Review B scope as the --reject argument checks (C1, C2, C5, C6), the file it writes (C0, C3, C4, G2), no network and no new browser storage (B6, B7). The phase diff cd9e03dd..5b21e4e1 contains scripts/map-review-page.mjs, scripts/lib/map-seed.mjs, scripts/check-map-seeds.mjs, docs/map-review.html and their tests.",
+    "Diff a2788959..5b21e4e1 touches no script file: git diff --name-only a2788959..5b21e4e1 -- scripts returns empty. The only source change is src/scene/sign-language.ts:16,27-31, which adds string members to ROOMS and ROOM_LANDMARKS. Those are internal constants, not input, and the file has no sink.",
+    "B-F1 stays fixed: scripts/map-review-page.mjs:116-144 rejects a non-array cards file, non-object cards, unknown keys, slugs outside the five, non-uint32 seeds and titles outside SAFE_TITLE (line 35) with exit 2 before any copy or page write. tests/maps/review-reject.test.ts:424-443 pins this and passes.",
+    "B-F2 stays fixed: scripts/map-review-page.mjs:38-59 validates every rejected.json entry (slug in the five, integer seed in 0 to 2^32-1) before the write at lines 69-72. scripts/lib/map-seed.mjs:195-208 repeats the rule for scripts/check-map-seeds.mjs:76-79. tests/maps/review-reject.test.ts:348-403 pins the CLI, page and checker branches and passes.",
+    "Inline data stays escaped: scripts/map-review-page.mjs:172-179 (safeJson) escapes < > & and the line separators U+2028 U+2029 before embedding MAPS and REJECTED at lines 202-203. The built page holds zero '<' characters inside the MAPS line (awk gsub count 0).",
+    "The rebuilt docs/map-review.html (commit 0abb1109) removed the last markup sinks: grep innerHTML docs/map-review.html counts 0, while git show a2788959:docs/map-review.html counts 2. The page builds nodes through el() and img() with textContent and setAttribute (page script lines matching map-review-page.mjs:212-236), reads marks with Object.prototype.hasOwnProperty.call(REJECTED, m.slug), and builds image paths as 'map-mockups/' + encodeURIComponent(m.id).",
+    "No network or secret exposure in the page: grep for http URLs, fetch, XMLHttpRequest, WebSocket and dynamic import counts 0; grep for api_key, password, secret, token, bearer counts 0. B6 and B7 rows of the browser test cover requests and storage keys; this role did not run browser tests.",
+    "Stale-mark reconciliation (map-review-page.mjs:206-210) clears one value inside the existing map-review-v1 key on load. It adds no storage key, no cookie and no remote write.",
+    "The --reject CLI writes only scenes/maps-seeded/rejected.json under the repository root (ROOT at map-review-page.mjs:18, fixed path at line 22). Slug and seed are validated at lines 64-67 before the write. tests/maps/review-reject.test.ts:330 (A-F5) pins the write under the script root when cwd differs.",
+    "Test run: HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh vitest run tests/maps/review-reject.test.ts tests/maps/seeded-sign-bounds.test.ts --exclude browser --maxWorkers=1 gives 2 files, 26 tests, all pass.",
+    "A2 does not apply: grep -ric publish|consent|anonym over tests/maps and the phase plan returns 0 for every file. No test flips a draft to a published state and no named subject exists.",
+    "A6 does not apply: measure/tracks.md holds no resolved or security claim for this track (grep no match) and the phase diff does not touch measure/tracks.md.",
+    "The earlier nonblocking F3 (unbounded local file reads and non-atomic overwrite in the page builder) was never routed for remediation. It stays nonblocking and unchanged; this run does not repeat it as a new finding.",
+    "The requested role gate returned PASS. HEAD remains 5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0 after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no",
+    "git log --oneline a2788959..5b21e4e1; git diff --stat a2788959..5b21e4e1; git diff --stat cd9e03dd..5b21e4e1",
+    "git diff a2788959..5b21e4e1 -- docs/map-review.html src/scene/sign-language.ts",
+    "git diff a2788959..5b21e4e1 --name-only -- scripts; git log --oneline cd9e03dd..5b21e4e1 -- scripts/map-review-page.mjs",
+    "nl -ba scripts/map-review-page.mjs; grep -c innerHTML docs/map-review.html; git show a2788959:docs/map-review.html | grep -c innerHTML",
+    "grep -ci http/fetch/XHR/WebSocket/import in docs/map-review.html; grep -ci api_key/password/secret/token/bearer in docs/map-review.html",
+    "grep -ric publish|consent|anonym tests/maps/ measure/tracks/map_variants_randomized_20261003/plan.md",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps/review-reject.test.ts tests/maps/seeded-sign-bounds.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "MEASURE_HEAVY_RUN=... measure_interphase_checks.py role-gate --role review-b --baseline cd9e03dd3b5fa38d1572625aad662de3272619f3 --result-file measure/runs/map_variants_randomized_20261003/review-b-5b21e4e1.json --log-file measure/runs/map_variants_randomized_20261003/review-b-5b21e4e1.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-b-5b21e4e1.json",
+    "measure/runs/map_variants_randomized_20261003/review-b-5b21e4e1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/mimo-v2.6-flash-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "scripts/map-review-page.mjs:38-59,116-144,172-179,212-236 and the rebuilt docs/map-review.html enforce validation, escaping and DOM-node rendering with no sink."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "26 tests pass in tests/maps/review-reject.test.ts and tests/maps/seeded-sign-bounds.test.ts, but the B6/B7 browser rows were excluded from this run by the brief."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat a2788959..5b21e4e1 shows only seeded shots, the page rebuild, sign-language room rules, their tests and measure records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim above cites a file line, a grep count or a test command result recorded in this run."
+    }
+  ]
+}

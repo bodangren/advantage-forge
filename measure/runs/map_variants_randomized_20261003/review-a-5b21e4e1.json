@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0",
+  "audited_head_sha": "5b21e4e1af9cde96fae92d8ddeab4c19b715d7d0",
+  "status": "pass",
+  "summary": "Fix round 3 closes F11. The authored tavern gets no added banner, and A-F11-1 pins the tavern places. A probe that runs the pre-fix logic at 04e9f0a1 beside HEAD shows exactly five scenes change: tavern, alchemy-lab, bakery, inn and library lose the banner. guild-hall, throne-room and quest-hero-home return the same added pieces before and after. The new rows fail before 0cf2bed0 and pass after: 19 passed in the two files, and the unit gate passes 27 files and 347 tests. A1 exits 0. The plan, metadata escalation (rounds 6) and generated status (52/52) match the commits. F7, F9, F10 and F12 stay open. Three new Nits concern the record: a false claim about tracked shots, a false claim about the road obelisk, and a wrong affected-scene list. None changes the product or the gate.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F7 [Major] review-a: scripts/map-review-page.mjs:72 still writes rejected.json on every --reject, so a noncanonical {\"cave\":2} becomes formatted JSON on a repeat. tests/maps/review-reject.test.ts C3 proves only that a canonical repeat keeps the same bytes. spec.md:94 (D8) says a repeated rejection is a no-op. Rationale: a byte-preserving no-op is the stated contract, and the current test cannot see the difference.",
+    "F9 [Nit] review-a: spec.md:92-93 (D8) still says the generators read rejected.json, and spec.md:118-119 (D12) says a generator writes a listed seed. The Phase 3 D-REJ decision says the generators do not read rejected.json. Rationale: align the historical spec at closeout so the record has one meaning.",
+    "F10 [Nit] review-a: plan.md:706 still says the Phase 4 shots go to measure/runs/map_variants_randomized_20261003/shots-p4/, and that directory is absent. The 45 shots are committed under docs/map-mockups. Rationale: a closeout record should not name an absent path.",
+    "F12 [Nit] review-a: tests/maps/seeded-sign-bounds.test.ts:119-125 asserts only that main.ts contains 'withSignLanguage(sceneName, rawPlaces)'. The row title says main.ts passes the seeded slug, but the assertion never checks that sceneName comes from seededRoute?.slug (src/scene/main.ts:80). Rationale: a text guard should pin both halves of the claim it names, or the title should narrow to the call shape.",
+    "F13 [Nit] review-a: plan.md:959-960 says 'No render ran, because no tracked shot shows these authored scenes.' Tracked shots of these authored scenes exist: docs/map-mockups/inn-3q.png (opened; it shows the authored inn with its fireplace), plus alchemy-lab-3q.png, bakery-3q.png, library-3q.png, guild-hall-3q.png and throne-room-3q.png. Rationale: the record misstates the repo, and the sentence gives a wrong reason for the missing render; the unit pins remain the proof, so no output is wrong. Route: tech-debt (late finding, no wrong result).",
+    "F14 [Nit] review-a: plan.md:935-936 and the new comment at src/scene/sign-language.ts:28-29 say a road scene keeps its obelisk. The obelisk push at src/scene/sign-language.ts:44 is unreachable, because LANDMARKS holds 'signpost' (line 24) and the road branch pushes the signpost first (line 43). A probe prints signpost@[0,0,6] and no obelisk for quest-hero-home before and after the fix. The condition is pre-existing from 5b4c6470 and unchanged by this round. Rationale: the new comment and plan repeat a false claim; route to tech-debt, because the fix does not touch that line and no output changes.",
+    "F15 [Nit] review-a: plan.md:921-923 lists guild-hall and throne-room in the 'Affected authored ROOMS scenes' set. Both already carry a banner (scenes/maps/guild-hall.ts:70-73 and scenes/maps/throne-room.ts:63), so the fix adds and removes nothing there; a probe returns the same pieces before and after. plan.md:944-946 gives the correct count of five. Rationale: one plan line contradicts the other, and the record should name only the five scenes that change."
+  ],
+  "evidence": [
+    "F11 withdrawn: the authored tavern gets no added banner. tests/maps/seeded-sign-bounds.test.ts A-F11-1 passes at HEAD, and a tsx probe of withSignLanguage('tavern', tavernInteriorPlaces()) prints added = []. The pre-fix logic at 04e9f0a1 pushed banner@[-3,0,-3.4].",
+    "Old rule beside new rule (verbatim copy of the 04e9f0a1 function against HEAD), added pieces: tavern old [banner@-3,0,-3.4] new [] CHANGED; alchemy-lab old [wood-door@0,0,-3.85, banner@-3,0,-3.4] new [wood-door@0,0,-3.85] CHANGED; bakery old [banner] new [] CHANGED; inn old [banner] new [] CHANGED; library old [wood-door, banner] new [wood-door] CHANGED; guild-hall SAME [wood-door]; throne-room SAME [wood-door]; quest-hero-home SAME [signpost@0,0,6]. Exactly five scenes change, and they are the five the brief names.",
+    "The five scenes are the only rooms that hold a fireplace and no other landmark: grep finds fireplaces in scenes/tavern-interior.ts:31, scenes/maps/alchemy-lab.ts:98, bakery.ts:161, inn.ts:46, library.ts:61, guild-hall.ts:148 and throne-room.ts:123. Guild-hall and throne-room already carry banners, so their added pieces do not change.",
+    "The pins fail before 0cf2bed0: the pre-fix logic adds the banner to the tavern, the room fixture and alchemy-lab, so A-F11-1, A-F11-2, A-F11-3 and A-F11-7 fail. red-p4-fix3.log records '4 failed | 15 passed of 19' with those four rows. The guards A-F11-4, A-F11-5 and A-F11-6 pass before and after, as the breakage proof and the run state.",
+    "The fireplace footprint in the test matches the asset: assets/fireplace.ts:6 documents 1.66 x 1.50 x 0.48 m with the back at z = 0, and the mantel beam at line 127 is 1.66 wide and reaches z = 0.48. The tavern places put it at (-3.0, -3.92), so the old banner at z = -3.4 sat inside the FP box.",
+    "tests/maps tests/sign-language.test.ts tests/quest-world-hub.test.ts: exit 0, 27 files, 347 tests. The unit gate claim at plan.md:948-950 matches. The two-file Red command passes 19 of 19 (13 seeded-sign-bounds rows and 6 sign-language rows).",
+    "A1 guard on the five authored maps, the three design scripts and assets/rock-wall.ts exits 0. git diff --check cd9e03dd..5b21e4e1 exits 0. The remediation diff 9a48880b..5b21e4e1 holds six files: src/scene/sign-language.ts, the two test files, plan.md, metadata.json and measure/generated/status.md.",
+    "0cf2bed0 adds ROOM_LANDMARKS = LANDMARKS plus 'fireplace' and uses it only in the room branch. The road branch still reads LANDMARKS. No other caller of withSignLanguage exists beyond src/scene/main.ts:334 and the tests; the new set is documented and is not an unneeded abstraction.",
+    "The plan record matches the commits: the Late finding A-F11 line (plan.md:905) uses the required form with 'one-fix-round' and a reason; the Red task carries a35dbb35; the Green task carries 0cf2bed0 and [x]; metadata.json escalation holds date 2026-12-05, rounds 6 and the A-F11 reason; 5b21e4e1 regenerates status.md to 52/52. The closeout task keeps [b] with deferred:closeout-steward.",
+    "A4: A-F11-1 asserts the tavern fireplace is present before it asserts no banner, so a missing deliverable fails the row. A-F11-3 uses a fixture with a door and a fireplace. No new row passes on a missing deliverable. A3: no bare-digit count exists in the new rows. A5: the 19-pass, 27-file, 347-test and A1 claims match the runs; the plan's render and obelisk claims do not (F13, F14).",
+    "F7, F9, F10 and F12 still hold at HEAD: map-review-page.mjs:72 writes rejected.json unconditionally; spec.md:92-93 and 118-119 still describe generators that read rejected.json; plan.md:706 still names the absent shots-p4 directory; the main.ts row still checks only the call text.",
+    "Scope: the fix changes one product line set in src/scene/sign-language.ts. It does not touch the authored scenes, the design scripts, the seeded files or the assets. The five-scene blast radius is the recorded orchestrator decision, and the file comment states the new room rule.",
+    "tsc and the browser gate were not re-run in this pass. The change adds a string set and one condition over it, and the plan's type claim (53 errors, 0 owned) is unchanged from the green log. No source file that the browser suite imports changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain; git log --oneline -12",
+    "git show --stat a35dbb35 04e9f0a1 0cf2bed0 2fff96c6 5b21e4e1",
+    "git show 0cf2bed0 -- src/scene/sign-language.ts; git show a35dbb35 -- tests/maps/seeded-sign-bounds.test.ts tests/sign-language.test.ts",
+    "git show 04e9f0a1 -- measure/tracks/map_variants_randomized_20261003/plan.md measure/tracks/map_variants_randomized_20261003/metadata.json",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/maps tests/sign-language.test.ts tests/quest-world-hub.test.ts --exclude \"**/*.browser.test.ts\" --maxWorkers=1'",
+    "node_modules/.bin/tsx -e: the 04e9f0a1 room rule beside HEAD for tavern, alchemy-lab, bakery, inn, library, guild-hall, throne-room and quest-hero-home",
+    "git diff --exit-code ae22b8e9 -- the five authored maps, three design scripts and assets/rock-wall.ts",
+    "git diff --check cd9e03dd..5b21e4e1; git diff --name-status 9a48880b..5b21e4e1",
+    "grep for fireplace places in scenes/, landmarks and banners in guild-hall and throne-room, and banner expectations in tests/",
+    "read docs/map-mockups/inn-3q.png (tracked authored inn shot)",
+    "git rev-parse HEAD after the runs"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-5b21e4e1.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-5b21e4e1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The probe shows the authored tavern added set goes from banner@-3,0,-3.4 to [], and exactly the five named rooms change; the road scene and the two banner rooms stay the same."},
+    {"axis": "test_meaning", "score": 4, "evidence": "A-F11-1, A-F11-3 and A-F11-7 fail before 0cf2bed0 (red-p4-fix3.log: 4 failed of 19) and pass at HEAD; A-F11-2 adds no extra proof at HEAD because no piece is added, and bakery/inn/library are pinned only through the shared fixture."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff 9a48880b..5b21e4e1 changes one product file (src/scene/sign-language.ts), the two planned test files, plan.md, metadata.json and status.md; nothing else."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The 347-test and 19-pass counts and the A1 exit 0 match the runs, but plan.md:959-960 and 935-936 state two claims the repo and the probe contradict (F13, F14)."}
+  ]
+}

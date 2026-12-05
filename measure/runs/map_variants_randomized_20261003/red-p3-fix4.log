@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+baseline_sha: 1f8be5998e52ba30f12ea053b6b13ff6e40c7e16
+role_base_sha: 1f8be5998e52ba30f12ea053b6b13ff6e40c7e16
+head_sha: 479f5950
+commits:
+- 35d2fed6 test(map-variants): fix4 Red stool-through-table pin (tests alone)
+- 479f5950 test(map-variants): fix4 Red evidence, late finding, escalation rounds 4, Green task open (plan.md and metadata.json)
+tests:
+- tests/maps/tavern-dressing.test.ts (1 failed / 3 passed: seed scan fails on 49 of 50 seeds, naming seeds 1 and 3; fixture, vessel ban, allowed-props controls pass)
+files:
+- measure/tracks/map_variants_randomized_20261003/plan.md (late finding record, Red task [x] with sha + evidence, Green task open)
+- measure/tracks/map_variants_randomized_20261003/metadata.json (escalation rounds 4 with updated reason only)
+per-file table: see tests line above (UNIT gate, heavy-run, --maxWorkers=1)
+tsc: 53 error headers total, all baseline in untouched files, 0 owned
+breakage_proof: isolated worktree (added detached at HEAD, restored clean, removed and pruned): engine fits accepts the stool point 0.30 m from the scaled hearth table while the pin flags it
+failures: []
+notes: tests, plan.md and the metadata escalation key only; Green task stays [ ] (flipped to [~] in working tree only during the gate, then restored)
+gate: role-gate mid-red PASS with RED_TEST_COMMAND = tavern-dressing UNIT alone (exit 1)
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,56 @@
+Review C, Phase 4: Review and close, track map_variants_randomized_20261003.
+Audited HEAD f690cee116ca3225eed8500492bb52dfa51c39fc; phase base cd9e03dd3b5fa38d1572625aad662de3272619f3.
+git rev-parse HEAD matched before and after the inspection.
+
+Scope. The phase diff adds the 45 seeded shots docs/map-mockups/seeded-<slug>-<seed>-{top,3q,side}.png
+for cave, grove, labyrinth, tavern and village, seeds 1 to 3, and rebuilds docs/map-review.html.
+I looked at the 3q shot of all 15 seeds and the top shot of each tavern seed, plus
+seeded-tavern-1-side.png, with the Read tool. I read the tavern generators, sidecars and footprints,
+the sign language transform, the seed rules and the page builder. No test, render or browser run.
+
+Result of the look review.
+- Each layout reads as its type: rock cave with stone patches and torches; grass grove with trees,
+  gravestones and the big tree; hedge labyrinth on a stone floor; market village with houses, stalls,
+  well and crops; plank-floor tavern with fireplace, bar and tables.
+- No placed piece stands outside its room or off its floor in the cave, grove, labyrinth and village
+  shots. No solid piece pierces another in the 15 3q shots.
+- F5 (bare tavern tables) and F9 (portal-frame exit) read as recorded. F12 (edge contacts) reads as
+  touching, not broken, in seeded-tavern-3-3q.png.
+
+Blocker F1. A signpost stands 2 m beyond the last tavern floor tile, on black, in every tavern shot
+and in the live route ?map=seeded/tavern-N.
+- It is not a placed piece. scenes/maps-seeded/tavern-{1,2,3}.ts hold 0 signpost entries, and the
+  tavern bounds end at z=4 (scenes/maps-seeded/tavern-1.json).
+- It comes from src/scene/sign-language.ts:36, because ROOMS at lines 12-22 omits 'tavern'. The
+  transform treats the room as a road and adds {asset:'signpost', at:[0,0,6]}.
+- The top shot places it at x about 0.3, z about 6.2, which matches [0,0,6].
+- Fix: add 'tavern' to ROOMS. The room branch then adds nothing, because plaster-wall-door satisfies
+  DOORS and portal-frame satisfies LANDMARKS. Re-render the 9 tavern shots with scripts/shoot-map.mjs,
+  rebuild docs/map-review.html, and add a unit pin for the room sign language.
+
+The portal-frame, piece and position. The exit portal-frame sits at [5.4,0,-3.92]
+(scenes/maps-seeded/tavern-1.ts:29). Its footprint is {radius:1, restHeight:2.45, kind:prop}. Its
+2.0 x 1.0 base spans x 4.4 to 6.4 and z -4.42 to -3.42, against bounds x<=6 and z>=-4. The east
+pillar centre sits at x 6.1, off the floor. Rule outside (scripts/lib/map-seed.mjs:105-108) tests
+piece.at only, and rule floating (lines 112-120) tests floor support under the anchor only. Neither
+catches a footprint overhang. The signpost at z=6 would fail rule outside, but the viewer adds it
+after the check. The portal frame stays the recorded F9 debt; a footprint-extent rule belongs in
+tech-debt.
+
+The real page. docs/map-review.html holds 109 cards, 15 of them seeded (5 slugs, seeds 1 to 3).
+Every seeded card names seeded-<slug>-<seed>-{3q,top,side}.png and all 45 files exist. The label
+reads 'Seed N'. Earlier findings F4 (no download, CLI and rebuild instructions) and F5 (no focus
+restore; the complete grid rebuilds) stay open at scripts/map-review-page.mjs:215-238.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: fail
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: f690cee116ca3225eed8500492bb52dfa51c39fc audited; 0abb1109 shots and page
+tests_run: none; no test, render or browser run in this audit
+files_changed: measure/runs/map_variants_randomized_20261003/review-c-f690cee1.json, measure/runs/map_variants_randomized_20261003/review-c-f690cee1.log
+plan_updates: none; this audit writes only its result artifacts
+known_failures: F1 signpost at [0,0,6] outside the tavern bounds in all 9 tavern shots and the seeded route; cause src/scene/sign-language.ts:12-22,36
+handoff: Green adds 'tavern' to ROOMS in src/scene/sign-language.ts, re-renders the 9 tavern shots with scripts/shoot-map.mjs, rebuilds docs/map-review.html, and pins the room sign language in a unit test; then Review C re-checks the tavern shots
+END_MEASURE_AGENT_RESULT

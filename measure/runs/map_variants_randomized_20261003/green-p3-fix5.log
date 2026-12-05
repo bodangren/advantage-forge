@@ -1,0 +1,23 @@
+final green-p3-fix5: Phase 3 fix round 5 Green complete, HEAD f79ca3c546a52ab2e996402d8f4d7e6b43969c98
+movement minimum (both-sides moved fraction, 1.0 m maximum matching, all 1225 pairs of seeds 1 to 50): dungeon 0.656, village 0.714, forest 0.323, cave 0.583, tavern 0.300
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+phase_base_sha: 89206a7f7df63287676d1b9353d25a3610d8c076
+role_base_sha: 9d7815fcec61a7cb000ca380ac17ab6db52b5ca5
+head_sha: f79ca3c546a52ab2e996402d8f4d7e6b43969c98
+commits:
+- b25c4aa3 kind decor (14 assets), rule overlap for kind prop only plus the portal-wall pair, decor never blocks a path cell, engine fit
+- b8b053f8 labyrinth entrance column keeps its side walls open; labyrinth seeds
+- ff7b306d village, grove, cave, tavern seeds regenerated
+- f79ca3c546a52ab2e996402d8f4d7e6b43969c98 plan.md evidence (plan only)
+tasks_x: Phase 3 fix round 5 (Green) (b25c4aa3, b8b053f8, ff7b306d)
+tasks_b: none
+targeted_output: UNIT tests/maps exit 0, 23 files, 299 tests passed
+check_gates (50 seeds, exit 0, 0 failures each): dungeon, village, forest, cave, tavern
+gates: TYPE tsc 53 (baseline), 0 owned; A1 exit 0
+failures: []
+notes: no Red test or fixture edited; no pinned element moved; portal-wall pair stays in rule overlap (tests/maps/portal-solid.test.ts needs it)
+END_MEASURE_AGENT_RESULT

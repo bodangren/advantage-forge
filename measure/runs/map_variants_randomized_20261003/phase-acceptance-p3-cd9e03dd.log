@@ -1,0 +1,19 @@
+Provisional: acceptance audit in progress. Initial HEAD cd9e03dd3b5fa38d1572625aad662de3272619f3, tracked status clean.
+Review A and C pass at f79ca3c5. The adversarial pass targets cd9e03dd, a test-only commit. Unit gate: 23 files, 312 tests, exit 0. A1 and git diff --check pass.
+Saved CHECK reports match the exact 50-seed contract for every type. Current in-memory checker independently passes all 250 seeds. Temporary copy setup was denied, so no report was overwritten. Type gate: 53 baseline errors, zero owned. Reuse suite parts (a) and (b); rerun part (c) because it includes the changed map tests.
+Part (c): exit 1, 125 files, 1298 passed, 55 failed, 28 skipped. The failed test titles and missing asset/runner causes match Phase 2. No map failure. Tracked status is clean.
+G1: 15 committed TS files, 15 sidecars, footprints.json. All five generator tasks and five fix rounds match their commit diffs and logs. Escalation records at 5602e13e, 479f5950 and 1fd427fc precede the Green fixes. The final 299-test count plus 13 adversarial tests matches the current 312.
+Independent 6,125-pair movement scan: dungeon 0.656, village 0.714, forest 0.323, cave 0.583, tavern 0.300. All meet the 0.25 threshold. F20 exact decor set test is now closed by cd9e03dd; F16, F18, F19, F21 and C-F12 remain debt. Phase 4 owns F5 and F9 look items.
+Role gate: PASS: phase-acceptance gate passed. Final HEAD cd9e03dd3b5fa38d1572625aad662de3272619f3, tracked status clean.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+commits: none
+tests_run: maps 312 passed; five saved CHECK reports verified and 250 current seeds pass in memory; movement 6125 pairs pass; tsc 53 baseline errors, zero owned; A1 and G1 pass; project suite a/b reused, c 1298 passed, 55 prior failures, 28 skipped
+files_changed: phase-acceptance-p3-cd9e03dd.json and .log only
+plan_updates: none
+known_failures: 53 existing type errors and 55 existing suite failures; Review A F16/F18/F19/F21 and Review C F12 debt; F5/F9 look items; Phase 2 F6 remains Phase 4 work
+handoff: Accept HEAD cd9e03dd. Review B and UX not applicable. F20 closed by the adversarial exact-set test; Phase 4 owns visual review and remaining rejection contract; run closeout generate check.
+END_MEASURE_AGENT_RESULT

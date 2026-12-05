@@ -1,0 +1,15 @@
+Test strategy for map_variants_randomized_20261003 written and committed (f1b34259).
+Phase 1 base for the orchestrator: HEAD after f1b34259, captured before Task 1.1 (never bfc1c9d2 alone).
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: map_variants_randomized_20261003
+phase: track setup
+commits: f1b34259
+tests_run: none (strategy role); node measure/tools/generate.mjs --check exit 0 ("Measure facts are current (4 files)"); git diff --exit-code ae22b8e9 on the 5 authored maps, 3 authored scripts exit 0
+files_changed: measure/tracks/map_variants_randomized_20261003/test-strategy.md
+plan_updates: none (strategy role does not edit plan.md)
+known_failures: none
+handoff: Phase 1 phase_base_sha = git rev-parse HEAD after f1b34259 and before Task 1.1 edits a file. Strategy adds rows not in the plan text (marked + in section 4) and 10 defaults (section 2); report them. Plan conflicts to resolve: (1) plan words N1 as failing-first and red_kind gap_closing; strategy keeps N1 failing-first and declares gap_closing on Task 2.3 only. (2) plan "Light gates" limits adversarial testing to the seed helper and the check rules; strategy follows the brief (all phases, section 6). Mid-red gate for 2.3 needs red_kind, gaps, and breakage_proof lines. Green 1.3 gate excludes rock-wall-variant.test.ts (red until 1.4). Worktree has no node_modules. measure/anti-patterns.md does not exist in this repo; the strategy cites the skill catalog.
+END_MEASURE_AGENT_RESULT

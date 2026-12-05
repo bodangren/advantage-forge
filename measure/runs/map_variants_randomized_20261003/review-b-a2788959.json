@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "a278895916fa823c6f021fdd2e7285628682ff56",
+  "audited_head_sha": "a278895916fa823c6f021fdd2e7285628682ff56",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "F1 and F2 are closed. Card data and rejection entries receive validation. The generated page uses safe text rendering, local image paths and the existing storage key.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at role start and after source inspection: a278895916fa823c6f021fdd2e7285628682ff56. No tracked working-tree changes exist. The phase base remains cd9e03dd3b5fa38d1572625aad662de3272619f3.",
+    "Security remains applicable: test-strategy.md:343 and the phase diff identify the review CLI, its data and its browser output. Fix round 1 changes the page builder and downstream checker.",
+    "F1 closed: scripts/map-review-page.mjs:116-144 checks the card array and each object, restricts keys and slugs, and requires numeric uint32 seeds. The optional title has a bounded character allow-list. Malformed cards exit 2 before image copies or page writes.",
+    "F1 closed: scripts/map-review-page.mjs:172-179,202-203 escapes markup-sensitive characters and line separators in inline JSON. Lines 212-236 create elements, assign textContent and set attributes directly. The image URL has a fixed relative prefix, an encoded ID and a fixed suffix. No data enters innerHTML or a dynamic script sink.",
+    "F1 tests: tests/maps/review-reject.test.ts:424-443 checks invalid cards and absent output. tests/maps/map-review.browser.test.ts:369-400 accepts either controlled rejection or inert rendering. Current code takes the rejection branch; this is not live proof of the inert branch. The DOM and serializer inspection provides separate evidence.",
+    "F2 closed: scripts/map-review-page.mjs:35-59 checks every own entry before any write at lines 69-72. Unknown keys, including special property names, and nonnumeric or out-of-range seeds fail. The checker enforces the same rule in scripts/lib/map-seed.mjs:195-208 and scripts/check-map-seeds.mjs:74-79,123-126.",
+    "F2 tests: tests/maps/review-reject.test.ts:348-403 checks invalid objects in the CLI, page builder and checker. The CLI and page assertions verify the original file bytes and absence of page output. The tests cover unknown slugs and invalid seed types and ranges.",
+    "scripts/map-review-page.mjs:18-22,62-74 retains the script-relative rejection output and validates arguments before persistence. Lines 149-158 now copy selected local images into docs/map-mockups. Each source and destination filename uses only validated values and fixed suffixes; the destination directory is fixed. The caller selects a trusted local input directory.",
+    "scripts/map-review-page.mjs:204-210,214,234-241 uses the same localStorage key, only local image URLs and user-triggered Blob downloads. Stale mark reconciliation can update the existing key on load. No new network API, storage key or remote upload exists. B6 and B7 exercise these guarantees on valid fixtures.",
+    "green-p4-fix1.log reports unit exit 0 and browser exit 0 on 76df5a87. The diff 76df5a87..a2788959 changes only plan.md. No tests rerun by this review role.",
+    "Previous F3 remains a local filesystem limitation (unbounded reads and non-atomic overwrite). It was nonblocking and no remediation was requested. No new finding in the changed code reaches the blocking bar.",
+    "A2 does not apply. No publish gate, named subjects or consent data exist. The phase diff does not change measure/tracks.md; no A6 security resolution claim exists.",
+    "The requested role gate returned PASS. HEAD remains a278895916fa823c6f021fdd2e7285628682ff56 after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no",
+    "git diff --stat 166a8924b3c4585fedcf50e69c334b45cdf5491a..HEAD; nl -ba scripts/map-review-page.mjs",
+    "git diff 166a8924..HEAD -- scripts/check-map-seeds.mjs scripts/lib/map-seed.mjs; inspect changed tests and green-p4-fix1.log",
+    "git diff --name-only 76df5a8761cc53c9ebe168bc676f69fccaa7d5f0..HEAD; git diff --name-only cd9e03dd3b5fa38d1572625aad662de3272619f3..HEAD -- scripts",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-b --track map_variants_randomized_20261003 --phase \"Phase 4: Review and close\" --baseline cd9e03dd3b5fa38d1572625aad662de3272619f3 --result-file measure/runs/map_variants_randomized_20261003/review-b-a2788959.json --log-file measure/runs/map_variants_randomized_20261003/review-b-a2788959.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-b-a2788959.json",
+    "measure/runs/map_variants_randomized_20261003/review-b-a2788959.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "scripts/map-review-page.mjs:35-59,116-144,172-179,212-236 closes both identified data flows."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The invalid card and table tests verify controlled rejection, but the browser test takes the rejection branch rather than the inert-rendering branch."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The remediation diff changes the page and checker contracts and their planned tests."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The Green log and audited source support the findings, but this role did not rerun tests."
+    }
+  ]
+}

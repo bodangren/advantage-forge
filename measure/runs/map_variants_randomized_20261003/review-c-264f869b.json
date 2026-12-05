@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 2: Seeded generator core",
+  "baseline_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "phase_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "role_base_sha": "264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9",
+  "audited_head_sha": "264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "The five earlier findings are closed. The report now locates violations, groups details by rule, and names its saved path. One new nonblocking finding concerns malformed rejection values.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Major] review-c: scripts/check-map-seeds.mjs:175,227 validates rejection values with parseSeed, which accepts canonical strings, but the skip comparison requires numbers. A malformed rejection table with a string seed passes validation and does not skip that seed. Reject non-number values to match the numeric table contract (strategy G2), or normalize consistently. The Phase 4 writer supplies numbers, so valid rejection data is unaffected."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 264f869b552bbc8ad1c2dca04fbb9b1bfd8fe6e9 before and after inspection. The role started at this HEAD.",
+    "The exact phase diff still adds the helper, checker, declarations, footprint builder and data. test-strategy.md:344 assigns these contracts to Review C.",
+    "F1 closed: scripts/check-map-seeds.mjs:29,78-82 compares against the support top plus tolerance and a 1e-9 m allowance. tests/maps/check-map-seeds.test.ts:355-379 covers raised tops at 0.1 and 0.35 m, including the original 0.4 m placement.",
+    "F2 closed: scripts/check-map-seeds.mjs:36,56-64 uses own-entry lookups for all placed assets. The rule loops use the same resolved entries. tests/maps/check-map-seeds.test.ts:405-418 covers inherited names.",
+    "F3 closed: scripts/check-map-seeds.mjs:82 gives XZ, Y and support top. Lines 112-120 give the entry and unreachable target cells. tests/maps/check-map-seeds.test.ts:422-435 pins both details.",
+    "F4 closed: scripts/check-map-seeds.mjs:169-176,216-221 rejects null and array tables before the seed loop with a data-read message and exit 2. tests/maps/check-map-seeds.test.ts:543-568 covers both errors and the absence of a report. The separate F6 finding concerns value validation in the new code.",
+    "F5 closed: scripts/check-map-seeds.mjs:203-207 gives the types, default, range, report path and failure ids. Lines 242-247 give the summary and saved report path. tests/maps/check-map-seeds.test.ts:529-539 pins the usage default and path.",
+    "scripts/check-map-seeds.mjs:51-55,123 and scripts/check-map-seeds.d.mts:31-51 document and implement one report entry per failed rule. The CLI adds the seed at lines 234-239. tests/maps/check-map-seeds.test.ts:383-402 pins same-rule and different-rule cases.",
+    "scripts/build-footprints.mjs:157-165 and the JSON diff retain the estimated flags and align the three tree radii with the new documented values. The public footprint schema remains unchanged.",
+    "plan.md:287-318 records 15 failing Red pins, then 106 passing map tests and zero owned type errors. green-p2-fix1.log confirms these Green results. This role ran no tests or browser.",
+    "The committed and generated seed integration remains assigned to Phase 3 at plan.md:330-333.",
+    "The supplied role gate reports PASS. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status 24dc25ece11e8b5ab339917e17e35d2cbd87dd91..HEAD",
+    "git diff --name-status c18778cf951ad15c6c26e3fb2b828bbc38ae2461..HEAD",
+    "git diff 24dc25ece11e8b5ab339917e17e35d2cbd87dd91..HEAD -- scripts/check-map-seeds.mjs scripts/check-map-seeds.d.mts tests/maps/check-map-seeds.test.ts scripts/build-footprints.mjs scenes/maps-seeded/footprints.json",
+    "Read line-numbered checker, declarations, Red pin changes, plan.md and green-p2-fix1.log.",
+    "measure_interphase_checks.py role-gate --role review-c (PASS); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-264f869b.json", "measure/runs/map_variants_randomized_20261003/review-c-264f869b.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "scripts/check-map-seeds.mjs:36-64,78-82,112-123 closes the earlier rule defects, with malformed rejection values remaining a gap."},
+    {"axis": "test_meaning", "score": 4, "evidence": "plan.md:296-314 records failing-first pins and their subsequent pass, with successful generator integration deferred."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff contains checker code, footprint data, related tests and plan evidence only."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-p2-fix1.log records 106 passing tests, and the line-numbered diff confirms each original contract fix."}
+  ]
+}

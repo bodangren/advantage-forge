@@ -1,0 +1,21 @@
+partial green-p4-render: started 76df5a8761cc53c9ebe168bc676f69fccaa7d5f0
+copied from the main checkout out/ (53): altar ancient-tree barn bench bone-pile bush-lite candle-cluster chair chest cottage counter crystal-focus desert-ground druid farm-field fern fireplace forest-ground grass-ground gravestone hay-bale hedge log monster-bone moss-tuft mushroom-cluster oak-tree pine-tree plaster-wall plaster-wall-door plaster-wall-window portal portal-frame pumpkin river-rock roots round-table rug shaman shelf shop-stall statue stepping-stone stone-floor stone-wall stool table torch-sconce tree-stump well-lite wildflowers-lite willow-tree wood-floor
+plus wood-floor (53rd; dropped from the shell loop, copied after)
+
+final green-p4-render: BLOCKED, no WebGL context in this session; no shot rendered
+MEASURE_AGENT_RESULT
+status: blocked
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+phase_base_sha: cd9e03dd3b5fa38d1572625aad662de3272619f3
+role_base_sha: 0bbeb1e3eea20ebbfdf265ac6d65b38d32d81f61
+head_sha: 76df5a8761cc53c9ebe168bc676f69fccaa7d5f0
+commits: none (no tracked file changed)
+done:
+- 53 asset folders copied from the main checkout out/ into this worktree's out/ (git-ignored); all 74 assets of the seeded maps now have a GLB here; none was missing in the main checkout; nothing written in the main checkout
+blocked_on: the 45 shots cannot render. scripts/shoot-map.mjs waits for window.__hamletReady, and the page cannot create a WebGL context ("THREE.WebGLRenderer: A WebGL context could not be created ... BindToCurrentSequence failed", GPU vendor 0x1002 device 0x6779). A probe (/tmp/webgl-probe.mjs) found no WebGL on a blank page for the shoot-map GPU flags, for swiftshader flags, for plain flags, and for the installed Chrome channel. So the session environment lacks WebGL; the page and the seeded maps are not the cause. One labyrinth run reached seed 3 with every shot failing (each failed attempt waits up to 240 s); I stopped it. No vite or browser process remains and port 5199 is free.
+not_done: the 45 shots, the docs/map-review.html rebuild, closing the reopened "seed display" task and "Closeout (blocking)"
+handoff: render where WebGL works (a desktop session with a GPU, or the session that rendered the earlier shots in docs/map-mockups). For each slug in labyrinth village grove cave tavern and seeds 1 to 3: start node_modules/.bin/vite --port 5199, then node scripts/shoot-map.mjs docs/map-mockups seeded-SLUG-SEED-top=map=seeded/SLUG-SEED&clean&az=0&el=88&dist=36 (and -3q with az=32&el=50&dist=46, -side with az=90&el=10&dist=40), then node scripts/map-review-page.mjs and commit the shots and docs/map-review.html. The helper /tmp/render-type.sh does one type. The out/ copy stays in this worktree for that run.
+failures: []
+END_MEASURE_AGENT_RESULT

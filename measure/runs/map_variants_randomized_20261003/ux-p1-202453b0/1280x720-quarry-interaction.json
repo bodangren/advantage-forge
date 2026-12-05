@@ -1,0 +1,84 @@
+{
+  "viewport": "1280x720",
+  "name": "quarry",
+  "url": "http://127.0.0.1:5199/hamlet.html?scene=quarry",
+  "initialStatus": "",
+  "state": {
+    "status": "236 pieces.",
+    "seeded": null,
+    "missing": [],
+    "instanced": {
+      "staticPieces": 230,
+      "separatePieces": 6,
+      "instancedMeshes": 110,
+      "looks": 35
+    },
+    "stats": {
+      "calls": 341,
+      "triangles": 1951318,
+      "pixelRatio": 1,
+      "shadowMap": 4096
+    },
+    "scrollWidth": 1280,
+    "width": 1280,
+    "statusRect": {
+      "x": 12,
+      "y": 52.390625,
+      "width": 173.6875,
+      "height": 31.59375,
+      "top": 52.390625,
+      "right": 185.6875,
+      "bottom": 83.984375,
+      "left": 12
+    },
+    "buttons": [
+      {
+        "text": "Map",
+        "rect": {
+          "x": 1086.421875,
+          "y": 12,
+          "width": 55.171875,
+          "height": 29.59375,
+          "top": 12,
+          "right": 1141.59375,
+          "bottom": 41.59375,
+          "left": 1086.421875
+        }
+      },
+      {
+        "text": "Top",
+        "rect": {
+          "x": 1147.59375,
+          "y": 12,
+          "width": 49.890625,
+          "height": 29.59375,
+          "top": 12,
+          "right": 1197.484375,
+          "bottom": 41.59375,
+          "left": 1147.59375
+        }
+      },
+      {
+        "text": "South",
+        "rect": {
+          "x": 1203.484375,
+          "y": 12,
+          "width": 64.515625,
+          "height": 29.59375,
+          "top": 12,
+          "right": 1268,
+          "bottom": 41.59375,
+          "left": 1203.484375
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "first": "Map",
+    "second": "Top",
+    "restored": "Map"
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedResponses": []
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 2: Seeded generator core",
+  "baseline_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "phase_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "role_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "audited_head_sha": "24dc25ece11e8b5ab339917e17e35d2cbd87dd91",
+  "status": "fail",
+  "summary": "All 83 map tests pass. The fixed path pins conflict with the walkability rule. The rule checker ignores scale, fails a tolerance boundary, and violates the report contract. Several tests miss their stated assertions.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: tests/maps/move-fixed-data.ts:50-70 pins path cells inside fixed pieces. The dungeon portal covers its entry (0.30 m from the centre, radius 1.05 m). The village well covers its entry (0.85 m, radius 1.0 m). A shop stall covers its focal cell (0.22 m, radius 1.23 m). D16 and R7 reject all three. Select walkable cells next to the fixed objects without moving those objects. Test the pins against R7 before Phase 3. The fixedViolations guard at lines 130-140 also checks only the sidecar, not the fixed map pieces. Ensure T4 checks the actual fixed positions, with a moved-piece control.",
+    "F2 [Blocker] review-a: scripts/check-map-seeds.mjs:57-67,87-89 ignores placement scale. A boulder with scale 2 at x=0.8 covers path cell (0,0), but passes R7. A stone wall with scale 2 at x=4 and a torch at x=5.5 pass R3. A farm-field with scale 2 supports a torch at y=0.46, but fails R1. The authored cave already uses scale (scenes/maps/cave.ts:121-161). Use the scaled footprint and support height. Test enlarged and reduced pieces.",
+    "F3 [Blocker] review-a: scripts/check-map-seeds.mjs:62 rejects a raised support tolerance boundary. A floor with top 0.1 and a prop at 0.1 + 0.05 produce a difference of 0.05000000000000002 and fail R1. Compare against the support top plus the tolerance. Add a raised-floor boundary pair.",
+    "F4 [Blocker] review-a: scripts/check-map-seeds.mjs:35-43,50-90 emits multiple entries for one failed rule, against D12. Two outside pieces produce two outside entries. Aggregate details once per rule, and test repeated and distinct violations in one map.",
+    "F5 [Blocker] review-a: scripts/check-map-seeds.mjs:37-43 treats inherited object properties as footprint entries. A placed asset named constructor with an empty footprint table returns ok true. D13 requires an entry for each placed asset. Use own-entry checks and test an absent inherited name.",
+    "F6 [Blocker] review-a: tests/maps/check-map-seeds.test.ts:144-152,190-199,240-252 misses the stated R3, R5, and R9 assertions. R3 puts the failing prop at the exact wall centre, so a centre-only check passes. R5 counts only torches, so excluding floor pieces passes. The R9 focal case removes x=1; it disconnects the exit, not the focal at x=0. Ignoring focal targets passes both cuts. Add an off-centre inside-wall case, a cap fixture with floor pieces, and a focal-only cut with the exit still reachable. A multi-rule case for M29 must also prove that the checker reports each failed rule.",
+    "F7 [Blocker] review-a: tests/maps/check-map-seeds.test.ts:255-287 does not assert absence of a report or measure folder in U0 and U1. The script path points to the real checkout, and check-map-seeds.mjs:12-14 resolves outputs relative to that path. The temp cwd does not isolate writes. Copy the script and its dependency into a temp fixture. Assert no report on import or invalid usage, and clean the fixture. Cover the canonical invalid seed input table in U1 as required by strategy section 5."
+  ],
+  "nonblocking_findings": [
+    "F8 [Major] review-a: scripts/build-footprints.mjs:157-164 marks the five manual entries as estimated. The pine-tree radius is 0.4 m, but assets/pine-tree.ts:122-130 defines a 0.5 m base radius and 0.42 m radius at y=0.35. The estimate can miss a trunk at the path centre. Use a conservative trunk radius. Trees are props, so their radius affects R7, not the centre-only R3 rule.",
+    "F9 [Nit] review-a: scripts/check-map-seeds.mjs:191-193 adds load as an operational failure ID outside the eight geometric rule IDs. It correctly fails the check if a seed cannot load. Document this ID in the report contract and test its exit 1 and report in Phase 3. The positive load case moved to Phase 3 and remains an explicit task.",
+    "F10 [Nit] review-a: measure/tracks/map_variants_randomized_20261003/plan.md:283 and green-p2.log record 18 check-map-seeds tests. The independent run reports 19. The total of 83 tests in nine files is correct. Correct the per-file count in the plan.",
+    "F11 [Nit] review-a: tests/maps/footprints-schema.test.ts:40-49,84-90 asserts a nonempty combined list, not a nonempty list for each of the five authored maps. M0 and F0 prevent empty tables; F3 can still miss an empty individual map. Check each authored list separately."
+  ],
+  "evidence": [
+    "HEAD equals 24dc25ece11e8b5ab339917e17e35d2cbd87dd91 before and after the tests. The exact c18778cf..24dc25ec diff has 12 files and nine commits. No tracked changes remain. The supplied role-gate baseline also serves as the review role base, as in the Phase 1 Review A artifact.",
+    "The audited diff contains no orchestration script, registry, or framework contract test. Framework-wide anti-pattern checks are not applicable. The track-specific missing-footprint fixture fails with footprint; F0 has an explicit existence assertion and Red records four failures on absent footprints.json.",
+    "Independent unit runs: map-seed 14, move-fixed 8, footprints-schema 4, check-map-seeds 19. Phase 1 regression map files: instanced-variant 8, place-variant 18, portrait-mask 1, rock-wall-variant 3, seeded-route 8. All pass. Total 83 in nine files.",
+    "The independent tsc run reports 53 errors, none in files in the phase diff. The Red and Green logs record the same baseline count. The A1 git diff against ae22b8e9 exits 0. git diff --check exits 0.",
+    "scripts/lib/map-seed.mjs:7-15 implements mulberry32 with 32-bit operations. S0-S2 pass the exact known streams and interleaving checks. parseSeed rejects all listed invalid texts and values; manual newline, carriage return, and tab tests also throw. Numeric 1 and 4294967295 parse. isConnected uses four neighbors, an unambiguous key, a seen set, and rejects empty or absent targets. S5-S7 pass.",
+    "The 2c7bd664 correction changes only the first maximum-seed value to the exact strategy S1 constant and moves positive load cases to plan.md:297-300. Both bad-type assertions remain. No other Red assertion changes. Actual positive loading is deferred until the generators exist.",
+    "The Red log records unresolved imports for the helper and rule check, four failures for the missing footprint file, and 8 passing move/fixed tests with isolated breakage proofs. The plan matches those records. The correction and Green logs agree on total map tests, except the per-file count in F10.",
+    "Footprints JSON contains 110 entries: 12 floor, 7 wall, 91 prop, 5 estimated. A read-only Python comparison finds all 105 measured entries match the main checkout out/<asset>/stats.json half-maximum XZ extent and top Y within 0.00501 m. A separate source-literal comparison reproduces all 110 JSON values. The builder comments correctly state that dimensions are cached literals, not live measurements. The original stats are untracked and not required to regenerate the table.",
+    "The estimated entries are ancient-tree, oak-tree, pine-tree, willow-tree, and roots. The ancient-tree source has radius 0.9 at its base; oak uses 0.46 and willow uses a bent core with base radius 0.32. The tree trunk exception is explicit in the builder. Roots uses half the documented 2 m cell size. F8 records the pine discrepancy.",
+    "In-memory checkRules fixtures demonstrate F1-F5: portal-only at the pinned entry gives path-blocked; scaled boulder and scaled wall fixtures return ok true; scaled floor fixture returns floating; raised boundary returns floating; duplicate outside entries appear; the absent constructor entry returns ok true. A normal absent entry in an empty table fails footprint.",
+    "An independent isConnected check on both R9 cuts shows exit-only and exit-plus-focal queries both return false. The current test cannot detect a checker that ignores focal targets (F6). R3 and R5 fixture gaps and U0/U1 missing assertions are visible in the cited source.",
+    "CLI source checks the type and seed, returns 2 on invalid arguments, skips a matching numeric rejected seed, and constructs the requested report path from the script root. A missing committed seed or generator becomes a load failure. U0 and U1 pass their current exit and output assertions. Positive CLI cases depend on Phase 3 and Phase 4 fixtures; this audit does not claim execution of those cases.",
+    "No graph.db exists in the worktree or main checkout. The new runtime exports are MJS, and creating a graph would exceed the audit write scope. Loaded build-graph instructions and inspected direct callers with rg: only the new check script and Phase 2 tests call the new functions. No existing caller contract changes. build-graph checkpoint: no-report-warranted.",
+    "The requested review-a role gate returns FAIL for the audit fail status and F1-F7. HEAD still equals 24dc25ece11e8b5ab339917e17e35d2cbd87dd91 after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat c18778cf..24dc25ec; git log --oneline c18778cf..24dc25ec; git diff --check c18778cf..24dc25ec",
+    "git show 2c7bd664 -- tests/maps; source reads of full changed files and phase artifacts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\" (nine independent file runs; counts in evidence)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\"",
+    "git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts",
+    "python3 -c: compare footprint entries with main checkout stats and reconstruct builder table from literals (read-only)",
+    "node --input-type=module -e: pin collisions, scale fixtures, floating boundary, report duplicate and absent footprint fixtures, seed parsing, R9 cut reachability (in-memory)",
+    "rg -n: direct references to the six new helper, checker and guard exports; inspect tree sources and authored scales",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 2: Seeded generator core\" --baseline c18778cf951ad15c6c26e3fb2b828bbc38ae2461 --result-file measure/runs/map_variants_randomized_20261003/review-a-24dc25ec.json --log-file measure/runs/map_variants_randomized_20261003/review-a-24dc25ec.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-24dc25ec.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-24dc25ec.log"
+  ],
+  "test_strategy_violations": [
+    "F1: fixed path pins conflict with R7; the actual fixed placement guard is missing.",
+    "F3: R1 does not cover the tolerance boundary on a raised floor.",
+    "F6: R3, R5, R9 and M29 do not prove their specified behavior.",
+    "F7: U0/U1 do not prove absent reports and do not isolate the script root; U1 omits part of the seed table."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "In-memory scale and fixed-entry fixtures show false passes and unavoidable R7 failures in the delivered core."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "Both R9 cuts at check-map-seeds.test.ts:240-252 fail even when the check ignores focal targets."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The 12-file diff contains the planned helper, checker, footprints, tests and plan evidence only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Nine independent unit runs verify the reported 83 tests, but plan.md:283 has the wrong per-file count."
+    }
+  ]
+}

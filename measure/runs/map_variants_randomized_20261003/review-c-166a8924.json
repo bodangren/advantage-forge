@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "166a8924b3c4585fedcf50e69c334b45cdf5491a",
+  "audited_head_sha": "166a8924b3c4585fedcf50e69c334b45cdf5491a",
+  "status": "fail",
+  "contract_applicability": "applicable",
+  "summary": "The basic seed-card and reject CLI contracts are present, but the full rejection workflow can leave a returned seed unreviewable. The seeded side-shot path and rejection-table validation also disagree with the specified contracts.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: scripts/map-review-page.mjs:90-94,118-131 leaves local rejection marks for cards that the persisted rejection table hides. If Daniel rejects cave-1, applies the CLI and rebuilds, then rejects cave-2 and rebuilds, cave-1 returns with its old local reject mark. Its Reject seed control remains a no-op because S still holds reject. D8 requires the second rejection to replace the first. Reconcile pending local decisions with the persisted per-slug rejection so the returned card can be reviewed and rejected again.",
+    "F2 [Blocker] review-c: scripts/map-review-page.mjs:127 uses the old .jpg mockup path for the third seeded image. D18 and strategy L3 require seeded-<slug>-<seed>-side.png for the side shot. The planned closeout at plan.md:745-749 changes the name to .jpg rather than satisfying the existing contract. With the required 45 PNGs, 15 side images fail to load. Use -side.png and a side-view label for seeded cards; keep .jpg and mockup for authored cards. Align the fixture names and closeout record.",
+    "F3 [Blocker] review-c: scripts/map-review-page.mjs:31-42 accepts every JSON object as rejected.json, and lines 52-55 preserve invalid entries on a successful rejection. scripts/check-map-seeds.mjs:74-80 accepts string seeds through parseSeed, but line 132 and the page filter at line 91 require numeric equality. A malformed string seed silently remains visible and is not skipped. G2 requires known slugs and numeric uint32 values. Validate the complete table consistently in both consumers, report the invalid entry and preserve the file on error. This closes the Phase 2 F6 handoff."
+  ],
+  "nonblocking_findings": [
+    "F4 [Major] review-c: scripts/map-review-page.mjs:112-115,129-138 does not explain the required download, CLI and rebuild sequence. Clicking Reject seed changes the color and downloads JSON, but the page gives no next action or indication that the repository rejection is pending. The CLI at line 56 also omits its output path and rebuild command. Show the exact command and refresh instructions, and distinguish pending from persisted rejection.",
+    "F5 [Major] review-c: scripts/map-review-page.mjs:121,129-131 clears the complete grid after each decision, so keyboard focus on the active button is lost. Lines 128-131 expose the selected decision only by CSS classes, not a pressed state. Preserve focus on the current card or move it to the next visible card after filtering; expose the decision with accessible state and identify controls by their card.",
+    "F6 [Major] review-c: scripts/map-review-page.mjs:127,133 inserts three image elements even when no seeded shots exist and opens their broken sources in the zoom overlay. The card controls still work, but the page gives no render-pending state. Show a clear image placeholder and avoid zoom on missing images until the closeout renders are present.",
+    "F7 [Nit] review-c: scripts/map-review-page.mjs:85-88 silently falls back to default cards when an explicit --maps directory lacks cards.json. A user can think the selected input loaded when it did not. Report the missing file and malformed fixture JSON through the existing usage error path."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 166a8924b3c4585fedcf50e69c334b45cdf5491a before and after inspection. The role started at this HEAD.",
+    "The exact phase diff changes the page builder, adds the CLI and browser tests and fixtures, and changes the plan and generated records. Review C applies to the changed CLI and page contracts per test-strategy.md:344.",
+    "scripts/map-review-page.mjs:85-94,125-128 creates three cards for each of five slugs with distinct seeded ids, Seed N, Accept and Reject seed labels. The controls are native buttons and thus have basic keyboard activation.",
+    "scripts/map-review-page.mjs:131 downloads the numeric {slug, seed} payload and returns on an immediate repeated rejection. Lines 89-94 hide the persisted rejected seed at build time. F1 concerns the valid replacement flow across builds that the current B2 and B3 fixtures do not combine.",
+    "scripts/map-review-page.mjs:19-28,45-57 lists both command forms, names the accepted slugs and seed range, validates canonical input, writes the rejection and exits before page build. The simple valid and invalid argument cases match D10.",
+    "tests/maps/map-review.browser.test.ts:168-239 pins the 15 cards, payload, immediate repeat and a pre-populated rejection. Its fixture setup at lines 63-67 uses .jpg for the third seeded image, which hides the D18 mismatch.",
+    "tests/maps/review-reject.test.ts:125-275 pins valid, invalid, replacement, accumulation, malformed top-level JSON and the checker skip flow. The malformed object-member cases in F3 are not covered.",
+    "The git diff for docs/map-review.html is empty. The tracked HTML still has the old authored cards. Plan.md:717-719 explicitly defers rebuilding it and rendering the 45 shots until the main checkout because the worktree lacks 53 of 74 assets. This deferral is clear and matches D9. This review does not claim the real page or shots are ready.",
+    "Plan.md:722-749 gives a readable follow-up list for the remaining types, play-time seeds, tabletop support, exit markers, portal behavior, decor pins and closeout. Phase 3 Review C F5, F9 and F12 are explicitly carried at lines 727-729 and 741-744. Keep them for the closeout shots. F2 is a naming-contract conflict within the closeout entry, not an objection to the render deferral.",
+    "green-p4.log records 319 passing map tests, eight passing browser tests, zero owned type errors and the render deferral. This role ran no tests, browser or renders.",
+    "The supplied role gate reports FAIL on the audit verdict and F1 to F3. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status cd9e03dd3b5fa38d1572625aad662de3272619f3..HEAD",
+    "git diff cd9e03dd3b5fa38d1572625aad662de3272619f3..HEAD -- scripts/map-review-page.mjs",
+    "git diff --stat cd9e03dd3b5fa38d1572625aad662de3272619f3..HEAD -- docs/map-review.html (empty)",
+    "Read line-numbered page builder, checker, CLI and browser tests, spec, strategy, plan and green-p4.log.",
+    "git ls-files docs/map-review.html; inspected existing HTML card data and image conventions.",
+    "measure_interphase_checks.py role-gate --role review-c (FAIL: audit status must be pass, got 'fail'; F1 to F3); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-166a8924.json", "measure/runs/map_variants_randomized_20261003/review-c-166a8924.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The core controls work from the static code, but map-review-page.mjs:90-94,118-131 does not reconcile rejection replacement."},
+    {"axis": "test_meaning", "score": 3, "evidence": "tests/maps/map-review.browser.test.ts:63-67,209-239 checks immediate repeat and initial hide but uses the wrong side-shot fixture name and does not combine replacement with local state."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The exact diff contains the planned builder, test fixtures and records, with a conflicting seeded side-image naming decision."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-p4.log records the unit and browser passes; the static source shows the remaining workflow gaps, and real shots are explicitly deferred."}
+  ]
+}

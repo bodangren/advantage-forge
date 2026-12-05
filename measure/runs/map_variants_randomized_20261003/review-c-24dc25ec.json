@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 2: Seeded generator core",
+  "baseline_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "phase_base_sha": "c18778cf951ad15c6c26e3fb2b828bbc38ae2461",
+  "role_base_sha": "24dc25ece11e8b5ab339917e17e35d2cbd87dd91",
+  "audited_head_sha": "24dc25ece11e8b5ab339917e17e35d2cbd87dd91",
+  "status": "fail",
+  "contract_applicability": "applicable",
+  "summary": "The public names, type signatures, report schema and normal CLI flow agree with the specification. Two rule contract defects can give incorrect reports.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: scripts/check-map-seeds.mjs:59-63 uses subtraction to compare the floating tolerance. A supported piece at y=0.40 above a floor top at 0.35 gives a binary difference greater than 0.05. R1 requires the exact tolerance to pass. Use a boundary-safe comparison and add a raised-support boundary fixture.",
+    "F2 [Blocker] review-c: scripts/check-map-seeds.mjs:37-44 treats inherited object properties as footprint entries. An asset with no own table entry can therefore pass the footprint coverage rule. D13 and R8 require a failure for every placed asset without an entry. Use an own-entry lookup consistently and cover this case."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-c: scripts/check-map-seeds.mjs:63,94 gives no XZ position for a floating piece and no missing target coordinates for a disconnected path. The CLI repeats these details at line 201. Give the owner the piece position and unreachable endpoint coordinates to locate the defect.",
+    "F4 [Major] review-c: scripts/check-map-seeds.mjs:174,183 accepts any JSON value as the rejection table. A valid JSON null causes an uncaught error; an array can silently discard rejection data. Validate the table shape in the existing data-read error path before the loop.",
+    "F5 [Nit] review-c: scripts/check-map-seeds.mjs:164-166,198-201 does not tell the operator the default seed count, allowed count range or saved report path. Include these in the CLI usage and completion messages."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 24dc25ece11e8b5ab339917e17e35d2cbd87dd91 before and after contract inspection. The role started at this HEAD.",
+    "The exact phase diff adds six public product files, five test files and a plan change. test-strategy.md:344 explicitly assigns these API and CLI contracts to Review C.",
+    "scripts/lib/map-seed.mjs:3-26 and :37-57 implement the uint32 parser, independent mulberry32 streams and four-neighbor connectivity. The declarations at scripts/lib/map-seed.d.mts:4-15 match the signatures. The empty-target result matches strategy d2.",
+    "scripts/check-map-seeds.d.mts:6-45 defines the piece, sidecar, footprint and RuleReport shapes. scripts/check-map-seeds.mjs:16-22,100-105 distinguishes the CLI types from file slugs as D19 requires.",
+    "scripts/check-map-seeds.mjs:117-134 reads committed files for seeds 1 to 3 and calls generate for the other seeds. scenes/maps-seeded contains only footprints.json at this phase. The plan assigns generator integration to Phase 3, so this audit does not claim that integration has run.",
+    "scripts/check-map-seeds.mjs:144-168 rejects the invalid argument classes with status 2. Lines 179-207 implement one rejection per slug, report fields from strategy d6, exit 0 or 1, and the main guard. The report path matches D4.",
+    "scripts/build-footprints.mjs:13-22,157-177 identifies the 2 m grid and writes the sorted table with the documented kind and estimate markers. scenes/maps-seeded/footprints.json:12-17,328-343,410-415,546-551 shows the five estimated entries.",
+    "tests/maps/check-map-seeds.test.ts:106-119 checks a ground-level tolerance boundary and a raised support without a tolerance offset. The latter does not cover F1.",
+    "green-p2.log records 83 passing map tests across nine files and zero owned type errors. The Phase 2 plan records the failing-first imports and the Red correction. This role ran no tests or browser.",
+    "The supplied role gate reports FAIL on the audit verdict and F1 and F2. The subsequent git rev-parse HEAD still matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git status --short",
+    "git diff --name-status c18778cf951ad15c6c26e3fb2b828bbc38ae2461..HEAD",
+    "git diff --stat c18778cf951ad15c6c26e3fb2b828bbc38ae2461..HEAD",
+    "git log --oneline c18778cf951ad15c6c26e3fb2b828bbc38ae2461..HEAD",
+    "Read line-numbered phase scripts, declarations, test fixtures, spec, plan and test strategy; inspected footprint entries and Green log.",
+    "node --version (v24.19.0)",
+    "measure_interphase_checks.py role-gate --role review-c (FAIL: audit status must be pass, got 'fail'; F1 and F2); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-24dc25ec.json", "measure/runs/map_variants_randomized_20261003/review-c-24dc25ec.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The main API paths match D12, but check-map-seeds.mjs:37-44,59-63 can report incorrect rule results."},
+    {"axis": "test_meaning", "score": 3, "evidence": "tests/maps/check-map-seeds.test.ts:106-119 tests separate tolerance and support cases, but misses their combined boundary."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status shows only Phase 2 scripts, declarations, data, tests and plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-p2.log and line-numbered source inspection give evidence, with generator integration deferred to Phase 3."}
+  ]
+}

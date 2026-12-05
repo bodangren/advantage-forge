@@ -1,0 +1,20 @@
+Review C re-review: phase base f1b3425987f4da82341745cb4c9fabb582444060, role base and audited HEAD 202453b04be172dac1c3f307b6994f9e29634647. HEAD matches before and after inspection.
+F1 withdrawn: compose.ts:183-189 restores the uniform wrappers that portraits.ts:126 reads. The portrait-mask test pins the texture.
+F2 withdrawn: main.ts:330-333,405-413 prevents the authored fallback and reports the missing seed.
+F3 withdrawn: the asset's defined red is the correct tint. The asset definition, map placements, shader color operation and shots remain unchanged. The original shots show recognizable rock walls. A separate asset color change is outside this phase.
+F4 withdrawn: tint.ts:50-62 gives variant keys a NUL separator and documents the filename domain.
+F5 withdrawn: the placement documentation now states the precedence and fallback. The optional constructor argument is variants, type VariantData.
+No blocking or nonblocking findings remain. No tests, renders or browsers ran in this role.
+Role gate: PASS. Final HEAD: 202453b04be172dac1c3f307b6994f9e29634647.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 1: Variants
+commits: none
+tests_run: none
+files_changed: review-c-202453b0.json and .log
+plan_updates: none
+known_failures: none
+handoff: All earlier findings are closed. Phase 1 may proceed to its remaining gates.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,26 @@
+final green-p3-fix1: Phase 3 fix round 1 Green complete, HEAD b40680ecdad9627e0aa354323f4d65c6d91bb4ae
+MEASURE_AGENT_RESULT
+status: pass
+role: jr-green
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+phase_base_sha: 89206a7f7df63287676d1b9353d25a3610d8c076
+role_base_sha: e04c0805b2216565750e812a9f11bc7f535ae95a
+head_sha: b40680ecdad9627e0aa354323f4d65c6d91bb4ae
+commits:
+- 7ac3b224 rules and rule overlap move into scripts/lib/map-seed.mjs; check-map-seeds re-exports checkRules; setImmediate removed
+- a6c2ae5f engine: R10 fit, isolated sidecars, generator CLI exit 2 with usage; scripts/lib/seeded-map.d.mts
+- 3b580ab7 labyrinth: gate, exit opening, portal route; portal is kind floor in footprints.json
+- 7d2ec47e cave: pool of at least 4 linked tiles, nothing on water
+- 39b9804f tavern: portal frame marks the pinned exit, bottles and mugs at the bar
+- e5643411 village and grove seeds regenerated
+- b40680ecdad9627e0aa354323f4d65c6d91bb4ae plan.md evidence (plan only)
+tasks_x: Phase 3 fix round 1 (Green)
+tasks_b: none
+new_files: scripts/lib/seeded-map.d.mts
+targeted_output: UNIT tests/maps exit 0, 22 files, 267 tests passed
+check_gates (50 seeds, exit 0, 0 failures each): dungeon, village, forest, cave, tavern
+gates: TYPE tsc 53 (baseline), 0 owned; A1 exit 0
+failures: []
+notes: no Red test or fixture edited; no pinned element moved (tavern exit cell stays (2,-2); the exit is marked by a portal frame at the wall gap); decision for review: portal is kind floor in footprints.json
+END_MEASURE_AGENT_RESULT

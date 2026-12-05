@@ -1,0 +1,83 @@
+{
+  "viewport": "390x844",
+  "name": "missing-seed",
+  "url": "http://127.0.0.1:5199/hamlet.html?map=seeded/labyrinth-1",
+  "initialStatus": "",
+  "state": {
+    "status": "Seeded map labyrinth-1 is missing.",
+    "seeded": {
+      "status": "missing-seed",
+      "slug": "labyrinth",
+      "seed": 1
+    },
+    "missing": [],
+    "instanced": {
+      "staticPieces": 2,
+      "separatePieces": 0,
+      "instancedMeshes": 12,
+      "looks": 2
+    },
+    "stats": {
+      "calls": 24,
+      "triangles": 11376,
+      "pixelRatio": 1,
+      "shadowMap": 4096
+    },
+    "scrollWidth": 390,
+    "width": 390,
+    "statusRect": {
+      "x": 12,
+      "y": 74.78125,
+      "width": 172.421875,
+      "height": 51.1875,
+      "top": 74.78125,
+      "right": 184.421875,
+      "bottom": 125.96875,
+      "left": 12
+    },
+    "buttons": [
+      {
+        "text": "Map",
+        "rect": {
+          "x": 196.421875,
+          "y": 12,
+          "width": 55.171875,
+          "height": 29.59375,
+          "top": 12,
+          "right": 251.59375,
+          "bottom": 41.59375,
+          "left": 196.421875
+        }
+      },
+      {
+        "text": "Top",
+        "rect": {
+          "x": 257.59375,
+          "y": 12,
+          "width": 49.890625,
+          "height": 29.59375,
+          "top": 12,
+          "right": 307.484375,
+          "bottom": 41.59375,
+          "left": 257.59375
+        }
+      },
+      {
+        "text": "South",
+        "rect": {
+          "x": 313.484375,
+          "y": 12,
+          "width": 64.515625,
+          "height": 29.59375,
+          "top": 12,
+          "right": 378,
+          "bottom": 41.59375,
+          "left": 313.484375
+        }
+      }
+    ]
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedResponses": []
+}

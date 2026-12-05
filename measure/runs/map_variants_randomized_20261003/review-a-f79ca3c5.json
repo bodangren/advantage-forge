@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "23c52f91a6b0486532494e215d478f09b1abecaf",
+  "audited_head_sha": "f79ca3c546a52ab2e996402d8f4d7e6b43969c98",
+  "status": "pass",
+  "summary": "The final overlap fix passes. Exactly the 14 approved assets are decor, and all furniture remains prop. Independent checks of 260 layouts confirm D-R10e, the portal-wall exception, fixed placements, and stool-table clearance. All 6,125 movement pairs pass. All 299 map tests pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F20 [Nit] review-a: tests/maps/footprints-schema.test.ts:90-99 requires the listed decor assets to have kind decor, but does not assert exact set equality. A future extra decor classification could bypass the pin. The independent audit verifies exact equality at this HEAD and all furniture remains prop. Record exact-set test coverage as debt; no new fix round.",
+    "F21 [Nit] review-a: scripts/lib/seeded-map.mjs:75-81 does not explicitly apply the portal-wall R10 exception in Layout.fits, while map-seed.mjs:134-140 applies it in checkRules. The final generation gate enforces the exception, and the portal and maze walls are fixed placements. All 52 independent dungeon scans have positive clearance under the portal-wall rule. The fit/checker predicate parity is debt, not a current product failure."
+  ],
+  "evidence": [
+    "HEAD equals f79ca3c546a52ab2e996402d8f4d7e6b43969c98 before and after all checks. The exact phase diff is 89206a7f..f79ca3c5, 67 files. The final remediation delta from 23c52f91 contains 32 files, including fixtures, the rules and schemas, regenerated maps and track records. The Red correction changes a test and plan only. Tracked status is clean.",
+    "D-R10d decor list is honest: the footprint table contains exactly the 14 assets from tests/maps/decor-list.ts, with no extra entries. The builder lists the same 14 names. Tables, round tables, stools, chairs, benches, barrels, crates, sacks, counters, shelves, trees, portal and portal-frame remain prop. Asset descriptions identify small scatter or attached dressing. Torch is the tallest listed free-standing decor at 1.59 m, while torch-sconce is described as wall-mounted. The approved list explicitly includes both. No decor footprint covers a path cell in any of the 260 independent layouts. No blocking furniture is hidden as decor.",
+    "D-R10e: map-seed.mjs:129-145 compares every prop-prop pair of any size using 0.85 times the sum of scaled radii. Floors, decor and ordinary wall contact are excluded. The portal-wall pair remains included. A direct two-stool fixture at 0.20 m returns overlap. A portal at a stone-wall centre returns both in-wall and overlap. All 18 overlap-rule tests and five portal-solid tests pass.",
+    "Direct decor fixtures prove R7 ignores an approved torch at a path centre, and R1 and R3 still report a floating torch inside a wall. The engine places decor with a path reserve and maintains R3 wall contact checks. The Red correction changes the torch fixture to decor and moves the R7 boundary test to a barrel at 0.39 and 0.41 m against radius 0.4. The existing checker suite still passes all 41 cases. The correction preserves the intended R1/R3/R5/R7 assertions.",
+    "Independent geometry scan of all five types, seeds 0, 1-50 and UINT32_MAX (260 layouts), compares all prop-prop pairs and portal-wall pairs without a size threshold. Every corresponding gap is nonnegative. Minimum R10 excess clearance by type: dungeon 0.00001765 m, village 0.00020872 m, forest 0.00043931 m, cave 0.00019469 m, tavern 0.00078498 m. This scan is independent of the checker verdict and includes the portal-wall exception that the generic test helper omits.",
+    "F17 is superseded and closed: D-R10e removes the size threshold entirely for prop-prop pairs, so the former base-or-scaled radius inconsistency no longer exists. The old F16, F18 and F19 remain nonblocking debt. F20 and F21 are new test/architecture debt only, with no current player-visible wrong result.",
+    "F3 remains closed. Independent same-asset maximum matching with distance strictly below 1 m checks every one of the 1,225 seed pairs for each type, 6,125 pairs total. Both-side minima: dungeon 0.65625 (18,39), village 0.7142857 (11,13), forest 0.3225806 (19,32), cave 0.5833333 (20,41), tavern 0.300 (1,30). All exceed 0.25. The minima match Green, including forest 0.323 and tavern 0.300.",
+    "Committed review pair movement fractions (1,2), (1,3), (2,3), equal on both sides: dungeon 0.875/0.906/0.875, village 0.821/0.857/0.893, forest 0.516/0.516/0.677, cave 0.875/0.917/0.667, tavern 0.500/0.500/0.650. Every committed pair passes. The both-side T1 formula and its threshold, jitter, deletion and reorder controls are unchanged.",
+    "C-F10 remains closed. Independent stool-table full-summed-radius scan over all 52 tavern layouts finds a positive minimum gap of 0.00111026 m. Every tavern layout retains twenty distinct integer stool spots and zero bottles or mugs. The four tavern-dressing tests pass.",
+    "All 260 independently generated layouts pass current checkRules and fixedViolations. Loaded and generated results match for seeds 1-50, including all 15 committed seed pairs. Counts are dungeon 219, village 282, forest 205-207, cave 188 and tavern 82. Minimum wall exit clearances remain dungeon 1.236 m, village and forest no walls, cave 0.601 m, tavern 2 m. The additional entrance hedges are opened on the correct +Z edge; fixed pins and portal route remain valid.",
+    "The five current CLI reports each record 50 requested and checked seeds, exact range 1-50, skipped [] and failures []. This matches Green. The independent in-memory scan verifies the report claims and does not overwrite the reports.",
+    "All 23 map unit files pass in separate one-file heavy-run calls: overlap-rule 18, footprints-schema 7, portal-solid 5, check-map-seeds 41, tavern-dressing 4, tavern-seed 17, dungeon-seed 19, village/forest/cave-seed 17 each, exit-clearance 7, labyrinth-entrance 2, seeded-engine 5, sidecar-isolation 6, seeded-cli 3, cave-pool 50, map-seed 14, move-fixed 12, instanced-variant 8, place-variant 18, portrait-mask 1, rock-wall-variant 3, seeded-route 8. Total 299, matching Red correction and Green. No full suite ran.",
+    "Independent tsc reports 53 baseline error headers and zero owned. Authored guard A1 and git diff --check exit 0. The metadata escalation has a nonempty reason and rounds 5. The plan records the C-F11 late finding, D-R10c/d/e decisions, round 5 Red evidence and the correction. The plan and logs agree on the final gate results.",
+    "No new player-visible wrong result was established in the final audit. The implemented geometry and approved decor classification pass the specified checks. Phase 4 remains responsible for visual review, which this audit does not claim to have performed. No framework orchestration script, registry or framework contract test changed. No graph database exists; MJS source and the direct caller scan establish the dependency scope. build-graph checkpoint: no-report-warranted.",
+    "The requested role gate returns PASS: review-a gate passed. HEAD remains f79ca3c546a52ab2e996402d8f4d7e6b43969c98 after the gate, with clean tracked status."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --stat 23c52f91..f79ca3c5; git diff --stat 89206a7f..f79ca3c5; git diff 23c52f91..f79ca3c5 -- scripts tests/maps measure/tracks/map_variants_randomized_20261003",
+    "python3 -c: read footprint kinds and exact decor asset list; rg asset descriptions and kind consumers; read five check reports",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c: timeout -k 30 600 node --input-type=module -e (260 layout checks, independent all-pair movement and R10 geometry, 52 tavern clearances, decor-path coverage and direct R1/R3/R7/R10 fixtures)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run <file> --exclude \\\"**/*.browser.test.ts\\\" --maxWorkers=1\" (23 separate file runs, counts in evidence)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\"",
+    "git diff --check 89206a7f..f79ca3c5; git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs assets/rock-wall.ts",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/forge-worktrees/map-variants --role review-a --track map_variants_randomized_20261003 --phase \"Phase 3: Map types\" --baseline 89206a7f7df63287676d1b9353d25a3610d8c076 --result-file measure/runs/map_variants_randomized_20261003/review-a-f79ca3c5.json --log-file measure/runs/map_variants_randomized_20261003/review-a-f79ca3c5.log"
+  ],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-f79ca3c5.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-f79ca3c5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 260 independent layout checks have nonnegative R10 gaps and all 6,125 movement pairs meet the threshold."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The updated overlap pins catch the old tiny-prop collision, while exact decor-set and fit/checker exception coverage remain debt."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The final remediation implements the approved decor list, revised R10 decision, regeneration, and fixture correction."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Twenty-three independent unit runs and 6,125 pair comparisons corroborate the Green counts and minima."}
+  ]
+}

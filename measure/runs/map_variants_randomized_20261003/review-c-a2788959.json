@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "a278895916fa823c6f021fdd2e7285628682ff56",
+  "audited_head_sha": "a278895916fa823c6f021fdd2e7285628682ff56",
+  "status": "pass",
+  "contract_applicability": "applicable",
+  "summary": "F1 to F3 are closed. The returned seed is actionable, seeded side paths match D18, and both rejection readers validate the complete table. Two earlier nonblocking interaction improvements remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Major] review-c: scripts/map-review-page.mjs:197-200,234 still gives no instructions for the download, CLI and rebuild sequence. The CLI at line 73 prints the rejected id but not the saved path or next command. The new reconciliation at lines 206-210 clears unapplied local reject marks on reload, so an explicit pending-rejection message would also explain that behavior.",
+    "F5 [Major] review-c: scripts/map-review-page.mjs:215,228-234 still rebuilds the complete grid on each decision and does not expose the selected decision as a pressed state. Native buttons support keyboard activation, but focus is not restored after a decision. Preserve focus or move it to the next visible card."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches a278895916fa823c6f021fdd2e7285628682ff56 before and after inspection. The role started at this HEAD.",
+    "The exact phase diff retains the review page builder, CLI checker integration and fixtures. Review C remains applicable per test-strategy.md:344.",
+    "F1 closed: scripts/map-review-page.mjs:146-148,202-210 filters the persisted rejection and clears a visible seed's stale local reject mark on load. The immediate repeat guard remains at line 234. tests/maps/map-review.browser.test.ts:326-365 pins the replacement flow, returned card and new download.",
+    "F2 closed: scripts/map-review-page.mjs:151-157 copies 3q, top and side PNGs. Lines 224-226 use -side.png and a side-view label for seeded cards, while authored cards retain .jpg and mockup. tests/maps/map-review.browser.test.ts:240-265 pins the path and label. plan.md:712-714,754-757 now uses the three D18 PNG paths.",
+    "F3 closed: scripts/map-review-page.mjs:36,39-59 validates all entries as a known slug and numeric uint32, before any write at lines 69-72. scripts/lib/map-seed.mjs:195-207 applies the same rule, and scripts/check-map-seeds.mjs:74-80,121-126 reports invalid entries with exit 2. tests/maps/review-reject.test.ts:348-404 covers all three consumers. This also closes Phase 2 F6.",
+    "F7 closed: scripts/map-review-page.mjs:116-143 reports missing and malformed cards.json, validates the cards, and copies the listed images at lines 149-157. tests/maps/review-reject.test.ts:405 onward pins missing or malformed input; the browser subset test at line 267 covers image copying.",
+    "The CLI usage at scripts/map-review-page.mjs:24-32 names both commands, the five slugs and the uint32 range. Error messages name the entry or file. Lines 219-231 retain the Seed N, Accept and Reject seed labels; the new DOM construction preserves the old authored card labels.",
+    "Plan.md:699-717 records both outstanding render and real-page tasks as deferred:advantage-pr, pending the desktop login and PM handoff. The 45 shots and real page remain a closeout gate. Their absence is not a finding in this review; the earlier F6 placeholder concern is not carried forward.",
+    "Phase 3 F5, F9 and F12 remain explicit closeout shot items at plan.md:750-753. No render judgment is claimed.",
+    "plan.md:770-817 records the failing Red pins and Green results: 325 passing map tests, eleven passing browser tests, five successful 50-seed checks and zero owned type errors. green-p4-fix1.log confirms these results at 76df5a87; the audited HEAD adds only the desktop wait record. This role ran no tests, browser or renders.",
+    "The supplied role gate reports PASS. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status 166a8924b3c4585fedcf50e69c334b45cdf5491a..HEAD",
+    "git diff --name-status cd9e03dd3b5fa38d1572625aad662de3272619f3..HEAD",
+    "git log -5 --oneline",
+    "Read line-numbered page builder, checker, validateRejected, test pins, plan wait records and green-p4-fix1.log.",
+    "measure_interphase_checks.py role-gate --role review-c (PASS); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-a2788959.json", "measure/runs/map_variants_randomized_20261003/review-c-a2788959.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "map-review-page.mjs:202-210,224-226 and map-seed.mjs:195-207 close F1 to F3."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/maps/map-review.browser.test.ts:326-365 pins the complete returned-card workflow, and the CLI tests cover all three rejection consumers."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff changes the related builder, checker, validation declarations, fixtures, tests and plan records only."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-p4-fix1.log records 325 unit and eleven browser passes, with the real-shot proof explicitly deferred."}
+  ]
+}

@@ -1,0 +1,35 @@
+final red-p3: Phase 3 mid-red complete, HEAD be83bd995c6abc73ecf7948010d1f774bd56f32d
+MEASURE_AGENT_RESULT
+status: pass
+role: mid-red
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+baseline_sha: 89206a7f7df63287676d1b9353d25a3610d8c076
+role_base_sha: 89206a7f7df63287676d1b9353d25a3610d8c076
+head_sha: be83bd995c6abc73ecf7948010d1f774bd56f32d
+commits:
+- afb2a6ea test(map-variants): dungeon seed contract Red
+- dc7b8d1e test(map-variants): village seed contract Red
+- 43562b03 test(map-variants): forest seed contract Red
+- 4edbf5a0 test(map-variants): cave seed contract Red
+- 38723706 test(map-variants): tavern seed contract Red
+- be83bd99 test(map-variants): Phase 3 Red evidence (plan.md only)
+tests:
+- tests/maps/dungeon-seed.test.ts
+- tests/maps/village-seed.test.ts
+- tests/maps/forest-seed.test.ts
+- tests/maps/cave-seed.test.ts
+- tests/maps/tavern-seed.test.ts
+files:
+- measure/tracks/map_variants_randomized_20261003/plan.md (five Red tasks [x] with sha + evidence)
+per-file table (UNIT gate, heavy-run, --maxWorkers=1):
+- tests/maps/dungeon-seed.test.ts: exit 1, 0 passed / 0 collected, fails at unresolved import of scripts/design-labyrinth-seeded.mjs
+- tests/maps/village-seed.test.ts: exit 1, 0 passed / 0 collected, fails at unresolved import of scripts/design-village-seeded.mjs
+- tests/maps/forest-seed.test.ts: exit 1, 0 passed / 0 collected, fails at unresolved import of scripts/design-grove-seeded.mjs
+- tests/maps/cave-seed.test.ts: exit 1, 0 passed / 0 collected, fails at unresolved import of scripts/design-cave-seeded.mjs
+- tests/maps/tavern-seed.test.ts: exit 1, 0 passed / 0 collected, fails at unresolved import of scripts/design-tavern-seeded.mjs
+tsc: 73 error headers total (53 pre-existing baseline in untouched files, 20 owned Red-state TS2307: one missing generator plus three committed seed files per type)
+failures: []
+notes: no src/scripts/scenes/assets edits; five Green tasks stay [ ] (first flipped to [~] in the working tree only for the gate, then restored); unrelated work preserved
+gate: role-gate mid-red run at HEAD be83bd99 with RED_TEST_COMMAND = dungeon-seed UNIT alone (exit 1)
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,45 @@
+Review A (correctness, architecture, callers, test meaning) at HEAD 9a48880b.
+Phase base cd9e03dd. Audited diff cd9e03dd..9a48880b, with focus on the changes after
+f690cee1: 7572ec41 (the sign-bounds test), 3e75ce15 (tavern in ROOMS), 3d2416ce (9
+re-rendered tavern shots), 16dc231b and 9a48880b (plan and managed facts).
+
+What changed. One line of product code: src/scene/sign-language.ts:15 adds 'tavern' to
+ROOMS. The tavern is a room, so the room branch runs for sceneName 'tavern'. A seeded
+tavern keeps its plaster-wall-door and portal-frame, so withSignLanguage adds nothing and
+the out-of-bounds signpost at [0, 0, 6] is gone. The authored tavern loses the signpost
+and the obelisk at [-4, 0, -4] and gains the room banner at [-3, 0, -3.4]. That removal
+is correct: both old pieces were wrong for an interior. The banner is the defect: it
+stands directly in front of the fireplace at (-3, -3.92), covers the firebox, and no test
+covers the authored tavern composition. The plan calls this "next to the hearth, with no
+overlap"; the check shot shows the banner over the hearth.
+
+New test. tests/maps/seeded-sign-bounds.test.ts adds five bounds rows and three guards.
+The pre-fix code pushes a signpost at z=6 for every tavern seed; tavern bounds maxZ=4
+(scenes/maps-seeded/tavern-1.json), so both tavern rows fail before 3e75ce15. The Red log
+records "2 failed | 6 passed", and 8 of 8 pass at HEAD. The test is not vacuous on the
+product question, because the no-signpost row is the pin that failed. The bounds rows for
+village and tavern are empty today (no piece is added), and cave and labyrinth do add
+pieces. No bare-digit count is used (A3). No missing-deliverable check exists (A4): the
+rows read the committed sidecars and fail at import if a file is absent.
+
+Claims. tests/maps 25 files, 333 tests: verified. The six scene sign files, 64 tests:
+verified. A1 exit 0: verified. 45 seeded PNG headers and the 15 seeded cards: verified.
+Browser 11 of 11 and tsc 53/0: not re-run this round; the page script and types did not
+change after f690cee1.
+
+Findings: one new Major (the authored tavern banner), three carried findings (F7 Major,
+F9 and F10 Nits), and one new Nit (the main.ts guard checks the call text only). None
+blocks the phase deliverable.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: 9a48880ba2aaa704ec26270814bbb9b7efbd771e (audited HEAD); audit diff cd9e03dd..9a48880b; fix round 2 7572ec41, 3e75ce15, 3d2416ce, 16dc231b, 9a48880b
+tests_run: HEAVY_MIN_AVAIL_MB=1500 heavy-run vitest run tests/maps --exclude "**/*.browser.test.ts" --maxWorkers=1 -> exit 0, 25 files, 333 tests; heavy-run vitest run tests/sign-language.test.ts tests/quest-world-hub.test.ts tests/maps/place-variant.test.ts tests/maps/tavern-seed.test.ts tests/maps/footprints-schema.test.ts tests/maps/move-fixed.test.ts --maxWorkers=1 -> exit 0, 6 files, 64 tests; heavy-run vitest run tests/maps/seeded-sign-bounds.test.ts --maxWorkers=1 -> exit 0, 8 of 8; git diff --exit-code ae22b8e9 on the five authored maps, three design scripts, and assets/rock-wall.ts -> exit 0; git diff --check cd9e03dd..9a48880b -> exit 0
+files_changed: measure/runs/map_variants_randomized_20261003/review-a-9a48880b.json; measure/runs/map_variants_randomized_20261003/review-a-9a48880b.log
+plan_updates: none (audit only)
+known_failures: none blocking. Nonblocking: the authored tavern banner covers the fireplace; F7 repeated-reject rewrite; F9 stale spec D8/D12 wording; F10 the plan names an absent shots-p4 directory; F12 the main.ts guard checks the call text only.
+handoff: HEAD stayed 9a48880b at entry and after the tests; the tracked tree is clean. The seeded tavern fix is correct and its re-rendered shots match the new code (no signpost in seeded-tavern-1-3q.png). The authored tavern side effect needs an owner decision before closeout: put the banner elsewhere (or treat fireplace as a landmark) or accept the hearth occlusion. Consider a one-line landmark change in a fix round 3, plus the F7 no-op write, before the closeout steward archives the track.
+END_MEASURE_AGENT_RESULT

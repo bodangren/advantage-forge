@@ -1,0 +1,19 @@
+HEAD matches b40680ecdad9627e0aa354323f4d65c6d91bb4ae before and after inspection.
+Read all fifteen regenerated placement lists and sidecars. No tests or renders ran.
+F1 original cited examples fixed: village-3 minimum cottage separation 3.18 m, tavern-3 minimum full-size round-table separation 1.78 m.
+F2, F3, F4, F6, F7 closed. F5 partially fixed: drink vessels stay near the bar but remain on the floor.
+F8 [Blocker] tavern-1.ts:47-48 contains new intersecting square tables. The approved R10 threshold excludes this asset.
+F9 [Major] the rune-lit portal frame marks the exit but contrasts with the tavern room; verify in Phase 4.
+Role gate: FAIL (audit verdict fail; F8). HEAD after gate matches b40680ecdad9627e0aa354323f4d65c6d91bb4ae.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 3: Map types
+commits: none
+tests_run: none (static re-review only, as assigned)
+files_changed: measure/runs/map_variants_randomized_20261003/review-c-b40680ec.json and .log
+plan_updates: none
+known_failures: F8 newly intersecting square tables; F5 and F9 nonblocking look issues
+handoff: Green owns F8, a defect in the regenerated product. F5 and F9 can be handled as nonblocking Phase 4 look-review items.
+END_MEASURE_AGENT_RESULT

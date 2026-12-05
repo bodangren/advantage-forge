@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 3: Map types",
+  "baseline_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "phase_base_sha": "89206a7f7df63287676d1b9353d25a3610d8c076",
+  "role_base_sha": "1f8be5998e52ba30f12ea053b6b13ff6e40c7e16",
+  "audited_head_sha": "1f8be5998e52ba30f12ea053b6b13ff6e40c7e16",
+  "status": "fail",
+  "contract_applicability": "applicable",
+  "summary": "The new stools give the taverns more layout variation. However, two regenerated seeds place a stool through the fixed hearth table. This is a wrong result in delivered map data.",
+  "blocking_findings": [
+    "F10 [Blocker] review-c: scenes/maps-seeded/tavern-1.ts:41,71 and tavern-3.ts:41,76 place a full-size stool at (-3,-2), only 0.30 m from the center of the scaled hearth round table at (-3,-1.7). Its tabletop radius is 0.315 m and its top is at y=0.36 (assets/round-table.ts:26,50). The stool seat is at y=0.385 to 0.45, and its three legs pass through the tabletop height (assets/stool.ts:23-39,100-116). One stool leg necessarily crosses the tabletop inside its radius. scripts/design-tavern-seeded.mjs:69-75 accepts this point because the small stool is exempt from R10 and the generic fit only requires half the sum of radii (scripts/lib/seeded-map.mjs:78-87). This is visible intersecting furniture, not a preference about aisle width. The authorized final round has ended; escalate the remaining result to the orchestrator rather than start another fix round."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] review-c: Phase 4 look item only. The tavern now has no bottles or mugs, which fixes the incorrect floor dressing. Its tables and bar remain empty (scenes/maps-seeded/tavern-1.ts:39-48,49-87). Review the room's ambience in the Phase 4 shots; do not add unsupported tabletop pieces.",
+    "F9 [Major] review-c: Phase 4 look item only. The 2.4 m rune-lit dungeon gate at scripts/design-tavern-seeded.mjs:41 remains a recognizable exit but contrasts with the 1.5 m plaster wall kit (assets/portal-frame.ts:4-19; assets/plaster-wall.ts:7-9). Check its scale and style in the shots."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 1f8be5998e52ba30f12ea053b6b13ff6e40c7e16 before and after inspection. The role started at this HEAD.",
+    "The delta from 2dafa701 changes only the tavern generator, three tavern map files, five test files, and two track records. The prior contracts remain applicable.",
+    "Each of the three taverns still contains its fireplace, bar, seven tables, six chairs, two benches, 20 unique whole-metre stools and storage props. All three retain zero bottles and mugs.",
+    "The read-only stool comparison finds three, two and two grid stools near the bar in seeds 1, 2 and 3 respectively. Other stools are placed around tables. No stool center is inside a wall or the hearth footprint.",
+    "The counter radius gives a conservative false overlap for stools at (3,-1) in seeds 1 and 2. The actual counter depth is 0.55 m (assets/counter.ts:8), so its front and the stool seat have clearance at a center distance of 0.60 m.",
+    "F10 is a stronger geometric result: at the scaled table mid-height y=0.339, the stool leg axes are approximately 0.111 m from the stool center. One of the three equally spaced legs points within 60 degrees of the table center. Its axis is at most 0.263 m from the table center, inside the 0.315 m disc, even before considering leg thickness.",
+    "The earlier F8 square-table positions remain unchanged and separated at tavern-1.ts:47-48. The other map types and their sidecars have no delta.",
+    "plan.md:550-556 and green-p3-fix3.log record 290 passing map tests, five successful 50-seed checks and the committed tavern movement fractions of 60, 55 and 70 percent. The R10 exemption for small stools means these checks do not exclude F10.",
+    "Round 4: F10 names a new placement in files delivered by this phase and a concrete intersecting result. Under the round limit, do not route another automatic fix round. This role ran no tests or renders.",
+    "The supplied role gate reports FAIL on the audit verdict and F10. The subsequent git rev-parse HEAD matches the audited commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after inspection; matches)",
+    "git diff --name-status 2dafa701c799955e737fce3384edd9b6498dd15f..HEAD",
+    "git diff 2dafa701c799955e737fce3384edd9b6498dd15f..HEAD -- scripts/design-tavern-seeded.mjs",
+    "Read tavern-1.ts through tavern-3.ts, stool and table asset dimensions, plan.md and green-p3-fix3.log.",
+    "python3 -B read-only comparison of all 60 stool centers with table, counter, wall and hearth footprint centers.",
+    "measure_interphase_checks.py role-gate --role review-c (FAIL: audit status must be pass, got 'fail'; F10); git rev-parse HEAD (matches)."
+  ],
+  "changed_files": ["measure/runs/map_variants_randomized_20261003/review-c-1f8be599.json", "measure/runs/map_variants_randomized_20261003/review-c-1f8be599.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Tavern-1.ts:41,71 and tavern-3.ts:41,76 place stools through the scaled hearth table."},
+    {"axis": "test_meaning", "score": 4, "evidence": "green-p3-fix3.log records the corrected movement metric and 290 passing tests, but the small-stool geometry is outside R10."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta limits product changes to the tavern generator and three seed maps."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The committed coordinates and the stool leg and table disc dimensions establish the collision without a render."}
+  ]
+}

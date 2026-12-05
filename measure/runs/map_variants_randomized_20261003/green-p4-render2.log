@@ -1,0 +1,90 @@
+partial green-p4-render2: started
+phase_base_sha: cd9e03dd3b5fa38d1572625aad662de3272619f3
+role_base_sha: a278895916fa823c6f021fdd2e7285628682ff56
+head_sha: a278895916fa823c6f021fdd2e7285628682ff56
+
+WebGL probe (once): PASS
+- The reboot alone did not fix it: headless Chromium still failed with
+  "Could not create a WebGL context, VENDOR = 0x1002, DEVICE = 0x6779,
+  ErrorMessage = BindToCurrentSequence failed." (AMD Caicos, /dev/dri/renderD128 present).
+  Flags tried: shoot-map flags, plain, --disable-gpu, --use-gl=swiftshader,
+  --use-angle=swiftshader-webgl, --disable-gpu-compositing, channel chrome, channel chromium.
+- The cause is that the job had no desktop session: with DISPLAY=:0 and
+  XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.2YV1Z3 (the Xwayland cookie of the
+  restored desktop session) the same headless Chromium creates a context:
+  renderer "ANGLE (Mesa, AMD CAICOS, OpenGL 4.6)".
+- Page probe on map=seeded/labyrinth-1&clean&az=0&el=88&dist=36 through the dev server
+  on port 5199: server ready, webgl ok, window.__hamletReady true, status "220 pieces.",
+  0 console errors. Probe shot: bench/runs/green-p4/probe-seeded-labyrinth-1.png.
+- The tracked scripts/shoot-map.mjs runs unchanged. Only the environment changes:
+  DISPLAY, XAUTHORITY. Helper: bench/runs/green-p4/shoot-slug.sh (dev server and client
+  in one heavy-run job). The helper folder is git-ignored (bench/runs/).
+
+Assets: all 74 assets the 15 seeded scenes place have a GLB in this worktree's out/.
+No asset was missing; the 53 copies from the main checkout out/ are still in place.
+
+Render: 45 shots, 10 heavy-run jobs (one command per slug, split into a chunk of 6 shots
+and a chunk of 3), each `timeout -k 30 600 bash bench/runs/green-p4/shoot-slug.sh ...`.
+Every chunk exited 0. Each shot printed its piece count:
+  labyrinth 220, village 282, grove 207-208, cave 190, tavern 83.
+Views per D23: top az=0&el=88&dist=36, 3q az=32&el=50&dist=46, side az=90&el=10&dist=40.
+Shot list (docs/map-mockups/), all present and all over 10 KB (95 KB to 1.59 MB):
+  seeded-labyrinth-1-top.png, seeded-labyrinth-1-3q.png, seeded-labyrinth-1-side.png,
+  seeded-labyrinth-2-top.png, seeded-labyrinth-2-3q.png, seeded-labyrinth-2-side.png,
+  seeded-labyrinth-3-top.png, seeded-labyrinth-3-3q.png, seeded-labyrinth-3-side.png,
+  seeded-village-1-top.png, seeded-village-1-3q.png, seeded-village-1-side.png,
+  seeded-village-2-top.png, seeded-village-2-3q.png, seeded-village-2-side.png,
+  seeded-village-3-top.png, seeded-village-3-3q.png, seeded-village-3-side.png,
+  seeded-grove-1-top.png, seeded-grove-1-3q.png, seeded-grove-1-side.png,
+  seeded-grove-2-top.png, seeded-grove-2-3q.png, seeded-grove-2-side.png,
+  seeded-grove-3-top.png, seeded-grove-3-3q.png, seeded-grove-3-side.png,
+  seeded-cave-1-top.png, seeded-cave-1-3q.png, seeded-cave-1-side.png,
+  seeded-cave-2-top.png, seeded-cave-2-3q.png, seeded-cave-2-side.png,
+  seeded-cave-3-top.png, seeded-cave-3-3q.png, seeded-cave-3-side.png,
+  seeded-tavern-1-top.png, seeded-tavern-1-3q.png, seeded-tavern-1-side.png,
+  seeded-tavern-2-top.png, seeded-tavern-2-3q.png, seeded-tavern-2-side.png,
+  seeded-tavern-3-top.png, seeded-tavern-3-3q.png, seeded-tavern-3-side.png
+
+Page: `node scripts/map-review-page.mjs` (no --maps) exit 0, "109 maps ->
+docs/map-review.html" (94 authored cards, 15 seeded cards). All 45 seeded image paths
+the page names exist on disk. The 94 authored cards keep their .jpg mockup.
+
+Gates:
+  unit   timeout -k 30 300 node_modules/.bin/vitest run tests/maps --exclude
+         "**/*.browser.test.ts" --maxWorkers=1  -> exit 0, 24 files, 325 tests
+  browser timeout -k 10 300 node_modules/.bin/vitest run --config
+         vitest.browser.config.ts tests/maps/map-review.browser.test.ts --maxWorkers=1
+         -> exit 0, 1 file, 11 of 11
+  A1     git diff --exit-code ae22b8e9 -- scenes/maps/labyrinth.ts scenes/village.ts
+         scenes/maps/grove.ts scenes/maps/cave.ts scenes/tavern-interior.ts
+         scripts/design-labyrinth.mjs scripts/design-grove.mjs scripts/design-cave.mjs
+         assets/rock-wall.ts -> exit 0
+  doctor ./measure/doctor.sh -> 2 errors, both known (see the plan evidence)
+
+Look, one 3q shot per slug:
+  labyrinth seed 1: hedge maze, stone floor, the blue portal focus, chests, torches, two
+    entrance arches at the near edge. Reads correct.
+  village seed 1: river, farmhouse, cottages, market stalls, well, farm field, path.
+    Reads correct.
+  grove seed 1: the old oak, gravestones, the rune-lit crystal shrine, blue crystals,
+    mushrooms, a cart. Reads correct.
+  cave seed 1: rock walls, a pool, torch sconces, stalagmites, a chest, a banner, moss.
+    Reads correct.
+  tavern seed 1: F5 holds, the tables are bare. F9 holds, the rune-lit portal frame stands
+    past the last floor tile at the end of the north wall, so it reads as a free standing
+    arch beside the floor edge. F12 shows no broken contact.
+
+Cleanup: no dev server, browser, or test process remains, and port 5199 is free.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: map_variants_randomized_20261003
+phase: Phase 4: Review and close
+commits: 0abb1109 (the 45 seeded shots and the rebuilt docs/map-review.html), d693c0ba (plan.md alone: both render tasks [x] with the sha and the evidence), f690cee1 (the regenerated measure/generated/status.md)
+tests_run: unit gate `vitest run tests/maps --exclude "**/*.browser.test.ts" --maxWorkers=1` exit 0, 24 files, 325 tests; browser gate `vitest run --config vitest.browser.config.ts tests/maps/map-review.browser.test.ts --maxWorkers=1` exit 0, 11 of 11; A1 guard `git diff --exit-code ae22b8e9` on the five authored maps, the three authored design scripts, and assets/rock-wall.ts exit 0; render gate 10 heavy-run jobs, 45 of 45 shots, every chunk exit 0; page build `node scripts/map-review-page.mjs` exit 0, 109 maps; every seeded PNG exists and is over 10 KB
+files_changed: docs/map-mockups/seeded-labyrinth-1-{top,3q,side}.png and the same three for seeds 2 and 3 of labyrinth, village, grove, cave, and tavern (45 new PNG files); docs/map-review.html (rebuilt); measure/tracks/map_variants_randomized_20261003/plan.md; measure/generated/status.md
+plan_updates: the two render tasks are now [x] (task line carries commit 0abb1109, the evidence carries the probe, the render record, the page build, the gates, and the look); the follow-up item 11 now points at commit 0abb1109; one [b] task was added for the closeout, with deferred:closeout-steward on its line, because the archive move, the tracks.md registry row, and the metadata status belong to the closeout steward; the plan already said "Daniel asked" and no "Daniebo" string exists in the track, so no name correction was needed
+known_failures: none. The doctor reports two known errors: the archive link measure/archive/chibi_sprouts_redesign_20261123/spec.md (broken local link, this worktree has no out/) and "in_progress track has no unchecked task", which clears when the closeout steward archives the track. The same error is recorded in measure/archive/game_2d_parity_20260928/plan.md and measure/archive/chibi_sprouts_cast_20261125/plan.md
+handoff: the immutable phase_base_sha is cd9e03dd3b5fa38d1572625aad662de3272619f3 and the role_base_sha is a278895916fa823c6f021fdd2e7285628682ff56; the final Green HEAD is f690cee116ca3225eed8500492bb52dfa51c39fc. Tasks flipped to [x]: the seed display and reject control task, and the closeout render task. Tasks flipped to [b]: one new closeout task, deferred:closeout-steward, because the archive move, the tracks.md registry row, and the metadata status are not the Green role's work. New files for the audit scope: 45 PNG files under docs/map-mockups/ named seeded-<slug>-<seed>-{top,3q,side}.png. The render needs a desktop session: run the tracked scripts/shoot-map.mjs with DISPLAY=:0 and XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.2YV1Z3, otherwise the page cannot create a WebGL context and the shot fails. The 45 shots were rendered on the branch map-variants; the merge to master brings them to the main checkout. The look items F5, F9, and F12 stay in the follow-up list.
+END_MEASURE_AGENT_RESULT

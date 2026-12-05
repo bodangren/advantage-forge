@@ -1,0 +1,1026 @@
+{
+  "viewport": "1280x800",
+  "checks": {},
+  "countText": "109 shown · 0 accepted · 0 rejected · 109 undecided",
+  "cardCount": 109,
+  "headersOverflow": {
+    "scrollWidth": 1280,
+    "innerWidth": 1280
+  },
+  "emptyState": {
+    "shownCount": 0,
+    "countText": "0 shown · 0 accepted · 0 rejected · 109 undecided",
+    "gridText": ""
+  },
+  "seededCards": [
+    {
+      "id": "seeded-labyrinth-1",
+      "meta": "Seed 1 · labyrinth",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-labyrinth-2",
+      "meta": "Seed 2 · labyrinth",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-labyrinth-3",
+      "meta": "Seed 3 · labyrinth",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-village-1",
+      "meta": "Seed 1 · village",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-village-2",
+      "meta": "Seed 2 · village",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-village-3",
+      "meta": "Seed 3 · village",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-grove-1",
+      "meta": "Seed 1 · grove",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-grove-2",
+      "meta": "Seed 2 · grove",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-grove-3",
+      "meta": "Seed 3 · grove",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-cave-1",
+      "meta": "Seed 1 · cave",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-cave-2",
+      "meta": "Seed 2 · cave",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-cave-3",
+      "meta": "Seed 3 · cave",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-tavern-1",
+      "meta": "Seed 1 · tavern",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-tavern-2",
+      "meta": "Seed 2 · tavern",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    },
+    {
+      "id": "seeded-tavern-3",
+      "meta": "Seed 3 · tavern",
+      "buttons": [
+        {
+          "text": "Accept",
+          "cls": "a"
+        },
+        {
+          "text": "Reject seed",
+          "cls": "r"
+        }
+      ],
+      "notePlaceholder": "Note"
+    }
+  ],
+  "seededImageLoad": [
+    {
+      "id": "seeded-labyrinth-1",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-labyrinth-1-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-labyrinth-1-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-labyrinth-1-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-labyrinth-2",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-labyrinth-2-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-labyrinth-2-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-labyrinth-2-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-labyrinth-3",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-labyrinth-3-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-labyrinth-3-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-labyrinth-3-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-village-1",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-village-1-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-village-1-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-village-1-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-village-2",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-village-2-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-village-2-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-village-2-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-village-3",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-village-3-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-village-3-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-village-3-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-grove-1",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-grove-1-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-grove-1-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-grove-1-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-grove-2",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-grove-2-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-grove-2-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-grove-2-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-grove-3",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-grove-3-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-grove-3-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-grove-3-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-cave-1",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-cave-1-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-cave-1-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-cave-1-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-cave-2",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-cave-2-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-cave-2-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-cave-2-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-cave-3",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-cave-3-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-cave-3-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-cave-3-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-tavern-1",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-tavern-1-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-tavern-1-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-tavern-1-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-tavern-2",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-tavern-2-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-tavern-2-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-tavern-2-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    },
+    {
+      "id": "seeded-tavern-3",
+      "imgs": [
+        {
+          "src": "map-mockups/seeded-tavern-3-3q.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-tavern-3-top.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        },
+        {
+          "src": "map-mockups/seeded-tavern-3-side.png",
+          "complete": true,
+          "naturalWidth": 1500,
+          "naturalHeight": 950
+        }
+      ]
+    }
+  ],
+  "seededImageHttp": [
+    {
+      "key": "seeded-labyrinth-1-3q.png",
+      "status": 200,
+      "contentLength": 631722
+    },
+    {
+      "key": "seeded-labyrinth-1-top.png",
+      "status": 200,
+      "contentLength": 1075070
+    },
+    {
+      "key": "seeded-labyrinth-1-side.png",
+      "status": 200,
+      "contentLength": 193857
+    },
+    {
+      "key": "seeded-labyrinth-2-3q.png",
+      "status": 200,
+      "contentLength": 635153
+    },
+    {
+      "key": "seeded-labyrinth-2-top.png",
+      "status": 200,
+      "contentLength": 1071264
+    },
+    {
+      "key": "seeded-labyrinth-2-side.png",
+      "status": 200,
+      "contentLength": 195416
+    },
+    {
+      "key": "seeded-labyrinth-3-3q.png",
+      "status": 200,
+      "contentLength": 633067
+    },
+    {
+      "key": "seeded-labyrinth-3-top.png",
+      "status": 200,
+      "contentLength": 1072009
+    },
+    {
+      "key": "seeded-labyrinth-3-side.png",
+      "status": 200,
+      "contentLength": 194238
+    },
+    {
+      "key": "seeded-village-1-3q.png",
+      "status": 200,
+      "contentLength": 1118556
+    },
+    {
+      "key": "seeded-village-1-top.png",
+      "status": 200,
+      "contentLength": 1592651
+    },
+    {
+      "key": "seeded-village-1-side.png",
+      "status": 200,
+      "contentLength": 597279
+    },
+    {
+      "key": "seeded-village-2-3q.png",
+      "status": 200,
+      "contentLength": 1132693
+    },
+    {
+      "key": "seeded-village-2-top.png",
+      "status": 200,
+      "contentLength": 1552175
+    },
+    {
+      "key": "seeded-village-2-side.png",
+      "status": 200,
+      "contentLength": 623594
+    },
+    {
+      "key": "seeded-village-3-3q.png",
+      "status": 200,
+      "contentLength": 1144747
+    },
+    {
+      "key": "seeded-village-3-top.png",
+      "status": 200,
+      "contentLength": 1544294
+    },
+    {
+      "key": "seeded-village-3-side.png",
+      "status": 200,
+      "contentLength": 631776
+    },
+    {
+      "key": "seeded-grove-1-3q.png",
+      "status": 200,
+      "contentLength": 668566
+    },
+    {
+      "key": "seeded-grove-1-top.png",
+      "status": 200,
+      "contentLength": 1195608
+    },
+    {
+      "key": "seeded-grove-1-side.png",
+      "status": 200,
+      "contentLength": 299935
+    },
+    {
+      "key": "seeded-grove-2-3q.png",
+      "status": 200,
+      "contentLength": 668747
+    },
+    {
+      "key": "seeded-grove-2-top.png",
+      "status": 200,
+      "contentLength": 1192529
+    },
+    {
+      "key": "seeded-grove-2-side.png",
+      "status": 200,
+      "contentLength": 318107
+    },
+    {
+      "key": "seeded-grove-3-3q.png",
+      "status": 200,
+      "contentLength": 657045
+    },
+    {
+      "key": "seeded-grove-3-top.png",
+      "status": 200,
+      "contentLength": 1176095
+    },
+    {
+      "key": "seeded-grove-3-side.png",
+      "status": 200,
+      "contentLength": 297867
+    },
+    {
+      "key": "seeded-cave-1-3q.png",
+      "status": 200,
+      "contentLength": 610183
+    },
+    {
+      "key": "seeded-cave-1-top.png",
+      "status": 200,
+      "contentLength": 1130698
+    },
+    {
+      "key": "seeded-cave-1-side.png",
+      "status": 200,
+      "contentLength": 191334
+    },
+    {
+      "key": "seeded-cave-2-3q.png",
+      "status": 200,
+      "contentLength": 605116
+    },
+    {
+      "key": "seeded-cave-2-top.png",
+      "status": 200,
+      "contentLength": 1142236
+    },
+    {
+      "key": "seeded-cave-2-side.png",
+      "status": 200,
+      "contentLength": 182304
+    },
+    {
+      "key": "seeded-cave-3-3q.png",
+      "status": 200,
+      "contentLength": 609671
+    },
+    {
+      "key": "seeded-cave-3-top.png",
+      "status": 200,
+      "contentLength": 1160148
+    },
+    {
+      "key": "seeded-cave-3-side.png",
+      "status": 200,
+      "contentLength": 183413
+    },
+    {
+      "key": "seeded-tavern-1-3q.png",
+      "status": 200,
+      "contentLength": 200265
+    },
+    {
+      "key": "seeded-tavern-1-top.png",
+      "status": 200,
+      "contentLength": 224808
+    },
+    {
+      "key": "seeded-tavern-1-side.png",
+      "status": 200,
+      "contentLength": 93865
+    },
+    {
+      "key": "seeded-tavern-2-3q.png",
+      "status": 200,
+      "contentLength": 199512
+    },
+    {
+      "key": "seeded-tavern-2-top.png",
+      "status": 200,
+      "contentLength": 222917
+    },
+    {
+      "key": "seeded-tavern-2-side.png",
+      "status": 200,
+      "contentLength": 93371
+    },
+    {
+      "key": "seeded-tavern-3-3q.png",
+      "status": 200,
+      "contentLength": 200873
+    },
+    {
+      "key": "seeded-tavern-3-top.png",
+      "status": 200,
+      "contentLength": 222721
+    },
+    {
+      "key": "seeded-tavern-3-side.png",
+      "status": 200,
+      "contentLength": 93434
+    }
+  ],
+  "tabStopsFromBody": [
+    {
+      "tag": "SELECT",
+      "id": "filter",
+      "cls": "",
+      "text": "All mapsUndecidedAcceptedRejectedReserve",
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "export",
+      "cls": "",
+      "text": "Export JSON",
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "copy",
+      "cls": "",
+      "text": "Copy TSV",
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "a",
+      "text": "Accept",
+      "placeholder": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "r",
+      "text": "Reject",
+      "placeholder": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "note",
+      "text": "",
+      "placeholder": "Note"
+    }
+  ],
+  "filterFocused": {
+    "tag": "SELECT",
+    "id": "filter",
+    "cls": "",
+    "text": "All mapsUndecidedAcceptedRejectedReserve",
+    "placeholder": null
+  },
+  "copyTsv": {
+    "copiedLength": 1,
+    "copiedLines": 109,
+    "firstLine": "abandoned-fort\t\t",
+    "lastLine": "seeded-tavern-3\t\t",
+    "clipboardReadPrefix": "abandoned-fort\t\t\nalchemy-lab\t\t\nancient-ruin\t\t\napothecary\t\t\narcane-sanctum\t\t\narchive\t\t\narena\t\t\narmory\t\t\nbakery\t\t\nbandit-camp\t\t\nbank\t\t\nbarracks\t\t\nbathhouse\t\t\nbeac"
+  },
+  "exportJson": {
+    "suggestedFilename": "map-review.json",
+    "rows": 109,
+    "seededRows": 15,
+    "sampleRow": {
+      "map": "seeded-cave-1",
+      "decision": "",
+      "note": "",
+      "agentRating": ""
+    }
+  },
+  "pointerAccept": {
+    "cls": "card accept",
+    "countText": "109 shown · 1 accepted · 0 rejected · 108 undecided"
+  },
+  "pointerAcceptToggleOff": {
+    "cls": "card "
+  },
+  "focusBeforeDecision": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "a",
+    "text": "Accept",
+    "placeholder": null
+  },
+  "keyboardAccept": {
+    "cls": "card accept",
+    "focusAfter": {
+      "tag": "BODY",
+      "id": "",
+      "cls": "",
+      "text": "\nMap review109 shown · 1 accepted · 0 re",
+      "placeholder": null
+    },
+    "focusLost": true
+  },
+  "noteTyped": {
+    "stored": {
+      "d": "accept",
+      "n": "cave 1 has a wide junction"
+    }
+  },
+  "pointerRejectSeed": {
+    "filename": "reject-cave-2.json",
+    "body": {
+      "slug": "cave",
+      "seed": 2
+    },
+    "cls": "card reject",
+    "countText": "109 shown · 1 accepted · 1 rejected · 107 undecided",
+    "secondClickDownloaded": false,
+    "storedAfterSecondClick": {
+      "d": "reject"
+    }
+  },
+  "keyboardRejectSeed": {
+    "filename": "reject-labyrinth-3.json",
+    "body": {
+      "slug": "labyrinth",
+      "seed": 3
+    },
+    "focusAfter": {
+      "tag": "BODY",
+      "id": "",
+      "cls": "",
+      "text": "\nMap review109 shown · 1 accepted · 2 re",
+      "placeholder": null
+    }
+  },
+  "afterReload": {
+    "storedSeeded": {
+      "seeded-cave-1": {
+        "d": "accept",
+        "n": "cave 1 has a wide junction"
+      },
+      "seeded-cave-2": {
+        "d": ""
+      },
+      "seeded-labyrinth-3": {
+        "d": ""
+      }
+    },
+    "countText": "109 shown · 1 accepted · 0 rejected · 108 undecided"
+  },
+  "exportJsonAfterDecisions": {
+    "rows": 109,
+    "sampleCave1": {
+      "map": "seeded-cave-1",
+      "decision": "accept",
+      "note": "cave 1 has a wide junction",
+      "agentRating": ""
+    },
+    "sampleCave2": {
+      "map": "seeded-cave-2",
+      "decision": "",
+      "note": "",
+      "agentRating": ""
+    },
+    "sampleLabyrinth3": {
+      "map": "seeded-labyrinth-3",
+      "decision": "",
+      "note": "",
+      "agentRating": ""
+    }
+  },
+  "filterCounts": {
+    "undecided": {
+      "cards": 108,
+      "countText": "108 shown · 1 accepted · 0 rejected · 108 undecided"
+    },
+    "accept": {
+      "cards": 1,
+      "countText": "1 shown · 1 accepted · 0 rejected · 108 undecided"
+    },
+    "reject": {
+      "cards": 0,
+      "countText": "0 shown · 1 accepted · 0 rejected · 108 undecided"
+    },
+    "all": {
+      "cards": 109,
+      "countText": "109 shown · 1 accepted · 0 rejected · 108 undecided"
+    }
+  },
+  "zoom": {
+    "zoomOpened": {
+      "display": "flex",
+      "src": "http://127.0.0.1:5199/docs/map-mockups/seeded-grove-1-3q.png",
+      "activeElement": {
+        "tag": "BODY",
+        "id": "",
+        "cls": "",
+        "text": "\nMap review109 shown · 1 accepted · 0 re",
+        "placeholder": null
+      }
+    },
+    "displayAfterEscape": "flex",
+    "displayAfterClick": "none"
+  },
+  "seededCardFocusables": [
+    "BUTTON.a",
+    "BUTTON.r",
+    "INPUT.note"
+  ],
+  "network": {
+    "requestCount": 746,
+    "nonLocalRequests": [],
+    "uniquePaths": 328,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  }
+}

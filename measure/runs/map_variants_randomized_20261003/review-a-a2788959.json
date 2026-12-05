@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "map_variants_randomized_20261003",
+  "phase": "Phase 4: Review and close",
+  "baseline_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "phase_base_sha": "cd9e03dd3b5fa38d1572625aad662de3272619f3",
+  "role_base_sha": "166a8924b3c4585fedcf50e69c334b45cdf5491a",
+  "audited_head_sha": "a278895916fa823c6f021fdd2e7285628682ff56",
+  "status": "inconclusive",
+  "summary": "Provisional verdict: inconclusive until the fix evidence and tests are checked. HEAD matches the brief.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returned a278895916fa823c6f021fdd2e7285628682ff56."
+  ],
+  "commands": [],
+  "changed_files": [
+    "measure/runs/map_variants_randomized_20261003/review-a-a2788959.json",
+    "measure/runs/map_variants_randomized_20261003/review-a-a2788959.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "low",
+  "route": "openai/gpt-6.2-sol#high"
+}
