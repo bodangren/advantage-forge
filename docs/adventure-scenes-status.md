@@ -130,8 +130,8 @@ No asset addition is needed.
 | portal-frame | 1 | assets/portal-frame.ts |
 | statue | 1 | assets/statue.ts |
 | stone-floor | 64 | assets/stone-floor.ts |
-| stone-wall | 31 | assets/stone-wall.ts |
 | torch | 5 | assets/torch.ts |
+| wall | 31 | assets/wall.ts |
 
 Needed additions: none.
 

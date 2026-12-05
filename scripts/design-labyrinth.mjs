@@ -53,12 +53,12 @@ const add = (...a) => { P(...a); tally[a[0]] = (tally[a[0]] ?? 0) + 1; };
 // ground
 for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) add('stone-floor', cx(c), cz(r));
 // walls
-for (let r = 0; r <= N; r++) for (let c = 0; c < N; c++) if (H[r][c]) add(r === 0 || r === N ? 'stone-wall' : 'hedge', cx(c), (r - 4) * 2, 0);
-for (let r = 0; r < N; r++) for (let c = 0; c <= N; c++) if (V[r][c]) add(c === 0 || c === N ? 'stone-wall' : 'hedge', (c - 4) * 2, cz(r), 90);
+for (let r = 0; r <= N; r++) for (let c = 0; c < N; c++) if (H[r][c]) add(r === 0 || r === N ? 'wall' : 'hedge', cx(c), (r - 4) * 2, 0);
+for (let r = 0; r < N; r++) for (let c = 0; c <= N; c++) if (V[r][c]) add(c === 0 || c === N ? 'wall' : 'hedge', (c - 4) * 2, cz(r), 90);
 // goal + start
 add('portal', 0, 0.3, 0);
 add('portal-frame', cx(3), 8, 0);
-add('torch', cx(3) - 1.5, 7.65, 0); add('torch', cx(3) + 1.5, 7.65, 0);
+add('torch', cx(3) - 1.5, 7.65, 0, 1.4); add('torch', cx(3) + 1.5, 7.65, 0, 1.4);
 // dead ends
 const dead = [];
 for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
@@ -87,7 +87,7 @@ for (let i = 1; i < path.length - 1; i++) {
   const a = path[i - 1], b = path[i + 1];
   if (a[0] === b[0] || a[1] === b[1]) continue;
   const sx = a[0] + b[0] - 2 * c, sz = a[1] + b[1] - 2 * r; // direction of the open corner
-  add('torch', cx(c) - sx * 0.5, cz(r) - sz * 0.5, 0, 0.8);
+  add('torch', cx(c) - sx * 0.5, cz(r) - sz * 0.5, 0, 1.2);
 }
 // moss tufts at hedge bases (south face of horizontal hedges, inside the cell)
 let m = 0;
@@ -109,4 +109,4 @@ for (let r = 0; r <= N; r++) {
   if (r < N) asc += Array.from({ length: N + 1 }, (_, c) => (V[r][c] ? '|' : ' ') + (c < N ? (onPath.has(id(c, r)) ? '()' : '  ') : '')).join('') + '\n';
 }
 console.log(asc, out.length, tally);
-writeFileSync('docs/map-mockups/labyrinth.md', `# Labyrinth map\n\n16 m x 16 m maze, 8x8 cells of 2 m on stone-floor. Stone-wall outer ring, hedge inner walls, start gate (portal-frame, torches) south, portal goal in the centre 2x2 chamber. Path cells marked ().\n\n\`\`\`\n${asc}\`\`\`\n\nPieces: ${out.length}\n\nTally: ${JSON.stringify(tally)}\n\nNotes: dead ends hold one statue (farthest), chests, bone piles, moss; torches at path turns.\n`);
+writeFileSync('docs/map-mockups/labyrinth.md', `# Labyrinth map\n\n16 m x 16 m maze, 8x8 cells of 2 m on stone-floor. Kit wall outer ring, hedge inner walls, start gate (portal-frame, torches) south, portal goal in the centre 2x2 chamber. Path cells marked ().\n\n\`\`\`\n${asc}\`\`\`\n\nPieces: ${out.length}\n\nTally: ${JSON.stringify(tally)}\n\nNotes: dead ends hold one statue (farthest), chests, bone piles, moss; torches at path turns.\n`);
