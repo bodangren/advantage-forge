@@ -131,7 +131,21 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   14% of scene pixels; the mockup is warm). The side view stays flat. The shots stay small
   next to the mockup's full-bleed illustration.
   Tests: 28 files, 352 passed. Five seed checkers: 50 checked each, 0 failures.
-- [~] Task: Record acceptance and refresh the blueprint status.
+- [x] Task: Record acceptance and refresh the blueprint status. (628fd53f)
+  Evidence: Orchestrator look 2026-12-06 on docs/map-mockups/catacombs-3q.png (commit
+  628fd53f): accepted at 7.0 (P2 bar 7.0). Warm sandstone walls, pale floor, round stone pad
+  with the brazier at the centre, bones on moss in the niches, chains on the floor; no
+  floating or piercing piece; tests 28 files / 352 pass; five seed checkers exit 0. Limits:
+  slate arches stay cool (no warm arch option); the blind arches stand slightly off the
+  walls; the niche moss reads small; the west hall is sparse; the side view is flat.
+  Blueprint TSV: the catacombs row reads `accepted`. The status doc counts 4 accepted
+  adventure rows.
+
+## Phase 7: Cycle 4, next scene
+
+- [~] Task: Select the next scene from game demand (the status doc ranks the candidates).
+- [ ] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+- [ ] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 

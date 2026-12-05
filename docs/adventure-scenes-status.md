@@ -19,8 +19,8 @@ Each P2 row has four files there: `<slug>.md`, `<slug>.jpg`, `<slug>-top.png`, a
 Each P2 row also has a generator `scripts/design-<slug>.mjs`.
 Each P2 row has a scene source `scenes/maps/<slug>.ts`.
 Every placed asset in each scene source exists as `assets/<name>.ts`.
-The blueprint TSV says `accepted` for the crypt row.
-The blueprint TSV still says `mockup-needed` for the other 32 P2 rows.
+The blueprint TSV says `accepted` for the crypt, labyrinth and catacombs rows.
+The blueprint TSV still says `mockup-needed` for the other 30 P2 rows.
 The TSV has only the status words `mockup-needed` and `accepted`.
 The TSV has no `assembled` status word.
 Phase 4 of the track records the crypt acceptance.
@@ -35,7 +35,7 @@ The rows `cave` and `labyrinth` also have seeded variants in `scenes/maps-seeded
 | locations/adventure/bandit-camp | map-mockups/bandit-camp.* | scenes/maps/bandit-camp.ts | assembled | — |
 | locations/adventure/boss-arena | map-mockups/boss-arena.* | scenes/maps/boss-arena.ts | assembled | — |
 | locations/adventure/bridge | map-mockups/bridge.* | scenes/maps/bridge.ts | assembled | — |
-| locations/adventure/catacombs | map-mockups/catacombs.* | scenes/maps/catacombs.ts | assembled (selected in Cycle 3) | — |
+| locations/adventure/catacombs | map-mockups/catacombs.* | scenes/maps/catacombs.ts | accepted (score 7.0; slate arches stay cool (no warm arch option); the blind arches stand slightly off the walls; the niche moss reads small; the west hall is sparse; the side view is flat; see the track plan) | — |
 | locations/adventure/cave | map-mockups/cave.* | scenes/maps/cave.ts; scenes/maps-seeded/cave-1..3.ts | assembled | — |
 | locations/adventure/crypt | map-mockups/crypt.* | scenes/maps/crypt.ts | accepted (score 7.0; three torch glow pools leak outside the east wall in the 3q shot; bone piles read white; pillar caps read as blank squares from above; the side view is flat; see the track plan) | — |
 | locations/adventure/crystal-cave | map-mockups/crystal-cave.* | scenes/maps/crystal-cave.ts | assembled | — |
@@ -63,7 +63,7 @@ The rows `cave` and `labyrinth` also have seeded variants in `scenes/maps-seeded
 | locations/adventure/witch-hut | map-mockups/witch-hut.* | scenes/maps/witch-hut.ts | assembled | — |
 | locations/adventure/wizard-tower | map-mockups/wizard-tower.* | scenes/maps/wizard-tower.ts | assembled | — |
 
-Counts: 3 accepted, 31 assembled, 0 mockup-ready, 0 mockup-needed.
+Counts: 4 accepted, 30 assembled, 0 mockup-ready, 0 mockup-needed.
 The dash in the consumer column means no game in `src/games/` loads the scene source.
 The scene viewer loads each scene source by slug (`src/scene/main.ts`).
 
