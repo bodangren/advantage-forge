@@ -45,7 +45,9 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   east wall in the viewer. The side view stays flat under the low walls.
 - [~] Task: Record acceptance and refresh the blueprint status without changing IDs.
   Next: orchestrator acceptance look. The assembly session scored the scene 7.0/10.
-- [ ] Task: Refresh Measure facts and run the doctor.
+- [x] Task: Refresh Measure facts and run the doctor.
+  Evidence: `./measure/generate.sh` regenerated the facts. `./measure/doctor.sh` boundary
+  test passed (4 tests). The generated facts commit with this plan change.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
 
