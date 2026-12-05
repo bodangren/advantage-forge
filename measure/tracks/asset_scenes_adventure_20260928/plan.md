@@ -58,8 +58,11 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 5: Cycle 2, next scene
 
-- [~] Task: Select the next scene from game demand (the status doc ranks the candidates).
-- [ ] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+- [x] Task: Select the next scene from game demand (the status doc ranks the candidates).
+  Evidence: 9435ea7f: labyrinth. It is the only remaining assembled row with a game
+  consumer (Labyrinth Goblin King). All 10 distinct components exist in `out/`.
+  No asset addition is needed.
+- [~] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
 - [ ] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
