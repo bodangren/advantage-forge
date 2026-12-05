@@ -54,9 +54,10 @@ for (const [tx, tz, yaw] of [[-3.5, 3.5, 10], [3.6, 3.8, -10]]) {
 const par = (x, z) => { slab(x, z, 0.3, 0.52); slab(x, z, 0.6, 0.58); };
 for (let x = -5.4; x <= 5.41; x += 1.0) { if (x > -0.9 && x < 1.1) continue; par(x, 5.4); }
 for (let z = -5.0; z <= 4.51; z += 1.0) { par(-5.4, z); par(5.4, z); }
-// Pillars on the parapet cap at the corners and every 2.7 m, plus tall north corners.
-for (const x of [-5.4, -2.7, 2.7, 5.4]) pillar(x, 5.4, 0.6, 0.26, 1, 0.34);
-for (const z of [-2.7, 0, 2.7]) { pillar(-5.4, z, 0.6, 0.26, 1, 0.34); pillar(5.4, z, 0.6, 0.26, 1, 0.34); }
+// Pillars on the parapet cap every 1.35 m, with a pair flanking the south entry gap,
+// plus tall north corners. The mockup balustrade pillars stand close with wide caps.
+for (const x of [-5.4, -4.05, -2.7, -1.35, 1.45, 2.8, 4.1, 5.4]) pillar(x, 5.4, 0.6, 0.28, 1, 0.38);
+for (const z of [-4.05, -2.7, -1.35, 0, 1.35, 2.7, 4.05]) { pillar(-5.4, z, 0.6, 0.28, 1, 0.38); pillar(5.4, z, 0.6, 0.28, 1, 0.38); }
 for (const x of [-5.5, 5.5]) pillar(x, -5.5, 0, 0.34, 4, 0.44);
 
 // North wall: two courses of cream sandstone wall. The gate bay piece at x = 3 (spans
@@ -68,14 +69,15 @@ for (const x of [1.95, 4.05]) pillar(x, -5.85, 0, 0.4, 4, 0.5);
 // Gatehouse: a cream platform two courses tall in front of the gate, with candle
 // clusters on it and statues at its foot.
 for (const x of [2.4, 3.6]) for (const z of [-5.2, -4.6, -4.0]) { slab(x, z, 0.15, 0.6); slab(x, z, 0.3, 0.6); }
-put('gate', 3.0, -5.85, { y: 0.3, scale: 0.95 });
+put('gate', 3.0, -5.85, { y: 0.3, scale: 1.15 });
 for (const x of [2.1, 3.9]) put('candle-cluster', x, -4.3, { y: 0.3, scale: 1.2 });
 for (const x of [2.0, 4.0]) put('statue', x, -3.0, { scale: 0.6 });
 
 // Pale statues: four at the plinth corners and rows along the side balustrades, facing
 // the hall centre as the mockup figures face the central tomb.
 for (const x of [-1.8, 1.8]) for (const z of [-1.2, 1.2]) put('statue', x, z, { y: 0.15, yaw: x < 0 ? 90 : 270, scale: 0.5 });
-for (const z of [-2.4, 0, 2.4]) { put('statue', -4.5, z, { yaw: 90, scale: 0.6 }); put('statue', 4.5, z, { yaw: 270, scale: 0.6 }); }
+for (const z of [-2.4, 0, 2.4]) put('statue', -4.5, z, { yaw: 90, scale: 0.6 });
+for (const z of [0, 2.4]) put('statue', 4.5, z, { yaw: 270, scale: 0.6 });
 
 // Front steps: two wide cream marble steps descend south from the terrace edge at the
 // south gap. Each step is a pair of slabs across the gap width.
@@ -96,7 +98,7 @@ after docs/map-mockups/mausoleum.jpg.
   Four candle clusters stand beside the tomb on the top step.
 - Side tombs: two small cream tombs in the south half.
 - Balustrade: a low cream marble parapet (two courses, top at 0.6 m) on the south, west and
-  east, with pale marble slab pillars on the cap at the corners and every 2.7 m. A centre gap
+  east, with pale marble slab pillars on the cap every 1.35 m and a pair at the entry gap. A centre gap
   in the south parapet carries two wide cream steps down from the terrace edge.
 - North wall: two courses of cream sandstone wall. The gate bay stands open under the upper
   course. Marble jamb pillars flank the dark iron gate on its platform.

@@ -9,7 +9,7 @@ after docs/map-mockups/mausoleum.jpg.
   Four candle clusters stand beside the tomb on the top step.
 - Side tombs: two small cream tombs in the south half.
 - Balustrade: a low cream marble parapet (two courses, top at 0.6 m) on the south, west and
-  east, with pale marble slab pillars on the cap at the corners and every 2.7 m. A centre gap
+  east, with pale marble slab pillars on the cap every 1.35 m and a pair at the entry gap. A centre gap
   in the south parapet carries two wide cream steps down from the terrace edge.
 - North wall: two courses of cream sandstone wall. The gate bay stands open under the upper
   course. Marble jamb pillars flank the dark iron gate on its platform.
@@ -39,9 +39,9 @@ The mockup spiral figures have no match. Pale knight statues stand in their plac
 The mockup caps are rounded pillow blocks. Slab caps carry that read only partly.
 The sandstone wall shows a thin teal band. The mockup has no teal band.
 
-## Tally (220 pieces)
-- marble-floor: 190
+## Tally (243 pieces)
+- marble-floor: 214
 - candle-cluster: 6
 - sandstone-wall: 11
 - gate: 1
-- statue: 12
+- statue: 11
