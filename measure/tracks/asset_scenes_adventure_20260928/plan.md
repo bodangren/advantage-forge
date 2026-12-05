@@ -58,11 +58,11 @@ Status: in_progress. This plan owns execution status. Source documents retain de
 
 ## Phase 5: Cycle 2, next scene
 
-- [x] Task: Select the next scene from game demand (the status doc ranks the candidates).
+- [x] Task: Select the next scene from game demand (the status doc ranks the candidates). (9435ea7f)
   Evidence: 9435ea7f: labyrinth. It is the only remaining assembled row with a game
   consumer (Labyrinth Goblin King). All 10 distinct components exist in `out/`.
   No asset addition is needed.
-- [x] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run).
+- [x] Task: Review and complete the selected scene (orchestrator look review; dev server outside heavy-run, only the shot command inside heavy-run). (50a1237b, 7d339499)
   Evidence: 50a1237b: 182 placements in 3 assembly iterations.
   Difference 1: the viewer lit labyrinth as a dark interior. The mockup is a bright
   daylight garden maze. Labyrinth left `NEW_DARK` in `src/scene/main.ts`. The scene
@@ -84,6 +84,11 @@ Status: in_progress. This plan owns execution status. Source documents retain de
   Fix: 0c8565b1: `wall` footprint entry added (radius 1, restHeight 1.2, kind wall).
   Orchestrator test command passes (352 passed). The five seed checkers exit 0.
   Orchestrator 2026-12-05: the labyrinth lighting change in src/scene/main.ts (NEW_DARK) is ratified; the mockup is an outdoor daylight hedge maze. The seeded labyrinth shots in docs/map-mockups were rendered with the old dark light and are stale against the live route; record as a limit.
+  Palette fix: 7d339499 in 2 iterations. Ring: dark blue slate kit wall became pale
+  cream sandstone blocks. The ring stays thin and shows a teal tile band. Floor:
+  dark brown cobble became pale cream marble slabs. Desert ground read tan but twig
+  debris covered each tile. Hedge: no darker green option exists. Hedges stay lime
+  on top. Tests pass (352 passed). The five seed checkers exit 0.
 - [~] Task: Record acceptance and refresh the blueprint status.
 
 ## P0 map acceptance (2026-10-02, track `asset_p0p1_completion_20261002`)
