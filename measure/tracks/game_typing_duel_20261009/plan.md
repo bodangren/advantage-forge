@@ -7,7 +7,7 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
 
 ## Phase 1: Design, look pick, and notes
 
-- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options.
+- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options. Commit a6f5a4c7.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
   - C1 heading count: 14 headings, no missing anchor of the nine required headings.
   - C2 cited-path scan: exit 0, no missing path.
@@ -16,7 +16,7 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - F20: the intermediate Green tasks of Phase 2 and Phase 3 read "run the tests of the implemented files green".
   - F21: the spec Files exception clause names `measure/game-roadmap.md` and the plan file of this track.
   - F22: the spec I-12 row and the TD-I06 row allow fewer distractors when the alphabet outside the word letter set holds fewer than 3 letters.
-- [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3.
+- [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. Commits a6f5a4c7 and 7e69d988.
   - Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112 for the pick line in `docs/game-typing-duel.md`.
   - `out/typing-duel-looks/option-a-meadow.png`, 415862 bytes, sha256 4012824bf35a9dd07371aefc0c47e4168dff4f6a150a1aa45b17c5b8998c1e96.
@@ -25,11 +25,11 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - Render command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DISPLAY=:0 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.2YV1Z3 node /tmp/opencode/typing-duel-look/shot.mjs <a|b|c>'`, exit 0 for each option, no lock wait.
   - C3: exit 0, three digest lines, no missing or empty file.
   - Note for Phase 3: the flat brown ground of Option B needs a textured forest floor surface from the existing assets.
-- [x] Task: Fix the family count in `docs/apk-2d3d-program.md`: the Phase D sentence says five families and the table lists six; write six existing families and Typing Duel as the seventh family (as `measure/game-roadmap.md` already calls it).
+- [x] Task: Fix the family count in `docs/apk-2d3d-program.md`: the Phase D sentence says five families and the table lists six; write six existing families and Typing Duel as the seventh family (as `measure/game-roadmap.md` already calls it). Commit a6f5a4c7.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
   - C4: `grep -in 'five families' docs/apk-2d3d-program.md` prints no line, exit 1; `grep -in 'typing duel' docs/apk-2d3d-program.md` prints line 159, exit 0.
   - The Phase D table holds a row 7 for the new family.
-- [x] Task: Add one request note in `docs/apk-port.md` for the PM: the follow-up memory field track after the monorepo adds `memory`, the monorepo port with `port-game.mjs` after the freeze, and the `qc/run.mjs` ALL-list entry for `typing-duel`; this track creates no monorepo task and no contract change.
+- [x] Task: Add one request note in `docs/apk-port.md` for the PM: the follow-up memory field track after the monorepo adds `memory`, the monorepo port with `port-game.mjs` after the freeze, and the `qc/run.mjs` ALL-list entry for `typing-duel`; this track creates no monorepo task and no contract change. Commit a6f5a4c7.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
   - C5: `grep -n 'typing-duel' docs/apk-port.md` prints lines 352, 354, and 356, exit 0.
   - The note names the memory follow-up, the `port-game.mjs` port after the freeze, and the `qc/run.mjs` ALL-list entry.
