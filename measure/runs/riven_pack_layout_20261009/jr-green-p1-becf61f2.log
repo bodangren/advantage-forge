@@ -1,0 +1,64 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: riven_pack_layout_20261009
+phase: P1
+status: complete
+baseline_sha: cf95903af397bf706686f3f86d1ae516dfe6c71e
+phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+role_base_sha: cf95903af397bf706686f3f86d1ae516dfe6c71e
+resulting_head: becf61f22aebf6f15e5bd66e75b3ec59913d6ef4
+branch_head_at_write: 7133af6f2dc6765f2a0babf7b47a8ea28cb930ce
+commits:
+  - 20e6bf4ae9e075328682cc63292e3c5938433def docs(riven-pack): record the pack contract in docs/pack-layout.md (track_id: riven_pack_layout_20261009)
+  - 5777ff6e docs(measure): record riven pack Phase 1 Red log (track_id: riven_pack_layout_20261009)
+  - becf61f22aebf6f15e5bd66e75b3ec59913d6ef4 docs(measure): record riven pack Phase 1 Green task evidence (track_id: riven_pack_layout_20261009)
+tests:
+  command: DOC-01 to DOC-08 from measure/tracks/riven_pack_layout_20261009/test-strategy.md section 5
+  exit: 0
+  doc_missing_lines: 0
+  doc_fail_lines: 0
+  order_ok: 1
+  tree_parts_lines: 2
+  prod_1_command: git diff --name-only 0d2026f982bdaa833e863ba160773eb32378fb1a..HEAD -- src/pack.ts src/pipeline.ts src/cli/forge.ts tsconfig.json packs measure/scope-map.tsv measure/tools/common.mjs measure/tools/doctor.mjs scripts/part-check.mjs scripts/mesh-same.mjs scripts/review-cards.py scripts/record-reviews.py scripts/set-review.mjs scripts/commit-review-entry.mjs scripts/character-review.mjs scripts/asset-preview.mjs scripts/avatar-pack.ts scripts/avatar-price.ts scripts/rpg-skin.ts
+  prod_1_exit: 0
+  prod_1_output_lines: 0
+  doctor_command: ./measure/doctor.sh --structural-only
+  doctor_exit: 0
+  doctor_output: Measure doctor found no structural errors.
+  generate_command: ./measure/generate.sh
+  generate_exit: 0
+  generate_output: Generated 4 Measure facts.
+  project_checks_command: node measure/tools/generate.mjs --check
+  project_checks_exit: 0
+  project_checks_output: Measure facts are current (4 files).
+  red_files_sha256:
+    tests/pack.test.ts: c055a9b1f0353a9e4577e2d5a026bb051ef74019f06b87e15bf925df746f1820
+    measure/tests/measure-tools.node.mjs: b820d3becc307cddc044550b1cc62102a10b12693559b3152f260ffc387f2391
+  red_files_sha256_changed: 0
+files:
+  - docs/pack-layout.md (owned, committed in 20e6bf4ae9e075328682cc63292e3c5938433def)
+  - measure/tracks/riven_pack_layout_20261009/spec.md (owned, committed in 20e6bf4ae9e075328682cc63292e3c5938433def)
+  - measure/tracks/riven_pack_layout_20261009/plan.md (owned, committed in becf61f22aebf6f15e5bd66e75b3ec59913d6ef4)
+  - measure/generated/status.md (generated, committed in bc214400ac430a7ddc6d0f496e4d3bbad54fcfbd, a foreign Typing Duel commit)
+  - measure/runs/riven_pack_layout_20261009/mid-red-p1-0d2026f9.log (Red artifact, committed in 5777ff6e)
+  - measure/runs/riven_pack_layout_20261009/jr-green-p1-becf61f2.log (this log)
+tasks:
+  - Phase 1 task 1 is [x]. The task line holds commit 20e6bf4ae9e075328682cc63292e3c5938433def at its end. The evidence lines sit under it.
+  - Phase 1 tasks 2 and 3 stay [x] from the Red role. The Red rows stay red for Phase 2.
+  - No task is [b]. No task is deferred.
+production_code:
+  - none. Phase 1 writes no src file, no CLI change, no measure tool change, and no tsconfig change.
+  - The layout tree parts line is `assets/parts/` for each of the two packs. No parts line sits at pack level.
+spec_patches:
+  - F19: FR-2 names the reserved ids `packs`, `preview`, and `review`. The reserved id edge case row names the same three ids.
+  - F18: FR-6 states fourteen tools and the `forge check` command.
+  - The plan PACK-09 line names the three reserved ids.
+decisions:
+  - The new sections of docs/pack-layout.md take every value from spec.md. The file adds no design decision.
+  - The three out/ runtime folders hold plain text, not backticks. The Phase 2 closeout path scan uses a short allowlist.
+deviations:
+  - A foreign Typing Duel role ran `git reset` and `git commit --amend` on the shared branch. The first plan evidence commit 2c254867 was dropped from the branch. The same plan change was committed again as becf61f2.
+  - The branch head moved to 7133af6f after becf61f2 through a foreign Typing Duel commit. The three commits of this role stay ancestors of the branch head.
+dispositions: F18=FIX; F19=FIX
+handoff: No open question. Phase 2 opens with the rogue baseline task of the plan. Do not push before the Phase 2 Green commit lands. The Red rows of tests/pack.test.ts and measure/tests/measure-tools.node.mjs stay red until Phase 2.
+END_MEASURE_AGENT_RESULT
