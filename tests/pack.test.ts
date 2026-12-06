@@ -143,6 +143,12 @@ function writeFile(root: string, path: string, content: string): void {
   writeFileSync(target, content);
 }
 
+function withoutKey(obj: SourcePackManifest, key: string): Partial<SourcePackManifest> {
+  const copy: Record<string, unknown> = { ...obj };
+  delete copy[key];
+  return copy as Partial<SourcePackManifest>;
+}
+
 function writePack(root: string, id: string, manifest: SourcePackManifest = manifestFor(id)): void {
   writeFile(root, `packs/${id}/pack.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 }
@@ -244,6 +250,39 @@ describe('riven pack layout contract', () => {
       expect(pack.reviewsFile).toBe(join(root, 'packs', 'riven-lands', 'reviews.json'));
       expect(pack.avatarCatalogFile).toBe(join(root, 'packs', 'riven-lands', 'avatar-catalog.tsv'));
       expect(pack.manifestFile).toBe(join(root, 'packs', 'riven-lands', 'pack.json'));
+    } finally {
+      cleanupRoot(root);
+    }
+  });
+
+  it('PACK-02b a varied valid manifest with audience primary resolves its own values', async () => {
+    expect.hasAssertions();
+    const root = makeRoot();
+    try {
+      const alphaManifest: SourcePackManifest = {
+        id: 'alpha',
+        audience: 'primary',
+        baseCharacter: 'avatar-base',
+        fitContractPath: 'docs/equipment-fit.md',
+        spritePackId: 'primary-chibi-2d',
+      };
+      writePack(root, 'alpha', alphaManifest);
+      const mod = await loadPack();
+      expect(mod.sourcePackManifestSchema.safeParse(alphaManifest).success).toBe(true);
+      const pack = mod.resolveSourcePack('alpha', root, {});
+      expect(Object.keys(pack).sort()).toEqual(PACK_KEYS_SORTED);
+      expect(pack.id).toBe('alpha');
+      expect(pack.isDefault).toBe(false);
+      expect(pack.manifest).toEqual(alphaManifest);
+      expect(typeof pack.rootDir).toBe('string');
+      expect(isAbsolute(pack.rootDir)).toBe(true);
+      expect(pack.assetsDir).toBe(join(root, 'packs', 'alpha', 'assets'));
+      expect(pack.partsDir).toBe(join(root, 'packs', 'alpha', 'assets', 'parts'));
+      expect(pack.scenesDir).toBe(join(root, 'packs', 'alpha', 'scenes'));
+      expect(pack.outDir).toBe(join(root, 'out', 'alpha'));
+      expect(pack.reviewsFile).toBe(join(root, 'packs', 'alpha', 'reviews.json'));
+      expect(pack.avatarCatalogFile).toBe(join(root, 'packs', 'alpha', 'avatar-catalog.tsv'));
+      expect(pack.manifestFile).toBe(join(root, 'packs', 'alpha', 'pack.json'));
     } finally {
       cleanupRoot(root);
     }
@@ -385,14 +424,20 @@ describe('riven pack layout contract', () => {
   });
 
   it.each([
-    { suffix: 'a', id: 'packs' },
-    { suffix: 'b', id: 'preview' },
-    { suffix: 'c', id: 'review' },
-  ])('PACK-09$suffix reserved id "$id" throws the exact reserved text', async ({ id }) => {
+    { suffix: 'a', id: 'packs', fixture: 'a missing manifest' },
+    { suffix: 'b', id: 'preview', fixture: 'invalid JSON' },
+    { suffix: 'c', id: 'review', fixture: 'a schema-invalid manifest' },
+  ])('PACK-09$suffix reserved id "$id" with $fixture throws the exact reserved text', async ({ id, fixture }) => {
     expect.hasAssertions();
     const root = makeRoot();
     try {
-      writePack(root, id);
+      if (fixture === 'a missing manifest') {
+        mkdirSync(join(root, 'packs', id), { recursive: true });
+      } else if (fixture === 'invalid JSON') {
+        writeFile(root, `packs/${id}/pack.json`, '{not json');
+      } else {
+        writeFile(root, `packs/${id}/pack.json`, `${JSON.stringify({ id })}\n`);
+      }
       const mod = await loadPack();
       expect(throwMessage(() => mod.checkPackId(id))).toBe(reservedIdMessage(id));
       expect(throwMessage(() => mod.resolveSourcePack(id, root, {}))).toBe(reservedIdMessage(id));
@@ -454,21 +499,16 @@ describe('riven pack layout contract', () => {
 
   it.each([
     { suffix: 'a', label: 'an unknown key', bad: { ...RIVEN_MANIFEST, extra: 'x' } },
-    {
-      suffix: 'b',
-      label: 'a missing spritePackId',
-      bad: {
-        id: RIVEN_MANIFEST.id,
-        audience: RIVEN_MANIFEST.audience,
-        baseCharacter: RIVEN_MANIFEST.baseCharacter,
-        fitContractPath: RIVEN_MANIFEST.fitContractPath,
-      },
-    },
-    { suffix: 'c', label: 'audience tertiary', bad: { ...RIVEN_MANIFEST, audience: 'tertiary' } },
-    { suffix: 'd', label: 'sprite pack id Secondary_Riven', bad: { ...RIVEN_MANIFEST, spritePackId: 'Secondary_Riven' } },
-    { suffix: 'e', label: 'an empty baseCharacter', bad: { ...RIVEN_MANIFEST, baseCharacter: '' } },
-    { suffix: 'f', label: 'an empty fitContractPath', bad: { ...RIVEN_MANIFEST, fitContractPath: '' } },
-    { suffix: 'g', label: 'id riven_lands', bad: { ...RIVEN_MANIFEST, id: 'riven_lands' } },
+    { suffix: 'b', label: 'a missing id', bad: withoutKey(RIVEN_MANIFEST, 'id') },
+    { suffix: 'c', label: 'a missing audience', bad: withoutKey(RIVEN_MANIFEST, 'audience') },
+    { suffix: 'd', label: 'a missing baseCharacter', bad: withoutKey(RIVEN_MANIFEST, 'baseCharacter') },
+    { suffix: 'e', label: 'a missing fitContractPath', bad: withoutKey(RIVEN_MANIFEST, 'fitContractPath') },
+    { suffix: 'f', label: 'a missing spritePackId', bad: withoutKey(RIVEN_MANIFEST, 'spritePackId') },
+    { suffix: 'g', label: 'audience tertiary', bad: { ...RIVEN_MANIFEST, audience: 'tertiary' } },
+    { suffix: 'h', label: 'sprite pack id Secondary_Riven', bad: { ...RIVEN_MANIFEST, spritePackId: 'Secondary_Riven' } },
+    { suffix: 'i', label: 'an empty baseCharacter', bad: { ...RIVEN_MANIFEST, baseCharacter: '' } },
+    { suffix: 'j', label: 'an empty fitContractPath', bad: { ...RIVEN_MANIFEST, fitContractPath: '' } },
+    { suffix: 'k', label: 'id riven_lands', bad: { ...RIVEN_MANIFEST, id: 'riven_lands' } },
   ])('PACK-13$suffix schema rejects $label', async ({ bad }) => {
     expect.hasAssertions();
     const root = makeRoot();
@@ -478,7 +518,7 @@ describe('riven pack layout contract', () => {
       expect(mod.sourcePackManifestSchema.safeParse(bad).success).toBe(false);
       expect(mod.sourcePackManifestSchema.safeParse(RIVEN_MANIFEST).success).toBe(true);
       expect(throwMessage(() => mod.resolveSourcePack('riven-lands', root, {}))).toMatch(
-        /^Invalid pack\.json at packs\/riven-lands\/pack\.json: /,
+        /^Invalid pack\.json at packs\/riven-lands\/pack\.json: .+\.$/,
       );
     } finally {
       cleanupRoot(root);
@@ -492,7 +532,7 @@ describe('riven pack layout contract', () => {
       writePack(root, 'alpha', { ...manifestFor('alpha'), id: 'beta' });
       const mod = await loadPack();
       const message = throwMessage(() => mod.resolveSourcePack('alpha', root, {}));
-      expect(message).toMatch(/^Invalid pack\.json at packs\/alpha\/pack\.json: /);
+      expect(message).toMatch(/^Invalid pack\.json at packs\/alpha\/pack\.json: .+\.$/);
       expect(message).toContain('beta');
       expect(message).toContain('alpha');
     } finally {
@@ -538,23 +578,26 @@ describe('riven pack layout contract', () => {
     }
   });
 
-  it('PACK-16 the CLI gives the pack error before the asset error', { timeout: 150_000 }, async () => {
+  it('PACK-16 the CLI gives the pack error before the asset error and builds nothing', { timeout: 150_000 }, async () => {
     expect.hasAssertions();
+    const evilOut = join(ROOT, 'out', 'evil');
+    const evilAtRoot = join(ROOT, 'evil');
+    expect(existsSync(evilOut)).toBe(false);
+    expect(existsSync(evilAtRoot)).toBe(false);
     const result = runForge(['render', '../evil', '--pack', 'BAD']);
-    expect(result.stderr).toContain(invalidIdMessage('BAD'));
+    expect(result.stderr).toBe(`${invalidIdMessage('BAD')}\n`);
     expect(result.status).toBe(1);
     expect(result.stdout).toBe('');
-    expect(result.stderr).not.toContain('Invalid asset name');
-    expect(result.stderr).not.toContain('waiting for a build slot');
+    expect(existsSync(evilOut)).toBe(false);
+    expect(existsSync(evilAtRoot)).toBe(false);
   });
 
-  it('PACK-16b the CLI keeps the asset error for a valid pack', { timeout: 150_000 }, async () => {
+  it('PACK-16b the CLI keeps only the asset error for a valid pack', { timeout: 150_000 }, async () => {
     expect.hasAssertions();
     const result = runForge(['render', '../evil', '--pack', 'riven-lands']);
-    expect(result.stderr).toContain("Invalid asset name '../evil': an asset name has no path separator.");
+    expect(result.stderr).toBe("Invalid asset name '../evil': an asset name has no path separator.\n");
     expect(result.status).toBe(1);
     expect(result.stdout).toBe('');
-    expect(result.stderr).not.toContain('Invalid source pack id');
   });
 
   it('PACK-17a pack-paths prints the nine default JSON values only', { timeout: 150_000 }, async () => {
@@ -575,6 +618,8 @@ describe('riven pack layout contract', () => {
     expect.hasAssertions();
     const result = runForge(['pack-paths', '--pack', 'riven-lands']);
     expect(result.status).toBe(0);
+    expect(result.stdout.endsWith('\n')).toBe(true);
+    expect(result.stdout.endsWith('\n\n')).toBe(false);
     expect(JSON.parse(result.stdout)).toEqual(RIVEN_PACK_PATHS);
   });
 
@@ -582,16 +627,20 @@ describe('riven pack layout contract', () => {
     expect.hasAssertions();
     const fromEnv = runForge(['pack-paths'], { FORGE_PACK: 'riven-lands' });
     expect(fromEnv.status).toBe(0);
+    expect(fromEnv.stdout.endsWith('\n')).toBe(true);
+    expect(fromEnv.stdout.endsWith('\n\n')).toBe(false);
     expect(JSON.parse(fromEnv.stdout)).toEqual(RIVEN_PACK_PATHS);
     const fromOption = runForge(['pack-paths', '--pack', 'chibi-quest'], { FORGE_PACK: 'riven-lands' });
     expect(fromOption.status).toBe(0);
+    expect(fromOption.stdout.endsWith('\n')).toBe(true);
+    expect(fromOption.stdout.endsWith('\n\n')).toBe(false);
     expect(JSON.parse(fromOption.stdout)).toEqual(DEFAULT_PACK_PATHS);
   });
 
   it('PACK-17d pack-paths with an extra positional exits 1 with no stdout', { timeout: 150_000 }, async () => {
     expect.hasAssertions();
     const result = runForge(['pack-paths', 'rogue']);
-    expect(result.stderr).toContain('pack-paths takes no asset name.');
+    expect(result.stderr).toBe('pack-paths takes no asset name.\n');
     expect(result.status).toBe(1);
     expect(result.stdout).toBe('');
   });
@@ -599,7 +648,7 @@ describe('riven pack layout contract', () => {
   it('PACK-17e pack-paths with an unknown pack exits 1 with no stdout', { timeout: 150_000 }, async () => {
     expect.hasAssertions();
     const result = runForge(['pack-paths', '--pack', 'nope']);
-    expect(result.stderr).toContain("Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.");
+    expect(result.stderr).toBe("Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.\n");
     expect(result.status).toBe(1);
     expect(result.stdout).toBe('');
   });
@@ -725,12 +774,14 @@ describe('riven pack layout contract', () => {
     }
   });
 
-  it('PACK-19a assetPath keeps the exact default error prefix', async () => {
+  it('PACK-19a assetPath keeps the full default error message', async () => {
     expect.hasAssertions();
     const pl = await loadPipeline();
+    const known = pl.listAssets();
     const message = throwMessage(() => pl.assetPath('no-such-asset'));
-    expect(message.startsWith("No asset 'no-such-asset' in assets/. Known assets: ")).toBe(true);
-    expect(message).toMatch(/^No asset 'no-such-asset' in assets\/\. Known assets: /);
+    expect(message).toBe(
+      `No asset 'no-such-asset' in assets/. Known assets: ${known.join(', ') || '(none)'}.`,
+    );
   });
 
   it('PACK-19b checkDefinition keeps the exact default error text', async () => {
@@ -746,7 +797,9 @@ describe('riven pack layout contract', () => {
     const root = makeRoot();
     try {
       writePack(root, 'riven-lands', RIVEN_MANIFEST);
+      writeFile(root, 'packs/riven-lands/assets/zeta.ts', 'export default {};\n');
       writeFile(root, 'packs/riven-lands/assets/pack-smoke.ts', 'export default {};\n');
+      writeFile(root, 'packs/riven-lands/assets/alpha.ts', 'export default {};\n');
       const mod = await loadPack();
       const pl = await loadPipeline();
       const pack = mod.resolveSourcePack('riven-lands', root, {});
@@ -754,7 +807,7 @@ describe('riven pack layout contract', () => {
         join(root, 'packs', 'riven-lands', 'assets', 'pack-smoke.ts'),
       );
       expect(throwMessage(() => pl.assetPath('nope-asset', pack))).toBe(
-        "No asset 'nope-asset' in packs/riven-lands/assets/. Known assets: pack-smoke.",
+        "No asset 'nope-asset' in packs/riven-lands/assets/. Known assets: alpha, pack-smoke, zeta.",
       );
     } finally {
       cleanupRoot(root);
@@ -791,13 +844,15 @@ describe('riven pack layout contract', () => {
     }
   });
 
-  it('PACK-20b listKnownPackIds omits a ghost folder, a bad id folder and a loose file', async () => {
+  it('PACK-20b listKnownPackIds omits ghost, bad id, loose and reserved folders', async () => {
     expect.hasAssertions();
     const root = makeRoot();
     try {
       mkdirSync(join(root, 'packs', 'ghost'), { recursive: true });
       writeFile(root, 'packs/Bad_Name/pack.json', '{}\n');
       writeFile(root, 'packs/readme.md', 'notes\n');
+      writePack(root, 'packs');
+      writePack(root, 'preview');
       const mod = await loadPack();
       expect(mod.listKnownPackIds(root)).toEqual(['chibi-quest']);
     } finally {
