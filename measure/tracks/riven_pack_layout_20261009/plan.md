@@ -19,7 +19,7 @@ This plan owns execution status.
   - Evidence: `./measure/generate.sh` exit 0, then `node measure/tools/generate.mjs --check` exit 0.
   - Evidence: F19: FR-2 of `spec.md` names the reserved ids `packs`, `preview`, and `review`. The PACK-09 line of this plan names the same three ids.
   - Evidence: F18: FR-6 of `spec.md` states fourteen tools and the `forge check` command.
-- [x] Task: Write the Red tests in the new file `tests/pack.test.ts`. The file imports `src/pack.ts` and `src/pipeline.ts`. The file uses a temporary fixture root for resolver cases. The file spawns `./forge` for CLI cases. The cases are:
+- [x] Task: Write the Red tests in the new file `tests/pack.test.ts`. The file imports `src/pack.ts` and `src/pipeline.ts`. The file uses a temporary fixture root for resolver cases. The file spawns `./forge` for CLI cases. The cases are: Commit f7edd4a1.
   - PACK-01: the default resolver returns the root paths and `manifestFile` null.
   - PACK-02: a fixture Riven pack returns the `packs/riven-lands/` paths.
   - PACK-03: explicit `chibi-quest` equals the default. The fixture holds an invalid `packs/chibi-quest/pack.json`. The resolver reads no manifest file.
@@ -47,7 +47,7 @@ This plan owns execution status.
   - Evidence: the two passed rows are PACK-19a and PACK-19b.
   - Evidence: SHA-256 `c055a9b1f0353a9e4577e2d5a026bb051ef74019f06b87e15bf925df746f1820` for `tests/pack.test.ts`.
   - Evidence: typecheck prints `pack_test_errors=0`.
-- [x] Task: Write the Red measure tests in `measure/tests/measure-tools.node.mjs`. The tests reuse the present `fixture()` helper. The tests write a `measure/scope-map.tsv` file in the fixture root. The cases are:
+- [x] Task: Write the Red measure tests in `measure/tests/measure-tools.node.mjs`. The tests reuse the present `fixture()` helper. The tests write a `measure/scope-map.tsv` file in the fixture root. The cases are: Commit 353b91dd.
   - MT-01: a five-column header parses. Each row object carries `pack` `chibi-quest`.
   - MT-02: the old four-column header gives the five-column header error.
   - MT-03: a row with an empty pack value gives the five-values error.
