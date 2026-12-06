@@ -1,0 +1,67 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_typing_duel_20261009
+phase: P1 "Phase 1: Design, look pick, and notes"
+role_base_sha: 7bfbc71a24f12d5d8136556a51a941972541069c
+head_sha: be4b351ffe89631d9b401f93e2434e3b31c5687b
+phase_base_sha_capture: right after commit be4b351f lands and before the author edits docs/game-typing-duel.md; the value is git rev-parse HEAD at that point (be4b351f when no other commit lands in between)
+commits:
+  - be4b351f docs(measure): write typing duel phase 1 test strategy (track_id: game_typing_duel_20261009)
+files:
+  - measure/tracks/game_typing_duel_20261009/test-strategy.md
+  - measure/runs/game_typing_duel_20261009/strategy-7bfbc71a.log (this log, uncommitted)
+red_applicability:
+  P1: no Red role; no test can fail on documentation and mockups; six mechanical checks C1-C6 replace it
+  P2: Red applies; targeted suite of the four test files must exit non-zero with per-row failures
+risk:
+  P1: low
+  P2: high (sketch only)
+  P3: high
+  P4: medium
+gate_commands:
+  C1_sections: for-loop grep over nine heading anchors of docs/game-typing-duel.md; no MISSING line, heading count >= 9
+  C2_path_scan: backticked-path existence scan of docs/game-typing-duel.md; output empty
+  C3_mockups: ls -s check of out/typing-duel-looks/option-a-meadow.png, option-b-forest.png, option-c-vault.png plus sha256sum
+  C4_family_count: grep -in 'five families' docs/apk-2d3d-program.md must fail; grep -in 'typing duel' must hit
+  C5_request_note: grep -n 'typing-duel' docs/apk-port.md must show the three-item note
+  C6_PROJECT_LINT: ./measure/doctor.sh --structural-only (exit 0)
+  C6_PROJECT_CHECKS: node measure/tools/generate.mjs --check (exit 0)
+  render_wrapper: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>'; exit 75 = lock busy, record and retry
+  P2_RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+phase_1_evidence:
+  - design doc: path, C1 heading count, C2 exit, one line per F18-F22 fix
+  - mockups: three paths, byte sizes, SHA-256, render command, exit code, pick with date or 'default Option A'
+  - family fix: C4 output with exit codes
+  - request note: C5 output with exit code
+anti_patterns:
+  P1: A2 not applicable; A3 labeled-integer parses; A4 empty-doc and zero-byte-file refutation; A5 quoted exits; A6 no playable-game claim; A7 exact heading anchors; A9 runtime track dir; A10 generate then doctor; A11 cited-path scan plus F18 pin
+  P2 sketch: A3 labeled red counts; A4 per-row red not a collection error; A5 quoted exits; A11 post-Green symbol scan; F22 edge row in TD-I06
+reviews:
+  P1_security: no (no code, no network, no parser)
+  P1_ux_api: yes, text only (API section matches spec)
+  P1_adversarial: no mutations; F22 lands in TD-I06 of Phase 2
+  P1_browser: no (no browser surface)
+fold_in_items:
+  - F18 playerBody citation: src/apk3d/stage/avatar.ts
+  - F19 ground-surface y for look options B and C
+  - F20 intermediate Green wording: 'run the tests of the implemented files green'
+  - F21 Files exception clause names measure/game-roadmap.md
+  - F22 fewer-than-3 distractors rule at I-12
+aggregate_suite: Phase 1 runs no suite; PROJECT_TESTS and tsc --noEmit are not Phase 1 gates; pre-existing red tests never block Phase 1; full suite runs once in Phase 4 through heavy-run
+phase_2_row_ids:
+  rules: TD-R01 TD-R02 TD-R03 TD-R04 TD-R05 TD-R06 TD-R07 TD-R08 TD-R09 TD-R10 TD-R11 TD-R12
+  input: TD-I01 TD-I02 TD-I03 TD-I04 TD-I05 TD-I06 TD-I07 TD-I08 TD-I09 TD-I10 TD-I11 TD-I12
+  replay: TD-P01 TD-P02 TD-P03
+  bot: TD-B01 TD-B02 TD-B03
+handoff: >
+  No blocking question. Defaults the orchestrator can reverse: mockup file names are
+  out/typing-duel-looks/option-a-meadow.png, option-b-forest.png, option-c-vault.png; the nine
+  C1 heading anchors may be reworded by the author as long as the anchor substring stays; Phase 1
+  runs no full test suite. Phase 1 is documentation, so Red does not apply; C1 to C6 are its
+  falsifiable checks. Capture phase_base_sha after this strategy commit and before the design
+  document task starts.
+deviations:
+  - measure/anti-patterns.md does not exist in this repository; the strategy uses /home/daniebo/Desktop/measure/measure/anti-patterns.md (A1 and A8 retired).
+  - The role ran no test, build, render, or push; it committed one file by explicit path.
+END_MEASURE_AGENT_RESULT

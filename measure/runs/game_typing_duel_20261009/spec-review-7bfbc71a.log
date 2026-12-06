@@ -1,0 +1,67 @@
+spec-review game_typing_duel_20261009 round 2
+role: spec-review (report only)
+route: opencode-go/glm-5.3#high (ra-quota pick spec-review, run_id 8388)
+date: 2026-12-06
+baseline (role_base_sha): 7bfbc71a24f12d5d8136556a51a941972541069c
+audited_head_sha: 7bfbc71a24f12d5d8136556a51a941972541069c
+HEAD check: git rev-parse HEAD = 7bfbc71a24f12d5d8136556a51a941972541069c; equals the baseline at the start and the end of the review.
+Track check: git diff 7bfbc71a HEAD -- measure/tracks/game_typing_duel_20261009/ is empty, and git status shows no change in the track folder. The track files did not change since the revision commit 7bfbc71a. The other review that runs at the same time does not touch this track.
+CONTEST check: the Author Response of round 1 holds no CONTEST item. The Review response table in spec.md answers each finding with a change in the revision. So this round reports the status of each finding, and no withdraw-or-keep decision applies.
+
+=== Round 2 report (the three reviewer subsections) ===
+
+### What this track proposes
+The track adds Typing Duel, the 30th practice manifest. The student types each saved word and each saved sentence letter by letter, and each solved item defeats one enemy with the student's own avatar. A wrong attempt moves the enemy one step toward the avatar; at the avatar the enemy costs one courage point and resets, and a rest at courage 0 returns to 3, so no run ends in defeat. Keyboard input and touch letter tiles both play the complete game, a streak of 3 fires one cosmetic combo, and Phase 1 picks one of three looks from existing assets on an own scene. The evidence stays on the unchanged strict schema, one item per round item, and the game-local record holds cue kind and mode.
+
+### How the current system works, per this spec
+Per the spec, the 29 current manifests are 28 practice games and Monster Encounters in story mode, and every practice game uses choice, tap, steer, or drag on a PracticeInput of at most 10 saved words and 8 saved sentences in FSRS due order. The strict story evidence schema holds itemId, itemKind, label, attempts, correctFirstTry, solved, and paragraph only, and the kit derives correctAnswers, totalAttempts, XP, stars, and class boss damage from it. The host passes the student's avatar, the Magic Defense rebuild set the own-scene pattern, and no game uses typing today.
+
+### Findings
+- F18 [Nit] spec.md Reuse 'Avatar in 3D': The Reuse section cites playerBody and roleHero together as 'src/apk3d/avatar/launch.ts'. roleHero is in that file (line 66), but playerBody is in src/apk3d/stage/avatar.ts (line 207) and is exported through src/apk3d/stage/index.ts (line 2). Rationale: zoom-out check 4 requires a correct file and a symbol for each reuse. The wrong path sends the implementer to a file that does not hold the symbol. Fix: cite 'playerBody in src/apk3d/stage/avatar.ts, roleHero in src/apk3d/avatar/launch.ts'.
+- F19 [Nit] spec.md 'Scene and look options': The SCENE_LAYOUT row reads 'avatar place [2.4, GRASS_SURFACE_M or the ground surface, 0.8]', so options B and C have no named y value, and the pick rule says the pick changes MODELS_3D, FILES_2D, PROPS_2D, and packs only and no constant. A picked ground with a different surface height would change this layout value and contradict the pick rule. Rationale: internal contradiction, material only when the orchestrator picks Option B or C. Option A resolves to GRASS_SURFACE_M (src/games/magic-defense/view/scene.ts line 31). Fix: name the ground-surface y per option, or state that the picked ground model fixes the y value and the pick may change it.
+- F20 [Nit] plan.md Phase 2 and Phase 3 Green tasks: Each Green task says 'run the targeted suite green', but the Red task of the same phase writes tests for files that later Green tasks implement: TD-B01 to TD-B03 stay red after the core task, and TD-D01 to TD-V03 stay red after the manifest task. Rationale: wording. D10 holds at the phase level and each phase ends green, so the plan leaves no choice open. Fix: write 'run the tests of the implemented files green' in the intermediate tasks.
+- F21 [Nit] spec.md 'Files' and plan.md Phase 4 last task: The Phase 4 task updates measure/game-roadmap.md, but the Files section allows no path change outside its lists except docs/game-typing-duel.md, docs/apk-port.md, and docs/apk-2d3d-program.md. Rationale: wording. AGENTS.md section 5 requires the board upkeep, so the exception clause should name the measure board files instead of contradicting the plan. Fix: add the measure board files to the exception clause.
+- F22 [Nit] spec.md Input rules I-12: A term with 24 or more distinct letters cannot get 3 distinct distractor letters outside its letter set, and I-12 names no fallback for that case. Rationale: edge case. Saved vocabulary makes the case practically unreachable, but practiceWordSchema permits any term string. Fix: allow fewer distractors when the alphabet outside the word letter set holds fewer than 3 letters.
+
+=== Status of each round 1 finding ===
+- F1 [Blocker] own scene, look pick, models: RESOLVED. FR-12 (spec.md lines 197 to 204) drops the shared stage; the Scene section (lines 278 to 351) lists three look options with models, clips, packs, and the riven_game_set_20261009 rows; plan.md Phase 1 task 2 makes the pick with the Option A default. Verified: riven_game_set_20261009 spec.md lines 36 and 38 hold skeleton, goblin-warrior, and slime; every named model GLB exists in out/<name>/<name>.glb.
+- F2 [Blocker] evidence fields and results contradiction: RESOLVED. FR-10 keeps cue kind and mode out of the evidence; the worked example matches the unchanged kit: countResponses (src/apk3d/contracts/results.ts lines 45 to 56) gives 3 and 6, toGameResults (lines 63 to 72) gives accuracy 0.5 and xp floor(3 x 0.5) = 1, classBossDamage (lines 111 to 113) gives 6, practiceOf (src/apk3d/contracts/evidence.ts lines 55 to 57) gives 'puppy', starsOf (results.ts lines 89 to 104) gives 1 star at 2/3. The streak after the run is 1: item 2 resets it and item 3 restarts it.
+- F3 [Blocker] cue rule incomplete: RESOLVED. D1 cuts the memory tiers from this track; FR-4 gives the one fallback cue; FR-5 keeps the schemas unchanged. Verified: practiceWordSchema (story-input.ts line 293) makes definition optional; practiceSentenceSchema keeps text required and translation optional.
+- F4 [Blocker] round, combo, attempt unit: RESOLVED. FR-1 fixes words then sentences as round items; FR-2 fixes one attempt as one word try; FR-8 fixes the cosmetic combo at streak 3; the Constants fix the caps 10 and 8. Verified: PRACTICE_WORD_LIMIT 10 and PRACTICE_SENTENCE_LIMIT 8 in monorepo practice-input.ts lines 28 and 31.
+- F5 [Blocker] speed, setback, replay, owner rule: RESOLVED. FR-3 removes time: tick() returns no events, a wrong attempt moves the enemy, a setback costs courage and resets the enemy, the item stays open. Verified: MAX_COURAGE 5 and REST_COURAGE 3 in src/games/monster-encounters/core/quest.ts lines 47 and 48. D4 records the no-pressure rule; an enemy moved by errors is not a timer, so D4 contradicts no code.
+- F6 [Major] contract order: RESOLVED. No contract change happens in this track (D1, FR-5); the memory work is a follow-up note and a Phase 1 request note; the port wait is a [b] line with its owner.
+- F7 [Major] audio path: RESOLVED. D6 sets no audio and no challenge capability; FR-4 names the text cue fields; the Manifest table leaves challenge absent, as src/games/magic-defense/manifest.ts does.
+- F8 [Major] manifest incomplete: RESOLVED. The Manifest table lists every field; levels are the four existing values (magic-defense manifest.ts line 38); the needs schema defaults the sentence need to 0 (manifest.ts line 36); the GAME_LOADS entry shape matches line 104 of model-pack.ts; budget.test.ts line 52 iterates GAME_LOADS; turnCoverBelow 380 mirrors magic-defense index.ts line 20.
+- F9 [Major] input edge cases: RESOLVED. The Input rules I-1 to I-17 give one rule per point; core/input.ts is the one pure module; the window keydown pattern is verified in src/games/alchemists-synthesis/view/game.ts lines 267, 280, and 340; tests TD-I01 to TD-I12 name the cases.
+- F10 [Major] constants and test cases deferred: RESOLVED. The Constants table fixes every value; the Test cases section names every case id.
+- F11 [Major] phase structure and file locations: RESOLVED. The plan runs Red then Green in each phase; the Files section names every path; the create list mirrors the real src/games/magic-defense/ folder, verified by ls.
+- F12 [Major] QC and port tools in the monorepo: RESOLVED. D10 names scripts/apk3d-shot.ts with playTypingDuel in BOTS and BOTS_2D; verified: playMagicDefense line 659, BOTS line 848, BOTS_2D line 863, and the CLI modes on line 5 cover the plan commands. The qc/run.mjs entry and the port live in the request note and the TD-PORT wait.
+- F13 [Major] Thai text gate: RESOLVED. D8 ships English only; plan.md line 34 holds '[b] deferred:thai Task TD-THAI'; the track closes without a Thai catalog.
+- F14 [Major] reuse list: RESOLVED. The Reuse section names a file and a symbol for each reuse; every symbol was verified in the code, except the playerBody file path (new F18).
+- F15 [Nit] counts loose: RESOLVED. The Purpose says 29 current manifests and the 30th; the Acceptance criteria name the tests; registry.ts holds 29 GAMES entries and 29 GAME_STRINGS entries.
+- F16 [Nit] waits without owners: RESOLVED. The plan holds the [b] lines with owners and the TD-PHONE task under the D11 waiver.
+- F17 [Nit] status line and family count: RESOLVED. plan.md line 3 reads 'Status: in_progress'; Phase 1 task 3 fixes the family count.
+
+=== Worked example check (D2) ===
+countResponses: solved items give correctAnswers 3; attempts 1 + 2 + 3 give totalAttempts 6. toGameResults(evidence, 40): accuracy 3/6 = 0.5; calculateXP floors 3 x 0.5 to 1; score 40. classBossDamage: 3 x 2 = 6. practiceOf: the labels of items not correct on the first try, so 'puppy'. starsOf: first-try accuracy 2/3 is under the 70 percent line, so 1 star. Enemy distance 6 to 5 and courage 5 match the Constants. Every number is right.
+
+=== Commands run (read only) ===
+git rev-parse HEAD; git status; git diff 7bfbc71a HEAD -- measure/tracks/game_typing_duel_20261009/
+read, grep, and ls of the files named in the evidence list of the result JSON
+No build, test, Vite, opencode, or openchamber command ran.
+
+=== Verdict ===
+pass. 0 Blockers, 0 Majors, 5 Nits (F18 to F22, all new). All 17 findings of round 1 are resolved. The Nits need no Red delay; the author can fix them with the Phase 1 design document or a later commit.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: game_typing_duel_20261009
+phase: track setup
+commits: none
+tests_run: none (report-only role; no build, test, or browser command ran)
+files_changed: measure/runs/game_typing_duel_20261009/spec-review-7bfbc71a.json, measure/runs/game_typing_duel_20261009/spec-review-7bfbc71a.log
+plan_updates: none
+known_failures: none. Verdict pass: 0 Blockers, 0 Majors, 5 Nits (F18 to F22, all new). All round 1 findings F1 to F17 are resolved.
+handoff: The revised spec and plan pass the second-round review. The worked example of D2 matches the unchanged kit functions countResponses, toGameResults, and classBossDamage. Every model, clip, pack, and pattern the spec names exists in the code. Five new Nits remain (F18 wrong file citation for playerBody; F19 unnamed ground-surface y for look options B and C; F20 Green task wording that overstates the intermediate suite state; F21 the Phase 4 measure/game-roadmap.md path outside the Files exception clause; F22 an unreachable distractor edge). The author can fold F18 to F22 into the Phase 1 design document task or a later commit; none blocks Red. No CONTEST item existed in round 1, so no withdraw-or-keep decision applies.
+END_MEASURE_AGENT_RESULT
