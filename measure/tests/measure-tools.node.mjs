@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { freshnessErrors, localMarkdownLinkErrors, validateMetadata, writeFacts } from '../tools/common.mjs';
+import { facts, freshnessErrors, localMarkdownLinkErrors, readScopeMap, validateMetadata, writeFacts } from '../tools/common.mjs';
 
 const repository = process.cwd();
 
@@ -57,6 +57,18 @@ function run(root, arguments_) {
   return spawnSync(process.execPath, [join(repository, 'measure/tools/doctor.mjs'), '--root', root, ...arguments_], {
     encoding: 'utf8',
   });
+}
+
+const SCOPE_HEADER_5 = 'kind\tsource_id\tsource_path\tpack\ttrack_id\n';
+
+function writeScopeMap(root, content) {
+  writeFileSync(join(root, 'measure/scope-map.tsv'), content);
+  writeFacts(root);
+}
+
+function writePackManifest(root, id) {
+  mkdirSync(join(root, 'packs', id), { recursive: true });
+  writeFileSync(join(root, 'packs', id, 'pack.json'), 'not json\n');
 }
 
 test('doctor rejects missing registry links', () => {
@@ -135,12 +147,12 @@ test('local links reject a missing target', () => {
   }
 });
 
-test('scope coverage accepts a planned catalog item without a source file', () => {
+test('MT-00 scope coverage accepts a planned catalog item without a source file', () => {
   const root = fixture();
   try {
     writeFileSync(
       join(root, 'measure/scope-map.tsv'),
-      'kind\tsource_id\tsource_path\ttrack_id\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tasset_quality_20260928\n',
+      'kind\tsource_id\tsource_path\tpack\ttrack_id\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tchibi-quest\tasset_quality_20260928\n',
     );
     unlinkSync(join(root, 'assets/torch.ts'));
     writeFacts(root);
@@ -187,6 +199,186 @@ test('shell wrappers pass their repository root outside the repository', () => {
     });
     assert.equal(result.status, 0, result.stderr);
     assert.match(readFileSync(captured, 'utf8'), new RegExp(`--root\\n${repository.replaceAll('/', '\\/')}`));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('MT-01 readScopeMap parses a five-column header and carries the pack value', () => {
+  const root = fixture();
+  try {
+    writeScopeMap(
+      root,
+      `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tchibi-quest\tasset_quality_20260928\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\triven-lands\tasset_quality_20260928\n`,
+    );
+    const scope = readScopeMap(root);
+    assert.deepEqual(scope.errors, []);
+    assert.deepEqual(
+      scope.rows.map((row) => row.pack),
+      ['chibi-quest', 'chibi-quest', 'riven-lands'],
+    );
+    assert.deepEqual(Object.keys(scope.rows[0]).sort(), ['kind', 'pack', 'source_id', 'source_path', 'track_id']);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('MT-02 a four-column header gives the five-column header error', () => {
+  const root = fixture();
+  try {
+    writeScopeMap(
+      root,
+      'kind\tsource_id\tsource_path\ttrack_id\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tasset_quality_20260928\n',
+    );
+    const scope = readScopeMap(root);
+    assert.deepEqual(scope.rows, []);
+    assert.deepEqual(scope.errors, [
+      'measure/scope-map.tsv: header must be kind, source_id, source_path, pack, track_id',
+    ]);
+    const result = run(root, ['--structural-only']);
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.includes('measure/scope-map.tsv: header must be kind, source_id, source_path, pack, track_id'));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('MT-03 malformed rows give the five-values error and no rows', () => {
+  const root = fixture();
+  try {
+    const variants = [
+      `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\t\tasset_quality_20260928\n`,
+      `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tasset_quality_20260928\n`,
+      `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\textra\n`,
+    ];
+    for (const content of variants) {
+      writeFileSync(join(root, 'measure/scope-map.tsv'), content);
+      writeFacts(root);
+      const scope = readScopeMap(root);
+      assert.deepEqual(scope.errors, ['measure/scope-map.tsv:2: each row needs five tab-separated values']);
+      assert.deepEqual(scope.rows, []);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('MT-04a the doctor rejects a duplicate kind, source id and pack row', () => {
+  const root = fixture();
+  try {
+    writeScopeMap(
+      root,
+      `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tchibi-quest\tasset_quality_20260928\n`,
+    );
+    const result = run(root, ['--structural-only']);
+    assert.equal(result.status, 1);
+    assert.ok(
+      result.stderr
+        .split('\n')
+        .some((line) => line.includes('duplicate asset source_id props/torch') && line.includes('chibi-quest')),
+      result.stderr,
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('MT-04b the doctor accepts the same source id in a second known pack', () => {
+  const root = fixture();
+  try {
+    writePackManifest(root, 'riven-lands');
+    writeScopeMap(
+      root,
+      `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tchibi-quest\tasset_quality_20260928\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\triven-lands\tasset_quality_20260928\n`,
+    );
+    const result = run(root, ['--structural-only']);
+    assert.equal(result.status, 0, result.stderr);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('MT-04c the doctor rejects an unknown source pack and a folder without a manifest', () => {
+  for (const id of ['ghost-pack', 'halfway']) {
+    const root = fixture();
+    try {
+      if (id === 'halfway') mkdirSync(join(root, 'packs', 'halfway'), { recursive: true });
+      writeScopeMap(
+        root,
+        `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tchibi-quest\tasset_quality_20260928\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\t${id}\tasset_quality_20260928\n`,
+      );
+      const result = run(root, ['--structural-only']);
+      assert.equal(result.status, 1);
+      assert.ok(result.stderr.includes(`measure/scope-map.tsv: unknown source pack ${id}`), result.stderr);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
+test('MT-04d a non-default row does not fill the default coverage', () => {
+  const root = fixture();
+  try {
+    writePackManifest(root, 'riven-lands');
+    writeScopeMap(
+      root,
+      `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\triven-lands\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tchibi-quest\tasset_quality_20260928\n`,
+    );
+    const scope = readScopeMap(root);
+    assert.deepEqual(scope.errors, []);
+    assert.deepEqual(
+      scope.rows.map((row) => row.pack),
+      ['riven-lands', 'chibi-quest'],
+    );
+    const result = run(root, ['--structural-only']);
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.includes('missing asset row for props/torch'), result.stderr);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('MT-05 the inventory counts source packs and excludes parts, drafts and ghost packs', () => {
+  const root = fixture();
+  try {
+    writeFileSync(join(root, 'assets/_scratch.ts'), 'export default {};\n');
+    mkdirSync(join(root, 'assets/parts'), { recursive: true });
+    writeFileSync(join(root, 'assets/parts/helm.ts'), 'export default {};\n');
+    writePackManifest(root, 'riven-lands');
+    mkdirSync(join(root, 'packs/riven-lands/assets/parts'), { recursive: true });
+    writeFileSync(join(root, 'packs/riven-lands/assets/pack-smoke.ts'), 'export default {};\n');
+    writeFileSync(join(root, 'packs/riven-lands/assets/parts/helmet.ts'), 'export default {};\n');
+    writeFileSync(join(root, 'packs/riven-lands/assets/_draft.ts'), 'export default {};\n');
+    mkdirSync(join(root, 'packs/ghost/assets'), { recursive: true });
+    writeFileSync(join(root, 'packs/ghost/assets/orphan.ts'), 'export default {};\n');
+    mkdirSync(join(root, 'demo/public/packs/model/1'), { recursive: true });
+    writeFileSync(join(root, 'demo/public/packs/model/1/pack.json'), 'not json\n');
+    const inventory = JSON.parse(facts(root).get('asset-inventory.json'));
+    assert.ok(inventory.source_pack_counts, 'source_pack_counts is missing');
+    assert.deepEqual(Object.keys(inventory.source_pack_counts), ['chibi-quest', 'riven-lands']);
+    assert.deepEqual(inventory.source_pack_counts['riven-lands'], { asset_sources: 1, scene_sources: 0, by_family: {} });
+    assert.deepEqual(inventory.source_pack_counts['chibi-quest'], {
+      asset_sources: 1,
+      scene_sources: 1,
+      by_family: { props: 1 },
+    });
+    const packSmoke = inventory.asset_sources.find((entry) => entry.id === 'pack-smoke');
+    assert.ok(packSmoke, 'pack-smoke asset entry is missing');
+    assert.equal(packSmoke.pack, 'riven-lands');
+    assert.equal(packSmoke.family, null);
+    assert.deepEqual(packSmoke.catalog_source_ids, []);
+    const torch = inventory.asset_sources.find((entry) => entry.id === 'torch');
+    assert.ok(torch, 'torch asset entry is missing');
+    assert.equal(torch.pack, 'chibi-quest');
+    assert.equal(torch.family, 'props');
+    assert.deepEqual(Object.keys(torch).sort(), ['catalog_source_ids', 'family', 'id', 'pack', 'source_path']);
+    const camp = inventory.scene_sources.find((entry) => entry.id === 'camp');
+    assert.ok(camp, 'camp scene entry is missing');
+    assert.equal(camp.pack, 'chibi-quest');
+    assert.ok('catalog' in inventory);
+    assert.ok('blueprints' in inventory);
+    assert.ok('pack_files' in inventory);
+    assert.ok(inventory.pack_files.some((entry) => entry.source_path === 'demo/public/packs/model/1/pack.json'));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
