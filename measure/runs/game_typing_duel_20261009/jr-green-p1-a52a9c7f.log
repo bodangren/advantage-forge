@@ -1,0 +1,72 @@
+# Green Phase 1 remediation log: Typing Duel design fixes
+
+Track: `game_typing_duel_20261009`. Phase: P1, "Phase 1: Design, look pick, and notes".
+Role: jr-green. Route: `minimax-cn-coding-plan/MiniMax-M3.1-Flash`. Run: 8571.
+Phase base SHA: `be4b351ffe89631d9b401f93e2434e3b31c5687b`. Role base SHA: `a52a9c7f185e532d2708149f0dc28256f6b271dc`.
+The Red phase does not apply to Phase 1 (test-strategy.md section 2).
+
+The review-a and review-c rounds of 2026-12-07 read the design at the commit 63c8f640, and both
+failed. This round fixes every finding of both reviews.
+
+## Findings and fixes
+
+| Review | Finding | Fix |
+| --- | --- | --- |
+| review-a | F1 Blocker: the event order contradicted the spec | Section 10 of the design copies the spec order with the condition of every event, and the transition table of section 3 holds the same order. The spec names the condition of the setback and the rest in its event order list. |
+| review-a | F2 Blocker: the keyboard and touch input rules were missing | Section 3 holds the input states, the transition table, the tile consumption by a keyboard letter, the tile release by Backspace, the mode switch before dispatch, the tray reset after a failed attempt, the distinct distractor rule, and the listener removal. The spec holds the same rules in a new Input states and transitions section. |
+| review-a | F3 Nit: the record and the evidence were mixed | Section 6 states that the cue kind and the mode stay out of the evidence, that the game-local record holds them, and that the record keeps the mode at the item start. |
+| review-a | F4 Nit: the texture note had no requirement | Section 9 of the design and the task 2 line of the plan mark the note as a visual observation from the mockup, not a spec requirement. |
+| review-a | F5 Nit: the ground values came from a mockup at scale 1 | Section 9 of the design and the Scene section of the spec name the mockup scale of 1 and the game scale of 2.2. |
+| review-a | F6 Nit: the plan held no C6 result | The task 1 evidence lines of the plan hold the C6 result and name this log. |
+| review-c | F1 Blocker: the tray was wider than the portrait screen | The spec, the design, and the TD-V01 row give the 40 CSS px tile, the 6 CSS px gap, the 14 CSS px side padding, and the 8 tile row. |
+| review-c | F2 Major: the input transitions were missing | The transition table of section 3 of the design and the new spec section hold them. |
+| review-c | F3 Major: the setback and rest conditions were missing | Section 3 and section 10 of the design give the distance 0 condition of the setback and the courage 0 condition of the rest. The tick method is not a command. |
+
+The tray rule comes from the orchestrator decision of 2026-12-07: 8 tiles at 40 CSS px and 7 gaps
+at 6 CSS px give 362 CSS px, and the 28 CSS px of side padding give the 390 CSS px portrait
+width. A wider layout keeps 44 CSS px tiles and 8 CSS px gaps. The PM can reverse the decision.
+
+## Checks
+
+| Check | Command | Exit | Result |
+| --- | --- | ---: | --- |
+| C1 | the nine heading anchors of `test-strategy.md` section 2 | 0 | no missing anchor; `heading_count=17` |
+| C2 | the backticked-path scan of `test-strategy.md` section 2 | 0 | no missing path |
+| C3 | the three mockup files and `sha256sum out/typing-duel-looks/*.png` | 0 | three digest lines, no missing or empty file |
+| C4 | `grep -in 'five families' docs/apk-2d3d-program.md` and `grep -in 'typing duel' docs/apk-2d3d-program.md` | 1 and 0 | no "five families" line; line 159 holds the Typing Duel sentence |
+| C5 | `grep -n 'typing-duel' docs/apk-port.md` | 0 | lines 352, 354, and 356 |
+| C6 | `./measure/doctor.sh --structural-only` | 0 | no structural error |
+| C6 | `node measure/tools/generate.mjs --check` | 0 | Measure facts are current |
+
+`./measure/generate.sh` ran before the doctor. The first C6 run failed because the generated
+status fact was stale after the riven role marked one of its tasks. The regenerated file sits in
+the plan-evidence commit, and C6 passes at the plan-evidence commit.
+
+## Commits
+
+- `a52a9c7f` the fix: `docs/game-typing-duel.md`, `measure/tracks/game_typing_duel_20261009/spec.md`, and the plan edits of the review round.
+- `bc214400` the plan evidence: the fix SHA on the task lines of task 1 and task 2, the C6 result, the review round record, and `measure/generated/status.md`.
+- the run-record commit follows this log. It holds the review artifacts and the run records of this role.
+
+## Scope notes
+
+- No file under `src/`, `tests/`, or `scripts/` changed in this round.
+- No contract schema changed.
+- The dirty files `scripts/cover-headroom-local.mjs` and `scripts/cover-headroom-repair-local.mjs` belong to another role and were left alone.
+- The three mockups did not change, and no render ran in this round.
+- One index incident: the first plan-evidence commit took the staged plan file of the riven role
+  from the shared index. The commit was rewritten without that file, and the riven file went back
+  to the staged state it had before.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 1: Design, look pick, and notes
+commits: a52a9c7f, bc214400
+tests_run: C1 exit 0 (heading_count=17); C2 exit 0 (no missing path); C3 exit 0 (three digests, no missing or empty file); C4 exit 1 for "five families" and exit 0 for the Typing Duel line 159; C5 exit 0 (lines 352, 354, 356); C6 exit 0 for ./measure/doctor.sh --structural-only and exit 0 for node measure/tools/generate.mjs --check. No test suite ran: the Red phase does not apply to Phase 1, and no render ran in this round.
+files_changed: docs/game-typing-duel.md; measure/tracks/game_typing_duel_20261009/spec.md; measure/tracks/game_typing_duel_20261009/plan.md; measure/generated/status.md. The run records of this role and the review artifacts of 2026-12-07 sit under measure/runs/game_typing_duel_20261009/. The three mockup files under out/typing-duel-looks/ are git-ignored and did not change.
+plan_updates: Task 1 and task 2 of Phase 1 name the fix commit a52a9c7f at the end of the task line, so the role gate reads the SHA on the task line. The task 1 evidence lines hold the C6 result, the review round record, the fix commit, and the path of this log. The task 2 line marks the texture note as a visual observation from the mockup. The Phase 2 and Phase 3 tasks stay open, and the Phase 4 waits keep their owners.
+known_failures: none
+handoff: Phase 1 is fixed. The fix commit is a52a9c7f185e532d2708149f0dc28256f6b271dc, and the plan-evidence commit is bc214400ac430a7ddc6d0f496e4d3bbad54fcfbd. The immutable phase base is be4b351ffe89631d9b401f93e2434e3b31c5687b, and the audit range is be4b351f..bc214400. The run-record commit follows this log and holds the review artifacts of 2026-12-07 and the run records of this role. The re-review reads the design, the spec, and the plan at the fix commit. The tray rule in the spec, the design, and the TD-V01 row now agree with the orchestrator decision of 2026-12-07, and the PM can reverse it. The next role opens the Phase 2 Red task.
+END_MEASURE_AGENT_RESULT

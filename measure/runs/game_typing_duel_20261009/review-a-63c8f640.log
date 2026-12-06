@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 1: Design, look pick, and notes
+commits: none
+tests_run: C1-C6 artifact checks pass; missing-file and missing-heading probes detect missing artifacts; doctor structural-only exit 0; generate --check exit 0; no application tests or builds
+files_changed: measure/runs/game_typing_duel_20261009/review-a-63c8f640.json and measure/runs/game_typing_duel_20261009/review-a-63c8f640.log only
+plan_updates: none
+known_failures: Audit FAIL; 2 blockers and 4 Nits. The document gives an incorrect event order and omits required input-state rules.
+handoff: Green corrects F1 and F2 before Phase 2. The Option B pick stands. C1-C6 and the mockup evidence pass. Audited HEAD 63c8f6407e0c31ef47c4d68c1b5d2b1e7c80dde5 matched HEAD at role start. Later Riven pack commits do not change the audited paths.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 1: Design, look pick, and notes",
+  "baseline_sha": "63c8f6407e0c31ef47c4d68c1b5d2b1e7c80dde5",
+  "phase_base_sha": "be4b351ffe89631d9b401f93e2434e3b31c5687b",
+  "role_base_sha": "63c8f6407e0c31ef47c4d68c1b5d2b1e7c80dde5",
+  "audited_head_sha": "63c8f6407e0c31ef47c4d68c1b5d2b1e7c80dde5",
+  "current_head_sha": "353b91ddfacc3a833f746be0f4c7002682279bf6",
+  "audited_head_is_current": false,
+  "head_evidence": "HEAD equaled the requested SHA at role entry. Two Riven pack Red commits advanced HEAD during the review. Neither commit changed an audited path.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "measure/tracks/game_typing_duel_20261009/test-strategy.md:206-213 requires the text-only UX and API review. Browser review does not apply.",
+    "a6f5a4c7 adds docs/game-typing-duel.md and changes docs/apk-port.md, docs/apk-2d3d-program.md, the spec and the plan.",
+    "fa469cb6, 7e69d988 and 63c8f640 change review records, the plan and generated status. The phase diff changes no source, test or script."
+  ],
+  "status": "fail",
+  "summary": "The text defines the player loop and the existing API correctly in the main case. The portrait tray dimensions cannot meet the stated layout. The design also omits input transitions and misstates the conditions for setback events. The PM request and the selected look need no change.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: docs/game-typing-duel.md:188-191 requires 44 CSS px tiles, 8 CSS px gaps and two rows for 15 tiles at 390 CSS px. Eight tiles need 408 CSS px before padding. Seven fit, so 15 require three rows. spec.md:578,632,744 also fixes these incompatible requirements. Align the tile size and actual available width with TD-V01 before Phase 3. Preserve the 40 CSS px minimum and the 8-tile maximum."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-c: docs/game-typing-duel.md:88-115 omits the Backspace mode switch, tile release, keyboard tile consumption and tray reset on wrong attempts. spec.md:534-537,633-637 defines these rules. Add them to the design so both views preserve a usable tray after a mode switch or retype.",
+    "F3 [Major] review-c: docs/game-typing-duel.md:269-276 lists setback events for a wrong letter without a condition. spec.md:496 makes setback and enemyReset conditional on distance zero, and rest conditional on courage zero. State the conditions in the event sequence, and call tick a method, not a command."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 63c8f6407e0c31ef47c4d68c1b5d2b1e7c80dde5 at role entry. The role base is this observed SHA.",
+    "The phase range includes 0d2026f9 for riven_pack_layout_20261009. The review excludes it. The four supplied commits are the Typing Duel changes.",
+    "docs/game-typing-duel.md:24-65 and spec.md:119-154 agree on round order, 10 words, 8 sentences, attempts, retype, fallback cues and no time pressure.",
+    "docs/game-typing-duel.md:77-115 and spec.md:603-641 agree on event.key, the non-Latin hint with no command, free capitals and spaces, and the reduced distractor count.",
+    "The design gives three p tiles for puppy at lines 97-101, as TD-I07 requires at spec.md:702. I-12 at spec.md:627 says two p letters in its example; TD-I07 and the occurrence rule give the correct count.",
+    "docs/game-typing-duel.md:127-147 and spec.md:136-146 match on steps, courage 5, rest to 3, no timer and no game over. The view uses walk, hit, attack and rest feedback.",
+    "The 380 CSS px turn cover and 844 by 390 no-cover case match spec.md:383-387 and TD-V03. The portrait width calculation is the exception in F1. No runtime layout exists in this phase.",
+    "spec.md:71-73,210-211,586-596 and plan.md:56 specify one English catalog and the deferred:thai gate. All authored UI examples are English. Saved translations are content, not authored UI strings. No catalog exists to inspect yet.",
+    "The manifest table at spec.md:362-381 and design lines 196-212 match the fields of src/apk3d/contracts/manifest.ts:61-103 and apk.ts:74-86. The vocabulary need, device defaults and other values match magic-defense/manifest.ts:29-47.",
+    "Option B has eight model bindings in the cited packs and 26 2D entries including the future background. The five pack manifests contain the named models. demo/public/assets/apk/primary-chibi-2d/v1/pack.json contains the 25 existing prop and clip keys. plan.md:45 directs Red to use the picked option for TD-M01 to TD-M03.",
+    "src/apk3d/contracts/evidence.ts:14-49 requires strict item and envelope schemas. The proposed item fields match. Mode and cue kind stay in the game-local record (spec.md:191-192,550). The item counts fit the 200-item limit. PracticeWord and PracticeSentence remain unchanged (story-input.ts:293-311).",
+    "The example at docs/game-typing-duel.md:163-177 matches results.ts:20-72,89-113 and evidence.ts:55-57: three solved items, six attempts, accuracy 0.5, xp 1, score 40, damage 6, one star and puppy in the practice list. The xp field is the kit value, not a claim about XP awarded by the server.",
+    "The PM note at docs/apk-port.md:343-357 names the monorepo-first memory field, the port after the freeze and deployment, and the QC ALL-list entry.",
+    "I read out/typing-duel-looks/option-a-meadow.png, option-b-forest.png and option-c-vault.png. The meadow reduces slime contrast. The forest separates the four silhouettes. The vault has dark characters against a dark floor. These are scene mockups, not proof of HUD readability.",
+    "The flat ground note is present at docs/game-typing-duel.md:246-247 and plan.md:27. The Phase 3 work uses an existing textured forest floor. The forest pick stays unchanged.",
+    "git diff be4b351f..63c8f640 -- src/apk3d/contracts is empty. No code contract changed. There are no new endpoints or production routes in this phase.",
+    "At the final HEAD check, 353b91dd and f7edd4a1 only changed tests/pack.test.ts and measure/tests/measure-tools.node.mjs for Riven. The diff of all audited documents, contract and pack paths since 63c8f640 was empty."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final check)",
+    "git log --oneline be4b351f..63c8f640; git diff --name-status be4b351f..63c8f640",
+    "git show --stat fa469cb6 a6f5a4c7 7e69d988 63c8f640",
+    "git diff be4b351f..63c8f640 -- src/apk3d/contracts; git diff be4b351f..63c8f640 -- measure/tracks/game_typing_duel_20261009/spec.md",
+    "git diff --name-status be4b351f..63c8f640 -- src tests scripts (empty)",
+    "git log --oneline 63c8f640..HEAD; git show --stat f7edd4a1 353b91dd",
+    "git diff --name-status 63c8f640..HEAD -- docs/game-typing-duel.md docs/apk-port.md docs/apk-2d3d-program.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts demo/public/packs demo/public/assets/apk/primary-chibi-2d/v1/pack.json (empty)",
+    "Read the design, spec, test strategy, PM note, relevant contract files, Magic Defense manifest, pack manifests and three mockups. No tests, builds or browser runs."
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/review-c-63c8f640.json", "measure/runs/game_typing_duel_20261009/review-c-63c8f640.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "docs/game-typing-duel.md:188-191 specifies a tray wider than the portrait screen."},
+    {"axis": "test_meaning", "score": 3, "evidence": "test-strategy.md:175-182 separates artifact checks from later behavior tests, but TD-V01 has incompatible dimensions."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat for the four supplied commits lists only the design, notes and Measure records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The three mockups exist and match the design notes, but they contain no HUD."}
+  ]
+}

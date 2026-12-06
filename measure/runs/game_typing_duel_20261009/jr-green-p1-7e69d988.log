@@ -1,0 +1,86 @@
+# Green Phase 1 log: Typing Duel design, look pick, and notes
+
+Track: `game_typing_duel_20261009`. Phase: P1, "Phase 1: Design, look pick, and notes".
+Role: jr-green. Route: `minimax-cn-coding-plan/MiniMax-M3.1-Flash`. Run: 8571.
+Phase base SHA: `be4b351ffe89631d9b401f93e2434e3b31c5687b`. Role base SHA: the same value.
+The Red phase does not apply to Phase 1 (test-strategy.md section 2). The range
+`phase_base_sha..HEAD` held no committed change at the start of the role.
+
+## Mockups
+
+The three look mockups were rendered from the existing Forge assets through the heavy runner.
+No paid call, no network call, no new asset, and no shared asset edit. The helper files live
+under `/tmp/opencode/typing-duel-look/` and hold no repository path.
+
+Render command, one per option, exit 0 each, no lock wait:
+
+```
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+  'DISPLAY=:0 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.2YV1Z3 node /tmp/opencode/typing-duel-look/shot.mjs <a|b|c>'
+```
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `out/typing-duel-looks/option-a-meadow.png` | 415862 | 4012824bf35a9dd07371aefc0c47e4168dff4f6a150a1aa45b17c5b8998c1e96 |
+| `out/typing-duel-looks/option-b-forest.png` | 362611 | ecf49e796d7ac7f4173e91c92e312f3617459f042a38fca0ddfe870cfea73855 |
+| `out/typing-duel-looks/option-c-vault.png` | 357863 | d6aae8f6c01d77163b66b9ab627d27e7010734d9e3fb2a79f073d620a37ec9a9 |
+
+Two defects were found and fixed during the render. The plain `Object3D.clone()` dropped the
+skeleton, so every actor collapsed to the origin; the scene now uses `SkeletonUtils.clone`. The
+headless WebGL context failed to bind, so the shot runs in a headed Chromium with the Mesa GL
+arguments. Each image passed a brightness and standard-deviation check, and each was read back
+and inspected.
+
+## Checks
+
+| Check | Command | Exit | Result |
+| --- | --- | ---: | --- |
+| C1 | the nine heading anchors of `test-strategy.md` section 2 | 0 | no missing anchor; `heading_count=14` |
+| C2 | the backticked-path scan of `test-strategy.md` section 2 | 0 | no missing path |
+| C3 | the three mockup files and `sha256sum out/typing-duel-looks/*.png` | 0 | three digest lines, no missing or empty file |
+| C4 | `grep -in 'five families' docs/apk-2d3d-program.md` and `grep -in 'typing duel' docs/apk-2d3d-program.md` | 1 and 0 | no "five families" line; line 159 holds the Typing Duel sentence |
+| C5 | `grep -n 'typing-duel' docs/apk-port.md` | 0 | lines 352, 354, and 356 |
+| C6 | `./measure/doctor.sh --structural-only` | 0 | no structural error |
+| C6 | `node measure/tools/generate.mjs --check` | 0 | Measure facts are current |
+
+`./measure/generate.sh` ran before the doctor and after the plan markers changed. It regenerated
+`measure/generated/status.md`, and that file sits in the plan-evidence commit.
+
+## Commits
+
+- `fa469cb6` review artifacts: `spec-review-7bfbc71a.json`, `spec-review-7bfbc71a.log`, `strategy-7bfbc71a.log`.
+- `a6f5a4c7` implementation: `docs/game-typing-duel.md`, `docs/apk-2d3d-program.md`, `docs/apk-port.md`, the spec edits, and the plan wording edits.
+- `7e69d988` plan evidence: tasks 1 to 4 marked `[x]` with the SHA, the three mockup digests, and `measure/generated/status.md`.
+
+## F18 to F22
+
+- F18: the doc and the spec Reuse row cite `playerBody` in `src/apk3d/stage/avatar.ts` and `roleHero` in `src/apk3d/avatar/launch.ts`.
+- F19: the doc and the spec Scene section state the ground surface rule. The view reads the ground surface y at load from the bounding box of the placed ground object, so a look change changes no constant. The measured values 0.0022 m, 0.0658 m, and 0.0858 m are informative only.
+- F20: the intermediate Green tasks of Phase 2 and Phase 3 read "run the tests of the implemented files green".
+- F21: the spec Files exception clause names `measure/game-roadmap.md` and the plan file of this track.
+- F22: the spec I-12 row and the TD-I06 row allow fewer distractors when the alphabet outside the word letter set holds fewer than 3 letters.
+
+## Scope notes
+
+- No file under `src/`, `tests/`, or `scripts/` changed in this phase.
+- Two run records exist for this role and stay uncommitted for the closeout steward, as the other
+  run records of this repository do. `jr-green-p1-be4b351f.log` is the provisional record from
+  the start of the role and says `status: partial`. This file, `jr-green-p1-7e69d988.log`, is the
+  record of the first complete round and says `status: complete`. A later record,
+  `jr-green-p1-63c8f640.log`, holds the final state and the new head after the gate fix.
+- No contract schema changed.
+- The two dirty files `scripts/cover-headroom-local.mjs` and `scripts/cover-headroom-repair-local.mjs` belong to another role and were left alone.
+- The Phase 2 and Phase 3 tasks stay open. The Phase 4 waits keep their owners.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 1: Design, look pick, and notes
+commits: fa469cb6, a6f5a4c7, 7e69d988
+tests_run: C1 exit 0 (heading_count=14); C2 exit 0 (no missing path); C3 exit 0 (three digests, no missing or empty file); C4 exit 1 for "five families" and exit 0 for the Typing Duel line 159; C5 exit 0 (lines 352, 354, 356); C6 exit 0 for ./measure/doctor.sh --structural-only and exit 0 for node measure/tools/generate.mjs --check. The three mockup renders ran through heavy-run with exit 0 each. No test suite ran: the Red phase does not apply to Phase 1.
+files_changed: docs/game-typing-duel.md (new); docs/apk-2d3d-program.md; docs/apk-port.md; measure/tracks/game_typing_duel_20261009/spec.md; measure/tracks/game_typing_duel_20261009/plan.md; measure/generated/status.md; measure/runs/game_typing_duel_20261009/spec-review-7bfbc71a.json; measure/runs/game_typing_duel_20261009/spec-review-7bfbc71a.log; measure/runs/game_typing_duel_20261009/strategy-7bfbc71a.log. New mockup files under out/typing-duel-looks/ are git-ignored and are not committed. The run record of this role is measure/runs/game_typing_duel_20261009/jr-green-p1-7e69d988.log; it stays uncommitted for the closeout steward.
+plan_updates: Tasks 1 to 4 of Phase 1 are marked [x] with the implementation SHA a6f5a4c7 and the evidence lines. The pick line reads "Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3". Task 2 holds the three mockup paths, the byte sizes, and the SHA-256 digests. F18 to F22 each hold one evidence line. The Phase 2 and Phase 3 tasks stay open, and the Phase 4 waits keep their owners.
+known_failures: none
+handoff: Phase 1 is complete. The Green HEAD of this round is 7e69d988c461b16bab799746a717d3f615dd9dce, and the immutable phase base is be4b351ffe89631d9b401f93e2434e3b31c5687b. The later record jr-green-p1-63c8f640.log holds the final head after the gate fix. The audit range is be4b351f..7e69d988 and holds nine files. A later commit of another track, 0d2026f9 (riven_pack_layout_20261009), sits on top of it in the shared checkout and touches no file of this track. The orchestrator picked Option B, forest, on 2026-12-07, and the PM can reverse the pick before the end of Phase 3. Phase 3 uses the Option B rows of the spec Scene table: the model list adds bush, forest-ground, oak-tree, and pine-tree, the pack list adds outdoor-props, the 2D file list holds 26 files, and the prop list holds 4 props. One note for Phase 3: the flat brown ground of Option B needs a textured forest floor surface from the existing assets. The next role opens the Phase 2 Red task. The Phase 1 mockups live under out/typing-duel-looks/ and are git-ignored, so the digests in the plan are the only record of them.
+END_MEASURE_AGENT_RESULT
