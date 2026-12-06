@@ -1,0 +1,70 @@
+spec-review riven_pack_layout_20261009 round 2
+role: spec-review (report only)
+route: opencode-go/glm-5.3#high (ra-quota pick spec-review, run_id 8387; the revision author is tinsel and the first reviewer was Claude Sonnet, so GLM is independent of both)
+date: 2026-12-06
+baseline (role_base_sha): b934703f558ad889bf5212001183ac502e09e3ef (the revision)
+audited_head_sha: 7bfbc71a24f12d5d8136556a51a941972541069c
+HEAD check: git rev-parse HEAD = 7bfbc71a24f12d5d8136556a51a941972541069c at the review start. git diff b934703f HEAD -- measure/tracks/riven_pack_layout_20261009/ is empty, so the track files did not change from the revision to HEAD.
+deviation: the role-gate script was not run, because it is not in the allowed command list of this brief.
+first review: measure/runs/riven_pack_layout_20261009/spec-review-71dc9ff6.json (fail; F1-F6 Blocker, F7-F14 Major, F15-F17 Nit). The author response held no CONTEST item, so no keep or withdraw contest decision was needed; each finding was checked against the revised text and the code it cites.
+
+=== Round 2 report (the three reviewer subsections) ===
+
+### What this track proposes
+Stage 1 gives Riven Lands a source pack home with no move of any existing path. The track creates packs/riven-lands/ with a five-key zod manifest, scaffold folders, and one pack-smoke source that stays in git. One resolver module src/pack.ts feeds the loader, the CLI --pack option, and a new pack-paths command, so a non-default pack resolves under packs/<id>/ and builds into out/<pack>/<asset>/. The scope map gains a pack column in position four, the inventory gains source_pack_counts, and eight scripts gain --pack while three avatar tools refuse it. The old fantasy-asset-forge link removal stays out of scope behind Daniel's deletion gate as a deferred line.
+
+### How the current system works, per this spec
+Per the spec, Forge has one implicit pack today: sources in assets/, parts in assets/parts/, scenes in scenes/, and output in out/<asset>/, with src/pipeline.ts fixing ASSET_DIR and OUT_DIR at load and the CLI joining OUT_DIR with the outName suffix words. The scope map is a strict four-column track-ownership table parsed by measure/tools/common.mjs and checked by measure/tools/doctor.mjs, and generate.sh is a wrapper around measure/tools/generate.mjs. The review files and avatar catalog live in docs/, and at least fourteen scripts hard-code those paths. Verified at HEAD: every code claim the spec makes about the current system matches the cited files and lines.
+
+### Findings
+- None at Blocker or Major level. All first-round findings F1 to F17 are resolved. Three new Nits:
+- F18 [Nit] spec.md FR-6 first line: The line says 'fifteen tools and the `forge check` command', but the table holds fourteen scripts plus the `forge check` command, fifteen rows in total. Rationale: count wording only; the per-row decisions and option forms are complete and correct, so no build result changes. Fix: write 'fourteen tools and the forge check command' or 'fifteen rows'.
+- F19 [Nit] spec.md FR-2 RESERVED_PACK_IDS: The set holds only the id 'packs', but two fixed page folders share the out/<pack>/ namespace: out/preview (the asset-preview page folder for every pack) and out/review (the default-pack character-review page folder). A future pack id 'preview' or 'review' would place pack build outputs inside a page folder with no error. The id pattern ^[a-z0-9-]+$ already excludes _part-baseline. Rationale: a latent namespace edge case that only a future pack creation can trigger; stage 1 creates riven-lands only, so no stage 1 result changes. Fix: add both ids to RESERVED_PACK_IDS, or state that the doctor accepts them as known packs.
+- F20 [Nit] plan.md Phase 2 task 4: The task says 'Resolve the pack before `assetPath` and before server creation', but the list branch (src/cli/forge.ts:172-175) runs before assetPath (line 185) and needs the resolved pack for the acceptance command ./forge list --pack riven-lands. Rationale: plan wording that names the later anchor points only; a literal placement after the list branch breaks --pack for list, and the acceptance criterion catches it at once. Fix: say the CLI resolves the pack after the command check and before every branch that uses the pack.
+
+=== Status of each first-round finding ===
+- F1 [Blocker] schema undefined: RESOLVED. FR-1 lines 104-144 give the five-key table, .strict(), zod in src/pack.ts, the exact riven-lands manifest, and the built-in chibi-quest record. Verified zod in package.json devDependencies and the zod use in src/apk3d/contracts/model-asset.ts line 51.
+- F2 [Blocker] resolver API and CLI shape: RESOLVED. FR-2 lines 146-334 name src/pack.ts, each export signature, pack-paths, the nine --pack commands, the loader signatures, and the four pipeline.ts changes. Verified against src/pipeline.ts (findRoot 6-14, assetPath 44, error text 49) and src/cli/forge.ts (list 172-175, allowlist 176, assetPath call 185).
+- F3 [Blocker] --pack edge cases: RESOLVED. FR-2 lines 317-334 list thirteen cases with exact texts and test ids; plan Phase 1 task 2 names PACK-01 to PACK-20. Verified outName suffixes (forge.ts 199-205), removeFlatFolder guards (806-817), avatar-base lookup (270), and watch (696-699). FR-3 adds the flat, wear, watch, cutout --out, and sprites --into rules.
+- F4 [Blocker] parts location conflict: RESOLVED. FR-4 lines 382-405 put parts in packs/<id>/assets/parts/ and give own-part and both shared-part import forms; both relative paths resolve correctly. Verified the wrong path in the riven_base_character plan (line 13) and the spec assigns its correction (spec lines 391-394). Plan Phase 1 task 1 aligns docs/pack-layout.md.
+- F5 [Blocker] wrong generator file, no scope-map schema: RESOLVED. FR-7 lines 480-545 name common.mjs, doctor.mjs, and the generate.sh wrapper, the column position, the five-value row rule, the kind+source_id+pack uniqueness key, the chibi-quest-filtered coverage, and the source_pack_counts shape. Verified readScopeMap (common.mjs 256), mapForId (322), facts (327), directoriesUnder (73), scopeMapErrors (doctor.mjs 192), and 956 data rows in scope-map.tsv. MT-01 to MT-05 reuse the fixture() helper at measure/tests/measure-tools.node.mjs line 11.
+- F6 [Blocker] impossible first acceptance criterion: RESOLVED. Acceptance lines 567-584 use pack-smoke with named output files; FR-1 lines 96-102 state the source stays in git.
+- F7 [Major] incomplete tool list: RESOLVED. FR-6 lines 430-478 list fifteen rows with option forms. Verified each row against the script: part-check baseline (line 25), mesh-same paths and exits (26-27, 55-64), record-reviews.py target (15), set-review lock (14), typecheck-asset explicit path (18).
+- F8 [Major] few named test cases: RESOLVED. PACK-01 to PACK-20, MT-01 to MT-05, TM-01 to TM-08, PACK-E10, PACK-E12, and the forge check run are named per phase; tests/pack.test.ts matches the vitest include pattern.
+- F9 [Major] red suite at the phase boundary: RESOLVED. The plan records the red end state as the Measure Red phase and no project gate runs at the boundary; the spec puts the project gate after Phase 2 and in Phase 3.
+- F10 [Major] no rogue baseline: RESOLVED. Phase 2 task 1 saves the baseline through scripts/part-check.mjs before any src/ edit; Phase 3 task 1 compares; acceptance requires the result.
+- F11 [Major] speculative FORGE_PACK: RESOLVED. FR-2 lines 189-200 define the precedence, the empty and spaces-only rules, and the no-trim rule; PACK-05 and PACK-06 test them.
+- F12 [Major] deletion outside the gate: RESOLVED. The removal is out of scope; the plan records the evidence, opens a Google Task with the exact rm command for Daniel, sends the PM note, and keeps a [b] deferred:deletion line; the track closes with it open.
+- F13 [Major] undefined pack term: RESOLVED. Terms lines 15-43 define source pack and separate the model, sprite, and avatar packs; the pack key table names all five keys; FR-7 separates pack_files. modelPackSchema verified at src/apk3d/contracts/model-asset.ts line 51.
+- F14 [Major] typecheck coverage and keep files: RESOLVED. FR-1 lists each .gitkeep and the no-empty-folder rule; the tsconfig include change is named and matches the verified current include list; plan Phase 2 tasks 5 and 6 apply it.
+- F15 [Nit] rename track task closure: RESOLVED. Phase 3 task 4 closes tasks 1 and 2 with recorded results, leaves task 3 open with a defer note, and changes no metadata file.
+- F16 [Nit] stale header status: RESOLVED. Plan header says in progress with the met gate and both evidence lines; metadata.json agrees.
+- F17 [Nit] wrong test gate command: RESOLVED. The plan and the spec name node node_modules/vitest/vitest.mjs run --maxWorkers=1, verified against measure/gates.json PROJECT_TESTS.
+
+=== Review questions of the brief ===
+Orchestrator decisions D1 to D7 (spec.md lines 53-66) were read as recorded decisions and were not re-decided. No decision contradicts the code: D3 parts placement matches the import forms and the loader; D4 pack-paths matches the non-TypeScript tool constraint; D6 matches the AGENTS.md deletion gate rule. The start gate evidence in the Purpose section was verified in round 1 and unchanged.
+
+Zoom-out check: root problem right; no speculative feature (FORGE_PACK is now specified); no premature optimization; reuse cited with file and symbol (findRoot logic to src/pack.ts, zod, part-check.mjs, directoriesUnder, fixture()); logic in the correct modules; the contract detail that round 1 demanded is present.
+Zero-decision check: schema, CLI shape, dependency, edge-case behavior, and file location are pinned. Three Nit-level gaps remain (F18 to F20).
+
+=== Commands run (read only) ===
+git rev-parse HEAD; git status --short; git diff b934703f HEAD -- measure/tracks/riven_pack_layout_20261009/
+cat of the four track files and docs/pack-layout.md; cat of the round 1 result JSON and log
+read of src/pipeline.ts and src/cli/forge.ts (command flow, outName, wear, avatar-base, watch, cutout, removeFlatFolder); grep modelPackSchema in src/apk3d/contracts/
+read of measure/tools/common.mjs and doctor.mjs; head and wc of measure/scope-map.tsv; head of docs/avatar-catalog.tsv; cat measure/gates.json
+read of scripts/part-check.mjs, mesh-same.mjs, record-reviews.py, typecheck-asset.mjs; grep of set-review.mjs, commit-review-entry.mjs, character-review.mjs, asset-preview.mjs, preset-colour-check.mjs
+cat package.json, tsconfig.json, vitest.config.ts, measure/tests/measure-tools.node.mjs
+ls of the reference targets, out/, packs/; grep of the wrong parts path in the riven_base_character plan
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: riven_pack_layout_20261009
+phase: track setup
+commits: none
+tests_run: none (read-only review; no build, test, or gate script was run)
+files_changed: measure/runs/riven_pack_layout_20261009/spec-review-b934703f.json, measure/runs/riven_pack_layout_20261009/spec-review-b934703f.log
+plan_updates: none
+known_failures: audit verdict pass: 0 Blocker, 0 Major, 3 Nit (F18 to F20); all 17 first-round findings resolved and withdrawn; the start gate is met
+handoff: Verdict pass with retry_recommendation none. Red may start. The three Nits (F18 tool-count wording, F19 reserved ids preview and review, F20 plan wording for the list branch) can be fixed in a later edit or declined; none blocks. The deletion of /home/daniebo/Desktop/fantasy-asset-forge stays behind Daniel's gate as the [b] line; do not run rm. Track files: spec.md, plan.md, index.md, and metadata.json are unchanged from b934703f to HEAD 7bfbc71a.
+END_MEASURE_AGENT_RESULT

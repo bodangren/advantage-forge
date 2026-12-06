@@ -1,0 +1,71 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: riven_pack_layout_20261009
+phase: P1 "Phase 1: Contract"
+role_base_sha: be4b351ffe89631d9b401f93e2434e3b31c5687b
+head_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+phase_base_sha_capture: right after commit 0d2026f9 lands and before any Phase 1 task edits a file; the value is `git log -1 --format=%H -- measure/tracks/riven_pack_layout_20261009/test-strategy.md` (0d2026f9 now), then `git merge-base --is-ancestor <sha> HEAD` must exit 0
+commits:
+  - 0d2026f9 docs(measure): write riven pack layout phase 1 test strategy (track_id: riven_pack_layout_20261009)
+files:
+  - measure/tracks/riven_pack_layout_20261009/test-strategy.md
+  - measure/runs/riven_pack_layout_20261009/strategy-be4b351f.log (this log, uncommitted)
+red_applicability:
+  P1 T1 docs/pack-layout.md: no Red; artifact checks DOC-01..DOC-08 plus PROD-1
+  P1 T2 tests/pack.test.ts: Red applies; rows PACK-01..PACK-20 with sub-rows; PACK-19a and PACK-19b are characterization rows that pass at Red
+  P1 T3 measure/tests/measure-tools.node.mjs: Red applies; rows MT-00..MT-05 (MT-00 is the present scope test updated to five columns)
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; a=$?; node --test measure/tests/measure-tools.node.mjs; b=$?; echo "vitest_exit=$a measure_exit=$b"; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]'
+GREEN_TEST_COMMAND: same string as RED_TEST_COMMAND (the Green gate wants vitest_exit=0 measure_exit=0)
+PROJECT_LINT: ./measure/doctor.sh --structural-only
+PROJECT_CHECKS: node measure/tools/generate.mjs --check
+PROJECT_TESTS: node node_modules/vitest/vitest.mjs run --maxWorkers=1 (heavy-run; not a Phase 1 gate; Phase 2 closeout and Phase 3)
+expected_red_state:
+  vitest: Test Files 1 failed (1); Tests N failed | 2 passed (N+2); the two passing rows are PACK-19a and PACK-19b; pack_ids_failing=20; no skipped, no todo; not "No test files found"; no file-level load error
+  node_test: tests 16, pass 7, fail 9, skipped 0, todo 0; failing rows MT-00 MT-01 MT-02 MT-03 MT-04a MT-04b MT-04c MT-04d MT-05; mt_ids_failing=6
+  combined: vitest_exit=1 measure_exit=1
+baseline_measured_by_this_role:
+  - node --test measure/tests/measure-tools.node.mjs through heavy-run: tests 8, pass 8, fail 0, exit 0
+  - RED_TEST_COMMAND before the Red files exist: vitest_exit=1 (No test files found) measure_exit=0, outer exit 1; this proves the command syntax and shows that exit code alone is not Red
+  - DOC checks against the present docs/pack-layout.md: 31 MISSING lines, order_ok=0, tree_parts_lines=0; positive control on a scratch document under /tmp: 0 MISSING or FAIL lines, order_ok=1, tree_parts_lines=2
+  - the role ran no full test suite, no build, no render, and no push
+risk:
+  P1: medium (documents and tests; a vacuous Red row would let a weak Green pass)
+  P2: high (shared loader and CLI, recursive delete moved, CI-checked scope table, eight scripts)
+  P3: medium (verification; TM-04..06 write a tracked file; closes tasks in another track)
+reviews:
+  P1: security no; UX/API yes (text only); adversarial no (hostile ids sit in PACK-08); browser no
+  P2: security yes; UX/API yes; adversarial yes (candidate list and mutation table in section 14); browser no
+  P3: security yes (limited: rm text, Google Task body); UX/API yes (limited); adversarial no; browser no (image look only)
+nits_folded:
+  F18: spec wording only; orchestrator edits one line of spec.md ("fourteen tools and the forge check command")
+  F19: RESERVED_PACK_IDS = packs, preview, review; rows PACK-09a..d; DOC-05; message template "Invalid source pack id '<id>': '<id>' is reserved for the out/<id>/ folder."; the orchestrator must patch spec FR-2 line 173 and plan PACK-09 before the Green brief
+  F20: row PACK-17f (list --pack riven-lands holds pack-smoke and omits rogue; list holds rogue and omits pack-smoke); Green brief: resolve the pack after the command check and before every branch that uses it, list included
+anti_patterns:
+  A2: not applicable
+  A3: labeled integers (vitest_exit, measure_exit, rows_total, pack_ids_failing, mt_ids_failing, tree_parts_lines, scope_rows)
+  A4: Red needs row-level failures; lazy import of src/pack.js; positive text assertion first on every exit-1 row; passed=2 at Red; rows_total equal at Green; no skip/todo/only; expect.hasAssertions
+  A5: plan quotes commands, exits, labels
+  A6: DOC-08 rejects "stage 1 done" in Phase 1
+  A7: exact strings, anchored regular expressions, grep -F, heading anchors
+  A9: no row reads a measure/tracks path
+  A10: generate.sh before doctor.sh; PROJECT_CHECKS at each closeout; INV-1
+  A11: DOC-08 path scan with allowlist; Phase 2 reruns with the short allowlist
+aggregate_suite: tests/pack.test.ts matches the vitest include, so the full suite is red from the Red commit to the Phase 2 Green commit; PROJECT_TESTS does not run in Phase 1; owned failures are the PACK rows and the nine MT rows; do not push between Red and Green (CI runs the measure node test)
+additions_beyond_plan_ids (all inside the plan files, named so the orchestrator can strike them):
+  - sub-rows with letter suffixes inside PACK-01, 09, 13, 15, 16, 17, 18, 19, 20 and MT-04
+  - MT-00 (the present scope test updated to five columns; it would fail after Green otherwise)
+  - checks only (no new test file): PROD-1, SC-1, SC-2, INV-1, SR-1, G-1..G-3
+handoff: >
+  No blocking question. Defaults the orchestrator can reverse:
+  (1) F19 contradicts spec FR-2 line 173 ("holds the one id packs") and plan PACK-09. Default: reserve packs, preview, review; patch spec and plan before the Green brief.
+  (2) pnpm typecheck cannot exit 0 while TD-35 is open (38 errors in 13 files). Default: no-new-errors rule (tsc_errors_after <= tsc_errors_before, zero errors in owned files).
+  (3) The spec does not fix rootDir of a non-default pack. Default: Red asserts an absolute string only; Green sets the repository root.
+  (4) listKnownPackIds lists packs/chibi-quest/ once (PACK-20e). Default: pin it.
+  (5) PROJECT_LINT and PROJECT_CHECKS run at the Phase 1 boundary as structural checks; PROJECT_TESTS does not.
+  (6) Do not push the Red commits before the Phase 2 Green commit.
+  (7) Capture phase_base_sha right after commit 0d2026f9 and before the docs task or the Red role edits a file.
+deviations:
+  - measure/anti-patterns.md does not exist in this repository; the strategy uses /home/daniebo/Desktop/measure/measure/anti-patterns.md (A1 and A8 retired).
+  - The role ran the measure node test and the RED_TEST_COMMAND string through heavy-run for the baseline; it ran no other test.
+END_MEASURE_AGENT_RESULT
