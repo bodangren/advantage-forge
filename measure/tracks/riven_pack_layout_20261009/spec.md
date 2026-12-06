@@ -65,6 +65,11 @@ Each pack key has one named meaning in this specification:
 - D6: The link removal needs the deletion gate of Daniel.
 - D7: This specification records the met start gate and the correct generator files.
 
+## Orchestrator decisions (2026-12-07)
+
+- D8: The reserved source pack ids are `packs`, `preview`, and `review`. The three fixed folders share the out/ namespace.
+- D9: The FR-6 table holds fourteen tools and the `forge check` command. The wording follows the spec review nit F18.
+
 ## Functional requirements
 
 ### FR-1 Layout and the source pack manifest
@@ -170,9 +175,11 @@ Signatures use TypeScript types.
 | `sourcePackOutDir` | `export function sourcePackOutDir(pack: ResolvedSourcePack, outName: string): string` |
 | `removeFlatFolder` | `export function removeFlatFolder(flatDir: string, outRoot: string): void` |
 
-`RESERVED_PACK_IDS` holds the one id `packs`.
+`RESERVED_PACK_IDS` holds three ids: `packs`, `preview`, and `review`.
 The folder `out/packs/` holds the avatar pack output today.
-A source pack with the id `packs` would collide with that output.
+The folder `out/preview/` holds the asset preview page.
+The folder `out/review/` holds the character review page.
+A source pack with one of these ids would collide with that output.
 
 `ResolvedSourcePack` has eleven fields.
 Each path field is an absolute path.
@@ -321,7 +328,7 @@ Each case names one test in `tests/pack.test.ts` or in Phase 3 of the plan.
 | --- | --- | --- |
 | Unknown id, no pack folder | Exit 1. Text: `Unknown source pack '<id>'. Known packs: chibi-quest, riven-lands.` | PACK-07 |
 | Unsafe id with separator, dot, or uppercase | Exit 1. Text: `Invalid source pack id '<id>': use lower-case letters, digits, and hyphens only.` | PACK-08 |
-| Id `packs` | Exit 1. Text: `Invalid source pack id 'packs': 'packs' is reserved for the out/packs/ folder.` | PACK-09 |
+| Id `packs`, `preview`, or `review` | Exit 1. Text: `Invalid source pack id '<id>': '<id>' is reserved for the out/<id>/ folder.` | PACK-09 |
 | Id equals an asset name | The id counts as a pack id only. An unknown result stays as above. | PACK-10 |
 | Explicit `--pack chibi-quest` | Valid. Every path equals the default path. No manifest file is read. | PACK-03 |
 | Pack folder without `pack.json` | Exit 1. Text: `Source pack '<id>' has no pack.json at packs/<id>/pack.json.` | PACK-11 |
@@ -429,7 +436,7 @@ No pack key enters the review JSON files.
 
 ### FR-6 Tools
 
-The table below lists fifteen tools and the `forge check` command.
+The table below lists fourteen tools and the `forge check` command.
 Each row states the stage 1 decision.
 Each in-scope row states the exact option form.
 Exit code 2 means a usage error in the tool.

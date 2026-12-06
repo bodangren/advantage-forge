@@ -33,6 +33,7 @@ packs/
   chibi-quest/
     pack.json            id, audience, base character, fit contract, sprite pack id
     assets/              today's assets/ (moved in stage 2)
+    assets/parts/        equipment parts, one folder per pack
     scenes/
     reference-designs/
     mockups/
@@ -41,6 +42,7 @@ packs/
   riven-lands/
     pack.json
     assets/
+    assets/parts/        equipment parts, one folder per pack
     scenes/
     reference-designs/
     mockups/
@@ -51,6 +53,104 @@ out/<pack>/<asset>/      build output (today out/<asset>/)
 
 The CLI takes a pack: `./forge render rogue --pack riven-lands`. The default pack is `chibi-quest`, so every existing command keeps
 working. Catalog IDs stay the same in both packs. A source file has the same name in both packs (`cottage.ts`).
+
+## Source pack terms
+
+One Forge source tree is a source pack. A source pack holds asset sources, parts, scenes, and build outputs. The default source pack
+is `chibi-quest`. A non-default source pack lives under `packs/<id>/`.
+
+Three other pack meanings exist. A source pack is not an APK model pack. A source pack is not a 2D sprite pack. A source pack is not
+the avatar pack.
+
+| Other meaning | Where it lives |
+| --- | --- |
+| APK model pack | A manifest under `demo/public/packs/<id>/<version>/pack.json`. Its schema is `modelPackSchema` in `src/apk3d/contracts/model-asset.ts`. |
+| 2D sprite pack | An id such as `primary-chibi-2d`. Riven Lands uses `secondary-riven-2d`. |
+| Avatar pack | The output under out/packs/avatar/. |
+
+The file `packs/<id>/pack.json` is a source pack manifest. The `modelPackSchema` does not parse a source pack manifest.
+
+## Manifest schema
+
+Each source pack has one manifest file. The file is `packs/<id>/pack.json`. The schema has five keys and no other keys. The
+validator uses `.strict()`. An unknown key fails validation. A missing key fails validation. The validator is zod and lives in
+`src/pack.ts`.
+
+| Key | Type | Rule | `riven-lands` value |
+| --- | --- | --- | --- |
+| `id` | string | Matches `^[a-z0-9-]+$`. Equals the folder name. | `riven-lands` |
+| `audience` | string | Is `primary` or `secondary`. | `secondary` |
+| `baseCharacter` | string, minimum length 1 | Names the base character module. The file need not exist in stage 1. | `humanoid-kind` |
+| `fitContractPath` | string, minimum length 1 | Names the fit contract file. | `packs/riven-lands/fit.md` |
+| `spritePackId` | string | Matches `^[a-z0-9-]+$`. | `secondary-riven-2d` |
+
+The `riven-lands` manifest holds this content:
+
+```json
+{
+  "id": "riven-lands",
+  "audience": "secondary",
+  "baseCharacter": "humanoid-kind",
+  "fitContractPath": "packs/riven-lands/fit.md",
+  "spritePackId": "secondary-riven-2d"
+}
+```
+
+The default source pack has a built-in manifest record. The record has the same five keys and types. No file holds the built-in
+record in stage 1.
+
+| Key | Built-in `chibi-quest` value |
+| --- | --- |
+| `id` | `chibi-quest` |
+| `audience` | `primary` |
+| `baseCharacter` | `avatar-base` |
+| `fitContractPath` | `docs/equipment-fit.md` |
+| `spritePackId` | `primary-chibi-2d` |
+
+## Pack resolution
+
+One resolver serves the CLI and the asset loader. The module is `src/pack.ts`. The resolver picks the source pack id in this order:
+
+1. The `--pack` value, when a caller passes a string.
+2. `FORGE_PACK`, when the environment value is not empty.
+3. The default id `chibi-quest`.
+
+An empty `FORGE_PACK` value counts as unset. A spaces-only value does not count as unset. The spaces-only value fails the id
+pattern. An empty `--pack` value fails the id pattern. The resolver trims no id. An id matches `^[a-z0-9-]+$` only.
+
+Three ids are reserved. The values are `packs`, `preview`, and `review`. The folders out/packs/, out/preview/, and out/review/ hold
+the avatar pack output, the asset preview page, and the character review page. A source pack with a reserved id would place its build
+output inside one of those folders. The resolver rejects a reserved id.
+
+The known pack list holds the default id first. The list then holds each valid folder id in sorted order. A folder counts when
+`packs/<id>/pack.json` exists. The list reads no manifest content.
+
+## Output paths
+
+The default pack writes to `out/<name>/` as today. A non-default pack writes to `out/<pack>/<name>/`. The function
+`sourcePackOutDir(pack, outName)` builds the folder.
+
+The output name joins the asset name, the wear pieces, and the pass words. The pass words are `capped`, `tucked`, and `reduced` in
+that order. The join character is `+`. A non-default example is `out/riven-lands/avatar-base+knight-helm+capped/`.
+
+The flat pass uses the pack output folder. The function `removeFlatFolder` keeps the present logic. The caller passes the pack output
+folder as the outRoot argument. The function never follows a symlink. The function never removes the output root. The function never
+removes a folder of another asset or pack.
+
+## Parts and imports
+
+A pack owns equipment parts under its assets folder. The default parts folder is `assets/parts/`. A non-default parts folder is
+`packs/<id>/assets/parts/`.
+
+A source imports an own-pack part with `./parts/<part>.js`. A Riven source in `packs/riven-lands/assets/` uses `./parts/<part>.js`.
+
+A source imports a shared part of another pack by relative path. A Riven source imports a Chibi Quest part as
+`../../assets/parts/<part>.js`. A Chibi Quest source imports a Riven part as `../packs/riven-lands/assets/parts/<part>.js`. Each
+import uses the `.js` suffix form of the repository. No import alias exists in stage 1. No loader change serves a shared part
+import.
+
+A pack source has the same file name as the Chibi Quest counterpart. A pack source has the same catalog ID as the counterpart.
+Catalog IDs stay the same in both source packs.
 
 ## Migration in two stages
 
