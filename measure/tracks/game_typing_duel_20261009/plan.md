@@ -7,9 +7,9 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
 
 ## Phase 1: Design, look pick, and notes
 
-- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options. Commits a6f5a4c7 and a52a9c7f
+- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options. Commits a6f5a4c7, a52a9c7f, and be006eab
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
-  - C1 heading check: the nine required headings match. The heading count of the current document stands in the Green log of this round, under `measure/runs/game_typing_duel_20261009/`.
+  - C1 heading check: the nine required headings match, and the heading count of the current document stands in the Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-be006eab.log`.
   - C2 cited-path scan: exit 0, no missing path.
   - F18: the doc cites `playerBody` in `src/apk3d/stage/avatar.ts` and `roleHero` in `src/apk3d/avatar/launch.ts`; the spec Reuse row holds the same split.
   - F19: the doc states the ground surface rule, that the view reads the ground surface y at load from the bounding box of the placed ground object, so a look change changes no constant. The measured values 0.0022 m, 0.0658 m, and 0.0858 m are informative only. The spec Scene section holds the same rule.
@@ -20,6 +20,13 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - Review round of 2026-12-07: review-a F1, F2, F3, and F5 and review-c F1, F2, and F3 are fixed in `docs/game-typing-duel.md` and in the spec. review-a F4 is fixed in the task 2 line of this plan, and review-a F6 is fixed by the C6 line above.
   - Fix commit a52a9c7f185e532d2708149f0dc28256f6b271dc holds the nine finding fixes in the design, the spec, and this plan.
   - The Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-a52a9c7f.log` holds the check results of this round.
+  - Review round 2 of 2026-12-07 at the commit c44563d2: review-a F7, F8, and F9 and review-c F4 and F5 are fixed. The transition table of section 3 of the design and of the spec now holds a row for every input of every input state, with the next state, the effect on the attempts and on the enemy step, and the effect on the tiles. The doc and the spec hold the same table.
+  - review-a F7 and review-c F4: the tile rows hold the right tile paths of the keyboard letter, the wrong distractor tile, the wrong in-set tile, and the used or unknown tile. The TD-I08 row and the TD-B02 row cover them.
+  - review-a F8: the C1 line above cites the Green log instead of a fixed heading count.
+  - review-a F9: the spec I-12 row names the three `p` letters of `puppy`.
+  - review-c F5: the design and the spec give the classification order, the repeated start rejection, and the mode from the sim options.
+  - Fix commit be006eab658e611142bbdfcb95f573d5ec4d4b2e holds the five finding fixes in the design, the spec, and this plan.
+  - C6 of this round: `./measure/doctor.sh --structural-only` exits 0 with no structural error, and `node measure/tools/generate.mjs --check` exits 0 with current facts. The Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-be006eab.log` holds the run and its exit codes.
 - [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. Commits a6f5a4c7, 7e69d988, and a52a9c7f
   - Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112 for the pick line in `docs/game-typing-duel.md`.
