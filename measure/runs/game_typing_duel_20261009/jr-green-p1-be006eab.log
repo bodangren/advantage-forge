@@ -1,0 +1,71 @@
+# Green Phase 1 remediation log, round 3: Typing Duel transition table
+
+Track: `game_typing_duel_20261009`. Phase: P1, "Phase 1: Design, look pick, and notes".
+Role: jr-green. Route: `minimax-cn-coding-plan/MiniMax-M3.1-Flash`. Run: 8571.
+Phase base SHA: `be4b351ffe89631d9b401f93e2434e3b31c5687b`. Role base SHA: `be006eab658e611142bbdfcb95f573d5ec4d4b2e`.
+The Red phase does not apply to Phase 1 (test-strategy.md section 2).
+
+The review-a and review-c rounds of 2026-12-07 read the design at the commit c44563d2. Both
+resolved every round-1 finding, and both found the same new gap in the transition table. This
+round fixes all five findings of the second round.
+
+## Findings and fixes
+
+| Review | Finding | Fix |
+| --- | --- | --- |
+| review-a | F7 Blocker: the table gave no tile completion and no wrong in-set tap | The table holds a row for every input of every input state. The tile rows hold the right tile paths of the keyboard letter, the wrong distractor tile, the wrong in-set tile, and the used or unknown tile. The next state column says that the enemy resets to its start place after a setback. The TD-I08 row of the spec covers the wrong in-set tap, the sentence word completion, and the item completion. |
+| review-a | F8 Nit: the plan held a fixed heading count | The C1 line of task 1 in the plan cites the Green log of this round instead of a fixed count. |
+| review-a | F9 Nit: the `puppy` example held two `p` letters | The I-12 row of the spec names the three `p` letters of `puppy`, which agrees with TD-I07 and with the design. |
+| review-c | F4 Blocker: no touch completion events and no wrong in-set tile row | The tile rows of the table hold the completion events of a sentence word and of an item, with the tile id in the `letterEntered`. The TD-B02 row asserts the completion order of the touch run. |
+| review-c | F5 Major: no classification precedence and no repeated start | The design and the spec give the classification order: the `victory` phase, then the round not started, then the open word. A repeated `start` is rejected and changes no state, as `src/games/magic-defense/core/sim.ts:129` does. The mode of the run comes from the briefing choice in `options.mode`, because a `setMode` before the start is rejected. |
+
+The table of the design and the table of the spec are the same text. Every cell gives the next
+state, the effect on the attempts and on the enemy step, and the effect on the tiles. An
+impossible cell reads "ignored, no effect". The event order, the tile layout decision, and the
+look pick stay as they were.
+
+## Checks
+
+| Check | Command | Exit | Result |
+| --- | --- | ---: | --- |
+| C1 | the nine heading anchors of `test-strategy.md` section 2 | 0 | no missing anchor; `heading_count=17` |
+| C2 | the backticked-path scan of `test-strategy.md` section 2 | 0 | no missing path |
+| C3 | the three mockup files and `sha256sum out/typing-duel-looks/*.png` | 0 | three digest lines, no missing or empty file |
+| C4 | `grep -in 'five families' docs/apk-2d3d-program.md` and `grep -in 'typing duel' docs/apk-2d3d-program.md` | 1 and 0 | no "five families" line; line 159 holds the Typing Duel sentence |
+| C5 | `grep -n 'typing-duel' docs/apk-port.md` | 0 | lines 352, 354, and 356 |
+| C6 | `./measure/doctor.sh --structural-only` | 0 | no structural error |
+| C6 | `node measure/tools/generate.mjs --check` | 0 | Measure facts are current |
+
+`./measure/generate.sh` ran before the doctor and exited 0. The generated status fact changed
+because the Riven role marked one of its tasks, so the regenerated file sits in the plan evidence
+commit. C6 passes at the plan evidence commit.
+
+## Commits
+
+- `be006eab` the fix: `docs/game-typing-duel.md`, `measure/tracks/game_typing_duel_20261009/spec.md`, and the plan edits of the round.
+- `0e9bce21` the plan evidence: the fix SHA on the task line of task 1, the C1 line, the C6 line, the round 2 review record, and `measure/generated/status.md`.
+- the run record commit follows this log. It holds the review artifacts of the round and this log.
+
+## Scope notes
+
+- No file under `src/`, `tests/`, or `scripts/` changed in this round.
+- No contract schema changed.
+- The dirty files of other roles (`measure/tests/measure-tools.node.mjs`, the Riven plan and its
+  test strategy, `tests/pack.test.ts`, and the two cover headroom scripts) were left alone. The
+  commits hold only the paths of this track.
+- The three mockups did not change, and no render ran in this round.
+- The four task lines of Phase 1 now end with a 7-character SHA, so the plan parse of the
+  measure-guard reads a commit on every one of them.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 1: Design, look pick, and notes
+commits: be006eab, 0e9bce21
+tests_run: C1 exit 0 (heading_count=17); C2 exit 0 (no missing path); C3 exit 0 (three digests, no missing or empty file); C4 exit 1 for "five families" and exit 0 for the Typing Duel line 159; C5 exit 0 (lines 352, 354, 356); C6 exit 0 for ./measure/doctor.sh --structural-only and exit 0 for node measure/tools/generate.mjs --check. No test suite ran: the Red phase does not apply to Phase 1, and no render ran in this round.
+files_changed: docs/game-typing-duel.md; measure/tracks/game_typing_duel_20261009/spec.md; measure/tracks/game_typing_duel_20261009/plan.md; measure/generated/status.md. The run records of this role and the review artifacts of 2026-12-07 sit under measure/runs/game_typing_duel_20261009/. The three mockup files under out/typing-duel-looks/ are git-ignored and did not change.
+plan_updates: The task line of task 1 names the fix commit be006eab at its end, so the role gate reads the SHA on the task line. The evidence lines of task 1 hold the C1 line that cites this log, the C6 result of this round, the round 2 review record, and the fix commit. The Phase 2 and Phase 3 tasks stay open, and the Phase 4 waits keep their owners.
+known_failures: none
+handoff: Phase 1 holds the five fixes of the second round. The fix commit is be006eab658e611142bbdfcb95f573d5ec4d4b2e, and the plan-evidence commit is 0e9bce214a1074d48d90daf6c80b36769987da2b. The immutable phase base is be4b351ffe89631d9b401f93e2434e3b31c5687b, and the audit range is be4b351f..0e9bce21. The run-record commit follows this log and holds the review artifacts review-a-c44563d2.json, review-a-c44563d2.log, review-c-c44563d2.json, and review-c-c44563d2.log. The re-review reads the design, the spec, and the plan at the fix commit be006eab. The transition table of the design and of the spec is the same text, and it covers every input of every input state. The event order, the tile layout decision of 2026-12-07, and the look pick of Option B stay as they were. The next role opens the Phase 2 Red task.
+END_MEASURE_AGENT_RESULT

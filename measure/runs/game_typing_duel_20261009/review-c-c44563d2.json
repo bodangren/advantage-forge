@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 1: Design, look pick, and notes",
+  "baseline_sha": "c44563d2c3273f5fba30770403da22e836704ebf",
+  "phase_base_sha": "be4b351ffe89631d9b401f93e2434e3b31c5687b",
+  "role_base_sha": "1e89b2e32cecc3472c1c39f4607616ef297ce4e3",
+  "audited_head_sha": "c44563d2c3273f5fba30770403da22e836704ebf",
+  "current_head_sha": "08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+  "audited_head_is_current": false,
+  "head_evidence": "HEAD was 1e89b2e3 at role entry and 08249207 at the final check. Both intervening commits since c44563d2 belong to Riven and change only its plan and log. The requested HEAD is current for Typing Duel paths, not for the repository.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "measure/tracks/game_typing_duel_20261009/test-strategy.md:206-213 requires a text-only UX and API review in Phase 1.",
+    "The track diff from be4b351f to c44563d2 changes docs/game-typing-duel.md, docs/apk-port.md, docs/apk-2d3d-program.md, the spec, the plan, status and run records. No Typing Duel implementation or contract schema changes.",
+    "a52a9c7f changes the design and spec contracts. bc214400 and 7133af6f record the evidence."
+  ],
+  "status": "fail",
+  "summary": "All three round 1 findings are resolved as originally reported. The new transition table omits completion events for touch input and leaves an incorrect tile class without a transition. The state derivation also needs clarification.",
+  "blocking_findings": [
+    "F4 [Blocker] review-c: docs/game-typing-duel.md:153-159 and spec.md:659-665 give three completion paths for a right keyboard letter, but one path for a right tile tap. That path gives only letterEntered and stays inWord. A student who taps the last tile of puppy or a sentence token could remain in the completed word with no next tile. The tables also omit an unused, in-set tile that is not the next letter, such as u before p in puppy. This contradicts spec.md:626 and the shared rules. Change both tables to apply all right-letter completion paths to a right tile tap, with its tile id. Apply the wrong-letter path to any unused tile with the wrong next letter. Extend TD-I08 or TD-B02 to assert completion order and TD-I08 to cover the out-of-order in-set tile."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] review-c: docs/game-typing-duel.md:130-145 first names the started and phase flags, then names only the current item and item index. spec.md:534-535,651-672 prepares an item before start and starts an empty round in victory, but the table does not define classification precedence or a repeated start during inWord. An implementation could treat an empty round as beforeStart or reinitialize an open word after a repeated start. Clarify victory first, then beforeStart when not started, then inWord. Reject repeated start without state changes, as the reference sim does at src/games/magic-defense/core/sim.ts:129. Record the briefing mode in the sim options before start, because the table rejects pre-start setMode."
+  ],
+  "evidence": [
+    "F1 withdrawn: resolved. docs/game-typing-duel.md:245-251 and spec.md:581-583,636-638,784 agree with the orchestrator decision of 2026-12-07. Eight 40 px tiles use 320 px, seven 6 px gaps use 42 px, and two 14 px pads use 28 px. The total is 390 px. Fifteen tiles use rows of eight and seven. TD-V01 agrees, and wider layouts retain 44 px tiles and 8 px gaps.",
+    "F2 withdrawn: resolved as originally reported. docs/game-typing-duel.md:88-100,122-126 and spec.md:537-540,639-643,674-681 now state keyboard tile consumption, Backspace release, the physical Backspace mode switch before dispatch, the same-order tray reset and preservation of used flags. The new table defects are separate in F4 and F5.",
+    "F3 withdrawn: resolved. docs/game-typing-duel.md:168-170,184-185,340-348 and spec.md:499-504,662-664 require a setback at distance 0, enemyReset after setback, rest at courage 0 and no events from tick. The table brackets also make the setback group conditional.",
+    "Student flow: in puppy, a right touch p followed by a physical u switches to keyboard and consumes an unused u tile. Backspace releases that u tile. A mode switch retains the remaining used p flag and prefix. A wrong keyboard letter clears the prefix and restores all tile flags without shuffling. These operations agree at docs/game-typing-duel.md:91-99,124-126 and spec.md:639-642,674-679.",
+    "A non-Latin key shows the hint, dispatches no command, preserves the mode and counts no attempt. The classification and both view rules agree at docs/game-typing-duel.md:83-86,126,162 and spec.md:589,618-620,668.",
+    "spec.md:741-746 covers tray draws, duplicate occurrences, wrong taps, used or unknown tiles, Backspace and mode changes. TD-B02 at line 758 requires full touch victory but does not assert tile completion events in order.",
+    "The pre-existing I-12 example at spec.md:632 says two p letters in puppy. docs/game-typing-duel.md:112 and TD-I07 at spec.md:742 correctly say three. The occurrence rule is unambiguous. This unchanged editorial error is outside remediation scope.",
+    "No endpoint, route, production wiring or schema changes exist in this track's Phase 1 commits. The strategy assigns behavior tests to later phases.",
+    "The final scoped git diff c44563d2..HEAD for the Typing Duel design, spec, plan, port notes and contract paths is empty. The working tree has no edits to those paths."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final checks)",
+    "git log --oneline be4b351f..c44563d2; git diff --name-status be4b351f c44563d2",
+    "git show a52a9c7f -- docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009/spec.md measure/tracks/game_typing_duel_20261009/plan.md",
+    "git show --stat --oneline a52a9c7f bc214400 7133af6f",
+    "git log --oneline c44563d2..HEAD; git diff --name-status c44563d2..HEAD",
+    "git diff --name-status be4b351f..c44563d2 -- docs/game-typing-duel.md docs/apk-port.md docs/apk-2d3d-program.md measure/tracks/game_typing_duel_20261009 src/games/typing-duel src/apk3d/contracts src/host",
+    "git status --short -- docs/game-typing-duel.md docs/apk-port.md docs/apk-2d3d-program.md measure/tracks/game_typing_duel_20261009 measure/runs/game_typing_duel_20261009",
+    "Read the design, spec, test strategy, plan and Green log. Searched the Magic Defense reference sim. No tests, renders or browser runs."
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/review-c-c44563d2.json", "measure/runs/game_typing_duel_20261009/review-c-c44563d2.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The new transition table at spec.md:659-665 omits completion paths for correct tiles."},
+    {"axis": "test_meaning", "score": 3, "evidence": "TD-B02 requires full touch victory, but TD-I08 does not require the same completion events for a tile and a keyboard letter."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat a52a9c7f bc214400 7133af6f lists the design, spec, plan, status and review records only."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The design, spec, TD-V01 and the arithmetic all give the same 390 CSS px tray width."}
+  ]
+}
