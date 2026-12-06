@@ -27,6 +27,8 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - review-c F5: the design and the spec give the classification order, the repeated start rejection, and the mode from the sim options.
   - Fix commit be006eab658e611142bbdfcb95f573d5ec4d4b2e holds the five finding fixes in the design, the spec, and this plan.
   - Plan evidence commit 0e9bce214a1074d48d90daf6c80b36769987da2b holds the task line SHA, the C1 line, the C6 line, the round 2 record, and the generated status fact.
+  - Run-record commit 55f3e489e64a62bb8b5f080e9be5305000976269 holds the four review artifacts of 2026-12-07 and the Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-be006eab.log`.
+  - Plan SHA commit 5df341647e33dad67a97f64c0d099dc9e32ac00a gives every task line of Phase 1 a 7-character SHA at its end.
   - Every task line of Phase 1 ends with a 7-character commit SHA, so the plan parse of the measure-guard reads a commit on each line.
   - C6 of this round: `./measure/doctor.sh --structural-only` exits 0 with no structural error, and `node measure/tools/generate.mjs --check` exits 0 with current facts. The Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-be006eab.log` holds the run and its exit codes.
 - [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. The commits are a6f5a4c7, 7e69d988, and a52a9c7f. Latest commit a52a9c7
