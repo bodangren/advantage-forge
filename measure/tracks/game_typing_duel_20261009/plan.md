@@ -7,7 +7,7 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
 
 ## Phase 1: Design, look pick, and notes
 
-- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options. Commit a6f5a4c7.
+- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options. Commits a6f5a4c7 and a52a9c7f.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
   - C1 heading count: 14 headings, no missing anchor of the nine required headings.
   - C2 cited-path scan: exit 0, no missing path.
@@ -18,7 +18,9 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - F22: the spec I-12 row and the TD-I06 row allow fewer distractors when the alphabet outside the word letter set holds fewer than 3 letters.
   - C6: `./measure/doctor.sh --structural-only` exits 0 with no structural error, and `node measure/tools/generate.mjs --check` exits 0 with current facts. The Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-63c8f640.log` holds the run and its exit codes.
   - Review round of 2026-12-07: review-a F1, F2, F3, and F5 and review-c F1, F2, and F3 are fixed in `docs/game-typing-duel.md` and in the spec. review-a F4 is fixed in the task 2 line of this plan, and review-a F6 is fixed by the C6 line above.
-- [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. Commits a6f5a4c7 and 7e69d988.
+  - Fix commit a52a9c7f185e532d2708149f0dc28256f6b271dc holds the nine finding fixes in the design, the spec, and this plan.
+  - The Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-a52a9c7f.log` holds the check results of this round.
+- [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. Commits a6f5a4c7, 7e69d988, and a52a9c7f.
   - Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112 for the pick line in `docs/game-typing-duel.md`.
   - `out/typing-duel-looks/option-a-meadow.png`, 415862 bytes, sha256 4012824bf35a9dd07371aefc0c47e4168dff4f6a150a1aa45b17c5b8998c1e96.
