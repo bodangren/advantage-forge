@@ -286,13 +286,17 @@ Scene layout constants live in `SCENE_LAYOUT` in `view/scene.ts`:
 
 | Constant | Value |
 | --- | --- |
-| `avatar` place | `[2.4, GRASS_SURFACE_M or the ground surface, 0.8]` |
+| `avatar` place | `[2.4, the ground surface, 0.8]` |
 | `enemyStepM` | 0.8 (the enemy x = 2.4 − distance × 0.8) |
 | `camera.position` | `[0, 1.4, 6.8]` |
 | `camera.target` | `[0, 0.9, 0.4]` |
 | `camera.fov` | 38 |
 | character scale (avatar and enemies) | 1.3 for enemies, 1.1 for the avatar |
 | ground scale | 2.2 |
+
+- The ground surface y is read at load from the bounding box of the placed ground object, so a look change changes no constant.
+- The measured ground surface y values are 0.0022 m for Option A, 0.0658 m for Option B, and 0.0858 m for Option C.
+- These measured values are informative only. Phase 3 reads the value from the placed model.
 
 - `enemyPlace(distance)` in `view/scene.ts` returns the enemy place for a distance of 0 to 6.
 - `enemyPlace(6)` is the start place and `enemyPlace(0)` is the avatar place.
@@ -390,7 +394,7 @@ Options B and C replace only `requiredModelBindings`, `requiredAssetBindings`, a
 
 Create these paths.
 Change these paths.
-No other path changes in this track, except `docs/game-typing-duel.md`, `docs/apk-port.md`, and `docs/apk-2d3d-program.md` for the notes in the plan.
+No other path changes in this track, except `docs/game-typing-duel.md`, `docs/apk-port.md`, and `docs/apk-2d3d-program.md` for the notes in the plan, and the measure board files `measure/game-roadmap.md` and `measure/tracks/game_typing_duel_20261009/plan.md` for the Phase 4 status update.
 
 Create:
 
@@ -618,6 +622,7 @@ The views hold only the listener wiring.
 - I-11: a rejected key (ignored, non-Latin, a used tile, an unknown tile, Backspace at 0) ends no attempt.
 - I-12 Tiles: the tray holds one tile per expected letter occurrence, plus exactly 3 distractors.
 - I-12: distractor letters are distinct and outside the expected letter set of the current word.
+- I-12: when the alphabet outside the expected letter set holds fewer than 3 letters, the tray holds fewer distractor tiles.
 - I-12: the RNG draws the distractors from `abcdefghijklmnopqrstuvwxyz`, then shuffles the whole tray.
 - I-12: repeated letters have one tile per occurrence, as the two `p` letters of `puppy` tiles.
 - I-12: any unused tile with the next expected letter is a right tap; the tapped tile is consumed.
@@ -640,7 +645,7 @@ The views hold only the listener wiring.
 - Rules core shape: `src/games/magic-defense/core/types.ts`, `content.ts`, `sim.ts`, and `evidence.ts`.
 - Seeded RNG and the sim loop: `createRng`, `Simulation`, `deepCopy`, `createRecorder`, and `createFixedStepLoop` in `src/apk3d/sim/`.
 - Evidence and results: `practiceOf`, `toGameResults`, `toOutcome`, `countResponses`, and `classBossDamage` in `src/apk3d/contracts/`.
-- Avatar in 3D: `playerBody` and `roleHero` (`src/apk3d/avatar/launch.ts`) through `SessionOptions.avatar`.
+- Avatar in 3D: `playerBody` in `src/apk3d/stage/avatar.ts` and `roleHero` in `src/apk3d/avatar/launch.ts` through `SessionOptions.avatar`.
 - Avatar in 2D: `playerFigure` in `src/apk3d/avatar/portrait-of.ts`.
 - 2D kit pieces: `Card2D`, `StatusBar2D`, `banner`, `popup`, `Actor2D`, and `textureKeyOf` in `src/apk3d/view2d/`.
 - Own scene pattern: `src/games/magic-defense/view/scene.ts` (`SCENE_MODELS`, `SCALES`, `SCENE_LAYOUT`, `buildScene`).
@@ -693,7 +698,7 @@ Helpers:
 - TD-I03 Non-Latin class: a Thai letter, a digit, and a punctuation key give `nonLatin`.
 - TD-I04 Ignored flags: repeat, composing, ctrl, meta, alt, and editable target each give `ignore`.
 - TD-I05 Expected letters: `Pip`, `don't`, `comes near`, `brave.`, and `ABC` give the I-10 lists.
-- TD-I06 Tray draw: one seed gives one tray; size is expected letters plus 3; distractors are distinct and outside the word set.
+- TD-I06 Tray draw: one seed gives one tray; size is expected letters plus 3; distractors are distinct and outside the word set; a term with 24 or more distinct letters gives fewer than 3 distractors.
 - TD-I07 Repeated letters: `puppy` gives a tray with three `p` tiles and one each of `u` and `y`.
 - TD-I08 Wrong tile: a distractor tap ends the attempt; a right tap consumes only the tapped tile.
 - TD-I09 Used and unknown tiles: both taps are rejected with no attempt change.

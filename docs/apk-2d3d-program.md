@@ -152,10 +152,11 @@ Fallback limits (2026-12-03). The review evidence is in `measure/runs/game_2d_pa
 
 ## Phase D order (by mechanic family)
 
-The legacy games fall into five families. Each family shares one 3D stage and one 2D kit piece,
+The legacy games fall into six families. Each family shares one 3D stage and one 2D kit piece,
 so the order builds a family's first game, then its neighbors, which reuse the view code. The
 rules change the same way in every rewrite: no timer that decides a result, no game over (a
 setback is courage or a rest), speed never gives XP, and one evidence item per story item.
+Typing Duel is the seventh family, a new one: the student types the saved word.
 
 | Order | Family | Games (legacy id) | Shared pieces |
 | --- | --- | --- | --- |
@@ -165,6 +166,7 @@ setback is courage or a rest), speed never gives XP, and one evidence item per s
 | 4 | Aim and shoot: point at the right word | archers-revenge, abyssal-well | a new aim control (drag to aim, release to shoot) |
 | 5 | Build and climb: place or climb words in order | alchemists-synthesis, enchanted-library, rune-forge-chamber, sorcerer-ziggurat, storm-castle-tower | the Potion Rush sorting pattern |
 | 6 | Tower defense: place defenders against waves | castle-defense | a new placement control and wave scheduler |
+| 7 | Type and strike: the student types the saved word | typing-duel (new, track `game_typing_duel_20261009`) | an own scene, letter tiles, and the window keydown listener |
 
 A family's first game needs a design (Claude), a core (Fable), and both views (Claude); the next
 games of the family need a design and a core, and their views reuse the family's pieces.

@@ -1,0 +1,319 @@
+# Typing Duel: game design
+
+Status: phase 1 design, 2026-12-07 (track `game_typing_duel_20261009`). The spec owns every
+constant, command, and event. This document states the design for the phase 1 reviewers and for
+the implementers of phases 2 and 3.
+
+Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3.
+
+## Contents
+
+- [1. Core loop](#1-core-loop)
+- [2. Fallback cue](#2-fallback-cue)
+- [3. Keyboard and touch input](#3-keyboard-and-touch-input)
+- [4. Cosmetic combo](#4-cosmetic-combo)
+- [5. Enemy steps and courage](#5-enemy-steps-and-courage)
+- [6. Evidence and worked example](#6-evidence-and-worked-example)
+- [7. Phone layout](#7-phone-layout)
+- [8. needs { vocabulary: 4 }](#8-needs--vocabulary--4-)
+- [9. Look options](#9-look-options)
+- [10. Commands and events](#10-commands-and-events)
+- [11. Reuse](#11-reuse)
+- [12. Evidence of phase 1](#12-evidence-of-phase-1)
+
+## 1. Core loop
+
+The student types the saved words and sentences. Each solved item gives the student's avatar one
+hit on one enemy. The game is the 30th manifest in `src/host/registry.ts`.
+
+The round holds every saved word first, in input order. Every saved sentence follows, in input
+order. The round holds at most 10 words and 8 sentences. The server caps one saved set at the
+same bounds. The server chooses the items in FSRS due order.
+
+One enemy stands against the avatar for the current item. The student types the current item word
+by word. A solved item defeats its enemy and shows the next enemy. The run ends in victory after
+the last item is solved.
+
+One attempt is one try at one word. In a word item, the attempt is the whole word. In a sentence
+item, the attempt is one sentence word, and the sentence stays one item. An entered letter that
+differs from the next expected letter ends the attempt. The game then shows the correct word and
+clears the typed prefix. The student retypes the same word from its first typable letter.
+
+An error never removes the item from the round. The items do not repeat in a run. A word with no
+typable letter leaves the round before the cap. A sentence token with no typable letter is
+auto-filled and counts no word attempt. A sentence with no typable token leaves the round before
+the cap.
+
+The enemy kinds cycle in this order: skeleton, goblin-warrior, slime, then skeleton again. One
+enemy belongs to one item, by the item index in the round. The first item uses skeleton, the
+second uses goblin-warrior, and the third uses slime.
+
+The game never runs a timer. It has no game over. A setback is courage or a rest. Speed never
+gives XP. One evidence item covers one input item.
+
+## 2. Fallback cue
+
+Every item uses the same fallback cue in stage 1.
+
+- A word cue shows the term and the translation of the saved word.
+- A word cue also shows the definition when the saved word holds one.
+- A sentence cue shows the text of the saved sentence.
+- A sentence cue also shows its translation when the sentence holds one.
+- The HUD marks the current sentence word and the typed prefix inside the target.
+
+The stage 1 catalog holds no audio. No item needs audio for its cue. The game-local record sets
+the cue kind to fallback for every item. The evidence holds no cue kind and no mode.
+
+This track changes no contract schema. The optional memory field and the memory tiers wait for a
+later track, after the monorepo adds the same field. One request note in `docs/apk-port.md`
+records that follow-up.
+
+## 3. Keyboard and touch input
+
+A keyboard and a touch screen both play the complete game. All input logic sits in one pure
+module, core/input.ts. That module holds no DOM, no three.js, and no Phaser code. The views hold
+only the listener wiring.
+
+The keyboard mode reads the window keydown event, as Alchemists Synthesis does. The views use
+event.key only and never use event.code. The classifyKey function decides every key.
+
+- A one-character key from a to z or A to Z gives a letter class, and the letter is lowercase.
+- The Backspace key gives a backspace class. The check for Backspace runs before the length rules.
+- The space key and every other multi-character key give an ignore class.
+- Any other one-character key, such as a Thai letter, a digit, or a punctuation key, gives a
+  non-Latin class. The view shows the switch hint and dispatches no command.
+- A repeat, a composing, a control, a meta, or an alt event gives an ignore class. A key event
+  from an editable element gives an ignore class.
+
+Backspace removes the last typed letter of the current word attempt. Backspace on an empty
+prefix does nothing and counts no attempt. The touch HUD shows no Backspace button.
+
+Free characters in the target are shown and never typed. These are spaces, punctuation,
+apostrophes, digits, and capital letters. The expected letters of a token keep only the
+lowercase letters a to z. The token Pip gives i and p. The token don't gives d, o, n, and t.
+The token brave. gives b, r, a, v, and e. The phrase comes near gives nine letters as one word
+item.
+
+The touch mode replaces the system keyboard with letter tiles. One tile exists for each typable
+letter occurrence of the current word. Exactly 3 distractor tiles join the tray. A distractor
+letter never belongs to the letter set of the current word. The seeded RNG shuffles the tray at
+the start of the word. A repeated letter gets one tile per occurrence, so the word puppy gives
+three p tiles.
+
+One edge case stands: a term with 24 or more distinct letters leaves fewer than 3 letters
+outside its letter set. The tray then holds fewer distractor tiles instead of a letter from the
+word set.
+
+A tap on an unused tile with the next expected letter enters that letter, and the tapped tile is
+consumed. A tap on a used tile or an unknown tile id is rejected and counts no attempt. A tap on
+a distractor tile ends the attempt. The tray wraps at 8 tiles per row.
+
+The first mode depends on the pointer of the device. A coarse pointer starts in touch mode, and
+any other pointer starts in keyboard mode. The briefing holds one switch for each mode, and the
+HUD holds the same two mode buttons during play. The first letter key in touch mode switches to
+keyboard mode before it dispatches. A mode switch keeps the typed prefix, the attempts, and the
+tray state. A non-Latin key never switches the mode and counts no attempt.
+
+## 4. Cosmetic combo
+
+The streak counts solved items with no wrong word attempt. A solved item with a wrong attempt
+resets the streak to 0. A streak of 3, 6, 9, and so on fires one special attack animation at the
+solve.
+
+The combo changes no score, no evidence, and no enemy state. A single word gives the normal hit.
+A slow typist still solves every item without the combo. The avatar plays the cast clip on a
+combo and the attack clip on a solved item.
+
+## 5. Enemy steps and courage
+
+The enemy never moves on time. The tick function always returns no events and changes no state.
+So a replay needs the seed and the ordered commands only.
+
+A wrong word attempt moves the enemy one step toward the avatar. A right word inside a sentence
+moves the enemy one step back, at most to its start place. A solved single-word item defeats its
+enemy at once.
+
+At distance 0 the avatar loses one courage point. The enemy then resets to its start place, and
+the item stays open. Courage starts at 5, and its maximum is 5. At courage 0 the avatar rests, and
+courage returns to 3. A rest and a setback never end the run and never change evidence.
+
+The enemy starts six steps left of the avatar. One step is 0.8 m. The scene layout holds the
+avatar place at [2.4, the ground surface, 0.8], the enemy x as 2.4 minus the distance times 0.8,
+the camera position at [0, 1.4, 6.8], the camera target at [0, 0.9, 0.4], and the camera field of
+view at 38. The enemy scale is 1.3, and the avatar scale is 1.1. The ground scale is 2.2.
+
+The view interpolates the enemy walk between the steps and plays the walk clip while it moves.
+The enemy plays idle at its place, walk on a step, attack at a setback, hit on a right word, and
+death when its item is solved. The avatar plays hit on a setback and cheer at the victory.
+
+## 6. Evidence and worked example
+
+One evidence item covers one round item, and the evidence holds the items in round order. The
+evidence item holds the item id, the item kind, the label, the attempts, the correct first try
+flag, the solved flag, and an optional paragraph. The round uses the input ids unchanged as the
+evidence item ids. A word item holds the word kind and the term as its label. A sentence item
+holds the sentence kind and the text as its label.
+
+The kit functions stay unchanged. The countResponses function counts the solved items as correct
+answers and the word attempts as total attempts. The toGameResults function uses that count and
+the XP calculation. The classBossDamage function pays 2 damage per correct answer.
+
+The worked example holds three items and one error.
+
+| # | Item | Typing | attempts | correctFirstTry | solved |
+| --- | --- | --- | ---: | --- | --- |
+| 1 | word w-brave, brave | right at once | 1 | true | true |
+| 2 | word w-puppy, puppy | wrong letter x, then right | 2 | false | true |
+| 3 | sentence s-pip, Pip is brave. | 3 words right at once | 3 | true | true |
+
+- The count gives correctAnswers 3 and totalAttempts 6.
+- The score is 40: 10 points per solved item plus 5 points per first-try item.
+- The results hold accuracy 0.5, xp 1, score 40, correctAnswers 3, and totalAttempts 6.
+- The XP calculation floors correctAnswers times accuracy, so 3 times 0.5 floors to 1.
+- The boss damage is 3 times 2, so 6.
+- The practice list holds puppy.
+- The star count is 1, because the first-try accuracy of 2 in 3 stays under the 70 percent line.
+- The one wrong attempt moves the puppy enemy from distance 6 to distance 5.
+- Courage stays 5, and the streak after the run is 1.
+
+The score per solved item is 10, and the first-try bonus is 5. The evidence holds the mode and
+the cue kind in the game-local record, never in the evidence item.
+
+## 7. Phone layout
+
+The orientation is any, and the turn cover line sits at 380 CSS px. A landscape phone under 380
+CSS px high shows the kit turn cover. At 844 by 390 the height is 390 px, so no cover shows, and
+the tile tray fits the width. The 2D view uses the same 380 px line.
+
+In portrait at 390 by 844 the tray sits in the lower area. The tiles keep a minimum size of 40 CSS
+px. The tile size is 44 CSS px at a 390 px wide tray, with 8 px gaps, and at most 8 tiles per
+row. A tray of 15 tiles takes 2 rows. At 844 by 390 the tray fits below the scene area with no
+overlap with the top panel.
+
+The layout module holds the tray rectangle, the tile size, and the row count for the current
+word. The tile fit pattern comes from Rune Match.
+
+## 8. needs { vocabulary: 4 }
+
+The manifest needs value is { vocabulary: 4 }. The sentence need stays 0 by the schema default.
+Magic Defense uses the same value.
+
+The manifest mirrors `src/games/magic-defense/manifest.ts`. The levels are Pre-A1, A0, A0+, and
+A1. The game id is typing-duel and the title is Typing Duel. The description reads: Type the
+saved word to strike the enemy with your avatar. The renderers are three and phaser, the input
+mode is practice, and the simulation is turn. The runtime API version is the cartridge version
+constant. The capabilities are the kit capabilities, and the device holds the kit defaults. The
+budget holds 4,000,000 first load bytes and 6,000,000 total bytes. The briefing key is
+typingDuel.briefing. The manifest declares no challenge capability, because stage 1 has no audio
+and no class challenge.
+
+The registry entry in `src/host/registry.ts` uses the icon of a keyboard and the tint of the sky
+blue pair. The model load entry in `src/apk3d/contracts/model-pack.ts` sets hero to false and
+lists the models of the picked option. The English strings live in the English catalog only.
+
+## 9. Look options
+
+The scene is a side view of one duel lane. The camera looks from the front at a low height. Every
+option uses the same three enemy kinds and the same avatar, and every option uses the same clips
+per kind.
+
+| Option | Ground and props | Models | Packs |
+| --- | --- | --- | --- |
+| A meadow | grass tiles, a far hill ridge | avatar-base, goblin-warrior, grass-ground, hill-slope, skeleton, slime | dungeon-monsters, flight-land, folk, missile-defense |
+| B forest (picked) | forest tiles, oak and pine trees, bushes | avatar-base, bush, forest-ground, goblin-warrior, oak-tree, pine-tree, skeleton, slime | dungeon-monsters, flight-land, folk, missile-defense, outdoor-props |
+| C vault | stone floor and walkway, pillars and an arch | arch, avatar-base, floor, goblin-warrior, pillar, skeleton, slime, walkway | dungeon-monsters, folk, missile-defense, sunken-vault |
+
+The pick changes the model list, the 2D file list, the 2D prop list, and the pack list only. The
+pick changes no core rule, no constant, and no test case id. Option A is the default look when no
+pick lands before Phase 3. The PM can reverse the pick before the end of Phase 3 by the same
+table swap.
+
+The ground surface rule: the view reads the ground surface y at load from the bounding box of the
+placed ground object, so a look change changes no constant. The measured values are 0.0022 m for
+Option A, 0.0658 m for Option B, and 0.0858 m for Option C. These values are informative only.
+Phase 3 measures the value again from the placed model.
+
+The mockups of the three options are these files:
+
+- `out/typing-duel-looks/option-a-meadow.png`
+- `out/typing-duel-looks/option-b-forest.png`
+- `out/typing-duel-looks/option-c-vault.png`
+
+The orchestrator picked Option B, forest, on 2026-12-07. The reason: the option has the best
+depth and framing, and all four actors read clearly against the dark ground. The green slime
+merges into the green grass of Option A, and Option C is too dark for primary students.
+
+One note for Phase 3: the flat brown ground of Option B needs a textured forest floor surface
+from the existing assets.
+
+The 2D file list of the picked option holds one background file, one prop file per prop, and one
+file per avatar and enemy clip. Option B gives 1 + 4 + 6 + 15 = 26 files. The generator
+`scripts/apk2d-pack.ts` writes the background and the 2D projection.
+
+## 10. Commands and events
+
+The core holds these commands and no other member.
+
+- start
+- letter, with one lowercase letter
+- tile, with a tile id
+- backspace
+- setMode, with keyboard or touch
+
+The core holds these events and no other member.
+
+- itemShown, tileTrayShown, letterEntered, letterRemoved, wordCompleted, attemptFailed
+- setback, enemyReset, rest, itemSolved, comboFired, enemyDefeated
+- modeChanged, rejected, victory
+
+The event order per command is fixed. The start command gives itemShown and tileTrayShown. A
+right letter in a sentence gives letterEntered, wordCompleted, and tileTrayShown. A right letter
+that finishes the item gives letterEntered, wordCompleted, itemSolved, one comboFired at a
+combo, enemyDefeated, and then the next item or the victory. A wrong letter gives attemptFailed,
+the setback events, and tileTrayShown. The backspace command gives letterRemoved with a prefix,
+and rejected without one. The setMode command gives modeChanged for the other mode, and rejected
+for the same mode. A command before start or after victory gives rejected only. The tick command
+gives no event.
+
+The enemy ids have the shape of the item index and the kind, so the first enemy of a skeleton
+item is e-0-skeleton.
+
+## 11. Reuse
+
+The rules core shape comes from the Magic Defense core files. The seeded RNG and the sim loop come
+from `src/apk3d/sim/index.ts`. The evidence and the results come from `src/apk3d/contracts/results.ts`
+and `src/apk3d/contracts/evidence.ts`. The practice input comes from `src/apk3d/contracts/story-input.ts`.
+
+The avatar in 3D comes from playerBody in `src/apk3d/stage/avatar.ts` and from roleHero in
+`src/apk3d/avatar/launch.ts`, through the avatar of the session options. The avatar in 2D comes
+from `src/apk3d/avatar/portrait-of.ts`. The 2D kit pieces come from `src/apk3d/view2d/index.ts`,
+`src/apk3d/view2d/card2d.ts`, and `src/apk3d/view2d/hud2d.ts`.
+
+The own scene pattern comes from `src/games/magic-defense/view/scene.ts`. The driver pattern
+comes from `src/games/magic-defense/view/driver.ts`, and the HUD pattern comes from
+`src/games/magic-defense/view/hud.ts`. The window keydown pattern comes from
+`src/games/alchemists-synthesis/view/game.ts`. The tile fit pattern comes from
+`src/games/rune-match/view/hud.ts`. The courage values come from
+`src/games/monster-encounters/core/quest.ts`. The phone layout rules come from section 9.1 of
+`docs/apk3d-cartridge.md`.
+
+The manifest pattern comes from `src/games/magic-defense/manifest.ts`, and the cartridge pattern
+comes from `src/games/magic-defense/index.ts`. The QC player pattern comes from
+`scripts/apk3d-shot.ts`. The background bake comes from `scripts/apk2d-pack.ts`.
+
+No file of this game imports `src/games/shared/battle/stage3d.ts`.
+
+## 12. Evidence of phase 1
+
+The design document is this file. The spec holds the constants, the commands, the events, and the
+manifest table, and it stays the source of truth.
+
+The phase 1 checks are C1 to C6 of the test strategy. C1 counts the nine headings of this
+document. C2 scans every backticked path of this document, so the paths of the new modules stay
+plain text until the files exist. C3 checks the three mockup files. C4 checks the family count in
+`docs/apk-2d3d-program.md`. C5 checks the request note in `docs/apk-port.md`. C6 runs the project
+gates.
+
+The three mockups were rendered from the existing Forge assets through the heavy runner. The
+review artifacts of this track are the spec review files under
+`measure/runs/game_typing_duel_20261009/`.

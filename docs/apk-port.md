@@ -340,6 +340,22 @@ not ported.
 `localStorage` persistence (the profile owns the hero look and the renderer setting),
 `demo/`, `vite.demo.config.ts`, `scripts/demo-publish.ts`.
 
+## 9. Requests to the PM (7 December 2026)
+
+One request note for the Typing Duel track `game_typing_duel_20261009`. The track builds the game
+in this repository only. It writes no monorepo file and changes no contract schema. The PM routes
+the three items below to the monorepo session.
+
+- Memory follow-up: a later track adds the optional `memory` field to `practiceWordSchema` and
+  `practiceSentenceSchema` in the monorepo `game-contracts` package. The field lands there first.
+  The Forge track that follows maps the FSRS states to harder cues for the game
+  `typing-duel`. Stage 1 of the game uses one fallback cue for every item.
+- Monorepo port: after the feature freeze, `scripts/port-game.mjs` in the games package copies
+  the game `typing-duel` from this repository and rewrites its imports, as it does for the other
+  games. The port waits for the Primary Advantage deployment.
+- QC entry: the same port adds `typing-duel` to the ALL list of `qc/run.mjs` in the monorepo, so
+  the monorepo QC run covers the game.
+
 ## Tests to run, per step
 
 | Step | Command (monorepo root) |
