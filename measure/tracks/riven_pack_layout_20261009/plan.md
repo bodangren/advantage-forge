@@ -9,7 +9,16 @@ This plan owns execution status.
 
 ## Phase 1: Contract
 
-- [~] Task: Record the pack contract in `docs/pack-layout.md`. Make these edits: state the source pack term and the three other pack meanings; state the five-key manifest schema and the built-in default record; state the resolution order `--pack`, `FORGE_PACK`, default; state the output path rule; change the layout tree parts line to `assets/parts/` per pack; state the shared part import forms from FR-4 of `spec.md`.
+- [x] Task: Record the pack contract in `docs/pack-layout.md`. Make these edits: state the source pack term and the three other pack meanings; state the five-key manifest schema and the built-in default record; state the resolution order `--pack`, `FORGE_PACK`, default; state the output path rule; change the layout tree parts line to `assets/parts/` per pack; state the shared part import forms from FR-4 of `spec.md`. Commit `20e6bf4ae9e075328682cc63292e3c5938433def`.
+  - Evidence: commit `20e6bf4ae9e075328682cc63292e3c5938433def` for `docs/pack-layout.md` and `measure/tracks/riven_pack_layout_20261009/spec.md`.
+  - Evidence: the file holds the five new sections `Source pack terms`, `Manifest schema`, `Pack resolution`, `Output paths`, and `Parts and imports`.
+  - Evidence: every value in the new sections comes from `spec.md`. The file adds no design decision.
+  - Evidence: DOC-01 to DOC-08 printed no MISSING line and no FAIL line; `order_ok=1`; `tree_parts_lines=2`; exit 0.
+  - Evidence: PROD-1 printed no path for `git diff --name-only 0d2026f982bdaa833e863ba160773eb32378fb1a..HEAD -- src/pack.ts src/pipeline.ts src/cli/forge.ts tsconfig.json packs measure/scope-map.tsv measure/tools/common.mjs measure/tools/doctor.mjs scripts/part-check.mjs scripts/mesh-same.mjs scripts/review-cards.py scripts/record-reviews.py scripts/set-review.mjs scripts/commit-review-entry.mjs scripts/character-review.mjs scripts/asset-preview.mjs scripts/avatar-pack.ts scripts/avatar-price.ts scripts/rpg-skin.ts`; exit 0.
+  - Evidence: `./measure/doctor.sh --structural-only` printed `Measure doctor found no structural errors.`; exit 0.
+  - Evidence: `./measure/generate.sh` exit 0, then `node measure/tools/generate.mjs --check` exit 0.
+  - Evidence: F19: FR-2 of `spec.md` names the reserved ids `packs`, `preview`, and `review`. The PACK-09 line of this plan names the same three ids.
+  - Evidence: F18: FR-6 of `spec.md` states fourteen tools and the `forge check` command.
 - [x] Task: Write the Red tests in the new file `tests/pack.test.ts`. The file imports `src/pack.ts` and `src/pipeline.ts`. The file uses a temporary fixture root for resolver cases. The file spawns `./forge` for CLI cases. The cases are:
   - PACK-01: the default resolver returns the root paths and `manifestFile` null.
   - PACK-02: a fixture Riven pack returns the `packs/riven-lands/` paths.
@@ -19,7 +28,7 @@ This plan owns execution status.
   - PACK-06: `--pack` wins over `FORGE_PACK`.
   - PACK-07: an unknown id gives the exact unknown pack message.
   - PACK-08: unsafe ids fail. The values are `../x`, `a/b`, `UPPER`, `a.b`, and the empty string.
-  - PACK-09: the id `packs` fails as reserved.
+  - PACK-09: the ids `packs`, `preview`, and `review` fail as reserved.
   - PACK-10: the id `rogue` fails as an unknown pack. An asset file `rogue.ts` exists in the fixture.
   - PACK-11: a pack folder without `pack.json` fails with the no-manifest message.
   - PACK-12: invalid JSON in `pack.json` fails with the invalid manifest message.
