@@ -125,7 +125,7 @@ echo "--- DOC-07"
 echo "tree_parts_lines=$(sec 'Proposed layout' | awk '/^```/{f=!f; next} f && /parts\//' | wc -l)"
 sec 'Proposed layout' | grep -nE '^    parts/' && echo "FAIL: parts at pack level"
 grep -n 'packs/riven-lands/parts/' "$D" && echo "FAIL: wrong parts path"
-for t in './parts/<part>.js' '../../assets/parts/<part>.js' '../packs/riven-lands/assets/parts/<part>.js'; do
+for t in './parts/<part>.js' '../../../assets/parts/<part>.js' '../packs/riven-lands/assets/parts/<part>.js'; do
   sec "Parts and imports" | grep -F -- "$t" >/dev/null || echo "MISSING IMPORT FORM: $t"
 done
 
