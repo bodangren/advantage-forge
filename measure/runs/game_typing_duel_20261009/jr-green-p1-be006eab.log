@@ -44,7 +44,8 @@ commit. C6 passes at the plan evidence commit.
 
 - `be006eab` the fix: `docs/game-typing-duel.md`, `measure/tracks/game_typing_duel_20261009/spec.md`, and the plan edits of the round.
 - `0e9bce21` the plan evidence: the fix SHA on the task line of task 1, the C1 line, the C6 line, the round 2 review record, and `measure/generated/status.md`.
-- the run record commit follows this log. It holds the review artifacts of the round and this log.
+- `55f3e489` the run records: the four review artifacts of the round and this log.
+- a last plan commit gives every task line of Phase 1 a 7-character SHA at its end. Its SHA follows in the handoff of the final reply.
 
 ## Scope notes
 
@@ -67,5 +68,5 @@ tests_run: C1 exit 0 (heading_count=17); C2 exit 0 (no missing path); C3 exit 0 
 files_changed: docs/game-typing-duel.md; measure/tracks/game_typing_duel_20261009/spec.md; measure/tracks/game_typing_duel_20261009/plan.md; measure/generated/status.md. The run records of this role and the review artifacts of 2026-12-07 sit under measure/runs/game_typing_duel_20261009/. The three mockup files under out/typing-duel-looks/ are git-ignored and did not change.
 plan_updates: The task line of task 1 names the fix commit be006eab at its end, so the role gate reads the SHA on the task line. The evidence lines of task 1 hold the C1 line that cites this log, the C6 result of this round, the round 2 review record, and the fix commit. The Phase 2 and Phase 3 tasks stay open, and the Phase 4 waits keep their owners.
 known_failures: none
-handoff: Phase 1 holds the five fixes of the second round. The fix commit is be006eab658e611142bbdfcb95f573d5ec4d4b2e, and the plan-evidence commit is 0e9bce214a1074d48d90daf6c80b36769987da2b. The immutable phase base is be4b351ffe89631d9b401f93e2434e3b31c5687b, and the audit range is be4b351f..0e9bce21. The run-record commit follows this log and holds the review artifacts review-a-c44563d2.json, review-a-c44563d2.log, review-c-c44563d2.json, and review-c-c44563d2.log. The re-review reads the design, the spec, and the plan at the fix commit be006eab. The transition table of the design and of the spec is the same text, and it covers every input of every input state. The event order, the tile layout decision of 2026-12-07, and the look pick of Option B stay as they were. The next role opens the Phase 2 Red task.
+handoff: Phase 1 holds the five fixes of the second round. The fix commit is be006eab658e611142bbdfcb95f573d5ec4d4b2e, the plan-evidence commit is 0e9bce214a1074d48d90daf6c80b36769987da2b, and the run-record commit is 55f3e489e64a62bb8b5f080e9be5305000976269. The immutable phase base is be4b351ffe89631d9b401f93e2434e3b31c5687b, and the audit range is be4b351f..55f3e489. The run-record commit holds the review artifacts review-a-c44563d2.json, review-a-c44563d2.log, review-c-c44563d2.json, and review-c-c44563d2.log. The re-review reads the design, the spec, and the plan at the fix commit be006eab. The transition table of the design and of the spec is the same text, and it covers every input of every input state. The event order, the tile layout decision of 2026-12-07, and the look pick of Option B stay as they were. The next role opens the Phase 2 Red task.
 END_MEASURE_AGENT_RESULT
