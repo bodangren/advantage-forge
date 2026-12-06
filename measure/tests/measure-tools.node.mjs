@@ -338,48 +338,101 @@ test('MT-04d a non-default row does not fill the default coverage', () => {
   }
 });
 
-test('MT-05 the inventory counts source packs and excludes parts, drafts and ghost packs', () => {
-  const root = fixture();
-  try {
-    writeFileSync(join(root, 'assets/_scratch.ts'), 'export default {};\n');
-    mkdirSync(join(root, 'assets/parts'), { recursive: true });
-    writeFileSync(join(root, 'assets/parts/helm.ts'), 'export default {};\n');
-    writePackManifest(root, 'riven-lands');
-    mkdirSync(join(root, 'packs/riven-lands/assets/parts'), { recursive: true });
-    writeFileSync(join(root, 'packs/riven-lands/assets/pack-smoke.ts'), 'export default {};\n');
-    writeFileSync(join(root, 'packs/riven-lands/assets/parts/helmet.ts'), 'export default {};\n');
-    writeFileSync(join(root, 'packs/riven-lands/assets/_draft.ts'), 'export default {};\n');
-    mkdirSync(join(root, 'packs/ghost/assets'), { recursive: true });
-    writeFileSync(join(root, 'packs/ghost/assets/orphan.ts'), 'export default {};\n');
-    mkdirSync(join(root, 'demo/public/packs/model/1'), { recursive: true });
-    writeFileSync(join(root, 'demo/public/packs/model/1/pack.json'), 'not json\n');
-    const inventory = JSON.parse(facts(root).get('asset-inventory.json'));
-    assert.ok(inventory.source_pack_counts, 'source_pack_counts is missing');
-    assert.deepEqual(Object.keys(inventory.source_pack_counts), ['chibi-quest', 'riven-lands']);
-    assert.deepEqual(inventory.source_pack_counts['riven-lands'], { asset_sources: 1, scene_sources: 0, by_family: {} });
-    assert.deepEqual(inventory.source_pack_counts['chibi-quest'], {
-      asset_sources: 1,
-      scene_sources: 1,
-      by_family: { props: 1 },
-    });
-    const packSmoke = inventory.asset_sources.find((entry) => entry.id === 'pack-smoke');
-    assert.ok(packSmoke, 'pack-smoke asset entry is missing');
-    assert.equal(packSmoke.pack, 'riven-lands');
-    assert.equal(packSmoke.family, null);
-    assert.deepEqual(packSmoke.catalog_source_ids, []);
-    const torch = inventory.asset_sources.find((entry) => entry.id === 'torch');
-    assert.ok(torch, 'torch asset entry is missing');
-    assert.equal(torch.pack, 'chibi-quest');
-    assert.equal(torch.family, 'props');
-    assert.deepEqual(Object.keys(torch).sort(), ['catalog_source_ids', 'family', 'id', 'pack', 'source_path']);
-    const camp = inventory.scene_sources.find((entry) => entry.id === 'camp');
-    assert.ok(camp, 'camp scene entry is missing');
-    assert.equal(camp.pack, 'chibi-quest');
-    assert.ok('catalog' in inventory);
-    assert.ok('blueprints' in inventory);
-    assert.ok('pack_files' in inventory);
-    assert.ok(inventory.pack_files.some((entry) => entry.source_path === 'demo/public/packs/model/1/pack.json'));
-  } finally {
-    rmSync(root, { recursive: true, force: true });
+test('MT-05 the inventory counts source packs, maps tracks by pack and excludes parts, drafts and ghost packs', () => {
+  {
+    const root = fixture();
+    try {
+      writeFileSync(join(root, 'assets/_scratch.ts'), 'export default {};\n');
+      mkdirSync(join(root, 'assets/parts'), { recursive: true });
+      writeFileSync(join(root, 'assets/parts/helm.ts'), 'export default {};\n');
+      writePackManifest(root, 'riven-lands');
+      mkdirSync(join(root, 'packs/riven-lands/assets/parts'), { recursive: true });
+      writeFileSync(join(root, 'packs/riven-lands/assets/pack-smoke.ts'), 'export default {};\n');
+      writeFileSync(join(root, 'packs/riven-lands/assets/parts/helmet.ts'), 'export default {};\n');
+      writeFileSync(join(root, 'packs/riven-lands/assets/_draft.ts'), 'export default {};\n');
+      mkdirSync(join(root, 'packs/ghost/assets'), { recursive: true });
+      writeFileSync(join(root, 'packs/ghost/assets/orphan.ts'), 'export default {};\n');
+      mkdirSync(join(root, 'demo/public/packs/model/1'), { recursive: true });
+      writeFileSync(join(root, 'demo/public/packs/model/1/pack.json'), 'not json\n');
+      const inventory = JSON.parse(facts(root).get('asset-inventory.json'));
+      assert.ok(inventory.source_pack_counts, 'source_pack_counts is missing');
+      assert.deepEqual(Object.keys(inventory.source_pack_counts), ['chibi-quest', 'riven-lands']);
+      assert.deepEqual(inventory.source_pack_counts['riven-lands'], { asset_sources: 1, scene_sources: 0, by_family: {} });
+      assert.deepEqual(inventory.source_pack_counts['chibi-quest'], {
+        asset_sources: 1,
+        scene_sources: 1,
+        by_family: { props: 1 },
+      });
+      const packSmoke = inventory.asset_sources.find((entry) => entry.id === 'pack-smoke');
+      assert.ok(packSmoke, 'pack-smoke asset entry is missing');
+      assert.equal(packSmoke.pack, 'riven-lands');
+      assert.equal(packSmoke.family, null);
+      assert.deepEqual(packSmoke.catalog_source_ids, []);
+      const torch = inventory.asset_sources.find((entry) => entry.id === 'torch');
+      assert.ok(torch, 'torch asset entry is missing');
+      assert.equal(torch.pack, 'chibi-quest');
+      assert.equal(torch.family, 'props');
+      assert.deepEqual(Object.keys(torch).sort(), ['catalog_source_ids', 'family', 'id', 'pack', 'source_path']);
+      const camp = inventory.scene_sources.find((entry) => entry.id === 'camp');
+      assert.ok(camp, 'camp scene entry is missing');
+      assert.equal(camp.pack, 'chibi-quest');
+      assert.ok('catalog' in inventory);
+      assert.ok('blueprints' in inventory);
+      assert.ok('pack_files' in inventory);
+      assert.ok(inventory.pack_files.some((entry) => entry.source_path === 'demo/public/packs/model/1/pack.json'));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+  {
+    const root = fixture();
+    try {
+      writePackManifest(root, 'riven-lands');
+      mkdirSync(join(root, 'packs/riven-lands/assets'), { recursive: true });
+      writeFileSync(join(root, 'packs/riven-lands/assets/torch.ts'), 'export default {};\n');
+      writeFileSync(join(root, 'packs/riven-lands/assets/pack-smoke.ts'), 'export default {};\n');
+      mkdirSync(join(root, 'packs/riven-lands/scenes'), { recursive: true });
+      writeFileSync(join(root, 'packs/riven-lands/scenes/camp.ts'), 'export default {};\n');
+      writeScopeMap(
+        root,
+        `${SCOPE_HEADER_5}asset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\tchibi-quest\tasset_quality_20260928\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\tchibi-quest\tasset_quality_20260928\nasset\tprops/torch\tdocs/fantasy-world-asset-catalog.tsv\triven-lands\triven_pack_layout_20261009\nscene\tlocations/camp\tdocs/fantasy-world-scene-blueprints.tsv\triven-lands\triven_pack_layout_20261009\n`,
+      );
+      const inventory = JSON.parse(facts(root).get('asset-inventory.json'));
+      assert.ok(inventory.source_pack_counts, 'source_pack_counts is missing');
+      assert.deepEqual(Object.keys(inventory.source_pack_counts), ['chibi-quest', 'riven-lands']);
+      assert.deepEqual(inventory.source_pack_counts['chibi-quest'], {
+        asset_sources: 1,
+        scene_sources: 1,
+        by_family: { props: 1 },
+      });
+      assert.deepEqual(inventory.source_pack_counts['riven-lands'], {
+        asset_sources: 2,
+        scene_sources: 1,
+        by_family: { props: 1 },
+      });
+      const catalogEntry = inventory.catalog.find((entry) => entry.source_id === 'props/torch');
+      assert.ok(catalogEntry, 'props/torch catalog entry is missing');
+      assert.equal(catalogEntry.track_id, 'asset_quality_20260928');
+      const blueprintEntry = inventory.blueprints.find((entry) => entry.scene_id === 'locations/camp');
+      assert.ok(blueprintEntry, 'locations/camp blueprint entry is missing');
+      assert.equal(blueprintEntry.track_id, 'asset_quality_20260928');
+      const defaultTorch = inventory.asset_sources.find((entry) => entry.id === 'torch' && entry.pack === 'chibi-quest');
+      assert.ok(defaultTorch, 'default torch asset entry is missing');
+      assert.equal(defaultTorch.family, 'props');
+      assert.deepEqual(defaultTorch.catalog_source_ids, ['props/torch']);
+      const rivenTorch = inventory.asset_sources.find((entry) => entry.id === 'torch' && entry.pack === 'riven-lands');
+      assert.ok(rivenTorch, 'riven torch asset entry is missing');
+      assert.equal(rivenTorch.source_path, 'packs/riven-lands/assets/torch.ts');
+      assert.equal(rivenTorch.family, 'props');
+      assert.deepEqual(rivenTorch.catalog_source_ids, ['props/torch']);
+      const rivenScene = inventory.scene_sources.find(
+        (entry) => entry.source_path === 'packs/riven-lands/scenes/camp.ts',
+      );
+      assert.ok(rivenScene, 'riven camp scene entry is missing');
+      assert.equal(rivenScene.id, 'camp');
+      assert.equal(rivenScene.pack, 'riven-lands');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   }
 });
