@@ -1,0 +1,66 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: riven_pack_layout_20261009
+phase: P1
+status: complete
+baseline_sha: cf95903af397bf706686f3f86d1ae516dfe6c71e
+phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+role_base_sha: cf95903af397bf706686f3f86d1ae516dfe6c71e
+resulting_head: 1e89b2e32cecc3472c1c39f4607616ef297ce4e3
+commits:
+  - 20e6bf4ae9e075328682cc63292e3c5938433def docs(riven-pack): record the pack contract in docs/pack-layout.md (track_id: riven_pack_layout_20261009)
+  - 5777ff6e docs(measure): record riven pack Phase 1 Red log (track_id: riven_pack_layout_20261009)
+  - becf61f22aebf6f15e5bd66e75b3ec59913d6ef4 docs(measure): record riven pack Phase 1 Green task evidence (track_id: riven_pack_layout_20261009)
+  - c44563d2c3273f5fba30770403da22e836704ebf docs(measure): record riven pack Phase 1 Green result log (track_id: riven_pack_layout_20261009)
+  - 1e89b2e32cecc3472c1c39f4607616ef297ce4e3 docs(measure): add commit SHA evidence to riven pack Red task lines (track_id: riven_pack_layout_20261009)
+tests:
+  command: DOC-01 to DOC-08 from measure/tracks/riven_pack_layout_20261009/test-strategy.md section 5
+  exit: 0
+  doc_missing_lines: 0
+  doc_fail_lines: 0
+  order_ok: 1
+  tree_parts_lines: 2
+  prod_1_command: git diff --name-only 0d2026f982bdaa833e863ba160773eb32378fb1a..HEAD -- src/pack.ts src/pipeline.ts src/cli/forge.ts tsconfig.json packs measure/scope-map.tsv measure/tools/common.mjs measure/tools/doctor.mjs scripts/part-check.mjs scripts/mesh-same.mjs scripts/review-cards.py scripts/record-reviews.py scripts/set-review.mjs scripts/commit-review-entry.mjs scripts/character-review.mjs scripts/asset-preview.mjs scripts/avatar-pack.ts scripts/avatar-price.ts scripts/rpg-skin.ts
+  prod_1_exit: 0
+  prod_1_output_lines: 0
+  doctor_command: ./measure/doctor.sh --structural-only
+  doctor_exit: 0
+  doctor_output: Measure doctor found no structural errors.
+  generate_command: ./measure/generate.sh
+  generate_exit: 0
+  generate_output: Generated 4 Measure facts.
+  project_checks_command: node measure/tools/generate.mjs --check
+  project_checks_exit: 0
+  project_checks_output: Measure facts are current (4 files).
+  red_files_sha256:
+    tests/pack.test.ts: c055a9b1f0353a9e4577e2d5a026bb051ef74019f06b87e15bf925df746f1820
+    measure/tests/measure-tools.node.mjs: b820d3becc307cddc044550b1cc62102a10b12693559b3152f260ffc387f2391
+  red_files_sha256_changed: 0
+gate_fix:
+  - The role gate reported that some completed [x] tasks lack commit SHA evidence on the task line.
+  - The pack test task line now ends with `Commit f7edd4a1.`.
+  - The measure test task line now ends with `Commit 353b91dd.`.
+  - The commit changed two lines of `measure/tracks/riven_pack_layout_20261009/plan.md`. It changed nothing else.
+  - The staged path list held one path: `measure/tracks/riven_pack_layout_20261009/plan.md`.
+files:
+  - docs/pack-layout.md (owned, committed in 20e6bf4ae9e075328682cc63292e3c5938433def)
+  - measure/tracks/riven_pack_layout_20261009/spec.md (owned, committed in 20e6bf4ae9e075328682cc63292e3c5938433def)
+  - measure/tracks/riven_pack_layout_20261009/plan.md (owned, committed in becf61f2 and 1e89b2e3)
+  - measure/generated/status.md (generated, committed in bc214400ac430a7ddc6d0f496e4d3bbad54fcfbd, a foreign Typing Duel commit)
+  - measure/runs/riven_pack_layout_20261009/mid-red-p1-0d2026f9.log (Red artifact, committed in 5777ff6e)
+  - measure/runs/riven_pack_layout_20261009/jr-green-p1-becf61f2.log (earlier Green log, committed in c44563d2)
+  - measure/runs/riven_pack_layout_20261009/jr-green-p1-1e89b2e3.log (this log)
+tasks:
+  - Phase 1 task 1 is [x]. The task line holds commit 20e6bf4ae9e075328682cc63292e3c5938433def at its end.
+  - Phase 1 task 2 is [x]. The task line holds commit f7edd4a1 at its end.
+  - Phase 1 task 3 is [x]. The task line holds commit 353b91dd at its end.
+  - The Red rows stay red for Phase 2.
+  - No task is [b]. No task is deferred.
+production_code:
+  - none. Phase 1 writes no src file, no CLI change, no measure tool change, and no tsconfig change.
+deviations:
+  - A foreign Typing Duel role ran `git reset` and `git commit --amend` on the shared branch during this phase. The first plan evidence commit 2c254867 was dropped from the branch. The same plan change was committed again as becf61f2.
+  - This role ran no reset, no amend, and no history rewrite. Every commit of this role is a forward commit with explicit paths.
+dispositions: F18=FIX; F19=FIX
+handoff: No open question. The role gate reads only the [x] task lines, so every completed Phase 1 task line now holds its commit SHA. Phase 2 opens with the rogue baseline task of the plan. Do not push before the Phase 2 Green commit lands.
+END_MEASURE_AGENT_RESULT
