@@ -7,9 +7,9 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
 
 ## Phase 1: Design, look pick, and notes
 
-- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options. Commits a6f5a4c7 and a52a9c7f.
+- [x] Task: Write `docs/game-typing-duel.md` from spec.md: the loop, the fallback cue, keyboard and touch input, the cosmetic combo, enemy steps and courage, the evidence and the worked example, the phone layout, `needs { vocabulary: 4 }`, and the three look options. Commits a6f5a4c7 and a52a9c7f
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
-  - C1 heading count: 14 headings, no missing anchor of the nine required headings.
+  - C1 heading check: the nine required headings match. The heading count of the current document stands in the Green log of this round, under `measure/runs/game_typing_duel_20261009/`.
   - C2 cited-path scan: exit 0, no missing path.
   - F18: the doc cites `playerBody` in `src/apk3d/stage/avatar.ts` and `roleHero` in `src/apk3d/avatar/launch.ts`; the spec Reuse row holds the same split.
   - F19: the doc states the ground surface rule, that the view reads the ground surface y at load from the bounding box of the placed ground object, so a look change changes no constant. The measured values 0.0022 m, 0.0658 m, and 0.0858 m are informative only. The spec Scene section holds the same rule.
@@ -20,7 +20,7 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - Review round of 2026-12-07: review-a F1, F2, F3, and F5 and review-c F1, F2, and F3 are fixed in `docs/game-typing-duel.md` and in the spec. review-a F4 is fixed in the task 2 line of this plan, and review-a F6 is fixed by the C6 line above.
   - Fix commit a52a9c7f185e532d2708149f0dc28256f6b271dc holds the nine finding fixes in the design, the spec, and this plan.
   - The Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-a52a9c7f.log` holds the check results of this round.
-- [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. Commits a6f5a4c7, 7e69d988, and a52a9c7f.
+- [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. Commits a6f5a4c7, 7e69d988, and a52a9c7f
   - Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112 for the pick line in `docs/game-typing-duel.md`.
   - `out/typing-duel-looks/option-a-meadow.png`, 415862 bytes, sha256 4012824bf35a9dd07371aefc0c47e4168dff4f6a150a1aa45b17c5b8998c1e96.
@@ -29,11 +29,11 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - Render command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DISPLAY=:0 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.2YV1Z3 node /tmp/opencode/typing-duel-look/shot.mjs <a|b|c>'`, exit 0 for each option, no lock wait.
   - C3: exit 0, three digest lines, no missing or empty file.
   - Note for Phase 3, a visual observation from the mockup and not a spec requirement: the flat brown ground of Option B needs a textured forest floor surface from the existing assets.
-- [x] Task: Fix the family count in `docs/apk-2d3d-program.md`: the Phase D sentence says five families and the table lists six; write six existing families and Typing Duel as the seventh family (as `measure/game-roadmap.md` already calls it). Commit a6f5a4c7.
+- [x] Task: Fix the family count in `docs/apk-2d3d-program.md`: the Phase D sentence says five families and the table lists six; write six existing families and Typing Duel as the seventh family (as `measure/game-roadmap.md` already calls it). Commit a6f5a4c7
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
   - C4: `grep -in 'five families' docs/apk-2d3d-program.md` prints no line, exit 1; `grep -in 'typing duel' docs/apk-2d3d-program.md` prints line 159, exit 0.
   - The Phase D table holds a row 7 for the new family.
-- [x] Task: Add one request note in `docs/apk-port.md` for the PM: the follow-up memory field track after the monorepo adds `memory`, the monorepo port with `port-game.mjs` after the freeze, and the `qc/run.mjs` ALL-list entry for `typing-duel`; this track creates no monorepo task and no contract change. Commit a6f5a4c7.
+- [x] Task: Add one request note in `docs/apk-port.md` for the PM: the follow-up memory field track after the monorepo adds `memory`, the monorepo port with `port-game.mjs` after the freeze, and the `qc/run.mjs` ALL-list entry for `typing-duel`; this track creates no monorepo task and no contract change. Commit a6f5a4c7
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
   - C5: `grep -n 'typing-duel' docs/apk-port.md` prints lines 352, 354, and 356, exit 0.
   - The note names the memory follow-up, the `port-game.mjs` port after the freeze, and the `qc/run.mjs` ALL-list entry.

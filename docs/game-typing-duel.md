@@ -117,7 +117,10 @@ word set.
 
 A tap on an unused tile with the next expected letter enters that letter, and the tapped tile is
 consumed. A tap on a used tile or an unknown tile id is rejected and counts no attempt. A tap on
-a distractor tile ends the attempt. The tray wraps at 8 tiles per row.
+a distractor tile ends the attempt. A tap on an unused tile with a letter of the current word at
+another position also ends the attempt, because any wrong letter ends the attempt. A right tap
+that completes a word or an item gives the same events as a right letter. The tray wraps at 8
+tiles per row.
 
 The first mode depends on the pointer of the device. A coarse pointer starts in touch mode, and
 any other pointer starts in keyboard mode. The briefing holds one switch for each mode, and the
@@ -144,30 +147,63 @@ type TypingInputState =
 
 The union adds no new state field. The sim reads it from the current item and the item index.
 
+The sim classifies the input state in this order:
+
+1. The `victory` phase gives the `afterVictory` form.
+2. The round not started gives the `beforeStart` form.
+3. Every other case gives the `inWord` form.
+
+The sim prepares the first item before the `start` command, so the `beforeStart` form holds the
+first item ready. An empty round starts in the `victory` phase with `current: null`, so it is the
+`afterVictory` form from the first command. The mode of the run comes from the briefing choice in
+`options.mode` before the `start`, because a `setMode` before the start is rejected. A repeated
+`start` is rejected and changes no state, as the reference sim does at
+`src/games/magic-defense/core/sim.ts:129`.
+
 ### Transition table
 
-| Input state | Input | Condition | Next state | Events |
-| --- | --- | --- | --- | --- |
-| beforeStart | start | the round holds an item | inWord | itemShown, tileTrayShown |
-| beforeStart | any other command | none | beforeStart | rejected |
-| inWord | letter | the letter is the next expected letter, the word is not complete | inWord | letterEntered |
-| inWord | letter | the letter is the next expected letter, the word is complete, the item is not | inWord | letterEntered, wordCompleted, tileTrayShown |
-| inWord | letter | the letter is the next expected letter, the item is complete | inWord of the next item, or afterVictory | letterEntered, wordCompleted, itemSolved, one comboFired at a combo, enemyDefeated, then itemShown and tileTrayShown, or the victory |
-| inWord | letter | the letter is not the next expected letter | inWord, the prefix cleared, the tray reset, the enemy one step nearer | attemptFailed, then the setback events, then tileTrayShown |
-| inWord | tile | the tile is unused and holds the next expected letter | inWord | letterEntered with the tile id |
-| inWord | tile | the tile holds a distractor letter | inWord, the prefix cleared, the tray reset, the enemy one step nearer | attemptFailed, then the setback events, then tileTrayShown |
-| inWord | tile | the tile is used, or the tile id is unknown | inWord | rejected |
-| inWord | backspace | the prefix holds a letter | inWord, the prefix one letter shorter, the first used tile with that letter freed | letterRemoved |
-| inWord | backspace | the prefix is empty | inWord | rejected |
-| inWord | a non-Latin key | none | inWord | no command, the view shows the switch hint |
-| inWord | setMode | the other mode | inWord, the same prefix, attempts, and tile used flags | modeChanged |
-| inWord | setMode | the same mode | inWord | rejected |
-| inWord | the tick method | none | inWord | no event, no change |
-| afterVictory | any command | none | afterVictory | rejected |
+| Input state | Input | Condition | Next state | Attempts and enemy step | Tiles | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| `beforeStart` | `start` | the round holds an item | `inWord` of the first token | no attempt; no step | the tray of the first token is made | `itemShown`, `tileTrayShown` |
+| `beforeStart` | `start` | the round holds no item | impossible: an empty round is the `afterVictory` form | ignored, no effect | ignored, no effect | ignored, no effect |
+| `beforeStart` | `start` again | the started flag is false | impossible: a repeated start needs the `inWord` form | ignored, no effect | ignored, no effect | ignored, no effect |
+| `beforeStart` | `letter` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | `tile` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | `backspace` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | a non-Latin key | none | `beforeStart` | no attempt; no step | no tile change | no event; the view shows the switch hint |
+| `beforeStart` | `setMode` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | the `tick()` method | none | `beforeStart` | no attempt; no step | no tile change | no event |
+| `inWord` | `letter` | the letter is the next expected letter, the word is not complete | `inWord` | no attempt yet; no step | the first unused tile with that letter is consumed, or none exists | `letterEntered` |
+| `inWord` | `letter` | the letter is the next expected letter, the word is complete, the item is not | `inWord` of the next token | attempts + 1; the enemy one step back, at most to its start place | the tray of the next token is made | `letterEntered`, `wordCompleted`, `tileTrayShown` |
+| `inWord` | `letter` | the letter is the next expected letter, the item is complete | `inWord` of the next item, or `afterVictory` | attempts + 1; the enemy is defeated, no step | the tray of the next item is made | `letterEntered`, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory` |
+| `inWord` | `letter` | the letter is not the next expected letter | `inWord`; the item stays open, and after a setback the enemy resets to its start place | attempts + 1; the enemy one step nearer, at distance 0 the courage drops by 1 and the enemy resets, at courage 0 the courage returns to 3 | the prefix is cleared and every tile is unused again in the same order | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is unused and holds the next expected letter, the word is not complete | `inWord` | no attempt yet; no step | the tapped tile is consumed | `letterEntered` with the tile id |
+| `inWord` | `tile` | the tile is unused and holds the next expected letter, the word is complete, the item is not | `inWord` of the next token | attempts + 1; the enemy one step back, at most to its start place | the tray of the next token is made | `letterEntered` with the tile id, `wordCompleted`, `tileTrayShown` |
+| `inWord` | `tile` | the tile is unused and holds the next expected letter, the item is complete | `inWord` of the next item, or `afterVictory` | attempts + 1; the enemy is defeated, no step | the tray of the next item is made | `letterEntered` with the tile id, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory` |
+| `inWord` | `tile` | the tile is unused and holds a distractor letter | `inWord`; the item stays open, and after a setback the enemy resets to its start place | attempts + 1; the enemy one step nearer, at distance 0 the courage drops by 1 and the enemy resets, at courage 0 the courage returns to 3 | the prefix is cleared and every tile is unused again in the same order | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is unused and holds a letter of the current word at another position | `inWord`; the item stays open, and after a setback the enemy resets to its start place | attempts + 1; the enemy one step nearer, at distance 0 the courage drops by 1 and the enemy resets, at courage 0 the courage returns to 3 | the prefix is cleared and every tile is unused again in the same order | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is used, or the tile id is unknown | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | `backspace` | the prefix holds a letter | `inWord` | no attempt; no step | the prefix is one letter shorter and the first used tile with that letter is freed | `letterRemoved` |
+| `inWord` | `backspace` | the prefix is empty | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | a non-Latin key | none | `inWord` | no attempt; no step | no tile change | no event; the view shows the switch hint |
+| `inWord` | `setMode` | the other mode | `inWord` | no attempt; no step | the prefix, the attempts, and every tile used flag stay | `modeChanged` |
+| `inWord` | `setMode` | the same mode | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | `start` again | the round holds an item | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | the `tick()` method | none | `inWord` | no attempt; no step | no tile change | no event |
+| `afterVictory` | `start` again | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | `letter` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | `tile` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | `backspace` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | a non-Latin key | none | `afterVictory` | no attempt; no step | no tile change | no event; the view shows the switch hint |
+| `afterVictory` | `setMode` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | the `tick()` method | none | `afterVictory` | no attempt; no step | no tile change | no event |
 
 The setback events carry one condition each. A setback fires when the wrong attempt moves the
 enemy to distance 0. The enemyReset follows a setback and puts the enemy back at its start place.
 A rest fires when the courage is 0 after the setback, and the courage returns to 3.
+
+One attempt is one try at one word. So a partial letter counts no attempt, and a completed word
+counts one attempt.
 
 ## 4. Cosmetic combo
 
@@ -331,14 +367,20 @@ The core holds these events and no other member.
 The event order per command is fixed. The spec owns it.
 
 - The start command gives itemShown and tileTrayShown.
+- A repeated start command gives rejected only, and changes no state.
 - A right letter with an incomplete word gives letterEntered only.
 - A right letter with a complete sentence word gives letterEntered, wordCompleted, and
   tileTrayShown.
 - A right letter that completes the item gives letterEntered, wordCompleted, itemSolved, one
   comboFired at a combo, enemyDefeated, and then the next item with itemShown and tileTrayShown,
   or the victory.
+- A right tile tap gives the same events as a right letter, and its letterEntered names the tile
+  id.
 - A wrong letter gives attemptFailed, then the setback events when their conditions hold, and
   then tileTrayShown.
+- A wrong tile tap gives the same events as a wrong letter. A wrong tile is a distractor tile or
+  an unused tile with a letter of the current word at another position.
+- A used tile or an unknown tile id gives rejected only.
 - The setback events carry one condition each. A setback fires when the wrong attempt moves the
   enemy to distance 0. The enemyReset follows a setback and puts the enemy back at its start
   place. A rest fires when the courage is 0 after the setback, and the courage returns to 3.
@@ -393,7 +435,8 @@ review artifacts of this track are the spec review files under
 ## 13. Review findings of 2026-12-07
 
 The review-a and review-c rounds of 2026-12-07 read this document at the commit 63c8f640. Their
-findings and their fixes stand here.
+findings and their fixes stand here. The second round read this document at the commit c44563d2
+and found five more items. Their fixes stand in the same table.
 
 | Review | Finding | Fix |
 | --- | --- | --- |
@@ -403,6 +446,11 @@ findings and their fixes stand here.
 | review-a | F4: the texture note had no requirement | Section 9 marks the note as a visual observation from the mockup. |
 | review-a | F5: the ground values came from a mockup at scale 1 | Section 9 names the mockup scale and the game scale of 2.2. |
 | review-a | F6: the plan held no C6 result | The plan holds the C6 result and names this log. |
+| review-a | F7: the table gave no tile completion and no wrong in-set tap | Section 3 and the spec hold the tile rows: the right tile rows, the wrong tile rows, and the enemy reset after a setback. The TD-I08 row covers them. |
+| review-a | F8: the plan held a fixed heading count | The plan cites the Green log for the count of the current document. |
+| review-a | F9: the puppy example held two p letters | The spec I-12 row says three. |
 | review-c | F1: the tray was wider than the portrait screen | Section 7 gives the 40 CSS px tile, the 6 CSS px gap, the 14 CSS px padding, and the 8 tile row. |
 | review-c | F2: the input transitions were missing | Section 3 holds the transition table. |
 | review-c | F3: the setback conditions were missing | Section 3 and section 10 give the distance 0 condition of the setback and the courage 0 condition of the rest, and the tick method is not a command. |
+| review-c | F4: no touch completion events and no wrong in-set tile row | Section 3 and the spec hold the tile rows of the table and the TD-B02 row asserts the completion order. |
+| review-c | F5: no classification precedence and no repeated start | Section 3 and the spec hold the precedence, the repeated start rejection, and the mode from the sim options. |

@@ -493,10 +493,14 @@ The core imports only contracts and sim, plus the game-local `input.ts`.
 Event order per command (the sim doc comment holds this list):
 
 - `start`: `itemShown`, `tileTrayShown`
+- a repeated `start`: `rejected` only, with no state change
 - right letter, word not complete: `letterEntered`
 - right letter, sentence word complete: `letterEntered`, `wordCompleted`, `tileTrayShown`
 - right letter, item complete: `letterEntered`, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory`
+- right tile tap: the same orders as a right letter, and its `letterEntered` names the tile id
 - wrong letter: `attemptFailed`, then `setback` when the wrong attempt moves the enemy to distance 0, then `enemyReset`, then `rest` when the courage is 0 after the setback, then `tileTrayShown`
+- wrong tile tap: the same order as a wrong letter. A wrong tile is a distractor tile or an unused tile with a letter of the current word at another position.
+- a used tile or an unknown tile id: `rejected` only
 - right word in a sentence on a wrong-then-right path uses the same orders above.
 - `backspace` with a prefix: `letterRemoved`; without a prefix: `rejected`
 - `setMode` to the other mode: `modeChanged`; to the same mode: `rejected`
@@ -533,6 +537,10 @@ Event order per command (the sim doc comment holds this list):
 - `type TypingDuelSimulation = Simulation<TypingDuelState, TypingDuelCommand, TypingDuelEvent>`.
 - The sim prepares the first item before `start`, as Magic Defense does.
 - An empty round starts in `victory` phase with `current: null`.
+- The sim classifies the input state in this order: the `victory` phase, then the round not started, then the open word.
+- A repeated `start` is rejected and changes no state, as `src/games/magic-defense/core/sim.ts:129` does.
+- The mode of the run comes from the briefing choice in `options.mode` before the `start`, because a `setMode` before the start is rejected.
+- A right tile tap runs the same success and failure paths as a right keyboard letter, and its `letterEntered` names the consumed tile id.
 - The sim uses `createRng(options.seed)` for every tray.
 - A tray is made once per word token start and reused unchanged on a retype.
 - After a wrong attempt the tray resets: every tile becomes unused, in the same order.
@@ -625,14 +633,16 @@ The views hold only the listener wiring.
 - I-10 example: the phrase `'comes near'` gives 9 letters, `c o m e s n e a r`, as one word item.
 - I-11 Wrong letter unit: an entered letter (a keyboard letter or a tile tap) that differs from the next expected letter ends the attempt.
 - I-11: a rejected key (ignored, non-Latin, a used tile, an unknown tile, Backspace at 0) ends no attempt.
+- I-11: a right tile tap runs the same success and failure paths as a right keyboard letter, and its `letterEntered` names the consumed tile id.
 - I-12 Tiles: the tray holds one tile per expected letter occurrence, plus exactly 3 distractors.
 - I-12: distractor letters are distinct and outside the expected letter set of the current word.
 - I-12: when the alphabet outside the expected letter set holds fewer than 3 letters, the tray holds fewer distractor tiles.
 - I-12: the RNG draws the distractors from `abcdefghijklmnopqrstuvwxyz`, then shuffles the whole tray.
-- I-12: repeated letters have one tile per occurrence, as the two `p` letters of `puppy` tiles.
+- I-12: repeated letters have one tile per occurrence, as the three `p` letters of `puppy` tiles.
 - I-12: any unused tile with the next expected letter is a right tap; the tapped tile is consumed.
 - I-12: a tap on a used tile or an unknown tile id is rejected and counts no attempt.
 - I-12: a tap on a distractor tile ends the attempt under I-11.
+- I-12: a tap on an unused tile with a letter of the current word at another position ends the attempt under I-11.
 - I-13 Long words: the tray wraps at `TILE_ROW_MAX = 8` tiles per row; `trayRows` gives the row count.
 - I-13: tiles keep a minimum size of 40 CSS px; at a 390 CSS px wide portrait tray the tile size is 40 CSS px with 6 CSS px gaps and 14 CSS px side padding, and a wider tray keeps 44 CSS px tiles with 8 CSS px gaps.
 - I-13: 15 tiles take 2 rows at a 390 CSS px wide portrait tray.
@@ -648,28 +658,57 @@ The views hold only the listener wiring.
 
 ### Input states and transitions
 
-The input state has three forms. The union is `TypingInputState` of `core/types.ts`. The sim
-reads the form from the started flag, the phase flag, and the current item. The union adds no
-new state field.
+The input state has three forms. The union is `TypingInputState` of `core/types.ts`. The union
+adds no new state field.
 
-| Input state | Input | Condition | Next state | Events |
-| --- | --- | --- | --- | --- |
-| `beforeStart` | `start` | the round holds an item | `inWord` | `itemShown`, `tileTrayShown` |
-| `beforeStart` | any other command | none | `beforeStart` | `rejected` |
-| `inWord` | `letter` | the letter is the next expected letter, the word is not complete | `inWord` | `letterEntered` |
-| `inWord` | `letter` | the letter is the next expected letter, the word is complete, the item is not | `inWord` | `letterEntered`, `wordCompleted`, `tileTrayShown` |
-| `inWord` | `letter` | the letter is the next expected letter, the item is complete | `inWord` of the next item, or `afterVictory` | `letterEntered`, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory` |
-| `inWord` | `letter` | the letter is not the next expected letter | `inWord`, the prefix cleared, the tray reset, the enemy one step nearer | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
-| `inWord` | `tile` | the tile is unused and holds the next expected letter | `inWord` | `letterEntered` with the tile id |
-| `inWord` | `tile` | the tile holds a distractor letter | `inWord`, the prefix cleared, the tray reset, the enemy one step nearer | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
-| `inWord` | `tile` | the tile is used, or the tile id is unknown | `inWord` | `rejected` |
-| `inWord` | `backspace` | the prefix holds a letter | `inWord`, the prefix one letter shorter, the first used tile with that letter freed | `letterRemoved` |
-| `inWord` | `backspace` | the prefix is empty | `inWord` | `rejected` |
-| `inWord` | a non-Latin key | none | `inWord` | no command; the view shows the switch hint |
-| `inWord` | `setMode` | the other mode | `inWord`, the same prefix, attempts, and tile used flags | `modeChanged` |
-| `inWord` | `setMode` | the same mode | `inWord` | `rejected` |
-| `inWord` | `tick()` | none | `inWord` | no event, no change |
-| `afterVictory` | any command | none | `afterVictory` | `rejected` |
+The sim classifies the input state in this order:
+
+1. The `victory` phase gives the `afterVictory` form.
+2. The round not started gives the `beforeStart` form.
+3. Every other case gives the `inWord` form.
+
+The sim prepares the first item before the `start` command, so the `beforeStart` form holds the
+first item ready. An empty round starts in the `victory` phase with `current: null`, so it is the
+`afterVictory` form from the first command. The mode of the run comes from the briefing choice in
+`options.mode` before the `start`, because a `setMode` before the start is rejected. A repeated
+`start` is rejected and changes no state, as the reference sim does at
+`src/games/magic-defense/core/sim.ts:129`.
+
+| Input state | Input | Condition | Next state | Attempts and enemy step | Tiles | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| `beforeStart` | `start` | the round holds an item | `inWord` of the first token | no attempt; no step | the tray of the first token is made | `itemShown`, `tileTrayShown` |
+| `beforeStart` | `start` | the round holds no item | impossible: an empty round is the `afterVictory` form | ignored, no effect | ignored, no effect | ignored, no effect |
+| `beforeStart` | `start` again | the started flag is false | impossible: a repeated start needs the `inWord` form | ignored, no effect | ignored, no effect | ignored, no effect |
+| `beforeStart` | `letter` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | `tile` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | `backspace` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | a non-Latin key | none | `beforeStart` | no attempt; no step | no tile change | no event; the view shows the switch hint |
+| `beforeStart` | `setMode` | none | `beforeStart` | no attempt; no step | no tile change | `rejected` |
+| `beforeStart` | the `tick()` method | none | `beforeStart` | no attempt; no step | no tile change | no event |
+| `inWord` | `letter` | the letter is the next expected letter, the word is not complete | `inWord` | no attempt yet; no step | the first unused tile with that letter is consumed, or none exists | `letterEntered` |
+| `inWord` | `letter` | the letter is the next expected letter, the word is complete, the item is not | `inWord` of the next token | attempts + 1; the enemy one step back, at most to its start place | the tray of the next token is made | `letterEntered`, `wordCompleted`, `tileTrayShown` |
+| `inWord` | `letter` | the letter is the next expected letter, the item is complete | `inWord` of the next item, or `afterVictory` | attempts + 1; the enemy is defeated, no step | the tray of the next item is made | `letterEntered`, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory` |
+| `inWord` | `letter` | the letter is not the next expected letter | `inWord`; the item stays open, and after a setback the enemy resets to its start place | attempts + 1; the enemy one step nearer, at distance 0 the courage drops by 1 and the enemy resets, at courage 0 the courage returns to 3 | the prefix is cleared and every tile is unused again in the same order | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is unused and holds the next expected letter, the word is not complete | `inWord` | no attempt yet; no step | the tapped tile is consumed | `letterEntered` with the tile id |
+| `inWord` | `tile` | the tile is unused and holds the next expected letter, the word is complete, the item is not | `inWord` of the next token | attempts + 1; the enemy one step back, at most to its start place | the tray of the next token is made | `letterEntered` with the tile id, `wordCompleted`, `tileTrayShown` |
+| `inWord` | `tile` | the tile is unused and holds the next expected letter, the item is complete | `inWord` of the next item, or `afterVictory` | attempts + 1; the enemy is defeated, no step | the tray of the next item is made | `letterEntered` with the tile id, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory` |
+| `inWord` | `tile` | the tile is unused and holds a distractor letter | `inWord`; the item stays open, and after a setback the enemy resets to its start place | attempts + 1; the enemy one step nearer, at distance 0 the courage drops by 1 and the enemy resets, at courage 0 the courage returns to 3 | the prefix is cleared and every tile is unused again in the same order | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is unused and holds a letter of the current word at another position | `inWord`; the item stays open, and after a setback the enemy resets to its start place | attempts + 1; the enemy one step nearer, at distance 0 the courage drops by 1 and the enemy resets, at courage 0 the courage returns to 3 | the prefix is cleared and every tile is unused again in the same order | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is used, or the tile id is unknown | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | `backspace` | the prefix holds a letter | `inWord` | no attempt; no step | the prefix is one letter shorter and the first used tile with that letter is freed | `letterRemoved` |
+| `inWord` | `backspace` | the prefix is empty | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | a non-Latin key | none | `inWord` | no attempt; no step | no tile change | no event; the view shows the switch hint |
+| `inWord` | `setMode` | the other mode | `inWord` | no attempt; no step | the prefix, the attempts, and every tile used flag stay | `modeChanged` |
+| `inWord` | `setMode` | the same mode | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | `start` again | the round holds an item | `inWord` | no attempt; no step | no tile change | `rejected` |
+| `inWord` | the `tick()` method | none | `inWord` | no attempt; no step | no tile change | no event |
+| `afterVictory` | `start` again | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | `letter` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | `tile` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | `backspace` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | a non-Latin key | none | `afterVictory` | no attempt; no step | no tile change | no event; the view shows the switch hint |
+| `afterVictory` | `setMode` | none | `afterVictory` | no attempt; no step | no tile change | `rejected` |
+| `afterVictory` | the `tick()` method | none | `afterVictory` | no attempt; no step | no tile change | no event |
 
 - The keyboard and the touch screen share one prefix and one tray.
 - A right keyboard letter consumes the first unused tile with that letter, when one exists.
@@ -679,6 +718,7 @@ new state field.
 - A physical Backspace key switches touch mode to keyboard mode before it dispatches; the view dispatches `setMode` first, then the backspace command.
 - The 3 distractor letters are distinct, and no distractor letter belongs to the letter set of the current word.
 - The views remove the window `keydown` listener when the view is destroyed.
+- One attempt is one try at one word, so a partial letter counts no attempt and a completed word counts one.
 
 ## Reuse
 
@@ -729,7 +769,7 @@ Helpers:
 - TD-R09 Round caps: 12 words and 10 sentences give 18 items, words first and 10 plus 8 by the caps.
 - TD-R10 Auto tokens: a word with no lowercase letter leaves the round; a sentence token `OK.` counts no attempt.
 - TD-R11 Victory: the last solve ends in `victory`, `current` is null, and the score matches solved items plus first-try bonuses.
-- TD-R12 Rejected commands: letter, tile, and Backspace before start and after victory give `rejected` only.
+- TD-R12 Rejected commands: letter, tile, and Backspace before start and after victory give `rejected` only; a repeated `start` gives `rejected` and changes no state.
 
 `tests/games/typing-duel/input.test.ts`:
 
@@ -740,7 +780,7 @@ Helpers:
 - TD-I05 Expected letters: `Pip`, `don't`, `comes near`, `brave.`, and `ABC` give the I-10 lists.
 - TD-I06 Tray draw: one seed gives one tray; size is expected letters plus 3; distractors are distinct and outside the word set; a term with 24 or more distinct letters gives fewer than 3 distractors.
 - TD-I07 Repeated letters: `puppy` gives a tray with three `p` tiles and one each of `u` and `y`.
-- TD-I08 Wrong tile: a distractor tap ends the attempt; a right tap consumes only the tapped tile.
+- TD-I08 Wrong tile and tile completion: a distractor tap ends the attempt; a tap on an unused tile with a letter of the word at another position ends the attempt; a right tap consumes only the tapped tile; a tap that completes a sentence word gives `letterEntered` with the tile id, `wordCompleted`, and `tileTrayShown`; a tap that completes the item gives `letterEntered` with the tile id, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, and then `itemShown` + `tileTrayShown` or `victory`.
 - TD-I09 Used and unknown tiles: both taps are rejected with no attempt change.
 - TD-I10 Backspace: one Backspace removes one prefix letter and frees one tile; at 0 it is rejected.
 - TD-I11 Mode switch mid-word: the prefix and attempts survive `setMode`; `modeAfterKey` switches only on letter and Backspace.
@@ -755,7 +795,7 @@ Helpers:
 `tests/games/typing-duel/bot.test.ts`:
 
 - TD-B01 Bot keyboard run: the bot reaches victory with every item solved first try.
-- TD-B02 Bot touch run: the bot reaches victory by tile commands only after `setMode` to touch.
+- TD-B02 Bot touch run: the bot reaches victory by tile commands only after `setMode` to touch; the completion events of the last item hold the same order as a keyboard run.
 - TD-B03 Bot ends: the bot returns `start` first and `null` after the victory.
 
 ### Phase 3 case ids (views, manifest, registry)
