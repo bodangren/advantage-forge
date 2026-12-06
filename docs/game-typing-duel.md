@@ -85,8 +85,19 @@ event.key only and never use event.code. The classifyKey function decides every 
 - A repeat, a composing, a control, a meta, or an alt event gives an ignore class. A key event
   from an editable element gives an ignore class.
 
-Backspace removes the last typed letter of the current word attempt. Backspace on an empty
-prefix does nothing and counts no attempt. The touch HUD shows no Backspace button.
+The keyboard and the touch screen share one prefix and one tray. These rules keep the tray
+usable in both modes.
+
+- A right keyboard letter consumes the first unused tile with that letter, when one exists.
+- A right tile tap consumes exactly the tapped tile.
+- Backspace removes the last typed letter of the current word attempt. It also frees the first
+  used tile in tray order with that letter. Backspace on an empty prefix does nothing and counts
+  no attempt. The touch HUD shows no Backspace button.
+- A failed attempt resets every tile to unused in the same order. The tray keeps its order and
+  takes no new shuffle.
+- A physical Backspace key switches touch mode to keyboard mode before it dispatches. The view
+  dispatches the mode command first, then the backspace command.
+- The view removes the window keydown listener when the view is destroyed.
 
 Free characters in the target are shown and never typed. These are spaces, punctuation,
 apostrophes, digits, and capital letters. The expected letters of a token keep only the
@@ -95,10 +106,10 @@ The token brave. gives b, r, a, v, and e. The phrase comes near gives nine lette
 item.
 
 The touch mode replaces the system keyboard with letter tiles. One tile exists for each typable
-letter occurrence of the current word. Exactly 3 distractor tiles join the tray. A distractor
-letter never belongs to the letter set of the current word. The seeded RNG shuffles the tray at
-the start of the word. A repeated letter gets one tile per occurrence, so the word puppy gives
-three p tiles.
+letter occurrence of the current word. Exactly 3 distractor tiles join the tray. The 3
+distractor letters are distinct. A distractor letter never belongs to the letter set of the
+current word. The seeded RNG shuffles the tray at the start of the word. A repeated letter gets
+one tile per occurrence, so the word puppy gives three p tiles.
 
 One edge case stands: a term with 24 or more distinct letters leaves fewer than 3 letters
 outside its letter set. The tray then holds fewer distractor tiles instead of a letter from the
@@ -111,8 +122,52 @@ a distractor tile ends the attempt. The tray wraps at 8 tiles per row.
 The first mode depends on the pointer of the device. A coarse pointer starts in touch mode, and
 any other pointer starts in keyboard mode. The briefing holds one switch for each mode, and the
 HUD holds the same two mode buttons during play. The first letter key in touch mode switches to
-keyboard mode before it dispatches. A mode switch keeps the typed prefix, the attempts, and the
-tray state. A non-Latin key never switches the mode and counts no attempt.
+keyboard mode before it dispatches. A mode switch keeps the typed prefix, the attempts, and every
+tile used flag. A non-Latin key never switches the mode and counts no attempt.
+
+### Input states
+
+The input state has three forms. The sim reads the form from the started flag, the phase flag,
+and the current item.
+
+```ts
+type TypingInputState =
+  | { kind: 'beforeStart' }
+  | { kind: 'inWord'; tokenIndex: number; prefix: string; usedTileIds: string[]; attempts: number }
+  | { kind: 'afterVictory' };
+```
+
+- The beforeStart form holds no word. It is the state before the start command.
+- The inWord form holds the open word token. It holds the token index, the typed prefix, the
+  used tile ids, and the attempt count.
+- The afterVictory form holds no word. It is the state after the victory.
+
+The union adds no new state field. The sim reads it from the current item and the item index.
+
+### Transition table
+
+| Input state | Input | Condition | Next state | Events |
+| --- | --- | --- | --- | --- |
+| beforeStart | start | the round holds an item | inWord | itemShown, tileTrayShown |
+| beforeStart | any other command | none | beforeStart | rejected |
+| inWord | letter | the letter is the next expected letter, the word is not complete | inWord | letterEntered |
+| inWord | letter | the letter is the next expected letter, the word is complete, the item is not | inWord | letterEntered, wordCompleted, tileTrayShown |
+| inWord | letter | the letter is the next expected letter, the item is complete | inWord of the next item, or afterVictory | letterEntered, wordCompleted, itemSolved, one comboFired at a combo, enemyDefeated, then itemShown and tileTrayShown, or the victory |
+| inWord | letter | the letter is not the next expected letter | inWord, the prefix cleared, the tray reset, the enemy one step nearer | attemptFailed, then the setback events, then tileTrayShown |
+| inWord | tile | the tile is unused and holds the next expected letter | inWord | letterEntered with the tile id |
+| inWord | tile | the tile holds a distractor letter | inWord, the prefix cleared, the tray reset, the enemy one step nearer | attemptFailed, then the setback events, then tileTrayShown |
+| inWord | tile | the tile is used, or the tile id is unknown | inWord | rejected |
+| inWord | backspace | the prefix holds a letter | inWord, the prefix one letter shorter, the first used tile with that letter freed | letterRemoved |
+| inWord | backspace | the prefix is empty | inWord | rejected |
+| inWord | a non-Latin key | none | inWord | no command, the view shows the switch hint |
+| inWord | setMode | the other mode | inWord, the same prefix, attempts, and tile used flags | modeChanged |
+| inWord | setMode | the same mode | inWord | rejected |
+| inWord | the tick method | none | inWord | no event, no change |
+| afterVictory | any command | none | afterVictory | rejected |
+
+The setback events carry one condition each. A setback fires when the wrong attempt moves the
+enemy to distance 0. The enemyReset follows a setback and puts the enemy back at its start place.
+A rest fires when the courage is 0 after the setback, and the courage returns to 3.
 
 ## 4. Cosmetic combo
 
@@ -126,8 +181,8 @@ combo and the attack clip on a solved item.
 
 ## 5. Enemy steps and courage
 
-The enemy never moves on time. The tick function always returns no events and changes no state.
-So a replay needs the seed and the ordered commands only.
+The enemy never moves on time. The tick method is not a command. It gives no events and changes
+no state. So a replay needs the seed and the ordered commands only.
 
 A wrong word attempt moves the enemy one step toward the avatar. A right word inside a sentence
 moves the enemy one step back, at most to its start place. A solved single-word item defeats its
@@ -176,8 +231,10 @@ The worked example holds three items and one error.
 - The one wrong attempt moves the puppy enemy from distance 6 to distance 5.
 - Courage stays 5, and the streak after the run is 1.
 
-The score per solved item is 10, and the first-try bonus is 5. The evidence holds the mode and
-the cue kind in the game-local record, never in the evidence item.
+The score per solved item is 10, and the first-try bonus is 5. The cue kind and the mode stay
+out of the evidence. The game-local record holds them: one record per item with the item id, the
+cue kind, and the mode. The sim appends the record at each item start with the mode at that
+moment. The evidence never reads the record.
 
 ## 7. Phone layout
 
@@ -185,10 +242,13 @@ The orientation is any, and the turn cover line sits at 380 CSS px. A landscape 
 CSS px high shows the kit turn cover. At 844 by 390 the height is 390 px, so no cover shows, and
 the tile tray fits the width. The 2D view uses the same 380 px line.
 
-In portrait at 390 by 844 the tray sits in the lower area. The tiles keep a minimum size of 40 CSS
-px. The tile size is 44 CSS px at a 390 px wide tray, with 8 px gaps, and at most 8 tiles per
-row. A tray of 15 tiles takes 2 rows. At 844 by 390 the tray fits below the scene area with no
-overlap with the top panel.
+In portrait at 390 by 844 the tray sits in the lower area. The tray keeps 14 CSS px side
+padding on each side. The tile size is 40 CSS px, the minimum, with 6 CSS px gaps. One row of 8
+tiles takes 8 times 40 plus 7 times 6, which is 362 CSS px. The padding adds 28 CSS px, so one
+row fills the 390 CSS px width. A row holds at most 8 tiles, so a tray of 15 tiles takes 2 rows
+of 8 and 7. A wider layout keeps 44 CSS px tiles with 8 CSS px gaps. The tile size never falls
+below 40 CSS px. At 844 by 390 the tray fits below the scene area with no overlap with the top
+panel. The orchestrator set this rule on 2026-12-07, and the PM can reverse it.
 
 The layout module holds the tray rectangle, the tile size, and the row count for the current
 word. The tile fit pattern comes from Rune Match.
@@ -229,9 +289,11 @@ pick lands before Phase 3. The PM can reverse the pick before the end of Phase 3
 table swap.
 
 The ground surface rule: the view reads the ground surface y at load from the bounding box of the
-placed ground object, so a look change changes no constant. The measured values are 0.0022 m for
-Option A, 0.0658 m for Option B, and 0.0858 m for Option C. These values are informative only.
-Phase 3 measures the value again from the placed model.
+placed ground object, so a look change changes no constant. The measured values come from the
+Phase 1 mockups, which place the ground at scale 1: 0.0022 m for Option A, 0.0658 m for Option
+B, and 0.0858 m for Option C. The game uses the ground scale 2.2, so the surface y in the game
+differs from these mockup values. These values are informative only. Phase 3 reads the value
+from the placed model.
 
 The mockups of the three options are these files:
 
@@ -243,8 +305,8 @@ The orchestrator picked Option B, forest, on 2026-12-07. The reason: the option 
 depth and framing, and all four actors read clearly against the dark ground. The green slime
 merges into the green grass of Option A, and Option C is too dark for primary students.
 
-One note for Phase 3: the flat brown ground of Option B needs a textured forest floor surface
-from the existing assets.
+One visual observation from the mockup, not a spec requirement: the flat brown ground of Option
+B needs a textured forest floor surface from the existing assets.
 
 The 2D file list of the picked option holds one background file, one prop file per prop, and one
 file per avatar and enemy clip. Option B gives 1 + 4 + 6 + 15 = 26 files. The generator
@@ -266,14 +328,24 @@ The core holds these events and no other member.
 - setback, enemyReset, rest, itemSolved, comboFired, enemyDefeated
 - modeChanged, rejected, victory
 
-The event order per command is fixed. The start command gives itemShown and tileTrayShown. A
-right letter in a sentence gives letterEntered, wordCompleted, and tileTrayShown. A right letter
-that finishes the item gives letterEntered, wordCompleted, itemSolved, one comboFired at a
-combo, enemyDefeated, and then the next item or the victory. A wrong letter gives attemptFailed,
-the setback events, and tileTrayShown. The backspace command gives letterRemoved with a prefix,
-and rejected without one. The setMode command gives modeChanged for the other mode, and rejected
-for the same mode. A command before start or after victory gives rejected only. The tick command
-gives no event.
+The event order per command is fixed. The spec owns it.
+
+- The start command gives itemShown and tileTrayShown.
+- A right letter with an incomplete word gives letterEntered only.
+- A right letter with a complete sentence word gives letterEntered, wordCompleted, and
+  tileTrayShown.
+- A right letter that completes the item gives letterEntered, wordCompleted, itemSolved, one
+  comboFired at a combo, enemyDefeated, and then the next item with itemShown and tileTrayShown,
+  or the victory.
+- A wrong letter gives attemptFailed, then the setback events when their conditions hold, and
+  then tileTrayShown.
+- The setback events carry one condition each. A setback fires when the wrong attempt moves the
+  enemy to distance 0. The enemyReset follows a setback and puts the enemy back at its start
+  place. A rest fires when the courage is 0 after the setback, and the courage returns to 3.
+- The backspace command gives letterRemoved with a prefix, and rejected without one.
+- The setMode command gives modeChanged for the other mode, and rejected for the same mode.
+- A command before start or after victory gives rejected only.
+- The tick method is not a command. It gives no event and changes no state.
 
 The enemy ids have the shape of the item index and the kind, so the first enemy of a skeleton
 item is e-0-skeleton.
@@ -317,3 +389,20 @@ gates.
 The three mockups were rendered from the existing Forge assets through the heavy runner. The
 review artifacts of this track are the spec review files under
 `measure/runs/game_typing_duel_20261009/`.
+
+## 13. Review findings of 2026-12-07
+
+The review-a and review-c rounds of 2026-12-07 read this document at the commit 63c8f640. Their
+findings and their fixes stand here.
+
+| Review | Finding | Fix |
+| --- | --- | --- |
+| review-a | F1: the event order was wrong | Section 10 copies the spec order with the conditions of every event. Section 3 holds the same order in the transition table. |
+| review-a | F2: the shared input rules were missing | Section 3 holds the input states, the transition table, the tile consumption, the Backspace release, the mode switch before dispatch, the tray reset, the distinct distractor rule, and the listener removal. |
+| review-a | F3: the record and the evidence were mixed | Section 6 states that the cue kind and the mode stay out of the evidence and that the record keeps the mode at the item start. |
+| review-a | F4: the texture note had no requirement | Section 9 marks the note as a visual observation from the mockup. |
+| review-a | F5: the ground values came from a mockup at scale 1 | Section 9 names the mockup scale and the game scale of 2.2. |
+| review-a | F6: the plan held no C6 result | The plan holds the C6 result and names this log. |
+| review-c | F1: the tray was wider than the portrait screen | Section 7 gives the 40 CSS px tile, the 6 CSS px gap, the 14 CSS px padding, and the 8 tile row. |
+| review-c | F2: the input transitions were missing | Section 3 holds the transition table. |
+| review-c | F3: the setback conditions were missing | Section 3 and section 10 give the distance 0 condition of the setback and the courage 0 condition of the rest, and the tick method is not a command. |

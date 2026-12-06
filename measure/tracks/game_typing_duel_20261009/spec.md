@@ -295,7 +295,8 @@ Scene layout constants live in `SCENE_LAYOUT` in `view/scene.ts`:
 | ground scale | 2.2 |
 
 - The ground surface y is read at load from the bounding box of the placed ground object, so a look change changes no constant.
-- The measured ground surface y values are 0.0022 m for Option A, 0.0658 m for Option B, and 0.0858 m for Option C.
+- The measured ground surface y values come from the Phase 1 mockups, which place the ground at scale 1: 0.0022 m for Option A, 0.0658 m for Option B, and 0.0858 m for Option C.
+- The game uses the ground scale 2.2, so the surface y in the game differs from these mockup values.
 - These measured values are informative only. Phase 3 reads the value from the placed model.
 
 - `enemyPlace(distance)` in `view/scene.ts` returns the enemy place for a distance of 0 to 6.
@@ -461,6 +462,8 @@ The core imports only contracts and sim, plus the game-local `input.ts`.
 - `interface Tile` with `id`, `letter`, `used`.
 - `interface CurrentItem` with `itemId`, `kind`, `tokenIndex`, `tokenCount`, `tokenText`, `expectedLetters: string[]`, `prefix`, `tray: Tile[]`, `mode` (the mode at item start is in the record, not here).
 - `interface TypingItemRecord { itemId: string; cueKind: CueKind; mode: TypingMode }` (defined here; `evidence.ts` re-exports it).
+- `type TypingInputState = { kind: 'beforeStart' } | { kind: 'inWord'; tokenIndex: number; prefix: string; usedTileIds: string[]; attempts: number } | { kind: 'afterVictory' }`.
+- `TypingInputState` names the input phase only. It adds no new state field to `TypingDuelState`.
 - `interface TypingDuelState` with `phase: 'playing' | 'victory'`, `started`, `items: TargetItem[]`, `itemIndex`, `current: CurrentItem | null`, `mode`, `records: TypingItemRecord[]`, `enemyKind`, `enemyDistance`, `courage`, `maxCourage`, `streak`, `bestStreak`, `score`, `comboFiredCount`.
 - `type TypingDuelCommand` with these members only:
   - `{ type: 'start' }`
@@ -493,12 +496,12 @@ Event order per command (the sim doc comment holds this list):
 - right letter, word not complete: `letterEntered`
 - right letter, sentence word complete: `letterEntered`, `wordCompleted`, `tileTrayShown`
 - right letter, item complete: `letterEntered`, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory`
-- wrong letter: `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown`
+- wrong letter: `attemptFailed`, then `setback` when the wrong attempt moves the enemy to distance 0, then `enemyReset`, then `rest` when the courage is 0 after the setback, then `tileTrayShown`
 - right word in a sentence on a wrong-then-right path uses the same orders above.
 - `backspace` with a prefix: `letterRemoved`; without a prefix: `rejected`
 - `setMode` to the other mode: `modeChanged`; to the same mode: `rejected`
 - a command before `start` or after `victory`: `rejected` only
-- `tick()`: no events, always
+- `tick()`: a method, not a command; it gives no events, always
 
 ### `core/content.ts`
 
@@ -551,7 +554,7 @@ Event order per command (the sim doc comment holds this list):
 
 ### `core/index.ts`
 
-- Re-export `types.ts` as Magic Defense does.
+- Re-export `types.ts` as Magic Defense does, so `TypingInputState` reaches the package root.
 - Export `itemsOf`, `isTypableText`, `enemyKindOf`, and `TypingDuelInput` from `content.ts`.
 - Export `DISTRACTOR_COUNT`, `TILE_ROW_MAX`, `classifyKey`, `expectedLettersOf`, `makeLetterTray`, `trayRows`, `modeAfterKey`, `wrongLetterFor`, `KeyClass`, and `KeyEventLike` from `input.ts`.
 - Export `TUNING`, `createTypingDuel`, `TypingDuelOptions`, and `TypingDuelSimulation` from `sim.ts`.
@@ -575,7 +578,9 @@ Event order per command (the sim doc comment holds this list):
 - `view/hud.ts` exports `TypingHud` with `showItem`, `showTray`, `setPrefix`, `showHint`, `hideHint`, `setCourage`, and `setMode` methods for the driver and the tests.
 - `view/layout.ts` exports `tileTrayLayout(widthCssPx, heightCssPx)` and `TURN_COVER_BELOW_CSS_PX = 380`.
 - `tileTrayLayout` returns `{ tray: Rect; tilePx: number; rows: number }` for the tray of the current word.
-- Tile size is 44 CSS px at a 390 px wide tray, with 8 px gaps, at most 8 tiles per row.
+- At a 390 CSS px wide portrait tray the tile size is 40 CSS px, the minimum, with 6 CSS px gaps and 14 CSS px side padding: 8 tiles × 40 + 7 gaps × 6 = 362 CSS px, and 362 + 28 = 390 CSS px.
+- A row holds at most 8 tiles, so 15 tiles take 2 rows of 8 and 7.
+- A wider tray keeps 44 CSS px tiles with 8 CSS px gaps.
 - `view/game.ts` exports `createGame(ctx)` and `interface TypingDuel3DTest` with `state()`, `dispatch(command)`, and `expectedLetter()`.
 - `view2d/game.ts` exports `createGameConfig(ctx)` and `interface TypingDuel2DTest` with `state()`, `dispatch(command)`, `expectedLetter()`, and `busy()`.
 - Both views throw an error when the input is a vocabulary array, not a `PracticeInput`.
@@ -629,7 +634,8 @@ The views hold only the listener wiring.
 - I-12: a tap on a used tile or an unknown tile id is rejected and counts no attempt.
 - I-12: a tap on a distractor tile ends the attempt under I-11.
 - I-13 Long words: the tray wraps at `TILE_ROW_MAX = 8` tiles per row; `trayRows` gives the row count.
-- I-13: tiles keep a minimum size of 40 CSS px and wrap inside the tray width at 390 px.
+- I-13: tiles keep a minimum size of 40 CSS px; at a 390 CSS px wide portrait tray the tile size is 40 CSS px with 6 CSS px gaps and 14 CSS px side padding, and a wider tray keeps 44 CSS px tiles with 8 CSS px gaps.
+- I-13: 15 tiles take 2 rows at a 390 CSS px wide portrait tray.
 - I-14 Mode switch mid-word: `setMode` keeps `prefix`, `attempts`, and every tile `used` flag.
 - I-14: `modeAfterKey` switches touch to keyboard on a `letter` or `backspace` class only.
 - I-14: the view dispatches `setMode` first, then the letter or backspace command, in that order.
@@ -639,6 +645,40 @@ The views hold only the listener wiring.
 - I-16: the sim skips such a token at token start and shows the next typable token.
 - I-17 Case of input: an uppercase keyboard letter enters its lowercase letter under I-6.
 - I-17: tile letters are lowercase; the HUD shows the target in its saved case.
+
+### Input states and transitions
+
+The input state has three forms. The union is `TypingInputState` of `core/types.ts`. The sim
+reads the form from the started flag, the phase flag, and the current item. The union adds no
+new state field.
+
+| Input state | Input | Condition | Next state | Events |
+| --- | --- | --- | --- | --- |
+| `beforeStart` | `start` | the round holds an item | `inWord` | `itemShown`, `tileTrayShown` |
+| `beforeStart` | any other command | none | `beforeStart` | `rejected` |
+| `inWord` | `letter` | the letter is the next expected letter, the word is not complete | `inWord` | `letterEntered` |
+| `inWord` | `letter` | the letter is the next expected letter, the word is complete, the item is not | `inWord` | `letterEntered`, `wordCompleted`, `tileTrayShown` |
+| `inWord` | `letter` | the letter is the next expected letter, the item is complete | `inWord` of the next item, or `afterVictory` | `letterEntered`, `wordCompleted`, `itemSolved`, [`comboFired`], `enemyDefeated`, then `itemShown` + `tileTrayShown` or `victory` |
+| `inWord` | `letter` | the letter is not the next expected letter | `inWord`, the prefix cleared, the tray reset, the enemy one step nearer | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is unused and holds the next expected letter | `inWord` | `letterEntered` with the tile id |
+| `inWord` | `tile` | the tile holds a distractor letter | `inWord`, the prefix cleared, the tray reset, the enemy one step nearer | `attemptFailed`, [`setback`, `enemyReset`, [`rest`]], `tileTrayShown` |
+| `inWord` | `tile` | the tile is used, or the tile id is unknown | `inWord` | `rejected` |
+| `inWord` | `backspace` | the prefix holds a letter | `inWord`, the prefix one letter shorter, the first used tile with that letter freed | `letterRemoved` |
+| `inWord` | `backspace` | the prefix is empty | `inWord` | `rejected` |
+| `inWord` | a non-Latin key | none | `inWord` | no command; the view shows the switch hint |
+| `inWord` | `setMode` | the other mode | `inWord`, the same prefix, attempts, and tile used flags | `modeChanged` |
+| `inWord` | `setMode` | the same mode | `inWord` | `rejected` |
+| `inWord` | `tick()` | none | `inWord` | no event, no change |
+| `afterVictory` | any command | none | `afterVictory` | `rejected` |
+
+- The keyboard and the touch screen share one prefix and one tray.
+- A right keyboard letter consumes the first unused tile with that letter, when one exists.
+- A right tile tap consumes exactly the tapped tile.
+- Backspace frees the first used tile in tray order with that letter.
+- A failed attempt resets every tile to unused in the same order, with no new shuffle.
+- A physical Backspace key switches touch mode to keyboard mode before it dispatches; the view dispatches `setMode` first, then the backspace command.
+- The 3 distractor letters are distinct, and no distractor letter belongs to the letter set of the current word.
+- The views remove the window `keydown` listener when the view is destroyed.
 
 ## Reuse
 
@@ -741,7 +781,7 @@ Helpers:
 
 `tests/games/typing-duel/views.test.ts`:
 
-- TD-V01 Portrait tray: at 390 × 844 the tray sits in the lower area, tiles are at least 40 px, and 15 tiles take 2 rows.
+- TD-V01 Portrait tray: at 390 × 844 the tray sits in the lower area, the tile size is 40 CSS px with 6 CSS px gaps and 14 CSS px side padding, one row holds 8 tiles, and 15 tiles take 2 rows of 8 and 7.
 - TD-V02 Landscape tray: at 844 × 390 the tray fits below the scene area with no overlap with the top panel rect.
 - TD-V03 Turn cover line: height 379 shows the cover rule and height 380 does not.
 

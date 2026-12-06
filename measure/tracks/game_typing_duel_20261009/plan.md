@@ -16,6 +16,8 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - F20: the intermediate Green tasks of Phase 2 and Phase 3 read "run the tests of the implemented files green".
   - F21: the spec Files exception clause names `measure/game-roadmap.md` and the plan file of this track.
   - F22: the spec I-12 row and the TD-I06 row allow fewer distractors when the alphabet outside the word letter set holds fewer than 3 letters.
+  - C6: `./measure/doctor.sh --structural-only` exits 0 with no structural error, and `node measure/tools/generate.mjs --check` exits 0 with current facts. The Green log `measure/runs/game_typing_duel_20261009/jr-green-p1-63c8f640.log` holds the run and its exit codes.
+  - Review round of 2026-12-07: review-a F1, F2, F3, and F5 and review-c F1, F2, and F3 are fixed in `docs/game-typing-duel.md` and in the spec. review-a F4 is fixed in the task 2 line of this plan, and review-a F6 is fixed by the C6 line above.
 - [x] Task: Make the three look mockups with the free Forge pipeline from existing assets only (Option A meadow, Option B forest, Option C vault as in the spec Scene table); write them under `out/typing-duel-looks/`; record the orchestrator pick and its date in `docs/game-typing-duel.md` and in this plan; the default is Option A if no pick lands before Phase 3; the PM can reverse the pick before the end of Phase 3. Commits a6f5a4c7 and 7e69d988.
   - Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112 for the pick line in `docs/game-typing-duel.md`.
@@ -24,7 +26,7 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - `out/typing-duel-looks/option-c-vault.png`, 357863 bytes, sha256 d6aae8f6c01d77163b66b9ab627d27e7010734d9e3fb2a79f073d620a37ec9a9.
   - Render command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DISPLAY=:0 XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.2YV1Z3 node /tmp/opencode/typing-duel-look/shot.mjs <a|b|c>'`, exit 0 for each option, no lock wait.
   - C3: exit 0, three digest lines, no missing or empty file.
-  - Note for Phase 3: the flat brown ground of Option B needs a textured forest floor surface from the existing assets.
+  - Note for Phase 3, a visual observation from the mockup and not a spec requirement: the flat brown ground of Option B needs a textured forest floor surface from the existing assets.
 - [x] Task: Fix the family count in `docs/apk-2d3d-program.md`: the Phase D sentence says five families and the table lists six; write six existing families and Typing Duel as the seventh family (as `measure/game-roadmap.md` already calls it). Commit a6f5a4c7.
   - Commit a6f5a4c796974ba693fdd6a17d4d316a62504112.
   - C4: `grep -in 'five families' docs/apk-2d3d-program.md` prints no line, exit 1; `grep -in 'typing duel' docs/apk-2d3d-program.md` prints line 159, exit 0.
