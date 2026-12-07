@@ -401,7 +401,8 @@ This specification states the correct path.
 That track corrects the path when that track starts.
 
 A source imports a shared part of another pack by relative path.
-A Riven source imports a Chibi Quest part as `../../assets/parts/<part>.js`.
+A Riven source in `packs/riven-lands/assets/` imports a Chibi Quest part as `../../../assets/parts/<part>.js`.
+The path climbs three levels to the repository root.
 A Chibi Quest source imports a Riven part as `../packs/riven-lands/assets/parts/<part>.js`.
 Each import uses the `.js` suffix form of the repository.
 No import alias exists in stage 1.

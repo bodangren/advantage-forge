@@ -28,6 +28,26 @@ the same games, and the same avatar composer work with both packs.
 
 ## Proposed layout
 
+Stage 1 keeps the default pack at the repository root. The default source pack has no `pack.json` file in stage 1. Its manifest
+record lives in the code. Stage 1 adds one pack folder and changes no present path.
+
+Stage 1 adds this folder:
+
+```
+packs/
+  riven-lands/
+    pack.json
+    assets/
+      pack-smoke.ts     the stage 1 smoke source
+    scenes/
+    reference-designs/
+    mockups/
+    fit.md              new: the Riven Lands base and fit contract
+    reviews.json
+```
+
+The tree below is the stage 2 target. Stage 2 moves the default pack under `packs/`. Stage 2 needs owner approval.
+
 ```
 packs/
   chibi-quest/
@@ -51,8 +71,9 @@ packs/
 out/<pack>/<asset>/      build output (today out/<asset>/)
 ```
 
-The CLI takes a pack: `./forge render rogue --pack riven-lands`. The default pack is `chibi-quest`, so every existing command keeps
-working. Catalog IDs stay the same in both packs. A source file has the same name in both packs (`cottage.ts`).
+The CLI takes a pack: `./forge render pack-smoke --pack riven-lands`. The default pack is `chibi-quest`. Every command without
+`--pack` and without `FORGE_PACK` behaves as today. Catalog IDs stay the same in both packs. A source file has the same name in both
+packs (`cottage.ts`).
 
 ## Source pack terms
 
@@ -72,9 +93,9 @@ The file `packs/<id>/pack.json` is a source pack manifest. The `modelPackSchema`
 
 ## Manifest schema
 
-Each source pack has one manifest file. The file is `packs/<id>/pack.json`. The schema has five keys and no other keys. The
-validator uses `.strict()`. An unknown key fails validation. A missing key fails validation. The validator is zod and lives in
-`src/pack.ts`.
+Each non-default source pack has one manifest file. The file is `packs/<id>/pack.json`. The default source pack has no manifest file
+in stage 1. Its record is built into the code. The schema has five keys and no other keys. The validator uses `.strict()`. An unknown
+key fails validation. A missing key fails validation. The validator is zod and lives in `src/pack.ts`.
 
 | Key | Type | Rule | `riven-lands` value |
 | --- | --- | --- | --- |
@@ -137,6 +158,23 @@ The flat pass uses the pack output folder. The function `removeFlatFolder` keeps
 folder as the outRoot argument. The function never follows a symlink. The function never removes the output root. The function never
 removes a folder of another asset or pack.
 
+The `checkOutputFolder` call uses the pack output folder. The check runs before the build as today.
+
+The cutout command keeps the explicit `--out` folder. The pack adds no prefix to an explicit `--out` folder. Cutout files land in
+`<out>/<outName>/` as today. The sprites `--into` folder keeps the present behaviour. The pack adds no prefix to an explicit
+`--into` folder.
+
+The CLI passes the pack to each wear piece lookup. The CLI passes the pack to the `avatar-base` lookup in `forge check`. The
+equipment check wears the `avatar-base` of the same pack. A missing same-pack `avatar-base` gives the `assetPath` error for that pack.
+
+The watch mode watches the pack assets folder. The CLI calls `server.watcher.add(pack.assetsDir)`. The watch message names the
+relative assets folder. The default message stays `watching assets/ and src/ …`. A pack change under `assets/parts/` reaches the
+same watcher.
+
+The reference image rule stays unchanged. A source declares a repository-relative reference path. The CLI joins the path to the
+repository root as today. A pack source may point into `packs/<id>/reference-designs/`. No scene command exists in the CLI in stage 1.
+The resolver still returns `scenesDir` for tools and future tracks.
+
 ## Parts and imports
 
 A pack owns equipment parts under its assets folder. The default parts folder is `assets/parts/`. A non-default parts folder is
@@ -144,13 +182,160 @@ A pack owns equipment parts under its assets folder. The default parts folder is
 
 A source imports an own-pack part with `./parts/<part>.js`. A Riven source in `packs/riven-lands/assets/` uses `./parts/<part>.js`.
 
-A source imports a shared part of another pack by relative path. A Riven source imports a Chibi Quest part as
-`../../assets/parts/<part>.js`. A Chibi Quest source imports a Riven part as `../packs/riven-lands/assets/parts/<part>.js`. Each
-import uses the `.js` suffix form of the repository. No import alias exists in stage 1. No loader change serves a shared part
-import.
+A source imports a shared part of another pack by relative path. A Riven source in `packs/riven-lands/assets/` imports a Chibi Quest
+part as `../../../assets/parts/<part>.js`. The path climbs three levels to the repository root. A Chibi Quest source imports a Riven
+part as `../packs/riven-lands/assets/parts/<part>.js`. Each import uses the `.js` suffix form of the repository. No import alias
+exists in stage 1. No loader change serves a shared part import.
 
 A pack source has the same file name as the Chibi Quest counterpart. A pack source has the same catalog ID as the counterpart.
 Catalog IDs stay the same in both source packs.
+
+## CLI contract
+
+The CLI option is `--pack <id>`. The option is a string in the `parseArgs` options table. The HELP text gains one common-option line.
+The line states the default pack id `chibi-quest`.
+
+These commands take `--pack`: `list`, `build`, `render`, `sprites`, `animate`, `all`, `inspect`, `check`, and `cutout`. The command
+`pack-paths` takes `--pack` and no asset name.
+
+The CLI resolves the pack before it loads an asset. The pack error wins over an asset name error. The CLI passes the pack to
+`assetPath` and to `listAssets`. The wear piece lookup and the `avatar-base` lookup rules are in the Output paths section.
+
+### Error texts and exit codes
+
+Every pack error goes to stderr. The CLI exits 1 on a resolver error. The table gives the case, the exit code, and the exact text.
+The `<id>` in each text is the id that the caller passed. The `<message>` in each manifest text is the diagnostic of the validator.
+
+| Case | Exit code | Text on stderr |
+| --- | --- | --- |
+| Unknown id, no pack folder | 1 | `Unknown source pack '<id>'. Known packs: chibi-quest, riven-lands.` |
+| Unsafe id with separator, dot, or uppercase | 1 | `Invalid source pack id '<id>': use lower-case letters, digits, and hyphens only.` |
+| Id `packs`, `preview`, or `review` | 1 | `Invalid source pack id '<id>': '<id>' is reserved for the out/<id>/ folder.` |
+| Pack folder without `pack.json` | 1 | `Source pack '<id>' has no pack.json at packs/<id>/pack.json.` |
+| Manifest is invalid JSON | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
+| Manifest fails the schema | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
+| Manifest id differs from folder | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
+| Extra positional for `pack-paths` | 1 | `pack-paths takes no asset name.` |
+| Unknown asset in the default pack | 1 | `No asset '<name>' in assets/. Known assets: <sorted names, or (none)>.` |
+| Unknown asset in a non-default pack | 1 | `No asset '<name>' in packs/<id>/assets/. Known assets: <sorted names, or (none)>.` |
+
+The known pack list in the first text holds the default id first and then each valid folder id in sorted order. The test fixture with
+one Riven pack prints `Unknown source pack 'nope'. Known packs: chibi-quest, riven-lands.`
+
+The manifest text names both ids when the manifest id differs from the folder id.
+
+The pack error prints first when the pack id and the asset name both fail. The present asset name text stays exact:
+`Invalid asset name '../evil': an asset name has no path separator.`
+
+The table below gives the thirteen edge cases of `--pack`. Each row names the result.
+
+| Case | Result |
+| --- | --- |
+| Unknown id, no pack folder | Exit 1. The unknown pack text above. |
+| Unsafe id with separator, dot, or uppercase | Exit 1. The invalid id text above. |
+| Id `packs`, `preview`, or `review` | Exit 1. The reserved id text above. |
+| Id equals an asset name | The id counts as a pack id only. An unknown result stays as above. |
+| Explicit `--pack chibi-quest` | Valid. Every path equals the default path. No manifest file is read. |
+| Pack folder without `pack.json` | Exit 1. The no pack.json text above. |
+| Manifest is invalid JSON | Exit 1. The invalid pack.json text above. |
+| Manifest fails the schema | Exit 1. The same text form as invalid JSON. |
+| Manifest id differs from folder | Exit 1. The same text form. The message names both ids. |
+| `FORGE_PACK` only | The environment id wins over the default. |
+| `--pack` and `FORGE_PACK` both present | The `--pack` value wins. |
+| Valid pack, missing assets folder | `listAssets` returns `[]`. `assetPath` gives the pack asset error text above. |
+| Invalid pack and invalid asset name | The pack error prints first. |
+
+### The `pack-paths` command
+
+The command `pack-paths` prints the resolved paths as JSON. The call shape is `./forge pack-paths [--pack <id>]`. The command honours
+`FORGE_PACK` through the resolver. The command takes no asset positional. An extra positional fails with exit code 1. The error text
+is `pack-paths takes no asset name.` The command prints one JSON object and one newline. The command prints no other stdout text. The
+command creates no Vite server. The command takes no build slot. The command exits 0 on success. The command exits 1 on a resolver
+error. On error the command prints no JSON to stdout. On error the message goes to stderr through the present CLI catch.
+
+The JSON object has nine keys. Each path value is a repository-relative POSIX path. The keys and the default values are:
+
+| Key | Default value | `riven-lands` value |
+| --- | --- | --- |
+| `id` | `chibi-quest` | `riven-lands` |
+| `isDefault` | `true` | `false` |
+| `assetsDir` | `assets` | `packs/riven-lands/assets` |
+| `partsDir` | `assets/parts` | `packs/riven-lands/assets/parts` |
+| `scenesDir` | `scenes` | `packs/riven-lands/scenes` |
+| `outDir` | `out` | out/riven-lands |
+| `reviewsFile` | `docs/character-reviews.json` | `packs/riven-lands/reviews.json` |
+| `avatarCatalogFile` | `docs/avatar-catalog.tsv` | `packs/riven-lands/avatar-catalog.tsv` |
+| `manifestFile` | `null` | `packs/riven-lands/pack.json` |
+
+The default pack prints this JSON:
+
+```json
+{
+  "id": "chibi-quest",
+  "isDefault": true,
+  "assetsDir": "assets",
+  "partsDir": "assets/parts",
+  "scenesDir": "scenes",
+  "outDir": "out",
+  "reviewsFile": "docs/character-reviews.json",
+  "avatarCatalogFile": "docs/avatar-catalog.tsv",
+  "manifestFile": null
+}
+```
+
+The Riven Lands pack prints this JSON:
+
+```json
+{
+  "id": "riven-lands",
+  "isDefault": false,
+  "assetsDir": "packs/riven-lands/assets",
+  "partsDir": "packs/riven-lands/assets/parts",
+  "scenesDir": "packs/riven-lands/scenes",
+  "outDir": "out/riven-lands",
+  "reviewsFile": "packs/riven-lands/reviews.json",
+  "avatarCatalogFile": "packs/riven-lands/avatar-catalog.tsv",
+  "manifestFile": "packs/riven-lands/pack.json"
+}
+```
+
+## Tools
+
+Fourteen tools and the `forge check` command read the source pack. Each in-scope tool takes `--pack <id>`. The table gives each tool,
+the stage 1 decision, and the option form. Exit code 2 means a usage error in the tool. Exit code 1 means a pack resolution error or a
+tool failure.
+
+| Tool | Stage 1 | Option form and target paths |
+| --- | --- | --- |
+| `scripts/part-check.mjs` | In | `save\|compare <name> [--pack <id>]`. Output folder is `<outDir>/<name>`. The default baseline is `out/_part-baseline/<name>`. A non-default baseline is `out/_part-baseline/<pack>/<name>`. |
+| `scripts/mesh-same.mjs` | In | `<name> [--rev <rev>] [--part <path>]... [--pack <id>]`. A non-default source path is `packs/<id>/assets/<name>.ts`. A `--part` path must sit under the pack parts folder. Another part path exits 2. Temporary builds pass `--pack <id>` to `./forge build`. |
+| `scripts/review-cards.py` | In | `<out-dir> <name>[=<clip>]... [--pack <id>]`. An asset folder is `<outDir>/<name>`. The card output folder stays the given `<out-dir>`. |
+| `scripts/record-reviews.py` | In | `<reviews.json> [--group <g>] [--reviewer <r>] [--pack <id>]`. The target file is the `reviewsFile` path. |
+| `scripts/set-review.mjs` | In | `<name> <entry.json> [--pack <id>]`. The target file is the `reviewsFile` path. The default lock file is docs/.character-reviews.lock. A non-default lock file is `<reviewsFile>.lock`. |
+| `scripts/commit-review-entry.mjs` | In | `<name>... [--pack <id>]`. The staged file is the `reviewsFile` path. |
+| `scripts/character-review.mjs` | In | `[--pack <id>] [--watch]`. The scanned folder is `assetsDir`. The ratings file is `reviewsFile`. The page folder is out/review for the default pack. The page folder is `out/<pack>/review` for a non-default pack. |
+| `scripts/asset-preview.mjs` | In | `[--pack <id>] [--watch]`. The scanned folder is `outDir`. The ratings file is `reviewsFile`. The catalog source folder is `assetsDir`. The page folder stays out/preview for every pack. |
+| `forge check` | In | `check <asset> [--pack <id>]`. The piece and the `avatar-base` come from the same pack. |
+| `scripts/avatar-pack.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the header-only Riven catalog has no ready row. The avatar pack work belongs to the game skin track. |
+| `scripts/avatar-price.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the Riven catalog has no rows in stage 1. |
+| `scripts/rpg-skin.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the skin table lists Chibi Quest jobs only. |
+| `scripts/proportion-check.mjs` | Out | No `--pack` support. Reason: the tables hold Chibi Quest proportion ranges. The base character track owns Riven ranges. |
+| `scripts/preset-colour-check.mjs` | Out | No `--pack` support. Reason: the smoke source has no colour variants. A Riven variant asset comes in a later track. |
+| `scripts/typecheck-asset.mjs` | Out | No `--pack` support. Reason: the tool takes an explicit `.ts` path already. The call uses `packs/riven-lands/assets/pack-smoke.ts`. |
+
+Each out-scope avatar tool prints one refusal line. The line form is `<tool>: --pack is not supported in stage 1`. The line goes to
+stderr. The exit code is 2.
+
+The three out-scope check tools keep present behaviour. An unknown `--pack` token fails as an unknown asset today. Each tool needs no
+code change in stage 1. The typecheck tool accepts the explicit pack source path today.
+
+Each in-scope tool calls `./forge pack-paths` for paths. Each in-scope tool passes `--pack` only when the user passes `--pack`. Each
+in-scope tool inherits `FORGE_PACK` through the subprocess. Each in-scope tool exits 1 on a `pack-paths` failure. Each in-scope tool
+prints the `pack-paths` stderr text.
+
+`scripts/mesh-same.mjs` keeps exit codes 0, 1, and 2. Exit 0 means SAME. Exit 1 means DIFF. Exit 2 means a usage error or a build
+error. The own-part import rewrite keeps the `./parts/<base>.js` form. The tool rejects a shared part path with exit 2 in stage 1.
+The rejection text names the own-pack parts folder.
 
 ## Migration in two stages
 
@@ -169,10 +354,38 @@ I recommend stage 1 now. It gives the Riven Lands work a place at no risk to the
   game-platform track, not here.
 - Provenance strings in the sprite pack, `advantage-forge/assets/x.ts`, become `advantage-forge/packs/<pack>/assets/x.ts` after stage 2.
 
-## Scope tables that gain a pack column
+## Scope tables and the inventory
 
-`measure/scope-map.tsv`, `docs/avatar-catalog.tsv`, and `docs/character-reviews.json` track one status per catalog ID today. Each
-needs a pack key (or one file per pack) so the same ID has a Chibi Quest status and a Riven Lands status.
+`measure/scope-map.tsv` gains one column. The column name is `pack`. The column sits in position four. The header is `kind`,
+`source_id`, `source_path`, `pack`, `track_id`. Each existing row gains the value `chibi-quest`. No row exists for a non-default pack
+in stage 1. The file keeps 956 data rows in stage 1.
+
+The avatar catalog stays one file per source pack. The default file stays `docs/avatar-catalog.tsv`. The Riven file is
+`packs/riven-lands/avatar-catalog.tsv`. The Riven file holds the header line only in stage 1. The Riven header equals the default
+header exactly. No pack column enters the avatar catalog.
+
+The review ratings stay one file per source pack. The default file stays `docs/character-reviews.json`. The Riven file is
+`packs/riven-lands/reviews.json`. The Riven file holds `{}` plus one newline in stage 1. No pack key enters the review JSON files.
+
+The inventory file is `measure/generated/asset-inventory.json`. Each `asset_sources` entry gains the fields `pack` and `family`. Each
+`scene_sources` entry gains the field `pack`. The inventory gains one key `source_pack_counts`. Each entry under that key has the
+fields `asset_sources`, `scene_sources`, and `by_family`. The default entry key is `chibi-quest`. A non-default entry key is the pack
+id. The keys sort in ascending order. The `asset_sources` count excludes files under a `parts/` folder. The count excludes file names
+that start with `_`. The `by_family` value comes from `docs/fantasy-world-asset-catalog.tsv`. The Riven `by_family` value is `{}` in
+stage 1.
+
+The key `pack_files` in the inventory lists APK model pack manifests under `demo/public`. The key `pack_files` has no relation to
+source packs.
+
+Each pack key has one named meaning:
+
+| Pack key | Meaning |
+| --- | --- |
+| `pack` column in `measure/scope-map.tsv` | The scope row source pack id |
+| `id` key in `packs/<id>/pack.json` | The source pack id in the manifest |
+| `source_pack_counts` key in `measure/generated/asset-inventory.json` | Source counts per source pack |
+| `packs/<id>/reviews.json` | One review file for one source pack |
+| `packs/<id>/avatar-catalog.tsv` | One avatar catalog file for one source pack |
 
 ## Riven Lands brief
 
