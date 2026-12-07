@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 1: Contract",
+  "baseline_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "phase_base_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "role_base_sha": "08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+  "audited_head_sha": "08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+  "status": "fail",
+  "summary": "The Red counts, test hashes, task SHAs, and structural checks agree with the plan. The contract has an incorrect shared import path. The Red tests also leave gaps in the manifest, reserved-id checks, and inventory. Phase 1 has no production code changes. The expected Red state is not itself a defect.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: docs/pack-layout.md:147-150 and spec.md FR-4:404 publish the wrong relative path for a Riven source to import a Chibi Quest part. From packs/riven-lands/assets/, ../../assets/parts/<part>.js resolves to packs/assets/parts/<part>.js, not the repository assets/parts/ folder. Use ../../../assets/parts/<part>.js in the document, spec, and DOC-07 check. The reverse import and own-pack import are correct. This corrects a path, not an owner decision.",
+    "F2 [Blocker] review-a: PACK-02 and PACK-13 (tests/pack.test.ts:81-91, 227-246, 455-482) do not prove the full FR-1 and FR-2 manifest contract. Every valid non-default fixture uses the same secondary audience, base character, and sprite pack values. A resolver that validates the file but substitutes those constant values can pass. A schema that rejects primary can also pass, because no positive schema test uses that audience. PACK-13b removes only spritePackId, so another key could be optional. Add one valid non-default manifest with different values, including primary, and compare the complete resolved record. Test a missing value for each of the five keys.",
+    "F3 [Blocker] review-a: MT-05 (measure/tests/measure-tools.node.mjs:341-381) never writes a scope map and has no non-default scene or catalog-matched non-default asset. FR-7 requires pack-aware mapForId, scan of pack scenes, and family counts. Keeping the old mapForId (common.mjs:322-324) or omitting the Riven scene scan can pass. Add an inventory fixture with one source id in two packs and distinct track ids. Assert the default catalog and blueprint retain their correct track ids. Add a non-default scene and a catalog-matched asset, and assert their entries and counts. Keep the existing smoke-only case for the stage 1 counts.",
+    "F4 [Blocker] review-a: PACK-09a-c and PACK-20b (tests/pack.test.ts:387-399, 794-805) can pass when the resolver reads a reserved pack manifest before it rejects the id. The reserved fixtures all have valid manifests. This contradicts the mutation proof in strategy section 14. PACK-20b also tests no reserved folder, so the known list could advertise a pack the resolver rejects. Test reserved ids with missing or invalid manifest content. Test that the known list excludes reserved ids even when their manifests exist."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] review-a: PACK-16:541-549 has a vacuous part of its no-build claim. runForge sets FORGE_SLOTS=0 at line 168, and forge:17-18 bypasses the slot branch in that mode. The absence of the waiting message cannot prove no build starts. The error order assertion is meaningful. Phase 2 must independently prove the resolver precedes server creation and build work.",
+    "F6 [Major] review-a: The Red run has 46 row-level import failures at tests/pack.test.ts:64, rather than behavior assertion failures. The rows are PACK-01 through PACK-15b, PACK-18a-f, PACK-19c-d, and PACK-20a-e. Section 9 explicitly permits these failures because src/pack.ts does not exist in Phase 1. No collection failure occurs. Treat this as a limit of the Red proof, not a reason to create production code in Phase 1. Verify behavior after the module exists.",
+    "F7 [Major] review-a: PACK-19a and PACK-19c (tests/pack.test.ts:728-758) do not prove the exact known-asset text. PACK-19a checks the same prefix twice. PACK-19c has only one known asset, although strategy section 7 requires sorted known names. A missing or unsorted list can survive the default test. Compare the full default message and use multiple pack assets in the pack error fixture.",
+    "F8 [Nit] review-a: docs/pack-layout.md:75 says each source pack has one manifest file, but lines 99-100 state the built-in default has no file in stage 1. FR-1:139-141 and D2 require the default exception. Limit the first sentence to non-default packs.",
+    "F9 [Nit] review-a: PACK-16, PACK-16b, PACK-17d, and PACK-17e use substring stderr assertions (tests/pack.test.ts:544, 554, 594, 602). Strategy section 7 rules 7-8 require exact text or an anchored expression. PACK-17b and PACK-17c also do not assert the required final newline. The current positive assertions reject unrelated errors, but they do not prove the entire output contract."
+  ],
+  "evidence": [
+    "The first and last git rev-parse HEAD returned 08249207688f9a810a3fc9fe76ddb5d1e6fc5526. No separate role-base value was in the brief. The observed start HEAD supplies role_base_sha, as the orchestration contract defines it.",
+    "git log -1 --format=%H -- measure/tracks/riven_pack_layout_20261009/test-strategy.md returned 0d2026f982bdaa833e863ba160773eb32378fb1a, the supplied phase base.",
+    "The exact range has 15 commits. Four belong to the Typing Duel track: 63c8f640, a52a9c7f, bc214400, and 7133af6f. Their paths are outside this review, except the shared generated status file.",
+    "The track diff holds docs/pack-layout.md, spec.md, plan.md, tests/pack.test.ts, measure/tests/measure-tools.node.mjs, generated status, and routing logs. PROD-1 prints no path. No production export or caller changed in this phase.",
+    "F18 is correct in spec.md:439 and the 15-row table on lines 445-461. Fourteen rows name scripts and one row names forge check.",
+    "F19 is correct in spec.md:70, 178-182, 331, plan.md:31, docs/pack-layout.md:121-126, and PACK-09d. The reserved set has the three agreed ids.",
+    "The document terms, five keys and both manifest value tables, resolution order, output forms, and two parts layout lines match the spec. F1 identifies an incorrect import form copied from the spec. F8 identifies an unclear exception.",
+    "All 56 PACK rows collected. The run gave Test Files 1 failed (1) and Tests 54 failed | 2 passed (56). The two characterization rows PACK-19a and PACK-19b passed. All 20 PACK id groups had a failing row. Eight CLI rows failed on assertions. The remaining 46 failed at the lazy import.",
+    "The Node test run gave tests 16, pass 7, fail 9, skipped 0, todo 0. Each failing MT row raised an AssertionError. The six failing id groups are MT-00 to MT-05. The seven unchanged tests passed.",
+    "PACK-01 through PACK-08 and PACK-10 through PACK-15 assert real fixture results once the module exists. PACK-04 compares exact output paths. PACK-05 and PACK-06 check precedence and empty values. PACK-11 and PACK-12 check missing and invalid manifest results. PACK-14 checks the id mismatch. PACK-15 and PACK-15b check missing and populated assets folders. These cases do not accept an unrelated thrown error.",
+    "PACK-17 uses actual CLI processes and verifies object values and pack list membership. PACK-18a-f create actual temporary files and assert the result and preserved files. PACK-20a-e compare complete ordered arrays. The findings identify the specific gaps in these cases.",
+    "MT-00 to MT-04d use real scope fixtures. MT-02 checks that the old header fails. MT-04a and MT-04c require the relevant doctor diagnostic as well as exit 1. MT-04b requires exit 0 with an intentionally invalid manifest body. MT-04d checks successful parsing before it checks missing default coverage.",
+    "sha256sum tests/pack.test.ts returned c055a9b1f0353a9e4577e2d5a026bb051ef74019f06b87e15bf925df746f1820. This equals plan.md:48.",
+    "sha256sum measure/tests/measure-tools.node.mjs returned b820d3becc307cddc044550b1cc62102a10b12693559b3152f260ffc387f2391. This equals plan.md:59.",
+    "The three completed task lines name commits 20e6bf4a, f7edd4a1, and 353b91dd. git show --stat confirms each commit changed its named deliverable. The last git status check shows no uncommitted change to these deliverables.",
+    "./measure/doctor.sh --structural-only printed Measure doctor found no structural errors. node measure/tools/generate.mjs --check printed Measure facts are current (4 files).",
+    "The Red log records pack_test_errors=0 and typecheck exit 2. The brief does not permit a typecheck rerun. The DOC result counts agree with the Green log and the document anchors. DOC-07 checks text, not path resolution, so F1 can survive that check.",
+    "The phase does not change the orchestration scripts, framework registry, or framework gate tests. The changed Measure tests are source-pack product contract tests. No framework-wide audit or extra fixture test ran. No production symbol changed, so there is no changed-symbol graph query."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log -8 --oneline",
+    "git log --oneline 0d2026f982bdaa833e863ba160773eb32378fb1a..08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+    "git diff --name-status 0d2026f982bdaa833e863ba160773eb32378fb1a..08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+    "git log --format='%h %s' --name-only 0d2026f9..08249207",
+    "git diff 0d2026f9..08249207 -- docs/pack-layout.md measure/tracks/riven_pack_layout_20261009/spec.md",
+    "git show --stat 20e6bf4ae9e075328682cc63292e3c5938433def; git show --stat f7edd4a15ba9bc0c0a37ee6a72a4cfe7892ea6a2; git show --stat 353b91ddfacc3a833f746be0f4c7002682279bf6",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; node --test measure/tests/measure-tools.node.mjs' (exit 1, expected Red)",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (exit 0)",
+    "git log -1 --format=%H -- measure/tracks/riven_pack_layout_20261009/test-strategy.md",
+    "git diff --name-only 0d2026f982bdaa833e863ba160773eb32378fb1a..08249207688f9a810a3fc9fe76ddb5d1e6fc5526 -- src/pack.ts src/pipeline.ts src/cli/forge.ts tsconfig.json packs measure/scope-map.tsv measure/tools/common.mjs measure/tools/doctor.mjs scripts/part-check.mjs scripts/mesh-same.mjs scripts/review-cards.py scripts/record-reviews.py scripts/set-review.mjs scripts/commit-review-entry.mjs scripts/character-review.mjs scripts/asset-preview.mjs scripts/avatar-pack.ts scripts/avatar-price.ts scripts/rpg-skin.ts",
+    "git rev-parse HEAD; git status --short -- tests/pack.test.ts measure/tests/measure-tools.node.mjs docs/pack-layout.md measure/tracks/riven_pack_layout_20261009 measure/runs/riven_pack_layout_20261009"
+  ],
+  "changed_files": [
+    "measure/runs/riven_pack_layout_20261009/review-a-08249207.json",
+    "measure/runs/riven_pack_layout_20261009/review-a-08249207.log"
+  ],
+  "test_strategy_violations": [
+    "F2: PACK-13 does not prove the strategy's missing-key and optional-key mutation claim across the five required keys.",
+    "F4: PACK-09 does not prove the reserved-check-before-manifest-read mutation claim."
+  ],
+  "live_contract_violations": ["F1: The shared import form resolves to the wrong folder."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota pick review-a --not-family minimax --not-family tinsel, run_id 8611; Red was tinsel, Green was MiniMax).",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "docs/pack-layout.md:148 gives a relative path that does not reach the shared parts folder."},
+    {"axis": "test_meaning", "score": 3, "evidence": "MT-05 checks real counts but has no non-default scene or scope-map mapping fixture."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff changes no production file, and PROD-1 returns no path."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The Red run, sha256sum, and structural checks agree with the plan evidence."}
+  ]
+}

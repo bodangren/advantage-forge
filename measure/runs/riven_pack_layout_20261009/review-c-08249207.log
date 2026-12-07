@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 1: Contract
+commits: none
+tests_run: none; text-only review
+files_changed: measure/runs/riven_pack_layout_20261009/review-c-08249207.json, measure/runs/riven_pack_layout_20261009/review-c-08249207.log
+plan_updates: none
+known_failures: Audit FAIL; four Blockers and four Nits. F1 and F2 omit CLI and tool contracts from the document; F3 permits extra stderr text; F4 gives an incorrect shared import.
+handoff: Route F1, F2 and the document part of F4 to Green. Route F3 to Red through the orchestrator. Reconcile the FR-4 and DOC-07 records for F4. No product decision is necessary. Phase 2 owns implementation and runtime verification. Audited HEAD 08249207688f9a810a3fc9fe76ddb5d1e6fc5526 remained current.
+END_MEASURE_AGENT_RESULT

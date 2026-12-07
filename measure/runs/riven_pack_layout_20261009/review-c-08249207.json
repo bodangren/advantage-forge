@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 1: Contract",
+  "baseline_sha": "08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+  "phase_base_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "role_base_sha": "08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+  "audited_head_sha": "08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+  "current_head_sha": "08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD equaled the supplied SHA at entry and at the final check. The role base is the observed entry SHA.",
+  "applicability_evidence": [
+    "measure/tracks/riven_pack_layout_20261009/test-strategy.md:355-360 requires a text-only review of the options, error text, exit codes, and JSON.",
+    "20e6bf4a changes docs/pack-layout.md and FR-2 in the spec. f7edd4a1 adds tests/pack.test.ts. 353b91dd changes the Measure tests.",
+    "The phase diff changes no production CLI, script, route, or resolver. The other track's commits change separate documents and records."
+  ],
+  "status": "fail",
+  "summary": "The document matches the manifest, precedence, reserved ids, and basic output paths. The document omits the CLI response contract and tool refusals. The tests permit extra error text. A shared import example points to the wrong folder.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: docs/pack-layout.md:54-55,110-126 omits the CLI response contract required by strategy section 14 (test-strategy.md:358). Add the exact `--pack <id>` form, supported commands, all FR-2 edge-case messages and exit codes, and the `pack-paths` call. Give both nine-key JSON examples from spec.md:299-313, including the null default manifestFile. State the extra-positional error, stdout rules, and exit codes 0 and 1 from spec.md:284-297. A caller cannot implement the subprocess contract from the current document.",
+    "F2 [Blocker] review-c: docs/pack-layout.md has no stage 1 tool contract, although spec.md:437-485 defines the forms and exit codes. In particular, the three avatar tools must refuse `--pack` on stderr with `<tool>: --pack is not supported in stage 1` and exit 2. Include the in-scope tool forms, environment inheritance, pack resolution failure behavior, and the three refusal guards. State the distinct mesh-same exit meanings. Without this text, users cannot distinguish supported options from refusals.",
+    "F3 [Blocker] review-c: tests/pack.test.ts:541-558,591-605 uses `toContain` for the four CLI error rows. test-strategy.md:192-194 requires exact stderr text or anchored expressions. The existing CLI catch at src/cli/forge.ts:868-870 writes only the error message and a newline. A CLI with additional error lines or changed prefixes passes these assertions. Assert the complete stderr response in PACK-16, PACK-16b, PACK-17d and PACK-17e. Keep the exit and empty stdout assertions. Route the test fix to Red through the orchestrator per test-strategy.md:336.",
+    "F4 [Blocker] review-c: docs/pack-layout.md:147-150 gives `../../assets/parts/<part>.js` for a source in `packs/riven-lands/assets/`. This relative path resolves to `packs/assets/parts/`, not the root `assets/parts/`. The correct import is `../../../assets/parts/<part>.js`. spec.md:403-409 and the DOC-07 check in test-strategy.md:128 repeat the same error. Reconcile the spec, strategy and document together. Otherwise a source that follows the published import cannot load the shared part."
+  ],
+  "nonblocking_findings": [
+    "F5 [Nit] review-c: docs/pack-layout.md:29-55,75-76,99-100 mixes the stage 2 tree with stage 1 instructions. The manifest section first says every source pack has a file, then says the default has none. Label the tree as the stage 2 target, state the default stage 1 exception first, and use the stage 1 `pack-smoke` example. Line 54 also needs the no-FORGE_PACK condition from spec.md:566 when it promises unchanged commands.",
+    "F6 [Nit] review-c: docs/pack-layout.md:172-175 still offers a pack key or a separate file for all three scope tables. FR-5 selects a four-position `pack` column in measure/scope-map.tsv and separate avatar catalog and review files, without extra keys. FR-7 also adds source_pack_counts and pack fields to inventory entries. State the selected layouts and distinguish the existing pack_files key from source packs (spec.md:414-435,495-551).",
+    "F7 [Nit] review-c: docs/pack-layout.md:128-138 does not state the explicit `--out` and `--into` exceptions, the same-pack wear and avatar-base lookups, the watch folder or the repository-relative reference rule. These rules are in spec.md:279-282,368-387. Include them so the user knows which paths the selected pack changes.",
+    "F8 [Nit] review-c: tests/pack.test.ts:440-448 checks the full invalid manifest form for PACK-12, but lines 480-482,495-497 check only a prefix for PACK-13 and PACK-14. FR-2:335-337 requires the same message form for all three. The strategy deliberately leaves the diagnostic content unpinned (test-strategy.md:171). Keep the diagnostic variable, but enforce a nonempty diagnostic and the final period for every form."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 08249207688f9a810a3fc9fe76ddb5d1e6fc5526 at entry and at the final check. No intervening commit changed HEAD.",
+    "git log -1 --format=%H -- measure/tracks/riven_pack_layout_20261009/test-strategy.md returned the supplied phase base 0d2026f982bdaa833e863ba160773eb32378fb1a.",
+    "The phase log includes four commits for game_typing_duel_20261009. The audit excludes their paths. The phase diff for src, scripts, forge, packs, measure/tools, measure/scope-map.tsv and tsconfig.json is empty.",
+    "FR-1, docs/pack-layout.md:79-108 and tests/pack.test.ts:73-91,180-270 agree on the five manifest keys, both records and the default exception. PACK-13 tests schema failures.",
+    "FR-2:196-208, docs/pack-layout.md:112-126 and PACK-05/06 (tests/pack.test.ts:306-347) agree on precedence, empty environment fallback, empty explicit value rejection and no trimming.",
+    "FR-2:178-182,331, docs/pack-layout.md:121-123 and PACK-09a to d (tests/pack.test.ts:387-408) agree on all three reserved ids.",
+    "PACK-07 to PACK-11 (tests/pack.test.ts:349-438) compare the resolver's unknown, invalid, reserved, asset-name-as-pack and missing-manifest errors with the exact FR-2 text. PACK-03, PACK-05 and PACK-06 cover the three successful selection cases.",
+    "PACK-12 to PACK-14 (tests/pack.test.ts:440-501) cover JSON failure, schema failure and an id mismatch. PACK-12 checks the relative path and full message form; the latter two have the suffix gap in F8.",
+    "PACK-15 and PACK-19 (tests/pack.test.ts:503-518,728-778) cover missing assets folders and default and pack error text. The source baseline at src/pipeline.ts:44-58 confirms the current default text and punctuation.",
+    "PACK-16 and PACK-16b (tests/pack.test.ts:541-558) assert exit 1, empty stdout, and pack error precedence. Their stderr assertions lack full response equality (F3).",
+    "The nine keys and every default and Riven value in tests/pack.test.ts:107-129 match spec.md:299-313. PACK-17a to c at lines 560-589 check the parsed JSON and environment precedence. PACK-17d/e at lines 591-605 check exit 1 and empty stdout.",
+    "PACK-17f (tests/pack.test.ts:607-619) verifies list selection and default isolation. Phase 2 tasks 6 and 7 create the scaffold. The strategy explicitly avoids a durable fixed count for the Riven list at lines 247-249.",
+    "docs/pack-layout.md:130-138 and PACK-04 (tests/pack.test.ts:274-304) agree on output prefix and suffix order. The default and Riven path contracts remain distinct.",
+    "spec.md:456-466 specifies the three avatar refusals; test-strategy.md:423 schedules the guard checks in Phase 2. No Phase 1 implementation or live refusal result exists. The document omission is F2.",
+    "The default behavior requirement is in spec.md:566. PACK-01, PACK-03, PACK-04, PACK-15b, PACK-17f and PACK-19a/b cover selected default behavior. plan.md:65,78 records the baseline and later rogue compare. Phase 1 does not prove full default runtime parity.",
+    "The plan records expected Red failures at lines 45-49 and 57-61. No test execution took place in this role. Phase 2 owns the live implementation."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final check)",
+    "git log -8 --oneline; git log --format='%H %s' 0d2026f982bdaa833e863ba160773eb32378fb1a..08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+    "git diff --name-status 0d2026f982bdaa833e863ba160773eb32378fb1a 08249207688f9a810a3fc9fe76ddb5d1e6fc5526",
+    "git diff 0d2026f9 08249207 -- docs/pack-layout.md measure/tracks/riven_pack_layout_20261009/spec.md",
+    "git log -1 --format=%H -- measure/tracks/riven_pack_layout_20261009/test-strategy.md",
+    "git diff --name-only 0d2026f9 08249207 -- src scripts forge packs measure/tools measure/scope-map.tsv tsconfig.json (empty)",
+    "git log --oneline 08249207..HEAD; git diff --name-status 08249207..HEAD -- docs/pack-layout.md tests/pack.test.ts measure/tracks/riven_pack_layout_20261009 src/pipeline.ts src/cli/forge.ts forge (empty)",
+    "git status --short for the audited paths (empty)",
+    "Read the spec, plan, strategy, document, Red tests, baseline pipeline, CLI and wrapper. No tests, builds, or browser runs."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-08249207.json", "measure/runs/riven_pack_layout_20261009/review-c-08249207.log"],
+  "test_strategy_violations": ["F3: The CLI stderr assertions do not meet test-strategy.md:192-194. F1: The text does not meet the review contract at line 358."],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "docs/pack-layout.md:110-150 omits the CLI response contract and gives an incorrect relative import."},
+    {"axis": "test_meaning", "score": 3, "evidence": "PACK-17a to c compare actual JSON values, but PACK-16 and PACK-17d/e permit extra stderr text."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff for production paths is empty and the track commits contain the contract document, tests and Measure records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "plan.md:45-49,57-61 records the expected Red results and file evidence; the current review is text only."}
+  ]
+}

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 1: Contract
+commits: none
+tests_run: Targeted Vitest 54 failed and 2 passed of 56; Node test 9 failed and 7 passed of 16; expected Red, combined exit 1. Structural doctor and generated facts check pass.
+files_changed: review-a-08249207.json and review-a-08249207.log
+plan_updates: none
+known_failures: Audit FAIL. Four Blockers, three Majors, two Nits. F1 incorrect shared import path; F2 manifest tests; F3 inventory tests; F4 reserved-id tests. See JSON for evidence.
+handoff: Route F1 to the contract author and F2-F4 to Green or the Red test author through the orchestrator. Update the test hashes and rerun Red after the fixes. Do not start Phase 2 implementation until the Phase 1 contract and tests pass review. No owner question is open.
+END_MEASURE_AGENT_RESULT
