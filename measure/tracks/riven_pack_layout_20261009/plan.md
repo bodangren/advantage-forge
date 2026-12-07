@@ -21,7 +21,7 @@ This plan owns execution status.
   - Evidence: round 3 commands after the fix commit: PROD-1 printed no path, exit 0; `./measure/generate.sh` exit 0; `./measure/doctor.sh --structural-only` exit 0; `node measure/tools/generate.mjs --check` exit 0.
   - Evidence: F19: FR-2 of `spec.md` names the reserved ids `packs`, `preview`, and `review`. The PACK-09 line of this plan names the same three ids.
   - Evidence: F18: FR-6 of `spec.md` states fourteen tools and the `forge check` command.
-- [x] Task: Write the Red tests in the new file `tests/pack.test.ts`. The file imports `src/pack.ts` and `src/pipeline.ts`. The file uses a temporary fixture root for resolver cases. The file spawns `./forge` for CLI cases. The cases are: Commit 9a3120c6.
+- [x] Task: Write the Red tests in the new file `tests/pack.test.ts`. The file imports `src/pack.ts` and `src/pipeline.ts`. The file uses a temporary fixture root for resolver cases. The file spawns `./forge` for CLI cases. The cases are: Commit 7d2f246a.
   - PACK-01: the default resolver returns the root paths and `manifestFile` null.
   - PACK-02: a fixture Riven pack returns the `packs/riven-lands/` paths.
   - PACK-03: explicit `chibi-quest` equals the default. The fixture holds an invalid `packs/chibi-quest/pack.json`. The resolver reads no manifest file.
@@ -42,23 +42,23 @@ This plan owns execution status.
   - PACK-18: `removeFlatFolder` removes the default flat folder. The same function removes the pack flat folder. The function keeps a folder with a wrong parent. The function keeps a symlink flat folder.
   - PACK-19: `assetPath` keeps the exact default error text. `checkDefinition` names `packs/riven-lands/assets/pack-smoke.ts` for a pack.
   - PACK-20: `listKnownPackIds` returns `chibi-quest` first. The function returns sorted fixture pack ids after the default.
-  - Evidence: commit `9a3120c6748360f7fcbd8f7aa426d07200e03d17` for `tests/pack.test.ts`.
+  - Evidence: commit `7d2f246ab452ddc0d3f91a754e0165d98a8acced` for `tests/pack.test.ts`.
   - Evidence: phase base `0d2026f982bdaa833e863ba160773eb32378fb1a`.
   - Evidence: `Test Files  1 failed (1)` and `Tests  59 failed | 2 passed (61)`.
   - Evidence: `rows_total=61` and `pack_ids_failing=20`.
   - Evidence: the two passed rows are PACK-19a and PACK-19b.
-  - Evidence: SHA-256 `73d8af55a317da46d6af0bf494fb5f9a98a79379868b176a567a3bc9d2220e18` for `tests/pack.test.ts`.
+  - Evidence: SHA-256 `94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb` for `tests/pack.test.ts`.
   - Evidence: typecheck prints `pack_test_errors=0`.
-- [x] Task: Write the Red measure tests in `measure/tests/measure-tools.node.mjs`. The tests reuse the present `fixture()` helper. The tests write a `measure/scope-map.tsv` file in the fixture root. The cases are: Commit bee153c2.
+- [x] Task: Write the Red measure tests in `measure/tests/measure-tools.node.mjs`. The tests reuse the present `fixture()` helper. The tests write a `measure/scope-map.tsv` file in the fixture root. The cases are: Commit 3a738aef.
   - MT-01: a five-column header parses. Each row object carries `pack` `chibi-quest`.
   - MT-02: the old four-column header gives the five-column header error.
   - MT-03: a row with an empty pack value gives the five-values error.
   - MT-04: the doctor rejects a duplicate kind, source id, and pack row. The doctor accepts the same source id in a second pack with a manifest file present.
   - MT-05: the inventory counts a fixture Riven pack. The Riven entry is `{asset_sources: 1, scene_sources: 0, by_family: {}}`. The fixture asset appears in `asset_sources` with `family` null.
-  - Evidence: commit `bee153c250c30e67661c0df2606d201ede21a9a0` for `measure/tests/measure-tools.node.mjs`.
+  - Evidence: commit `3a738aef6ad283cbd65c9dda3d39cbf864b6c2f1` for `measure/tests/measure-tools.node.mjs`.
   - Evidence: `tests 16`, `pass 7`, `fail 9`, `skipped 0` and `todo 0`.
   - Evidence: `mt_ids_failing=6`.
-  - Evidence: SHA-256 `def31cf5580c866d0290ce5e65dc4a5f1b2b756921f6060fd127ad1e42de9b45` for `measure/tests/measure-tools.node.mjs`.
+  - Evidence: SHA-256 `092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127` for `measure/tests/measure-tools.node.mjs`.
 - Note: Phase 1 ends with the new tests failing. The failure is the Red phase of Measure. Phase 2 turns the tests green. No project gate runs at the Phase 1 boundary.
   - Evidence: RED_TEST_COMMAND printed `vitest_exit=1 measure_exit=1`.
 
