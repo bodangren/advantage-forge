@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 1: Design, look pick, and notes",
+  "baseline_sha": "be4b351ffe89631d9b401f93e2434e3b31c5687b",
+  "phase_base_sha": "be4b351ffe89631d9b401f93e2434e3b31c5687b",
+  "role_base_sha": "563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13",
+  "audited_head_sha": "563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13",
+  "latest_green_head_sha": "6080ff916fce0f36db7a4c624ee307b1bd15930c",
+  "allowed_other_track_commits": ["9a3120c6", "bee153c2", "205aaa9e", "56d75f85", "ddd62be3", "563f4434"],
+  "later_other_track_commits_seen": ["b391f0a5", "6975f693"],
+  "status": "pass",
+  "summary": "Phase 1 passes acceptance at HEAD 563f4434. All four tasks are [x] with a commit SHA and real evidence. C1 to C6 pass at HEAD, and the three mockup SHA-256 values match. Both final reviews pass at the latest Green HEAD 6080ff91. Every earlier finding is resolved. One Major nonblocking item, review-c F6 (the empty-round view entry), is not yet in plan.md Phase 3. The handoff routes it.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] phase-acceptance: Carry of review-c F6 to Phase 3. spec.md:539 and spec.md:671 start an empty round in the victory phase with current null and no opening victory event. Four uppercase-only saved terms can meet the vocabulary need and leave no typable item (src/apk3d/contracts/story-input.ts:45,57-62, as cited by review-c-6080ff91.json). A Phase 3 driver that completes only on a victory event would show an empty HUD after Start. grep of measure/tracks/game_typing_duel_20261009/ finds no 'empty round' text in plan.md Phase 3 (lines 58-64), and measure/tech-debt.md holds no Typing Duel entry. Review-c ruled this nonblocking and not a Phase 1 deliverable. Rationale: a view contract gap with no Phase 1 code. Owner: the orchestrator adds one line to the Phase 3 Red task (a TD-D or TD-V row for the empty-round entry) and to the Phase 3 driver Green task, or records it in measure/tech-debt.md. No Phase 1 fix round.",
+    "F2 [Nit] phase-acceptance: measure/tracks/game_typing_duel_20261009/metadata.json holds updated_at 2026-10-09T13:43:51Z, estimated_tasks 15, and actual_tasks null. The track is in Phase 1 closeout with 18 plan task lines. Rationale: volatile fact drift, with no effect on the Phase 1 gate. Owner: the orchestrator updates the file at track closeout."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD printed 563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13 at the start of the run and before the final write. Near the end of the run HEAD advanced to 6975f69349ed1f149930edc8e4559972b7ce86b2 with two Riven commits, b391f0a5 and 6975f693. They change only docs/pack-layout.md, the Riven plan and spec, and Riven run records. A grep of their file list for typing, apk-2d3d, apk-port, game-roadmap, and docs/game- prints nothing. C6 passes at 6975f693 (doctor_exit=0, generate_check_exit=0). The audited HEAD stays 563f4434, because every check above ran there.",
+    "Phase base: git log on measure/tracks/game_typing_duel_20261009/test-strategy.md lists one commit, be4b351f, which equals phase_base_sha. The Typing Duel commits in be4b351f..HEAD are a6f5a4c7, 7e69d988, 63c8f640, a52a9c7f, bc214400, 7133af6f, be006eab, 0e9bce21, 55f3e489, 5df34164, 6080ff91, and fa469cb6 (review artifacts of the spec review).",
+    "Latest Green HEAD: the last commit of the track that touches docs, spec, or plan is 6080ff91. git diff --name-only 6080ff91 HEAD lists only measure/generated/status.md, Riven run records, the Riven plan and test strategy, tests/pack.test.ts, and measure/tests/measure-tools.node.mjs. A grep of that list for typing, apk-2d3d, apk-port, and game-roadmap prints nothing.",
+    "Allowed other-track commits (the exact HEAD accepted is 563f4434): 9a3120c6 (tests/pack.test.ts) and bee153c2 (measure/tests/measure-tools.node.mjs) are test-only. 205aaa9e, 56d75f85, ddd62be3, and 563f4434 touch the Riven plan, the Riven test strategy, Riven run records, and generated status. Those four are not in the literal test-only or measure/runs class. I accept them under the orchestrator ruling of 2026-12-07 for other-track commits, and under my own scoped diff above. C2 and C6 pass at HEAD, so no generated fact drifted.",
+    "Prerequisite results: review-a-6080ff91.json status pass with 0 findings, and review-c-6080ff91.json status pass with F6 nonblocking. Both target audited_head_sha 6080ff91 and record the six other-track commits as skipped. Security review, adversarial testing, and browser review do not apply to Phase 1 (test-strategy.md:206-213). git status shows the four review-a and review-c files of 6080ff91 as untracked, so the orchestrator must commit them.",
+    "Earlier fail rounds: review-a-63c8f640 and review-c-63c8f640 (F1 to F6, F1 to F3) and review-a-c44563d2 and review-c-c44563d2 (F7, F8, F9, F4, F5) all failed. Round 3 reviews at 6080ff91 resolve all of them. My own check: the transition table of docs/game-typing-duel.md:165-199 and spec.md:677-711 is the same text, 35 table lines each, sha256 afb261a794fd7f4d65421b553f5c5581329dd808e599c6629f3614c604961daa for both. Rows 181 and 182 of the doc give the tile completion events. Row 184 gives the wrong in-set tile. Row 185 rejects a used or unknown tile. Rows 191 and 193 reject a repeated start.",
+    "Tasks: plan.md lines 10, 34, 43, and 47 are [x] and end with the 7-character SHAs be006ea, a52a9c7, a6f5a4c, and a6f5a4c. git rev-parse resolves them to be006eab658e611142bbdfcb95f573d5ec4d4b2e, a52a9c7f185e532d2708149f0dc28256f6b271dc, and a6f5a4c796974ba693fdd6a17d4d316a62504112. Each task holds the evidence that test-strategy.md section 4 requires.",
+    "C1 (my run at HEAD): the nine heading anchors sit at docs/game-typing-duel.md lines 24, 54, 71, 208, 218, 240, 275, 292, and 310. No MISSING line. heading_count=17. The count agrees with jr-green-p1-be006eab.log:32.",
+    "C2 (my run at HEAD): the backticked-path scan printed no MISSING PATH line. The cited symbols exist: playerBody at src/apk3d/stage/avatar.ts:207, roleHero at src/apk3d/avatar/launch.ts:66, and the repeated-start rejection at src/games/magic-defense/core/sim.ts:129.",
+    "C3 (my run at HEAD): mockup_files=3, no MISSING OR EMPTY line. sha256sum prints 4012824bf35a9dd07371aefc0c47e4168dff4f6a150a1aa45b17c5b8998c1e96 for option-a-meadow.png (415862 bytes), ecf49e796d7ac7f4173e91c92e312f3617459f042a38fca0ddfe870cfea73855 for option-b-forest.png (362611 bytes), and d6aae8f6c01d77163b66b9ab627d27e7010734d9e3fb2a79f073d620a37ec9a9 for option-c-vault.png (357863 bytes). All three equal plan.md:37-39. file reports three PNG images of 1280 x 720. I viewed option-b-forest.png: it is a real render of four actors, three trees, and two bushes on a flat brown ground.",
+    "C4 (my run at HEAD): grep 'five families' printed no line, exit=1. grep 'typing duel' printed docs/apk-2d3d-program.md:159, exit=0. The Phase D table holds row 7 at line 169, and line 155 says six families. This equals plan.md:45.",
+    "C5 (my run at HEAD): grep 'typing-duel' docs/apk-port.md printed lines 352, 354, and 356, exit=0. The note names the memory follow-up, the port-game.mjs port after the freeze, and the qc/run.mjs ALL-list entry. This equals plan.md:49.",
+    "C6 (my run at HEAD): ./measure/doctor.sh --structural-only printed 'Measure doctor found no structural errors', doctor_exit=0. node measure/tools/generate.mjs --check printed 'Measure facts are current (4 files)', generate_check_exit=0.",
+    "F18 to F22 (my greps): playerBody and roleHero are cited once in both the doc and the spec. The doc states the ground surface rule at line 327. plan.md holds 'tests of the implemented files green' 7 times. spec.md:398 names measure/game-roadmap.md. spec.md:639 (I-12) and spec.md:781 (TD-I06) allow fewer than 3 distractors.",
+    "Pick: docs/game-typing-duel.md:7 and plan.md:35 record 'Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3'. The doc table at line 319 marks B forest as picked. The orchestrator tray decision (40 px tiles, 6 px gaps, 14 px padding) sits in the doc and the spec and was accepted by both final reviews.",
+    "A5 (plan claims against reality): the C1 to C6 claims at plan.md:12, 19, 33, 41, 45, and 49 equal my runs above. The finding counts equal the review artifacts: nine fixes in a52a9c7f (review-a F1 to F6 plus review-c F1 to F3) and five fixes in be006eab (review-a F7 to F9 plus review-c F4 and F5). The commit descriptions at plan.md:29-32 equal git show --stat of 0e9bce21, 55f3e489, 5df34164, and 6080ff91. I found no false 'all checks pass' claim.",
+    "A3, A4, A6, and A7 do not apply. git diff --stat be4b351f HEAD for measure/tracks.md, measure/tools, measure/gates.json, measure/filters, measure/index.md, measure/tech-debt.md, and measure/game-roadmap.md prints nothing, and no Typing Duel commit touches a contract test or a filter. The checks of this phase also use labeled values (heading_count=17, exit codes, three digests).",
+    "Scope: the Typing Duel commits change only docs/game-typing-duel.md, docs/apk-2d3d-program.md, docs/apk-port.md, spec.md, plan.md, measure/generated/status.md, and run records. No file under src/, tests/, or scripts/ changes. git diff --check on the track paths exits 0. out/typing-duel-looks/ is git-ignored, so the digests in plan.md are the only record.",
+    "Interphase checker: the status command lists incomplete phases Phase 2 (3 of 3 remaining), Phase 3 (5 of 5), and Phase 4 (4 of 4). Phase 1 is not in the list. next_phase is Phase 2: Core, Red then Green.",
+    "F6 of review-c: spec.md:539 and spec.md:671 confirm the empty round starts in the victory phase. plan.md Phase 3 has no empty-round line. See F1 above.",
+    "Not verified by me: no render ran, because the brief bars builds, so the mockup render exit codes rest on jr-green-p1-7e69d988.log and on my view of the images and the digests. The full ./measure/doctor.sh (without --structural-only) did not run, because it is outside my command list, so the phase closeout must run it after ./measure/generate.sh."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --format='%h %H %s' be4b351f..HEAD; git diff --stat be4b351f..HEAD; git show --stat of every commit in the range",
+    "git log --format='%h %H %s' -- measure/tracks/game_typing_duel_20261009/test-strategy.md; git show --stat be4b351f",
+    "git diff --name-only 6080ff91 HEAD; git log --format='%h %s' 563f4434..HEAD; git status --short on the track paths",
+    "read plan.md, test-strategy.md, review-a-6080ff91.json, review-c-6080ff91.json, the four earlier review JSON files, jr-green-p1-be006eab.log, jr-green-p1-7e69d988.log, and metadata.json",
+    "C1: grep -E '^#+ ' docs/game-typing-duel.md (17 lines) and grep -cE '^#+ ' (17); the nine anchors checked against the heading lines",
+    "C2: grep -oE '`[^`]+`' docs/game-typing-duel.md | tr -d '`' | grep -E '^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+$' | sort -u | while read -r p; do [ -e \"$p\" ] || echo \"MISSING PATH: $p\"; done (no output)",
+    "C3: sha256sum out/typing-duel-looks/*.png; stat -c '%s %n' out/typing-duel-looks/*.png; file out/typing-duel-looks/*.png; read of option-b-forest.png",
+    "C4: grep -in 'five families' docs/apk-2d3d-program.md (exit 1); grep -in 'typing duel' docs/apk-2d3d-program.md (exit 0, line 159); git diff be4b351f HEAD -- docs/apk-2d3d-program.md docs/apk-port.md",
+    "C5: grep -n 'typing-duel' docs/apk-port.md (exit 0, lines 352, 354, 356)",
+    "C6: ./measure/doctor.sh --structural-only (exit 0); node measure/tools/generate.mjs --check (exit 0)",
+    "git rev-parse be006ea a52a9c7 a6f5a4c; grep of the F18 to F22 checks of test-strategy.md section 9",
+    "sed -n '163,207p' docs/game-typing-duel.md | grep -E '^\\|' | sha256sum; sed -n '670,715p' spec.md | grep -E '^\\|' | sha256sum (both afb261a7)",
+    "git diff --stat be4b351f HEAD -- measure/tracks.md measure/tools measure/gates.json measure/filters measure/index.md measure/tech-debt.md measure/game-roadmap.md (empty); git diff --check be4b351f HEAD on the track paths (exit 0)",
+    "grep for 'empty round' in measure/tracks/game_typing_duel_20261009/ and measure/tech-debt.md",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/advantage-forge --track game_typing_duel_20261009"
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/phase-acceptance-p1-563f4434.json",
+    "measure/runs/game_typing_duel_20261009/phase-acceptance-p1-563f4434.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "docs/game-typing-duel.md:165-199 and spec.md:677-711 are one 35-line table (sha256 afb261a7), but the empty-round view entry (spec.md:539,671) has no Phase 3 owner yet."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "C1 to C6 each have a falsifier in test-strategy.md and all six pass in my run at HEAD, but they are artifact checks and TD-I08, TD-B02, and TD-R12 run only in Phase 2."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The twelve Typing Duel commits change only docs, track files, status.md, and run records, and no file under src/, tests/, or scripts/ changes."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every plan line cites a command, an exit code, or a digest that I re-ran, but the three render exit codes rest on jr-green-p1-7e69d988.log because I could not run a render."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-6080ff91.json pass with 0 findings; I re-checked the table hash afb261a7, C1 to C6, and the four task SHAs."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-6080ff91.json pass with F6 nonblocking; spec.md:539,671 and plan.md Phase 3 confirm the empty-round gap and its absence from the plan."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-63c8f640.json and review-a-c44563d2.json failed on real gaps; the fixes are visible at docs/game-typing-duel.md:181-185 and spec.md:688-697."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-63c8f640.json F1 and review-c-c44563d2.json F4 were true blockers; the 40 px tray rule and the tile completion rows now sit in the doc and the spec."
+    }
+  ]
+}

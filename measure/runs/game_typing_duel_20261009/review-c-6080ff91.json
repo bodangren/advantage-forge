@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 1: Design, look pick, and notes",
+  "baseline_sha": "6080ff916fce0f36db7a4c624ee307b1bd15930c",
+  "phase_base_sha": "be4b351ffe89631d9b401f93e2434e3b31c5687b",
+  "role_base_sha": "bee153c250c30e67661c0df2606d201ede21a9a0",
+  "audited_head_sha": "6080ff916fce0f36db7a4c624ee307b1bd15930c",
+  "current_head_sha": "563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13",
+  "audited_head_is_current": false,
+  "head_evidence": "HEAD was bee153c2 at role entry and 563f4434 at the final check. All six intervening commits since 6080ff91 belong to Riven. The audited Typing Duel paths remain current.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "measure/tracks/game_typing_duel_20261009/test-strategy.md:206-213 requires text-only UX and API review for Phase 1.",
+    "The track phase diff be4b351f..6080ff91 adds docs/game-typing-duel.md and changes the port notes, program notes, spec, plan, status and run records. It changes no Typing Duel source, route or contract schema.",
+    "be006eab changes the transition table and test case requirements. 0e9bce21, 55f3e489, 5df34164 and 6080ff91 record the evidence."
+  ],
+  "status": "pass",
+  "summary": "F4 and F5 are resolved. Keyboard and touch transitions now agree for a playable round. One existing empty-round launch gap remains for the later view implementation, not this phase gate.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F6 [Major] review-c: Late finding, tech-debt. spec.md:219-222,538-540,670-672 and 705 allow an initially empty round in victory, with no opening victory event. Four uppercase-only saved terms can satisfy the vocabulary need but leave no typable item. The reference driver completes only on a victory event (src/games/magic-defense/view/driver.ts:96-102,129,137-141,210-225). If Phase 3 follows that pattern unchanged, the student can see an empty HUD with no completion after Start. Define the empty-round view entry and test completion or a safe return once. This contract gap predates the current fix; the new table confirms the initial state. The actual view is not a Phase 1 deliverable. Record it for Phase 3 without another Phase 1 fix round."
+  ],
+  "evidence": [
+    "F4 withdrawn: resolved. docs/game-typing-duel.md:118-123,176-185,373-382 and spec.md:497-503,688-697 now give equivalent completion events for the keyboard and touch screen. They give a wrong-letter attempt for an unused wrong in-set tile and reject used or unknown tiles. TD-I08 at spec.md:783 covers both completion paths and the wrong in-set tile. TD-B02 at line 798 compares the final completion order with the keyboard run.",
+    "F5 withdrawn: resolved. docs/game-typing-duel.md:150-161,191,193 and spec.md:538-542,664-675,703,705 define victory-first classification, initial mode through options, and repeated-start rejection without state change. TD-R12 at spec.md:772 adds the repeated-start assertion.",
+    "The table follows the same attempt count for both input methods. A partial correct letter counts no attempt. A complete word counts one. A wrong letter counts one and clears the prefix. See docs/game-typing-duel.md:176-184 and spec.md:688-696,721.",
+    "The student can choose an unused p tile in puppy, type u, use Backspace and switch back to touch. The shared prefix, tile consumption, release and mode rules retain a playable tray. See docs/game-typing-duel.md:88-100,125-129,186-190 and spec.md:713-718.",
+    "An unused u when puppy expects p ends the attempt. A correct p remains correct regardless of which unused p tile the student chooses. spec.md:634-645 defines the matching rule and the three p occurrences. The error path resets the tray in its original order.",
+    "A non-Latin key shows the hint, changes no state and counts no attempt. Repeats, composition, modifier and editable-target events are ignored. See docs/game-typing-duel.md:77-86,173,188,197 and spec.md:616-628.",
+    "A token with no expected letter is skipped without an attempt or tray under spec.md:654-655. The next-token rows therefore refer to the next typable token. The final completion rows give victory instead of the next item events.",
+    "At distance zero, each wrong-input path reduces courage once and resets the enemy. A rest returns courage to 3 only at zero. Tick changes no state. See docs/game-typing-duel.md:179,183-184,192,201-206 and spec.md:691,695-696,704.",
+    "F6 provenance: src/apk3d/contracts/story-input.ts:45,57-62,293-311 allows nonempty uppercase terms. spec.md:374 requires four vocabulary entries, not four typable entries. The content filter and initial victory rule existed before be006eab. The later driver must handle this case.",
+    "The final commits after 6080ff91 change Riven tests, records and generated status. The scoped diff for Typing Duel documents and contract paths is empty. The working tree has no edits to the audited documents."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final checks); git log -12 --oneline",
+    "git diff --name-status be4b351f..6080ff91 -- docs/game-typing-duel.md docs/apk-port.md docs/apk-2d3d-program.md measure/tracks/game_typing_duel_20261009 src/games/typing-duel src/apk3d/contracts src/host",
+    "git show be006eab -- docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009/spec.md",
+    "git show --stat --oneline 0e9bce21 55f3e489 5df34164 6080ff91",
+    "git log --oneline be4b351f..6080ff91; git log --oneline 6080ff91..HEAD; git diff --name-status 6080ff91..HEAD",
+    "git diff --name-status 6080ff91..HEAD -- docs/game-typing-duel.md docs/apk-port.md docs/apk-2d3d-program.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts src/games/magic-defense",
+    "git status --short -- docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009",
+    "Read the complete transition table, test case rows, practice schema and Magic Defense reference driver. No tests, renders or browser runs."
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/review-c-6080ff91.json", "measure/runs/game_typing_duel_20261009/review-c-6080ff91.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "spec.md:688-704 defines keyboard and touch parity, but the empty-round view handoff remains unspecified."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TD-I08, TD-B02 and TD-R12 now name the previously missing behavior, with execution due in Phase 2."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat be006eab and the four evidence commits shows only the design, spec, plan, status and records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The scoped git diff after 6080ff91 is empty for the audited design and API paths."}
+  ]
+}

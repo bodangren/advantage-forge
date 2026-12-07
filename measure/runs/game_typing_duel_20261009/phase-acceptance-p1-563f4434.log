@@ -1,0 +1,51 @@
+phase-acceptance log, track game_typing_duel_20261009, Phase 1: Design, look pick, and notes
+Role: measure-phase-acceptance. Route: claude-agent/sonnet#xhigh.
+Audited HEAD: 563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13. Phase base: be4b351ffe89631d9b401f93e2434e3b31c5687b.
+Latest Green HEAD of the track: 6080ff916fce0f36db7a4c624ee307b1bd15930c.
+HEAD matched at the start of the run and before the final write. Near the end of the run, two Riven commits (b391f0a5 and 6975f693) advanced HEAD to 6975f69349ed1f149930edc8e4559972b7ce86b2. They touch no Typing Duel path, and C6 passes at 6975f693. The audited HEAD stays 563f4434.
+Verdict: PASS. No blocker. One Major nonblocking item (F1) and one Nit (F2).
+Result JSON: measure/runs/game_typing_duel_20261009/phase-acceptance-p1-563f4434.json
+
+WHAT HOLDS
+- All four Phase 1 task lines (plan.md:10, 34, 43, 47) are [x]. Each ends with a 7-character SHA that resolves: be006ea, a52a9c7, a6f5a4c, a6f5a4c. Each holds the evidence of test-strategy.md section 4.
+- C1 passes at HEAD. All nine heading anchors exist. heading_count=17.
+- C2 passes at HEAD. No MISSING PATH line. playerBody (src/apk3d/stage/avatar.ts:207), roleHero (src/apk3d/avatar/launch.ts:66), and the repeated-start rejection (src/games/magic-defense/core/sim.ts:129) exist.
+- C3 passes at HEAD. mockup_files=3. The SHA-256 values equal plan.md:37-39: 4012824b... (option-a-meadow.png), ecf49e79... (option-b-forest.png), d6aae8f6... (option-c-vault.png). The sizes are 415862, 362611, and 357863 bytes. All three are PNG files of 1280 x 720. The Option B file is a real render.
+- C4 passes. grep 'five families' exits 1. grep 'typing duel' exits 0 at docs/apk-2d3d-program.md:159. The table holds row 7.
+- C5 passes. docs/apk-port.md:352, 354, and 356 name the three items.
+- C6 passes. ./measure/doctor.sh --structural-only exits 0. node measure/tools/generate.mjs --check exits 0.
+- F18 to F22 hold (greps in the JSON evidence).
+- The pick is recorded: Option B forest, orchestrator 2026-12-07 (docs/game-typing-duel.md:7, plan.md:35). The 40 px tray rule sits in the doc and the spec.
+- The transition table of the doc and of the spec is one text, sha256 afb261a794fd7f4d65421b553f5c5581329dd808e599c6629f3614c604961daa for both.
+- review-a-6080ff91 passes with 0 findings. review-c-6080ff91 passes with F6 nonblocking. Every finding of the two earlier failed rounds is resolved.
+- A5 holds: every claim of the plan lines matches my runs. A3, A4, A6, and A7 do not apply, because the phase diff changes no contract test, no filter, and not measure/tracks.md.
+- The interphase checker status command no longer lists Phase 1 as incomplete. next_phase is Phase 2.
+- Scope: no file under src/, tests/, or scripts/ changed.
+
+OTHER-TRACK COMMITS ALLOWED
+The six commits after 6080ff91 belong to riven_pack_layout_20261009: 9a3120c6, bee153c2, 205aaa9e, 56d75f85, ddd62be3, 563f4434. 9a3120c6 and bee153c2 are test-only. The other four change Riven plan, test strategy, run records, and generated status. I accept them under the orchestrator ruling. My scoped diff of the Typing Duel paths is empty.
+
+NONBLOCKING FINDINGS
+F1 [Major] Carry of review-c F6 to Phase 3. spec.md:539 and spec.md:671 start an empty round in the victory phase with no opening victory event. A Phase 3 driver that completes only on a victory event would show an empty HUD after Start. plan.md Phase 3 (lines 58-64) does not name this item, and measure/tech-debt.md holds no entry. Owner: the orchestrator adds the item to the Phase 3 Red task and the Phase 3 driver Green task, or to measure/tech-debt.md. No Phase 1 fix round.
+F2 [Nit] metadata.json is stale (updated_at 2026-10-09T13:43:51Z, estimated_tasks 15, actual_tasks null). Owner: the orchestrator at track closeout.
+
+NOT VERIFIED BY ME
+- No render ran (the brief bars builds). The render exit codes rest on jr-green-p1-7e69d988.log, the images, and the digests.
+- The full ./measure/doctor.sh did not run (outside my command list). The phase closeout runs ./measure/generate.sh, then ./measure/doctor.sh.
+
+VALIDATORS
+- measure_interphase_checks.py audit-result --role phase-acceptance on the JSON file: PASS.
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 1: Design, look pick, and notes
+commits: none
+tests_run: no test suite ran (docs-only phase). C1 exit 0 (heading_count=17, nine anchors); C2 exit 0 (no missing path); C3 exit 0 (mockup_files=3, three SHA-256 values equal plan.md:37-39); C4 exit 1 for 'five families' and exit 0 for the Typing Duel line 159; C5 exit 0 (lines 352, 354, 356); C6 exit 0 for ./measure/doctor.sh --structural-only and exit 0 for node measure/tools/generate.mjs --check; interphase status command lists no Phase 1; audit-result validator PASS
+files_changed: measure/runs/game_typing_duel_20261009/phase-acceptance-p1-563f4434.json, measure/runs/game_typing_duel_20261009/phase-acceptance-p1-563f4434.log
+plan_updates: none
+known_failures: none blocking. F1 (Major, nonblocking): review-c F6, the empty-round view entry, is not yet in plan.md Phase 3. F2 (Nit): metadata.json is stale.
+handoff: PASS for Phase 1 at HEAD 563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13 (latest Green HEAD 6080ff91; allowed other-track commits 9a3120c6, bee153c2, 205aaa9e, 56d75f85, ddd62be3, 563f4434). Orchestrator actions: (1) route F1 into plan.md Phase 3, because review-c F6 is NOT yet there: add the empty-round view entry (a round with no typable item starts in the victory phase with current null and no victory event, so the driver needs a defined completion or return path) to the Phase 3 Red task as a TD-D or TD-V row and to the Phase 3 driver Green task, or record it in measure/tech-debt.md; (2) commit the four untracked review files of 6080ff91 (review-a-6080ff91.json and .log, review-c-6080ff91.json and .log) and the two files of this acceptance; (3) run the Phase 1 closeout, ./measure/generate.sh then the full ./measure/doctor.sh, which I did not run; (4) open the Phase 2 Red task. Default for any open choice: no question remains. Facts changed: none.
+retry_recommendation: none
+END_MEASURE_AGENT_RESULT
