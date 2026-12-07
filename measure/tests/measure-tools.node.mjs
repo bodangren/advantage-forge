@@ -413,7 +413,7 @@ test('MT-05 the inventory counts source packs, maps tracks by pack and excludes 
       const catalogEntry = inventory.catalog.find((entry) => entry.source_id === 'props/torch');
       assert.ok(catalogEntry, 'props/torch catalog entry is missing');
       assert.equal(catalogEntry.track_id, 'asset_quality_20260928');
-      const blueprintEntry = inventory.blueprints.find((entry) => entry.scene_id === 'locations/camp');
+      const blueprintEntry = inventory.blueprints.find((entry) => entry.source_id === 'locations/camp');
       assert.ok(blueprintEntry, 'locations/camp blueprint entry is missing');
       assert.equal(blueprintEntry.track_id, 'asset_quality_20260928');
       const defaultTorch = inventory.asset_sources.find((entry) => entry.id === 'torch' && entry.pack === 'chibi-quest');
