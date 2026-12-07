@@ -39,11 +39,13 @@ packs/
     pack.json
     assets/
       pack-smoke.ts     the stage 1 smoke source
-    scenes/
-    reference-designs/
-    mockups/
-    fit.md              new: the Riven Lands base and fit contract
-    reviews.json
+      parts/            holds a keep file in stage 1
+    scenes/             holds a keep file in stage 1
+    reference-designs/  holds a README that links to the existing reference material
+    mockups/            holds a keep file in stage 1
+    fit.md              a stub that points to the base character track
+    reviews.json        the content {} plus one newline
+    avatar-catalog.tsv  the header line only
 ```
 
 The tree below is the stage 2 target. Stage 2 moves the default pack under `packs/`. Stage 2 needs owner approval.
@@ -224,6 +226,10 @@ one Riven pack prints `Unknown source pack 'nope'. Known packs: chibi-quest, riv
 
 The manifest text names both ids when the manifest id differs from the folder id.
 
+The definition error keeps the present text for the default pack: ``assets/<name>.ts must `export default defineAsset({ ... })`.``
+A non-default pack replaces `assets/` with `packs/<id>/assets/` and keeps the rest of the sentence. An example is
+``packs/riven-lands/assets/pack-smoke.ts must `export default defineAsset({ ... })`.``
+
 The pack error prints first when the pack id and the asset name both fail. The present asset name text stays exact:
 `Invalid asset name '../evil': an asset name has no path separator.`
 
@@ -301,9 +307,10 @@ The Riven Lands pack prints this JSON:
 
 ## Tools
 
-Fourteen tools and the `forge check` command read the source pack. Each in-scope tool takes `--pack <id>`. The table gives each tool,
-the stage 1 decision, and the option form. Exit code 2 means a usage error in the tool. Exit code 1 means a pack resolution error or a
-tool failure.
+The table lists fourteen tools and the `forge check` command. Eight tools are in scope and six tools are out of scope. Each in-scope
+tool takes `--pack <id>`. The table gives each tool, the stage 1 decision, and the option form. In the tools in scope, exit code 2
+means a usage error in the tool. Exit code 1 means a pack resolution error or a tool failure. `scripts/mesh-same.mjs` has its own
+exit code meanings, which follow the table.
 
 | Tool | Stage 1 | Option form and target paths |
 | --- | --- | --- |
@@ -333,8 +340,8 @@ Each in-scope tool calls `./forge pack-paths` for paths. Each in-scope tool pass
 in-scope tool inherits `FORGE_PACK` through the subprocess. Each in-scope tool exits 1 on a `pack-paths` failure. Each in-scope tool
 prints the `pack-paths` stderr text.
 
-`scripts/mesh-same.mjs` keeps exit codes 0, 1, and 2. Exit 0 means SAME. Exit 1 means DIFF. Exit 2 means a usage error or a build
-error. The own-part import rewrite keeps the `./parts/<base>.js` form. The tool rejects a shared part path with exit 2 in stage 1.
+`scripts/mesh-same.mjs` keeps exit codes 0, 1, and 2. Exit 0 means SAME. Exit 1 means DIFF, and also a `pack-paths` failure. Exit 2
+means a usage error or a build error. The own-part import rewrite keeps the `./parts/<base>.js` form. The tool rejects a shared part path with exit 2 in stage 1.
 The rejection text names the own-pack parts folder.
 
 ## Migration in two stages
