@@ -518,7 +518,7 @@ describe('riven pack layout contract', () => {
       expect(mod.sourcePackManifestSchema.safeParse(bad).success).toBe(false);
       expect(mod.sourcePackManifestSchema.safeParse(RIVEN_MANIFEST).success).toBe(true);
       expect(throwMessage(() => mod.resolveSourcePack('riven-lands', root, {}))).toMatch(
-        /^Invalid pack\.json at packs\/riven-lands\/pack\.json: .+\.$/,
+        /^Invalid pack\.json at packs\/riven-lands\/pack\.json: [\s\S]+\.$/,
       );
     } finally {
       cleanupRoot(root);
@@ -532,7 +532,7 @@ describe('riven pack layout contract', () => {
       writePack(root, 'alpha', { ...manifestFor('alpha'), id: 'beta' });
       const mod = await loadPack();
       const message = throwMessage(() => mod.resolveSourcePack('alpha', root, {}));
-      expect(message).toMatch(/^Invalid pack\.json at packs\/alpha\/pack\.json: .+\.$/);
+      expect(message).toMatch(/^Invalid pack\.json at packs\/alpha\/pack\.json: [\s\S]+\.$/);
       expect(message).toContain('beta');
       expect(message).toContain('alpha');
     } finally {
@@ -853,6 +853,7 @@ describe('riven pack layout contract', () => {
       writeFile(root, 'packs/readme.md', 'notes\n');
       writePack(root, 'packs');
       writePack(root, 'preview');
+      writePack(root, 'review');
       const mod = await loadPack();
       expect(mod.listKnownPackIds(root)).toEqual(['chibi-quest']);
     } finally {
