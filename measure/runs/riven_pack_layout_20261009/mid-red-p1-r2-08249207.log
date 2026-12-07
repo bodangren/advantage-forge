@@ -1,0 +1,66 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_pack_layout_20261009
+phase: P1
+status: complete
+baseline_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+role_base_sha: 08249207688f9a810a3fc9fe76ddb5d1e6fc5526
+resulting_head: 563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13
+commits:
+  - 9a3120c6748360f7fcbd8f7aa426d07200e03d17 test(riven-pack): strengthen Phase 1 Red PACK rows (track_id: riven_pack_layout_20261009)
+  - bee153c250c30e67661c0df2606d201ede21a9a0 test(riven-pack): strengthen Phase 1 Red MT-05 inventory case (track_id: riven_pack_layout_20261009)
+  - 205aaa9eb193200a50b55151f49725b3d3ed1dad docs(measure): correct DOC-07 shared import path (track_id: riven_pack_layout_20261009)
+  - 56d75f85816fb735db4c76b9ef0255e59cb07102 docs(measure): record riven pack Phase 1 Red round 2 evidence (track_id: riven_pack_layout_20261009)
+  - ddd62be3360de81cfa6024ae9dafc6f5af0bd983 docs(measure): record riven pack Phase 1 review artifacts (track_id: riven_pack_layout_20261009)
+  - 563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13 docs(measure): regenerate status for riven pack Red round 2 (track_id: riven_pack_layout_20261009)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; a=$?; node --test measure/tests/measure-tools.node.mjs; b=$?; echo "vitest_exit=$a measure_exit=$b"; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]'
+  exit: 1
+  vitest_summary: Test Files 1 failed (1); Tests 59 failed | 2 passed (61)
+  rows_total: 61
+  pack_ids_failing: 20
+  node_summary: tests 16; pass 7; fail 9; skipped 0; todo 0
+  mt_ids_failing: 6
+  exit_line: vitest_exit=1 measure_exit=1
+  type_check_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit'
+  type_check_exit: 2
+  type_check_total_error_lines: 53
+  pack_test_errors: 0
+  doctor_command: ./measure/doctor.sh --structural-only
+  doctor_exit: 0
+  generate_exit: 0
+files:
+  - tests/pack.test.ts (owned, committed in 9a3120c6748360f7fcbd8f7aa426d07200e03d17)
+  - measure/tests/measure-tools.node.mjs (owned, committed in bee153c250c30e67661c0df2606d201ede21a9a0)
+  - measure/tracks/riven_pack_layout_20261009/test-strategy.md (owned, committed in 205aaa9eb193200a50b55151f49725b3d3ed1dad)
+  - measure/tracks/riven_pack_layout_20261009/plan.md (owned, committed in 56d75f85816fb735db4c76b9ef0255e59cb07102)
+  - measure/runs/riven_pack_layout_20261009/review-a-08249207.json (committed in ddd62be3360de81cfa6024ae9dafc6f5af0bd983)
+  - measure/runs/riven_pack_layout_20261009/review-a-08249207.log (committed in ddd62be3360de81cfa6024ae9dafc6f5af0bd983)
+  - measure/runs/riven_pack_layout_20261009/review-c-08249207.json (committed in ddd62be3360de81cfa6024ae9dafc6f5af0bd983)
+  - measure/runs/riven_pack_layout_20261009/review-c-08249207.log (committed in ddd62be3360de81cfa6024ae9dafc6f5af0bd983)
+  - measure/generated/status.md (committed in 563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13)
+  - measure/runs/riven_pack_layout_20261009/mid-red-p1-r2-08249207.log (this log, untracked)
+changes:
+  - F2: PACK-02b adds a varied valid manifest with audience primary. PACK-13b to f remove each of the five keys in turn.
+  - F3: MT-05 keeps the smoke-only case. A second fixture adds a scope map, one source id in two packs with distinct tracks, a catalog-matched pack asset and a pack scene.
+  - F4: PACK-09a uses a missing manifest. PACK-09b uses invalid JSON. PACK-09c uses a schema-invalid manifest. PACK-20b adds packs and preview folders with manifests.
+  - F5: PACK-16 drops the waiting-line check. It asserts no evil output folder exists before or after the run.
+  - F7: PACK-19a compares the full default message from the real list. PACK-19c uses alpha, pack-smoke and zeta and asserts the sorted list.
+  - F9 and review-c F3: PACK-16, PACK-16b, PACK-17d and PACK-17e assert exact stderr with one newline. PACK-17b and PACK-17c assert one final newline.
+  - Review-c F8 nit: PACK-13 and PACK-14 now require a nonempty diagnostic and a final period.
+  - F1 and review-c F4: DOC-07 in test-strategy.md now expects ../../../assets/parts/<part>.js.
+remaining_failures:
+  - PACK-01, PACK-01b, PACK-02, PACK-02b, PACK-03, PACK-04, PACK-05, PACK-06, PACK-07, PACK-08 (8 rows), PACK-09a, PACK-09b, PACK-09c, PACK-09d, PACK-10, PACK-11, PACK-12, PACK-13a to PACK-13k (11 rows), PACK-14, PACK-15, PACK-15b, PACK-16, PACK-16b, PACK-17a, PACK-17b, PACK-17c, PACK-17d, PACK-17e, PACK-17f, PACK-18a, PACK-18b, PACK-18c, PACK-18d, PACK-18e, PACK-18f, PACK-19c, PACK-19d, PACK-20a, PACK-20b, PACK-20c, PACK-20d, PACK-20e. Owner: Green Phase 2.
+  - MT-00, MT-01, MT-02, MT-03, MT-04a, MT-04b, MT-04c, MT-04d, MT-05. Owner: Green Phase 2.
+passing:
+  - PACK-19a and PACK-19b pass at Red by design.
+  - The seven untouched measure tests pass at Red.
+hashes:
+  - tests/pack.test.ts SHA-256 73d8af55a317da46d6af0bf494fb5f9a98a79379868b176a567a3bc9d2220e18
+  - measure/tests/measure-tools.node.mjs SHA-256 def31cf5580c866d0290ce5e65dc4a5f1b2b756921f6060fd127ad1e42de9b45
+deviations:
+  - The first commit attempt for the review artifacts used a wrong pathspec for one file. No commit was made. The correct commit then landed.
+  - Foreign Typing Duel commits moved HEAD during this round. This role changed no Typing Duel path.
+handoff: No open question. The Green role fixes the document and spec import path. Do not push before Phase 2 Green lands.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,26 @@
+Green remediation round 3, Phase 1: Contract, track riven_pack_layout_20261009.
+role_base_sha: 563f4434f56f5151ab5a5cf9e4f39f2e4eb43a13
+phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+fix commit: b391f0a5c6912ba457df2b6a4b4dce2d7b8eaa44
+
+Findings:
+- review-a F1 / review-c F4: shared import fixed to ../../../assets/parts/<part>.js in docs/pack-layout.md and spec.md FR-4.
+- review-c F1: CLI contract section added (error texts, 13 edge cases, exit codes, pack-paths JSON).
+- review-c F2: Tools section added (fourteen tools, forge check, three avatar refusals).
+- review-a F8: manifest sentence limited to non-default packs.
+- review-c F5/F6/F7: stage 1 tree label, scope table and inventory layout, output exceptions added.
+- Note: error texts equal the strings in tests/pack.test.ts. No difference from spec.md found.
+- Note: review-c F3 and F8 (test assertions) belong to Red; not edited.
+
+Checks: DOC-01..DOC-08 exit 0, no MISSING or FAIL line; PROD-1 empty; generate.sh 0; doctor --structural-only 0; generate.mjs --check 0.
+No Red test file touched (sha256 tests/pack.test.ts 73d8af55..., measure-tools.node.mjs def31cf5...).
+
+MEASURE_AGENT_RESULT
+status: pass
+phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+fix_commit: b391f0a5c6912ba457df2b6a4b4dce2d7b8eaa44
+tasks_done: Phase 1 task 1 [x] (b391f0a5)
+tasks_deferred: none
+dispositions: none routed
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
