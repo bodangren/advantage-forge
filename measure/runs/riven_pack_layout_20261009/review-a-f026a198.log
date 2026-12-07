@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 1: Contract
+commits: none
+tests_run: Targeted Vitest 59 failed and 2 passed of 61; Node test 9 failed and 7 passed of 16; expected Red, combined exit 1. Structural doctor and generated facts check pass.
+files_changed: review-a-f026a198.json and review-a-f026a198.log
+plan_updates: none
+known_failures: Audit FAIL. Two Blockers, three Majors, one Nit. F3 wrong blueprint field; F4 incomplete reserved-id list fixture. F5 and F6 are proof limits. F10 and F11 are new nonblocking findings.
+handoff: Route the two remaining blockers to the orchestrator. F3 requires source_id in the new test. F4 requires the third reserved fixture. Apply the round limit before a further remediation. No owner question is open.
+END_MEASURE_AGENT_RESULT

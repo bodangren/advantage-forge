@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 1: Contract",
+  "baseline_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "phase_base_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "role_base_sha": "f026a198d7f45a294030c6a0a32fc990b1dd3e89",
+  "audited_head_sha": "f026a198d7f45a294030c6a0a32fc990b1dd3e89",
+  "status": "fail",
+  "summary": "The shared import, manifest cases, and exact CLI error assertions are corrected. The revised inventory test uses the wrong blueprint key. The known-pack list fixture still omits one reserved id. Both test hashes and the expected Red results match the plan. The structural checks pass.",
+  "blocking_findings": [
+    "F3 [Blocker] review-a: Partly resolved. MT-05 now has two packs, distinct track ids, and a non-default scene and catalog-matched asset. But measure/tests/measure-tools.node.mjs:416 looks for entry.scene_id in inventory.blueprints. The existing output uses source_id (measure/tools/common.mjs:436-445 and measure/generated/asset-inventory.json:8725-8727). FR-7 keeps the existing inventory and default catalog result. A correct Green that preserves the blueprint contract fails at line 417. Change the lookup to entry.source_id and retain the track assertion. This is a defect in the remediation lines.",
+    "F4 [Blocker] review-a: Partly resolved. PACK-09a-c now require the reserved error with missing, invalid JSON, and schema-invalid manifests (tests/pack.test.ts:426-444). But PACK-20b creates only packs and preview manifests (lines 854-855). A known-list filter that omits review from the reserved check still passes. Add the review fixture with a valid manifest. Assert the same exact result array. This completes the original finding for all three ids."
+  ],
+  "nonblocking_findings": [
+    "F5 [Major] review-a: Partly resolved. PACK-16 removes the vacuous waiting-message assertion and tests two real output paths before and after the call (tests/pack.test.ts:581-592). The new check proves those paths stay absent, not that no build or server starts. A pre-existing folder also fails the row before the CLI call. The current Red run reaches the intended stderr assertion. Phase 2 must verify the command order independently.",
+    "F6 [Major] review-a: Open by design. The Red run has 51 row-level import failures at tests/pack.test.ts:64 and eight CLI assertion failures. Section 9 of the strategy permits the import failures until Phase 2 creates src/pack.ts. This is a limit of Red proof, not a demand for production code in Phase 1.",
+    "F10 [Major] review-a: New finding in remediation lines tests/pack.test.ts:521 and 535. The final-period checks now use .+, which rejects a diagnostic with an internal newline. The spec defines the error prefix and final period but does not require a single-line validator diagnostic (FR-2:335-337). Strategy section 6 leaves that diagnostic unpinned. Use a nonempty diagnostic check that accepts multiline text if necessary. Do not change the public error format only to satisfy the regular expression.",
+    "F11 [Nit] review-a: New finding in docs/pack-layout.md:304. The text says fourteen tools and forge check read the source pack. The table at lines 310-324 has eight in-scope scripts, forge check, and six out-of-scope scripts. FR-6:440 describes the table, not fourteen supported tools. State that the table lists fourteen tools and forge check."
+  ],
+  "evidence": [
+    "HEAD at entry and the final check is f026a198d7f45a294030c6a0a32fc990b1dd3e89. The observed entry value supplies role_base_sha. The phase base remains 0d2026f982bdaa833e863ba160773eb32378fb1a, as the brief specifies.",
+    "The exact phase diff and the remediation diff contain only contract documents, tests, Measure records, and unrelated Typing Duel paths. The scoped production diff for src, scripts, forge, packs, measure/tools, measure/scope-map.tsv and tsconfig.json is empty.",
+    "F1 withdrawn: docs/pack-layout.md:185-188, spec.md:404-406, and test-strategy.md:128 use ../../../assets/parts/<part>.js. This path climbs from packs/riven-lands/assets to the repository root. The reverse and own-pack imports are correct.",
+    "F2 withdrawn: PACK-02b (tests/pack.test.ts:258-286) writes a primary manifest with different values, asserts positive schema validation, then compares all resolved fields. PACK-13b-f (lines 503-507) omit each required key in turn. The direct schema assertion and valid control at lines 518-519 prevent rejection of all manifests from passing.",
+    "F3 partly resolved: MT-05 preserves its smoke-only case at measure/tests/measure-tools.node.mjs:341-385. The second case at lines 387-436 has correct pack counts, asset data, and scene data expectations. The blueprint property at line 416 remains wrong. No scope-map fixture is missing now.",
+    "F4 partly resolved: PACK-09a-c use a distinct invalid manifest condition for each reserved id. PACK-09d still compares the entire set. PACK-20b omits the review folder with a manifest, so the list behavior for that id remains untested.",
+    "F5 partly resolved: The Red run reached the exact stderr comparison at tests/pack.test.ts:588, so the new path preconditions passed in this checkout. The test no longer uses the disabled build-slot message.",
+    "F6 open by design: All 61 PACK rows collected. Of 59 failures, 51 occur at the lazy import and eight occur at CLI assertions. No collection failure, timeout, skip, or todo was reported.",
+    "F7 withdrawn: PACK-19a (tests/pack.test.ts:777-785) compares the full message against the default list. PACK-19c (lines 794-812) creates three assets and expects alpha, pack-smoke, zeta in sorted order. The default message test proves composition, while the list behavior has separate assertions.",
+    "F8 withdrawn: docs/pack-layout.md:96-98 limits the file requirement to non-default packs and states the built-in default exception first.",
+    "F9 withdrawn: tests/pack.test.ts:588,598,643,651 use exact stderr equality and preserve exit and empty stdout checks. Lines 621-622,630-631,635-636 require the final newline for each new JSON response. The original text and newline gaps are corrected.",
+    "Review-C F3 resolved: the same four error response assertions now match the CLI catch that writes the message and one newline. Review-C F4 resolved: the corrected three-level import appears in all three contract files.",
+    "The new CLI section at docs/pack-layout.md:193-300 matches FR-2:267-341. It lists all supported commands, thirteen edge cases, exact errors, and nine JSON fields for both packs. The test constants at tests/pack.test.ts:107-129 agree with the examples. The default manifestFile is null.",
+    "The Tools section at docs/pack-layout.md:308-338 matches FR-6:446-486 for option forms, target paths, refusals, exit codes, subprocess environment, and mesh-same behavior. F11 concerns the introductory sentence only.",
+    "The document also records the default no-manifest exception, explicit out and into exceptions, same-pack wear and check behavior, watch folder, and inventory layout. These agree with the relevant FR-1, FR-3, FR-5 and FR-7 clauses.",
+    "The targeted run returned exit 1 as expected. Vitest printed Test Files 1 failed (1) and Tests 59 failed | 2 passed (61). The passing rows are PACK-19a and PACK-19b. All 20 PACK groups have a failing row. Node test printed tests 16, pass 7, fail 9, skipped 0, todo 0. All six MT groups have a failing row. MT-05 stops at the first fixture because source_pack_counts is absent. The later wrong blueprint key cannot be seen in this Red run.",
+    "sha256sum tests/pack.test.ts returned 73d8af55a317da46d6af0bf494fb5f9a98a79379868b176a567a3bc9d2220e18. It matches plan.md:50.",
+    "sha256sum measure/tests/measure-tools.node.mjs returned def31cf5580c866d0290ce5e65dc4a5f1b2b756921f6060fd127ad1e42de9b45. It matches plan.md:61.",
+    "The completed task lines at plan.md:12,24,52 name b391f0a5, 9a3120c6 and bee153c2. git show --stat confirms each commit changed the specified file. No audited deliverable has an uncommitted change.",
+    "./measure/doctor.sh --structural-only printed Measure doctor found no structural errors. node measure/tools/generate.mjs --check printed Measure facts are current (4 files).",
+    "The plan records the Red log's typecheck result. A typecheck rerun is outside the brief. No production export changed, so no changed-export graph query is necessary."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 08249207..f026a198; git diff --name-status 08249207..f026a198",
+    "git diff 08249207..f026a198 -- tests/pack.test.ts measure/tests/measure-tools.node.mjs docs/pack-layout.md measure/tracks/riven_pack_layout_20261009",
+    "git diff --name-status 0d2026f9..f026a198",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; node --test measure/tests/measure-tools.node.mjs' (exit 1, expected Red)",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (exit 0)",
+    "git diff --name-only 0d2026f9..f026a198 -- src scripts forge packs measure/tools measure/scope-map.tsv tsconfig.json",
+    "git show --stat 9a3120c6 bee153c2 205aaa9e b391f0a5 56d75f85 6975f693 f026a198",
+    "git rev-parse HEAD; git status --short -- docs/pack-layout.md tests/pack.test.ts measure/tests/measure-tools.node.mjs measure/tracks/riven_pack_layout_20261009"
+  ],
+  "changed_files": [
+    "measure/runs/riven_pack_layout_20261009/review-a-f026a198.json",
+    "measure/runs/riven_pack_layout_20261009/review-a-f026a198.log"
+  ],
+  "test_strategy_violations": [
+    "F3: The new MT-05 assertion uses a field that the inventory does not define.",
+    "F4: The known-pack fixture omits one reserved id."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 8628; Red tinsel, Green Claude Sonnet plus a partial MiniMax edit)",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "docs/pack-layout.md:185-188 now gives the correct shared import form."},
+    {"axis": "test_meaning", "score": 3, "evidence": "MT-05 at measure/tests/measure-tools.node.mjs:416 uses a key absent from the existing inventory."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The production diff for the exact phase range is empty."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The targeted Red run and both sha256sum values match the current plan."}
+  ]
+}

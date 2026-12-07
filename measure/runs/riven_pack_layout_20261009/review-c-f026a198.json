@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 1: Contract",
+  "baseline_sha": "f026a198d7f45a294030c6a0a32fc990b1dd3e89",
+  "phase_base_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "role_base_sha": "f026a198d7f45a294030c6a0a32fc990b1dd3e89",
+  "audited_head_sha": "f026a198d7f45a294030c6a0a32fc990b1dd3e89",
+  "current_head_sha": "f026a198d7f45a294030c6a0a32fc990b1dd3e89",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD equaled the requested SHA at entry and at the final check. No intervening commit changed HEAD. The role base is the observed entry SHA.",
+  "applicability_evidence": [
+    "measure/tracks/riven_pack_layout_20261009/test-strategy.md:355-360 requires text-only review of the CLI contract in Phase 1.",
+    "The phase diff contains docs/pack-layout.md, tests/pack.test.ts, measure/tests/measure-tools.node.mjs and the track records. The production path diff is empty.",
+    "The remediation range contains the Red assertion fixes in 9a3120c6, the DOC-07 fix in 205aaa9e and the document and specification fixes in b391f0a5. The Typing Duel commits change separate paths."
+  ],
+  "status": "pass",
+  "summary": "All eight round 1 findings are resolved. The document and tests now agree with the specified CLI response contract. Three remaining documentation Nits do not block Phase 2.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F9 [Nit] review-c: docs/pack-layout.md:34-47 labels the new tree as the stage 1 layout but omits assets/parts/ and avatar-catalog.tsv. Both paths appear elsewhere in the document at lines 180-181 and 363-365. The tree also describes fit.md as a new fit contract, while spec.md:93-95 requires a stub. Make the tree consistent with FR-1 when the document next changes.",
+    "F10 [Nit] review-c: docs/pack-layout.md:204-228 now gives the resolver and asset lookup messages but omits the checkDefinition message. spec.md:263-265 preserves the default error and changes only its folder for a non-default pack. tests/pack.test.ts:787-792,817-827 pins both texts. Add the exact definition error examples when the document next changes. No contradictory error text exists.",
+    "F11 [Nit] review-c: docs/pack-layout.md:304-306 says fourteen tools read a source pack, but the table at lines 319-324 marks six tools Out. Lines 332-338 specify exit 1 for a pack resolution failure, then say exit 1 means DIFF for mesh-same. Clarify the introduction and state that mesh-same exit 1 covers both a comparison difference and a resolver failure. The detailed contract already defines both results."
+  ],
+  "evidence": [
+    "F1 resolved: docs/pack-layout.md:193-299 gives the option forms, command list, error and exit table, thirteen edge cases, and both nine-key JSON examples. It matches spec.md:267-341 and tests/pack.test.ts:107-129,581-654.",
+    "F2 resolved: docs/pack-layout.md:302-338 gives the tool forms and paths, environment inheritance, all three avatar refusal guards, exit codes, and mesh-same comparison meanings. This matches spec.md:437-486. The Phase 2 guard checks remain in test-strategy.md:423.",
+    "F3 resolved: tests/pack.test.ts:581-601,640-654 uses exact stderr equality with the final newline for PACK-16, PACK-16b, PACK-17d and PACK-17e. Each row also checks exit 1 and empty stdout.",
+    "F4 resolved: docs/pack-layout.md:185-188, spec.md:403-409 and test-strategy.md:128 agree on ../../../assets/parts/<part>.js. Three parent segments reach the repository root from packs/riven-lands/assets/.",
+    "F5 resolved: docs/pack-layout.md:29-76 separates the two stages and uses pack-smoke in the example. Lines 74-76 include the no-FORGE_PACK condition. Lines 94-98 state the default manifest exception before the schema. F9 concerns new details in the stage 1 tree, not the earlier stage ambiguity.",
+    "F6 resolved: docs/pack-layout.md:357-388 states the pack column in position four, separate avatar catalogs and ratings files, source_pack_counts and the distinction from pack_files. The fields match spec.md:414-435,514-540.",
+    "F7 resolved: docs/pack-layout.md:161-176 states the output overrides, same-pack wear and avatar-base lookup, watch folder and repository-relative reference rule. These match spec.md:279-282,368-387.",
+    "F8 resolved: tests/pack.test.ts:485-537 requires a nonempty diagnostic and final period for PACK-12, PACK-13 and PACK-14. PACK-14 retains both id assertions.",
+    "The exact unknown, invalid, reserved and missing-manifest texts in docs/pack-layout.md:211-217 match spec.md:329-337 and tests/pack.test.ts:165-172,388-483. The id-equals-asset case uses the same unknown pack text. The three reserved ids match in all three sources.",
+    "docs/pack-layout.md:133-147 and spec.md:196-212 agree on precedence and empty value rules. PACK-05 and PACK-06 at tests/pack.test.ts:345-386 verify the same behavior. PACK-17c at lines 626-638 verifies CLI precedence.",
+    "docs/pack-layout.md:219-220 matches the relative asset folder and sorted known names in spec.md:259-262 and tests/pack.test.ts:543-558,777-813. PACK-16b matches the present asset name text in src/pipeline.ts:37-38.",
+    "The two JSON objects at docs/pack-layout.md:270-299 match all nine keys and values in spec.md:299-313 and tests/pack.test.ts:107-129. The default manifestFile is JSON null, not a string. Both isDefault values are booleans. All path separators and relative paths agree.",
+    "PACK-17a to c at tests/pack.test.ts:603-638 check the JSON values, exit 0 and the final newline. PACK-17d/e at lines 640-654 check the exact error texts, exit 1 and empty stdout. doc lines 248-254 also require no Vite server or build slot.",
+    "spec.md:456-466 and docs/pack-layout.md:319-327 agree on stderr refusal text and exit 2 for avatar-pack.ts, avatar-price.ts and rpg-skin.ts. The Red file does not test these future guards; test-strategy.md:423 assigns them to Phase 2.",
+    "The default parity requirement is unchanged at spec.md:567 and docs/pack-layout.md:74-76. PACK-19a/b characterize the default error texts. The later rogue baseline and compare tasks provide the runtime check.",
+    "The Red result log at measure/runs/riven_pack_layout_20261009/mid-red-p1-r2-08249207.log:17-25,53-58 records the expected failures and the two passing characterization rows. This review did not rerun tests.",
+    "git rev-parse HEAD returned f026a198d7f45a294030c6a0a32fc990b1dd3e89 at entry and at the final check. The scoped working-tree status and the diff since this SHA were empty."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final check)",
+    "git log --format='%H %s' 08249207..f026a198; git diff --name-status 08249207 f026a198",
+    "git diff 08249207 f026a198 -- tests/pack.test.ts measure/tracks/riven_pack_layout_20261009/spec.md measure/tracks/riven_pack_layout_20261009/test-strategy.md",
+    "git diff --name-only 0d2026f9 f026a198 -- src scripts forge packs measure/tools measure/scope-map.tsv tsconfig.json (empty)",
+    "git log --oneline f026a198..HEAD; git diff --name-status f026a198..HEAD -- docs/pack-layout.md tests/pack.test.ts measure/tracks/riven_pack_layout_20261009 (empty)",
+    "git status --short -- docs/pack-layout.md tests/pack.test.ts measure/tracks/riven_pack_layout_20261009 (empty)",
+    "Read the revised document, the remediation diff, the Red result log and the Green result log. No tests, builds or browser runs."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-f026a198.json", "measure/runs/riven_pack_layout_20261009/review-c-f026a198.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "docs/pack-layout.md:193-338 now defines the CLI and tool contracts; three minor documentation gaps remain."},
+    {"axis": "test_meaning", "score": 4, "evidence": "PACK-16 and PACK-17 now assert exact CLI error responses and parsed JSON values, while Phase 2 retains the tool guard checks."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff for src, scripts, forge, packs, measure/tools, measure/scope-map.tsv and tsconfig.json is empty."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The remediation diff at 9a3120c6 and b391f0a5 and the Red log at lines 17-25 give evidence for each resolved finding."}
+  ]
+}
