@@ -9,7 +9,7 @@ This plan owns execution status.
 
 ## Phase 1: Contract
 
-- [x] Task: Record the pack contract in `docs/pack-layout.md`. Make these edits: state the source pack term and the three other pack meanings; state the five-key manifest schema and the built-in default record; state the resolution order `--pack`, `FORGE_PACK`, default; state the output path rule; change the layout tree parts line to `assets/parts/` per pack; state the shared part import forms from FR-4 of `spec.md`. Commit `20e6bf4ae9e075328682cc63292e3c5938433def`. Fix commit `b391f0a5c6912ba457df2b6a4b4dce2d7b8eaa44`.
+- [x] Task: Record the pack contract in `docs/pack-layout.md`. Make these edits: state the source pack term and the three other pack meanings; state the five-key manifest schema and the built-in default record; state the resolution order `--pack`, `FORGE_PACK`, default; state the output path rule; change the layout tree parts line to `assets/parts/` per pack; state the shared part import forms from FR-4 of `spec.md`. Commit `20e6bf4ae9e075328682cc63292e3c5938433def`. Fix commit `b391f0a5c6912ba457df2b6a4b4dce2d7b8eaa44`. Wording fix 3a69d150.
   - Evidence: commit `20e6bf4ae9e075328682cc63292e3c5938433def` for `docs/pack-layout.md` and `measure/tracks/riven_pack_layout_20261009/spec.md`.
   - Evidence: the file holds the five new sections `Source pack terms`, `Manifest schema`, `Pack resolution`, `Output paths`, and `Parts and imports`.
   - Evidence: every value in the new sections comes from `spec.md`. The file adds no design decision.
@@ -21,6 +21,7 @@ This plan owns execution status.
   - Evidence: round 3 commands after the fix commit: PROD-1 printed no path, exit 0; `./measure/generate.sh` exit 0; `./measure/doctor.sh --structural-only` exit 0; `node measure/tools/generate.mjs --check` exit 0.
   - Evidence: F19: FR-2 of `spec.md` names the reserved ids `packs`, `preview`, and `review`. The PACK-09 line of this plan names the same three ids.
   - Evidence: F18: FR-6 of `spec.md` states fourteen tools and the `forge check` command.
+  - Evidence: round 4 wording fix `3a69d150cf5c0ebedf40db50cd692a2b8fc7f0e7` for `docs/pack-layout.md` (tools intro and exit-code wording, stage 1 tree, definition error examples). DOC-01 to DOC-08 exit 0 with no MISSING or FAIL line; PROD-1 exit 0, no path; `./measure/generate.sh` exit 0; `./measure/doctor.sh --structural-only` exit 0; `node measure/tools/generate.mjs --check` exit 0.
 - [x] Task: Write the Red tests in the new file `tests/pack.test.ts`. The file imports `src/pack.ts` and `src/pipeline.ts`. The file uses a temporary fixture root for resolver cases. The file spawns `./forge` for CLI cases. The cases are: Commit 7d2f246a.
   - PACK-01: the default resolver returns the root paths and `manifestFile` null.
   - PACK-02: a fixture Riven pack returns the `packs/riven-lands/` paths.

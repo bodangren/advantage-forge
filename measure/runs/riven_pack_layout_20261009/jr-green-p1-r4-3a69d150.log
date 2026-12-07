@@ -1,0 +1,22 @@
+Green round 4, Phase 1: Contract, track riven_pack_layout_20261009. Document wording only.
+phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+wording fix commit: 3a69d150cf5c0ebedf40db50cd692a2b8fc7f0e7 (docs/pack-layout.md only)
+
+Findings:
+- review-a F11 / review-c F11: the Tools intro says the table lists fourteen tools and forge check (eight in scope, six out of scope); exit-code wording limited to in-scope tools; mesh-same exit 1 covers DIFF and a pack-paths failure.
+- review-c F9: stage 1 tree adds assets/parts/ and avatar-catalog.tsv; fit.md is a stub.
+- review-c F10: definition error texts added (default and Riven example), equal to tests/pack.test.ts lines 791 and 826.
+- review-a F3, F4, F5, F6, F10 and the review-c test findings concern tests; Red owns them. Not edited.
+
+Checks: DOC-01..DOC-08 exit 0, no MISSING or FAIL; PROD-1 exit 0, no path; generate.sh 0; doctor --structural-only 0; generate.mjs --check 0.
+No test, test-strategy.md, or spec.md edit.
+
+MEASURE_AGENT_RESULT
+status: pass
+phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
+fix_commit: 3a69d150cf5c0ebedf40db50cd692a2b8fc7f0e7
+tasks_done: Phase 1 task 1 [x] (3a69d150)
+tasks_deferred: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
