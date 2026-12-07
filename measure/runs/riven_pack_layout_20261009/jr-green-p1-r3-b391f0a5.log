@@ -21,6 +21,6 @@ phase_base_sha: 0d2026f982bdaa833e863ba160773eb32378fb1a
 fix_commit: b391f0a5c6912ba457df2b6a4b4dce2d7b8eaa44
 tasks_done: Phase 1 task 1 [x] (b391f0a5)
 tasks_deferred: none
-dispositions: none routed
+dispositions: none
 END_MEASURE_AGENT_RESULT
 RESULT: PASS
