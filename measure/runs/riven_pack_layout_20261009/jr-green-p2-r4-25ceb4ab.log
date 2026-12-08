@@ -1,0 +1,69 @@
+Green round 4, Phase 2: Implement, track riven_pack_layout_20261009. One narrow extra round past the limit (orchestrator decision 2026-12-08).
+Route: claude-agent/sonnet (Green, run_id 9262). Red model: opencode/tinsel-alpha-free. No coder was spawned.
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 8282da5d9420ba294deb5f1c99d0d67355eaec03
+Input: review-b-8282da5d.json (F1 Blocker, F9 Major; both are a tool that overwrites a path it did not create). Review A and Review C passed round 3.
+Fix commit: 25ceb4ab (src/cli/forge.ts, scripts/character-review.mjs, scripts/asset-preview.mjs, docs/pack-layout.md). The closing commit holds plan.md (task 10 markers, the round 4 evidence, and the Phase 3 note), this log, and the six review artifacts of 8282da5d.
+No test file was edited. SHA-256: tests/pack.test.ts 94a86029...bedb, measure/tests/measure-tools.node.mjs 092eba51...f127 (unchanged).
+
+Fix: every write destination calls assertContainedPath (src/cli/forge.ts) or the local equivalent (the two .mjs page tools) immediately before the write. An existing link at the file path or at a folder below the root gives "output folder is a link: <path>" (a non-folder gives "output path is not a folder: <path>") and nothing is written. A normal path behaves as before.
+
+Write sites guarded (grep for writeFile, copyFile, rename, createWriteStream, mkdir, rm in the three files; after the change `grep -nE "writeFileSync\(|mkdirSync\(|rmSync\(" src/cli/forge.ts` prints only the three helper bodies; the page tools have no copyFile or createWriteStream):
+  src/cli/forge.ts (root = pack.outDir unless named):
+    1. the output folder of the run (mkdir)
+    2. <name>.glb (write)
+    3. stats.json (write)
+    4. textures/ (delete, create), baseColor.png, normal.png, orm.png, tint-mask.png, baseColor.<preset>.png (writes)
+    5. flat pass: the flat folder (create) and <view>.png (writes); removeFlatFolder keeps its own guard from round 3
+    6. views pass: views/ (delete, create), <view>.png (writes), render.png or render.<preset>.png (write)
+    7. cutout (root = the explicit --out folder): <out>/<outName>/ (create), <stem>.png (writes), manifest.json (write)
+    8. sprites (root = the explicit --into folder, or pack.outDir): the clip folder (delete) or the direction files, sheet, preview (deletes), the folder (create), <dir>.png frames, sheet.png, preview.png, <clip>.gif, metrics.json (writes)
+    9. animate: anim/ (create), <clip>.png strip, <clip>.gif (writes)
+   10. inspect: inspect.md, inspect.json (writes)
+  scripts/character-review.mjs (local guardWrite, root out/<pack>/ or out/): the page folder (mkdir), data.js.tmp (write), data.js (rename target), index.html (write; the folder is created twice, once per path)
+  scripts/asset-preview.mjs (local guardWrite, root out/): the page folder (mkdir, twice), data.js (write), index.html (write)
+
+Proof, on a temp copy under /tmp/opencode (script /tmp/opencode/r4proof.sh, run with unset DISPLAY). Controls first (normal runs write): build, render, inspect, sprites, cutout (--out folder), animate (rogue, clip idle), character-review --pack riven-lands, asset-preview --pack riven-lands: each exit 0 and the output file exists. Then, for each case, a link put at the output path, expected "exit=1 refused=1" and the target unchanged:
+  build_stats_link:  ln -s sentinel out/riven-lands/pack-smoke/stats.json;  ./forge build pack-smoke --pack riven-lands --fast  -> refused, sentinel text KEEP
+  build_glb_link:    link at out/riven-lands/pack-smoke/pack-smoke.glb;  same command
+  render_sheet_link: link at out/riven-lands/pack-smoke/render.png;  ./forge render pack-smoke --pack riven-lands --fast
+  render_views_dir_link: out/riven-lands/pack-smoke/views as a link to a folder with keep.txt;  same render -> the folder still holds keep.txt only
+  inspect_md_link:   link at out/riven-lands/pack-smoke/inspect.md;  ./forge inspect pack-smoke --pack riven-lands --fast
+  sprites_dir_link:  out/riven-lands/pack-smoke/sprites as a link to a folder;  ./forge sprites pack-smoke --pack riven-lands --fast -> the folder still holds keep.txt only (the first run of this case wrote through the link; fixed, see below)
+  cutout_dir_link:   <out>/pack-smoke as a link to a folder;  ./forge cutout pack-smoke --pack riven-lands --fast --out <out>
+  animate_dir_link:  out/rogue/anim as a link to a folder;  ./forge animate rogue --fast --clip idle
+  character_review_data_link, character_review_index_link, character_review_dir_link:  links at out/riven-lands/review/data.js, index.html, and the review folder;  node scripts/character-review.mjs --pack riven-lands
+  asset_preview_data_link, asset_preview_index_link_default, asset_preview_dir_link:  links at out/preview/data.js, index.html (default pack run), and the out/preview folder;  node scripts/asset-preview.mjs [--pack riven-lands]
+All 14 link cases printed exit=1 refused=1 with the target unchanged. The temp copy was removed afterward.
+
+Gap found by the proof and fixed before the commit: the first sprites run used the folder out/<asset>/sprites as the guard root, and the root may be a link, so a linked sprites/ was written through. The guard root is now the explicit --into folder or pack.outDir, so sprites/ itself is checked.
+
+Gate results:
+  GREEN_TEST_COMMAND (through heavy-run): exit 0; Test Files 1 passed (1); Tests 61 passed (61); tests 16, pass 16, fail 0, skipped 0, todo 0; vitest_exit=0 measure_exit=0
+  typecheck: tsc_errors_before=53 tsc_errors_after=53 tsc_owned_errors=0 tsc_new_lines=0 by file and by file and code (tsc_exit=2 both runs, TD-35)
+  F5: control_exit=0 server_started=1; BAD, nope, packs server_started=0; stderr texts exact; list_exit=1 list_phase_lines=1 list_stdout_lines=1; broken exit=1 server_started=0; probe_out_new_files=0
+  MUT-1, MUT-2, MUT-3: control survived=1; mutated killed_assertion=1 killed_import=0 killed_other=0; exit 0
+  DOC-01 to DOC-08: no MISSING or FAIL line; order_ok=1; tree_parts_lines=3; doc_missing_paths=0
+  ./measure/generate.sh, ./measure/doctor.sh --structural-only, node measure/tools/generate.mjs --check: run in the closing command (exit codes in the final reply)
+  PROJECT_TESTS: not run (order); the round 2 result stands: owned_failures=0 foreign_failures=114.
+
+Notes:
+  - Other write sites outside the three files (scripts/part-check.mjs baseline copy, scripts/review-cards.py card output, scripts/record-reviews.py, scripts/set-review.mjs) were not changed in this round; part-check, set-review, and record-reviews already carry their own path checks from rounds 2 and 3.
+  - The plan gets one Note line under the Phase 3 heading for the Review C round 3 Nits F14 to F16, as ordered.
+
+MEASURE_AGENT_RESULT
+status: complete
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 8282da5d9420ba294deb5f1c99d0d67355eaec03
+fix_commits: 25ceb4ab
+tasks_done: Phase 2 task 10 [x] Round 4 25ceb4ab
+tasks_deferred: none
+findings_fixed: B-F1, B-F9
+green_test_command: vitest_exit=0 measure_exit=0; 61 passed; node 16 pass 0 fail
+typecheck: tsc_owned_errors=0 tsc_new_lines=0
+project_tests: not run; round 2 owned_failures=0 foreign_failures=114
+tests_sha256: unchanged
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

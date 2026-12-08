@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "8282da5d9420ba294deb5f1c99d0d67355eaec03",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "8282da5d9420ba294deb5f1c99d0d67355eaec03",
+  "audited_head_sha": "8282da5d9420ba294deb5f1c99d0d67355eaec03",
+  "current_head_sha": "8282da5d9420ba294deb5f1c99d0d67355eaec03",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD exactly matched 8282da5d9420ba294deb5f1c99d0d67355eaec03 at entry and final check. The post-entry diff and scoped working-tree status were empty.",
+  "applicability_evidence": [
+    "test-strategy.md:327-341 requires Review C of the CLI and tool contracts in Phase 2.",
+    "The phase diff implements the resolver, loader, CLI and eleven scripts. The round 3 diff changes the resolver, CLI, eight pack tools and the two contract documents."
+  ],
+  "status": "pass",
+  "summary": "F8-F13 are resolved in the original cases. The ownership correction and the diagnostic corrections match the observed evidence. Three new document-only nits remain for debt under the late-finding stop rule. No delivered wrong result is established by these new findings.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F14 [Nit] review-c: docs/pack-layout.md:394-399 and spec.md:521-529 do not name the new mesh ownership refusal. scripts/mesh-same.mjs:156-157,194-195 gives exit 2 with `mesh-same: <path> exists already; remove it by hand, the tool removes only what it creates`. The tool also leaves the conflicting path in place. The new refusal is useful and correct. Record this refusal in the Tools contract during the next permitted document update. Late finding: tech debt, because no wrong delivered result is shown.",
+    "F15 [Nit] review-c: The threat model at docs/pack-layout.md:218-232 and spec.md:608 states that a tool deletes only paths it created in the same run. The flat-pass contract at docs/pack-layout.md:175-180 and spec.md:381-388 expressly permits replacement of an existing flat folder. scripts/part-check.mjs:121-125 likewise replaces an existing saved baseline as the save command requires. Clarify that the ownership rule concerns unrequested deletion and temporary paths, not an explicitly authorized replacement. Late finding: tech debt, because the document is overbroad and the intended output replacement remains correct.",
+    "F16 [Nit] review-c: docs/pack-layout.md:182-186 and spec.md:391-397 say the non-default output-folder guard runs on every command. src/cli/forge.ts:201-209,241 returns from list and pack-paths before that guard. Those two commands intentionally read the pack without a build. Qualify the text to apply to asset commands. Late finding: tech debt, because the existing read-only behavior is correct."
+  ],
+  "evidence": [
+    "F8 resolved: scripts/mesh-same.mjs:154-159 refuses an existing output folder. Lines 176-182 register a source or part only after its exclusive write succeeds. Lines 194-199 clean up the owned paths only. Green round 3 log:17 records preservation of existing default and Riven temporary sources and an existing output folder, plus a successful control with no temporary source left.",
+    "F9 resolved: scripts/mesh-same.mjs:65,97 and the other seven tool wrappers forward one `--pack=<id>` argument. All nine read-only refusal probes, for the CLI and eight tools, returned exactly `Unknown source pack '-not-a-pack'. Known packs: chibi-quest, riven-lands.` with exit 1. The earlier ambiguous-option diagnostic is gone.",
+    "F10 resolved: src/pack.ts:89-101,193-202 uses packIdProblem for both validation and known-pack listing. The 64-character limit now applies to both. Green log:20 records the removal of the overlength folder from the known-pack list. The ordinary unknown-pack list remains unchanged.",
+    "F11 resolved: src/pack.ts:310-311,376-388 checks the pack folder and manifest link status before the existence/type decision. assertContainedPath at lines 141-181 checks each existing component with lstat. The exact link text agrees with docs/pack-layout.md:260 and spec.md:226. Green log:21 records the dangling folder, manifest and review link refusals.",
+    "F12 resolved: src/pack.ts:214-227 limits the detail to 200 characters, inclusive of the ` (truncated)` suffix and exclusive of the final period. docs/pack-layout.md:110-115 and spec.md:127-135 define the same boundary. Green log:22 records a detail of length 200 with the suffix.",
+    "F13 resolved: docs/pack-layout.md:175-186 and spec.md:381-397 now record the complete output path check, the link and non-folder error texts, and the intended linked default out-root refusal. src/cli/forge.ts:241,834-849 produces the two texts and the final catch supplies exit 1. Green log:14,35-36 records the stricter refusal. F16 concerns only the new description of the read-only commands.",
+    "The mesh ownership refusal at scripts/mesh-same.mjs:157,195 is a typed exit-2 failure. The outer catch prints the message and uses the attached exit status. The Green log:17 records the retained file and folder contents. F14 concerns missing document text, not the implementation.",
+    "src/pack.ts:258-295 uses one descriptor and reads at most the manifest limit plus one byte. The regular-file and size problem strings remain unchanged. Green log:18 records both refusal forms.",
+    "The threat model is explicit about the local checkout and excludes races by a hostile concurrent process. The guard and cleanup correspond to that scope for the routed fixes. The blanket document statement conflicts with explicitly authorized replacements (F15).",
+    "The default and Riven JSON outputs retain all nine keys and values. The overlength id probe returns exit 1 and the documented length error. The empty positional probe retains exit 1 and the exact refusal.",
+    "Green log:26-32 records passing targeted tests, no owned type errors, and the mutation checks. The full suite was not rerun by Green in round 3. No tests or builds were run by this reviewer.",
+    "The late-finding stop rule applies in this round. F14-F16 concern only documentation and do not demonstrate a wrong delivered product result. Route them to debt rather than another Green round."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git log --format='%h %s' 7730b517..8282da5d; git diff --name-status 7730b517 8282da5d; git diff --name-status 8282da5d HEAD (empty); scoped git status --short (empty)",
+    "git diff 7730b517 8282da5d -- src/pack.ts src/cli/forge.ts scripts/mesh-same.mjs docs/pack-layout.md measure/tracks/riven_pack_layout_20261009/spec.md",
+    "git diff 7730b517 8282da5d -- scripts/asset-preview.mjs scripts/character-review.mjs scripts/commit-review-entry.mjs scripts/part-check.mjs scripts/record-reviews.py scripts/review-cards.py scripts/set-review.mjs",
+    "./forge pack-paths --pack=-not-a-pack; node scripts/mesh-same.mjs pack-smoke --pack=-not-a-pack --rev nonexistent-rev; node scripts/part-check.mjs compare review-c-no-baseline --pack=-not-a-pack; python3 scripts/review-cards.py out/review-cards pack-smoke --pack=-not-a-pack; python3 scripts/record-reviews.py nonexistent.json --pack=-not-a-pack; node scripts/set-review.mjs pack-smoke nonexistent.json --pack=-not-a-pack; node scripts/commit-review-entry.mjs pack-smoke --pack=-not-a-pack; node scripts/character-review.mjs --pack=-not-a-pack; node scripts/asset-preview.mjs --pack=-not-a-pack (nine identical resolver refusals, exit 1)",
+    "./forge pack-paths; ./forge pack-paths --pack riven-lands (both correct JSON); ./forge pack-paths --pack abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklm (exit 1, length error); ./forge pack-paths '' (exit 1, positional refusal)",
+    "Read the amended contract documents and Green round 3 log. No tests, builds, renders, Vite, browser runs or fixture writes."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-8282da5d.json", "measure/runs/riven_pack_layout_20261009/review-c-8282da5d.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "scripts/mesh-same.mjs:154-199 corrects the ownership defect, and all nine option refusal probes passed."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Green round 3 log:13-23 records specific proof inputs for F8-F13, but the adversarial regression pass remains separate."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact remediation diff changes the assigned pack code and contract documents only, in addition to the review records and plan."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The scoped diff, direct refusal results and Green proof records support every routed finding disposition."}
+  ]
+}
