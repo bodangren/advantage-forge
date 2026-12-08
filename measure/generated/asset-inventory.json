@@ -22104,6 +22104,10 @@
       "source_present": true
     },
     {
+      "source_path": "src/games/typing-duel/view2d/projection.gen.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/games/typing-duel/view2d/scene2d.ts",
       "source_present": true
     },
