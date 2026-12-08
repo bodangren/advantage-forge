@@ -47,3 +47,17 @@ notes: script error of this role: the T9 script committed although the structura
 foreign dirty files left alone: Typing Duel plan.md and test-strategy.md, scripts/cover-headroom*.mjs, bench, docs mockups, runs of other tracks.
 status.md counts the uncommitted Typing Duel plan (9/18); the Typing Duel role refreshes that row on its next generate.
 not run: mutation sweep (orchestrator decision), real-tree variant of T3.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 3: Verify and close
+commits: 9c5c357f (PG-0 type fix); 5bc927a1 (rename track plan); 21258e67 (documentation Nits); d225ba19 (TD-83); 267927b4 (three documents); 0ac5e543 (generated facts and T9 plan); plan evidence 80c2b05a 9f756ea6 4d89bacf 8421856f 5278741c 2fe429e9 71eaf22b 032e086c 41fa4311; log a450b26a
+tests_run: rc1 compare PASS 17/17 meshes; TARGET 86 passed (2 files) and node 16 pass 0 fail; PROJECT_TESTS exit 0, 4459 passed, 29 skipped, owned_failures=0, excluded_files=25; TM-01 to TM-08, PACK-E10, PACK-E12, CHK-1 all expected lines, ISO-1 real tree unchanged; tsc_errors_before=56 tsc_errors_after=53 tsc_owned_errors=0 tsc_new_lines=0; NIT, TD-1, DOC-10 to DOC-12, DOC-09, P3-FROZEN frozen_changed=0, generate_exit=0 checks_exit=0
+files_changed: tests/pack-adversarial.test.ts; docs/pack-layout.md; measure/tracks/riven_pack_layout_20261009/spec.md; measure/tracks/riven_pack_layout_20261009/plan.md; measure/tracks/repo_rename_advantage_forge_20261002/plan.md; measure/tech-debt.md; measure/riven-lands-roadmap.md; AGENTS.md; measure/generated/status.md; removed untracked assets/_flat-render-r2c-2505691.ts
+plan_updates: Phase 3 tasks 1 to 9 are [x] with SHA and evidence; the [b] deletion line stays [b] deferred:deletion
+known_failures: none in the role scope; foreign groups excluded from PROJECT_TESTS with owners (tests/preset-colour.test.ts, tests/games/magic-defense/views-*.test.ts); TD-35 keeps tsc_exit=2
+handoff: Closeout belongs to the closeout role. The full doctor exits 1 with the one error "plan.md: in_progress track has no unchecked task" until metadata.json status and the measure/tracks.md line are set. A trial on a partial temp copy with status completed showed two more errors: "tracks.md: registry status differs from metadata" and "completed track depends on unfinished repo_rename_advantage_forge_20261002" (the shelved rename track keeps its task 3 open), so the closeout role decides that dependency. The orchestrator opens the Google Task (LK-2: exact title, body, and PM note are in the plan evidence of the link evidence task) and writes its id into the [b] line. The Typing Duel plan lines without a SHA belong to game_typing_duel_20261009 and were not touched.
+dispositions: none
+END_MEASURE_AGENT_RESULT
