@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "b7a888df79d6afd9676fd7bd2f99e08ff309b180",
+  "audited_head_sha": "b7a888df79d6afd9676fd7bd2f99e08ff309b180",
+  "status": "fail",
+  "summary": "The targeted tests pass, and F5 and F6 have sufficient evidence. Two product defects and one missing phase gate prevent acceptance.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: src/cli/forge.ts:185,199 checks the truth value of the first asset positional instead of the number of positionals. Both ./forge pack-paths '' and ./forge pack-paths '' extra exit 0 and print JSON. FR-2 requires exit 1, exact stderr, and empty stdout for any extra positional. PACK-17d tests only a nonempty asset name. Check the positional count and add the two cases.",
+    "F2 [Blocker] review-a: scripts/asset-preview.mjs:134-155,168-182 still reads Chibi Quest production status and fallback ratings from bench/sonnet/state.tsv for a non-default pack. That file has a farmhouse row with accepted status and rating 7.5. A same-name Riven asset with no review receives that status and rating. FR-4 deliberately permits identical names, and FR-5 and FR-6 require separate review data. Restrict the legacy production state to the default pack and test two same-name assets with distinct ratings."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-a: scripts/mesh-same.mjs:27-29 accepts only the first spaced --pack token and silently ignores --pack=<id>. This differs from the other Node tools and can select the default pack instead. FR-6 specifies the spaced form, so this does not block that contract. Reject an unsupported option form or parse it consistently.",
+    "F4 [Nit] review-a: test-strategy.md:28,293-294 states that only the CLI calls the three loader exports. vite.config.ts:4,50,57,60-61 also uses them. The optional arguments preserve those callers. Record that integration boundary before acceptance."
+  ],
+  "evidence": [
+    "Entry git rev-parse HEAD returned b7a888df79d6afd9676fd7bd2f99e08ff309b180. This is the observed role base and supplied audit SHA. The exact diff is afa3691fbf277f931f6a559900c149c9a76997a3..b7a888df79d6afd9676fd7bd2f99e08ff309b180.",
+    "The scoped diff contains the planned production paths, plan records, Green log and generated status. The other changes in the range belong to game_typing_duel_20261009. Later HEAD 66033804 has two more commits of that track. A scoped git diff against the audited HEAD returned no path.",
+    "The independent heavy-run command completed. Vitest reported 1 test file passed and 61 tests passed. The Node runner reported 16 tests, 16 pass, 0 fail, 0 cancelled, 0 skipped and 0 todo. Both output summaries agree with plan.md:114 and the Green log:29.",
+    "sha256sum tests/pack.test.ts returned 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb. sha256sum measure/tests/measure-tools.node.mjs returned 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127. Both match the frozen records. Git diff for both tests is empty.",
+    "F5 accepted: src/cli/forge.ts:193 resolves before list at 195, assetPath at 210, and createServer at 234. The phase-base diff has no resolver. Green log:34-37 and plan.md:119-122 record the control and probes. The raw /tmp/opencode/riven-p2-f5-control.out contains server and pipeline lines. BAD, nope, packs, broken and list probe files contain only the cli start line. Their stderr files contain the required messages. F5-c records exit 1 and no new output files.",
+    "F6 accepted: the raw Red JSON reports 61 total, 2 passed, 59 failed and 0 pending. The raw Green JSON reports 61 total, 61 passed, 0 failed and 0 pending. Green log:30 records the title match, 51 import-to-pass, 8 assertion-to-pass and 2 retained passes. The Red-against-Red control fails with 59 unflipped rows. The flip script requires all counts and the same titles.",
+    "The six raw /tmp/opencode/riven-p2-MUT-{1,2,3}-{ctl,mut}.json files corroborate the mutation records. Each control has one passing test and 60 filtered tests. Each mutation has one failing test and an AssertionError diagnostic, not an import error. The three controls and kills agree with plan.md:116-118 and Green log:31-33.",
+    "src/pack.ts:12-54 has the specified five-key strict Zod schema, built-in record, reserved set and 11-field result. Lines 143-182 check the id before the pack folder or manifest and implement requested string, nonempty environment, then default precedence. The default branch reads no manifest. PACK-01 to PACK-15 and PACK-20 pass.",
+    "The old findRoot logic and removeFlatFolder body match their moved versions. src/cli/forge.ts:232,362,453,722-723 uses the selected pack for output check, output directory, flat deletion and watch folder. Explicit out and into logic is unchanged. Each wear and avatar-base lookup passes the pack. No new stateful flow has parallel flags; the existing watch implementation is unchanged apart from its selected folder.",
+    "The live pack-paths calls returned the documented nine-key JSON for both packs. FORGE_PACK=riven-lands with --pack chibi-quest returned the default JSON. The Riven list printed pack-smoke only, the default list printed 1027 names, and the environment-only list printed pack-smoke. The nonempty extra positional control exited 1 with the prescribed message.",
+    "The Riven manifest, part keep files, review file, avatar header, fit stub and reference README are in the scoped diff. The smoke source at packs/riven-lands/assets/pack-smoke.ts:9-15 builds the specified box. Its stats file records one body, 28 triangles, a 0.4 m cube with minimum Y 0, zero bones and no animations. Green log and plan record the render; the review did not rebuild it.",
+    "The scope map diff adds the fourth column to 956 rows and the header. common.mjs:257-281,327-350 and 496-559 handles the five-column rows and per-pack inventory. doctor.mjs:212-248 matches by kind, source id and pack, and checks default coverage separately. MT-04c rejects absent manifests, and MT-04d rejects missing default coverage. The generated inventory:19960-19983 records Chibi Quest 1027 assets and 130 scenes, and Riven 1 asset, 0 scenes and an empty family map.",
+    "Git diff for measure/generate.sh, measure/tools/generate.mjs, and the three out-of-scope check scripts returned no path. Initial doctor and freshness checks reported only a stale generated status file during concurrent Typing Duel plan edits. Both checks returned exit 0 after the other track regenerated its status. No scoped file changed.",
+    "All eight in-scope tools call forge pack-paths with argument arrays and inherit the environment. Each passes the spaced --pack option only when requested. The three avatar tools refuse --pack or --pack= before work with stderr and exit 2. Green log:47-48 records the execution results. The review did not execute write-producing tools.",
+    "The raw TSC files contain 53 error lines before and after. The after file contains no owned-path error line. This agrees with the documented debt rule in test-strategy.md:408-421. The review did not rerun the compiler.",
+    "The persisted graph query returned no such table: nodes. It cannot prove callers. Read-only git grep confirmed CLI and Vite callers and the two scope map readers. The Vite calls still pass the same arguments. No graph utility defect was established: no-report-warranted.",
+    "There is no new marker-consistency or deliverable-presence gate in the changed code. The new doctor coverage and manifest-presence tests contain negative fixtures. The F5 and F6 controls and labeled counts provide non-vacuous checks. No current-phase test success claim contradicts the targeted runner output. The plan explicitly reports the missing aggregate gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only afa3691f..b7a888df; git log --oneline afa3691f..b7a888df",
+    "git diff afa3691f..b7a888df -- src/pack.ts src/pipeline.ts src/cli/forge.ts tsconfig.json scripts measure/tools/common.mjs measure/tools/doctor.mjs",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; node --test measure/tests/measure-tools.node.mjs' (61 and 16 passed)",
+    "./forge pack-paths; ./forge pack-paths --pack riven-lands; ./forge list --pack riven-lands; ./forge list | wc -l",
+    "./forge pack-paths ''; ./forge pack-paths '' extra; ./forge pack-paths extra (exit 0, 0, 1 respectively)",
+    "FORGE_PACK=riven-lands ./forge pack-paths --pack chibi-quest; FORGE_PACK=riven-lands ./forge list (both exit 0)",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (initial shared status stale; both exit 0 on repeat)",
+    "repo-graph callers measure/graph.db listAssets; repo-graph callers measure/graph.db assetPath; repo-graph callers measure/graph.db checkDefinition; repo-graph deps measure/graph.db src/pipeline.ts --downstream (no such table: nodes)",
+    "git grep -n -E 'listAssets\\(|assetPath\\(|checkDefinition\\(' b7a888df -- src vite.config.ts",
+    "rg on the raw F5 probe output, F6 JSON, mutation controls, and typecheck files under /tmp/opencode/",
+    "git log --oneline b7a888df..HEAD; git diff --name-only b7a888df -- <owned paths> (empty)"
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-a-b7a888df.json", "measure/runs/riven_pack_layout_20261009/review-a-b7a888df.log"],
+  "test_strategy_violations": [
+    "The Phase 2 closeout gate in test-strategy.md:99,310-314 requires PROJECT_TESTS with labeled owned and foreign failures. Plan.md:128 and Green log:50 explicitly state it did not run. Obtain this evidence or record an approved gate deferral before phase acceptance. The review brief does not permit the full suite."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (duel pick review-a --not-family tinsel --not-family claude, run_id 9276, no duel; Red tinsel (Phase 1 tests), Green Claude Sonnet).",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The pack paths and schema pass, but src/cli/forge.ts:199 and scripts/asset-preview.mjs:169 violate edge contracts."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All 77 targeted tests pass and three sentinels fail by assertion, but PACK-17d omits the empty positional and the tools lack a same-name rating case."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact scoped phase diff changes the planned implementation and evidence paths only."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The raw targeted, F5 and mutation logs corroborate the plan, but plan.md:128 records the missing aggregate suite."}
+  ]
+}

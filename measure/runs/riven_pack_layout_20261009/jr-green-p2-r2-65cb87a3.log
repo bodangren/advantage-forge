@@ -1,0 +1,61 @@
+Green round 2, Phase 2: Implement, track riven_pack_layout_20261009.
+Route: claude-agent/sonnet (Green, run_id 9262). Red model: opencode/tinsel-alpha-free. No coder was spawned.
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 98f60eb34905a95b4cac18c4927bb793cd9ea24b
+Input: the three failed reviews of b7a888df (review-a, review-b, review-c) and the orchestrator triage of 2026-12-08.
+Fix commits: 2dd39fd7 (src/pack.ts, src/cli/forge.ts, scripts/part-check.mjs, scripts/mesh-same.mjs, scripts/asset-preview.mjs, scripts/review-cards.py, scripts/avatar-pack.ts, scripts/rpg-skin.ts), 3189f25c (docs/pack-layout.md, spec.md, measure/tech-debt.md). The closing commit holds plan.md, this log, measure/generated/status.md, and the six review artifacts.
+No test file was edited. SHA-256: tests/pack.test.ts 94a86029...bedb, measure/tests/measure-tools.node.mjs 092eba51...f127 (unchanged).
+
+Findings, fix, and one proof input for each (for the adversarial regression tests). Run from the repository root; "temp copy" means a copy of the tree under /tmp/opencode (the script /tmp/opencode/r2proof.sh ran every case):
+  A-F1 / C-F1  CLI counts positionals.            ./forge pack-paths ''   and   ./forge pack-paths '' extra   -> stderr "pack-paths takes no asset name.", exit 1, empty stdout
+  A-F2 / C-F3  asset-preview default-only data.   temp copy with packs/riven-lands/assets/farmhouse.ts, out/riven-lands/farmhouse/render.png and out/farmhouse/render.png: node scripts/asset-preview.mjs --pack riven-lands -> farmhouse score=null status=null; node scripts/asset-preview.mjs -> score=7.5 status=accepted (read out/preview/data.js)
+  A-F3 / C-F2  mesh-same uses parseArgs.          node scripts/mesh-same.mjs pack-smoke --pack=riven-lands -> SAME exit 0;  --pack nope --pack riven-lands -> last wins, exit 0;  --pack=not-a-pack -> "Unknown source pack", exit 1;  --pack --rev HEAD -> usage, exit 2
+  B-F1         flat delete chain.                 temp copy, ln -s /tmp/x out/riven-lands; ./forge render pack-smoke --pack riven-lands --fast --bg none --flat -> "output folder is a link: out/riven-lands", exit 1, target kept;  printf x > out/riven-lands/pack-smoke/flat -> "output path is not a folder: ...", exit 1;  removeFlatFolder on a flat FILE, a folder not named flat, or a linked output root -> kept
+  B-F2         links stay inside.                 temp copy: packs/riven-lands/reviews.json as a link to a file outside -> ./forge pack-paths --pack riven-lands exit 1 "Source pack 'riven-lands' has a link that leaves its folder: packs/riven-lands/reviews.json."; node scripts/set-review.mjs pack-smoke e.json --pack riven-lands exit 1 and the outside file is unchanged; the same for pack.json as a link and for packs/riven-lands as a link
+  B-F3 / B-F5  bounded input and fixed texts.     ./forge pack-paths --pack $(printf 'a%.0s' $(seq 1 100)) -> "...use at most 64 characters." exit 1;  a 70000-byte pack.json -> "the file is larger than 65536 bytes";  a pack.json folder or FIFO -> "the file is not a regular file" (no hang);  a manifest with an extra key SECRETKEY-NAME and value SECRETVALUE -> message without either word;  a control character in a value -> no ESC in the output
+  B-F4         asset name rule in the tools.      node scripts/part-check.mjs save '../x'   (also 'a/b', '..')  and  node scripts/mesh-same.mjs '../x' -> "Invalid asset name ...", exit 2, no folder created
+  B-F6         FORGE_PACK refusal.                FORGE_PACK=riven-lands node --import tsx scripts/avatar-pack.ts --report  and  ... scripts/rpg-skin.ts --check -> "scripts/<tool>.ts: FORGE_PACK other than chibi-quest is not supported in stage 1", exit 2;  FORGE_PACK=chibi-quest passes the guard
+  C-F4         recovery hints keep the pack.      FORGE_PACK=riven-lands node scripts/part-check.mjs compare nope-asset --pack chibi-quest -> hint "...save nope-asset --pack chibi-quest..."; FORGE_PACK=riven-lands without the option -> "--pack riven-lands"
+  C-F5         docs only.                         docs/pack-layout.md and spec.md FR-6 name the three refusal forms (unknown option --pack / missing texture / no such source)
+  C-F6         mesh-same exit meanings.           node scripts/mesh-same.mjs pack-smoke --pack riven-lands --rev nonexistent-rev -> "cannot read ... at nonexistent-rev", exit 2 (header comment and doc updated)
+  C-F7         HELP line.                         ./forge --help | grep -F -- --pack -> names out/<id>/<asset>/; help_added=2 help_removed=0
+  B-F7         debt, no fix.                      measure/tech-debt.md row TD-83 (record-reviews.py has no lock; base afa3691f has none)
+  A-F4         note only.                         plan evidence line (vite.config.ts also calls the three loader exports)
+
+Limits chosen (written in docs/pack-layout.md and spec.md): pack id 64 characters; pack.json 65536 bytes and a regular file; schema error text 200 characters, fixed sentences, no key name or value of the file.
+
+Gate results:
+  GREEN_TEST_COMMAND: exit 0; Tests 61 passed (61); tests 16, pass 16, fail 0, skipped 0, todo 0; vitest_exit=0 measure_exit=0
+  typecheck: tsc_errors_before=53 tsc_errors_after=53 tsc_owned_errors=0 tsc_new_lines=0 by file and by file and code (tsc_exit=2 both runs, foreign TD-35)
+  F5: control_exit=0 server_started=1; BAD, nope, packs exit=1 server_started=0 pipeline_loaded=0; stderr texts exact; broken exit=1 server_started=0; probe_out_new_files=0
+  MUT-1, MUT-2, MUT-3: control survived=1; mutated killed_assertion=1 killed_import=0 killed_other=0; exit 0
+  PROJECT_TESTS: numTotalTests=4673 passed=4528 failed=114 pending=31; failing_files=22; owned_failures=0; foreign_failures=114 (preset-colour 1, owner science p3 variants; render-options 10 rows in 4 files, owner test_drift_master_20261130, caused by DISPLAY=:0 and passing with unset DISPLAY; magic-defense views 103 rows in 17 files, owner game_magic_defense_rebuild_20261029, not rerun)
+  DOC-01 to DOC-08: no MISSING or FAIL line; order_ok=1; tree_parts_lines=3; doc_missing_paths=0. PROD-1 at the Phase 1 checkpoint: no path.
+  ./measure/generate.sh, ./measure/doctor.sh --structural-only, node measure/tools/generate.mjs --check: run in the closing command (exit codes in the final reply).
+  rff_diff_lines=7 (the ordered tightening of removeFlatFolder; was 0). frozen_changed=1 (docs/pack-layout.md, changed by the round 2 order).
+
+Deviations and notes:
+  - The first PROJECT_TESTS attempt waited 40 minutes for a heavy slot (load hold) and was stopped with no output; the second attempt ran 89 minutes.
+  - checkOutputFolder now runs on every command for a non-default pack and for --flat on the default pack; a linked output root of the default pack now ends a --flat run with an error (it deleted through the link before).
+  - scripts/commit-review-entry.mjs, part-check, and mesh-same keep their exit codes; mesh-same read failures now exit 2.
+  - Phase 3 note kept from round 1: TM-07 needs a pack-smoke entry in packs/riven-lands/reviews.json while it runs.
+  - Open question for the orchestrator (default: none needed): the guard message at the end of the turn names a Typing Duel task without a commit SHA; that is not this track and was not touched.
+
+MEASURE_AGENT_RESULT
+status: complete
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 98f60eb34905a95b4cac18c4927bb793cd9ea24b
+fix_commits: 2dd39fd7 (code), 3189f25c (documents)
+tasks_done: Phase 2 task 10 [x] Round 2 2dd39fd7
+tasks_deferred: none
+findings_fixed: A-F1, A-F2, A-F3, B-F1, B-F2, B-F3, B-F4, B-F5, B-F6, C-F1, C-F2, C-F3, C-F4, C-F5, C-F6, C-F7
+findings_debt: B-F7 (TD-83)
+findings_noted: A-F4
+green_test_command: vitest_exit=0 measure_exit=0; 61 passed; node 16 pass 0 fail
+typecheck: tsc_owned_errors=0 tsc_new_lines=0
+project_tests: owned_failures=0 foreign_failures=114 (22 files, owners named)
+tests_sha256: unchanged
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

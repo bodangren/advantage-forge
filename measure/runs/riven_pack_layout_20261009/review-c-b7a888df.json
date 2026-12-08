@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "b7a888df79d6afd9676fd7bd2f99e08ff309b180",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "b7a888df79d6afd9676fd7bd2f99e08ff309b180",
+  "audited_head_sha": "b7a888df79d6afd9676fd7bd2f99e08ff309b180",
+  "current_head_sha": "66033804543d25ebde35f79d90d69b365a15f4b2",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD exactly matched the requested SHA at entry. Only Typing Duel commits 83c912ec and 66033804 followed it. The scoped HEAD remains current. The post-entry diff contains no pack code, document, or test.",
+  "applicability_evidence": [
+    "test-strategy.md:327-341 explicitly requires Review C of option forms, error texts, exit codes, HELP, JSON and tool usage in Phase 2.",
+    "The exact phase diff changes src/cli/forge.ts, src/pack.ts, src/pipeline.ts, the eight pack tools and the three avatar guards. The document, spec and tests retain the accepted contract.",
+    "The phase diff leaves scripts/proportion-check.mjs, scripts/preset-colour-check.mjs and scripts/typecheck-asset.mjs unchanged."
+  ],
+  "status": "fail",
+  "summary": "The CLI resolves both packs correctly in normal use. All eight tools forward the documented unknown-pack error. Three avatar guards give the correct refusal. Three contract defects remain: empty positionals, mesh option parsing and cross-pack preview data.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: src/cli/forge.ts:185,198-201 rejects an asset positional only if its string value is truthy. `./forge pack-paths ''` prints the default JSON and exits 0. docs/pack-layout.md:256-260 and spec.md:284-297 require exit 1, the exact `pack-paths takes no asset name.` message and no JSON for every extra positional. Check the positional count, not the value.",
+    "F2 [Blocker] review-c: scripts/mesh-same.mjs:24-51 reads the first literal `--pack` token and ignores the equals form. The refusal probe `node scripts/mesh-same.mjs pack-smoke --pack=not-a-pack --part not-a-part` names the default parts folder and exits 2 instead of resolving or refusing the supplied pack. A doubled option also selects the first value, unlike the CLI. A following option in place of an id produces exit 1 instead of the tool usage exit 2. The tool can compare the wrong pack. Use an explicit option parser that handles or refuses all these forms before any source read or build.",
+    "F3 [Blocker] review-c: scripts/asset-preview.mjs:102-112,134-183 reads the selected pack reviews but falls back to the shared Chibi Quest bench state and mockups by asset name. For example, bench/sonnet/state.tsv:2 gives farmhouse an accepted rating of 7.5. A Riven farmhouse with no own review would display that score and status. docs/pack-layout.md:17-24,320-324,374-375 assigns pack-specific review and mockup data, and shared asset names are intentional. Limit the legacy fallback to the default pack. Use own-pack references for non-default assets."
+  ],
+  "nonblocking_findings": [
+    "F4 [Nit] review-c: Comprehension gap: scripts/part-check.mjs:64,92-95 drops the explicit default pack from recovery commands. If `FORGE_PACK=riven-lands` stays set, the hint for `--pack chibi-quest` saves a Riven baseline instead. scripts/review-cards.py:142 omits the resolved pack from hints when the pack comes from the environment. An inline environment override then disappears from the recovery command. Preserve the effective pack in recovery commands without changing the normal default text.",
+    "F5 [Nit] review-c: docs/pack-layout.md:336 and spec.md:469-472 say an unknown `--pack` token fails as an unknown asset in all three out-of-scope checks. scripts/proportion-check.mjs:1078-1090 instead refuses it as an unknown option; scripts/typecheck-asset.mjs:16-21 reports a missing source. The unchanged tools correctly remain out of scope. Clarify their existing refusal forms during the next allowed document update.",
+    "F6 [Nit] review-c: scripts/mesh-same.mjs:59-60,96,110-111 has uncaught source and output read failures. These can exit 1 without DIFF or a pack-paths failure. docs/pack-layout.md:343-345 assigns exit 1 only those two meanings. The header comment at scripts/mesh-same.mjs:9 also omits the pack-paths case. Align the exit meanings and the comment, including revision and source-read failure paths.",
+    "F7 [Nit] review-c: Comprehension gap: src/cli/forge.ts HELP retains root-only examples for `--flat`, `--into`, `--wear`, `--reduced`, `--capped` and `--tucked`. The added pack line does not explain how the output root changes. The exact two-line addition satisfies HELP-1, but a non-default user can look in the wrong folder. Clarify the non-default output root in the added line."
+  ],
+  "evidence": [
+    "src/pack.ts:69-74,88-98,143-183 matches the pack id rules, ordering, precedence and folder errors. src/pipeline.ts:14-55 uses the new asset folder and preserves default error text.",
+    "The actual `./forge pack-paths` and `./forge pack-paths --pack riven-lands` outputs match all nine keys, values and types in docs/pack-layout.md:264-305. Both environment selection and explicit override give the expected object.",
+    "`./forge list --pack riven-lands` prints pack-smoke. The default list contains rogue and not pack-smoke. The environment-only Riven list contains pack-smoke and not rogue.",
+    "The normal unknown id, BAD id, reserved packs id and empty id cases give the stipulated messages and exit 1. A nonempty extra positional gives exit 1 with the exact contract text. The empty extra positional instead gives JSON and exit 0 (F1).",
+    "All eight documented tool forms with `--pack nope` give the exact unknown-pack message and exit 1. The subprocess paths use argument arrays and inherit the environment. The three avatar refusal commands give the exact one-line text and exit 2.",
+    "The tool target paths match docs/pack-layout.md:317-325 in the code for part baselines, temporary mesh builds, card input and output, review writes, review staging, character review page and preview page. F3 concerns additional data that the preview uses outside these paths.",
+    "`node scripts/mesh-same.mjs pack-smoke --pack riven-lands --part assets/parts/example.ts` refuses the shared part with exit 2 and names packs/riven-lands/assets/parts/. The code returns exit 0 for SAME, exit 1 for DIFF and pack-paths failure, and exit 2 for explicit build failure.",
+    "F2 refusal probes show that the equals form is ignored, the first doubled value wins, and an omitted value before --rev returns a resolver parse error with exit 1.",
+    "F4 read-only probe `FORGE_PACK=riven-lands node scripts/part-check.mjs compare review-c-no-baseline --pack chibi-quest` prints a recovery command with no pack flag. It exits 1. The resolver itself selected the explicit default.",
+    "The malformed-manifest diagnostic is acceptable: src/pack.ts:100-135 gives the required path, a useful syntax diagnostic, optional line and column, and the final period. The contract does not require raw parser text. Green log line 36 records its real error output. No new malformed manifest was created in this review.",
+    "The no-name commit-review-entry change is documented by the required `<name>...` form and usage exit 2 in docs/pack-layout.md:310-322 and spec.md:443-453. The old code staged a serialized HEAD version even with no names. The new usage probe exits 2 before Git operations. No separate migration note is necessary for this invalid call.",
+    "The debug exception is explicit in test-strategy.md:355,473. `FORGE_DEBUG=1 ./forge pack-paths` prints a cli start line, then the JSON, and exits 0. The tool code exits 1 on invalid JSON and prints the raw stdout as agreed. This is not a finding.",
+    "The shared out/preview page is an explicit stage 1 choice in docs/pack-layout.md:324. A concurrent watcher can replace it. The character review page retains the specified pack folder. TM-07 needs the existing review entry before Phase 3 restores the Riven file, as Green log line 55 explains.",
+    "Green log lines 20-48 record the planned tests, exact error probes, mutation results, HELP-1 and avatar refusals. PACK-17d in tests/pack.test.ts:640-646 covers a normal extra positional but not the empty positional. Phase 3 tool success cases remain unrun by this reviewer.",
+    "HEAD matched the audit SHA at entry. The final read-only diff to 66033804 contains only Typing Duel code and records. The scoped working-tree status contains no change to the audited files."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final), git log --format='%H %s' b7a888df..HEAD, git diff --name-status b7a888df HEAD",
+    "git diff --name-status afa3691fbf277f931f6a559900c149c9a76997a3 b7a888df79d6afd9676fd7bd2f99e08ff309b180; git diff on the CLI, loader and eleven scripts",
+    "git diff --name-only afa3691f b7a888df -- docs/pack-layout.md measure/tracks/riven_pack_layout_20261009/spec.md measure/tracks/riven_pack_layout_20261009/test-strategy.md tests/pack.test.ts measure/tests/measure-tools.node.mjs scripts/proportion-check.mjs scripts/preset-colour-check.mjs scripts/typecheck-asset.mjs (empty)",
+    "./forge --help; ./forge pack-paths; ./forge pack-paths --pack riven-lands; FORGE_PACK=riven-lands ./forge pack-paths; FORGE_PACK=riven-lands ./forge pack-paths --pack chibi-quest",
+    "./forge list --pack riven-lands; ./forge list | rg -x 'rogue|pack-smoke'; FORGE_PACK=riven-lands ./forge list | rg -x 'rogue|pack-smoke'",
+    "./forge pack-paths nope (exit 1); ./forge pack-paths '' (unexpected exit 0); ./forge pack-paths --pack BAD; ./forge pack-paths --pack nope; ./forge pack-paths --pack packs; ./forge pack-paths --pack ''; ./forge pack-paths --pack (all exit 1); ./forge pack-paths --pack=riven-lands (exit 0)",
+    "FORGE_DEBUG=1 ./forge pack-paths (exit 0; accepted phase line before JSON)",
+    "Ran the eight in-scope tool forms with --pack nope and valid required positionals (eight exact errors, exit 1); node scripts/commit-review-entry.mjs (usage, exit 2)",
+    "node --import tsx scripts/avatar-pack.ts --pack riven-lands; node --import tsx scripts/avatar-price.ts --pack riven-lands; node --import tsx scripts/rpg-skin.ts --pack riven-lands (each exact refusal, exit 2)",
+    "node scripts/mesh-same.mjs pack-smoke --pack riven-lands --part assets/parts/example.ts (exit 2); node scripts/mesh-same.mjs pack-smoke --pack nope --pack riven-lands (exit 1); node scripts/mesh-same.mjs pack-smoke --pack=not-a-pack --part not-a-part (default parts refusal, exit 2); node scripts/mesh-same.mjs pack-smoke --pack --rev HEAD (exit 1)",
+    "FORGE_PACK=riven-lands node scripts/part-check.mjs compare review-c-no-baseline --pack chibi-quest (read-only refusal, exit 1)",
+    "Read the spec, document, strategy, CLI, scripts, relevant tests, bench state and Green log. No tests, builds, renders, Vite or browser runs."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-b7a888df.json", "measure/runs/riven_pack_layout_20261009/review-c-b7a888df.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F1: pack-paths returns a success object for an extra empty positional.", "F2: mesh-same can ignore or misinterpret the pack option and return the wrong usage status."],
+  "prod_wiring_violations": ["F3: the asset preview can show another pack's ratings and status."],
+  "route_parity_violations": ["F2: mesh-same option parsing differs from the CLI and the other seven pack tools."],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The main JSON commands pass, but the empty positional probe and mesh refusal probes fail the contract."},
+    {"axis": "test_meaning", "score": 3, "evidence": "PACK-17d tests an extra positional, but does not cover the empty positional that gives success."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The scoped phase diff changes the prescribed CLI, loader and eleven tools, and leaves the accepted documents and tests unchanged."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The live command results and scripts/asset-preview.mjs:134-183 support all three blockers."}
+  ]
+}
