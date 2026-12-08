@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: provisional
+baseline_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+role_base_sha: d9ef927cd0affbc95c8036f8eea488d6b41d625b
+resulting_head: 8557c90452a45d73d62a794eb52c06e6535d5db0
+red_kind: gap_closing
+commits:
+  - 8557c90452a45d73d62a794eb52c06e6535d5db0 test(typing-duel): stop the solve loops at the captured item (track_id: game_typing_duel_20261009)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 0
+  summary: Test Files  4 passed (4); Tests  30 passed (30)
+files:
+  - tests/games/typing-duel/rules.test.ts (sha256 09252034857f9b69035b02f1c19f9fec612d657c0c0da1840b1796fde5982065)
+  - tests/games/typing-duel/input.test.ts (sha256 9cf91a7c33823dc2e588663757007189b5210ef4691f85dba23c429a3c6cff20)
+  - tests/games/typing-duel/replay.test.ts (sha256 00ad96745c81155493d2370dedb48178cc25fadc771abadcdfc8144e025a265f)
+remaining_failures: none
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: complete
+baseline_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+role_base_sha: d9ef927cd0affbc95c8036f8eea488d6b41d625b
+resulting_head: 56253a905fa61c799a144d9907012c0ff63e70d4
+red_kind: gap_closing
+commits:
+  - 8557c90452a45d73d62a794eb52c06e6535d5db0 test(typing-duel): stop the solve loops at the captured item (track_id: game_typing_duel_20261009)
+  - 56253a905fa61c799a144d9907012c0ff63e70d4 docs(measure): record the Typing Duel Phase 2 Red round 2 freeze (track_id: game_typing_duel_20261009)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 0
+  summary: Test Files  4 passed (4); Tests  30 passed (30)
+  project_checks: ./measure/generate.sh exit=0; ./measure/doctor.sh --structural-only exit=0; node measure/tools/generate.mjs --check exit=0
+gaps: six solve loops read the item at the current itemIndex, so each loop played past its item to the victory: rules.test.ts solveCurrent, rules.test.ts TD-R08 run A, rules.test.ts TD-R08 run B, input.test.ts solveByTaps, replay.test.ts TD-P01 fixed part, replay.test.ts TD-P02 traySequence. Covered rows: TD-R02, TD-R03, TD-R08, TD-R11, TD-I08, TD-P01, TD-P02.
+breakage_proof: the Green run measure/runs/game_typing_duel_20261009/jr-green-p2-a94a781d.log with the old loop conditions gives Tests 7 failed | 23 passed (30), failing TD-R02, TD-R03, TD-R08, TD-R11, TD-I08, TD-P01, TD-P02. The captured-index condition gives Tests 30 passed (30). The old condition is the neutralized-code run of the fix.
+files:
+  - tests/games/typing-duel/rules.test.ts (sha256 09252034857f9b69035b02f1c19f9fec612d657c0c0da1840b1796fde5982065, committed in 8557c904; 3 sites, 6 insertions and 3 deletions)
+  - tests/games/typing-duel/input.test.ts (sha256 9cf91a7c33823dc2e588663757007189b5210ef4691f85dba23c429a3c6cff20, committed in 8557c904; 1 site, 2 insertions and 1 deletion)
+  - tests/games/typing-duel/replay.test.ts (sha256 00ad96745c81155493d2370dedb48178cc25fadc771abadcdfc8144e025a265f, committed in 8557c904; 2 sites, 4 insertions and 2 deletions)
+  - measure/tracks/game_typing_duel_20261009/plan.md (committed in 56253a90)
+  - measure/runs/game_typing_duel_20261009/mid-red-p2-r2-56253a90.log (this file, not committed)
+remaining_failures: none
+dispositions: none
+notes:
+  - Each fixed loop captures startIndex before the loop. Each loop stops when itemIndex moves from startIndex or current becomes null.
+  - No row id changed. No assertion changed. No other line changed in the three test files.
+  - helpers.ts and bot.test.ts did not change. Their SHA-256 values stay c523f527567d33c8e2c3af4bd3429f4e4d7d2fa99eeff7ac36b7204db5969950 and c07ea7d5a18178c2e2ab42d88c8f1ab0d28635708b18a617f7c01eedb75f69b8.
+  - The Phase 2 Green task stays [~]. No other task marker changed. No production file changed. No push occurred.
+  - red_freeze_sha: 8557c90452a45d73d62a794eb52c06e6535d5db0 (round 2)
+handoff: Green reruns GREEN_CORE_COMMAND and GREEN_TEST_COMMAND. Green expects Tests 30 passed (30).
+END_MEASURE_AGENT_RESULT
