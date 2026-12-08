@@ -261,13 +261,18 @@ describe('TD-M05 registry entry and shared counts', () => {
 });
 
 describe('TD-R302 mode choice (A-F2, C-F2)', () => {
-  it('TD-R302 (A-F2, C-F2): the briefing offers keyboard and touch controls and the chosen mode reaches the sim before start in both views', async () => {
+  it('TD-R302 (A-F2, C-F2): the briefing offers keyboard and touch mode switches, keeps control hints, and resolves the initial mode before start', async () => {
     const catalog = await loadStrings();
-    const { briefing } = await loadBriefing();
     const i18n = createI18n([catalog as unknown as Catalog]).scope('typingDuel');
+    const index = await import('../../../src/games/typing-duel/index.js');
+    const switches = index.cartridge.modeSwitch?.(i18n);
+    expect(switches, 'the cartridge exposes mode switches in the briefing').toBeDefined();
+    expect(switches!.modes.map((choice) => choice.mode)).toEqual(['keyboard', 'touch']);
+    expect(switches!.modes.every((choice) => choice.label.trim().length > 0)).toBe(true);
+
+    const { briefing } = await loadBriefing();
     const b = briefing(i18n, FIXTURE) as { controls: readonly { mode: string }[] };
-    const modes = b.controls.map((c) => c.mode).sort();
-    expect(modes).toEqual(['keyboard', 'touch']);
+    expect(b.controls.map((control) => control.mode)).toEqual(['touch', 'pointer']);
 
     const driver = await loadDriver();
     expect(typeof driver.resolveInitialMode, 'the driver resolves the briefing choice to the initial mode').toBe('function');
