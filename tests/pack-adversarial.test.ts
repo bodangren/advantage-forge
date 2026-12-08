@@ -185,7 +185,7 @@ describe('pack integration boundaries', () => {
 
   it('ADV-10: all eight tools reject an invalid pack selection before work', () => {
     const invalid = 'Riven Lands';
-    const cases = [
+    const cases: [string, ...string[]][] = [
       [process.execPath, 'scripts/part-check.mjs', 'compare', ASSET],
       [process.execPath, 'scripts/mesh-same.mjs', ASSET],
       ['python3', 'scripts/review-cards.py', 'cards', ASSET],
@@ -280,7 +280,8 @@ describe('pack integration boundaries', () => {
   }, TIMEOUT);
 
   it('R2 B-F6: avatar-pack and rpg-skin refuse a non-default environment pack', () => {
-    for (const [script, arg] of [['scripts/avatar-pack.ts', '--report'], ['scripts/rpg-skin.ts', '--check']]) {
+    const guarded: [string, string][] = [['scripts/avatar-pack.ts', '--report'], ['scripts/rpg-skin.ts', '--check']];
+    for (const [script, arg] of guarded) {
       const result = run(process.execPath, ['--import', 'tsx', script, arg], { FORGE_PACK: PACK });
       refusal(result, `${script}: FORGE_PACK other than chibi-quest is not supported in stage 1`, 2);
     }
