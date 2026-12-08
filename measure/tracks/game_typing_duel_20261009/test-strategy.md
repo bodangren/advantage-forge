@@ -4,8 +4,10 @@ Track: `game_typing_duel_20261009`.
 
 - Part A (sections 1 to 15): P1, "Phase 1: Design, look pick, and notes". The phase passed acceptance
   at `563f4434`. Role base: `7bfbc71a` (the spec-review pass commit). Section 14 names the phase base point.
-- Part B (sections 16 to 30): P2, "Phase 2: Core, Red then Green". Role base: `f026a198`.
-  Section 29 names the phase base point of Phase 2.
+- Part B (sections 16 to 30): P2, "Phase 2: Core, Red then Green". The phase passed acceptance at
+  `98c8c78d`. Role base: `f026a198`. Section 29 names the phase base point of Phase 2.
+- Part C (sections 31 to 47): P3, "Phase 3: Views, manifest, and registry, Red then Green". Role base:
+  `98c8c78d`. Section 46 names the phase base point of Phase 3.
 
 ## 1. Inputs and facts
 
@@ -117,7 +119,7 @@ Both must exit 0. Falsifier: a non-zero exit of either command.
 | --- | --- | --- | --- |
 | P1 | Red does not apply. C1 to C6 run after the edits and each prints a labeled result. | C1 to C6 pass, `PROJECT_LINT` exits 0, `PROJECT_CHECKS` exits 0. | The plan quotes each command, its exit code, and its labeled count. The look pick or the Option A default is recorded. F18 to F22 are folded. `./measure/generate.sh` then `./measure/doctor.sh` exit 0. The phase base is captured (section 14). |
 | P2 | `RED_TEST_COMMAND` of section 17 exits non-zero. All 30 row ids fail one by one, and no file fails at collection. | Task 1: `GREEN_CORE_COMMAND` exits 0. Task 2: `GREEN_TEST_COMMAND` exits 0, and the type check has no error in an owned file (section 22). | The plan quotes exit codes, labeled counts, and failing row ids. `PROJECT_CHECKS` and `PROJECT_LINT` exit 0 after `./measure/generate.sh` (section 30). |
-| P3 (not in scope here) | The view suite exits non-zero on the TD-M, TD-D, TD-S, and TD-V rows. | The view suite exits 0, then the type check. | Frames and QC runs recorded in the plan. |
+| P3 | `RED_TEST_COMMAND` of section 33 exits non-zero. The 19 row ids of the TD-M, TD-D, TD-S, and TD-V rows fail one by one, and no file fails at collection. | Each Green task passes the gate of section 40. The last task passes `GREEN_TEST_COMMAND`, the neighbor command, and the typecheck rule. | The plan quotes exit codes, labeled counts, and the bounded live smoke of section 39. `PROJECT_TESTS` of section 40 gives `owned_failures=0`. |
 | P4 (not in scope here) | none | The targeted suite, `pnpm typecheck`, then the full suite through heavy-run. | Doctor exit 0, roadmap row, status lines. |
 
 ## 4. Per-task evidence
@@ -1108,3 +1110,721 @@ Carry to the Phase 3 strategy (items that no spec row covers today):
 - G3: the views remove the window `keydown` listener on destroy (I-1). No row covers it.
 - G4: the empty round has rows TD-D04 and TD-V04 (review-c F6). The Phase 3 plan holds the task line.
   Phase 2 pins the core side in TD-R10 and TD-R12d.
+
+# Part C: Phase 3, Views, manifest, and registry, Red then Green
+
+Phase 3 has these tasks in `plan.md`: three Red tasks and four Green tasks. Role base: `98c8c78d`.
+Phase 3 writes the manifest, the strings, the registry entry, the 3D view, the 2D view, the baked 2D
+background, and the QC player. The Phase 2 core stays unchanged.
+
+## 31. Phase 3 inputs and facts
+
+- Read: `measure/index.md`, `measure/workflow.md`, `measure/lessons-learned.md`, the spec, `plan.md`
+  (Phases 3 and 4), Part A and Part B, `docs/game-typing-duel.md`, and the Phase 2 core under
+  `src/games/typing-duel/`.
+- Read: the Magic Defense files `manifest.ts`, `index.ts`, `briefing.ts`, `strings.en.ts`,
+  `view/driver.ts`, `view/scene.ts`, `view/layout.ts`, and `view2d/turn-cover.ts`. Also the registry,
+  `model-pack.ts`, the tests of Magic Defense, and the shared host tests.
+- Fact: Phase 2 passed acceptance at `98c8c78d`
+  (`measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d-r4.json`). Its handoff says:
+  proceed to Phase 3, and preserve the empty-round carry and the accepted intermediate-test deviation.
+- Fact: the carried items are G1 to G3 of section 30 and review-c F6 (the empty round). Section 37 maps
+  each one to a row.
+- Fact: `src/host/registry.ts` holds `GAMES.length=29` and `GAME_STRINGS` of 29 catalogs. The last entry is
+  `storm-castle-tower`. The role loaded the registry to read these values on 2026-12-08.
+- Fact: Option B and the floor cover. The packs `dungeon-monsters`, `flight-land`, `folk`,
+  `missile-defense`, and `outdoor-props` exist. `forest-ground` is in `flight-land`. `outdoor-props`
+  holds `bush`, `oak-tree`, `pine-tree`, `fern`, `mushroom-cluster`, and `tall-grass`. The 11 models of
+  section 32 bind from those five packs: `unbound=0` and `budget_errors=0` (checked with
+  `unboundModelKeys` and `gameBudgetErrors` on 2026-12-08, `hero: false`).
+- Fact: the 2D pack `demo/public/assets/apk/primary-chibi-2d/v1/pack.json` holds 434 files. It holds a
+  `prop.*` still for each of the seven props of section 32 and every avatar and enemy clip of the spec
+  clip table. It holds no `background.typing-duel`. The 2D generator adds it.
+- Fact: Node limits. `import('phaser')` fails in Node with `window is not defined`. `import('three')` works.
+  The Magic Defense `view/scene.ts`, `view/driver.ts`, `view/layout.ts`, and `view2d/turn-cover.ts` all
+  import in Node. No `jsdom` or `happy-dom` exists in `node_modules`. So a Node row may import the
+  Typing Duel `manifest.ts`, `briefing.ts`, `strings.en.ts`, `view/scene.ts`, `view/driver.ts`,
+  `view/layout.ts`, and `view2d/turn-cover.ts`. A Node row never imports `index.ts`, `view/game.ts`,
+  `view/hud.ts`, `view2d/game.ts`, or `view2d/scene2d.ts`. Those files use the DOM or Phaser.
+- Fact: `vitest.config.ts` excludes `**/*.browser.test.ts`. `vitest.browser.config.ts` runs them. The
+  Magic Defense `views-*.test.ts` files launch Chromium with test timeouts of 120 to 240 s. Six of them
+  timed out under load on this machine (the orchestrator gate of 2026-12-08).
+- Fact: `/tmp` reached its per-user quota (EDQUOT). Every vitest and tsc command of this Part sets
+  `TMPDIR=/home/daniebo/.cache/tmp`.
+- Fact: shared tests that read every game. `tests/apk3d/audio-wiring.test.ts` (lines 197 and 254) and
+  `audio-wiring.adversarial.test.ts` (line 200) expect 29 hosts (`src/games/*/view2d/game.ts`). The
+  hero tests count the text `shownHero(` in each 2D view. `tests/apk3d/i18n.test.ts` scans every
+  `t('...')` key and every literal text assignment in `view/` files. `tests/apk3d/imports.test.ts` checks
+  every import against the rule table. At HEAD `98c8c78d` these 13 shared files pass: 278 tests
+  (`Tests  91 passed (91)` and `Tests  187 passed (187)` in two runs, 2026-12-08). Section 38 lists them.
+
+## 32. Decisions to honor
+
+| Decision | Rule in this strategy | Rows |
+| --- | --- | --- |
+| Look Option B forest (orchestrator 2026-12-07), with a forest-floor texture from existing assets (brief 2026-12-08) | The floor cover is three existing models of the `outdoor-props` pack: `fern`, `mushroom-cluster`, `tall-grass`. `MODELS_3D` (sorted, 11): `avatar-base`, `bush`, `fern`, `forest-ground`, `goblin-warrior`, `mushroom-cluster`, `oak-tree`, `pine-tree`, `skeleton`, `slime`, `tall-grass`. `PROPS_2D` (7): `bush`, `fern`, `forest-ground`, `mushroom-cluster`, `oak-tree`, `pine-tree`, `tall-grass`. `FILES_2D` has 29 files: 1 + 7 + 6 + 15. `packs`: `dungeon-monsters`, `flight-land`, `folk`, `missile-defense`, `outdoor-props`. | M01, M02, M03, S01, S02 |
+| The 390 CSS px tray rule (orchestrator 2026-12-07) | 40 px tiles, 6 px gaps, 14 px side padding, 8 tiles in a row, 15 tiles in 2 rows (8 and 7). A layout of 436 px or more keeps 44 px tiles with 8 px gaps. | V01, V02 |
+| The ground height is read from the ground bounding box at load | No constant holds a ground height. A look change changes no number. | S02 |
+| English only, Thai deferred (`[b] deferred:thai TD-THAI`) | No `strings.th.ts` exists. Every string comes from `strings.en.ts`. | M04 |
+| No audio and one fallback cue | `manifest.challenge` is absent. The item cue shows the text fields of the item only. | M01, D01 |
+| Phone check under the PM emulated-phone waiver of 2026-11-27 | The phone evidence is the touch-landscape and keyboard runs of `scripts/apk3d-shot.ts` in Phase 4. No real phone runs. Section 39 adds a bounded smoke in Phase 3. | section 39 |
+| An own scene and the student's avatar | No import of `shared/battle`. No hero stand-in. | S01 |
+
+Spec drift. The spec Scene table row B lists 8 models and gives 26 files (1 + 4 + 6 + 15). The floor
+cover raises the numbers to 11 models and 29 files. The lists of this section govern TD-M01 to TD-M03.
+The orchestrator syncs `spec.md` and `docs/game-typing-duel.md` (P10 in section 36).
+
+## 33. Commands, expected Red state, and the load rule
+
+`RED_TEST_COMMAND`:
+
+```bash
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+```
+
+`GREEN_TEST_COMMAND` is the same text. The filter `tests/games/typing-duel` selects the five Phase 2 files
+and the four new files. The three shared files are the files that the Red task edits.
+
+| Name | Command | Used at |
+| --- | --- | --- |
+| `NEIGHBOR3_COMMAND` | The `RED_TEST_COMMAND` text with the 13 files of section 38 in place of the four filters | Green exit |
+| `TYPECHECK_COMMAND` | `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env TMPDIR=/home/daniebo/.cache/tmp node node_modules/typescript/bin/tsc --noEmit --pretty false'` | Phase base, Green exit |
+| `PROJECT_TESTS3` | `env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts'` through heavy-run | Phase 3 closeout gate |
+| `SMOKE_COMMAND` | The heavy-run text with `env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp timeout -k 10 300 node --import tsx scripts/apk3d-shot.ts <layout> --game typing-duel [--2d] --first` | Green exit (section 39) |
+| `PROJECT_LINT`, `PROJECT_CHECKS` | The two commands of `measure/gates.json` | Phase 3 closeout |
+
+### Expected Red state
+
+Each of these must hold after the Red tasks. The orchestrator saves the output as `$LOG`.
+
+1. The exit code is non-zero.
+2. These 19 row ids appear in `FAIL` lines: `TD-M01` to `TD-M05`, `TD-D01` to `TD-D08`, `TD-S01` to
+   `TD-S02`, and `TD-V01` to `TD-V04`. Every test title starts with its row id.
+3. The log holds `Test Files  7 failed | 5 passed (12)`. The failing files are `manifest`, `driver`,
+   `scene`, and `views` under `tests/games/typing-duel/`, plus `pack-bindings`, `audio-wiring`, and
+   `audio-wiring.adversarial`. The five Phase 2 files pass.
+4. No collection error. The log holds no `Failed to resolve import` line and no `Tests  no tests` line.
+5. The failures in the three shared files are only the edited or added cases. Each such title holds
+   `typing-duel` or `TD-M05`.
+6. Each failing row reports a message of its own: `TD-MODULE-MISSING: <path>` for a missing module, or an
+   assertion text for a row that reads an existing module (for example the registry or the host count).
+
+```bash
+printf '%s\n' TD-M{01..05} TD-D{01..08} TD-S{01..02} TD-V{01..04} | sort > /tmp/opencode/td-p3-expected.txt
+grep -E '^ *FAIL ' "$LOG" | grep -oE 'TD-[MDSV][0-9]{2}' | sort -u > /tmp/opencode/td-p3-failing.txt
+comm -23 /tmp/opencode/td-p3-expected.txt /tmp/opencode/td-p3-failing.txt | sed 's/^/MISSING_FAILING_ROW: /'
+wc -l < /tmp/opencode/td-p3-failing.txt | sed 's/^/failing_row_ids=/'
+grep -E '^ *(Test Files|Tests) ' "$LOG"
+grep -c 'Failed to resolve import' "$LOG" | sed 's/^/resolve_errors=/'
+grep -E '^ *FAIL .*pack-bindings' "$LOG" | grep -vc 'typing-duel' | sed 's/^/foreign_pack_binding_failures=/'
+grep -c 'TD-MODULE-MISSING' "$LOG" | sed 's/^/module_missing_lines=/'
+sha256sum tests/games/typing-duel/{helpers,rules,input,replay,bot,adversarial}*.ts | cut -c1-12 | tr '\n' ' '
+```
+
+Expected output: no `MISSING_FAILING_ROW` line, `failing_row_ids=19`, `resolve_errors=0`,
+`foreign_pack_binding_failures=0`, `module_missing_lines` of 1 or more, and the labeled `Test Files` line
+above. The last command prints the first 12 hex digits of six Phase 2 digests. They must read
+`c523f5275671 0900989c1dd9 09c4cf215405 cbca082ae700 4bed5655932d c88f5a5e18fe` (the values of
+`plan.md` lines 57 to 58 and of the Phase 2 acceptance record). Phase 3 changes none of those six files.
+
+Falsifiers:
+
+- A `MISSING_FAILING_ROW` line means that the row passed in Red or does not exist (A4).
+- `resolve_errors` above 0 means a static import of a missing module hides rows. The `pack-bindings`
+  file then also fails on its old cases, which is `foreign_pack_binding_failures` above 0.
+- A Phase 2 digest that changed means that Red edited a frozen file.
+- If the log holds no test names, the orchestrator adds `--reporter=verbose` once and records it.
+
+### Load rule
+
+1. A new test file has no static value import from a Typing Duel module that does not exist yet. It may
+   use `import type { ... } from '...'` in the whole-statement form (`verbatimModuleSyntax` keeps
+   `import { type X }`; section 16).
+2. A new file `tests/games/typing-duel/view-helpers.ts` holds the loaders. A loader checks `existsSync` of
+   the module file, calls `expect.fail('TD-MODULE-MISSING: <path>')` when the file is missing, and then
+   runs `await import('<literal path>')`. Loaders exist for `manifest`, `briefing`, `strings`, `scene`,
+   `driver`, `layout`, and `turn-cover`. An AST scan reads a source file through the same guard.
+3. Red does not edit `helpers.ts`. The digest check above holds it fixed.
+4. `src/host/registry.ts` and `src/apk3d/contracts/model-pack.ts` exist, so a test may import them
+   statically. A missing entry then fails the row by assertion.
+5. The new `pack-bindings` case uses a literal model list and a guarded dynamic import of the manifest
+   inside the case. It adds no static import to the file, because one missing module would fail every
+   old case of that file.
+6. A row never imports `index.ts`, `view/game.ts`, `view/hud.ts`, `view2d/game.ts`, or
+   `view2d/scene2d.ts` (section 31, Node limits). It reads their text instead.
+
+## 34. Files and row count
+
+The Red tasks create these files and change nothing else outside the list:
+
+- `tests/games/typing-duel/view-helpers.ts`
+- `tests/games/typing-duel/manifest.test.ts`
+- `tests/games/typing-duel/driver.test.ts`
+- `tests/games/typing-duel/scene.test.ts`
+- `tests/games/typing-duel/views.test.ts`
+- `tests/apk3d/pack-bindings.test.ts` (one case)
+- `tests/apk3d/audio-wiring.test.ts` (the host count 29 to 30 in two places, with the two titles)
+- `tests/apk3d/audio-wiring.adversarial.test.ts` (the host count 29 to 30 in one place)
+
+The row count is `row_ids=19`: TD-M01 to TD-M05 (5), TD-D01 to TD-D08 (8), TD-S01 to TD-S02 (2), and
+TD-V01 to TD-V04 (4). The spec rows are 13. TD-D04 and TD-V04 come from the plan line of review-c F6. TD-D05 to
+TD-D08 come from the plan line of the carried items. A row may split into sub-rows `a`, `b`, and so on.
+The base id stays in each title. The two `audio-wiring` files are outside the spec Files list. P11 in
+section 36 records the default that allows the edit.
+
+## 35. Row map: Red rows, rules, assertions, and falsifiers
+
+Every test title starts with its row id. A row may split into sub-rows. The base id stays in each title.
+FIXTURE, seed 7, and keyboard mode apply unless a row says otherwise. The Phase 2 loaders `loadCore` and
+`loadBot` of `helpers.ts` may be used as they are. Mutation ids (`M101` and so on) refer to section 44:
+the named row must fail under that mutation. Names that the spec leaves open come from section 36.
+
+### `manifest.test.ts`
+
+- **TD-M01 Manifest fields.** Rules: FR-13, D5, D6, D7, the Manifest table, section 32.
+  - `manifest` matches the table. Identity: `id` `typing-duel`, `title` `Typing Duel`, `description`
+    `Type the saved word to strike the enemy with your avatar.`, `briefingKey` `typingDuel.briefing`.
+  - Runtime: `runtimeApiVersion` `CARTRIDGE_3D_RUNTIME_API_VERSION`, `renderers` `three` and `phaser`,
+    `inputMode` `practice`, `simulation` `turn`, `orientation` `any`, `capabilities` equal to
+    `APK3D_CAPABILITIES`, `device` `{}`.
+  - Content: `levels` `Pre-A1`, `A0`, `A0+`, `A1`. `needs` `{ vocabulary: 4 }` (sentence need 0). `budget`
+    `{ firstLoadBytes: 4_000_000, totalBytes: 6_000_000 }`. `manifest.challenge` is undefined.
+  - `MODELS_3D` sorted equals the 11 models of section 32. `PROPS_2D` equals the 7 props.
+    `AVATAR_CLIPS_2D` equals `attack`, `cast`, `cheer`, `hit`, `idle`, `walk`. `ENEMY_CLIPS_2D` equals
+    `attack`, `death`, `hit`, `idle`, `walk`.
+  - `manifest.requiredModelBindings` equals `MODELS_3D`. `manifest.requiredAssetBindings` equals
+    `FILES_2D`. The set `manifest.packs` equals the five packs of section 32.
+  - Fails when: M101, M102, M103.
+- **TD-M02 Model bindings and budget.** Rules: FR-13, D7.
+  - Read the five `pack.json` files as `manifest.test.ts` of Magic Defense does. `unboundModelKeys`
+    gives no key, and `editionModelIndex` finds a path for every model.
+  - `GAME_LOADS['typing-duel']` equals `{ models: [...MODELS_3D], hero: false }`, and its models hold
+    `avatar-base`. `gameBudgetErrors('typing-duel', load, packs)` is empty.
+  - Each `FLOOR_COVER` model is in `outdoor-props`. `forest-ground` is in `flight-land`.
+  - Fails when: M104, M105.
+- **TD-M03 Sprite files.** Rules: FR-12, FR-13, the Clips table.
+  - (a) `FILES_2D` has 29 files. They are `background.typing-duel`, `prop.<name>` for each of the 7
+    props, `avatar-base.<clip>` for 6 clips, and `<enemy>.<clip>` for `skeleton`, `goblin-warrior`,
+    and `slime` with 5 clips each. It holds no `background.magic-defense`.
+  - (b) Every id of `FILES_2D` except `background.typing-duel` is a key of `files` in the 2D pack
+    `pack.json`.
+  - (c) `background.typing-duel` is a key of `files` in that pack. This sub-row stays red until the 2D
+    bake of Green task 3 (section 40).
+  - Fails when: M106.
+- **TD-M04 Catalog and briefing.** Rules: FR-13, D6, D8, the strings section.
+  - (a) `strings.en.ts` default-exports `{ typingDuel }`. Its keys are exactly `title`, `pitch`,
+    `subtitle`, `briefing`, `hud`. `briefing` has `objective`, `instructions`, `controls`,
+    `learningPreview`, `tip`, `start`. `hud` has exactly these 16 keys: `place`, `progress`, `courage`,
+    `modeKeyboard`, `modeTouch`, `switchHint`, `wrong`, `combo`, `setback`, `backspace`, `mute`, `muted`,
+    `unmuted`, `story`, `rest`, `victory`. `rest` and `victory` each hold `title` and `text`.
+  - (b) `{name}` placeholders occur only in `progress` (`{current}`, `{total}`) and `courage`
+    (`{courage}`, `{max}`). Every `hud` key resolves.
+  - The briefing comes from `createI18n([strings]).scope('typingDuel')`. It has `title` `Typing Duel` and
+    `startPhase` `playing`. It has 3 instructions in the order `read`, `type`, `tiles`. Each one has a title
+    and a description that are not the key.
+  - It has 2 controls: `touch` (`Tap`, `Tap the letter tiles`) and `pointer` (`Keyboard`, `Type the letters`).
+  - (c) `src/games/typing-duel/strings.th.ts` does not exist (D8).
+  - Fails when: M107, M108, M109.
+- **TD-M05 Registry entry and shared counts.** Rules: FR-13, the Files section, section 38.
+  - (a) `GAMES` holds a `typing-duel` entry with icon `⌨️`, tint `['#38bdf8', '#1e3a5f']`, `titleKey`
+    `typingDuel.title`, `pitchKey` `typingDuel.pitch`, the manifest of `manifest.ts`, and a `load`
+    function. `playable(entry)` is true. `GAMES.length` is 30.
+  - (b) `GAME_STRINGS` holds a catalog with the key `typingDuel`, and `GAME_STRINGS.length` is 30.
+  - (c) The new case in `pack-bindings.test.ts` binds every `SCENE_MODELS` name from the manifest packs.
+    The model list inside the case is a literal of the 11 models.
+  - (d) The two edited `audio-wiring` files expect 30 hosts. The edited titles start with `TD-M05`.
+  - (e) Artifact scans: `index.ts` holds `turnCoverBelow: 380`; `registry.ts` imports
+    `../games/typing-duel/manifest.js` and loads `../games/typing-duel/index.js`.
+  - Fails when: M110, M111, M112.
+
+### `driver.test.ts`
+
+The driver tests use a recorder `Presentation`. The recorder keeps every call as a name and its
+arguments. A method that animates returns a promise that a test can hold. The sim comes from
+`createTypingDuel`. Section 36 P4 to P6 fix the names.
+
+- **TD-D01 Driver order and queue.** Rules: FR-3, FR-4, the event-order list.
+  - (a) `start()` calls `showItem` then `showTray`. The `showItem` arguments hold `w-brave`, `brave`, and
+    the translation of the word. They hold the definition when the word has one.
+  - (b) Typing `brave` calls `markLetter` for each of the first 4 letters. The fifth letter calls
+    `markLetter`, `wordDone`, `itemSolved`, `enemyDown`, `showItem`, `showTray` in that order. The
+    sentence word of `Pip is brave.` calls `markLetter`, `wordDone`, `showTray`. The check ignores the calls
+    `sfx` and `settle`.
+  - (c) The sfx names are a subset check: a right word plays `correct`, a defeated enemy plays `defeat`.
+  - (d) Queue. Hold the promise of `enemyDown`. Dispatch the last letter of the first item, then the 5
+    letters of the second item without waiting. Release the hold. No letter is dropped: the first
+    two items are solved with `attempts` 1, and the calls follow the command order.
+  - Fails when: M113, M114.
+- **TD-D02 Setback, rest, and combo.** Rules: FR-3, FR-8, D4.
+  - A wrong letter at distance 5 calls `attemptFailed`, then `showTray`. At distance 1 a wrong letter calls
+    `attemptFailed`, `setback`, `showTray`. The `setback` call holds the courage 4 and the reset
+    distance 6. A rest calls `attemptFailed`, `setback`, `restShow`, `showTray`. The same holds for a
+    wrong tile.
+  - A combo solve calls `itemSolved`, `combo`, `enemyDown` in that order, once. The items 1, 2, 4, and
+    5 of a first-try run call no `combo`. `sfx` holds `combo` once.
+  - Fails when: M115, M116.
+- **TD-D03 Completion once.** Rules: FR-10, D2.
+  - A bot run of FIXTURE through the player calls `victoryShow` once, then `complete` once. The
+    arguments are the `resultsOf` values: `correctAnswers` 5, `totalAttempts` 7, `score` 75, `xp` 3,
+    outcome `victory`, and evidence that the strict schema parses. `durationMs` is the difference of the
+    injected `now` values.
+  - After the victory, `finished` is true, and a further `dispatch` calls nothing and changes no state.
+    A player destroyed before the victory never calls `complete`.
+  - Fails when: M117.
+- **TD-D04 Empty round.** Rules: FR-1, the Round rules, review-c F6. Table: T02.
+  - Input `ABC`, `DEF`, `GHI`, `JKL` (four words, no typable letter). `start()` calls no `showItem`, no
+    `showTray`, and no `markLetter`. It calls `complete` once with `correctAnswers` 0, `totalAttempts` 0,
+    `accuracy` 0, `score` 0, outcome `victory`, and evidence with no item that the schema parses.
+    `finished` is true. A second `start()` calls `complete` no more.
+  - The input with no word and no sentence gives the same result.
+  - The test waits with its own clock: a `start()` that does not settle in 2000 ms fails the row with the
+    label `D04 hang`.
+  - Fails when: M118.
+- **TD-D05 Switch hint (G1).** Rules: FR-9, I-9, T07, T22, T31 (view half).
+  - A non-Latin key (U+0E01) through `pressKey` dispatches no command, changes no state, and calls the
+    hint seam with `true`. The row runs in three states: before `start()`, in a word, and after the
+    victory. A touch-mode sim keeps the touch mode.
+  - The next accepted key (a letter) calls the hint seam with `false` and dispatches the letter. A key of
+    class `ignore` (`Shift`, a `repeat` event) dispatches nothing and does not change the hint.
+  - Fails when: M119, M120.
+- **TD-D06 `setMode` before the key (G2).** Rules: FR-9, I-14.
+  - In a touch-mode sim, `pressKey({ key: 'b' })` sends exactly `setMode` (`keyboard`) and then `letter`
+    (`b`) to the sim, in that order. A spy on `sim.dispatch` records the order. `Backspace` sends
+    `setMode` (`keyboard`) and then `backspace`, also when the prefix is empty. The prefix and the used
+    tiles stay.
+  - In a keyboard-mode sim, `pressKey({ key: 'b' })` sends only `letter`. A non-Latin or an ignored key
+    in touch mode sends nothing and keeps the touch mode.
+  - Fails when: M121, M122.
+- **TD-D07 Listener removal (G3).** Rules: FR-6, I-1, I-2, I-4, I-5.
+  - `attachKeyboard(target, player)` adds one `keydown` listener to a fake target (an `EventTarget` with
+    counters). A `keydown` with `key` `b` calls `pressKey` once. The call holds `key` `b`, no `code`
+    property, and `targetEditable` false.
+  - The returned function removes the same function reference. After it, a `keydown` calls `pressKey`
+    no more. Added minus removed listeners is 0. A second call of it does not throw.
+  - An event whose target is `INPUT`, `TEXTAREA`, `SELECT`, or has `isContentEditable` true gives
+    `targetEditable` true. A `DIV` target and a null target give false.
+  - After `player.destroy()`, a late `pressKey` dispatches nothing.
+  - Artifact scan: `view/game.ts` and `view2d/game.ts` each call `attachKeyboard(` once, and neither
+    calls `addEventListener('keydown'` itself.
+  - Fails when: M123, M124.
+- **TD-D08 Vocabulary array guard.** Rules: the Views list, D1.
+  - `requirePracticeInput` throws for an array of words, `null`, `undefined`, a string, a number, and an
+    object with no `vocabulary` array. It returns the same object for a valid `PracticeInput` and for a
+    valid `StoryInput`.
+  - Artifact scan: both view files call `requirePracticeInput(` once.
+  - Fails when: M125.
+
+### `scene.test.ts`
+
+- **TD-S01 Scene models and architecture.** Rules: FR-12, D5, section 32.
+  - (a) `SCENE_MODELS` sorted equals `MODELS_3D` sorted and the literal 11 models. It names no model
+    outside the five packs. It holds every `FLOOR_COVER` model.
+  - (b) An AST scan of every `.ts` file under `src/games/typing-duel/view/` and `view2d/` finds: no import
+    specifier with `shared/battle` or `stage3d`; no identifier or text `shownHero`; no string literal
+    `knight`, `wizard`, or `cleric`; `view/driver.ts` imports no `three`, no `phaser`, and no `hud`;
+    both `game.ts` files import `createTypingDuel` from the core index and `TypingDuelPlayer` from the driver.
+  - Fails when: M129, or `SCENE_MODELS` differs from the manifest list.
+- **TD-S02 Enemy places, layout, and ground.** Rules: FR-12, the Scene section, F19.
+  - (a) With `groundY` 0.2: `enemyPlace(6)` is left of `enemyPlace(3)`, which is left of `enemyPlace(0)`.
+    `enemyPlace(0)` equals `avatarPlace(0.2)`. The x of `enemyPlace(d)` is `2.4 - d * 0.8`. The y is
+    `groundY` and the z is 0.8. The avatar place is `[2.4, 0.2, 0.8]`.
+  - (b) `SCENE_LAYOUT` holds `enemyStepM` 0.8, the camera position `[0, 1.4, 6.8]`, the target
+    `[0, 0.9, 0.4]`, and `fov` 38. `SCALES` holds `enemy` 1.3, `avatar` 1.1, and `ground` 2.2.
+    `groundSurfaceY(root)` reads the bounding box: a box mesh with a top at 0.1, scaled by 2.2, gives
+    0.22. Moving the object by 0.3 gives 0.52. Three stand-ins with the tops 0.0022, 0.0658, and 0.0858
+    (scale 2.2) give 0.00484, 0.14476, and 0.18876. An empty group gives 0, not `NaN` or `-Infinity`.
+  - (c) `floorCoverPlaces()` is deterministic (two calls are deep-equal). Each `FLOOR_COVER` model appears 3
+    times or more, and the whole list holds between 12 and 60 places. Every place is finite. No place
+    stands inside the duel lane: x from `enemyPlace(6).x - 0.6` to `avatarPlace().x + 0.6`, and z from 0.3
+    to 1.3.
+  - Fails when: M126, M127, M128.
+
+### `views.test.ts`
+
+- **TD-V01 Portrait tray.** Rules: FR-7, I-13, the 390 CSS px tray rule.
+  - (a) `tileTrayLayout(390, 844, 8)`: `tilePx` 40, `gapPx` 6, `paddingPx` 14, `perRow` 8, `rows` 1. The tray
+    width is 390 (8 times 40, plus 7 times 6, plus 2 times 14). The tray is inside the viewport.
+  - (b) With 15 tiles: `rows` 2 and `perRow` 8, so the rows hold 8 and 7 tiles.
+  - (c) The tray top is at 55 percent of the height or lower, and the bottom is inside the viewport.
+  - (d) Small phones. At widths 320 and 360 (heights 568 and 640): `tilePx` is 40 or more, the tray is inside
+    the viewport, and `perRow` is 8 or less. At width 414: `tilePx` 40, `gapPx` 6, `perRow` 8, and a
+    tray width of 390, centered.
+  - (e) Wide. At width 600 (height 900): `tilePx` 44 and `gapPx` 8.
+  - Fails when: M130, M131.
+- **TD-V02 Landscape tray.** Rules: FR-7, I-13, the Phone layout section.
+  - `tileTrayLayout(844, 390, n)` for n of 8 and 15: `tilePx` 44 and `gapPx` 8. The three rectangles
+    `panel`, `scene`, and `tray` are inside the viewport and do not overlap each other. The tray is below the
+    scene. The scene height is 40 percent of the viewport height or more.
+  - Fails when: M132.
+- **TD-V03 Turn cover line.** Rules: FR-13, D7, the Manifest section.
+  - `TURN_COVER_BELOW_CSS_PX` is 380. `nextTurnCover` shows the cover for 844 x 379 and 568 x 320. It hides
+    the cover for 844 x 380, 390 x 844, 320 x 379 (portrait), and 380 x 380.
+  - Scan: the number 380 appears as a literal only in `layout.ts` and `index.ts`. `view2d/turn-cover.ts`
+    imports the constant.
+  - Fails when: M133, M112.
+- **TD-V04 2D parity for the empty round.** Rules: review-c F6, FR-12.
+  - Artifact scan of `view/game.ts` and `view2d/game.ts`: each creates `TypingDuelPlayer`, passes one
+    `complete` option, and holds no own completion path. Neither file calls `resultsOf`, and neither
+    reads `phase === 'victory'`. TD-D04 proves the shared path.
+  - Fails when: M134.
+
+## 36. Pinned defaults for points that the spec leaves open
+
+Red pins each default. The orchestrator can reverse a default. A reversal changes this table and the
+named rows in one commit.
+
+| Id | Open point | Pinned default | Rows |
+| --- | --- | --- | --- |
+| P1 | The key handler | `TypingDuelPlayer.pressKey(event: KeyEventLike): Promise<void>` classifies the key, sends `setMode` first when `modeAfterKey` changes the mode, then sends the command. A non-Latin class sends nothing and calls the hint seam | D05, D06 |
+| P2 | The hint seam | `PlayerOptions.hint?: (visible: boolean) => void`. The view passes `hud.showHint` and `hud.hideHint` | D05 |
+| P3 | The listener wiring | `attachKeyboard(target, player)` is exported from `view/driver.ts`. It returns the detach function. It sets `targetEditable` from the event target. Both views call it | D07 |
+| P4 | The player API | `start()`, `dispatch(command)`, `pressKey(event)`, `destroy()`, `isBusy`, `finished`. `PlayerOptions` holds `sim`, `story`, `seed`, `presentation`, `complete`, `now?`, `hint?` | D01 to D07 |
+| P5 | The presentation map | Each method takes the event object of its event. `setback` takes the `setback` event and the `enemyReset` event. The map: `itemShown` to `showItem`; `tileTrayShown` to `showTray`; `letterEntered` to `markLetter` and sfx `pick`; `letterRemoved` to `markRemoved`; `wordCompleted` to `wordDone` and sfx `correct`; `attemptFailed` to `attemptFailed` and sfx `wrong`; `setback` to `setback` and sfx `hit`; `rest` to `restShow`; `itemSolved` to `itemSolved`; `comboFired` to `combo` and sfx `combo`; `enemyDefeated` to `enemyDown` and sfx `defeat`; `modeChanged` to `setMode`; `victory` to `victoryShow` and sfx `victory`; `rejected` to no call | D01, D02 |
+| P6 | Input during an animation | The player never drops a command. It runs each command at once on the sim and plays the events in command order. A student who types fast keeps every letter. Magic Defense drops a tap while busy. A typing game must not | D01 |
+| P7 | The empty round | `start()` completes once with the `resultsOf` values and shows nothing. This is the default of the Phase 3 plan line | D04, V04 |
+| P8 | The tray layout | `tileTrayLayout(widthCssPx, heightCssPx, tileCount)` returns `tray`, `panel`, `scene`, `tilePx`, `gapPx`, `paddingPx`, `perRow`, and `rows`. The spec shows two inputs and three outputs. Below 436 px width: 40 px tiles, 6 px gaps, `perRow` of `min(8, floor((width - 28 + 6) / 46))`. At 436 px or more: 44 px and 8 px. The tray is at 55 percent of the height or lower in portrait. The scene keeps 40 percent of the height in landscape | V01, V02 |
+| P9 | The scene names | `groundSurfaceY(root)`, `avatarPlace(groundY)`, `enemyPlace(distance, groundY)`, `SCALES.enemy`, `SCALES.avatar`, `SCALES.ground`, `SCENE_LAYOUT.enemyStepM`, `FLOOR_COVER`, `floorCoverPlaces()`. `buildScene(stage)` returns `{ groundY }`. `enemyPlace` clamps the distance to 0 to 6 | S02 |
+| P10 | The look lists | Section 32 lists the 11 models, 7 props, and 29 files. The spec Scene table row B and the design document hold 8 models and 26 files. The orchestrator syncs both documents before the Red task starts | M01 to M03, S01 |
+| P11 | Two shared test files | The Red task edits the host count in `tests/apk3d/audio-wiring.test.ts` and `tests/apk3d/audio-wiring.adversarial.test.ts`. The spec Files list does not name them. The edit is 3 numbers and 2 titles. The default approves it | M05 |
+| P12 | The `story` and `mute` strings | The catalog holds the keys `mute`, `muted`, `unmuted`, and `story` (spec). No row asserts a button for them. Green may build the buttons as Magic Defense does or leave them out | M04 |
+| P13 | `sfx` names | The sfx names of P5 are a subset check. A Green choice of other names in the map passes only if the names of `Sfx` stay | D01, D02 |
+| P14 | Node-importable view modules | `view/driver.ts`, `view/layout.ts`, `view/scene.ts`, and `view2d/turn-cover.ts` import in Node. They touch no `window` or `document` at import time. The 2D host calls `wireChibiSounds(` once and lists every sfx event it plays | D, S, V rows |
+
+## 37. Carried items from Phase 2
+
+| Item | Source | Row | State until Green |
+| --- | --- | --- | --- |
+| The switch hint for a non-Latin key in the views (T07, T22, T31 view half) | Section 30 G1 | TD-D05 | Red until Green task 2 |
+| `setMode` before the letter or Backspace key (I-14) | Section 30 G2 | TD-D06 | Red until Green task 2 |
+| The keydown listener removal on destroy (I-1) | Section 30 G3 | TD-D07 | Red until Green task 2 |
+| The empty round has a defined completion path in both views | Review-c F6, section 30 G4 | TD-D04, TD-V04 | D04 red until Green task 2, V04 red until Green task 3 |
+| The vocabulary array guard of the Views list | Spec Views | TD-D08 | Red until Green task 2 |
+| The accepted intermediate-test deviation of Phase 2 | Phase 2 acceptance handoff | none | Preserved. Phase 3 changes no Phase 2 record |
+
+## 38. Shared tests and changed-contract risks
+
+`NEIGHBOR3_COMMAND` runs these 13 shared files in one call. At `98c8c78d` they hold 278 passing tests
+(two runs of 91 and 187 tests). After the Red tasks the gate rule is: `Test Files` has no `failed`, and
+`Tests N passed (N)` has N of 278 or more (the new `pack-bindings` cases add to 278).
+
+`tests/apk3d/contracts.test.ts`, `budget.test.ts`, `pack-bindings.test.ts`, `i18n.test.ts`,
+`imports.test.ts`, `audio-wiring.test.ts`, `audio-wiring.adversarial.test.ts`, `hero-2d-roster.test.ts`,
+`hero-2d-wiring.test.ts`, `sprite-2d-budget.test.ts`, `tests/old-browser/deep-copy.test.ts`,
+`tests/old-browser/index-math.test.ts`, and `tests/host/challenge-games.test.ts`.
+
+| Changed-contract risk | What the shared test needs | Defense |
+| --- | --- | --- |
+| The host count. `audio-wiring` counts every `view2d/game.ts` and expects 29 | The Red task edits the count to 30. The 2D host calls `wireChibiSounds(` once and lists each sfx event it plays. Each event name is in `docs/sound-event-map.tsv` | TD-M05(d). Red until Green task 3 |
+| The hero tests count the text `shownHero(` in each 2D view | Neither view file holds that text, not even in a comment | The scan of section 41. `hero-2d-*` stay at 20 |
+| `i18n.test.ts` scans every `t('...')` key and every literal text assigned to `textContent` or `innerHTML` in `view/` files | HUD text comes from the catalog. A tile letter comes from a variable, not a literal | NEIGHBOR3 at Green exit |
+| `imports.test.ts` checks every import against the rule table | The core and the bot stay unchanged. `view/driver.ts` imports the core index, the kit, and its own files only | NEIGHBOR3. Scan of section 41 |
+| The registry. `GAMES` goes from 29 to 30, `GAME_STRINGS` from 29 to 30, and `GAME_LOADS` gains one entry | `budget.test.ts` iterates `GAME_LOADS`. `pack-bindings` gets one case. `challenge-games.test.ts` needs no `challenge` in the manifest | TD-M02, TD-M05, NEIGHBOR3 |
+| The 2D pack. The generator adds `background.typing-duel` and a PNG | No other `files` key is added, removed, or changed | The `pack.json` check of section 40 (G3) |
+| The core API that the driver consumes: 5 commands, 15 events, `resultsOf` | A Phase 3 commit never edits `core/` or `qc/` | The path scan of section 41 |
+| Generated facts. `routes.md` changes from "not registered" to the registered line when the registry entry lands | The line is true only after the registry entry and `index.ts` exist | `./measure/generate.sh` at closeout (A10, A6) |
+| The tests of Magic Defense that this gate excludes. A new selector card could break one | The excluded browser files cannot show it | The Phase 4 QC run uses the real selector page. Section 47 records the limit |
+
+## 39. Live evidence and browser rules
+
+Phase 3 adds no browser row to the vitest gate. Phaser does not load in Node. The HUD and the views need
+a DOM and WebGL. The Magic Defense browser files cost 120 to 240 s each and timed out under load.
+The default is reversible: the orchestrator may add `*.browser.test.ts` rows later (rule 8 below).
+
+Live evidence has three bounded layers.
+
+1. The smoke at the exit of Green task 4: four runs of `SMOKE_COMMAND`, one after the other. The layouts
+   are `portrait` (390 x 844, touch) and `touch-landscape` (844 x 390, touch). Each runs in 3D and with `--2d`.
+   The `--first` flag stops after the first game screen, so the page is minimal.
+
+```bash
+for layout in portrait touch-landscape; do for flag in "" "--2d"; do
+  HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+    "env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp timeout -k 10 420 node --import tsx scripts/apk3d-shot.ts $layout --game typing-duel $flag --first" 2>&1 | tee "/tmp/opencode/smoke-$layout$flag.log"
+done; done
+grep -hE '^(errors|diagnostics) ' /tmp/opencode/smoke-*.log | sort | uniq -c
+grep -lE '^shot .*-first\.png' /tmp/opencode/smoke-*.log | wc -l | sed 's/^/first_shots=/'
+```
+
+   Expected output: every `errors` line is `errors none`, every `diagnostics` line is `diagnostics none`, and
+   `first_shots=4`. The screenshot of each run is `out/apk3d-shots/typing-duel/<layout>[-2d]/NN-first.png`. A
+   reviewer reads it: the forest floor shows ferns, mushrooms, and tall grass, and the actors stand on the
+   ground. Falsifier: an `errors` line with text, a `diagnostics` line with a list, a missing `first` shot, or
+   a run that ends with exit 124 (`timeout`). An exit 124 means not run. The role retries once when the load
+   drops and records both exits. Two exits of 124 are a finding, and the plan does not claim a pass.
+2. The browser UX review (section 43) at 844 x 390 and 390 x 844, with the checklist of that section.
+3. Phase 4 QC: the four full-bot runs of `scripts/apk3d-shot.ts` that the plan lists.
+
+Rules for every browser run (smoke, QC, review, and any later vitest browser row):
+
+| Rule | Bound |
+| --- | --- |
+| 1 | The run goes through heavy-run. Exit 75 means the lock is busy: record `lock wait`, wait, and retry the same command |
+| 2 | One browser process at a time. The four smoke runs are sequential. No second page |
+| 3 | The command sets `env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp` |
+| 4 | An outer `timeout -k 10 420` stops the run. Exit 124 is "not run", never a pass |
+| 5 | The page is minimal: `--first`, `?qc=1`, the default story, no audio, no avatar variant |
+| 6 | Waits poll. An added wait is 15 s or less. A fixed sleep is 3 s or less |
+| 7 | The run closes its browser and server. After it, `pgrep -fc 'apk3d-shot'` prints 0 |
+| 8 | A vitest browser row is a file `*.browser.test.ts`, run by `vitest.browser.config.ts` with `testTimeout` 120000, in one file, with one server and one page, under `timeout -k 10 300`. The default config excludes it, so it is outside `RED_TEST_COMMAND` and `PROJECT_TESTS3` |
+
+## 40. Green tasks and exit
+
+The Green tasks follow `plan.md`. Green writes production code in the paths of the plan only.
+
+| Task | Gate |
+| --- | --- |
+| Green 1: `manifest.ts`, `briefing.ts`, `strings.en.ts`, `index.ts`, the registry entry, `GAME_LOADS` | `RED_TEST_COMMAND` with the filters `tests/games/typing-duel/manifest.test.ts tests/apk3d/pack-bindings.test.ts`. The only failing row is `TD-M03` (sub-row c). `pack-bindings` passes in full. Owned type errors: only TS2307 in `index.ts` for `./view/game.js` and `./view2d/game.js` |
+| Green 2: the 3D view (`view/scene.ts`, `driver.ts`, `hud.ts`, `layout.ts`, `game.ts`, the CSS) | The filters `driver.test.ts scene.test.ts views.test.ts` fail on `TD-V04` only. TD-D01 to TD-D08, TD-S01, TD-S02, and TD-V01 to TD-V03 pass. Owned type errors: only TS2307 in `index.ts` for `./view2d/game.js`. The two `audio-wiring` files stay red |
+| Green 3: the 2D bake and the 2D view | `GREEN_TEST_COMMAND` exits 0 (all 19 rows, the Phase 2 files, and the three shared files). `NEIGHBOR3_COMMAND` exits 0. The `pack.json` check below passes. The type rule below holds with 0 owned errors |
+| Green 4: `playTypingDuel` in `scripts/apk3d-shot.ts` | `GREEN_TEST_COMMAND` exits 0. The type rule holds. The smoke of section 39 passes. `grep -c "'typing-duel': playTypingDuel" scripts/apk3d-shot.ts` prints 2 (the `BOTS` and the `BOTS_2D` entry). `scripts/apk3d-shot.ts` is outside the `tsconfig.json` include, so the smoke is its check |
+
+Rules for all four tasks:
+
+- Green changes no test file. The orchestrator records `red_freeze_sha` before Green task 1. The check is
+  `git diff --name-only <red_freeze_sha>..HEAD -- tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts`.
+  It prints nothing. A row that Green cannot satisfy is a Red defect: Green stops and reports the row id.
+- The 2D bake runs through heavy-run (a Forge build slot rule applies: exit 75 means a busy lock). Only
+  the generator writes `backgrounds/typing-duel.png`, `pack.json`, and `projection.gen.ts`.
+- The `Tests` line at the Green 3 exit has no `failed`, `skipped`, or `todo` word.
+
+```bash
+python3 -I - <<'PY'
+import json, subprocess
+P = 'demo/public/assets/apk/primary-chibi-2d/v1/pack.json'
+old = json.loads(subprocess.check_output(['git', 'show', '<phase_base_sha>:' + P]))['files']
+new = json.load(open(P))['files']
+print('added=%s' % sorted(set(new) - set(old)))
+print('removed=%s' % sorted(set(old) - set(new)))
+print('changed=%s' % sorted(k for k in old if k in new and old[k] != new[k]))
+PY
+```
+
+Expected output: `added=['background.typing-duel']`, `removed=[]`, `changed=[]`. The role tested the
+command on 2026-12-08 against `HEAD`: it printed `added=[]`, `removed=[]`, `changed=[]`.
+
+### Typecheck rule
+
+`tsc --noEmit` is not a project gate while TD-35 is open. The rule of section 22 applies with a wider owned
+set. The orchestrator runs `TYPECHECK_COMMAND` at the phase base (`$TSC_BASE`) and after Green task 3
+and task 4 (`$TSC_LOG`).
+
+```bash
+norm() { grep -E 'error TS[0-9]+' "$1" | sed -E 's/^([^(]+)\([0-9]+,[0-9]+\): error (TS[0-9]+):.*/\1 \2/' | sort; }
+grep -E '^(src/games/typing-duel|tests/games/typing-duel|src/host/registry|src/apk3d/contracts/model-pack|tests/apk3d/(pack-bindings|audio-wiring))[^ ]*\([0-9]+,[0-9]+\): error TS' "$TSC_LOG" | wc -l | sed 's/^/owned_ts_errors=/'
+comm -13 <(norm "$TSC_BASE") <(norm "$TSC_LOG") | sed 's/^/NEW_ERROR: /'
+```
+
+Expected output: `owned_ts_errors=0` and no `NEW_ERROR` line. The role tested the owned pattern on a fake log on
+2026-12-08. The Red tests must compile under `strict`, `noUncheckedIndexedAccess`, and
+`exactOptionalPropertyTypes` once the modules exist.
+
+### Aggregate gate
+
+At the Phase 3 closeout the orchestrator runs `PROJECT_TESTS3` through heavy-run and saves `$LOG`. The rule
+is `owned_failures=0`. A failing file is owned in three cases. It is under `tests/games/typing-duel/`. It is
+one of the 13 files of section 38. Its message names `typing-duel`. Every other failure is foreign and
+needs a named owner in the gate record before the gate counts as passed.
+
+| Excluded file | Owner to name |
+| --- | --- |
+| `tests/preset-colour.test.ts` | Not named in git: commit `6a04c63e` holds no track id. The orchestrator names an owner before the gate, or records the exclusion as an unowned finding |
+| `tests/games/magic-defense/views-*.test.ts` | The archived track `game_magic_defense_rebuild_20261029`. The failures are browser timeouts under load. The orchestrator records a debt line or a `deferred:` owner |
+
+## 41. Architecture guardrails
+
+Scans for the Green exit. Each scan reports candidates, and a reviewer confirms each hit (A7).
+
+```bash
+grep -nE "\bwindow\b|\bdocument\b|from '(three|phaser)'" src/games/typing-duel/view/driver.ts src/games/typing-duel/view/layout.ts
+grep -nE "from 'phaser'" src/games/typing-duel/view2d/turn-cover.ts
+grep -rnE "shownHero|shared/battle|stage3d" src/games/typing-duel
+grep -nE "Math\.random|Date\.now" src/games/typing-duel/view/driver.ts src/games/typing-duel/view/scene.ts src/games/typing-duel/view/layout.ts
+test ! -e src/games/typing-duel/strings.th.ts || echo "FOUND: strings.th.ts"
+git diff --name-only <phase_base_sha>..HEAD -- src/games/typing-duel/core src/games/typing-duel/qc | sed 's/^/CORE_CHANGED: /'
+git log --grep='game_typing_duel_20261009' --name-only --pretty=format: <phase_base_sha>..HEAD | sort -u \
+  | grep -vE '^$|^(src/games/typing-duel/(manifest|index|briefing|strings\.en)\.ts|src/games/typing-duel/(view|view2d)/[^/]+|tests/games/typing-duel/[^/]+\.ts|src/host/registry\.ts|src/apk3d/contracts/model-pack\.ts|tests/apk3d/(pack-bindings|audio-wiring|audio-wiring\.adversarial)\.test\.ts|scripts/apk3d-shot\.ts|demo/public/assets/apk/primary-chibi-2d/v1/(pack\.json|backgrounds/typing-duel\.png)|docs/game-typing-duel\.md|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
+  | wc -l | sed 's/^/outside_paths=/'
+```
+
+Expected output: no line from the first six commands, and `outside_paths=0`. The scans guard these facts:
+
+- The driver and the layout are pure (no DOM, no renderer), and the turn cover imports in Node.
+- The scene is the own scene, and the avatar is the student (no hero stand-in, no shared stage).
+- The view modules are deterministic.
+- No Thai catalog exists (D8). The core and the bot stay as accepted. The path set of Phase 3 holds.
+
+The role tested the path pattern on a sample list on 2026-12-08. It flagged a core file, a kit stage file,
+and an unrelated shared test. The doc path is allowed for the sync of P10 only.
+
+## 42. Aggregate suite and intentionally red state
+
+- The full suite runs once at the Phase 3 closeout as `PROJECT_TESTS3` (section 40) and once in Phase 4.
+- Intended red states, and no others:
+  1. After the Red tasks: the 19 row ids and the three shared files (section 33).
+  2. After Green 1: every `driver`, `scene`, and `views` row (the view modules are missing), `TD-M03` sub-row c,
+     and the two `audio-wiring` files.
+  3. After Green 2: `TD-V04`, `TD-M03` sub-row c, and the two `audio-wiring` files.
+  4. After Green 3: none.
+- A row that is red outside these lists is a Green defect.
+- No pre-existing red test is known in the targeted files. The TD-35 type errors are not a Phase 3 gate. The
+  foreign failures of `PROJECT_TESTS3` are the excluded files and need owners (section 40).
+
+## 43. Risk and review applicability for Phase 3
+
+Phase 3 risk is `high`. It adds two views, a registry entry, a shared host test change, and a baked asset.
+Phase 4 stays `medium`.
+
+| Review | Applies | Scope |
+| --- | --- | --- |
+| Review A | Yes | The rows against the spec: the Manifest table, the tray rule, the Views list, P1 to P14, and the Phase 2 carry |
+| Review B | Yes | The input boundary in the views: the window listener scope and its removal, the editable-target guard, text from saved items shown as text (never as HTML), the size of the HUD for a long term. No network, storage, or secret exists |
+| Review C | Yes | The public API of the driver, the layout, and the scene against the spec exports, and the shared test contracts of section 38 |
+| Adversarial testing | Yes | The mutation table and the hostile inputs of section 44 |
+| UX browser review | Yes | Live, at 844 x 390 and at 390 x 844 (touch), and at 1280 x 720 (keyboard). The checklist below |
+
+The reviewers run browsers by the rules of section 39 only.
+
+UX browser review checklist:
+
+1. 390 x 844, touch: the briefing shows one switch for each mode. The HUD shows the same two mode buttons.
+   The item cue shows the term and the translation (and the definition when the word has one). The
+   tiles measure 40 x 40 CSS px with 6 px gaps and 14 px side padding. A 15-letter word gives 2 rows of 8
+   and 7. The tray sits in the lower area. The touch HUD has no Backspace button. A wrong tile shows the
+   correct word and clears the prefix. A setback shows the courage drop.
+2. 844 x 390, touch: tiles measure 44 x 44 CSS px with 8 px gaps. The top panel, the scene, and the tray do not
+   overlap. The scene keeps at least 40 percent of the height.
+3. 1280 x 720, keyboard: letters typed on the keyboard enter through the window `keydown`. Backspace removes a
+   letter. A Thai key shows the switch hint and changes nothing else. The first letter key in touch mode
+   switches to keyboard mode. After the game is left, a key press does nothing and logs no error.
+4. Both renderers (3D and 2D) show the same scene: the forest floor shows ferns, mushrooms, and tall grass.
+   The avatar and the three enemy kinds stand on the ground, not above it and not under it.
+5. The tile size of 40 px is below the 44 px guideline. It is an accepted orchestrator decision of
+   2026-12-07. The review reports a tile under 40 px, and does not report 40 px.
+
+## 44. Adversarial candidates
+
+### Mutation table (candidate Green defects)
+
+| Id | Mutation | Row that fails |
+| --- | --- | --- |
+| M101 | The manifest keeps the Option A list or the 8-model Option B list | M01, M03 |
+| M102 | `manifest.challenge` is present | M01 |
+| M103 | `needs` sets a sentence need, or the vocabulary need is not 4 | M01 |
+| M104 | A model is outside the five packs, or `avatar-base` is missing | M02 |
+| M105 | `GAME_LOADS['typing-duel']` sets `hero: true` | M02 |
+| M106 | `FILES_2D` holds `background.magic-defense`, or lacks `background.typing-duel` | M03 |
+| M107 | A Thai catalog `strings.th.ts` exists | M04 |
+| M108 | A `hud` key is missing, or a placeholder sits in the wrong string | M04 |
+| M109 | The briefing order is not `read`, `type`, `tiles`, or a control string differs | M04 |
+| M110 | The registry entry is missing, has the wrong icon, tint, or keys, or is not playable | M05 |
+| M111 | The registry entry exists but `GAME_STRINGS` lacks the catalog | M05 |
+| M112 | `turnCoverBelow` is not 380 | M05, V03 |
+| M113 | The presentation order differs from the event order | D01 |
+| M114 | A key pressed during an animation is dropped | D01 |
+| M115 | `setback` is missing, or the reset is a second call | D02 |
+| M116 | The combo is presented at the wrong item, or twice | D02 |
+| M117 | `complete` is called twice, or before `victoryShow` | D03 |
+| M118 | The empty round shows an empty HUD, or never completes | D04 |
+| M119 | A non-Latin key dispatches a command or switches the mode | D05 |
+| M120 | The hint stays visible after an accepted key | D05 |
+| M121 | `setMode` goes after the letter, or is missing in touch mode | D06 |
+| M122 | `pressKey` sends `setMode` in keyboard mode | D06 |
+| M123 | The listener stays after the detach, or the detach uses another function | D07 |
+| M124 | `targetEditable` is not read from the event target | D07 |
+| M125 | `requirePracticeInput` accepts an array | D08 |
+| M126 | `enemyPlace` runs in the wrong direction, or `enemyPlace(0)` is not the avatar place | S02 |
+| M127 | The ground height is a constant, not read from the bounding box | S02 |
+| M128 | A floor cover place stands inside the duel lane | S02 |
+| M129 | A view imports `shared/battle`, or names a hero stand-in | S01 |
+| M130 | At 390 px the tile is not 40 px, or the gap or padding is wrong | V01 |
+| M131 | At 320 or 360 px the tray leaves the viewport | V01 |
+| M132 | The landscape tray overlaps the panel | V02 |
+| M133 | The cover shows at height 380, or not at 379 | V03 |
+| M134 | The 2D view has its own completion path | V04 |
+
+### Hostile inputs (not Red rows)
+
+The adversarial role runs these. Every case must keep three invariants: no throw (except where noted), no
+`NaN` in a rectangle or a place, and the run still completes with right letters.
+
+- `tileTrayLayout` with `NaN`, 0, a negative size, `Infinity`, and a tile count of 0, -1, and 1,000,000.
+- `enemyPlace(NaN)`, `enemyPlace(7)`, `enemyPlace(-1)`. `groundSurfaceY` of an object with non-finite bounds.
+- `pressKey` with a non-string `key`, a key of 1 MB, and an event whose `target` getter throws.
+- `attachKeyboard` with a target that has no `removeEventListener`.
+- A `complete` option that throws: the player still finishes once and does not loop.
+- A flood of 10,000 `dispatch` calls: the queue drains in command order within 5 s (a test-owned clock).
+- Live (browser, by section 39): a saved term with markup (`<img src=x onerror=...>`) renders as text. A term of 500
+  letters keeps the page responsive. A destroy during an animation never calls `complete`.
+
+## 45. Anti-pattern coverage for Phase 3
+
+| Id | Defense | Falsifier |
+| --- | --- | --- |
+| A2 | Not applicable. The track publishes no case study | A publish step appears |
+| A3 | Records use labeled values: `failing_row_ids=`, `resolve_errors=`, `foreign_pack_binding_failures=`, `owned_ts_errors=`, `outside_paths=`, `owned_failures=`, `first_shots=`, `Test Files`, `Tests`. Layout rows assert exact integers | A record or a check passes on a bare digit |
+| A4 | The Red run must show 19 failing ids and no collection error. A scan row first asserts that its file exists and that it found items (n above 0). A layout row asserts rectangles with a width above 0. A recorder row asserts a non-empty call list. TD-D04 has its own clock. TD-D05 and TD-D06 spy on `sim.dispatch`, so a no-op passes nothing | A row passes in Red, a scan of zero files passes, or a no-op player passes TD-D |
+| A5 | The plan quotes each command, exit code, and labeled count. The smoke exit 124 is "not run". No "all tests pass" line stands without the quoted `Tests N passed (N)` | A claim disagrees with the quoted output |
+| A6 | `routes.md` says registered only after the registry entry. No line says "phone-verified": the PM waiver covers the phone check. No line says "playable" before the smoke passes | A line claims a phone check or a playable game without the evidence |
+| A7 | The scans use identifiers and exact module names. They drop no line by a bare English word | A real `shownHero` or `window` hides behind a filter |
+| A9 | No Phase 3 test reads a `measure/tracks/` or `measure/archive/` path | A test path exists only under `measure/archive/` |
+| A10 | `./measure/generate.sh` runs before `PROJECT_CHECKS` and `PROJECT_LINT` at closeout. A concurrent session can move `asset-inventory.json` and `status.md`. Only the changes of this track go in its commit | `node measure/tools/generate.mjs --check` exits non-zero for this track's facts |
+| A11 | The design document lists the floor cover models. After Green, the doc scan below prints nothing. The spec Scene table and file count match section 32 | A `DOC_MISSING` line, or the spec says 26 files while the code says 29 |
+
+Doc scan for A11 (run at closeout; each floor cover model must appear in the design document):
+
+```bash
+for m in fern mushroom-cluster tall-grass; do
+  grep -q "$m" docs/game-typing-duel.md || echo "DOC_MISSING: $m"
+done
+```
+
+Local class L1 (a Red run that fails by a collection crash proves no row) stays open as in Part B. Local class L2:
+a shared test with a hard-coded count (here the host count of 29) shows a registry change only in a wider
+suite. `NEIGHBOR3_COMMAND` defends against it. The orchestrator can promote both classes to the catalog.
+
+## 46. Phase base capture and evidence per task
+
+The orchestrator captures the immutable `phase_base_sha` at one point: right after the commit that adds
+Part C lands, and before the Red role starts. That commit changes `test-strategy.md`. The value is
+`git log -1 --format=%H -- measure/tracks/game_typing_duel_20261009/test-strategy.md`. It must equal the SHA
+in the `commits` list of `measure/runs/game_typing_duel_20261009/strategy-p3-98c8c78d.log`. A later docs-only
+commit of that log does not move the base, because the value comes from the path of this file. This file
+names no Phase 3 base SHA, because a SHA written here would predate its own commit. Right after the capture, the
+orchestrator runs `TYPECHECK_COMMAND` once and saves `$TSC_BASE`, and checks the six Phase 2 digests of
+section 33. The orchestrator records `red_freeze_sha` before Green task 1.
+
+| Task | Evidence in `plan.md` |
+| --- | --- |
+| Red (the three tasks) | The `RED_TEST_COMMAND` text, its exit code, the labeled lines `Test Files`, `Tests`, `failing_row_ids=19`, `resolve_errors=0`, `foreign_pack_binding_failures=0`, and `module_missing_lines=`, the Phase 2 digest line, the file paths, and the commit SHA |
+| Green 1 | The gate output of section 40 (`TD-M03` the only failing row), the owned type errors by file and code, the file paths, and the commit SHA |
+| Green 2 | The gate output of section 40 (`TD-V04` the only failing row), the owned type errors, the scans of section 41, and the commit SHA |
+| Green 3 | `GREEN_TEST_COMMAND` and `NEIGHBOR3_COMMAND` exit codes with `Tests N passed (N)`, the `pack.json` check, `owned_ts_errors=0`, no `NEW_ERROR` line, the test-freeze check, `outside_paths=0`, and the commit SHA |
+| Green 4 | The four smoke runs with their exit codes, `first_shots=4`, the `errors` and `diagnostics` lines, the `BOTS` and `BOTS_2D` count of 2, the type rule output, and the commit SHA |
+
+A task line without one of these results stays not done.
+
+## 47. Exit condition for Phase 3
+
+Phase 3 ends when all of these hold:
+
+- The seven task lines are `[x]` with the evidence of section 46.
+- The Red log shows 19 failing ids and no collection error. The Green 3 log shows `Tests N passed (N)`.
+- `NEIGHBOR3_COMMAND` exits 0 and the typecheck rule passes.
+- The four smoke runs pass, and a reviewer read the four `first` screenshots.
+- The UX browser review passed at 844 x 390 and at 390 x 844 with the checklist of section 43.
+- The scans of section 41 are clean and `outside_paths=0`.
+- `PROJECT_TESTS3` gives `owned_failures=0` and each foreign failure has a named owner.
+- `./measure/generate.sh`, then `PROJECT_CHECKS` and `PROJECT_LINT`, exit 0.
+- The spec and the design document hold the lists of section 32 (P10).
+- No line claims a real phone check.
+
+Carry to Phase 4 (items that Phase 3 cannot prove):
+
+- The empty round is proven by TD-D04 and the shared driver only. The QC stories have no input with four
+  untypable words, so no browser run reaches it.
+- The HUD DOM (the tile buttons, the mode buttons, the hint line, the courage line, the prefix marks) has no
+  Node row. The smoke and the UX browser review are its evidence.
+- The full-bot QC runs, the phone evidence under the PM waiver (TD-PHONE), the `docs/apk-2d3d-program.md` row, and the
+  roadmap row stay Phase 4 tasks.
+- The excluded Magic Defense browser files cannot show that the new selector card breaks nothing. The Phase 4
+  QC run uses the real selector page.
