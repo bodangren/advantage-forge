@@ -22,7 +22,7 @@ Design: [docs/pack-layout.md](../docs/pack-layout.md). Art references: the
 
 ## Tracks
 
-Every track has status `new` and the same start gate. Measure runs one track at a time to its end, so the order below is the build order.
+Every track starts with status `new` and has the same start gate. Measure runs one track at a time to its end, so the order below is the build order.
 
 | Order | Track | Workstream | Scope | Depends on |
 | --- | --- | --- | --- | --- |
@@ -83,4 +83,4 @@ this cost; the base track proves it before the family tracks start.
 
 ## Status
 
-Updated 2026-10-09: 17 tracks, all `new`. The game set track was added the same day, and the family tracks lost their game phase. No Riven Lands source exists yet.
+Updated 2026-12-08: the pack layout track `riven_pack_layout_20261009` (order 1) built stage 1 and passed its Phase 3 gates on this date. The folder `packs/riven-lands/` exists with the `--pack` option and one test source, `pack-smoke`, a 0.4 m box. The other 16 tracks have status `new`. The base character track (order 2) is the next track.

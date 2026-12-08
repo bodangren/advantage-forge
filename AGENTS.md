@@ -175,10 +175,13 @@ For the full creative process (art direction, category playbooks, review rubric)
 ./forge all rogue                                     # final: textures, render, sprites, all clips
 ./forge inspect rogue --fast                          # the render as numbers: part visibility, silhouette, values, warnings
 ./forge check rogue                                   # clip clearance: held weapons never pass through the head
+./forge render pack-smoke --pack riven-lands --fast   # a source of another pack (packs/<id>/assets/), output in out/<id>/<name>/
+./forge pack-paths --pack riven-lands                 # the resolved paths of a pack as JSON (the tools read this)
 FORGE_DEBUG=1 ./forge build rogue                     # per-phase timings and reduction diagnostics
 ```
 
 `./forge` runs the CLI directly with Node. `pnpm forge ...` also works but starts slower.
+`--pack <id>` (or `FORGE_PACK=<id>`) selects a source pack. The default pack is `chibi-quest` (`assets/`). Contract: `docs/pack-layout.md`.
 `pnpm dev` opens a viewer (orbit, wireframe, clip playback) that rebuilds on every save.
 
 Outputs in `out/<name>/`: `<name>.glb`, `stats.json`, `render.png`, `views/`, `textures/`

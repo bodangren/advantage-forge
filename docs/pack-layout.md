@@ -1,9 +1,9 @@
 # Pack layout: one Forge, several asset packs
 
-Status: stage 1 approved by the owner on 2026-10-02. Riven Lands work is deferred until the Primary Advantage monorepo cutover is
-complete. The cutover calendar (`../advantage-pr/08-strategy/product-strategy-2026-2027.md`): rehearsals on Oct 8 to 9 and Oct 12 to 13,
-cutover on Oct 14 to 16 if rehearsal 2 passes, last date Oct 20. If the gate has not passed by Oct 20, Primary stays on the legacy
-build for semester 2. Stage 2 (moving Chibi Quest) still needs separate owner approval.
+Status: stage 1 is done. The owner approved stage 1 on 2026-10-02. The Primary Advantage monorepo cutover finished on 2026-10-20
+(`../advantage-pr/08-strategy/product-strategy-2026-2027.md`). Track `riven_pack_layout_20261009` built stage 1: the source pack
+`packs/riven-lands/`, the `--pack` option, and the `./forge pack-paths` command. Stage 2 (moving Chibi Quest) still needs separate owner
+approval.
 
 ## Why
 
@@ -515,7 +515,7 @@ The owner answered questions 2 to 4 on 2026-10-09; the tracks are in `measure/ri
 
 ## Open questions for the owner (answer when Riven Lands starts)
 
-1. Stage 1 is approved (2026-10-02) and deferred. Stage 2 needs a later decision.
+1. Stage 1 is approved (2026-10-02) and done (the cutover finished on 2026-10-20). Stage 2 needs a later decision.
 2. Riven Lands base character: proportions and height?
 3. Do Riven Lands characters keep the same bone, clip, and socket names?
 4. First batch: the hamlet and its cast?
