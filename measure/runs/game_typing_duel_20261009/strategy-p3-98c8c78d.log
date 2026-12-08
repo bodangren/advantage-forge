@@ -1,0 +1,77 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_typing_duel_20261009
+phase: P3 "Phase 3: Views, manifest, and registry, Red then Green"
+role_base_sha: 98c8c78d549f64ef2e6d9c3d18a13913da2a075d
+strategy_commit_sha: 8821288929d5bad12c8e1db536235d329800ad92
+phase_base_sha_capture: right after commit 88212889 (the commit that adds Part C of test-strategy.md) and before the Red role starts; the value is `git log -1 --format=%H -- measure/tracks/game_typing_duel_20261009/test-strategy.md`, which equals 88212889 here; a later docs-only commit of this log does not move it; then run TYPECHECK_COMMAND once for $TSC_BASE and check the six Phase 2 digests; record red_freeze_sha before Green task 1
+commits:
+  - 9e78033c docs(measure): record the Typing Duel Phase 2 acceptance, three reviews, and adversarial artifacts at 98c8c78d (track_id: game_typing_duel_20261009)
+  - 2860df22 docs(measure): checkpoint Typing Duel Phase 2 and add the Phase 3 carried-input Red task (track_id: game_typing_duel_20261009)
+  - 88212889 docs(measure): write typing duel Phase 3 test strategy (track_id: game_typing_duel_20261009)
+  - one follow-up commit holds this log (its SHA cannot stand inside this file)
+files:
+  - measure/tracks/game_typing_duel_20261009/test-strategy.md (Part C, sections 31 to 47; Part A header and the P3 row of section 3)
+  - measure/tracks/game_typing_duel_20261009/plan.md (the Phase 2 heading checkpoint marker, and one new Phase 3 Red task line)
+  - measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d*.json/.log (3 records), review-{a,b,c}-98c8c78d.json/.log, adversarial-98c8c78d.json/.log (14 files, commit 9e78033c)
+  - measure/runs/game_typing_duel_20261009/strategy-p3-98c8c78d.log (this log)
+plan_changes:
+  - heading "## Phase 2: Core, Red then Green [checkpoint: 98c8c78d]" (task 2 of the brief)
+  - one new line in Phase 3 after the TD-D04 line: "Task (Red): Write the failing rows TD-D05 to TD-D08 ..." It is needed because the carried items G1 to G3 of the Phase 2 strategy had no task line. It also names the host count edit (29 to 30) in the two audio-wiring test files.
+  - no other plan line changed
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+other_named_commands:
+  NEIGHBOR3_COMMAND: the RED_TEST_COMMAND text with 13 shared files (contracts, budget, pack-bindings, i18n, imports, audio-wiring, audio-wiring.adversarial, hero-2d-roster, hero-2d-wiring, sprite-2d-budget, old-browser deep-copy and index-math, host challenge-games); baseline at 98c8c78d is 278 passing tests (91 plus 187)
+  TYPECHECK_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env TMPDIR=/home/daniebo/.cache/tmp node node_modules/typescript/bin/tsc --noEmit --pretty false'
+  PROJECT_TESTS3: env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts' (through heavy-run; rule owned_failures=0 and a named owner for each foreign failure)
+  SMOKE_COMMAND: four sequential runs of scripts/apk3d-shot.ts --game typing-duel --first (portrait and touch-landscape, 3D and --2d), each under timeout -k 10 420 inside heavy-run; expected errors none, diagnostics none, first_shots=4; exit 124 means not run
+row_count: 19 row ids (TD-M01..M05 = 5, TD-D01..D08 = 8, TD-S01..S02 = 2, TD-V01..V04 = 4); the spec has 13, the plan lines of review-c F6 and of the carried items add 6
+expected_red_state: exit non-zero; failing_row_ids=19 and no MISSING_FAILING_ROW line; "Test Files  7 failed | 5 passed (12)" (manifest, driver, scene, views, pack-bindings, audio-wiring, audio-wiring.adversarial fail; the five Phase 2 files pass); resolve_errors=0; foreign_pack_binding_failures=0; TD-MODULE-MISSING messages; six Phase 2 digests unchanged
+expected_green_state: Green 1 only TD-M03(c) fails in manifest and pack-bindings; Green 2 only TD-V04 and TD-M03(c) fail and audio-wiring stays red; Green 3 all green; Green 4 smoke passes
+typecheck_rule: baseline at the phase base; owned_ts_errors=0 (owned set includes registry, model-pack, and the three shared test files) and no NEW_ERROR line by file and error code; intermediate TS2307 allowed only for the view modules not yet created (index.ts at Green 1 and Green 2)
+review_applicability:
+  review_a: yes (rows against spec, P1..P14, Phase 2 carry)
+  review_b: yes (window listener scope and removal, editable-target guard, saved text rendered as text, HUD size for a long term)
+  review_c: yes (driver, layout, scene API against spec exports; shared test contracts)
+  adversarial: yes (mutation table M101..M134 and hostile inputs)
+  ux_browser_review: yes (844x390 and 390x844 touch, 1280x720 keyboard; checklist in section 43)
+risk:
+  P3: high
+  P4: medium
+carried_items_mapped:
+  view half of T07, T22, T31 (switch hint): TD-D05
+  setMode before the key: TD-D06
+  keydown listener removal: TD-D07
+  review-c F6 empty round: TD-D04 and TD-V04
+  vocabulary array guard (spec Views): TD-D08
+verification_run_by_role:
+  - registry loaded: GAMES.length=29, GAME_STRINGS=29, last entry storm-castle-tower
+  - Option B plus fern, mushroom-cluster, tall-grass: unbound=0, budget_errors=0 (unboundModelKeys, gameBudgetErrors)
+  - the 2D pack holds the seven prop stills and every avatar and enemy clip; no background.typing-duel
+  - import('phaser') fails in Node (window is not defined); three and the Magic Defense scene, driver, layout, and turn-cover import in Node
+  - shared tests at HEAD: 6 files 91 tests passed and 7 files 187 tests passed (heavy-run, targeted)
+  - six Phase 2 digests equal the plan values
+  - path regex, pack.json diff check, and owned-error regex tested on sample data
+  - ./measure/generate.sh exit 0; node measure/tools/generate.mjs --check exit 0 ("Measure facts are current (4 files)"); ./measure/doctor.sh --structural-only exit 0; git diff --check exit 0
+not_verified:
+  - the row-level failure of the guarded loaders and the glob-free Node imports in vitest 5.1.1 (the Red run is the proof)
+  - the smoke command (apk3d-shot --first for typing-duel): the game does not exist yet; the labels `errors none` and `diagnostics none` come from reading the script
+  - no browser run, no tsc run, no full suite in this role
+dispositions: none
+handoff: >
+  No blocking question. Defaults the orchestrator can reverse:
+  (1) The forest floor texture is three existing models of the outdoor-props pack: fern, mushroom-cluster, tall-grass. This gives 11 models and 29 files. The spec Scene table row B and docs/game-typing-duel.md hold 8 models and 26 files, so the orchestrator syncs both documents before the Red task starts (P10).
+  (2) The driver never drops a command during an animation (P6). Magic Defense drops a tap while busy. A typing game would lose letters and give unfair setbacks.
+  (3) The key handler, the hint seam, the listener wiring, and the practice-input guard are shared functions in view/driver.ts (P1 to P4), so the three carried items are testable in Node without a DOM.
+  (4) tileTrayLayout takes a third input, tileCount, and returns panel, scene, gapPx, paddingPx, and perRow besides the spec fields (P8). The spec shows two inputs and cannot give a row count.
+  (5) No vitest browser row in Phase 3. Live evidence is the bounded smoke, the UX browser review, and Phase 4 QC. If wanted, add TD-L rows as *.browser.test.ts (rule 8 of section 39).
+  (6) The Red task edits the host count 29 to 30 in tests/apk3d/audio-wiring.test.ts and audio-wiring.adversarial.test.ts, which the spec Files list does not name (P11). The new plan line names them.
+  (7) Owners for the foreign failures of PROJECT_TESTS3: tests/preset-colour.test.ts has no owner in git (commit 6a04c63e holds no track id); the Magic Defense views belong to the archived track game_magic_defense_rebuild_20261029. The orchestrator names owners before the gate.
+  (8) Generated facts: generate.sh moved no file at the time of the commit; a concurrent session may move asset-inventory.json and status.md. This track's commits did not include them.
+  Measure-guard messages seen at the start of this run (not acted on, as the brief says): the Phase 2 bot task line [x] "has no commit SHA" after the record-fix reword (the line ends "Commit 1ce4b3b."), and assets/_flat-symlink-race-317598.ts changed outside measure/ (not this role).
+deviations:
+  - measure/anti-patterns.md does not exist in this repository; the strategy uses /home/daniebo/Desktop/measure/measure/anti-patterns.md (A1 and A8 retired).
+  - The role ran two targeted heavy-run vitest runs of shared files (baseline only) and read-only node checks. It ran no test of the track, no browser, no build.
+END_MEASURE_AGENT_RESULT
