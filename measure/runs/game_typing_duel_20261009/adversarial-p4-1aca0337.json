@@ -10,7 +10,7 @@
   "status": "fail",
   "summary": "Three new rows pass. P4-A2 fails because a disposed HUD sound button still toggles the host. All four rows detect their intended defects in the mutation copy.",
   "blocking_findings": [
-    "P4-A2 [Blocker] adversarial-testing: The sound button retains its click handler after TypingHud.dispose() removes the panel (hud.ts:116-120, 289-294). A retained button reference can toggle page sound after the game ends. The P4-A2 test expects one host call but gets two. Green must prevent calls from the disposed button."
+    "P4-A2 [Blocker] adversarial-testing: The sound button retains its click handler after TypingHud.dispose() removes the panel (hud.ts:116-120, 312-317). A retained button reference can toggle page sound after the game ends. The P4-A2 test expects one host call but gets two. Green must prevent calls from the disposed button."
   ],
   "nonblocking_findings": [],
   "evidence": [
