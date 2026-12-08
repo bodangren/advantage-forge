@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Closeout passes. The track sits in measure/archive/riven_pack_layout_20261009/ with metadata status done and completion date 2026-12-09. The plan holds 23 task lines, all [x]. The final acceptance audited_head_sha equals the pre-closeout HEAD 806c4f83. The full doctor exits 0.",
+  "role": "closeout",
+  "track": "riven_pack_layout_20261009",
+  "phase": "track review",
+  "baseline_sha": "806c4f8327fe7f319bf16bf405c647ad57ecb5e9",
+  "role_base_sha": "806c4f8327fe7f319bf16bf405c647ad57ecb5e9",
+  "audited_head_sha": "806c4f8327fe7f319bf16bf405c647ad57ecb5e9",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "TD-83 stays open: the ratings writer without a lock (review B F7) and the strict-child guard gap F11, not proven reachable.",
+    "The excluded foreign test groups stay with their owners: tests/preset-colour.test.ts (workbooks_science_p3_l1_pictures_20261205), tests/games/magic-defense/views-*.test.ts (game_magic_defense_rebuild_20261029), tests/games/typing-duel/** and tests/apk3d/audio-wiring*.test.ts (game_typing_duel_20261009, Phase 3 in progress)."
+  ],
+  "evidence": [
+    "Final acceptance: measure/runs/riven_pack_layout_20261009/final-acceptance-806c4f83-r4.json, status pass, audited head 806c4f8327fe7f319bf16bf405c647ad57ecb5e9 equals the pre-closeout HEAD, blocking_findings empty",
+    "Phase acceptance: phase-acceptance-p1-0c206f06.json, phase-acceptance-p2-98c8c78d.json, phase-acceptance-p3-3372a2e9-r3.json, all status pass",
+    "The plan holds 23 [x] task lines and no [~], [ ], or [b] task line",
+    "The carried Nit P3-R2-F1 is fixed: test-strategy.md now says 'no known reachable path' and 'not proven' for F11",
+    "The archived metadata reads status done and completed 2026-12-09; the registry entry sits in Archived Tracks",
+    "A9: no test, script, or source file resolves measure/tracks/riven_pack_layout_20261009/; git ls-files 'tests/*.sh' returns 0 paths. Link fixes: tracks.md, status.md, tech-debt.md (TD-83), riven-lands-roadmap.md",
+    "The closeout manifest is measure/archive/riven_pack_layout_20261009/automation-supervisor-closeout-manifest.json",
+    "PROJECT_TESTS was not rerun: the closeout changes Measure records and Markdown links only. The final acceptance ran the approved aggregate: 310 files passed, 4403 tests passed, owned_failures=0"
+  ],
+  "commands": [
+    "git mv measure/tracks/riven_pack_layout_20261009 measure/archive/riven_pack_layout_20261009",
+    "./measure/generate.sh: Generated 4 Measure facts.",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp bash measure/doctor.sh': exit 0; Measure doctor found no structural errors.",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/advantage-forge --track riven_pack_layout_20261009: PASS: closeout checks passed"
+  ],
+  "changed_files": [
+    "measure/archive/riven_pack_layout_20261009/",
+    "measure/tracks.md",
+    "measure/status.md",
+    "measure/tech-debt.md",
+    "measure/riven-lands-roadmap.md",
+    "measure/generated/status.md",
+    "measure/runs/riven_pack_layout_20261009/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#high, run_id 9499"
+}

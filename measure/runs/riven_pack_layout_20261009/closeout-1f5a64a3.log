@@ -1,0 +1,20 @@
+closeout log for riven_pack_layout_20261009 at 1f5a64a3
+final acceptance pass at 806c4f8327fe7f319bf16bf405c647ad57ecb5e9 (audited_head_sha equals pre-closeout HEAD)
+commits: 1b68e4ab (archive move, run records, registry, links, manifest), 1f5a64a3 (regenerated facts); the result commit is the commit that adds this file
+./measure/generate.sh: Generated 4 Measure facts.
+./measure/doctor.sh through heavy-run: Tests 4 passed (4); Measure doctor found no structural errors; doctor_exit=0
+python3 -I measure_interphase_checks.py closeout: PASS: closeout checks passed (exit 0)
+A9: no test or script resolves the old track path; no reference fix needed.
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: riven_pack_layout_20261009
+phase: track review
+commits: 1b68e4ab, 1f5a64a3
+tests_run: ./measure/doctor.sh through heavy-run: exit 0; closeout checker: PASS; the project test gate was not rerun (Measure records and links only; final acceptance ran 310 files and 4403 tests, owned_failures=0)
+files_changed: measure/archive/riven_pack_layout_20261009/ (archive move, test-strategy.md Nit, plan Closeout section, metadata, manifest), measure/tracks.md, measure/status.md, measure/tech-debt.md, measure/riven-lands-roadmap.md, measure/generated/status.md, measure/runs/riven_pack_layout_20261009/
+plan_updates: Closeout section in plan.md; metadata status done, completed 2026-12-09; registry entry moved to Archived Tracks
+known_failures: none for this track; TD-83 open; foreign test groups excluded with named owners
+handoff: Push with safe-push. The rename track repo_rename_advantage_forge_20261002 stays completed and not archived. A Typing Duel Green role can start.
+dispositions: none
+END_MEASURE_AGENT_RESULT
