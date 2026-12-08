@@ -31,7 +31,7 @@ export default {
       combo: 'Combo!',
       setback: '-1 ❤',
       backspace: '⌫ Backspace',
-      mute: '🔊 Sound',
+      mute: 'Sound',
       muted: 'Sound muted',
       unmuted: 'Sound on',
       story: '📖 Story',

@@ -82,7 +82,7 @@ export class TypingHud {
           <button class="book td-mode" data-mode="touch" aria-pressed="false">${esc(t('modeTouch'))}</button>
         </span>
         ${host.openStory ? `<button class="book" data-story aria-label="${esc(t('story'))}">${esc(t('story'))}</button>` : ''}
-        ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}, ${esc(t('unmuted'))}" aria-pressed="false">🔊</button>` : ''}
+        ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}" aria-pressed="true">🔊</button>` : ''}
       </div>
       <div class="td-cue" data-cue></div>
       <div class="td-translation" data-translation></div>
@@ -116,8 +116,7 @@ export class TypingHud {
     mute?.addEventListener('click', () => {
       const muted = host.toggleMute?.() ?? false;
       mute.textContent = muted ? '🔇' : '🔊';
-      mute.setAttribute('aria-label', `${t('mute')}, ${muted ? t('muted') : t('unmuted')}`);
-      mute.setAttribute('aria-pressed', String(muted));
+      mute.setAttribute('aria-pressed', String(!muted));
     });
     this.resizeObserver =
       typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => this.arrange());
