@@ -1,0 +1,226 @@
+Forge QC of Typing Duel, Phase 4 task 4 (bot commit 9121e4b9). Each block is one command as run through heavy-run, with env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp.
+CMD1 both (3D, portrait, landscape, touch-landscape): timeout 1200 (the 420 s limit cut touch-landscape in the first attempt; exit 124, before the bot fix), exit 0 on the rerun
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/06-tile-tray.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/07-wrong-tile.png
+wrong  one wrong tile on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/08-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/09-setback.png
+bot    a setback cost one courage point
+mode   a physical key switched to keyboard and the touch button switched back
+bot    wrong tile, setback, mode switch, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/10-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait/11-class-boss.png
+diagnostics none
+errors none
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/06-wrong-key.png
+wrong  one wrong key on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/07-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/08-setback.png
+bot    a setback cost one courage point
+bot    wrong key, setback, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/09-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape/10-class-boss.png
+diagnostics none
+errors none
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/06-tile-tray.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/07-wrong-tile.png
+wrong  one wrong tile on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/08-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/09-setback.png
+bot    a setback cost one courage point
+mode   a physical key switched to keyboard and the touch button switched back
+bot    wrong tile, setback, mode switch, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/10-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/11-class-boss.png
+diagnostics none
+errors none
+CMD2 touch-landscape (3D): timeout 420, exit 0
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/06-tile-tray.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/07-wrong-tile.png
+wrong  one wrong tile on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/08-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/09-setback.png
+bot    a setback cost one courage point
+mode   a physical key switched to keyboard and the touch button switched back
+bot    wrong tile, setback, mode switch, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/10-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape/11-class-boss.png
+diagnostics none
+errors none
+CMD3 both --2d: timeout 1200 (same deviation as CMD1), exit 0
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/06-tile-tray.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/07-wrong-tile.png
+wrong  one wrong tile on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/08-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/09-setback.png
+bot    a setback cost one courage point
+mode   a physical key switched to keyboard and the touch button switched back
+bot    wrong tile, setback, mode switch, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/10-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/portrait-2d/11-class-boss.png
+diagnostics none
+errors none
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/06-wrong-key.png
+wrong  one wrong key on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/07-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/08-setback.png
+bot    a setback cost one courage point
+bot    wrong key, setback, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/09-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/landscape-2d/10-class-boss.png
+diagnostics none
+errors none
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/06-tile-tray.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/07-wrong-tile.png
+wrong  one wrong tile on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/08-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/09-setback.png
+bot    a setback cost one courage point
+mode   a physical key switched to keyboard and the touch button switched back
+bot    wrong tile, setback, mode switch, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/10-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/11-class-boss.png
+diagnostics none
+errors none
+CMD4 touch-landscape --2d: timeout 420, exit 0
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/01-selector.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/02-reader.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/03-reader-gloss.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/04-briefing.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/05-first-item.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/06-tile-tray.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/07-wrong-tile.png
+wrong  one wrong tile on purpose
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/08-switch-hint.png
+hint   a Thai key showed the switch hint and changed nothing
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/09-setback.png
+bot    a setback cost one courage point
+mode   a physical key switched to keyboard and the touch button switched back
+bot    wrong tile, setback, mode switch, victory
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/10-results.png
+shot   /home/daniebo/Desktop/advantage-forge/out/apk3d-shots/typing-duel/touch-landscape-2d/11-class-boss.png
+diagnostics none
+errors none
+U1 to U3 and U2 probe (~/.cache/tmp/td-qc/u-checks.mjs), exit 0:
+{
+ "U1-touch-landscape-844x390": {
+  "item": "granddaughter",
+  "mode": "touch",
+  "tiles": 16,
+  "rowCounts": [
+   8,
+   8
+  ],
+  "allInsideViewport": true,
+  "trayClipped": false,
+  "trayBox": {
+   "w": 436,
+   "h": 124
+  },
+  "viewport": {
+   "w": 844,
+   "h": 390
+  },
+  "errors": []
+ },
+ "U1-portrait-390x844": {
+  "item": "granddaughter",
+  "mode": "touch",
+  "tiles": 16,
+  "rowCounts": [
+   8,
+   8
+  ],
+  "allInsideViewport": true,
+  "trayClipped": false,
+  "trayBox": {
+   "w": 390,
+   "h": 114
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "errors": []
+ },
+ "U3": {
+  "item": "granddaughter",
+  "errors": [],
+  "note": "enemy kind of item index 2 is slime (ENEMY_KINDS cycle)"
+ },
+ "U2-three-844x379": {
+  "present": true,
+  "display": "flex",
+  "ariaHidden": "false",
+  "visible": true,
+  "innerHeight": 379,
+  "errors": []
+ },
+ "U2-three-844x380": {
+  "present": true,
+  "display": "none",
+  "ariaHidden": "true",
+  "visible": false,
+  "innerHeight": 380,
+  "errors": []
+ },
+ "U2-phaser-844x379": {
+  "present": true,
+  "display": "flex",
+  "ariaHidden": "false",
+  "visible": true,
+  "innerHeight": 379,
+  "errors": []
+ },
+ "U2-phaser-844x380": {
+  "present": true,
+  "display": "none",
+  "ariaHidden": "true",
+  "visible": false,
+  "innerHeight": 380,
+  "errors": []
+ }
+}
+U3 zoom (~/.cache/tmp/td-qc/u3-zoom.mjs), exit 0: canvas 844 x 390 css px, clip 270,165,120,75 at device scale 3

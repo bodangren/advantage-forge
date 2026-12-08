@@ -1,0 +1,35 @@
+Request summary, Phase 4 task 4. Lines are the GET URLs of .glb, .webp, and .ogg files, with the count per run, plus the count of HTTP 4xx and 5xx responses.
+== net-both: glb=54 webp=15 ogg=0 http_4xx_5xx=0 legacy_models=0
+== net-tl: glb=18 webp=5 ogg=0 http_4xx_5xx=0 legacy_models=0
+== net-both2d: glb=21 webp=15 ogg=18 http_4xx_5xx=0 legacy_models=0
+== net-tl2d: glb=7 webp=5 ogg=6 http_4xx_5xx=0 legacy_models=0
+== unique URLs (all four runs):
+      4 audio/chibi/level-end.ogg
+      4 audio/chibi/pop.ogg
+      4 audio/chibi/right.ogg
+      4 audio/chibi/tap.ogg
+      4 audio/chibi/whoosh.ogg
+      4 audio/chibi/wrong.ogg
+      4 packs/dungeon-monsters/1.1.0/skeleton.glb
+      4 packs/flight-land/1.0.0/forest-ground.glb
+      4 packs/folk/1.0.1/goblin-warrior.glb
+      4 packs/folk/1.0.1/slime.glb
+      8 packs/heroes/1.0.1/adventurer.glb
+      8 packs/heroes/1.0.1/cleric.glb
+      8 packs/heroes/1.0.1/knight.glb
+      8 packs/heroes/1.0.1/knight/royal.webp
+      8 packs/heroes/1.0.1/paladin.glb
+      8 packs/heroes/1.0.1/ranger.glb
+      8 packs/heroes/1.0.1/wizard.glb
+      4 packs/missile-defense/1.0.0/avatar-base.glb
+      4 packs/outdoor-props/1.0.0/bush.glb
+      4 packs/outdoor-props/1.0.0/fern.glb
+      4 packs/outdoor-props/1.0.0/mushroom-cluster.glb
+      4 packs/outdoor-props/1.0.0/oak-tree.glb
+      4 packs/outdoor-props/1.0.0/pine-tree.glb
+      4 packs/outdoor-props/1.0.0/tall-grass.glb
+      8 packs/sunken-vault/1.0.0/brazier.glb
+      8 stories/mia-is-a-big-bear/img-1.webp
+      8 stories/mias-balloon-animals/img-1.webp
+      8 stories/mias-balloon-animals/img-2.webp
+      8 stories/mias-balloon-animals/img-3.webp
