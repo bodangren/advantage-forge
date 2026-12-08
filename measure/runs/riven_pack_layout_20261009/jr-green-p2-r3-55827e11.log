@@ -1,0 +1,55 @@
+Green round 3, Phase 2: Implement, track riven_pack_layout_20261009. The last bounded round of Phase 2.
+Route: claude-agent/sonnet (Green, run_id 9262). Red model: opencode/tinsel-alpha-free. No coder was spawned.
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 7730b5179d4bbd9cac52706d93789244132752c6
+Input: the three failed round 2 reviews of 7730b517 (review-a, review-b, review-c) and the threat model decision of 2026-12-08.
+Fix commits: 8114aeb9 (src/pack.ts, src/cli/forge.ts, scripts/part-check.mjs, mesh-same.mjs, asset-preview.mjs, character-review.mjs, commit-review-entry.mjs, set-review.mjs, record-reviews.py, review-cards.py), 55827e11 (docs/pack-layout.md, spec.md). The closing commit holds plan.md, this log, and the six review artifacts.
+No test file was edited. SHA-256: tests/pack.test.ts 94a86029...bedb, measure/tests/measure-tools.node.mjs 092eba51...f127 (unchanged).
+
+Threat model (decision 2026-12-08): docs/pack-layout.md has a "Threat model" section and spec.md has one line in the non-functional requirements. In scope: links and path escape, hostile ids and manifests, a tool that deletes or overwrites a path it did not create. Out of scope: a hostile concurrent process that races a check against its operation. Each guard checks the complete path immediately before the operation.
+
+The one guard: assertContainedPath(target, root, { kind, missing, repoRoot, rootLink }) and ContainedPathError in src/pack.ts. It serves removeFlatFolder (third argument repoRoot, optional so the frozen PACK-18 rows keep their signature), checkOutputFolder in the CLI (path from the repository root to the flat folder), and the resolver (guardEntry). The tools that cannot import TypeScript (mesh-same.mjs, set-review.mjs, record-reviews.py) apply the same rule in their own code.
+
+Findings, fix, and one proof input for each (for the adversarial regression tests). "temp copy" means a copy of the tree under /tmp/opencode; /tmp/opencode/r3proof.sh ran every case:
+  B-F1   flat delete from the repository root.       temp copy with `out` as a link: ./forge render pack-smoke --pack riven-lands --fast --bg none --flat (and ./forge render rogue --fast --bg none --flat) -> "output folder is a link: out", exit 1;  removeFlatFolder(t/out/a/flat, t/out, t/repo) with t/out outside t/repo -> kept
+  B-F2   packs root, missing entries, write paths.   temp copy, packs moved to /tmp/x and linked back -> ./forge pack-paths --pack riven-lands exit 1 "Source pack 'riven-lands' has a link that leaves its folder: packs/riven-lands."; packs/riven-lands/scenes missing -> passes;  set-review.mjs and record-reviews.py with reviews.json as a dangling link -> exit 1 with the link text; both re-check the path immediately before the write
+  B-F4   mesh-same output ancestor.                  temp copy with `out` as a link: node scripts/mesh-same.mjs pack-smoke --pack riven-lands -> "mesh-same: out is a link, and the tool writes below it", exit 2
+  B-F8 / C-F8 / A-R2-F1  cleanup only what was created.  temp copy: printf PRE-EXISTING-SOURCE > packs/riven-lands/assets/tmp-mesh-a-pack-smoke.ts; node scripts/mesh-same.mjs pack-smoke --pack riven-lands -> exit 2 "...exists already; remove it by hand, the tool removes only what it creates", file text unchanged;  mkdir out/riven-lands/tmp-mesh-a-pack-smoke with keep.txt -> exit 2, keep.txt unchanged;  default pack: assets/tmp-mesh-b-rogue.ts -> exit 2, unchanged;  control run: SAME, exit 0, no tmp-mesh file left
+  B-F5   one file descriptor read.                   temp copy: a 70000-byte packs/big/pack.json -> "the file is larger than 65536 bytes"; mkfifo packs/fifo/pack.json -> "the file is not a regular file", no hang
+  C-F9   hyphen id forwarding.                       ./forge pack-paths --pack=-not-a-pack;  node scripts/mesh-same.mjs pack-smoke --pack=-not-a-pack --rev nonexistent-rev;  node scripts/part-check.mjs compare x --pack=-not-a-pack  -> each "Unknown source pack '-not-a-pack'. Known packs: chibi-quest, riven-lands."
+  C-F10 / A-R2-F2  one id rule for the list.         temp copy: mkdir packs/<65 b characters> with a pack.json; ./forge pack-paths --pack nope -> "Known packs: chibi-quest, riven-lands." (the long folder is absent)
+  C-F11  dangling link gives the link text.          temp copy: ln -s /nonexistent packs/dangling; ./forge pack-paths --pack dangling -> link text, exit 1;  the same for pack.json and reviews.json as dangling links
+  C-F12  200 characters cover the detail.            temp copy: packs/many/pack.json = {"x":1}; resolveSourcePack("many") -> detail length 200 and it ends " (truncated)"
+  C-F13  documents.                                  docs/pack-layout.md (Output paths) and spec.md (FR-3): the guard, the check from the repository root, "output folder is a link: <path>", "output path is not a folder: <path>", and the intended change that a linked out/ ends --flat with exit 1
+
+Gate results:
+  GREEN_TEST_COMMAND (through heavy-run): exit 0; Test Files 1 passed (1); Tests 61 passed (61); tests 16, pass 16, fail 0, skipped 0, todo 0; vitest_exit=0 measure_exit=0
+  typecheck: tsc_errors_before=53 tsc_errors_after=53 tsc_owned_errors=0 tsc_new_lines=0 by file and by file and code (tsc_exit=2 both runs, TD-35)
+  F5: control_exit=0 server_started=1; BAD, nope, packs exit=1 server_started=0 pipeline_loaded=0; stderr texts exact; list_exit=1 list_phase_lines=1 list_stdout_lines=1; broken exit=1 server_started=0; probe_out_new_files=0
+  MUT-1, MUT-2, MUT-3: control survived=1; mutated killed_assertion=1 killed_import=0 killed_other=0; exit 0
+  DOC-01 to DOC-08: no MISSING or FAIL line; order_ok=1; tree_parts_lines=3; doc_missing_paths=0
+  ./measure/generate.sh, ./measure/doctor.sh --structural-only, node measure/tools/generate.mjs --check: run in the closing command (exit codes in the final reply)
+  PROJECT_TESTS: not rerun (order); the round 2 result stands: owned_failures=0 foreign_failures=114 (22 files, owners named in the plan). Round 3 changed only files in the pack scope.
+
+Deviations and notes:
+  - The guard returns a refusal as an error for the CLI check (exit 1, two texts) and as a silent return for removeFlatFolder, because the frozen rows PACK-18c to PACK-18f call the function without an expected throw. The CLI check runs before the build and gives the clear text.
+  - A linked repository `out/` now ends every non-default run and every --flat run with "output folder is a link: out". The decision text of the orchestrator names this as the intended change.
+  - A pack folder or a `packs/` root that is a link inside the repository is refused too for the folder itself; only the real path of the packs root may differ from its name when it sits inside the repository.
+  - The guard message at the end of the last turn lists plan task lines with a Commit SHA in the middle of the line (Phase 1 tasks 1 to 3 and Phase 2 tasks 1 to 9). The SHAs are on those lines, but not at the end. This is not changed here, as ordered.
+
+MEASURE_AGENT_RESULT
+status: complete
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 7730b5179d4bbd9cac52706d93789244132752c6
+fix_commits: 8114aeb9 (code), 55827e11 (documents)
+tasks_done: Phase 2 task 10 [x] Round 3 8114aeb9
+tasks_deferred: none
+findings_fixed: A-R2-F1, A-R2-F2, B-F1, B-F2, B-F4, B-F5, B-F8, C-F8, C-F9, C-F10, C-F11, C-F12, C-F13
+green_test_command: vitest_exit=0 measure_exit=0; 61 passed; node 16 pass 0 fail
+typecheck: tsc_owned_errors=0 tsc_new_lines=0
+project_tests: not rerun; round 2 owned_failures=0 foreign_failures=114
+tests_sha256: unchanged
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

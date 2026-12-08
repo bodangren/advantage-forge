@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "7730b5179d4bbd9cac52706d93789244132752c6",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "7730b5179d4bbd9cac52706d93789244132752c6",
+  "audited_head_sha": "7730b5179d4bbd9cac52706d93789244132752c6",
+  "current_head_sha": "7730b5179d4bbd9cac52706d93789244132752c6",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD exactly matched 7730b5179d4bbd9cac52706d93789244132752c6 at entry and final check. The post-entry diff and scoped working-tree status were empty.",
+  "applicability_evidence": [
+    "test-strategy.md:327-341 requires Review C of the CLI and tool contracts in Phase 2.",
+    "The phase diff changes the resolver, loader, CLI and eleven scripts. The remediation diff changes eight product files in 2dd39fd7 and the two contract documents in 3189f25c.",
+    "The Typing Duel commits between the previous audited SHA and this SHA belong to another track. No in-scope test or unchanged check script changed since the phase base."
+  ],
+  "status": "fail",
+  "summary": "F1-F7 are resolved in their original cases. One new defect in the changed mesh cleanup can remove a file that the tool did not create. Five new nonblocking findings concern diagnostic and document parity.",
+  "blocking_findings": [
+    "F8 [Blocker] review-c: scripts/mesh-same.mjs:145-165 uses exclusive file creation, but the unconditional cleanup removes the temporary source and output even when source creation fails. The refusal can remove files that belong to another run. Track ownership of the source and output that this run creates. Clean up only those files. This is a defect in the remediation lines, not an additional input class for the earlier findings."
+  ],
+  "nonblocking_findings": [
+    "F9 [Nit] review-c: The new mesh equals form still disagrees with the resolver for an id that starts with a hyphen. `./forge pack-paths --pack=-not-a-pack` returns the exact unknown-pack text. `node scripts/mesh-same.mjs pack-smoke --pack=-not-a-pack --rev nonexistent-rev` instead prints an ambiguous-option diagnostic. scripts/mesh-same.mjs:65,90-97 passes the parsed value as a separate argument. The other tools use the same forwarding form. The id pattern permits a leading hyphen. Preserve the value when forwarding the option so the resolver gives the required error.",
+    "F10 [Nit] review-c: src/pack.ts:96-105 does not apply the new maximum id length to the known-pack list. A folder id that satisfies the pattern but exceeds 64 characters can appear in the unknown-pack diagnostic. docs/pack-layout.md:147-160,238-239 and spec.md:214-225 require valid folder ids only. Use the same id validity rule for the list and for resolution.",
+    "F11 [Nit] review-c: src/pack.ts:233-242 checks directory and manifest existence before it checks links. A dangling pack-folder link gives the unknown-pack text. A dangling manifest link gives the missing-manifest text. Both refuse the input, but spec.md:217-222 requires the link refusal text for a link that points nowhere. Make the diagnostic match the existence case.",
+    "F12 [Nit] review-c: docs/pack-layout.md:110-113 and spec.md:127-131 state a limit of 200 characters for the manifest error text. src/pack.ts:117-124 caps the detail before adding an ellipsis and final period, and the full line also includes a path prefix. Specify which part of the line the limit covers and include the truncation suffix in that limit if it applies to the detail.",
+    "F13 [Nit] review-c: docs/pack-layout.md:170-174 and spec.md:373-384 still state that the flat guard keeps the present logic and default result. The amended code at src/cli/forge.ts:234,824-829 checks the output root and rejects a non-folder as well as a link. The prior linked default output root now ends a flat pass with exit 1. Green records this intended change in plan.md:134 and the round 2 log:39, but neither contract document records it or the two new error texts. Update the contract to describe the new guard."
+  ],
+  "evidence": [
+    "F1 resolved: src/cli/forge.ts:198-201 checks positionals.length. Both `./forge pack-paths ''` and `./forge pack-paths '' extra` print the exact refusal and exit 1 without JSON. docs/pack-layout.md:270-275 and spec.md:300-312 match.",
+    "F2 resolved for the routed cases: scripts/mesh-same.mjs:28-49,90-105 uses parseArgs. The equals unknown-id probe gives the resolver error and exit 1. The doubled-option probe reaches the Riven revision read and exits 2. The missing-value probe prints usage and exits 2. Green log:12 records successful builds for the valid forms. F9 is a separate forwarding edge case.",
+    "F3 resolved: scripts/asset-preview.mjs:60-76,159-184 uses default bench and mockup data only for the default pack. A non-default pack uses its own mockup folder and its reviews file. Green log:11 records the Riven farmhouse with null score and status and the default farmhouse with score 7.5 and accepted status. docs/pack-layout.md:339 and spec.md:470 record this isolation.",
+    "F4 resolved: scripts/part-check.mjs:101,117,131 and scripts/review-cards.py:140-144 preserve an explicit pack and the selected non-default environment pack in recovery hints. Both read-only part-check refusal probes give the correct pack flag and exit 1.",
+    "F5 resolved: docs/pack-layout.md:356-361 and spec.md:493-498 distinguish the unchanged tool refusals. scripts/proportion-check.mjs:1078-1090, scripts/preset-colour-check.mjs:75-84, and scripts/typecheck-asset.mjs:16-21 confirm the three forms.",
+    "F6 resolved: scripts/mesh-same.mjs:8-11,139-158,169-187 now documents and handles source, revision and output read errors. The missing revision probe returns the named source and revision with exit 2. docs/pack-layout.md:367-372 and spec.md:507-517 agree. F8 concerns the separate cleanup behavior introduced in this fix.",
+    "F7 resolved: the HELP line at src/cli/forge.ts:90 now names the non-default output root. The actual help text matches the specified default id and new output example.",
+    "The 64-character id passes the pattern and reaches the expected unknown-pack error. The 65-character id gives the documented first-64-character text with an ellipsis and exits 1. src/pack.ts:24-32,73-81,159-170 matches the length and regular-file restrictions in both documents.",
+    "The fixed schema issue sentences at src/pack.ts:127-151 use only a selected schema key, a fixed phrase and the count of unknown keys. The manifest syntax diagnostic remains the safe form at lines 171-181. Green log:15 records the size and regular-file refusals and the fixed schema result. The detail-length discrepancy is F12.",
+    "The link refusal for the entries that reach checkInside exactly matches the documented form at src/pack.ts:190-199. Green log:14 records exit 1 and the exact reviews-file text. F11 concerns the earlier existence decisions only.",
+    "The two avatar environment refusals at scripts/avatar-pack.ts:42-45 and scripts/rpg-skin.ts:69-72 give the exact documented line and exit 2 in both live probes. Their conditions accept an empty value and chibi-quest; this review did not run the work paths. scripts/avatar-price.ts retains its explicit option refusal only.",
+    "The two normal pack-paths JSON objects retain the nine keys and values. The Riven shared-part refusal names packs/riven-lands/assets/parts/ and exits 2, as required.",
+    "src/cli/forge.ts:234,824-829 and src/pack.ts:269-284 implement the intended stricter flat guard. Green log:13,39 records refusal of a linked output root and the changed default behavior. The reviewer agrees with the behavior, but the documents retain the old guard claim (F13).",
+    "F8 is a static control-flow finding. The exclusive write can fail before the run owns the temporary source, but the finally block still removes the source and output. No file or build was created to demonstrate this issue.",
+    "Green log:27-35 records passing targeted tests, the three mutation probes, and no owned full-suite failures. No tests were run by this reviewer. The phase diff leaves both Red files unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git log --format='%h %s' b7a888df..7730b517; git diff --name-status b7a888df 7730b517; git diff --name-status 7730b517 HEAD",
+    "git diff b7a888df 7730b517 -- src/pack.ts src/cli/forge.ts scripts/mesh-same.mjs scripts/part-check.mjs scripts/review-cards.py scripts/asset-preview.mjs scripts/avatar-pack.ts scripts/rpg-skin.ts docs/pack-layout.md measure/tracks/riven_pack_layout_20261009/spec.md",
+    "git diff --name-only afa3691f 7730b517 -- tests/pack.test.ts measure/tests/measure-tools.node.mjs scripts/proportion-check.mjs scripts/preset-colour-check.mjs scripts/typecheck-asset.mjs (empty); scoped git status --short (empty)",
+    "./forge pack-paths ''; ./forge pack-paths '' extra (each exact refusal, exit 1); ./forge pack-paths; ./forge pack-paths --pack riven-lands (correct JSON)",
+    "./forge pack-paths --pack abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl (64 characters, unknown pack); ./forge pack-paths --pack abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklm (65 characters, maximum length error); both exit 1",
+    "./forge --help | rg -- '--pack|pack-paths' (two correct help lines)",
+    "node scripts/mesh-same.mjs pack-smoke --pack=not-a-pack (exit 1); node scripts/mesh-same.mjs pack-smoke --pack nope --pack riven-lands --rev nonexistent-rev (Riven source read refusal, exit 2); node scripts/mesh-same.mjs pack-smoke --pack=riven-lands --rev nonexistent-rev (same refusal, exit 2); node scripts/mesh-same.mjs pack-smoke --pack --rev HEAD (usage, exit 2)",
+    "./forge pack-paths --pack=-not-a-pack (unknown-pack error); node scripts/mesh-same.mjs pack-smoke --pack=-not-a-pack --rev nonexistent-rev (ambiguous-option error); both exit 1",
+    "node scripts/mesh-same.mjs pack-smoke --pack riven-lands --part assets/parts/example.ts (refusal, exit 2)",
+    "FORGE_PACK=riven-lands node scripts/part-check.mjs compare review-c-no-baseline --pack chibi-quest; FORGE_PACK=riven-lands node scripts/part-check.mjs compare review-c-no-baseline (both exit 1, correct recovery flags)",
+    "FORGE_PACK=riven-lands node --import tsx scripts/avatar-pack.ts --report; FORGE_PACK=riven-lands node --import tsx scripts/rpg-skin.ts --check (both exact refusal, exit 2)",
+    "Read the amended spec, document, source, strategy and Green log. No tests, builds, renders, Vite, browser runs or fixture writes."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-7730b517.json", "measure/runs/riven_pack_layout_20261009/review-c-7730b517.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F8: mesh-same cleanup can remove a source and output that the tool did not create."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The original seven cases are resolved, but scripts/mesh-same.mjs:149-165 has an unsafe cleanup after a failed exclusive write."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Green log:9-21 records proof inputs for the routed findings, but no row proves cleanup ownership after a failed write."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The scoped remediation diff changes the assigned pack code and contract documents and no Red tests."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The live refusal probes, the changed source lines, and Green log:9-21 support the disposition of F1-F7."}
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "7730b5179d4bbd9cac52706d93789244132752c6",
+  "audited_head_sha": "7730b5179d4bbd9cac52706d93789244132752c6",
+  "status": "fail",
+  "summary": "F1-F3 are resolved, F4 has the required plan note, and the aggregate gate meets the approved rule. The round 2 cleanup defect blocks acceptance. The independent test command timed out at the machine load limit.",
+  "blocking_findings": [
+    "R2-F1 [Blocker] review-a: scripts/mesh-same.mjs:149,162-165 unconditionally removes the temporary source and output directory after an exclusive source creation fails. A pre-existing source can therefore be removed even though this run did not create it. Cleanup must remove only resources that the run created. Add a collision-preservation test for the default and non-default packs."
+  ],
+  "nonblocking_findings": [
+    "R2-F2 [Major] review-a: src/pack.ts:74,101 has inconsistent id validity rules. The resolver rejects ids longer than 64 characters, but listKnownPackIds still lists a matching folder with a manifest. FR-2 requires valid folder ids only. Apply the length rule to the known pack list and test the length boundary."
+  ],
+  "evidence": [
+    "Entry HEAD equals 7730b5179d4bbd9cac52706d93789244132752c6. The exact phase diff is afa3691f..7730b517; the remediation diff is b7a888df..7730b517. Foreign commits in both ranges belong to Typing Duel.",
+    "F1 resolved: src/cli/forge.ts:198-201 checks positionals.length. Independent pack-paths calls with an empty positional and with an empty positional plus another value both print the exact error and exit 1.",
+    "F2 resolved: scripts/asset-preview.mjs:76,163-164 selects the legacy mockup index and production state for the default pack only. Green log:11 reports a same-name farmhouse fixture with default score 7.5 and null Riven score and status.",
+    "F3 resolved: scripts/mesh-same.mjs:34-45,90-97 uses parseArgs with a string pack option and a repeated part option. Green log:12 reports successful equals and repeated pack forms and correct failure exits.",
+    "F4 resolved by triage: plan.md:142 names vite.config.ts:4,50,57,60-61 and assigns the strategy correction to its owner. The calls keep the optional default arguments.",
+    "Aggregate gate resolved: plan.md:147-148 and Green log:32 record owned_failures=0 and 114 foreign failures with owners. The raw project JSON contains total 4673, passed 4528, failed 114, pending 31. This meets the orchestrator rule and is not a claim that all project tests pass.",
+    "Both frozen test hashes match the Phase 1 values. The scoped diff for the tests, measure/generate.sh and measure/tools/generate.mjs is empty.",
+    "The default and Riven pack-paths calls return the documented nine-key JSON. The lists have 1027 default names and pack-smoke only for Riven. Structural doctor and generated facts freshness both exit 0.",
+    "src/pack.ts:18-32,73-80,151-180 enforces length, schema and regular-file limits. The fixed issue sentences do not quote manifest values except the specified id mismatch. FR-1 and docs/pack-layout.md record these limits. The length filter omission in the known-pack list is R2-F2.",
+    "src/pack.ts:269-284 preserves the parent-depth guard and adds directory, name and link checks. src/cli/forge.ts:234,824-830 adds the pack output root check. The default flat linked-root refusal is the intended change. Ordinary default inputs and output locations remain unchanged.",
+    "Green log:28-31 records the targeted green run, typecheck baseline, F5 probes and mutation controls. The raw F5 file records server_started=1 in the control and 0 for each rejected pack. No independent build or tool write ran in this audit.",
+    "The independent GREEN_TEST_COMMAND waited at the heavy-run machine load limit for 600 seconds, then returned exit 143 (SIGTERM). No test runner started. The brief permits one run, except exit 75. I did not retry, and I do not claim an independent test pass.",
+    "The raw Green targeted output in /tmp/opencode/riven-p2r2-green-cmd.txt records 61 Vitest passes and 16 Node passes, vitest_exit=0 measure_exit=0. This includes PACK-18a-f. Both test hashes remain unchanged at the final HEAD check.",
+    "Final HEAD is 7730b5179d4bbd9cac52706d93789244132752c6. A concurrent uncommitted generated inventory change added one draft asset named _flat-render-r2c-2505691. The committed inventory and all audited code and test files are unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline b7a888df..7730b517; git diff --name-only afa3691f..7730b517",
+    "git diff b7a888df..7730b517 -- src/pack.ts src/cli/forge.ts scripts docs/pack-layout.md measure/tracks/riven_pack_layout_20261009",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "./forge pack-paths ''; ./forge pack-paths '' extra (both exit 1)",
+    "./forge pack-paths; ./forge pack-paths --pack riven-lands; ./forge list --pack riven-lands; ./forge list | wc -l",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both exit 0)",
+    "rg on /tmp/opencode/riven-p2r2-project.json, riven-p2r2-green-cmd.txt and riven-p2r2-f5.txt",
+    "git grep -n -E 'listKnownPackIds\\(|checkPackId\\(|resolveSourcePack\\(|removeFlatFolder\\(' 7730b517 -- src tests/pack.test.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; node --test measure/tests/measure-tools.node.mjs' (load hold, timed out at 600 seconds, exit 143; neither runner started)",
+    "git rev-parse HEAD; git log --oneline 7730b517..HEAD; git diff --name-only 7730b517 -- <owned paths>; sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs"
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-a-7730b517.json", "measure/runs/riven_pack_layout_20261009/review-a-7730b517.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9334, no duel)",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The previous product findings are resolved, but scripts/mesh-same.mjs:149,162-165 can remove a file that another run owns."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Green log:10-21 provides focused proof inputs, but the cleanup ownership case has no test."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff changes only the assigned code, contract, debt and evidence paths."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The raw Green and aggregate outputs corroborate plan.md:143-148, but the independent targeted run timed out before either runner started."}
+  ]
+}
