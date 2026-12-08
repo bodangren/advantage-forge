@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "66033804543d25ebde35f79d90d69b365a15f4b2",
+  "audited_head_sha": "66033804543d25ebde35f79d90d69b365a15f4b2",
+  "status": "pass",
+  "summary": "The large-token test now passes. All 41 targeted tests and both structural checks pass. Tray lookups preserve command behavior, event order and deterministic replay. One nonblocking issue remains with the storage and cost of repeated heap entries.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F10 [Nit] review-a: core/sim.ts:135-142,194-205 retains duplicate heap entries through repeated consume and free operations. On puppy, type the first p and remove it repeatedly. Each pair adds one entry to each heap because the valid top is not popped. The tray length stays constant while the heaps grow with the command count. When the student later types the next p, firstWith removes the accumulated invalid entries. This contradicts the worst-case O(log n) per-key claim in jr-green-p2-r4-83c912ec.log:15. Bound the heap storage by the tray length and qualify the cost claim. The valid-entry test preserves the selected tile, and the required performance test now passes. No incorrect result or new timeout is proved. Carry this as a performance debt item rather than start another remediation round."
+  ],
+  "evidence": [
+    "git rev-parse HEAD and 66033804 both returned 66033804543d25ebde35f79d90d69b365a15f4b2 at role start. The phase base is 83c825c7252490684f7b68006f6f8652f10121c0. HEAD still matches at review end.",
+    "The exact phase diff is 83c825c7..66033804. The track remediation delta since bd66459c is 2da7a29b, 83c912ec and 66033804. The other commits in that interval name the Riven track and change no Typing Duel product or test path.",
+    "F9 withdrawn: spec.md:864 and test-strategy.md:901 now include the initial mode in the replay requirement. The strategy also cites TD-P04. Both summaries agree with the normative spec and the design.",
+    "Adversarial F1 resolved: the real 100,000-letter token now reaches victory within the 45-second process bound. The independent targeted suite exits 0, Test Files 5 passed (5), Tests 41 passed (41), total duration 4.21 seconds. The Green log records 2153 ms for that large-token test; the prior adversarial log records two 45-second timeouts.",
+    "indexTray at sim.ts:109-123 initializes one id lookup per tile and puts each position into the correct letter heap in ascending order. All new trays are unused. The index is replaced on every openToken call at lines 178-191.",
+    "For each tray letter, every valid unused position is in its free heap and every valid used position is in its taken heap. consume and free at lines 194-205 change the public flag, used set membership and destination heap together. firstWith at lines 135-142 removes entries with the wrong flag. The first valid heap entry is thus the first matching tile in tray order, even if the heap contains duplicate positions. F10 records the cost of those duplicates.",
+    "The keyboard right path at sim.ts:344-348 consumes the first unused matching position. The tile path at lines 350-354 consumes the exact requested position when right, rejects unknown and used ids, and sends wrong tiles to the same fail() path as wrong letters. The Map lookup does not coerce ids.",
+    "Backspace at sim.ts:356-362 reads the previous expected letter, which equals the previous prefix letter under the prefix invariant. It frees the first used matching tile in tray order. Empty Backspace and same-mode setMode still reject without a state change.",
+    "The failure path at sim.ts:309-337 resets every position in the used set. No other tile has used=true under the established invariant. It does not reshuffle, and still emits a full copied tray after the failure, setback, reset and rest events when applicable.",
+    "The next word or item uses openToken and a new index. At victory current becomes null and the afterVictory branch rejects every command before any lookup. The now-inactive index is not observable. No event order differs from the previous implementation.",
+    "The state shape and public exports are unchanged. inputKindOf at sim.ts:49-52 retains the required victory-first, beforeStart, inWord precedence. The dispatch switch at lines 379-389 is still the sole transition entry point.",
+    "The tray index is closure-local and is not part of snapshot() or the event payload. The RNG calls are unchanged. Replay builds a fresh sim and repeats commands; the index derives deterministically from the tray and commands. TD-P01, TD-P04, the adversarial fixed-seed mixed stream, and the nested snapshot and tray-event alias test all pass.",
+    "The adversarial tests check event order, rejected-command state preservation, tile and prefix invariants, replay equality, hostile input classes and completion at the exact large-input counts. They do not prove a bound on private heap storage through repeated Backspace cycles. F10 follows from direct inspection of the heap operations, not a measured failure.",
+    "All six test file digests match the plan and the adversarial commit blob. git diff --name-only 2da7a29b..66033804 -- tests/games/typing-duel prints nothing. The five earlier Red files have no change since 33907e21. No test was weakened by Green.",
+    "Plan.md:82 matches the independent 41-test result. Plan.md:84 and the Green log record the duplicate-preserving typecheck comparison: base 53, head 53, identical sorted lists, owned_ts_errors=0. The tested source at 83c912ec is unchanged by the plan-close commit. No independent typecheck run was authorized.",
+    "./measure/doctor.sh --structural-only and node measure/tools/generate.mjs --check both exit 0. Scoped git diff --check prints no error. No Typing Duel contract, registry or orchestration script changed. Framework-wide anti-pattern checks do not apply to this track remediation.",
+    "No graph refresh ran. measure/graph.db is still an empty file. No exported declaration changed, and the caller scan finds only the Typing Duel core and test consumers.",
+    "The guard reports two Riven task markers without a recognized SHA. They are the rogue baseline task ending d7a708f6 and the src/pack.ts task ending f5dc0bce. They are outside this audit and were not changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD 66033804; git log --oneline bd66459c..66033804; git diff --stat 83c825c7..66033804; git diff --stat bd66459c..66033804",
+    "git diff bd66459c..66033804 -- src/games/typing-duel/core/sim.ts measure/tracks/game_typing_duel_20261009; read the current sim, adversarial tests, Green and adversarial logs, and kit recorder and RNG.",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0)",
+    "sha256sum tests/games/typing-duel/*.ts; git show 2da7a29b:tests/games/typing-duel/adversarial.test.ts | sha256sum; git diff --name-only 2da7a29b..66033804 -- tests/games/typing-duel; git diff --name-only 33907e21..66033804 -- tests/games/typing-duel",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both exit 0)",
+    "git diff --check 83c825c7..66033804 -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009; git diff --name-only bd66459c..66033804 -- src/games/typing-duel src/apk3d/sim src/apk3d/contracts src/host/registry.ts",
+    "rg of changed sim helpers, replay requirement, typecheck and test claims; ls -l measure/graph.db; rg -n 'TypingDuel|typing-duel' src tests scripts; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "src/games/typing-duel/core/sim.ts",
+    "tests/games/typing-duel/adversarial.test.ts",
+    "measure/tracks/game_typing_duel_20261009/plan.md",
+    "measure/tracks/game_typing_duel_20261009/spec.md",
+    "measure/tracks/game_typing_duel_20261009/test-strategy.md",
+    "measure/runs/game_typing_duel_20261009/jr-green-p2-r4-83c912ec.log",
+    "measure/runs/game_typing_duel_20261009/review-a-66033804.json",
+    "measure/runs/game_typing_duel_20261009/review-a-66033804.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9282, no duel)",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"All 41 tests pass and the index selects the specified positions, but sim.ts:194-205 can accumulate duplicate entries."},
+    {"axis":"test_meaning","score":4,"evidence":"The prior 100,000-letter timeout now passes along with the real mixed-command replay, but repeated heap storage growth is not tested."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only confirms the remediation changes only the Typing Duel sim, tests and track records."},
+    {"axis":"evidence_quality","score":4,"evidence":"The independent targeted command and digest checks confirm the plan, but the Green log at line 15 overstates the worst-case cost."}
+  ]
+}
