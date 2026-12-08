@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+status: complete
+role: Red
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+round: 2
+baseline_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha: 0ad79e4327ee09ce488e6db1aa5bba60dbc086d9
+head_sha: 5cf33dadbee7dd64035d96ba4155e9cf6843bab2
+red_freeze_sha: 5cf33dadbee7dd64035d96ba4155e9cf6843bab2
+commits: 5cf33dadbee7dd64035d96ba4155e9cf6843bab2
+tests: tests/games/typing-duel/manifest.test.ts
+files: tests/games/typing-duel/manifest.test.ts, measure/tracks/game_typing_duel_20261009/plan.md, measure/runs/game_typing_duel_20261009/mid-red-p3-r2-5cf33dad.log
+summary: Test Files  6 failed | 6 passed (12); Tests  24 failed | 119 passed (143); exit=1
+passing_rows: TD-M01, TD-M04, TD-M05, pack-bindings TD-M05 case
+failing_ids: TD-D01, TD-D02, TD-D03, TD-D04, TD-D05, TD-D06, TD-D07, TD-D08, TD-M02, TD-M03, TD-S01, TD-S02, TD-V01, TD-V02, TD-V03, TD-V04, TD-M05 audio-wiring host counts
+sha256_manifest_test: b333e301b577d8e9ca273518e1145735d9838f4b085e48951b53abd5e098c81d
+change: TD-M01 device assertion expects DEVICE_REQUIREMENTS_DEFAULT from src/apk3d/contracts/index.js
+dispositions: none
+handoff: Green task 1 stays [~] in plan.md. TD-M02 fails at the missing view scene loader. TD-M03 sub-row c fails until the 2D bake.
+END_MEASURE_AGENT_RESULT
