@@ -22,34 +22,20 @@
 import { createRng, deepCopy, type Rng, type Simulation } from '../../../apk3d/sim/index.js';
 import { enemyKindOf, itemsOf, type TypingDuelInput } from './content.js';
 import { expectedLettersOf, makeLetterTray } from './input.js';
-import type {
-  CurrentItem,
-  Tile,
-  TargetItem,
-  TypingDuelCommand,
-  TypingDuelEvent,
-  TypingDuelState,
-  TypingInputState,
-  TypingMode,
+import {
+  TUNING,
+  type CurrentItem,
+  type Tile,
+  type TargetItem,
+  type TypingDuelCommand,
+  type TypingDuelEvent,
+  type TypingDuelState,
+  type TypingInputState,
+  type TypingMode,
 } from './types.js';
 
-/** Every tuning number of the game. */
-export const TUNING = {
-  /** The most words and sentences of a round. */
-  wordLimit: 10,
-  sentenceLimit: 8,
-  /** Steps between a new enemy and the avatar. */
-  enemyStartDistance: 6,
-  hitsPerEnemy: 1,
-  /** A cosmetic combo fires at each multiple of this streak. */
-  comboStreak: 3,
-  courageStart: 5,
-  courageMax: 5,
-  /** The courage after a rest at courage 0. */
-  courageRest: 3,
-  scorePerItem: 10,
-  scoreFirstTryBonus: 5,
-} as const;
+// `TUNING` lives in `types.ts` so that `content.ts` and `sim.ts` import each other in no cycle.
+export { TUNING } from './types.js';
 
 export interface TypingDuelOptions {
   seed: number;

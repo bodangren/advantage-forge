@@ -5,8 +5,7 @@
  */
 import type { PracticeInput } from '../../../apk3d/contracts/index.js';
 import { expectedLettersOf } from './input.js';
-import { TUNING } from './sim.js';
-import { ENEMY_KINDS, type EnemyKind, type TargetItem } from './types.js';
+import { ENEMY_KINDS, TUNING, type EnemyKind, type TargetItem } from './types.js';
 
 export type TypingDuelInput = PracticeInput;
 

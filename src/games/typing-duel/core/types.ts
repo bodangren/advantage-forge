@@ -14,6 +14,24 @@ export type TypingMode = 'keyboard' | 'touch';
 /** Stage 1 has one cue: the saved text fields of the item. */
 export type CueKind = 'fallback';
 
+/** Every tuning number of the game. */
+export const TUNING = {
+  /** The most words and sentences of a round. */
+  wordLimit: 10,
+  sentenceLimit: 8,
+  /** Steps between a new enemy and the avatar. */
+  enemyStartDistance: 6,
+  hitsPerEnemy: 1,
+  /** A cosmetic combo fires at each multiple of this streak. */
+  comboStreak: 3,
+  courageStart: 5,
+  courageMax: 5,
+  /** The courage after a rest at courage 0. */
+  courageRest: 3,
+  scorePerItem: 10,
+  scoreFirstTryBonus: 5,
+} as const;
+
 /** One item of the round: a saved word, or a saved sentence typed word by word. */
 export interface TargetItem {
   /** The input id (the evidence `itemId`). */
