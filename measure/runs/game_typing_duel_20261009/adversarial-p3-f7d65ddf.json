@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 3: Views, manifest, and registry, Red then Green",
+  "baseline_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "phase_base_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "role_base_sha": "f7d65ddfd5e1bbf1e63148de2312f5d1cd1c5a0b",
+  "audited_head_sha": "f7d65ddfd5e1bbf1e63148de2312f5d1cd1c5a0b",
+  "status": "pass",
+  "summary": "The 28 new adversarial rows pass on the real code, and each row breaks under a targeted production mutation. No defect was found in the Phase 3 implementation. The suite holds 181 passing tests.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The audited head is f7d65ddfd5e1bbf1e63148de2312f5d1cd1c5a0b and the phase base is 96c562477cba88be54a4df68c05d62c601ca2e28. The role read the spec, the phase 3 plan, the test strategy sections 20 to 44, the driver, layout, scene, briefing, host briefing, core input and core sim sources, and the 153 rows of the Red and Green files.",
+    "The new file is tests/games/typing-duel/adversarial-p3.test.ts. It adds 28 rows and touches no other test file and no production file.",
+    "The rows name the Part C candidates of section 44. The covered ids are M108, M109, M114, M117, M119, M120, M121, M122, M123, M124, M125, M126, M127, M130, M131, M132.",
+    "M114 has four rows: fifty taps during one transition change no state, a tap that arrives inside the tray drawing is ignored, a tap-only run reaches the victory, and ten thousand dispatches drain in command order inside five seconds.",
+    "M121 has three rows: an unknown setMode mode is rejected, a letter in touch mode presents setMode before the letter, and a mode switch during a queued animation keeps the prefix, the attempts, and the tray.",
+    "M122 checks that an unknown options.mode and an unknown briefing choice both start in keyboard mode.",
+    "M119 checks that fifty non-Latin keys in a held beat dispatch nothing and change no state. M120 checks that the hint hides after the next accepted key and stays hidden for the same beat.",
+    "M123 checks a target without removeEventListener and a stale listener after the destroy. M124 checks a non-string key, a key of one megabyte, a throwing target getter, the Backspace default with repeat, modifiers, composition, an editable target, and a pause.",
+    "M125 checks the practice guard against hostile nested fields, prototype keys, long terms, and empty arrays.",
+    "M130, M131, and M132 check the tile tray layout at thirteen extreme viewports. The tray, the panel, and the scene stay finite, stay inside the viewport, and never overlap.",
+    "M126 checks the enemy place for NaN, 7, and -1 and the step distance. M127 checks the ground height of a box with non-finite bounds.",
+    "M108 checks the mode labels of the game switch. M109 checks the shared host switch with no cartridge switch, with both switches drawn, and with a label that holds HTML characters.",
+    "M117 checks a run that reports once when the sim sends the victory event twice, and a complete option that throws.",
+    "The vacuity proof applies 26 targeted mutations to the production sources, one at a time, and restores each file before the next. Every row breaks under at least one mutation. The mutation list and the broken row are in the log.",
+    "The proof first showed two weak rows. The M126 row did not break when the enemy never moved, and the M117 row did not break when the report ran twice. Both rows were rewritten and both now break.",
+    "The suite command runs through heavy-run: exit 0, Test Files 13 passed (13), Tests 181 passed (181), duration 9.47s.",
+    "The typecheck of the phase shows base_count=53 and head_count=53 with no new error and no error in the owned file: owned_ts_errors=0.",
+    "The 153 rows of the Red and Green files still pass. The new file adds 28 rows and the suite grows from 153 to 181.",
+    "No build, no browser run, and no source edit ran. The plan guard marker went back to its committed value in the same commit as the test file and the two artifacts.",
+    "No contest item was routed to the user in this run, and no finding needs a decision."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain -- src/ tests/ (only the new test file is untracked); git diff --stat -- src/ (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts' (exit 0; Test Files 13 passed (13); Tests 181 passed (181); duration 9.47s)",
+    "pnpm typecheck (53 errors, all pre-existing; no error in tests/games/typing-duel/adversarial-p3.test.ts; owned_ts_errors=0)",
+    "bash /home/daniebo/.cache/tmp/mutcheck.sh; bash /home/daniebo/.cache/tmp/mutcheck2.sh; bash /home/daniebo/.cache/tmp/mutcheck3.sh (26 mutations, each reverted from a copy in /home/daniebo/.cache/tmp)",
+    "git diff --cached --name-only; git commit -- tests/games/typing-duel/adversarial-p3.test.ts measure/tracks/game_typing_duel_20261009/plan.md measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.json measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.log",
+    "git diff HEAD~1 -- measure/tracks/game_typing_duel_20261009/plan.md (no change)"
+  ],
+  "changed_files": [
+    "tests/games/typing-duel/adversarial-p3.test.ts",
+    "measure/tracks/game_typing_duel_20261009/plan.md",
+    "measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.json",
+    "measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The 28 new rows and the 153 earlier rows pass on the real code; the rows cover the burst, the mode switch, the hint, the Backspace default, the practice guard, the layout, the host switch, and the completion path."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Every row breaks under a targeted production mutation, so no row passes on a no-op; the proof list of 26 mutations is in the log."
+    },
+    {
+      "scope_discipline",
+      "score": 5,
+      "evidence": "The commit adds the new test file, the plan marker back to its committed value, and the two artifacts only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The suite command, the typecheck counts, and the mutation list each sit in this artifact and in the log with their command results."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+Adversarial testing for Phase 3 of Typing Duel (Part C candidates M101 to M134).
+
+Audited pre-adversarial HEAD: f7d65ddfd5e1bbf1e63148de2312f5d1cd1c5a0b
+Phase base: 96c562477cba88be54a4df68c05d62c601ca2e28
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+New test file: tests/games/typing-duel/adversarial-p3.test.ts (28 rows)
+
+Command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+Exit: 0
+Test Files  13 passed (13)
+Tests  181 passed (181)
+Duration  9.47s
+
+Command: pnpm typecheck
+base_count=53 head_count=53 NEW_ERROR=0 owned_ts_errors=0 (no error in the new file)
+
+Rows and the candidate each row attacks:
+M114 stale-tray burst: fifty taps during one transition change no state and the fresh tray works after it
+M114 stale-tray burst: a tap that arrives while the tray event plays is ignored
+M114 stale-tray guard: a tap-only run reaches the victory, so the guard never sticks
+M114 flood: ten thousand dispatches drain in command order and the run still ends
+M122 unknown mode: an unknown options.mode starts in keyboard mode and an unknown briefing choice resolves to keyboard
+M121 unknown mode: a setMode command with an unknown mode is rejected and the mode never changes
+M121 mode order: a letter in touch mode presents setMode before the letter
+M121 mode during an animation: a mode switch during a queued animation keeps the prefix, the attempts, and the tray
+M119 non-Latin burst: many non-Latin keys in a held beat dispatch nothing and change no state
+M120 hint: the hint hides after the next accepted key and stays hidden for the same beat
+M124 hostile key: a key that is not a string and a key of 1 MB change no state
+M123 detach: a target without removeEventListener detaches without an error
+M123 stale listener: a listener of a target without removeEventListener does nothing after the destroy
+M124 target getter: an event whose target getter throws reaches the player and cancels the Backspace default
+M124 Backspace default: the default is cancelled once in play and not for a repeat, a modifier, a composition, or a pause
+M124 pause: a paused player cancels no Backspace default and the key still reaches the view
+M125 practice guard: hostile nested fields throw, a prototype key does not escape, and a valid input passes
+M131 viewport: the tray, the panel, and the scene stay inside the viewport at every size
+M132 overlap: the panel, the scene, and the tray never overlap at any size
+M130 tile size: the tile keeps 40 px at 390 px and the row count follows the row size
+M126 enemy place: enemyPlace holds a finite place for NaN, 7, and -1
+M127 ground height: groundSurfaceY of a box with non-finite bounds is 0
+M108 mode labels: the game mode switch holds the two modes with the catalog labels
+M109 host switch: a cartridge without a mode switch shows no switch and the host reads no mode
+M109 host switch: the host draws the two switches and reads the chosen one
+M109 host switch: a mode label with HTML characters shows as text
+M117 double report: the run reports once when the sim sends the victory event twice
+M117 complete throws: a complete option that throws finishes the player once and never loops
+
+Vacuity proof: 26 targeted mutations of the production sources, one at a time, each restored from a copy before the next.
+M1 the tile guard is removed -> breaks the M114 burst rows and the M114 tray drawing row
+M2 the hint never hides -> breaks the M120 row
+M3 the letter comes before the setMode -> breaks the M121 mode order row
+M4 the practice guard accepts everything -> breaks the M125 row
+M5 the detach needs removeEventListener -> breaks the M123 detach row
+M6 the tray grows past the viewport -> breaks the M131 and M132 rows
+M7 the panel covers the scene -> breaks the M132 row
+M8 the enemy never moves -> breaks the M126 row
+M9 the host does not escape the mode label -> breaks the M109 label row
+M10 the host reports twice -> breaks the M117 double report row
+M11 the mode labels are swapped -> breaks the M108 row
+M12 the tray guard sticks -> breaks the three M114 rows
+M13 the sim accepts any mode -> breaks the M122 and M121 unknown mode rows
+M14 the destroy guard in pressKey is gone -> breaks the M123 stale listener row
+M15 the key class drops the string check -> breaks the M124 hostile key row
+M16 the target getter is read without a guard -> breaks the M124 target getter row
+M17 every key cancels the default -> breaks the M124 Backspace and pause rows
+M18 the tile is 36 px -> breaks the M130 row
+M19 the ground height is a constant -> breaks the M127 row
+M20 the host always draws the switches -> breaks the M109 cartridge row
+M21 a command during an animation is dropped -> breaks the M114 flood and M121 rows
+M22 the life is set after the report -> breaks the M117 complete throws row
+M23 the report guard is gone -> breaks the M117 double report row
+M24 the key never switches the mode -> breaks the M121 mode order row
+M25 the host marks no switch as pressed -> breaks the M109 host switch row
+M26 every single key is a letter -> breaks the M119 row
+
+The proof first showed two weak rows. The M126 row did not break when the enemy never moved, and the M117 row did not break when the report ran twice. Both rows were rewritten and both now break.
+
+No production defect was found. All 28 rows pass on the real code. The 153 rows of the Red and Green files still pass.
+
+No build, no browser run, and no source edit ran. The plan guard marker went back to its committed value in the same commit as the test file and the two artifacts.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: __COMMIT_SHA__
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'; exit 0; Test Files 13 passed (13); Tests 181 passed (181); duration 9.47s; pnpm typecheck base_count=53 head_count=53 owned_ts_errors=0
+files_changed: tests/games/typing-duel/adversarial-p3.test.ts; measure/tracks/game_typing_duel_20261009/plan.md; measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.json; measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.log
+plan_updates: the Phase 3 Green task 4 marker went from [~] back to [x] (the committed value); no other line changed
+known_failures: none
+handoff: PASS. No defect was found, so nothing is routed to Green. The 28 new rows name the candidates M108 M109 M114 M117 M119 M120 M121 M122 M123 M124 M125 M126 M127 M130 M131 M132, and each row breaks under one of the 26 targeted mutations listed in this log. The phase can move to the next gate. No contest item needs a user decision.
+dispositions: none
+END_MEASURE_AGENT_RESULT
