@@ -1,0 +1,61 @@
+Provisional: confirmation pending. Audited HEAD bf1650030a7159f8d0e4b9c7db939c976b5407bd.
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  14 passed (14)
+      Tests  185 passed (185)
+   Start at  05:09:58
+   Duration  9.89s (tests 84%, import 13%, transform 2%, worker 1%)
+
+    Isolate  14 workers spawned · ~76ms startup each (spawn + environment, per file)
+             at least ~991ms faster with isolate: false — reuses workers across files instead of one per file
+
+targeted_exit=0
+Mutation copy: /home/daniebo/.cache/tmp/td-p4-r2-mut.hEUgij; remove only the sound listener disposal guard.
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-r2-mut.hEUgij
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 8ms
+   × P4-A2: a retained sound button cannot toggle the host after dispose 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > P4-A2: a retained sound button cannot toggle the host after dispose
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:106:22
+    104|   expect(root.querySelectorAll('[data-mute]')).toHaveLength(0);
+    105|   button.click();
+    106|   expect(toggleMute).toHaveBeenCalledTimes(1);
+       |                      ^
+    107|   expect(muted()).toBe(true);
+    108|   expect(button.getAttribute('aria-pressed')).toBe('false');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:10:23
+   Duration  475ms (transform 76%, import 21%, tests 2%, worker 1%)
+
+mutation_exit=1
+
+The source diff from 1aca0337 to bf165003 has only hud.ts (8 additions, 2 deletions). No test file changed after 7916352c.
+P4-A2 passes on the real code. The mutation copy fails at the original assertion when only the sound handler disposal guard is removed. The repository source has no working tree diff.
+The mode, tile, and story handlers check the disposed flag. Both views detach the keyboard before HUD disposal. The HUD disconnects its resize observer. The 2D cleanup clears the frame callback and removes its event listeners. The 3D factory destroys the instance before stage teardown. No new disposal defect was found in these paths.
+The CLOSEOUT marker returns to [ ] with no plan diff. Only the evidence files enter the commit.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 4: Verification and waits
+commits: evidence commit follows this log
+tests_run: Targeted heavy-run exit 0; Test Files 14 passed (14); Tests 185 passed (185). P4-A2 mutation exit 1, with the expected assertion failure.
+files_changed: measure/runs/game_typing_duel_20261009/adversarial-p4-bf165003.json; measure/runs/game_typing_duel_20261009/adversarial-p4-bf165003.log
+plan_updates: CLOSEOUT temporarily marked [~] and restored to [ ]; no plan diff.
+known_failures: none
+handoff: PASS. P4-A2 is fixed on audited HEAD bf1650030a7159f8d0e4b9c7db939c976b5407bd. P4-A1 through P4-A4 all pass. No new disposal defect was found. Proceed to the next gate.
+dispositions: none
+END_MEASURE_AGENT_RESULT
