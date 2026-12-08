@@ -3,7 +3,7 @@
  * (`requiredModelBindings`) and the packs (`packs`), and the host builds the edition from them.
  * A key no pack holds would fall back to the legacy `models/` path, so this test fails first.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { editionModelIndex, GAME_LOADS, modelEditionOf, packVersion, modelPackSchema, unboundModelKeys, type ModelPack } from '../../src/apk3d/contracts/index.js';
@@ -159,5 +159,45 @@ describe('3D editions', () => {
   it('the lobby packs hold the heroes and the brazier', () => {
     const edition = modelEditionOf(packsOf(LOBBY_PACKS), [...HEROES, 'brazier']);
     expect(editionModelIndex(edition).path('brazier')).toMatch(/^packs\/sunken-vault\/1\.0\.0\/brazier\.glb$/);
+  });
+});
+
+/** The Option B forest models of Typing Duel (test strategy Part C, section 32). */
+const TYPING_DUEL_MODELS: readonly string[] = [
+  'avatar-base',
+  'bush',
+  'fern',
+  'forest-ground',
+  'goblin-warrior',
+  'mushroom-cluster',
+  'oak-tree',
+  'pine-tree',
+  'skeleton',
+  'slime',
+  'tall-grass',
+];
+
+describe('typing-duel pack bindings (TD-M05)', () => {
+  it('TD-M05 typing-duel: every scene model binds from the manifest packs', async () => {
+    const manifestPath = join(process.cwd(), 'src/games/typing-duel/manifest.ts');
+    if (!existsSync(manifestPath)) {
+      expect.fail('TD-MODULE-MISSING: src/games/typing-duel/manifest.ts');
+    }
+    // Guarded import inside the case: a static import of the missing module would fail every old case.
+    // @ts-ignore the module does not exist in the Red state
+    const mod = (await import('../../src/games/typing-duel/manifest.js')) as {
+      manifest: { packs: readonly string[]; requiredModelBindings: readonly string[] };
+    };
+    expect([...mod.manifest.requiredModelBindings].sort()).toEqual([...TYPING_DUEL_MODELS].sort());
+    expect([...mod.manifest.packs].sort()).toEqual(
+      ['dungeon-monsters', 'flight-land', 'folk', 'missile-defense', 'outdoor-props'].sort(),
+    );
+    const edition = modelEditionOf(packsOf(mod.manifest.packs), TYPING_DUEL_MODELS);
+    expect(unboundModelKeys(edition, TYPING_DUEL_MODELS)).toEqual([]);
+    const index = editionModelIndex(edition);
+    expect(TYPING_DUEL_MODELS.filter((k) => !index.path(k))).toEqual([]);
+    const load = GAME_LOADS['typing-duel']!;
+    expect(load.hero ?? false).toBe(false);
+    expect([...(load.models ?? [])].sort()).toEqual([...TYPING_DUEL_MODELS].sort());
   });
 });
