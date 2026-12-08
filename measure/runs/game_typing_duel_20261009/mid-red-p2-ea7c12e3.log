@@ -1,0 +1,73 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: provisional
+baseline_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+role_base_sha: 06d15c4d863cc1dbb54601c67132dff09ac9668d
+resulting_head: a813de5750b936bb1c6a0987c25027b1e675d52b
+commits:
+  - a813de5750b936bb1c6a0987c25027b1e675d52b test(typing-duel): add the Phase 2 Red rows TD-R, TD-I, TD-P, and TD-B (track_id: game_typing_duel_20261009)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 1
+  summary: Test Files  4 failed (4); Tests  30 failed (30); failing_row_ids=30; module_missing_lines=60
+files:
+  - tests/games/typing-duel/helpers.ts (sha256 c523f527567d33c8e2c3af4bd3429f4e4d7d2fa99eeff7ac36b7204db5969950)
+  - tests/games/typing-duel/rules.test.ts (sha256 aa3a82336c681a7f935d1d6ac07f03e8ea8d41b5a49da3dbf01e6121155bfa78)
+  - tests/games/typing-duel/input.test.ts (sha256 08ea518f6591d5f57ee5519569e590242aef602cff6516f1cb9ee231098bef1f)
+  - tests/games/typing-duel/replay.test.ts (sha256 225d7711c813e933d44150bf95de16192e31ab7f337cd975147e151b8acbe151)
+  - tests/games/typing-duel/bot.test.ts (sha256 c07ea7d5a18178c2e2ab42d88c8f1ab0d28635708b18a617f7c01eedb75f69b8)
+remaining_failures:
+  - TD-R01, TD-R02, TD-R03, TD-R04, TD-R05, TD-R06, TD-R07, TD-R08, TD-R09, TD-R10, TD-R11, TD-R12: TD-MODULE-MISSING src/games/typing-duel/core/index.ts. Owner: Green task 1.
+  - TD-I01, TD-I02, TD-I03, TD-I04, TD-I05, TD-I06, TD-I07, TD-I08, TD-I09, TD-I10, TD-I11, TD-I12: TD-MODULE-MISSING src/games/typing-duel/core/index.ts. Owner: Green task 1.
+  - TD-P01, TD-P02, TD-P03: TD-MODULE-MISSING src/games/typing-duel/core/index.ts. Owner: Green task 1.
+  - TD-B01, TD-B02, TD-B03: TD-MODULE-MISSING src/games/typing-duel/qc/bot.ts. Owner: Green task 2.
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: complete
+baseline_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+role_base_sha: 06d15c4d863cc1dbb54601c67132dff09ac9668d
+resulting_head: ea7c12e38cdbce94ec4ba42570ee3ee221148385
+commits:
+  - a813de5750b936bb1c6a0987c25027b1e675d52b test(typing-duel): add the Phase 2 Red rows TD-R, TD-I, TD-P, and TD-B (track_id: game_typing_duel_20261009)
+  - 1a79e4cda2a7d2def6c3177cbee4c4dba3ae7dde docs(measure): record the Typing Duel Phase 2 Red evidence (track_id: game_typing_duel_20261009)
+  - ea7c12e38cdbce94ec4ba42570ee3ee221148385 docs(measure): regenerate status facts after the Typing Duel Phase 2 Red (track_id: game_typing_duel_20261009)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 1
+  summary: Test Files  4 failed (4); Tests  30 failed (30); failing_row_ids=30; module_missing_lines=60; table_data_rows=33
+  type_check_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit --pretty false'
+  type_check_exit: 2
+  owned_ts_errors: 0
+  total_ts_errors: 53 (pre-existing baseline, TD-35 family)
+  project_checks: ./measure/generate.sh exit=0; ./measure/doctor.sh --structural-only exit=0; node measure/tools/generate.mjs --check exit=0
+files:
+  - tests/games/typing-duel/helpers.ts (sha256 c523f527567d33c8e2c3af4bd3429f4e4d7d2fa99eeff7ac36b7204db5969950, committed in a813de57)
+  - tests/games/typing-duel/rules.test.ts (sha256 aa3a82336c681a7f935d1d6ac07f03e8ea8d41b5a49da3dbf01e6121155bfa78, committed in a813de57)
+  - tests/games/typing-duel/input.test.ts (sha256 08ea518f6591d5f57ee5519569e590242aef602cff6516f1cb9ee231098bef1f, committed in a813de57)
+  - tests/games/typing-duel/replay.test.ts (sha256 225d7711c813e933d44150bf95de16192e31ab7f337cd975147e151b8acbe151, committed in a813de57)
+  - tests/games/typing-duel/bot.test.ts (sha256 c07ea7d5a18178c2e2ab42d88c8f1ab0d28635708b18a617f7c01eedb75f69b8, committed in a813de57)
+  - measure/tracks/game_typing_duel_20261009/plan.md (committed in 1a79e4cd)
+  - measure/generated/status.md (committed in ea7c12e3)
+  - measure/runs/game_typing_duel_20261009/mid-red-p2-ea7c12e3.log (this file, not committed)
+remaining_failures:
+  - TD-R01, TD-R02, TD-R03, TD-R04, TD-R05, TD-R06, TD-R07, TD-R08, TD-R09, TD-R10, TD-R11, TD-R12: TD-MODULE-MISSING src/games/typing-duel/core/index.ts. Owner: Green task 1.
+  - TD-I01, TD-I02, TD-I03, TD-I04, TD-I05, TD-I06, TD-I07, TD-I08, TD-I09, TD-I10, TD-I11, TD-I12: TD-MODULE-MISSING src/games/typing-duel/core/index.ts. Owner: Green task 1.
+  - TD-P01, TD-P02, TD-P03: TD-MODULE-MISSING src/games/typing-duel/core/index.ts. Owner: Green task 1.
+  - TD-B01, TD-B02, TD-B03: TD-MODULE-MISSING src/games/typing-duel/qc/bot.ts. Owner: Green task 2.
+dispositions: none
+decisions:
+  - Strategy defaults S1 to S11 apply as written. The TD-B02 split (a) touch-created and (b) keyboard-created with a late setMode applies as written.
+  - helpers.ts holds local structural types of the spec. loadCore and loadBot check existsSync first. A missing module fails the row. A present module loads by literal dynamic import.
+  - TD-I07 asserts the sim tray equals makeLetterTray with createRng(7) for puppy. TD-P02 asserts seeds 7 and 8 differ on the first three trays. Green reports a defect if a correct implementation breaks either pin.
+notes:
+  - Dirty paths at start classified: scripts/cover-headroom-*.mjs modified and bench/, docs/*-mockups/, measure/graph.db untracked are unrelated or ignorable. No such path entered a commit.
+  - HEAD moved during the run by Riven track commits. The three commits of this role sit on that head. No reset, amend, rebase, stash, or checkout of a file occurred.
+  - No production file under src/ changed. No push occurred.
+handoff: none
+END_MEASURE_AGENT_RESULT

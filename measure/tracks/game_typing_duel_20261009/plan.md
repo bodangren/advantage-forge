@@ -59,6 +59,8 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - Evidence: TYPECHECK_COMMAND `node node_modules/typescript/bin/tsc --noEmit --pretty false` through heavy-run, exit=2 at the baseline. owned_ts_errors=0. total_ts_errors=53.
   - Evidence: `./measure/generate.sh` exit=0. `./measure/doctor.sh --structural-only` exit=0. `node measure/tools/generate.mjs --check` exit=0. Test commit a813de5750b936bb1c6a0987c25027b1e675d52b.
 - [~] Task (Green): Implement `src/games/typing-duel/core/types.ts`, `content.ts`, `input.ts`, `sim.ts`, `evidence.ts`, and `index.ts` to the spec exports, constants, commands, events, and event order; run the tests of the implemented files green.
+  - Evidence: phase_base_sha 83c825c7252490684f7b68006f6f8652f10121c0. red_freeze_sha 2e0fb33f2efb7e56e58f85abce55c643f1c60151. Green role_base_sha 2e0fb33f2efb7e56e58f85abce55c643f1c60151.
+  - Evidence: the Red test SHA-256 values above are the freeze values. The Green role checks them again with sha256sum at the end.
 - [ ] Task (Green): Implement `src/games/typing-duel/qc/bot.ts` (`nextCommand`); run the tests of the implemented files green and `pnpm typecheck` green.
 
 ## Phase 3: Views, manifest, and registry, Red then Green
