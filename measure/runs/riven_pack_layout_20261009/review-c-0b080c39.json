@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "0b080c391adf8ac8037613660ae860f31bcccff6",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "0b080c391adf8ac8037613660ae860f31bcccff6",
+  "audited_head_sha": "0b080c391adf8ac8037613660ae860f31bcccff6",
+  "current_head_sha": "0b080c391adf8ac8037613660ae860f31bcccff6",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD exactly matched 0b080c391adf8ac8037613660ae860f31bcccff6 at entry and final check. The post-entry diff and scoped working-tree status were empty.",
+  "applicability_evidence": [
+    "test-strategy.md:327-341 requires Review C of the CLI and tool contracts in Phase 2.",
+    "The exact remediation d72c158c..b4c92c8e changes src/cli/forge.ts, scripts/character-review.mjs, scripts/asset-preview.mjs and docs/pack-layout.md. The closing commit adds the Green record, previous review records and plan evidence."
+  ],
+  "status": "pass",
+  "summary": "F19 is resolved. The one-line refusal and the implicit versus explicit root rule match the code and the Green proof. One late documentation detail remains: the new outside-repository message is not quoted in the contract documents.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F20 [Nit] review-c: docs/pack-layout.md:236-239 records refusal when an implicit output root resolves outside the repository, but it does not quote the new `output folder is outside the repository: <path>` message. spec.md:391-397 still names the two earlier output-guard messages only. The new code at src/cli/forge.ts:947-950 and the two page guards uses the outside-repository text. Add the exact third text to the next permitted document update. Late finding: tech debt, because the refusal semantics agree and no wrong delivered result is established."
+  ],
+  "evidence": [
+    "F19 resolved: src/cli/forge.ts:768-778 recognizes OutputRefusal and prints only e.message, sets exitCode to 1, and returns without the general build-failure prefix or stack. The output guard at lines 921-950 emits that error type.",
+    "Green round 5 log:14-22 records failures with exactly one stderr line and exit 1 for implicit linked roots and guarded file destinations. The refused targets remain unchanged. This is recorded Green proof, not a fixture run by this reviewer.",
+    "src/cli/forge.ts:202,933-944 selects the repository-root check for implicit outputs. The cutout and sprites calls at lines 555-574,636-646 use explicit roots for the corresponding explicit destinations. The explicit-root rule in docs/pack-layout.md:236-239 agrees with those paths.",
+    "scripts/character-review.mjs:62-75 and scripts/asset-preview.mjs:68-81 now start at the repository root and refuse a linked implicit output folder. They print the link or outside-repository text and exit 1 directly.",
+    "Green round 5 log:21,23 records successful explicit-folder cutout and sprite controls outside the repository when the implicit GLB output folder is normal. The implicit GLB destination still follows the repository rule.",
+    "The new outside-repository refusal text is consistent with the documented refusal rule. The exact literal appears in src/cli/forge.ts:949 and both page guards, but not in the contract documents (F20). The pre-build link and type texts remain unchanged.",
+    "The previous two nits F17 and F18, with F14-F16, carry to Phase 3 as plan.md:183 records. The round 5 diff does not reopen them.",
+    "The actual HELP lines and pack-paths Riven JSON remain unchanged. The exact remediation diff does not change the ordinary success output formats.",
+    "Green round 5 log:25-32 records passing targeted tests and no owned type errors. The full suite was not rerun. This review ran no tests, builds, renders, page writes or fixture commands.",
+    "The late-finding stop rule applies. F20 concerns the document text only. Route it to the document update rather than another Green round."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git log --format='%h %s' d72c158c..0b080c39; git diff --name-status d72c158c b4c92c8e; git diff --name-status 0b080c39 HEAD; scoped git status --short (empty)",
+    "git diff d72c158c b4c92c8e -- src/cli/forge.ts scripts/character-review.mjs scripts/asset-preview.mjs docs/pack-layout.md; git diff --name-status b4c92c8e 0b080c39",
+    "rg for the three refusal texts, implicit and explicit root wording, OutputRefusal, guardPath and guardWrite in the four changed files and spec.md; rg for F17-F19 in plan.md",
+    "./forge --help | rg -- '--pack|pack-paths'; ./forge pack-paths --pack riven-lands",
+    "Read the Green round 5 proof log. No runtime write paths were executed."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-0b080c39.json", "measure/runs/riven_pack_layout_20261009/review-c-0b080c39.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Green round 5 log:14-22 records the one-line failures and successful explicit-root controls."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Green round 5 log:12-22 proves the routed refusal cases and normal controls, but does not execute the separate outside-repository message branch."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status d72c158c b4c92c8e lists exactly the four assigned files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The exact remediation diff, Green proof log and read-only CLI outputs support the confirmation."}
+  ]
+}

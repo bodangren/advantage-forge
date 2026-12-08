@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "0b080c391adf8ac8037613660ae860f31bcccff6",
+  "audited_head_sha": "0b080c391adf8ac8037613660ae860f31bcccff6",
+  "status": "pass",
+  "summary": "The normal output paths and explicit roots remain unchanged. The error handler preserves non-refusal failures. Both targeted suites pass. One limited late finding concerns the pack output boundary, not a demonstrated normal command regression.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R5-F1 [Major] review-a: src/cli/forge.ts:933-944 replaces the implicit pack output boundary with the repository boundary. The guard no longer checks both boundaries. Retain the pack boundary check as well as the repository-wide link check. No current normal command produces a wrong output in the reviewed evidence. Route this late finding to debt, not another automatic round."
+  ],
+  "evidence": [
+    "Entry and final HEAD equal 0b080c391adf8ac8037613660ae860f31bcccff6. The exact phase range is afa3691f..0b080c39. The requested confirmation diff d72c158c..b4c92c8e changes four files with 90 insertions and 51 deletions. Closing commit 0b080c39 changes records only.",
+    "The independent GREEN_TEST_COMMAND completed through heavy-run. Vitest reported 1 test file passed and 61 tests passed. The Node runner reported 16 tests, 16 pass, 0 fail, 0 cancelled, 0 skipped and 0 todo. The results agree with the Green log:26 and plan.md:179.",
+    "The frozen hashes match: tests/pack.test.ts 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb and measure/tests/measure-tools.node.mjs 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127. The diff for both tests and src/pack.ts is empty.",
+    "src/cli/forge.ts:202 constructs outputRoot from the existing pack.outDir and pack.rootDir. The targets and data at lines 373-397,462-481,690-710 are unchanged for normal builds, views, flat passes, animations and inspections. The raw /tmp/opencode/riven-p2r5-proof.txt records successful default and Riven render controls.",
+    "src/cli/forge.ts:552-575 keeps the cutout destination and manifest under the explicit --out root. Lines 637-669 retain the explicit --into root, default sprites root, preset and clip paths, and all sprite filenames. Explicit GuardRoot objects omit repoRoot. The raw proof:17-18 records external cutout and sprites controls with exit 0 and zero stderr lines.",
+    "src/cli/forge.ts:768-789 catches only OutputRefusal for the one-line branch and sets process.exitCode to 1. The old BUILD FAILED message, stack filtering and process.exitCode assignment remain unchanged for every other error. The surrounding cleanup and watch control flow are unchanged. No independent failing build was run in this confirmation; this conclusion follows from the exact diff.",
+    "scripts/asset-preview.mjs:67 and scripts/character-review.mjs:61 change the guard start to ROOT, without changing page targets or write order. The raw proof records successful page controls and single-line refusals at linked implicit roots for both pack selections.",
+    "The raw round 5 proof:7-14 records eight implicit-root refusals with exit 1 and exactly one stderr line. Lines 21-24 record leaf-target refusals with the sentinel unchanged. The code applies this rule to the implicit build output even when the final cutout or sprite output is explicit.",
+    "R5-F1 is a static boundary regression, not a demonstrated failure of a normal command. src/cli/forge.ts:933-944 uses repoRoot as the implicit guard root, where the previous implementation used dir. The previous containment predicate no longer limits those writes to the pack directory. Late finding R5-F1: tech-debt (the normal outputs in this confirmation remain correct; no current source produces a wrong output in the recorded controls).",
+    "The default and Riven pack-paths calls return the documented nine-key JSON. The default list prints 1027 names and the Riven list prints pack-smoke only. Structural doctor and generated facts freshness pass. No audited production or test files differ from the audited HEAD.",
+    "The raw /tmp/opencode/riven-p2r5-gate.txt corroborates the targeted Green run, F5 control and probes, and the three mutation controls and assertion kills. The plan records the prior aggregate result as retained by order, not as a new full-suite pass.",
+    "The measure guard reports 12 existing completed-task SHA format warnings: Phase 1 tasks 1-3 and Phase 2 tasks 1-9. Each reported line contains a commit identifier in its text. This is a format warning for the orchestrator, not a new implementation defect. No plan edit was made."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline d72c158c..0b080c39; git diff --name-only afa3691f..0b080c39; git diff --stat d72c158c b4c92c8e",
+    "git diff d72c158c b4c92c8e -- src/cli/forge.ts scripts/asset-preview.mjs scripts/character-review.mjs docs/pack-layout.md; git diff d72c158c b4c92c8e --check",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; node --test measure/tests/measure-tools.node.mjs' (61 and 16 passes)",
+    "./forge pack-paths; ./forge pack-paths --pack riven-lands; ./forge list --pack riven-lands; ./forge list | wc -l",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both pass)",
+    "rg on /tmp/opencode/riven-p2r5-proof.txt and /tmp/opencode/riven-p2r5-gate.txt",
+    "git diff --name-only d72c158c..0b080c39 -- src/pack.ts tests/pack.test.ts measure/tests/measure-tools.node.mjs (empty); git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-a-0b080c39.json", "measure/runs/riven_pack_layout_20261009/review-a-0b080c39.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9354, no duel)",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The normal and explicit output controls pass, while src/cli/forge.ts:933-944 no longer checks the separate implicit pack boundary."},
+    {"axis": "test_meaning", "score": 4, "evidence": "All 77 targeted tests pass independently and the raw proof records normal and refusal controls."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact round 5 diff changes four authorized files only."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent tests, frozen hashes and raw gate records agree, but the non-refusal error conclusion rests on code inspection."}
+  ]
+}

@@ -1,0 +1,50 @@
+Green round 6, Phase 2: Implement, track riven_pack_layout_20261009. A regression fix only (orchestrator decision 2026-12-08).
+Route: claude-agent/sonnet (Green, run_id 9262). Red model: opencode/tinsel-alpha-free. No coder was spawned.
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 0b080c391adf8ac8037613660ae860f31bcccff6
+Input: review-a-0b080c39.json (R5-F1 Major) and review-b-0b080c39.json (F10 Blocker): round 5 (b4c92c8e) replaced the pack output boundary with the repository boundary in src/cli/forge.ts guardPath. review-c-0b080c39.json passed with Nit F20 (documents do not quote the new outside-the-repository text).
+Fix commit: b515f89e (src/cli/forge.ts only; 27 insertions, 16 deletions). The closing commit holds plan.md (task 10 markers, the round 6 evidence, the extended Phase 3 Note naming review-c-0b080c39 F20), this log, and the six review artifacts of 0b080c39 (review-a pass, review-b fail, review-c pass; all six files exist and are final).
+No test file was edited. SHA-256: tests/pack.test.ts 94a86029...bedb, measure/tests/measure-tools.node.mjs 092eba51...f127 (unchanged).
+
+Fix: for an implicit root guardPath checks two boundaries, in this order.
+  1. The repository boundary: the check starts at the repository root, no link from there down, the real path inside the repository. Texts: "output folder is a link: <path>", "output folder is outside the repository: <path>".
+  2. The pack boundary: the destination stays inside root.dir (the selected output folder of the pack), lexically and with no link below it. New text for an escape: "output path is outside the output folder: <path>".
+An explicit root (--out, --into) keeps the round 4 rule: boundary 2 only, with root.dir the folder named by the user. The recursive sprite cleanup calls rmGuarded with guardRoot (the output root of the pack, or the --into folder), so it takes the same two checks. A refusal is one line, exit 1 (OutputRefusal, round 5).
+
+Proof, on a temp copy (script /tmp/opencode/r6proof.sh, unset DISPLAY):
+  link inside the repository to another output folder: mkdir out/other with keep.txt; ln -s ../other out/riven-lands/pack-smoke; ./forge build pack-smoke --pack riven-lands --fast, ./forge render pack-smoke --pack riven-lands --fast, ./forge sprites pack-smoke --pack riven-lands --fast -> each one line "output folder is a link: out/riven-lands/pack-smoke", exit 1; out/other held keep.txt only.
+  recursive sprite cleanup: ./forge sprites rogue --fast --clip idle (control exit 0, out/rogue/sprites/idle exists); replace out/rogue/sprites/idle by a link to out/other; the same command -> "output folder is a link: out/rogue/sprites/idle", exit 1; out/other unchanged.
+  crafted destination: in the temp copy only, the inspect.md destination was changed to join(out, '..', '..', 'other', 'inspect.md'); ./forge inspect pack-smoke --pack riven-lands --fast -> "output path is outside the output folder: out/other/inspect.md", exit 1; out/other unchanged. (With the round 5 guard this destination was inside the repository and was accepted.) The patched file was restored from a backup.
+  round 5 proofs, same run: controls write normally; out/ as a link to an outside folder -> default render, build, pack render, inspect, and both page tools (default and --pack riven-lands) print one line "output folder is a link: out", exit 1, outside folder unchanged; explicit --out (cutout) and --into (sprites) to an outside folder exit 0 and write; a link at stats.json and at render.png gives one stderr line with the sentinel unchanged; a control after the proof writes normally.
+
+Gate results:
+  GREEN_TEST_COMMAND (through heavy-run): exit 0; Test Files 1 passed (1); Tests 61 passed (61); tests 16, pass 16, fail 0, skipped 0, todo 0; vitest_exit=0 measure_exit=0
+  typecheck: tsc_errors_before=53 tsc_errors_after=53 tsc_owned_errors=0 tsc_new_lines=0 by file and by file and code (tsc_exit=2 both runs, TD-35)
+  F5: control_exit=0 server_started=1; BAD, nope, packs server_started=0; three stderr texts exact; list_exit=1 list_phase_lines=1 list_stdout_lines=1; broken exit=1 server_started=0; probe_out_new_files=0
+  MUT-1, MUT-2, MUT-3: exit 0
+  DOC-01 to DOC-08: no MISSING or FAIL line; order_ok=1; tree_parts_lines=3; doc_missing_paths=0
+  ./measure/generate.sh, ./measure/doctor.sh --structural-only, node measure/tools/generate.mjs --check: run in the closing command (exit codes in the final reply)
+  PROJECT_TESTS: not run; the round 2 result stands: owned_failures=0 foreign_failures=114.
+
+Notes:
+  - The documents were not changed in this round (order: change nothing else). The new text "output path is outside the output folder: <path>" and the F20 text "output folder is outside the repository: <path>" go to the Phase 3 document update (the Note in plan.md names both).
+  - The two page tools check from the repository root and have no pack-boundary part to restore: their destinations are fixed names (index.html, data.js) in a fixed folder.
+  - The guard message at the end of the last turn lists two Typing Duel plan lines without a commit SHA at the end of the line. They belong to game_typing_duel_20261009 and were not touched.
+
+MEASURE_AGENT_RESULT
+status: complete
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: 0b080c391adf8ac8037613660ae860f31bcccff6
+fix_commits: b515f89e
+tasks_done: Phase 2 task 10 [x] Round 6 b515f89e
+tasks_deferred: none
+findings_fixed: R5-F1 (review-a), F10 (review-b)
+findings_noted: C-F20 (Phase 3 Note)
+green_test_command: vitest_exit=0 measure_exit=0; 61 passed; node 16 pass 0 fail
+typecheck: tsc_owned_errors=0 tsc_new_lines=0
+project_tests: not run; round 2 owned_failures=0 foreign_failures=114
+tests_sha256: unchanged
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
