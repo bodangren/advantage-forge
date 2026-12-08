@@ -30,6 +30,7 @@ const STATUSES = new Set(['new', 'in_progress', 'completed']);
 const WORKSTREAMS = new Set(['assets', 'games', 'foundation']);
 const MARKERS = { ' ': 'new', '~': 'in_progress', x: 'completed' };
 
+export const DEFAULT_SOURCE_PACK_ID = 'chibi-quest';
 export const TRACKS_DIR = 'measure/tracks';
 export const ARCHIVE_DIR = 'measure/archive';
 export const ARCHIVED_STATUS = 'done';
@@ -258,20 +259,24 @@ export function readScopeMap(root) {
   if (!existsSync(path)) return { present: false, rows: [], errors: [] };
   const lines = text(path).split('\n').filter((line) => line.trim() !== '' && !line.startsWith('#'));
   const header = lines.shift();
-  const expected = ['kind', 'source_id', 'source_path', 'track_id'];
+  const expected = ['kind', 'source_id', 'source_path', 'pack', 'track_id'];
   if (header !== expected.join('\t')) {
-    return { present: true, rows: [], errors: ['measure/scope-map.tsv: header must be kind, source_id, source_path, track_id'] };
+    return {
+      present: true,
+      rows: [],
+      errors: ['measure/scope-map.tsv: header must be kind, source_id, source_path, pack, track_id'],
+    };
   }
   const rows = [];
   const errors = [];
   for (const [index, line] of lines.entries()) {
     const values = line.split('\t');
     if (values.length !== expected.length || values.some((value) => value === '')) {
-      errors.push(`measure/scope-map.tsv:${index + 2}: each row needs four tab-separated values`);
+      errors.push(`measure/scope-map.tsv:${index + 2}: each row needs five tab-separated values`);
       continue;
     }
-    const [kind, source_id, source_path, track_id] = values;
-    rows.push({ kind, source_id, source_path: toPosix(source_path), track_id });
+    const [kind, source_id, source_path, pack, track_id] = values;
+    rows.push({ kind, source_id, source_path: toPosix(source_path), pack, track_id });
   }
   return { present: true, rows, errors };
 }
@@ -319,16 +324,36 @@ function sourceRoots(root) {
     .sort((a, b) => a.path.localeCompare(b.path));
 }
 
-function mapForId(rows, kind, id) {
-  const matches = rows.filter((row) => row.kind === kind && row.source_id === id);
+function mapForId(rows, kind, id, pack = DEFAULT_SOURCE_PACK_ID) {
+  const matches = rows.filter((row) => row.kind === kind && row.source_id === id && row.pack === pack);
   return matches.length === 1 ? matches[0].track_id : null;
+}
+
+/**
+ * The source packs of a repository: the default pack at the root, then each folder under packs/
+ * that holds a pack.json. The function reads no manifest content.
+ */
+function sourcePacks(root) {
+  const others = directoriesUnder(root, 'packs').filter(
+    (id) => id !== DEFAULT_SOURCE_PACK_ID && exists(root, `packs/${id}/pack.json`),
+  );
+  return [
+    { id: DEFAULT_SOURCE_PACK_ID, assetsDir: 'assets', scenesDir: 'scenes' },
+    ...others.map((id) => ({ id, assetsDir: `packs/${id}/assets`, scenesDir: `packs/${id}/scenes` })),
+  ];
+}
+
+/** A counted asset source is not a draft (a name that starts with _) and not under a parts folder. */
+function isCountedSource(path, folder) {
+  const segments = path.slice(folder.length + 1).split('/');
+  return !segments.at(-1).startsWith('_') && !segments.slice(0, -1).includes('parts');
 }
 
 export function facts(root) {
   const tracks = collectTracks(root).filter((track) => track.metadata);
   const scope = readScopeMap(root);
+  const sourcePackList = sourcePacks(root);
   const assets = filesUnder(root, 'assets', (file) => file.endsWith('.ts'));
-  const scenes = filesUnder(root, 'scenes', (file) => file.endsWith('.ts'));
   const source = filesUnder(root, 'src', (file) => file.endsWith('.ts'));
   const packs = filesUnder(root, 'demo/public', (file) => file.endsWith('/pack.json'));
   const catalog = catalogEntries(root);
@@ -468,6 +493,33 @@ export function facts(root) {
     )
       .filter(([, entriesForPath]) => entriesForPath.length > 1)
       .map(([source_path, entriesForPath]) => ({ source_path, source_ids: entriesForPath.map((entry) => entry.source_id) }));
+  // One entry per asset source of each source pack. A pack file maps to the catalog by its name
+  // inside the assets folder, because a pack source keeps the file name of its default counterpart.
+  const packAssets = sourcePackList.map((pack) => {
+    const files = filesUnder(root, pack.assetsDir, (file) => file.endsWith('.ts'));
+    const entries = files.map((path) => {
+      const matches = catalogInventory.filter((entry) => entry.source_path === `assets/${path.slice(pack.assetsDir.length + 1)}`);
+      return {
+        id: sourceId(path),
+        source_path: path,
+        pack: pack.id,
+        family: matches[0]?.family ?? null,
+        catalog_source_ids: matches.map((entry) => entry.source_id),
+      };
+    });
+    const counted = entries.filter((entry) => isCountedSource(entry.source_path, pack.assetsDir));
+    const sceneFiles = filesUnder(root, pack.scenesDir, (file) => file.endsWith('.ts'));
+    const families = counted.map((entry) => entry.family).filter((family) => family !== null).sort();
+    return {
+      id: pack.id,
+      entries,
+      counts: {
+        asset_sources: counted.length,
+        scene_sources: sceneFiles.length,
+        by_family: Object.fromEntries([...new Set(families)].map((family) => [family, families.filter((f) => f === family).length])),
+      },
+    };
+  });
   const assetInventory = {
     schema_version: 1,
     catalog_note: 'Catalog source presence does not show render, review, or acceptance status.',
@@ -485,16 +537,20 @@ export function facts(root) {
       catalog_matched: assets.filter((path) => catalogInventory.some((entry) => entry.source_path === path)).length,
       off_catalog: assets.filter((path) => !catalogInventory.some((entry) => entry.source_path === path)).length,
     },
-    asset_sources: assets.map((path) => ({
-      id: sourceId(path),
-      source_path: path,
-      catalog_source_ids: catalogInventory.filter((entry) => entry.source_path === path).map((entry) => entry.source_id),
-    })),
-    scene_sources: scenes.map((path) => ({
-      id: sourceId(path),
-      source_path: path,
-      source_present: true,
-    })),
+    asset_sources: packAssets.flatMap((pack) => pack.entries),
+    scene_sources: sourcePackList.flatMap((pack) =>
+      filesUnder(root, pack.scenesDir, (file) => file.endsWith('.ts')).map((path) => ({
+        id: sourceId(path),
+        source_path: path,
+        pack: pack.id,
+        source_present: true,
+      })),
+    ),
+    source_pack_counts: Object.fromEntries(
+      packAssets
+        .map((pack) => [pack.id, pack.counts])
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+    ),
     source_files: source.map((path) => ({
       source_path: path,
       source_present: true,

@@ -4,11 +4,13 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   ARCHIVED_STATUS,
+  DEFAULT_SOURCE_PACK_ID,
   collectTracks,
   collectArchivedTracks,
   collectKnownTracks,
   catalogEntries,
   blueprintEntries,
+  directoriesUnder,
   exists,
   fileLineCount,
   freshnessErrors,
@@ -207,11 +209,20 @@ function scopeMapErrors(root) {
       .map((track) => track.metadata?.track_id)
       .filter((id) => typeof id === 'string'),
   );
+  // A known source pack is the default pack or a folder under packs/ with a pack.json. The doctor
+  // reads the folder list only: it reads no manifest content and builds no path from a row value.
+  const knownPacks = new Set([
+    DEFAULT_SOURCE_PACK_ID,
+    ...directoriesUnder(root, 'packs').filter((id) => exists(root, `packs/${id}/pack.json`)),
+  ]);
   const duplicateRows = new Set();
   for (const row of scope.rows) {
-    const key = `${row.kind}\t${row.source_id}`;
-    if (duplicateRows.has(key)) errors.push(`measure/scope-map.tsv: duplicate ${row.kind} source_id ${row.source_id}`);
+    const key = `${row.kind}\t${row.source_id}\t${row.pack}`;
+    if (duplicateRows.has(key)) {
+      errors.push(`measure/scope-map.tsv: duplicate ${row.kind} source_id ${row.source_id} in pack ${row.pack}`);
+    }
     duplicateRows.add(key);
+    if (!knownPacks.has(row.pack)) errors.push(`measure/scope-map.tsv: unknown source pack ${row.pack}`);
     if (!['asset', 'scene'].includes(row.kind)) errors.push(`measure/scope-map.tsv: invalid kind ${row.kind}`);
     if (!exists(root, row.source_path)) errors.push(`measure/scope-map.tsv: source path is missing: ${row.source_path}`);
     if (!trackIds.has(row.track_id)) errors.push(`measure/scope-map.tsv: unknown track_id ${row.track_id}`);
@@ -224,7 +235,7 @@ function scopeMapErrors(root) {
         errors.push(`${expectedPath}: duplicate ${idField} ${id}`);
       }
     }
-    const rows = scope.rows.filter((row) => row.kind === kind);
+    const rows = scope.rows.filter((row) => row.kind === kind && row.pack === DEFAULT_SOURCE_PACK_ID);
     const mapped = new Set(rows.map((row) => row.source_id));
     for (const id of expected) if (!mapped.has(id)) errors.push(`measure/scope-map.tsv: missing ${kind} row for ${id}`);
     for (const row of rows) {
