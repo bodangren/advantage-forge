@@ -57,18 +57,26 @@ const typableTokenFrom = (item: TargetItem, from: number): number =>
 
 const copyTray = (tray: readonly Tile[]): Tile[] => tray.map((t) => ({ ...t }));
 
-/** A min-heap of tray positions. A stale entry stays until it reaches the top (lazy deletion). */
+/**
+ * A min-heap of tray positions. A position holds at most one entry (the `queued` flags), so the
+ * heap never holds more entries than its letter has positions. An entry whose tile changed its used
+ * flag is stale: it stays until it reaches the top (lazy deletion), and it is valid again if the
+ * tile changes back before that.
+ */
 interface PositionHeap {
   push(position: number): void;
   peek(): number | undefined;
   pop(): void;
 }
 
-/** The array must be sorted ascending: a sorted array is already a heap. */
-function createHeap(sorted: number[]): PositionHeap {
+/** The array must be sorted ascending: a sorted array is already a heap. `queued` marks its positions. */
+function createHeap(queued: Uint8Array, sorted: number[]): PositionHeap {
   const a = sorted;
+  for (const position of a) queued[position] = 1;
   return {
     push(position) {
+      if (queued[position]) return;
+      queued[position] = 1;
       let i = a.push(position) - 1;
       while (i > 0) {
         const parent = (i - 1) >> 1;
@@ -80,8 +88,11 @@ function createHeap(sorted: number[]): PositionHeap {
     },
     peek: () => a[0],
     pop() {
-      const last = a.pop();
-      if (last === undefined || a.length === 0) return;
+      const top = a[0];
+      if (top === undefined) return;
+      queued[top] = 0;
+      const last = a.pop()!;
+      if (a.length === 0) return;
       let i = 0;
       for (;;) {
         let child = 2 * i + 1;
@@ -104,6 +115,9 @@ interface TrayIndex {
   position: Map<string, number>;
   free: Map<string, PositionHeap>;
   taken: Map<string, PositionHeap>;
+  /** Which positions sit in a `free` heap and in a `taken` heap (one entry for each position). */
+  freeQueued: Uint8Array;
+  takenQueued: Uint8Array;
   /** The positions of the used tiles, so that a reset costs the used tiles only. */
   used: Set<number>;
 }
@@ -117,15 +131,16 @@ function indexTray(tray: readonly Tile[]): TrayIndex {
     if (list) list.push(i);
     else positions.set(tile.letter, [i]);
   });
+  const freeQueued = new Uint8Array(tray.length);
   const free = new Map<string, PositionHeap>();
-  for (const [letter, list] of positions) free.set(letter, createHeap(list));
-  return { position, free, taken: new Map(), used: new Set() };
+  for (const [letter, list] of positions) free.set(letter, createHeap(freeQueued, list));
+  return { position, free, taken: new Map(), freeQueued, takenQueued: new Uint8Array(tray.length), used: new Set() };
 }
 
-const heapOf = (heaps: Map<string, PositionHeap>, letter: string): PositionHeap => {
+const heapOf = (heaps: Map<string, PositionHeap>, queued: Uint8Array, letter: string): PositionHeap => {
   let heap = heaps.get(letter);
   if (!heap) {
-    heap = createHeap([]);
+    heap = createHeap(queued, []);
     heaps.set(letter, heap);
   }
   return heap;
@@ -195,14 +210,14 @@ export function createTypingDuel(input: TypingDuelInput, options: TypingDuelOpti
     const tile = current.tray[position]!;
     tile.used = true;
     index.used.add(position);
-    heapOf(index.taken, tile.letter).push(position);
+    heapOf(index.taken, index.takenQueued, tile.letter).push(position);
   };
 
   const free = (current: CurrentItem, position: number): void => {
     const tile = current.tray[position]!;
     tile.used = false;
     index.used.delete(position);
-    heapOf(index.free, tile.letter).push(position);
+    heapOf(index.free, index.freeQueued, tile.letter).push(position);
   };
 
   // Prepare the first item before the start, so that a caller can read it.
