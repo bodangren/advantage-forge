@@ -845,6 +845,157 @@ async function playPaladinsTwinSoul(page: Page, shot: (name: string) => Promise<
   console.log(`bot    wrong strike ${wrongDone ? 'done' : 'missing'}, captor strike ${captorDone ? 'done' : 'missing'}`);
 }
 
+/**
+ * Typing Duel bot (3D and 2D): plays with the real inputs. In keyboard mode it presses keys on the
+ * page keyboard; in touch mode it clicks the letter tiles. It presses one wrong key (one wrong tile
+ * in touch mode) on purpose, a Thai key for the switch hint, more wrong letters until the enemy
+ * reaches the avatar and a courage point falls (the setback), and in touch mode one physical key
+ * (the mode switches to keyboard) and the touch button (it switches back). Then it types or taps to
+ * the victory. No timer runs: the bot reads the state through the test hook and waits for the game.
+ */
+async function playTypingDuel(page: Page, shot: (name: string) => Promise<void>): Promise<void> {
+  interface DuelSnap {
+    mode: string;
+    courage: number;
+    distance: number;
+    item: number;
+    prefix: string;
+    expected: string | null;
+    phase: string;
+    wrong: number;
+  }
+  const snap = (): Promise<DuelSnap | null> =>
+    page.evaluate(() => {
+      const g = (window as any).__apk3d.game();
+      const s = g?.state();
+      if (!s) return null;
+      return {
+        mode: s.mode as string,
+        courage: s.courage as number,
+        distance: s.enemyDistance as number,
+        item: s.itemIndex as number,
+        prefix: (s.current?.prefix ?? '') as string,
+        expected: g.expectedLetter() as string | null,
+        phase: s.phase as string,
+        wrong: (s.items[s.itemIndex]?.wrongAttempts ?? 0) as number,
+      };
+    });
+  const must = async (): Promise<DuelSnap> => {
+    const s = await snap();
+    if (!s) throw new Error('Typing Duel QC: the game state is gone');
+    return s;
+  };
+  await page.waitForFunction(
+    () => {
+      const g = (window as any).__apk3d.game();
+      const st = g?.state();
+      return Boolean(st?.started && st.current);
+    },
+    undefined,
+    { timeout: 180_000, polling: 250 },
+  );
+  await page.waitForTimeout(1800);
+  await shot('first-item');
+  const first = await must();
+  if (first.mode === 'touch') await shot('tile-tray');
+
+  /** One wrong try: a wrong tile in touch mode, a wrong key in keyboard mode. */
+  const wrongOnce = async (): Promise<'tile' | 'key'> => {
+    const s = await must();
+    const before = s.wrong;
+    let how: 'tile' | 'key' = 'key';
+    if (s.mode === 'touch') {
+      const clicked = await page.evaluate((expected) => {
+        const tile = [...document.querySelectorAll<HTMLButtonElement>('.td-tile:not(.used)')].find((t) => t.textContent !== expected);
+        tile?.click();
+        return Boolean(tile);
+      }, s.expected);
+      if (clicked) how = 'tile';
+    }
+    if (how === 'key') await page.keyboard.press(s.expected === 'z' ? 'q' : 'z');
+    await page.waitForFunction(
+      (n) => {
+        const st = (window as any).__apk3d.game()?.state();
+        return st && st.items[st.itemIndex].wrongAttempts > n;
+      },
+      before,
+      { timeout: 15_000, polling: 100 },
+    );
+    return how;
+  };
+
+  const how = await wrongOnce();
+  await page.waitForTimeout(900);
+  await shot(`wrong-${how}`);
+  const afterWrong = await must();
+  if (afterWrong.distance >= first.distance) throw new Error('Typing Duel QC: the wrong try did not move the enemy nearer');
+  console.log(`wrong  one wrong ${how} on purpose`);
+
+  // A Thai key shows the switch hint and changes nothing else; the next letter hides it.
+  const hint = await page.evaluate(() => {
+    const before = JSON.stringify((window as any).__apk3d.game().state().current);
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ก', bubbles: true }));
+    const el = document.querySelector<HTMLElement>('.td-hint');
+    return { visible: Boolean(el && !el.hidden && (el.textContent ?? '').length > 0), same: before === JSON.stringify((window as any).__apk3d.game().state().current) };
+  });
+  if (!hint.visible || !hint.same) throw new Error(`Typing Duel QC: the Thai key gave hint ${hint.visible}, state kept ${hint.same}`);
+  await page.waitForTimeout(300);
+  await shot('switch-hint');
+  console.log('hint   a Thai key showed the switch hint and changed nothing');
+
+  // More wrong tries until the enemy reaches the avatar: a courage point falls and the enemy resets.
+  const courage = (await must()).courage;
+  for (let i = 0; i < 8 && (await must()).courage >= courage; i++) {
+    await wrongOnce();
+    await page.waitForTimeout(250);
+  }
+  if ((await must()).courage >= courage) throw new Error('Typing Duel QC: the enemy never cost a courage point');
+  // The sim answers at once; the HUD shows the lost point when the view has played the queue up to it.
+  await page.waitForFunction((left) => (document.querySelector('.td-courage')?.textContent ?? '').includes(`${left}/`), courage - 1, { timeout: 60_000, polling: 200 });
+  await page.waitForTimeout(3200);
+  await shot('setback');
+  console.log('bot    a setback cost one courage point');
+
+  let switched = first.mode !== 'touch';
+  let lastPhase = '';
+  const started = Date.now();
+  for (;;) {
+    if (await page.evaluate(() => Boolean(document.querySelector('.results.on')))) break;
+    const s = await snap();
+    if (!s) {
+      if (lastPhase === 'victory') break;
+      await page.waitForTimeout(300);
+    } else {
+      lastPhase = s.phase;
+      if (s.phase === 'playing' && s.expected) {
+        if (!switched) {
+          // A physical key in touch mode switches to keyboard mode; the touch button switches back.
+          await page.keyboard.press(s.expected);
+          const keyMode = (await must()).mode;
+          if (keyMode !== 'keyboard') throw new Error(`Typing Duel QC: a physical key left the mode ${keyMode}`);
+          await page.click('.td-mode[data-mode="touch"]');
+          const backMode = (await must()).mode;
+          if (backMode !== 'touch') throw new Error(`Typing Duel QC: the touch button left the mode ${backMode}`);
+          switched = true;
+          console.log('mode   a physical key switched to keyboard and the touch button switched back');
+        } else if (s.mode === 'touch') {
+          await page.evaluate((letter) => {
+            [...document.querySelectorAll<HTMLButtonElement>('.td-tile:not(.used)')].find((t) => t.textContent === letter)?.click();
+          }, s.expected);
+        } else {
+          await page.keyboard.press(s.expected);
+        }
+        await page.waitForTimeout(40);
+      } else {
+        await page.waitForTimeout(250);
+      }
+    }
+    if (Date.now() - started > 8 * 60_000) throw new Error('Typing Duel did not end in 8 minutes');
+  }
+  if (lastPhase !== 'victory') throw new Error(`Typing Duel QC: the results screen came before the victory (last phase ${lastPhase || 'none'})`);
+  console.log(`bot    wrong ${how}, setback, ${first.mode === 'touch' ? 'mode switch, ' : ''}victory`);
+}
+
 const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) => Promise<void>> = {
   'dungeon-liberator': playArena,
   'devourer-slime': playArena,
@@ -857,6 +1008,7 @@ const BOTS: Record<string, (page: Page, shot: (name: string) => Promise<void>) =
   'griffin-sky-joust': playJoust,
   'magic-defense': playMagicDefense,
   'paladins-twin-soul': playPaladinsTwinSoul,
+  'typing-duel': playTypingDuel,
 };
 
 /** The 2D (Phaser) players, for `--2d`. */
@@ -872,6 +1024,7 @@ const BOTS_2D: Record<string, (page: Page, shot: (name: string) => Promise<void>
   'griffin-sky-joust': playJoust,
   'magic-defense': playMagicDefense,
   'paladins-twin-soul': playPaladinsTwinSoul,
+  'typing-duel': playTypingDuel,
 };
 
 async function play(layout: 'portrait' | 'landscape' | 'touch-landscape'): Promise<void> {

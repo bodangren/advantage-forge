@@ -12,10 +12,15 @@ import { AVATAR_CLIPS_2D, ENEMY_CLIPS_2D } from '../manifest.js';
 import { avatarPlace, enemyPlace, SCALES } from '../view/scene.js';
 import { PROJECTION } from './projection.gen.js';
 
-/** The extent of the baked scene: the lane with its margin, and the exact vertical range of the image. */
+/**
+ * The extent the view keeps in frame: the lane with its margin, and the vertical range of the
+ * actors (from the foreground floor up to above the head of the tallest enemy). The image is
+ * larger: its tree tops and its sides reach out of the frame, and the backdrop color fills any band.
+ */
+const VISIBLE_V_M = 3.3;
 const EXTENT = {
   width: 7.4,
-  vTop: PROJECTION.vMax,
+  vTop: PROJECTION.vMax - PROJECTION.height / PROJECTION.ppm + VISIBLE_V_M,
   vBottom: PROJECTION.vMax - PROJECTION.height / PROJECTION.ppm,
 };
 const STRIKE = 0xfff1a8;

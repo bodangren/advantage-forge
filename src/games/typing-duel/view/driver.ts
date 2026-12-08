@@ -26,6 +26,17 @@ import {
 
 export type Sfx = 'pick' | 'correct' | 'wrong' | 'hit' | 'defeat' | 'victory' | 'combo';
 
+/** The `Sfx` key of each event that plays a sound (the P5 map). The keys are driver names, not audio event names. */
+const SFX_OF = {
+  letterEntered: 'pick',
+  wordCompleted: 'correct',
+  attemptFailed: 'wrong',
+  setback: 'hit',
+  comboFired: 'combo',
+  enemyDefeated: 'defeat',
+  victory: 'victory',
+} as const satisfies Partial<Record<TypingDuelEvent['type'], Sfx>>;
+
 type EventOf<T extends TypingDuelEvent['type']> = Extract<TypingDuelEvent, { type: T }>;
 
 /** What `showItem` receives: the item event with the text fields of the saved item and its enemy. */
@@ -246,23 +257,23 @@ export class TypingDuelPlayer {
         await p.showTray(ev);
         break;
       case 'letterEntered':
-        p.sfx('pick');
+        p.sfx(SFX_OF.letterEntered);
         await p.markLetter(ev);
         break;
       case 'letterRemoved':
         await p.markRemoved(ev);
         break;
       case 'wordCompleted':
-        p.sfx('correct');
+        p.sfx(SFX_OF.wordCompleted);
         await p.wordDone(ev);
         break;
       case 'attemptFailed':
-        p.sfx('wrong');
+        p.sfx(SFX_OF.attemptFailed);
         await p.attemptFailed(ev);
         break;
       case 'setback':
         // A setback with no reset event after it (the core never sends one) still shows the hit.
-        p.sfx('hit');
+        p.sfx(SFX_OF.setback);
         await p.setback(ev, null);
         break;
       case 'enemyReset':
@@ -274,11 +285,11 @@ export class TypingDuelPlayer {
         await p.itemSolved(ev);
         break;
       case 'comboFired':
-        p.sfx('combo');
+        p.sfx(SFX_OF.comboFired);
         await p.combo(ev);
         break;
       case 'enemyDefeated':
-        p.sfx('defeat');
+        p.sfx(SFX_OF.enemyDefeated);
         await p.enemyDown(ev);
         break;
       case 'modeChanged':
@@ -288,7 +299,7 @@ export class TypingDuelPlayer {
         break;
       case 'victory':
         await p.settle();
-        p.sfx('victory');
+        p.sfx(SFX_OF.victory);
         await p.victoryShow();
         this.finish();
         break;

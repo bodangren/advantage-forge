@@ -56,6 +56,8 @@ export const SCENE_LAYOUT = {
     sunIntensity: 2.2,
     sunPosition: [4, 7, 5] as V3,
     far: '#4a3020',
+    /** The color of the baked floor at the edges of the 2D image: the 2D view fills its bands with it. */
+    floorBackdrop: '#3f2c06',
   },
 } as const;
 

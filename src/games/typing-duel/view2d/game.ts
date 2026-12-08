@@ -121,7 +121,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     resizeCanvas();
     const { width: W, height: H } = scene.scale;
     for (const id of needed) registerSheetAnimations(scene.anims, edition, id);
-    scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.light.sky);
+    scene.cameras.main.setBackgroundColor(SCENE_LAYOUT.light.floorBackdrop);
 
     // A missing avatar sheet selects a neutral silhouette; healthy sheets keep the real texture.
     const avatarReady = AVATAR_CLIPS_2D.every((clip) => {
