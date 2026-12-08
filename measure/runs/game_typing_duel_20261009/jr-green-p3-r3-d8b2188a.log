@@ -1,0 +1,60 @@
+Green log, Phase 3, round 3, track game_typing_duel_20261009. Role: Green tasks 2 (close), 3, and 4. Result: complete.
+
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 3d3c61a7 (round 3)
+role_base_sha: ecb6c5a9a0f62ae3c8a2bd8a09f80bd38ed013b3
+commits:
+- af27e49b task 1 implementation
+- 3132e675 task 1 plan evidence
+- 63f97b62 task 2 implementation (the 3D view)
+- a49bcb18 task 2 plan evidence
+- 596ea98f task 3 implementation (the 2D view, the baked background, the bake set)
+- 292118b2 task 3 plan evidence
+- d8b2188a task 4 implementation (the QC player, the landscape panel, the 2D frame, the sfx key table)
+- the commit that adds this log holds the final plan edit of task 4
+
+GREEN_TEST_COMMAND (heavy-run vitest on tests/games/typing-duel, pack-bindings, audio-wiring, audio-wiring.adversarial): exit=0. Test Files 12 passed (12). Tests 143 passed (143).
+NEIGHBOR3_COMMAND (the 13 shared files) with the two audio-event-map files added: exit=0. Test Files 15 passed (15). Tests 309 passed (309).
+
+audio-event-map regression (message of the user during the round):
+- The scanner of tests/audio-event-map.test.ts counts the literals of audio.play('x'), audio.defineSfx('x'), and .sfx('x') in src/.
+- The call p.sfx('combo') in view/driver.ts added a 59th name. 'combo' is a driver key of the Sfx type, not an audio event name; the 3D and 2D views map it to the existing event 'spawn'.
+- Fix: the driver reads the Sfx key of each event from one table (SFX_OF, the P5 map) and calls p.sfx(SFX_OF.<event>). The recorder of TD-D01 and TD-D02 still gets 'combo' as the argument. No new event name exists, and no test file changed.
+- tests/audio-event-map.test.ts and tests/audio-event-map.adversarial.test.ts: pass (src event count 58).
+
+Smoke (SMOKE_COMMAND, four runs one after the other through heavy-run, timeout -k 10 420): portrait exit=0, portrait --2d exit=0, touch-landscape exit=0, touch-landscape --2d exit=0. No lock wait (no exit 75). Output: 4 lines `errors none`, 4 lines `diagnostics none`, first_shots=4. The shots are out/apk3d-shots/typing-duel/<layout>[-2d]/05-first.png. I read the four shots: the forest floor shows ferns, mushrooms, and tall grass, the avatar and the enemy stand on the ground, the tile tray sits in the lower area, and the cue shows the term, the Thai meaning, and the definition. After the runs, no apk3d-shot or chrome process was left.
+QC player runs (not part of the gate; Phase 4 owns the full runs): landscape 3D (keyboard), touch-landscape 3D, portrait 2D, and touch-landscape 2D each ended in the victory and the results screen with `errors none` and `diagnostics none`. Each run pressed one wrong key or tile, a Thai key (the hint showed and the state stayed), and 6 wrong tries (a courage point fell). The touch runs also switched mode by a physical key and back by the touch button.
+BOTS and BOTS_2D: `grep -c "'typing-duel': playTypingDuel" scripts/apk3d-shot.ts` prints 2.
+
+Bake (task 3): scripts/apk2d-bake.ts typing-duel through heavy-run: exit=0, 896x475, elevation 12. scripts/apk2d-pack.ts: exit=0, primary-chibi-2d 1.5.1 -> 1.6.0, 435 files (+1 -0). The pack ran with out/apk2d/sprites set aside and put back, because the local sprite renders would remove 108 files and change 4. pack.json check against the phase base: added=['background.typing-duel'], removed=[], changed=[].
+
+Typecheck (TYPECHECK_COMMAND through heavy-run at d8b2188a, exit 2 from the open TD-35 errors): base_count=53 (worktree 96c56247, removed and pruned), head_count=53, identical lists by file and error code, no NEW_ERROR line, owned_ts_errors=0. The task 2 TS2307 for ./view2d/game.js is gone. scripts/apk3d-shot.ts is outside the tsconfig include; the smoke is its check.
+
+Section 41 scans: no line from the first six commands (driver.ts and layout.ts hold no window, document, three, or phaser word; turn-cover.ts has no phaser import; no shownHero, shared/battle, stage3d, Math.random, Date.now, Thai catalog; CORE_CHANGED is empty).
+outside_paths=3. The three paths are demo/bake.ts, scripts/apk2d-bake.ts, and src/apk3d/contracts/pack-versions.ts. They are the path deviation of task 3: the bake needs a registered set (the first two), and the pack tool writes the version table for a pack with an added file (the third). The default is to accept them; a revert of the three paths removes the bake set and the version bump.
+
+Test freeze: the first 12 hex digits of SHA-256 equal the plan values: helpers c523f5275671, rules 0900989c1dd9, input 09c4cf215405, replay cbca082ae700, bot 4bed5655932d, adversarial c88f5a5e18fe, view-helpers 7b8b5e33dd5d, manifest b333e301b577, driver 7b6be25aa02f, scene 1a72d68fdd2f, views 48f97ae73a0d, pack-bindings 780223f7db4a, audio-wiring 07aa7b752e41, audio-wiring.adversarial 4f9622819407. git diff --name-only 3d3c61a7..HEAD on the test paths prints nothing.
+
+Notes for the reviewers:
+- Section 40 count corrections (recorded before): TD-M02 needed view/scene.ts, and TD-D07, TD-D08, TD-S01, TD-V03, TD-V04 needed the 2D files, so the intermediate gates of Green 1 and Green 2 differed from the table. The final state passes every row.
+- groundSurfaceY rounds to 1 micrometer (32-bit float noise; TD-S02 asks for 10 digits).
+- The 2D actors stand at world y 0; the 3D view reads the ground height from the model. The baked ground top is about 0.14 m, so a 2D foot sits about 9 bake pixels lower. The screenshots show no visible gap.
+- The tile tray shows only in touch mode; keyboard letters still consume tiles in the state.
+- The guard of the measure tool reported the task 1 line (`... Commit af27e49.`) as a line without a commit SHA. The line ends with the SHA and a full stop, as the brief asked. No edit was made for the notice.
+
+MEASURE_AGENT_RESULT
+status: complete
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 3d3c61a7 (round 3)
+role_base_sha: ecb6c5a9a0f62ae3c8a2bd8a09f80bd38ed013b3
+resulting_head: the commit that adds this log; its parent is d8b2188a
+commits: af27e49b task 1; 63f97b62 task 2; 596ea98f task 3; d8b2188a task 4
+tasks: task 1, task 2, task 3, and task 4 are [x] with a commit SHA and evidence. No task is [b].
+new_files: src/games/typing-duel/manifest.ts, briefing.ts, strings.en.ts, index.ts; view/scene.ts, driver.ts, hud.ts, layout.ts, game.ts, typing-duel.css; view2d/scene2d.ts, game.ts, turn-cover.ts, typing-duel-2d.css, projection.gen.ts; demo/public/assets/apk/primary-chibi-2d/v1/backgrounds/typing-duel.png. Changed: src/host/registry.ts, src/apk3d/contracts/model-pack.ts, scripts/apk3d-shot.ts, pack.json, and the three deviation paths.
+targeted_result: GREEN_TEST_COMMAND exit 0, Test Files 12 passed (12), Tests 143 passed (143). NEIGHBOR3 plus the audio-event-map files exit 0, Test Files 15 passed (15), Tests 309 passed (309). Smoke 4 of 4 exit 0, errors none, diagnostics none, first_shots=4. Typecheck: base 53, head 53, no NEW_ERROR, owned_ts_errors=0.
+dispositions: none
+handoff: Phase 3 Green is complete. Decision for the orchestrator (default: accept): the path deviation of three paths (demo/bake.ts, scripts/apk2d-bake.ts, src/apk3d/contracts/pack-versions.ts); outside_paths=3 in the section 41 scan. Next: the Phase 3 reviews, the UX browser review at 844 x 390, 390 x 844, and 1280 x 720, PROJECT_TESTS3, and the Phase 4 QC runs (the QC player already ran end to end in 3D and 2D).
+END_MEASURE_AGENT_RESULT
