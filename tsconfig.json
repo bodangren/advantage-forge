@@ -14,5 +14,5 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true
   },
-  "include": ["src", "assets", "scenes", "tests", "bench/*.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "assets", "scenes", "packs", "tests", "bench/*.ts", "vite.config.ts", "vitest.config.ts"]
 }
