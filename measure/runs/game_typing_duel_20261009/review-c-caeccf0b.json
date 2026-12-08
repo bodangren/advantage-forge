@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "caeccf0b482b2aebb31a0cabc0fd2a0e3037d766",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "caeccf0b482b2aebb31a0cabc0fd2a0e3037d766",
+  "audited_head_sha": "caeccf0b482b2aebb31a0cabc0fd2a0e3037d766",
+  "current_head_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "audited_head_is_current": false,
+  "head_evidence": "HEAD matched the audited SHA at role entry. The final HEAD adds only Riven commit afa3691f. The audited Typing Duel paths are current.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "measure/tracks/game_typing_duel_20261009/test-strategy.md:942-947 requires API review and excludes browser review for Phase 2.",
+    "The phase diff adds six core files, qc/bot.ts, five test files and Measure records. It adds no view, registry entry or contract schema change.",
+    "The phase range includes Riven commit 3732b987. That commit adds Riven audit records only."
+  ],
+  "status": "pass",
+  "summary": "The five commands, fifteen events, twenty-one value exports and results match the planned Phase 2 API. One type description in the spec needs correction before Phase 3.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: spec.md:463 lists mode in CurrentItem. core/types.ts:62-71 has no such field. A view that reads state.current.mode as listed in the spec would not compile. Correct the spec to name state.mode for the live mode and records for the mode at item start. The implementation and Red structural types (helpers.ts:38-71) already agree on those locations. No production change is necessary."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned caeccf0b482b2aebb31a0cabc0fd2a0e3037d766 at entry. It returned afa3691fbf277f931f6a559900c149c9a76997a3 at the final check. The intervening commit changes only the other track's plan and strategy. The audited product, test and contract paths have no working-tree edits.",
+    "core/types.ts:111-119 matches all five command members and payloads in spec.md:468-473. docs/game-typing-duel.md:353-359 lists the same commands.",
+    "core/types.ts:123-161 matches all fifteen event members, payload keys and the ordered event list in spec.md:474-490 and docs/game-typing-duel.md:361-365.",
+    "core/sim.ts:143-147,152-208 implements the opening, letter, sentence and item completion orders in spec.md:495-500. The final solve emits enemyDefeated before victory, and the combo precedes enemyDefeated on the combo path. The enemy id at line 171 matches spec.md:491.",
+    "core/sim.ts:212-240 implements the error order in docs/game-typing-duel.md:379-386. Its attemptFailed payload uses the courage before the setback and the new distance. The payload matches test-strategy.md:817-820. The setback, reset, rest and tray follow in order.",
+    "core/sim.ts:243-295 shares the entry and failure paths for touch and keyboard. It returns rejected alone for a used tile, an unknown tile, an empty Backspace, the same mode or an invalid phase.",
+    "core/input.ts:14-75 matches the key classes, tile functions and mode helper in spec.md:522-530. The Phase 3 listeners can call modeAfterKey before dispatch.",
+    "core/index.ts:2-26 exports the full API of spec.md:565-569. The three unique type-module values, three content values, eight input values, one additional sim value and six evidence values total twenty-one. TUNING is one binding, not two.",
+    "d5e3a9a3 moves all ten TUNING values to core/types.ts:18-33 without changing them. core/sim.ts:38 exports the same binding. core/index.ts:16 preserves the package import.",
+    "core/content.ts:10-54 accepts PracticeInput only, filters untypable items before the caps and preserves input order. It supplies the optional definition and the sentence translation to the view through state.items.",
+    "qc/bot.ts:8-17 matches spec.md:573-577. It starts a playable round, uses the current mode and the next expected letter, and gives null on victory.",
+    "core/evidence.ts:26-65 follows the Magic Defense pattern at magic-defense/core/evidence.ts:23-62. It maps only the strict evidence item keys and uses the shared practiceOf, toGameResults and toOutcome functions.",
+    "src/apk3d/contracts/evidence.ts:14-49 requires attempts >= 1 and strict objects. The evidence filter and map meet those requirements for finished runs. No local record enters the evidence.",
+    "src/apk3d/contracts/results.ts:45-82 returns the five GameResults fields and the story outcome. TD-R11 at rules.test.ts:499-522 asserts the example, the strict schema, boss damage, stars and duration clamp.",
+    "An unfinished item with attempts can enter evidenceItemsOf. test-strategy.md:825 already records the conflict with spec.md:227 and limits completion to victory in stage 1. This audit does not claim an early-end contract.",
+    "The driver pattern at magic-defense/view/driver.ts:117-129,210-225 can play the ordered API events and call resultsOf at victory. The Typing Duel state and event payloads supply the data for the planned presentation methods.",
+    "The empty-round exception is not a new finding. plan.md:81 assigns TD-D04 and TD-V04 to Phase 3 with completion from initial victory state. The core emits no opening victory event, as specified.",
+    "measure/generated/routes.md:42 reports no cartridge entrypoint and no host registration. The phase diff is empty for src/host, src/apk3d/contracts and src/games/magic-defense.",
+    "rules.test.ts:525-619 pins rejected commands, event names and export names; bot.test.ts:100-113 compares the complete keyboard and touch event lists. The Green log jr-green-p2-r2-351a59a0.log:18-21,53 records passing targeted tests after the refactor. No test ran in this review."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git log --format='%H %s' 83c825c7252490684f7b68006f6f8652f10121c0..HEAD",
+    "git diff --name-status 83c825c7252490684f7b68006f6f8652f10121c0..caeccf0b482b2aebb31a0cabc0fd2a0e3037d766",
+    "git diff --name-only 83c825c7252490684f7b68006f6f8652f10121c0..caeccf0b482b2aebb31a0cabc0fd2a0e3037d766 -- src/apk3d/contracts src/games/magic-defense src/host (empty)",
+    "git show d5e3a9a3 -- src/games/typing-duel/core/content.ts src/games/typing-duel/core/sim.ts src/games/typing-duel/core/types.ts",
+    "git diff --name-status caeccf0b482b2aebb31a0cabc0fd2a0e3037d766..HEAD (Riven plan and strategy only); git log --format='%H %s%n%b' caeccf0b482b2aebb31a0cabc0fd2a0e3037d766..HEAD",
+    "git diff --name-status caeccf0b482b2aebb31a0cabc0fd2a0e3037d766..HEAD -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts src/host src/games/magic-defense (empty)",
+    "git status --short -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts (empty)",
+    "Read the core modules, QC bot, spec, design document, strategy, plan, reference Magic Defense core and driver, shared contracts, and Red and Green evidence. No tests, builds or browser inspection."
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/review-c-caeccf0b.json", "measure/runs/game_typing_duel_20261009/review-c-caeccf0b.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "core/types.ts:111-161 and core/sim.ts:143-295 match the event contract, with a spec description mismatch at spec.md:463."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TD-R12 and TD-B02 pin the event and export names plus the order across both input modes, but the initial Red failures are missing-module failures."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The scoped phase diff shows no changes to src/host, src/apk3d/contracts or src/games/magic-defense."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The audit cites the code, spec and Green log, but this role ran no tests."}
+  ]
+}

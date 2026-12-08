@@ -75,6 +75,7 @@ describe('typing-duel bot', () => {
     expect(starsOf(evidence)).toBe(3);
     expect(classBossDamage(results)).toBe(10);
     expect(practiceOf(evidence.items)).toEqual([]);
+    expect(evidence.practice).toEqual([]);
   });
 
   it('TD-B02 Bot touch run', async () => {

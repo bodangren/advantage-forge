@@ -55,6 +55,10 @@ describe('typing-duel replay', () => {
       await dispatch({ type: 'start' });
       await dispatch({ type: 'start' });
       await dispatch({ type: 'letter', letter: 'b' });
+      const usedTile = rec.state.current!.tray.find((t) => t.used)!;
+      const usedEvents = await dispatch({ type: 'tile', tileId: usedTile.id });
+      expect(types(usedEvents)).toEqual(['rejected']);
+      expect(ofType(usedEvents, 'rejected')[0]).toMatchObject({ command: 'tile' });
       await dispatch({ type: 'backspace' });
       await dispatch({ type: 'setMode', mode: 'touch' });
       await dispatch({ type: 'setMode', mode: 'touch' });
@@ -175,5 +179,38 @@ describe('typing-duel replay', () => {
     const doneSnap = done.snapshot();
     for (let i = 0; i < 100; i++) expect(done.tick()).toEqual([]);
     expect(done.snapshot()).toEqual(doneSnap);
+  });
+
+  it('TD-P04 Replay with the touch initial mode', async () => {
+    const core = await loadCore();
+    const runTouch = async () => {
+      const sim = core.createTypingDuel(FIXTURE, { seed: 42, mode: 'touch' });
+      const rec = createRecorder(42, sim);
+      const events: TypingEvent[] = [];
+      events.push(...rec.dispatch({ type: 'start' }));
+      while (rec.state.phase === 'playing') {
+        events.push(...tapRight(rec as unknown as TypingSim));
+      }
+      expect(rec.state.phase).toBe('victory');
+      expect(core.recordsOf(rec.state)[0]).toEqual({ itemId: 'w-brave', cueKind: 'fallback', mode: 'touch' });
+      return { rec, events };
+    };
+
+    const a = await runTouch();
+    const b = await runTouch();
+    expect(a.events).toEqual(b.events);
+    expect(a.rec.snapshot()).toEqual(b.rec.snapshot());
+
+    const replayed = a.rec.replay((s) => core.createTypingDuel(FIXTURE, { seed: s, mode: 'touch' }));
+    expect(replayed).toEqual(a.rec.snapshot());
+
+    const story = { id: 'saved', level: 'A0' as const };
+    const evidenceA = core.resultsOf(a.rec.state, story, 42, 1000).evidence;
+    const evidenceReplay = core.resultsOf(replayed, story, 42, 1000).evidence;
+    expect(evidenceReplay).toEqual(evidenceA);
+
+    const replayedDefault = a.rec.replay((s) => core.createTypingDuel(FIXTURE, { seed: s }));
+    expect(core.recordsOf(replayedDefault)[0]).toMatchObject({ itemId: 'w-brave', mode: 'keyboard' });
+    expect(replayedDefault).not.toEqual(a.rec.snapshot());
   });
 });

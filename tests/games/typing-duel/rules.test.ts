@@ -186,6 +186,18 @@ describe('typing-duel rules', () => {
     expect(types(last)).toEqual(['letterEntered', 'wordCompleted', 'itemSolved', 'enemyDefeated', 'victory']);
     expect(ofType(last, 'wordCompleted')[0]).toMatchObject({ tokenIndex: 2, attempts: 6, enemyDistance: 4 });
     expect(sim.state.items[0]).toMatchObject({ attempts: 6, correctFirstTry: false, solved: true });
+
+    // A right word at distance 4 steps back to 5. A reset to 6 fails this case (M05).
+    const stepSim = core.createTypingDuel(input, { seed: 7 });
+    stepSim.dispatch({ type: 'start' });
+    await typeWrong(stepSim);
+    await typeWrong(stepSim);
+    expect(stepSim.state.enemyDistance).toBe(4);
+    stepSim.dispatch({ type: 'letter', letter: 'i' });
+    const stepped = stepSim.dispatch({ type: 'letter', letter: 'p' });
+    expect(types(stepped)).toEqual(['letterEntered', 'wordCompleted', 'tileTrayShown']);
+    expect(ofType(stepped, 'wordCompleted')[0]).toMatchObject({ tokenIndex: 0, attempts: 3, enemyDistance: 5 });
+    expect(stepSim.state.enemyDistance).toBe(5);
   });
 
   it('TD-R05 Sentence first try', async () => {
@@ -507,6 +519,7 @@ describe('typing-duel rules', () => {
       expect(Object.keys(item).sort()).toEqual(['attempts', 'correctFirstTry', 'itemId', 'itemKind', 'label', 'solved']);
     }
     expect(practiceOf(evidence.items)).toEqual(['puppy']);
+    expect(evidence.practice).toEqual(['puppy']);
     expect(evidence.durationMs).toBe(1235);
     expect(evidence.gameId).toBe('typing-duel');
     expect(evidence.inputId).toBe('saved');

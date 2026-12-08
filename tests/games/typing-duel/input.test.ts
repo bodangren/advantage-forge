@@ -279,6 +279,40 @@ describe('typing-duel input', () => {
     const restEvents = tapDistractor(simF);
     expect(types(restEvents)).toEqual(['attemptFailed', 'setback', 'enemyReset', 'rest', 'tileTrayShown']);
     expect(ofType(restEvents, 'rest')[0]).toMatchObject({ courage: 3 });
+
+    // (g) distractor tap with a partial prefix clears the prefix and restores every tile.
+    const simG = core.createTypingDuel(FIXTURE, { seed: 7, mode: 'touch' });
+    simG.dispatch({ type: 'start' });
+    const trayG = simG.state.current!.tray.map((t) => ({ id: t.id, letter: t.letter }));
+    tapRight(simG);
+    expect(simG.state.current!.prefix).toBe('b');
+    const eventsG = tapDistractor(simG);
+    expect(types(eventsG)).toEqual(['attemptFailed', 'tileTrayShown']);
+    expect(ofType(eventsG, 'attemptFailed')[0]).toMatchObject({ expected: 'r', attempts: 1, enemyDistance: 5 });
+    expect(simG.state.current!.prefix).toBe('');
+    expect(simG.state.current!.tray.map((t) => ({ id: t.id, letter: t.letter }))).toEqual(trayG);
+    expect(simG.state.current!.tray.every((t) => !t.used)).toBe(true);
+    expect(simG.state.items[0]).toMatchObject({ attempts: 1, wrongAttempts: 1, solved: false });
+    expect(simG.state.enemyDistance).toBe(5);
+    solveByTaps(simG);
+    expect(simG.state.items[0]).toMatchObject({ attempts: 2, correctFirstTry: false, solved: true });
+
+    // (h) other-position tap with a partial prefix clears the prefix and restores every tile.
+    const simH = core.createTypingDuel(FIXTURE, { seed: 7, mode: 'touch' });
+    simH.dispatch({ type: 'start' });
+    const trayH = simH.state.current!.tray.map((t) => ({ id: t.id, letter: t.letter }));
+    tapRight(simH);
+    expect(simH.state.current!.prefix).toBe('b');
+    const eventsH = tapOtherPosition(simH);
+    expect(types(eventsH)).toEqual(['attemptFailed', 'tileTrayShown']);
+    expect(ofType(eventsH, 'attemptFailed')[0]).toMatchObject({ expected: 'r', attempts: 1, enemyDistance: 5 });
+    expect(simH.state.current!.prefix).toBe('');
+    expect(simH.state.current!.tray.map((t) => ({ id: t.id, letter: t.letter }))).toEqual(trayH);
+    expect(simH.state.current!.tray.every((t) => !t.used)).toBe(true);
+    expect(simH.state.items[0]).toMatchObject({ attempts: 1, wrongAttempts: 1, solved: false });
+    expect(simH.state.enemyDistance).toBe(5);
+    solveByTaps(simH);
+    expect(simH.state.items[0]).toMatchObject({ attempts: 2, correctFirstTry: false, solved: true });
   });
 
   it('TD-I09 Used and unknown tiles', async () => {

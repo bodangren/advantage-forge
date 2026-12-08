@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "caeccf0b482b2aebb31a0cabc0fd2a0e3037d766",
+  "audited_head_sha": "caeccf0b482b2aebb31a0cabc0fd2a0e3037d766",
+  "status": "fail",
+  "summary": "All 30 targeted tests pass. The rules core matches the event order and the main game rules. One public state field is missing, two tests cannot detect incorrect results, and the required typecheck comparison has no proof.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: spec.md:463 lists mode in CurrentItem, but core/types.ts:62-71 and core/sim.ts:99-111 omit it. A Phase 3 caller that reads current.mode as specified gets undefined. Red's duplicate interface in helpers.ts:34-43 also omits it. Align the implemented public type and its tests with the spec. Keep one authoritative mode value; do not add independent mode flags.",
+    "F2 [Blocker] review-a: tests/games/typing-duel/rules.test.ts:166-178 does not detect M05, which test-strategy.md:962 explicitly assigns to TD-R04. The first right sentence word starts at distance 5 and the second starts at 6. A reset to 6 instead of a one-step retreat gives both expected outputs. Add a case that starts at distance 4 and asserts distance 5 in the event and state. This protects the delivered enemy position under FR-3 and T11.",
+    "F3 [Blocker] review-a: tests/games/typing-duel/rules.test.ts:509 and bot.test.ts:78 test practiceOf(evidence.items), not the returned evidence.practice. The strict schema permits any array of strings, so an implementation that always returns practice: [] passes. The worked example requires the actual evidence to contain puppy. Assert the returned field for both the error run and the perfect run.",
+    "F4 [Blocker] review-a: plan.md:73 and jr-green-p2-r2-351a59a0.log typecheck section claim no new error from equal total counts of 53. Test-strategy.md:852-868 requires a comparison by file and error code, with duplicates retained. One removed error and one new error preserve the total. Recover the baseline at 83c825c7 and compare it with the audited source, or provide the original per-file logs. The plan cannot mark this gate satisfied with equal totals alone."
+  ],
+  "nonblocking_findings": [
+    "F5 [Nit] review-a: input.test.ts:189-218 tests T17 and T18 only with an empty prefix and unused tiles. The T17 reset assertion would pass if the tile failure path did not reset the tray. TD-I08(f) also tests only distractors, not the other-position tile path. Add partial-prefix failures of both kinds and assert cleared prefix, restored tiles, attempts, distance, and recovery. The current implementation correctly shares fail() for both paths.",
+    "F6 [Nit] review-a: replay.test.ts:55-72 does not execute the used-tile rejection that test-strategy.md:759-763 assigns to the fixed replay script. Repeated start and same-mode commands meet the rejected event count. Add a used-tile rejection to the recorder run. TD-I09 already proves the direct behavior.",
+    "F7 [Nit] review-a: test-strategy.md:835 and 1077 require an intermediate full targeted run that fails only on the missing bot. plan.md:68 instead records an intermediate run with seven failures after the bot exists. The plan accurately states the deviation. Preserve this deviation rather than claim the intermediate gate passed.",
+    "F8 [Nit] review-a: docs/game-typing-duel.md:220-221 describes replay as seed plus ordered commands only. A run created in touch mode records touch on its first item before any mode command. A replay must use the same initial mode and input. TD-P01 uses the default keyboard mode only. Document and test the initial mode as part of the replay configuration."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at role start returned caeccf0b482b2aebb31a0cabc0fd2a0e3037d766. All three supplied SHAs resolve. The last test-strategy.md commit is the phase base.",
+    "The exact diff has 15 Typing Duel commits and one Riven artifact commit, 3732b987. The latter touches only six Riven review and acceptance records. The phase changes seven core and bot files, five test files, and Measure records.",
+    "HEAD advanced to afa3691fbf277f931f6a559900c149c9a76997a3 during the review. The advance changes only the Riven track plan and strategy. The diff and worktree status of the Typing Duel source, tests, plan and design paths are empty.",
+    "The targeted test command exits 0: Test Files 4 passed (4), Tests 30 passed (30). This matches the last Green and Red round 2 logs. The first Red log records all 30 guarded missing-module failures, not a collection failure.",
+    "git show 8557c904 confirms exactly six loop sites in three files changed. Each added startIndex capture stops that loop at the first item-index advance. No assertion or row id changed. The previous Green log records 7 failed and 23 passed before the fix.",
+    "All five SHA-256 values match the round 2 plan. git diff --name-only 8557c904..caeccf0b -- tests/games/typing-duel prints nothing. The six loops do not alter the expected per-item event sequences.",
+    "The strategy map lists T01 through T33 in spec order. R12 covers rejection before start and after victory. R02-R08 and I08-I11 cover playing commands; P03 covers all three tick states. T02-T03 are impossible states. T07, T22 and T31 have classifier coverage, with the view behavior deferred to G1. G2 and G3 are also Phase 3 work. The T11, T17 and T18 checks need stronger assertions as noted.",
+    "types.ts:17-36 fixes the ten simulation constants, and input.ts:9-10 fixes the two input constants. The TUNING re-export from sim.ts preserves its public export without an import cycle. The enemy cycle and event list agree with the spec. The turn-cover constant belongs to Phase 3.",
+    "sim.ts:49-62 and 280-293 classify the prescribed union and dispatch through one transition entry point. The started flag and playing/victory phase are the exact fields the spec prescribes. There are no additional phase flags. The similar tile and keyboard paths converge on enter() and fail().",
+    "sim.ts:141-239 emits all listed events in order. The next-token path moves the enemy back one step, capped at 6. The wrong-attempt path decrements the distance and resets the enemy and courage in the same command. The right final token gives one item solve and one enemy defeat. The combo adds no score.",
+    "input.ts:35-73 uses event.key, ignores the required flags, keeps lowercase target letters only, samples distinct outside letters, shuffles through the supplied RNG, and keeps the mode for ignored and non-Latin keys. sim.ts:253-273 frees the first used matching tile on Backspace and preserves the tray on a mode change.",
+    "core/content.ts filters before the cap, preserves input order and ids, and copies the saved cue fields. sim.ts skips untypable tokens. qc/bot.ts:8-17 reads state alone and returns null at victory.",
+    "core/evidence.ts:26-65 maps attempted items to the six required fields, delegates practice, XP and outcome to kit functions, and keeps mode and cue out of evidence. The strict schema in src/apk3d/contracts/evidence.ts and countResponses in results.ts agree with the implementation. S9 is unchanged; a completed run has one evidence item per solved item. The diff has no kit contract or host registry change.",
+    "The targeted suite verifies the worked example: accuracy 0.5, XP 1, score 40, correctAnswers 3, totalAttempts 6, class boss damage 6 and one star. The practice field test gap is F3.",
+    "The three architecture scans have no hits, and the track commit path scan has no outside path. git diff --check prints no error. The generated route line says no cartridge entrypoint and not registered by the host.",
+    "./measure/doctor.sh --structural-only exits 0 with no structural errors. node measure/tools/generate.mjs --check exits 0 and reports four current files. Neighbor suite and full gate remain closeout work, not independent runs in this review.",
+    "The graph at measure/graph.db is an empty file. Read-only repo-graph files, search and callers each report no such table: nodes. A scan would exceed the allowed write scope. The rg caller scan finds only the new core, bot and targeted tests, with no production view or registry caller. Build-graph checkpoint: no-report-warranted because the local database is uninitialized, not evidence of a utility defect.",
+    "Framework-wide anti-pattern checks do not apply: no orchestration script, contract test or registry changed. The guarded missing-module Red result is the available missing-deliverable evidence. All current targeted counts match the plan. The typecheck comparison is not verified."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 83c825c7..caeccf0b; git log --oneline 83c825c7..caeccf0b",
+    "git diff --name-only 83c825c7..caeccf0b; git show --stat 3732b987; git show 8557c904 -- tests/games/typing-duel; git diff --check 83c825c7..caeccf0b",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0)",
+    "sha256sum tests/games/typing-duel/*.ts; git diff --name-only 8557c904..caeccf0b -- tests/games/typing-duel",
+    "Read plan.md, spec.md, test-strategy.md, design document, run logs, routing records, kit contracts, all seven implementation files and all five test files.",
+    "Run the three architecture grep scans and the track-only commit path scan in strategy section 23.",
+    "repo-graph files measure/graph.db typing-duel; repo-graph search measure/graph.db createTypingDuel; repo-graph callers measure/graph.db createTypingDuel; rg -n 'typing-duel/core|typing-duel/qc|createTypingDuel|TypingDuelState' src tests scripts",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both exit 0)",
+    "git log --oneline caeccf0b..HEAD; git diff --name-status caeccf0b..HEAD; git diff --name-only caeccf0b..HEAD -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md"
+  ],
+  "changed_files": [
+    "src/games/typing-duel/core/types.ts",
+    "src/games/typing-duel/core/content.ts",
+    "src/games/typing-duel/core/input.ts",
+    "src/games/typing-duel/core/sim.ts",
+    "src/games/typing-duel/core/evidence.ts",
+    "src/games/typing-duel/core/index.ts",
+    "src/games/typing-duel/qc/bot.ts",
+    "tests/games/typing-duel/helpers.ts",
+    "tests/games/typing-duel/rules.test.ts",
+    "tests/games/typing-duel/input.test.ts",
+    "tests/games/typing-duel/replay.test.ts",
+    "tests/games/typing-duel/bot.test.ts",
+    "measure/tracks/game_typing_duel_20261009/plan.md",
+    "measure/runs/game_typing_duel_20261009/review-a-caeccf0b.json",
+    "measure/runs/game_typing_duel_20261009/review-a-caeccf0b.log"
+  ],
+  "test_strategy_violations": [
+    "F2: M05 mutation cannot be detected by TD-R04 as written.",
+    "F3: TD-R11 and TD-B01 do not assert the returned practice field.",
+    "F4: Required per-file and error-code typecheck comparison has no evidence."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (duel pick review-a --not-family tinsel --not-family claude, run_id 9257, no duel; Red tinsel, Green Claude Sonnet).",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"sim.ts:141-239 implements the specified order, but types.ts:62-71 omits the CurrentItem mode field."},
+    {"axis":"test_meaning","score":3,"evidence":"The targeted run passes all 30 tests, but TD-R04 does not distinguish a one-step retreat from a reset."},
+    {"axis":"scope_discipline","score":5,"evidence":"The strategy section 23 commit path scan has no outside path."},
+    {"axis":"evidence_quality","score":3,"evidence":"All test hashes agree with the plan, but plan.md:73 does not prove the required typecheck comparison."}
+  ]
+}
