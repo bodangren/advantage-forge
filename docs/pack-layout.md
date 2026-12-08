@@ -233,7 +233,10 @@ each delete or overwrite. A tool deletes only a path that it created in the same
 it writes and every folder that it creates or deletes, from the output root of the run (or from an explicit `--out` or `--into`
 folder) down to the path. The two page tools `scripts/character-review.mjs` and `scripts/asset-preview.mjs` apply it to each page file
 that they write. A link at the path or at a folder below the root ends the run with `output folder is a link: <path>`, and nothing is
-written.
+written. An implicit output root (`out/`, `out/<pack>/`, `out/preview/`, the review page folder) must be a real folder inside the
+repository: the check runs from the repository root, so a link at the root or at any parent, or a real path outside the repository, ends
+the run too. An explicit folder that the user names (`--out` or `--into`) is allowed anywhere, and the checks start below it. A refusal
+of the CLI prints this one line to stderr, with no stack trace, and exits with 1.
 
 ## CLI contract
 

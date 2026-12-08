@@ -53,14 +53,16 @@ const REVIEWS = path.join(ROOT, PACK.reviewsFile);
 
 /**
  * The guard of Forge for a path that the tool creates or overwrites (the rule of assertContainedPath
- * in src/pack.ts). The tool calls it immediately before each write. No component from `root` down to
- * the path is a link: an existing link at the path, or at a folder below the root, is refused with one
- * line and nothing is written. A missing component passes. The root itself may be a link.
+ * in src/pack.ts). The tool calls it immediately before each write. The output root is an implicit
+ * root: it must be a real folder inside the repository. The check runs from the repository root, so no
+ * component from the repository root down to the path is a link (a link at out/ or out/<pack>/ is
+ * refused too), and a link at the path itself is refused. A missing component passes. A refusal prints
+ * one line and nothing is written.
  */
-function guardWrite(target, root = OUT_ROOT) {
+function guardWrite(target, root = ROOT) {
   const from = path.relative(root, target);
   if (from === '..' || from.startsWith(`..${path.sep}`) || path.isAbsolute(from)) {
-    console.error(`character-review: ${target} is outside ${root}`);
+    console.error(`output folder is outside the repository: ${target}`);
     process.exit(1);
   }
   let at = root;

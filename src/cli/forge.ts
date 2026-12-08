@@ -198,6 +198,8 @@ async function main(): Promise<void> {
   // The pack is resolved before any command reads an asset and before the server starts, so a
   // pack error costs no build and wins over an asset name error.
   const pack = resolveSourcePack(values.pack);
+  // The output root of the pack is an implicit root: a real folder inside the repository.
+  const outputRoot: GuardRoot = { dir: pack.outDir, repoRoot: pack.rootDir };
   if (command === 'list') {
     for (const a of listAssets(pack)) console.log(a);
     return;
@@ -369,10 +371,10 @@ async function main(): Promise<void> {
       }
       const { result, glb } = built;
       const out = sourcePackOutDir(pack, outName);
-      mkdirGuarded(pack.outDir, out);
+      mkdirGuarded(outputRoot, out);
       const glbPath = join(out, `${name}.glb`);
-      writeGuarded(pack.outDir, glbPath, glb);
-      writeGuarded(pack.outDir, join(out, 'stats.json'), JSON.stringify(result.stats, null, 2));
+      writeGuarded(outputRoot, glbPath, glb);
+      writeGuarded(outputRoot, join(out, 'stats.json'), JSON.stringify(result.stats, null, 2));
       const atlas = result.root.userData.forgeTextures as
         | {
             baseColor: Uint8Array;
@@ -382,17 +384,17 @@ async function main(): Promise<void> {
             presets?: Record<string, Uint8Array>;
           }
         | undefined;
-      rmGuarded(pack.outDir, join(out, 'textures'), { recursive: true, force: true });
+      rmGuarded(outputRoot, join(out, 'textures'), { recursive: true, force: true });
       if (atlas) {
-        mkdirGuarded(pack.outDir, join(out, 'textures'));
-        writeGuarded(pack.outDir, join(out, 'textures', 'baseColor.png'), atlas.baseColor);
-        writeGuarded(pack.outDir, join(out, 'textures', 'normal.png'), atlas.normal);
-        writeGuarded(pack.outDir, join(out, 'textures', 'orm.png'), atlas.orm);
+        mkdirGuarded(outputRoot, join(out, 'textures'));
+        writeGuarded(outputRoot, join(out, 'textures', 'baseColor.png'), atlas.baseColor);
+        writeGuarded(outputRoot, join(out, 'textures', 'normal.png'), atlas.normal);
+        writeGuarded(outputRoot, join(out, 'textures', 'orm.png'), atlas.orm);
         // Color variants: the tint mask (R, G, B, A = the asset's slots in order) and one
         // recolored base color atlas per preset.
-        if (atlas.tintMask) writeGuarded(pack.outDir, join(out, 'textures', 'tint-mask.png'), atlas.tintMask);
+        if (atlas.tintMask) writeGuarded(outputRoot, join(out, 'textures', 'tint-mask.png'), atlas.tintMask);
         for (const [preset, image] of Object.entries(atlas.presets ?? {}))
-          writeGuarded(pack.outDir, join(out, 'textures', `baseColor.${preset}.png`), image);
+          writeGuarded(outputRoot, join(out, 'textures', `baseColor.${preset}.png`), image);
       }
       if (values.preset && values.preset !== 'all' && !atlas?.presets?.[values.preset])
         throw new Error(
@@ -460,9 +462,9 @@ async function main(): Promise<void> {
             // The flat pass writes its own folder and leaves the lit views alone.
             const flatDir = preset ? join(out, 'flat', 'presets', preset) : join(out, 'flat');
             if (!preset) removeFlatFolder(join(out, 'flat'), pack.outDir, pack.rootDir);
-            mkdirGuarded(pack.outDir, flatDir);
+            mkdirGuarded(outputRoot, flatDir);
             for (const [view, data] of Object.entries(res.views))
-              writePng(pack.outDir, join(flatDir, `${view}.png`), data);
+              writePng(outputRoot, join(flatDir, `${view}.png`), data);
             console.log(
               `flat     ${rel(flatDir)}/  (${Object.keys(res.views).length} views, ${Math.round(performance.now() - t1)} ms)`,
             );
@@ -472,11 +474,11 @@ async function main(): Promise<void> {
           // views in views/presets/<preset>/.
           const sheetFile = preset ? `render.${preset}.png` : 'render.png';
           const viewDir = preset ? join(out, 'views', 'presets', preset) : join(out, 'views');
-          if (!preset) rmGuarded(pack.outDir, join(out, 'views'), { recursive: true, force: true });
-          mkdirGuarded(pack.outDir, viewDir);
+          if (!preset) rmGuarded(outputRoot, join(out, 'views'), { recursive: true, force: true });
+          mkdirGuarded(outputRoot, viewDir);
           for (const [view, data] of Object.entries(res.views))
-            writePng(pack.outDir, join(viewDir, `${view}.png`), data);
-          writePng(pack.outDir, join(out, sheetFile), res.sheet);
+            writePng(outputRoot, join(viewDir, `${view}.png`), data);
+          writePng(outputRoot, join(out, sheetFile), res.sheet);
           console.log(`render   ${rel(join(out, sheetFile))}  (${Math.round(performance.now() - t1)} ms)`);
         }
       }
@@ -550,11 +552,15 @@ async function main(): Promise<void> {
         };
         const res = await page.evaluate((r) => window.forge.renderCutouts(r), req);
         const dir = join(root, outName);
-        mkdirGuarded(root, dir);
+        mkdirGuarded({ dir: root }, dir);
         const files = manifest.files ?? {};
         for (const [view, b64] of Object.entries(res.views)) {
           const fileStem = stem ? (views.length > 1 ? `${stem}-${view}` : stem) : view;
-          writeGuarded(root, join(dir, `${fileStem}.png`), encodePngRgba(cw, ch, Buffer.from(b64, 'base64')));
+          writeGuarded(
+            { dir: root },
+            join(dir, `${fileStem}.png`),
+            encodePngRgba(cw, ch, Buffer.from(b64, 'base64')),
+          );
           files[`${outName}/${fileStem}`] = true;
           console.log(`cutout   ${rel(join(dir, `${fileStem}.png`))}`);
         }
@@ -566,7 +572,7 @@ async function main(): Promise<void> {
           footPoint: { col: cw / 2, row: ch - margin },
           files,
         };
-        writeGuarded(root, manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+        writeGuarded({ dir: root }, manifestPath, JSON.stringify(manifest, null, 2) + '\n');
         console.log(
           `cutout   ${rel(manifestPath)}  (${ppm} px/m, ${cw}x${ch}, ss ${res.supersample}, ${Math.round(performance.now() - t1)} ms)`,
         );
@@ -630,7 +636,7 @@ async function main(): Promise<void> {
         // A color preset's sprites go to sprites/presets/<preset>/, in the same layout.
         const root = values.into ? resolve(values.into) : join(out, 'sprites');
         // The guard starts at the explicit --into folder, or at the output root: sprites/ itself is checked.
-        const guardRoot = values.into ? root : pack.outDir;
+        const guardRoot = values.into ? { dir: root } : outputRoot;
         const base = preset ? join(root, 'presets', preset) : root;
         const dir = clip ? join(base, clip) : base;
         if (clip) rmGuarded(guardRoot, dir, { recursive: true, force: true });
@@ -684,9 +690,9 @@ async function main(): Promise<void> {
         };
         const res = await pg.evaluate((r) => window.forge.renderAnimation(r), req);
         const dir = join(out, 'anim');
-        mkdirGuarded(pack.outDir, dir);
-        writePng(pack.outDir, join(dir, `${clip}.png`), res.strip);
-        if (res.gif) writeGuarded(pack.outDir, join(dir, `${clip}.gif`), Buffer.from(res.gif, 'base64'));
+        mkdirGuarded(outputRoot, dir);
+        writePng(outputRoot, join(dir, `${clip}.png`), res.strip);
+        if (res.gif) writeGuarded(outputRoot, join(dir, `${clip}.gif`), Buffer.from(res.gif, 'base64'));
         console.log(
           `animate  ${rel(join(dir, `${clip}.png`))}  + .gif  (${res.duration.toFixed(2)} s clip, ${Math.round(performance.now() - t3)} ms)`,
         );
@@ -700,8 +706,8 @@ async function main(): Promise<void> {
         };
         const res = await pg.evaluate((r) => window.forge.inspectAsset(r), req);
         const text = inspectionReport(name, result, res);
-        writeGuarded(pack.outDir, join(out, 'inspect.md'), text);
-        writeGuarded(pack.outDir, join(out, 'inspect.json'), JSON.stringify(res, null, 2));
+        writeGuarded(outputRoot, join(out, 'inspect.md'), text);
+        writeGuarded(outputRoot, join(out, 'inspect.json'), JSON.stringify(res, null, 2));
         console.log(text);
       }
       if (command === 'sprites') {
@@ -764,6 +770,12 @@ async function runSafely(run: () => Promise<void>): Promise<void> {
     await run();
   } catch (error) {
     const e = error as Error;
+    // A refusal of the output guard is one line, with no stack trace.
+    if (e instanceof OutputRefusal) {
+      console.error(e.message);
+      process.exitCode = 1;
+      return;
+    }
     console.error(`\nBUILD FAILED: ${e.message}`);
     if (e.stack)
       console.error(
@@ -900,41 +912,61 @@ function printStats(stats: Pipeline.BuildStats, ms: number, glbPath: string, byt
   console.log(`glb      ${rel(glbPath)}  (${Math.round(bytes / 1024)} KB)`);
 }
 
+/** The root of a guarded write. An implicit root has a repository root; an explicit root does not. */
+interface GuardRoot {
+  dir: string;
+  repoRoot?: string;
+}
+
+/** A refusal of the output guard. The CLI prints its message as one line and exits with 1. */
+class OutputRefusal extends Error {}
+
 /**
- * The guard for a path that the CLI creates, overwrites, or deletes: `assertContainedPath` over the
- * complete path from `root` (the output root of the run, or the explicit --out or --into folder) to
- * the path, immediately before the operation. An existing link at the path or at any folder below the
- * root is refused with one error line, and nothing is written. A root that does not exist yet holds
- * nothing to check. The root itself may be a link: the output root of the pack is checked by
- * `checkOutputFolder` before the build.
+ * The guard for a path that the CLI creates, overwrites, or deletes: `assertContainedPath`,
+ * immediately before the operation. An existing link at the path or at any folder below the root is
+ * refused with one error line, and nothing is written. An IMPLICIT root (the output root of the pack)
+ * must be a real folder inside the repository: the check runs from the repository root, so a link at
+ * `out/` or at `out/<pack>/`, or a real path outside the repository, is refused too. An EXPLICIT root
+ * (the folder of --out or --into, named by the user) may be anywhere, and may be a link: the checks
+ * start below it. A root that does not exist yet holds nothing to check.
  */
-function guardPath(path: string, root: string): void {
+function guardPath(path: string, root: GuardRoot): void {
   try {
-    assertContainedPath(path, root, { kind: 'any', missing: 'allow', rootLink: 'allow' });
+    if (root.repoRoot !== undefined)
+      // An implicit root: no link from the repository root down, and the real path inside the repository.
+      assertContainedPath(path, root.repoRoot, {
+        kind: 'any',
+        missing: 'allow',
+        repoRoot: root.repoRoot,
+        rootLink: 'allow',
+      });
+    else assertContainedPath(path, root.dir, { kind: 'any', missing: 'allow', rootLink: 'allow' });
   } catch (error) {
     if (!(error instanceof ContainedPathError)) throw error;
-    if (error.reason === 'missing' && error.path === root) return;
-    if (error.reason === 'type') throw new Error(`output path is not a folder: ${rel(error.path)}`);
-    throw new Error(`output folder is a link: ${rel(error.path)}`);
+    if (error.reason === 'missing' && (error.path === root.dir || error.path === root.repoRoot)) return;
+    if (error.reason === 'type') throw new OutputRefusal(`output path is not a folder: ${rel(error.path)}`);
+    if (error.reason === 'escape')
+      throw new OutputRefusal(`output folder is outside the repository: ${rel(error.path)}`);
+    throw new OutputRefusal(`output folder is a link: ${rel(error.path)}`);
   }
 }
 
-function writeGuarded(root: string, path: string, data: string | Uint8Array): void {
+function writeGuarded(root: GuardRoot, path: string, data: string | Uint8Array): void {
   guardPath(path, root);
   writeFileSync(path, data);
 }
 
-function mkdirGuarded(root: string, dir: string): void {
+function mkdirGuarded(root: GuardRoot, dir: string): void {
   guardPath(dir, root);
   mkdirSync(dir, { recursive: true });
 }
 
-function rmGuarded(root: string, path: string, options: { recursive?: boolean; force?: boolean }): void {
+function rmGuarded(root: GuardRoot, path: string, options: { recursive?: boolean; force?: boolean }): void {
   guardPath(path, root);
   rmSync(path, options);
 }
 
-function writePng(root: string, path: string, dataUrl: string): void {
+function writePng(root: GuardRoot, path: string, dataUrl: string): void {
   writeGuarded(root, path, Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64'));
 }
 
