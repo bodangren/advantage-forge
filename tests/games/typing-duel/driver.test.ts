@@ -181,7 +181,7 @@ describe('TD-D03 completion once', () => {
     for (let step = 0; step < 200 && !player.finished; step++) {
       const command = bot.nextCommand(sim.state);
       if (!command) break;
-      if (sim.state.phase === 'victory') clock = 2234.6;
+      if (step > 0) clock = 2234.6;
       await player.dispatch(command);
       if (player.finished) clock = 2234.6;
     }
