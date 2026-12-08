@@ -1,0 +1,92 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: provisional
+track: riven_pack_layout_20261009
+phase: P2 "Phase 2: Implement"
+role_base_sha: 06d15c4d863cc1dbb54601c67132dff09ac9668d
+note: provisional block written after the Phase 1 artifact commit (3732b987) and before the strategy commit. The final block follows at the end of this file.
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: riven_pack_layout_20261009
+phase: P2 "Phase 2: Implement"
+role_base_sha: 06d15c4d863cc1dbb54601c67132dff09ac9668d
+head_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+phase_base_sha_capture: right after commit afa3691f (the strategy commit) and before the Green role edits any file outside measure/. The value is `git log -1 --format=%H -- measure/tracks/riven_pack_layout_20261009/test-strategy.md` (afa3691f now). The later log commit of this role does not touch that file, so the value stays afa3691f. Then `git merge-base --is-ancestor <sha> HEAD` must exit 0 (measured: exit 0 at afa3691f).
+commits:
+  - 3732b987 docs(measure): record riven pack Phase 1 review and acceptance artifacts (Task 3: review-a, review-c, phase-acceptance json and log of 0c206f06)
+  - afa3691f docs(measure): refresh riven pack Phase 2 test strategy and name carried findings F5 and F6 (Task 1 and Task 2: test-strategy.md and the plan Note line)
+  - the final log commit (this file) follows; it touches no other path
+files:
+  - measure/tracks/riven_pack_layout_20261009/test-strategy.md (revision 2, rewritten; sections 1 to 19 keep their numbers, sections 20 to 23 are new)
+  - measure/tracks/riven_pack_layout_20261009/plan.md (one `- Note:` line under the Phase 2 heading, plus the guard fallback marker `[~]` on the first Phase 2 task)
+  - measure/runs/riven_pack_layout_20261009/strategy-p2-06d15c4d.log (this log)
+red_applicability: Phase 2 has no Red role. The plan has no Phase 2 Red task. The two Phase 1 test files are the Red. The Green role runs RED_TEST_COMMAND once after RB-1 and before the first src/ edit, and shows the same failing set.
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; a=$?; node --test measure/tests/measure-tools.node.mjs; b=$?; echo "vitest_exit=$a measure_exit=$b"; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]'
+GREEN_TEST_COMMAND: same string as RED_TEST_COMMAND
+expected_red_state_at_phase_2_start: vitest_exit=1 measure_exit=1; the vitest Tests line shows 59 failed and 2 passed of 61; node tests 16, pass 7, fail 9, skipped 0, todo 0
+expected_green_state: vitest_exit=0 measure_exit=0; exit 0; vitest Test Files 1 passed (1) and Tests 61 passed (61); node tests 16, pass 16, fail 0, skipped 0, todo 0
+test_file_sha256_that_green_must_keep:
+  - tests/pack.test.ts 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb
+  - measure/tests/measure-tools.node.mjs 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127
+  - re-measured by this role at 06d15c4d: both equal the plan.md values
+PROJECT_LINT: ./measure/doctor.sh --structural-only
+PROJECT_CHECKS: node measure/tools/generate.mjs --check
+PROJECT_TESTS: the full vitest run with --maxWorkers=1 through heavy-run (Phase 2 closeout; owned_failures=0 with every foreign failing file named; the Typing Duel Red files are foreign)
+measured_by_this_role (2026-12-08, tree at 06d15c4d plus the Typing Duel commits that landed meanwhile):
+  - JSON run of tests/pack.test.ts through heavy-run: rows 61; red_import_fail=51 red_assert_fail=8 red_other_fail=0 red_pass=2; the 8 assertion failures are PACK-16, 16b, 17a, 17b, 17c, 17d, 17e, 17f; the 2 passes are PACK-19a and PACK-19b
+  - node test through heavy-run: tests 16, pass 7, fail 9, skipped 0, todo 0 (measure_exit=1)
+  - tsc --noEmit --pretty false through heavy-run: exit 2, 55 errors in 17 files (TD-35 recorded 38 in 13 files on 2026-11-21; Typing Duel, storytime faces r2, and primary covers tests added the rest); tsc_owned_errors=0
+  - doc_missing_paths=11 with the strict DOC-09 allowlist (all 11 paths come from Phase 2 tasks 2, 6, and 7)
+  - frozen_changed=0 against 0c206f06; inv1_ok=0 and inv2_ok=0 now; tsconfig_include_ok=0 now; list_diff=0 (1027 names); scope_readers=2; pack_paths_calls=0 and shell_string_calls=0 in the eight tools
+  - ./forge check rogue (read-only; out/rogue mtimes unchanged) prints 17 lines, identical in the real tree and in a temp copy; with FORGE_DEBUG=1 it prints the phase lines cli start, vite server created, pipeline loaded (the F5-b control)
+  - ./forge build rogue --wear nopiece --fast exits 1 with "BUILD FAILED: No asset 'nopiece' in assets/. Known assets: ..." and writes nothing (CLI-3 shape)
+  - six tools with a hostile --pack value on the present tools: all exit non-zero, write nothing, stage nothing, inj_text=0 (INJ-1 can fail and is safe on a defective tool)
+  - import probes on a temp copy: a Chibi source importing a Riven part exits 0; the same template with a wrong path exits 1 (IMP-2 and IMP-3 shape)
+  - flip and killcheck scripts on the real Red JSON: red vs red exit 1 (unflipped=59); red vs synthetic all-pass exit 0; PACK-17d assertion kill exit 0; PACK-01 import kill, PACK-08, PACK-19a survive, and a missing row all exit 1
+  - ./measure/generate.sh exit 0 (no generated file changed), ./measure/doctor.sh --structural-only exit 0, node measure/tools/generate.mjs --check exit 0 (before the strategy commit)
+  - the role made no src/ edit, no Red or Green code, no push, and no write under out/ (the only out/ reads were ./forge check, list, and a build that failed before it wrote); it removed every temp copy under /tmp/opencode
+carried_findings:
+  F5: PACK-16 proves only that no output appears. Checks F5-a (static order of resolveSourcePack before listAssets, assetPath, createServer; the negative control on the unchanged file prints order_ok=0), F5-b (FORGE_DEBUG=1 ./forge check rogue --pack BAD, nope, packs: exit 1, server_started=0, pipeline_loaded=0, exact stderr; the positive control prints server_started=1), F5-b2 (a broken manifest on a temp copy, the case PACK-16 cannot see), F5-c (no new file under out for render --pack BAD). Mutation M-17 maps to F5-b.
+  F6: 51 rows fail at the import. Check F6-1 (row flip from the Red JSON to the Green JSON: rows_red=61 same_titles=1 green_passed=61 import_to_pass=51 assert_to_pass=8 kept_pass=2 unflipped=0) and F6-2 (sentinel mutations MUT-1 env beats --pack on PACK-06, MUT-2 strict removed on PACK-13a, MUT-3 delete guard removed on PACK-18c, each with an unmutated control that passes and a mutated run that fails by assertion, never by import).
+  plan.md: one `- Note:` line under the Phase 2 heading names F5 and F6 as carried findings.
+risk:
+  P2: high (shared loader and CLI, recursive delete moved, CI-checked scope table, tsconfig include, eight scripts)
+reviews:
+  P2: correctness review yes; security review yes (pack id and FORGE_PACK as path input, manifest parser and JSON.parse echo, symlinks, removeFlatFolder, argument-array form, lock file next to a tracked file); UX and API review yes (against docs/pack-layout.md); adversarial yes (ADV-1 to ADV-11, mutations M-04 to M-22, and MUT-1 to MUT-3); browser no
+anti_patterns:
+  A2: not applicable
+  A3: labeled integers for every record (section 15 lists them)
+  A4: row-by-row flip, unmutated control before each mutation, positive control for the F5-b probe, kill script rejects import failures
+  A5: plan quotes commands, exits, labels; a foreign failure carries a named owner
+  A6: DOC-08 rejects "stage 1 done"; status text changes in Phase 3 only
+  A7: exact strings, grep -F, anchored expressions, trailing-space row prefixes, environment-read pattern for SR-1
+  A9: no row reads a measure/tracks path
+  A10: generate.sh before doctor.sh; INV-1 and INV-2 read the generated file
+  A11: DOC-09 strict path scan (doc_missing_paths=11 now, 0 at closeout), SYM-1 export count, HELP-1, IMP-1 to IMP-3
+aggregate_suite: tests/pack.test.ts matches the vitest include, so the full suite is red until the Phase 2 Green commit; the Typing Duel Phase 2 Red files are foreign failures; the closeout rule is owned_failures=0 with each foreign file named; do not push before the Phase 2 Green commit (CI runs the measure node test)
+typecheck_rule: tsc_owned_errors=0 (no error line starts with src/pack.ts, src/pipeline.ts, src/cli/forge.ts, tests/pack.test.ts, or packs/) and tsc_new_lines=0 (per-file error counts of the after run never exceed the before run); tsc_errors_before was 55 at 06d15c4d; pnpm typecheck cannot exit 0 while TD-35 is open
+rogue_baseline_step: Task 1 (RB-1) saves a fresh fast baseline: owned_dirty=0 first, then ./forge render rogue --fast and node scripts/part-check.mjs save rogue, then baseline_fresh=1 (newer than a start marker) and baseline_fast=1. The stale 2026-10-01 textured baseline fails baseline_fresh. The step also saves the help, check, and list outputs for HELP-1, CLI-1, and LIST-1.
+deviations:
+  - measure/anti-patterns.md does not exist in this repository; the strategy uses /home/daniebo/Desktop/measure/measure/anti-patterns.md (A1 and A8 retired).
+  - The strategy file is rewritten as revision 2: sections 1 to 19 keep their numbers; the Phase 1 row table of revision 1 (section 7) is replaced by a row map because the accepted test file differs in detail; sections 20 to 23 are new. Phase 1 sections 5, 8, 9, and 18 stay as record.
+  - The Phase 1 records do not state which review is the security review. The strategy names reviews by role and keeps the letters A and C that the Phase 1 artifacts show.
+  - The measure-guard blocked one early shell write (it cited the Typing Duel track). Per the brief, the first Phase 2 task line is `[~]` now and stays `[~]`. This role changed no other plan line and touched no other track.
+  - The guard also warns that the heading of "Phase 1: Contract" has no [checkpoint: <sha>]. This role did not add one (the brief says to change no other plan line).
+handoff: >
+  No blocking question. Defaults the orchestrator can reverse:
+  (1) Phase 2 has no Red role; the Phase 1 tests are the Red. A wrong row needs a new Red round and new SHA-256 values.
+  (2) Typecheck gate: tsc_owned_errors=0 and tsc_new_lines=0 (TD-35 holds the existing errors; 55 at 06d15c4d).
+  (3) FORGE_DEBUG=1 prints a stdout line before the pack-paths JSON (ADV-9). Default: the Green role keeps phase() as is; the adversarial role records it.
+  (4) Task 1 replaces the stale textured rogue baseline and out/rogue/ with fast outputs. Default: accept; ./forge all rogue regenerates the textured outputs.
+  (5) PROJECT_TESTS may show foreign failures (Typing Duel Red files). Default: owned_failures=0 and a named owner per foreign file passes the closeout.
+  (6) The Phase 1 heading has no [checkpoint: <sha>]; the guard warns. Default: the orchestrator decides.
+  (7) The first Phase 2 task line is `[~]` (guard fallback). The Green role starts there.
+  (8) Capture phase_base_sha right after afa3691f and before the Green role edits a file outside measure/.
+  (9) Do not push the Red commits or the Green commits before the Phase 2 Green commit.
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
