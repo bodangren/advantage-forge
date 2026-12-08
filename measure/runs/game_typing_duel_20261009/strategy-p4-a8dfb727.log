@@ -19,8 +19,8 @@ anti_patterns: A2 not applicable; A3-A7, A9-A11 defended with labeled counts, no
 phase3_handoff: adversarial commit b88664c5 and evidence path/test path/181 count added under Phase 3 Green task 4; section 40 freeze check now expects only adversarial-p3.test.ts after the later commit. F1 assigned to this track. F2 recorded under TD-81 because it is shared kit code. U1-U3 added to QC evidence.
 graph: measure/graph.db exists but repo-graph stats reports "no such table: nodes"; graph is unusable, so no symbol query was possible. No repo-graph defect was isolated; no report warranted.
 questions: none.
-dispositions: none
 final: PASS; Phase 4 strategy is committed, requested Phase 3 records are committed, and the required Measure structural checks pass.
+END_MEASURE_AGENT_RESULT
 MEASURE_AGENT_RESULT
 role: strategy
 status: complete
