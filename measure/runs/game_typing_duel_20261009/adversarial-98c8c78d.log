@@ -1,0 +1,41 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: blocked
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+commits: none
+tests_run: none yet
+files_changed: provisional artifacts
+plan_updates: none
+known_failures: confirmation pending
+handoff: Provisional result. Do not accept the phase.
+dispositions: none
+END_MEASURE_AGENT_RESULT
+
+Targeted confirmation run:
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  5 passed (5)
+      Tests  44 passed (44)
+   Start at  21:30:57
+   Duration  7.29s (tests 94%, import 5%, transform 1%)
+
+
+Prior mutation proof confirmed by byte comparisons. Clean: 88680 bytes; mutant: 39713888 bytes; bound: 5000000 bytes. No new mutation run.
+Audited HEAD: 98c8c78d549f64ef2e6d9c3d18a13913da2a075d
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'; exit 0; 5 files passed, 44 tests passed; duration 7.29s
+files_changed: adversarial-98c8c78d.json and .log
+plan_updates: none
+known_failures: none
+handoff: PASS at 98c8c78d549f64ef2e6d9c3d18a13913da2a075d. F1 remains resolved. The unchanged mutation proof remains valid. Proceed to phase acceptance.
+dispositions: none
+END_MEASURE_AGENT_RESULT

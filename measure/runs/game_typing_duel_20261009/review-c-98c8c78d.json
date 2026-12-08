@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "audited_head_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "current_head_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:950-955 requires API review and excludes browser review in Phase 2.",
+    "The scoped phase diff adds the six core files, QC bot and tests. It changes no shared contract or host registration."
+  ],
+  "status": "pass",
+  "summary": "The round 4 API verdict holds at the current HEAD. No product or contract change occurred in the intervening track commits. No new API defects were found.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD and git rev-parse 98c8c78d return 98c8c78d549f64ef2e6d9c3d18a13913da2a075d. HEAD remains at this SHA at the final check.",
+    "git diff --name-status 8bc12696..98c8c78d for src/games/typing-duel, src/apk3d, src/host, docs/game-typing-duel.md and the track spec is empty.",
+    "The previous passing audit at 8bc12696 therefore remains valid for the five commands, fifteen events, twenty-one value exports, payloads, state shape, event order and GameResults mapping.",
+    "The intervening track commits are 65cb87a3 (test additions), bb1bb931 (strategy and plan records), and 98c8c78d (strategy log). The remaining commits belong to riven_pack_layout_20261009.",
+    "The strategy change at test-strategy.md:883-903 permits the already approved design document change and limits it to commit 1c2cf532. The plan now states the existing typecheck rule instead of claiming a green compiler run.",
+    "The added tests at adversarial.test.ts:401-441 cover repeated mixed input, rejection, tray reset and completion. Lines 443-500 assert replay equality of event lists and snapshots without using any new public symbol.",
+    "spec.md:463 still excludes mode from CurrentItem, resolving F1. spec.md:55,146,864 and test-strategy.md:909 still agree on initial mode for replay.",
+    "measure/generated/routes.md:42 reports no cartridge entrypoint and no host registration, as required before Phase 3.",
+    "phase-acceptance-p2-98c8c78d.json:23 records a passing targeted suite at the exact audited HEAD. This role ran no tests.",
+    "The scoped working-tree status is empty for the game, tests, shared kit, host, design and track files."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 98c8c78d (entry and final)",
+    "git log --format='%H %s' 8bc12696..HEAD",
+    "git diff --name-status 83c825c7252490684f7b68006f6f8652f10121c0..98c8c78d -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts src/host",
+    "git diff --name-status 8bc12696..98c8c78d -- src/games/typing-duel src/apk3d src/host docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009/spec.md (empty)",
+    "git diff 8bc12696..98c8c78d -- measure/tracks/game_typing_duel_20261009/test-strategy.md measure/tracks/game_typing_duel_20261009/plan.md",
+    "git diff --stat 8bc12696..98c8c78d -- tests/games/typing-duel/adversarial.test.ts",
+    "git show --stat 65cb87a3 bb1bb931 98c8c78d",
+    "git diff --name-status 98c8c78d..HEAD (empty)",
+    "git status --short -- src/games/typing-duel src/apk3d src/host docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 tests/games/typing-duel (empty)",
+    "Read the added test assertions and the existing phase acceptance evidence. No tests, builds or browser inspection."
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/review-c-98c8c78d.json", "measure/runs/game_typing_duel_20261009/review-c-98c8c78d.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The scoped source and spec diff from 8bc12696 to 98c8c78d is empty."},
+    {"axis": "test_meaning", "score": 5, "evidence": "adversarial.test.ts:443-500 compares the mixed command events and final snapshot with a fresh replay."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The scoped diff contains only test additions and strategy or plan records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The exact HEAD and scoped diff establish continuity of the prior audit without an independent test run."}
+  ]
+}

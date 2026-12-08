@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "audited_head_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "status": "fail",
+  "summary": "The record fixes pass, and the supplied audited HEAD is current. All 44 targeted tests pass. The prerequisite audit results still target an earlier HEAD with intervening non-test commits.",
+  "blocking_findings": [
+    "F2 [Blocker] phase-acceptance: The supplied audited HEAD 65cb87a3 is not the repository HEAD 7586cc38. Between the prerequisite HEAD 8bc12696 and 65cb87a3, commits 2dd39fd7 and 3189f25c change non-test paths. The role contract permits test-only advances, not these commits. Rationale: the Typing Duel source is unchanged, but the exact-HEAD prerequisite does not hold. The orchestrator must establish an admissible audit baseline and rerun the gate. | CONTEST kept: The new audited HEAD matches the repository. However, the prerequisite results still target 8bc12696. Commit bb1bb931 changes this track's plan and strategy. It is not a test-only or measure/runs-only commit. The intervening Riven source commits also fall outside the literal exception. Fresh prerequisite results must target the current audited HEAD."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 withdrawn: the revised section 23 scan gives outside_paths=0 and exactly one doc_commit line, 1c2cf532. The first three scans give no hits. Section 30 now requires that exact result.",
+    "F3 withdrawn: the bot task on plan.md:89 states the section 22 rule and explicitly records the compiler exit 2. The added evidence cites the later file-and-code comparisons. The final Green log records base_count=53, head_count=53, identical lists, no new error, and owned_ts_errors=0.",
+    "F2 current-HEAD portion resolved: git rev-parse HEAD returns 98c8c78d549f64ef2e6d9c3d18a13913da2a075d at role start and after the checks. The observed role base is the same SHA.",
+    "F2 prerequisite portion remains: the three final reviewer JSON results and adversarial-8bc12696.json name 8bc1269620b7df4b6d29b3c31180d46d71f7280a, not 98c8c78d. Their verdicts are pass. The phase base in all four is 83c825c7252490684f7b68006f6f8652f10121c0.",
+    "Commit 65cb87a3 changes only adversarial.test.ts and measure/runs records. Commit 98c8c78d changes only the strategy run log. Both satisfy the allowed path class. Commit bb1bb931 also changes plan.md and test-strategy.md. Thus the full interval does not satisfy the exception, even if the other-track commits are excluded.",
+    "The Riven commits are 2dd39fd7, 3189f25c, 7730b517, 8114aeb9, 55827e11, 8282da5d, 25ceb4ab, d72c158c, b4c92c8e, 0b080c39, b515f89e, 59734669, and 7586cc38. The scoped product diff from 8bc12696 to 98c8c78d lists only 162 additions to adversarial.test.ts. No shared sim, contracts, host, package, test configuration, or tests/apk3d path changes in that interval. I agree that the product implementation is unchanged.",
+    "The direct targeted run at 98c8c78d exits 0: Test Files 5 passed (5), Tests 44 passed (44), duration 7.64 seconds. The five frozen Red file hashes still match the plan. The adversarial file hash c88f5a5e18febb2018d4fd969f57139bbdd89c82e6817b7e39306924a10b6461 equals the 65cb87a3 blob.",
+    "Doctor structural-only exits 0, and generator --check exits 0 with four current files. The concurrent untracked asset and dirty asset inventory do not cause a failure. The scoped diff check gives no output. The scoped working tree is clean.",
+    "All three plan tasks remain complete with the verified SHAs from the first acceptance run. No product or test behavior changed since that run. The review-c F6 empty-round carry and review-a F7 accepted deviation remain recorded. Browser review does not apply per strategy section 26.",
+    "A5: the record fixes remove the false completion claim and correct the path scan. The target run, historical counts, and current gate results now agree. The relevant Phase 2 implementation and behavior evidence from phase-acceptance-p2-65cb87a3.json remains valid. A3, A4, A6 and A7 still do not apply to this scoped phase diff.",
+    "The orchestrator reports an aggregate gate pass with owned_failures=0 using PROJECT_TESTS='env -u DISPLAY node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude tests/games/magic-defense/views-*.test.ts'. The exclusions cover one foreign science preset failure and six Magic Defense browser timeouts. The neighbor files are not excluded. No aggregate rerun or typecheck ran in this role."
+  ],
+  "commands": [
+    "git rev-parse HEAD 98c8c78d; git log --format='%h %s' 8bc12696..HEAD; git show --stat bb1bb931; git show --stat 98c8c78d",
+    "git diff bb1bb931^ bb1bb931 -- measure/tracks/game_typing_duel_20261009/plan.md measure/tracks/game_typing_duel_20261009/test-strategy.md; git diff --stat 8bc12696 98c8c78d -- src/games/typing-duel tests/games/typing-duel; git diff --name-only 8bc12696 98c8c78d -- src/apk3d src/host tests/apk3d package.json vitest.config.ts",
+    "The revised five section 23 scans with phase base 83c825c7 and current HEAD: first three no hits; outside_paths=0; doc_commit: 1c2cf532",
+    "sha256sum tests/games/typing-duel/*.ts; git show 65cb87a3:tests/games/typing-duel/adversarial.test.ts | sha256sum",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0, 44 passed)",
+    "./measure/doctor.sh --structural-only (exit 0); node measure/tools/generate.mjs --check (exit 0); git rev-parse HEAD; git diff --check 83c825c7..98c8c78d -- docs/game-typing-duel.md src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009"
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d.json", "measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, run_id 9444",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The rerun passes 44 targeted tests at the current HEAD."},
+    {"axis":"test_meaning","score":4,"evidence":"The previous adversarial report records mutation proof for the passing heap bound test."},
+    {"axis":"scope_discipline","score":5,"evidence":"The revised section 23 scan returns outside_paths=0 and only the approved doc commit."},
+    {"axis":"evidence_quality","score":4,"evidence":"The new record log and direct reruns establish F1 and F3, but the prerequisite audit SHA remains older."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9285, no duel)","agreed":true,"score":4,"evidence":"The unchanged core and passing 44-test run support the original correctness verdict on 8bc12696."},
+    {"reviewer_role":"review-b","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9286, no duel)","agreed":true,"score":5,"evidence":"The heap regression continues to pass on the unchanged implementation."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"The scoped product diff confirms that the reviewed API did not change."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high, fresh pick run_id 9288, no duel","agreed":true,"score":5,"evidence":"The exact adversarial file hash matches 65cb87a3 and all 44 tests pass."}
+  ]
+}

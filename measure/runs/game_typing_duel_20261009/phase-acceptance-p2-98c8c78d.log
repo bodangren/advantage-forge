@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+commits: none
+tests_run: targeted heavy-run Vitest exit 0 (44 passed); doctor structural-only exit 0; generator check exit 0; scope scan outside_paths=0; doc_commit=1c2cf532
+files_changed: measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d.json and .log
+plan_updates: none
+known_failures: F2 prerequisite results still target 8bc12696; bb1bb931 changes the plan and strategy, outside the test-only exception.
+handoff: F1 and F3 are withdrawn. The actual repository HEAD now matches the audited SHA 98c8c78d549f64ef2e6d9c3d18a13913da2a075d. Obtain fresh prerequisite results bound to that HEAD without product edits, then rerun acceptance. No code fix is required.
+END_MEASURE_AGENT_RESULT

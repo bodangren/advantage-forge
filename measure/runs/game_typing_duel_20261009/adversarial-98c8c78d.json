@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "audited_head_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "status": "pass",
+  "summary": "The round 2 adversarial verdict holds at the current HEAD. The unchanged targeted suite passes all 44 tests. The prior heap mutation proof remains valid.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and after the test run is 98c8c78d549f64ef2e6d9c3d18a13913da2a075d. The phase base remains 83c825c7252490684f7b68006f6f8652f10121c0.",
+    "Reviews A, B and C on 98c8c78d all report pass with empty blocking and nonblocking findings.",
+    "Compared the exact phase diff and the diff from 65cb87a3. The track commits bb1bb931 and 98c8c78d change only Measure records. The corrected strategy path scan permits the one approved design document commit. The plan now describes the scoped typecheck rule accurately.",
+    "All scoped source and test paths have an empty diff from 65cb87a3 to 98c8c78d, including src/apk3d. The working tree of those paths is also clean. Intervening Riven commits change unrelated source and tests.",
+    "F1 withdrawn: the 100,000-letter large-token regression passes in the unchanged targeted suite. The two new index behavior probes and the heap bound regression also pass.",
+    "Targeted suite exit 0: Test Files 5 passed (5), Tests 44 passed (44), duration 7.29 seconds.",
+    "The adversarial test SHA-256 is c88f5a5e18febb2018d4fd969f57139bbdd89c82e6817b7e39306924a10b6461, equal to the round 2 test commit.",
+    "The round 2 log records the exact child probe with 2,000,000 pairs: clean exit 0 and 88,680 bytes growth; mutant exit 1 and 39,713,888 bytes growth against the 5,000,000-byte bound.",
+    "Compared the live core files with /tmp/opencode/td-index-mutation.jqNxYS/src/games/typing-duel/core. The only difference is the removed queued-position guard in the temporary sim.ts. The stored heap-growth.txt equals the child probe from the unchanged test file. The previous mutation proof therefore still applies. No mutation rerun was necessary.",
+    "A5: the plan has no matching all checks pass or PASS=N, FAIL=0 assertion. The round 2 A4 and A7 evidence remains on record. The record-only correction changes no input scan or game behavior.",
+    "repo-graph stats measure/graph.db reports no such table: nodes. The graph remains uninitialized. The prior direct source and caller checks still apply. Graph checkpoint: no-report-warranted.",
+    "No production code, test, plan or review artifact changed in this confirmation. No commit or push ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and after test)",
+    "git log --oneline 65cb87a3..HEAD; git diff --name-status 65cb87a3..HEAD -- src tests measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md",
+    "git diff 65cb87a3..98c8c78d -- measure/tracks/game_typing_duel_20261009/plan.md measure/tracks/game_typing_duel_20261009/test-strategy.md; git diff --stat 83c825c7..98c8c78d -- scoped paths",
+    "git diff --exit-code 65cb87a3..98c8c78d -- src/games/typing-duel src/apk3d/sim src/apk3d/contracts tests/games/typing-duel (exit 0); git diff --name-status 65cb87a3..98c8c78d -- src/apk3d src/games/typing-duel tests/games/typing-duel (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0)",
+    "sha256sum tests/games/typing-duel/adversarial.test.ts; Python comparison of the current core and the temporary mutation copy, the stored probe and the current test probe, and the current test with the 65cb87a3 blob",
+    "rg -n all checks pass or PASS=N, FAIL=0 in plan (no match); git diff --check 65cb87a3..98c8c78d -- measure/tracks/game_typing_duel_20261009; repo-graph stats measure/graph.db"
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/adversarial-98c8c78d.json",
+    "measure/runs/game_typing_duel_20261009/adversarial-98c8c78d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, run_id 9288 route; no new tests needed",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The unchanged 44-test suite passes at the audited HEAD."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The retained mutation proves that the same heap bound assertion fails without the queued-position guard."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The scoped source and test diff from 65cb87a3 is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The current suite exit code and byte comparisons bind the result and prior mutation proof to 98c8c78d."
+    }
+  ]
+}

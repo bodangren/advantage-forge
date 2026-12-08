@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "audited_head_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "status": "fail",
+  "summary": "The three fresh reviews pass at the current HEAD. F1 and F3 remain resolved. Only the adversarial prerequisite still targets an inadmissibly older HEAD.",
+  "blocking_findings": [
+    "F2 [Blocker] phase-acceptance: The supplied audited HEAD 65cb87a3 is not the repository HEAD 7586cc38. Between the prerequisite HEAD 8bc12696 and 65cb87a3, commits 2dd39fd7 and 3189f25c change non-test paths. The role contract permits test-only advances, not these commits. Rationale: the Typing Duel source is unchanged, but the exact-HEAD prerequisite does not hold. The orchestrator must establish an admissible audit baseline and rerun the gate. | CONTEST kept: The repository HEAD and all three review HEADs now match 98c8c78d. Only adversarial-8bc12696.json still targets 8bc12696. The interval includes bb1bb931, which changes this track's plan and strategy. It is not test-only or measure/runs-only. A fresh adversarial result at 98c8c78d is required. The tests and implementation need no change."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 remains withdrawn: the amended section 23 scan returns outside_paths=0 and exactly one doc_commit line, 1c2cf532.",
+    "F3 remains withdrawn: plan.md:89 and 95 state the section 22 rule, the compiler exit 2, and the duplicate-preserving file-and-code comparison. No new claim of a green compiler run exists.",
+    "Git rev-parse HEAD reports 98c8c78d549f64ef2e6d9c3d18a13913da2a075d at entry and at the final check. No scoped tracked or untracked file changed.",
+    "Review-a-98c8c78d.json, review-b-98c8c78d.json and review-c-98c8c78d.json all report pass. They name the current audited and role base SHA and the original phase base 83c825c7. All findings and violation arrays are empty. Reviews A and B record 44 passing tests. Review C confirms the unchanged public contract.",
+    "Adversarial-8bc12696.json reports pass with audited_head_sha 8bc1269620b7df4b6d29b3c31180d46d71f7280a. Its commit 65cb87a3 is test-only with review records. Commit 98c8c78d is run-record-only. Commit bb1bb931 changes this track's plan and test strategy. The exact-HEAD exception therefore does not apply to the adversarial result.",
+    "The scoped source and test diff after 65cb87a3 is empty. The full scoped diff after 8bc12696 adds only 162 test lines and changes approved track records. I agree that the adversarial tests and behavior remain valid. This does not replace the exact-HEAD prerequisite.",
+    "Round 2 acceptance ran the targeted suite at the same audited HEAD and recorded 44 passed. Doctor and generator checks both exited 0. All hashes matched. The fresh Review A independently confirms these results. No test rerun was necessary for this unchanged HEAD.",
+    "The orchestrator reports the earlier adversarial gate passed with owned_failures=0 using PROJECT_TESTS='env -u DISPLAY node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude tests/games/magic-defense/views-*.test.ts'. The exclusions cover foreign failures. The gate does not change the audited_head_sha in the adversarial result.",
+    "Browser review remains inapplicable. All three phase tasks remain complete. The review-c F6 empty-round carry and review-a F7 accepted deviation remain recorded. No new product defect or A5 failure was identified."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md; git diff --stat 8bc12696..98c8c78d -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009",
+    "Read review-a-98c8c78d.json, review-b-98c8c78d.json, review-c-98c8c78d.json and the adversarial result identity; git show --format='%h %s' --name-only bb1bb931 98c8c78d",
+    "Run revised strategy section 23 path and doc scans; read plan.md:89,95-96; git diff --name-only 65cb87a3..HEAD -- src/games/typing-duel tests/games/typing-duel src/apk3d src/host; git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d-r3.json", "measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d-r3.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, run_id 9444",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"Review A and B both record 44 passing tests at 98c8c78d."},
+    {"axis":"test_meaning","score":5,"evidence":"Review A confirms the heap mutation failed the exact bound checked by the passing regression."},
+    {"axis":"scope_discipline","score":5,"evidence":"The amended scan reports outside_paths=0 and only doc commit 1c2cf532."},
+    {"axis":"evidence_quality","score":4,"evidence":"All three review identities match the current HEAD, but the adversarial result still names 8bc12696."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9450, no duel)","agreed":true,"score":5,"evidence":"The fresh review independently confirms the 44-test result and the amended scope scan."},
+    {"reviewer_role":"review-b","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9451, no duel)","agreed":true,"score":5,"evidence":"The fresh review confirms the unchanged source and the bounded child-process test at the current HEAD."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"The scoped source and contract diff is empty, consistent with the fresh API verdict."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high, fresh pick run_id 9288, no duel","agreed":true,"score":5,"evidence":"The recorded mutation and passing regression remain valid on the unchanged implementation, but its result requires a fresh audit identity."}
+  ]
+}

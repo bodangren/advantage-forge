@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "audited_head_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "status": "pass",
+  "summary": "Phase 2 passes at 98c8c78d. All prerequisite audits match the current HEAD. All three previous findings are resolved, and all 44 targeted tests pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F2 withdrawn: review-a-98c8c78d.json, review-b-98c8c78d.json, review-c-98c8c78d.json and adversarial-98c8c78d.json all report pass and name audited_head_sha 98c8c78d549f64ef2e6d9c3d18a13913da2a075d. All four have the same phase base and role base. Their findings and violation arrays are empty. Git rev-parse HEAD gives the exact audited SHA at entry and after the checks.",
+    "An exception for later commits is not necessary. The earlier test-only commit 65cb87a3 added 162 lines to adversarial.test.ts and six review records. The current reviewers and adversarial role audit the actual HEAD after that commit and the record fixes.",
+    "F1 remains withdrawn: the amended section 23 scan gives outside_paths=0 and doc_commit: 1c2cf532 as its only doc line. The first three scans passed in round 2 and fresh Review A rechecked them at this HEAD.",
+    "F3 remains withdrawn: plan.md:89 and 95 record the section 22 rule and the compiler exit 2. The final Green log records identical baseline and head lists with 53 errors each, no new error and owned_ts_errors=0. No claim of a green compiler run remains.",
+    "The earlier acceptance run at this same HEAD independently passed 44 targeted tests in 7.64 seconds. The fresh Review A and B runs also pass 44 tests. The fresh adversarial log records a targeted run with 5 files and 44 tests passing in 7.29 seconds at this exact HEAD. No additional test run was necessary at the unchanged HEAD.",
+    "The new adversarial audit checks the retained mutation proof against the unchanged core and test probe. The clean heap probe recorded 88680 bytes. The mutation recorded 39713888 bytes, above the 5000000-byte bound. The current targeted suite passes the heap, touch reset, large-token and replay cases.",
+    "The five Red SHA-256 digests again match plan.md:57-58. Helpers c523f527567d33c8e2c3af4bd3429f4e4d7d2fa99eeff7ac36b7204db5969950; rules 0900989c1dd93fb97531b3309233f614ddf770b43ac3c860fd43d1f521d32bcd; input 09c4cf2154055def1f08688485935974ecc1bb76c6ab8c5405648c5c92a47e89; replay cbca082ae700e44f8bad548b5a846aafc5d7748ffeb1c5a893de10bf62f405e5; bot 4bed5655932d39e17e6f613052ce0cebf8350ba04da5da7588716b0d14138cd2. Adversarial c88f5a5e18febb2018d4fd969f57139bbdd89c82e6817b7e39306924a10b6461 matches the 65cb87a3 blob.",
+    "The three phase tasks remain complete. Their commit references resolve and their evidence matches the implementation and the test records. The first acceptance artifact records the direct checks of the core, input, evidence, recorder, and bot. No scoped source or test changed after that artifact. No host, view or shared kit change belongs to this phase.",
+    "The orchestrator reports the new adversarial role gate passed on 2026-12-08 with PROJECT_TESTS override: env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts'. The rule is owned_failures=0. The exclusions cover one foreign science preset failure and six Magic Defense browser timeouts. TMPDIR points to disk because the shared /tmp reached its per-user quota (EDQUOT). The neighbor test files remain in the selected suite. This aggregate gate result is reported by the orchestrator, not independently rerun by acceptance.",
+    "The current doctor structural-only and generator checks both exit 0. The generator reports four current files. The scoped working tree is clean. The current scope checks and the earlier exact-phase diff checks pass.",
+    "A5 passes: the corrected plan states the real typecheck rule and the scope scan results. The historical test counts agree with the corresponding run records. A3, A4, A6 and A7 do not apply to this phase's scoped changes. Browser review does not apply because Phase 2 adds no view or DOM.",
+    "Review-c F6 remains assigned to Phase 3 in plan.md:99-101 and the strategy carry. Review-a F7 remains an accepted deviation with the actual intermediate seven-failure run recorded. Neither is an open Phase 2 blocker."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short -- src/games/typing-duel tests/games/typing-duel src/apk3d src/host docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009",
+    "Read adversarial-98c8c78d.json and .log; check identity, status, findings and violation fields of review-a-98c8c78d.json, review-b-98c8c78d.json and review-c-98c8c78d.json",
+    "Run the revised section 23 path and approved-doc scans with base 83c825c7 and HEAD (outside_paths=0; doc_commit: 1c2cf532)",
+    "sha256sum tests/games/typing-duel/*.ts; git show 65cb87a3:tests/games/typing-duel/adversarial.test.ts | sha256sum",
+    "./measure/doctor.sh --structural-only (exit 0); node measure/tools/generate.mjs --check (exit 0); git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d-r4.json", "measure/runs/game_typing_duel_20261009/phase-acceptance-p2-98c8c78d-r4.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, run_id 9444",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"All 44 targeted tests pass at the exact audited HEAD, including the large-token and mixed-input cases."},
+    {"axis":"test_meaning","score":5,"evidence":"The fresh adversarial result verifies the unchanged heap probe and its recorded failing mutation."},
+    {"axis":"scope_discipline","score":5,"evidence":"The current section 23 path scan reports outside_paths=0 and only approved doc commit 1c2cf532."},
+    {"axis":"evidence_quality","score":5,"evidence":"All four prerequisite audit identities match HEAD, and the current digests and Measure checks pass."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9450, no duel)","agreed":true,"score":5,"evidence":"The 44-test result and corrected scope scan agree with the independent acceptance checks."},
+    {"reviewer_role":"review-b","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9451, no duel)","agreed":true,"score":5,"evidence":"The unchanged bounded heap implementation and passing adversarial tests support the security verdict."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"The scoped source and contract diff confirms the unchanged public API at the audited HEAD."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high, run_id 9288 route; no new tests needed","agreed":true,"score":5,"evidence":"The fresh adversarial log reports 44 passing tests at 98c8c78d and confirms the applicable mutation proof."}
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "audited_head_sha": "98c8c78d549f64ef2e6d9c3d18a13913da2a075d",
+  "status": "pass",
+  "summary": "The round 4 correctness verdict holds at the current HEAD. The three new tests protect the heap bound and the mixed-input and replay rules. All 44 targeted tests pass. The corrected path scan and typecheck task record agree with their evidence.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD and 98c8c78d both returned 98c8c78d549f64ef2e6d9c3d18a13913da2a075d at role start. HEAD still matches at review end. The phase base remains 83c825c7252490684f7b68006f6f8652f10121c0.",
+    "The exact phase diff is 83c825c7..98c8c78d. The Typing Duel changes since the last reviewed head are 65cb87a3, bb1bb931 and 98c8c78d. They add tests, correct track records and record role artifacts. The scoped source diff is empty. No shared sim or kit contract or host registry path changed.",
+    "Review-a-8bc12696.json proves the index membership invariant and resolves F10. The new HEAD has the same implementation, including the bounded directional heap marks and stale-top rejection. The earlier correctness verdict remains applicable.",
+    "The test diff adds 162 lines to adversarial.test.ts and removes no line. The other five Red test file digests still match the plan. The new adversarial file SHA-256 is c88f5a5e18febb2018d4fd969f57139bbdd89c82e6817b7e39306924a10b6461, which agrees with the acceptance record for 65cb87a3. The test diff after that commit is empty.",
+    "The heap regression in adversarial.test.ts:343-399 runs two million letter and Backspace pairs in a child process with explicit garbage collection and an external timeout. It keeps the sim live through the last heap measurement and state assertions. It checks the command results and the 5 MB growth bound, and its parent checks the exit code and exact cycle count.",
+    "The recorded adversarial mutation proof removes only the queued-position check in a temporary copy. The real probe reports 88,680 retained bytes and exit 0; the mutation reports 39,713,888 retained bytes and exit 1. The mutation crosses the asserted bound, so this regression tests F10 rather than merely exercising the code. No mutation run was repeated in this review.",
+    "The touch-reset regression at adversarial.test.ts:401-441 runs 240 attempts with seeded selection of repeated-letter tiles, keyboard entries, Backspace, used-tile rejection and wrong taps. checkedDispatch verifies whole event order and state invariants. Each failure restores the exact starting tray and empty prefix. The test verifies accumulated wrong attempts, setback and rest events, mode and recovery to victory.",
+    "The long mixed-stream regression at adversarial.test.ts:443-501 records 2,000 seeded commands with ticks, then completes both items across token boundaries. It checks that required event groups occur and that exactly one victory occurs. The recorder replay matches the final snapshot, and a fresh sim reproduces every recorded event list and the final snapshot.",
+    "The independent targeted heavy-run command exits 0: Test Files 5 passed (5), Tests 44 passed (44), duration 9.36 seconds. This proves the three new tests and all previously passing core and large-token tests on the current HEAD.",
+    "The amended strategy section 23 includes the approved design doc path and also requires exactly one commit line for that path. The scan of the exact phase range returns outside_paths=0 and the only doc commit is 1c2cf532. The three pure-core and input scans print nothing. The doc approval is therefore limited to the replay correction previously reviewed.",
+    "The amended bot task in plan.md:89 states the correct section 22 typecheck rule rather than claiming that pnpm typecheck is green. The added record explains the earlier total-only comparison and cites the later duplicate-preserving comparisons with 53 base errors, 53 head errors, no new errors and no owned errors. The compiler exit 2 is explicit. This is a true historical record; no new compiler run was authorized.",
+    "The section 23 record fix log and earlier Green log agree with the recorded commands. The current 44-test result does not contradict the historical Red and Green counts of 30, 31 and 41. The new tests do not change production behavior or the initial mode replay contract.",
+    "./measure/doctor.sh --structural-only reports no structural errors, and node measure/tools/generate.mjs --check reports four current files. The scoped git diff --check prints no error. The generator inventory has an unrelated working-tree modification, but the check is current. No scoped source, tests or track document has an uncommitted modification.",
+    "The Typing Duel remediation changes no framework orchestration script, contract test or registry. Framework-wide anti-pattern checks do not apply. The graph was uninitialized in the previous review, and no exported declaration or caller changed in this round.",
+    "The guard reports 12 Riven tasks with unrecognized commit references: pack contract 3a69d150, Red pack tests 7d2f246a, Red Measure tests 3a738aef, rogue baseline d7a708f6, pack resolver f5dc0bce, pipeline 6b3c472d, CLI 237bd448, tsconfig 18b6d376, scaffold ae5ef9ab, smoke source 827ccc7c, scope map ed6b839e, and pack tools f551c047. They are outside this audit and were not changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD 98c8c78d; git log --oneline 8bc12696..98c8c78d; git diff --stat 83c825c7..98c8c78d -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md; git diff --stat 8bc12696..98c8c78d -- src/games/typing-duel",
+    "git diff 8bc12696..98c8c78d -- tests/games/typing-duel/adversarial.test.ts measure/tracks/game_typing_duel_20261009/plan.md measure/tracks/game_typing_duel_20261009/test-strategy.md; read the strategy record-fix log, adversarial audit and previous phase-acceptance audit",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0)",
+    "sha256sum tests/games/typing-duel/*.ts; git diff --name-only 65cb87a3..98c8c78d -- tests/games/typing-duel",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both exit 0)",
+    "Run the five amended strategy section 23 scans with phase_base_sha 83c825c7 and audited head 98c8c78d (three empty scans, outside_paths=0, doc commit 1c2cf532 only)",
+    "git diff --check 83c825c7..98c8c78d -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md; git diff --name-only 8bc12696..98c8c78d -- src/apk3d/contracts src/apk3d/sim src/host/registry.ts; git status --short for scoped paths; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "tests/games/typing-duel/adversarial.test.ts",
+    "measure/tracks/game_typing_duel_20261009/plan.md",
+    "measure/tracks/game_typing_duel_20261009/test-strategy.md",
+    "measure/runs/game_typing_duel_20261009/review-a-98c8c78d.json",
+    "measure/runs/game_typing_duel_20261009/review-a-98c8c78d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9450, no duel)",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The implementation is unchanged from the passed review at 8bc12696, and all 44 current tests pass."},
+    {"axis":"test_meaning","score":5,"evidence":"The new heap test has a recorded failing mutation, and adversarial.test.ts:401-501 verifies real reset and replay paths."},
+    {"axis":"scope_discipline","score":5,"evidence":"The amended section 23 scans report outside_paths=0 and only the approved document commit 1c2cf532."},
+    {"axis":"evidence_quality","score":5,"evidence":"The 44-test run, current structural checks, test digests and actual section 23 path scan confirm the review and record fixes."}
+  ]
+}
