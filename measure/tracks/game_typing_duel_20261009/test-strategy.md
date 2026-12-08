@@ -1809,7 +1809,9 @@ changes `test-strategy.md` lands (the sync of 2026-12-08), and before the Red ro
 `git log -1 --format=%H -- measure/tracks/game_typing_duel_20261009/test-strategy.md`. It must equal the SHA
 in the `commits` list of `measure/runs/game_typing_duel_20261009/strategy-p3-r2-9c5c357f.log`. The earlier log
 `strategy-p3-98c8c78d.log` names the superseded value `88212889`. A later docs-only commit of a log does
-not move the base, because the value comes from the path of this file. This file
+not move the base, because the value comes from the path of this file. The captured value is immutable. A
+later commit that changes this file, such as the approval of paths in section 41 (commit `cb986340`), does
+not change it. The Phase 3 base is `96c56247`. This file
 names no Phase 3 base SHA, because a SHA written here would predate its own commit. Right after the capture, the
 orchestrator runs `TYPECHECK_COMMAND` once and saves `$TSC_BASE`, and checks the six Phase 2 digests of
 section 33. The orchestrator records `red_freeze_sha` before Green task 1.
