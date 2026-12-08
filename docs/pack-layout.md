@@ -229,7 +229,11 @@ Each guard checks the complete path immediately before the operation. This is th
 `assertContainedPath` in `src/pack.ts`. It checks, with lstat, each component from a root to the target: no component is a link, a link
 that points nowhere is a link, and the target has the expected type. The real path of the root must sit inside the real path of the
 repository. A tool that cannot import the module applies the same rule in its own code, and checks the path again immediately before
-each delete or overwrite. A tool deletes only a path that it created in the same run.
+each delete or overwrite. A tool deletes only a path that it created in the same run. The CLI applies the guard to every file that
+it writes and every folder that it creates or deletes, from the output root of the run (or from an explicit `--out` or `--into`
+folder) down to the path. The two page tools `scripts/character-review.mjs` and `scripts/asset-preview.mjs` apply it to each page file
+that they write. A link at the path or at a folder below the root ends the run with `output folder is a link: <path>`, and nothing is
+written.
 
 ## CLI contract
 

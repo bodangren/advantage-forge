@@ -57,6 +57,30 @@ const ASSETS_DIR = path.join(ROOT, PACK.assetsDir);
 const OUT_DIR = path.join(ROOT, PACK.outDir);
 const PAGE_DIR = path.join(ROOT, 'out', 'preview');
 
+/**
+ * The guard of Forge for a path that the tool creates or overwrites (the rule of assertContainedPath
+ * in src/pack.ts). The tool calls it immediately before each write. No component from `root` down to
+ * the path is a link: an existing link at the path, or at a folder below the root, is refused with one
+ * line and nothing is written. A missing component passes. The root itself may be a link.
+ */
+function guardWrite(target, root = path.join(ROOT, 'out')) {
+  const from = path.relative(root, target);
+  if (from === '..' || from.startsWith(`..${path.sep}`) || path.isAbsolute(from)) {
+    console.error(`asset-preview: ${target} is outside ${root}`);
+    process.exit(1);
+  }
+  let at = root;
+  for (const segment of from.split(path.sep)) {
+    at = path.join(at, segment);
+    const st = fs.lstatSync(at, { throwIfNoEntry: false });
+    if (!st) return;
+    if (st.isSymbolicLink()) {
+      console.error(`output folder is a link: ${path.relative(ROOT, at)}`);
+      process.exit(1);
+    }
+  }
+}
+
 const DEFAULT_ENV_DIRS = [
   ['bench/overnight/refs/p1-forest', 'Forest'],
   ['bench/overnight/refs/p1-village', 'Village'],
@@ -196,8 +220,10 @@ function collect() {
 }
 
 function writeData() {
+  guardWrite(PAGE_DIR);
   fs.mkdirSync(PAGE_DIR, { recursive: true });
   const data = collect();
+  guardWrite(path.join(PAGE_DIR, 'data.js'));
   fs.writeFileSync(path.join(PAGE_DIR, 'data.js'), `window.__ASSETS__ = ${JSON.stringify(data)};\n`);
   return data;
 }
@@ -287,7 +313,9 @@ const PAGE = `<!doctype html>
 </html>
 `;
 
+guardWrite(PAGE_DIR);
 fs.mkdirSync(PAGE_DIR, { recursive: true });
+guardWrite(path.join(PAGE_DIR, 'index.html'));
 fs.writeFileSync(path.join(PAGE_DIR, 'index.html'), PAGE);
 const data = writeData();
 console.log(`asset preview: ${data.assets.length} assets -> ${path.relative(ROOT, path.join(PAGE_DIR, 'index.html'))}`);

@@ -369,10 +369,10 @@ async function main(): Promise<void> {
       }
       const { result, glb } = built;
       const out = sourcePackOutDir(pack, outName);
-      mkdirSync(out, { recursive: true });
+      mkdirGuarded(pack.outDir, out);
       const glbPath = join(out, `${name}.glb`);
-      writeFileSync(glbPath, glb);
-      writeFileSync(join(out, 'stats.json'), JSON.stringify(result.stats, null, 2));
+      writeGuarded(pack.outDir, glbPath, glb);
+      writeGuarded(pack.outDir, join(out, 'stats.json'), JSON.stringify(result.stats, null, 2));
       const atlas = result.root.userData.forgeTextures as
         | {
             baseColor: Uint8Array;
@@ -382,17 +382,17 @@ async function main(): Promise<void> {
             presets?: Record<string, Uint8Array>;
           }
         | undefined;
-      rmSync(join(out, 'textures'), { recursive: true, force: true });
+      rmGuarded(pack.outDir, join(out, 'textures'), { recursive: true, force: true });
       if (atlas) {
-        mkdirSync(join(out, 'textures'), { recursive: true });
-        writeFileSync(join(out, 'textures', 'baseColor.png'), atlas.baseColor);
-        writeFileSync(join(out, 'textures', 'normal.png'), atlas.normal);
-        writeFileSync(join(out, 'textures', 'orm.png'), atlas.orm);
+        mkdirGuarded(pack.outDir, join(out, 'textures'));
+        writeGuarded(pack.outDir, join(out, 'textures', 'baseColor.png'), atlas.baseColor);
+        writeGuarded(pack.outDir, join(out, 'textures', 'normal.png'), atlas.normal);
+        writeGuarded(pack.outDir, join(out, 'textures', 'orm.png'), atlas.orm);
         // Color variants: the tint mask (R, G, B, A = the asset's slots in order) and one
         // recolored base color atlas per preset.
-        if (atlas.tintMask) writeFileSync(join(out, 'textures', 'tint-mask.png'), atlas.tintMask);
+        if (atlas.tintMask) writeGuarded(pack.outDir, join(out, 'textures', 'tint-mask.png'), atlas.tintMask);
         for (const [preset, image] of Object.entries(atlas.presets ?? {}))
-          writeFileSync(join(out, 'textures', `baseColor.${preset}.png`), image);
+          writeGuarded(pack.outDir, join(out, 'textures', `baseColor.${preset}.png`), image);
       }
       if (values.preset && values.preset !== 'all' && !atlas?.presets?.[values.preset])
         throw new Error(
@@ -460,9 +460,9 @@ async function main(): Promise<void> {
             // The flat pass writes its own folder and leaves the lit views alone.
             const flatDir = preset ? join(out, 'flat', 'presets', preset) : join(out, 'flat');
             if (!preset) removeFlatFolder(join(out, 'flat'), pack.outDir, pack.rootDir);
-            mkdirSync(flatDir, { recursive: true });
+            mkdirGuarded(pack.outDir, flatDir);
             for (const [view, data] of Object.entries(res.views))
-              writePng(join(flatDir, `${view}.png`), data);
+              writePng(pack.outDir, join(flatDir, `${view}.png`), data);
             console.log(
               `flat     ${rel(flatDir)}/  (${Object.keys(res.views).length} views, ${Math.round(performance.now() - t1)} ms)`,
             );
@@ -472,10 +472,11 @@ async function main(): Promise<void> {
           // views in views/presets/<preset>/.
           const sheetFile = preset ? `render.${preset}.png` : 'render.png';
           const viewDir = preset ? join(out, 'views', 'presets', preset) : join(out, 'views');
-          if (!preset) rmSync(join(out, 'views'), { recursive: true, force: true });
-          mkdirSync(viewDir, { recursive: true });
-          for (const [view, data] of Object.entries(res.views)) writePng(join(viewDir, `${view}.png`), data);
-          writePng(join(out, sheetFile), res.sheet);
+          if (!preset) rmGuarded(pack.outDir, join(out, 'views'), { recursive: true, force: true });
+          mkdirGuarded(pack.outDir, viewDir);
+          for (const [view, data] of Object.entries(res.views))
+            writePng(pack.outDir, join(viewDir, `${view}.png`), data);
+          writePng(pack.outDir, join(out, sheetFile), res.sheet);
           console.log(`render   ${rel(join(out, sheetFile))}  (${Math.round(performance.now() - t1)} ms)`);
         }
       }
@@ -549,11 +550,11 @@ async function main(): Promise<void> {
         };
         const res = await page.evaluate((r) => window.forge.renderCutouts(r), req);
         const dir = join(root, outName);
-        mkdirSync(dir, { recursive: true });
+        mkdirGuarded(root, dir);
         const files = manifest.files ?? {};
         for (const [view, b64] of Object.entries(res.views)) {
           const fileStem = stem ? (views.length > 1 ? `${stem}-${view}` : stem) : view;
-          writeFileSync(join(dir, `${fileStem}.png`), encodePngRgba(cw, ch, Buffer.from(b64, 'base64')));
+          writeGuarded(root, join(dir, `${fileStem}.png`), encodePngRgba(cw, ch, Buffer.from(b64, 'base64')));
           files[`${outName}/${fileStem}`] = true;
           console.log(`cutout   ${rel(join(dir, `${fileStem}.png`))}`);
         }
@@ -565,7 +566,7 @@ async function main(): Promise<void> {
           footPoint: { col: cw / 2, row: ch - margin },
           files,
         };
-        writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+        writeGuarded(root, manifestPath, JSON.stringify(manifest, null, 2) + '\n');
         console.log(
           `cutout   ${rel(manifestPath)}  (${ppm} px/m, ${cw}x${ch}, ss ${res.supersample}, ${Math.round(performance.now() - t1)} ms)`,
         );
@@ -628,18 +629,21 @@ async function main(): Promise<void> {
         const res = await pg.evaluate((r) => window.forge.renderSprites(r), req);
         // A color preset's sprites go to sprites/presets/<preset>/, in the same layout.
         const root = values.into ? resolve(values.into) : join(out, 'sprites');
+        // The guard starts at the explicit --into folder, or at the output root: sprites/ itself is checked.
+        const guardRoot = values.into ? root : pack.outDir;
         const base = preset ? join(root, 'presets', preset) : root;
         const dir = clip ? join(base, clip) : base;
-        if (clip) rmSync(dir, { recursive: true, force: true });
+        if (clip) rmGuarded(guardRoot, dir, { recursive: true, force: true });
         else
           for (const f of ['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE', 'sheet', 'preview'])
-            rmSync(join(dir, `${f}.png`), { force: true });
-        mkdirSync(dir, { recursive: true });
-        for (const [d, data] of Object.entries(res.frames)) writePng(join(dir, `${d}.png`), data);
-        writePng(join(dir, 'sheet.png'), res.sheet);
-        writePng(join(dir, 'preview.png'), res.preview);
-        if (res.gif) writeFileSync(join(dir, `${clip}.gif`), Buffer.from(res.gif, 'base64'));
-        writeFileSync(
+            rmGuarded(guardRoot, join(dir, `${f}.png`), { force: true });
+        mkdirGuarded(guardRoot, dir);
+        for (const [d, data] of Object.entries(res.frames)) writePng(guardRoot, join(dir, `${d}.png`), data);
+        writePng(guardRoot, join(dir, 'sheet.png'), res.sheet);
+        writePng(guardRoot, join(dir, 'preview.png'), res.preview);
+        if (res.gif) writeGuarded(guardRoot, join(dir, `${clip}.gif`), Buffer.from(res.gif, 'base64'));
+        writeGuarded(
+          guardRoot,
           join(dir, 'metrics.json'),
           JSON.stringify(
             {
@@ -680,9 +684,9 @@ async function main(): Promise<void> {
         };
         const res = await pg.evaluate((r) => window.forge.renderAnimation(r), req);
         const dir = join(out, 'anim');
-        mkdirSync(dir, { recursive: true });
-        writePng(join(dir, `${clip}.png`), res.strip);
-        if (res.gif) writeFileSync(join(dir, `${clip}.gif`), Buffer.from(res.gif, 'base64'));
+        mkdirGuarded(pack.outDir, dir);
+        writePng(pack.outDir, join(dir, `${clip}.png`), res.strip);
+        if (res.gif) writeGuarded(pack.outDir, join(dir, `${clip}.gif`), Buffer.from(res.gif, 'base64'));
         console.log(
           `animate  ${rel(join(dir, `${clip}.png`))}  + .gif  (${res.duration.toFixed(2)} s clip, ${Math.round(performance.now() - t3)} ms)`,
         );
@@ -696,8 +700,8 @@ async function main(): Promise<void> {
         };
         const res = await pg.evaluate((r) => window.forge.inspectAsset(r), req);
         const text = inspectionReport(name, result, res);
-        writeFileSync(join(out, 'inspect.md'), text);
-        writeFileSync(join(out, 'inspect.json'), JSON.stringify(res, null, 2));
+        writeGuarded(pack.outDir, join(out, 'inspect.md'), text);
+        writeGuarded(pack.outDir, join(out, 'inspect.json'), JSON.stringify(res, null, 2));
         console.log(text);
       }
       if (command === 'sprites') {
@@ -896,8 +900,42 @@ function printStats(stats: Pipeline.BuildStats, ms: number, glbPath: string, byt
   console.log(`glb      ${rel(glbPath)}  (${Math.round(bytes / 1024)} KB)`);
 }
 
-function writePng(path: string, dataUrl: string): void {
-  writeFileSync(path, Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64'));
+/**
+ * The guard for a path that the CLI creates, overwrites, or deletes: `assertContainedPath` over the
+ * complete path from `root` (the output root of the run, or the explicit --out or --into folder) to
+ * the path, immediately before the operation. An existing link at the path or at any folder below the
+ * root is refused with one error line, and nothing is written. A root that does not exist yet holds
+ * nothing to check. The root itself may be a link: the output root of the pack is checked by
+ * `checkOutputFolder` before the build.
+ */
+function guardPath(path: string, root: string): void {
+  try {
+    assertContainedPath(path, root, { kind: 'any', missing: 'allow', rootLink: 'allow' });
+  } catch (error) {
+    if (!(error instanceof ContainedPathError)) throw error;
+    if (error.reason === 'missing' && error.path === root) return;
+    if (error.reason === 'type') throw new Error(`output path is not a folder: ${rel(error.path)}`);
+    throw new Error(`output folder is a link: ${rel(error.path)}`);
+  }
+}
+
+function writeGuarded(root: string, path: string, data: string | Uint8Array): void {
+  guardPath(path, root);
+  writeFileSync(path, data);
+}
+
+function mkdirGuarded(root: string, dir: string): void {
+  guardPath(dir, root);
+  mkdirSync(dir, { recursive: true });
+}
+
+function rmGuarded(root: string, path: string, options: { recursive?: boolean; force?: boolean }): void {
+  guardPath(path, root);
+  rmSync(path, options);
+}
+
+function writePng(root: string, path: string, dataUrl: string): void {
+  writeGuarded(root, path, Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64'));
 }
 
 function num(v: string | undefined, fallback: number): number {

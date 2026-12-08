@@ -50,6 +50,30 @@ const ASSETS_DIR = path.join(ROOT, PACK.assetsDir);
 const OUT_ROOT = path.join(ROOT, PACK.outDir);
 const OUT = path.join(OUT_ROOT, 'review');
 const REVIEWS = path.join(ROOT, PACK.reviewsFile);
+
+/**
+ * The guard of Forge for a path that the tool creates or overwrites (the rule of assertContainedPath
+ * in src/pack.ts). The tool calls it immediately before each write. No component from `root` down to
+ * the path is a link: an existing link at the path, or at a folder below the root, is refused with one
+ * line and nothing is written. A missing component passes. The root itself may be a link.
+ */
+function guardWrite(target, root = OUT_ROOT) {
+  const from = path.relative(root, target);
+  if (from === '..' || from.startsWith(`..${path.sep}`) || path.isAbsolute(from)) {
+    console.error(`character-review: ${target} is outside ${root}`);
+    process.exit(1);
+  }
+  let at = root;
+  for (const segment of from.split(path.sep)) {
+    at = path.join(at, segment);
+    const st = fs.lstatSync(at, { throwIfNoEntry: false });
+    if (!st) return;
+    if (st.isSymbolicLink()) {
+      console.error(`output folder is a link: ${path.relative(ROOT, at)}`);
+      process.exit(1);
+    }
+  }
+}
 const VIEWS = ['front', 'three-quarter', 'side', 'back'];
 const GROUPS = { heroes: 'Heroes', enemies: 'Enemies', monsters: 'Monsters', npcs: 'NPCs', wildlife: 'Wildlife' };
 
@@ -186,9 +210,12 @@ function collect() {
 function write(watching) {
   const characters = collect();
   const data = { generatedAt: Date.now(), watching, page: PAGE_VERSION, characters };
+  guardWrite(OUT);
   fs.mkdirSync(OUT, { recursive: true });
   const tmp = path.join(OUT, 'data.js.tmp');
+  guardWrite(tmp);
   fs.writeFileSync(tmp, `window.REVIEW_DATA = ${JSON.stringify(data)};\n`);
+  guardWrite(path.join(OUT, 'data.js'));
   fs.renameSync(tmp, path.join(OUT, 'data.js'));
   return characters.length;
 }
@@ -216,7 +243,9 @@ function signature() {
 // The page carries its own version; an open page reloads itself when data.js names a newer one.
 const TEMPLATE = PAGE();
 const PAGE_VERSION = createHash('sha1').update(TEMPLATE).digest('hex').slice(0, 10);
+guardWrite(OUT);
 fs.mkdirSync(OUT, { recursive: true });
+guardWrite(path.join(OUT, 'index.html'));
 fs.writeFileSync(path.join(OUT, 'index.html'), TEMPLATE.replace('__PAGE_VERSION__', PAGE_VERSION));
 const watch = args.values.watch === true;
 console.log(`review page: ${path.relative(ROOT, path.join(OUT, 'index.html'))} (${write(watch)} characters)`);
