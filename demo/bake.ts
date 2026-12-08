@@ -19,6 +19,7 @@ import { buildShop, SHOP_MODELS } from '../src/games/potion-rush/view/shop.js';
 import { buildVaultBackdrop, vaultModels } from '../src/games/shared/battle/stage3d.js';
 import { buildScene, SCENE_MODELS } from '../src/games/magic-defense/view/scene.js';
 import { buildScene as buildChapel, SCENE_MODELS as CHAPEL_MODELS } from '../src/games/paladins-twin-soul/view/scene.js';
+import { buildScene as buildForest, SCENE_MODELS as FOREST_MODELS } from '../src/games/typing-duel/view/scene.js';
 
 interface BakeSet {
   models: string[];
@@ -38,6 +39,8 @@ const SETS: Record<string, BakeSet> = {
   'magic-defense': { models: [...SCENE_MODELS], build: (s) => buildScene(s), bounds: [-7, 7, -6.5, 4.5] },
   // Paladin's Twin Soul (the c2 look): the chapel hall; the paladin, the shades, the bolt, and the souls are sprites.
   'paladins-twin-soul': { models: [...CHAPEL_MODELS], build: (s) => buildChapel(s), bounds: [-6.5, 6.5, -5, 3] },
+  // Typing Duel (Option B forest): the forest floor, the trees, and the floor cover; the avatar and the enemies are sprites.
+  'typing-duel': { models: [...FOREST_MODELS], build: (s) => void buildForest(s), bounds: [-7, 7, -4, 3.5] },
 };
 
 /** One set per maze of the Labyrinth: the maze with its walls, torches, and gate arch (no portcullis). */

@@ -1,6 +1,6 @@
 {
  "id": "primary-chibi-2d",
- "version": "1.5.1",
+ "version": "1.6.0",
  "root": "/assets/apk/primary-chibi-2d/v1",
  "files": {
   "adventurer.attack": {
@@ -5064,6 +5064,22 @@
    "sha256": "3fdf844bf49a36fea5fa526a0fb87fc1d7e80e681ff781c4eff62ef6af4b5b7c",
    "provenance": {
     "source": "advantage-forge/src/games/potion-rush/view (the 3D set, baked)",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "background.typing-duel": {
+   "id": "background.typing-duel",
+   "path": "backgrounds/typing-duel.png",
+   "kind": "image",
+   "view": "world",
+   "width": 896,
+   "height": 475,
+   "format": "png",
+   "alpha": false,
+   "byteSize": 91995,
+   "sha256": "fbbab9af10c99008c2f0ee1d9570d2654d99ad3161daeff2792f8024edc4f0e6",
+   "provenance": {
+    "source": "advantage-forge/src/games/typing-duel/view (the 3D set, baked)",
     "license": "AGPL-3.0-or-later"
    }
   },

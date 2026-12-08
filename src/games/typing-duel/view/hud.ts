@@ -6,11 +6,21 @@
  */
 import type { ScopedI18n } from '../../../apk3d/contracts/index.js';
 import type { HostServices } from '../../../apk3d/factory/index.js';
-import { esc, type HudRoot } from '../../../apk3d/hud/index.js';
+import { esc } from '../../../apk3d/hud/index.js';
 import type { Tile, TypingMode } from '../core/index.js';
 import type { ItemView } from './driver.js';
 import { tileTrayLayout, type Rect } from './layout.js';
 import './typing-duel.css';
+
+/**
+ * What the HUD needs from its renderer: the element it fills, a banner, and (for the 3D view) a
+ * floating text. The 3D `HudRoot` fits this shape; the 2D view gives a Phaser banner.
+ */
+export interface HudHost {
+  el: HTMLElement;
+  banner: { show(title: string, text: string, seconds?: number): Promise<void> };
+  popup?(at: { x: number; y: number; visible: boolean }, text: string, kind?: 'miss' | 'good' | ''): void;
+}
 
 /** The scene area the layout leaves free, as shares of the HUD size (left, top, right, bottom). */
 export type FreeShare = readonly [number, number, number, number];
@@ -47,7 +57,7 @@ export class TypingHud {
   onLayout: ((free: FreeShare) => void) | null = null;
 
   constructor(
-    private readonly root: HudRoot,
+    private readonly root: HudHost,
     i18n: ScopedI18n,
     host: HostServices,
     mode: TypingMode,
@@ -272,7 +282,7 @@ export class TypingHud {
 
   /** A floating text over the cue panel (setback, combo). */
   popupAt(at: { x: number; y: number; visible: boolean }, text: string, kind: 'miss' | 'good' | '' = ''): void {
-    this.root.popup(at, text, kind);
+    this.root.popup?.(at, text, kind);
   }
 
   label(key: 'combo' | 'setback'): string {

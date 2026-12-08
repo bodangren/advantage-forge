@@ -104,7 +104,7 @@ export interface FloorCoverPlace {
 }
 
 /** How many pieces of each floor cover model lie on the floor. */
-const COVER_PER_MODEL = 7;
+const COVER_PER_MODEL = 12;
 
 /**
  * The places of the floor cover: a fixed spread of every cover model behind the lane, beside it, and
@@ -121,14 +121,15 @@ export function floorCoverPlaces(): FloorCoverPlace[] {
       const c = noise(seed++);
       let x: number;
       let z: number;
-      if (k < 4) {
-        // Behind the lane: the visible floor between the lane and the trees.
-        x = -7 + 14 * ((k + a * 0.9 + mi * 0.31) / 4 - Math.floor((k + a * 0.9 + mi * 0.31) / 4));
-        z = -4 + 3.2 * b;
-      } else if (k < 6) {
+      if (k < 8) {
+        // Behind the lane: the visible floor between the lane and the trees, in eight strips.
+        const strip = (k + ((a + mi * 0.37) % 1)) / 8;
+        x = -8 + 16 * strip;
+        z = -5.5 + 4.6 * b;
+      } else if (k < 10) {
         // Beside the lane, clear of the avatar and the enemy start.
         const reach = 0.4 + 2.2 * a;
-        x = k === 4 ? LANE_BOX.xMin - reach : LANE_BOX.xMax + reach;
+        x = k === 8 ? LANE_BOX.xMin - reach : LANE_BOX.xMax + reach;
         z = LANE_BOX.zMin + (LANE_BOX.zMax - LANE_BOX.zMin) * b;
       } else {
         // Far in front, below the line of sight to the feet of the actors.
