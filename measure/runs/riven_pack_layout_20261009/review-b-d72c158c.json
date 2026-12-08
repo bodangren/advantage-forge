@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "d72c158c820c3000190d480479dc78f121e361bc",
+  "audited_head_sha": "d72c158c820c3000190d480479dc78f121e361bc",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "All explicit write sites now call guards. F1 and F9 remain open because the new guards do not establish containment of their output roots in all cases. This is a static link issue, not a concurrent race.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: Open. src/cli/forge.ts:922-938 checks each destination before the operation. However, guardPath at lines 911-919 allows a linked root and does not supply repoRoot. The default non-flat path skips checkOutputFolder at line 241. The actual output root therefore does not have verified repository containment for that path. Keep explicit user-selected output folders as permitted, but verify repository containment of the implicit pack output roots."
+  ],
+  "nonblocking_findings": [
+    "F9 [Major] review-b: Open. scripts/character-review.mjs:60-76 and scripts/asset-preview.mjs:66-82 check components below their output roots but do not check the real path of the root against the repository. The page tools have no separate output-root containment check. The new guards must establish that the implicit output root is inside the repository."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned d72c158c820c3000190d480479dc78f121e361bc at entry and at the final check. This matches audited_head_sha and establishes role_base_sha.",
+    "The phase diff and test-strategy.md:332-338 establish security applicability. The narrow round 4 diff changes three implementation files and docs/pack-layout.md.",
+    "docs/pack-layout.md:218-232 requires complete path checks and real repository containment. Concurrent hostile processes are out of scope. The remaining findings do not depend on a concurrent path change.",
+    "The write-site search finds direct writeFileSync, mkdirSync and rmSync calls in src/cli/forge.ts only at lines 924, 929 and 934. Each wrapper calls guardPath immediately before its operation. All writePng calls route to writeGuarded at lines 937-938.",
+    "CLI call sites at src/cli/forge.ts:372-395,463-479,553-569,636-645,687-704 cover the model, texture, flat, view, cutout, sprite, animation and inspection outputs. The flat deletion retains its own guard at src/pack.ts:416-436.",
+    "F1 open: src/pack.ts:154-162 verifies the root real path against the repository only when a caller supplies repoRoot. The new guardPath at src/cli/forge.ts:913 supplies no repoRoot and allows rootLink. The existing early check at line 241 covers non-default packs and flat passes only.",
+    "The explicit --out and --into roots retain the authorized caller-selected destination semantics. This finding concerns implicit pack output roots only.",
+    "F9 open: scripts/character-review.mjs:213-219,246-249 and scripts/asset-preview.mjs:223-227,316-319 put a guard before each mkdir, write or rename. No direct page write site lacks a guard call. The new guardWrite implementations do not establish real containment of the root itself.",
+    "The Green log at measure/runs/riven_pack_layout_20261009/jr-green-p2-r4-25ceb4ab.log:26-39 records normal controls and fourteen checked link cases. Those cases address destinations and folders below the roots. They do not establish the remaining implicit-root boundary.",
+    "The Green log:42 reports the targeted tests passed. Line 48 records that the full suite was not rerun. This review did not rerun the destructive tests.",
+    "Three ordinary read-only pack-paths calls and three node --check commands returned exit 0. The final scoped working tree status and audited HEAD diff were empty.",
+    "No new finding is raised. F1 and F9 concern the new guards in the round 4 diff. Other earlier findings retain their round 3 status."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status 8282da5d..25ceb4ab",
+    "git log --format='%h %s' 8282da5d..d72c158c820c3000190d480479dc78f121e361bc",
+    "git diff 8282da5d..25ceb4ab -- src/cli/forge.ts scripts/asset-preview.mjs scripts/character-review.mjs docs/pack-layout.md",
+    "rg -n 'writeFileSync|mkdirSync|rmSync|renameSync|writePng|writeGuarded|mkdirGuarded|rmGuarded|guardWrite|assertContainedPath|copyFile|\\.write\\(' src/cli/forge.ts scripts/asset-preview.mjs scripts/character-review.mjs",
+    "FORGE_PACK= ./forge pack-paths",
+    "FORGE_PACK=riven-lands ./forge pack-paths",
+    "FORGE_PACK=riven-lands ./forge pack-paths --pack chibi-quest",
+    "node --check src/cli/forge.ts; node --check scripts/character-review.mjs; node --check scripts/asset-preview.mjs",
+    "git diff --name-only d72c158c820c3000190d480479dc78f121e361bc..HEAD",
+    "git status --short -- src/cli/forge.ts scripts/character-review.mjs scripts/asset-preview.mjs docs/pack-layout.md src/pack.ts"
+  ],
+  "changed_files": [
+    "docs/pack-layout.md",
+    "scripts/asset-preview.mjs",
+    "scripts/character-review.mjs",
+    "src/cli/forge.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9352, no duel)",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "src/cli/forge.ts:913 checks descendants but does not establish containment of its implicit root."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The Green log lines 26-39 records fourteen linked destination checks but no implicit-root check for the page writers."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 8282da5d..25ceb4ab lists the requested three implementation files and their documentation."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All six read-only checks pass and the write-site search identifies the guard calls, but destructive tests were not rerun."}
+  ]
+}

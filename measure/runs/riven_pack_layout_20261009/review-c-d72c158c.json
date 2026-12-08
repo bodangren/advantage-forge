@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "d72c158c820c3000190d480479dc78f121e361bc",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "d72c158c820c3000190d480479dc78f121e361bc",
+  "audited_head_sha": "d72c158c820c3000190d480479dc78f121e361bc",
+  "current_head_sha": "d72c158c820c3000190d480479dc78f121e361bc",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD exactly matched d72c158c820c3000190d480479dc78f121e361bc at entry and final check. The post-entry diff and scoped working-tree status were empty.",
+  "applicability_evidence": [
+    "test-strategy.md:327-341 requires Review C of the CLI and tool contracts in Phase 2.",
+    "The exact remediation 8282da5d..25ceb4ab changes src/cli/forge.ts, scripts/character-review.mjs, scripts/asset-preview.mjs and docs/pack-layout.md. The closing commit adds records and a plan note."
+  ],
+  "status": "pass",
+  "summary": "The new refusal messages identify the guarded path, and the tested link cases exit 1. HELP and the normal output paths and formats remain unchanged. Three late diagnostic or document nits remain. None establishes a wrong delivered product result.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F17 [Nit] review-c: docs/pack-layout.md:233-236 promises that nothing is written when a later destination is refused. The operations are sequential, not atomic. src/cli/forge.ts:372-375 writes the GLB before it checks the stats destination. scripts/character-review.mjs:248-251 and scripts/asset-preview.mjs:318-320 write the index before they check the data destination. The Green proof establishes that the refused target remains unchanged, not that every prior output remains unchanged. Qualify the sentence to say that the refused path is not written and that earlier outputs may already exist. Late finding: tech debt, because the destination refusal works and no atomic-output contract was established.",
+    "F18 [Nit] review-c: The new folder-write guards do not always generate `output path is not a folder: <path>` for a wrong-type destination. src/cli/forge.ts:911-929 uses kind `any`, so a file at the directory target reaches the native mkdir error. scripts/character-review.mjs:60-76 and scripts/asset-preview.mjs:66-82 check links but not folder types. The original pre-build check still gives the documented type error from src/cli/forge.ts:835-849. Clarify the scope of the exact type diagnostic, or apply the expected-type check to the new folder guards. Late finding: tech debt, because the ordinary write still fails rather than producing a wrong deliverable.",
+    "F19 [Nit] review-c: src/cli/forge.ts:906-919 describes a one-line write refusal, but the later guard runs inside runSafely at lines 762-777. The user gets `BUILD FAILED: output folder is a link: <path>` and stack lines, not the single line used by the pre-build catch. The message content and exit 1 agree with the contract. Document the existing build-error format or use a common concise refusal format. Late finding: tech debt, because this is diagnostic format only."
+  ],
+  "evidence": [
+    "src/cli/forge.ts:911-938 calls the guard before each changed direct create, write or removal. Its link message and intermediate non-folder message retain the specified text. The existing pre-build check at lines 835-849 is unchanged from round 3.",
+    "scripts/character-review.mjs:60-76,213-219,246-251 and scripts/asset-preview.mjs:66-82,223-227,316-321 check the new page destinations before the corresponding operations. The link refusal prints `output folder is a link: <path>` and exits 1 directly.",
+    "Green round 4 log:26-39 records successful normal controls and fourteen link refusals with exit 1 and the refused targets unchanged. This is recorded Green evidence, not a new execution by this reviewer.",
+    "docs/pack-layout.md:230-236 accurately identifies the scope of the added destination guards and the link text. F17-F19 identify the qualifications necessary for atomicity, type errors and presentation. The spec remains unchanged and its pre-build guard contract at lines 391-397 is intact.",
+    "The remediation diff contains no HELP change, no new success log format, and no change to the normal output file paths or serialization expressions. Green log:26 records successful build, render, inspect, sprites, cutout, animate and page controls. This review does not claim byte-for-byte build comparison.",
+    "The actual `./forge --help` retains the pack option and pack-paths lines. Both pack-paths JSON examples retain all nine keys and values. `./forge list --pack riven-lands` prints pack-smoke.",
+    "The Green log:41-48 records passing targeted tests and no owned type errors. The full suite was not rerun in round 4. This review ran no tests, builds, renders, page writes or browser commands.",
+    "The round 3 nits F14-F16 remain in the Phase 3 note as assigned. No reopening is necessary. Under the late-finding stop rule, the new diagnostic and document nits go to debt rather than another Green round."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git log --format='%h %s' 8282da5d..d72c158c; git diff --name-status 8282da5d 25ceb4ab; git diff --name-status d72c158c HEAD; scoped git status --short (empty)",
+    "git diff 8282da5d 25ceb4ab -- src/cli/forge.ts scripts/character-review.mjs scripts/asset-preview.mjs docs/pack-layout.md; git diff --name-status 25ceb4ab d72c158c",
+    "./forge --help | rg -- '--pack|pack-paths'; ./forge pack-paths; ./forge pack-paths --pack riven-lands; ./forge list --pack riven-lands",
+    "git diff --unified=0 8282da5d 25ceb4ab -- src/cli/forge.ts scripts/character-review.mjs scripts/asset-preview.mjs | rg for changed HELP and console.log lines (no matches)",
+    "Read the amended document, existing spec, changed source and Green round 4 log. No runtime write paths were executed."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-d72c158c.json", "measure/runs/riven_pack_layout_20261009/review-c-d72c158c.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Green round 4 log:26-37 records fourteen link refusals and successful normal controls."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Green round 4 log:26-39 checks the unchanged refused targets but does not assert that earlier outputs remain unchanged."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 8282da5d 25ceb4ab lists exactly the four assigned files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The exact remediation diff, read-only CLI outputs and Green proof log support the review verdict."}
+  ]
+}

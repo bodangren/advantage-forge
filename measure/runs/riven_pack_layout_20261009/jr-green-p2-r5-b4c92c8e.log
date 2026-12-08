@@ -1,0 +1,54 @@
+Green round 5, Phase 2: Implement, track riven_pack_layout_20261009. A micro-round and the final one for Phase 2 (orchestrator decision 2026-12-08).
+Route: claude-agent/sonnet (Green, run_id 9262). Red model: opencode/tinsel-alpha-free. No coder was spawned.
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: d72c158c820c3000190d480479dc78f121e361bc
+Input: review-b-d72c158c.json (F1 Blocker, F9 Major: the guards check below the output root, not the implicit root itself); review-c-d72c158c.json passed with Nits F17 to F19; review-a-d72c158c.json passed.
+Fix commit: b4c92c8e (src/cli/forge.ts, scripts/character-review.mjs, scripts/asset-preview.mjs, docs/pack-layout.md). The closing commit holds plan.md (task 10 markers, the round 5 evidence, the extended Phase 3 Note), this log, and the six review artifacts of d72c158c (all three reviews are final: A pass, B fail, C pass).
+No test file was edited. SHA-256: tests/pack.test.ts 94a86029...bedb, measure/tests/measure-tools.node.mjs 092eba51...f127 (unchanged).
+
+Rule: an implicit output root (out/, out/<pack>/, out/preview/, the review page folder) must be a real folder inside the repository: the check starts at the repository root, no link at the root or any parent, real path inside the repository. An explicit folder (--out, --into) is allowed anywhere; the checks start below it. docs/pack-layout.md (Threat model) states this.
+Code: guardPath takes a GuardRoot { dir, repoRoot? }. The output root of the pack is { dir: pack.outDir, repoRoot: pack.rootDir }; cutout --out and sprites --into pass { dir } only. The page tools walk from the repository root. F19: a write refusal is an OutputRefusal; runSafely prints its message as one line and exits with 1 (no "BUILD FAILED", no stack trace).
+
+Proof, on a temp copy (script /tmp/opencode/r5proof.sh, unset DISPLAY):
+  controls: ./forge render pack-smoke --pack riven-lands --fast; ./forge render rogue --fast --no-ref; node scripts/character-review.mjs --pack riven-lands; node scripts/asset-preview.mjs -> each exit 0 and the output file exists.
+  out/ as a link to a folder outside the copy (mv out out.real; ln -s <outside>/out-target out): each of these printed exactly one line "output folder is a link: out", exit 1, no stack trace, and the outside folder held keep.txt only:
+    ./forge render rogue --fast --no-ref   (default, non-flat)
+    ./forge build rogue --fast
+    ./forge render pack-smoke --pack riven-lands --fast
+    ./forge inspect rogue --fast
+    node scripts/character-review.mjs   and   node scripts/character-review.mjs --pack riven-lands
+    node scripts/asset-preview.mjs   and   node scripts/asset-preview.mjs --pack riven-lands
+  explicit folder outside the copy, with out/ normal: ./forge cutout rogue --fast --out <outside>/explicit -> exit 0, three PNG files, no stderr; ./forge sprites rogue --fast --into <outside>/explicit/sprites -> exit 0, preview.png written, no stderr.
+  F19 (one line, no stack trace): a link at out/riven-lands/pack-smoke/stats.json, then ./forge build pack-smoke --pack riven-lands --fast -> stderr_lines=1 "output folder is a link: out/riven-lands/pack-smoke/stats.json", exit 1, sentinel KEEP; a link at render.png, ./forge render pack-smoke --pack riven-lands --fast -> stderr_lines=1, exit 1, sentinel KEEP.
+  A first proof run showed two proof-script problems, not code problems: the default control render failed on a missing reference image (docs/hero-mockups is not in the temp copy; fixed with --no-ref), and the explicit --out run was tried with out/ still a link (the CLI writes the GLB to out/ first, so it correctly refuses; the explicit case now runs with out/ normal).
+
+Gate results:
+  GREEN_TEST_COMMAND (through heavy-run): exit 0; Test Files 1 passed (1); Tests 61 passed (61); tests 16, pass 16, fail 0, skipped 0, todo 0; vitest_exit=0 measure_exit=0
+  typecheck: tsc_errors_before=53 tsc_errors_after=53 tsc_owned_errors=0 tsc_new_lines=0 by file and by file and code (tsc_exit=2 both runs, TD-35)
+  F5: control_exit=0 server_started=1; BAD, nope, packs server_started=0; three stderr texts exact; list_exit=1 list_phase_lines=1 list_stdout_lines=1; broken exit=1 server_started=0; probe_out_new_files=0
+  MUT-1, MUT-2, MUT-3: exit 0 (control survived, mutated killed by assertion)
+  DOC-01 to DOC-08: no MISSING or FAIL line; order_ok=1; tree_parts_lines=3; doc_missing_paths=0
+  ./measure/generate.sh, ./measure/doctor.sh --structural-only, node measure/tools/generate.mjs --check: run in the closing command (exit codes in the final reply)
+  PROJECT_TESTS: not run (order); the round 2 result stands: owned_failures=0 foreign_failures=114.
+
+Notes:
+  - Review C round 4 Nits F17 and F18 are not fixed; they are named in the Phase 3 Note of plan.md, together with F14 to F16 of round 3.
+  - The default pack now refuses every write when the repository out/ is a link (the decision text names this for implicit roots).
+
+MEASURE_AGENT_RESULT
+status: complete
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: d72c158c820c3000190d480479dc78f121e361bc
+fix_commits: b4c92c8e
+tasks_done: Phase 2 task 10 [x] Round 5 b4c92c8e
+tasks_deferred: none
+findings_fixed: B-F1, B-F9, C-F19
+findings_noted: C-F17, C-F18 (Phase 3 Note)
+green_test_command: vitest_exit=0 measure_exit=0; 61 passed; node 16 pass 0 fail
+typecheck: tsc_owned_errors=0 tsc_new_lines=0
+project_tests: not run; round 2 owned_failures=0 foreign_failures=114
+tests_sha256: unchanged
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
