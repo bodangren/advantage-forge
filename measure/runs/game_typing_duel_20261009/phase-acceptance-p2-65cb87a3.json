@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "7586cc383702532cfa712bc820518bb0e15c8be1",
+  "audited_head_sha": "65cb87a3349300b71cc29dcbd1eefdde9f4c9d12",
+  "status": "fail",
+  "summary": "The core passes all 44 targeted tests. The phase fails acceptance because the final path scan fails and the repository HEAD does not match the audited HEAD.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The section 23 path scan returns outside_paths=1, not 0. The excluded path is docs/game-typing-duel.md, from commit 1c2cf532. Section 30 requires outside_paths=0. Rationale: the replay correction was necessary, but the strategy does not allow its path. The plan cannot claim completion of this gate. The strategy owner must record the approved doc change in the scope rule and record the actual scan result.",
+    "F2 [Blocker] phase-acceptance: The supplied audited HEAD 65cb87a3 is not the repository HEAD 7586cc38. Between the prerequisite HEAD 8bc12696 and 65cb87a3, commits 2dd39fd7 and 3189f25c change non-test paths. The role contract permits test-only advances, not these commits. Rationale: the Typing Duel source is unchanged, but the exact-HEAD prerequisite does not hold. The orchestrator must establish an admissible audit baseline and rerun the gate.",
+    "F3 [Blocker] phase-acceptance: Plan.md:89 marks the task that requires pnpm typecheck green as complete. Line 91 records exit 2, and the final Green log also records exit 2. Rationale: A5 requires accurate completion claims. Section 22 already defines an approved no-new-errors rule. Update the task to state that rule instead of claiming a green compiler run."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The phase base is 83c825c7252490684f7b68006f6f8652f10121c0. Role start and final git rev-parse HEAD both give 7586cc383702532cfa712bc820518bb0e15c8be1. The brief supplied no separate role_base_sha, so the artifact records the observed role start SHA.",
+    "All three final reviews and adversarial-8bc12696.json report pass with empty findings and violation arrays. They all name 8bc1269620b7df4b6d29b3c31180d46d71f7280a as the audited HEAD and the same phase base. Browser review does not apply per strategy line 947 because this phase has no view or DOM.",
+    "The allowed test-only commit is 65cb87a3349300b71cc29dcbd1eefdde9f4c9d12. It adds 162 lines to adversarial.test.ts and commits six review artifacts. The two intervening Riven commits are 2dd39fd7 and 3189f25c. The later Riven commits are 7730b517, 8114aeb9, 55827e11, 8282da5d, 25ceb4ab, d72c158c, b4c92c8e, 0b080c39, b515f89e, 59734669, and 7586cc38. Those commits do not touch Typing Duel paths, shared sim and contract paths, host paths, or tests/apk3d. Scoped working tree status is empty. This establishes unchanged Typing Duel code, not an identical repository HEAD.",
+    "The direct targeted run exits 0: Test Files 5 passed (5), Tests 44 passed (44), duration 8.97s. This includes the 31 named core rows and 13 adversarial cases. There is no intentional red state in the targeted suite.",
+    "All five Red hashes match plan.md:57-58: helpers c523f527567d33c8e2c3af4bd3429f4e4d7d2fa99eeff7ac36b7204db5969950, rules 0900989c1dd93fb97531b3309233f614ddf770b43ac3c860fd43d1f521d32bcd, input 09c4cf2154055def1f08688485935974ecc1bb76c6ab8c5405648c5c92a47e89, replay cbca082ae700e44f8bad548b5a846aafc5d7748ffeb1c5a893de10bf62f405e5, bot 4bed5655932d39e17e6f613052ce0cebf8350ba04da5da7588716b0d14138cd2. The adversarial file hash c88f5a5e18febb2018d4fd969f57139bbdd89c82e6817b7e39306924a10b6461 matches the 65cb87a3 blob.",
+    "The three task lines at plan.md:54,70,89 contain [x] and resolvable commit SHAs. Commit 33907e21 changes the four Red test files for the stronger rows. Commit 41f26491 adds the six core files, d5e3a9a moves TUNING, 83c912e adds the index, and 98f60eb bounds its heaps. Commit 1ce4b3b adds qc/bot.ts. The Red log records 30 failures at guarded imports with no collection failure. Green round 1 records the actual seven failures. Red round 2 fixes the loops. Green round 3 records 31 passing tests and the mutation checks.",
+    "The current content.ts:23-53 filters before caps, preserves item order, and initializes attempts. Rules TD-R01, R09 and R10 test these paths. input.ts:34-69 classifies the key and constructs the seeded tray. TD-I01 to TD-I12 test key flags, letter extraction, repeated letters, tile identity, backspace, and mode. The sim at lines 253-404 dispatches through the three input forms and emits the spec event order. TD-R02 to R08 and R12 test the attempts, courage, combo and rejection paths.",
+    "Evidence.ts:26-65 maps attempted items to the strict evidence fields and uses kit results and outcome functions. TD-R11 and TD-B01 test the worked example and practice. TD-P01 to TD-P04 use the real recorder and include the initial mode. Bot.ts:8-16 selects the start, keyboard or touch command from live state. TD-B01 to TD-B03 prove completion and terminal behavior. No shared contract or caller changed; views and registration remain Phase 3 work.",
+    "The heap bound follows from sim.ts:73-107 and 125-157. Both directional mark arrays reject duplicate positions. Lookup removes stale entries. The new adversarial test at lines 388-399 passes in this run. The adversarial report records a clean probe of 88680 bytes and a duplicate-entry mutation of 39713888 bytes, above the 5 MB limit. The two mutation probes were not rerun.",
+    "The final Green log at lines 36-45 records a comparison of 53 baseline and 53 head TS errors by file and error code, with duplicates retained, no new error and no owned error. This satisfies strategy section 22, not the literal plan task requiring green pnpm typecheck. No independent compiler run was authorized.",
+    "A5: the Red and Green run counts in the plan are historical results that agree with the run records. The current suite count is 44. The first three scans of strategy section 23 produce no hits, but the fourth lists docs/game-typing-duel.md and yields 1. The current exit condition does not hold. The final Green log records only the three clean scans. The typecheck task also needs the wording correction in F3.",
+    "A3, A4, A6, and A7 do not apply to the scoped phase diff. The Typing Duel commits change no framework contract test, filter, or tracks registry. The Measure tool edits belong to Riven commit ed6b839e. Routes.md:42 states no cartridge entrypoint and no host registration.",
+    "The orchestrator reports the adversarial gate passed on 2026-12-08 with PROJECT_TESTS override and owned_failures=0: env -u DISPLAY node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts'. The exclusions cover one foreign science preset row and six foreign Magic Defense browser timeouts. The four NEIGHBOR_COMMAND files remain in the selected suite. This is the orchestrator's gate result, not an independently rerun aggregate command. No full suite or browser ran in acceptance.",
+    "Doctor structural-only and generator --check both exit 0. The latter reports four current files. The scoped diff check reports no whitespace error. The interphase status lists Phase 3 and Phase 4 only; completed markers do not prove the failed path scan.",
+    "Review-c F6 is carried in plan.md:99 by TD-D04 and TD-V04 and the strategy at lines 1094-1101. Review-a F7 is withdrawn by review-a-bd66459c.json:24 as an accepted deviation. Plan.md:74 records the actual seven-failure intermediate run rather than claiming a missing-bot-only run. The changed spec at line 463 agrees with CurrentItem, and the replay rule now names the initial mode."
+  ],
+  "commands": [
+    "git rev-parse HEAD 65cb87a3 8bc12696; git log --format='%h %s' 8bc12696..65cb87a3; git log --format='%h %s' 65cb87a3..HEAD; git diff --name-status 65cb87a3..HEAD",
+    "git log --format='%h %s' --grep='game_typing_duel_20261009' 83c825c7..HEAD; git show --stat 83c825c7 33907e21 1ce4b3b9 98f60eb3 65cb87a3; git diff --name-status 83c825c7..65cb87a3 -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md",
+    "sha256sum tests/games/typing-duel/*.ts; git show 65cb87a3:tests/games/typing-duel/adversarial.test.ts | sha256sum",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0, 44 passed)",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both exit 0)",
+    "The first three scans of test-strategy.md section 23 (no hits); git log --grep='game_typing_duel_20261009' --name-only --pretty=format: 83c825c7..65cb87a3 | sort -u | grep -vE '^$|^(src/games/typing-duel/(core/[^/]+\\.ts|qc/bot\\.ts)|tests/games/typing-duel/[^/]+\\.ts|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' | wc -l (1)",
+    "git diff --check 83c825c7..65cb87a3 -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 (no output); git diff --name-only 8bc12696..HEAD -- src/apk3d src/host tests/apk3d package.json vitest.config.ts (no output)",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . --track game_typing_duel_20261009"
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/phase-acceptance-p2-65cb87a3.json", "measure/runs/game_typing_duel_20261009/phase-acceptance-p2-65cb87a3.log"],
+  "test_strategy_violations": [
+    "Section 23 fourth scan yields outside_paths=1; section 30 requires 0. The doc correction must be accounted for in the strategy and evidence.",
+    "The completed bot task requires green pnpm typecheck, but the approved section 22 rule is zero owned and new errors."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota pick phase-acceptance --not-family tinsel --not-family claude, run_id 9444; Red was tinsel, Green Claude Sonnet; acceptance may share a family with the reviewers).",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The targeted run passes 44 tests, including the real evidence, replay and large-tray tests."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The adversarial heap probe has a recorded failing mutation, and TD-P04 tests real replay with the touch initial mode."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The section 23 scan lists the necessary design correction outside the strategy's path list."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The targeted run and digests match, but the current path count and plan typecheck wording do not match the gate requirements."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high (fresh pick run_id 9285, no duel)", "agreed": true, "score": 4, "evidence": "The private heap invariant and 44-test run support the round 5 correctness verdict."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high (fresh pick run_id 9286, no duel)", "agreed": true, "score": 5, "evidence": "Sim.ts:73-157 bounds the tray index, and the new heap regression passes."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The public contract at spec.md:456-508 agrees with sim.ts:253-404 and the live core tests."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high, fresh pick run_id 9288, no duel", "agreed": true, "score": 4, "evidence": "The new heap regression passes and the adversarial artifact records a failing mutation, but the scope scan discrepancy remains."}
+  ]
+}

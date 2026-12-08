@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+commits: none
+tests_run: targeted heavy-run Vitest exit 0 (44 passed); doctor structural-only exit 0; generator check exit 0; scope scan outside_paths=1 (FAIL); interphase status lists Phase 3 and 4
+files_changed: measure/runs/game_typing_duel_20261009/phase-acceptance-p2-65cb87a3.json and .log
+plan_updates: none
+known_failures: F1 path scan contradicts the exit condition; F2 audited HEAD differs from current repository HEAD and non-test commits intervene; F3 plan requires green pnpm typecheck but the compiler exits 2.
+handoff: FAIL at audited HEAD 65cb87a3349300b71cc29dcbd1eefdde9f4c9d12. The core tests pass. Route F1 and F3 to the strategy and plan owner for record correction. Establish an admissible audited HEAD and rerun acceptance. Preserve review-c F6 in Phase 3 and the accepted review-a F7 deviation. The orchestrator reports the aggregate override passed with owned_failures=0; acceptance did not rerun it.
+END_MEASURE_AGENT_RESULT

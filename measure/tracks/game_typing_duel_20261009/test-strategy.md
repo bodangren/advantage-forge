@@ -883,15 +883,23 @@ grep -nE "\b(window|document|navigator|localStorage|sessionStorage|performance|s
 grep -E "from '" src/games/typing-duel/core/input.ts | grep -vE "from '(\./types\.js|\.\./\.\./\.\./apk3d/sim/(index|rng)\.js)'"
 grep -nP "^import (?!type)[^;]*apk3d/sim" src/games/typing-duel/core/input.ts
 git log --grep='game_typing_duel_20261009' --name-only --pretty=format: <phase_base_sha>..HEAD | sort -u \
-  | grep -vE '^$|^(src/games/typing-duel/(core/[^/]+\.ts|qc/bot\.ts)|tests/games/typing-duel/[^/]+\.ts|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
+  | grep -vE '^$|^(src/games/typing-duel/(core/[^/]+\.ts|qc/bot\.ts)|tests/games/typing-duel/[^/]+\.ts|docs/game-typing-duel\.md|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
   | wc -l | sed 's/^/outside_paths=/'
+git log --format=%h <phase_base_sha>..HEAD -- docs/game-typing-duel.md | sed 's/^/doc_commit: /'
 ```
 
-Expected output: no line from the first three commands, and `outside_paths=0`. The first scan guards
-the pure core and replay (no DOM, no clock, no random source, no renderer, no shared stage). The
-second and third scans guard `core/input.ts` (only the `Rng` type from the sim, and `./types.js`).
-The fourth scan guards the Phase 2 path set. A line there means that a Typing Duel commit touched a
-kit file, a registry file, a Magic Defense file, or a Phase 3 path.
+Expected output: no line from the first three commands, `outside_paths=0`, and exactly one line,
+`doc_commit: 1c2cf532`. The first scan guards the pure core and replay (no DOM, no clock, no random
+source, no renderer, no shared stage). The second and third scans guard `core/input.ts` (only the
+`Rng` type from the sim, and `./types.js`). The fourth scan guards the Phase 2 path set. A line there
+means that a Typing Duel commit touched a kit file, a registry file, a Magic Defense file, or a
+Phase 3 path.
+
+Approved Phase 2 doc change. The path list of the fourth scan holds `docs/game-typing-duel.md` for one
+reason. Commit `1c2cf532` changed that file: a replay needs the seed, the ordered commands, and the
+initial mode (`options.mode`), as TD-P04 tests. Review A F8 (`measure/runs/game_typing_duel_20261009/review-a-caeccf0b.json`)
+asked for it, and the orchestrator approved it on 2026-12-08. The fifth scan keeps the allowance narrow.
+A second commit in that list is a finding, not an approved change. This approval adds no other path.
 
 | Changed-contract risk | Defense |
 | --- | --- |
@@ -1085,7 +1093,8 @@ Phase 2 ends when all of these hold:
 
 - The three task lines are `[x]` with the evidence of section 29.
 - The Red log shows 30 failing ids and no collection error. The Green 2 log shows `Tests N passed (N)`.
-- The scans of section 23 are clean, and `outside_paths=0`.
+- The scans of section 23 are clean, `outside_paths=0`, and the only doc commit is the approved
+  `1c2cf532` (the path list of section 23 holds `docs/game-typing-duel.md` for that commit alone).
 - The typecheck rule of section 22 passes.
 - `NEIGHBOR_COMMAND` exits 0.
 - `./measure/generate.sh`, then `PROJECT_CHECKS` and `PROJECT_LINT`, exit 0.

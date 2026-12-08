@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "audited_head_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "status": "pass",
+  "summary": "F1 is resolved. The original large-token test passes. Three regression tests pass, and the heap growth test fails on the isolated duplicate-entry mutation. No new defect was found.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Role start HEAD 8bc1269620b7df4b6d29b3c31180d46d71f7280a matches the supplied reviewed head. The phase base is 83c825c7252490684f7b68006f6f8652f10121c0. All three review artifacts on 8bc12696 report pass.",
+    "Read the three reviews, Phase 2 plan, strategy, spec and exact phase diff. The two remediation commits change the private tray index and preserve the public contract. The project has no anti-patterns.md; the canonical catalog reviewed in round 1 still applies.",
+    "F1 withdrawn: the unchanged 100,000-letter token test passes in the independent baseline suite with all 41 tests passing in 3.87 seconds. The final suite also passes.",
+    "The original adversarial test file remains an exact byte prefix of the new file: 16963 original bytes and 7856 appended bytes. The other five test hashes match the prior Red freeze.",
+    "adversarial.test.ts:343-399 runs 2,000,000 letter and Backspace pairs in a separate Node process. The test measures heapUsed after two explicit garbage collections at each measurement point. The sim stays live through the final measurement and state checks. The bound is 5,000,000 bytes and the process timeout is 60 seconds.",
+    "Clean run of the exact child probe: exit 0, cycles=2000000, growthBytes=88680, elapsedMs=332.",
+    "Mutation proof: copy the core to /tmp/opencode/td-index-mutation.jqNxYS/src/games/typing-duel/core; remove only the line if (queued[position]) return; from the copied sim.ts. The exact same child probe imports the temporary index.ts and exits 1 with retained heap growth 39713888 bytes exceeds 5 MB. The run reports cycles=2000000 and elapsedMs=554. The shared source is unchanged.",
+    "adversarial.test.ts:401-441 checks 240 wrong attempts with repeated correct taps, keyboard letters, Backspace and used-tile rejections in touch mode. Each attempt resets the prefix and tray. The test checks the invariants after each dispatch and reaches victory.",
+    "adversarial.test.ts:443-501 checks 2,000 mixed commands, ticks and completion with a fixed seed. The recorder replay matches the final snapshot. A fresh sim also reproduces each recorded event list and the final snapshot.",
+    "Final targeted suite: exit 0, Test Files 5 passed (5); Tests 44 passed (44); duration 7.56 seconds. No timeout or assertion failure occurred on the real implementation.",
+    "A4: both marker count functions report INCOMPLETE for the temporary all-[~] plan. A7: the section 23 scan retains never/window and do not/Math.random probe lines. A5: the plan has no matching all checks pass or PASS=N, FAIL=0 assertion.",
+    "repo-graph stats measure/graph.db reports no such table: nodes. The graph remains uninitialized. No exported declaration or caller changed in this fix. Graph checkpoint: no-report-warranted; no initialized graph was available.",
+    "Riven commits 2dd39fd7 and 3189f25c advanced HEAD during the role; the scoped Typing Duel and shared sim/contract diff before commit was empty.",
+    "Commit 65cb87a3349300b71cc29dcbd1eefdde9f4c9d12 adds 162 lines in the assigned test file and commits the six untracked review artifacts. No source or plan changed. The scoped diff from the audited pre-adversarial HEAD has only the test addition. No build, full suite or push ran.",
+    "The guard reports six completed Riven tasks without a recognized commit SHA: 237bd448 (Forge CLI), 18b6d376 (tsconfig), ae5ef9ab (scaffold), 827ccc7c (pack smoke), ed6b839e (scope map), f551c047 (pack tools). These warnings concern another track. No Riven plan edit was made."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff 2da7a29b..HEAD -- src/games/typing-duel; git diff 83c825c7..8bc12696 -- src/games/typing-duel tests/games/typing-duel",
+    "repo-graph stats measure/graph.db (no such table: nodes)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (before test addition, exit 0; after test addition, exit 0)",
+    "Copy core with cp -a src/games/typing-duel/core /tmp/opencode/td-index-mutation.jqNxYS/src/games/typing-duel/; remove the queued-mark guard from copied sim.ts only; diff -u confirms one deleted line",
+    "HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'timeout 60s node --expose-gc --import tsx --input-type=module -e <exact heapGrowthProbe> ./src/games/typing-duel/core/index.ts' (exit 0, 88680 bytes)",
+    "HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'timeout 60s node --expose-gc --import tsx --input-type=module -e <exact heapGrowthProbe> file:///tmp/opencode/td-index-mutation.jqNxYS/src/games/typing-duel/core/index.ts' (exit 1, 39713888 bytes)",
+    "Python byte-prefix comparison of git show 8bc12696:tests/games/typing-duel/adversarial.test.ts and working file; git diff --check; sha256sum tests/games/typing-duel/*.ts",
+    "Python marker fixture and section 23 grep probes; rg plan for A5 patterns",
+    "git diff --cached --name-only; git diff --cached --check; git commit -- tests/games/typing-duel/adversarial.test.ts and six review artifacts; git diff --name-status 8bc12696..HEAD -- scoped source, tests and plan"
+  ],
+  "changed_files": [
+    "tests/games/typing-duel/adversarial.test.ts",
+    "measure/runs/game_typing_duel_20261009/review-a-8bc12696.json",
+    "measure/runs/game_typing_duel_20261009/review-a-8bc12696.log",
+    "measure/runs/game_typing_duel_20261009/review-b-8bc12696.json",
+    "measure/runs/game_typing_duel_20261009/review-b-8bc12696.log",
+    "measure/runs/game_typing_duel_20261009/review-c-8bc12696.json",
+    "measure/runs/game_typing_duel_20261009/review-c-8bc12696.log",
+    "measure/runs/game_typing_duel_20261009/adversarial-8bc12696.json",
+    "measure/runs/game_typing_duel_20261009/adversarial-8bc12696.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, fresh pick run_id 9288, no duel",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The 44-test targeted suite passes, including the prior failing large token and the repeated index reset paths."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Removing the queued-position check in a temporary copy makes the new heap bound assertion fail with 39713888 bytes."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Commit 65cb87a3 preserves every existing test byte and changes only the assigned test and review artifacts."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The two targeted suite summaries and clean and mutated child probe outputs have exact exit codes and measured values."
+    }
+  ]
+}

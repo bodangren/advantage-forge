@@ -1,0 +1,76 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: blocked
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+commits: none
+tests_run: none yet
+files_changed: provisional artifacts
+plan_updates: none
+known_failures: tests pending
+handoff: Provisional result. Do not accept the phase.
+dispositions: none
+END_MEASURE_AGENT_RESULT
+
+Baseline targeted run:
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  5 passed (5)
+      Tests  41 passed (41)
+   Start at  16:27:32
+   Duration  3.87s (tests 89%, import 9%, transform 1%)
+
+    Isolate  5 workers spawned · ~71ms startup each (spawn + environment, per file)
+             at least ~284ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+Clean heap probe, exit 0:
+{"cycles":2000000,"growthBytes":88680,"elapsedMs":332}
+
+Mutation heap probe, exit 1; removed queued-mark check in /tmp/opencode/td-index-mutation.jqNxYS only:
+{"cycles":2000000,"growthBytes":39713888,"elapsedMs":554}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: retained heap growth 39713888 bytes exceeds 5 MB
+    at file:///home/daniebo/Desktop/advantage-forge/[eval1]:41:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+Final targeted run:
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  5 passed (5)
+      Tests  44 passed (44)
+   Start at  16:29:28
+   Duration  7.56s (tests 94%, import 5%, transform 1%)
+
+
+Audited pre-adversarial HEAD: 8bc1269620b7df4b6d29b3c31180d46d71f7280a
+Test commit: 65cb87a3349300b71cc29dcbd1eefdde9f4c9d12
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+commits: 65cb87a3
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'; baseline exit 0 (41 pass), final exit 0 (44 pass); exact child mutation exit 1 (heap bound assertion) and clean exit 0
+files_changed: tests/games/typing-duel/adversarial.test.ts; six review artifacts; adversarial-8bc12696.json and .log
+plan_updates: none
+known_failures: none
+handoff: PASS. F1 is resolved. The heap regression distinguishes the fixed implementation and the queued-mark mutation. All 44 targeted tests pass. No new defect. Riven guard warnings remain outside this assignment; see JSON evidence.
+dispositions: none
+END_MEASURE_AGENT_RESULT
