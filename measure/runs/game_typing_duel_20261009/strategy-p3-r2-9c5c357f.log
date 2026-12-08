@@ -1,0 +1,50 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_typing_duel_20261009
+phase: P3 "Phase 3: Views, manifest, and registry, Red then Green" (spec sync before Red)
+role_base_sha: 9c5c357ff3d1c25063e0c2d573214803601b12a5
+sync_commit_sha: b5d4eddcb5ec21c49491127ee5c8ea34c5aa8aec
+strategy_commit_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28 (the last commit that changes test-strategy.md; the orchestrator captures it with `git log -1 --format=%H -- measure/tracks/game_typing_duel_20261009/test-strategy.md` before the Red role starts; this replaces the value 88212889 of strategy-p3-98c8c78d.log)
+commits:
+  - b5d4eddc docs(typing-duel): sync the spec and the design to the forest floor cover, the shared view handlers, and the tray layout signature (track_id: game_typing_duel_20261009)
+  - 96c56247 docs(measure): record the spec sync and the preset-colour owner in the typing duel Phase 3 strategy (track_id: game_typing_duel_20261009)
+  - one follow-up commit holds this log (its SHA cannot stand inside this file)
+decisions_applied:
+  1_forest_floor: spec.md and docs/game-typing-duel.md hold 11 models, 7 props, 29 files; the three models are fern, mushroom-cluster, tall-grass (outdoor-props); FLOOR_COVER in view/scene.ts; the cover stays out of the duel lane
+  2_no_dropped_command: written in the spec Views list and in section 3 of the design document
+  3_shared_handlers: spec Views list and design section 3 name view/driver.ts, the player members (start, dispatch, pressKey, destroy, isBusy, finished), the PlayerOptions fields, pressKey, the hint seam, attachKeyboard, requirePracticeInput; tileTrayLayout(widthCssPx, heightCssPx, tileCount) with its eight result fields, the 436 CSS px rule, the portrait 55 percent and landscape 40 percent limits
+  4_no_vitest_browser_rows: the strategy already states it (section 39); the spec test section lists no browser row, so the spec holds no change for it
+  5_audio_wiring_files: tests/apk3d/audio-wiring.test.ts and tests/apk3d/audio-wiring.adversarial.test.ts are in the spec Files list (Change)
+  6_preset_colour_owner: workbooks_science_p3_l1_pictures_20261205 (commit 9af37d95), recorded in the section 40 aggregate gate table
+spec_sections_changed:
+  - Scene, Look options: the Option B line, a Pick line, the B row (11 models), the outdoor-props model line, a new "Forest floor cover (Option B)" block, PROPS_2D of Option B (7), the file count line (Option B 29 files)
+  - Views: the scene exports line (FLOOR_COVER), the driver exports line, the player members, the PlayerOptions fields, the shared handlers, the no-drop rule, the tileTrayLayout signature and fields, the 436 CSS px rule, the portrait and landscape limits, and the three view lines (requirePracticeInput, attachKeyboard, pressKey)
+  - Files: two Change lines (the audio-wiring tests) and the docs/game-typing-duel.md parenthetical
+  - Test cases: TD-M01 (picked Option B lists, 11 models) and TD-M03 (29-file Option B list)
+doc_sections_changed:
+  - header: one line for the floor cover
+  - section 3: the shared handlers and the no-drop rule (plain-text paths, no new heading)
+  - section 7: the 436 CSS px rule, the portrait and landscape limits, the tileTrayLayout function
+  - section 9: the B row (11 models, floor cover), the floor cover decision (replaces the visual observation), the file count (29)
+strategy_changes:
+  - section 32 Spec sync paragraph (done, commit b5d4eddc); section 34 audio-wiring lines (title wording) and the Files list sentence; section 36 intro, P3 (guard), P10, P11; section 40 preset-colour owner; section 41 doc path sentence; section 46 capture rule and log name
+  - nothing else changed
+checks_run:
+  - Phase 1 C1 (nine heading anchors): no MISSING line; heading_count=17 (unchanged)
+  - Phase 1 C2 (backticked path scan of the design document): no MISSING PATH line (new paths are plain text)
+  - no "26 files" and no "1 + 4 + 6" left in the spec or the design document
+  - git diff --check exit 0; no non-ASCII character added to the design document
+  - ./measure/generate.sh exit 0; node measure/tools/generate.mjs --check exit 0 ("Measure facts are current (4 files)"); ./measure/doctor.sh --structural-only exit 0
+generated_facts: measure/generated/status.md (the Riven row 13/22 to 14/22) and asset-inventory.json moved after generate.sh. Both come from other sessions. They are not in these commits.
+guard: the design document edit sat outside measure/ and the guard did not block it, so no plan line was set to [~]
+not_verified:
+  - no test, no build, no browser run in this role
+dispositions: none
+handoff: >
+  No blocking question. The spec and the design document hold the look lists, the shared handlers, and the tray layout signature. The new phase_base_sha is 96c56247.
+  Measure-guard messages seen at the start of this run (not acted on, as the brief says): thirteen Riven plan task lines are flagged "[x] but has no commit SHA" (the lines of riven_pack_layout_20261009 that end with "Commit <sha>."; the same parser complaint as the Phase 2 bot line of this track in the last run). They belong to the Riven plan.
+deviations:
+  - The design document edit used a shell python replace (the guard allowed it).
+END_MEASURE_AGENT_RESULT
