@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 3: Views, manifest, and registry, Red then Green",
+  "baseline_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "role_base_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "phase_base_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "audited_head_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "current_head_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:214-219 requires the UX and API review for Phase 3.",
+    "The phase diff adds the briefing, English catalog, manifest, shared driver, two views, registry entry and model load. It also adds the 2D background and updates the pack version."
+  ],
+  "status": "fail",
+  "summary": "The manifest, registry and result schema agree with the spec. Three defects prevent acceptance of the student flow. The four initial phone screenshots show readable sample cues and tiles.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: A tap on an old tray can count as an attempt on the next word. view/driver.ts:161-165 changes the sim immediately, but :206-228 queues the presentation behind animations. view/game.ts:179-205 and view2d/game.ts:211-219 animate a solved item before the next tray appears. hud.ts:107-110 still accepts unused tiles from the displayed tray. core/input.ts:59 reuses tile IDs, and core/sim.ts:365-369 reads the ID from the new tray. A student can therefore select a letter they see and enter a different letter or lose first-try credit on an unseen word. Keep the visible cue and tray consistent with the input target without dropping valid fast keyboard input.",
+    "F2 [Blocker] review-c: The briefing has no mode choice. FR-9 and spec.md:555 require the briefing choice to set the initial mode. briefing.ts:12-15 returns two descriptive control rows. src/host/briefing.ts:21-32 filters them by pointer and renders spans, not switches. Both views initialize the sim from matchMedia alone (view/game.ts:49-50,73 and view2d/game.ts:62-63,136-137). The portrait briefing screenshot confirms only a Tap description. Implement the briefing choice and pass it to both renderers before start. Do not change the shared evidence or result schema.",
+    "F3 [Blocker] review-c: A long cue can hide the current word or its hint. layout.ts:69 fixes the panel to 20% of portrait height or 27% of landscape height. typing-duel.css:15,18 makes the overflow scrollable but sets pointer-events to none; only status buttons restore pointer events at :29-32. hud.ts:212-230 renders the full sentence and never scrolls the current word into view. Valid saved text has no length bound (src/apk3d/contracts/story-input.ts:44-45,71-83). A student can reach a word outside the visible panel and cannot scroll the cue directly. Make the current word and feedback visible and the remaining cue text reachable in both views."
+  ],
+  "nonblocking_findings": [
+    "F4 [Major] review-c: The English instructions do not explain the free characters in I-10. strings.en.ts:8-16 tells the student to type the word again but omits the rule that capitals, spaces, digits and punctuation need no input. For Pip, typing P starts a wrong attempt because the first expected letter is i. hud.ts:222-225 marks free characters only with a color/opacity class. Explain the rule in simple words, and distinguish the letters to type without relying on color alone. The progress and victory strings at :21,35 also call sentence items words.",
+    "F5 [Major] review-c: The row count does not follow the available tray width. layout.ts:62-67 computes perRow from the width but calls trayRows(count), which divides by eight. At 320 CSS px and eight tiles, perRow is six and rows is one, although the CSS grid needs two rows. The extra row needs an unnecessary scroll. Use the computed perRow for the layout row count and test narrow wraps.",
+    "F6 [Major] review-c: The hint can disappear while the driver still records it as shown. driver.ts:171-203 changes hint state immediately, but queued presentation events can call hud.ts:166 or :209 later and replace the hint. A later non-Latin key then returns at driver.ts:201 without showing the hint again. Keep the displayed hint and the driver state in agreement during queued animations.",
+    "F7 [Nit] review-c: The standalone results screenshot promises a Knight look is already on the avatar. src/host/results.ts:26-32 and src/host/main.ts:394-405 give this reward without PAGE_AVATAR, while view/game.ts:63,97 always uses avatar-base. This is shared host behavior, not a new result-schema defect. Track the misleading standalone reward separately."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned the supplied audited head at entry and at the final check. The role base is the HEAD observed at role start.",
+    "The full phase log identifies the Riven pack and repository rename commits. The scoped product diff contains the Typing Duel paths and the approved pack and bake changes only.",
+    "git status --short on the game, tests, host, shared contracts, spec and design paths returned no entries. Other repository work is outside the audit.",
+    "git diff --name-only 96c56247..HEAD -- src/games/typing-duel/core returned no paths.",
+    "manifest.ts:44-62 matches the table at spec.md:374-393, including the needs, renderers, levels, orientation, budgets and absent challenge. manifest.ts:13-42 lists the selected forest bindings.",
+    "src/host/registry.ts:344-355 has the keyboard icon, specified tint, lazy loader and English catalog. The GAME_LOADS diff adds the eleven models and hero: false. The pack-versions diff changes only primary-chibi-2d from 1.5.1 to 1.6.0.",
+    "The shared contract diff changes only model-pack.ts and pack-versions.ts. The evidence and results schema files do not change.",
+    "core/evidence.ts:25-65 maps the strict item fields and calls the same practiceOf, toGameResults and toOutcome functions as magic-defense/core/evidence.ts:23-62. Both view completion callbacks pass the results, outcome and evidence in the host order.",
+    "src/apk3d/contracts/results.ts:45-72,111-113 retains the item and attempt counts and class boss damage. src/host/results.ts:22-45 derives the stars and practice list from evidence.",
+    "out/apk3d-shots/typing-duel/landscape/09-results.png shows 18 answer chips, 94% first-try accuracy, three stars and animal in the practice list. The screenshot also shows the standalone reward noted in F7.",
+    "strings.en.ts:2-38 has the specified English keys and only the progress and courage placeholders. The Thai meanings in the screenshots come from saved content, not a Thai UI catalog. plan.md:151 retains deferred:thai.",
+    "The English title, pitch, control labels, learning preview, start label, courage, mode labels, feedback, rest and victory text are readable. The cue instructions and progress terms need the correction in F4.",
+    "The HUD shows courage as hearts and a count (hud.ts:132-134). Enemy distance appears as actor positions (view/game.ts:113-125 and view2d/game.ts:193-205). The streak appears as a combo popup only; the spec does not require a persistent streak count.",
+    "The four 05-first.png files under out/apk3d-shots/typing-duel/{portrait,portrait-2d,touch-landscape,touch-landscape-2d}/ show readable sample text, visible courage, both mode buttons and nine tiles in two rows. The portrait images show eight 40 CSS px tiles in the first row. The landscape images show eight 44 CSS px tiles, no turn cover and a separate scene band.",
+    "At 390 x 844, layout.ts:59-80 gives 8 columns, 6 px gaps and 14 px side padding. At 844 x 390 the same code gives 8 columns, 8 px gaps and a scene height of at least 156 px. These initial sample layouts match the spec.",
+    "index.ts:20 sets turnCoverBelow to 380. src/apk3d/factory/mount.ts:179-187 uses the kit orientation guard. view2d/turn-cover.ts:29-33 shares the threshold, and view2d/game.ts:145-147 blocks input under the cover.",
+    "out/apk3d-shots/typing-duel/landscape/06-wrong-key.png and 07-switch-hint.png show the respective feedback. driver.ts:171-189 classifies non-Latin keys without command dispatch and sends mode first for a letter or Backspace.",
+    "Stage 1 declares no answer-audio challenge and has text cues. The SFX and music wiring follow the explicit P5 and P13 strategy rows and the Green audio-event-map record.",
+    "Green log jr-green-p3-r3-d8b2188a.log:16-26 records passing targeted and neighbor tests and four first-item smoke runs. This role did not run tests or a browser. TD-D01 tests fast keyboard input but not an old visible tile after a token change. TD-M04 checks control rows but not briefing switches. TD-V01 does not check the expected row count at 320 px."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final)",
+    "git status --short",
+    "git log --format='%h %s' 96c562477cba88be54a4df68c05d62c601ca2e28..3372a2e94e009e1951233406bcb34ce65d44be5a",
+    "git diff --name-status 96c562477cba88be54a4df68c05d62c601ca2e28..3372a2e94e009e1951233406bcb34ce65d44be5a",
+    "git diff 96c562477cba88be54a4df68c05d62c601ca2e28..HEAD -- src/apk3d/contracts",
+    "git diff 96c562477cba88be54a4df68c05d62c601ca2e28..HEAD -- src/host/registry.ts",
+    "git diff --name-status 96c562477cba88be54a4df68c05d62c601ca2e28..HEAD -- src/games/typing-duel src/host src/apk3d/contracts tests/games/typing-duel",
+    "git diff --name-only 96c562477cba88be54a4df68c05d62c601ca2e28..HEAD -- src/games/typing-duel/core",
+    "git status --short -- src/games/typing-duel src/host src/apk3d/contracts tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009",
+    "Read the source, spec, strategy, tests, Green log and existing screenshots. No tests, builds or browser runs."
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/review-c-p3-3372a2e9.json",
+    "measure/runs/game_typing_duel_20261009/review-c-p3-3372a2e9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F1: The visible tray and the input target can differ during queued events.",
+    "F3: Long cue text and feedback can extend outside the panel with no direct scroll input."
+  ],
+  "prod_wiring_violations": [
+    "F2: The briefing choice does not exist in the host integration and does not set the initial mode."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "hud.ts:107-110 and driver.ts:161-165 permit a tap on a tray that the sim replaced."},
+    {"axis": "test_meaning", "score": 3, "evidence": "TD-D01 proves the keyboard queue but TD-M04 checks descriptions instead of an interactive briefing choice."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "plan.md:144 approves the three extra bake and pack-version paths in the scoped diff."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The four 05-first.png files establish the initial phone layout but do not establish the behavior during animation."}
+  ]
+}

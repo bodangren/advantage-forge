@@ -1,0 +1,35 @@
+Review B, Phase 3, security and data handling.
+phase_base_sha=96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha=3372a2e94e009e1951233406bcb34ce65d44be5a
+audited_head_sha=3372a2e94e009e1951233406bcb34ce65d44be5a
+security_applicability=applicable
+Entry and exit HEAD match. The scoped tracked working tree diff is empty.
+
+Command:
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+Exit 0.
+Test Files  12 passed (12)
+Tests  143 passed (143)
+Duration  8.58s
+
+Verdict: fail. One Blocker, three Major findings, and one Nit.
+F1: The displayed tray can be stale when the sim processes a tile id.
+F2: The practice guard does not validate nested input fields.
+F3: The listener cancels ignored Backspace defaults.
+F4: A long cue can exceed the scroll area that accepts no pointer input.
+F5: The unchanged QC output directory lacks containment validation.
+The result JSON gives paths, evidence, and remediation recommendations.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: GREEN_TEST_COMMAND through heavy-run, exit 0, 12 files and 143 tests passed
+files_changed: measure/runs/game_typing_duel_20261009/review-b-p3-3372a2e9.json; measure/runs/game_typing_duel_20261009/review-b-p3-3372a2e9.log
+plan_updates: none
+known_failures: F1 stale displayed tray can record an incorrect attempt; F2-F5 nonblocking
+handoff: Route F1 to Green. Preserve the keyboard queue. Consider F2-F4 and record separate debt for F5. The audit binds HEAD 3372a2e94e009e1951233406bcb34ce65d44be5a.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

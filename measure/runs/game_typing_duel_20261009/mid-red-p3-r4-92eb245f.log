@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+status: complete
+role: Red
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+round: 4
+baseline_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha: 3372a2e94e009e1951233406bcb34ce65d44be5a
+head_sha: 92eb245ff5c458b017ea1c31295881d6e08dae6a
+red_freeze_sha: 92eb245ff5c458b017ea1c31295881d6e08dae6a
+commits: 92eb245ff5c458b017ea1c31295881d6e08dae6a
+tests: tests/games/typing-duel/driver.test.ts, tests/games/typing-duel/manifest.test.ts, tests/games/typing-duel/scene.test.ts, tests/games/typing-duel/views.test.ts, tests/games/typing-duel/view-helpers.ts
+files: tests/games/typing-duel/driver.test.ts, tests/games/typing-duel/manifest.test.ts, tests/games/typing-duel/scene.test.ts, tests/games/typing-duel/views.test.ts, tests/games/typing-duel/view-helpers.ts, measure/tracks/game_typing_duel_20261009/plan.md, measure/runs/game_typing_duel_20261009/mid-red-p3-r4-92eb245f.log, measure/runs/game_typing_duel_20261009/review-a-p3-3372a2e9.json, measure/runs/game_typing_duel_20261009/review-a-p3-3372a2e9.log, measure/runs/game_typing_duel_20261009/review-b-p3-3372a2e9.json, measure/runs/game_typing_duel_20261009/review-b-p3-3372a2e9.log, measure/runs/game_typing_duel_20261009/review-c-p3-3372a2e9.json, measure/runs/game_typing_duel_20261009/review-c-p3-3372a2e9.log
+summary: Test Files  3 failed | 9 passed (12); Tests  9 failed | 144 passed (153); exit=1; resolve_errors=0
+new_rows: TD-R301 (A-F1, B-F1, C-F1), TD-R302 (A-F2, C-F2), TD-R303 (A-F4, C-F5), TD-R304 (A-F5), TD-R305 (A-F6, C-F6), TD-R306 (A-F7, passes on current code), TD-R308 (B-F3), TD-R309 (B-F2), TD-R310 (C-F4)
+strengthened: TD-D02 exact setback and reset fields (A-F7), TD-S02 cover model identity (A-F8), TD-M03 pack PNG existence and digest (A-F8)
+failing_ids: TD-R301, TD-R302, TD-R303, TD-R304, TD-R305, TD-R308, TD-R309, TD-R310
+sha256_driver_test: 2eff7d060d9932eb09baca01cb21cbc773e0f3e9ecdf505e91a29e05ab0dd0f0
+sha256_manifest_test: 390947699c95bbb8e91a93a4271a142016a1346341dac6aa43307e6b42685bd8
+sha256_scene_test: a662dc5a438af0321fbbf4f98fd0bd9549bc38aa39003af6287e70d4ea07d573
+sha256_views_test: fe943370f38a8c874b244a7e727b9c1686d5ce468a3bf2c092f9bac54eaaa14a
+sha256_view_helpers: 2ffe2c0ae0d8ca9559b06d65869c340f134b346689cc8cf81ecba0b29f233fc1
+dispositions: none
+handoff: Cue panel scroll (B-F4, C-F3) and 2D animation timing (A-F3) have no rows; the UX browser review covers them. Green implements the fixes for TD-R301 to TD-R310.
+END_MEASURE_AGENT_RESULT

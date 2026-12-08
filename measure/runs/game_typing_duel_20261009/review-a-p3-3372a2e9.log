@@ -1,0 +1,20 @@
+Review A, Phase 3. Verdict: fail. Six Blockers, two Majors, one Nit.
+
+Phase base: 96c562477cba88be54a4df68c05d62c601ca2e28
+Role base and audited HEAD: 3372a2e94e009e1951233406bcb34ce65d44be5a
+The independent targeted test command exits 0. Test Files 12 passed (12); Tests 143 passed (143).
+Structural doctor and generated facts check both exit 0. Section 41 reports outside_paths=0. All 14 frozen test digests match.
+The result JSON records the findings and the exact evidence. The audit uses the existing Green smoke records and four screenshots; no browser, build, render, compiler or full-suite command ran here.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: GREEN_TEST_COMMAND through heavy-run (exit 0, 12 files and 143 tests pass); ./measure/doctor.sh --structural-only (exit 0); node measure/tools/generate.mjs --check (exit 0)
+files_changed: measure/runs/game_typing_duel_20261009/review-a-p3-3372a2e9.json; measure/runs/game_typing_duel_20261009/review-a-p3-3372a2e9.log
+plan_updates: none
+known_failures: F1 stale touch tray; F2 no briefing mode choice; F3 2D strike and walk order; F4 narrow tray rows; F5 no setback Sfx; F6 hint state divergence; F7 and F8 test gaps; F9 stale compiler task wording.
+handoff: Route F1 to F6 to Green with a bounded remediation brief and tests. Request approval for the host path changes necessary for FR-9. Address F7 and F8 test gaps and correct F9 in the track record. The audit gate fails despite the passing targeted suite.
+END_MEASURE_AGENT_RESULT

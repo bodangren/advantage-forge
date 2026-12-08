@@ -1,0 +1,25 @@
+Final result: fail. Three Blockers, three Majors and one Nit.
+Phase base: 96c562477cba88be54a4df68c05d62c601ca2e28.
+Role base and audited HEAD: 3372a2e94e009e1951233406bcb34ce65d44be5a.
+The final HEAD check matches. The scoped product and test paths have no uncommitted changes.
+F1: Old tray taps can affect a new word during an animation.
+F2: The briefing does not offer a mode choice or pass that choice to the sim.
+F3: Long cue text can extend outside the fixed panel without direct scroll input.
+F4: The English instructions omit the rule for free characters and call sentences words.
+F5: Narrow trays report too few rows.
+F6: Queued presentation events can clear the switch hint without clearing the driver hint state.
+F7: The shared standalone host can promise a hero look that the avatar does not wear.
+The manifest, registry, contract shapes and the initial sample phone layouts agree with the spec. The results screenshot shows the host evidence and practice list.
+No tests or browser runs. The Green log supplies the previous test and smoke results.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: none (brief restricts review to code and screenshots)
+files_changed: review-c-p3-3372a2e9.json, review-c-p3-3372a2e9.log
+plan_updates: none
+known_failures: F1, F2, F3 (Blockers); F4, F5, F6 (Majors); F7 (Nit).
+handoff: Route F1 through F6 to Green. For F2, coordinate the shared host path approval with the orchestrator and retain the existing contract schema. Route F7 to shared host debt. The separate UX browser auditor owns live verification after remediation.
+END_MEASURE_AGENT_RESULT
