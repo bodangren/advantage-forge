@@ -83,7 +83,7 @@ role: adversarial-testing
 status: complete
 track: game_typing_duel_20261009
 phase: Phase 3: Views, manifest, and registry, Red then Green
-commits: __COMMIT_SHA__
+commits: b88664c5fe859fb80707c5d41d3fa1e41b48278a
 tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'; exit 0; Test Files 13 passed (13); Tests 181 passed (181); duration 9.47s; pnpm typecheck base_count=53 head_count=53 owned_ts_errors=0
 files_changed: tests/games/typing-duel/adversarial-p3.test.ts; measure/tracks/game_typing_duel_20261009/plan.md; measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.json; measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.log
 plan_updates: the Phase 3 Green task 4 marker went from [~] back to [x] (the committed value); no other line changed
