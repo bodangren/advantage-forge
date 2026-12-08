@@ -369,7 +369,7 @@ Phase 3 ends when all task lines are `[x]` with evidence lines (the `[b]` line s
 | Question | Default |
 | --- | --- |
 | Three type errors in `tests/pack-adversarial.test.ts` make the typecheck rule fail (section 16). Who fixes them? | The T2 executor, with type annotations only, before the gates. The plan records the new SHA-256. |
-| Review B F11: code fix or debt? | Debt. Extend TD-83 (the file has 50 lines, the maximum, so add no row). Reasons: (1) no call reaches the root; (2) the shared guard is accepted Phase 2 code, so a change reopens Review A and Review B after the gate; (3) a test cannot show the wiring live, because no path reaches the root. The exit condition is a strict-child option on the guard, used by `rmGuarded`, with a row in `tests/pack-adversarial.test.ts`. |
+| Review B F11: code fix or debt? | Debt. Extend TD-83 (the file has 50 lines, the maximum, so add no row). Reasons: (1) no call is known to reach the root (unproven: clip membership does not itself prove safe path segmentation); (2) the shared guard is accepted Phase 2 code, so a change reopens Review A and Review B after the gate; (3) a test cannot show the wiring live, because no reachable path is known. The exit condition is a strict-child option on the guard, used by `rmGuarded`, with a row in `tests/pack-adversarial.test.ts`. |
 | Do the T3 cases run in the real tree or on a temp copy? | On a temp copy with the real `.git` and a temp index (section 23). The real `reviews.json`, the real index, `out/preview/`, and `out/review-cards/` stay untouched. The real-tree variant needs restore steps (section 23, last block). |
 | TM-07 needs the review entry in place. | It runs after TM-05 inside the copy, with the entry in place, and a control without the entry (orchestrator decision of the Phase 2 note). |
 | Does Phase 3 rerun the full Phase 2 mutation table? | No. Adversarial testing does not apply to Phase 3. The closeout restates the evidence limit: M-04 to M-16 and M-19 to M-22 map to passing frozen rows without a fresh mutation run; M-17, M-18, and MUT-1 to MUT-3 ran fresh. A sweep of 17 mutations on a temp copy is the optional close of that limit. |
@@ -459,7 +459,7 @@ Each check prints a labeled line. The commands are in section 24 (T1 to T2, T4 t
 ## 23. T3 runbook: the tool and manual cases on a temp copy
 
 Why a copy: TM-04 to TM-06 write a tracked file, TM-06 stages into the shared index, TM-08 rewrites the shared page `out/preview/`, and TM-03 writes into the shared `out/review-cards/`.
-The copy keeps all of them away from the real tree. The copy reads git objects through the real `.git` (`GIT_DIR`) and uses its own index file. The evidence quotes copy paths.
+The copy keeps all of them away from the real tree. The copy reads git objects through the real `.git` (`GIT_DIR`) and uses its own index file. The temporary index isolates staging, not the object store: TM-06 calls `git hash-object -w`, which writes a blob into the real object store. The probe holds synthetic ratings only. A run that needs complete Git isolation uses a separate object store. The evidence quotes copy paths.
 The copy lives under `/home/daniebo/.cache/tmp/` and `rmcopy3` removes it at the end. The block ran end to end on 2026-12-08 (the control of TM-01 is the corrected one below).
 
 ```bash
