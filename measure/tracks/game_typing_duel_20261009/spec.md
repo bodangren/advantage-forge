@@ -52,7 +52,7 @@ A reversal changes this section and the affected section below in the same commi
 - D4: a right word in a sentence moves the enemy one step back.
 - D4: at the avatar, the enemy costs one courage point and then resets.
 - D4: the current item stays open after a setback.
-- D4: replay needs only the seed and the ordered input events.
+- D4: replay needs only the seed, the ordered input events, and the initial mode (`options.mode`).
 - D4: courage reuses the Monster Encounters values: start 5, rest at 0 returns to 3.
 - D5 Scene: the game uses an own scene, not `src/games/shared/battle/stage3d.ts`.
 - D5: Phase 1 makes three look options from existing assets with the free Forge pipeline.
@@ -143,7 +143,7 @@ Follow-up note, not a task: a later track adds the `memory` field to `practiceWo
 - FR-3: courage starts at 5 and its maximum is 5.
 - FR-3: at courage 0 the avatar rests and courage returns to 3.
 - FR-3: a rest and a setback never end the run and never change evidence.
-- FR-3: no speed measure exists, so replay needs the seed and the ordered commands only.
+- FR-3: no speed measure exists, so replay needs the seed, the ordered commands, and the initial mode (`options.mode`) only.
 - FR-4 **Fallback cue, stage 1.** Every item uses the same fallback cue.
 - FR-4: a word cue shows the `term` and the `translation` of the `PracticeWord`.
 - FR-4: a word cue also shows the `definition` when the practice word holds one.
