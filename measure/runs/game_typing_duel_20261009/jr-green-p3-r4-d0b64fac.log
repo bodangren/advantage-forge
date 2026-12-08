@@ -1,0 +1,64 @@
+Green log, Phase 3, round 4 (remediation of the reviews on 3372a2e9), track game_typing_duel_20261009. Role: Green. Result: blocked on one Red row (TD-R302).
+
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 92eb245ff5c458b017ea1c31295881d6e08dae6a (Red round 4)
+role_base_sha: 3da2c3ecf7b5b7aae01a18052801120da2461972
+commits:
+- 184b2440 implementation
+- d0b64fac regenerated facts and the two debt notes
+- the commit that adds this log holds the plan evidence
+
+Findings and fixes:
+- A-F1, B-F1, C-F1 (TD-R301): TypingDuelPlayer.dispatch ignores a tile command while a tray event is queued and not yet shown (view/driver.ts, trayPending). Keys are never dropped. A failed beat gives back its owed tray count.
+- A-F2, C-F2 (TD-R302): resolveInitialMode(choice, coarsePointer) in view/driver.ts; both views read options.mode through it before createTypingDuel. The briefing switches are a separate field (see the shape below). The row still fails on its first assertion (see the conflict).
+- A-F4, C-F5 (TD-R303): view/layout.ts computes rows as ceil(count / perRow).
+- A-F5 (TD-R304, TD-D02): view/driver.ts play() emits the hit Sfx once for the paired setback and enemyReset. The Sfx key still comes from SFX_OF, so the audio event count stays 58.
+- A-F6, C-F6 (TD-R305): the driver state is the one source of the hint. The HUD keeps the hint and the wrong note in two flags and never clears the hint itself. The driver shows the hint again after each played batch while the state is shown.
+- B-F3 (TD-R308): attachKeyboard cancels the Backspace default only when classifyKey says backspace and player.acceptsInput is not false. TypingDuelPlayer.acceptsInput is true only while it plays. Both views pass a getter that adds their pause gate.
+- B-F2 (TD-R309): requirePracticeInput validates with practiceInputSchema, else storyInputSchema, and returns the same object.
+- C-F4 (TD-R310): strings.en.ts says capitals, spaces, digits and punctuation need no input and names the underlined small letters. The HUD marks a letter to type with the class td-ch key (underline in typing-duel.css), not by color alone. Progress says Item, victory says word and sentence.
+- A-F7 (TD-R306): passes unchanged. A-F8 (TD-S02, TD-M03 as strengthened): pass.
+- B-F4, C-F3 (no row): the cue panel takes pointer events with touch-action pan-y, and renderCue scrolls the panel (only the panel) to the current word.
+- A-F3 (no row): view2d/scene2d.ts strike() and combo() return a beat object (hit, done). The view awaits hit before the enemy falls, and the combo awaits the attack clip. strike() keeps the enemy that was on stage at the start. walkTo uses moveTo and the actor update, so the walk clip plays.
+- A-F9: the plan task line now names the section 40 typecheck rule.
+- C-F7, B-F5 (debt): added to measure/tech-debt.md as text in the related rows TD-71 and TD-51 (the file holds 50 lines). The owner is a later track.
+
+Briefing switch shape (for the Red role):
+- Type: src/apk3d/factory/types.ts line 197 `modeSwitch?(i18n: ScopedI18n): BriefingModeSwitch` on Cartridge; line 201 `interface BriefingModeSwitch { modes: readonly { mode: 'keyboard' | 'touch'; label: string }[] }`. SessionOptions.mode?: 'keyboard' | 'touch' (types.ts line 76) carries the choice.
+- Typing Duel: src/games/typing-duel/briefing.ts line 28 `export function modeSwitch(i18n)` returns { modes: [{ mode: 'keyboard', label: hud.modeKeyboard }, { mode: 'touch', label: hud.modeTouch }] }; src/games/typing-duel/index.ts line 21 sets it on the cartridge. The briefing() controls are unchanged (touch, pointer), as TD-M04 tests.
+- Host: src/host/briefing.ts renderBriefing (7th parameter) draws a div.mode-switch with two buttons [data-choose-mode] and aria-pressed; chosenMode(el) reads the choice; src/host/main.ts lines 307 and 359 pass the switch and put the choice in options.mode.
+- A Red test can call modeSwitch(i18n) from briefing.ts and expect modes ['keyboard', 'touch'].
+
+Conflict: TD-R302 asserts that briefing().controls modes sorted equal ['keyboard','touch'], while TD-M04 asserts the controls are touch and pointer. No code satisfies both. The orchestrator decided (2026-12-09) that spec.md:627 and TD-M04 stand, so TD-R302 needs a Red fix. Its remaining assertions (resolveInitialMode and the two view files) were checked by hand and hold.
+
+Gates (heavy-run, env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp):
+- GREEN_TEST_COMMAND: exit=1. Test Files 1 failed | 11 passed (12). Tests 1 failed | 152 passed (153). The only failing row is TD-R302.
+- NEIGHBOR3_COMMAND plus tests/audio-event-map.test.ts and tests/audio-event-map.adversarial.test.ts: exit=0. Test Files 15 passed (15). Tests 309 passed (309). Audio event count 58.
+- Typecheck (section 40 rule, base worktree 96c56247 removed and pruned): base_count=53, head_count=53, identical lists by file and error code, no NEW_ERROR, owned_ts_errors=0, no src/host error. The compiler exit code is 2 on the open TD-35 errors.
+- Smoke (four runs one after the other, timeout -k 10 420, --first): portrait exit=0, portrait --2d exit=0, touch-landscape exit=0, touch-landscape --2d exit=0. errors none x4, diagnostics none x4, first_shots=4. No lock wait.
+- Screenshots read (out/apk3d-shots/typing-duel/<layout>[-2d]/05-first.png, portrait/04-briefing.png): the cue shows animal with an underline under every letter and the Thai meaning below; the progress reads Item 1/18; the tray shows nine tiles in two rows (8 + 1); the forest floor shows ferns and mushrooms; the avatar and the enemy stand on the ground; the briefing shows the Tap hint, then the Keyboard and Tiles switches, with Tiles on at a coarse pointer; step 2 names the underlined letters and the free characters.
+- Not covered by a still shot: the 2D strike-before-defeat order, the walk clip, and the cue panel scroll with a long cue. The UX browser review must check them.
+- ./measure/generate.sh exit=0. ./measure/doctor.sh exit=0 (after the facts commit d0b64fac).
+- Test freeze: the 14 SHA-256 values equal the plan values (Red round 4 for driver, manifest, scene, views, view-helpers). git diff --name-only 92eb245f..HEAD -- tests prints nothing.
+
+New files: none. Changed: src/apk3d/factory/index.ts, src/apk3d/factory/types.ts, src/games/typing-duel/briefing.ts, index.ts, strings.en.ts, view/driver.ts, view/game.ts, view/hud.ts, view/layout.ts, view/typing-duel.css, view2d/game.ts, view2d/scene2d.ts, src/host/briefing.ts, src/host/host.css, src/host/main.ts, measure/tech-debt.md.
+
+Shared host change (minimal and backward compatible): Cartridge.modeSwitch and SessionOptions.mode are optional. A cartridge without modeSwitch renders and starts as before.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+status: blocked
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+round: 4
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 92eb245ff5c458b017ea1c31295881d6e08dae6a
+role_base_sha: 3da2c3ecf7b5b7aae01a18052801120da2461972
+commits: 184b2440 (implementation); d0b64fac (facts and debt)
+tasks: the Green task of playTypingDuel stays [~]; no task is [b]
+targeted_result: GREEN_TEST_COMMAND exit 1, Tests 1 failed | 152 passed (153), failing row TD-R302 only; NEIGHBOR3 plus audio-event-map exit 0, 309 passed (309); smoke 4 of 4 exit 0; typecheck base 53, head 53, owned 0; doctor exit 0
+dispositions: none
+handoff: TD-R302 Red fix pending; all other rows pass. The row must test the briefing switches (modeSwitch(i18n) in src/games/typing-duel/briefing.ts line 28, shape in this log) and keep the controls rows of TD-M04.
+END_MEASURE_AGENT_RESULT
