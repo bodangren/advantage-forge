@@ -18,3 +18,6 @@ dist-demo/
 # Python bytecode from the Blender skill scripts.
 __pycache__/
 *.pyc
+# Heavy run files: graph databases and Vite dependency caches stay local (PM 2026-12-07).
+measure/runs/**/*.db
+measure/runs/**/vite-cache/
