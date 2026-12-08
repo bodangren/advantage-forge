@@ -68,7 +68,12 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - Evidence: round 1 of Green (before the Red round 2 loop fix) ended at `Tests  7 failed | 23 passed (30)` on the old loops. The Red round 2 commit 8557c904 changed only the six loop lines. The full `GREEN_TEST_COMMAND` after the fix: exit=0, `Test Files  4 passed (4)`, `Tests  30 passed (30)` (the bot file passes because qc/bot.ts from task 2 is in place).
   - Evidence: test freeze: sha256sum of the five test files equals the plan values of the Red task (round 2). `git diff --name-only 8557c904..HEAD -- tests/games/typing-duel` prints nothing.
   - Evidence: section 23 scans: scan 1, scan 2, and scan 3 print nothing. `outside_paths=0`.
-- [~] Task (Green): Implement `src/games/typing-duel/qc/bot.ts` (`nextCommand`); run the tests of the implemented files green and `pnpm typecheck` green.
+- [x] Task (Green): Implement `src/games/typing-duel/qc/bot.ts` (`nextCommand`); run the tests of the implemented files green and `pnpm typecheck` green. Commit 1ce4b3b.
+  - Evidence: `GREEN_TEST_COMMAND` (`HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'`): exit=0. `Test Files  4 passed (4)`. `Tests  30 passed (30)`. N equals the N of the Red log (30). The line has no failed, skipped, or todo word.
+  - Evidence: `TYPECHECK_COMMAND` (`node node_modules/typescript/bin/tsc --noEmit --pretty false` through heavy-run): exit=2 (pre-existing errors in assets/ and other tests). `total_ts_errors=53`. `owned_ts_errors=0`. No `NEW_ERROR` line: the comparison used the total count (53, equal to the Red baseline) because no per-file baseline log exists. No typing-duel file appears in the error list.
+  - Evidence: test freeze: the five test file SHA-256 values equal the Red round 2 values in this plan. `git diff --name-only 8557c904..HEAD -- tests/games/typing-duel` prints nothing. `outside_paths=0`.
+  - Evidence: `./measure/generate.sh` exit=0. `node measure/tools/generate.mjs --check` exit=0. `./measure/doctor.sh --structural-only` exit=0. `grep -n typing-duel measure/generated/routes.md` reads `no cartridge entrypoint; not registered by the host`.
+  - Evidence: bot commit 1ce4b3b9 (`qc/bot.ts`). Core commits 41f26491 and d5e3a9a3. Green log `measure/runs/game_typing_duel_20261009/jr-green-p2-r2-351a59a0.log`.
 
 ## Phase 3: Views, manifest, and registry, Red then Green
 

@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: complete
+phase_base_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+red_freeze_sha: 8557c90452a45d73d62a794eb52c06e6535d5db0
+role_base_sha: 2e0fb33f2efb7e56e58f85abce55c643f1c60151
+round: 2 (after the Red round 2 loop fix 8557c904)
+resulting_head: the commit that adds this log; its parent is 351a59a0
+commits:
+  - 41f26491 feat(typing-duel): add the pure rules core, input module, and evidence
+  - 1ce4b3b9 feat(typing-duel): add the QC bot nextCommand
+  - d5e3a9a3 refactor(typing-duel): move TUNING to types.ts so content and sim import no cycle
+  - 351a59a0 docs(measure): close the Typing Duel Phase 2 core Green task and open the bot task
+  - (final) docs(measure): close the Typing Duel Phase 2 bot Green task (plan, status fact, this log)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 0
+  summary: Test Files  4 passed (4); Tests  30 passed (30)
+  green_core_command: exit 0; Test Files  3 passed (3); Tests  27 passed (27)
+test_freeze:
+  sha256: all five test files equal the plan values (bot c07ea7d5..., helpers c523f527..., input 9cf91a7c..., replay 00ad9674..., rules 09252034...)
+  git_diff_name_only_8557c904_to_head_tests: no output
+typecheck:
+  command: TYPECHECK_COMMAND through heavy-run
+  exit: 2
+  total_ts_errors: 53 (equal to the Red baseline)
+  owned_ts_errors: 0
+  new_error: none; the comparison used the total count because no per-file baseline log exists
+scans:
+  section_23_scan_1: no line
+  section_23_scan_2: no line
+  section_23_scan_3: no line
+  outside_paths: 0
+measure_gates:
+  generate_sh: exit 0
+  generate_check: exit 0
+  doctor_structural_only: exit 0
+  routes_line: "- typing-duel: no cartridge entrypoint; not registered by the host."
+tasks:
+  green_task_1: "[x] Commit d5e3a9a"
+  green_task_2: "[x] Commit 1ce4b3b"
+  deferred: none
+new_files:
+  - src/games/typing-duel/core/types.ts
+  - src/games/typing-duel/core/content.ts
+  - src/games/typing-duel/core/input.ts
+  - src/games/typing-duel/core/sim.ts
+  - src/games/typing-duel/core/evidence.ts
+  - src/games/typing-duel/core/index.ts
+  - src/games/typing-duel/qc/bot.ts
+import_cycle: removed. TUNING now lives in core/types.ts and sim.ts re-exports it, so content.ts imports types.ts only. The spec Constants table names sim.ts as the place; the export from sim.ts and from the core index keeps that public place. The tests passed again after the move (30 passed).
+open_defaults: a `letter` payload outside a to z gives `rejected`; an astral key and an empty key give `ignore` (section 27 questions stay open).
+handoff: Phase 2 Green tasks are closed. The next steps are the reviews of Phase 2 (security, UX and API, adversarial) and NEIGHBOR_COMMAND at the closeout (section 24). Phase 3 starts with its Red task.
+dispositions: none
+END_MEASURE_AGENT_RESULT
