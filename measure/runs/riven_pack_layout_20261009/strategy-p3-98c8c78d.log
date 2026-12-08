@@ -1,0 +1,103 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: provisional
+track: riven_pack_layout_20261009
+phase: P3 "Phase 3: Verify and close"
+role_base_sha: 98c8c78d549f64ef2e6d9c3d18a13913da2a075d
+note: provisional block written after the Phase 2 record commit (8b56028c) and before the strategy commit. The final block follows at the end of this file.
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: riven_pack_layout_20261009
+phase: P3 "Phase 3: Verify and close"
+role_base_sha: 98c8c78d549f64ef2e6d9c3d18a13913da2a075d
+head_sha: a39479c5272f40f47dcf0c3544ae2313bbf84558
+phase_base_sha_capture: right after commit a39479c5 (the strategy commit) and before the executor edits any file outside measure/ (the first such edit is PG-0, or the T1 render that rewrites out/rogue/). The value is `git log -1 --format=%H -- measure/tracks/riven_pack_layout_20261009/test-strategy.md` (a39479c5 now). The later log commit of this role does not touch that file, so the value stays a39479c5. Then `git merge-base --is-ancestor <sha> HEAD` must exit 0 (measured: exit 0 at a39479c5).
+commits:
+  - 8b56028c docs(measure): record riven pack Phase 2 adversarial result and phase acceptance (Task 3: adversarial-59734669 and phase-acceptance-p2-98c8c78d, json and log; review-a, review-b, review-c of 59734669 were tracked already)
+  - a39479c5 docs(measure): refresh riven pack Phase 3 test strategy, add the Nit, debt, and checkpoint plan lines (test-strategy.md, plan.md, and the regenerated measure/generated/status.md)
+  - the final log commit (this file) follows; it touches no other path
+files:
+  - measure/tracks/riven_pack_layout_20261009/test-strategy.md (revision 3 rewritten; sections 1 to 19 keep their numbers; section 20 is the Phase 2 record; sections 21 to 25 are new)
+  - measure/tracks/riven_pack_layout_20261009/plan.md (see plan_changes)
+  - measure/generated/status.md (regenerated; it also carries the Typing Duel task count 7/18 that another session changed)
+  - measure/runs/riven_pack_layout_20261009/strategy-p3-98c8c78d.log (this log)
+plan_changes:
+  - (a) `## Phase 2: Implement [checkpoint: 98c8c78d]`
+  - (b) one new task line before the status task: the documentation Nits (review-c F14, F15, F16, F17, F18, F20; F19 named as closed in round 5; the FORGE_DEBUG stdout exception from the phase acceptance finding 3)
+  - (c) one new task line: Review B F11 as debt (extend TD-83; no new row)
+  - (d) two indented `Evidence:` lines under the existing Phase 3 note (the existing note line is unchanged): the untracked assets/_flat-render-r2c-2505691.ts is not a Riven defect (owner: the render-options test track); the three owned type errors of tests/pack-adversarial.test.ts (an addition beyond the brief, because the typecheck rule fails on them)
+  - guard fallback: the guard blocked one shell command outside measure/ and named the Typing Duel track, so the first Phase 3 task line is `[~]` now and stays `[~]`
+  - no other plan line changed
+phase_3_gate_commands:
+  RUN prefix: env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp FORGE_SLOTS=0
+  PROJECT_TESTS (Phase 3): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts'"  (expected exit 0; rule: owned_failures=0 and a named owner per excluded foreign group; excluded_files=25 on 2026-12-08)
+  TARGET: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts tests/pack-adversarial.test.ts; v=$?; node --test measure/tests/measure-tools.node.mjs; n=$?; echo "vitest_exit=$v measure_exit=$n"; [ "$v" -eq 0 ] && [ "$n" -eq 0 ]'  (expected: vitest_exit=0 measure_exit=0, Test Files 2 passed (2), Tests 86 passed (86), node tests 16 pass 16 fail 0 skipped 0 todo 0; measured by this role on 2026-12-08)
+  TSC_RUN: node node_modules/typescript/bin/tsc --noEmit --pretty false through heavy-run, tags before and after PG-0; rule tsc_owned_errors=0 and tsc_new_lines=0; measured now tsc_errors=56, 53 foreign (TD-35), 3 owned in tests/pack-adversarial.test.ts (lines 199 and 284)
+  PROJECT_LINT: ./measure/doctor.sh --structural-only
+  PROJECT_CHECKS: node measure/tools/generate.mjs --check
+  RC-1 (T1): ./forge render rogue --fast, then node scripts/part-check.mjs compare rogue; expected rc1_pass=1 and rc1_meshes=17/17 (the verdict PASS ignores a moved mesh, so the meshes line is read)
+  TM-01 to TM-08, PACK-E10, PACK-E12, CHK-1, ISO-1 (T3): section 23 runbook on a temp copy with the real .git for reads and a temp index; the real tree stays untouched
+  other checks (T4 to T9): RT-1, LK-1, LK-2, NIT-1 to NIT-8, TD-1, DOC-10 to DOC-12, DOC-01 to DOC-07, DOC-09, P3-FROZEN, CL-1 (sections 22 and 24)
+gates_summary:
+  P3 red: none (no new test row; no Red role; no Green role for production code)
+  P3 green: per task labeled lines (section 22)
+  P3 closeout: generate.sh then PROJECT_LINT, PROJECT_CHECKS, and the full doctor exit 0; P3-FROZEN frozen_changed=0; DOC-01 to DOC-07 and DOC-09 clean; reviews.json restored; the [b] line open; the status text "stage 1 done" written last (T8) and the tracks.md line changed in T9 only
+review_applicability:
+  correctness review (Review A): yes
+  security review: yes, limited (the [b] line and Google Task body, isolation of the T3 runs, the F11 debt text, P3-FROZEN)
+  UX and API review (Review C): yes, limited (Nit text against code strings, the FORGE_DEBUG exception, the AGENTS.md loop lines)
+  adversarial testing: no (Phase 2 evidence limit restated at closeout)
+  browser review: no
+risk:
+  P3: medium
+f11_choice: debt, not a code fix. Extend row TD-83 in measure/tech-debt.md (the file has 50 lines, the maximum, so no new row). Reasons: (1) no call reaches the output root: the four rmGuarded calls in src/cli/forge.ts join a name below the root (textures, views, a clip folder, a frame file) and a clip name must exist in the asset (the CLI checks --clip against the asset clips); (2) the shared guard is accepted Phase 2 code, so a change reopens Review A and Review B after the gate; (3) a test cannot show the wiring live because no path reaches the root. Exit condition: a strict-child option on assertContainedPath, used by rmGuarded, with a row in tests/pack-adversarial.test.ts.
+measured_by_this_role (2026-12-08, tree at 98c8c78d plus later foreign commits):
+  - TARGET through heavy-run: vitest_exit=0 measure_exit=0; Test Files 2 passed (2); Tests 86 passed (86); node tests 16, pass 16, fail 0, skipped 0, todo 0
+  - tsc --noEmit --pretty false through heavy-run: tsc_exit=2, 56 errors in 16 files; diff against the Phase 2 end file shows only 3 new lines, all in tests/pack-adversarial.test.ts
+  - tool and manual cases on a temp copy (real .git for reads, temp index): TM-01 compare exit 0 PASS with meshes 1 of 1, TM-01 control (colour change) exit 1 with 10 images OVER; TM-02 SAME, no tmp-mesh file; TM-03 forge all exit 0 and the review card written; TM-04 entry written and docs/character-reviews.json hash equal; TM-05 overall 6 and no lock; TM-06 staged packs/riven-lands/reviews.json only in the temp index and the real index empty; TM-07 pack-smoke in the page with the entry and absent without it; TM-08 pack-smoke in out/preview/data.js of the copy; PACK-E10 stale file removed; PACK-E12 watching line, one changed line, exit 130, no leftover process; forge check exit 0; real tree after the run: empty index, equal hash, clean packs/
+  - rogue pre-flight on a temp copy with the Phase 2 baseline: meshes 17 of 17 identical, images 0.000%, result PASS, exit 0; no foreign engine change since d7a708f6
+  - DOC-01 to DOC-08 and DOC-09 on the present document: no MISSING or FAIL line, order_ok=1, tree_parts_lines=3, doc_missing_paths=0
+  - NIT checks today: old texts present (nit15_old_doc=1, nit16_old_doc=1, nit17_old_doc=1), new anchors absent, nit20_code_a=4, nit14_code=1, dbg_doc=0
+  - TD-1, DOC-10 to DOC-12, RT-1, LK-1, LK-2, frozen checks ran on today's state with the expected today values (td83_f11=0, doc10_status=0, doc12_pack=0, rename_t3_open=1, link_target=advantage-forge, link_pm_files=6, b_placeholder=1, adv_tests=25)
+  - ./measure/generate.sh exit 0; ./measure/doctor.sh --structural-only exit 0; node measure/tools/generate.mjs --check exit 0 (the working inventory includes the foreign fixture, so the check passes in the working tree)
+  - the full ./measure/doctor.sh exits 1 after the status commit with the one error "committed generated facts differ from the working tree": the untracked assets/_flat-render-r2c-2505691.ts dirties measure/generated/asset-inventory.json (11 diff lines, 2 mention _flat-render). This is the only cause; the boundary check of the doctor passes (4 tests). This role did not commit the inventory.
+  - the role made no src/ edit, no test edit, no push, and no write in the real tree outside measure/ (the real-tree runs were ./forge check, list, pack-paths style reads and one preset-colour test run); every temp copy was removed
+findings_for_the_orchestrator:
+  - typecheck: tests/pack-adversarial.test.ts (commit 7586cc38, added after the Phase 2 typecheck) has 3 noUncheckedIndexedAccess errors, so tsc_owned_errors=0 fails. Strategy step PG-0 fixes them with types only before the gates. The plan holds an Evidence line.
+  - part-check: the verdict PASS ignores a moved mesh (a note) and compares only images present in the baseline. The first TM-01 control (a bigger box) passed because a uniform scale gives the same auto-fitted sprite. The strategy uses a colour change (45 to 56 percent changed) and reads the meshes line.
+  - the Magic Defense view group is 24 files now (17 in round 2); the exclusion rule records the count instead of fixing it.
+  - guard warnings: the guard lists three Phase 1 [x] task lines (docs/pack-layout.md, tests/pack.test.ts, measure-tools tests) as having no commit SHA at the line end. They carry SHAs inside the text. This role changed none of them (brief).
+  - the evidence limit of the Phase 2 mutation table (acceptance finding 2) is restated in section 20 and in the exit conditions; no new run.
+anti_patterns:
+  A2: not applicable
+  A3: labeled integers for every record (section 22)
+  A4: TM-01 control that fails, PACK-E10 stale file before and after, TM-07 control without the entry, RC-1 reads the meshes line, NIT old text present today and gone after
+  A5: plan quotes commands, exits, labels; the _flat-render fixture is named
+  A6: status text last (T8), tracks.md in T9 only, the [b] line stays open
+  A7: grep -F on unwrapped text, exact strings, section-scoped text
+  A9: no row reads a measure/tracks path; RT-1 names the one rename-track path
+  A10: generate.sh before doctor.sh; the fixture rule keeps a foreign file out of the committed inventory
+  A11: NIT checks compare each quoted text with its source file; DOC-09; DOC-10 to DOC-12
+deviations:
+  - measure/anti-patterns.md does not exist in this repository; the strategy uses /home/daniebo/Desktop/measure/measure/anti-patterns.md (A1 and A8 retired).
+  - Strategy revision 3 rewrites the file: sections 1 to 19 keep their numbers; the Phase 2 check commands (F5, F6, MUT, SYM, INJ, IMP) moved out of the file and stay in git history at afa3691f; section 20 is the Phase 2 record.
+  - The T3 runbook runs the cases on a temp copy with a temp index instead of the real tree. The brief allowed temp copies or restore steps. The real-tree variant and its restore steps are in section 23.
+  - The plan note gained a second indented Evidence line (the typecheck finding) beyond the brief, because the typecheck rule fails without a fix step.
+  - The plan line for F11 states debt; the brief let this role choose.
+handoff: >
+  No blocking question. Defaults the orchestrator can reverse:
+  (1) PG-0: the T2 executor fixes the three type errors of tests/pack-adversarial.test.ts with type annotations only, before the gates, and records the new SHA-256.
+  (2) F11 is debt (TD-83 extended). If you prefer the code fix, it reopens Review A and Review B, and it needs a strict-child option on assertContainedPath plus a row in tests/pack-adversarial.test.ts.
+  (3) T3 runs on a temp copy with a temp index. TM-07 runs after TM-05 with the entry in place, and with a control without the entry.
+  (4) The full doctor and the clean inventory need the _flat-render fixture removed. Default: send the render-options test track a note before T9; do not commit the inventory while the file exists.
+  (5) The three Phase 1 [x] lines without a trailing SHA (guard warning): the orchestrator decides in T9.
+  (6) The Phase 2 mutation table was not rerun in full. Default: no sweep; restate the limit at closeout. A sweep of M-04 to M-16 and M-19 to M-22 on a temp copy is the optional close.
+  (7) The first Phase 3 task line is `[~]` (guard fallback). The executor starts there.
+  (8) Capture phase_base_sha right after a39479c5 and before any edit outside measure/. Do not push before the closeout.
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
