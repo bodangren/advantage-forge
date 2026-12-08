@@ -138,8 +138,10 @@ def main() -> None:
     ap.add_argument('--pack', default=None)
     a = ap.parse_args()
     out_dir, names = a.out_dir, a.names
-    OUT_ROOT = os.path.join(ROOT, pack_paths(a.pack)['outDir'])
-    PACK_FLAG = '' if a.pack is None else f' --pack {a.pack}'
+    paths = pack_paths(a.pack)
+    OUT_ROOT = os.path.join(ROOT, paths['outDir'])
+    # The hint names the pack of this run: the option, or the pack of FORGE_PACK, or nothing for the default.
+    PACK_FLAG = f' --pack {a.pack}' if a.pack is not None else ('' if paths['isDefault'] else f" --pack {paths['id']}")
     os.makedirs(out_dir, exist_ok=True)
     for n in names:
         name, _, clip = n.partition('=')

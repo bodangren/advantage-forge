@@ -1,5 +1,5 @@
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, rmSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative } from 'node:path';
 import { z } from 'zod';
 
 /**
@@ -14,16 +14,20 @@ export const DEFAULT_PACK_ID = 'chibi-quest';
 /** One pack id: lower-case letters, digits, and hyphens. It is one path segment, so it cannot walk. */
 export const PACK_ID_PATTERN = /^[a-z0-9-]+$/;
 
+/** The limits of the input: the longest pack id, and the largest pack.json file in bytes. */
+export const MAX_PACK_ID_LENGTH = 64;
+export const MAX_MANIFEST_BYTES = 64 * 1024;
+
 /** The folders that share the out/ namespace with a pack output folder. */
 export const RESERVED_PACK_IDS: ReadonlySet<string> = new Set(['packs', 'preview', 'review']);
 
 export const sourcePackManifestSchema = z
   .object({
-    id: z.string().regex(PACK_ID_PATTERN),
+    id: z.string().max(MAX_PACK_ID_LENGTH).regex(PACK_ID_PATTERN),
     audience: z.enum(['primary', 'secondary']),
     baseCharacter: z.string().min(1),
     fitContractPath: z.string().min(1),
-    spritePackId: z.string().regex(PACK_ID_PATTERN),
+    spritePackId: z.string().max(MAX_PACK_ID_LENGTH).regex(PACK_ID_PATTERN),
   })
   .strict();
 
@@ -65,8 +69,12 @@ export function findRepoRoot(startDir: string): string {
 
 export const REPO_ROOT = findRepoRoot(import.meta.dirname);
 
-/** A pack id is one safe path segment and not a reserved out/ folder name. */
+/** A pack id is one safe path segment, at most 64 characters, and not a reserved out/ folder name. */
 export function checkPackId(id: string): void {
+  if (id.length > MAX_PACK_ID_LENGTH)
+    throw new Error(
+      `Invalid source pack id '${id.slice(0, MAX_PACK_ID_LENGTH)}...': use at most ${MAX_PACK_ID_LENGTH} characters.`,
+    );
   if (!PACK_ID_PATTERN.test(id))
     throw new Error(`Invalid source pack id '${id}': use lower-case letters, digits, and hyphens only.`);
   if (RESERVED_PACK_IDS.has(id))
@@ -99,22 +107,65 @@ export function listKnownPackIds(rootDir: string = REPO_ROOT): string[] {
 
 /** One line of text: the message of a manifest error never holds a line break or a double period. */
 function oneLine(text: string): string {
-  return text.replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
+  return text
+    .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\.+$/, '');
 }
 
+/** The longest detail text of a manifest error, in characters. */
+const MAX_DETAIL_LENGTH = 200;
+
 function manifestError(id: string, message: string): Error {
-  return new Error(`Invalid pack.json at packs/${id}/pack.json: ${oneLine(message)}.`);
+  const detail = oneLine(message);
+  const bounded =
+    detail.length > MAX_DETAIL_LENGTH ? `${oneLine(detail.slice(0, MAX_DETAIL_LENGTH))}...` : detail;
+  return new Error(`Invalid pack.json at packs/${id}/pack.json: ${bounded}.`);
+}
+
+const MANIFEST_KEYS: ReadonlySet<string> = new Set(Object.keys(sourcePackManifestSchema.shape));
+
+/**
+ * One fixed sentence for each schema issue. The text names a key of the schema only: it never holds a
+ * key name or a value of the manifest file, so a manifest that links to another file prints nothing of it.
+ */
+function issueText(issue: z.core.$ZodIssue): string {
+  const key =
+    typeof issue.path[0] === 'string' && MANIFEST_KEYS.has(issue.path[0]) ? issue.path[0] : 'manifest';
+  switch (issue.code) {
+    case 'unrecognized_keys':
+      return `the file holds ${issue.keys.length} key(s) that the schema does not name`;
+    case 'invalid_type':
+      return `${key} is missing or has the wrong type`;
+    case 'invalid_value':
+      return `${key} is not an allowed value`;
+    case 'too_small':
+      return `${key} must not be empty`;
+    case 'too_big':
+      return `${key} is too long`;
+    case 'invalid_format':
+      return `${key} has the wrong format`;
+    default:
+      return `${key} is not valid`;
+  }
 }
 
 /**
- * Read and check the manifest of a non-default pack. The JSON syntax message is not echoed: a
- * manifest that links to another file would print the first bytes of that file.
+ * Read and check the manifest of a non-default pack. The file must be a regular file of at most
+ * 64 KiB. The text of an error holds no content of the file: a manifest that links to another file
+ * would otherwise print the first bytes of that file.
  */
 function readManifest(id: string, manifestFile: string): SourcePackManifest {
   let text: string;
   try {
+    const st = statSync(manifestFile);
+    if (!st.isFile()) throw manifestError(id, 'the file is not a regular file');
+    if (st.size > MAX_MANIFEST_BYTES)
+      throw manifestError(id, `the file is larger than ${MAX_MANIFEST_BYTES} bytes`);
     text = readFileSync(manifestFile, 'utf8');
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith('Invalid pack.json')) throw error;
     throw manifestError(id, 'the file cannot be read');
   }
   let raw: unknown;
@@ -125,14 +176,27 @@ function readManifest(id: string, manifestFile: string): SourcePackManifest {
     throw manifestError(id, `the file is not valid JSON${at ? ` (line ${at[1]} column ${at[2]})` : ''}`);
   }
   const parsed = sourcePackManifestSchema.safeParse(raw);
-  if (!parsed.success)
-    throw manifestError(
-      id,
-      parsed.error.issues.map((i) => `${i.path.join('.') || 'manifest'}: ${i.message}`).join('; '),
-    );
+  if (!parsed.success) throw manifestError(id, parsed.error.issues.map(issueText).join('; '));
   if (parsed.data.id !== id)
     throw manifestError(id, `the manifest id '${parsed.data.id}' differs from the folder id '${id}'`);
   return parsed.data;
+}
+
+/**
+ * A link may not leave its folder. An existing entry must have a real path inside the real path of
+ * the folder; a link that points outside, or a link that points nowhere, is refused. A missing entry is
+ * fine: the loader reads an empty folder and a tool creates the file.
+ */
+function checkInside(id: string, folder: string, path: string, shown: string): void {
+  if (!lstatSync(path, { throwIfNoEntry: false })) return;
+  let inside = false;
+  try {
+    const from = relative(realpathSync(folder), realpathSync(path));
+    inside = from === '' || (!from.startsWith('..') && !isAbsolute(from));
+  } catch {
+    inside = false;
+  }
+  if (!inside) throw new Error(`Source pack '${id}' has a link that leaves its folder: ${shown}.`);
 }
 
 /**
@@ -148,7 +212,7 @@ export function resolveSourcePack(
   const id = typeof requestedId === 'string' ? requestedId : env.FORGE_PACK || DEFAULT_PACK_ID;
   checkPackId(id);
   if (id === DEFAULT_PACK_ID) {
-    return {
+    const pack: ResolvedSourcePack = {
       id,
       manifest: { ...DEFAULT_SOURCE_PACK },
       isDefault: true,
@@ -161,13 +225,21 @@ export function resolveSourcePack(
       avatarCatalogFile: join(rootDir, 'docs', 'avatar-catalog.tsv'),
       manifestFile: null,
     };
+    // The two files that a tool writes stay inside the repository.
+    checkInside(id, rootDir, pack.reviewsFile, 'docs/character-reviews.json');
+    checkInside(id, rootDir, pack.avatarCatalogFile, 'docs/avatar-catalog.tsv');
+    return pack;
   }
   const packDir = join(rootDir, 'packs', id);
   if (!isDirectory(packDir))
     throw new Error(`Unknown source pack '${id}'. Known packs: ${listKnownPackIds(rootDir).join(', ')}.`);
+  // The pack folder stays inside packs/, and each entry of the pack stays inside the pack folder.
+  checkInside(id, join(rootDir, 'packs'), packDir, `packs/${id}`);
   const manifestFile = join(packDir, 'pack.json');
   if (!existsSync(manifestFile))
     throw new Error(`Source pack '${id}' has no pack.json at packs/${id}/pack.json.`);
+  for (const entry of ['pack.json', 'assets', 'scenes', 'reviews.json', 'avatar-catalog.tsv'])
+    checkInside(id, packDir, join(packDir, entry), `packs/${id}/${entry}`);
   return {
     id,
     manifest: readManifest(id, manifestFile),
@@ -189,13 +261,19 @@ export function sourcePackOutDir(pack: ResolvedSourcePack, outName: string): str
 }
 
 /**
- * Remove the flat folder of this run before the views are written. Only the known folder of this
- * asset under the repo's out/ is removed: its real path must sit directly under the real out/
- * root. A symlink is never followed and never removed.
+ * Remove the flat folder of this run before the views are written. Only a real folder named flat is
+ * removed, and only when it sits at <output root>/<asset>/flat with no link in the path: the output
+ * root, the asset folder, and the flat folder are each checked with lstat. Its real path must sit
+ * directly under the real output root. A symlink is never followed and never removed.
  */
 export function removeFlatFolder(flatDir: string, outRoot: string): void {
   const st = lstatSync(flatDir, { throwIfNoEntry: false });
-  if (!st || st.isSymbolicLink()) return;
+  if (!st || st.isSymbolicLink() || !st.isDirectory() || basename(flatDir) !== 'flat') return;
+  // The output root and the asset folder are real folders: a link in either one ends the run.
+  for (const folder of [outRoot, dirname(flatDir)]) {
+    const link = lstatSync(folder, { throwIfNoEntry: false });
+    if (!link || link.isSymbolicLink() || !link.isDirectory()) return;
+  }
   let parent: string;
   try {
     parent = realpathSync(dirname(flatDir));

@@ -6,7 +6,9 @@
 //
 //   node scripts/mesh-same.mjs <name> [--rev <git rev>] [--part assets/parts/<part>.ts]... [--pack <id>]
 //
-// Prints SAME or DIFF with the differences; exit 0 on SAME, 1 on DIFF, 2 on a build error.
+// Prints SAME or DIFF with the differences. Exit 0 means SAME. Exit 1 means DIFF, or a failure of
+// `./forge pack-paths` (the pack error text is printed). Exit 2 means a usage error, a source that
+// cannot be read, a path that is a link, or a build error.
 // out/<name>/ is never touched; the temporary sources and outputs are removed. Without --part only
 // assets/<name>.ts is compared: both builds import the working copies of any parts. Each --part
 // makes the committed build import the committed copy of that part, so an edit of a kind factory
@@ -17,20 +19,46 @@
 // paths come from `./forge pack-paths`; FORGE_PACK reaches the resolver through the environment.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { lstatSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, isAbsolute, join, relative, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 
 const root = resolve(import.meta.dirname, '..');
-const name = process.argv[2];
-const revAt = process.argv.indexOf('--rev');
-const rev = revAt > 0 ? process.argv[revAt + 1] : 'HEAD';
-const packAt = process.argv.indexOf('--pack');
-const packId = packAt > 0 ? process.argv[packAt + 1] : undefined;
-if (!name || name.startsWith('-') || (packAt > 0 && packId === undefined)) {
-  console.error('usage: node scripts/mesh-same.mjs <name> [--rev <git rev>] [--part <path>]... [--pack <id>]');
+
+const USAGE = 'usage: node scripts/mesh-same.mjs <name> [--rev <git rev>] [--part <path>]... [--pack <id>]';
+/** A failure with an exit code of 2: a usage error, a read error, or a build error. */
+const fail = (message) => Object.assign(new Error(message), { exitCode: 2 });
+
+let args;
+try {
+  args = parseArgs({
+    allowPositionals: true,
+    options: { rev: { type: 'string' }, part: { type: 'string', multiple: true }, pack: { type: 'string' } },
+  });
+} catch {
+  console.error(USAGE);
   process.exit(2);
 }
-const parts = process.argv.flatMap((a, i) => (a === '--part' ? [process.argv[i + 1]] : []));
+const name = args.positionals[0];
+const rev = args.values.rev ?? 'HEAD';
+const parts = args.values.part ?? [];
+// A revision that starts with a hyphen would reach git as an option.
+if (!name || args.positionals.length > 1 || rev.startsWith('-')) {
+  console.error(USAGE);
+  process.exit(2);
+}
+
+/**
+ * An asset name is one file name: the rule of checkAssetName in src/pipeline.ts. The name reaches a
+ * path, a copy, and a delete, so a name that walks out of the assets folder is refused first.
+ */
+function checkAssetName(value) {
+  if (value.trim() === '') return 'An asset name is required.';
+  if (isAbsolute(value)) return `Invalid asset name '${value}': an asset name is not an absolute path.`;
+  if (value.includes('/') || value.includes('\\')) return `Invalid asset name '${value}': an asset name has no path separator.`;
+  if (value === '.' || value === '..') return `Invalid asset name '${value}': an asset name has no dot-dot segment.`;
+  return null;
+}
 
 /** The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given. */
 function packPaths(id) {
@@ -47,17 +75,34 @@ function packPaths(id) {
   process.exit(1);
 }
 
+/** A path of the pack stays inside the repository and holds no link: every part is checked with lstat. */
+function checkFolder(path) {
+  const from = relative(root, join(root, path));
+  if (from === '' || from.startsWith('..') || isAbsolute(from)) throw fail(`mesh-same: the path ${path} is outside the repository`);
+  let at = root;
+  for (const segment of from.split('/')) {
+    at = join(at, segment);
+    if (lstatSync(at, { throwIfNoEntry: false })?.isSymbolicLink())
+      throw fail(`mesh-same: ${relative(root, at)} is a link, and the tool writes below it`);
+  }
+}
+
+const packId = args.values.pack;
 const pack = packPaths(packId);
+const nameProblem = checkAssetName(name);
+if (nameProblem) {
+  console.error(`mesh-same: ${nameProblem}`);
+  process.exit(2);
+}
 const packArgs = packId === undefined ? [] : ['--pack', packId];
 for (const part of parts) {
-  if (!part?.startsWith(`${pack.partsDir}/`) || part.split('/').includes('..')) {
-    console.error(`mesh-same: a --part path must sit under ${pack.partsDir}/ (the parts folder of the pack), not ${part}`);
+  const base = basename(part, '.ts');
+  if (!part.startsWith(`${pack.partsDir}/`) || part.split('/').includes('..') || !part.endsWith('.ts') || checkAssetName(base)) {
+    console.error(`mesh-same: a --part path must be a .ts file under ${pack.partsDir}/ (the parts folder of the pack), not ${part}`);
     process.exit(2);
   }
 }
 const sourcePath = `${pack.assetsDir}/${name}.ts`;
-const committed = execFileSync('git', ['show', `${rev}:${sourcePath}`], { cwd: root, encoding: 'utf8' });
-const working = readFileSync(join(root, sourcePath), 'utf8');
 
 /** The BIN chunk of a GLB: geometry and vertex colors, without the JSON names. */
 function binChunk(glb) {
@@ -74,51 +119,72 @@ function binChunk(glb) {
 function build(code, tag) {
   const tmp = `tmp-mesh-${tag}-${name}`;
   const file = join(root, pack.assetsDir, `${tmp}.ts`);
+  const outFolder = join(root, pack.outDir, tmp);
   const renamed = code.replace(`name: '${name}'`, `name: '${tmp}'`);
-  if (renamed === code) {
-    console.error(`mesh-same: no "name: '${name}'" in the ${tag === 'a' ? rev : 'working'} source`);
-    process.exit(2);
-  }
+  if (renamed === code) throw fail(`mesh-same: no "name: '${name}'" in the ${tag === 'a' ? rev : 'working'} source`);
+  if (lstatSync(outFolder, { throwIfNoEntry: false })?.isSymbolicLink())
+    throw fail(`mesh-same: ${relative(root, outFolder)} is a link, and the tool removes it`);
   // The committed build imports the committed parts under temporary names.
   const partFiles = [];
   let source = renamed;
-  if (tag === 'a')
-    for (const part of parts) {
-      const base = basename(part, '.ts');
-      const partTmp = `tmp-mesh-a-${base}`;
-      const swapped = source.replaceAll(`./parts/${base}.js`, `./parts/${partTmp}.js`);
-      if (swapped === source) {
-        console.error(`mesh-same: ${sourcePath} does not import ./parts/${base}.js`);
-        process.exit(2);
-      }
-      source = swapped;
-      const partFile = join(root, pack.partsDir, `${partTmp}.ts`);
-      writeFileSync(partFile, execFileSync('git', ['show', `${rev}:${part}`], { cwd: root, encoding: 'utf8' }));
-      partFiles.push(partFile);
-    }
-  writeFileSync(file, source);
   try {
+    if (tag === 'a')
+      for (const part of parts) {
+        const base = basename(part, '.ts');
+        const partTmp = `tmp-mesh-a-${base}`;
+        const swapped = source.replaceAll(`./parts/${base}.js`, `./parts/${partTmp}.js`);
+        if (swapped === source) throw fail(`mesh-same: ${sourcePath} does not import ./parts/${base}.js`);
+        source = swapped;
+        const partFile = join(root, pack.partsDir, `${partTmp}.ts`);
+        let committedPart;
+        try {
+          committedPart = execFileSync('git', ['show', `${rev}:${part}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+        } catch {
+          throw fail(`mesh-same: cannot read ${part} at ${rev}`);
+        }
+        // The flag wx never writes through a link or over a file that is already there.
+        writeFileSync(partFile, committedPart, { flag: 'wx' });
+        partFiles.push(partFile);
+      }
+    writeFileSync(file, source, { flag: 'wx' });
     const run = spawnSync(join(root, 'forge'), ['build', tmp, '--fast', ...packArgs], {
       cwd: root,
       encoding: 'utf8',
       env: { ...process.env, FORGE_WORKERS: process.env.FORGE_WORKERS ?? '1' },
     });
-    if (run.status !== 0) {
-      console.error(`mesh-same: the ${tag === 'a' ? rev : 'working'} build failed\n${run.stdout}${run.stderr}`);
-      process.exit(2);
-    }
-    const stats = JSON.parse(readFileSync(join(root, pack.outDir, tmp, 'stats.json'), 'utf8'));
-    const bin = createHash('sha256').update(binChunk(readFileSync(join(root, pack.outDir, tmp, `${tmp}.glb`)))).digest('hex');
+    if (run.status !== 0) throw fail(`mesh-same: the ${tag === 'a' ? rev : 'working'} build failed\n${run.stdout}${run.stderr}`);
+    const stats = JSON.parse(readFileSync(join(outFolder, 'stats.json'), 'utf8'));
+    const bin = createHash('sha256').update(binChunk(readFileSync(join(outFolder, `${tmp}.glb`)))).digest('hex');
     return { stats, bin };
+  } catch (error) {
+    if (error.exitCode) throw error;
+    throw fail(`mesh-same: the ${tag === 'a' ? rev : 'working'} build left no readable output (${error.code ?? error.message})`);
   } finally {
     rmSync(file, { force: true });
     for (const f of partFiles) rmSync(f, { force: true });
-    rmSync(join(root, pack.outDir, tmp), { recursive: true, force: true });
+    rmSync(outFolder, { recursive: true, force: true });
   }
 }
 
-const a = build(committed, 'a');
-const b = build(working, 'b');
+let a;
+let b;
+try {
+  checkFolder(pack.assetsDir);
+  checkFolder(pack.partsDir);
+  let committed;
+  let working;
+  try {
+    committed = execFileSync('git', ['show', `${rev}:${sourcePath}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    working = readFileSync(join(root, sourcePath), 'utf8');
+  } catch {
+    throw fail(`mesh-same: cannot read ${sourcePath} at ${rev} or in the working copy`);
+  }
+  a = build(committed, 'a');
+  b = build(working, 'b');
+} catch (error) {
+  console.error(error.message);
+  process.exit(error.exitCode ?? 2);
+}
 const diffs = [];
 for (const k of ['min', 'max'])
   a.stats.bounds[k].forEach((v, i) => {

@@ -87,7 +87,7 @@ animation options
   --views three-quarter,side   rows of the review strip
 
 common
-  --pack id            source pack: chibi-quest (default), or packs/<id>/ (FORGE_PACK sets it too)
+  --pack id            source pack: chibi-quest (default), or packs/<id>/ with outputs in out/<id>/<asset>/
   --preset name|all    a color preset of the asset (its presets): render.<name>.png, or
                        sprites/presets/<name>/ (forge all bakes every preset's sprites);
                        render --preset all writes the default and every preset in one build
@@ -196,7 +196,8 @@ async function main(): Promise<void> {
     return;
   }
   if (command === 'pack-paths') {
-    if (name) throw new Error('pack-paths takes no asset name.');
+    // The count of the positionals decides: an empty string is still an extra positional.
+    if (positionals.length > 1) throw new Error('pack-paths takes no asset name.');
     console.log(JSON.stringify(packPaths(pack), null, 2));
     return;
   }
@@ -228,8 +229,9 @@ async function main(): Promise<void> {
     ...(values.tucked ? ['tucked'] : []),
     ...(values.reduced ? ['reduced'] : []),
   ].join('+');
-  // A linked output folder is never written through: the check runs before the build.
-  if (values.flat) checkOutputFolder(sourcePackOutDir(pack, outName));
+  // A linked output folder is never written through: the check runs before the build. A pack other
+  // than the default pack always runs it; the default pack runs it for the flat pass, as before.
+  if (values.flat || !pack.isDefault) checkOutputFolder(pack, sourcePackOutDir(pack, outName));
 
   const server = await createServer({
     root: ROOT,
@@ -815,12 +817,15 @@ function checkViewNames(names: readonly string[], allowEmpty: boolean): void {
 
 /**
  * A linked output folder is never written through. The check runs before the build, and it never
- * follows a link.
+ * follows a link. Every folder from the output root down is checked with lstat: the output root of
+ * the pack, the folder of the asset run, and its flat folder. A link, or a file in the place of a
+ * folder, ends the run with one error line.
  */
-function checkOutputFolder(out: string): void {
-  for (const path of [out, join(out, 'flat')]) {
+function checkOutputFolder(pack: ResolvedSourcePack, out: string): void {
+  for (const path of new Set([pack.outDir, out, join(out, 'flat')])) {
     const st = lstatSync(path, { throwIfNoEntry: false });
     if (st?.isSymbolicLink()) throw new Error(`output folder is a link: ${rel(path)}`);
+    if (st && !st.isDirectory()) throw new Error(`output path is not a folder: ${rel(path)}`);
   }
 }
 

@@ -15,6 +15,11 @@
 // Environment comes from the mockup folder that holds <name>-mock.jpg (bench/overnight/refs/*,
 // docs/*-mockups), then from the catalog id in the asset source. Build status and review scores
 // come from bench/sonnet/state.tsv and docs/character-reviews.json when present.
+//
+// The mockup folders, bench/sonnet/state.tsv, and the fallback scores belong to the default pack
+// (Chibi Quest). A pack other than the default reads only its own data: packs/<id>/mockups/ and
+// packs/<id>/reviews.json. An asset of that pack with the name of a default asset shows no data of
+// the default pack.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,7 +57,7 @@ const ASSETS_DIR = path.join(ROOT, PACK.assetsDir);
 const OUT_DIR = path.join(ROOT, PACK.outDir);
 const PAGE_DIR = path.join(ROOT, 'out', 'preview');
 
-const ENV_DIRS = [
+const DEFAULT_ENV_DIRS = [
   ['bench/overnight/refs/p1-forest', 'Forest'],
   ['bench/overnight/refs/p1-village', 'Village'],
   ['bench/overnight/refs/p1-dungeon', 'Dungeon'],
@@ -67,6 +72,8 @@ const ENV_DIRS = [
   ['docs/item-mockups', 'Items'],
   ['docs/prop-mockups', 'Props'],
 ];
+// The mockup folders of the selected pack.
+const ENV_DIRS = PACK.isDefault ? DEFAULT_ENV_DIRS : [[`packs/${PACK.id}/mockups`, 'Mockups']];
 const CATALOG_ENV = {
   'characters/heroes': 'Heroes',
   'characters/enemies': 'Enemies',
@@ -152,7 +159,8 @@ function sonnetState() {
 
 function collect() {
   const mocks = mockupIndex();
-  const state = sonnetState();
+  // The legacy production state of bench/sonnet/state.tsv is a record of the default pack only.
+  const state = PACK.isDefault ? sonnetState() : new Map();
   const reviews = readJson(path.join(ROOT, PACK.reviewsFile), {});
   const assets = [];
   for (const name of stat(OUT_DIR) ? fs.readdirSync(OUT_DIR) : []) {

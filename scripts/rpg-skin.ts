@@ -64,6 +64,12 @@ if (process.argv.slice(2).some((arg) => arg === '--pack' || arg.startsWith('--pa
   console.error('scripts/rpg-skin.ts: --pack is not supported in stage 1');
   process.exit(2);
 }
+// FORGE_PACK reaches every Forge child process of this tool, so a pack other than the default pack
+// is refused too: the tool builds the default pack only.
+if (process.env.FORGE_PACK && process.env.FORGE_PACK !== 'chibi-quest') {
+  console.error('scripts/rpg-skin.ts: FORGE_PACK other than chibi-quest is not supported in stage 1');
+  process.exit(2);
+}
 
 type View = 'front' | 'three-quarter';
 type Entry =

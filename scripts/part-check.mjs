@@ -19,8 +19,8 @@
 import { NodeIO } from '@gltf-transform/core';
 import sharp from 'sharp';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { dirname, isAbsolute, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -58,10 +58,47 @@ function packPaths(packId) {
   process.exit(1);
 }
 
+/**
+ * An asset name is one file name: the rule of checkAssetName in src/pipeline.ts. The name reaches a
+ * copy and a recursive delete, so a name that walks out of the output folder is refused first.
+ */
+function checkAssetName(value) {
+  if (value.trim() === '') return 'An asset name is required.';
+  if (isAbsolute(value)) return `Invalid asset name '${value}': an asset name is not an absolute path.`;
+  if (value.includes('/') || value.includes('\\')) return `Invalid asset name '${value}': an asset name has no path separator.`;
+  if (value === '.' || value === '..') return `Invalid asset name '${value}': an asset name has no dot-dot segment.`;
+  return null;
+}
+
+/** A folder below the repository root that the tool writes or deletes: no part of its path is a link. */
+function checkFolder(path) {
+  const from = relative(ROOT, path);
+  if (from === '' || from.startsWith('..') || isAbsolute(from)) {
+    console.error(`part-check: the path ${path} is outside the repository`);
+    process.exit(2);
+  }
+  let at = ROOT;
+  for (const segment of from.split('/')) {
+    at = join(at, segment);
+    if (lstatSync(at, { throwIfNoEntry: false })?.isSymbolicLink()) {
+      console.error(`part-check: ${relative(ROOT, at)} is a link, and the tool writes below it`);
+      process.exit(2);
+    }
+  }
+}
+
 const pack = packPaths(args.values.pack);
+const nameProblem = checkAssetName(name);
+if (nameProblem) {
+  console.error(`part-check: ${nameProblem}`);
+  process.exit(2);
+}
 const OUT = join(ROOT, pack.outDir, name);
 const BASE = pack.isDefault ? join(ROOT, 'out', '_part-baseline', name) : join(ROOT, 'out', '_part-baseline', pack.id, name);
-const PACK_FLAG = pack.isDefault ? '' : ` --pack ${pack.id}`;
+checkFolder(OUT);
+checkFolder(BASE);
+// The hint names the pack that this run uses: the option, or the pack of FORGE_PACK, or nothing for the default.
+const PACK_FLAG = args.values.pack !== undefined ? ` --pack ${args.values.pack}` : pack.isDefault ? '' : ` --pack ${pack.id}`;
 
 /** The files the check reads, relative to out/<name>/. */
 function files(dir) {
