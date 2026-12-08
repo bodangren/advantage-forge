@@ -1,0 +1,47 @@
+Green log, Phase 3, track game_typing_duel_20261009. Role: Green task 1 of 4. Result: blocked on one Red defect.
+
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 454cab701695648cc142a35b51d99c87ff426225
+role_base_sha: e8f94320efda6bedd4f55933294f809149a567dd
+implementation commit: af27e49b (manifest.ts, briefing.ts, strings.en.ts, index.ts, registry.ts, model-pack.ts)
+
+Task 1 gate result (heavy-run vitest on manifest.test.ts and the shared neighbor files):
+- TD-M04 and TD-M05 pass. The pack-bindings case passes in full. imports, i18n, budget, contracts, and challenge-games pass.
+- TD-M01 fails: the row asserts manifest.device toEqual({}) at manifest.test.ts line 60.
+- TD-M02 fails: the row calls loadScene, and view/scene.ts belongs to Green task 2.
+- TD-M03 fails: sub-row c needs the 2D bake of Green task 3 (expected, strategy section 40).
+- A scratch copy of manifest.test.ts with only the device line relaxed passed TD-M01, TD-M04, and TD-M05 (3 of 5). The scratch copy was deleted. No committed test changed.
+
+Red defect (TD-M01, line 60):
+- The spec Manifest table gives device {} as the INPUT value (the kit defaults).
+- The spec says validateCartridge3DManifest validates the object in manifest.ts, as Magic Defense does.
+- The validator parses device with deviceRequirementsSchema, which fills four defaults. The validated manifest holds minTextureSize 2048, minVertexTextureUnits 4, minIosVersion 15, and minWebViewChromeVersion 80.
+- No validated manifest can equal {}. tests/apk3d/contracts.test.ts line 323 expects DEVICE_REQUIREMENTS_DEFAULT for this reason.
+- Requested fix for Mid Red: change line 60 to expect(manifest.device).toEqual(DEVICE_REQUIREMENTS_DEFAULT), with the import from the contracts index.
+
+Strategy notes (not Red defects, for the plan record):
+- Section 40 says the only failing row after Green 1 is TD-M03(c). TD-M02 also fails until Green 2, because it loads view/scene.ts.
+- Section 40 says Green 2 leaves only TD-V04 failing. TD-D07, TD-D08, and TD-S01 also read view2d/game.ts through requireGameFile, so they fail until Green 3.
+- The final state is unaffected: all rows can pass after Green 3.
+
+Test freeze: the SHA-256 values of view-helpers.ts, manifest.test.ts, driver.test.ts, scene.test.ts, views.test.ts, pack-bindings.test.ts, audio-wiring.test.ts, and audio-wiring.adversarial.test.ts equal the plan values of the Red task. git diff --name-only 454cab70..HEAD on the test paths prints nothing.
+
+Plan state: task 1 stays [~]. No plan edit. No task closed.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+status: blocked
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 454cab701695648cc142a35b51d99c87ff426225
+role_base_sha: e8f94320efda6bedd4f55933294f809149a567dd
+resulting_head: af27e49b (the implementation commit; this log commit follows it)
+commits: af27e49b feat(typing-duel): manifest, briefing, English strings, index, registry entry, and model load
+tasks: Green task 1 stays [~]. No task is [x]. No task is [b].
+new_files: src/games/typing-duel/manifest.ts, briefing.ts, strings.en.ts, index.ts. Changed: src/host/registry.ts, src/apk3d/contracts/model-pack.ts.
+targeted_result: manifest.test.ts fails TD-M01 (Red defect), TD-M02 (needs Green 2 scene.ts), TD-M03 sub-row c (needs Green 3 bake). TD-M04, TD-M05, pack-bindings, imports, i18n, budget, contracts, and challenge-games pass.
+test_freeze: the eight SHA-256 values equal the plan; no test file changed after 454cab70.
+dispositions: none
+handoff: Request a Mid Red retry. TD-M01 line 60 of tests/games/typing-duel/manifest.test.ts asserts manifest.device toEqual({}). The validated manifest always holds the four kit defaults, so no correct implementation passes. Change the line to expect DEVICE_REQUIREMENTS_DEFAULT (import it from src/apk3d/contracts/index.js). The Red retry must keep the other rows and update the plan SHA-256 value of manifest.test.ts. After the retry, resume Green at task 1 from head af27e49b: the implementation is committed, and only the plan evidence and the task closure remain for task 1. Default if no answer comes: this fix. Also record in the plan: TD-M02 needs Green 2 and TD-D07, TD-D08, and TD-S01 need Green 3 (see the strategy notes above).
+END_MEASURE_AGENT_RESULT
