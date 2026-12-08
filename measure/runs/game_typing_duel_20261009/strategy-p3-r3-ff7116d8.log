@@ -1,0 +1,45 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_typing_duel_20261009
+phase: P3 "Phase 3: Views, manifest, and registry, Red then Green" (record fix before the Phase 3 reviews)
+role_base_sha: ff7116d89b8c7314271530fe43b0ba6643f48dd5
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28 (captured before the Red role; unchanged by this record fix)
+commits:
+  - cb986340 docs(measure): approve three Phase 3 bake and pack-version paths in the typing duel scan and record outside_paths=0 (track_id: game_typing_duel_20261009)
+  - 2b16b843 docs(measure): state that the captured Phase 3 base stays fixed after record fixes (track_id: game_typing_duel_20261009)
+  - 0d307d6c docs(measure): regenerate the status facts after the typing duel Phase 3 Green tasks (track_id: game_typing_duel_20261009)
+  - one follow-up commit holds this log (its SHA cannot stand inside this file)
+files:
+  - measure/tracks/game_typing_duel_20261009/test-strategy.md (section 41, the 2D pack row of section 38, and one sentence in section 46)
+  - measure/tracks/game_typing_duel_20261009/plan.md (one evidence line under the Green task 4 block; no marker changed)
+  - measure/generated/status.md (one row: the typing duel row, 12/18 to 14/18; no other track's row moved)
+  - measure/runs/game_typing_duel_20261009/strategy-p3-r3-ff7116d8.log (this log)
+approved_paths_in_section_41:
+  - demo/bake.ts: one typing-duel entry (the forest scene and its models), so the bake runs for the registered set. Commit 596ea98f
+  - scripts/apk2d-bake.ts: one typing-duel entry in the bake game list and in the elevation table. Commit 596ea98f
+  - src/apk3d/contracts/pack-versions.ts: the pack tool raised primary-chibi-2d from 1.5.1 to 1.6.0 for the added background file. Commit 596ea98f
+  - narrow like the Phase 2 rule: a loop line prints the commits of each path since the phase base; each path must show 596ea98f once and nothing else
+section_41_scan:
+  run_from_the_strategy_file: yes (the bash block of section 41, with the phase base 96c56247)
+  head_at_scan: ff7116d8
+  first_six_commands: no output
+  outside_paths: 0
+  approved_commit_lines: 3 (one for each path, each 596ea98f)
+  before_the_change: outside_paths=3 (exactly the three paths above)
+  plan_evidence_line: recorded under the Green task 4 block
+checks_run:
+  - ./measure/generate.sh exit 0; only the typing duel row of measure/generated/status.md changed
+  - full ./measure/doctor.sh through heavy-run: exit 0 ("Measure doctor found no structural errors"; the boundary check reused tests/apk3d/imports.test.ts: 1 file, 4 tests passed)
+  - node measure/tools/generate.mjs --check: exit 0 ("Measure facts are current (4 files)")
+  - git diff --check on the track paths: exit 0
+untracked_records: none for this track at the start and at the end
+not_verified:
+  - no test, no browser run, no compiler run in this role
+dispositions: none
+handoff: >
+  No blocking question. The scope list of section 41 holds the three accepted paths. The scan shows outside_paths=0.
+  The Phase 3 base stays 96c56247. New HEAD after the three commits: 0d307d6c (the log commit follows it).
+deviations:
+  - A third commit (2b16b843) added one sentence to section 46 so that the captured base stays fixed after record fixes.
+END_MEASURE_AGENT_RESULT
