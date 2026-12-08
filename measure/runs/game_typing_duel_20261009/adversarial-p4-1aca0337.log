@@ -1,0 +1,345 @@
+Provisional: tests pending. Phase base a8dfb727; role base and audited HEAD 1aca0337.
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed) 16ms
+   × P4-A2: a retained sound button cannot toggle the host after dispose 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > P4-A2: a retained sound button cannot toggle the host after dispose
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:106:22
+    104|   expect(root.querySelectorAll('[data-mute]')).toHaveLength(0);
+    105|   button.click();
+    106|   expect(toggleMute).toHaveBeenCalledTimes(1);
+       |                      ^
+    107|   expect(muted()).toBe(true);
+    108|   expect(button.getAttribute('aria-pressed')).toBe('false');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 184 passed (185)
+   Start at  05:02:05
+   Duration  10.61s (tests 82%, import 13%, transform 4%)
+
+    Isolate  14 workers spawned · ~77ms startup each (spawn + environment, per file)
+             at least ~999ms faster with isolate: false — reuses workers across files instead of one per file
+
+Mutation copy: /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+P4-A1 wrong label: exit=1, expected=1
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 10ms
+   × F1 (P4-A1): one click toggles sound once and the name stays Sound 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > F1 (P4-A1): one click toggles sound once and the name stays Sound
+AssertionError: expected 'Sound on' to be 'Sound' // Object.is equality
+
+Expected: "Sound"
+Received: "Sound on"
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:83:45
+     81| it('F1 (P4-A1): one click toggles sound once and the name stays Sound'…
+     82|   const { hud, button, toggleMute, muted } = mountSound();
+     83|   expect(button.getAttribute('aria-label')).toBe('Sound');
+       |                                             ^
+     84|   expect(button.getAttribute('aria-pressed')).toBe('true');
+     85|   for (const count of [1, 2, 3, 4, 5, 6]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:03:12
+   Duration  839ms (transform 84%, import 14%, tests 1%, worker 1%)
+
+
+
+P4-A1 inverted pressed state: exit=1, expected=1
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 10ms
+   × F1 (P4-A1): one click toggles sound once and the name stays Sound 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > F1 (P4-A1): one click toggles sound once and the name stays Sound
+AssertionError: expected 'true' to be 'false' // Object.is equality
+
+Expected: "false"
+Received: "true"
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:92:49
+     90|     expect(muted()).toBe(off);
+     91|     expect(button.getAttribute('aria-label')).toBe('Sound');
+     92|     expect(button.getAttribute('aria-pressed')).toBe(String(!off));
+       |                                                 ^
+     93|     expect(button.textContent).toBe(off ? '🔇' : '🔊');
+     94|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:03:13
+   Duration  273ms (import 50%, transform 43%, tests 5%, worker 2%)
+
+
+
+P4-A1 duplicate toggle: exit=1, expected=1
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 7ms
+   × F1 (P4-A1): one click toggles sound once and the name stays Sound 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > F1 (P4-A1): one click toggles sound once and the name stays Sound
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:89:24
+     87|     button.click();
+     88|     const off = count % 2 === 1;
+     89|     expect(toggleMute).toHaveBeenCalledTimes(count);
+       |                        ^
+     90|     expect(muted()).toBe(off);
+     91|     expect(button.getAttribute('aria-label')).toBe('Sound');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:03:14
+   Duration  287ms (transform 48%, import 47%, tests 4%, worker 2%)
+
+
+
+P4-A2 positive control: exit=0, expected=0
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 3 skipped (4)
+   Start at  05:03:14
+   Duration  268ms (import 51%, transform 44%, tests 3%, worker 2%)
+
+
+
+P4-A2 disposed guard removed: exit=1, expected=1
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 7ms
+   × P4-A2: a retained sound button cannot toggle the host after dispose 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > P4-A2: a retained sound button cannot toggle the host after dispose
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:106:22
+    104|   expect(root.querySelectorAll('[data-mute]')).toHaveLength(0);
+    105|   button.click();
+    106|   expect(toggleMute).toHaveBeenCalledTimes(1);
+       |                      ^
+    107|   expect(muted()).toBe(true);
+    108|   expect(button.getAttribute('aria-pressed')).toBe('false');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:03:15
+   Duration  268ms (import 50%, transform 44%, tests 4%, worker 2%)
+
+
+
+P4-A3 stale guard removed: exit=1, expected=1
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 35ms
+   × P4-A3: a retry on a stale reset tray counts nothing until it shows 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > P4-A3: a retry on a stale reset tray counts nothing until it shows
+AssertionError: expected { phase: 'playing', …(14) } to deeply equal { phase: 'playing', …(14) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+        "a",
+        "b",
+      ],
+      "itemId": "w-ab",
+      "kind": "word",
+-     "prefix": "",
++     "prefix": "a",
+      "tokenCount": 1,
+      "tokenIndex": 0,
+      "tokenText": "ab",
+      "tray": [
+        {
+@@ -35,30 +35,30 @@
+          "used": false,
+        },
+        {
+          "id": "t-4",
+          "letter": "a",
+-         "used": false,
++         "used": true,
+        },
+      ],
+    },
+-   "enemyDistance": 5,
++   "enemyDistance": 4,
+    "enemyKind": "skeleton",
+    "itemIndex": 0,
+    "items": [
+      {
+-       "attempts": 1,
++       "attempts": 2,
+        "correctFirstTry": false,
+        "id": "w-ab",
+        "kind": "word",
+        "label": "ab",
+        "solved": false,
+        "tokens": [
+          "ab",
+        ],
+        "translation": "first",
+-       "wrongAttempts": 1,
++       "wrongAttempts": 2,
+      },
+    ],
+    "maxCourage": 5,
+    "mode": "touch",
+    "phase": "playing",
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:134:23
+    132|     retries.push(player.dispatch({ type: 'tile', tileId: wrong.id }));
+    133|     retries.push(player.dispatch({ type: 'tile', tileId: right.id }));
+    134|     expect(sim.state).toEqual(before);
+       |                       ^
+    135|     expect(rec.names().filter((name) => name === 'showTray')).toHaveLe…
+    136|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:03:15
+   Duration  264ms (import 51%, transform 26%, tests 21%, worker 2%)
+
+
+
+P4-A3 guard never clears: exit=1, expected=1
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 32ms
+   × P4-A3: a retry on a stale reset tray counts nothing until it shows 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > P4-A3: a retry on a stale reset tray counts nothing until it shows
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:128:29
+    126|   try {
+    127|     await flushPlayer(0);
+    128|     expect(rec.beatsHeld()).toBe(1);
+       |                             ^
+    129|     expect(sim.state.items[0]?.wrongAttempts).toBe(1);
+    130|     const before = structuredClone(sim.state);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:03:16
+   Duration  254ms (import 53%, transform 25%, tests 20%, worker 2%)
+
+
+
+P4-A4 fallback letter dropped: exit=1, expected=1
+
+ RUN  v5.1.1 /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts (4 tests | 1 failed | 3 skipped) 38ms
+   × P4-A4: the QC key fallback still counts once during a stale tray 37ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/games/typing-duel/adversarial-p4.test.ts > P4-A4: the QC key fallback still counts once during a stale tray
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/games/typing-duel/adversarial-p4.test.ts:166:47
+    164|     fallback = player.pressKey({ key: 'z' });
+    165|     expect(sim.state.mode).toBe('keyboard');
+    166|     expect(sim.state.items[0]?.wrongAttempts).toBe(2);
+       |                                               ^
+    167|   } finally {
+    168|     rec.releaseBeats();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  05:03:16
+   Duration  278ms (import 53%, transform 23%, tests 22%, worker 2%)
+
+
+All mutation checks met their expected exit and assertion result.
+mutation_exit=0
+
+Real suite exit=1. The P4-A2 row fails on the real HUD. The other three new rows and all 181 earlier tests pass.
+Typecheck: exit=2; head_count=53; owned errors in the new test=0. Green recorded 53 pre-existing errors.
+The mutation copy contained the real sources and new test. Seven mutations failed at assertions. The P4-A2 positive control passed before removal of its disposal guard. No repository source changed.
+The graph has no nodes table. No repo-graph utility defect was isolated: no-report-warranted.
+The phase diff changes no marker check or banned-term filter. A4 and A7 infrastructure probes do not apply to the narrow implementation scope.
+The Node fixture uses actual EventTarget listeners. It does not prove live accessibility behavior. The retry tests cover the driver's real sim state, not the Playwright retry loop.
+The test commit is 7916352cc9a393b953a7fbc9a594471e6d191ad1. The CLOSEOUT marker returns to [ ] with no plan diff.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: game_typing_duel_20261009
+phase: Phase 4: Verification and waits
+commits: 7916352cc9a393b953a7fbc9a594471e6d191ad1
+tests_run: Targeted heavy-run exit 1; Test Files 1 failed | 13 passed (14); Tests 1 failed | 184 passed (185). Mutation run exit 0; seven assertion failures as expected and one passing control. Typecheck exit 2; 53 existing TS errors; no error in the new test.
+files_changed: tests/games/typing-duel/adversarial-p4.test.ts; measure/runs/game_typing_duel_20261009/adversarial-p4-1aca0337.json; measure/runs/game_typing_duel_20261009/adversarial-p4-1aca0337.log
+plan_updates: CLOSEOUT temporarily marked [~] and restored to [ ]; no plan diff.
+known_failures: P4-A2: the retained sound button calls the host toggle after HUD disposal. Expected one call, got two at adversarial-p4.test.ts:106.
+handoff: FAIL. P4-A1 (F1), P4-A2, P4-A3, and P4-A4 have mutation evidence. Route P4-A2 to Green. Prevent a disposed sound button from changing page sound. Rerun this gate on the remediation HEAD. The tests cover driver behavior, not the Playwright script or browser accessibility. No user decision is required.
+dispositions: none
+END_MEASURE_AGENT_RESULT

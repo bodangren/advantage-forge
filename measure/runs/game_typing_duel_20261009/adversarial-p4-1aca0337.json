@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 4: Verification and waits",
+  "baseline_sha": "a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+  "phase_base_sha": "a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+  "role_base_sha": "1aca0337e37a20b01a16efb3fb273d6c337aed99",
+  "audited_head_sha": "1aca0337e37a20b01a16efb3fb273d6c337aed99",
+  "status": "fail",
+  "summary": "Three new rows pass. P4-A2 fails because a disposed HUD sound button still toggles the host. All four rows detect their intended defects in the mutation copy.",
+  "blocking_findings": [
+    "P4-A2 [Blocker] adversarial-testing: The sound button retains its click handler after TypingHud.dispose() removes the panel (hud.ts:116-120, 289-294). A retained button reference can toggle page sound after the game ends. The P4-A2 test expects one host call but gets two. Green must prevent calls from the disposed button."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Phase base a8dfb727a169eebc152e7eee5ecf3fa6e920c07c; pre-adversarial HEAD and role base 1aca0337e37a20b01a16efb3fb273d6c337aed99. The exact phase diff changes only the sound button, its string, and the QC retry loop.",
+    "The role read the spec, Phase 4 plan, Part D, Green log, strategy log, canonical anti-pattern catalog, and existing driver tests. The graph has no nodes table; no graph query could run. no-report-warranted.",
+    "P4-A1 (F1) checks the name Sound, initial pressed state, six alternating clicks, mode changes, icon, and one host call per click. The row passes.",
+    "P4-A2 checks the retained sound button after two dispose calls. The root has no button, but the retained element invokes the real HUD listener. The row fails at line 106: expected one host call, got two.",
+    "P4-A3 holds the wrong-attempt presentation beat, sends a stale wrong tap and a stale right tap, and compares the complete sim state. It then shows the reset tray, counts one wrong retry, and enters exactly one correct letter. The row passes.",
+    "P4-A4 proves that a key fallback enters one wrong attempt during a stale tray. It also confirms the mode switch and that the prior dropped tap left the sim state unchanged. The row passes.",
+    "The HUD tests use a Node EventTarget fixture and the real HUD markup and catalog. They do not claim live browser accessibility proof. The retry tests use the real core and driver, not the Playwright script.",
+    "The targeted heavy-run command exits 1: Test Files 1 failed | 13 passed (14); Tests 1 failed | 184 passed (185). All 181 earlier tests pass.",
+    "The mutation copy is /home/daniebo/.cache/tmp/td-p4-mut.L4MFgg. Seven mutations return exit 1 with an AssertionError in the named row. The P4-A2 positive control returns exit 0; removal of its disposal guard returns exit 1. No production file in the repository changed.",
+    "The typecheck exits 2 with 53 TS errors and no error in adversarial-p4.test.ts. The Green log records 53 pre-existing errors.",
+    "P4-A1 detects a changed label, inverted pressed state, and duplicate toggle. P4-A3 detects a removed guard and a guard that never clears. P4-A4 detects a dropped fallback letter. The log has the mutation output.",
+    "A4 and A7 infrastructure probes are outside this phase diff: it changes neither a marker check nor a text filter. The suite result uses labeled counts and exact assertions. The prior Green results remain historical.",
+    "Test commit 7916352cc9a393b953a7fbc9a594471e6d191ad1 adds only the new test file. The CLOSEOUT marker returns to [ ] and has no diff."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts' (exit 1)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd '/home/daniebo/.cache/tmp/td-p4-mut.L4MFgg' && env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp python3 mutations.py\" (exit 0; seven expected assertion failures and one passing control)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/typescript/bin/tsc --noEmit --pretty false' (exit 2; 53 errors, none in new test)",
+    "git diff --cached --name-only; git diff --exit-code -- measure/tracks/game_typing_duel_20261009/plan.md; git commit -- tests/games/typing-duel/adversarial-p4.test.ts measure/tracks/game_typing_duel_20261009/plan.md"
+  ],
+  "changed_files": [
+    "tests/games/typing-duel/adversarial-p4.test.ts",
+    "measure/runs/game_typing_duel_20261009/adversarial-p4-1aca0337.json",
+    "measure/runs/game_typing_duel_20261009/adversarial-p4-1aca0337.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high"
+}
