@@ -1,6 +1,6 @@
 # Typing Duel: a typing game for saved words and sentences
 
-Status: in_progress. The plan records execution state.
+Status: in_progress. Phase 4 gates are recorded on 2026-12-09; closeout is open. The plan records execution state.
 The spec records design detail and owns every constant.
 This plan was revised on 2026-12-06 after the failed spec review of 2026-12-06.
 Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json`.

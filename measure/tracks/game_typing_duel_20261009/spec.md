@@ -3,6 +3,8 @@
 Working title. The owner can rename the game.
 The track ID and the game ID `typing-duel` stay.
 
+Status: in_progress. Phase 4 gates are recorded in `plan.md` on 2026-12-09. Closeout is open.
+
 ## Purpose
 
 Add one practice game.
