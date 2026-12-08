@@ -926,28 +926,39 @@ class OutputRefusal extends Error {}
  * immediately before the operation. An existing link at the path or at any folder below the root is
  * refused with one error line, and nothing is written. An IMPLICIT root (the output root of the pack)
  * must be a real folder inside the repository: the check runs from the repository root, so a link at
- * `out/` or at `out/<pack>/`, or a real path outside the repository, is refused too. An EXPLICIT root
- * (the folder of --out or --into, named by the user) may be anywhere, and may be a link: the checks
- * start below it. A root that does not exist yet holds nothing to check.
+ * `out/` or at `out/<pack>/`, or a real path outside the repository, is refused too. The destination
+ * must also stay inside the output folder of the pack (`root.dir`), lexically and with no link below
+ * it, so a path that leaves it for another folder of the repository is refused. An EXPLICIT root (the
+ * folder of --out or --into, named by the user) may be anywhere, and may be a link: only the second
+ * check applies, below it. A root that does not exist yet holds nothing to check.
  */
 function guardPath(path: string, root: GuardRoot): void {
-  try {
-    if (root.repoRoot !== undefined)
-      // An implicit root: no link from the repository root down, and the real path inside the repository.
-      assertContainedPath(path, root.repoRoot, {
+  // Two boundaries for an implicit root: the repository (no link from the repository root down, real
+  // path inside it) and the output folder of the pack (the destination stays inside `root.dir`, with
+  // no link below it). An explicit root has the second boundary only.
+  const boundaries: { root: string; repoRoot?: string; outside: string }[] = [];
+  if (root.repoRoot !== undefined)
+    boundaries.push({
+      root: root.repoRoot,
+      repoRoot: root.repoRoot,
+      outside: 'output folder is outside the repository',
+    });
+  boundaries.push({ root: root.dir, outside: 'output path is outside the output folder' });
+  for (const boundary of boundaries) {
+    try {
+      assertContainedPath(path, boundary.root, {
         kind: 'any',
         missing: 'allow',
-        repoRoot: root.repoRoot,
         rootLink: 'allow',
+        ...(boundary.repoRoot !== undefined ? { repoRoot: boundary.repoRoot } : {}),
       });
-    else assertContainedPath(path, root.dir, { kind: 'any', missing: 'allow', rootLink: 'allow' });
-  } catch (error) {
-    if (!(error instanceof ContainedPathError)) throw error;
-    if (error.reason === 'missing' && (error.path === root.dir || error.path === root.repoRoot)) return;
-    if (error.reason === 'type') throw new OutputRefusal(`output path is not a folder: ${rel(error.path)}`);
-    if (error.reason === 'escape')
-      throw new OutputRefusal(`output folder is outside the repository: ${rel(error.path)}`);
-    throw new OutputRefusal(`output folder is a link: ${rel(error.path)}`);
+    } catch (error) {
+      if (!(error instanceof ContainedPathError)) throw error;
+      if (error.reason === 'missing' && error.path === boundary.root) continue;
+      if (error.reason === 'type') throw new OutputRefusal(`output path is not a folder: ${rel(error.path)}`);
+      if (error.reason === 'escape') throw new OutputRefusal(`${boundary.outside}: ${rel(error.path)}`);
+      throw new OutputRefusal(`output folder is a link: ${rel(error.path)}`);
+    }
   }
 }
 
