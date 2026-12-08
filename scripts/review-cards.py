@@ -34,7 +34,7 @@ PACK_FLAG = ''  # ' --pack <id>' for a pack the user named, for the hint texts
 
 def pack_paths(pack_id: str | None) -> dict:
     """The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given."""
-    command = [os.path.join(ROOT, 'forge'), 'pack-paths'] + ([] if pack_id is None else ['--pack', pack_id])
+    command = [os.path.join(ROOT, 'forge'), 'pack-paths'] + ([] if pack_id is None else [f'--pack={pack_id}'])
     run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
     if run.returncode == 0:
         try:

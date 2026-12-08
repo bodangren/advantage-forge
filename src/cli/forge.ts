@@ -18,7 +18,14 @@ import type * as ClipCheck from '../clip-check.js';
 import type * as Equip from '../equip.js';
 import type * as EquipCheck from '../equip-check.js';
 import { ROOT, assetPath, checkAssetName, listAssets } from '../pipeline.js';
-import { removeFlatFolder, resolveSourcePack, sourcePackOutDir, type ResolvedSourcePack } from '../pack.js';
+import {
+  ContainedPathError,
+  assertContainedPath,
+  removeFlatFolder,
+  resolveSourcePack,
+  sourcePackOutDir,
+  type ResolvedSourcePack,
+} from '../pack.js';
 import { encodePngRgba } from '../png.js';
 import { REDUCED_ERROR_SCALE, REDUCED_TEXTURE_SIZE } from '../asset.js';
 
@@ -452,7 +459,7 @@ async function main(): Promise<void> {
           if (values.flat) {
             // The flat pass writes its own folder and leaves the lit views alone.
             const flatDir = preset ? join(out, 'flat', 'presets', preset) : join(out, 'flat');
-            if (!preset) removeFlatFolder(join(out, 'flat'), pack.outDir);
+            if (!preset) removeFlatFolder(join(out, 'flat'), pack.outDir, pack.rootDir);
             mkdirSync(flatDir, { recursive: true });
             for (const [view, data] of Object.entries(res.views))
               writePng(join(flatDir, `${view}.png`), data);
@@ -817,15 +824,23 @@ function checkViewNames(names: readonly string[], allowEmpty: boolean): void {
 
 /**
  * A linked output folder is never written through. The check runs before the build, and it never
- * follows a link. Every folder from the output root down is checked with lstat: the output root of
- * the pack, the folder of the asset run, and its flat folder. A link, or a file in the place of a
- * folder, ends the run with one error line.
+ * follows a link. It is the guard of Forge (`assertContainedPath`) over the complete path from the
+ * repository root to the flat folder: out/, the output root of the pack, the folder of the asset run,
+ * and its flat folder. A link, or a file in the place of a folder, ends the run with one error line.
  */
 function checkOutputFolder(pack: ResolvedSourcePack, out: string): void {
-  for (const path of new Set([pack.outDir, out, join(out, 'flat')])) {
-    const st = lstatSync(path, { throwIfNoEntry: false });
-    if (st?.isSymbolicLink()) throw new Error(`output folder is a link: ${rel(path)}`);
-    if (st && !st.isDirectory()) throw new Error(`output path is not a folder: ${rel(path)}`);
+  try {
+    assertContainedPath(join(out, 'flat'), pack.rootDir, {
+      kind: 'directory',
+      missing: 'allow',
+      repoRoot: pack.rootDir,
+      rootLink: 'allow',
+    });
+  } catch (error) {
+    if (!(error instanceof ContainedPathError)) throw error;
+    if (error.reason === 'link') throw new Error(`output folder is a link: ${rel(error.path)}`);
+    if (error.reason === 'type') throw new Error(`output path is not a folder: ${rel(error.path)}`);
+    throw new Error(`output folder is outside the repository: ${rel(error.path)}`);
   }
 }
 

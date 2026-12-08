@@ -1,5 +1,17 @@
-import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, rmSync, statSync } from 'node:fs';
-import { basename, dirname, isAbsolute, join, relative } from 'node:path';
+import {
+  closeSync,
+  constants,
+  existsSync,
+  fstatSync,
+  lstatSync,
+  openSync,
+  readSync,
+  readdirSync,
+  realpathSync,
+  rmSync,
+  statSync,
+} from 'node:fs';
+import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path';
 import { z } from 'zod';
 
 /**
@@ -69,16 +81,101 @@ export function findRepoRoot(startDir: string): string {
 
 export const REPO_ROOT = findRepoRoot(import.meta.dirname);
 
-/** A pack id is one safe path segment, at most 64 characters, and not a reserved out/ folder name. */
-export function checkPackId(id: string): void {
+/**
+ * The one rule of a valid pack id: one safe path segment, at most 64 characters, and not a reserved
+ * out/ folder name. The text of the problem, or null for a valid id. Resolution and the known pack
+ * list both use this rule.
+ */
+function packIdProblem(id: string): string | null {
   if (id.length > MAX_PACK_ID_LENGTH)
-    throw new Error(
-      `Invalid source pack id '${id.slice(0, MAX_PACK_ID_LENGTH)}...': use at most ${MAX_PACK_ID_LENGTH} characters.`,
-    );
+    return `Invalid source pack id '${id.slice(0, MAX_PACK_ID_LENGTH)}...': use at most ${MAX_PACK_ID_LENGTH} characters.`;
   if (!PACK_ID_PATTERN.test(id))
-    throw new Error(`Invalid source pack id '${id}': use lower-case letters, digits, and hyphens only.`);
+    return `Invalid source pack id '${id}': use lower-case letters, digits, and hyphens only.`;
   if (RESERVED_PACK_IDS.has(id))
-    throw new Error(`Invalid source pack id '${id}': '${id}' is reserved for the out/${id}/ folder.`);
+    return `Invalid source pack id '${id}': '${id}' is reserved for the out/${id}/ folder.`;
+  return null;
+}
+
+export function checkPackId(id: string): void {
+  const problem = packIdProblem(id);
+  if (problem) throw new Error(problem);
+}
+
+export type PathKind = 'directory' | 'file' | 'any';
+
+export interface ContainedPathOptions {
+  /** The type that the target must have when it exists. */
+  kind: PathKind;
+  /** `allow`: a missing target, or a missing part of it, passes after the existing parents are checked. */
+  missing?: 'allow' | 'refuse';
+  /** The repository root. When it is given, the real path of `root` must sit inside the real path of it. */
+  repoRoot?: string;
+  /** `allow`: the root itself may be a link, because its real path is checked against the repository root. */
+  rootLink?: 'allow' | 'refuse';
+}
+
+/** The reason that a guarded path was refused, and the path of the component that caused it. */
+export class ContainedPathError extends Error {
+  constructor(
+    readonly reason: 'escape' | 'link' | 'type' | 'missing',
+    readonly path: string,
+  ) {
+    super(`The path ${path} is refused: ${reason}.`);
+  }
+}
+
+const insideOf = (base: string, real: string): boolean => {
+  const from = relative(base, real);
+  return from === '' || (from !== '..' && !from.startsWith(`..${sep}`) && !isAbsolute(from));
+};
+
+/**
+ * The one guard of Forge for a path that a tool deletes or overwrites. Call it immediately before the
+ * operation. It checks, with lstat, every component from `root` down to `target`: no component is a
+ * link (a link that points nowhere is a link), and the target has the expected type. With a
+ * repository root, the real path of `root` must also sit inside the real path of the repository.
+ * A missing target passes only with `missing: 'allow'`, after its nearest existing parent is checked.
+ * The guard throws a ContainedPathError. Forge is a local tool of one user: a process that races the
+ * check against the operation is out of scope (docs/pack-layout.md, Threat model).
+ */
+export function assertContainedPath(target: string, root: string, options: ContainedPathOptions): void {
+  const lexical = relative(root, target);
+  if (lexical === '..' || lexical.startsWith(`..${sep}`) || isAbsolute(lexical))
+    throw new ContainedPathError('escape', target);
+  const rootStat = lstatSync(root, { throwIfNoEntry: false });
+  if (!rootStat) throw new ContainedPathError('missing', root);
+  if (rootStat.isSymbolicLink() && options.rootLink !== 'allow') throw new ContainedPathError('link', root);
+  let rootReal: string;
+  try {
+    rootReal = realpathSync(root);
+  } catch {
+    throw new ContainedPathError('link', root);
+  }
+  if (options.repoRoot !== undefined) {
+    let repoReal: string;
+    try {
+      repoReal = realpathSync(options.repoRoot);
+    } catch {
+      throw new ContainedPathError('missing', options.repoRoot);
+    }
+    if (!insideOf(repoReal, rootReal)) throw new ContainedPathError('escape', root);
+  }
+  const segments = lexical === '' ? [] : lexical.split(sep);
+  let at = root;
+  let st = rootStat;
+  for (const [index, segment] of segments.entries()) {
+    at = join(at, segment);
+    const next = lstatSync(at, { throwIfNoEntry: false });
+    if (!next) {
+      if (options.missing === 'allow') return;
+      throw new ContainedPathError('missing', at);
+    }
+    if (next.isSymbolicLink()) throw new ContainedPathError('link', at);
+    if (index < segments.length - 1 && !next.isDirectory()) throw new ContainedPathError('type', at);
+    st = next;
+  }
+  if (options.kind === 'directory' && !st.isDirectory()) throw new ContainedPathError('type', at);
+  if (options.kind === 'file' && !st.isFile()) throw new ContainedPathError('type', at);
 }
 
 function isDirectory(path: string): boolean {
@@ -98,7 +195,7 @@ export function listKnownPackIds(rootDir: string = REPO_ROOT): string[] {
   const found: string[] = [];
   if (isDirectory(packsDir)) {
     for (const id of readdirSync(packsDir)) {
-      if (id === DEFAULT_PACK_ID || !PACK_ID_PATTERN.test(id) || RESERVED_PACK_IDS.has(id)) continue;
+      if (id === DEFAULT_PACK_ID || packIdProblem(id) !== null) continue;
       if (isDirectory(join(packsDir, id)) && existsSync(join(packsDir, id, 'pack.json'))) found.push(id);
     }
   }
@@ -114,13 +211,19 @@ function oneLine(text: string): string {
     .replace(/\.+$/, '');
 }
 
-/** The longest detail text of a manifest error, in characters. */
+/**
+ * The longest detail of a manifest error, in characters. The detail is the text after the colon and
+ * before the final period. A longer detail is cut, and the suffix ` (truncated)` counts in the limit.
+ */
 const MAX_DETAIL_LENGTH = 200;
+const TRUNCATED_SUFFIX = ' (truncated)';
 
 function manifestError(id: string, message: string): Error {
   const detail = oneLine(message);
   const bounded =
-    detail.length > MAX_DETAIL_LENGTH ? `${oneLine(detail.slice(0, MAX_DETAIL_LENGTH))}...` : detail;
+    detail.length > MAX_DETAIL_LENGTH
+      ? `${oneLine(detail.slice(0, MAX_DETAIL_LENGTH - TRUNCATED_SUFFIX.length))}${TRUNCATED_SUFFIX}`
+      : detail;
   return new Error(`Invalid pack.json at packs/${id}/pack.json: ${bounded}.`);
 }
 
@@ -152,22 +255,44 @@ function issueText(issue: z.core.$ZodIssue): string {
 }
 
 /**
+ * Read at most `limit` bytes of a regular file through one file descriptor: open, fstat, read. The
+ * function returns null when the file is not a regular file, or holds more than `limit` bytes. The
+ * open never blocks on a pipe and never follows a link.
+ */
+function readLimited(file: string, limit: number): { text: string } | { problem: string } {
+  const fd = openSync(file, constants.O_RDONLY | (constants.O_NONBLOCK ?? 0) | (constants.O_NOFOLLOW ?? 0));
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) return { problem: 'the file is not a regular file' };
+    if (st.size > limit) return { problem: `the file is larger than ${limit} bytes` };
+    const buffer = Buffer.alloc(limit + 1);
+    let length = 0;
+    for (;;) {
+      const count = readSync(fd, buffer, length, buffer.length - length, null);
+      if (count === 0) break;
+      length += count;
+      if (length > limit) return { problem: `the file is larger than ${limit} bytes` };
+    }
+    return { text: buffer.toString('utf8', 0, length) };
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/**
  * Read and check the manifest of a non-default pack. The file must be a regular file of at most
- * 64 KiB. The text of an error holds no content of the file: a manifest that links to another file
- * would otherwise print the first bytes of that file.
+ * 64 KiB, read through one file descriptor. The text of an error holds no content of the file: a
+ * manifest that links to another file would otherwise print the first bytes of that file.
  */
 function readManifest(id: string, manifestFile: string): SourcePackManifest {
-  let text: string;
+  let read: { text: string } | { problem: string };
   try {
-    const st = statSync(manifestFile);
-    if (!st.isFile()) throw manifestError(id, 'the file is not a regular file');
-    if (st.size > MAX_MANIFEST_BYTES)
-      throw manifestError(id, `the file is larger than ${MAX_MANIFEST_BYTES} bytes`);
-    text = readFileSync(manifestFile, 'utf8');
-  } catch (error) {
-    if (error instanceof Error && error.message.startsWith('Invalid pack.json')) throw error;
+    read = readLimited(manifestFile, MAX_MANIFEST_BYTES);
+  } catch {
     throw manifestError(id, 'the file cannot be read');
   }
+  if ('problem' in read) throw manifestError(id, read.problem);
+  const text = read.text;
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -182,21 +307,36 @@ function readManifest(id: string, manifestFile: string): SourcePackManifest {
   return parsed.data;
 }
 
+function leavesFolder(id: string, shown: string): Error {
+  return new Error(`Source pack '${id}' has a link that leaves its folder: ${shown}.`);
+}
+
 /**
- * A link may not leave its folder. An existing entry must have a real path inside the real path of
- * the folder; a link that points outside, or a link that points nowhere, is refused. A missing entry is
- * fine: the loader reads an empty folder and a tool creates the file.
+ * Check a path of a pack with the guard of Forge: no link in the path from the root to the entry, a
+ * link that points nowhere counts as a link, a missing entry passes, and the real path of the root
+ * sits inside the repository. A refusal of the guard becomes the link text of the pack.
  */
-function checkInside(id: string, folder: string, path: string, shown: string): void {
-  if (!lstatSync(path, { throwIfNoEntry: false })) return;
-  let inside = false;
+function guardEntry(
+  id: string,
+  rootDir: string,
+  root: string,
+  path: string,
+  shown: string,
+  rootLink = false,
+): void {
   try {
-    const from = relative(realpathSync(folder), realpathSync(path));
-    inside = from === '' || (!from.startsWith('..') && !isAbsolute(from));
-  } catch {
-    inside = false;
+    assertContainedPath(path, root, {
+      kind: 'any',
+      missing: 'allow',
+      repoRoot: rootDir,
+      rootLink: rootLink ? 'allow' : 'refuse',
+    });
+  } catch (error) {
+    // A repository root that does not exist yet holds no entry: the default pack of an empty root.
+    if (error instanceof ContainedPathError && error.reason === 'missing' && error.path === rootDir) return;
+    if (error instanceof ContainedPathError) throw leavesFolder(id, shown);
+    throw error;
   }
-  if (!inside) throw new Error(`Source pack '${id}' has a link that leaves its folder: ${shown}.`);
 }
 
 /**
@@ -225,21 +365,27 @@ export function resolveSourcePack(
       avatarCatalogFile: join(rootDir, 'docs', 'avatar-catalog.tsv'),
       manifestFile: null,
     };
-    // The two files that a tool writes stay inside the repository.
-    checkInside(id, rootDir, pack.reviewsFile, 'docs/character-reviews.json');
-    checkInside(id, rootDir, pack.avatarCatalogFile, 'docs/avatar-catalog.tsv');
+    // The two files that a tool writes: no link in the path from the repository root.
+    guardEntry(id, rootDir, rootDir, pack.reviewsFile, 'docs/character-reviews.json', true);
+    guardEntry(id, rootDir, rootDir, pack.avatarCatalogFile, 'docs/avatar-catalog.tsv', true);
     return pack;
   }
-  const packDir = join(rootDir, 'packs', id);
-  if (!isDirectory(packDir))
+  const packsRoot = join(rootDir, 'packs');
+  const packDir = join(packsRoot, id);
+  // A link, also a link that points nowhere, gets the link text and not the unknown pack text.
+  const folder = lstatSync(packDir, { throwIfNoEntry: false });
+  if (folder?.isSymbolicLink()) throw leavesFolder(id, `packs/${id}`);
+  if (!folder?.isDirectory())
     throw new Error(`Unknown source pack '${id}'. Known packs: ${listKnownPackIds(rootDir).join(', ')}.`);
-  // The pack folder stays inside packs/, and each entry of the pack stays inside the pack folder.
-  checkInside(id, join(rootDir, 'packs'), packDir, `packs/${id}`);
+  // The packs root stays inside the repository, and the pack folder is a real folder in it.
+  guardEntry(id, rootDir, packsRoot, packDir, `packs/${id}`, true);
   const manifestFile = join(packDir, 'pack.json');
-  if (!existsSync(manifestFile))
-    throw new Error(`Source pack '${id}' has no pack.json at packs/${id}/pack.json.`);
+  const manifest = lstatSync(manifestFile, { throwIfNoEntry: false });
+  if (manifest?.isSymbolicLink()) throw leavesFolder(id, `packs/${id}/pack.json`);
+  if (!manifest) throw new Error(`Source pack '${id}' has no pack.json at packs/${id}/pack.json.`);
+  // Each entry that a tool reads or writes: no link in the path from the pack folder, a missing entry passes.
   for (const entry of ['pack.json', 'assets', 'scenes', 'reviews.json', 'avatar-catalog.tsv'])
-    checkInside(id, packDir, join(packDir, entry), `packs/${id}/${entry}`);
+    guardEntry(id, rootDir, packDir, join(packDir, entry), `packs/${id}/${entry}`);
   return {
     id,
     manifest: readManifest(id, manifestFile),
@@ -262,17 +408,23 @@ export function sourcePackOutDir(pack: ResolvedSourcePack, outName: string): str
 
 /**
  * Remove the flat folder of this run before the views are written. Only a real folder named flat is
- * removed, and only when it sits at <output root>/<asset>/flat with no link in the path: the output
- * root, the asset folder, and the flat folder are each checked with lstat. Its real path must sit
- * directly under the real output root. A symlink is never followed and never removed.
+ * removed, and only when it sits at <output root>/<asset>/flat with no link in the path. The path is
+ * checked with `assertContainedPath` immediately before the delete, and its real path must sit
+ * directly under the real output root. The CLI passes the repository root as the third argument. A
+ * symlink is never followed and never removed. The function returns without a delete when a check fails.
  */
-export function removeFlatFolder(flatDir: string, outRoot: string): void {
+export function removeFlatFolder(flatDir: string, outRoot: string, repoRoot?: string): void {
   const st = lstatSync(flatDir, { throwIfNoEntry: false });
   if (!st || st.isSymbolicLink() || !st.isDirectory() || basename(flatDir) !== 'flat') return;
-  // The output root and the asset folder are real folders: a link in either one ends the run.
-  for (const folder of [outRoot, dirname(flatDir)]) {
-    const link = lstatSync(folder, { throwIfNoEntry: false });
-    if (!link || link.isSymbolicLink() || !link.isDirectory()) return;
+  // The complete path, checked immediately before the delete: no link from the output root to the
+  // flat folder, and (when the caller names the repository root) the output root sits inside it.
+  try {
+    assertContainedPath(flatDir, outRoot, {
+      kind: 'directory',
+      ...(repoRoot !== undefined ? { repoRoot } : {}),
+    });
+  } catch {
+    return;
   }
   let parent: string;
   try {

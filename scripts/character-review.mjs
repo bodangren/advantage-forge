@@ -32,7 +32,7 @@ try {
 
 /** The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given. */
 function packPaths(packId) {
-  const run = spawnSync(path.join(ROOT, 'forge'), ['pack-paths', ...(packId === undefined ? [] : ['--pack', packId])], {
+  const run = spawnSync(path.join(ROOT, 'forge'), ['pack-paths', ...(packId === undefined ? [] : [`--pack=${packId}`])], {
     cwd: ROOT,
     encoding: 'utf8',
   });

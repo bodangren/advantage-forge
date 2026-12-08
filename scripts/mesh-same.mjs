@@ -20,7 +20,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const root = resolve(import.meta.dirname, '..');
@@ -62,7 +62,7 @@ function checkAssetName(value) {
 
 /** The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given. */
 function packPaths(id) {
-  const run = spawnSync(join(root, 'forge'), ['pack-paths', ...(id === undefined ? [] : ['--pack', id])], {
+  const run = spawnSync(join(root, 'forge'), ['pack-paths', ...(id === undefined ? [] : [`--pack=${id}`])], {
     cwd: root,
     encoding: 'utf8',
   });
@@ -94,7 +94,7 @@ if (nameProblem) {
   console.error(`mesh-same: ${nameProblem}`);
   process.exit(2);
 }
-const packArgs = packId === undefined ? [] : ['--pack', packId];
+const packArgs = packId === undefined ? [] : [`--pack=${packId}`];
 for (const part of parts) {
   const base = basename(part, '.ts');
   if (!part.startsWith(`${pack.partsDir}/`) || part.split('/').includes('..') || !part.endsWith('.ts') || checkAssetName(base)) {
@@ -116,16 +116,47 @@ function binChunk(glb) {
   return Buffer.alloc(0);
 }
 
+/**
+ * The guard of Forge for a path that the tool deletes (the rule of assertContainedPath in src/pack.ts):
+ * called immediately before the delete. The path sits inside the repository, no component from the
+ * repository root down to it is a link, and it still exists. The function returns the reason when the
+ * path is refused.
+ */
+function refusal(target) {
+  const from = relative(root, target);
+  if (from === '' || from === '..' || from.startsWith(`..${sep}`) || isAbsolute(from)) return 'it is outside the repository';
+  let at = root;
+  for (const segment of from.split(sep)) {
+    at = join(at, segment);
+    const st = lstatSync(at, { throwIfNoEntry: false });
+    if (!st) return null;
+    if (st.isSymbolicLink()) return `${relative(root, at)} is a link`;
+  }
+  return null;
+}
+
+/** Remove one path that this run created, after the complete path check. A refused path stays, with one line. */
+function removeOwned(target, recursive) {
+  const reason = refusal(target);
+  if (reason) {
+    console.error(`mesh-same: left ${relative(root, target)} in place: ${reason}`);
+    return;
+  }
+  rmSync(target, { recursive, force: true });
+}
+
 function build(code, tag) {
   const tmp = `tmp-mesh-${tag}-${name}`;
   const file = join(root, pack.assetsDir, `${tmp}.ts`);
   const outFolder = join(root, pack.outDir, tmp);
   const renamed = code.replace(`name: '${name}'`, `name: '${tmp}'`);
   if (renamed === code) throw fail(`mesh-same: no "name: '${name}'" in the ${tag === 'a' ? rev : 'working'} source`);
-  if (lstatSync(outFolder, { throwIfNoEntry: false })?.isSymbolicLink())
-    throw fail(`mesh-same: ${relative(root, outFolder)} is a link, and the tool removes it`);
-  // The committed build imports the committed parts under temporary names.
-  const partFiles = [];
+  // The tool removes only what this run created. A temporary source or output folder that is there
+  // already belongs to someone else (or to a crashed run): the run stops, and removes nothing.
+  if (lstatSync(outFolder, { throwIfNoEntry: false }))
+    throw fail(`mesh-same: ${relative(root, outFolder)} exists already; remove it by hand, the tool removes only what it creates`);
+  const ownedFiles = [];
+  let ownsOutFolder = false;
   let source = renamed;
   try {
     if (tag === 'a')
@@ -142,11 +173,13 @@ function build(code, tag) {
         } catch {
           throw fail(`mesh-same: cannot read ${part} at ${rev}`);
         }
-        // The flag wx never writes through a link or over a file that is already there.
+        // The flag wx fails when the file exists, so a file is recorded only when this run created it.
         writeFileSync(partFile, committedPart, { flag: 'wx' });
-        partFiles.push(partFile);
+        ownedFiles.push(partFile);
       }
     writeFileSync(file, source, { flag: 'wx' });
+    ownedFiles.push(file);
+    ownsOutFolder = true;
     const run = spawnSync(join(root, 'forge'), ['build', tmp, '--fast', ...packArgs], {
       cwd: root,
       encoding: 'utf8',
@@ -158,11 +191,12 @@ function build(code, tag) {
     return { stats, bin };
   } catch (error) {
     if (error.exitCode) throw error;
+    if (error.code === 'EEXIST')
+      throw fail(`mesh-same: ${relative(root, error.path)} exists already; remove it by hand, the tool removes only what it creates`);
     throw fail(`mesh-same: the ${tag === 'a' ? rev : 'working'} build left no readable output (${error.code ?? error.message})`);
   } finally {
-    rmSync(file, { force: true });
-    for (const f of partFiles) rmSync(f, { force: true });
-    rmSync(outFolder, { recursive: true, force: true });
+    for (const f of ownedFiles) removeOwned(f, false);
+    if (ownsOutFolder) removeOwned(outFolder, true);
   }
 }
 
@@ -171,6 +205,7 @@ let b;
 try {
   checkFolder(pack.assetsDir);
   checkFolder(pack.partsDir);
+  checkFolder(pack.outDir);
   let committed;
   let working;
   try {

@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def pack_paths(pack_id: str | None) -> dict:
     """The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given."""
-    command = [os.path.join(ROOT, 'forge'), 'pack-paths'] + ([] if pack_id is None else ['--pack', pack_id])
+    command = [os.path.join(ROOT, 'forge'), 'pack-paths'] + ([] if pack_id is None else [f'--pack={pack_id}'])
     run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
     if run.returncode == 0:
         try:
@@ -34,6 +34,30 @@ def pack_paths(pack_id: str | None) -> dict:
     sys.exit(1)
 
 
+def assert_writable(paths: dict, target: str) -> None:
+    """The guard of Forge for a file that the tool overwrites (the rule of assertContainedPath in
+    src/pack.ts). Call it immediately before the write. The real path of the root (the repository for
+    the default pack, the packs folder for another pack) sits inside the repository, and no component
+    from the root down to the target is a link. A missing component passes."""
+    root = ROOT if paths['isDefault'] else os.path.join(ROOT, 'packs')
+    try:
+        inside = os.path.commonpath([os.path.realpath(ROOT), os.path.realpath(root)]) == os.path.realpath(ROOT)
+    except ValueError:
+        inside = False
+    if not inside:
+        sys.exit(f'record-reviews: {os.path.relpath(root, ROOT)} is outside the repository')
+    rel = os.path.relpath(target, root)
+    if rel == '..' or rel.startswith('..' + os.sep) or os.path.isabs(rel):
+        sys.exit(f'record-reviews: {target} is outside {root}')
+    at = root
+    for segment in rel.split(os.sep):
+        at = os.path.join(at, segment)
+        if not os.path.lexists(at):
+            return
+        if os.path.islink(at):
+            sys.exit(f'record-reviews: {os.path.relpath(at, ROOT)} is a link, and the tool writes below it')
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('reviews')
@@ -41,7 +65,9 @@ def main() -> None:
     ap.add_argument('--reviewer', default='independent-agent')
     ap.add_argument('--pack', default=None)
     a = ap.parse_args()
-    PATH = os.path.join(ROOT, pack_paths(a.pack)['reviewsFile'])
+    paths = pack_paths(a.pack)
+    PATH = os.path.join(ROOT, paths['reviewsFile'])
+    assert_writable(paths, PATH)
     d = json.load(open(PATH))
     new = json.load(open(a.reviews))
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
@@ -58,6 +84,7 @@ def main() -> None:
             'reviewer': a.reviewer,
             'reviewedAt': now,
         }
+    assert_writable(paths, PATH)
     with open(PATH, 'w') as f:
         json.dump(d, f, indent=2, ensure_ascii=False)
         f.write('\n')
