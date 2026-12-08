@@ -1645,15 +1645,18 @@ grep -nE "Math\.random|Date\.now" src/games/typing-duel/view/driver.ts src/games
 test ! -e src/games/typing-duel/strings.th.ts || echo "FOUND: strings.th.ts"
 git diff --name-only <phase_base_sha>..HEAD -- src/games/typing-duel/core src/games/typing-duel/qc | sed 's/^/CORE_CHANGED: /'
 git log --grep='game_typing_duel_20261009' --name-only --pretty=format: <phase_base_sha>..HEAD | sort -u \
-  | grep -vE '^$|^(src/games/typing-duel/(manifest|index|briefing|strings\.en)\.ts|src/games/typing-duel/(view|view2d)/[^/]+|tests/games/typing-duel/[^/]+\.ts|src/host/registry\.ts|src/apk3d/contracts/model-pack\.ts|tests/apk3d/(pack-bindings|audio-wiring|audio-wiring\.adversarial)\.test\.ts|scripts/apk3d-shot\.ts|scripts/apk2d-bake\.ts|demo/bake\.ts|src/apk3d/contracts/pack-versions\.ts|demo/public/assets/apk/primary-chibi-2d/v1/(pack\.json|backgrounds/typing-duel\.png)|docs/game-typing-duel\.md|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
+  | grep -vE '^$|^(src/games/typing-duel/(manifest|index|briefing|strings\.en)\.ts|src/games/typing-duel/(view|view2d)/[^/]+|tests/games/typing-duel/[^/]+\.ts|src/host/registry\.ts|src/apk3d/contracts/model-pack\.ts|tests/apk3d/(pack-bindings|audio-wiring|audio-wiring\.adversarial)\.test\.ts|scripts/apk3d-shot\.ts|scripts/apk2d-bake\.ts|demo/bake\.ts|src/apk3d/contracts/pack-versions\.ts|src/apk3d/factory/(index|types)\.ts|src/host/(briefing\.ts|host\.css|main\.ts)|measure/tech-debt\.md|demo/public/assets/apk/primary-chibi-2d/v1/(pack\.json|backgrounds/typing-duel\.png)|docs/game-typing-duel\.md|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
   | wc -l | sed 's/^/outside_paths=/'
-for f in demo/bake.ts scripts/apk2d-bake.ts src/apk3d/contracts/pack-versions.ts; do
-  git log --format=%h <phase_base_sha>..HEAD -- "$f" | sed "s|^|approved_commit $f: |"
+for f in demo/bake.ts scripts/apk2d-bake.ts src/apk3d/contracts/pack-versions.ts \
+  src/apk3d/factory/index.ts src/apk3d/factory/types.ts src/host/briefing.ts src/host/host.css src/host/main.ts \
+  measure/tech-debt.md; do
+  git log --grep='game_typing_duel_20261009' --format=%h <phase_base_sha>..HEAD -- "$f" | sed "s|^|approved_commit $f: |"
 done
 ```
 
-Expected output: no line from the first six commands, `outside_paths=0`, and exactly three `approved_commit`
-lines, each ending in `596ea98f`. The scans guard these facts:
+Expected output: no line from the first six commands, `outside_paths=0`, and exactly nine `approved_commit`
+lines: the first three paths end in `596ea98f`, the five factory and host paths end in `184b2440`, and
+`measure/tech-debt.md` ends in `d0b64fac`. The scans guard these facts:
 
 - The driver and the layout are pure (no DOM, no renderer), and the turn cover imports in Node.
 - The scene is the own scene, and the avatar is the student (no hero stand-in, no shared stage).
@@ -1663,18 +1666,26 @@ lines, each ending in `596ea98f`. The scans guard these facts:
 The role tested the path pattern on a sample list on 2026-12-08. It flagged a core file, a kit stage file,
 and an unrelated shared test. The P10 sync of the doc landed before the phase base (commit `b5d4eddc`). A doc commit in the range needs the approval of the orchestrator, and the plan names the reason.
 
-Approved Phase 3 changes. The orchestrator accepted three paths outside the plan lists on 2026-12-08. The
-path pattern of the sixth command holds them for that reason only. The last loop keeps each allowance narrow:
-a second commit on one of the paths is a finding, not an approved change.
+Approved Phase 3 changes. The orchestrator accepted three paths outside the plan lists on 2026-12-08 and
+six more on 2026-12-09. The path pattern of the sixth command holds them for those reasons only. The last
+loop keeps each allowance narrow: it counts only the commits of this track, and a second track commit on one
+of the paths is a finding, not an approved change.
 
 | Path | Reason | Commit |
 | --- | --- | --- |
 | `demo/bake.ts` | One `typing-duel` entry (the forest scene and its models) so that the bake runs for the registered set | `596ea98f` |
 | `scripts/apk2d-bake.ts` | One `typing-duel` entry in the bake game list and in the elevation table for the same bake | `596ea98f` |
 | `src/apk3d/contracts/pack-versions.ts` | The pack tool raised `primary-chibi-2d` from 1.5.1 to 1.6.0 for the added `background.typing-duel` file | `596ea98f` |
+| `src/apk3d/factory/index.ts` | Exports the new `BriefingModeSwitch` type for the briefing mode switch (FR-9; Reviews A F2 and C F2; decision of 2026-12-09) | `184b2440` |
+| `src/apk3d/factory/types.ts` | Adds the optional `modeSwitch` field of a cartridge and the optional `mode` of the session options. A cartridge without `modeSwitch` behaves as before | `184b2440` |
+| `src/host/briefing.ts` | Draws the two mode switches of a cartridge that has `modeSwitch`, apart from the control hints | `184b2440` |
+| `src/host/host.css` | The style of the briefing mode switches | `184b2440` |
+| `src/host/main.ts` | Passes the chosen mode as `options.mode` before the game starts | `184b2440` |
+| `measure/tech-debt.md` | TD-71 and TD-51 extended with the review findings C-F7 and B-F5, accepted as debt | `d0b64fac` |
 
-The role found the commit of each path with `git log -- <path>` on 2026-12-08. The scan at HEAD `ff7116d8`
-with the phase base `96c56247` listed exactly these three paths before the change of this section.
+The role found the commit of each path with `git log -- <path>` on 2026-12-08 and 2026-12-09. The scan at
+HEAD `ff7116d8` with the phase base `96c56247` listed exactly the first three paths before the first
+approval. The scan at HEAD `f8bbc9a9` listed the six later paths (`outside_paths=6`) before the second one.
 
 ## 42. Aggregate suite and intentionally red state
 
