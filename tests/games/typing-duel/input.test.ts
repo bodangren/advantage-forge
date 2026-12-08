@@ -22,8 +22,9 @@ import {
 } from './helpers.js';
 
 function solveByTaps(sim: TypingSim): TypingEvent[] {
+  const startIndex = sim.state.itemIndex;
   let last: TypingEvent[] = [];
-  while (sim.state.current && !sim.state.items[sim.state.itemIndex]!.solved) {
+  while (sim.state.current && sim.state.itemIndex === startIndex && !sim.state.items[startIndex]!.solved) {
     last = tapRight(sim);
   }
   return last;

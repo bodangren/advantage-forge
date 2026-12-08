@@ -27,8 +27,9 @@ import {
 const PIP_SENTENCE = { id: 's-pip', text: 'Pip is brave.', words: ['Pip', 'is', 'brave.'] };
 
 function solveCurrent(sim: TypingSim): TypingEvent[] {
+  const startIndex = sim.state.itemIndex;
   let last: TypingEvent[] = [];
-  while (sim.state.current && !sim.state.items[sim.state.itemIndex]!.solved) {
+  while (sim.state.current && sim.state.itemIndex === startIndex && !sim.state.items[startIndex]!.solved) {
     last = typeRight(sim);
   }
   return last;
@@ -300,8 +301,9 @@ describe('typing-duel rules', () => {
     simA.dispatch({ type: 'start' });
     const lastA: TypingEvent[][] = [];
     while (simA.state.phase === 'playing') {
+      const startIndex = simA.state.itemIndex;
       let last: TypingEvent[] = [];
-      while (simA.state.current && !simA.state.items[simA.state.itemIndex]!.solved) {
+      while (simA.state.current && simA.state.itemIndex === startIndex && !simA.state.items[startIndex]!.solved) {
         last = typeRight(simA);
         await expectInvariants(simA);
       }
@@ -326,8 +328,9 @@ describe('typing-duel rules', () => {
     const comboItems: number[] = [];
     for (let item = 0; item < 6; item++) {
       if (item === 1) await typeWrong(simB);
+      const startIndex = simB.state.itemIndex;
       let last: TypingEvent[] = [];
-      while (simB.state.current && !simB.state.items[simB.state.itemIndex]!.solved) {
+      while (simB.state.current && simB.state.itemIndex === startIndex && !simB.state.items[startIndex]!.solved) {
         last = typeRight(simB);
         await expectInvariants(simB);
       }

@@ -66,7 +66,8 @@ describe('typing-duel replay', () => {
         await expectInvariants(rec);
       }
       while (rec.state.phase === 'playing' && rec.state.itemIndex < 4) {
-        while (rec.state.current && !rec.state.items[rec.state.itemIndex]!.solved) {
+        const startIndex = rec.state.itemIndex;
+        while (rec.state.current && rec.state.itemIndex === startIndex && !rec.state.items[startIndex]!.solved) {
           events.push(...typeRight(asSim));
           await expectInvariants(rec);
         }
@@ -126,7 +127,8 @@ describe('typing-duel replay', () => {
       const trays: string[] = [];
       for (let item = 0; item < 3; item++) {
         trays.push(sim.state.current!.tray.map((t) => t.letter).join(''));
-        while (sim.state.current && !sim.state.items[sim.state.itemIndex]!.solved) {
+        const startIndex = sim.state.itemIndex;
+        while (sim.state.current && sim.state.itemIndex === startIndex && !sim.state.items[startIndex]!.solved) {
           typeRight(sim);
         }
       }
