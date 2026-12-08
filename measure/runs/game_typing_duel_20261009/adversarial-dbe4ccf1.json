@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "dbe4ccf152aabd7d759d2bdb412bf36cbef53664",
+  "audited_head_sha": "dbe4ccf152aabd7d759d2bdb412bf36cbef53664",
+  "status": "fail",
+  "summary": "The large-token case failed twice. The 100,000-letter token does not reach victory within the 45-second process bound. All original tests and nine new tests pass.",
+  "blocking_findings": [
+    "F1 [Blocker] adversarial-testing: adversarial.test.ts:330,335 fails on the 100,000-letter token with ETIMEDOUT after 45 seconds. The child reports progress through 40,000 letters. The core cannot return victory and results within the section 27 test bound. sim.ts:57,251,283 scans the large tray on each letter. Green owns the correction. This is a late finding; the round limit requires escalation before another implementation round."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Role start HEAD dbe4ccf152aabd7d759d2bdb412bf36cbef53664 is the pre-adversarial HEAD. The phase base is 83c825c7252490684f7b68006f6f8652f10121c0; all three reviews pass on bd66459c9e5847be619e0eac6aac2749c8a52a19.",
+    "The exact scoped phase diff adds six core files and the bot, plus tests and records. The scoped source and test diff from bd66459c to dbe4ccf1 is empty. Review artifacts and the new test are the only Typing Duel changes in commit 2da7a29badb8225dbc96b2a26fb3caec2947264b.",
+    "Read the Phase 2 spec, strategy sections 20 to 28, plan, three review artifacts and prior Green log. The project has no anti-patterns.md; read the canonical catalog in the Measure repository.",
+    "Added the risk-based rows for candidate ids M01 M02 M12 M13 M16 M17 M18 M21 M22 M23 M24 M27 M29 M30 M32 M33 M34 M37 M38 M40 M41 M44 M45 M46 M47 M54. The identifiers name the behavior each row checks, not mutation-run results.",
+    "M16 checks sentence filter-before-cap as well as word filter-before-cap. M47 checks evidence after one solve and one failed attempt while later items have no attempts. M54 checks nested snapshot fields and tray event copies.",
+    "The hostile key cases include a one-MiB string, empty, astral, combining, control, zero-width, non-Latin and non-string key values. The tests permit rejection or a wrong attempt for malformed letter commands.",
+    "The fixed-seed stream records 350 mixed commands and ticks, then completes the remaining items. The test compares the command lists, events, final snapshots and recorder replay.",
+    "The large probes run the real core in child processes with an external timeout. The 1,000-token sentence and a round of ten 10,000-letter words plus eight sentences complete. The tests check the exact step, attempt, item and tile counts.",
+    "First targeted run: exit 1, Test Files 1 failed | 4 passed (5); Tests 1 failed | 40 passed (41); duration 53.59s. The token probe reports ETIMEDOUT after 45.067s.",
+    "Final targeted run: exit 1, Test Files 1 failed | 4 passed (5); Tests 1 failed | 40 passed (41); duration 53.21s. The token probe reports ETIMEDOUT after 45.029s and reports 40,000 letters entered.",
+    "A separate dispatch-only control through heavy-run checks 5,000 letters: 10,003 tiles take 507ms; 100,003 tiles take 3285ms. This excludes the large-case assertion work and shows a tray-size-dependent cost.",
+    "No infinite loop or wrong score was proved. The failure is a reproducible completion-time defect under the strategy size and the test-owned bound, not an asserted game timing rule.",
+    "All five original test SHA-256 values equal the Red freeze values. The added test SHA-256 is 1b5efaa5feb359ea31bf3ab15d56765dc766be9bf07052eedd70985731a886c9.",
+    "A4: a temporary all-[~] plan gives phase_counts and jr_green_phase_counts (2,0,2,2,0), INCOMPLETE. A7: the section 23 grep retains both injected comment lines with never/window and do not/Math.random. A5: no current all checks pass or PASS=N, FAIL=0 claim matches the plan.",
+    "No graph scan or build ran. repo-graph stats and callers on measure/graph.db report no such table: nodes; the file is empty. A direct caller scan found tests and core only. Graph checkpoint: no-report-warranted; no initialized graph was available.",
+    "The late finding has a wrong-result risk under the strategy bound: the large valid token returns no victory or results inside that bound. Recommend one fix round for F1, but the phase has already used two remediation rounds. The owner must escalate before another round. The orchestrator records the late-finding decision; this role did not edit the plan.",
+    "Final test commit 2da7a29badb8225dbc96b2a26fb3caec2947264b changes only the new test and six review artifacts. The scoped production diff from the audited HEAD is empty. No build, full suite, source edit, plan edit or push ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -5; git diff --stat 83c825c7..dbe4ccf1 -- *typing-duel* *typing_duel*; git diff 83c825c7..dbe4ccf1 -- src/games/typing-duel tests/games/typing-duel",
+    "git diff --name-only bd66459c..dbe4ccf1 -- src/games/typing-duel src/apk3d/sim src/apk3d/contracts tests/games/typing-duel (empty)",
+    "repo-graph stats measure/graph.db; repo-graph callers measure/graph.db createTypingDuel (no such table: nodes)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (two runs, exit 1 each)",
+    "HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c timeout 25s node --import tsx --input-type=module -e <dispatch-only control: 5,000 letters on 10,000 and 100,000-letter tokens> (exit 0; 507ms and 3285ms)",
+    "Python phase_counts and jr_green_phase_counts on temporary all-[~] fixture; section 23 grep on two comment lines; rg -n all checks pass or PASS=N, FAIL=0 on plan",
+    "git diff --cached --name-only; git diff --cached --check; git commit -- tests/games/typing-duel/adversarial.test.ts and six review artifacts; git show --name-only 2da7a29badb8225dbc96b2a26fb3caec2947264b",
+    "git diff --name-only dbe4ccf1..HEAD -- src/games/typing-duel src/apk3d/sim src/apk3d/contracts tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009; sha256sum tests/games/typing-duel/*.ts"
+  ],
+  "changed_files": [
+    "tests/games/typing-duel/adversarial.test.ts",
+    "measure/runs/game_typing_duel_20261009/review-a-bd66459c.json",
+    "measure/runs/game_typing_duel_20261009/review-a-bd66459c.log",
+    "measure/runs/game_typing_duel_20261009/review-b-bd66459c.json",
+    "measure/runs/game_typing_duel_20261009/review-b-bd66459c.log",
+    "measure/runs/game_typing_duel_20261009/review-c-bd66459c.json",
+    "measure/runs/game_typing_duel_20261009/review-c-bd66459c.log",
+    "measure/runs/game_typing_duel_20261009/adversarial-dbe4ccf1.json",
+    "measure/runs/game_typing_duel_20261009/adversarial-dbe4ccf1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (duel pick adversarial --not-family tinsel --not-family claude, run_id 9270, no duel; Red tinsel, Green Claude Sonnet).",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The 40 passing tests prove normal and boundary behavior; the 100,000-letter case times out twice."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The new tests run the real core, and the 100,000-letter case fails at the process timeout."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Commit 2da7a29b adds only the assigned test and six review artifacts."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Two targeted runs fail at the same case, and the dispatch-only control confirms size-dependent execution time."
+    }
+  ]
+}

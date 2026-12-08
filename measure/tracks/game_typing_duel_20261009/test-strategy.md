@@ -898,7 +898,7 @@ kit file, a registry file, a Magic Defense file, or a Phase 3 path.
 | The evidence schema is strict: an extra key or `attempts` 0 fails the parse. | TD-R11 parses the worked example. TD-R10 parses the empty round. |
 | `countResponses` counts solved items against word attempts. A perfect FIXTURE run has accuracy below 1. | TD-B01 pins `correctAnswers` 5 and `totalAttempts` 7. |
 | Phase 3 and `scripts/apk3d-shot.ts` consume the command and event names. A later rename breaks them. | TD-R12e pins the 15 event names and their order. The Red rows pin each event order. |
-| A replay needs only the seed and the commands. | TD-P01 replays through `createRecorder`. TD-P03 pins the idle tick. |
+| A replay needs only the seed, the commands, and the initial mode (`options.mode`). | TD-P01 replays through `createRecorder`. TD-P03 pins the idle tick. TD-P04 pins the initial mode. |
 | A state that has no `typing-duel` view must not break the neighbors that scan `src/games`. | `NEIGHBOR_COMMAND` at closeout (section 24). |
 | The generated route report changes when the game folder appears. | `./measure/generate.sh` at closeout (section 24, A10). |
 

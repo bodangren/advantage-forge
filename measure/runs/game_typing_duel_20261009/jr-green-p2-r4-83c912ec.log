@@ -1,0 +1,49 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: complete
+round: 4
+phase_base_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+red_freeze_sha: 33907e21f635f3913d906fe461a8d6ec09051736 (adversarial tests added at 2da7a29b)
+role_base_sha: b7a888df
+resulting_head: the commit that adds this log; its parent is 83c912ec
+commits:
+  - 83c912ec perf(typing-duel): make the per-key cost independent of the word length with a tray index
+  - (final) docs(measure): close the Typing Duel Phase 2 Green round 4 (plan, status fact, replay summaries, this log, adversarial artifacts)
+findings:
+  adversarial_F1: fixed. Cause: sim.ts scanned the whole tray on each key. inputStateOf built the list of used tile ids per dispatch, the keyboard letter used tray.find for the first unused tile, the tile tap used tray.find by id, and Backspace used tray.find for the first used tile. A 100000-letter word made the run quadratic. Fix: a private tray index (id to position, per-letter min-heaps of unused and used positions with lazy deletion, the set of used positions for the reset) and inputKindOf instead of the full input form. Per-key cost is O(log n) at most, and O(1) for the common keyboard path apart from heap pops.
+  review_a_F9: fixed in spec.md (review response F5 row) and test-strategy.md (changed-contract table row for the replay).
+cost_notes:
+  - A wrong attempt emits tileTrayShown with a copy of the tray (the event contract), so one wrong attempt costs O(tray). It is one cost for each word attempt, not for each right key.
+  - Backspace slices the prefix string, which can flatten a long string; a measured run of 20000 Backspace and letter pairs at a prefix of 50000 took 323 ms.
+  - snapshot() deep-copies the state by contract (O(state)); callers use it at checkpoints, not on every key.
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 0
+  summary: Test Files  5 passed (5); Tests  41 passed (41)
+  large_token_case_ms: 2153 (one 100000-letter token); 318 (1000 sentence tokens); 451 (many items)
+test_freeze:
+  sha256: bot 4bed5655..., helpers c523f527..., input 09c4cf21..., replay cbca082a..., rules 0900989c... equal the plan; adversarial 1b5efaa5feb359ea31bf3ab15d56765dc766be9bf07052eedd70985731a886c9 equals the 2da7a29b blob
+  tests_changed_in_round: none
+typecheck:
+  rule: file and error code, duplicates kept
+  base: worktree 83c825c7 under /tmp/opencode/td-base (removed and pruned), exit 2
+  head: 83c912ec, exit 2
+  base_count: 53
+  head_count: 53
+  diff_of_sorted_lists: empty (identical)
+  new_error: none
+  removed_error: none
+  owned_ts_errors: 0
+scans:
+  section_23: no line from the three scans
+measure_gates:
+  generate_sh: exit 0
+  generate_check: exit 0
+  doctor_structural_only: exit 0
+tasks:
+  core_green_task: "[~] at start, [x] with ' Round 4 83c912e.' at end"
+  deferred: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
