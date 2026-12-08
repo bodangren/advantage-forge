@@ -1,0 +1,86 @@
+Green, Phase 2: Implement, track riven_pack_layout_20261009.
+Route: claude-agent/sonnet (Green). Red model of the Phase 1 tests: opencode/tinsel-alpha-free. No coder was spawned; this role wrote all code.
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: d7a708f6f1921ff0783d91965ac6a8dc7baee14e
+The Red commit 7d2f246a and the phase base are both ancestors of HEAD (git merge-base --is-ancestor exit 0).
+
+Order of work: task 1 (rogue baseline), the Red run, then tasks 2 to 9 one commit each, then the task 10 gate.
+
+Implementation commits:
+  task 2  f5dc0bce  src/pack.ts
+  task 3  6b3c472d  src/pipeline.ts
+  task 4  237bd448  src/cli/forge.ts (and a prettier pass over src/pack.ts)
+  task 5  18b6d376  tsconfig.json
+  task 6  ae5ef9ab  packs/riven-lands scaffold
+  task 7  827ccc7c  packs/riven-lands/assets/pack-smoke.ts
+  task 8  ed6b839e  measure/scope-map.tsv, measure/tools/common.mjs, measure/tools/doctor.mjs, measure/generated/asset-inventory.json
+  task 9  f551c047  eleven scripts (eight pack tools, three avatar guards)
+Plan-evidence commits: 4802fee3 (task 1), then one per task group; the task 10 commit also holds this log and measure/generated/status.md.
+
+Checkpoint predictions (strategy section 7) against the measured Tests line after each task:
+  after task 2: 12 failed | 49 passed (predicted 12 | 49)
+  after task 3: 8 failed | 53 passed (predicted 8 | 53)
+  after task 4: 5 failed | 56 passed (predicted 5 | 56)
+  after task 6: 1 failed | 60 passed (predicted 1 | 60)
+  after task 7: 0 failed | 61 passed (predicted 0 | 61)
+No deviation.
+
+Gate (task 10), quoted from the runs:
+  GREEN_TEST_COMMAND: exit 0; Test Files 1 passed (1); Tests 61 passed (61); tests 16, pass 16, fail 0, skipped 0, todo 0; vitest_exit=0 measure_exit=0
+  F6-1: rows_red=61 rows_green=61 same_titles=1 green_passed=61 import_to_pass=51 assert_to_pass=8 kept_pass=2 unflipped=0 (exit 0); control Red against Red: unflipped=59 (exit 1)
+  MUT-1: control survived=1; mutated killed_assertion=1 killed_import=0 killed_other=0 survived=0 (exit 0)
+  MUT-2: control survived=1; mutated killed_assertion=1 killed_import=0 killed_other=0 survived=0 (exit 0)
+  MUT-3: control survived=1; mutated killed_assertion=1 killed_import=0 killed_other=0 survived=0 (exit 0)
+  F5-a: line_resolve=193 line_list=195 line_asset=210 line_server=234, order_ok=1 (control on the phase base: order_ok=0)
+  F5-b: control_exit=0 server_started=1; BAD, nope, packs: exit=1 server_started=0 pipeline_loaded=0; stderr_BAD=exact stderr_nope=exact stderr_packs=exact; list_exit=1 list_phase_lines=1 list_stdout_lines=1
+  F5-b2: pack=broken exit=1 server_started=0; Invalid pack.json at packs/broken/pack.json: the file is not valid JSON (line 1 column 2).
+  F5-c: f5c_exit=1 probe_out_new_files=0
+  typecheck: tsc_errors_before=53 tsc_errors_after=53 tsc_owned_errors=0 tsc_new_lines=0 (tsc_exit=2 both runs; the 53 errors are foreign, TD-35)
+  SHA-256 after the gate: tests/pack.test.ts 94a86029...bedb and measure/tests/measure-tools.node.mjs 092eba51...f127, both equal to the values before the first edit
+  FROZEN-1: frozen_changed=0 frozen_dirty=0
+  DOC-01 to DOC-08: no MISSING or FAIL line; order_ok=1; tree_parts_lines=3. DOC-09: doc_missing_paths=0
+  IMP-1 to IMP-3: import_shared_exit=0 import_reverse_exit=0 import_wrong_exit=1
+  SYM-1 runtime_exports=12 type_exports=2 strict_calls=1; RFF-1 rff_diff_lines=0; CYC-1 cyc_lines=0; ROOT-1 root_fallback=1; SR-1 sr1_env_readers=src/pack.ts sr1_pack_defs=1
+  PIPE-1 pipe_findroot=0 pipe_exports=3; LIST-1 list_diff=0; CLI-1 check_diff=0; HELP-1 help_added=2 help_removed=0 help_pack_default=1; CLI-4 avatar_base_pack_arg=1; CLI-3 wear_exit=1 wear_pack_text=1
+  SC-1 sc1_missing=0; SC-2 sc2_ok=1; SC-3 link_targets=2 mockup_link=1 goblin_link=1; SC-4 tsconfig_include_ok=1 compiler_options_same=1
+  INV-1 inv1_ok=1 scope_rows=956 scope_bad_width=0; INV-2 inv2_ok=1 default_asset_sources=1027 dir_assets=1027; SM-1 scope_readers=2
+  INJ-1 six lines exit=1 inj_text=1, inj_file=0; INH-1 inh_env_exit=1 inh_env_text=1 inh_default_text=1; DEF-1 pack_paths_calls=8 shell_string_calls=0
+  G-1 to G-3 exit=2 refusal=1 for avatar-pack, avatar-price, rpg-skin
+
+Not run by this role: PROJECT_TESTS (full suite), Phase 3 cases, the rogue compare of Phase 3, and the textured forge all.
+
+Deviations and findings for the orchestrator:
+  - ./forge render failed twice with "Could not create a WebGL context". Cause: DISPLAY=:0 made the headless browser contact the X server (Authorization required). Fix: unset DISPLAY in the heavy-run command. No source change.
+  - The JSON.parse message of a bad pack.json is not echoed (a pack.json link to another file would print the first bytes of that file). The text names the line and column only. PACK-12 and PACK-13 accept this.
+  - scripts/character-review.mjs lists a source only when it has legs or a ratings entry. In Phase 3, TM-07 needs a pack-smoke entry in packs/riven-lands/reviews.json when it runs, but the plan restores that file after TM-04 to TM-06. The order of the Phase 3 cases needs a decision.
+  - scripts/asset-preview.mjs always writes out/preview/ (the page folder stays one for every pack). It got a syntax check only in this phase.
+  - scripts/commit-review-entry.mjs now exits 2 with a usage line when no name is given (it staged nothing before).
+  - Smoke runs outside the Phase 3 cases changed packs/riven-lands/reviews.json twice (set-review and record-reviews). The file was set back to {} plus one newline each time; git status shows no change.
+  - No test row looked wrong. No Red test file was edited.
+
+MEASURE_AGENT_RESULT
+status: provisional
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: d7a708f6f1921ff0783d91965ac6a8dc7baee14e
+tasks_done: Phase 2 tasks 1 to 9 [x]; task 10 gate run, closing edit pending
+tasks_deferred: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+status: pass
+phase_base_sha: afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha: d7a708f6f1921ff0783d91965ac6a8dc7baee14e
+green_head: the commit that adds this log (git log -1 --format=%H -- measure/runs/riven_pack_layout_20261009/jr-green-p2-48288bec.log)
+tasks_done: Phase 2 tasks 1 to 10 [x]: f5dc0bce (2), 6b3c472d (3), 237bd448 (4), 18b6d376 (5), ae5ef9ab (6), 827ccc7c (7), ed6b839e (8), f551c047 (9 and 10 gate); task 1 builds on d7a708f6 with no tracked file
+tasks_deferred: none
+green_test_command: vitest_exit=0 measure_exit=0; 61 passed (61); node 16 pass 16 fail 0
+f5: F5-a order_ok=1; F5-b server_started=0 for BAD, nope, packs; F5-b2 server_started=0; F5-c probe_out_new_files=0
+f6: F6-1 import_to_pass=51 assert_to_pass=8 kept_pass=2 unflipped=0; MUT-1, MUT-2, MUT-3 each killed_assertion=1
+typecheck: tsc_owned_errors=0 tsc_new_lines=0 (tsc_errors_before=53 tsc_errors_after=53, foreign, TD-35)
+tests_sha256: unchanged (94a86029...bedb, 092eba51...f127)
+not_run: PROJECT_TESTS, Phase 3 cases
+facts_changed: none
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
