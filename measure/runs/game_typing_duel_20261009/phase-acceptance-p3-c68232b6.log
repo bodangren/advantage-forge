@@ -1,0 +1,54 @@
+Phase 3 acceptance, 2026-12-09.
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha: c68232b64762eb798faa9a95c338f02ba4e1d074 (observed at role entry)
+audited_head_sha: c68232b64762eb798faa9a95c338f02ba4e1d074
+final_head_sha: c68232b64762eb798faa9a95c338f02ba4e1d074
+Independence exception: the orchestrator approved this route on 2026-12-09. No route excluded the Green and all Red families. Red rounds 1–4 used the deprecated tinsel route. OpenAI wrote only the round 5 TD-R302 test correction, commit 70efb7b7, and no production code.
+
+The seven task lines are complete and each has a valid commit SHA. All 14 frozen test digests match the plan. The new adversarial test digest matches the b88664c5 blob:
+adversarial-p3.test.ts 079cfb793124d81d974b59a98e36c5815542a9ec893a0234897d85aa238b2347
+The allowed commits after adversarial HEAD f7d65ddf are b88664c5 (test and artifacts), 096603b0 (artifact), and c68232b6 (artifacts). No production or plan file changed in this range.
+The final Review A, B, C and UX artifacts name the current HEAD. All pass. The orchestrator reports all role gates passed.
+
+Independent targeted command:
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+exit=0
+Test Files  13 passed (13)
+Tests  181 passed (181)
+Duration 9.47s
+./measure/doctor.sh --structural-only: exit=0
+node measure/tools/generate.mjs --check: exit=0 (4 files current)
+Section 41: first six commands give no output.
+outside_paths=0
+approved_commit demo/bake.ts: 596ea98f
+approved_commit scripts/apk2d-bake.ts: 596ea98f
+approved_commit src/apk3d/contracts/pack-versions.ts: 596ea98f
+approved_commit src/apk3d/factory/index.ts: 184b2440
+approved_commit src/apk3d/factory/types.ts: 184b2440
+approved_commit src/host/briefing.ts: 184b2440
+approved_commit src/host/host.css: 184b2440
+approved_commit src/host/main.ts: 184b2440
+approved_commit measure/tech-debt.md: d0b64fac
+Pack check: added=['background.typing-duel'], removed=[], changed=[].
+PNG digest: fbbab9af10c99008c2f0ee1d9570d2654d99ad3161daeff2792f8024edc4f0e6. It matches pack.json.
+Audio event count: 58. QC player registrations: 2.
+git diff --check 96c56247..HEAD: no output.
+
+The Green records show 153 passing tests at the final Green freeze, 309 passing neighbor tests, and a 53-to-53 compiler error comparison with no new or owned errors. Four smoke runs passed. The UX records prove the long cue scroll, strike order, walk and combo clips. The 181-test result does not claim independent live browser proof.
+The orchestrator reports the aggregate gate passed with owned_failures=0 and two named foreign owners. Acceptance did not rerun it. Acceptance ran no build, compiler, full suite or browser.
+A5 holds: the plan's intermediate failures and 153-test result are historical. There is no remaining intentional red test in the targeted suite. The phase changes no framework contract test or filter. The registry changes are from other tracks and contain no Typing Duel resolution claim.
+Review A N2 is routed to the start of Phase 4. Record the adversarial commit, gate, count and freeze delta there. TD-71 and TD-51 hold the earlier findings. Route both UX Nits to debt or Phase 4. Route the three unproven UX items to Phase 4 QC. For U1, the spec requires 15 tiles, not 15 letters: 12 typable letters plus three distractors give 15 tiles. U2 needs the exact turn cover boundary. U3 needs a live slime ground check.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: pass
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: targeted heavy-run exit 0, 13 files and 181 tests passed; doctor structural-only exit 0; generator check exit 0; section 41 outside_paths=0
+files_changed: measure/runs/game_typing_duel_20261009/phase-acceptance-p3-c68232b6.json and .log
+plan_updates: none
+known_failures: TD-35 compiler baseline and named foreign suite exclusions remain; no Phase 3 blocker
+dispositions: none
+handoff: PASS at c68232b64762eb798faa9a95c338f02ba4e1d074. Start Phase 4 with Review A N2 record repair. Carry the two UX Nits to debt or Phase 4 and U1–U3 to Phase 4 QC. Preserve TD-71, TD-51 and the independence exception. No user decision is necessary.
+END_MEASURE_AGENT_RESULT

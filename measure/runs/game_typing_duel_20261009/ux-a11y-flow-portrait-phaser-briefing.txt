@@ -1,0 +1,15 @@
+- text: How to play
+- heading "⌨️ Typing Duel" [level=2]
+- text: Type the word Your goal An enemy walks toward your avatar on the forest path. Every enemy shows one saved word or sentence. Type it right to strike the enemy down.
+- list:
+  - listitem: Read the word The enemy shows a word with its meaning. A sentence shows one word at a time.
+  - listitem: Type the letters Type only the underlined small letters with your keyboard. Capitals, spaces, digits, and punctuation need no input. A wrong letter shows the right word, and you type it again.
+  - listitem: Or tap the tiles On a touch screen, tap the letter tiles in order. There is no timer.
+- text: 👆 Tap Tap the letter tiles
+- group:
+  - button "⌨️ Keyboard"
+  - button "👆 Tiles" [pressed]
+- heading "Your words" [level=3]
+- text: animal bat bear alien balloon scary funny hold 💡 A wrong word moves the enemy one step closer. When it reaches your avatar, you lose one courage. You never lose the round.
+- button "Back"
+- button "Start the duel ⌨️"

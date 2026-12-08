@@ -1,0 +1,55 @@
+Review B, Phase 3, round 3, security and data handling. Report only.
+phase_base_sha=96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha=c68232b64762eb798faa9a95c338f02ba4e1d074
+audited_head_sha=c68232b64762eb798faa9a95c338f02ba4e1d074
+security_applicability=applicable
+Entry and exit HEAD match. The scoped tracked working tree diff is empty.
+
+Command:
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+Exit 0.
+Test Files  10 passed (10)
+Tests  106 passed (106)
+Duration  10.15s
+
+Command:
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+Exit 0.
+Test Files  13 passed (13)
+Tests  181 passed (181)
+Duration  10.43s
+
+Command: the section 41 scan of test-strategy.md with the phase base 96c56247.
+The first six commands print no line. outside_paths=0. The approval loop prints nine lines:
+596ea98f three times, 184b2440 five times, d0b64fac once.
+
+Verdict: pass. The round 2 verdict holds. No finding stays open. No new finding.
+The delta f8bbc9a9..c68232b6 holds no production path. The stale-tray guard (driver.ts:178), the schema guard (driver.ts:416-421), the Backspace default (driver.ts:399), the cue panel rule (typing-duel.css:18-22), and the TD-51 debt entry are the same code that round 2 checked.
+The new file tests/games/typing-duel/adversarial-p3.test.ts writes no file. A grep for node:fs, writeFile, mkdir, mkdtemp, unlink, rmSync, createWriteStream, process.chdir, and process.env returns no line. The shared helpers also write nothing: view-helpers.ts:6 imports only existsSync, readFileSync, and readdirSync.
+The new file spawns no child process and uses no network. A grep for child_process, spawn, exec, execFile, fetch, XMLHttpRequest, WebSocket, http.request, and net.connect returns no line. The imports are vitest, three, and the first-party modules of the track.
+The new file stubs only window (lines 776, 787, 836). The afterEach at lines 38-40 calls vi.unstubAllGlobals(), so the stub does not reach another file.
+The innerHTML uses at lines 777, 788, and 837 are a plain object, not a document node. No DOM write reaches a real page.
+The markup boundary holds. src/host/briefing.ts:41 escapes the mode label with esc, and esc (src/apk3d/hud/dom.ts:4) escapes & < > \" '. The mode value is the literal union of src/apk3d/factory/types.ts:202 and comes from the first-party cartridge (src/games/typing-duel/briefing.ts:28-35). chosenMode (src/host/briefing.ts:75-78) accepts only keyboard or touch. The new row M109 (lines 834-849) shows the label as text.
+The prototype-pollution row holds. The new row M125 (lines 574-584) shows that the strict schema throws for a __proto__ key and that the prototype holds no key.
+A2: the words draft and publish appear in no file of src/games/typing-duel or tests/games/typing-duel, so no publish gate exists to audit.
+A6: measure/tracks.md:39 keeps the track at [~]. No security resolution claim sits in the plan or the strategy for this phase. The only open security item stays TD-51 in measure/tech-debt.md:34.
+No contest item arrived. The round 2 result holds no blocking and no nonblocking finding, so there is nothing to withdraw and nothing to keep.
+The late-finding rule does not apply. This round raises no new finding.
+Observation without a finding: the working tree holds uncommitted edits in scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs. They belong to another track and sit outside the audited range.
+
+Exit check: git rev-parse HEAD prints c68232b64762eb798faa9a95c338f02ba4e1d074. The result JSON parses.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: GREEN_TEST_COMMAND through heavy-run, exit 0, 10 files and 106 tests passed; the command with the three shared files, exit 0, 13 files and 181 tests passed
+files_changed: measure/runs/game_typing_duel_20261009/review-b-p3-c68232b6.json; measure/runs/game_typing_duel_20261009/review-b-p3-c68232b6.log
+plan_updates: none
+known_failures: none
+dispositions: none
+handoff: The round 2 verdict holds at HEAD c68232b64762eb798faa9a95c338f02ba4e1d074. No production file changed. The new test file writes nothing, spawns no child process, and uses no network. No finding is open and no finding is new. The audit binds HEAD c68232b64762eb798faa9a95c338f02ba4e1d074.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

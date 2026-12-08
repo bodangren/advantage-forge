@@ -1,0 +1,28 @@
+combo probe 2 three
+probe moved to out/typing-duel-ux/ux-combo2-c68232b6.mjs
+server file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:14673
+			throw new Error(`Port ${port} is already in use`);
+			      ^
+
+Error: Port 5199 is already in use
+    at httpServerStart (file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:14673:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async startServer (file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:25081:30)
+    at async Object.listen (file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:24887:4)
+    at async file:///home/daniebo/Desktop/advantage-forge/out/typing-duel-ux/ux-server-c68232b6.mjs:14:1
+
+Node.js v24.19.0
+metric renderer "three"
+metric patch [{"cls":"Actor","status":"ok","url":"http://127.0.0.1:5199/@fs/home/daniebo/Desktop/advantage-forge/src/apk3d/stage/actor.ts"},{"cls":"Actor2D","status":"ok","url":"http://127.0.0.1:5199/@fs/home/daniebo/Desktop/advantage-forge/src/apk3d/view2d/actor.ts"},{"cls":"Figure2D","status":"ok","url":"http://127.0.0.1:5199/@fs/home/daniebo/Desktop/advantage-forge/src/apk3d/view2d/figure.ts"},{"cls":"DuelStage2D","status":"ok","url":"http://127.0.0.1:5199/@fs/home/daniebo/Desktop/advantage-forge/src/games/typing-duel/view2d/scene2d.ts"},{"cls":"TypingDuelPlayer","status":"ok","url":"http://127.0.0.1:5199/@fs/home/daniebo/Desktop/advantage-forge/src/games/typing-duel/view/driver.ts"}]
+metric combo_expected_at {"mode":"keyboard","phase":"playing","courage":5,"item":2,"prefix":"","expected":"b","wrong":0,"streak":2,"comboFiredCount":0}
+metric combo_shots ["out/typing-duel-ux/combo2-three-00.png","out/typing-duel-ux/combo2-three-01.png","out/typing-duel-ux/combo2-three-02.png","out/typing-duel-ux/combo2-three-03.png","out/typing-duel-ux/combo2-three-04.png","out/typing-duel-ux/combo2-three-05.png","out/typing-duel-ux/combo2-three-06.png","out/typing-duel-ux/combo2-three-07.png"]
+metric combo_popups []
+metric combo_clips [{"cls":"Actor","method":"play","clip":"attack","t":27812,"actor":"avatar-base","x":2.4,"z":0.8,"hitAt":28560,"doneAt":29531},{"cls":"Actor","method":"loop","clip":"idle","t":29531,"actor":"avatar-base","x":2.4,"z":0.8},{"cls":"Actor","method":"play","clip":"hit","t":29531,"actor":"skeleton","x":-2.4,"z":0.8,"hitAt":30242,"doneAt":30744},{"cls":"Actor","method":"play","clip":"death","t":29532,"actor":"skeleton","x":-2.4,"z":0.8,"hitAt":34340,"doneAt":34340},{"cls":"Actor","method":"loop","clip":"idle","t":35528,"actor":"goblin-warrior","x":0,"z":0},{"cls":"Actor","method":"play","clip":"attack","t":36849,"actor":"avatar-base","x":2.4,"z":0.8,"hitAt":37884,"doneAt":38804},{"cls":"Actor","method":"loop","clip":"idle","t":38804,"actor":"avatar-base","x":2.4,"z":0.8},{"cls":"Actor","method":"play","clip":"hit","t":38804,"actor":"goblin-warrior","x":-2.4,"z":0.8,"hitAt":39505,"doneAt":40019},{"cls":"Actor","method":"play","clip":"death","t":38804,"actor":"goblin-warrior","x":-2.4,"z":0.8,"hitAt":43289,"doneAt":43289},{"cls":"Actor","method":"loop","clip":"idle","t":44324,"actor":"slime","x":0,"z":0}]
+metric combo_events [{"type":"letterEntered","t":25641},{"type":"letterEntered","t":26073},{"type":"letterEntered","t":26517},{"type":"letterEntered","t":26943},{"type":"letterEntered","t":27496},{"type":"letterEntered","t":27811},{"type":"wordCompleted","t":27812},{"type":"itemSolved","t":27812},{"type":"enemyDefeated","t":29531},{"type":"itemShown","t":35526},{"type":"tileTrayShown","t":36848},{"type":"letterEntered","t":36848},{"type":"letterEntered","t":36848},{"type":"letterEntered","t":36849},{"type":"wordCompleted","t":36849},{"type":"itemSolved","t":36849},{"type":"enemyDefeated","t":38804},{"type":"itemShown","t":44321},{"type":"tileTrayShown","t":45665},{"type":"letterEntered","t":45665},{"type":"letterEntered","t":45665},{"type":"letterEntered","t":45665},{"type":"letterEntered","t":45666},{"type":"wordCompleted","t":45666},{"type":"itemSolved","t":45666}]
+metric combo_port {"called":0,"done":0,"error":null}
+metric combo_popups []
+metric combo_page_errors []
+metric combo_state {"mode":"keyboard","phase":"playing","courage":5,"item":3,"prefix":"","expected":"a","wrong":0,"streak":3,"comboFiredCount":1}
+metric errors []
+metric diagnostics []
+server stopped pid=3216186 exit=1

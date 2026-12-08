@@ -1,0 +1,9 @@
+- text: Item 5/5 ❤❤❤❤❤ Courage 5/5
+- button "⌨️ Keyboard" [pressed]
+- button "👆 Tiles"
+- button "📖 Story"
+- button "🔊 Sound, Sound on": 🔊
+- text: The brave little explorer carried a lantern through the quiet forest and carefully counted every shining star before the sleepy village began to sing a bright new song about courage and lasting friendship. นักสำรวจตัวน้อยถือโคมเดินผ่านป่าและนับดาวทุกดวงก่อนที่หมู่บ้านจะร้องเพลงใหม่
+- status:
+  - heading [level=3]
+  - paragraph

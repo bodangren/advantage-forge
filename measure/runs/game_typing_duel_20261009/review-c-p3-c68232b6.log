@@ -1,0 +1,51 @@
+Review C, Phase 3, round 3 confirmation, track game_typing_duel_20261009. Route opencode/hy4-flash-free#high. Audit only: git records, files and tests as text. No tests, builds or browser runs.
+
+Provisional result: pass. Provenance and the exact diff are checked. This section is provisional until the final check below.
+
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha: c68232b64762eb798faa9a95c338f02ba4e1d074 (HEAD at role start)
+audited_head_sha: c68232b64762eb798faa9a95c338f02ba4e1d074
+audited_head_is_current: yes (git rev-parse HEAD at entry)
+round 2 audit: f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26, verdict pass
+
+Provenance:
+
+git diff --stat f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26 HEAD -- src scripts demo printed nothing. No production file changed after the round 2 pass.
+
+The six commits in the range are cd8da937, 8e302f11, f7d65ddf (records), b88664c5 (the new test file), 096603b0 and c68232b6 (records). git diff --name-status f8bbc9a9..HEAD lists only measure run records, plan.md, test-strategy.md and tests/games/typing-duel/adversarial-p3.test.ts.
+
+git status --short -- src scripts demo shows only the pre-existing dirty cover-headroom and cover-layers scripts. They were present at the round 2 audit and are outside this phase.
+
+Round 2 verdict:
+
+All six round 1 findings keep their resolved state. The file lines and the test rows are named in review-c-p3-f8bbc9a9.json. With no production change, there is no new finding on the stale tray guard, the briefing switches, the cue scroll, the free characters, the tray rows, the hint state, the shared host switch or the English check.
+
+New test file:
+
+tests/games/typing-duel/adversarial-p3.test.ts adds 28 rows. M108 at :754-772 checks the catalog labels of the two modes. M109 at :774-849 checks that a cartridge without modeSwitch draws no switch, that the host draws and reads both switches, and that a hostile label is escaped. M114 at :103-240 checks the stale tray guard under a burst and a flood. The rows agree with the production contracts I read in round 2.
+
+Three production claims of the new rows were checked by reading code: core/input.ts:39 returns ignore for a non-string key; core/sim.ts:175 defaults an unknown mode to keyboard; core/sim.ts:381 rejects an unknown setMode mode. No real defect is revealed.
+
+adversarial-p3-f7d65ddf.log:9-16 records 13 test files, 181 passing tests and no new typecheck error. The log at :47-77 lists 26 targeted mutations and states that no production defect was found. This role did not run tests and did not verify the mutation result.
+
+Record changes:
+
+plan.md and test-strategy.md section 41 now approve the six extra paths from review A round 2 N1. They are the factory and host switch files and the debt row. These are record changes and add no code.
+
+The shared host change is still backward compatible at host/briefing.ts:37, host/main.ts:359 and factory/types.ts:75,197. No new string was added; strings.en.ts still holds English interface text.
+
+Final result: pass. Blockers 0. Majors 0. Nits 0. The round 2 verdict holds at c68232b6. No real defect. Retry recommendation: none.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: none (brief restricts review to records, files and test text)
+files_changed: review-c-p3-c68232b6.json, review-c-p3-c68232b6.log
+plan_updates: none
+known_failures: none
+handoff: Phase 3 round 3 confirmation passes. Production is unchanged from f8bbc9a9. The 28 adversarial rows and the six approved paths are records only. No finding is routed.
+dispositions: none
+END_MEASURE_AGENT_RESULT

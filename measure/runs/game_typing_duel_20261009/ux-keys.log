@@ -1,0 +1,21 @@
+keyboard probe
+probe moved to out/typing-duel-ux/ux-keys-c68232b6.mjs
+server file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:14673
+			throw new Error(`Port ${port} is already in use`);
+			      ^
+
+Error: Port 5199 is already in use
+    at httpServerStart (file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:14673:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async startServer (file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:25081:30)
+    at async Object.listen (file:///home/daniebo/Desktop/advantage-forge/node_modules/.pnpm/vite@8.3.8_@types+node@26.6.6_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:24887:4)
+    at async file:///home/daniebo/Desktop/advantage-forge/out/typing-duel-ux/ux-server-c68232b6.mjs:14:1
+
+Node.js v24.19.0
+metric renderer "three"
+metric start {"mode":"touch","phase":"playing","item":0,"prefix":"","expected":"a","courage":5,"wrong":0,"trayUsed":[],"hintVisible":false,"hintText":"","keyboardPressed":"false","tilesPressed":"true"}
+metric after_letter {"key":"a","before":{"mode":"touch","phase":"playing","item":0,"prefix":"","expected":"a","courage":5,"wrong":0,"trayUsed":[],"hintVisible":false,"hintText":"","keyboardPressed":"false","tilesPressed":"true"},"after":{"mode":"keyboard","phase":"playing","item":0,"prefix":"a","expected":"n","courage":5,"wrong":0,"trayUsed":["a"],"hintVisible":false,"hintText":"","keyboardPressed":"true","tilesPressed":"false"}}
+metric after_backspace {"before":{"mode":"keyboard","phase":"playing","item":0,"prefix":"a","expected":"n","courage":5,"wrong":0,"trayUsed":["a"],"hintVisible":false,"hintText":"","keyboardPressed":"true","tilesPressed":"false"},"after":{"mode":"keyboard","phase":"playing","item":0,"prefix":"","expected":"a","courage":5,"wrong":0,"trayUsed":[],"hintVisible":false,"hintText":"","keyboardPressed":"true","tilesPressed":"false"}}
+metric thai_key {"visible":true,"text":"Switch your keyboard to English to type the word.","stateSame":true}
+metric errors []
+server stopped pid=3227025 exit=1

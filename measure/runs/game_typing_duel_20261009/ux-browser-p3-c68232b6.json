@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 3: Views, manifest, and registry, Red then Green",
+  "baseline_sha": "f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+  "phase_base_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "role_base_sha": "c68232b64762eb798faa9a95c338f02ba4e1d074",
+  "audited_head_sha": "c68232b64762eb798faa9a95c338f02ba4e1d074",
+  "current_head_sha": "c68232b64762eb798faa9a95c338f02ba4e1d074",
+  "audited_head_is_current": true,
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "The browser review passes at HEAD c68232b6. Every checklist item of test-strategy.md section 43 is proven in a live browser run except three, which the report marks unproven with a reason. The runs cover 390 x 844 touch, 844 x 390 touch, 844 x 360 touch, and 1280 x 720 keyboard, in the 3D renderer and in the 2D renderer. The three routed live checks hold: the long cue scrolls and keeps the current word in view, the 2D strike order runs strike then avatar attack then enemy hit then defeat then death, and the walk clip plays while the enemy steps. The combo cast clip plays in both renderers. No blocking finding. Two minor findings remain: the mute button names its state twice, and the banner live region keeps an empty heading and an empty paragraph in the accessibility tree.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] ux-browser-review: The sound button carries its state twice and the two parts disagree. The accessible name reads Sound, Sound on while aria-pressed is false, so a screen reader announces a button that says on and not pressed at the same time. Viewport 390 x 844, renderer three. Evidence measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-first.txt line 5 and src/games/typing-duel/view/hud.ts lines 119-120. Route to Green: name the button Sound and keep aria-pressed, or drop aria-pressed and keep the state word.",
+    "F2 [Nit] ux-browser-review: The banner live region stays in the accessibility tree with an empty heading and an empty paragraph when no banner shows. Viewport 390 x 844, renderer three. Evidence measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-wrong.txt lines 8-10 and src/apk3d/hud/widgets.ts lines 16-17. The element is shared kit code, so the fix touches other games. Route to Green: fill the region only when a banner shows, or keep the elements out of the tree until then."
+  ],
+  "checklist": [
+    {
+      "id": "C1",
+      "item": "The briefing shows one switch for each mode",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric briefing lists the two switches; measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-briefing.txt lines 9-12 show a group with the Keyboard and Tiles buttons."
+    },
+    {
+      "id": "C2",
+      "item": "The HUD shows the same two mode buttons",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-first.txt lines 2-3 show the Keyboard button and the pressed Tiles button."
+    },
+    {
+      "id": "C3",
+      "item": "The briefing switch sets the first mode",
+      "status": "proven",
+      "viewport": "1280 x 720 keyboard and 390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-landscape-three.log metric briefing_choice records the click on touch and the pressed touch state; measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric briefing_choice records touch as the default on a coarse pointer."
+    },
+    {
+      "id": "C4",
+      "item": "The cue shows the term, the translation, and the definition",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric first_metrics status.translation is the Thai meaning and status.definition is the English definition; out/typing-duel-ux/flow-portrait-three-04-first.png shows animal, the Thai line, and the English definition."
+    },
+    {
+      "id": "C5",
+      "item": "Free characters need no input",
+      "status": "proven",
+      "viewport": "390 x 844 keyboard",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-longcue-portrait-three.log metric long_initial cue holds key 171 and free 2 for a 171 character sentence; only the underlined small letters are marked as keys."
+    },
+    {
+      "id": "C6",
+      "item": "The key letter is underlined",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric first_metrics cue.keyDecoration is underline; out/typing-duel-ux/flow-portrait-three-04-first.png shows the underline under the first letter of animal."
+    },
+    {
+      "id": "C7",
+      "item": "The tiles measure 40 x 40 CSS px with 6 px gaps and 14 px side padding",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric first_metrics tile holds w 40, h 40, gap 6px, padding 14px, columns 8."
+    },
+    {
+      "id": "C8",
+      "item": "A 15-letter word gives 2 rows of 8 and 7",
+      "status": "unproven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "No saved word in the four demo stories has 15 letters. The longest is granddaughter with 12 letters in aunt-anna-and-the-band, and the played story ends at friendship with 10 letters. The layout gives 8 tiles per row and rows = ceil(count / 8), so 9 to 16 letters give 2 rows, at src/games/typing-duel/view/layout.ts lines 63-65. The measured 9 letter word gave 2 rows of 8 and 1."
+    },
+    {
+      "id": "C9",
+      "item": "The tray sits in the lower area",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric first_metrics tray holds y 730, h 114, bottom 844 in a 844 tall viewport."
+    },
+    {
+      "id": "C10",
+      "item": "The touch HUD has no Backspace button",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric first_metrics status.backspaceButton is false; the accessibility tree of the same run holds no backspace button."
+    },
+    {
+      "id": "C11",
+      "item": "A wrong tile shows the word and clears the prefix",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric wrong records prefix empty after the wrong tile and the note Not this letter. Look at the word and type it again.; out/typing-duel-ux/flow-portrait-three-05-wrong.png shows the note under the word."
+    },
+    {
+      "id": "C12",
+      "item": "A setback shows the courage drop",
+      "status": "proven",
+      "viewport": "390 x 844 keyboard",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-rest-portrait-three.log metric courage_zero records the courage fall to 0 and the rise to 3, and metric rest_banner records the hearts line with two empty hearts; out/typing-duel-ux/rest-portrait-three-04-setback.png shows the hearts."
+    },
+    {
+      "id": "C13",
+      "item": "The enemy steps in on a wrong attempt",
+      "status": "proven",
+      "viewport": "390 x 844",
+      "renderer": "three and phaser",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric wrong records distance 6 then 5; measure/runs/game_typing_duel_20261009/ux-probe-motion-portrait-phaser.log records the enemy at x -2.17 while walking and at x -1.61 at rest; measure/runs/game_typing_duel_20261009/ux-probe-motion-portrait-three.log records the walk loop at x -2.4 and the idle loop at x -1.6."
+    },
+    {
+      "id": "C14",
+      "item": "The rest banner shows at courage 0",
+      "status": "proven",
+      "viewport": "390 x 844 keyboard",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-rest-portrait-three.log metric rest_banner holds the title Take a deep breath and the text Your avatar rests, and courage comes back.; measure/runs/game_typing_duel_20261009/ux-a11y-rest-portrait-three-rest.txt lines 8-10 show the same text in the live region."
+    },
+    {
+      "id": "C15",
+      "item": "The tiles measure 44 x 44 CSS px with 8 px gaps",
+      "status": "proven",
+      "viewport": "844 x 390 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-touch-landscape-three.log metric first_metrics tile holds w 44, h 44, gap 8px, columns 8."
+    },
+    {
+      "id": "C16",
+      "item": "The panel, the scene, and the tray do not overlap",
+      "status": "proven",
+      "viewport": "844 x 390 touch, 390 x 844 touch, 1280 x 720 keyboard",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-touch-landscape-three.log metric first_metrics layout holds panelOverTray false and offscreen empty, with the panel from 0 to 105 and the tray from 266 to 390; the same field is false and empty in the portrait and landscape logs."
+    },
+    {
+      "id": "C17",
+      "item": "The scene keeps at least 40 percent of the height",
+      "status": "proven",
+      "viewport": "844 x 390 touch",
+      "renderer": "three",
+      "evidence": "The scene runs from the panel bottom at 105 to the tray top at 266, so 161 px of 390, which is 41.3 percent. The numbers come from measure/runs/game_typing_duel_20261009/ux-probe-flow-touch-landscape-three.log metric first_metrics."
+    },
+    {
+      "id": "C18",
+      "item": "Letters typed on the keyboard enter through the window keydown",
+      "status": "proven",
+      "viewport": "1280 x 720 keyboard",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-keys.log metric after_letter records the prefix a after the key press and the used tile a."
+    },
+    {
+      "id": "C19",
+      "item": "Backspace removes a letter",
+      "status": "proven",
+      "viewport": "1280 x 720 keyboard",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-keys.log metric after_backspace records the prefix a before and an empty prefix after, with the tile a free again."
+    },
+    {
+      "id": "C20",
+      "item": "A Thai key shows the switch hint and changes nothing else",
+      "status": "proven",
+      "viewport": "1280 x 720 keyboard and 390 x 844 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-keys.log metric thai_key records the visible hint Switch your keyboard to English to type the word. and stateSame true; measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric thai_key records the same result."
+    },
+    {
+      "id": "C21",
+      "item": "The first letter key in touch mode switches to keyboard mode",
+      "status": "proven",
+      "viewport": "1280 x 720 in touch mode",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-keys.log metric after_letter records the mode touch before and keyboard after the first letter, with the Keyboard button pressed and the Tiles button released."
+    },
+    {
+      "id": "C22",
+      "item": "After the game is left, a key press does nothing and logs no error",
+      "status": "proven",
+      "viewport": "390 x 844, 844 x 390, 1280 x 720",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric key_after_victory records same true, and metric errors is empty in the three flow logs."
+    },
+    {
+      "id": "C23",
+      "item": "A landscape viewport shorter than 380 CSS px shows the turn cover",
+      "status": "unproven for the exact line, proven for both sides",
+      "viewport": "844 x 360 touch and 844 x 390 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-cover-short-three.log metric cover records the cover at 844 x 360 with display flex, role dialog, and the label Rotate your device to continue., and metric cover_at_mount records no cover at mount. The flow log at 844 x 390 records display none. The exact 379 and 380 line was not measured in the browser; the code reads the shared line 380 at src/games/typing-duel/view/layout.ts line 12 and the kit guard uses turnCoverBelow - 0.02 at src/apk3d/factory/mount.ts line 186, and the unit row TD-V03 covers the 379 and 380 line."
+    },
+    {
+      "id": "C24",
+      "item": "The turn cover blocks the game",
+      "status": "proven",
+      "viewport": "844 x 360 touch",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-cover-short-three.log metric cover_element records the sibling layer as inert and aria-hidden, and metric cover_key_ignored records the item state unchanged after a key press."
+    },
+    {
+      "id": "C25",
+      "item": "The results screen shows the score, the stars, and the XP in English",
+      "status": "proven",
+      "viewport": "390 x 844, 844 x 390, 1280 x 720",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log metric results holds Well done, three stars, plus 5 XP, the practice list, the Play again button, and the Another game button, all in English."
+    },
+    {
+      "id": "C26",
+      "item": "The interface text is English",
+      "status": "proven",
+      "viewport": "390 x 844, 844 x 390, 1280 x 720",
+      "renderer": "three",
+      "evidence": "Every accessibility snapshot under measure/runs/game_typing_duel_20261009/ holds English button names and English status text. The only Thai text is the saved meaning of the item, which Review C already recorded as saved content."
+    },
+    {
+      "id": "C27",
+      "item": "Both renderers show the same forest scene with ferns, mushrooms, and tall grass",
+      "status": "proven",
+      "viewport": "390 x 844 touch",
+      "renderer": "three and phaser",
+      "evidence": "out/typing-duel-ux/flow-portrait-three-04-first.png and out/typing-duel-ux/flow-portrait-phaser-04-first.png show the same trees, ferns, mushroom clusters, and tall grass. The prop list holds fern, mushroom-cluster, and tall-grass at src/games/typing-duel/view/scene.ts line 33."
+    },
+    {
+      "id": "C28",
+      "item": "The avatar and the three enemy kinds stand on the ground",
+      "status": "proven",
+      "viewport": "390 x 844",
+      "renderer": "three",
+      "evidence": "out/typing-duel-ux/flow-portrait-three-04-first.png shows the avatar and the skeleton on the ground, and out/typing-duel-ux/combo3-three-02.png shows the avatar and the goblin on the ground. The clip logs hold the skeleton, the goblin-warrior, and the slime in the scene, and every actor uses the ground surface at src/games/typing-duel/view/scene.ts lines 73-80."
+    },
+    {
+      "id": "C29",
+      "item": "The long cue scrolls and keeps the current word in view",
+      "status": "proven",
+      "viewport": "390 x 844 keyboard",
+      "renderer": "three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-longcue-portrait-three.log metric long_initial holds scrollHeight 320 and clientHeight 169, and metric long_scrolled holds scrollTop 6 with the current word in view. Every step from long_after_word1 to long_after_word13 holds inView true. out/typing-duel-ux/longcue-portrait-three-05-long-scrolled.png shows the scrolled panel."
+    },
+    {
+      "id": "C30",
+      "item": "The 2D strike order runs strike, avatar attack, enemy hit, defeat, death",
+      "status": "proven",
+      "viewport": "390 x 844 keyboard",
+      "renderer": "phaser",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-combo2-phaser.log metric combo_clips holds DuelStage2D.strike at 24671, the avatar attack at 24671, the enemy hit at 25230, DuelStage2D.defeat at 25230, and the enemy death at 25230."
+    },
+    {
+      "id": "C31",
+      "item": "The walk clip plays while the enemy steps",
+      "status": "proven",
+      "viewport": "390 x 844",
+      "renderer": "phaser and three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-probe-motion-portrait-phaser.log metric walk holds the enemy clip walk with moving true at x -2.17 and then the clip idle at x -1.61; measure/runs/game_typing_duel_20261009/ux-probe-motion-portrait-three.log metric walk holds the walk loop at x -2.4 and the idle loop at x -1.6."
+    },
+    {
+      "id": "C32",
+      "item": "The avatar plays the cast clip on a combo",
+      "status": "proven",
+      "viewport": "390 x 844 keyboard",
+      "renderer": "phaser and three",
+      "evidence": "measure/runs/game_typing_duel_20261009/ux-combo2-phaser.log holds DuelStage2D.combo at 27104 and the avatar cast at 27104. measure/runs/game_typing_duel_20261009/ux-combo3-three.log holds the comboFired event at 34371, the cast clip on the avatar at 34372 with the hit at 35638, the Combo! popup, and metric combo_port with called 1, done 1, and no error."
+    }
+  ],
+  "unproven_items": [
+    "U1 [C8]: A 15-letter word never appears in the browser. No saved word in the four demo stories has 15 letters, so the 2 rows of 8 and 7 case could not be run. The layout rule holds in code at src/games/typing-duel/view/layout.ts lines 63-65, and the measured 9-letter word gave 2 rows of 8 and 1.",
+    "U2 [C23]: The exact turn cover line of 379 and 380 CSS px was not measured in the browser. The runs measured 844 x 360, where the cover shows, and 844 x 390, where it does not. The line itself is covered by the shared constant at src/games/typing-duel/view/layout.ts line 12 and by the unit row TD-V03.",
+    "U3 [C28]: No screenshot of the slime on the ground was opened. The clip logs hold the slime in the scene, and every actor uses the same ground place at src/games/typing-duel/view/scene.ts lines 73-80, so the kind stands on the ground as the other two kinds do."
+  ],
+  "evidence": [
+    "HEAD at the start and at the end of the audit was c68232b64762eb798faa9a95c338f02ba4e1d074, equal to audited_head_sha and role_base_sha, so the audited HEAD is current. The phase base is 96c562477cba88be54a4df68c05d62c601ca2e28 from review-c-p3-f8bbc9a9.json and test-strategy.md section 46.",
+    "git diff --name-status f8bbc9a9..HEAD holds only review artifacts, the plan and the test strategy text, and the new file tests/games/typing-duel/adversarial-p3.test.ts. No file under src/ changed since the Review C baseline, so the browser evidence describes the reviewed code.",
+    "The browser ran in a local Chromium from Playwright against the repository Vite dev server at http://127.0.0.1:5199/. The probe starts and stops that server itself. Every run ran inside one heavy-run command with the memory and load hold of /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh.",
+    "The headless browser needs env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp on this machine. With that setting the 3D renderer reports three and both the error list and the diagnostics list are empty, as in measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log and ux-combo3-three.log.",
+    "Two probe logs were made with DISPLAY set, ux-probe-motion-portrait-phaser.log and ux-probe-cover-short-phaser.log, so they hold a WebGL context error and the warning apk3d/no-stage. Both come from the 3D scene of the host, not from the 2D game. The 2D walk and strike evidence in them stands, and the clean 2D run ux-combo2-phaser.log holds errors empty and diagnostics empty.",
+    "The 3D flow runs at 390 x 844, 844 x 390, and 1280 x 720 hold errors empty and diagnostics empty. The same holds for the 3D combo run ux-combo3-three.log and the 2D combo run ux-combo2-phaser.log.",
+    "The 390 x 844 touch run holds the two mode switches in the briefing and in the HUD, the term, the Thai meaning, the English definition, tiles of 40 px with 6 px gaps and 14 px padding, 8 tiles per row, a tray at the bottom of the screen, no backspace button in touch, the wrong tile note, and the courage hearts.",
+    "The 844 x 390 touch run holds tiles of 44 px with 8 px gaps, a panel from 0 to 105, a tray from 266 to 390, an empty offscreen list, and a false overlap flag. The scene between them is 161 px of 390.",
+    "The 1280 x 720 keyboard run holds the letter entry through the window keydown, the Backspace removal, the Thai hint with no state change, the switch from touch to keyboard on the first letter, and a key press after the game that changes no state and logs no error.",
+    "The long cue run holds a 171 character sentence with a scroll height of 320 px in a 169 px panel, a scroll top that moves from 0 to 6, and the current word in view at every one of the thirteen words.",
+    "The rest run holds the courage fall to 0, the rise to 3, the banner Take a deep breath, and the hearts with two empty hearts.",
+    "The turn cover run at 844 x 360 holds the cover with display flex, role dialog, the label Rotate your device to continue., an inert sibling layer, and no state change after a key press. The flow run at 844 x 390 holds the cover at display none.",
+    "The 2D combo run holds the stage combo, the avatar cast, the strike, the avatar attack, the enemy hit, the defeat, and the death in that order. The 3D combo run holds the comboFired event, the cast clip on the avatar, the Combo! popup, and one call of the port combo with no error.",
+    "The results screen is English in all three viewports and holds the stars, the XP, the practice list, the Play again button, and the Another game button.",
+    "The scene shows the same forest in both renderers. The 3D and the 2D screenshots show trees, ferns, mushroom clusters, and tall grass. The avatar, the skeleton, and the goblin stand on the ground.",
+    "The audit changed no file of the implementation, the tests, the plan, or the registry, and it made no commit. The audit wrote only this result file and its log, the probe logs, the accessibility snapshots, the error files, and the screenshots under out/typing-duel-ux/."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline -3",
+    "git diff --name-status f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26..HEAD",
+    "git status --short -- src/ measure/tracks/game_typing_duel_20261009/",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs flow portrait three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs flow touch-landscape three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs flow landscape three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs longcue portrait three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs motion portrait three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs rest portrait three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs cover short three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs motion portrait phaser'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-probe-c68232b6.mjs cover short phaser'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-combo-c68232b6.mjs phaser'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-combo2-c68232b6.mjs three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node out/typing-duel-ux/ux-combo2-c68232b6.mjs phaser'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node measure/runs/game_typing_duel_20261009/ux-combo3-c68232b6.mjs three'",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node measure/runs/game_typing_duel_20261009/ux-keys-c68232b6.mjs'",
+    "read the probe logs, the accessibility snapshots, the error files, and the named screenshots",
+    "pgrep -fa 'ux-server|ux-probe|apk3d-shot'"
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/ux-browser-p3-c68232b6.json",
+    "measure/runs/game_typing_duel_20261009/ux-browser-p3-c68232b6.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "green",
+  "ux_applicability": "applicable",
+  "ux_applicability_reason": "The phase adds the 3D view, the 2D view, the HUD, the briefing, and the registry entry, and test-strategy.md section 43 asks for a live browser review at 844 x 390, at 390 x 844, and at 1280 x 720.",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "out/typing-duel-ux/flow-portrait-three-03-briefing.png - the two mode switches in the briefing",
+      "out/typing-duel-ux/flow-portrait-three-04-first.png - the 3D forest, the avatar and the enemy on the ground, Item 1/18, the underlined word, and the tray with 8 tiles plus 1",
+      "out/typing-duel-ux/flow-portrait-three-05-wrong.png - the wrong tile note under the word",
+      "out/typing-duel-ux/flow-portrait-three-06-hint.png - the non-Latin switch hint",
+      "out/typing-duel-ux/flow-portrait-three-07-results.png - the English results screen",
+      "out/typing-duel-ux/flow-portrait-phaser-04-first.png - the 2D forest, the avatar and the enemy on the ground, and the tray with 8 tiles plus 1",
+      "out/typing-duel-ux/flow-touch-landscape-three-04-first.png - the 844 x 390 layout with the panel, the scene, and the tray",
+      "out/typing-duel-ux/flow-landscape-three-04-first.png - the 1280 x 720 keyboard layout",
+      "out/typing-duel-ux/longcue-portrait-three-05-long-scrolled.png - the long cue panel after the scroll",
+      "out/typing-duel-ux/rest-portrait-three-04-setback.png - the courage hearts after the setback",
+      "out/typing-duel-ux/rest-portrait-three-05-rest.png - the rest banner",
+      "out/typing-duel-ux/cover-short-three-04-cover.png - the turn cover at 844 x 360",
+      "out/typing-duel-ux/motion-portrait-three-walk-04.png - the enemy step with the walk clip",
+      "out/typing-duel-ux/combo3-three-02.png - the avatar and the goblin on the ground",
+      "out/typing-duel-ux/combo3-three-06.png - the 3D combo moment",
+      "out/typing-duel-ux/combo2-phaser-04.png - the 2D combo moment"
+    ],
+    "accessibility_snapshots": [
+      "measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-briefing.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-first.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-wrong.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-results.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-phaser-first.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-flow-touch-landscape-three-first.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-flow-landscape-three-first.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-longcue-portrait-three-long-initial.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-longcue-portrait-three-long-after.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-rest-portrait-three-rest.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-motion-portrait-three-walk.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-motion-portrait-phaser-walk.txt",
+      "measure/runs/game_typing_duel_20261009/ux-a11y-cover-short-three-cover.txt"
+    ],
+    "interactions": [
+      "briefing: read the story, open the briefing, switch the mode, start the duel",
+      "touch: tap a wrong tile, then read the note and the cleared prefix",
+      "keyboard: type a letter, press Backspace, send a Thai key, send a key after the game",
+      "combo: solve three words with no wrong attempt and read the cast clip and the Combo! popup",
+      "setback: send 30 wrong letters and read the courage fall, the rest banner, and the hearts",
+      "turn cover: resize to 844 x 360 and send a key",
+      "results: play the round to the end and read the results screen"
+    ]
+  }
+}

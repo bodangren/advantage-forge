@@ -1,0 +1,14 @@
+probe rest portrait three
+server ux-server ready http://127.0.0.1:5199/
+shot   out/typing-duel-ux/rest-portrait-three-01-selector.png
+shot   out/typing-duel-ux/rest-portrait-three-02-reader.png
+shot   out/typing-duel-ux/rest-portrait-three-03-briefing.png
+metric briefing {"switches":[{"mode":"keyboard","label":"⌨️ Keyboard","pressed":"false"},{"mode":"touch","label":"👆 Tiles","pressed":"true"}],"instructions":["Read the wordThe enemy shows a word with its meaning. A sentence shows one word at a time.","Type the lettersType only the underlined small letters with your keyboard. Capitals, spaces, digits, and punctuation need no input. A wrong letter shows the right word, and you type it again.","Or tap the tilesOn a touch screen, tap the letter tiles in order. There is no timer."],"controls":["👆 Tap Tap the letter tiles","⌨️ Keyboard","👆 Tiles"],"pointerCoarse":true}
+metric briefing_choice "keyboard"
+metric courage_zero {"reached":true,"state":{"mode":"keyboard","started":true,"phase":"playing","courage":3,"distance":6,"item":0,"prefix":"","expected":"a","wrong":30,"tokens":0,"streak":0,"comboFiredCount":0}}
+shot   out/typing-duel-ux/rest-portrait-three-04-setback.png
+shot   out/typing-duel-ux/rest-portrait-three-05-rest.png
+metric rest_banner {"banner":{"title":"Take a deep breath","text":"Your avatar rests, and courage comes back."},"state":{"mode":"keyboard","started":true,"phase":"playing","courage":3,"distance":6,"item":0,"prefix":"","expected":"a","wrong":30,"tokens":0,"streak":0,"comboFiredCount":0},"metrics":{"viewport":{"w":390,"h":844,"scrollW":390,"scrollH":844},"renderer":"three","pointerCoarse":true,"state":{"started":true,"phase":"playing","mode":"keyboard","itemIndex":0,"courage":3,"enemyDistance":6,"prefix":"","expected":["a"],"itemCount":18,"streak":0,"comboFiredCount":0},"panel":{"x":0,"y":0,"w":390,"h":169,"bottom":169,"right":390},"tray":{"x":0,"y":0,"w":0,"h":0,"bottom":0,"right":0},"tile":{"w":0,"h":0,"columns":"","gap":"","padding":"","count":9,"rows":1,"scrollH":0,"clientH":0},"cue":{"text":"animal","chars":1,"key":6,"free":0,"keyDecoration":"underline","scrollHeight":169,"clientHeight":169,"scrollTop":0},"currentWord":{"top":74,"bottom":98.2,"panelTop":0,"panelBottom":169,"inView":true},"status":{"progress":"Item 1/18","courage":"❤❤❤♡♡ Courage 3/5","keyboardPressed":"true","tilesPressed":"false","hintHidden":false,"hintText":"Not this letter. Look at the word and type it again.","translation":"สัตว์","definition":"A living thing like a dog, a cat, or a bear.","backspaceButton":false},"layout":{"panelOverTray":false,"offscreen":[],"panelScrolls":false},"cover":{"present":true,"display":"none","ariaHidden":"true","label":"Rotate your device to continue.","role":"dialog","text":"📱↻Rotate your device to continue."},"banner":{"on":true,"text":"Take a deep breathYour avatar rests, and courage comes back."},"results":""}}
+metric errors []
+metric diagnostics []
+server stopped pid=3261262 exit=143

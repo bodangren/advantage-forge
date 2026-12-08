@@ -1,0 +1,9 @@
+- text: Item 4/18 ❤❤❤❤❤ Courage 5/5
+- button "⌨️ Keyboard" [pressed]
+- button "👆 Tiles"
+- button "📖 Story"
+- button "🔊 Sound, Sound on": 🔊
+- text: alien มนุษย์ต่างดาว A funny person from another planet.
+- status:
+  - heading [level=3]
+  - paragraph

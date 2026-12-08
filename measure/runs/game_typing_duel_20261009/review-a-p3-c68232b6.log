@@ -1,0 +1,28 @@
+Review A, Phase 3, round 3 confirmation. Verdict: pass. Zero Blockers, one Major (records).
+
+Phase base: 96c562477cba88be54a4df68c05d62c601ca2e28
+Role base and audited HEAD: c68232b64762eb798faa9a95c338f02ba4e1d074
+The independent targeted test command exits 0. Test Files 13 passed (13); Tests 181 passed (181).
+Structural doctor and generated facts check both exit 0.
+
+Round 2 dispositions:
+- N1 (stale section 41 guardrail record): resolved. The scan run from test-strategy.md with the phase base 96c56247 at HEAD c68232b6 gives outside_paths=0 and nine approved_commit lines (596ea98f three times, 184b2440 five times, d0b64fac once). plan.md:156 and the strategy record the six round 4 paths and the same count.
+
+Round 3 findings:
+- N2 [Major] (records): the Phase 3 plan holds no closing evidence after the adversarial pass. The adversarial role added tests/games/typing-duel/adversarial-p3.test.ts in commit b88664c5 and the artifact adversarial-p3-f7d65ddf.json. The plan records neither the commit, the file, the 28 rows, nor the count of 181 tests. The section 40 freeze check now prints that test file. The late-finding rule in contracts.md sends this record class to measure/tech-debt.md, not to Green.
+
+The round 2 verdict holds. No production path changed between f8bbc9a9 and c68232b6, so every round 2 resolution stands. The eight frozen test digests match the plan values.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts' exit 0, Test Files 13 passed (13), Tests 181 passed (181), duration 10.87 s; ./measure/doctor.sh --structural-only exit 0; node measure/tools/generate.mjs --check exit 0
+files_changed: measure/runs/game_typing_duel_20261009/review-a-p3-c68232b6.json, measure/runs/game_typing_duel_20261009/review-a-p3-c68232b6.log
+plan_updates: none, this role writes no plan file
+known_failures: none
+handoff: N1 is resolved by the record fix cd8da937. The round 2 verdict holds at c68232b6 because no production path changed since f8bbc9a9, and the targeted suite passes 181 tests. One new Major record finding N2: the Phase 3 plan holds no closing evidence after the adversarial pass (commit b88664c5, file tests/games/typing-duel/adversarial-p3.test.ts, artifact adversarial-p3-f7d65ddf.json, count Tests 181 passed (181)), and the section 40 freeze check now prints that file. Under the late-finding stop rule in contracts.md this is a late finding of the record class, so the route is measure/tech-debt.md, not Green.
+dispositions: none
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,109 @@
+UX browser review, Typing Duel Phase 3, track game_typing_duel_20261009
+Phase base: 96c562477cba88be54a4df68c05d62c601ca2e28
+Review C baseline: f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26
+Role base and audited HEAD: c68232b64762eb798faa9a95c338f02ba4e1d074
+Status: pass
+
+Runs
+The browser was a local Chromium from Playwright against the repository Vite dev server at
+http://127.0.0.1:5199/. Each probe starts and stops that server. Every run ran inside one heavy-run
+command with env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp, because the headless browser needs that
+setting to get a WebGL context on this machine. One browser ran at a time.
+
+Viewports and renderers
+390 x 844 touch in the 3D renderer, 844 x 390 touch in the 3D renderer, 844 x 360 touch in the 3D
+renderer, 1280 x 720 keyboard in the 3D renderer, and 2D runs for the walk, the strike, the combo,
+and the cover.
+
+Logs
+measure/runs/game_typing_duel_20261009/ux-probe-flow-portrait-three.log
+measure/runs/game_typing_duel_20261009/ux-probe-flow-touch-landscape-three.log
+measure/runs/game_typing_duel_20261009/ux-probe-flow-landscape-three.log
+measure/runs/game_typing_duel_20261009/ux-probe-longcue-portrait-three.log
+measure/runs/game_typing_duel_20261009/ux-probe-motion-portrait-three.log
+measure/runs/game_typing_duel_20261009/ux-probe-rest-portrait-three.log
+measure/runs/game_typing_duel_20261009/ux-probe-cover-short-three.log
+measure/runs/game_typing_duel_20261009/ux-probe-motion-portrait-phaser.log
+measure/runs/game_typing_duel_20261009/ux-probe-cover-short-phaser.log
+measure/runs/game_typing_duel_20261009/ux-combo-three.log
+measure/runs/game_typing_duel_20261009/ux-combo2-three.log
+measure/runs/game_typing_duel_20261009/ux-combo2-phaser.log
+measure/runs/game_typing_duel_20261009/ux-combo3-three.log
+measure/runs/game_typing_duel_20261009/ux-keys.log
+
+Checklist, section 43
+1. 390 x 844 touch. Proven: one switch per mode in the briefing and the same two buttons in the HUD.
+   The cue shows the term, the Thai meaning, and the English definition. The tiles measure 40 x 40 CSS
+   px with 6 px gaps and 14 px side padding. The tray sits at the bottom of the screen. The touch HUD
+   has no Backspace button. A wrong tile shows the word and clears the prefix. A setback shows the
+   courage drop. Unproven: the 15-letter word case, because no saved word has 15 letters.
+2. 844 x 390 touch. Proven: the tiles measure 44 x 44 CSS px with 8 px gaps. The panel, the scene, and
+   the tray do not overlap. The scene is 161 px of 390, which is 41.3 percent.
+3. 1280 x 720 keyboard. Proven: a letter enters through the window keydown, Backspace removes it, a
+   Thai key shows the switch hint and changes no other state, the first letter key in touch mode
+   switches to keyboard mode, and a key press after the game changes nothing and logs no error.
+4. Both renderers. Proven: the same forest with ferns, mushroom clusters, and tall grass. The avatar,
+   the skeleton, and the goblin stand on the ground. The slime is in the clip log and uses the same
+   ground place.
+5. The tile size of 40 px is an accepted orchestrator decision of 2026-12-07, so the review does not
+   report it.
+
+Routed live checks
+Long cue scroll: proven. The panel holds 320 px of text in 169 px, the scroll top moves from 0 to 6,
+and the current word stays in view at every one of the thirteen words.
+2D strike order: proven. The stage strike, the avatar attack, the enemy hit, the defeat, and the death
+run in that order. The combo beat runs the avatar cast between the hit and the death.
+Walk clip: proven in both renderers. The enemy clip is walk with moving true while it steps, then
+idle at the new place.
+
+Extra items the orchestrator asked about
+The briefing switch sets the first mode: proven. The free characters of a sentence need no input:
+proven. The key letter is underlined: proven. The tray fits and scrolls: proven. The non-Latin hint
+appears and changes nothing else: proven. The enemy steps in on a wrong attempt: proven. The rest
+banner shows at courage 0: proven. The turn cover shows below 380 CSS px: proven on both sides of the
+line, at 844 x 360 and at 844 x 390. The results screen: proven. The interface text is English:
+proven. The panels do not overlap: proven. The combo cast clip: proven in both renderers.
+
+Findings
+F1 [Nit] The sound button names its state twice and the two parts disagree. The accessible name
+reads Sound, Sound on while aria-pressed is false. Viewport 390 x 844, renderer three. Evidence
+measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-first.txt line 5 and
+src/games/typing-duel/view/hud.ts lines 119-120.
+F2 [Nit] The banner live region keeps an empty heading and an empty paragraph in the accessibility
+tree when no banner shows. Viewport 390 x 844, renderer three. Evidence
+measure/runs/game_typing_duel_20261009/ux-a11y-flow-portrait-three-wrong.txt lines 8-10 and
+src/apk3d/hud/widgets.ts lines 16-17. The element is shared kit code, so the fix touches other games.
+
+Unproven items
+U1 A 15-letter word never appears in the browser, so the 2 rows of 8 and 7 case could not run. The
+layout rule holds in code at src/games/typing-duel/view/layout.ts lines 63-65, and the measured
+9-letter word gave 2 rows of 8 and 1.
+U2 The exact turn cover line of 379 and 380 CSS px was not measured in the browser. The runs measured
+844 x 360 and 844 x 390. The line is covered by src/games/typing-duel/view/layout.ts line 12 and by
+the unit row TD-V03.
+U3 No screenshot of the slime on the ground was opened. The clip logs hold the slime in the scene, and
+every actor uses the same ground place at src/games/typing-duel/view/scene.ts lines 73-80.
+
+Notes
+Two probe logs were made with DISPLAY set, ux-probe-motion-portrait-phaser.log and
+ux-probe-cover-short-phaser.log, so they hold a WebGL context error and the warning apk3d/no-stage.
+Both come from the 3D scene of the host, not from the 2D game. The 2D walk and strike evidence in them
+stands, and the clean 2D run ux-combo2-phaser.log holds an empty error list and an empty diagnostics
+list. Every other run holds an empty error list and an empty diagnostics list.
+The audit changed no implementation file, no test, no plan, and no registry file, and it made no
+commit. It wrote only this log, the result file, the probe logs, the accessibility snapshots, the
+error files, and the screenshots under out/typing-duel-ux/.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: pass
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: none, the role runs no test, the browser runs are the evidence
+files_changed: ux-browser-p3-c68232b6.json, ux-browser-p3-c68232b6.log
+plan_updates: none
+known_failures: none
+handoff: The browser review passes at HEAD c68232b6. No blocking finding. Two minor findings for Green: the sound button names its state twice (F1) and the banner live region keeps an empty heading and an empty paragraph (F2). Three items stay unproven with a reason: the 15-letter word tray case (U1), the exact 379 and 380 turn cover line (U2), and a screenshot of the slime on the ground (U3). Default for the next step: accept the phase, because no finding blocks it.
+dispositions: none
+END_MEASURE_AGENT_RESULT

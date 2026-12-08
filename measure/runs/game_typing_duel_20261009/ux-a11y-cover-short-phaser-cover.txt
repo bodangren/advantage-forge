@@ -1,0 +1,3 @@
+- dialog "Rotate your device to continue.":
+  - text: 📱 ↻
+  - paragraph: Rotate your device to continue.

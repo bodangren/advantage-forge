@@ -1,0 +1,19 @@
+- text: Item 1/18 ❤❤❤❤❤ Courage 5/5
+- button "⌨️ Keyboard"
+- button "👆 Tiles" [pressed]
+- button "📖 Story"
+- button "🔊 Sound, Sound on": 🔊
+- text: animal สัตว์ A living thing like a dog, a cat, or a bear.
+- status: Not this letter. Look at the word and type it again.
+- status:
+  - heading [level=3]
+  - paragraph
+- button "n"
+- button "i"
+- button "a"
+- button "m"
+- button "l"
+- button "j"
+- button "k"
+- button "x"
+- button "a"

@@ -1,0 +1,14 @@
+{
+  "errors": [
+    "console: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x1002, DEVICE = 0x6779, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .",
+    "console: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x1002, DEVICE = 0x6779, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .",
+    "console: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."
+  ],
+  "diagnostics": [
+    {
+      "level": "warning",
+      "code": "apk3d/no-stage",
+      "message": "Error: THREE.WebGLRenderer: Error creating WebGL context."
+    }
+  ]
+}

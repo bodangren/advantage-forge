@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 3: Views, manifest, and registry, Red then Green",
+  "baseline_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "phase_base_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "role_base_sha": "c68232b64762eb798faa9a95c338f02ba4e1d074",
+  "audited_head_sha": "c68232b64762eb798faa9a95c338f02ba4e1d074",
+  "status": "pass",
+  "summary": "Phase 3 passes at the current audited HEAD. All seven tasks have evidence. The targeted suite passes 181 tests. The structural, generation and scope checks pass. Carry the record and UX items to Phase 4.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N2 [Major, carried from Review A] The plan lacks the adversarial closing evidence. The orchestrator routes the record change to the start of Phase 4. Add b88664c5, the gate result, the 181-test count and the freeze delta. The historical Green freeze remains correct.",
+    "UX F1 and F2 [Nit, carried] Correct the sound button accessible name and the empty banner elements. The orchestrator routes the two findings to debt or Phase 4.",
+    "UX U1–U3 [Unproven, carried] Phase 4 QC must verify a 15-tile tray, the 379/380 px boundary and the slime on the ground. Section 43 calls U1 a 15-letter word. Spec.md requires 15 tiles, so a 12-letter word with three distractors is the correct case."
+  ],
+  "evidence": [
+    "The role observed HEAD c68232b64762eb798faa9a95c338f02ba4e1d074 at entry and after the checks. The brief omitted a separate role_base_sha. This record uses the observed role start SHA. The scoped tracked working tree diff is empty. Unrelated cover scripts and untracked artifacts remain outside the audit.",
+    "The orchestrator approved the independence exception on 2026-12-09. No available route excluded both Claude Green and every Red family. Red rounds 1–4 used opencode/tinsel-alpha-free, now deprecated. OpenAI wrote only the one-row TD-R302 correction at 70efb7b7, ordered from spec.md:182 and :627. It wrote no Phase 3 production code.",
+    "Review A, B, C and UX browser JSON records at c68232b6 all name the same phase base and audited HEAD. Each has status pass and no blocking findings or violation entries. The adversarial result names f7d65ddfd5e1bbf1e63148de2312f5d1cd1c5a0b. The three allowed commits are b88664c5 (new test and artifacts), 096603b0 (artifact only) and c68232b6 (artifacts only). The per-commit path list proves the allowed advance. No implementation file changes.",
+    "All seven Phase 3 task lines are [x]. Each task has a resolvable SHA: 280b2ba4, 53dd61a9, 454cab70, af27e49, 63f97b6, 596ea98 and d8b2188. The later Red and Green SHAs on the lines also resolve. The plan records the five Red rounds and the Green repair rounds. The first Red log records 19 failing IDs, 28 failing tests, resolve_errors=0 and foreign_pack_binding_failures=0.",
+    "The independent targeted command exits 0: Test Files 13 passed (13), Tests 181 passed (181), duration 9.47s. All 14 frozen test digests match the plan. Manifest.test.ts matches round 5 (07ac0752cd1249f5f8efc7553961921cafdd275b666bad3e9434f169c6d32895). The other files match the latest Red round for each file. The new adversarial file digest 079cfb793124d81d974b59a98e36c5815542a9ec893a0234897d85aa238b2347 matches the b88664c5 blob. The test diff from 70efb7b7 to f8bbc9a9 is empty. The test diff from 70efb7b7 to HEAD names only adversarial-p3.test.ts.",
+    "Green task 1: manifest.ts:14-62 defines the Option B lists and manifest. Briefing.ts:5-35 defines the controls and separate mode choice. Index.ts exports both renderers and the 380 px cover line. Registry.ts:344-353 registers the game and catalog. Model-pack.ts:114 supplies GAME_LOADS with hero false. TD-M01–M05 and pack-bindings pass. The generated routes record matches the registration.",
+    "Green tasks 2 and 3: driver.ts:162-233 dispatches commands, rejects stale tray taps and queues events. Driver.ts:340-425 completes once, manages the listener and validates input. Both view/game.ts and view2d/game.ts instantiate the shared player, route the selected mode, attach and remove the listener. Layout.ts:51-88 keeps the panel, scene and tray separate. TD-D01–D08, TD-S01–S02, TD-V01–V04 and the round 4 regressions pass. Static wiring rows are not live DOM proof.",
+    "The pack diff against phase base adds background.typing-duel only. It removes and changes no previous key. The PNG digest fbbab9af10c99008c2f0ee1d9570d2654d99ad3161daeff2792f8024edc4f0e6 matches pack.json. TD-M03 verifies the 29 file bindings. The pack version is 1.6.0. The design and spec list fern, mushroom-cluster and tall-grass. The bake records in Green task 3 name 896x475 and the one added background. No bake ran in acceptance.",
+    "Green task 4: scripts/apk3d-shot.ts:856 defines playTypingDuel, and lines 1011 and 1027 register it. The literal audio event scan gives 58. Host main.ts:359-375 passes the chosen mode. The optional field in factory/types.ts preserves the old caller contract. M109 and TD-R302 exercise the shared host and mode choice. The four round 4 smoke exits are 0, with errors none and diagnostics none. The Green round 3 log records that the role read all four first screenshots.",
+    "The Green round 4 log records neighbor command exit 0, 15 files and 309 tests. It records base_count=53, head_count=53, no NEW_ERROR and owned_ts_errors=0. The compiler exit remains 2 under TD-35. The round 5 close records exit 0, 153 tests, with no production change. Adversarial records 28 added rows and 26 targeted mutations. Acceptance checked the new rows and reran the clean suite, not the mutations.",
+    "The orchestrator reports the adversarial aggregate gate passed with PROJECT_TESTS override and owned_failures=0. The command excludes tests/preset-colour.test.ts (owner workbooks_science_p3_l1_pictures_20261205) and tests/games/magic-defense/views-*.test.ts (owner game_magic_defense_rebuild_20261029). Section 40 authorizes these named exclusions. No owned file in the required neighbor set is excluded. Acceptance did not rerun the aggregate gate.",
+    "The UX browser result passes at c68232b6. The longcue probe log records scrollHeight 320, clientHeight 169, scrollTop 6 and the current word in view. The 2D combo log records strike and avatar attack at 24671, enemy hit and defeat at 25230, then death. The 3D motion log records walk at x=-2.4 and idle at x=-1.6. These are live probe records, not static tests. The orchestrator reports the UX gate passed for PROJECT_DEV_URL http://localhost:5199.",
+    "TD-71 records C-F7 and TD-51 records B-F5 with their owners and next steps. The orchestrator routes Review A N2 to the start of Phase 4, the two UX Nits to debt or Phase 4, and U1–U3 to Phase 4 QC. The exact checklist wording for U1 needs correction to 15 tiles. No live phone claim exists. The full QC and phone waiver record are Phase 4 tasks.",
+    "The exact section 41 scan from the strategy gives no output for the first six commands and outside_paths=0. The approval loop returns nine expected entries: 596ea98f three times, 184b2440 five times and d0b64fac once. There is no core or bot change. The exact phase range also holds unrelated Riven and rename commits; they are identifiable in git log and are outside the track-specific scan. No Typing Duel commit changes a path outside the approved set.",
+    "A5: the historical intermediate Red and Green failures match the records. The plan does not claim that the compiler exits 0. The 153-test Green freeze is a historical command result; the current suite passes 181. N2 concerns a missing closing record, not a false Green count. No current targeted test remains red. A3, A4 and A7 do not apply to a framework surface because no framework contract test or filter changed. The strategy count output has labels and its path scan does not discard a real hit. A6: the exact registry diff contains no Typing Duel resolution claim. It records unrelated rename and Riven status changes, not a framework adversarial resolution.",
+    "Doctor structural-only exits 0, generator --check exits 0 with four current files, and git diff --check returns no output. The prior Green and strategy logs record generation and doctor exit 0. The orchestrator reports all prerequisite role gates passed. No build, compiler, full suite, Vite server or browser ran in acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline 96c56247..HEAD; git diff --stat 96c56247..HEAD; git log --format='%h %s' --name-only f7d65ddf..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts' (exit 0; 181 passed)",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both exit 0)",
+    "sha256sum tests/games/typing-duel/*.ts tests/apk3d/{pack-bindings,audio-wiring,audio-wiring.adversarial}.test.ts; git show b88664c5:tests/games/typing-duel/adversarial-p3.test.ts | sha256sum; Python comparison of SHA-256 values with plan and resolution of task SHAs",
+    "Run the exact bash block from test-strategy.md section 41 with phase_base_sha=96c56247 (outside_paths=0 and nine approved_commit lines)",
+    "Python pack file comparison against git show 96c56247:demo/public/assets/apk/primary-chibi-2d/v1/pack.json; digest of background PNG",
+    "git diff 96c56247..HEAD -- measure/tracks.md src/host/briefing.ts src/host/main.ts src/apk3d/factory/types.ts src/host/registry.ts; git diff --name-only 70efb7b7..HEAD -- tests; git diff --name-only 70efb7b7..f8bbc9a9 -- tests",
+    "rg --no-filename -o --replace '$1' \"(?:audio\\.play|audio\\.defineSfx|\\.sfx)\\('([^']+)'\" src -g '*.ts' | sort -u | wc -l (58); grep -c \"'typing-duel': playTypingDuel\" scripts/apk3d-shot.ts (2)",
+    "git diff --check 96c56247..HEAD; git diff --name-only HEAD -- src demo tests measure/tracks/game_typing_duel_20261009 scripts/apk3d-shot.ts scripts/apk2d-bake.ts; git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/phase-acceptance-p3-c68232b6.json", "measure/runs/game_typing_duel_20261009/phase-acceptance-p3-c68232b6.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota pick phase-acceptance --not-family claude, run_id 9629). Independence exception (orchestrator decision 2026-12-09 under the PM board rule \"decide and continue\"): no route existed that excludes both Green (Claude) and every Red family; Red rounds 1-4 were opencode/tinsel-alpha-free (now deprecated), and openai wrote only the round 5 one-row TD-R302 correction (70efb7b7), ordered by the orchestrator from spec.md:182 and :627; openai wrote no production code. Record this exception in your result.",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 181-test run and the UX motion and cue records support the behavior, with three live checks carried to Phase 4."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TD-D and the 28 adversarial rows exercise production code; the adversarial log records 26 mutations."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The section 41 scan gives outside_paths=0 and the nine expected approved_commit lines."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All 14 freeze digests and the current 181-test run match, but Review A N2 records missing adversarial evidence in the plan."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash (duel pick review-a --not-family claude --not-family openai --not-family kimi, run_id 9536, no duel; Green Claude; Red tinsel (gone) and openai; MiniMax wrote only the Phase 3 adversarial test file, which this confirmation does not judge)", "agreed": true, "score": 5, "evidence": "The independent section 41 scan, test digests and 181-test result confirm the pass and N2."},
+    {"reviewer_role": "review-b", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3#high (duel pick review-b --not-family claude --not-family openai --not-family kimi, run_id 9537, no duel; Green Claude; Red tinsel (gone) and openai).", "agreed": true, "score": 4, "evidence": "Driver.ts:416-421 validates input and M109 and M125 pass in the independent suite."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The optional factory mode field and the host mode selection agree with FR-9, and TD-R302 and M109 pass."},
+    {"reviewer_role": "adversarial", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 4, "evidence": "The b88664c5 test digest and 181 passing tests match the adversarial result; the mutation records were not rerun."}
+  ]
+}

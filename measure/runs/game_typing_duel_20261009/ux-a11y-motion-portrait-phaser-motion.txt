@@ -1,0 +1,6 @@
+- text: Item 3/18 ❤❤❤❤❤ Courage 5/5
+- button "⌨️ Keyboard" [pressed]
+- button "👆 Tiles"
+- button "📖 Story"
+- button "🔊 Sound, Sound on": 🔊
+- text: bear หมี A big animal with brown fur.
