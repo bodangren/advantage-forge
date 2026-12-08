@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "audited_head_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "current_head_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:942-947 requires API review and excludes browser review in Phase 2.",
+    "The exact scoped phase diff adds the six core files, QC bot and tests. It changes no host registry or shared contracts."
+  ],
+  "status": "pass",
+  "summary": "The heap membership change preserves the public API, state shape, event payloads and event order. No new API defect was found.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returned 8bc1269620b7df4b6d29b3c31180d46d71f7280a at entry and the final check. The scoped working-tree status is empty.",
+    "git diff 66033804 8bc12696 -- src/games/typing-duel shows only private heap and tray-index changes in core/sim.ts. The diffs for core/types.ts and core/index.ts are empty.",
+    "core/sim.ts:38-46,165 retains the TUNING, TypingDuelOptions, TypingDuelSimulation and createTypingDuel exports. The five commands, fifteen events and twenty-one public values remain unchanged.",
+    "core/sim.ts:73-105 marks queued positions on insertion and clears each removed top. core/sim.ts:125-147 uses separate marks for the free and taken heaps.",
+    "core/sim.ts:150-157 still selects the lowest position whose used flag matches. A matching stale entry becomes valid again when the tile flag changes back.",
+    "core/sim.ts:209-221 preserves the public tile flag updates and selects the same positions. The changed push calls receive only the private membership arrays.",
+    "core/sim.ts:169-206 constructs the same public state and CurrentItem fields. The index and membership arrays remain outside the public state.",
+    "core/sim.ts:226-406 preserves every event constructor, event order, command branch and snapshot return. The changes affect none of those lines except the internal heap push calls before them.",
+    "No change exists in core/content.ts, core/input.ts, core/evidence.ts or qc/bot.ts since 66033804. The Phase 3 consumer contracts and five-field GameResults remain unchanged.",
+    "F1 remains resolved at spec.md:463. The replay text at spec.md:55,146,864 and test-strategy.md:901 remains corrected.",
+    "jr-green-p2-r5-98f60eb3.log:28-35 records the passing targeted tests and unchanged test freeze. This role ran no tests and makes no independent performance claim.",
+    "measure/generated/routes.md:42 still reports no cartridge entrypoint and no host registration."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 8bc12696 (entry and final)",
+    "git log --format='%H %s' 66033804..HEAD",
+    "git diff --name-status 83c825c7252490684f7b68006f6f8652f10121c0..8bc12696 -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts src/host",
+    "git diff 66033804 8bc12696 -- src/games/typing-duel",
+    "git diff 66033804 8bc12696 -- src/games/typing-duel/core/types.ts src/games/typing-duel/core/index.ts docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009/spec.md measure/tracks/game_typing_duel_20261009/test-strategy.md (empty)",
+    "git diff --name-status 66033804..8bc12696 -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts src/host",
+    "git diff --name-status 8bc12696..HEAD (empty)",
+    "git status --short -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts src/host (empty)",
+    "Read the changed private functions, the unchanged public declarations and the round 5 Green log. No tests, builds or browser inspection."
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/review-c-8bc12696.json", "measure/runs/game_typing_duel_20261009/review-c-8bc12696.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The public type and export diffs are empty, and core/sim.ts:150-157 retains the tile selection rule."},
+    {"axis": "test_meaning", "score": 4, "evidence": "jr-green-p2-r5-98f60eb3.log:28-35 records the passing suite with unchanged regression tests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 66033804 8bc12696 -- src/games/typing-duel shows only private heap changes."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The exact diff and cited functions establish the API invariants without an independent test run."}
+  ]
+}

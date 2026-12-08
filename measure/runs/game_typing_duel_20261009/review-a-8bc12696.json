@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "audited_head_sha": "8bc1269620b7df4b6d29b3c31180d46d71f7280a",
+  "status": "pass",
+  "summary": "F10 is resolved. The heap membership marks bound index storage and preserve the first matching tile on every command path. All 41 targeted tests pass. A concurrent Riven plan edit causes a stale generated status fact outside the audited track.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD and 8bc12696 both returned 8bc1269620b7df4b6d29b3c31180d46d71f7280a at review start. HEAD still matches at review end. The phase base remains 83c825c7252490684f7b68006f6f8652f10121c0.",
+    "The exact phase diff and the remediation diff were inspected. The only product change since 66033804 is sim.ts in commit 98f60eb3, with 26 additions and 11 deletions. Commit 8bc12696 adds plan evidence and role records.",
+    "F10 withdrawn: sim.ts:73-107 marks every initial heap position, skips a queued position on push, and clears exactly the removed top on pop. Each directional mark array has one byte per tray position. Different letter heaps own disjoint positions, so a mark cannot suppress another letter's entry. Each directional heap contains at most one entry per position of its letter. The sum of all heap entries is at most twice the tray length, independent of command history.",
+    "At sim.ts:124-147 the free heap arrays start in ascending order with their marks set, and the taken heaps and marks start empty. The sift operations move existing positions without changing membership. A singleton pop clears its only mark; an empty pop makes no change.",
+    "At sim.ts:150-157 firstWith returns only a position whose current used flag matches the requested direction. It pops each stale top and clears that mark. A stale entry below the top can become valid again when its tile changes back, without requiring another heap entry.",
+    "At sim.ts:209-221 consume and free each change the tile flag and the used set before inserting into the destination heap. If the destination mark is 1, that entry already exists and is now valid. If it is 0, push inserts it. Every valid position therefore remains present in the correct heap. The opposite heap may retain stale entries but cannot return them.",
+    "The keyboard and tile paths at sim.ts:359-369 consume the first unused matching position or the exact selected position respectively. Backspace at lines 371-377 frees the first used matching tile. Invalid and used tile ids reject without any heap mutation. The fail path at lines 324-352 frees all used positions, and it preserves tray order and event order.",
+    "Each new token or item replaces the index at sim.ts:205. Victory clears current at line 285; afterVictory rejects before performing lookups. The private inactive index cannot affect terminal state or events.",
+    "No public type, event, RNG call, or transition classifier changed. The private mark arrays are absent from snapshot() at sim.ts:406. The replay test, touch-initial-mode replay and mixed-command adversarial replay all pass.",
+    "The new storage bound also restores the amortized heap operation cost claimed in jr-green-p2-r5-98f60eb3.log:21. Each stale pop follows an insertion or initial entry. One lookup may still perform multiple stale pops, so the O(log n) per-key shorthand in plan.md:86 is amortized, not a worst-case single-command bound.",
+    "Plan.md:87 and the Green log record a 2,000,000-pair churn probe: 39.69 MB growth before the fix and -0.11 MB after. The second mixed-input churn probe records 0.08 MB growth. I read /tmp/opencode/td-mem.mjs and confirmed it retains the live sim until after the post-run measurement. The recorded probes are Green evidence; no additional probe ran in this review.",
+    "The independent targeted test command exits 0: Test Files 5 passed (5), Tests 41 passed (41), duration 3.75 seconds. The required 100,000-letter case passes. All six SHA-256 values match the plan and the prior freeze, and git diff --name-only 2da7a29b..8bc12696 -- tests/games/typing-duel prints nothing.",
+    "Plan.md:88 and the Green log record the per-file and error-code typecheck comparison on 98f60eb3: 53 base errors, 53 head errors, identical lists, owned_ts_errors=0. The audited HEAD has no subsequent product change. No independent typecheck run was authorized.",
+    "The read-only structural and generator checks both report stale measure/generated/status.md during this review. git status and git diff identify the only dirty track path as measure/tracks/riven_pack_layout_20261009/plan.md. Its Phase 2 gate task changed from [x] to [~]. This concurrent Riven status change is outside the audited Typing Duel paths. The Green log records both checks passing before that change; the orchestrator must repeat the project checks after the Riven facts are regenerated.",
+    "Scoped git diff --check prints no error. No kit contract, registry, or orchestration script changed in this Typing Duel remediation. The previous graph was uninitialized and remains an empty file; no exported declaration or caller changed in this round."
+  ],
+  "commands": [
+    "git rev-parse HEAD 8bc12696; git log --oneline 66033804..8bc12696; git diff --stat 83c825c7..8bc12696 -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md; git diff --stat 66033804..8bc12696",
+    "git diff 66033804..8bc12696 -- src/games/typing-duel/core/sim.ts measure/tracks/game_typing_duel_20261009/plan.md; read current sim, Green log and scratch memory probe",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0)",
+    "sha256sum tests/games/typing-duel/*.ts; git diff --name-only 2da7a29b..8bc12696 -- tests/games/typing-duel",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both report stale generated status during concurrent Riven plan edit)",
+    "git status --short -- measure/tracks measure/generated; git diff -- measure/tracks/riven_pack_layout_20261009/plan.md",
+    "git diff --check 83c825c7..8bc12696 -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009; git diff --name-only 66033804..8bc12696 -- src tests; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "src/games/typing-duel/core/sim.ts",
+    "measure/tracks/game_typing_duel_20261009/plan.md",
+    "measure/runs/game_typing_duel_20261009/jr-green-p2-r5-98f60eb3.log",
+    "measure/runs/game_typing_duel_20261009/review-a-8bc12696.json",
+    "measure/runs/game_typing_duel_20261009/review-a-8bc12696.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9285, no duel)",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"sim.ts:73-157 ensures one entry per directional position and returns only matching live flags."},
+    {"axis":"test_meaning","score":4,"evidence":"All 41 committed tests pass; the Green log records additional before-and-after memory measurements for the private heap bound."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only 66033804..8bc12696 -- src tests lists only core/sim.ts."},
+    {"axis":"evidence_quality","score":4,"evidence":"The latest targeted run and digest checks confirm plan.md:88, while the current structural checks require a repeat after the concurrent Riven status change."}
+  ]
+}
