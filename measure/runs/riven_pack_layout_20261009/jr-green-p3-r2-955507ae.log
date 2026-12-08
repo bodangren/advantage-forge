@@ -1,0 +1,29 @@
+role: jr-green (session Green · P3 · riven_pack_layout · r2)
+track: riven_pack_layout_20261009
+task: the [b] line, removal of the ../fantasy-asset-forge compatibility link, by the PM decision of 2026-12-08 22:40
+check: readlink=advantage-forge is_link=1 procs=0
+grep (live path = a path resolved at run time; the rest is text):
+  advantage-forge forge_total=46 (README 1, measure/evidence 3, bench/trials scheduler logs 16, measure/tracks 26) all text
+  reading-advantage-monorepo monorepo_total=6 (1 relative image folder name in build-site-assets.py, 5 archived audit text or fixture) all text
+  ~/.config/opencode opencode_total=0
+  ~/.config/systemd/user systemd_total=0
+  live_path_hits=0
+rm: ran: rm /home/daniebo/Desktop/fantasy-asset-forge, rm_exit=0, verify=1 (link gone, advantage-forge exists)
+way back: ln -s advantage-forge /home/daniebo/Desktop/fantasy-asset-forge
+plan commit: 955507ae27aba6dd1d004e0274a03642615af95e (plan.md only; generated files not committed because foreign tracks moved them)
+doctor --structural-only: one error only, "plan.md: in_progress track has no unchecked task" (the closeout owns the metadata status)
+generate --check: checks_exit=0
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 3: Verify and close
+commits: 955507ae (plan.md, [b] line closed)
+tests_run: readlink, test -L, pgrep, grep of four trees (live_path_hits=0), rm verify=1, generate_exit=0, doctor --structural-only
+files_changed: measure/tracks/riven_pack_layout_20261009/plan.md; filesystem: /home/daniebo/Desktop/fantasy-asset-forge (link removed)
+plan_updates: the [b] line is [x] with Done 2026-12-08 by PM decision and the way back; one evidence block
+known_failures: none in the role scope
+handoff: The track closeout owns metadata.json, tracks.md, the rename dependency, and the committed generated facts (the working-tree generated files also hold changes of foreign tracks, so they were not committed). The Google Task text in the link evidence task is void. No Google Task is needed.
+dispositions: none
+END_MEASURE_AGENT_RESULT
