@@ -182,7 +182,8 @@ another asset or pack.
 The `checkOutputFolder` call runs before the build with the same guard. It checks the complete path from the repository root to the flat
 folder: `out/`, the pack output folder, the folder of the asset run, and `flat`. A link ends the run with exit 1 and the text
 `output folder is a link: <path>`. A file in the place of a folder ends the run with exit 1 and the text
-`output path is not a folder: <path>`. A non-default pack runs the check on every command. The default pack runs it for the flat pass.
+`output path is not a folder: <path>`. A non-default pack runs the check on every asset command. The default pack runs it for the flat pass. The commands `list` and `pack-paths` build
+nothing and skip the check.
 This changes the present behavior in one case: a linked default output root, `out/` as a link, now ends a flat pass with exit 1.
 
 The cutout command keeps the explicit `--out` folder. The pack adds no prefix to an explicit `--out` folder. Cutout files land in
@@ -229,14 +230,24 @@ Each guard checks the complete path immediately before the operation. This is th
 `assertContainedPath` in `src/pack.ts`. It checks, with lstat, each component from a root to the target: no component is a link, a link
 that points nowhere is a link, and the target has the expected type. The real path of the root must sit inside the real path of the
 repository. A tool that cannot import the module applies the same rule in its own code, and checks the path again immediately before
-each delete or overwrite. A tool deletes only a path that it created in the same run. The CLI applies the guard to every file that
+each delete or overwrite. A tool deletes only a path that it created in the same run, except for a requested replacement. The flat pass
+(`--flat`) replaces the earlier `flat` folder, and `part-check save` replaces its earlier baseline folder. The user asks for each of these
+replacements. The CLI applies the guard to every file that
 it writes and every folder that it creates or deletes, from the output root of the run (or from an explicit `--out` or `--into`
 folder) down to the path. The two page tools `scripts/character-review.mjs` and `scripts/asset-preview.mjs` apply it to each page file
-that they write. A link at the path or at a folder below the root ends the run with `output folder is a link: <path>`, and nothing is
-written. An implicit output root (`out/`, `out/<pack>/`, `out/preview/`, the review page folder) must be a real folder inside the
+that they write. A link at the path or at a folder below the root ends the run with `output folder is a link: <path>`. The refused path is
+not written. The commands write one file after another, so earlier outputs may already exist when a later destination is refused. An
+implicit output root (`out/`, `out/<pack>/`, `out/preview/`, the review page folder) must be a real folder inside the
 repository: the check runs from the repository root, so a link at the root or at any parent, or a real path outside the repository, ends
 the run too. An explicit folder that the user names (`--out` or `--into`) is allowed anywhere, and the checks start below it. A refusal
 of the CLI prints this one line to stderr, with no stack trace, and exits with 1.
+
+The guard gives these exact texts. A real path outside the repository prints `output folder is outside the repository: <path>`. The CLI and
+the two page tools check this boundary. A destination that leaves the output folder of the run prints
+`output path is outside the output folder: <path>`. Only the CLI checks this second boundary. A file in the place of a folder below the root
+prints `output path is not a folder: <path>`. The type diagnostic is exact for the pre-build check of the CLI and for a folder below the
+root of a later write. A file at the last folder of a later folder create is not typed by the guard, so a native filesystem error can
+appear. The two page tools check links only, so a wrong type at their page folders also gives the native filesystem error.
 
 ## CLI contract
 
@@ -305,7 +316,8 @@ The table below gives the thirteen edge cases of `--pack`. Each row names the re
 The command `pack-paths` prints the resolved paths as JSON. The call shape is `./forge pack-paths [--pack <id>]`. The command honours
 `FORGE_PACK` through the resolver. The command takes no asset positional. The CLI counts the positionals. Any extra positional fails
 with exit code 1, also an empty string. The error text
-is `pack-paths takes no asset name.` The command prints one JSON object and one newline. The command prints no other stdout text. The
+is `pack-paths takes no asset name.` The command prints one JSON object and one newline. The command prints no other stdout text. There is one exception: with `FORGE_DEBUG=1` the CLI prints a startup line `[<n> ms] cli start`
+before the JSON, so the JSON starts on the second line. The
 command creates no Vite server. The command takes no build slot. The command exits 0 on success. The command exits 1 on a resolver
 error. On error the command prints no JSON to stdout. On error the message goes to stderr through the present CLI catch.
 
@@ -403,6 +415,9 @@ means a usage error, a source or revision that the tool cannot read, a link in a
 reads its options with the same parser as the other Node tools: `--pack <id>` and `--pack=<id>` both work, and a doubled option keeps
 the last value. The tool checks the asset name with the rule of the CLI before any file operation. The own-part import rewrite keeps the `./parts/<base>.js` form. The tool rejects a shared part path with exit 2 in stage 1.
 The rejection text names the own-pack parts folder.
+
+The tool creates a temporary source file and a temporary output folder for each build, and it removes only what it creates. When one of these
+paths exists already, the tool exits 2 and prints `mesh-same: <path> exists already; remove it by hand, the tool removes only what it creates`.
 
 ## Migration in two stages
 

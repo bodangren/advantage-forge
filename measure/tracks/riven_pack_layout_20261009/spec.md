@@ -311,6 +311,8 @@ The CLI counts the positionals: any extra positional fails with exit code 1, als
 The error text is `pack-paths takes no asset name.`
 The command prints one JSON object and one newline.
 The command prints no other stdout text.
+There is one exception: with `FORGE_DEBUG=1` the CLI prints a startup line `[<n> ms] cli start` before the JSON.
+The JSON then starts on the second line.
 The command creates no Vite server.
 The command takes no build slot.
 The command exits 0 on success.
@@ -392,7 +394,8 @@ The `checkOutputFolder` call runs before the build with the same guard.
 It checks the complete path from the repository root to the flat folder: `out/`, the pack output folder, the folder of the asset run, and `flat`.
 A link ends the run with exit 1 and the text `output folder is a link: <path>`.
 A file in the place of a folder ends the run with exit 1 and the text `output path is not a folder: <path>`.
-A non-default pack runs the check on every command.
+A non-default pack runs the check on every asset command.
+The commands `list` and `pack-paths` build nothing and skip the check.
 The default pack runs it for the flat pass.
 This changes the present behavior in one case: a linked default output root, `out/` as a link, now ends a flat pass with exit 1.
 The cutout command keeps the explicit `--out` folder.
@@ -527,6 +530,8 @@ The tool checks the asset name with the rule of the CLI before any file operatio
 The own-part import rewrite keeps the `./parts/<base>.js` form.
 The tool rejects a shared part path with exit 2 in stage 1.
 The rejection text names the own-pack parts folder.
+The tool creates a temporary source file and a temporary output folder for each build, and it removes only what it creates.
+When one of these paths exists already, the tool exits 2 and prints `mesh-same: <path> exists already; remove it by hand, the tool removes only what it creates`.
 
 ### FR-7 The generator and the inventory
 
@@ -605,7 +610,9 @@ The README links use relative paths from the README folder.
 
 ## Non-functional requirements
 
-- Threat model: Forge is a local tool of one user on their own checkout. A link or path that leaves the repository or the pack, a hostile pack id or manifest, and a delete or overwrite of a path that the tool did not create are in scope. A hostile process that races a check against its operation is out of scope. Each guard checks the complete path immediately before the operation. A tool deletes only a path that it created in the same run.
+- Threat model: Forge is a local tool of one user on their own checkout. A link or path that leaves the repository or the pack, a hostile pack id or manifest, and a delete or overwrite of a path that the tool did not create are in scope. A hostile process that races a check against its operation is out of scope. Each guard checks the complete path immediately before the operation. A tool deletes only a path that it created in the same run, except for a requested replacement. The flat pass (`--flat`) replaces the earlier `flat` folder, and `part-check save` replaces its earlier baseline folder. The user asks for each of these replacements.
+- A refused path is not written. The commands write one file after another, so earlier outputs may already exist when a later destination is refused.
+- The guard gives these exact texts: `output folder is outside the repository: <path>` (the CLI and the two page tools), `output path is outside the output folder: <path>` (the CLI only), and `output path is not a folder: <path>`. The type diagnostic is exact for the pre-build check of the CLI and for a folder below the root of a later write. A file at the last folder of a later folder create, and a wrong type at a page folder of the two page tools, can give the native filesystem error.
 - No path that a caller, a tool, or a user depends on changes.
 - Stage 2 stays out of scope.
 - Every command without `--pack` and without `FORGE_PACK` behaves as today.
