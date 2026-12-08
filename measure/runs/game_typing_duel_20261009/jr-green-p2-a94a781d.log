@@ -1,0 +1,95 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: provisional
+phase_base_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+red_freeze_sha: 2e0fb33f2efb7e56e58f85abce55c643f1c60151
+role_base_sha: 2e0fb33f2efb7e56e58f85abce55c643f1c60151
+resulting_head: a94a781d
+commits:
+  - c17dbad0 docs(measure): record the Typing Duel Phase 2 red freeze SHA and the Red role log
+  - 41f26491 feat(typing-duel): add the pure rules core, input module, and evidence
+  - 1ce4b3b9 feat(typing-duel): add the QC bot nextCommand
+  - a94a781d docs(measure): record the Typing Duel Phase 2 Green block on a Red helper loop defect
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: blocked
+phase_base_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+red_freeze_sha: 2e0fb33f2efb7e56e58f85abce55c643f1c60151
+role_base_sha: 2e0fb33f2efb7e56e58f85abce55c643f1c60151
+resulting_head: a94a781d
+commits:
+  - c17dbad0 docs(measure): record the Typing Duel Phase 2 red freeze SHA and the Red role log
+  - 41f26491 feat(typing-duel): add the pure rules core, input module, and evidence
+  - 1ce4b3b9 feat(typing-duel): add the QC bot nextCommand
+  - a94a781d docs(measure): record the Typing Duel Phase 2 Green block on a Red helper loop defect
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 1
+  summary: Test Files  3 failed | 1 passed (4); Tests  7 failed | 23 passed (30)
+  failing_rows: TD-R02, TD-R03, TD-R08, TD-R11, TD-I08, TD-P01, TD-P02
+  passing_rows: TD-B01, TD-B02, TD-B03 and the other 20 rows
+  scratch_proof: the same implementation with only the loop condition changed in a copy of the tests under /tmp/opencode/td-scratch gives Test Files  3 passed (3), Tests  27 passed (27) for rules, input, and replay. The copy is outside the repository.
+typecheck:
+  command: TYPECHECK_COMMAND through heavy-run
+  exit: 2
+  total_ts_errors: 53 (the Red baseline count)
+  owned_ts_errors: 0
+  new_error: none (no file of typing-duel appears)
+scans:
+  section_23_scan_1: no line
+  section_23_scan_2: no line
+  section_23_scan_3: no line
+  outside_paths: 0
+measure_gates:
+  generate_sh: exit 0
+  doctor_structural_only: exit 0
+  generate_check: exit 0
+  routes_line: "- typing-duel: no cartridge entrypoint; not registered by the host."
+test_freeze:
+  sha256_unchanged: all five files match the plan values
+  git_diff_name_only_red_freeze_to_head_tests: no output
+tasks:
+  green_task_1: stays [~]. The gate GREEN_CORE_COMMAND does not exit 0.
+  green_task_2: stays [ ]. The gate GREEN_TEST_COMMAND does not exit 0.
+  deferred: none
+new_files:
+  - src/games/typing-duel/core/types.ts
+  - src/games/typing-duel/core/content.ts
+  - src/games/typing-duel/core/input.ts
+  - src/games/typing-duel/core/sim.ts
+  - src/games/typing-duel/core/evidence.ts
+  - src/games/typing-duel/core/index.ts
+  - src/games/typing-duel/qc/bot.ts
+red_defect:
+  rows: TD-R02, TD-R03, TD-R08, TD-R11, TD-I08, TD-P01, TD-P02
+  loops: rules.test.ts:31 (solveCurrent), rules.test.ts:304, rules.test.ts:330, input.test.ts:26 (solveByTaps), replay.test.ts:69, replay.test.ts:129
+  text: |
+    Each loop reads `while (X.state.current && !X.state.items[X.state.itemIndex]!.solved)`.
+    The student solves an item, and the sim moves `itemIndex` to the next item. That next
+    item is not solved, so the loop plays on to the victory instead of stopping after one item.
+    TD-R02 asserts `itemIndex` 1 right after the first solve, so no sim state satisfies the
+    rows and the loops together. The rows that call a loop once per item (TD-R02 puppy and school,
+    TD-R03 retype, TD-R08 per-item lists, TD-R11 worked example, TD-I08 (e), TD-P01, TD-P02) fail.
+  fix_for_red: stop the loop when `itemIndex` changes (or when `current` is null). Example condition:
+    `for (const start = X.state.itemIndex; X.state.current && X.state.itemIndex === start;)`.
+    The loops at rules.test.ts:304 and 330 and replay.test.ts:69 need the same change.
+handoff: |
+  Request a Mid Red retry. Fix the six loop conditions listed under red_defect in
+  tests/games/typing-duel/rules.test.ts, input.test.ts, and replay.test.ts. Change no row id
+  and no assertion. Then record a new red_freeze_sha and the new SHA-256 values in plan.md, and
+  start Green again. The implementation commits 41f26491 and 1ce4b3b9 stay as they are. After the
+  fix, Green reruns GREEN_CORE_COMMAND and GREEN_TEST_COMMAND, expects 30 passed, and closes both
+  Green tasks. The tsc, scan, and Measure gate results above stay valid unless the Red fix changes a type.
+  Design note for the reviewer: content.ts reads TUNING from sim.ts, and sim.ts reads itemsOf from
+  content.ts. The two modules use each other only inside functions, so the import cycle is safe.
+  Default if the orchestrator wants no cycle: move the TUNING object to types.ts and re-export it from sim.ts.
+  Spec questions left open by default (section 27): a `letter` payload outside a to z gives `rejected`;
+  an astral key gives `ignore`; an empty key gives `ignore`.
+dispositions: none
+END_MEASURE_AGENT_RESULT
