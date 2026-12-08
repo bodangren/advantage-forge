@@ -219,3 +219,46 @@ describe('TD-D03 completion once', () => {
     expect(core).toBeTypeOf('object');
   });
 });
+
+describe('TD-D04 empty round', () => {
+  it('TD-D04: an empty round completes once with no HUD calls and settles within 2000 ms', async () => {
+    const untypable = practiceWith(
+      [
+        { id: 'w-a', term: 'ABC', translation: 'one' },
+        { id: 'w-b', term: 'DEF', translation: 'two' },
+        { id: 'w-c', term: 'GHI', translation: 'three' },
+        { id: 'w-d', term: 'JKL', translation: 'four' },
+      ],
+      [],
+    );
+    const { player, rec, done } = await makePlayer(untypable);
+    const settle = (async () => {
+      await player.start();
+      return 'settled' as const;
+    })();
+    const guard = new Promise<'timeout'>((resolve) => setTimeout(() => resolve('timeout'), 2000));
+    const outcome = await Promise.race([settle, guard]);
+    expect(outcome, 'D04 hang: start() did not settle in 2000 ms').toBe('settled');
+    expect(presentationNames(rec)).not.toContain('showItem');
+    expect(presentationNames(rec)).not.toContain('showTray');
+    expect(presentationNames(rec)).not.toContain('markLetter');
+    expect(done).toHaveLength(1);
+    expect(done[0]!.results.correctAnswers).toBe(0);
+    expect(done[0]!.results.totalAttempts).toBe(0);
+    expect(done[0]!.results.accuracy).toBe(0);
+    expect(done[0]!.results.score).toBe(0);
+    expect(done[0]!.results.xp).toBe(0);
+    expect(done[0]!.outcome).toBe('victory');
+    expect(done[0]!.evidence.items).toEqual([]);
+    expect(storyGameEvidenceSchema.parse(done[0]!.evidence)).toEqual(done[0]!.evidence);
+    expect(player.finished).toBe(true);
+    await player.start();
+    expect(done).toHaveLength(1);
+
+    const empty = await makePlayer(practiceWith([], []));
+    await empty.player.start();
+    expect(empty.done).toHaveLength(1);
+    expect(empty.done[0]!.results.correctAnswers).toBe(0);
+    expect(presentationNames(empty.rec)).not.toContain('showItem');
+  });
+});

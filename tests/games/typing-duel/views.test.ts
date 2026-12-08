@@ -118,3 +118,16 @@ describe('TD-V03 turn cover line', () => {
     expect(join(process.cwd(), 'src/games/typing-duel/index.ts')).toBeTypeOf('string');
   });
 });
+
+describe('TD-V04 2D parity for the empty round', () => {
+  it('TD-V04: both views create the shared player and hold no own completion path', () => {
+    for (const rel of ['view/game.ts', 'view2d/game.ts']) {
+      const text = requireGameFile(rel);
+      expect(text.length, `${rel} is not empty`).toBeGreaterThan(0);
+      expect(text, `${rel} creates the shared player`).toContain('TypingDuelPlayer');
+      expect(text, `${rel} passes a complete option`).toContain('complete');
+      expect(text, `${rel} holds no resultsOf call`).not.toContain('resultsOf');
+      expect(text, `${rel} reads no victory phase`).not.toMatch(/phase\s*===\s*['"]victory['"]/);
+    }
+  });
+});
