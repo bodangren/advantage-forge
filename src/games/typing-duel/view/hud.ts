@@ -45,8 +45,10 @@ export class TypingHud {
   private tiles: Tile[] = [];
   private mode: TypingMode;
   private layoutKey = '';
-  /** The line under the cue: nothing, the switch hint for a non-Latin key, or the wrong-letter note. */
-  private line: 'none' | 'switch' | 'wrong' = 'none';
+  /** The switch hint for a non-Latin key. Only the driver turns it on and off (one source of truth). */
+  private hint = false;
+  /** The wrong-letter note under the cue; the next item or the next letter clears it. */
+  private wrong = false;
   /** The item count of the round, for the progress line. */
   total = 1;
   /** Called with a tapped tile id. */
@@ -146,24 +148,31 @@ export class TypingHud {
 
   /** The hint line for a key that is not an English letter. */
   showHint(): void {
-    this.setLine('switch');
+    this.hint = true;
+    this.renderLine();
   }
 
   hideHint(): void {
-    if (this.line === 'switch') this.setLine('none');
+    this.hint = false;
+    this.renderLine();
   }
 
-  private setLine(line: 'none' | 'switch' | 'wrong'): void {
-    this.line = line;
-    this.hintEl.textContent = line === 'switch' ? this.t('switchHint') : line === 'wrong' ? this.t('wrong') : '';
-    this.hintEl.hidden = line === 'none';
-    this.cueEl.classList.toggle('wrong', line === 'wrong');
+  private setWrong(wrong: boolean): void {
+    this.wrong = wrong;
+    this.renderLine();
+  }
+
+  /** The line shows the switch hint first, else the wrong-letter note. */
+  private renderLine(): void {
+    this.hintEl.textContent = this.hint ? this.t('switchHint') : this.wrong ? this.t('wrong') : '';
+    this.hintEl.hidden = !this.hint && !this.wrong;
+    this.cueEl.classList.toggle('wrong', this.wrong);
   }
 
   // ---------------------------------------------------------------- the item and its prefix
 
   showItem(item: ItemView): void {
-    this.setLine('none');
+    this.setWrong(false);
     this.item = item;
     this.tokenIndex = 0;
     this.prefix = '';
@@ -185,7 +194,7 @@ export class TypingHud {
 
   /** A right letter: the prefix grows, and the consumed tile (when one exists) is marked used. */
   markLetter(prefix: string, tileId: string | null): void {
-    if (this.line === 'wrong') this.setLine('none');
+    if (this.wrong) this.setWrong(false);
     this.prefix = prefix;
     const tile = this.tiles.find((x) => x.id === tileId);
     if (tile) tile.used = true;
@@ -195,7 +204,7 @@ export class TypingHud {
 
   /** Backspace: the prefix shrinks and the first used tile with the removed letter is free again. */
   markRemoved(prefix: string): void {
-    if (this.line === 'wrong') this.setLine('none');
+    if (this.wrong) this.setWrong(false);
     const removed = this.prefix.slice(prefix.length);
     this.prefix = prefix;
     const tile = this.tiles.find((x) => x.used && x.letter === removed);
@@ -206,28 +215,40 @@ export class TypingHud {
 
   /** A wrong attempt: the cue shows the right word at once, and the wrong mark stays until the next letter. */
   markWrong(): void {
-    this.setLine('wrong');
+    this.setWrong(true);
   }
 
   private renderCue(): void {
     const item = this.item;
     this.cueEl.replaceChildren();
     if (!item) return;
+    let currentWord: HTMLElement | null = null;
     item.tokens.forEach((token, index) => {
       const word = document.createElement('span');
+      if (index === this.tokenIndex) currentWord = word;
       word.className = `td-word${index === this.tokenIndex ? ' current' : index < this.tokenIndex ? ' done' : ''}`;
       let typable = 0;
       for (const ch of token) {
         const mark = document.createElement('span');
         const isTyped = index < this.tokenIndex || (index === this.tokenIndex && isTypable(ch) && typable < this.prefix.length);
         if (isTypable(ch)) typable++;
-        mark.className = `td-ch${isTyped ? ' typed' : ''}${isTypable(ch) ? '' : ' free'}`;
+        mark.className = `td-ch${isTyped ? ' typed' : ''}${isTypable(ch) ? ' key' : ' free'}`;
         mark.textContent = ch;
         word.append(mark);
       }
       this.cueEl.append(word);
       if (index < item.tokens.length - 1) this.cueEl.append(' ');
     });
+    if (currentWord) this.keepInView(currentWord);
+  }
+
+  /** Scrolls the cue panel (only the panel) so the current word is whole in view. */
+  private keepInView(word: HTMLElement): void {
+    const panel = this.panel.getBoundingClientRect();
+    const box = word.getBoundingClientRect();
+    if (panel.height <= 0 || box.height <= 0) return;
+    if (box.bottom > panel.bottom) this.panel.scrollTop += box.bottom - panel.bottom + 4;
+    else if (box.top < panel.top) this.panel.scrollTop -= panel.top - box.top + 4;
   }
 
   private renderTray(): void {

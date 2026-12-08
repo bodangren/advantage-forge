@@ -16,7 +16,7 @@ import { Stage3D } from '../apk3d/stage/index.js';
 import { sheetBindings } from '../apk3d/view2d/sheets.js';
 import { demoAnswerAudio, wantsAnswerAudio } from './answer-audio.js';
 import { renderBoss } from './boss-screen.js';
-import { renderBriefing } from './briefing.js';
+import { chosenMode, pickMode, renderBriefing } from './briefing.js';
 import { simulateClassBoss } from './classBoss.js';
 import { Content } from './content.js';
 import { presetBindings } from './edition-2d.js';
@@ -218,6 +218,7 @@ function endLookBack(): void {
 
 el.briefing.addEventListener('click', (e) => {
   const target = e.target as HTMLElement;
+  pickMode(el.briefing, target);
   if (target.closest('[data-back]')) void go({ name: 'read', story: story!.id });
   if (target.closest('[data-start]')) void startGame();
 });
@@ -303,7 +304,7 @@ async function go(next: Route, push = true): Promise<void> {
       entry = gameById(next.game) ?? null;
       if (!entry?.load) return go({ name: 'select' });
       cartridge = await entry.load();
-      renderBriefing(el.briefing, cartridge.briefing(i18n.scope(cartridge.manifest.briefingKey.split('.')[0]!), story, { answerAudio: wantsAnswerAudio(cartridge.manifest) }), story, cartridge.manifest, entry.icon, t);
+      renderBriefing(el.briefing, cartridge.briefing(i18n.scope(cartridge.manifest.briefingKey.split('.')[0]!), story, { answerAudio: wantsAnswerAudio(cartridge.manifest) }), story, cartridge.manifest, entry.icon, t, cartridge.modeSwitch?.(i18n.scope(cartridge.manifest.briefingKey.split('.')[0]!)));
       await screens.show(el.briefing, from, 'play');
       break;
     }
@@ -355,6 +356,7 @@ async function startGame(): Promise<void> {
     el.canvas.classList.add('off');
   }
   const run = { game: entry.id, story: story.id };
+  const mode = cartridge.modeSwitch ? chosenMode(el.briefing) : undefined;
   const edition3d = await edition3dOf(cartridge);
   mounted = await mount({
     renderer,
@@ -372,7 +374,7 @@ async function startGame(): Promise<void> {
     audio,
     // The site base, not the sound folder: wireChibiSounds appends `audio/chibi/` once.
     soundBase: BASE,
-    options: { helper: choice.helper, hero: choice.hero, looks: { ...persistence.load().looks, [choice.hero]: choice.look }, ...(PAGE_AVATAR ? { avatar: PAGE_AVATAR } : {}) },
+    options: { helper: choice.helper, hero: choice.hero, looks: { ...persistence.load().looks, [choice.hero]: choice.look }, ...(PAGE_AVATAR ? { avatar: PAGE_AVATAR } : {}), ...(mode ? { mode } : {}) },
     host: {
       openStory: (paragraph) => {
         if (!story) return;

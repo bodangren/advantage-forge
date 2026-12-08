@@ -28,6 +28,12 @@ const COMBO = 0x9ac8ff;
 /** The step of the enemy, in milliseconds. */
 const STEP_MS = 450;
 
+/** A clip beat: `hit` resolves when the blow lands, `done` when the whole clip is over. */
+export interface Beat2D {
+  hit: Promise<void>;
+  done: Promise<void>;
+}
+
 export class DuelStage2D {
   private readonly world: Phaser.GameObjects.Container;
   scale: number;
@@ -163,19 +169,16 @@ export class DuelStage2D {
     await this.tween({ targets: actor.sprite, alpha: 1, duration: 350 });
   }
 
-  /** The enemy walks to the place of `distance` (the walk clip plays while it moves), then stands. */
+  /**
+   * The enemy walks to the place of `distance`, then stands. The actor glides to the target by its
+   * own update, so it sees the motion and plays its walk clip while it moves.
+   */
   async walkTo(distance: number): Promise<void> {
     const e = this.enemy;
     if (!e || e.distance === distance) return;
-    const from = { x: e.actor.x, z: e.actor.z };
     const to = enemyPlace(distance);
-    const u = { v: 0 };
-    await this.tween({
-      targets: u,
-      v: 1,
-      duration: STEP_MS,
-      onUpdate: () => e.actor.placeAt(from.x + (to[0] - from.x) * u.v, from.z + (to[2] - from.z) * u.v),
-    });
+    e.actor.moveTo(to[0], to[2]);
+    await this.wait(STEP_MS / 1000);
     e.distance = distance;
     e.actor.placeAt(to[0], to[2]);
     e.actor.face(1, 0);
@@ -209,28 +212,35 @@ export class DuelStage2D {
     }
   }
 
-  /** The avatar strikes the solved item's enemy with a bolt of light. */
-  async strike(): Promise<void> {
-    const swing = this.avatar.play('attack', 1.2);
-    await this.wait(this.avatar.clipSeconds('attack', 1.2) * 0.5);
+  /**
+   * The avatar strikes the solved item's enemy with a bolt of light. The enemy is the one on stage
+   * when the strike starts, so a later defeat cannot take it away. `hit` resolves when the bolt
+   * lands; the view awaits it before the enemy falls. `done` is the end of the swing clip.
+   */
+  strike(): Beat2D {
     const e = this.enemy;
-    if (e) {
+    const swing = this.avatar.play('attack', 1.2);
+    const hit = (async () => {
+      await this.wait(this.avatar.clipSeconds('attack', 1.2) * 0.5);
+      if (!e) return;
       const from = this.screenOf(this.avatar.x, 0.8, this.avatar.z);
       const to = this.screenOf(e.actor.x, 0.6, e.actor.z);
       await this.bolt(from, to, STRIKE);
       e.actor.flash(0xffffff, 140);
       void e.actor.play('hit', 1.2);
-    }
-    await swing;
+    })();
+    return { hit, done: Promise.all([hit, swing]).then(() => undefined) };
   }
 
-  /** The cosmetic combo attack. */
-  async combo(): Promise<void> {
+  /** The cosmetic combo attack. `hit` resolves at the burst; `done` at the end of the cast clip. */
+  combo(): Beat2D {
     const cast = this.avatar.play('cast', 1.2);
-    await this.wait(this.avatar.clipSeconds('cast', 1.2) * 0.5);
-    const at = this.screenOf(this.avatar.x, 1, this.avatar.z);
-    this.burst(at.x, at.y, COMBO, 28);
-    await cast;
+    const hit = (async () => {
+      await this.wait(this.avatar.clipSeconds('cast', 1.2) * 0.5);
+      const at = this.screenOf(this.avatar.x, 1, this.avatar.z);
+      this.burst(at.x, at.y, COMBO, 28);
+    })();
+    return { hit, done: Promise.all([hit, cast]).then(() => undefined) };
   }
 
   /** The enemy falls and leaves the scene. */

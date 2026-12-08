@@ -15,7 +15,11 @@
   overflow-y: auto;
   background: rgba(18, 26, 44, 0.78);
   color: #fff;
-  pointer-events: none;
+  /* A long cue scrolls by touch inside the panel. */
+  pointer-events: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .td-status {
   display: flex;
@@ -70,8 +74,14 @@
 .td-ch {
   color: #fff;
 }
+.td-ch.key {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
 .td-ch.free {
   opacity: 0.7;
+  text-decoration: none;
 }
 .td-ch.typed {
   color: #7be08a;

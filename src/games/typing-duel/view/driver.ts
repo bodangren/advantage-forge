@@ -12,6 +12,7 @@
  * the two views use one copy and a Node test can reach it.
  */
 import type { GameResults, PracticeInput, StoryGameEvidence, StoryGameOutcome } from '../../../apk3d/contracts/index.js';
+import { practiceInputSchema, storyInputSchema } from '../../../apk3d/contracts/story-input.js';
 import {
   classifyKey,
   enemyKindOf,
@@ -22,6 +23,7 @@ import {
   type TypingDuelCommand,
   type TypingDuelEvent,
   type TypingDuelSimulation,
+  type TypingMode,
 } from '../core/index.js';
 
 export type Sfx = 'pick' | 'correct' | 'wrong' | 'hit' | 'defeat' | 'victory' | 'combo';
@@ -128,6 +130,8 @@ export class TypingDuelPlayer {
   private hintState: HintState = { kind: 'hidden' };
   private tail: Promise<void> = Promise.resolve();
   private pending = 0;
+  /** Tray events queued on the sim but not yet shown: while it is above 0 the displayed tray is stale. */
+  private trayPending = 0;
   private readonly startedAt: number;
   private readonly now: () => number;
 
@@ -147,6 +151,11 @@ export class TypingDuelPlayer {
     return this.life.kind === 'finished';
   }
 
+  /** True while the run plays: a key or a tap can still change it. */
+  get acceptsInput(): boolean {
+    return this.life.kind === 'playing';
+  }
+
   /** Plays the opening events (the first item and its tray). An empty round completes at once and shows nothing. */
   async start(): Promise<void> {
     if (this.life.kind !== 'idle') return;
@@ -158,9 +167,15 @@ export class TypingDuelPlayer {
     await this.enqueue(this.sim.dispatch({ type: 'start' }));
   }
 
-  /** Runs one command on the sim now and queues its events for the presentation. */
+  /**
+   * Runs one command on the sim now and queues its events for the presentation. A tile tap names a
+   * tile of the displayed tray, and a tile id repeats in the next tray. While a newer tray is
+   * queued the displayed tray is stale, so the tap is ignored and cannot act on the next word.
+   * Keys are never dropped.
+   */
   async dispatch(command: TypingDuelCommand): Promise<void> {
     if (this.life.kind === 'finished' || this.life.kind === 'destroyed') return;
+    if (command.type === 'tile' && this.trayPending > 0) return;
     await this.enqueue(this.sim.dispatch(command));
   }
 
@@ -207,24 +222,37 @@ export class TypingDuelPlayer {
   private enqueue(events: readonly TypingDuelEvent[]): Promise<void> {
     if (events.every((ev) => ev.type === 'rejected')) return Promise.resolve();
     this.pending++;
+    this.trayPending += events.filter((ev) => ev.type === 'tileTrayShown').length;
     const run = this.tail.then(() => this.play(events)).finally(() => void this.pending--);
     this.tail = run.catch(() => undefined);
     return run;
   }
 
   private async play(events: readonly TypingDuelEvent[]): Promise<void> {
-    for (let i = 0; i < events.length; i++) {
-      if (this.life.kind === 'destroyed') return;
-      const next = events[i + 1];
-      const ev = events[i]!;
-      if (ev.type === 'setback' && next?.type === 'enemyReset') {
-        await this.p.setback(ev, next);
-        i++;
-      } else {
-        await this.show(ev);
+    let owed = events.filter((ev) => ev.type === 'tileTrayShown').length;
+    try {
+      for (let i = 0; i < events.length; i++) {
+        if (this.life.kind === 'destroyed') return;
+        const next = events[i + 1];
+        const ev = events[i]!;
+        if (ev.type === 'setback' && next?.type === 'enemyReset') {
+          this.p.sfx(SFX_OF.setback);
+          await this.p.setback(ev, next);
+          i++;
+        } else {
+          await this.show(ev);
+          if (ev.type === 'tileTrayShown') {
+            owed--;
+            this.trayPending--;
+          }
+        }
       }
+      if (this.life.kind !== 'destroyed') await this.p.settle();
+      // A queued beat may have cleared the line: the driver state is the one source of the hint.
+      if (this.life.kind !== 'destroyed' && this.hintState.kind === 'shown') this.o.hint?.(true);
+    } finally {
+      this.trayPending -= owed;
     }
-    if (this.life.kind !== 'destroyed') await this.p.settle();
   }
 
   private itemViewOf(ev: EventOf<'itemShown'>): ItemView {
@@ -272,7 +300,8 @@ export class TypingDuelPlayer {
         await p.attemptFailed(ev);
         break;
       case 'setback':
-        // A setback with no reset event after it (the core never sends one) still shows the hit.
+        // A setback with no reset event after it (the core never sends one) still shows the hit;
+        // the normal pair plays its sound in `play`.
         p.sfx(SFX_OF.setback);
         await p.setback(ev, null);
         break;
@@ -349,7 +378,10 @@ function isEditable(target: unknown): boolean {
  * is read, never the physical key code. Returns the function that removes the same listener; a
  * second call does nothing.
  */
-export function attachKeyboard(target: KeyTarget, player: { pressKey(event: KeyEventLike): Promise<unknown> }): () => void {
+export function attachKeyboard(
+  target: KeyTarget,
+  player: { pressKey(event: KeyEventLike): Promise<unknown>; readonly acceptsInput?: boolean },
+): () => void {
   const onKey = (event: KeyEventSource): void => {
     let editable = false;
     try {
@@ -363,8 +395,8 @@ export function attachKeyboard(target: KeyTarget, player: { pressKey(event: KeyE
     if (event.ctrlKey !== undefined) like.ctrlKey = event.ctrlKey;
     if (event.metaKey !== undefined) like.metaKey = event.metaKey;
     if (event.altKey !== undefined) like.altKey = event.altKey;
-    // Backspace would leave the page in an old browser: the game takes it unless a field has focus.
-    if (event.key === 'Backspace' && !editable) event.preventDefault?.();
+    // Backspace would leave the page in an old browser: cancel it only for a key the game takes.
+    if (classifyKey(like).kind === 'backspace' && player.acceptsInput !== false) event.preventDefault?.();
     void player.pressKey(like);
   };
   const listener = (event: KeyboardEvent): void => onKey(event);
@@ -377,17 +409,18 @@ export function attachKeyboard(target: KeyTarget, player: { pressKey(event: KeyE
   };
 }
 
-/** The input guard: Typing Duel reads a `PracticeInput`. A vocabulary array (the APK derived input) throws. */
+/**
+ * The input guard: Typing Duel reads a `PracticeInput`. A vocabulary array (the APK derived input)
+ * and any malformed nested field throw. A valid `StoryInput` (the standalone host) passes unchanged.
+ */
 export function requirePracticeInput(input: unknown): PracticeInput {
-  const shape = input as { vocabulary?: unknown; sentences?: unknown } | null | undefined;
-  if (
-    !shape ||
-    typeof shape !== 'object' ||
-    Array.isArray(shape) ||
-    !Array.isArray(shape.vocabulary) ||
-    !Array.isArray(shape.sentences)
-  ) {
+  if (!practiceInputSchema.safeParse(input).success && !storyInputSchema.safeParse(input).success) {
     throw new Error('Typing Duel needs a practice input.');
   }
   return input as PracticeInput;
+}
+
+/** The first mode of a run: the choice of the briefing, else touch on a coarse pointer, else keyboard. */
+export function resolveInitialMode(choice: TypingMode | undefined, coarsePointer: boolean): TypingMode {
+  return choice === 'keyboard' || choice === 'touch' ? choice : coarsePointer ? 'touch' : 'keyboard';
 }

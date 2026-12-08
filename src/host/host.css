@@ -894,6 +894,25 @@
   background: var(--cq-inset);
   font-size: 13px;
 }
+.mode-switch {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.control.choice {
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.control.choice[aria-pressed='true'] {
+  border-color: var(--cq-gold-dark);
+  background: var(--cq-gold-bg);
+  font-weight: 700;
+}
 .panel .tip {
   margin-top: 10px;
   padding: 10px 12px;

@@ -27,7 +27,7 @@ import { createTypingDuel, TUNING, type TypingDuelCommand, type TypingDuelState,
 import { AVATAR_CLIPS_2D, FILES_2D } from '../manifest.js';
 import { nextCommand } from '../qc/bot.js';
 import strings from '../strings.en.js';
-import { attachKeyboard, requirePracticeInput, TypingDuelPlayer, type Presentation, type Sfx } from '../view/driver.js';
+import { attachKeyboard, requirePracticeInput, resolveInitialMode, TypingDuelPlayer, type Presentation, type Sfx } from '../view/driver.js';
 import { TypingHud } from '../view/hud.js';
 import { SCENE_LAYOUT } from '../view/scene.js';
 import { BACKGROUND_FILE, PROJECTION } from './projection.gen.js';
@@ -58,16 +58,18 @@ export interface TypingDuel2DTest {
   auto(): boolean;
 }
 
-/** A coarse pointer (a touch screen) starts in touch mode; any other pointer starts in keyboard mode. */
-function firstMode(): TypingMode {
-  return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'touch' : 'keyboard';
+/**
+ * The first mode: the choice of the briefing (`options.mode`), else touch on a coarse pointer (a
+ * touch screen), else keyboard.
+ */
+function firstMode(choice: TypingMode | undefined): TypingMode {
+  return resolveInitialMode(choice, typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches);
 }
 
 export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, unknown>> {
   const story = requirePracticeInput(ctx.input);
   const i18n = ctx.i18n ?? createI18n([strings]).scope('typingDuel');
   const options = ctx.options ?? SESSION_OPTIONS_DEFAULT;
-  void options;
   // CSS px, not FIT-scaled game px: 44 game px renders at about 36 CSS px on a portrait phone.
   const touchPx = ctx.composition?.minimumTouchTargetPx ?? 44;
   const launchFigure = playerFigure(ctx);
@@ -133,7 +135,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       (avatarReady
         ? null
         : { image: null, ready: Promise.resolve(false), size: 64, ppm: 64, origin: { x: 0.5, y: 0.85 }, facing: 1 });
-    const mode = firstMode();
+    const mode = firstMode(options.mode);
     const sim = createTypingDuel(story, { seed, mode });
     const stage = new DuelStage2D(scene, edition, PROJECTION, BACKGROUND_FILE, { x: 0, y: 0, width: W, height: H }, figure);
 
@@ -208,13 +210,20 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
         hud.setCourage(ev.courage, maxCourage());
         await hud.banner('rest', 2.2);
       },
+      // The strike lands before the enemy falls: the beat ends at the hit, the clip ends later.
       async itemSolved() {
-        pending = stage.strike();
+        const strike = stage.strike();
+        await strike.hit;
+        pending = strike.done;
       },
+      // The combo waits for the attack clip, so it never replaces it.
       async combo() {
+        await pending;
         const at = stage.avatarPoint(1.9);
         popup(scene, at.x, at.y, hud.label('combo'), 'good', 19_500);
-        pending = Promise.all([pending, stage.combo()]).then(() => undefined);
+        const cast = stage.combo();
+        await cast.hit;
+        pending = cast.done;
       },
       enemyDown: () => stage.defeat(),
       setMode: (ev) => hud.setMode(ev.mode),
@@ -246,6 +255,9 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
     };
     const detach = attachKeyboard(window, {
       pressKey: (event) => (blocked() ? Promise.resolve() : typing.pressKey(event)),
+      get acceptsInput() {
+        return !blocked() && typing.acceptsInput;
+      },
     });
 
     // ---------------------------------------------------------------- frames and the QC hook

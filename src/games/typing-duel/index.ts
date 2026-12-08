@@ -1,6 +1,6 @@
 /** The Typing Duel cartridge: what the host loads (lazily) to play the game, in 3D or in 2D. */
 import type { Cartridge } from '../../apk3d/factory/index.js';
-import { briefing } from './briefing.js';
+import { briefing, modeSwitch } from './briefing.js';
 import { manifest } from './manifest.js';
 import strings from './strings.en.js';
 import { createGame } from './view/game.js';
@@ -18,4 +18,5 @@ export const cartridge: Cartridge = {
   createGame,
   createGameConfig,
   turnCoverBelow: 380,
+  modeSwitch,
 };

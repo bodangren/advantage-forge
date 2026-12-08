@@ -4,6 +4,7 @@
  * of the story items the game will use.
  */
 import type { Cartridge3DManifest, GameBriefing, StoryInput, Translate } from '../apk3d/contracts/index.js';
+import type { BriefingModeSwitch } from '../apk3d/factory/index.js';
 import { esc } from '../apk3d/hud/index.js';
 
 const CONTROL_ICON: Record<string, string> = { touch: '👆', pointer: '🖱️', keyboard: '⌨️' };
@@ -16,10 +17,31 @@ function preview(story: StoryInput, manifest: Cartridge3DManifest): string[] {
   return (sentenceGame ? [...sentences, ...words] : [...words, ...sentences]).slice(0, sentenceGame ? 5 : 8);
 }
 
-export function renderBriefing(el: HTMLElement, b: GameBriefing, story: StoryInput, manifest: Cartridge3DManifest, icon: string, t: Translate): void {
+/**
+ * `modeSwitch` draws the mode switches of a cartridge (FR-9) apart from the control hints. The one
+ * that matches the pointer of the device is on. The host reads the chosen one with `chosenMode`.
+ */
+export function renderBriefing(
+  el: HTMLElement,
+  b: GameBriefing,
+  story: StoryInput,
+  manifest: Cartridge3DManifest,
+  icon: string,
+  t: Translate,
+  modeSwitch?: BriefingModeSwitch,
+): void {
   const label = (key: keyof NonNullable<GameBriefing['labels']>, fallback: string): string => b.labels?.[key] ?? t(fallback);
   const touch = window.matchMedia('(pointer: coarse)').matches;
   const controls = b.controls.filter((c) => (touch ? c.mode !== 'pointer' : c.mode !== 'touch'));
+  const first = touch ? 'touch' : 'keyboard';
+  const switches = modeSwitch
+    ? `<div class="mode-switch" role="group">${modeSwitch.modes
+        .map(
+          (m) =>
+            `<button type="button" class="control choice" data-choose-mode="${m.mode}" aria-pressed="${m.mode === first}">${esc(m.label)}</button>`,
+        )
+        .join('')}</div>`
+    : '';
   el.innerHTML = `
     <div class="panel briefing">
       <div class="eyebrow">${esc(label('eyebrow', 'host.briefing.eyebrow'))}</div>
@@ -29,7 +51,7 @@ export function renderBriefing(el: HTMLElement, b: GameBriefing, story: StoryInp
       <ol class="steps">${b.instructions.map((s) => `<li><b>${esc(s.title)}</b><span>${esc(s.description)}</span></li>`).join('')}</ol>
       <div class="controls">${(controls.length ? controls : b.controls)
         .map((c) => `<span class="control">${CONTROL_ICON[c.mode] ?? ''} <b>${esc(c.label)}</b> ${esc(c.action)}</span>`)
-        .join('')}</div>
+        .join('')}${switches}</div>
       <h3>${esc(b.learningPreview.heading)}</h3>
       <div class="chips">${preview(story, manifest).map((p) => `<span class="chip">${esc(p)}</span>`).join('')}</div>
       ${b.tip ? `<div class="tip">💡 ${esc(b.tip)}</div>` : ''}
@@ -38,4 +60,19 @@ export function renderBriefing(el: HTMLElement, b: GameBriefing, story: StoryInp
         <button class="btn gold" data-start>${esc(label('startAction', 'host.briefing.start'))}</button>
       </div>
     </div>`;
+}
+
+/** Marks the pressed mode control as the chosen one (the click handler of the briefing). */
+export function pickMode(el: HTMLElement, target: HTMLElement): void {
+  const button = target.closest<HTMLElement>('[data-choose-mode]');
+  if (!button) return;
+  for (const other of el.querySelectorAll<HTMLElement>('[data-choose-mode]')) {
+    other.setAttribute('aria-pressed', String(other === button));
+  }
+}
+
+/** The mode the student chose on the briefing, or undefined when the briefing has no choice. */
+export function chosenMode(el: HTMLElement): 'keyboard' | 'touch' | undefined {
+  const on = el.querySelector<HTMLElement>('[data-choose-mode][aria-pressed="true"]')?.dataset.chooseMode;
+  return on === 'keyboard' || on === 'touch' ? on : undefined;
 }

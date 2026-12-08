@@ -16,7 +16,7 @@ import {
   type TypingMode,
 } from '../core/index.js';
 import { nextCommand } from '../qc/bot.js';
-import { attachKeyboard, requirePracticeInput, TypingDuelPlayer, type ItemView, type Presentation, type Sfx } from './driver.js';
+import { attachKeyboard, requirePracticeInput, resolveInitialMode, TypingDuelPlayer, type ItemView, type Presentation, type Sfx } from './driver.js';
 import { TypingHud } from './hud.js';
 import { avatarPlace, buildScene, enemyPlace, SCALES, SCENE_LAYOUT, SCENE_MODELS, SceneRig } from './scene.js';
 
@@ -45,9 +45,12 @@ export function expectedLetterOf(state: TypingDuelState): string | null {
   return cur ? (cur.expectedLetters[cur.prefix.length] ?? null) : null;
 }
 
-/** A coarse pointer (a touch screen) starts in touch mode; any other pointer starts in keyboard mode. */
-function firstMode(): TypingMode {
-  return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'touch' : 'keyboard';
+/**
+ * The first mode: the choice of the briefing (`options.mode`), else touch on a coarse pointer (a
+ * touch screen), else keyboard.
+ */
+function firstMode(choice: TypingMode | undefined): TypingMode {
+  return resolveInitialMode(choice, typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches);
 }
 
 /** Running or paused: a paused game (the turn cover) takes no key, tap, or command. */
@@ -58,7 +61,8 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const stage = ctx.stage;
   const audio = ctx.audio;
   const touchPx = 'minimumTouchTargetPx' in ctx.composition ? ctx.composition.minimumTouchTargetPx : 44;
-  const hud = new TypingHud(ctx.hud, ctx.i18n, ctx.host, firstMode(), touchPx);
+  const mode = firstMode(ctx.options.mode);
+  const hud = new TypingHud(ctx.hud, ctx.i18n, ctx.host, mode, touchPx);
   // The student's avatar is the fighter; the base model stands in when the session has none.
   const avatarId = 'avatar-base';
   const [, avatarBody] = await Promise.all([
@@ -70,7 +74,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
     playerBody(stage.loader, ctx.options.avatar, avatarId, ctx.diagnostic),
   ]);
 
-  const sim = createTypingDuel(story, { seed: ctx.seed, mode: firstMode() });
+  const sim = createTypingDuel(story, { seed: ctx.seed, mode });
   const { groundY } = buildScene(stage);
   let run: Run = { kind: 'running' };
   let free: readonly [number, number, number, number] = [0, 0, 1, 1];
@@ -234,6 +238,9 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   };
   const detach = attachKeyboard(window, {
     pressKey: (event) => (run.kind === 'running' ? typing.pressKey(event) : Promise.resolve()),
+    get acceptsInput() {
+      return run.kind === 'running' && typing.acceptsInput;
+    },
   });
 
   const test: Game3DInstance['test'] & TypingDuel3DTest = {

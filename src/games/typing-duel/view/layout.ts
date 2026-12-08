@@ -6,7 +6,7 @@
  * panel (the cue text), the scene between the panel and the tray, and the letter tile tray at the
  * bottom. Tiles keep a minimum size of 40 CSS px (orchestrator decision 2026-12-07).
  */
-import { TILE_ROW_MAX, trayRows } from '../core/index.js';
+import { TILE_ROW_MAX } from '../core/index.js';
 
 /** A landscape viewport shorter than this shows the kit turn cover instead of play. */
 export const TURN_COVER_BELOW_CSS_PX = 380;
@@ -48,7 +48,8 @@ const finite = (value: number): number => (Number.isFinite(value) ? Math.max(0, 
 
 /**
  * The panel, scene, and tray rectangles for a viewport and the tile count of the current word.
- * A row holds at most `TILE_ROW_MAX` tiles. A long tray stops at its share of the height and the
+ * A row holds at most `TILE_ROW_MAX` tiles, and fewer on a narrow screen: the row count follows the
+ * computed `perRow`, so the tray height fits the wrapped grid. A long tray stops at its share of the height and the
  * HUD scrolls it, so the three rectangles never overlap and never leave the viewport.
  */
 export function tileTrayLayout(widthCssPx: number, heightCssPx: number, tileCount: number): TrayLayout {
@@ -61,7 +62,7 @@ export function tileTrayLayout(widthCssPx: number, heightCssPx: number, tileCoun
   const paddingPx = PADDING_PX;
   const fit = Math.floor((width - 2 * paddingPx + gapPx) / (tilePx + gapPx));
   const perRow = Math.max(1, Math.min(TILE_ROW_MAX, fit));
-  const rows = trayRows(count);
+  const rows = count <= 0 ? 0 : Math.ceil(count / perRow);
 
   const trayWidth = Math.min(width, perRow * tilePx + (perRow - 1) * gapPx + 2 * paddingPx);
   const needed = Math.max(1, rows) * tilePx + Math.max(0, rows - 1) * gapPx + 2 * paddingPx;

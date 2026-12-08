@@ -8,7 +8,11 @@ export default {
       objective: 'An enemy walks toward your avatar on the forest path. Every enemy shows one saved word or sentence. Type it right to strike the enemy down.',
       instructions: {
         read: { title: 'Read the word', description: 'The enemy shows a word with its meaning. A sentence shows one word at a time.' },
-        type: { title: 'Type the letters', description: 'Type the word with your keyboard. A wrong letter shows the right word, and you type it again.' },
+        type: {
+          title: 'Type the letters',
+          description:
+            'Type only the underlined small letters with your keyboard. Capitals, spaces, digits, and punctuation need no input. A wrong letter shows the right word, and you type it again.',
+        },
         tiles: { title: 'Or tap the tiles', description: 'On a touch screen, tap the letter tiles in order. There is no timer.' },
       },
       controls: { touch: { label: 'Tap', action: 'Tap the letter tiles' }, pointer: { label: 'Keyboard', action: 'Type the letters' } },
@@ -18,7 +22,7 @@ export default {
     },
     hud: {
       place: 'The Forest Path',
-      progress: 'Word {current}/{total}',
+      progress: 'Item {current}/{total}',
       courage: 'Courage {courage}/{max}',
       modeKeyboard: '⌨️ Keyboard',
       modeTouch: '👆 Tiles',
@@ -32,7 +36,7 @@ export default {
       unmuted: 'Sound on',
       story: '📖 Story',
       rest: { title: 'Take a deep breath', text: 'Your avatar rests, and courage comes back.' },
-      victory: { title: 'Victory!', text: 'You typed every saved word.' },
+      victory: { title: 'Victory!', text: 'You typed every saved word and sentence.' },
     },
   },
 } as const;

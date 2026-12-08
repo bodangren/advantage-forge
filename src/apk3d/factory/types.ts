@@ -68,6 +68,11 @@ export interface SessionOptions {
    * absent or does not load.
    */
   avatar?: LaunchAvatar;
+  /**
+   * The input mode the student chose on the briefing ('keyboard' or 'touch'), for a cartridge with
+   * `modeSwitch`. Absent: the game picks its first mode from the pointer of the device.
+   */
+  mode?: 'keyboard' | 'touch';
 }
 
 /** What a 3D game receives from the factory. */
@@ -184,6 +189,17 @@ export interface Cartridge {
    * without it follows its manifest: only `portrait` gets the cover (below 500 px).
    */
   turnCoverBelow?: number;
+  /**
+   * The mode switches of the briefing (a keyboard switch and a touch switch, one is on). The
+   * standalone host draws them apart from the control hints and passes the chosen mode as
+   * `options.mode` before the game starts. Absent: the briefing has no switch.
+   */
+  modeSwitch?(i18n: ScopedI18n): BriefingModeSwitch;
+}
+
+/** The two mode switches of a briefing: each has its mode and its label from the game catalog. */
+export interface BriefingModeSwitch {
+  modes: readonly { mode: 'keyboard' | 'touch'; label: string }[];
 }
 
 /** A cartridge with the three.js path. */

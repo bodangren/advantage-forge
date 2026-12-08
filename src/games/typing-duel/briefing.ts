@@ -18,3 +18,18 @@ export function briefing(i18n: ScopedI18n, _input: GameInput | PracticeInput): G
     startPhase: 'playing',
   };
 }
+
+/**
+ * The two mode switches of the briefing (FR-9): one for keyboard mode and one for touch mode. The
+ * return shape is the `BriefingModeSwitch` of `Cartridge.modeSwitch` (a game file keeps clear of the
+ * factory, so it names the shape here). The host passes the chosen mode as `options.mode`, and both
+ * views read it with `resolveInitialMode`.
+ */
+export function modeSwitch(i18n: ScopedI18n): { modes: readonly { mode: 'keyboard' | 'touch'; label: string }[] } {
+  return {
+    modes: [
+      { mode: 'keyboard', label: i18n.t('hud.modeKeyboard') },
+      { mode: 'touch', label: i18n.t('hud.modeTouch') },
+    ],
+  };
+}
