@@ -1,0 +1,66 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: provisional
+baseline_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+role_base_sha: d7a708f6f1921ff0783d91965ac6a8dc7baee14e
+resulting_head: 33907e21f635f3913d906fe461a8d6ec09051736
+red_kind: gap_closing
+commits:
+  - 33907e21f635f3913d906fe461a8d6ec09051736 test(typing-duel): strengthen the TD-R04, TD-R11, TD-B01, TD-I08, and TD-P rows (track_id: game_typing_duel_20261009)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 0
+  summary: Test Files  4 passed (4); Tests  31 passed (31)
+gaps: F2 TD-R04 cannot detect M05 reset-to-start. F3 TD-R11 and TD-B01 assert practiceOf(items) instead of the returned evidence.practice field. F5 TD-I08 tests wrong tiles only at an empty prefix. F6 TD-P01 recorder script has no used-tile rejection. F8 no replay case starts in touch mode.
+breakage_proof: On a temporary copy of the core under /tmp/opencode/td-mut-proof (src/ untouched): M05 reset-to-start at sim.ts distance step makes TD-R04 fail (Tests 1 failed). practice: [] makes TD-R11 fail with expected [] to deeply equal ['puppy']. practice set to item labels makes TD-B01 fail with expected labels to deeply equal []. The real code passes all 31 rows.
+files:
+  - tests/games/typing-duel/rules.test.ts (sha256 0900989c1dd93fb97531b3309233f614ddf770b43ac3c860fd43d1f521d32bcd)
+  - tests/games/typing-duel/input.test.ts (sha256 09c4cf2154055def1f08688485935974ecc1bb76c6ab8c5405648c5c92a47e89)
+  - tests/games/typing-duel/replay.test.ts (sha256 cbca082ae700e44f8bad548b5a846aafc5d7748ffeb1c5a893de10bf62f405e5)
+  - tests/games/typing-duel/bot.test.ts (sha256 4bed5655932d39e17e6f613052ce0cebf8350ba04da5da7588716b0d14138cd2)
+remaining_failures: none
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: complete
+baseline_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+role_base_sha: d7a708f6f1921ff0783d91965ac6a8dc7baee14e
+resulting_head: fea23c4610171637a16d72eaa41c827e40021858
+red_kind: gap_closing
+commits:
+  - 33907e21f635f3913d906fe461a8d6ec09051736 test(typing-duel): strengthen the TD-R04, TD-R11, TD-B01, TD-I08, and TD-P rows (track_id: game_typing_duel_20261009)
+  - fea23c4610171637a16d72eaa41c827e40021858 docs(measure): record the Typing Duel Phase 2 Red round 3 freeze (track_id: game_typing_duel_20261009)
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 0
+  summary: Test Files  4 passed (4); Tests  31 passed (31)
+  type_check_command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit --pretty false'
+  type_check_exit: 2
+  owned_ts_errors: 0
+  total_ts_errors: 53 (pre-existing baseline)
+  project_checks: ./measure/generate.sh exit=0; ./measure/doctor.sh --structural-only exit=0; node measure/tools/generate.mjs --check exit=0
+gaps: F2 TD-R04 cannot detect M05 reset-to-start. F3 TD-R11 and TD-B01 assert practiceOf(items) instead of the returned evidence.practice field. F5 TD-I08 tests wrong tiles only at an empty prefix. F6 TD-P01 recorder script has no used-tile rejection. F8 no replay case starts in touch mode.
+breakage_proof: On a temporary copy of the core under /tmp/opencode/td-mut-proof (src/ untouched, copy deleted after the runs): M05 reset-to-start at the sim.ts distance step makes TD-R04 fail (Tests 1 failed, exit 1). practice: [] makes TD-R11 fail with expected [] to deeply equal ['puppy'] (Tests 1 failed). practice set to item labels makes TD-B01 fail with expected labels to deeply equal [] (Tests 1 failed). The real code passes all 31 rows.
+files:
+  - tests/games/typing-duel/rules.test.ts (sha256 0900989c1dd93fb97531b3309233f614ddf770b43ac3c860fd43d1f521d32bcd, committed in 33907e21; 13 insertions, F2 sub-case and F3 assert)
+  - tests/games/typing-duel/input.test.ts (sha256 09c4cf2154055def1f08688485935974ecc1bb76c6ab8c5405648c5c92a47e89, committed in 33907e21; 34 insertions, F5 sub-cases (g) and (h))
+  - tests/games/typing-duel/replay.test.ts (sha256 cbca082ae700e44f8bad548b5a846aafc5d7748ffeb1c5a893de10bf62f405e5, committed in 33907e21; 37 insertions, F6 used-tile rejection and F8 TD-P04)
+  - tests/games/typing-duel/bot.test.ts (sha256 4bed5655932d39e17e6f613052ce0cebf8350ba04da5da7588716b0d14138cd2, committed in 33907e21; 1 insertion, F3 assert)
+  - measure/runs/game_typing_duel_20261009/review-a-caeccf0b.json and review-b-caeccf0b.json and review-c-caeccf0b.json with .log files (committed in 33907e21)
+  - measure/tracks/game_typing_duel_20261009/plan.md (committed in fea23c46)
+  - measure/runs/game_typing_duel_20261009/mid-red-p2-r3-fea23c46.log (this file, not committed)
+remaining_failures: none
+dispositions: none
+notes:
+  - F1 stays with the Green role per the orchestrator decision. helpers.ts CurrentItem holds no mode field. This round changed no helpers.ts line.
+  - Every existing row id and assertion stays. The round adds assertions and sub-cases only. helpers.ts did not change.
+  - The suite count moves from 30 to 31 rows with the new TD-P04 case.
+  - red_freeze_sha: 33907e21f635f3913d906fe461a8d6ec09051736 (round 3)
+  - No production file changed. No push occurred.
+handoff: Green re-freezes at 33907e21 and reruns the targeted suite. Green expects Tests 31 passed (31).
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,46 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 2: Core, Red then Green
+status: complete
+round: 3
+phase_base_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+red_freeze_sha: 33907e21f635f3913d906fe461a8d6ec09051736
+role_base_sha: fea23c46
+resulting_head: the commit that adds this log; its parent is 1c2cf532
+commits:
+  - 1c2cf532 docs(typing-duel): CurrentItem lists no mode, and replay holds the initial mode
+  - (final) docs(measure): record the Typing Duel Phase 2 Green round 3 (plan, status fact, this log, Red round 3 log)
+findings:
+  F1: fixed in spec.md (CurrentItem lists no mode; live mode is state.mode; start mode is in records). No code change. The design document did not repeat the field.
+  F8_doc: fixed in docs/game-typing-duel.md (replay = seed + ordered commands + initial mode options.mode). spec.md D4 and FR-3 still say "seed and ordered commands"; left unchanged because this round did not name them. Reviewer can route a one-line follow-up.
+  F4: proved. See typecheck.
+  F2_F3_F5_F6: Red tests (round 3). Green code needs no change; 31 pass.
+typecheck:
+  rule: test-strategy.md section 22 (file and error code, duplicates kept)
+  base: worktree 83c825c7 under /tmp/opencode/td-base, node_modules symlink, TYPECHECK_COMMAND exit 2
+  head: fea23c46 plus 1c2cf532, TYPECHECK_COMMAND exit 2
+  base_count: 53
+  head_count: 53
+  diff_of_sorted_lists: empty (identical)
+  new_error: none
+  removed_error: none
+  owned_ts_errors: 0
+  cleanup: git worktree remove and git worktree prune done
+tests:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+  exit: 0
+  summary: Test Files  4 passed (4); Tests  31 passed (31)
+test_freeze:
+  sha256: five files equal the plan (bot 4bed5655..., helpers c523f527..., input 09c4cf21..., replay cbca082a..., rules 0900989c...)
+  git_diff_name_only_33907e21_to_head_tests: no output
+measure_gates:
+  generate_sh: exit 0
+  generate_check: exit 0
+  doctor_structural_only: exit 0
+tasks:
+  core_green_task: "[~] at start, [x] with ' Round 3 1c2cf53.' at end"
+  deferred: none
+guard_note: the measure-guard message of the last turn lists three [x] tasks without a commit SHA in the riven_pack_layout_20261009 plan. That is outside this role; no edit was made.
+dispositions: none
+END_MEASURE_AGENT_RESULT
