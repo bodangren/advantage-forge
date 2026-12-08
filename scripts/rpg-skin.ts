@@ -59,6 +59,12 @@ import { STARTER_SETS } from '../src/apk3d/avatar/starters.js';
 import { nextVersion, packEntryFresh, readChecked, sameRevision, sourceFiles, sourceRevision, writeChecked } from './apk-pack-models.js';
 import { compareAvatarPack, stampAvatarPack, writeAvatarPackVersion } from './avatar-version.js';
 
+// A source pack is not supported in stage 1 (docs/pack-layout.md, Tools): refuse before any work.
+if (process.argv.slice(2).some((arg) => arg === '--pack' || arg.startsWith('--pack='))) {
+  console.error('scripts/rpg-skin.ts: --pack is not supported in stage 1');
+  process.exit(2);
+}
+
 type View = 'front' | 'three-quarter';
 type Entry =
   | { kind: 'view'; asset: string; view: View; size: number; preset?: string }

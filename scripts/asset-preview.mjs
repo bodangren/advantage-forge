@@ -1,8 +1,13 @@
 #!/usr/bin/env node
 // Asset preview page: every rendered asset in out/, grouped by environment, newest first.
 //
-//   node scripts/asset-preview.mjs            write out/preview/index.html and data.js once
-//   node scripts/asset-preview.mjs --watch    keep data.js current (polls every 3 s)
+//   node scripts/asset-preview.mjs [--pack <id>]            write out/preview/index.html and data.js once
+//   node scripts/asset-preview.mjs [--pack <id>] --watch    keep data.js current (polls every 3 s)
+//
+// --pack <id> previews a source pack (docs/pack-layout.md): the renders come from out/<id>/, the
+// sources from packs/<id>/assets/, and the ratings from packs/<id>/reviews.json. The page stays in
+// out/preview/ for every pack. The paths come from `./forge pack-paths`; FORGE_PACK reaches the
+// resolver through the environment.
 //
 // Open out/preview/index.html from the file system. The page reloads data.js every few seconds
 // and shows new renders as the build queue produces them.
@@ -10,13 +15,42 @@
 // Environment comes from the mockup folder that holds <name>-mock.jpg (bench/overnight/refs/*,
 // docs/*-mockups), then from the catalog id in the asset source. Build status and review scores
 // come from bench/sonnet/state.tsv and docs/character-reviews.json when present.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT_DIR = path.join(ROOT, 'out');
-const PAGE_DIR = path.join(OUT_DIR, 'preview');
+
+const USAGE = 'usage: node scripts/asset-preview.mjs [--pack <id>] [--watch]';
+let args;
+try {
+  args = parseArgs({ options: { pack: { type: 'string' }, watch: { type: 'boolean' } } });
+} catch {
+  console.error(USAGE);
+  process.exit(2);
+}
+
+/** The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given. */
+function packPaths(packId) {
+  const run = spawnSync(path.join(ROOT, 'forge'), ['pack-paths', ...(packId === undefined ? [] : ['--pack', packId])], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  if (run.status === 0) {
+    try {
+      return JSON.parse(run.stdout);
+    } catch {}
+  }
+  process.stderr.write(run.status === 0 ? run.stdout : (run.stderr ?? String(run.error)));
+  process.exit(1);
+}
+
+const PACK = packPaths(args.values.pack);
+const ASSETS_DIR = path.join(ROOT, PACK.assetsDir);
+const OUT_DIR = path.join(ROOT, PACK.outDir);
+const PAGE_DIR = path.join(ROOT, 'out', 'preview');
 
 const ENV_DIRS = [
   ['bench/overnight/refs/p1-forest', 'Forest'],
@@ -79,7 +113,7 @@ function mockupIndex() {
 }
 
 function catalogId(name) {
-  const src = path.join(ROOT, 'assets', `${name}.ts`);
+  const src = path.join(ASSETS_DIR, `${name}.ts`);
   let text = '';
   try {
     text = fs.readFileSync(src, 'utf8').slice(0, 4000);
@@ -119,9 +153,9 @@ function sonnetState() {
 function collect() {
   const mocks = mockupIndex();
   const state = sonnetState();
-  const reviews = readJson(path.join(ROOT, 'docs', 'character-reviews.json'), {});
+  const reviews = readJson(path.join(ROOT, PACK.reviewsFile), {});
   const assets = [];
-  for (const name of fs.readdirSync(OUT_DIR)) {
+  for (const name of stat(OUT_DIR) ? fs.readdirSync(OUT_DIR) : []) {
     const dir = path.join(OUT_DIR, name);
     const render = path.join(dir, 'render.png');
     if (!stat(render)) continue;
@@ -146,7 +180,7 @@ function collect() {
       status: st?.status ?? null,
       tier: st?.tier ?? null,
       score: review,
-      source: stat(path.join(ROOT, 'assets', `${name}.ts`)) ? true : false,
+      source: stat(path.join(ASSETS_DIR, `${name}.ts`)) ? true : false,
     });
   }
   assets.sort((a, b) => b.updated - a.updated);
@@ -249,7 +283,7 @@ fs.mkdirSync(PAGE_DIR, { recursive: true });
 fs.writeFileSync(path.join(PAGE_DIR, 'index.html'), PAGE);
 const data = writeData();
 console.log(`asset preview: ${data.assets.length} assets -> ${path.relative(ROOT, path.join(PAGE_DIR, 'index.html'))}`);
-if (process.argv.includes('--watch')) {
+if (args.values.watch === true) {
   setInterval(writeData, 3000);
   console.log('watching (ctrl-c to stop)');
 }

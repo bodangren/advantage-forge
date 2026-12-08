@@ -1,20 +1,55 @@
 #!/usr/bin/env node
 // Character review page: every character model next to its mockup, with ratings and comments.
 //
-//   node scripts/character-review.mjs            write out/review/index.html and data.js once
-//   node scripts/character-review.mjs --watch    keep data.js current (polls every 2 s)
+//   node scripts/character-review.mjs [--pack <id>]            write out/review/index.html and data.js once
+//   node scripts/character-review.mjs [--pack <id>] --watch    keep data.js current (polls every 2 s)
 //
 // Characters are the assets in assets/ with a skeleton that has legs. Ratings and comments come
 // from docs/character-reviews.json. The page reloads data.js every few seconds and swaps in new
 // renders, new characters, and new reviews without a manual refresh.
+//
+// --pack <id> reviews a source pack (docs/pack-layout.md): the assets come from packs/<id>/assets/,
+// the renders from out/<id>/, the ratings from packs/<id>/reviews.json, and the page is written to
+// out/<id>/review/. The paths come from `./forge pack-paths`; FORGE_PACK reaches the resolver
+// through the environment.
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'out', 'review');
-const REVIEWS = path.join(ROOT, 'docs', 'character-reviews.json');
+
+const USAGE = 'usage: node scripts/character-review.mjs [--pack <id>] [--watch]';
+let args;
+try {
+  args = parseArgs({ options: { pack: { type: 'string' }, watch: { type: 'boolean' } } });
+} catch {
+  console.error(USAGE);
+  process.exit(2);
+}
+
+/** The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given. */
+function packPaths(packId) {
+  const run = spawnSync(path.join(ROOT, 'forge'), ['pack-paths', ...(packId === undefined ? [] : ['--pack', packId])], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  if (run.status === 0) {
+    try {
+      return JSON.parse(run.stdout);
+    } catch {}
+  }
+  process.stderr.write(run.status === 0 ? run.stdout : (run.stderr ?? String(run.error)));
+  process.exit(1);
+}
+
+const PACK = packPaths(args.values.pack);
+const ASSETS_DIR = path.join(ROOT, PACK.assetsDir);
+const OUT_ROOT = path.join(ROOT, PACK.outDir);
+const OUT = path.join(OUT_ROOT, 'review');
+const REVIEWS = path.join(ROOT, PACK.reviewsFile);
 const VIEWS = ['front', 'three-quarter', 'side', 'back'];
 const GROUPS = { heroes: 'Heroes', enemies: 'Enemies', monsters: 'Monsters', npcs: 'NPCs', wildlife: 'Wildlife' };
 
@@ -81,13 +116,12 @@ function parseAsset(file, reviewed) {
 
 function collect() {
   const reviews = readJson(REVIEWS, {});
-  const assetsDir = path.join(ROOT, 'assets');
   const characters = [];
-  for (const f of fs.readdirSync(assetsDir).sort()) {
+  for (const f of fs.readdirSync(ASSETS_DIR).sort()) {
     if (!f.endsWith('.ts')) continue;
-    const asset = parseAsset(path.join(assetsDir, f), new Set(Object.keys(reviews)));
+    const asset = parseAsset(path.join(ASSETS_DIR, f), new Set(Object.keys(reviews)));
     if (!asset) continue;
-    const dir = path.join(ROOT, 'out', asset.name);
+    const dir = path.join(OUT_ROOT, asset.name);
     const stats = readJson(path.join(dir, 'stats.json'), null);
     const glb = stat(path.join(dir, `${asset.name}.glb`));
     const mockup = asset.reference && stat(path.join(ROOT, asset.reference)) ? link(path.join(ROOT, asset.reference)) : null;
@@ -162,12 +196,11 @@ function write(watching) {
 /** Everything the page shows, as one string of mtimes: a change means data.js must be rewritten. */
 function signature() {
   const parts = [mtime(REVIEWS)];
-  const assetsDir = path.join(ROOT, 'assets');
-  for (const f of fs.readdirSync(assetsDir).sort()) {
+  for (const f of fs.readdirSync(ASSETS_DIR).sort()) {
     if (!f.endsWith('.ts')) continue;
     const name = f.slice(0, -3);
-    const dir = path.join(ROOT, 'out', name);
-    parts.push(f, mtime(path.join(assetsDir, f)), mtime(path.join(dir, 'stats.json')), mtime(path.join(dir, 'sprites', 'preview.png')));
+    const dir = path.join(OUT_ROOT, name);
+    parts.push(f, mtime(path.join(ASSETS_DIR, f)), mtime(path.join(dir, 'stats.json')), mtime(path.join(dir, 'sprites', 'preview.png')));
     for (const v of VIEWS) parts.push(mtime(path.join(dir, 'views', `${v}.png`)));
     parts.push(mtime(path.join(dir, `${name}.glb`)));
     for (const p of dirs(path.join(dir, 'sprites', 'presets'))) parts.push(p, mtime(path.join(dir, 'sprites', 'presets', p, 'preview.png')));
@@ -185,7 +218,7 @@ const TEMPLATE = PAGE();
 const PAGE_VERSION = createHash('sha1').update(TEMPLATE).digest('hex').slice(0, 10);
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), TEMPLATE.replace('__PAGE_VERSION__', PAGE_VERSION));
-const watch = process.argv.includes('--watch');
+const watch = args.values.watch === true;
 console.log(`review page: ${path.relative(ROOT, path.join(OUT, 'index.html'))} (${write(watch)} characters)`);
 if (watch) {
   let last = signature();

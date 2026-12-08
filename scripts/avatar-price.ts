@@ -12,6 +12,12 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { avatarPrice, type AvatarSlot } from '../src/apk3d/avatar/price.js';
 
+// A source pack is not supported in stage 1 (docs/pack-layout.md, Tools): refuse before any work.
+if (process.argv.slice(2).some((arg) => arg === '--pack' || arg.startsWith('--pack='))) {
+  console.error('scripts/avatar-price.ts: --pack is not supported in stage 1');
+  process.exit(2);
+}
+
 const CATALOG = 'docs/avatar-catalog.tsv';
 const HEADER = ['id', 'slot', 'tier', 'two_handed', 'status', 'override', 'triangles', 'rating', 'price'];
 

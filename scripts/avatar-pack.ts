@@ -32,6 +32,12 @@ import sharp from 'sharp';
 import { AVATAR_PACK_VERSION, avatarPackPath } from '../src/apk3d/avatar/pack.js';
 import { MODEL_LICENSE, modelAssetFileSchema, modelPackSchema, type ModelAssetFile } from '../src/apk3d/contracts/model-asset.js';
 
+// A source pack is not supported in stage 1 (docs/pack-layout.md, Tools): refuse before any work.
+if (process.argv.slice(2).some((arg) => arg === '--pack' || arg.startsWith('--pack='))) {
+  console.error('scripts/avatar-pack.ts: --pack is not supported in stage 1');
+  process.exit(2);
+}
+
 const ROOT = process.cwd();
 const OUT = join(ROOT, 'out');
 const DEST = join(OUT, avatarPackPath());

@@ -12,24 +12,56 @@
 // moved more than 0.001 mm. Images: render.png, views/*.png, and sprites/*.png (not the preset
 // and clip sheets). A pixel "changed" when a channel differs by more than 16 of 255.
 // Verdict: PASS when no body is missing and every image has 0.5% changed pixels or less.
+//
+// --pack <id> checks a source pack (docs/pack-layout.md): the outputs are read from the pack output
+// folder and the baseline sits in out/_part-baseline/<pack>/<name>/. The paths come from
+// `./forge pack-paths`; FORGE_PACK reaches the resolver through the environment.
 import { NodeIO } from '@gltf-transform/core';
 import sharp from 'sharp';
+import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MOVE_MM = 0.001;
 const CHANNEL = 16;
 const MAX_CHANGED = 0.5; // percent
 
-const [cmd, name] = process.argv.slice(2);
-if (!['save', 'compare'].includes(cmd ?? '') || !name) {
-  console.error('usage: node scripts/part-check.mjs save|compare <name>');
+const USAGE = 'usage: node scripts/part-check.mjs save|compare <name> [--pack <id>]';
+let args;
+try {
+  args = parseArgs({ allowPositionals: true, options: { pack: { type: 'string' } } });
+} catch {
+  console.error(USAGE);
   process.exit(2);
 }
-const OUT = join(ROOT, 'out', name);
-const BASE = join(ROOT, 'out', '_part-baseline', name);
+const [cmd, name] = args.positionals;
+if (!['save', 'compare'].includes(cmd ?? '') || !name || args.positionals.length > 2) {
+  console.error(USAGE);
+  process.exit(2);
+}
+
+/** The paths of the source pack, from `./forge pack-paths`. The option goes through only when it is given. */
+function packPaths(packId) {
+  const run = spawnSync(join(ROOT, 'forge'), ['pack-paths', ...(packId === undefined ? [] : ['--pack', packId])], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  if (run.status === 0) {
+    try {
+      return JSON.parse(run.stdout);
+    } catch {}
+  }
+  process.stderr.write(run.status === 0 ? run.stdout : (run.stderr ?? String(run.error)));
+  process.exit(1);
+}
+
+const pack = packPaths(args.values.pack);
+const OUT = join(ROOT, pack.outDir, name);
+const BASE = pack.isDefault ? join(ROOT, 'out', '_part-baseline', name) : join(ROOT, 'out', '_part-baseline', pack.id, name);
+const PACK_FLAG = pack.isDefault ? '' : ` --pack ${pack.id}`;
 
 /** The files the check reads, relative to out/<name>/. */
 function files(dir) {
@@ -44,7 +76,9 @@ function files(dir) {
 
 if (cmd === 'save') {
   if (!existsSync(join(OUT, `${name}.glb`))) {
-    console.error(`out/${name}/${name}.glb is missing: run ./forge render ${name} and ./forge sprites ${name} first.`);
+    console.error(
+      `${relative(ROOT, OUT)}/${name}.glb is missing: run ./forge render ${name}${PACK_FLAG} and ./forge sprites ${name}${PACK_FLAG} first.`,
+    );
     process.exit(1);
   }
   rmSync(BASE, { recursive: true, force: true });
@@ -57,7 +91,7 @@ if (cmd === 'save') {
 }
 
 if (!existsSync(BASE)) {
-  console.error(`no baseline: run node scripts/part-check.mjs save ${name} before the refactor.`);
+  console.error(`no baseline: run node scripts/part-check.mjs save ${name}${PACK_FLAG} before the refactor.`);
   process.exit(1);
 }
 
