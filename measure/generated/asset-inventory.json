@@ -22036,6 +22036,10 @@
       "source_present": true
     },
     {
+      "source_path": "src/games/typing-duel/briefing.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/games/typing-duel/core/content.ts",
       "source_present": true
     },
@@ -22060,7 +22064,51 @@
       "source_present": true
     },
     {
+      "source_path": "src/games/typing-duel/index.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/manifest.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/games/typing-duel/qc/bot.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/strings.en.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view/driver.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view/game.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view/hud.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view/layout.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view/scene.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view2d/game.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view2d/scene2d.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/view2d/turn-cover.ts",
       "source_present": true
     },
     {

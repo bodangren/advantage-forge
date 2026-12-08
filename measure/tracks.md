@@ -43,7 +43,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
 
-- [~] **Track: Riven Lands pack layout stage 1: packs/riven-lands and the --pack option**
+- [x] **Track: Riven Lands pack layout stage 1: packs/riven-lands and the --pack option**
   *Link: [./tracks/riven_pack_layout_20261009/](./tracks/riven_pack_layout_20261009/)*
 
 - [ ] **Track: Riven Lands base character, fit contract, and porting recipe**
@@ -170,9 +170,9 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
   *QUEUE item 8: one of the remaining P0 game ports.*
 
-- [~] **Track: Rename the repository to advantage-forge and plan the pack layout**
+- [x] **Track: Rename the repository to advantage-forge and plan the pack layout**
   *Link: [./tracks/repo_rename_advantage_forge_20261002/](./tracks/repo_rename_advantage_forge_20261002/)*
-  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
+  *Status: completed 2026-12-08 (all 17 tasks done; the link removal is commit 955507ae). Not archived yet.*
 
 - [~] **Track: Resolve dependency launcher reconciliation**
   *Link: [./tracks/measure_dependency_launcher_20260928/](./tracks/measure_dependency_launcher_20260928/)*

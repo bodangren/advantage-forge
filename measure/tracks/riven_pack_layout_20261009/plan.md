@@ -1,6 +1,6 @@
 # Riven Lands pack layout (stage 1)
 
-Status: in progress. Start gate: met. The Primary Advantage cutover finished on 2026-10-20.
+Status: completed 2026-12-08, not archived yet. Start gate: met. The Primary Advantage cutover finished on 2026-10-20.
 Evidence: `../advantage-pr/08-strategy/product-strategy-2026-2027.md` line 183.
 Evidence: `measure/archive/apk_monorepo_sync_workflow_20261020/plan.md` line 81.
 Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`.
