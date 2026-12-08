@@ -1,25 +1,22 @@
 import { existsSync, readdirSync } from 'node:fs';
-import { basename, dirname, isAbsolute, join } from 'node:path';
+import { basename, isAbsolute, join } from 'node:path';
 import { buildAsset, type AssetContext, type AssetDefinition, type BuildResult } from './asset.js';
 import { toGlb } from './gltf.js';
+import { REPO_ROOT, type ResolvedSourcePack } from './pack.js';
 
-function findRoot(start: string): string {
-  let dir = start;
-  while (!existsSync(join(dir, 'assets')) || !existsSync(join(dir, 'package.json'))) {
-    const parent = dirname(dir);
-    if (parent === dir) return process.cwd();
-    dir = parent;
-  }
-  return dir;
-}
-
-export const ROOT = findRoot(import.meta.dirname);
+export const ROOT = REPO_ROOT;
 export const ASSET_DIR = join(ROOT, 'assets');
 export const OUT_DIR = join(ROOT, 'out');
 
-export function listAssets(): string[] {
-  if (!existsSync(ASSET_DIR)) return [];
-  return readdirSync(ASSET_DIR)
+/** The assets folder of a pack as the text of an error: assets/ for the default pack. */
+function assetsFolderText(pack?: ResolvedSourcePack): string {
+  return !pack || pack.isDefault ? 'assets/' : `packs/${pack.id}/assets/`;
+}
+
+export function listAssets(pack?: ResolvedSourcePack): string[] {
+  const dir = pack ? pack.assetsDir : ASSET_DIR;
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
     .filter((f) => f.endsWith('.ts') && !f.startsWith('_'))
     .map((f) => basename(f, '.ts'))
     .sort();
@@ -41,20 +38,22 @@ export function checkAssetName(name: string): void {
     throw new Error(`Invalid asset name '${name}': an asset name has no dot-dot segment.`);
 }
 
-export function assetPath(name: string): string {
+export function assetPath(name: string, pack?: ResolvedSourcePack): string {
   checkAssetName(name);
-  const file = join(ASSET_DIR, `${name}.ts`);
+  const file = join(pack ? pack.assetsDir : ASSET_DIR, `${name}.ts`);
   if (!existsSync(file)) {
-    const known = listAssets();
-    throw new Error(`No asset '${name}' in assets/. Known assets: ${known.join(', ') || '(none)'}.`);
+    const known = listAssets(pack);
+    throw new Error(
+      `No asset '${name}' in ${assetsFolderText(pack)}. Known assets: ${known.join(', ') || '(none)'}.`,
+    );
   }
   return file;
 }
 
-export function checkDefinition(mod: unknown, name: string): AssetDefinition {
+export function checkDefinition(mod: unknown, name: string, pack?: ResolvedSourcePack): AssetDefinition {
   const def = (mod as { default?: AssetDefinition }).default;
   if (!def || typeof def.build !== 'function')
-    throw new Error(`assets/${name}.ts must \`export default defineAsset({ ... })\`.`);
+    throw new Error(`${assetsFolderText(pack)}${name}.ts must \`export default defineAsset({ ... })\`.`);
   return def;
 }
 
