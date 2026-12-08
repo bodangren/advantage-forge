@@ -1,0 +1,37 @@
+track_id: game_typing_duel_20261009
+role: Red
+phase: Phase 3: Views, manifest, and registry, Red then Green
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha: 8545b8b52556663fc479798fa2f863ad45f3d7cc
+red_kind: failing_first
+dispositions: none
+
+provisional:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+  exit: 1
+  summary: Test Files  7 failed | 5 passed (12); Tests  28 failed | 115 passed (143)
+  failing_row_ids: 19
+
+final:
+  command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+  exit: 1
+  summary: Test Files  7 failed | 5 passed (12); Tests  28 failed | 115 passed (143)
+  failing_row_ids: 19
+  failing_ids: TD-D01, TD-D02, TD-D03, TD-D04, TD-D05, TD-D06, TD-D07, TD-D08, TD-M01, TD-M02, TD-M03, TD-M04, TD-M05, TD-S01, TD-S02, TD-V01, TD-V02, TD-V03, TD-V04
+  resolve_errors: 0
+  foreign_pack_binding_failures: 0
+  module_missing_lines: 48
+  phase2_digests: helpers c523f527567d33c8e2c3af4bd3429f4e4d7d2fa99eeff7ac36b7204db5969950; rules 0900989c1dd93fb97531b3309233f614ddf770b43ac3c860fd43d1f521d32bcd; input 09c4cf2154055def1f08688485935974ecc1bb76c6ab8c5405648c5c92a47e89; replay cbca082ae700e44f8bad548b5a846aafc5d7748ffeb1c5a893de10bf62f405e5; bot 4bed5655932d39e17e6f613052ce0cebf8350ba04da5da7588716b0d14138cd2; adversarial c88f5a5e18febb2018d4fd969f57139bbdd89c82e6817b7e39306924a10b6461
+  sha256: view-helpers.ts 7b8b5e33dd5d6605eaf99f3ec367938e02d44a26f09b277114ba4cd56d58b6c8
+  sha256: manifest.test.ts 0324ac4c656ea8ee6259207a598b91a2c82ec1d59f2c3195c9efc0d2af6b0ea7
+  sha256: driver.test.ts e6412d7f9af638d2cf5aa4632042baabdeb550fbab9f421941d80cb3801f053d
+  sha256: scene.test.ts 1a72d68fdd2f70bd54463e04865542585428b1987f9634d4b0d9426b5b1c2466
+  sha256: views.test.ts 48f97ae73a0d44d70564e7a3d40a68c9b2311e2a666ac18e467e6bb3b24a8eb3
+  sha256: pack-bindings.test.ts 780223f7db4aa8ff7d4d66502e72c0257344b451f7ef4cdeca7f025005cd747d
+  sha256: audio-wiring.test.ts 07aa7b752e4158c8f1f8ca7ad33e44cf58f7140c707b9d7a52da2fd00d2d2758
+  sha256: audio-wiring.adversarial.test.ts 4f96228194073f970f0c6a7c1f43a7b3b865e487c292ab243869dc5aa3381eb6
+  typecheck: exit=2; owned_ts_errors=0; total_ts_errors=53
+  generate: ./measure/generate.sh exit=0
+  doctor: ./measure/doctor.sh --structural-only exit=1; error names measure/tracks/riven_pack_layout_20261009/plan.md only (foreign concurrent track)
+  commits: 280b2ba4b670baacdf7e76f2087d8359e02bf3b9, 53dd61a9 (see plan), 454cab701695648cc142a35b51d99c87ff426225
+  red_freeze_sha: 454cab701695648cc142a35b51d99c87ff426225
