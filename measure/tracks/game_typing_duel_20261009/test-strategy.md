@@ -1170,9 +1170,10 @@ background, and the QC player. The Phase 2 core stays unchanged.
 | Phone check under the PM emulated-phone waiver of 2026-11-27 | The phone evidence is the touch-landscape and keyboard runs of `scripts/apk3d-shot.ts` in Phase 4. No real phone runs. Section 39 adds a bounded smoke in Phase 3. | section 39 |
 | An own scene and the student's avatar | No import of `shared/battle`. No hero stand-in. | S01 |
 
-Spec drift. The spec Scene table row B lists 8 models and gives 26 files (1 + 4 + 6 + 15). The floor
-cover raises the numbers to 11 models and 29 files. The lists of this section govern TD-M01 to TD-M03.
-The orchestrator syncs `spec.md` and `docs/game-typing-duel.md` (P10 in section 36).
+Spec sync. The spec Scene table row B listed 8 models and 26 files (1 + 4 + 6 + 15) before the floor
+cover. The floor cover raises the numbers to 11 models and 29 files. The orchestrator synced `spec.md`
+and `docs/game-typing-duel.md` to these lists on 2026-12-08 (commit `b5d4eddc`; P10 in section 36). The
+lists of this section govern TD-M01 to TD-M03.
 
 ## 33. Commands, expected Red state, and the load rule
 
@@ -1263,14 +1264,14 @@ The Red tasks create these files and change nothing else outside the list:
 - `tests/games/typing-duel/scene.test.ts`
 - `tests/games/typing-duel/views.test.ts`
 - `tests/apk3d/pack-bindings.test.ts` (one case)
-- `tests/apk3d/audio-wiring.test.ts` (the host count 29 to 30 in two places, with the two titles)
-- `tests/apk3d/audio-wiring.adversarial.test.ts` (the host count 29 to 30 in one place)
+- `tests/apk3d/audio-wiring.test.ts` (the host count 29 to 30 in two places, with the title)
+- `tests/apk3d/audio-wiring.adversarial.test.ts` (the host count 29 to 30 in one place, with the title)
 
 The row count is `row_ids=19`: TD-M01 to TD-M05 (5), TD-D01 to TD-D08 (8), TD-S01 to TD-S02 (2), and
 TD-V01 to TD-V04 (4). The spec rows are 13. TD-D04 and TD-V04 come from the plan line of review-c F6. TD-D05 to
 TD-D08 come from the plan line of the carried items. A row may split into sub-rows `a`, `b`, and so on.
-The base id stays in each title. The two `audio-wiring` files are outside the spec Files list. P11 in
-section 36 records the default that allows the edit.
+The base id stays in each title. The spec Files list names the two `audio-wiring` files since the sync of
+2026-12-08. P11 in section 36 records the approval.
 
 ## 35. Row map: Red rows, rules, assertions, and falsifiers
 
@@ -1471,21 +1472,23 @@ arguments. A method that animates returns a promise that a test can hold. The si
 ## 36. Pinned defaults for points that the spec leaves open
 
 Red pins each default. The orchestrator can reverse a default. A reversal changes this table and the
-named rows in one commit.
+named rows in one commit. The sync of 2026-12-08 (commit `b5d4eddc`) wrote P1 to P4, P6, and the signature
+and limits of P8 into the Views list of `spec.md`, and the guard of P3 with them. The other pins stay
+strategy pins.
 
 | Id | Open point | Pinned default | Rows |
 | --- | --- | --- | --- |
 | P1 | The key handler | `TypingDuelPlayer.pressKey(event: KeyEventLike): Promise<void>` classifies the key, sends `setMode` first when `modeAfterKey` changes the mode, then sends the command. A non-Latin class sends nothing and calls the hint seam | D05, D06 |
 | P2 | The hint seam | `PlayerOptions.hint?: (visible: boolean) => void`. The view passes `hud.showHint` and `hud.hideHint` | D05 |
-| P3 | The listener wiring | `attachKeyboard(target, player)` is exported from `view/driver.ts`. It returns the detach function. It sets `targetEditable` from the event target. Both views call it | D07 |
+| P3 | The listener wiring | `attachKeyboard(target, player)` is exported from `view/driver.ts`. It returns the detach function. It sets `targetEditable` from the event target. Both views call it `requirePracticeInput(input: unknown): PracticeInput` is also exported from `view/driver.ts`. It throws for a vocabulary array. Both views call it | D07, D08 |
 | P4 | The player API | `start()`, `dispatch(command)`, `pressKey(event)`, `destroy()`, `isBusy`, `finished`. `PlayerOptions` holds `sim`, `story`, `seed`, `presentation`, `complete`, `now?`, `hint?` | D01 to D07 |
 | P5 | The presentation map | Each method takes the event object of its event. `setback` takes the `setback` event and the `enemyReset` event. The map: `itemShown` to `showItem`; `tileTrayShown` to `showTray`; `letterEntered` to `markLetter` and sfx `pick`; `letterRemoved` to `markRemoved`; `wordCompleted` to `wordDone` and sfx `correct`; `attemptFailed` to `attemptFailed` and sfx `wrong`; `setback` to `setback` and sfx `hit`; `rest` to `restShow`; `itemSolved` to `itemSolved`; `comboFired` to `combo` and sfx `combo`; `enemyDefeated` to `enemyDown` and sfx `defeat`; `modeChanged` to `setMode`; `victory` to `victoryShow` and sfx `victory`; `rejected` to no call | D01, D02 |
 | P6 | Input during an animation | The player never drops a command. It runs each command at once on the sim and plays the events in command order. A student who types fast keeps every letter. Magic Defense drops a tap while busy. A typing game must not | D01 |
 | P7 | The empty round | `start()` completes once with the `resultsOf` values and shows nothing. This is the default of the Phase 3 plan line | D04, V04 |
 | P8 | The tray layout | `tileTrayLayout(widthCssPx, heightCssPx, tileCount)` returns `tray`, `panel`, `scene`, `tilePx`, `gapPx`, `paddingPx`, `perRow`, and `rows`. The spec shows two inputs and three outputs. Below 436 px width: 40 px tiles, 6 px gaps, `perRow` of `min(8, floor((width - 28 + 6) / 46))`. At 436 px or more: 44 px and 8 px. The tray is at 55 percent of the height or lower in portrait. The scene keeps 40 percent of the height in landscape | V01, V02 |
 | P9 | The scene names | `groundSurfaceY(root)`, `avatarPlace(groundY)`, `enemyPlace(distance, groundY)`, `SCALES.enemy`, `SCALES.avatar`, `SCALES.ground`, `SCENE_LAYOUT.enemyStepM`, `FLOOR_COVER`, `floorCoverPlaces()`. `buildScene(stage)` returns `{ groundY }`. `enemyPlace` clamps the distance to 0 to 6 | S02 |
-| P10 | The look lists | Section 32 lists the 11 models, 7 props, and 29 files. The spec Scene table row B and the design document hold 8 models and 26 files. The orchestrator syncs both documents before the Red task starts | M01 to M03, S01 |
-| P11 | Two shared test files | The Red task edits the host count in `tests/apk3d/audio-wiring.test.ts` and `tests/apk3d/audio-wiring.adversarial.test.ts`. The spec Files list does not name them. The edit is 3 numbers and 2 titles. The default approves it | M05 |
+| P10 | The look lists | Section 32 lists the 11 models, 7 props, and 29 files. The spec Scene table row B and the design document hold the same lists since the sync of 2026-12-08 (commit `b5d4eddc`). The orchestrator accepted the floor cover on 2026-12-08 | M01 to M03, S01 |
+| P11 | Two shared test files | The Red task edits the host count in `tests/apk3d/audio-wiring.test.ts` and `tests/apk3d/audio-wiring.adversarial.test.ts`. The spec Files list names them since the sync of 2026-12-08. The edit is 3 numbers and 2 titles. The orchestrator approved it on 2026-12-08 | M05 |
 | P12 | The `story` and `mute` strings | The catalog holds the keys `mute`, `muted`, `unmuted`, and `story` (spec). No row asserts a button for them. Green may build the buttons as Magic Defense does or leave them out | M04 |
 | P13 | `sfx` names | The sfx names of P5 are a subset check. A Green choice of other names in the map passes only if the names of `Sfx` stay | D01, D02 |
 | P14 | Node-importable view modules | `view/driver.ts`, `view/layout.ts`, `view/scene.ts`, and `view2d/turn-cover.ts` import in Node. They touch no `window` or `document` at import time. The 2D host calls `wireChibiSounds(` once and lists every sfx event it plays | D, S, V rows |
@@ -1627,7 +1630,7 @@ needs a named owner in the gate record before the gate counts as passed.
 
 | Excluded file | Owner to name |
 | --- | --- |
-| `tests/preset-colour.test.ts` | Not named in git: commit `6a04c63e` holds no track id. The orchestrator names an owner before the gate, or records the exclusion as an unowned finding |
+| `tests/preset-colour.test.ts` | The track `workbooks_science_p3_l1_pictures_20261205` (orchestrator decision, 2026-12-08: commit `9af37d95` added the science-p3 assets). Commit `6a04c63e` of the test holds no track id |
 | `tests/games/magic-defense/views-*.test.ts` | The archived track `game_magic_defense_rebuild_20261029`. The failures are browser timeouts under load. The orchestrator records a debt line or a `deferred:` owner |
 
 ## 41. Architecture guardrails
@@ -1654,7 +1657,7 @@ Expected output: no line from the first six commands, and `outside_paths=0`. The
 - No Thai catalog exists (D8). The core and the bot stay as accepted. The path set of Phase 3 holds.
 
 The role tested the path pattern on a sample list on 2026-12-08. It flagged a core file, a kit stage file,
-and an unrelated shared test. The doc path is allowed for the sync of P10 only.
+and an unrelated shared test. The P10 sync of the doc landed before the phase base (commit `b5d4eddc`). A doc commit in the range needs the approval of the orchestrator, and the plan names the reason.
 
 ## 42. Aggregate suite and intentionally red state
 
@@ -1784,11 +1787,12 @@ suite. `NEIGHBOR3_COMMAND` defends against it. The orchestrator can promote both
 
 ## 46. Phase base capture and evidence per task
 
-The orchestrator captures the immutable `phase_base_sha` at one point: right after the commit that adds
-Part C lands, and before the Red role starts. That commit changes `test-strategy.md`. The value is
+The orchestrator captures the immutable `phase_base_sha` at one point: right after the last commit that
+changes `test-strategy.md` lands (the sync of 2026-12-08), and before the Red role starts. The value is
 `git log -1 --format=%H -- measure/tracks/game_typing_duel_20261009/test-strategy.md`. It must equal the SHA
-in the `commits` list of `measure/runs/game_typing_duel_20261009/strategy-p3-98c8c78d.log`. A later docs-only
-commit of that log does not move the base, because the value comes from the path of this file. This file
+in the `commits` list of `measure/runs/game_typing_duel_20261009/strategy-p3-r2-9c5c357f.log`. The earlier log
+`strategy-p3-98c8c78d.log` names the superseded value `88212889`. A later docs-only commit of a log does
+not move the base, because the value comes from the path of this file. This file
 names no Phase 3 base SHA, because a SHA written here would predate its own commit. Right after the capture, the
 orchestrator runs `TYPECHECK_COMMAND` once and saves `$TSC_BASE`, and checks the six Phase 2 digests of
 section 33. The orchestrator records `red_freeze_sha` before Green task 1.
