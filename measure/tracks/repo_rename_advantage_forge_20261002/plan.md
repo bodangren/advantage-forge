@@ -32,9 +32,9 @@ Status: shelved, not done (PM 2026-11-27); reopen by moving it back. The rename 
 
 Start after the Primary Advantage cutover is complete (cutover Oct 14 to 16, last date Oct 20).
 
-- [ ] Task: Add `packs/riven-lands/` (assets, scenes, `fit.md`, `pack.json`) and a `--pack` option to the CLI. Keep `assets/` in place.
-- [ ] Task: Get the owner's answers to the open questions in `docs/pack-layout.md` (base character, skeleton names, first batch, first game).
-- [ ] Task: Remove the `../fantasy-asset-forge` compatibility link.
+- [x] Task: Add `packs/riven-lands/` (assets, scenes, `fit.md`, `pack.json`) and a `--pack` option to the CLI. Keep `assets/` in place. Evidence: Phase 2 of track `riven_pack_layout_20261009`, implementation commits `f5dc0bce`, `6b3c472d`, `237bd448`, `18b6d376`, `ae5ef9ab`, `827ccc7c`, `ed6b839e`, and `f551c047`, with review fix rounds up to `b515f89e`.
+- [x] Task: Get the owner's answers to the open questions in `docs/pack-layout.md` (base character, skeleton names, first batch, first game). Evidence: `docs/pack-layout.md` (section `Owner answers of 2026-10-09`).
+- [ ] Task: Remove the `../fantasy-asset-forge` compatibility link. Deferred: Daniel removes the link by hand. The open `[b]` line of `measure/tracks/riven_pack_layout_20261009/plan.md` (`deferred:deletion`) holds the exact command.
 
 ## Rename inventory (2026-10-02)
 
