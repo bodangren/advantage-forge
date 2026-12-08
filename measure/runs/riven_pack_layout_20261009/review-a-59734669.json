@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "audited_head_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "status": "pass",
+  "summary": "R5-F1 is resolved. No correctness regression remains in the round 6 diff. Both independent targeted suites pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry and latest HEAD equal 59734669ee121d3ffb93d965559fcd9c94a075d7. The phase diff is afa3691f..59734669 and the requested remediation diff is 0b080c39..b515f89e. The only production change is src/cli/forge.ts.",
+    "R5-F1 resolved: src/cli/forge.ts:935-962 creates two ordered boundaries for an implicit root. It checks the repository first and pack.outDir second. The second boundary retains lexical containment even when the output root does not exist. A missing root continues to the next check rather than returning.",
+    "Explicit roots retain their original path check. Cutout at src/cli/forge.ts:555 and sprites at line 639 still pass the user-selected root without repoRoot. The output targets, payloads, mkdir and delete options, and error-handler behavior have no change in the remediation diff.",
+    "The raw round 6 proof records ordinary render and sprite successes, successful explicit cutout and sprite outputs, and refusal of a destination outside the selected output folder. The raw controls and the code match Green log:14-18 and plan.md:181-183.",
+    "Both frozen test SHA-256 values match Phase 1. src/pack.ts and the two test files have no round 6 diff.",
+    "The default pack-paths and Riven pack-paths return the documented nine keys. The default list prints 1027 names, and the Riven list prints pack-smoke only. Doctor and freshness pass. No scoped file differs from the audited HEAD.",
+    "The raw round 6 gate record corroborates the Green targeted pass, F5 controls and the three mutation assertion kills. The prior aggregate gate remains an approved retained result. Phase 3 owns the deferred error text documentation update, as plan.md:188 states.",
+    "The independent heavy-run command completed. Vitest reports 1 test file passed and 61 tests passed. The Node runner reports 16 tests, 16 pass, 0 fail, 0 cancelled, 0 skipped and 0 todo. This matches plan.md:184 and the Green log:21.",
+    "The final HEAD remains 59734669ee121d3ffb93d965559fcd9c94a075d7. No scoped code, test or track contract file differs from that commit. Both hashes still match."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 0b080c39..59734669; git diff --name-only afa3691f..59734669",
+    "git diff 0b080c39 b515f89e -- src/cli/forge.ts; git diff 0b080c39 b515f89e --check",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; node --test measure/tests/measure-tools.node.mjs' (61 and 16 passes)",
+    "./forge pack-paths; ./forge pack-paths --pack riven-lands; ./forge list --pack riven-lands; ./forge list | wc -l",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both pass)",
+    "rg on /tmp/opencode/riven-p2r6-proof.txt and /tmp/opencode/riven-p2r6-gate.txt"
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-a-59734669.json", "measure/runs/riven_pack_layout_20261009/review-a-59734669.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9359, no duel)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "src/cli/forge.ts:935-962 checks both implicit boundaries and retains the explicit boundary."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Both targeted suites pass independently and the raw round 6 proof records a boundary refusal with positive controls."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The round 6 code commit changes only src/cli/forge.ts."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent passes, frozen hashes and raw round 6 gate output corroborate plan.md:184."}
+  ]
+}

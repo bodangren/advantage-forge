@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "audited_head_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "current_head_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD exactly matched 59734669ee121d3ffb93d965559fcd9c94a075d7 at entry and final check. The post-entry diff and scoped working-tree status were empty.",
+  "applicability_evidence": [
+    "test-strategy.md:327-341 assigns CLI contracts to Review C in Phase 2.",
+    "The exact remediation 0b080c39..b515f89e changes only src/cli/forge.ts. The closing commit adds records and the plan note."
+  ],
+  "status": "pass",
+  "summary": "The round 6 boundary check adds the correct output-folder refusal and preserves the existing repository and link texts. The refusal remains one stderr line with exit 1. No new user-facing defect is found.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "src/cli/forge.ts:935-946 defines a repository boundary for implicit destinations and an output-folder boundary for both implicit and explicit destinations. The order gives the relevant refusal text for each boundary.",
+    "src/cli/forge.ts:947-961 retains the link and non-folder messages. The escape message uses the boundary-specific text. The existing OutputRefusal handler at lines 768-778 prints one line and sets exitCode to 1.",
+    "Green round 6 log:14-18 records the new output-folder refusal with exit 1 and preserved data. It also records the retained link refusals, normal controls and explicit-root controls. This is recorded Green evidence, not an execution by this reviewer.",
+    "The changed guard has no success-output side effects. The exact diff changes no HELP line, output path, serialization expression or success log format.",
+    "The actual HELP retains the pack option and pack-paths lines. Both pack-paths JSON examples retain all nine keys and values. The Riven list prints pack-smoke.",
+    "plan.md:188 carries F20 and both new refusal texts to the Phase 3 document update. The documents remain unchanged by order. The missing quotes are not a new finding.",
+    "Green round 6 log:20-27 records passing targeted tests and no owned type errors. The full suite was not rerun. This review ran no tests, builds, renders or fixture commands."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git log --format='%h %s' 0b080c39..59734669; git diff --name-status 0b080c39 b515f89e; git diff --name-status 59734669 HEAD; scoped git status --short (empty)",
+    "git diff 0b080c39 b515f89e -- src/cli/forge.ts; git diff --name-status b515f89e 59734669",
+    "rg for F20 and the new refusal text in plan.md and src/cli/forge.ts; rg for guardPath, boundaries, OutputRefusal and runSafely",
+    "./forge --help | rg -- '--pack|pack-paths'; ./forge pack-paths; ./forge pack-paths --pack riven-lands; ./forge list --pack riven-lands",
+    "Read the exact changed guard and Green round 6 proof log. No write paths were executed."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-59734669.json", "measure/runs/riven_pack_layout_20261009/review-c-59734669.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "src/cli/forge.ts:935-961 and Green round 6 log:14-18 support the boundary-specific refusal contract."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Green round 6 log:14-18 records the regression proof and successful controls; the durable adversarial tests remain a separate role."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 0b080c39 b515f89e lists src/cli/forge.ts only."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The exact diff, Green proof record and read-only CLI outputs support the confirmation."}
+  ]
+}

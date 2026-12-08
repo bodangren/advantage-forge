@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "audited_head_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "F10 is resolved. The CLI retains both containment boundaries for implicit output paths and the selected boundary for explicit output paths. No blocking regression appears in the round 6 diff.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F11 [Major] review-b: Debt outside the round 6 diff. src/cli/forge.ts:975-978 uses the same containment guard for removal and creation. src/pack.ts:141-144 permits equality with the boundary root. Add a separate invariant that recursive cleanup must target a strict child of the output root. The shared guard must still permit root creation when required."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 59734669ee121d3ffb93d965559fcd9c94a075d7 at entry and at the final check. The value equals audited_head_sha and establishes role_base_sha.",
+    "The original phase diff and test-strategy.md:332-338 establish security applicability. git diff --name-status 0b080c39..b515f89e lists only src/cli/forge.ts.",
+    "F10 resolved: src/cli/forge.ts:939-946 adds the repository boundary for implicit roots and the selected output boundary for every root. Lines 947-962 check both boundaries and distinguish their refusal messages.",
+    "src/pack.ts:141-144 checks lexical containment before it checks existence. An absent output root cannot skip the lexical boundary check. The loop in src/cli/forge.ts:957 continues to subsequent boundaries after a permitted missing root.",
+    "src/cli/forge.ts:202 assigns both implicit boundary values. Lines 555-575 and 637-639 retain the explicit output rule. The recursive sprite cleanup at lines 642-645 uses the selected guard root.",
+    "src/cli/forge.ts:965-981 checks each operation destination before the write, mkdir or removal. The F1 and F9 root-containment fixes remain in place.",
+    "The Green log at measure/runs/riven_pack_layout_20261009/jr-green-p2-r6-b515f89e.log:14-18 records the boundary regression proof, linked output refusals, recursive cleanup proof and valid explicit-output controls. Line 17 records refusal of a destination outside the selected output folder.",
+    "The Green log:21 reports a passing targeted gate. Line 27 records that the full suite was not rerun. These are recorded Green results, not tests rerun by this role.",
+    "Three ordinary read-only pack-paths calls returned exit 0 and the expected paths. node --check src/cli/forge.ts returned exit 0. The scoped working tree status and audited HEAD diff were empty.",
+    "F11 concerns the unchanged rmGuarded helper and the unchanged containment helper. It is debt under the orchestrator's round 6 rule, not a new blocker in the changed lines.",
+    "No destructive command ran. A2 and A6 remain unchanged from the earlier reviews."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status 0b080c39..b515f89e",
+    "git log --format='%h %s' 0b080c39..59734669ee121d3ffb93d965559fcd9c94a075d7",
+    "git diff 0b080c39..b515f89e -- src/cli/forge.ts",
+    "rg -n 'GuardRoot|guardPath|assertContainedPath|outputRoot|guardRoot|writeGuarded|mkdirGuarded|rmGuarded|writePng' src/cli/forge.ts",
+    "FORGE_PACK= ./forge pack-paths",
+    "FORGE_PACK=riven-lands ./forge pack-paths",
+    "FORGE_PACK=riven-lands ./forge pack-paths --pack chibi-quest",
+    "node --check src/cli/forge.ts",
+    "git diff --name-only 59734669ee121d3ffb93d965559fcd9c94a075d7..HEAD",
+    "git status --short -- src/cli/forge.ts src/pack.ts scripts/character-review.mjs scripts/asset-preview.mjs"
+  ],
+  "changed_files": ["src/cli/forge.ts"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9360, no duel)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "src/cli/forge.ts:939-962 retains both required lexical and filesystem boundaries for implicit destinations."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The Green log:17 records a direct boundary regression proof with a separate valid control."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 0b080c39..b515f89e lists only src/cli/forge.ts."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Four read-only checks pass and the source guard proves both boundaries, but destructive tests were not rerun."}
+  ]
+}
