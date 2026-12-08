@@ -1,0 +1,23 @@
+role: jr-green (session Green · P3 · riven_pack_layout · r3)
+track: riven_pack_layout_20261009
+work: review B of Phase 3 wording fixes F1 and F2; rename track completed; this track completed (not archived); facts regenerated; full doctor
+commits: a5ba9702 (F1, F2); 05db0fd7 (rename track); 81b04799 (this track, tracks.md, facts); 3379f8bf (regenerated facts); 6995d71f (plan evidence)
+td83: td83_rows=1 td83_f11=1 td83_strict=1 td_lines=50 budget_exit=0
+status lines: tracks.md "- [x] Track: Riven Lands pack layout stage 1 ..." and "- [x] Track: Rename the repository ..." ("Status: completed 2026-12-08 ... Not archived yet."); metadata.json status completed for both
+generate --check: checks_exit=0
+full doctor (heavy-run): doctor_exit=0, boundary test 4 passed, "Measure doctor found no structural errors."
+note: the first generated-facts commit went stale (foreign working-tree files moved architecture.json and asset-inventory.json); a second generate and commit fixed it. Typing Duel files were not edited.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 3: Verify and close
+commits: a5ba9702; 05db0fd7; 81b04799; 3379f8bf; 6995d71f
+tests_run: check_context_budget budget_exit=0; generate --check checks_exit=0; full measure/doctor.sh doctor_exit=0
+files_changed: measure/tech-debt.md; measure/tracks/riven_pack_layout_20261009/plan.md, test-strategy.md, metadata.json; measure/tracks/repo_rename_advantage_forge_20261002/plan.md, metadata.json; measure/tracks.md; measure/generated/*
+plan_updates: F1 and F2 wording; rename task [x] with evidence; this track status completed; completion evidence block
+known_failures: none
+handoff: Both tracks are completed and not archived; the closeout role archives them. Generated facts moved by foreign working-tree files can go stale again until their owners commit; run ./measure/generate.sh before the next doctor.
+dispositions: none
+END_MEASURE_AGENT_RESULT
