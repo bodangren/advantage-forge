@@ -30,7 +30,7 @@
     "The suite command runs through heavy-run: exit 0, Test Files 13 passed (13), Tests 181 passed (181), duration 9.47s.",
     "The typecheck of the phase shows base_count=53 and head_count=53 with no new error and no error in the owned file: owned_ts_errors=0.",
     "The 153 rows of the Red and Green files still pass. The new file adds 28 rows and the suite grows from 153 to 181.",
-    "No build, no browser run, and no source edit ran. The plan guard marker went back to its committed value in the same commit as the test file and the two artifacts.",
+    "No build, no browser run, and no source edit ran. The plan guard marker went back to its committed value, so the commit holds no plan change. The commit holds the test file and the two artifacts.",
     "No contest item was routed to the user in this run, and no finding needs a decision."
   ],
   "commands": [
@@ -43,7 +43,6 @@
   ],
   "changed_files": [
     "tests/games/typing-duel/adversarial-p3.test.ts",
-    "measure/tracks/game_typing_duel_20261009/plan.md",
     "measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.json",
     "measure/runs/game_typing_duel_20261009/adversarial-p3-f7d65ddf.log"
   ],
@@ -66,7 +65,7 @@
       "evidence": "Every row breaks under a targeted production mutation, so no row passes on a no-op; the proof list of 26 mutations is in the log."
     },
     {
-      "scope_discipline",
+      "axis": "scope_discipline",
       "score": 5,
       "evidence": "The commit adds the new test file, the plan marker back to its committed value, and the two artifacts only."
     },
