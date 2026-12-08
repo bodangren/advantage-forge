@@ -101,11 +101,16 @@ key fails validation. A missing key fails validation. The validator is zod and l
 
 | Key | Type | Rule | `riven-lands` value |
 | --- | --- | --- | --- |
-| `id` | string | Matches `^[a-z0-9-]+$`. Equals the folder name. | `riven-lands` |
+| `id` | string | Matches `^[a-z0-9-]+$`. Has at most 64 characters. Equals the folder name. | `riven-lands` |
 | `audience` | string | Is `primary` or `secondary`. | `secondary` |
 | `baseCharacter` | string, minimum length 1 | Names the base character module. The file need not exist in stage 1. | `humanoid-kind` |
 | `fitContractPath` | string, minimum length 1 | Names the fit contract file. | `packs/riven-lands/fit.md` |
-| `spritePackId` | string | Matches `^[a-z0-9-]+$`. | `secondary-riven-2d` |
+| `spritePackId` | string | Matches `^[a-z0-9-]+$`. Has at most 64 characters. | `secondary-riven-2d` |
+
+The manifest file is a regular file of at most 65536 bytes (64 KiB). The resolver refuses a larger file, a folder, and any other
+entry that is not a regular file. The text of a manifest error holds no key name and no value of the file. Each text is a fixed
+sentence of at most 200 characters, with no control character. The text names a schema key only. The text of the id mismatch is the
+one exception: it names both ids, as the contract requires.
 
 The `riven-lands` manifest holds this content:
 
@@ -139,7 +144,13 @@ One resolver serves the CLI and the asset loader. The module is `src/pack.ts`. T
 3. The default id `chibi-quest`.
 
 An empty `FORGE_PACK` value counts as unset. A spaces-only value does not count as unset. The spaces-only value fails the id
-pattern. An empty `--pack` value fails the id pattern. The resolver trims no id. An id matches `^[a-z0-9-]+$` only.
+pattern. An empty `--pack` value fails the id pattern. The resolver trims no id. An id matches `^[a-z0-9-]+$` only. An id has at
+most 64 characters. A longer id fails with a text that shows the first 64 characters only.
+
+A pack stays inside the repository. The real path of `packs/<id>/` must sit inside the real path of `packs/`. The real path of each
+entry `pack.json`, `assets`, `scenes`, `reviews.json`, and `avatar-catalog.tsv` must sit inside the real path of `packs/<id>/`. The
+two files `docs/character-reviews.json` and `docs/avatar-catalog.tsv` of the default pack must sit inside the repository. A link that
+points outside, or points nowhere, is refused. A missing entry is allowed.
 
 Three ids are reserved. The values are `packs`, `preview`, and `review`. The folders out/packs/, out/preview/, and out/review/ hold
 the avatar pack output, the asset preview page, and the character review page. A source pack with a reserved id would place its build
@@ -217,6 +228,9 @@ The `<id>` in each text is the id that the caller passed. The `<message>` in eac
 | Manifest is invalid JSON | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
 | Manifest fails the schema | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
 | Manifest id differs from folder | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
+| Id longer than 64 characters | 1 | `Invalid source pack id '<first 64 characters>...': use at most 64 characters.` |
+| Manifest is not a regular file, or is larger than 65536 bytes | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
+| A link of the pack leaves its folder | 1 | `Source pack '<id>' has a link that leaves its folder: <path>.` |
 | Extra positional for `pack-paths` | 1 | `pack-paths takes no asset name.` |
 | Unknown asset in the default pack | 1 | `No asset '<name>' in assets/. Known assets: <sorted names, or (none)>.` |
 | Unknown asset in a non-default pack | 1 | `No asset '<name>' in packs/<id>/assets/. Known assets: <sorted names, or (none)>.` |
@@ -254,7 +268,8 @@ The table below gives the thirteen edge cases of `--pack`. Each row names the re
 ### The `pack-paths` command
 
 The command `pack-paths` prints the resolved paths as JSON. The call shape is `./forge pack-paths [--pack <id>]`. The command honours
-`FORGE_PACK` through the resolver. The command takes no asset positional. An extra positional fails with exit code 1. The error text
+`FORGE_PACK` through the resolver. The command takes no asset positional. The CLI counts the positionals. Any extra positional fails
+with exit code 1, also an empty string. The error text
 is `pack-paths takes no asset name.` The command prints one JSON object and one newline. The command prints no other stdout text. The
 command creates no Vite server. The command takes no build slot. The command exits 0 on success. The command exits 1 on a resolver
 error. On error the command prints no JSON to stdout. On error the message goes to stderr through the present CLI catch.
@@ -314,14 +329,14 @@ exit code meanings, which follow the table.
 
 | Tool | Stage 1 | Option form and target paths |
 | --- | --- | --- |
-| `scripts/part-check.mjs` | In | `save\|compare <name> [--pack <id>]`. Output folder is `<outDir>/<name>`. The default baseline is `out/_part-baseline/<name>`. A non-default baseline is `out/_part-baseline/<pack>/<name>`. |
+| `scripts/part-check.mjs` | In | `save\|compare <name> [--pack <id>]`. The tool checks the name with the rule of the CLI before it copies or deletes a file, and it refuses a link in the baseline path. Output folder is `<outDir>/<name>`. The default baseline is `out/_part-baseline/<name>`. A non-default baseline is `out/_part-baseline/<pack>/<name>`. |
 | `scripts/mesh-same.mjs` | In | `<name> [--rev <rev>] [--part <path>]... [--pack <id>]`. A non-default source path is `packs/<id>/assets/<name>.ts`. A `--part` path must sit under the pack parts folder. Another part path exits 2. Temporary builds pass `--pack <id>` to `./forge build`. |
 | `scripts/review-cards.py` | In | `<out-dir> <name>[=<clip>]... [--pack <id>]`. An asset folder is `<outDir>/<name>`. The card output folder stays the given `<out-dir>`. |
 | `scripts/record-reviews.py` | In | `<reviews.json> [--group <g>] [--reviewer <r>] [--pack <id>]`. The target file is the `reviewsFile` path. |
 | `scripts/set-review.mjs` | In | `<name> <entry.json> [--pack <id>]`. The target file is the `reviewsFile` path. The default lock file is docs/.character-reviews.lock. A non-default lock file is `<reviewsFile>.lock`. |
 | `scripts/commit-review-entry.mjs` | In | `<name>... [--pack <id>]`. The staged file is the `reviewsFile` path. |
 | `scripts/character-review.mjs` | In | `[--pack <id>] [--watch]`. The scanned folder is `assetsDir`. The ratings file is `reviewsFile`. The page folder is out/review for the default pack. The page folder is `out/<pack>/review` for a non-default pack. |
-| `scripts/asset-preview.mjs` | In | `[--pack <id>] [--watch]`. The scanned folder is `outDir`. The ratings file is `reviewsFile`. The catalog source folder is `assetsDir`. The page folder stays out/preview for every pack. |
+| `scripts/asset-preview.mjs` | In | `[--pack <id>] [--watch]`. The scanned folder is `outDir`. The ratings file is `reviewsFile`. The catalog source folder is `assetsDir`. The page folder stays out/preview for every pack. The production state in `bench/sonnet/state.tsv`, the fallback scores, and the mockup folders `docs/*-mockups` belong to the default pack. A non-default pack reads only its own `reviewsFile` and its own `packs/<id>/mockups/` folder. |
 | `forge check` | In | `check <asset> [--pack <id>]`. The piece and the `avatar-base` come from the same pack. |
 | `scripts/avatar-pack.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the header-only Riven catalog has no ready row. The avatar pack work belongs to the game skin track. |
 | `scripts/avatar-price.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the Riven catalog has no rows in stage 1. |
@@ -333,15 +348,25 @@ exit code meanings, which follow the table.
 Each out-scope avatar tool prints one refusal line. The line form is `<tool>: --pack is not supported in stage 1`. The line goes to
 stderr. The exit code is 2.
 
-The three out-scope check tools keep present behaviour. An unknown `--pack` token fails as an unknown asset today. Each tool needs no
-code change in stage 1. The typecheck tool accepts the explicit pack source path today.
+The tools `scripts/avatar-pack.ts` and `scripts/rpg-skin.ts` start Forge child processes, and the child processes inherit
+`FORGE_PACK`. The two tools also refuse an environment value other than `chibi-quest` before any work. The value `chibi-quest` and an
+empty value pass. The refusal line is `<tool>: FORGE_PACK other than chibi-quest is not supported in stage 1`. The line goes to
+stderr. The exit code is 2. The tool `scripts/avatar-price.ts` starts no Forge process and needs no environment refusal.
+
+The three out-scope check tools keep present behaviour. Each tool needs no code change in stage 1. An unknown `--pack` token gives a
+different result in each tool. The tool `scripts/proportion-check.mjs` prints `unknown option --pack`. The tool
+`scripts/preset-colour-check.mjs` reads `--pack` as an asset name and reports a missing texture file. The tool
+`scripts/typecheck-asset.mjs` reads `--pack` as a source path and reports `no such source`. The typecheck tool accepts the explicit
+pack source path today.
 
 Each in-scope tool calls `./forge pack-paths` for paths. Each in-scope tool passes `--pack` only when the user passes `--pack`. Each
 in-scope tool inherits `FORGE_PACK` through the subprocess. Each in-scope tool exits 1 on a `pack-paths` failure. Each in-scope tool
 prints the `pack-paths` stderr text.
 
 `scripts/mesh-same.mjs` keeps exit codes 0, 1, and 2. Exit 0 means SAME. Exit 1 means DIFF, and also a `pack-paths` failure. Exit 2
-means a usage error or a build error. The own-part import rewrite keeps the `./parts/<base>.js` form. The tool rejects a shared part path with exit 2 in stage 1.
+means a usage error, a source or revision that the tool cannot read, a link in a folder that the tool writes, or a build error. The tool
+reads its options with the same parser as the other Node tools: `--pack <id>` and `--pack=<id>` both work, and a doubled option keeps
+the last value. The tool checks the asset name with the rule of the CLI before any file operation. The own-part import rewrite keeps the `./parts/<base>.js` form. The tool rejects a shared part path with exit 2 in stage 1.
 The rejection text names the own-pack parts folder.
 
 ## Migration in two stages
