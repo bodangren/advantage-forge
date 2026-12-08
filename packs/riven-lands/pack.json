@@ -1,0 +1,7 @@
+{
+  "id": "riven-lands",
+  "audience": "secondary",
+  "baseCharacter": "humanoid-kind",
+  "fitContractPath": "packs/riven-lands/fit.md",
+  "spritePackId": "secondary-riven-2d"
+}
