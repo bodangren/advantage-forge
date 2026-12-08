@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   APK3D_CAPABILITIES,
   CARTRIDGE_3D_RUNTIME_API_VERSION,
+  DEVICE_REQUIREMENTS_DEFAULT,
   editionModelIndex,
   GAME_LOADS,
   gameBudgetErrors,
@@ -57,7 +58,7 @@ describe('TD-M01 manifest fields', () => {
     expect(manifest.simulation).toBe('turn');
     expect(manifest.orientation).toBe('any');
     expect([...manifest.capabilities]).toEqual([...APK3D_CAPABILITIES]);
-    expect(manifest.device).toEqual({});
+    expect(manifest.device).toEqual(DEVICE_REQUIREMENTS_DEFAULT);
     expect([...manifest.levels]).toEqual(['Pre-A1', 'A0', 'A0+', 'A1']);
     expect(manifest.needs.vocabulary).toBe(4);
     expect(manifest.needs.sentences ?? 0).toBe(0);
