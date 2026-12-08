@@ -1,0 +1,59 @@
+Green log, Phase 3, round 2, track game_typing_duel_20261009. Role: Green tasks 1 to 4. Result: task 1 closed, task 2 implemented, blocked on one Red defect (TD-D03).
+
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 5cf33dadbee7dd64035d96ba4155e9cf6843bab2 (round 2)
+round 2 base: f397a2d14cb260309dd4b87e4d14761d919cfb74
+commits:
+- af27e49b task 1 implementation (manifest, briefing, strings, index, registry entry, GAME_LOADS)
+- 3132e675 task 1 plan evidence (task 1 is [x], task 2 is [~])
+- 63f97b62 task 2 implementation: view/scene.ts, driver.ts, hud.ts, layout.ts, game.ts, typing-duel.css
+
+Task 1 gate (manifest.test.ts and pack-bindings.test.ts): Tests 2 failed | 64 passed (66). TD-M01, TD-M04, TD-M05, and the pack-bindings case pass. TD-M02 passed once scene.ts existed. TD-M03 sub-row c waits for the 2D bake of task 3.
+
+Task 2 gate (tests/games/typing-duel, imports, i18n, budget, contracts, hero-2d-roster, hero-2d-wiring): Tests 7 failed | 250 passed (257). These rows pass: TD-M01, TD-M02, TD-M04, TD-M05, TD-D01, TD-D02, TD-D04, TD-D05, TD-D06, TD-S02, TD-V01, TD-V02, the five Phase 2 files, imports, i18n, budget, contracts, and the hero tests.
+Failing rows and the reason:
+- TD-D03: Red defect, see below.
+- TD-D07, TD-D08, TD-S01, TD-V04: they read src/games/typing-duel/view2d/game.ts through requireGameFile. They pass after Green task 3.
+- TD-V03: it loads view2d/turn-cover.ts. It passes after Green task 3.
+- TD-M03 sub-row c: it passes after the 2D bake of Green task 3.
+
+Red defect, TD-D03 (tests/games/typing-duel/driver.test.ts, line 198 expects durationMs 1235):
+- The test sets the injected clock to 2234.6 in two places: before a dispatch when the sim phase is 'victory', and after a dispatch when the player is finished.
+- The first place never runs: the bot returns null at the victory phase (TD-B03), so the loop breaks before the line.
+- The second place runs after the awaited dispatch, which means after the player called complete.
+- The player calls complete inside the dispatch that wins, so the clock reads 1000 and durationMs is 0 for every correct implementation.
+- No implementation can give 1235 without a second await in the test loop or a clock change before the last dispatch.
+- Proof: a scratch copy of driver.test.ts with only the line `if (sim.state.phase === 'victory') clock = 2234.6;` replaced by `if (step > 0) clock = 2234.6;` passed both TD-D03 cases (Tests 2 passed). The scratch copy was deleted. No committed test changed.
+- Requested fix for Mid Red: move the clock change before the last dispatch, for example `if (step > 0) clock = 2234.6;` before `await player.dispatch(command)`, and keep the expectation 1235 (2234.6 - 1000 rounded). Keep every other row and update the plan SHA-256 value of driver.test.ts.
+
+Decisions in the code:
+- groundSurfaceY rounds the bounding box top to 1 micrometer (Math.round(top * 1e6) / 1e6). Mesh positions are 32-bit floats, and TD-S02 asks for 10 digits (0.22 from 0.1 at scale 2.2). The rounding drops the float noise.
+- The driver holds a life union (idle, playing, finished, destroyed) with one transition function, and a hint union (hidden, shown). The queue runs each command on the sim at once and plays its events in order. A setback event takes the enemyReset event that follows it (P5).
+- The empty round: start() calls complete once with the resultsOf values and shows nothing (P7).
+- Floor cover: 21 places, 7 for each of the 3 models, outside the duel lane box. Foreground pieces stand at z 3.8 or more, so no cover hides an actor.
+- The tray shows only in touch mode. Keyboard letters still consume tiles in the state.
+- The mode buttons and the tray follow tileTrayLayout (panel share 0.2 in portrait and 0.27 in landscape).
+
+Typecheck at 63f97b62 (TYPECHECK_COMMAND through heavy-run, exit 2): 54 errors, base 53. The one added error is src/games/typing-duel/index.ts(7,34) TS2307 for './view2d/game.js'. Section 40 allows it until Green task 3. Owned errors other than that one: 0.
+
+Section 41 scans: driver.ts and layout.ts hold no window, document, three, or phaser word. No shownHero, shared/battle, or stage3d text. No Math.random or Date.now in driver.ts, scene.ts, layout.ts. The literal 380 stands in layout.ts only (view files); index.ts holds it too.
+
+Test freeze: SHA-256 manifest.test.ts b333e301b577d8e9, view-helpers.ts 7b8b5e33dd5d6605, driver.test.ts e6412d7f9af638d2, scene.test.ts 1a72d68fdd2f70bd, views.test.ts 48f97ae73a0d44d7 equal the plan values. git diff --name-only 5cf33dad..HEAD on the test paths prints nothing.
+
+Plan state: task 1 is [x] Commit af27e49. Task 2 stays [~] (no plan edit in this step). Tasks 3 and 4 stay [ ].
+
+MEASURE_AGENT_RESULT
+status: blocked
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 5cf33dadbee7dd64035d96ba4155e9cf6843bab2
+role_base_sha: f397a2d14cb260309dd4b87e4d14761d919cfb74
+resulting_head: 63f97b62 (the task 2 implementation commit; this log commit follows it)
+commits: af27e49b task 1; 3132e675 task 1 plan evidence; 63f97b62 task 2 implementation
+tasks: task 1 [x] Commit af27e49. Task 2 [~]. Tasks 3 and 4 [ ]. No task is [b].
+new_files: src/games/typing-duel/view/scene.ts, driver.ts, hud.ts, layout.ts, game.ts, typing-duel.css
+dispositions: none
+handoff: Request a Mid Red retry for TD-D03 only. In tests/games/typing-duel/driver.test.ts the clock moves to 2234.6 only after the player already called complete, so durationMs is 0 for every correct implementation. Requested fix: replace the line `if (sim.state.phase === 'victory') clock = 2234.6;` with `if (step > 0) clock = 2234.6;` (a scratch run of that change passed both TD-D03 cases; the scratch file was deleted). Keep the expectation 1235 and every other row. Update the plan SHA-256 of driver.test.ts and red_freeze_sha. Then resume Green at task 2 from head 63f97b62: the 3D view is committed, the rows TD-D01 to TD-D06, TD-S02, TD-V01, and TD-V02 pass, and the rows TD-D07, TD-D08, TD-S01, TD-V03, and TD-V04 wait for the 2D view of task 3 (they read view2d/game.ts and view2d/turn-cover.ts). Task 2 can close once TD-D03 passes; list the 2D-dependent rows as the accepted intermediate-test deviation, as in Phase 2. Default if no answer comes: this fix and this closure rule.
+END_MEASURE_AGENT_RESULT
