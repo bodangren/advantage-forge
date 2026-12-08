@@ -1,8 +1,8 @@
 # Measure status
 
-Tracks: 71.
-Tracks by status: new: 19; in_progress: 49; completed: 3.
-Tracks by workstream: assets: 29; games: 38; foundation: 4.
+Tracks: 70.
+Tracks by status: new: 19; in_progress: 49; completed: 2.
+Tracks by workstream: assets: 29; games: 38; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -71,7 +71,6 @@ Tracks by workstream: assets: 29; games: 38; foundation: 4.
 | [riven_monsters_20261009](../tracks/riven_monsters_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_nature_20261009](../tracks/riven_nature_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_npcs_20261009](../tracks/riven_npcs_20261009/) | new | assets | 0/9 | 9 | — |
-| [riven_pack_layout_20261009](../tracks/riven_pack_layout_20261009/) | completed | foundation | 23/23 | 11 | 23 |
 | [riven_props_20261009](../tracks/riven_props_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
@@ -80,6 +79,6 @@ Tracks by workstream: assets: 29; games: 38; foundation: 4.
 
 ## Project health
 
-Completed feature tracks with comparable estimates and actuals: 1.
-Recent feature velocity: 23.00 tasks per track.
-Estimate accuracy ratio: 2.09.
+Completed feature tracks with comparable estimates and actuals: 0.
+Recent feature velocity: unavailable.
+Estimate accuracy ratio: unavailable.
