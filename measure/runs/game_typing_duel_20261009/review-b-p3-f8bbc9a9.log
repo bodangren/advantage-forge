@@ -1,0 +1,37 @@
+Review B, Phase 3, round 2, security and data handling.
+phase_base_sha=96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha=f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26
+audited_head_sha=f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26
+security_applicability=applicable
+Entry and exit HEAD match. The scoped tracked working tree diff is empty.
+
+Command:
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts'
+Exit 0.
+Test Files  12 passed (12)
+Tests  153 passed (153)
+Duration  14.03s
+
+Verdict: pass. No finding stays open. No new finding.
+F1 resolved: driver.ts:178 drops a tile command while a newer tray is queued; the count is balanced at driver.ts:225, 244-247, and 254; every view and QC path routes tiles through typing.dispatch; TD-R301 (driver.test.ts:494) is green.
+F2 resolved: driver.ts:416-421 validates with the strict practice and story schemas (story-input.ts:293-311, 153-198); TD-R309 (driver.test.ts:695) is green and a valid StoryInput passes unchanged.
+F3 resolved: driver.ts:399 cancels the default only for a classified Backspace while the game accepts input; both pause gates feed acceptsInput (game.ts:241-243, view2d/game.ts:259); TD-R308 (driver.test.ts:629) is green.
+F4 resolved at the code level: typing-duel.css:18-22 makes the bounded cue panel scrollable by touch with no pointer trap; the live long-cue check is routed to the UX browser review (mid-red-p3-r4-92eb245f.log).
+F5 closed: TD-51 (measure/tech-debt.md:34) records the QC wrapper output-containment debt with owner and next step.
+Mode switch: briefing.ts:41 escapes labels, chosenMode (briefing.ts:75-78) passes only keyboard or touch, main.ts:359 and 377 forward only that, and resolveInitialMode (driver.ts:424-426) validates again; TD-R302 (manifest.test.ts:264) is green.
+The result JSON gives paths, evidence, and ratings.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: GREEN_TEST_COMMAND through heavy-run, exit 0, 12 files and 153 tests passed
+files_changed: measure/runs/game_typing_duel_20261009/review-b-p3-f8bbc9a9.json; measure/runs/game_typing_duel_20261009/review-b-p3-f8bbc9a9.log
+plan_updates: none
+known_failures: none
+dispositions: none
+handoff: Round 1 F1-F4 resolved and F5 recorded as TD-51 debt. The live long-cue scroll check stays with the UX browser review. The audit binds HEAD f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,40 @@
+Review A, Phase 3, round 2. Verdict: pass. Zero Blockers, one Major (records), zero Nits.
+
+Phase base: 96c562477cba88be54a4df68c05d62c601ca2e28
+Role base and audited HEAD: f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26
+The independent targeted test command exits 0. Test Files 12 passed (12); Tests 153 passed (153).
+Structural doctor and generated facts check both exit 0. All eight frozen test digests match the plan.
+The result JSON records the per-finding dispositions and the exact evidence. No browser, build, render, compiler, or full-suite command ran here.
+
+Round 1 dispositions (reviews A, B, C on 3372a2e9):
+- A-F1, B-F1, C-F1 (stale touch tray): resolved. driver.ts:133-134,176-180,222-256. TD-R301 proves the stale tap enters no letter and no attempt.
+- A-F2, C-F2 (no briefing mode choice): resolved. briefing.ts:28-35, factory/types.ts:75,197-203, host/briefing.ts:24-78, host/main.ts:307,359, resolveInitialMode in both views. TD-R302 rewritten in round 5 per the orchestrator decision.
+- A-F3 (2D strike and walk order): resolved. scene2d.ts:176-186,220-233; view2d/game.ts:213-227; actor.ts:162-186.
+- A-F4, C-F5 (narrow tray rows): resolved. layout.ts:65. TD-R303 asserts the exact rows and heights at 320 and 360 px.
+- A-F5 (no setback Sfx): resolved. driver.ts:238-241. TD-R304 asserts exactly one hit. The audio event count stays 58.
+- A-F6, C-F6 (hint state divergence): resolved. hud.ts:48-49,150-170; driver.ts:214-219,252. TD-R305 covers the held beats.
+- A-F7 (order and exact fields): resolved. TD-R306 proves the completion order; TD-D02 asserts the exact setback fields.
+- A-F8 (missing-deliverable assertions): resolved. scene.test.ts:183-187 and manifest.test.ts:134-148 fail on the missing-deliverable fixtures.
+- A-F9 (stale compiler task wording): resolved. plan.md:139 names the section 40 rule.
+- B-F2 (practice validation): resolved. driver.ts:416-421. TD-R309 covers malformed nested fields and a valid StoryInput.
+- B-F3 (Backspace default): resolved. driver.ts:398-399 with the pause-gated acceptsInput of both views. TD-R308 covers the cases.
+- B-F4, C-F3 (cue scroll): resolved. typing-duel.css:14-22 and hud.ts:245-252.
+- C-F4 (free characters text): resolved. strings.en.ts:11-15, the td-ch key underline, TD-R310.
+- B-F5, C-F7: accepted debt in TD-51 and TD-71.
+
+New finding:
+- N1 [Major] The section 41 guardrail record is stale for the round 4 fixes. The scan at the audited head reports outside_paths=6 (src/apk3d/factory/index.ts, src/apk3d/factory/types.ts, src/host/briefing.ts, src/host/host.css, src/host/main.ts, measure/tech-debt.md). The plan records no outside_paths count for round 4 or round 5, and the section 41 table still holds three approved paths. The changes are the review-mandated FR-9 mode switch and the two accepted debt notes, approved in substance by the orchestrator decision of 2026-12-09. Record the deviation and its approval in the plan and add the six paths to the section 41 table before the phase acceptance runs the scan.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: GREEN_TEST_COMMAND through heavy-run (exit 0, 12 files and 153 tests pass); ./measure/doctor.sh --structural-only (exit 0); node measure/tools/generate.mjs --check (exit 0)
+files_changed: measure/runs/game_typing_duel_20261009/review-a-p3-f8bbc9a9.json; measure/runs/game_typing_duel_20261009/review-a-p3-f8bbc9a9.log
+plan_updates: none
+known_failures: none. All round 1 blockers are resolved. N1 is a Major records finding: the section 41 guardrail record does not cover the six round 4 paths (outside_paths=6).
+dispositions: none
+handoff: No question. The audit gate passes. Route N1 to the track record: record the round 4 path deviation and its orchestrator approval in the plan, and add the six paths to the section 41 table, before the phase acceptance runs the scan.
+END_MEASURE_AGENT_RESULT

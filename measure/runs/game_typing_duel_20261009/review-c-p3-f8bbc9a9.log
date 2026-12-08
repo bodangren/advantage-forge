@@ -1,0 +1,60 @@
+Review C, Phase 3, round 2 (re-review of the 3372a2e9 findings), track game_typing_duel_20261009. Audit only: code, tests and smoke screenshots. No tests, builds or browser runs.
+
+Provisional result: pass. Provenance and scope are checked; all six round 1 findings have a fix at HEAD f8bbc9a9. This section is provisional until the final check below.
+
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+role_base_sha: f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26 (HEAD at role start)
+audited_head_sha: f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26
+audited_head_is_current: yes (git rev-parse HEAD at entry and at the final check)
+
+Round 1 dispositions:
+
+F1 Blocker stale tray: resolved. view/driver.ts:133-134,176-180,225,244-247,254 counts queued tray events in trayPending. A tile command is dropped while the count is above zero; keys are never dropped. driver.test.ts:493-531 (TD-R301) proves that a stale tap enters no letter and no attempt on the next word.
+
+F2 Blocker briefing mode choice: resolved. briefing.ts:28-35 exposes modeSwitch with the keyboard and touch labels. index.ts:21 attaches it. host/briefing.ts:37-44,66-78 draws two [data-choose-mode] buttons and reads the pressed one. host/main.ts:307,359,377 passes options.mode. view/driver.ts:423-426 and both views resolve the first mode before createTypingDuel. The control rows stay touch and pointer per the orchestrator decision and spec.md:627. TD-R302 pins this in manifest.test.ts:263-291.
+
+F3 Blocker long cue: resolved. typing-duel.css:14-22 gives the cue panel overflow-y auto, pointer-events auto and touch-action pan-y. hud.ts:242,245-252 scrolls only the panel to keep the current word in view. No still shot proves a long cue; the UX browser review owns that check.
+
+F4 Major free characters: resolved. strings.en.ts:14 states that capitals, spaces, digits and punctuation need no input and names the underlined small letters. typing-duel.css:77-81 underlines .td-ch.key; hud.ts:235 sets the class only for lowercase letters. The progress string says Item at :25 and the victory string says word and sentence at :39. TD-R310 pins the text.
+
+F5 Major narrow tray rows: resolved. view/layout.ts:63-65 computes perRow from the width and rows as ceil(count / perRow). typing-duel.css:121,128 uses the column count and scrolls a tall tray. TD-R303 pins 320x568 and 360x640.
+
+F6 Major hint state: resolved. view/driver.ts:214-219,251-252 keeps one hint state and re-shows the hint after each played batch. view/hud.ts:48-51,165-170 keeps the hint and the wrong note in two flags. TD-R305 pins both held beats.
+
+F7 Nit standalone reward: not re-raised. The debt row TD-71 in measure/tech-debt.md records it for a later host owner.
+
+Student-facing parts:
+
+The mode switches read Keyboard and Tiles. The same strings label the HUD buttons at strings.en.ts:27-28. Both views show Tiles on at a coarse pointer; the portrait and landscape shots confirm it. Tiles names the letter tiles of FR-7 and is consistent with the HUD and the spec.
+
+The instruction text in strings.en.ts:14 is plain and fits grades 3-6. It explains the free characters and names the underlined small letters. The underline comes from the key class, so the student does not depend on color alone. The progress reads Item 1/18 in every first-item shot.
+
+The cue panel scrolls and the current word stays in view through hud.ts:245-252. The remaining text is reachable by touch because the panel takes pointer events and pans on the y axis.
+
+The shared host change is minimal. Cartridge.modeSwitch and SessionOptions.mode are optional at factory/types.ts:75,197. A cartridge without modeSwitch gets an empty switch markup at host/briefing.ts:37 and no mode choice at host/main.ts:359.
+
+English check:
+
+strings.en.ts:1-41 holds English interface text only. The Thai line under the cue in the shots is the saved meaning of the word animal, not an interface string. The briefing and HUD text in the five named screenshots is English. The shared host has one non-English label, the reader toggle Thai at host/strings.en.ts:31, which is a language name outside this phase. plan.md:162 defers the Thai catalog.
+
+Screenshots named by Green:
+
+jr-green-p3-r4-d0b64fac.log:38-40 names out/apk3d-shots/typing-duel/{portrait,portrait-2d,touch-landscape,touch-landscape-2d}/05-first.png and portrait/04-briefing.png. All five were read. Each first-item shot shows Item 1/18, Courage 5/5, Keyboard off, Tiles on, the underlined word animal, the saved meaning, nine tiles in two rows and the English definition. The 3D and 2D shots agree. The briefing shot shows the three instructions, the Tap control row, the two mode switches with Tiles on, the Your words chips and the tip.
+
+Green round 5 (jr-green-p3-r5-8d5265d1.log:8) records 153 passing tests. This role ran none.
+
+Final result: pass. Blockers 0. Majors 0. Nits 0. All six round 1 findings are resolved. No new finding. Retry recommendation: none.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+commits: none
+tests_run: none (brief restricts review to code and screenshots)
+files_changed: review-c-p3-f8bbc9a9.json, review-c-p3-f8bbc9a9.log
+plan_updates: none
+known_failures: none
+handoff: Phase 3 re-review passes. Route the long cue scroll, the 2D strike order and the walk clip to the UX browser review. F7 stays in TD-71. The Thai catalog stays deferred under plan.md:162.
+dispositions: none
+END_MEASURE_AGENT_RESULT

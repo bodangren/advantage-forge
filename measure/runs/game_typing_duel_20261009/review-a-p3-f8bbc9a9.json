@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 3: Views, manifest, and registry, Red then Green",
+  "baseline_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "phase_base_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "role_base_sha": "f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+  "audited_head_sha": "f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+  "status": "pass",
+  "summary": "Round 2. Every round 1 blocker is resolved and verified at the audited head: the stale-tray guard, the briefing mode choice, the 2D strike and walk order, the narrow tray rows, the setback hit sound, the single hint source, the Backspace default rule, the practice validation, and the cue scroll. The two debt dispositions (B-F5, C-F7) are accepted in TD-51 and TD-71. The independent suite passes 153 tests. One new Major records finding: the section 41 guardrail record does not cover the six round 4 paths.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Major] review-a: The section 41 guardrail record is stale for the round 4 fixes. The round 4 commits changed six paths outside the section 41 path pattern: src/apk3d/factory/index.ts, src/apk3d/factory/types.ts, src/host/briefing.ts, src/host/host.css, src/host/main.ts, and measure/tech-debt.md. The section 41 scan at the audited head reports outside_paths=6, and the approved_commit loop names only 596ea98f for the three older paths. The plan records no outside_paths count for round 4 or round 5, and the section 41 table still holds three approved paths. The changes are the review-mandated FR-9 mode switch and the two accepted debt notes, and the orchestrator decision of 2026-12-09 approves the separate modeSwitch field. Record the round 4 path deviation and its approval in the plan, and add the six paths to the section 41 table, before the phase acceptance runs the scan."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26 at entry and at the final check, equal to the supplied audited_head_sha. The role base is the HEAD observed at role start. The exact phase range is 96c562477cba88be54a4df68c05d62c601ca2e28..f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26.",
+    "A-F1, B-F1, C-F1 (stale tray): resolved. view/driver.ts:133-134 counts queued trays in trayPending, :176-180 ignores a tile command while a newer tray is queued, and :222-256 restores the count after each batch. Keys are never dropped: the guard reads command.type === 'tile' only. TD-R301 (tests/games/typing-duel/driver.test.ts:493-532) holds the enemyDown beat, proves the stale tap enters no letter and no attempt for the next word, and proves a fresh tap works after the new tray shows.",
+    "A-F2, C-F2 (briefing mode choice): resolved. src/games/typing-duel/briefing.ts:28-35 exports modeSwitch with keyboard and touch choices, index.ts:21 sets it on the cartridge, src/apk3d/factory/types.ts:75 and :197-203 add SessionOptions.mode and Cartridge.modeSwitch, src/host/briefing.ts:24-78 draws the switches apart from the control hints, and src/host/main.ts:307 and :359 pass the switch and the chosen mode. Both views resolve the initial mode before createTypingDuel (view/game.ts:52-54,64,77 and view2d/game.ts:65-67,138-139). TD-R302 (manifest.test.ts:263-291) was rewritten in Red round 5 per the orchestrator decision: the briefing controls stay touch and pointer (spec.md:627) and the switches are the separate modeSwitch field.",
+    "A-F3 (2D strike and walk): resolved. view2d/scene2d.ts:220-233 captures the enemy at the strike start, so a later defeat cannot take it away, and hit resolves before done. view2d/game.ts:213-227 awaits the hit before the enemy falls and the combo awaits the attack clip, so the cast never replaces the swing. scene2d.ts:176-186 walks with moveTo and the actor update; src/apk3d/view2d/actor.ts:162-186 detects the glide and plays the walk clip.",
+    "A-F4, C-F5 (narrow tray rows): resolved. view/layout.ts:65 computes rows as ceil(count / perRow). TD-R303 (views.test.ts:122-144) asserts perRow, rows, and the tray height at 320x568 and 360x640 for 8 and 15 tiles (6 columns and 2 rows and 114 px at 320 px with 8 tiles).",
+    "A-F5 (setback hit sound): resolved. view/driver.ts:238-241 plays the hit Sfx once for the paired setback and enemyReset; the unpaired branch at :302-307 is defensive. TD-R304 (driver.test.ts:534-550) asserts exactly one hit across a run and ['wrong', 'hit'] for the paired command. The source audio event count is 58 (own scan), so the SFX_OF table added no event name.",
+    "A-F6, C-F6 (hint state): resolved. view/hud.ts:48-49,150-170 keeps one hint flag that only the driver callback sets, and the wrong note is a separate flag. view/driver.ts:214-219 is the one state transition and :252 shows the hint again after each played batch while the state is shown. TD-R305 (driver.test.ts:552-583) covers a non-Latin key during a held showItem beat and during a held wrong-attempt beat.",
+    "A-F7 (completion order and exact fields): resolved. TD-R306 (driver.test.ts:585-626) holds victoryShow and proves complete comes after it in one ordered record. TD-D02 (driver.test.ts:122-124) now asserts the exact setback courage and enemyReset distance with toEqual.",
+    "A-F8 (missing-deliverable assertions): resolved. scene.test.ts:183-187 requires a nonempty model identity for every cover place and at least 3 places per cover model, so the 12-identical-triples fixture fails. manifest.test.ts:134-148 requires the PNG of each pack key to exist, be non-empty, and match its pack digest and byte size, so the absent-PNG fixture fails.",
+    "A-F9 (stale compiler task wording): resolved. plan.md:139 now names the section 40 typecheck rule and states that the compiler exit code stays 2 on the open TD-35 errors.",
+    "B-F2 (practice validation): resolved. view/driver.ts:416-421 validates with practiceInputSchema, else storyInputSchema, and returns the same object. TD-R309 (driver.test.ts:694-736) rejects malformed nested fields (missing term, wrong types, blank term, bad words, bad level, duplicate id, extra key) and passes a valid StoryInput unchanged.",
+    "B-F3 (Backspace default): resolved. view/driver.ts:398-399 classifies the key first and cancels the default only for a backspace while player.acceptsInput is not false. Both views pass a getter that adds the pause gate (view/game.ts:241-243 and view2d/game.ts:258-260). TD-R308 (driver.test.ts:628-692) covers the modifier, repeat, composition, editable, destroyed, and finished cases.",
+    "B-F4, C-F3 (cue scroll): resolved. view/typing-duel.css:14-22 gives the panel overflow-y auto, pointer-events auto, and touch-action pan-y. view/hud.ts:245-252 scrolls the panel to keep the current word in view on every render.",
+    "C-F4 (free characters text): resolved. strings.en.ts:11-15 states that capitals, spaces, digits, and punctuation need no input and names the underlined small letters. view/hud.ts:235 marks a letter to type with the td-ch key class and view/typing-duel.css:77-81 underlines it, so the rule does not rely on color alone. TD-R310 (manifest.test.ts:293-313) pins the text.",
+    "B-F5 and C-F7 are accepted debt, per the round 2 brief. measure/tech-debt.md TD-51 carries the QC wrapper output containment note and TD-71 carries the standalone hero-look reward note, each with an owner and a next step.",
+    "The independent GREEN_TEST_COMMAND exits 0: Test Files 12 passed (12), Tests 153 passed (153), duration 9.61 s. This agrees with the Green round 5 close (f8bbc9a9) and the Red round 5 log.",
+    "Test freeze: the SHA-256 values of the eight test files equal the plan values (driver 2eff7d06, manifest 07ac0752 of round 5, scene a662dc5a, views fe943370, view-helpers 2ffe2c0a, pack-bindings 780223f7, audio-wiring 07aa7b75, audio-wiring.adversarial 4f962281). git diff --name-only 70efb7b7..f8bbc9a9 -- tests prints nothing.",
+    "The Red round 4 log records 9 regression rows failing by assertion on the pre-fix code (TD-R301 to TD-R310), each a real failing-first row. The Red round 5 log records the TD-R302 breakage proof: removing modeSwitch from the cartridge fails the row.",
+    "Section 41 scans at the audited head: the first six commands print nothing (the driver and layout are pure, no phaser in the turn cover, no hero stand-in, no Math.random or Date.now, no Thai catalog, no core or qc change). outside_paths=6 (N1). The approved_commit loop shows 596ea98f once for each of the three older paths.",
+    "Host backward compatibility: no cartridge other than typing-duel sets modeSwitch (grep). renderBriefing draws no switch and startGame passes no mode for such a cartridge (src/host/main.ts:307,359 and src/host/briefing.ts:37-44), so it renders and starts as before. The APK factory never sets options.mode, so the pointer fallback applies there.",
+    "The pack.json diff still holds only the background.typing-duel addition and the version 1.5.1 to 1.6.0. The PNG SHA-256 is fbbab9af10c99008c2f0ee1d9570d2654d99ad3161daeff2792f8024edc4f0e6, equal to the pack entry.",
+    "A3 and A5 checks on the new evidence: the round 4 and round 5 records use labeled values (Tests 153 passed (153), base_count=53, owned_ts_errors=0). The 153-pass claim and the 58-count claim match the independent runs. No false PASS claim found. A4 checks on the strengthened TD-S02 and TD-M03: both fail on the missing-deliverable fixtures by direct assertion analysis.",
+    "./measure/doctor.sh --structural-only exits 0. node measure/tools/generate.mjs --check exits 0. git diff --check on the scoped paths prints nothing. The scoped working tree has no changes.",
+    "Not covered by this review: the live browser checks of the cue scroll, the 2D strike order, and the walk clip. The strategy assigns them to the UX browser review (test-strategy.md section 43). The Green round 4 log records four smoke runs with errors none."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git log --oneline 96c56247..f8bbc9a9; git diff --name-status 96c56247..f8bbc9a9",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts' (exit 0, 12 files and 153 tests pass)",
+    "./measure/doctor.sh --structural-only (exit 0); node measure/tools/generate.mjs --check (exit 0)",
+    "sha256sum tests/games/typing-duel/*.ts tests/apk3d/{pack-bindings,audio-wiring,audio-wiring.adversarial}.test.ts; git diff --name-only 70efb7b7..f8bbc9a9 -- tests; git diff --name-only 92eb245f..70efb7b7 -- tests",
+    "Section 41 scans with base 96c56247 at f8bbc9a9: the first six commands print nothing; outside_paths=6; approved_commit shows 596ea98f once for each of demo/bake.ts, scripts/apk2d-bake.ts, src/apk3d/contracts/pack-versions.ts",
+    "rg --no-filename -o --replace '$1' \"(?:audio\\.play|audio\\.defineSfx|\\.sfx)\\('([^']+)'\" src -g '*.ts' | sort -u | wc -l (58)",
+    "grep -rn 'modeSwitch' src/ (only typing-duel, factory types, and the host); git diff 3372a2e9..f8bbc9a9 for the fix commits; git diff --check 96c56247..f8bbc9a9 (no output); git status --short on the scoped paths (no output)",
+    "sha256sum demo/public/assets/apk/primary-chibi-2d/v1/backgrounds/typing-duel.png (fbbab9af, equal to the pack entry)"
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/review-a-p3-f8bbc9a9.json",
+    "measure/runs/game_typing_duel_20261009/review-a-p3-f8bbc9a9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding (duel pick review-a --not-family claude --not-family openai, run_id 9514, no duel; Green Claude Sonnet; Red tinsel (gone) and openai (round 5 row)).",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "view/driver.ts:176-180 drops a stale tile tap while a newer tray is queued, and TD-R301 (driver.test.ts:493-532) proves no letter and no attempt reaches the next word."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The Red round 4 log records 9 regression rows failing by assertion on the pre-fix code, and the Red round 5 log records the TD-R302 breakage proof."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The round 4 diff touches only the review-required game, host, factory, and debt paths, and the section 41 first six scans print nothing at f8bbc9a9."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent suite gives 153 passed and all digests match, but the plan records no outside_paths count for the six round 4 paths (N1)."}
+  ]
+}

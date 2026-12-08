@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 3: Views, manifest, and registry, Red then Green",
+  "baseline_sha": "f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+  "role_base_sha": "f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+  "phase_base_sha": "96c562477cba88be54a4df68c05d62c601ca2e28",
+  "audited_head_sha": "f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+  "current_head_sha": "f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:214-219 requires the UX and API review in Phase 3 and adds the phone layout at 844 x 390.",
+    "The exact phase diff adds the briefing, strings, manifest, shared driver, both views, the registry entry, the shared host switch and the approved bake and pack paths."
+  ],
+  "status": "pass",
+  "summary": "All six round 1 findings are resolved. The briefing switches, HUD text, underline rule, progress text, cue scroll and shared host wiring agree with the spec. The student interface is English; the Thai line in the cue is saved content. No new blocker, major or nit.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returned f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26 at entry and at the final check. The role base is the HEAD observed at role start, f8bbc9a9.",
+    "git status --short on the scoped game, host, contract, test, spec and track paths returned no entries. The dirty work in the repository is outside the audit.",
+    "git diff --name-status 96c562477cba88be54a4df68c05d62c601ca2e28..f8bbc9a9 shows the game, host, factory contract, test and approved bake and pack paths. Other paths in the range belong to other tracks.",
+    "F1 resolved: view/driver.ts:133-134,176-180,225,244-247,254 counts queued tray events in trayPending and drops tile commands while the count is above zero. Keys are never dropped. tests/games/typing-duel/driver.test.ts:493-531 (TD-R301) proves that a stale tap enters no letter and no attempt.",
+    "F2 resolved: briefing.ts:28-35 exposes modeSwitch with keyboard and touch labels, index.ts:21 attaches it, host/briefing.ts:37-44,66-78 draws two [data-choose-mode] buttons and reads the choice, and host/main.ts:307,359,377 passes options.mode. view/driver.ts:423-426 and both views resolve the first mode before createTypingDuel. manifest.test.ts:263-291 (TD-R302) pins the modes and the touch and pointer control rows.",
+    "F3 resolved: typing-duel.css:14-22 gives the cue panel overflow-y auto, pointer-events auto and touch-action pan-y. hud.ts:242,245-252 scrolls only the panel to keep the current word in view on item, tray, letter and backspace events.",
+    "F4 resolved: strings.en.ts:14 states that capitals, spaces, digits and punctuation need no input and names the underlined small letters. typing-duel.css:77-81 underlines .td-ch.key, and hud.ts:235 sets that class only for lowercase letters. strings.en.ts:25 says Item and :39 says word and sentence. manifest.test.ts:293-312 (TD-R310) pins the instruction text.",
+    "F5 resolved: view/layout.ts:63-65 computes perRow from the width and rows as ceil(count / perRow). typing-duel.css:121,128 uses the column count and scrolls a tall tray. views.test.ts:122-139 (TD-R303) pins 320x568 and 360x640.",
+    "F6 resolved: view/driver.ts:214-219,251-252 keeps one hint state and re-shows the hint after each played batch. view/hud.ts:48-51,165-170 keeps the hint and the wrong note in two flags. driver.test.ts:552-582 (TD-R305) pins both held beats.",
+    "F7 stays in measure/tech-debt.md TD-71 as owner debt. The standalone results reward is shared host behavior and not a Phase 3 result defect.",
+    "The Green round 4 log jr-green-p3-r4-d0b64fac.log:38-40 names four 05-first.png files and portrait/04-briefing.png. All five files were read. Each 05-first.png shows Item 1/18, Courage 5/5, Keyboard off and Tiles on, the underlined word animal, the saved meaning, nine tiles in two rows and the English definition. The 3D and 2D layouts agree.",
+    "portrait/04-briefing.png shows the three instructions, the Tap control row, the Keyboard and Tiles switches with Tiles on, the Your words chips and the tip. The visible text matches strings.en.ts.",
+    "The Tiles label matches the HUD button of the same name at strings.en.ts:28 and the letter tiles of FR-7. Both views use the same label and state; the portrait and landscape shots confirm it.",
+    "The cue meaning appears in Thai in the shots. It is saved content from the story item, not an interface string. strings.en.ts:1-41 and the visible HUD and briefing text are English. The only non-English text in the shared host is the reader toggle label at host/strings.en.ts:31, a language name outside this phase.",
+    "A cartridge without modeSwitch gets no switch: host/briefing.ts:37 renders an empty string and host/main.ts:359 returns undefined before the mount. Cartridge.modeSwitch and SessionOptions.mode are optional at factory/types.ts:75,197.",
+    "The long cue scroll, the 2D strike order and the walk clip have no still-shot proof. The UX browser review owns those checks. The code contract for cue scroll is present at hud.ts:245-252.",
+    "The Green round 5 log jr-green-p3-r5-8d5265d1.log:8 records 153 passing tests. This role ran no tests, builds or browser runs.",
+    "plan.md:147 records the orchestrator approval of the three extra bake and pack paths. The scoped commit set adds no other code path."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final)",
+    "git status --short (whole tree and scoped paths)",
+    "git log --format='%h %s' -8",
+    "git log --format='%h %s' 96c562477cba88be54a4df68c05d62c601ca2e28..f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+    "git diff --name-status 96c562477cba88be54a4df68c05d62c601ca2e28..f8bbc9a9dabcc8fc3d2e81b1c822acb225717b26",
+    "git diff --name-only 96c562477cba88be54a4df68c05d62c601ca2e28..HEAD -- src/games/typing-duel/core",
+    "Read the source, spec, strategy, tests, Green logs and the five named smoke screenshots. No tests, builds or browser runs."
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/review-c-p3-f8bbc9a9.json",
+    "measure/runs/game_typing_duel_20261009/review-c-p3-f8bbc9a9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "driver.test.ts:493 pins the stale tray guard; hud.ts:245-252 has the cue scroll but no live proof."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TD-R301, TD-R302, TD-R303, TD-R305 and TD-R310 pin the six fixes; no row pins the cue scroll."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "plan.md:147 records approval for the three extra bake and pack paths and the scoped git status is clean."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim has a git command result, a file:line or a named smoke screenshot."}
+  ]
+}
