@@ -1,7 +1,11 @@
-# Test strategy: Typing Duel, Phase 1 design, look pick, and notes
+# Test strategy: Typing Duel
 
-Track: `game_typing_duel_20261009`. Phase: P1, "Phase 1: Design, look pick, and notes".
-Role base: `7bfbc71a` (the spec-review pass commit). Section 14 names the phase base point.
+Track: `game_typing_duel_20261009`.
+
+- Part A (sections 1 to 15): P1, "Phase 1: Design, look pick, and notes". The phase passed acceptance
+  at `563f4434`. Role base: `7bfbc71a` (the spec-review pass commit). Section 14 names the phase base point.
+- Part B (sections 16 to 30): P2, "Phase 2: Core, Red then Green". Role base: `f026a198`.
+  Section 29 names the phase base point of Phase 2.
 
 ## 1. Inputs and facts
 
@@ -112,7 +116,7 @@ Both must exit 0. Falsifier: a non-zero exit of either command.
 | Phase | Red gate | Green gate | Closeout gate |
 | --- | --- | --- | --- |
 | P1 | Red does not apply. C1 to C6 run after the edits and each prints a labeled result. | C1 to C6 pass, `PROJECT_LINT` exits 0, `PROJECT_CHECKS` exits 0. | The plan quotes each command, its exit code, and its labeled count. The look pick or the Option A default is recorded. F18 to F22 are folded. `./measure/generate.sh` then `./measure/doctor.sh` exit 0. The phase base is captured (section 14). |
-| P2 (sketch) | The targeted suite of section 12 exits non-zero with per-row failures. | The same command exits 0, then `pnpm typecheck` for the owned paths. | The plan quotes exit codes, labeled counts, and failing row ids. |
+| P2 | `RED_TEST_COMMAND` of section 17 exits non-zero. All 30 row ids fail one by one, and no file fails at collection. | Task 1: `GREEN_CORE_COMMAND` exits 0. Task 2: `GREEN_TEST_COMMAND` exits 0, and the type check has no error in an owned file (section 22). | The plan quotes exit codes, labeled counts, and failing row ids. `PROJECT_CHECKS` and `PROJECT_LINT` exit 0 after `./measure/generate.sh` (section 30). |
 | P3 (not in scope here) | The view suite exits non-zero on the TD-M, TD-D, TD-S, and TD-V rows. | The view suite exits 0, then the type check. | Frames and QC runs recorded in the plan. |
 | P4 (not in scope here) | none | The targeted suite, `pnpm typecheck`, then the full suite through heavy-run. | Doctor exit 0, roadmap row, status lines. |
 
@@ -192,7 +196,7 @@ named file. Each line has a check.
 | F19 | Name the ground-surface y for options B and C, or state that the picked ground model fixes the y value. | `grep -E 'GRASS_SURFACE|ground surface' docs/game-typing-duel.md`. |
 | F20 | The intermediate Green tasks read `run the tests of the implemented files green`. | `grep -q 'tests of the implemented files green' measure/tracks/game_typing_duel_20261009/plan.md`. |
 | F21 | The Files exception clause names the measure board files, so the Phase 4 roadmap edit fits. | `grep -q 'measure/game-roadmap.md' measure/tracks/game_typing_duel_20261009/spec.md`. |
-| F22 | I-12 allows fewer than 3 distractors when the alphabet outside the word letter set holds fewer than 3 letters. | `grep -q 'fewer' measure/tracks/game_typing_duel_20261009/spec.md` at the I-12 row, and the Phase 2 row TD-I06 of section 12. |
+| F22 | I-12 allows fewer than 3 distractors when the alphabet outside the word letter set holds fewer than 3 letters. | `grep -q 'fewer' measure/tracks/game_typing_duel_20261009/spec.md` at the I-12 row, and the Phase 2 row TD-I06 of section 20. |
 
 ## 10. Risk classification
 
@@ -212,38 +216,11 @@ named file. Each line has a check.
 | Adversarial testing | No mutations in P1, because no code exists to mutate. F22 is the first adversarial input, and it lands in TD-I06. | Yes: mutation table and hostile inputs. | Yes: hostile layout sizes and QC page errors. |
 | Browser review | No. No browser surface exists in P1. | No for the core. | Yes: 3D and 2D desktop runs, touch-landscape, screenshots. |
 
-## 12. Phase 2 Red sketch (the next strategy run starts here)
+## 12. Phase 2 Red sketch (superseded)
 
-Red writes `tests/games/typing-duel/helpers.ts` with `practiceWith`, `FIXTURE`, `typeRight`,
-`typeWrong`, `tapRight`, and `playBotToEnd`. The fixture holds words `brave`, `puppy`, `school`,
-`garden`, and the sentence `Pip is brave.` with tokens `Pip`, `is`, `brave.`.
-
-Targeted Red command:
-
-```bash
-HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
-  'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
-```
-
-Expected Red result: exit non-zero, every new row fails for a missing module or a wrong
-assertion, and no file-level collection error hides rows. Record the exit code, the labeled count
-line, and the failing row ids.
-
-| File | Ids | What they prove | Falsifier (the row fails when) |
-| --- | --- | --- | --- |
-| `rules.test.ts` | TD-R01 to TD-R12 | Round order, attempts, retype, sentence steps, setback, rest, cosmetic combo, caps 10 and 8, auto tokens, victory, rejected commands. | Any constant, event order, or evidence number differs from the spec Constants table. |
-| `input.test.ts` | TD-I01 to TD-I12 | Key classes, expected letters, tray draw, repeated letters, tile taps, backspace, mode switch, tray rows. | A key class is wrong, a tray holds an in-set distractor, or `trayRows` returns a wrong count. |
-| `replay.test.ts` | TD-P01 to TD-P03 | Replay equality, seed effect on trays, 100 idle ticks change nothing. | One event or snapshot differs between runs, or a tick moves the enemy. |
-| `bot.test.ts` | TD-B01 to TD-B03 | Bot victory in both modes, `start` first, `null` after victory. | The bot picks a wrong letter or a wrong tile. |
-
-Notes for the next run:
-
-- TD-I06 gains the F22 edge: a term with 24 or more distinct letters must give fewer distractors
-  instead of a throw or an in-set letter.
-- Per F20, the core Green task runs the tests of the implemented files. TD-B01 to TD-B03 stay red
-  until `qc/bot.ts` exists. That state is expected, not a defect.
-- Phase 2 risk is `high`. Its review row: security yes at the input boundary, UX and API yes,
-  adversarial yes, browser no.
+Part B replaces this sketch. Section 17 holds the commands and the expected Red state. Section 18
+holds the helpers. Section 20 holds the full row map, with TD-I06 and its F22 edge. The row ids
+are the same as in the sketch.
 
 ## 13. Anti-pattern coverage
 
@@ -274,3 +251,851 @@ Phase 1 ends when all four tasks are `[x]` with evidence lines, C1 to C6 pass wi
 results, both project gates exit 0, the three mockups exist with size and SHA-256 in the plan,
 the pick or the Option A default is recorded, F18 to F22 are folded, and the phase base is
 captured. The orchestrator then opens the Phase 2 Red task.
+
+# Part B: Phase 2, Core, Red then Green
+
+Phase 2 has three tasks in `plan.md`: one Red task and two Green tasks. Role base: `f026a198`.
+A project hold stopped the first run on 2026-12-07. The run resumed on 2026-12-08 at `3ae72117`.
+Phase 2 writes the pure core (`core/`) and the bot (`qc/bot.ts`). It writes no view, no manifest,
+and no registry entry.
+
+## 16. Phase 2 inputs and facts
+
+- Read: `measure/index.md`, `measure/workflow.md`, `measure/lessons-learned.md`, the spec, the plan,
+  Part A, `docs/game-typing-duel.md`, `src/games/magic-defense/core/sim.ts` and `evidence.ts`,
+  `tests/games/magic-defense/` (`helpers.ts`, `replay.test.ts`, `bot.test.ts`), the kit files
+  `src/apk3d/contracts/results.ts`, `evidence.ts`, `story-input.ts`, and `src/apk3d/sim/`.
+- Fact: Phase 1 passed acceptance at `563f4434`
+  (`measure/runs/game_typing_duel_20261009/phase-acceptance-p1-563f4434.json`). The spec changed in
+  Phase 1: the transition table, the event order, the repeated-start rule, F22, and the rows TD-I07
+  and TD-I08. This Part reads the final text.
+- Fact: the transition table holds `table_data_rows=33`. The review text says 35 rows. That number
+  counts the header line and the separator line. Section 19 covers all 33 data rows as T01 to T33.
+  The table is identical in the spec and in `docs/game-typing-duel.md`.
+
+```bash
+awk '/^### Input states and transitions/{f=1} f && /^\| `(beforeStart|inWord|afterVictory)`/{n++} END{print "table_data_rows=" n}' \
+  measure/tracks/game_typing_duel_20261009/spec.md
+```
+
+  Expected output: `table_data_rows=33`. Falsifier: any other number. The spec table then changed, and
+  section 19 is stale.
+- Fact: `src/games/typing-duel/` and `tests/games/typing-duel/` do not exist at the role base. A static
+  import of a missing module crashes the whole test file at collection. Section 18 gives the rule
+  that prevents it.
+- Fact: `tsconfig.json` sets `verbatimModuleSyntax: true`. The statement
+  `import { type X } from 'mod'` keeps a runtime import of `mod`. Only `import type { X } from 'mod'`
+  is erased. The role checked this on 2026-12-07 with `transformWithOxc` of Vite 8.3.8 on a probe
+  path in `tests/games/typing-duel/` (no file written): `import { type Foo } from 'm'` became
+  `import "m"`, and `import type { Foo } from 'm'` became nothing.
+- Fact: Magic Defense returns `[]` for any command after the victory
+  (`src/games/magic-defense/core/sim.ts:218`). Typing Duel returns one `rejected` event. Red must
+  not copy the Magic Defense assertion.
+- Fact: a sentence item reads its tokens from `PracticeSentence.words`
+  (`src/apk3d/contracts/story-input.ts:71`; at least 2 tokens; joined with spaces they equal `text`).
+  A word item has one token, its `term`. So the phrase `comes near` is one token with 9 letters.
+- Fact: a perfect first-try run of the FIXTURE gives `correctAnswers = 5` and `totalAttempts = 7`
+  (4 words, then 3 sentence words), through `countResponses` in `src/apk3d/contracts/results.ts`.
+  So `accuracy` is below 1 with no error. Red pins these numbers (TD-B01).
+- Fact: once `src/games/typing-duel/` exists, `measure/tools/common.mjs` lists it in
+  `measure/generated/routes.md` as a game with no cartridge entrypoint and no host registration.
+  Section 24 handles this fact (A10).
+
+## 17. Commands and the expected Red state
+
+`RED_TEST_COMMAND`:
+
+```bash
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+```
+
+`GREEN_TEST_COMMAND` is the same text. The path `tests/games/typing-duel` is a substring filter.
+In Phase 2 it selects the four test files. `helpers.ts` is not a test file, because
+`vitest.config.ts` includes `tests/**/*.test.ts` only. The Phase 3 strategy owns the later meaning of
+this filter.
+
+| Name | Command | Used at |
+| --- | --- | --- |
+| `GREEN_CORE_COMMAND` | The `RED_TEST_COMMAND` text with `tests/games/typing-duel/rules.test.ts tests/games/typing-duel/input.test.ts tests/games/typing-duel/replay.test.ts` in place of the folder path | Green task 1 gate |
+| `TYPECHECK_COMMAND` | `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit --pretty false'` | Baseline, Green task 2 exit |
+| `NEIGHBOR_COMMAND` | The `RED_TEST_COMMAND` text with `tests/apk3d/contracts.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts tests/apk3d/hero-2d-roster.test.ts` in place of the folder path | Phase 2 closeout |
+| `PROJECT_LINT`, `PROJECT_CHECKS` | The two commands of `measure/gates.json` | Phase 2 closeout |
+
+`pnpm typecheck` runs `tsc --noEmit`. The strategy uses the direct compiler call because of the
+pnpm launcher issue in `measure/workflow.md`.
+
+### Expected Red state
+
+Each of these must hold after the Red task. The orchestrator saves the output as `$LOG`.
+
+1. The exit code is non-zero.
+2. The log holds `Test Files  4 failed (4)`. Each file collects its rows.
+3. The log holds `Tests  N failed (N)`, where N is 30 or more, and the line has no `passed` word.
+4. Each of the 30 row ids appears in a `FAIL` line. Every test title starts with its row id.
+5. Each failing row reports a message of its own. A row that needs a missing module reports
+   `TD-MODULE-MISSING: <path>`. No line reads `Tests  no tests`.
+
+```bash
+printf '%s\n' TD-R{01..12} TD-I{01..12} TD-P{01..03} TD-B{01..03} | sort > /tmp/opencode/td-p2-expected.txt
+grep -E '^ *FAIL ' "$LOG" | grep -oE 'TD-[RIPB][0-9]{2}' | sort -u > /tmp/opencode/td-p2-failing.txt
+comm -23 /tmp/opencode/td-p2-expected.txt /tmp/opencode/td-p2-failing.txt | sed 's/^/MISSING_FAILING_ROW: /'
+wc -l < /tmp/opencode/td-p2-failing.txt | sed 's/^/failing_row_ids=/'
+grep -E '^ *(Test Files|Tests) ' "$LOG"
+grep -c 'TD-MODULE-MISSING' "$LOG" | sed 's/^/module_missing_lines=/'
+```
+
+Expected output: no `MISSING_FAILING_ROW` line, `failing_row_ids=30`, `Test Files  4 failed (4)`,
+a `Tests` line with `failed` only, and `module_missing_lines` of 1 or more.
+
+Falsifiers:
+
+- A `MISSING_FAILING_ROW` line means that the row passed in Red, or that it does not exist (A4).
+- A `Tests` line with `passed` means that a row passes without production code (A4). A standalone
+  fixture self-test is not allowed. Fixture validity is the first assertion of TD-R01.
+- `Test Files` below 4 failed, or `Tests  no tests`, means a collection crash that hides rows.
+- If the log holds no test names, the orchestrator adds `--reporter=verbose` once and records that
+  deviation. The exact command stays `RED_TEST_COMMAND`.
+
+### Expected Green state
+
+- After Green task 1: `GREEN_CORE_COMMAND` exits 0 with `Test Files  3 passed (3)`. The full
+  `GREEN_TEST_COMMAND` exits non-zero. Its only failing row ids are `TD-B01`, `TD-B02`, and `TD-B03`,
+  with `TD-MODULE-MISSING` for `src/games/typing-duel/qc/bot.ts`. That state is intended (section 24).
+- After Green task 2: `GREEN_TEST_COMMAND` exits 0 with `Test Files  4 passed (4)` and
+  `Tests  N passed (N)`. N equals the N of the Red log. The `Tests` line has no `failed`, `skipped`,
+  or `todo` word.
+
+## 18. Files, helpers, and the load rule
+
+The Red task creates five files and changes nothing else. It writes no file under `src/`.
+
+- `tests/games/typing-duel/helpers.ts`
+- `tests/games/typing-duel/rules.test.ts`
+- `tests/games/typing-duel/input.test.ts`
+- `tests/games/typing-duel/replay.test.ts`
+- `tests/games/typing-duel/bot.test.ts`
+
+### Load rule (prevents a collection crash)
+
+1. No test file and no helper has a static value import from `src/games/typing-duel/`.
+2. Type imports use the whole-statement form `import type { ... } from '...'`.
+3. `helpers.ts` exports `loadCore()` and `loadBot()`. Each one runs `await import('<literal path>')`
+   of the real module. `loadCore` loads `core/index.ts`. `loadBot` loads `qc/bot.ts`.
+4. A loader checks `existsSync` of the module file first. When the file is missing, it calls
+   `expect.fail('TD-MODULE-MISSING: <path>')` or throws an `Error` with the same label. It catches
+   no other error. A syntax error in a present module reaches the log unchanged.
+5. The first statement of every row calls a loader. Kit modules (`src/apk3d/`) may use static imports.
+
+Falsifier: the `comm` check of section 17 prints a `MISSING_FAILING_ROW` line when a static import
+hides rows. No Green task rewrites this rule, because Green changes no test file.
+
+Limit of this evidence: no run proves the row-level failure of a guarded dynamic import yet. The
+Red run is that proof. If a file still crashes at collection, the Red role reports it, and the
+orchestrator re-plans the load rule before Green starts.
+
+### Helper contract
+
+The spec names six helpers. The Red task writes them with the behavior below.
+
+| Helper | Behavior |
+| --- | --- |
+| `practiceWith(words, sentences)` | Returns a `PracticeInput` with `schemaVersion: 1`, `id: 'saved'`, and level `A0`. It accepts words as `{ id, term, translation }` and sentences as `{ id, text, words, translation? }`. |
+| `FIXTURE` | Words `w-brave` (`brave`), `w-puppy` (`puppy`), `w-school` (`school`), `w-garden` (`garden`). Sentence `s-pip`, text `Pip is brave.`, words `Pip`, `is`, `brave.`. `parsePracticeInput(FIXTURE)` succeeds. |
+| `typeRight(sim)` | Dispatches the letter `current.expectedLetters[current.prefix.length]` as a `letter` command. It throws when `current` is null. |
+| `typeWrong(sim)` | Dispatches `wrongLetterFor(expected)` as a `letter` command. |
+| `tapRight(sim)` | Dispatches a `tile` command for the first unused tile with the next expected letter. |
+| `playBotToEnd(sim)` | Runs `nextCommand` until `phase` is `victory`, and returns every event. It throws after 2000 steps. Only `bot.test.ts` calls it. |
+
+The Red task may add these helpers: `loadCore`, `loadBot`, `ofType`, `types`, `tapDistractor`,
+`tapOtherPosition`, `wordList(n)`, `sentenceList(n)`, `SPEC_TUNING`, and `expectInvariants`.
+A helper that needs a production module is `async` and awaits a loader. `typeWrong` is one example.
+
+- `SPEC_TUNING` holds the ten sim values of the spec Constants table as literals. Only TD-R01 uses
+  it, with `toMatchObject`. Every other row reads `TUNING` from the loaded core.
+- `expectInvariants(sim)` runs after each command of the loop rows R07, R08, P01, and B01. It checks
+  these facts:
+  - `phase` is `playing` exactly when `current` is not null.
+  - While `phase` is `playing`, the enemy distance is between 1 and `TUNING.enemyStartDistance`.
+    A state never shows distance 0, because a setback resets the enemy in the same command.
+  - The courage is between 1 and `TUNING.courageMax`. A state never shows courage 0.
+  - The `prefix` equals the first letters of `expectedLetters`.
+  - The used tile count equals the prefix length, letter by letter.
+  - The score equals `scorePerItem` times the solved items plus `scoreFirstTryBonus` times the
+    first-try items.
+- A row uses a literal number only where section 20 gives that literal.
+- A looping row asserts that its loop ran at least once, for example `expect(cases.length).toBe(52)`.
+
+## 19. Transition-table coverage map
+
+Each of the 33 data rows has a number, T01 to T33, in spec order. Each row has at least one test row
+or a named reason. "Class" means the `classifyKey` result. The view half of a non-Latin key row is a
+Phase 3 item (G1 in section 30).
+
+| T | Input state, input, condition | Covered by |
+| --- | --- | --- |
+| T01 | `beforeStart`, `start`, the round holds an item | TD-R01 (events, `started`), TD-I06 (the tray of token 0) |
+| T02 | `beforeStart`, `start`, no item (impossible) | TD-R10 (the empty round is born in `victory`), TD-R12d (its first `start` is rejected) |
+| T03 | `beforeStart`, `start` again (impossible) | TD-R01 (`started` is false before the first `start`), TD-R12b (the second `start`, T25) |
+| T04 | `beforeStart`, `letter` | TD-R12a |
+| T05 | `beforeStart`, `tile` | TD-R12a |
+| T06 | `beforeStart`, `backspace` | TD-R12a |
+| T07 | `beforeStart`, a non-Latin key | TD-I03 (class), TD-I11 (`modeAfterKey` keeps the mode); the view half is G1 |
+| T08 | `beforeStart`, `setMode` | TD-R12a (this strategy adds `setMode` to the row) |
+| T09 | `beforeStart`, `tick()` | TD-P03 leg 1 |
+| T10 | `inWord`, `letter`, right, word open | TD-R02, TD-I10 |
+| T11 | `inWord`, `letter`, right, word done, item open | TD-R04, TD-R05, TD-R10 |
+| T12 | `inWord`, `letter`, right, item done | TD-R02 (next item), TD-R08 (combo), TD-R11 (victory) |
+| T13 | `inWord`, `letter`, wrong | TD-R03, TD-R06 (setback), TD-R07 (rest) |
+| T14 | `inWord`, `tile`, right, word open | TD-I08(c), TD-I07 |
+| T15 | `inWord`, `tile`, right, word done, item open | TD-I08(d) |
+| T16 | `inWord`, `tile`, right, item done | TD-I08(e), TD-B02 |
+| T17 | `inWord`, `tile`, distractor | TD-I08(a), TD-I08(f) |
+| T18 | `inWord`, `tile`, a letter of the word at another place | TD-I08(b), TD-I08(f) |
+| T19 | `inWord`, `tile`, used or unknown | TD-I09 |
+| T20 | `inWord`, `backspace`, the prefix holds a letter | TD-I10 |
+| T21 | `inWord`, `backspace`, the prefix is empty | TD-I10 |
+| T22 | `inWord`, a non-Latin key | TD-I03, TD-I11; the view half is G1 |
+| T23 | `inWord`, `setMode`, the other mode | TD-I11 |
+| T24 | `inWord`, `setMode`, the same mode | TD-I11 (this strategy adds the same-mode case) |
+| T25 | `inWord`, `start` again | TD-R12b |
+| T26 | `inWord`, `tick()` | TD-P03 leg 2 |
+| T27 | `afterVictory`, `start` again | TD-R12c, TD-R12d |
+| T28 | `afterVictory`, `letter` | TD-R12c |
+| T29 | `afterVictory`, `tile` | TD-R12c |
+| T30 | `afterVictory`, `backspace` | TD-R12c |
+| T31 | `afterVictory`, a non-Latin key | TD-I03; the view half is G1 |
+| T32 | `afterVictory`, `setMode` | TD-R12c (this strategy adds `setMode` to the row) |
+| T33 | `afterVictory`, `tick()` | TD-P03 leg 3 |
+
+Rules below the table (spec "Input states and transitions"), and their rows:
+
+| Rule | Row |
+| --- | --- |
+| Keyboard and touch share one prefix and one tray | TD-I11 |
+| A right keyboard letter consumes the first unused tile with that letter | TD-R02 (`letterEntered.tileId`), TD-B02 |
+| A right tile tap consumes exactly the tapped tile | TD-I08(c) |
+| Backspace frees the first used tile in tray order with that letter | TD-I10 |
+| A failed attempt resets every tile in the same order, with no new shuffle | TD-R03, TD-I08(a) |
+| A physical Backspace switches touch to keyboard before it dispatches | TD-I11 (`modeAfterKey`); the dispatch order is G2 |
+| The 3 distractors are distinct and outside the word letter set | TD-I06 |
+| One attempt is one try at one word | TD-R02, TD-R05 |
+| The views remove the window `keydown` listener on destroy | G3 (Phase 3) |
+
+Check of the map. The command compares the state of each spec row with the state of each T row, in
+order. It also counts the T rows.
+
+```bash
+S=measure/tracks/game_typing_duel_20261009
+diff <(awk -F'|' '/^### Input states and transitions/{f=1} f && /^\| `(beforeStart|inWord|afterVictory)`/{gsub(/[` ]/,"",$2); print $2}' $S/spec.md) \
+     <(awk -F'|' '/^## 19\./{f=1} /^## 20\./{f=0} f && /^\| T[0-9][0-9] /{split($3,a,","); gsub(/[` ]/,"",a[1]); print a[1]}' $S/test-strategy.md) \
+  && echo "map_state_order=ok"
+awk -F'|' '/^## 19\./{f=1} /^## 20\./{f=0} f && /^\| T[0-9][0-9] /{n++} END{print "map_rows=" n}' $S/test-strategy.md
+```
+
+Expected output: `map_state_order=ok` and `map_rows=33`. Falsifier: a `diff` line (a spec row without a T row,
+or a T row out of order) or any other count. The role ran this check on 2026-12-08 and got both lines.
+
+## 20. Row map: Red rows, rules, assertions, and falsifiers
+
+Every test title starts with its row id. A row may split into sub-rows `TD-R12a` and so on; the base
+id stays in each title. FIXTURE, seed 7, and keyboard mode apply unless a row says otherwise. Mutation
+ids (`M01` and so on) refer to section 27: the named row must fail under that mutation.
+
+### `rules.test.ts`
+
+- **TD-R01 Normal start.** Rules: FR-1, FR-3, FR-9, D3, Constants. Table: T01, T03.
+  - The first assertion: `parsePracticeInput(FIXTURE)` succeeds.
+  - `TUNING` matches `SPEC_TUNING` (`wordLimit` 10, `sentenceLimit` 8, `enemyStartDistance` 6,
+    `hitsPerEnemy` 1, `comboStreak` 3, `courageStart` 5, `courageMax` 5, `courageRest` 3,
+    `scorePerItem` 10, `scoreFirstTryBonus` 5). This is the one place that copies the spec numbers.
+  - Before `start`, the state holds these values. Flags: `started` false, `phase` `playing`.
+    Round: item ids `w-brave`, `w-puppy`, `w-school`, `w-garden`, `s-pip` in that order, `itemIndex` 0.
+    Current item: `itemId` `w-brave`, `kind` `word`, `expectedLetters` `b r a v e`.
+    Duel: `enemyKind` `skeleton`, `enemyDistance` 6, `courage` 5, `maxCourage` 5, `streak` 0, `score` 0.
+    Mode: `keyboard`. With `options.mode` `touch`, `mode` is `touch`.
+  - `start` returns exactly `itemShown`, `tileTrayShown`. `itemShown` holds `itemIndex` 0, `itemId`
+    `w-brave`, `kind` `word`, `label` `brave`, `tokenCount` 1. `tileTrayShown` holds `tokenIndex` 0 and 8 tiles.
+  - After `start`: `started` true, and `recordsOf` holds one record, `w-brave`, `fallback`, `keyboard`.
+  - Fails when: M17, a `TUNING` value differs, or the default mode is not `keyboard`.
+- **TD-R02 Normal right word.** Rules: FR-1, FR-2, FR-3, FR-8, I-6, I-17. Table: T10, T12.
+  - Typing `b`, `r`, `a`, `v` returns exactly `letterEntered` each time. `letterEntered.prefix` is
+    `b`, `br`, `bra`, `brav`. Each `tileId` is the first unused tile with that letter, never null.
+    `items[0].attempts` stays 0 while the word is open.
+  - The fifth letter returns exactly `letterEntered`, `wordCompleted`, `itemSolved`, `enemyDefeated`,
+    `itemShown`, `tileTrayShown`.
+  - After it: `items[0]` has `attempts` 1, `wrongAttempts` 0, `correctFirstTry` true, `solved` true.
+    `itemSolved` holds `itemId` `w-brave`, `attempts` 1, `correctFirstTry` true, `score` 15, `streak` 1.
+    `enemyDefeated` holds `enemyId` `e-0-skeleton`, `kind` `skeleton`, `itemId` `w-brave`.
+  - Then: `itemIndex` 1, `current.itemId` `w-puppy`, `enemyKind` `goblin-warrior`, `enemyDistance` 6,
+    `score` 15. Items 3 and 4 show `slime`, then `skeleton` with enemy id `e-3-skeleton`.
+    `enemyKindOf(0)` to `enemyKindOf(6)` give `skeleton`, `goblin-warrior`, `slime`, `skeleton`,
+    `goblin-warrior`, `slime`, `skeleton`.
+  - Fails when: M03, M50.
+- **TD-R03 Error retype.** Rules: FR-2, FR-3, D3, I-11. Table: T13 (no setback).
+  - Type `b`, `r`. Then `typeWrong` at the expected `a` returns exactly `attemptFailed`,
+    `tileTrayShown`. `attemptFailed` holds `entered` `z`, `expected` `a`, `attempts` 1,
+    `enemyDistance` 5, `courage` 5.
+  - State: `prefix` empty, `enemyDistance` 5, `items[0]` has `attempts` 1, `wrongAttempts` 1,
+    `solved` false. The new tray has the same tile ids and letters in the same order as the tray of
+    `start`, and every tile is unused.
+  - Retype `b r a v e`: `items[0].attempts` 2, `correctFirstTry` false, `solved` true. `itemSolved.score`
+    is 10 and `itemSolved.streak` is 0.
+  - A wrong first letter with an empty prefix also counts one attempt.
+  - Fails when: M01, M02, M38.
+- **TD-R04 Sentence steps.** Rules: FR-2, FR-3, D3, D4. Table: T11, T13. Input: `practiceWith([], [s-pip])`.
+  - The item has `kind` `sentence`, `enemyKind` `skeleton`, `tokenCount` 3.
+  - A wrong letter at `Pip` gives `enemyDistance` 5 and `attempts` 1. Typing `i`, `p` returns, at `p`,
+    exactly `letterEntered`, `wordCompleted`, `tileTrayShown`. `wordCompleted` holds `tokenIndex` 0,
+    `attempts` 2, `enemyDistance` 6 (one step back, from 5). `tileTrayShown` holds `tokenIndex` 1 and 5 tiles.
+  - `is` typed right: `wordCompleted` holds `tokenIndex` 1, `attempts` 3, `enemyDistance` 6. The cap
+    holds: the enemy never goes beyond its start place.
+  - Two wrong letters at `brave.` give `enemyDistance` 5, then 4, and `attempts` 4, then 5. The word
+    typed right then returns exactly `letterEntered`, `wordCompleted`, `itemSolved`, `enemyDefeated`,
+    `victory`. `wordCompleted` holds `tokenIndex` 2, `attempts` 6, `enemyDistance` 4 (no step at the solve).
+  - The item has `attempts` 6, `correctFirstTry` false, `solved` true.
+  - Fails when: M04, M05, M06, M07.
+- **TD-R05 Sentence first try.** Rules: FR-2, D3. Table: T11, T12. Input: as TD-R04.
+  - Typing `Pip is brave.` right at once returns `letterEntered` for `i`; `letterEntered`,
+    `wordCompleted`, `tileTrayShown` for `p`; and so on. The last command returns `letterEntered`,
+    `wordCompleted`, `itemSolved`, `enemyDefeated`, `victory`.
+  - The item has `attempts` 3 (the typable token count), `wrongAttempts` 0, `correctFirstTry` true,
+    `solved` true. `enemyDistance` is 6 after every command. `score` is 15. The evidence holds one
+    item for the sentence.
+  - Fails when: M03, M04, or a sentence gives more than one item.
+- **TD-R06 Setback keeps the item.** Rules: FR-3, D4. Table: T13 (setback branch).
+  - From distance 6, five wrong letters each return exactly `attemptFailed`, `tileTrayShown`. The
+    distances are 5, 4, 3, 2, 1.
+  - The sixth wrong letter returns exactly `attemptFailed`, `setback`, `enemyReset`, `tileTrayShown`.
+    `attemptFailed` holds `enemyDistance` 0 and `courage` 5. `setback` holds `courage` 4.
+    `enemyReset` holds `distance` 6.
+  - State: `courage` 4, `enemyDistance` 6, `itemIndex` 0, `current.itemId` `w-brave`,
+    `items[0].attempts` 6, `wrongAttempts` 6, `solved` false, `prefix` empty, `phase` `playing`,
+    `score` 0, `streak` 0.
+  - The same item then solves with right letters: `attempts` 7, `correctFirstTry` false.
+  - Fails when: M08, M09.
+- **TD-R07 Rest at courage 0.** Rules: FR-3, D4. Table: T13 (rest branch). Input: one word, `brave`.
+  - The courage after setbacks 1 to 4 is 4, 3, 2, 1. The fifth setback returns exactly `attemptFailed`,
+    `setback`, `enemyReset`, `rest`, `tileTrayShown`. `setback` holds `courage` 0 and `rest` holds `courage` 3.
+  - State: `courage` 3, `phase` `playing`, the item open, no `victory` event.
+  - A sixth setback gives `courage` 2 and no `rest`.
+  - A loop of 100 wrong letters runs `expectInvariants` after each command. The loop sees at least 3
+    `rest` events (guard).
+  - After 30 wrong letters, typing `brave` right gives `victory`. `resultsOf` then gives
+    `totalAttempts` 31, `correctAnswers` 1, and an evidence item with `attempts` 31, `correctFirstTry`
+    false, `solved` true. A rest and a setback change no evidence.
+  - Fails when: M10, M11.
+- **TD-R08 Cosmetic combo.** Rules: FR-8, D3. Table: T12 (combo branch). Input: six words from `wordList(6)`.
+  - Run A, all first try. Items 1 and 2 return no `comboFired`. The last command of item 3 returns
+    exactly `letterEntered`, `wordCompleted`, `itemSolved`, `comboFired`, `enemyDefeated`, `itemShown`,
+    `tileTrayShown`, with `comboFired.streak` 3. Items 4 and 5 return no `comboFired`. The last command
+    of item 6 returns exactly `letterEntered`, `wordCompleted`, `itemSolved`, `comboFired`,
+    `enemyDefeated`, `victory`, with `comboFired.streak` 6. `comboFiredCount` is 2, `bestStreak` is 6,
+    and `score` is 90 (6 times 15). The combo adds no points.
+  - Run B, one wrong letter in item 2, all else right. `itemSolved.streak` is 1, 0, 1, 2, 3, 4 for the
+    six items. `comboFired` appears at item 5 only. `comboFiredCount` is 1, `bestStreak` is 4, and
+    `score` is 85 (6 times 10 plus 5 times 5).
+  - `expectInvariants` runs after each command.
+  - Fails when: M14, M15, M49.
+- **TD-R09 Round caps.** Rules: FR-1, D3, Constants. Input: `practiceWith(wordList(12), sentenceList(10))`.
+  - `itemsOf(input)` and the initial `state.items` both hold 18 items. The count reads
+    `TUNING.wordLimit` plus `TUNING.sentenceLimit`. The first 10 ids are the first 10 words in input
+    order. The last 8 ids are the first 8 sentences in input order.
+  - Each item starts with `attempts` 0, `wrongAttempts` 0, `correctFirstTry` false, `solved` false.
+  - The cap follows the filter. Input with the untypable words `123` and `ABC` first, then 12 typable
+    words, gives the first 10 typable words. The ids skip the two untypable words.
+  - Fails when: M16, M17, or more than 10 words, or more than 8 sentences.
+- **TD-R10 Auto tokens and untypable items.** Rules: FR-1, I-10, I-16, Round rules. Table: T02, T11, T12.
+  - `isTypableText` gives false for `ABC`, `123`, an empty string, and `OK. OK!`. It gives true for
+    `Pip` and `Say OK.`.
+  - The words `ABC` and `123` leave the round before the cap. The sentence `OK. OK!` (words `OK.`, `OK!`) leaves it.
+  - Sentence `Say OK. now` (words `Say`, `OK.`, `now`): the last letter `y` returns `letterEntered`,
+    `wordCompleted`, `tileTrayShown`. `wordCompleted.tokenIndex` is 0 and `tileTrayShown.tokenIndex` is 2.
+    After `n o w` the item has `attempts` 2, `correctFirstTry` true.
+  - Sentence `Be OK.` (a trailing auto token): the letter `e` solves the item in that one command, with
+    `attempts` 1. Sentence `OK. Be` (a leading auto token): `start` gives `tileTrayShown.tokenIndex` 1,
+    and `e` solves the item with `attempts` 1.
+  - The word `don't` solves with 4 letters in 1 attempt. The word `comes near` solves with 9 letters in 1 attempt.
+  - The all-untypable input (four words `ABC`, `DEF`, `GHI`, `JKL`) gives `phase` `victory`, `current`
+    null, and no item at once. An input with no word and no sentence behaves the same. `resultsOf` on
+    it gives no evidence item, `correctAnswers` 0, `totalAttempts` 0, `accuracy` 0, `xp` 0, `score` 0,
+    and `outcome` `victory`. The evidence parses with `storyGameEvidenceSchema`.
+  - Fails when: M18, M19, M20, a leading or trailing auto token hangs or emits an empty tray.
+- **TD-R11 Victory, score, and the worked example.** Rules: FR-1, FR-10, D2. Table: T12 (victory).
+  - FIXTURE typed right: the last command ends with `victory`. `phase` is `victory`, `current` is null,
+    every item is solved, `score` is 75, and `recordsOf` holds 5 records, each with `cueKind` `fallback`.
+  - The worked example (words `brave`, `puppy`, sentence `Pip is brave.`): `brave` right; `puppy` with
+    one wrong letter (the enemy distance is 5), then right; the sentence right.
+    `resultsOf(state, { id: 'saved', level: 'A0' }, 7, 1234.6)` gives these values:
+    - Evidence items: `w-brave` (`word`, attempts 1, first try true, solved true), `w-puppy` (`word`,
+      2, false, true), `s-pip` (`sentence`, 3, true, true). Each item holds exactly the keys `itemId`,
+      `itemKind`, `label`, `attempts`, `correctFirstTry`, `solved`. The labels are `brave`, `puppy`,
+      `Pip is brave.`.
+    - `practice` is `["puppy"]`. `durationMs` is 1235. `gameId` is `typing-duel`. `inputId` is `saved`.
+      `level` is `A0`. `seed` is 7.
+    - `results` is `{ accuracy: 0.5, xp: 1, score: 40, correctAnswers: 3, totalAttempts: 6 }`.
+      `outcome` is `victory`. `classBossDamage(results)` is 6. `starsOf(evidence)` is 1.
+    - After the run: `courage` 5 and `streak` 1.
+  - `storyGameEvidenceSchema.parse(evidence)` equals `evidence`. A `durationMs` of -5 gives 0.
+  - Fails when: M15, M45, M46, M47.
+- **TD-R12 Rejected commands and exports.** Rules: FR-3, I-11, D4, the event-order list.
+  Table: T02, T03, T04, T05, T06, T08, T25, T27, T28, T29, T30, T32.
+  - R12a, before `start`: `letter` (`b`), `tile` (`t-0`), `backspace`, `setMode` (`touch`, then
+    `keyboard`) each return exactly one event, `rejected`. `rejected.command` equals the command
+    `type`. `snapshot()` equals the snapshot taken before each call. `started` stays false.
+  - R12b: `start` returns `itemShown`, `tileTrayShown`. A second `start` returns exactly `rejected`
+    with `command` `start`, and `snapshot()` does not change.
+  - R12c, after the victory of a one-item input: `start`, `letter`, `tile`, `backspace`, `setMode`
+    each return exactly one `rejected` event, and `snapshot()` does not change.
+  - R12d, the empty round: the first `start` returns exactly one `rejected` event.
+  - R12e, exports: `TYPING_DUEL_EVENT_TYPES` equals `itemShown`, `tileTrayShown`, `letterEntered`,
+    `letterRemoved`, `wordCompleted`, `attemptFailed`, `setback`, `enemyReset`, `rest`, `itemSolved`,
+    `comboFired`, `enemyDefeated`, `modeChanged`, `rejected`, `victory`, in that order
+    (`event_types=15`). `ENEMY_KINDS` equals `skeleton`, `goblin-warrior`, `slime`. The core index
+    holds these 21 value exports: `itemsOf`, `isTypableText`, `enemyKindOf`, `DISTRACTOR_COUNT`,
+    `TILE_ROW_MAX`, `classifyKey`, `expectedLettersOf`, `makeLetterTray`, `trayRows`, `modeAfterKey`,
+    `wrongLetterFor`, `TUNING`, `createTypingDuel`, `TYPING_DUEL_GAME_ID`, `evidenceItemsOf`,
+    `evidenceOf`, `scoreOf`, `resultsOf`, `recordsOf`, `ENEMY_KINDS`, `TYPING_DUEL_EVENT_TYPES`.
+  - Fails when: M20, M21, M22, M23, M48, or an export is missing.
+
+### `input.test.ts`
+
+- **TD-I01 Letter class.** Rules: I-5, I-6, I-17.
+  - Each of the 52 keys `a` to `z` and `A` to `Z` gives `{ kind: 'letter', letter: <lowercase> }`
+    (`cases.length` is 52).
+  - `{ key: 'a', code: 'KeyZ' }` gives letter `a`. A Thai letter (U+0E01) with `code: 'KeyA'` gives `nonLatin`.
+  - Fails when: M27, or an uppercase key keeps its case.
+- **TD-I02 Backspace, space, and long keys.** Rules: I-7, I-8.
+  - `Backspace` gives `{ kind: 'backspace' }`. The keys `' '`, `Shift`, `Enter`, `Tab`, `Escape`,
+    `ArrowLeft`, `Dead`, `Unidentified`, and `Process` give `{ kind: 'ignore' }`.
+  - Fails when: M25, or a space gives `nonLatin`.
+- **TD-I03 Non-Latin class.** Rules: I-9. Table: T07, T22, T31 (class part).
+  - These keys give `{ kind: 'nonLatin' }`. Plain keys: the Thai letter U+0E01, the Thai digit U+0E51,
+    the digit `5`, the keys `.`, `!`, `'`, and `-`, and the accented letter U+00E9.
+  - Four look-alikes of ASCII letters also give `nonLatin`: the Kelvin sign U+212A, the dotted capital I
+    U+0130, the long s U+017F, and the full-width A U+FF21. A guard asserts 12 cases in total.
+    The test writes each key as a `\u` escape.
+  - Fails when: M24, or a digit gives `letter`.
+- **TD-I04 Ignored flags.** Rules: I-2, I-3, I-4.
+  - The flags are `repeat`, `isComposing`, `ctrlKey`, `metaKey`, `altKey`, and `targetEditable`. Set
+    one flag to true at a time. The keys `a`, `Backspace`, and a Thai letter (U+0E01) then give
+    `{ kind: 'ignore' }` (18 cases).
+  - The same keys with each flag false give their normal class.
+  - Fails when: M26, or the classifier ignores every key.
+- **TD-I05 Expected letters and the wrong letter.** Rules: I-10, I-17.
+  - `expectedLettersOf` gives: `Pip` is `i p`; `don't` is `d o n t`; `comes near` is `c o m e s n e a r`
+    (9 letters); `brave.` is `b r a v e`; `Monday` is `o n d a y`; `ABC`, `123`, and an empty string are empty.
+  - For each of the 26 letters `x`, `wrongLetterFor(x)` is not `x`, and `classifyKey` gives a `letter`
+    class for it. `wrongLetterFor('z')` is `q`. `wrongLetterFor('a')` is `z`.
+  - Fails when: M28, or `wrongLetterFor('z')` gives `z`.
+- **TD-I06 Tray draw and the F22 edge.** Rules: FR-7, I-12, F22, Constants. Table: T01, T11 (tray part).
+  - For each of the 4 fixture words and seeds 1 to 20 (`cases.length` is 80), `makeLetterTray`
+    returns the expected letters plus `DISTRACTOR_COUNT` tiles. The ids are `t-0`, `t-1`, and so on,
+    in tray order. Every letter is lowercase `a` to `z`. Every tile is unused. The distractors are
+    distinct and outside the expected letter set. The same seed gives deep-equal trays.
+  - F22: expected letters made of the first 23, 24, 25, and 26 alphabet letters give 3, 2, 1, and 0
+    distractors (`min(DISTRACTOR_COUNT, 26 - distinct)`). With 24 distinct letters the distractors
+    are exactly `y` and `z`. No call throws and no distractor is in the expected set.
+  - Fails when: M29, M30, M31.
+- **TD-I07 Repeated letters.** Rules: FR-7, I-12 (the `puppy` example).
+  - The tray of `p u p p y` holds exactly three `p` tiles, one `u` tile, and one `y` tile, plus 3
+    distractors. The tile ids are unique. No distractor is `p`, `u`, or `y`. The `current.tray` of a
+    sim whose first word is `puppy` agrees.
+  - Fails when: M32.
+- **TD-I08 Wrong tile and tile completion.** Rules: FR-7, I-11, I-12. Table: T14 to T18. Touch mode.
+  - (a) A tap on a distractor tile returns exactly `attemptFailed`, `tileTrayShown`. `entered` is the
+    tile letter, `expected` is the next expected letter, `attempts` is 1, `enemyDistance` is 5. Every
+    tile is unused again, in the same order.
+  - (b) A tap on an unused tile with a letter of the word at another place gives the same events as
+    (a). Example: the tile `r` when `brave` expects `b`.
+  - (c) A right tap on `puppy`: tapping the second `p` tile in tray order returns `letterEntered` with
+    that `tileId`. Only that tile is used.
+  - (d) A tap that completes a sentence word returns exactly `letterEntered` (with the tile id),
+    `wordCompleted`, `tileTrayShown`.
+  - (e) A tap that completes an item returns exactly `letterEntered`, `wordCompleted`, `itemSolved`,
+    `enemyDefeated`, `itemShown`, `tileTrayShown`. In the third first-try item, `comboFired` sits
+    between `itemSolved` and `enemyDefeated`. In the last item, the list ends with `victory`.
+  - (f) At distance 1, a wrong tile returns `attemptFailed`, `setback`, `enemyReset`, `tileTrayShown`.
+    At distance 1 and courage 1, it returns `attemptFailed`, `setback`, `enemyReset`, `rest`,
+    `tileTrayShown`, with `rest.courage` 3.
+  - Fails when: M38, M39, M51, M52.
+- **TD-I09 Used and unknown tiles.** Rules: I-11, I-12. Table: T19.
+  - Tap the right tile for `b`. Tap the same tile id again: exactly one `rejected` event, with `command`
+    `tile`, no attempt change, and `snapshot()` unchanged.
+  - These ids are unknown: `t-99`, an empty string, `T-0`, `t-0 ` (a trailing space), `toString`,
+    `__proto__`, and `constructor` (7 cases). Each one gives exactly one `rejected` event and leaves
+    `snapshot()` unchanged.
+  - Fails when: M33, M34, or an unknown id throws.
+- **TD-I10 Backspace.** Rules: FR-6, I-15. Table: T20, T21.
+  - Type `b`, `r`. `backspace` returns exactly `letterRemoved` with `prefix` `b`, and the used tile
+    count is 1. A second `backspace` gives `prefix` empty. A third returns exactly `rejected`, with
+    no attempt and `snapshot()` unchanged.
+  - Tile order (touch mode, `puppy`): tap the first `p` tile in tray order, type `u` by keyboard, tap
+    the third `p` tile. `backspace` frees the first `p` tile (the first used `p` in tray order). It
+    does not free the third `p` tile, the last one consumed.
+  - After a wrong attempt, `backspace` is rejected. After a sentence word completes, `backspace` on the
+    new empty prefix is rejected and does not reopen the finished word.
+  - Fails when: M35, M36.
+- **TD-I11 Mode switch mid-word.** Rules: FR-9, I-14. Table: T23, T24, and the class part of T07, T22, T31.
+  - Touch-mode sim, `puppy`: tap one `p` tile. `setMode` `keyboard` returns exactly `modeChanged` with
+    `mode` `keyboard`. The `prefix`, `attempts`, and tile used flags are unchanged. A keyboard `u` is
+    right and consumes the first unused `u` tile. `setMode` `touch` returns `modeChanged`. Taps finish the word.
+  - `setMode` to the current mode returns exactly one `rejected` event, and `snapshot()` is unchanged.
+  - `modeAfterKey` for the modes `keyboard` and `touch` and the classes `letter`, `backspace`,
+    `nonLatin`, and `ignore` (8 cases): `letter` and `backspace` give `keyboard`. `nonLatin` and
+    `ignore` keep the mode.
+  - Records: item 1 starts in `keyboard`. A `setMode` to `touch` inside item 1 leaves its record
+    unchanged. Item 2 starts in `touch` and its record says `touch`. Every record has `cueKind` `fallback`.
+  - Fails when: M37, a `nonLatin` class switches the mode, or the record of an open item changes.
+- **TD-I12 Tray rows.** Rules: FR-7, I-13.
+  - `trayRows` gives 0 for 0; 1 for 1; 1 for 8; 2 for 9; 2 for 15; 2 for 16; 3 for 17.
+    `TILE_ROW_MAX` is 8 and `DISTRACTOR_COUNT` is 3.
+  - Fails when: M42, or a constant differs.
+
+### `replay.test.ts`
+
+- **TD-P01 Replay equality.** Rules: D4, FR-3.
+  - The script has two parts. A fixed part forces every event type. It holds right and wrong letters,
+    right and wrong tiles, `backspace`, `setMode` in both directions, and a same-mode `setMode`. It also
+    holds a repeated `start`, a used tile, a combo, a rest, and a victory.
+  - A seeded chaos part (`createRng(99)`) follows the fixed part. Ticks run between commands.
+  - Two independent runs of seed 1234 give deep-equal event lists and deep-equal snapshots.
+  - `createRecorder(seed, sim)` records the run. `rec.replay((s) => createTypingDuel(input, { seed: s, mode }))`
+    equals `rec.snapshot()`.
+  - The run emits all 15 event types (`event_types_seen=15`). `expectInvariants` runs after each command.
+  - `snapshot()` is a deep copy: it is not `sim.state`, it equals it, and a write into it leaves the state unchanged.
+  - Fails when: M41, M54, or the run misses an event type.
+- **TD-P02 Seed effect on trays.** Rules: FR-7, D4.
+  - Seeds 7 and 8 on FIXTURE give deep-equal `state.items`. Typing the first three items right, the
+    concatenated tile-letter sequences of their trays differ between the two seeds. The same seed
+    twice gives equal sequences.
+  - Fails when: M40, or the round order depends on the seed.
+- **TD-P03 No time pressure.** Rules: FR-3, D4. Table: T09, T26, T33.
+  - Three legs, each with 100 `tick()` calls: before `start`; in a word with non-default values
+    (after 6 wrong letters and 1 more, then `b`, `r`: `courage` 4, `enemyDistance` 5, `prefix` `br`,
+    `attempts` 7); and after the victory.
+  - Each tick returns `[]`. `snapshot()` equals the snapshot taken before the ticks.
+  - Fails when: M12, M13.
+
+### `bot.test.ts`
+
+- **TD-B01 Bot keyboard run.** Rules: FR-1, FR-10, the `qc/bot.ts` section.
+  - Inputs: FIXTURE, the 18-item input of TD-R09, and an input with the auto-token sentences of
+    TD-R10. Seeds: 1, 2, 3. `playBotToEnd` reaches `victory`.
+  - No `rejected` event and no `attemptFailed` event appear. Exactly one `victory` appears. The
+    `itemSolved` count equals the item count. The `comboFired` count equals `floor(items / 3)`.
+    Every item is solved, first try, with `attempts` equal to its typable token count.
+  - The evidence parses with the strict schema. `results.correctAnswers` equals the item count.
+    `results.score` is 15 times the item count. `expectInvariants` runs after each step.
+  - FIXTURE literals: `correctAnswers` 5, `totalAttempts` 7, `score` 75, `xp` 3, `starsOf` 3,
+    `classBossDamage` 10, `practice` empty.
+  - Fails when: the bot picks a wrong letter, a count differs, or the run does not end in 2000 steps.
+- **TD-B02 Bot touch run.** Rules: FR-7, FR-9, I-11, the `qc/bot.ts` section. Table: T16.
+  - (a) Created with `options.mode` `touch`, FIXTURE, one seed: after `start`, every bot command is a
+    `tile` command. The whole event list deep-equals the event list of the keyboard run of the same
+    seed. Both runs consume the first unused tile with the next letter. The last command returns
+    `letterEntered` (with a tile id), `wordCompleted`, `itemSolved`, `enemyDefeated`, `victory`.
+  - (b) Created in keyboard mode: `setMode` `touch` before `start` returns exactly `rejected`, and
+    `mode` stays `keyboard`. After `start`, `setMode` `touch` returns `modeChanged`. From then on every
+    bot command is a `tile` command, and the run ends in `victory` with no `rejected` event.
+  - Fails when: M23, M43, M53.
+- **TD-B03 Bot ends.** Rules: the `qc/bot.ts` section.
+  - `nextCommand` of the initial state is `{ type: 'start' }`. After `start` it returns a `letter`
+    command in keyboard mode and a `tile` command in touch mode.
+  - With prefix `br` it returns the letter `a`. After a wrong attempt (prefix cleared) it returns the
+    first letter of the word again.
+  - `nextCommand(structuredClone(state))` equals `nextCommand(state)`. The state is unchanged after the call.
+  - After `victory` it returns `null`. For the empty round it returns `null`, not `start`.
+  - Fails when: M44, or the bot reads anything except the state.
+
+## 21. Pinned defaults for spec-silent points
+
+The spec leaves these points open. Red pins the default in the column. The orchestrator can reverse a
+default. A reversal changes this table and the named rows in one commit.
+
+| Id | Silent point | Pinned default | Rows |
+| --- | --- | --- | --- |
+| S1 | `attemptFailed.courage` | The courage before the setback of the same command | R03, R06, R07 |
+| S2 | `attemptFailed.enemyDistance` | The distance after the step of this attempt; 0 on a reaching attempt | R03, R06 |
+| S3 | `attempts` in `attemptFailed`, `wordCompleted`, `itemSolved` | The item attempts after this word attempt | R03, R04, R02 |
+| S4 | `wordCompleted.enemyDistance` | The distance after the step back; for the last word, the distance at the solve | R04, R05 |
+| S5 | `itemSolved.score`, `itemSolved.streak` | The run score and the streak after the solve; the streak between a wrong attempt and the solve is not asserted | R02, R08, R11 |
+| S6 | `itemShown.tokenCount` | `tokens.length`: every token, typable or not | R01, R04, R10 |
+| S7 | `tileTrayShown.tokenIndex` after an auto token | The index of the next typable token | R10 |
+| S8 | `recordsOf(state)` before `start` | Not asserted. After `start`, one record | R01 |
+| S9 | `evidenceItemsOf` for a run that did not finish | Not asserted. The spec holds two statements: an `attempts > 0` filter, and "an item in progress at an early end holds no evidence item yet". Stage 1 completes only at the victory | R11 |
+| S10 | A command payload outside the contract | Not pinned. Section 27 holds an invariant only | none |
+| S11 | `letterEntered.tileId` of a keyboard letter | The first unused tile with that letter, never null. The tray holds one tile per expected letter, so a right letter always finds one. If Red finds a sequence that gives null, Red reports a spec question and asserts nothing | R02, B02 |
+
+## 22. Green tasks and exit
+
+The Green tasks follow `plan.md`. Green writes production code under `src/games/typing-duel/` only.
+
+| Task | Paths | Gate |
+| --- | --- | --- |
+| Green 1 (core) | `core/types.ts`, `content.ts`, `input.ts`, `sim.ts`, `evidence.ts`, `index.ts` | `GREEN_CORE_COMMAND` exits 0 with `Test Files  3 passed (3)`. The full `GREEN_TEST_COMMAND` fails on `TD-B01`, `TD-B02`, and `TD-B03` only (section 24). |
+| Green 2 (bot) | `qc/bot.ts` | `GREEN_TEST_COMMAND` exits 0 with `Test Files  4 passed (4)`. The typecheck rule below holds. |
+
+Rules for both tasks:
+
+- Green changes no file under `tests/games/typing-duel/`. The orchestrator records `red_freeze_sha`
+  (the HEAD after the Red review passes) before Green task 1. The check is
+  `git diff --name-only <red_freeze_sha>..HEAD -- tests/games/typing-duel`. It prints nothing.
+- A Red row that Green cannot satisfy is a Red defect. Green stops and reports the row id to the
+  orchestrator. A Red-role round edits the test. Green never edits it.
+- The `Tests` line at the Green 2 exit has the same N as the `Tests` line of the Red log. No row is
+  deleted, skipped, or marked todo (A4).
+- Green reads the constants from `TUNING`, `DISTRACTOR_COUNT`, and `TILE_ROW_MAX`. It copies no
+  constant into a second place.
+
+### Typecheck rule
+
+`tsc --noEmit` is not a project gate while TD-35 is open. Phase 2 uses this rule instead:
+
+1. The orchestrator runs `TYPECHECK_COMMAND` once at the phase base (section 29) and saves the log as
+   `$TSC_BASE`. It records `tsc_errors=N` for the log.
+2. After Green task 2, the orchestrator runs `TYPECHECK_COMMAND` again and saves `$TSC_LOG`.
+3. The two checks below must pass. The second check compares each error by file and error code. It
+   ignores line numbers and messages. A second error of the same code in a file counts as new.
+
+```bash
+norm() { grep -E 'error TS[0-9]+' "$1" | sed -E 's/^([^(]+)\([0-9]+,[0-9]+\): error (TS[0-9]+):.*/\1 \2/' | sort; }
+grep -E '^(src|tests)/games/typing-duel/.*error TS' "$TSC_LOG" | wc -l | sed 's/^/owned_ts_errors=/'
+comm -13 <(norm "$TSC_BASE") <(norm "$TSC_LOG") | sed 's/^/NEW_ERROR: /'
+```
+
+Expected output: `owned_ts_errors=0` and no `NEW_ERROR` line. The role tested both checks on 2026-12-08 with
+fake logs: they report an extra error in a known file, an error in a new file, and an owned-file error.
+A moved line number reports nothing. During Red, `owned_ts_errors` is above 0 (TS2307 for the missing
+modules). That state is intended and is not a gate.
+
+Falsifier: any owned file with an error, or any `NEW_ERROR` line. The Red tests must also compile
+under `strict`, `noUncheckedIndexedAccess`, and `exactOptionalPropertyTypes`. If a Red test file holds
+a type error that only a test edit can fix, Green reports it, and a Red-role round fixes it.
+
+## 23. Architecture guardrails and changed-contract risks
+
+Scans for Green exit. Each scan reports candidates. A reviewer confirms each hit. The patterns use
+word boundaries and exact module names, not bare English words (A7).
+
+```bash
+grep -nE "\b(window|document|navigator|localStorage|sessionStorage|performance|setTimeout|setInterval|requestAnimationFrame)\b|Date\.now|new Date|Math\.random|from '(three|phaser)|shared/battle|/view/|/view2d/" \
+  src/games/typing-duel/core/*.ts src/games/typing-duel/qc/bot.ts
+grep -E "from '" src/games/typing-duel/core/input.ts | grep -vE "from '(\./types\.js|\.\./\.\./\.\./apk3d/sim/(index|rng)\.js)'"
+grep -nP "^import (?!type)[^;]*apk3d/sim" src/games/typing-duel/core/input.ts
+git log --grep='game_typing_duel_20261009' --name-only --pretty=format: <phase_base_sha>..HEAD | sort -u \
+  | grep -vE '^$|^(src/games/typing-duel/(core/[^/]+\.ts|qc/bot\.ts)|tests/games/typing-duel/[^/]+\.ts|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
+  | wc -l | sed 's/^/outside_paths=/'
+```
+
+Expected output: no line from the first three commands, and `outside_paths=0`. The first scan guards
+the pure core and replay (no DOM, no clock, no random source, no renderer, no shared stage). The
+second and third scans guard `core/input.ts` (only the `Rng` type from the sim, and `./types.js`).
+The fourth scan guards the Phase 2 path set. A line there means that a Typing Duel commit touched a
+kit file, a registry file, a Magic Defense file, or a Phase 3 path.
+
+| Changed-contract risk | Defense |
+| --- | --- |
+| The evidence schema is strict: an extra key or `attempts` 0 fails the parse. | TD-R11 parses the worked example. TD-R10 parses the empty round. |
+| `countResponses` counts solved items against word attempts. A perfect FIXTURE run has accuracy below 1. | TD-B01 pins `correctAnswers` 5 and `totalAttempts` 7. |
+| Phase 3 and `scripts/apk3d-shot.ts` consume the command and event names. A later rename breaks them. | TD-R12e pins the 15 event names and their order. The Red rows pin each event order. |
+| A replay needs only the seed and the commands. | TD-P01 replays through `createRecorder`. TD-P03 pins the idle tick. |
+| A state that has no `typing-duel` view must not break the neighbors that scan `src/games`. | `NEIGHBOR_COMMAND` at closeout (section 24). |
+| The generated route report changes when the game folder appears. | `./measure/generate.sh` at closeout (section 24, A10). |
+
+## 24. Aggregate suite and intentionally red state
+
+- Phase 2 runs no full suite. The full suite runs once, in Phase 4, through heavy-run (section 7).
+- Intended red states, and no others:
+  1. After the Red task: all 30 row ids fail.
+  2. After Green task 1: `TD-B01`, `TD-B02`, and `TD-B03` fail with `TD-MODULE-MISSING` for `qc/bot.ts`.
+  Any other red row after Green task 1 is a Green defect.
+- No pre-existing red test is known in the targeted folder. The type errors of TD-35 are not a Phase 2 gate.
+- Neighbor tests that read `src/games`: `tests/apk3d/audio-wiring.test.ts` (line 44),
+  `tests/apk3d/audio-wiring.adversarial.test.ts` (line 20), and `tests/apk3d/hero-2d-roster.test.ts`
+  (line 293). By reading, each one skips a game folder that has no `view2d/game.ts`. No run proves it
+  yet. `NEIGHBOR_COMMAND` at the Phase 2 closeout proves it. A failure that names a file outside the
+  owned paths goes to the orchestrator as a finding. Green does not edit those tests.
+- Generated facts (A10): after Green creates `src/games/typing-duel/`, `./measure/generate.sh`
+  changes `measure/generated/routes.md`. The closeout order is fixed:
+  1. `./measure/generate.sh`
+  2. `node measure/tools/generate.mjs --check` (exit 0)
+  3. `./measure/doctor.sh --structural-only` (exit 0)
+  The routes line for the game must read as not registered. The scan is
+  `grep -n 'typing-duel' measure/generated/routes.md`. A line that says "registered by the host" is a
+  false claim (A6). The registry entry belongs to Phase 3.
+
+## 25. Artifact tests versus live behavior tests
+
+- Phase 2 rows are live behavior tests. They run the real sim, the real input module, the recorder
+  replay, and the bot on Node. No mock, no DOM, no network, no clock, and no file write exist in Phase 2.
+- TD-R12e is the one artifact-like row. It checks exports and the event vocabulary. It does not prove
+  behavior.
+- The scans of section 23 are artifact checks. They find candidates and prove no behavior.
+- Fixtures: `FIXTURE`, the generated word and sentence lists, and the seeds 1, 2, 3, 7, 8, 99, 1234.
+  Live proof of behavior in a browser belongs to Phase 3 and Phase 4.
+
+## 26. Risk and review applicability for Phase 2
+
+Phase 2 risk is `high`. The core sets attempts, accuracy, XP, and class boss damage. A wrong attempt
+rule changes student scores. Phase 3 stays `high` and Phase 4 stays `medium` (section 10).
+
+| Review | Applies | Scope |
+| --- | --- | --- |
+| Security review | Yes | The input boundary: hostile key strings, tile ids, and command payloads (section 27). Loop termination for sentences with auto tokens. No network, storage, secret, or parser exists. |
+| UX and API review | Yes, API only | The 5 commands, the 15 events, the 21 value exports, the event order, and the names that Phase 3 consumes. No UI exists. |
+| Adversarial testing | Yes | The mutation table and the hostile inputs of section 27. Every mutation names a row that must fail. |
+| Browser review | No | Phase 2 has no DOM and no view. |
+
+Red review check: for each mutation id of section 27, the named row holds an assertion that fails
+under that mutation. A mutation without a failing row is a Red gap.
+
+## 27. Adversarial candidates
+
+### Mutation table (candidate Green defects)
+
+| Id | Mutation | Row that fails |
+| --- | --- | --- |
+| M01 | A wrong letter keeps the prefix. | R03 |
+| M02 | A wrong first letter with an empty prefix counts no attempt. | R03 |
+| M03 | A right partial letter counts an attempt. | R02, R05 |
+| M04 | `correctFirstTry` reads the last attempt, not `wrongAttempts` at the solve. | R04, R05 |
+| M05 | A right sentence word resets the enemy to the start place. | R04 |
+| M06 | A right word at the start place moves the enemy beyond it. | R04, `expectInvariants` |
+| M07 | The last word of a sentence steps the enemy back before the defeat. | R04 |
+| M08 | A setback leaves the enemy at distance 0. | R06 |
+| M09 | A setback closes or removes the item. | R06 |
+| M10 | A rest returns the courage to a value other than 3. | R07 |
+| M11 | The state shows courage 0 after the fifth setback. | R07 |
+| M12 | `tick()` changes the enemy, the courage, or the prefix. | P03 |
+| M13 | `tick()` returns an event. | P03 |
+| M14 | The combo fires at the wrong streak, or a wrong item keeps the streak. | R08 |
+| M15 | The combo changes the score. | R08, R11 |
+| M16 | The caps apply before the untypable filter. | R09 |
+| M17 | Sentences come before words. | R01, R09 |
+| M18 | An untypable sentence token counts an attempt. | R10 |
+| M19 | An untypable word stays in the round. | R10 |
+| M20 | The empty round starts in `playing`. | R10, R12 |
+| M21 | A command after the victory returns `[]`. | R12 |
+| M22 | A repeated `start` emits events or changes state. | R12 |
+| M23 | `setMode` before `start` succeeds. | R12, B02 |
+| M24 | `classifyKey` lowercases first, so the Kelvin sign gives `k`. | I03 |
+| M25 | `Backspace` is classified after the length rules. | I02 |
+| M26 | `classifyKey` skips one flag. | I04 |
+| M27 | `classifyKey` reads `code`. | I01 |
+| M28 | `expectedLettersOf` keeps capitals or digits. | I05 |
+| M29 | A distractor comes from the word letter set. | I06 |
+| M30 | The distractors repeat. | I06 |
+| M31 | 24 or more distinct letters throw, or draw an in-set letter (F22). | I06 |
+| M32 | The tray holds one tile per distinct letter. | I07 |
+| M33 | A tap on a used tile counts an attempt. | I09 |
+| M34 | The tile lookup uses an object key and accepts `__proto__`. | I09 |
+| M35 | `backspace` frees the last consumed tile, not the first used tile in tray order. | I10 |
+| M36 | `backspace` on an empty prefix counts an attempt or reopens the earlier word. | I10 |
+| M37 | `setMode` clears the prefix or the used tile flags. | I11 |
+| M38 | A failed attempt reshuffles the tray. | R03, I08 |
+| M39 | A right tile tap consumes another tile than the tapped tile. | I08 |
+| M40 | The seed does not reach the trays. | P02 |
+| M41 | The core reads `Math.random` or the clock. | P01 |
+| M42 | `trayRows(8)` gives 2. | I12 |
+| M43 | The bot taps a used tile or a distractor. | B02 |
+| M44 | The bot returns `start` after the victory or for the empty round. | B03 |
+| M45 | The evidence holds `cueKind` or `mode`. | R11 |
+| M46 | The evidence counts letters, not word attempts. | R11 |
+| M47 | The evidence order differs from the round order, or holds a zero-attempt item. | R11 |
+| M48 | An event name is missing or out of order in `TYPING_DUEL_EVENT_TYPES`. | R12 |
+| M49 | `comboFired` comes after `enemyDefeated`, or is missing at the last item. | R08 |
+| M50 | The enemy kind or id uses a wrong cycle, for example `e-skeleton-0`. | R02 |
+| M51 | A tap that completes a word emits no `tileTrayShown` or no `wordCompleted`. | I08 |
+| M52 | A wrong tile at distance 1 emits no `setback` or no `enemyReset`. | I08 |
+| M53 | A touch bot run and a keyboard bot run give different events. | B02 |
+| M54 | `snapshot()` shares objects with the state. | P01 |
+
+### Hostile inputs (not Red rows)
+
+The adversarial role runs these against Green. Every case must keep four invariants:
+
+- No call throws. An invalid seed may throw one documented error.
+- Every returned event type is in `TYPING_DUEL_EVENT_TYPES`.
+- `expectInvariants` holds after each command.
+- The run still completes with right letters.
+
+- Keys: an empty string, U+0000, and a non-string `key`. Also the astral key U+1F600 (length 2, one
+  code point), `a` followed by U+0301 (length 2), and a key of 1 MB.
+- Commands: `letter` with U+0E01, `A`, `ab`, an empty string, or `undefined`; `tile` with a number, `null`,
+  `undefined`, or an object; `setMode` with `gamepad`; an unknown command type; `undefined`; `null`.
+- Options: seed `NaN`, `-1`, `1.5`, `2 ** 32 + 5`, `Infinity`; mode `gamepad`.
+- Sizes: a token of 100 000 letters, a sentence of 1 000 tokens, 10 words of 10 000 letters each.
+  Large cases run with a test-owned wall clock bound, because a test timeout cannot stop synchronous
+  CPU work (lesson of 2026-10-27).
+
+Spec questions for the orchestrator. The default is to leave each one open:
+
+- An out-of-contract `letter` payload: a wrong attempt, or a rejection? The invariant above holds for both.
+- An astral key: `ignore` or `nonLatin`? An empty key: `ignore`?
+
+## 28. Anti-pattern coverage for Phase 2
+
+| Id | Defense | Falsifier |
+| --- | --- | --- |
+| A2 | Not applicable. The track publishes no case study and flips no consent state. | A publish step appears. |
+| A3 | Records use labeled values: `failing_row_ids=`, `table_data_rows=`, `owned_ts_errors=`, `outside_paths=`, `Test Files`, `Tests`. Rows assert exact integers with a message. No check matches a bare digit. | A record or a check passes on a bare digit or a date. |
+| A4 | The Red run must show 30 failing ids and no `passed` row. Loop rows assert that the loop ran (`cases.length`). Rejection rows assert one `rejected` event and an unchanged snapshot, so an empty list does not pass. TD-P03 uses non-default state, so "unchanged" is meaningful. TD-P01 must emit all 15 event types. | A row passes in Red. A loop of zero cases passes. A no-op sim passes TD-R12 or TD-P03. |
+| A5 | The plan quotes each command, exit code, and labeled count. No "all tests pass" line stands without the quoted `Tests N passed (N)` output. | A plan claim disagrees with the quoted output. |
+| A6 | No Phase 2 line says the game is playable, registered, or shipped. `measure/generated/routes.md` must say "not registered". | A line claims a registry entry or a playable game. |
+| A7 | The scans use identifier patterns with word boundaries and exact module names. They drop no line by a bare English word. | A real `window` or `Math.random` use hides behind a filter. |
+| A9 | No Phase 2 test reads a `measure/tracks/` or `measure/archive/` path. | A test path exists only under `measure/archive/`. |
+| A10 | `./measure/generate.sh` runs before `PROJECT_CHECKS` and `PROJECT_LINT` at closeout. | `node measure/tools/generate.mjs --check` exits non-zero. |
+| A11 | TD-R12e pins the 15 event names and the 21 exports. At closeout, the doc scan below prints nothing. | A `DOC_MISSING` line, or an export that the spec names and the code lacks. |
+
+Doc scan for A11 (run at closeout; each event name must appear in the design document):
+
+```bash
+for e in itemShown tileTrayShown letterEntered letterRemoved wordCompleted attemptFailed setback enemyReset rest \
+  itemSolved comboFired enemyDefeated modeChanged rejected victory; do
+  grep -q "$e" docs/game-typing-duel.md || echo "DOC_MISSING: $e"
+done
+```
+
+Local class L1 (not an A-number; this repository has no `measure/anti-patterns.md`): a Red run that
+fails by a collection crash proves no row. Section 18 and the `comm` check of section 17 defend
+against it. The orchestrator can promote it to the catalog.
+
+## 29. Phase base capture and evidence per task
+
+The orchestrator captures the immutable `phase_base_sha` at one point: right after the commit that
+adds Part B lands, and before the Red role starts. That commit changes `test-strategy.md`. The value is
+`git log -1 --format=%H -- measure/tracks/game_typing_duel_20261009/test-strategy.md`. It must equal the
+SHA in the `commits` list of `measure/runs/game_typing_duel_20261009/strategy-p2-3ae72117.log`. A later
+docs-only commit of that log does not move the base, because the value comes from the path of this file.
+This file names no Phase 2 base SHA, because a SHA written here would predate its own commit. Right
+after the capture, the orchestrator runs `TYPECHECK_COMMAND` once and records the baseline of section 22.
+The orchestrator also records `red_freeze_sha` before Green task 1 (section 22).
+
+| Task | Evidence in `plan.md` |
+| --- | --- |
+| Red | The `RED_TEST_COMMAND` text, its exit code, the labeled lines `Test Files`, `Tests`, `failing_row_ids=30`, and `module_missing_lines=`, the five file paths, the commit SHA, and the `table_data_rows=33` line. |
+| Green 1 | The `GREEN_CORE_COMMAND` exit code and labeled counts, the `GREEN_TEST_COMMAND` failing ids (`TD-B01`, `TD-B02`, `TD-B03`), the six file paths, the commit SHA, and the scan output of section 23. |
+| Green 2 | The `GREEN_TEST_COMMAND` exit code and `Tests N passed (N)` with N equal to the Red N, `owned_ts_errors=0`, no `NEW_ERROR` line, the test-freeze check, `outside_paths=0`, and the commit SHA. |
+
+A task line without one of these results stays not done.
+
+## 30. Exit condition for Phase 2
+
+Phase 2 ends when all of these hold:
+
+- The three task lines are `[x]` with the evidence of section 29.
+- The Red log shows 30 failing ids and no collection error. The Green 2 log shows `Tests N passed (N)`.
+- The scans of section 23 are clean, and `outside_paths=0`.
+- The typecheck rule of section 22 passes.
+- `NEIGHBOR_COMMAND` exits 0.
+- `./measure/generate.sh`, then `PROJECT_CHECKS` and `PROJECT_LINT`, exit 0.
+- No line claims that the game is playable or registered.
+
+Carry to the Phase 3 strategy (items that no spec row covers today):
+
+- G1: both views show the switch hint for a `nonLatin` key and dispatch nothing (T07, T22, T31). No
+  TD-D or TD-V row covers it.
+- G2: the views dispatch `setMode` first, then the letter or Backspace command (I-14). No row covers it.
+- G3: the views remove the window `keydown` listener on destroy (I-1). No row covers it.
+- G4: the empty round has rows TD-D04 and TD-V04 (review-c F6). The Phase 3 plan holds the task line.
+  Phase 2 pins the core side in TD-R10 and TD-R12d.
