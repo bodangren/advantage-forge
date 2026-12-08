@@ -45,18 +45,10 @@ export interface TypingDuelOptions {
 
 export type TypingDuelSimulation = Simulation<TypingDuelState, TypingDuelCommand, TypingDuelEvent>;
 
-/** The input state of the sim: the victory phase first, then the round not started, then the open word. */
-function inputStateOf(state: TypingDuelState): TypingInputState {
-  const current = state.current;
-  if (state.phase === 'victory' || !current) return { kind: 'afterVictory' };
-  if (!state.started) return { kind: 'beforeStart' };
-  return {
-    kind: 'inWord',
-    tokenIndex: current.tokenIndex,
-    prefix: current.prefix,
-    usedTileIds: current.tray.filter((t) => t.used).map((t) => t.id),
-    attempts: state.items[state.itemIndex]!.attempts,
-  };
+/** The form of the input state: the victory phase first, then the round not started, then the open word. */
+function inputKindOf(state: TypingDuelState): TypingInputState['kind'] {
+  if (state.phase === 'victory' || !state.current) return 'afterVictory';
+  return state.started ? 'inWord' : 'beforeStart';
 }
 
 /** The index of the first token from `from` on that holds a typable letter, or -1. */
@@ -64,6 +56,90 @@ const typableTokenFrom = (item: TargetItem, from: number): number =>
   item.tokens.findIndex((token, i) => i >= from && expectedLettersOf(token).length > 0);
 
 const copyTray = (tray: readonly Tile[]): Tile[] => tray.map((t) => ({ ...t }));
+
+/** A min-heap of tray positions. A stale entry stays until it reaches the top (lazy deletion). */
+interface PositionHeap {
+  push(position: number): void;
+  peek(): number | undefined;
+  pop(): void;
+}
+
+/** The array must be sorted ascending: a sorted array is already a heap. */
+function createHeap(sorted: number[]): PositionHeap {
+  const a = sorted;
+  return {
+    push(position) {
+      let i = a.push(position) - 1;
+      while (i > 0) {
+        const parent = (i - 1) >> 1;
+        if (a[parent]! <= position) break;
+        a[i] = a[parent]!;
+        i = parent;
+      }
+      a[i] = position;
+    },
+    peek: () => a[0],
+    pop() {
+      const last = a.pop();
+      if (last === undefined || a.length === 0) return;
+      let i = 0;
+      for (;;) {
+        let child = 2 * i + 1;
+        if (child >= a.length) break;
+        if (child + 1 < a.length && a[child + 1]! < a[child]!) child += 1;
+        if (a[child]! >= last) break;
+        a[i] = a[child]!;
+        i = child;
+      }
+      a[i] = last;
+    },
+  };
+}
+
+/**
+ * The lookups of one tray, so that a command costs no scan of the tray: the position of a tile id,
+ * and for each letter the first unused tile and the first used tile in tray order. It is not state.
+ */
+interface TrayIndex {
+  position: Map<string, number>;
+  free: Map<string, PositionHeap>;
+  taken: Map<string, PositionHeap>;
+  /** The positions of the used tiles, so that a reset costs the used tiles only. */
+  used: Set<number>;
+}
+
+function indexTray(tray: readonly Tile[]): TrayIndex {
+  const position = new Map<string, number>();
+  const positions = new Map<string, number[]>();
+  tray.forEach((tile, i) => {
+    position.set(tile.id, i);
+    const list = positions.get(tile.letter);
+    if (list) list.push(i);
+    else positions.set(tile.letter, [i]);
+  });
+  const free = new Map<string, PositionHeap>();
+  for (const [letter, list] of positions) free.set(letter, createHeap(list));
+  return { position, free, taken: new Map(), used: new Set() };
+}
+
+const heapOf = (heaps: Map<string, PositionHeap>, letter: string): PositionHeap => {
+  let heap = heaps.get(letter);
+  if (!heap) {
+    heap = createHeap([]);
+    heaps.set(letter, heap);
+  }
+  return heap;
+};
+
+/** The first position on the heap whose tile has the wanted used flag; stale entries go. */
+function firstWith(heap: PositionHeap | undefined, tray: readonly Tile[], used: boolean): number | undefined {
+  if (!heap) return undefined;
+  for (let position = heap.peek(); position !== undefined; position = heap.peek()) {
+    if (tray[position]!.used === used) return position;
+    heap.pop();
+  }
+  return undefined;
+}
 
 /** The name of a command for a `rejected` event; a payload outside the contract gets a plain name. */
 const commandName = (command: unknown): string => {
@@ -93,12 +169,15 @@ export function createTypingDuel(input: TypingDuelInput, options: TypingDuelOpti
     comboFiredCount: 0,
   };
 
+  /** The lookups of the tray of `state.current`; they change with it. */
+  let index: TrayIndex = indexTray([]);
+
   /** The current item of a playing state; the forms of the machine guarantee it. */
   const itemOf = (): TargetItem => state.items[state.itemIndex]!;
 
   const openToken = (item: TargetItem, tokenIndex: number): CurrentItem => {
     const expectedLetters = expectedLettersOf(item.tokens[tokenIndex]!);
-    return {
+    const current: CurrentItem = {
       itemId: item.id,
       kind: item.kind,
       tokenIndex,
@@ -108,6 +187,22 @@ export function createTypingDuel(input: TypingDuelInput, options: TypingDuelOpti
       prefix: '',
       tray: makeLetterTray(expectedLetters, rng),
     };
+    index = indexTray(current.tray);
+    return current;
+  };
+
+  const consume = (current: CurrentItem, position: number): void => {
+    const tile = current.tray[position]!;
+    tile.used = true;
+    index.used.add(position);
+    heapOf(index.taken, tile.letter).push(position);
+  };
+
+  const free = (current: CurrentItem, position: number): void => {
+    const tile = current.tray[position]!;
+    tile.used = false;
+    index.used.delete(position);
+    heapOf(index.free, tile.letter).push(position);
   };
 
   // Prepare the first item before the start, so that a caller can read it.
@@ -185,12 +280,14 @@ export function createTypingDuel(input: TypingDuelInput, options: TypingDuelOpti
     events.push(itemShown(), trayShown(state.current));
   };
 
-  /** A right letter, from the keyboard (`tile` is the first unused tile) or from a tap. */
-  const enter = (current: CurrentItem, tile: Tile | undefined): TypingDuelEvent[] => {
+  /** A right letter, from the keyboard (`position` is the first unused tile) or from a tap. */
+  const enter = (current: CurrentItem, position: number | undefined): TypingDuelEvent[] => {
     const letter = current.expectedLetters[current.prefix.length]!;
-    if (tile) tile.used = true;
+    if (position !== undefined) consume(current, position);
     current.prefix += letter;
-    const events: TypingDuelEvent[] = [{ type: 'letterEntered', letter, prefix: current.prefix, tileId: tile?.id ?? null }];
+    const events: TypingDuelEvent[] = [
+      { type: 'letterEntered', letter, prefix: current.prefix, tileId: position === undefined ? null : current.tray[position]!.id },
+    ];
     if (current.prefix.length < current.expectedLetters.length) return events;
 
     const item = itemOf();
@@ -235,7 +332,7 @@ export function createTypingDuel(input: TypingDuelInput, options: TypingDuelOpti
       }
     }
     current.prefix = '';
-    for (const tile of current.tray) tile.used = false;
+    for (const position of [...index.used]) free(current, position);
     events.push(trayShown(current));
     return events;
   };
@@ -248,19 +345,20 @@ export function createTypingDuel(input: TypingDuelInput, options: TypingDuelOpti
         const letter = command.letter;
         if (typeof letter !== 'string' || !/^[a-z]$/.test(letter)) return reject(command);
         if (letter !== expected) return fail(current, letter);
-        return enter(current, current.tray.find((t) => !t.used && t.letter === letter));
+        return enter(current, firstWith(index.free.get(letter), current.tray, false));
       }
       case 'tile': {
-        const tile = current.tray.find((t) => t.id === command.tileId);
-        if (!tile || tile.used) return reject(command);
-        return tile.letter === expected ? enter(current, tile) : fail(current, tile.letter);
+        const position = index.position.get(command.tileId);
+        if (position === undefined || current.tray[position]!.used) return reject(command);
+        const letter = current.tray[position]!.letter;
+        return letter === expected ? enter(current, position) : fail(current, letter);
       }
       case 'backspace': {
         if (current.prefix.length === 0) return reject(command);
-        const letter = current.prefix[current.prefix.length - 1]!;
+        const letter = current.expectedLetters[current.prefix.length - 1]!;
         current.prefix = current.prefix.slice(0, -1);
-        const freed = current.tray.find((t) => t.used && t.letter === letter);
-        if (freed) freed.used = false;
+        const freed = firstWith(index.taken.get(letter), current.tray, true);
+        if (freed !== undefined) free(current, freed);
         return [{ type: 'letterRemoved', prefix: current.prefix }];
       }
       case 'setMode': {
@@ -280,8 +378,7 @@ export function createTypingDuel(input: TypingDuelInput, options: TypingDuelOpti
     },
     dispatch(command) {
       if (typeof command !== 'object' || command === null) return reject(command);
-      const form = inputStateOf(state);
-      switch (form.kind) {
+      switch (inputKindOf(state)) {
         case 'beforeStart':
           return commandName(command) === 'start' ? start() : reject(command);
         case 'inWord':
