@@ -903,16 +903,26 @@ async function playTypingDuel(page: Page, shot: (name: string) => Promise<void>)
   const wrongOnce = async (): Promise<'tile' | 'key'> => {
     const s = await must();
     const before = s.wrong;
-    let how: 'tile' | 'key' = 'key';
+    const counted = () =>
+      page.evaluate((n) => {
+        const st = (window as any).__apk3d.game()?.state();
+        return Boolean(st && st.items[st.itemIndex].wrongAttempts > n);
+      }, before);
     if (s.mode === 'touch') {
-      const clicked = await page.evaluate((expected) => {
-        const tile = [...document.querySelectorAll<HTMLButtonElement>('.td-tile:not(.used)')].find((t) => t.textContent !== expected);
-        tile?.click();
-        return Boolean(tile);
-      }, s.expected);
-      if (clicked) how = 'tile';
+      // A tap is dropped while the view still shows a stale tray (the last try is playing), so the
+      // bot taps again until the try counts. A key is never dropped, so the key path needs one press.
+      for (let tries = 0; tries < 40; tries++) {
+        const clicked = await page.evaluate((expected) => {
+          const tile = [...document.querySelectorAll<HTMLButtonElement>('.td-tile:not(.used)')].find((t) => t.textContent !== expected);
+          tile?.click();
+          return Boolean(tile);
+        }, s.expected);
+        if (!clicked) break;
+        await page.waitForTimeout(400);
+        if (await counted()) return 'tile';
+      }
     }
-    if (how === 'key') await page.keyboard.press(s.expected === 'z' ? 'q' : 'z');
+    await page.keyboard.press(s.expected === 'z' ? 'q' : 'z');
     await page.waitForFunction(
       (n) => {
         const st = (window as any).__apk3d.game()?.state();
@@ -921,7 +931,7 @@ async function playTypingDuel(page: Page, shot: (name: string) => Promise<void>)
       before,
       { timeout: 15_000, polling: 100 },
     );
-    return how;
+    return 'key';
   };
 
   const how = await wrongOnce();
