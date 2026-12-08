@@ -1522,7 +1522,7 @@ strategy pins.
 | `i18n.test.ts` scans every `t('...')` key and every literal text assigned to `textContent` or `innerHTML` in `view/` files | HUD text comes from the catalog. A tile letter comes from a variable, not a literal | NEIGHBOR3 at Green exit |
 | `imports.test.ts` checks every import against the rule table | The core and the bot stay unchanged. `view/driver.ts` imports the core index, the kit, and its own files only | NEIGHBOR3. Scan of section 41 |
 | The registry. `GAMES` goes from 29 to 30, `GAME_STRINGS` from 29 to 30, and `GAME_LOADS` gains one entry | `budget.test.ts` iterates `GAME_LOADS`. `pack-bindings` gets one case. `challenge-games.test.ts` needs no `challenge` in the manifest | TD-M02, TD-M05, NEIGHBOR3 |
-| The 2D pack. The generator adds `background.typing-duel` and a PNG | No other `files` key is added, removed, or changed | The `pack.json` check of section 40 (G3) |
+| The 2D pack. The generator adds `background.typing-duel` and a PNG, and the pack tool raises the pack version (`primary-chibi-2d` 1.5.1 to 1.6.0, pinned in `src/apk3d/contracts/pack-versions.ts`; approved in section 41) | No other `files` key is added, removed, or changed | The `pack.json` check of section 40 (G3) |
 | The core API that the driver consumes: 5 commands, 15 events, `resultsOf` | A Phase 3 commit never edits `core/` or `qc/` | The path scan of section 41 |
 | Generated facts. `routes.md` changes from "not registered" to the registered line when the registry entry lands | The line is true only after the registry entry and `index.ts` exist | `./measure/generate.sh` at closeout (A10, A6) |
 | The tests of Magic Defense that this gate excludes. A new selector card could break one | The excluded browser files cannot show it | The Phase 4 QC run uses the real selector page. Section 47 records the limit |
@@ -1645,11 +1645,15 @@ grep -nE "Math\.random|Date\.now" src/games/typing-duel/view/driver.ts src/games
 test ! -e src/games/typing-duel/strings.th.ts || echo "FOUND: strings.th.ts"
 git diff --name-only <phase_base_sha>..HEAD -- src/games/typing-duel/core src/games/typing-duel/qc | sed 's/^/CORE_CHANGED: /'
 git log --grep='game_typing_duel_20261009' --name-only --pretty=format: <phase_base_sha>..HEAD | sort -u \
-  | grep -vE '^$|^(src/games/typing-duel/(manifest|index|briefing|strings\.en)\.ts|src/games/typing-duel/(view|view2d)/[^/]+|tests/games/typing-duel/[^/]+\.ts|src/host/registry\.ts|src/apk3d/contracts/model-pack\.ts|tests/apk3d/(pack-bindings|audio-wiring|audio-wiring\.adversarial)\.test\.ts|scripts/apk3d-shot\.ts|demo/public/assets/apk/primary-chibi-2d/v1/(pack\.json|backgrounds/typing-duel\.png)|docs/game-typing-duel\.md|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
+  | grep -vE '^$|^(src/games/typing-duel/(manifest|index|briefing|strings\.en)\.ts|src/games/typing-duel/(view|view2d)/[^/]+|tests/games/typing-duel/[^/]+\.ts|src/host/registry\.ts|src/apk3d/contracts/model-pack\.ts|tests/apk3d/(pack-bindings|audio-wiring|audio-wiring\.adversarial)\.test\.ts|scripts/apk3d-shot\.ts|scripts/apk2d-bake\.ts|demo/bake\.ts|src/apk3d/contracts/pack-versions\.ts|demo/public/assets/apk/primary-chibi-2d/v1/(pack\.json|backgrounds/typing-duel\.png)|docs/game-typing-duel\.md|measure/(tracks|runs)/game_typing_duel_20261009/|measure/generated/)' \
   | wc -l | sed 's/^/outside_paths=/'
+for f in demo/bake.ts scripts/apk2d-bake.ts src/apk3d/contracts/pack-versions.ts; do
+  git log --format=%h <phase_base_sha>..HEAD -- "$f" | sed "s|^|approved_commit $f: |"
+done
 ```
 
-Expected output: no line from the first six commands, and `outside_paths=0`. The scans guard these facts:
+Expected output: no line from the first six commands, `outside_paths=0`, and exactly three `approved_commit`
+lines, each ending in `596ea98f`. The scans guard these facts:
 
 - The driver and the layout are pure (no DOM, no renderer), and the turn cover imports in Node.
 - The scene is the own scene, and the avatar is the student (no hero stand-in, no shared stage).
@@ -1658,6 +1662,19 @@ Expected output: no line from the first six commands, and `outside_paths=0`. The
 
 The role tested the path pattern on a sample list on 2026-12-08. It flagged a core file, a kit stage file,
 and an unrelated shared test. The P10 sync of the doc landed before the phase base (commit `b5d4eddc`). A doc commit in the range needs the approval of the orchestrator, and the plan names the reason.
+
+Approved Phase 3 changes. The orchestrator accepted three paths outside the plan lists on 2026-12-08. The
+path pattern of the sixth command holds them for that reason only. The last loop keeps each allowance narrow:
+a second commit on one of the paths is a finding, not an approved change.
+
+| Path | Reason | Commit |
+| --- | --- | --- |
+| `demo/bake.ts` | One `typing-duel` entry (the forest scene and its models) so that the bake runs for the registered set | `596ea98f` |
+| `scripts/apk2d-bake.ts` | One `typing-duel` entry in the bake game list and in the elevation table for the same bake | `596ea98f` |
+| `src/apk3d/contracts/pack-versions.ts` | The pack tool raised `primary-chibi-2d` from 1.5.1 to 1.6.0 for the added `background.typing-duel` file | `596ea98f` |
+
+The role found the commit of each path with `git log -- <path>` on 2026-12-08. The scan at HEAD `ff7116d8`
+with the phase base `96c56247` listed exactly these three paths before the change of this section.
 
 ## 42. Aggregate suite and intentionally red state
 
