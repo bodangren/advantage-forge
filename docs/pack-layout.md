@@ -109,8 +109,10 @@ key fails validation. A missing key fails validation. The validator is zod and l
 
 The manifest file is a regular file of at most 65536 bytes (64 KiB). The resolver refuses a larger file, a folder, and any other
 entry that is not a regular file. The text of a manifest error holds no key name and no value of the file. Each text is a fixed
-sentence of at most 200 characters, with no control character. The text names a schema key only. The text of the id mismatch is the
-one exception: it names both ids, as the contract requires.
+sentence, with no control character. The detail is the text after the colon, without the final period. The detail has at most 200
+characters. A longer detail is cut, and the suffix ` (truncated)` counts in the 200 characters. The text names a schema key only. The
+text of the id mismatch is the one exception: it names both ids, as the contract requires. The resolver reads the file through one
+file descriptor: open, fstat, and a read of at most 65536 bytes plus one.
 
 The `riven-lands` manifest holds this content:
 
@@ -147,17 +149,20 @@ An empty `FORGE_PACK` value counts as unset. A spaces-only value does not count 
 pattern. An empty `--pack` value fails the id pattern. The resolver trims no id. An id matches `^[a-z0-9-]+$` only. An id has at
 most 64 characters. A longer id fails with a text that shows the first 64 characters only.
 
-A pack stays inside the repository. The real path of `packs/<id>/` must sit inside the real path of `packs/`. The real path of each
-entry `pack.json`, `assets`, `scenes`, `reviews.json`, and `avatar-catalog.tsv` must sit inside the real path of `packs/<id>/`. The
-two files `docs/character-reviews.json` and `docs/avatar-catalog.tsv` of the default pack must sit inside the repository. A link that
-points outside, or points nowhere, is refused. A missing entry is allowed.
+A pack stays inside the repository. The real path of `packs/` must sit inside the real path of the repository. The folder
+`packs/<id>/` is a real folder and not a link. No component of the path from `packs/<id>/` to each entry `pack.json`, `assets`,
+`scenes`, `reviews.json`, and `avatar-catalog.tsv` is a link. The default pack uses the same rule from the repository root for
+`docs/character-reviews.json` and `docs/avatar-catalog.tsv`. A link is refused, also a link that points nowhere, with the link text
+of the CLI contract. A missing entry passes after its nearest existing parent is checked. One guard does this check in
+`src/pack.ts` (see Threat model).
 
 Three ids are reserved. The values are `packs`, `preview`, and `review`. The folders out/packs/, out/preview/, and out/review/ hold
 the avatar pack output, the asset preview page, and the character review page. A source pack with a reserved id would place its build
 output inside one of those folders. The resolver rejects a reserved id.
 
-The known pack list holds the default id first. The list then holds each valid folder id in sorted order. A folder counts when
-`packs/<id>/pack.json` exists. The list reads no manifest content.
+The known pack list holds the default id first. The list then holds each valid folder id in sorted order. A valid id follows the same
+rule as resolution: the id pattern, at most 64 characters, and not reserved. A folder counts when `packs/<id>/pack.json` exists.
+The list reads no manifest content.
 
 ## Output paths
 
@@ -167,11 +172,18 @@ The default pack writes to `out/<name>/` as today. A non-default pack writes to 
 The output name joins the asset name, the wear pieces, and the pass words. The pass words are `capped`, `tucked`, and `reduced` in
 that order. The join character is `+`. A non-default example is `out/riven-lands/avatar-base+knight-helm+capped/`.
 
-The flat pass uses the pack output folder. The function `removeFlatFolder` keeps the present logic. The caller passes the pack output
-folder as the outRoot argument. The function never follows a symlink. The function never removes the output root. The function never
-removes a folder of another asset or pack.
+The flat pass uses the pack output folder. The caller passes the pack output folder as the outRoot argument and the repository root as
+an optional third argument. The function `removeFlatFolder` deletes a real folder named `flat` only, at `<outRoot>/<asset>/flat`. Immediately
+before the delete it checks the complete path with the guard of Forge: no component from the output root to the flat folder is a link,
+and, with the repository root, the real path of the output root sits inside the repository. The function returns without a delete when a
+check fails. The function never follows a symlink. The function never removes the output root. The function never removes a folder of
+another asset or pack.
 
-The `checkOutputFolder` call uses the pack output folder. The check runs before the build as today.
+The `checkOutputFolder` call runs before the build with the same guard. It checks the complete path from the repository root to the flat
+folder: `out/`, the pack output folder, the folder of the asset run, and `flat`. A link ends the run with exit 1 and the text
+`output folder is a link: <path>`. A file in the place of a folder ends the run with exit 1 and the text
+`output path is not a folder: <path>`. A non-default pack runs the check on every command. The default pack runs it for the flat pass.
+This changes the present behavior in one case: a linked default output root, `out/` as a link, now ends a flat pass with exit 1.
 
 The cutout command keeps the explicit `--out` folder. The pack adds no prefix to an explicit `--out` folder. Cutout files land in
 `<out>/<outName>/` as today. The sprites `--into` folder keeps the present behaviour. The pack adds no prefix to an explicit
@@ -203,6 +215,22 @@ exists in stage 1. No loader change serves a shared part import.
 A pack source has the same file name as the Chibi Quest counterpart. A pack source has the same catalog ID as the counterpart.
 Catalog IDs stay the same in both source packs.
 
+## Threat model
+
+Forge is a local tool. One user runs it on their own checkout. The guards of this document use that scope.
+
+In scope are these cases. A link or a path leaves the repository or the pack. A pack id or a manifest is hostile. A tool deletes or
+overwrites a path that it did not create.
+
+Out of scope is a hostile process that runs at the same time and changes a path between a check and its operation (time of check to
+time of use).
+
+Each guard checks the complete path immediately before the operation. This is the required standard. The one guard is
+`assertContainedPath` in `src/pack.ts`. It checks, with lstat, each component from a root to the target: no component is a link, a link
+that points nowhere is a link, and the target has the expected type. The real path of the root must sit inside the real path of the
+repository. A tool that cannot import the module applies the same rule in its own code, and checks the path again immediately before
+each delete or overwrite. A tool deletes only a path that it created in the same run.
+
 ## CLI contract
 
 The CLI option is `--pack <id>`. The option is a string in the `parseArgs` options table. The HELP text gains one common-option line.
@@ -229,8 +257,8 @@ The `<id>` in each text is the id that the caller passed. The `<message>` in eac
 | Manifest fails the schema | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
 | Manifest id differs from folder | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
 | Id longer than 64 characters | 1 | `Invalid source pack id '<first 64 characters>...': use at most 64 characters.` |
+| A link of the pack, or a link that points nowhere | 1 | `Source pack '<id>' has a link that leaves its folder: <path>.` |
 | Manifest is not a regular file, or is larger than 65536 bytes | 1 | `Invalid pack.json at packs/<id>/pack.json: <message>.` |
-| A link of the pack leaves its folder | 1 | `Source pack '<id>' has a link that leaves its folder: <path>.` |
 | Extra positional for `pack-paths` | 1 | `pack-paths takes no asset name.` |
 | Unknown asset in the default pack | 1 | `No asset '<name>' in assets/. Known assets: <sorted names, or (none)>.` |
 | Unknown asset in a non-default pack | 1 | `No asset '<name>' in packs/<id>/assets/. Known assets: <sorted names, or (none)>.` |
