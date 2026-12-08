@@ -1585,7 +1585,10 @@ Rules for all four tasks:
 
 - Green changes no test file. The orchestrator records `red_freeze_sha` before Green task 1. The check is
   `git diff --name-only <red_freeze_sha>..HEAD -- tests/games/typing-duel tests/apk3d/pack-bindings.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts`.
-  It prints nothing. A row that Green cannot satisfy is a Red defect: Green stops and reports the row id.
+  It printed nothing at the Green freeze. After the separate adversarial commit `b88664c5`, it prints only
+  `tests/games/typing-duel/adversarial-p3.test.ts`. That file adds the 28 adversarial rows; it does not
+  change the historical Green freeze or its test digests. A row that Green cannot satisfy is a Red defect:
+  Green stops and reports the row id.
 - The 2D bake runs through heavy-run (a Forge build slot rule applies: exit 75 means a busy lock). Only
   the generator writes `backgrounds/typing-duel.png`, `pack.json`, and `projection.gen.ts`.
 - The `Tests` line at the Green 3 exit has no `failed`, `skipped`, or `todo` word.
@@ -1862,3 +1865,171 @@ Carry to Phase 4 (items that Phase 3 cannot prove):
   roadmap row stay Phase 4 tasks.
 - The excluded Magic Defense browser files cannot show that the new selector card breaks nothing. The Phase 4
   QC run uses the real selector page.
+
+# Part D: Phase 4, Verification and waits
+
+## 48. Phase 4 scope and Red applicability
+
+Phase 4 risk is `medium`. It verifies accepted game behavior, fixes one HUD accessibility Nit, records Phase 3 evidence, and closes project facts.
+Phase 4 has no separate Red role. Phase 3 is accepted, and Phase 4 adds no new feature contract.
+The sound-button fix still needs a regression assertion and a live accessibility check.
+
+The Phase 3 closeout handoff is `phase-acceptance-p3-c68232b6.json`, `review-a-p3-c68232b6.json`, and
+`ux-browser-p3-c68232b6.json`. Task 1 in the plan records adversarial commit `b88664c5`, its test and
+artifact paths, and `Tests 181 passed (181)`. The 153-test Green result stays historical.
+The section 40 freeze scan now has an expected post-freeze result: only
+`tests/games/typing-duel/adversarial-p3.test.ts` appears after the later adversarial commit.
+
+## 49. Per-task gates
+
+### Task 1: targeted suite, typecheck rule, and aggregate suite
+
+Run the plan command plus both audio wiring files and both audio event-map files:
+
+```bash
+node node_modules/vitest/vitest.mjs run --maxWorkers=1 \
+  tests/games/typing-duel \
+  tests/apk3d/contracts.test.ts \
+  tests/apk3d/pack-bindings.test.ts \
+  tests/apk3d/budget.test.ts \
+  tests/apk3d/audio-wiring.test.ts \
+  tests/apk3d/audio-wiring.adversarial.test.ts \
+  tests/apk3d/audio-event-map.test.ts \
+  tests/apk3d/audio-event-map.adversarial.test.ts
+```
+
+Green gate: exit 0, no failed test file, and a labeled `Tests N passed (N)` line.
+Closeout gate: save the full output and exit code under this task in `plan.md`.
+The suite must include all Typing Duel tests, including `adversarial-p3.test.ts`.
+Falsifier: a non-zero exit, missing file from the command, a failed test, or a count without the Vitest label.
+
+Run `pnpm typecheck` at the phase base and after the fix. Compare sorted `file<TAB>TS-code` rows with duplicates kept.
+The rule is no new error by file and code, and `owned_ts_errors=0` for changed Typing Duel files.
+`pnpm typecheck` exits 2 on existing TD-35 errors. Exit 2 is expected, not a Green claim.
+Closeout gate: record both exits, base and head counts, the `NEW_ERROR` comparison, and the owned count.
+Falsifier: any new file/code row or any owned error.
+
+Run the intentionally red project suite through heavy-run:
+
+```bash
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+  "env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts'"
+```
+
+The gate is `owned_failures=0`. Name foreign failures and their owners before recording a pass.
+The explicit exclusions remain foreign-owned: `tests/preset-colour.test.ts` by
+`workbooks_science_p3_l1_pictures_20261205`, and `tests/games/magic-defense/views-*.test.ts` by
+`game_magic_defense_rebuild_20261029`. Do not call the aggregate suite fully green when excluded or foreign failures remain.
+Falsifier: an owned failure, an unowned foreign failure, or missing owner labels.
+
+### Task 2: Forge QC and live behavior
+
+Run each command by itself through heavy-run, one browser at a time. Set `env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp`
+inside every command. Use `timeout -k 10 420`; exit 124 means not run, not pass.
+
+```bash
+node --import tsx scripts/apk3d-shot.ts both --game typing-duel
+node --import tsx scripts/apk3d-shot.ts touch-landscape --game typing-duel
+node --import tsx scripts/apk3d-shot.ts both --game typing-duel --2d
+node --import tsx scripts/apk3d-shot.ts touch-landscape --game typing-duel --2d
+```
+
+For each run, require exit 0, `errors none`, `diagnostics none`, a victory and results state, and readable shots.
+The script records browser exceptions and console errors as `errors`; non-empty output fails the gate.
+Treat a missing pack binding, avatar fallback diagnostic, or request to legacy `models/<name>.glb` or
+`models/<hero>/<preset>.webp` as a legacy-model load. Confirm the requested scene models resolve from the
+bound pack files. Fix the binding or load defect, then rerun the same QC command.
+Falsifier: one page error, diagnostic, legacy model request, missing shot, or absent victory/results state.
+
+The four shot folders are `out/apk3d-shots/typing-duel/both`,
+`out/apk3d-shots/typing-duel/touch-landscape`,
+`out/apk3d-shots/typing-duel/both-2d`, and
+`out/apk3d-shots/typing-duel/touch-landscape-2d`.
+Each must hold selector, reader, briefing, first-item, wrong-input, switch-hint, setback, results, and class-boss shots.
+The touch-landscape folders must also hold the tile-tray shot.
+Read all shot sets. Save each command, exit, `errors`, `diagnostics`, screenshot paths, and observations in the plan.
+
+The QC evidence also closes UX browser review items U1–U3:
+
+- U1: use a 12-letter saved word in touch mode. Twelve target tiles plus three distractors make 15 tiles.
+  Verify two rows of 8 and 7, with no clipped or unreachable tile.
+- U2: capture 844 CSS px landscape width at heights 379 and 380. Verify the cover shows at 379 and hides at 380.
+- U3: capture the slime in 3D and verify its feet meet the ground surface.
+
+Falsifier: missing viewport or shot evidence, the wrong row count, wrong cover boundary, or visible ground gap.
+These are live browser claims; a code constant or a static layout test does not prove them.
+
+### Task 3: TD-PHONE
+
+Apply the PM emulated-phone waiver dated 2026-11-27. The approved touch-landscape and keyboard QC runs above
+are the phone evidence. Do not claim a real-phone test or a real device pass.
+Green gate: both renderer families and both input paths finish their QC run with no page errors or diagnostics.
+Closeout gate: record the waiver and link the four QC folders. Falsifier: missing touch-landscape evidence or a real-phone claim.
+
+### Task 4: generated facts and closeout
+
+Run `./measure/generate.sh`, then `./measure/doctor.sh` (full doctor), and
+`node measure/tools/generate.mjs --check`.
+Green and closeout gates: all three exit 0; record each command and exit in the plan.
+Update the Typing Duel roadmap row and the plan/spec status only after the earlier gates pass.
+Falsifier: any non-zero exit, stale generated facts, or a completed status without evidence for every task.
+
+## 50. Fixtures, mocks, and live proof
+
+The targeted suite uses the existing Typing Duel fixture and deterministic seeds. Do not add a network mock or replace the real core.
+The F1 regression assertion checks the sound button name is `Sound` and `aria-pressed` matches its state.
+The QC runs use the real host, selected model packs, real DOM, browser input, and the existing QC bot.
+Do not use a mocked browser, mocked model loader, or mocked screenshot as live proof.
+The 12-letter U1 item and the 379/380 U2 viewports are explicit live inputs, not substitutions for the normal suite.
+Plan lines, generated facts, test logs, and screenshots are artifacts. Only the browser run proves page behavior.
+
+## 51. Architecture guardrails and changed-contract risks
+
+- Keep the evidence schema, `GAME_LOADS`, registry contract, pack manifest, core rules, and audio event names unchanged.
+- F1 may change only the Typing Duel sound button semantics and its regression test.
+- F2 changes shared kit code. This track does not implement it; TD-81 records the shared banner accessibility debt.
+- Preserve one core and one player for both renderers. Do not add renderer-specific completion or input paths.
+- The targeted suite includes contract, bindings, budget, audio wiring, and audio event-map tests. Their failure is a regression.
+- The aggregate exclusions do not remove Typing Duel tests or any required targeted file.
+- The QC model proof must match the forest scene model list to bound pack files. A rendered fallback is not a successful load.
+
+Falsifier: any new schema field, changed audio event count, unapproved source path, unmatched model binding, or test exclusion that hides a required file.
+
+## 52. Review applicability
+
+| Review | Applies | Phase 4 scope |
+| --- | --- | --- |
+| Review A | Yes | Confirm the carried adversarial record, task evidence, F1 disposition, U1–U3 checks, and the distinction between waiver and real phone proof. |
+| Review B / security | Yes, narrow | Check F1's DOM accessibility state and ensure the fix adds no unsafe HTML, network, storage, or input boundary. F2 remains debt because it is shared kit code. |
+| Review C / UX and API | Yes, narrow | Check the sound button name and pressed state, compatible host/API behavior, screenshots, and the unchanged contracts. |
+| Adversarial testing | Yes, narrow | Mutate the F1 name/state pairing and verify its regression assertion fails; retain the accepted Phase 3 hostile-input and 26-mutation evidence. |
+| UX browser review | Yes | Rerun affected accessibility behavior and prove U1–U3 in the live browser using real input and screenshots. |
+
+## 53. Phase 4 anti-pattern coverage
+
+The project canonical anti-pattern catalog is `/home/daniebo/Desktop/measure/measure/anti-patterns.md`.
+A1 and A8 are retired. Phase 4 defenses and falsifiers are:
+
+| Id | Phase 4 defense | Falsifier |
+| --- | --- | --- |
+| A2 consent-blind publish | Not applicable: Phase 4 publishes no case study and changes no consent state. | A publish step appears without consent or anonymization evidence. |
+| A3 digit-only count | Record labeled values: `Test Files`, `Tests N passed (N)`, `owned_failures=`, `owned_ts_errors=`, `base_count=`, `head_count=`, and each `exit=`. | Any gate accepts a bare number, date, or unlabeled count. |
+| A4 vacuous pass | Require the complete named test set, four non-empty QC shot folders, all five screenshot states per folder, and actual U1–U3 interactions. | Empty test selection, missing shot, no interaction, or empty browser output passes. |
+| A5 false claim | Quote each exact command, exit, and labeled result. State the typecheck exit 2 as known debt, not green. | A plan status disagrees with command output or calls the typecheck green. |
+| A6 registry overstatement | Keep roadmap/status incomplete until every Phase 4 task is evidenced. State only the PM phone waiver, not real-phone verification. | A shipped, complete, or phone-tested claim appears without proof. |
+| A7 over-broad filter | Run the exact targeted and aggregate commands. Review every `errors` and `diagnostics` line; do not filter by generic words. | A real failure disappears because a broad text filter removed it. |
+| A9 archived track paths | Keep automated tests independent of `measure/tracks/` and `measure/archive/`; evidence paths remain plan references only. | A test hardcodes a track path that will move at archive. |
+| A10 generated-facts drift | Generate before full doctor, then run `node measure/tools/generate.mjs --check`. | The generator check or full doctor exits non-zero. |
+| A11 doc-to-code drift | Verify the plan's commands against actual test files, shot folders, model bindings, and the waiver record. | A cited path, command, model, result, or waiver does not match the repository or live evidence. |
+
+## 54. Phase base capture and exit
+
+Capture immutable `phase_base_sha` immediately after the commit that includes this strategy update lands,
+and before any Phase 4 implementation, review, or closeout work. Run `git rev-parse HEAD` at that point.
+Do not copy the current baseline `c68232b6` into the Phase 4 base field.
+Record the captured value in the orchestrator's Phase 4 gate record and compare typecheck output to that base.
+Later commits do not move this base.
+
+Phase 4 closes only when every Phase 4 task is `[x]` with command output or live evidence in `plan.md`,
+the named aggregate exclusions and owners are recorded, the PM phone waiver is clear, and all three closeout
+commands exit 0. A task without its falsifiable evidence remains open.
