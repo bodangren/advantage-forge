@@ -310,7 +310,7 @@ Scene layout constants live in `SCENE_LAYOUT` in `view/scene.ts`:
 ### Look options (Phase 1 pick)
 
 - Option A "meadow duel" is the default.
-- Option B "forest duel" uses the forest ground and trees.
+- Option B "forest duel" uses the forest ground, trees, and a forest floor cover (see Forest floor cover).
 - Option C "vault duel" uses the sunken vault floor pieces.
 - Every option uses the same three enemy kinds and the same avatar.
 - Every option uses the same clips per kind (see the clip table).
@@ -318,11 +318,12 @@ Scene layout constants live in `SCENE_LAYOUT` in `view/scene.ts`:
 - The pick changes no core rule, no constant, and no test case id.
 - The orchestrator records the pick and the date in `docs/game-typing-duel.md` and in the plan.
 - The PM can reverse the pick before the end of Phase 3 by the same table swap.
+- Pick: Option B forest (orchestrator, 2026-12-07). The orchestrator added the forest floor cover on 2026-12-08. The PM can reverse both.
 
 | Option | `MODELS_3D` (sorted) | `packs` |
 | --- | --- | --- |
 | A meadow (default) | `avatar-base`, `goblin-warrior`, `grass-ground`, `hill-slope`, `skeleton`, `slime` | `dungeon-monsters`, `flight-land`, `folk`, `missile-defense` |
-| B forest | `avatar-base`, `bush`, `forest-ground`, `goblin-warrior`, `oak-tree`, `pine-tree`, `skeleton`, `slime` | `dungeon-monsters`, `flight-land`, `folk`, `missile-defense`, `outdoor-props` |
+| B forest (picked) | `avatar-base`, `bush`, `fern`, `forest-ground`, `goblin-warrior`, `mushroom-cluster`, `oak-tree`, `pine-tree`, `skeleton`, `slime`, `tall-grass` | `dungeon-monsters`, `flight-land`, `folk`, `missile-defense`, `outdoor-props` |
 | C vault | `arch`, `avatar-base`, `floor`, `goblin-warrior`, `pillar`, `skeleton`, `slime`, `walkway` | `dungeon-monsters`, `folk`, `missile-defense`, `sunken-vault` |
 
 - `skeleton` is a row of `riven_game_set_20261009` (enemies) and of the `dungeon-monsters` pack.
@@ -330,10 +331,19 @@ Scene layout constants live in `SCENE_LAYOUT` in `view/scene.ts`:
 - `avatar-base` is in the `missile-defense` pack and in the Chibi Quest avatar set.
 - `grass-ground`, `forest-ground`, and `dirt-ground` are in the `flight-land` pack.
 - `hill-slope` is in the `missile-defense` pack.
-- `oak-tree`, `pine-tree`, and `bush` are in the `outdoor-props` pack.
+- `oak-tree`, `pine-tree`, `bush`, `fern`, `mushroom-cluster`, and `tall-grass` are in the `outdoor-props` pack.
 - `floor`, `walkway`, `pillar`, and `arch` are sunken-vault kit pieces of the game set.
 - The Riven Lands treatment of every model comes through the pack of the launch context.
 - No option needs a new asset for Riven Lands.
+
+### Forest floor cover (Option B)
+
+- The Phase 1 mockup showed a flat brown `forest-ground` tile. The tile needs a textured floor.
+- The floor cover uses three existing models of the `outdoor-props` pack: `fern`, `mushroom-cluster`, and `tall-grass`.
+- `FLOOR_COVER` in `view/scene.ts` lists these three models.
+- The cover adds no new asset, no core rule, and no constant of the Constants table.
+- The cover stays out of the duel lane, so no cover model hides an actor.
+- Option A and Option C have no floor cover.
 
 ### Clips and 2D files
 
@@ -347,10 +357,11 @@ Scene layout constants live in `SCENE_LAYOUT` in `view/scene.ts`:
 - `AVATAR_CLIPS_2D = ['attack', 'cast', 'cheer', 'hit', 'idle', 'walk']` in `manifest.ts`.
 - `ENEMY_CLIPS_2D = ['attack', 'death', 'hit', 'idle', 'walk']` in `manifest.ts`.
 - Option A `PROPS_2D = ['grass-ground', 'hill-slope']` in `manifest.ts`.
-- Option B `PROPS_2D = ['bush', 'forest-ground', 'oak-tree', 'pine-tree']`.
+- Option B `PROPS_2D = ['bush', 'fern', 'forest-ground', 'mushroom-cluster', 'oak-tree', 'pine-tree', 'tall-grass']` (the four forest props and the three floor cover models).
 - Option C `PROPS_2D = ['arch', 'floor', 'pillar', 'walkway']`.
 - `FILES_2D` holds `background.typing-duel`, one `prop.<name>` per `PROPS_2D` entry, and one `<model>.<clip>` per avatar and enemy clip.
 - Option A gives 1 + 2 + 6 + 15 = 24 files.
+- Option B (picked) gives 1 + 7 + 6 + 15 = 29 files.
 - The generator `scripts/apk2d-pack.ts` writes `background.typing-duel` and `view2d/projection.gen.ts`.
 - The generator uses the same scene layout for the bake, as for `background.magic-defense`.
 
@@ -437,10 +448,12 @@ Change:
 - `src/host/registry.ts` (import, `GAMES` entry, `GAME_STRINGS` entry)
 - `src/apk3d/contracts/model-pack.ts` (`GAME_LOADS` entry only)
 - `tests/apk3d/pack-bindings.test.ts` (one import block and one case)
+- `tests/apk3d/audio-wiring.test.ts` (the host count 29 to 30, in two places, with one title)
+- `tests/apk3d/audio-wiring.adversarial.test.ts` (the host count 29 to 30, in one place, with one title)
 - `scripts/apk3d-shot.ts` (`playTypingDuel` player, one `BOTS` entry, one `BOTS_2D` entry)
 - `demo/public/assets/apk/primary-chibi-2d/v1/pack.json` (generated: `background.typing-duel` only)
 - `docs/apk-port.md` (one request note: memory follow-up, monorepo port, `qc/run.mjs` ALL entry)
-- `docs/game-typing-duel.md` (the look pick record)
+- `docs/game-typing-duel.md` (the look pick record, and the Phase 3 sync of the look lists and the view handlers)
 - `docs/apk-2d3d-program.md` (family count fix, then the Typing Duel row)
 
 - The registry entry uses icon `'⌨️'` and tint `['#38bdf8', '#1e3a5f']`.
@@ -578,22 +591,32 @@ Event order per command (the sim doc comment holds this list):
 
 ### Views
 
-- `view/scene.ts` exports `SCENE_MODELS` (the picked `MODELS_3D`), `SCALES`, `SCENE_LAYOUT`, `enemyPlace(distance)`, `avatarPlace`, and `buildScene(stage)` for the static ground and props.
-- `view/driver.ts` exports `TypingDuelPlayer`, `Presentation`, `Sfx`, and `PlayerOptions`, in the Magic Defense driver shape.
+- `view/scene.ts` exports `SCENE_MODELS` (the picked `MODELS_3D`), `SCALES`, `SCENE_LAYOUT`, `enemyPlace(distance)`, `avatarPlace`, and `buildScene(stage)` for the static ground and props, and `FLOOR_COVER` for Option B.
+- `view/driver.ts` exports `TypingDuelPlayer`, `Presentation`, `Sfx`, `PlayerOptions`, `attachKeyboard`, and `requirePracticeInput`, in the Magic Defense driver shape.
+- `TypingDuelPlayer` has the members `start()`, `dispatch(command)`, `pressKey(event: KeyEventLike)`, `destroy()`, `isBusy`, and `finished`.
+- `PlayerOptions` holds `sim`, `story`, `seed`, `presentation`, `complete`, an optional `now`, and an optional `hint`.
+- The shared handlers sit in `view/driver.ts`. The 3D view and the 2D view use one copy, and a Node test can reach it:
+  - The key handler `pressKey(event)` classifies the key with `classifyKey`. It sends `setMode` first when `modeAfterKey` changes the mode, and then it sends the command. A `nonLatin` class sends nothing and shows the hint. The next accepted key hides the hint.
+  - The hint seam is `PlayerOptions.hint(visible: boolean)`. The view passes `hud.showHint` and `hud.hideHint`.
+  - The listener wiring `attachKeyboard(target, player)` adds one window `keydown` listener and sets `targetEditable` from the event target. It returns the function that removes the listener.
+  - The practice-input guard `requirePracticeInput(input)` throws an error for a vocabulary array. It returns a valid `PracticeInput` as it is.
+- The player never drops a command during an animation. It runs each command on the sim at once and plays the events in command order. A fast typist keeps every letter. Magic Defense ignores a tap while it is busy. Typing Duel does not.
 - `Presentation` holds one method per event group: `showItem`, `showTray`, `markLetter`, `markRemoved`, `wordDone`, `attemptFailed`, `setback`, `restShow`, `itemSolved`, `combo`, `enemyDown`, `setMode`, `victoryShow`, `popup`, `sfx`, and `settle`.
 - `Sfx` is `'pick' | 'correct' | 'wrong' | 'hit' | 'defeat' | 'victory' | 'combo'`.
 - `view/hud.ts` owns the DOM HUD: the target text, the prefix marks, the tray buttons, the mode buttons, the hint line, and the courage line.
 - `view/hud.ts` exports `TypingHud` with `showItem`, `showTray`, `setPrefix`, `showHint`, `hideHint`, `setCourage`, and `setMode` methods for the driver and the tests.
-- `view/layout.ts` exports `tileTrayLayout(widthCssPx, heightCssPx)` and `TURN_COVER_BELOW_CSS_PX = 380`.
-- `tileTrayLayout` returns `{ tray: Rect; tilePx: number; rows: number }` for the tray of the current word.
+- `view/layout.ts` exports `tileTrayLayout(widthCssPx, heightCssPx, tileCount)` and `TURN_COVER_BELOW_CSS_PX = 380`.
+- `tileTrayLayout` returns `{ tray: Rect; panel: Rect; scene: Rect; tilePx: number; gapPx: number; paddingPx: number; perRow: number; rows: number }` for the tray of the current word. `panel` is the top band, and `scene` is the area between the panel and the tray.
 - At a 390 CSS px wide portrait tray the tile size is 40 CSS px, the minimum, with 6 CSS px gaps and 14 CSS px side padding: 8 tiles × 40 + 7 gaps × 6 = 362 CSS px, and 362 + 28 = 390 CSS px.
 - A row holds at most 8 tiles, so 15 tiles take 2 rows of 8 and 7.
-- A wider tray keeps 44 CSS px tiles with 8 CSS px gaps.
+- A tray 436 CSS px wide or wider keeps 44 CSS px tiles with 8 CSS px gaps: 8 × 44 + 7 × 8 + 28 = 436 CSS px.
+- Below 436 CSS px the tile stays 40 CSS px with 6 CSS px gaps, and `perRow` is `min(8, floor((width − 28 + 6) / 46))`. A 320 CSS px wide tray holds 6 tiles in a row.
+- In portrait the tray top sits at 55 percent of the viewport height or lower. In landscape the panel, the scene, and the tray do not overlap, and the scene keeps 40 percent of the viewport height or more.
 - `view/game.ts` exports `createGame(ctx)` and `interface TypingDuel3DTest` with `state()`, `dispatch(command)`, and `expectedLetter()`.
 - `view2d/game.ts` exports `createGameConfig(ctx)` and `interface TypingDuel2DTest` with `state()`, `dispatch(command)`, `expectedLetter()`, and `busy()`.
-- Both views throw an error when the input is a vocabulary array, not a `PracticeInput`.
-- Both views wire the window `keydown` listener of FR-6 and remove it on destroy.
-- Both views dispatch `setMode` before a letter when `modeAfterKey` changes the mode.
+- Both views throw an error when the input is a vocabulary array, not a `PracticeInput`. Both call `requirePracticeInput`.
+- Both views wire the window `keydown` listener of FR-6 and remove it on destroy. Both call `attachKeyboard`.
+- Both views dispatch `setMode` before a letter when `modeAfterKey` changes the mode. Both use `pressKey`.
 - Both views show the switch-to-English hint for a `nonLatin` class and dispatch nothing.
 
 ### `manifest.ts`, `briefing.ts`, `strings.en.ts`
@@ -802,9 +825,9 @@ Helpers:
 
 `tests/games/typing-duel/manifest.test.ts`:
 
-- TD-M01 Manifest fields: every Manifest table value matches, with the Option A lists.
+- TD-M01 Manifest fields: every Manifest table value matches, with the picked Option B lists (11 models).
 - TD-M02 Model bindings and budget: every `MODELS_3D` model binds from `packs`, `GAME_LOADS` holds the entry with `hero: false`, and budget errors are empty.
-- TD-M03 Sprite files: `FILES_2D` equals the 24-file Option A list and holds no `background.magic-defense`.
+- TD-M03 Sprite files: `FILES_2D` equals the 29-file Option B list and holds no `background.magic-defense`.
 - TD-M04 Catalog and briefing: the briefing has 3 instructions and both control rows, and every `hud` key resolves.
 - TD-M05 Registry entry: `registry.ts` holds a playable `typing-duel` entry and its strings.
 

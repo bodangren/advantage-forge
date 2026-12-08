@@ -5,6 +5,7 @@ constant, command, and event. This document states the design for the phase 1 re
 the implementers of phases 2 and 3.
 
 Pick: Option B forest (orchestrator 2026-12-07); the PM can reverse before the end of Phase 3.
+The forest floor cover of fern, mushroom-cluster, and tall-grass joined the pick on 2026-12-08.
 
 ## Contents
 
@@ -127,6 +128,27 @@ any other pointer starts in keyboard mode. The briefing holds one switch for eac
 HUD holds the same two mode buttons during play. The first letter key in touch mode switches to
 keyboard mode before it dispatches. A mode switch keeps the typed prefix, the attempts, and every
 tile used flag. A non-Latin key never switches the mode and counts no attempt.
+
+The 3D view and the 2D view share the handlers of the driver module view/driver.ts. The module
+holds no DOM and no renderer code, so a Node test can reach each handler. The player has the
+members start, dispatch, pressKey, destroy, isBusy, and finished. Its options hold sim, story,
+seed, presentation, complete, now, and hint.
+
+- The key handler pressKey takes one key event. It classifies the key with classifyKey. It sends
+  the mode command first when modeAfterKey changes the mode, and then it sends the letter or the
+  Backspace command. A non-Latin key sends no command and shows the switch hint. The next
+  accepted key hides the hint.
+- The hint seam is the optional hint option of the player. The view passes the show and hide
+  methods of the HUD.
+- The listener wiring attachKeyboard adds one window keydown listener. It sets the editable-target
+  flag from the event target. It returns the function that removes the listener. The view calls
+  that function on destroy.
+- The practice-input guard requirePracticeInput throws an error for a vocabulary array. It
+  returns a valid practice input as it is.
+
+The player never drops a command during an animation. It runs each command on the sim at once and
+plays the events in command order. A fast typist keeps every letter. Magic Defense ignores a tap
+while it is busy, and Typing Duel does not.
 
 ### Input states
 
@@ -283,12 +305,19 @@ In portrait at 390 by 844 the tray sits in the lower area. The tray keeps 14 CSS
 padding on each side. The tile size is 40 CSS px, the minimum, with 6 CSS px gaps. One row of 8
 tiles takes 8 times 40 plus 7 times 6, which is 362 CSS px. The padding adds 28 CSS px, so one
 row fills the 390 CSS px width. A row holds at most 8 tiles, so a tray of 15 tiles takes 2 rows
-of 8 and 7. A wider layout keeps 44 CSS px tiles with 8 CSS px gaps. The tile size never falls
-below 40 CSS px. At 844 by 390 the tray fits below the scene area with no overlap with the top
-panel. The orchestrator set this rule on 2026-12-07, and the PM can reverse it.
+of 8 and 7. A layout 436 CSS px wide or wider keeps 44 CSS px tiles with 8 CSS px gaps. Below
+436 CSS px the tile stays 40 CSS px with 6 CSS px gaps, and a row holds fewer than 8 tiles when
+the width does not fit 8. The tile size never falls below 40 CSS px. At 844 by 390 the tray fits
+below the scene area with no overlap with the top panel. The orchestrator set this rule on
+2026-12-07, and the PM can reverse it.
 
-The layout module holds the tray rectangle, the tile size, and the row count for the current
-word. The tile fit pattern comes from Rune Match.
+In portrait the tray top sits at 55 percent of the viewport height or lower. In landscape the
+scene keeps 40 percent of the viewport height or more.
+
+The layout function tileTrayLayout takes the width, the height, and the tile count of the current
+word. It returns the tray, panel, and scene rectangles, the tile size, the gap, the padding, the
+tiles in a row, and the row count. Below 436 CSS px a row holds min(8, floor((width - 28 + 6) /
+46)) tiles. The tile fit pattern comes from Rune Match.
 
 ## 8. needs { vocabulary: 4 }
 
@@ -317,7 +346,7 @@ per kind.
 | Option | Ground and props | Models | Packs |
 | --- | --- | --- | --- |
 | A meadow | grass tiles, a far hill ridge | avatar-base, goblin-warrior, grass-ground, hill-slope, skeleton, slime | dungeon-monsters, flight-land, folk, missile-defense |
-| B forest (picked) | forest tiles, oak and pine trees, bushes | avatar-base, bush, forest-ground, goblin-warrior, oak-tree, pine-tree, skeleton, slime | dungeon-monsters, flight-land, folk, missile-defense, outdoor-props |
+| B forest (picked) | forest tiles, oak and pine trees, bushes, a floor cover of ferns, mushrooms, and tall grass | avatar-base, bush, fern, forest-ground, goblin-warrior, mushroom-cluster, oak-tree, pine-tree, skeleton, slime, tall-grass | dungeon-monsters, flight-land, folk, missile-defense, outdoor-props |
 | C vault | stone floor and walkway, pillars and an arch | arch, avatar-base, floor, goblin-warrior, pillar, skeleton, slime, walkway | dungeon-monsters, folk, missile-defense, sunken-vault |
 
 The pick changes the model list, the 2D file list, the 2D prop list, and the pack list only. The
@@ -342,11 +371,14 @@ The orchestrator picked Option B, forest, on 2026-12-07. The reason: the option 
 depth and framing, and all four actors read clearly against the dark ground. The green slime
 merges into the green grass of Option A, and Option C is too dark for primary students.
 
-One visual observation from the mockup, not a spec requirement: the flat brown ground of Option
-B needs a textured forest floor surface from the existing assets.
+The flat brown ground of Option B gets a floor cover. The orchestrator decided on 2026-12-08 that
+the cover uses three existing models of the outdoor-props pack: fern, mushroom-cluster, and
+tall-grass. The cover adds no new asset. It stays out of the duel lane, so no cover model hides an
+actor.
 
 The 2D file list of the picked option holds one background file, one prop file per prop, and one
-file per avatar and enemy clip. Option B gives 1 + 4 + 6 + 15 = 26 files. The generator
+file per avatar and enemy clip. Option B gives 1 + 7 + 6 + 15 = 29 files: seven props (the four
+forest props and the three floor cover models). The generator
 `scripts/apk2d-pack.ts` writes the background and the 2D projection.
 
 ## 10. Commands and events
