@@ -65,7 +65,8 @@ This plan owns execution status.
 
 ## Phase 2: Implement
 
-- [ ] Task: Save the rogue baseline before any `src/` edit. Run `./forge render rogue --fast`. Run `node scripts/part-check.mjs save rogue`. The baseline lands in `out/_part-baseline/rogue/`.
+- Note: Phase 2 carries two findings of Review A of Phase 1 (`review-a-f026a198.json`, accepted in `review-a-0c206f06.json`). F5: PACK-16 proves only that no output appears, so Phase 2 proves independently that the pack resolves before any build or server starts. F6: 51 PACK rows failed at the import of `src/pack.ts`, so Phase 2 shows that each of them passes by assertion, not by import.
+- [~] Task: Save the rogue baseline before any `src/` edit. Run `./forge render rogue --fast`. Run `node scripts/part-check.mjs save rogue`. The baseline lands in `out/_part-baseline/rogue/`.
 - [ ] Task: Create `src/pack.ts`. The file exports each symbol in FR-2 of `spec.md`. The file holds the zod schema with `.strict()`. The file holds `removeFlatFolder` moved from `src/cli/forge.ts`. The file keeps the present flat-folder guard logic.
 - [ ] Task: Change `src/pipeline.ts`. The file imports `REPO_ROOT` from `./pack.js`. The file keeps the exports `ROOT`, `ASSET_DIR`, and `OUT_DIR`. The file deletes the private `findRoot`. The file gives `listAssets`, `assetPath`, and `checkDefinition` the pack argument from FR-2.
 - [ ] Task: Change `src/cli/forge.ts`. Add `pack: { type: 'string' }` to `parseArgs`. Add one HELP line for `--pack`. Add one HELP line for `pack-paths`. Resolve the pack before `assetPath` and before server creation. Handle `pack-paths` before the asset name check. Pass the pack to `listAssets`, `assetPath`, the wear lookups, and the `avatar-base` lookup. Build the output folder with `sourcePackOutDir`. Pass `pack.outDir` to `removeFlatFolder`. Delete the local `removeFlatFolder` copy. Watch `pack.assetsDir` in watch mode. Keep the explicit `--out` and `--into` behaviour unchanged.
