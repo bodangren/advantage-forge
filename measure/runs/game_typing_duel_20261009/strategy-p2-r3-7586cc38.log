@@ -1,0 +1,48 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_typing_duel_20261009
+phase: P2 "Phase 2: Core, Red then Green" (record fix after phase-acceptance-p2-65cb87a3.json F1 and F3)
+role_base_sha: 7586cc383702532cfa712bc820518bb0e15c8be1
+fix_commit_sha: bb1bb93140e8d85a126869980c40bbfb98cf7700
+commits:
+  - bb1bb931 docs(measure): allow the approved design doc path in the Typing Duel Phase 2 scan and reword the bot typecheck task (track_id: game_typing_duel_20261009)
+  - one follow-up commit holds this log (its SHA cannot stand inside this file)
+files:
+  - measure/tracks/game_typing_duel_20261009/test-strategy.md (section 23 and section 30)
+  - measure/tracks/game_typing_duel_20261009/plan.md (the bot Green task line, plus two evidence lines under it)
+  - measure/runs/game_typing_duel_20261009/phase-acceptance-p2-65cb87a3.json, .log (committed, were untracked)
+  - measure/runs/game_typing_duel_20261009/adversarial-8bc12696.json, .log (committed, were untracked)
+  - measure/runs/game_typing_duel_20261009/strategy-p2-r3-7586cc38.log (this log)
+findings_fixed:
+  F1: section 23 allows docs/game-typing-duel.md as an approved Phase 2 doc change (commit 1c2cf532; review-a-caeccf0b.json F8; orchestrator decision 2026-12-08). A fifth scan line keeps the allowance narrow: the only line of `git log --format=%h <phase_base_sha>..HEAD -- docs/game-typing-duel.md` must be `doc_commit: 1c2cf532`. Section 30 names the same rule.
+  F3: the completed bot task line states the section 22 rule actually applied. `pnpm typecheck` is no longer claimed green. `[x]` and the commit SHA 1ce4b3b stay.
+  F2: not in scope (the orchestrator owns the audit baseline).
+section_23_scan_result:
+  head_at_scan: 7586cc38 (before the fix commit) and bb1bb931 (after it)
+  phase_base_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+  scan_1_lines: 0
+  scan_2_lines: 0
+  scan_3_lines: 0
+  outside_paths: 0
+  doc_commit: 1c2cf532 (one line)
+  before_the_fix: outside_paths=1 (docs/game-typing-duel.md)
+new_task_line: "- [x] Task (Green): Implement `src/games/typing-duel/qc/bot.ts` (`nextCommand`); run the tests of the implemented files green and apply the typecheck rule of `test-strategy.md` section 22: no new error by file and error code, and `owned_ts_errors=0`. The compiler exits 2 on the open TD-35 errors, so `pnpm typecheck` is not green. Base 53 errors = head 53 errors. Commit 1ce4b3b."
+plan_evidence_lines_added: two, under the bot task, "Evidence (record fix, 2026-12-08 ...)" for F3 and F1. The older evidence lines stay as written. They are true as history; the F3 line says that the first comparison used totals and that rounds 3 to 5 of the core task did the by-file-and-code comparison.
+checks_run:
+  - ./measure/generate.sh exit 0
+  - ./measure/doctor.sh --structural-only exit 0 ("Measure doctor found no structural errors")
+  - node measure/tools/generate.mjs --check exit 0 ("Measure facts are current (4 files)") right after generate.sh
+  - git diff --check on the track paths exit 0
+generated_facts: measure/generated/asset-inventory.json changed after generate.sh because another session adds assets (an untracked assets/_flat-render-*.ts file; "listed" moved by 1 to 2 between two runs). My text edits do not move it, so the file is not in my commit. A generate check can fail once while that other session adds files, and passes after generate.sh.
+not_verified:
+  - no independent compiler run and no test run (not authorized for this record fix)
+dispositions: none
+handoff: >
+  No blocking question. The guard did not block the plan edit (it sits under measure/), so no plan line was set to [~] and nothing needs a reset to [x].
+  The orchestrator still owns F2 of the acceptance record (an admissible audit baseline for the exact-HEAD rule) and the rerun of the acceptance gate.
+  measure/generated/asset-inventory.json stays modified in the working tree; it belongs to the session that adds the assets.
+deviations:
+  - The plan.md edit adds two evidence lines under the bot task; the brief asked for the scan result in the plan evidence (F1) and a true evidence set (F3).
+  - The role pushed nothing.
+END_MEASURE_AGENT_RESULT
