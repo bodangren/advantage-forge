@@ -1,0 +1,78 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: game_typing_duel_20261009
+phase: P2 "Phase 2: Core, Red then Green"
+role_base_sha: f026a198d7f45a294030c6a0a32fc990b1dd3e89
+resume_head_sha: 3ae721177ea109360e400d68c8c918d421195c63
+strategy_commit_sha: 83c825c7252490684f7b68006f6f8652f10121c0
+phase_base_sha_capture: right after commit 83c825c7 (the commit that adds Part B of test-strategy.md) and before the Red role starts; the value is `git log -1 --format=%H -- measure/tracks/game_typing_duel_20261009/test-strategy.md`, which equals 83c825c7 here; a later docs-only commit of this log does not move it; then run TYPECHECK_COMMAND once for the tsc baseline; record red_freeze_sha before Green task 1
+commits:
+  - 20a19258 docs(measure): record typing duel phase 1 round 3 review and acceptance artifacts (track_id: game_typing_duel_20261009)
+  - 7c7db9fb docs(measure): add typing duel Phase 3 empty-round task for review-c F6 (track_id: game_typing_duel_20261009)
+  - 83c825c7 docs(measure): write typing duel Phase 2 test strategy (track_id: game_typing_duel_20261009)
+  - one follow-up commit holds this log (its SHA cannot stand inside this file)
+files:
+  - measure/tracks/game_typing_duel_20261009/test-strategy.md (Part B, sections 16 to 30; Part A edited at the title, the section 3 P2 row, the section 9 F22 row, and section 12)
+  - measure/tracks/game_typing_duel_20261009/plan.md (one line added in Phase 3, commit 7c7db9fb; no other line changed)
+  - measure/runs/game_typing_duel_20261009/review-a-6080ff91.json, .log; review-c-6080ff91.json, .log; phase-acceptance-p1-563f4434.json, .log (commit 20a19258)
+  - measure/runs/game_typing_duel_20261009/strategy-p2-f026a198.log (the provisional log, marked superseded)
+  - measure/runs/game_typing_duel_20261009/strategy-p2-3ae72117.log (this log)
+red_applicability:
+  P2: Red applies; 30 row ids TD-R01..R12, TD-I01..I12, TD-P01..P03, TD-B01..B03 must each fail at row level; no file may fail at collection
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel'
+other_named_commands:
+  GREEN_CORE_COMMAND: the RED_TEST_COMMAND text with tests/games/typing-duel/rules.test.ts tests/games/typing-duel/input.test.ts tests/games/typing-duel/replay.test.ts in place of the folder path (Green task 1 gate)
+  TYPECHECK_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/typescript/bin/tsc --noEmit --pretty false'
+  NEIGHBOR_COMMAND: the RED_TEST_COMMAND text with tests/apk3d/contracts.test.ts tests/apk3d/audio-wiring.test.ts tests/apk3d/audio-wiring.adversarial.test.ts tests/apk3d/hero-2d-roster.test.ts in place of the folder path (Phase 2 closeout)
+  PROJECT_LINT: ./measure/doctor.sh --structural-only
+  PROJECT_CHECKS: node measure/tools/generate.mjs --check
+expected_red_state: exit non-zero; "Test Files  4 failed (4)"; "Tests  N failed (N)" with N >= 30 and no passed word; failing_row_ids=30 and no MISSING_FAILING_ROW line; TD-MODULE-MISSING labeled messages; no "Tests  no tests"
+expected_green_state: after Green task 1 only TD-B01, TD-B02, TD-B03 fail (TD-MODULE-MISSING for qc/bot.ts); after Green task 2 exit 0, "Test Files  4 passed (4)", "Tests  N passed (N)" with N equal to the Red N
+typecheck_rule: baseline at the phase base; after Green owned_ts_errors=0 and no NEW_ERROR line (compare by file and error code, duplicates counted); TD-35 errors are not a gate; checks tested on fake logs on 2026-12-08
+transition_table_coverage:
+  table_data_rows: 33 (the "35 rows" of the review text are 35 table lines: 33 data rows plus the header line and the separator line; same count in spec.md and docs/game-typing-duel.md)
+  map_rows: 33 (T01..T33 in section 19 of test-strategy.md)
+  map_state_order: ok (diff of the spec state column and the T-row state column, run 2026-12-08)
+  covered_by_test_row: T01 R01,I06; T02 R10,R12d; T03 R01,R12b; T04-T06 R12a; T07 I03,I11; T08 R12a (added); T09 P03; T10 R02,I10; T11 R04,R05,R10; T12 R02,R08,R11; T13 R03,R06,R07; T14 I08c,I07; T15 I08d; T16 I08e,B02; T17 I08a,I08f; T18 I08b,I08f; T19 I09; T20-T21 I10; T22 I03,I11; T23 I11; T24 I11 (added); T25 R12b; T26 P03; T27 R12c,R12d; T28-T30 R12c; T31 I03; T32 R12c (added); T33 P03
+  covered_elsewhere: the view half of the non-Latin rows T07, T22, T31 is carried to the Phase 3 strategy (G1); T02 and T03 are "impossible" rows covered by the empty-round and started-flag assertions
+  uncovered: none in the core; Phase 3 gaps G1 (non-Latin hint in the views), G2 (setMode before letter or Backspace in the views), G3 (listener removal on destroy) have no TD-D or TD-V row today; G4 (empty round) has TD-D04 and TD-V04 in the plan line 7c7db9fb
+risk:
+  P2: high
+  P3: high
+  P4: medium
+reviews:
+  P2_security: yes (input boundary: hostile keys, tile ids, command payloads; loop termination for auto tokens)
+  P2_ux_api: yes, API only (5 commands, 15 events, 21 value exports, event order)
+  P2_adversarial: yes (mutation table M01..M54 and hostile inputs in section 27)
+  P2_browser: no (no DOM, no view)
+anti_patterns:
+  P2: A3 labeled values; A4 per-row Red, loop guards, rejection rows with snapshots, non-default tick state, all 15 event types in replay; A5 quoted exits; A6 routes.md must say not registered; A7 word-boundary scans; A9 no measure path in tests; A10 generate before doctor; A11 21 exports and 15 event names pinned plus a doc scan; local class L1 collection-crash Red
+verification_run_by_role:
+  - table_data_rows=33 (awk on spec.md)
+  - map_state_order=ok and map_rows=33 (diff and awk on test-strategy.md)
+  - comm check of the Red row ids tested on a fake log (reports the missing id)
+  - tsc comparison tested on fake logs (extra error in a known file, new file, owned file, moved line)
+  - verbatimModuleSyntax: transformWithOxc of Vite 8.3.8 keeps `import { type X }` as a runtime import and erases `import type { X }`
+  - doc scan of the 15 event names against docs/game-typing-duel.md prints nothing
+  - ./measure/generate.sh exit 0; node measure/tools/generate.mjs --check exit 0 ("Measure facts are current (4 files)"); ./measure/doctor.sh --structural-only exit 0 ("Measure doctor found no structural errors"); no file under measure/generated/ moved
+not_verified:
+  - the row-level failure of a guarded dynamic import in vitest 5.1.1 (the measure-guard blocked a throwaway experiment under /tmp); the Red run is the proof, and section 18 names the fallback
+  - the neighbor tests (audio-wiring, hero roster) skip a game folder without view2d/game.ts: by reading only; NEIGHBOR_COMMAND at closeout proves it
+dispositions: none
+handoff: >
+  No blocking question. Defaults the orchestrator can reverse:
+  (1) The transition table has 33 data rows, not 35; the 35 counts the header and the separator. All 33 are covered.
+  (2) The spec leaves some event fields open (S1 to S11 in section 21 of test-strategy.md, for example attemptFailed.courage is the courage before the setback of the same command). Red pins the stated default. A reversal changes that table and the named rows in one commit.
+  (3) TD-B02 says "after setMode to touch", but setMode before start is rejected. The strategy splits the row: (a) options.mode touch, whose event list equals the keyboard run; (b) a keyboard sim that starts, then dispatches setMode touch.
+  (4) Red must load production modules through guarded dynamic imports in helpers.ts (no static value import, and import type only in the whole-statement form, because verbatimModuleSyntax keeps `import { type X }`). Without it every file crashes at collection, because src/games/typing-duel/ does not exist.
+  (5) Open spec questions, default left open: an out-of-contract letter payload (wrong attempt or rejection); an astral or empty key (ignore or nonLatin). The adversarial role checks an invariant that holds under both answers.
+  (6) The plan line 7c7db9fb names TD-D04 and TD-V04; its default path is: after Start, the player calls complete once with the resultsOf values of the empty round and shows no empty HUD. The Phase 3 strategy can change the path.
+  (7) Phase 3 gaps G1 to G3 (non-Latin hint, dispatch order setMode before key, listener removal) have no TD-D or TD-V row; the Phase 3 strategy run must assign them.
+  (8) The guard did not block any edit (all edits sit under measure/), so no plan line was set to [~]; the Phase 2 Red task line stays [ ] for the orchestrator or the Red role.
+deviations:
+  - measure/anti-patterns.md does not exist in this repository; the strategy uses /home/daniebo/Desktop/measure/measure/anti-patterns.md (A1 and A8 retired).
+  - The role ran no test suite, build, or render. It ran read-only checks and fake-log checks only.
+  - Part A kept its section numbers; section 12 became a pointer to Part B.
+END_MEASURE_AGENT_RESULT
