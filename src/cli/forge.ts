@@ -1,5 +1,5 @@
-import { lstatSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join, relative, resolve } from 'node:path';
+import { lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { extname, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer } from 'vite';
@@ -17,13 +17,15 @@ import type * as Pipeline from '../pipeline.js';
 import type * as ClipCheck from '../clip-check.js';
 import type * as Equip from '../equip.js';
 import type * as EquipCheck from '../equip-check.js';
-import { OUT_DIR, ROOT, assetPath, checkAssetName, listAssets } from '../pipeline.js';
+import { ROOT, assetPath, checkAssetName, listAssets } from '../pipeline.js';
+import { removeFlatFolder, resolveSourcePack, sourcePackOutDir, type ResolvedSourcePack } from '../pack.js';
 import { encodePngRgba } from '../png.js';
 import { REDUCED_ERROR_SCALE, REDUCED_TEXTURE_SIZE } from '../asset.js';
 
 const HELP = `forge — build and look at 3D assets
 
   pnpm forge list
+  pnpm forge pack-paths                 print the paths of a source pack as JSON (no build, no browser)
   pnpm forge build   <asset>            mesh + export GLB, print stats (no browser)
   pnpm forge render  <asset> [options]  GLB + turnaround sheet to look at
   pnpm forge sprites <asset> [options]  GLB + pixel-art sprite frames (add --clip for animated sheets)
@@ -85,6 +87,7 @@ animation options
   --views three-quarter,side   rows of the review strip
 
 common
+  --pack id            source pack: chibi-quest (default), or packs/<id>/ (FORGE_PACK sets it too)
   --preset name|all    a color preset of the asset (its presets): render.<name>.png, or
                        sprites/presets/<name>/ (forge all bakes every preset's sprites);
                        render --preset all writes the default and every preset in one build
@@ -112,6 +115,20 @@ const NAMED_VIEWS: Record<string, Omit<ViewSpec, 'name' | 'focus'>> = {
   'front-level': { azimuth: 0, elevation: 0 },
   'side-level': { azimuth: 90, elevation: 0 },
 };
+
+/** Every command of the CLI. The list command and pack-paths read no asset. */
+const COMMANDS = [
+  'list',
+  'pack-paths',
+  'build',
+  'render',
+  'sprites',
+  'animate',
+  'all',
+  'inspect',
+  'check',
+  'cutout',
+];
 
 /** The commands that render named views, so their view names can be checked before the build. */
 const VIEW_COMMANDS = ['render', 'all', 'animate', 'inspect', 'cutout'];
@@ -157,6 +174,7 @@ async function main(): Promise<void> {
       'hide-sing': { type: 'boolean' },
       cell: { type: 'boolean' },
       into: { type: 'string' },
+      pack: { type: 'string' },
       wear: { type: 'string' },
       capped: { type: 'boolean' },
       tucked: { type: 'boolean' },
@@ -169,12 +187,19 @@ async function main(): Promise<void> {
     console.log(HELP);
     return;
   }
+  if (!COMMANDS.includes(command)) throw new Error(`Unknown command '${command}'.\n${HELP}`);
+  // The pack is resolved before any command reads an asset and before the server starts, so a
+  // pack error costs no build and wins over an asset name error.
+  const pack = resolveSourcePack(values.pack);
   if (command === 'list') {
-    for (const a of listAssets()) console.log(a);
+    for (const a of listAssets(pack)) console.log(a);
     return;
   }
-  if (!['build', 'render', 'sprites', 'animate', 'all', 'inspect', 'check', 'cutout'].includes(command))
-    throw new Error(`Unknown command '${command}'.\n${HELP}`);
+  if (command === 'pack-paths') {
+    if (name) throw new Error('pack-paths takes no asset name.');
+    console.log(JSON.stringify(packPaths(pack), null, 2));
+    return;
+  }
   if (!name) throw new Error(`Usage: pnpm forge ${command} <asset>`);
   if (command === 'cutout' && !values.out)
     throw new Error('Usage: ./forge cutout <asset> --out <dir> [options]');
@@ -182,7 +207,7 @@ async function main(): Promise<void> {
   // transparent background, so both are required before the build starts.
   if (values.flat && (values.fast !== true || values.bg !== 'none'))
     throw new Error('--flat needs --fast and --bg none');
-  const file = assetPath(name);
+  const file = assetPath(name, pack);
   const wear = values.wear
     ? values.wear
         .split(',')
@@ -204,7 +229,7 @@ async function main(): Promise<void> {
     ...(values.reduced ? ['reduced'] : []),
   ].join('+');
   // A linked output folder is never written through: the check runs before the build.
-  if (values.flat) checkOutputFolder(join(OUT_DIR, outName));
+  if (values.flat) checkOutputFolder(sourcePackOutDir(pack, outName));
 
   const server = await createServer({
     root: ROOT,
@@ -262,13 +287,14 @@ async function main(): Promise<void> {
       phase('pipeline loaded');
       if (command === 'check') {
         const checker = (await server.ssrLoadModule('/src/clip-check.ts')) as typeof ClipCheck;
-        const def = pipeline.checkDefinition(await server.ssrLoadModule(file), name);
+        const def = pipeline.checkDefinition(await server.ssrLoadModule(file), name, pack);
         if (def.equip) {
           // An equipment piece: the fit check, worn on the avatar base.
           const fit = (await server.ssrLoadModule('/src/equip-check.ts')) as typeof EquipCheck;
           const base = pipeline.checkDefinition(
-            await server.ssrLoadModule(assetPath('avatar-base')),
+            await server.ssrLoadModule(assetPath('avatar-base', pack)),
             'avatar-base',
+            pack,
           );
           const report = await fit.checkEquip({ name, def }, base, {
             ...(values.fps !== undefined ? { fps: num(values.fps, 60) } : {}),
@@ -308,14 +334,14 @@ async function main(): Promise<void> {
             : values.reduced
               ? REDUCED_TEXTURE_SIZE
               : undefined;
-        let def = pipeline.checkDefinition(mod, name);
+        let def = pipeline.checkDefinition(mod, name, pack);
         const worn: { name: string; source: string; def: typeof def }[] = [];
         for (const w of wear) {
-          const source = assetPath(w);
+          const source = assetPath(w, pack);
           worn.push({
             name: w,
             source,
-            def: pipeline.checkDefinition(await server.ssrLoadModule(source), w),
+            def: pipeline.checkDefinition(await server.ssrLoadModule(source), w, pack),
           });
         }
         if (worn.length > 0)
@@ -333,7 +359,7 @@ async function main(): Promise<void> {
         throw error;
       }
       const { result, glb } = built;
-      const out = join(OUT_DIR, outName);
+      const out = sourcePackOutDir(pack, outName);
       mkdirSync(out, { recursive: true });
       const glbPath = join(out, `${name}.glb`);
       writeFileSync(glbPath, glb);
@@ -424,7 +450,7 @@ async function main(): Promise<void> {
           if (values.flat) {
             // The flat pass writes its own folder and leaves the lit views alone.
             const flatDir = preset ? join(out, 'flat', 'presets', preset) : join(out, 'flat');
-            if (!preset) removeFlatFolder(join(out, 'flat'), OUT_DIR);
+            if (!preset) removeFlatFolder(join(out, 'flat'), pack.outDir);
             mkdirSync(flatDir, { recursive: true });
             for (const [view, data] of Object.entries(res.views))
               writePng(join(flatDir, `${view}.png`), data);
@@ -693,10 +719,10 @@ async function main(): Promise<void> {
 
     await runSafely(run);
     if (values.watch) {
-      console.log('watching assets/ and src/ … (Ctrl+C to stop)');
+      console.log(`watching ${relative(pack.rootDir, pack.assetsDir)}/ and src/ … (Ctrl+C to stop)`);
       let timer: NodeJS.Timeout | null = null;
       let busy = false;
-      server.watcher.add(join(ROOT, 'assets'));
+      server.watcher.add(pack.assetsDir);
       server.watcher.on('change', (f) => {
         if (!f.endsWith('.ts')) return;
         if (timer) clearTimeout(timer);
@@ -798,22 +824,20 @@ function checkOutputFolder(out: string): void {
   }
 }
 
-/**
- * Remove the flat folder of this run before the views are written. Only the known folder of this
- * asset under the repo's out/ is removed: its real path must sit directly under the real out/
- * root. A symlink is never followed and never removed.
- */
-function removeFlatFolder(flatDir: string, outRoot: string): void {
-  const st = lstatSync(flatDir, { throwIfNoEntry: false });
-  if (!st || st.isSymbolicLink()) return;
-  let parent: string;
-  try {
-    parent = realpathSync(dirname(flatDir));
-  } catch {
-    return;
-  }
-  if (dirname(parent) !== realpathSync(outRoot)) return;
-  rmSync(realpathSync(flatDir), { recursive: true, force: true });
+/** The resolved paths of a pack as repository-relative POSIX paths, in the order of the contract. */
+function packPaths(pack: ResolvedSourcePack): Record<string, string | boolean | null> {
+  const posix = (path: string) => relative(pack.rootDir, path).split(sep).join('/');
+  return {
+    id: pack.id,
+    isDefault: pack.isDefault,
+    assetsDir: posix(pack.assetsDir),
+    partsDir: posix(pack.partsDir),
+    scenesDir: posix(pack.scenesDir),
+    outDir: posix(pack.outDir),
+    reviewsFile: posix(pack.reviewsFile),
+    avatarCatalogFile: posix(pack.avatarCatalogFile),
+    manifestFile: pack.manifestFile === null ? null : posix(pack.manifestFile),
+  };
 }
 
 function viewList(values: Record<string, unknown>): ViewSpec[] {

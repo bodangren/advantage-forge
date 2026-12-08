@@ -68,9 +68,7 @@ export const REPO_ROOT = findRepoRoot(import.meta.dirname);
 /** A pack id is one safe path segment and not a reserved out/ folder name. */
 export function checkPackId(id: string): void {
   if (!PACK_ID_PATTERN.test(id))
-    throw new Error(
-      `Invalid source pack id '${id}': use lower-case letters, digits, and hyphens only.`,
-    );
+    throw new Error(`Invalid source pack id '${id}': use lower-case letters, digits, and hyphens only.`);
   if (RESERVED_PACK_IDS.has(id))
     throw new Error(`Invalid source pack id '${id}': '${id}' is reserved for the out/${id}/ folder.`);
 }
@@ -166,9 +164,7 @@ export function resolveSourcePack(
   }
   const packDir = join(rootDir, 'packs', id);
   if (!isDirectory(packDir))
-    throw new Error(
-      `Unknown source pack '${id}'. Known packs: ${listKnownPackIds(rootDir).join(', ')}.`,
-    );
+    throw new Error(`Unknown source pack '${id}'. Known packs: ${listKnownPackIds(rootDir).join(', ')}.`);
   const manifestFile = join(packDir, 'pack.json');
   if (!existsSync(manifestFile))
     throw new Error(`Source pack '${id}' has no pack.json at packs/${id}/pack.json.`);
