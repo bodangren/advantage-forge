@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "bd66459c9e5847be619e0eac6aac2749c8a52a19",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "bd66459c9e5847be619e0eac6aac2749c8a52a19",
+  "audited_head_sha": "bd66459c9e5847be619e0eac6aac2749c8a52a19",
+  "current_head_sha": "4802fee37d676f4f93ce13d1ee718063b51d2fc8",
+  "audited_head_is_current": false,
+  "head_evidence": "HEAD matched the audited SHA at entry. The final HEAD adds Riven commit 4802fee3 only. The scoped diff after the audited SHA is empty.",
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:942-947 requires an API review and excludes browser review for Phase 2.",
+    "The phase diff from 83c825c7 adds the six core files and qc/bot.ts, and changes the spec, design and tests. It changes no shared contract, registration or view."
+  ],
+  "status": "pass",
+  "summary": "F1 is resolved. The core API, event order, import paths and results remain compatible with the spec and design. No new contract defect was found.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 withdrawn: spec.md:463 now explicitly excludes mode from CurrentItem. core/types.ts:62-71 and 86-96 agree with the corrected field list. core/sim.ts:137-139 and 266-270 confirm that start mode belongs in records and live mode belongs in state.mode.",
+    "Commit 1c2cf532 changes the CurrentItem description and design replay rule. Commit bd66459c aligns spec.md:55 and 146 with docs/game-typing-duel.md:220-222 on the initial mode.",
+    "core/sim.ts:40-44 and 74-85 accept the initial mode through options and default to keyboard. TD-P04 at replay.test.ts:184-215 compares touch events, snapshots and evidence. It also detects a different first record when replay omits the touch mode.",
+    "The diff from caeccf0b to bd66459c is empty for all src/ paths. The previous audit of event payloads, behavior, shared contract mapping and import paths remains valid.",
+    "core/types.ts:111-161 matches the five commands and fifteen event names and payloads of spec.md:468-490. docs/game-typing-duel.md:354-366 names the same members.",
+    "core/sim.ts:143-240 and 243-295 preserve the opening, correct, error, mode, Backspace and victory orders in spec.md:493-508 and docs/game-typing-duel.md:368-391.",
+    "core/index.ts:2-26 still exposes all twenty-one unique values listed in spec.md:565-569 and core/types.ts. core/sim.ts:38 retains the documented TUNING import path.",
+    "qc/bot.ts:8-17 still matches spec.md:573-577. The Phase 3 view and driver requirements at spec.md:579-597 can use the corrected state and existing commands, events and input helpers.",
+    "core/evidence.ts:26-65 and src/apk3d/contracts/results.ts:45-82 still map strict evidence into the five-field GameResults and the outcome.",
+    "The Phase 3 plan retains the empty-round path and its TD-D04 and TD-V04 tests. The current core has no opening victory event for an empty round.",
+    "measure/generated/routes.md:42 still reports no cartridge entrypoint and no host registration.",
+    "git diff --numstat for the four changed test files reports additions only. jr-green-p2-r3-1c2cf532.log:30-36 records the passing targeted suite and the unchanged test freeze. This role ran no tests.",
+    "The final HEAD differs from the audited SHA only by commit 4802fee3 of riven_pack_layout_20261009. The scoped diff and working-tree status show no change to the audited paths."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final)",
+    "git log --format='%H %s' caeccf0b482b2aebb31a0cabc0fd2a0e3037d766..HEAD",
+    "git diff --name-status 83c825c7252490684f7b68006f6f8652f10121c0..bd66459c9e5847be619e0eac6aac2749c8a52a19",
+    "git diff caeccf0b482b2aebb31a0cabc0fd2a0e3037d766..bd66459c9e5847be619e0eac6aac2749c8a52a19 -- docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009/spec.md tests/games/typing-duel/replay.test.ts",
+    "git diff --name-status caeccf0b482b2aebb31a0cabc0fd2a0e3037d766..bd66459c9e5847be619e0eac6aac2749c8a52a19 -- src (empty)",
+    "git diff --numstat caeccf0b482b2aebb31a0cabc0fd2a0e3037d766..bd66459c9e5847be619e0eac6aac2749c8a52a19 -- tests/games/typing-duel",
+    "git log --format='%H %s%n%b' bd66459c9e5847be619e0eac6aac2749c8a52a19..HEAD; git diff --name-status bd66459c9e5847be619e0eac6aac2749c8a52a19..HEAD",
+    "git diff --name-status bd66459c9e5847be619e0eac6aac2749c8a52a19..HEAD -- src/games/typing-duel tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 src/apk3d/contracts src/host src/games/magic-defense (empty)",
+    "git status --short -- src/games/typing-duel src/apk3d/contracts src/host docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009 tests/games/typing-duel (empty)",
+    "Read the corrected contract, replay test additions and Green log. No tests, builds or browser inspection."
+  ],
+  "changed_files": ["measure/runs/game_typing_duel_20261009/review-c-bd66459c.json", "measure/runs/game_typing_duel_20261009/review-c-bd66459c.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "spec.md:463 now matches core/types.ts:62-71, and the remediation changes no product code."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TD-P04 asserts replay equality with the initial touch mode and inequality with the default mode."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff contains no src/ change and adds assertions only to the four changed test files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The scoped git diff, the corrected spec and the Green log support the conclusion, with no independent test run in this role."}
+  ]
+}

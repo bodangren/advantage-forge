@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 2: Core, Red then Green",
+  "baseline_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "phase_base_sha": "83c825c7252490684f7b68006f6f8652f10121c0",
+  "role_base_sha": "bd66459c9e5847be619e0eac6aac2749c8a52a19",
+  "audited_head_sha": "bd66459c9e5847be619e0eac6aac2749c8a52a19",
+  "status": "pass",
+  "summary": "All four earlier blockers are resolved. The targeted suite passes all 31 tests, and both structural checks pass. One nonblocking record discrepancy remains in the replay summary.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F9 [Nit] review-a: test-strategy.md:901 and spec.md:864 retain the old replay summary of seed plus commands. The normative spec at lines 55 and 146, the design at lines 221-222, and TD-P04 now correctly include the initial mode. Align the two remaining summaries when the record next changes. This is a record discrepancy, not a defect in the delivered core."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirmed bd66459c9e5847be619e0eac6aac2749c8a52a19 at role start. The role base is the audited HEAD. The last test-strategy.md commit remains the supplied phase base 83c825c7252490684f7b68006f6f8652f10121c0.",
+    "F1 withdrawn: spec.md:463 now explicitly omits CurrentItem.mode and names state.mode and records as the sources. This agrees with core/types.ts:62-95, core/sim.ts:84,138,266-271 and helpers.ts:34-43. Plan.md:77 records the orchestrator decision. Resolved.",
+    "F2 withdrawn: rules.test.ts:190-200 forces distance 4 with two wrong attempts. The next correct sentence word must give distance 5 in the wordCompleted event and state. The Red round 3 log records exit 1 for M05. Resolved.",
+    "F3 withdrawn: rules.test.ts:522 checks the returned evidence.practice for puppy. bot.test.ts:78 checks the empty array for the perfect run. The Red round 3 log records exit 1 for each incorrect practice implementation. Resolved.",
+    "F4 withdrawn: plan.md:78 and jr-green-p2-r3-1c2cf532.log:20-29 record the required file and error-code comparison with duplicates retained. The phase base and tested head each have 53 errors; the sorted lists are identical and owned_ts_errors is 0. The diff from the tested head 1c2cf532 to the audited head has no src or tests change. The new evidence supersedes the round 2 total-only comparison. Resolved on the recorded command evidence; no independent typecheck run is authorized.",
+    "F5 withdrawn: input.test.ts:283-315 gives both wrong-tile classes a nonempty prefix. The cases assert the prefix reset, tray order and flags, attempt counts, distance, and successful recovery. Both classes share the same fail() path in sim.ts:246-252. The existing TD-I08(f) checks the setback and rest branches of that path. Resolved.",
+    "F6 withdrawn: replay.test.ts:57-61 consumes a letter, finds its used tile, dispatches that tile through the recorder, and asserts the exact rejected event and command. The replay still compares snapshots. Resolved.",
+    "F7 withdrawn: plan.md:74 records the seven failures in the actual intermediate run and the later successful full run. The orchestrator accepts this deviation in the round 2 brief. There is no claim that the missing-bot intermediate run passed. Resolved by accepted deviation.",
+    "F8 withdrawn: docs/game-typing-duel.md:221-222 and spec.md:55,146 identify options.mode as required replay configuration. replay.test.ts:184-215 runs two touch-created simulations, compares their events and snapshots, replays the first with touch, and compares evidence. The default-mode replay gives the keyboard record and an unequal snapshot. The delivered behavior and normative documentation are resolved; F9 records the remaining old summaries.",
+    "The exact phase diff was reviewed in round 1 and rechecked for this HEAD. The track-only remediation delta adds 85 lines in four test files, changes the spec, design and plan, and records role artifacts. It removes no test assertion. The production code and kit contracts are unchanged since the first audit.",
+    "The targeted command exits 0: Test Files 4 passed (4), Tests 31 passed (31). The new count matches the Red and Green round 3 logs and plan.md:67,79. The initial Red count of 30 and earlier round 2 count of 30 are historical results.",
+    "All five SHA-256 values match the latest round 3 plan values. git diff --name-only 33907e21..bd66459c -- tests/games/typing-duel prints nothing. No test changed after the new freeze. The old round 2 freeze evidence refers to the earlier run.",
+    "The exact phase diff has no change to src/apk3d/contracts or src/host/registry.ts. git diff --check prints no error for the scoped files. The prior structural architecture review still applies because the production files did not change. No graph refresh is necessary for the unchanged exported symbols; the prior graph was uninitialized and the caller scan found only track tests and core.",
+    "./measure/doctor.sh --structural-only exits 0 with no structural errors. node measure/tools/generate.mjs --check exits 0 and reports four current files. Neighbor suite remains a closeout gate.",
+    "The two unrelated commits afa3691f and d7a708f6 change only Riven records. HEAD advanced from the audited SHA to 4802fee37d676f4f93ce13d1ee718063b51d2fc8 during review; this commit changes only the Riven plan. The Typing Duel scoped diff and worktree status are empty."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline caeccf0b..bd66459c; git diff --stat 83c825c7..bd66459c; git diff --stat caeccf0b..bd66459c",
+    "git diff caeccf0b..bd66459c -- tests/games/typing-duel docs/game-typing-duel.md measure/tracks/game_typing_duel_20261009; git show --stat 33907e21",
+    "Read mid-red-p2-r3-fea23c46.log, jr-green-p2-r3-1c2cf532.log, the amended spec, strategy, design and current plan.",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/games/typing-duel' (exit 0)",
+    "sha256sum tests/games/typing-duel/*.ts; git diff --name-only 33907e21..bd66459c -- tests/games/typing-duel",
+    "git diff --check 83c825c7..bd66459c -- src/games/typing-duel tests/games/typing-duel measure/tracks/game_typing_duel_20261009 docs/game-typing-duel.md; git diff --name-only caeccf0b..bd66459c -- src/games/typing-duel src/apk3d/contracts src/host/registry.ts",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (both exit 0)",
+    "git log --oneline bd66459c..HEAD; git diff --name-status bd66459c..HEAD; scoped git diff and status; git diff --name-only 1c2cf532..bd66459c -- src tests"
+  ],
+  "changed_files": [
+    "tests/games/typing-duel/rules.test.ts",
+    "tests/games/typing-duel/bot.test.ts",
+    "tests/games/typing-duel/input.test.ts",
+    "tests/games/typing-duel/replay.test.ts",
+    "docs/game-typing-duel.md",
+    "measure/tracks/game_typing_duel_20261009/spec.md",
+    "measure/tracks/game_typing_duel_20261009/plan.md",
+    "measure/runs/game_typing_duel_20261009/mid-red-p2-r3-fea23c46.log",
+    "measure/runs/game_typing_duel_20261009/jr-green-p2-r3-1c2cf532.log",
+    "measure/runs/game_typing_duel_20261009/review-a-bd66459c.json",
+    "measure/runs/game_typing_duel_20261009/review-a-bd66459c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9265, no duel)",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"Spec.md:463 now agrees with the core state and the independent 31-test run passes."},
+    {"axis":"test_meaning","score":4,"evidence":"TD-R04, TD-R11 and TD-B01 have recorded mutation failures; TD-I08 and TD-P04 add real state and replay checks."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only for the remediation range reports no change to production core or kit contracts."},
+    {"axis":"evidence_quality","score":4,"evidence":"Plan.md:78 records the required identical typecheck error lists, and all latest test hashes match, with the old replay summary discrepancy recorded in F9."}
+  ]
+}
