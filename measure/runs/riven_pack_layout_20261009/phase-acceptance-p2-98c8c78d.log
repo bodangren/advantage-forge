@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 2: Implement
+commits: none
+tests_run: GREEN_TEST_COMMAND exit 0 (61 PACK and 16 MT pass); pack-adversarial exit 0 (25 pass); render-options.validation-r2 exit 0 (5 pass); both structural checks exit 0; prior aggregate override exit 0
+files_changed: measure/runs/riven_pack_layout_20261009/phase-acceptance-p2-98c8c78d.json, measure/runs/riven_pack_layout_20261009/phase-acceptance-p2-98c8c78d.log
+plan_updates: none
+known_failures: TD-35 foreign type errors; approved aggregate exclusions for science P3 preset colour and Magic Defense view tests; Review B F11 debt and Review C document items. The old flat-render fixture remains untouched.
+handoff: PASS at 98c8c78d549f64ef2e6d9c3d18a13913da2a075d. The reviewed implementation remains unchanged; 7586cc38 adds tests and records only. Record the Phase 2 checkpoint and final aggregate override. Phase 3 owns the remaining live cases and document updates. Add Review B F11 to the debt record and record the mutation evidence limit. The render validation rerun leaves no new fixture; do not route the old fixture to Green.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

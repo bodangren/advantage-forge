@@ -1,0 +1,91 @@
+Adversarial phase test result.
+phase_base_sha=afa3691fbf277f931f6a559900c149c9a76997a3
+role_base_sha=59734669ee121d3ffb93d965559fcd9c94a075d7
+audited_head_sha=59734669ee121d3ffb93d965559fcd9c94a075d7
+test_commit=7586cc383702532cfa712bc820518bb0e15c8be1
+
+The phase base is afa3691f and the reviewed implementation HEAD is 59734669. The test commit 7586cc38 adds only tests and six review artifacts.
+All new tests use a temporary repository, temporary paths, and actual tool entry points. The tests share installed dependencies and use a temporary Vite cache.
+ADV-1 and ADV-2: the equals form and the repeated option produce the same selected-pack JSON as the spaced form. ADV-3: a missing value exits 1 and creates no output folder.
+ADV-4 and ADV-7: newline, trailing space, spaces only, accented letters, and fullwidth letters fail the id rule. The test does not use a bidi control character.
+ADV-5: a linked manifest fails with the exact text. PACK-18d and PACK-18e test links in the flat cleanup path. The prior Green log records the linked pack-folder control.
+ADV-6: a valid manifest of exactly 65536 bytes passes, and a 65537-byte manifest fails. A directory and a named pipe fail with the regular-file text. The test does not generate a resource-exhaustion payload.
+ADV-8: output composition retains the selected pack, asset name, and suffixes. PACK-16b already checks the asset name rule.
+ADV-9: the debug startup line precedes the valid JSON. This is accepted behavior, not a finding.
+ADV-10: all eight real tools reject a benign invalid pack selection with the exact resolver text and create no output or card folder. The eight argument-array call sites were inspected. No executable shell payload was used.
+ADV-11: check returns the selected-pack missing-asset message. The default asset is present in the fixture, and no default fallback occurs.
+M-04 to M-16 map to the frozen tests PACK-06/08, PACK-13b-k, PACK-14, PACK-09a-c, PACK-05/08, PACK-03, PACK-20a/e, PACK-18d-f, PACK-04, PACK-15/15b, PACK-16, PACK-17a, and PACK-17f. These rows pass. No fresh mutation run was made for these frozen killing rows.
+M-17: the actual positive build starts Vite and writes a GLB. The unknown-pack run emits only the startup line and the resolver error. On a temporary copy with early Vite creation, the new row fails by assertion.
+M-18: the actual wear lookup refuses a piece present only in the default pack. On the temporary copy with the default lookup, the new row fails by assertion.
+The mutation run exits 1 with exactly the two selected rows failed by AssertionError. No import error is present. The unmodified rows pass in the targeted gate.
+M-19 to M-22 map to MT-01, MT-04b, MT-04d, and MT-05. MT-05 uses a non-JSON source manifest and checks both pack counts, part exclusion, draft exclusion, and ghost-pack exclusion.
+R2 A-F1/C-F1: empty positionals fail. R2 A-F2/C-F3: preview data has null score and status for the non-default pack, and the default control retains 7.5 and accepted.
+R2 A-F3/C-F2 and R3 C-F9: both mesh-same option forms pass, and the hyphen-prefixed unknown id gives the resolver text. R3 B-F8/A-R2-F1: the pre-existing source remains byte-equal after a failed comparison and owned output is removed.
+R2 B-F3/B-F5 and R3 B-F5/C-F10: the 64-character id, known-id list, byte limit, non-regular entries, and fixed schema text have exact assertions.
+R2 B-F4/B-F6: the blank-name rule and both out-of-scope environment refusals pass. The first fixture lacked a scene dependency; the second run uses the complete script dependencies.
+R2 B-F1, R4 B-F9, R5 B-F1/C-F19 and R6 F10: the flat file stays, only the real flat directory is removed, linked implicit roots and asset folders are refused, the linked stats file stays, and explicit output paths contain PNG files.
+The prior Green proofs cover further link and sprite cleanup cases. The new suite does not independently repeat every link permutation or the recursive sprite cleanup proof.
+A4: phase_counts on a temporary all-in-progress plan returns (2, 0, 2, 2, 0). A5: the targeted suite exits 0. A7: this phase has no banned-term exclusion filter. The new tests use exact error and structured data assertions.
+The first targeted run reports 83 passes and one failure in the avatar tool fixture. The scene import was absent. No production change was made. The second run reports 86 passes across two files and 16 Node passes. Both final exit codes are 0.
+The build-graph scan stopped at its configured memory limit. Static inspection of the exact diff supplied the dependency evidence instead. Graph checkpoint: no-report-warranted; the configured memory guard stopped the scan as intended.
+Frozen hashes match the strategy: tests/pack.test.ts 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb; measure/tests/measure-tools.node.mjs 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127.
+Task 10 was temporarily marked in progress when the shared guard blocked the temporary-copy preparation. The closing command restored the exact previous plan contents. No production or frozen test file changed.
+
+Final targeted command output:
+heavy-run: load hold — load 18.07 over 18
+heavy-run: load hold — load 18.69 over 18
+heavy-run: load hold — load 21.98 over 18
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  2 passed (2)
+      Tests  86 passed (86)
+   Start at  20:39:52
+   Duration  99.09s (tests 100%)
+
+✔ doctor rejects missing registry links (57.853231ms)
+✔ metadata rejects an unfinished dependency for a completed track (51.755116ms)
+✔ freshness comparison reports a stale generated fact (6.612421ms)
+✔ context budget uses the final line without a newline (10.319684ms)
+✔ local links reject a missing target (10.373013ms)
+✔ MT-00 scope coverage accepts a planned catalog item without a source file (48.857257ms)
+✔ metadata accepts a future track date and rejects an impossible date (0.482556ms)
+✔ shell wrappers pass their repository root outside the repository (11.614893ms)
+✔ MT-01 readScopeMap parses a five-column header and carries the pack value (3.865552ms)
+✔ MT-02 a four-column header gives the five-column header error (48.991867ms)
+✔ MT-03 malformed rows give the five-values error and no rows (3.759582ms)
+✔ MT-04a the doctor rejects a duplicate kind, source id and pack row (46.168068ms)
+✔ MT-04b the doctor accepts the same source id in a second known pack (54.632725ms)
+✔ MT-04c the doctor rejects an unknown source pack and a folder without a manifest (103.979649ms)
+✔ MT-04d a non-default row does not fill the default coverage (49.020506ms)
+✔ MT-05 the inventory counts source packs, maps tracks by pack and excludes parts, drafts and ghost packs (4.639815ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 589.842336
+vitest_exit=0 measure_exit=0
+
+Mutation results:
+M-17: successful build starts Vite; unknown pack does not: AssertionError: expected '[1 ms] cli start\n[18 ms] vite server…' to match /^\[\d+ ms\] cli start\n$/
+M-18: a wear piece that exists only in the default pack is not loaded: AssertionError: expected [ '', …(6) ] to include 'BUILD FAILED: No asset \'hat\' in pac…'
+mutation_vitest_exit=1
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 2: Implement
+commits: 7586cc38
+tests_run: Targeted heavy-run: 86 Vitest pass, 16 Node pass, both exit 0. M-17 and M-18: both mutation rows fail by assertion.
+files_changed: tests/pack-adversarial.test.ts; six review artifacts bound to 59734669; adversarial JSON and log
+plan_updates: Task 10 marker restored to [x]; no plan diff
+known_failures: none in the final targeted suite; full suite not run by order
+handoff: No implementation defect in the executed cases. The artifact records candidate coverage limits. Run phase acceptance on 7586cc38. The gate owns the full suite.
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

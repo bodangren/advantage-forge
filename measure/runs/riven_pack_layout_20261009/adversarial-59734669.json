@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 2: Implement",
+  "baseline_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "phase_base_sha": "afa3691fbf277f931f6a559900c149c9a76997a3",
+  "role_base_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "audited_head_sha": "59734669ee121d3ffb93d965559fcd9c94a075d7",
+  "status": "pass",
+  "summary": "The new regression tests and both targeted suites pass. No implementation defect was found in the tested cases. The two new functional mutation tests fail by assertion on the temporary mutated copy.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The phase base is afa3691f and the reviewed implementation HEAD is 59734669. The test commit 7586cc38 adds only tests and six review artifacts.",
+    "All new tests use a temporary repository, temporary paths, and actual tool entry points. The tests share installed dependencies and use a temporary Vite cache.",
+    "ADV-1 and ADV-2: the equals form and the repeated option produce the same selected-pack JSON as the spaced form. ADV-3: a missing value exits 1 and creates no output folder.",
+    "ADV-4 and ADV-7: newline, trailing space, spaces only, accented letters, and fullwidth letters fail the id rule. The test does not use a bidi control character.",
+    "ADV-5: a linked manifest fails with the exact text. PACK-18d and PACK-18e test links in the flat cleanup path. The prior Green log records the linked pack-folder control.",
+    "ADV-6: a valid manifest of exactly 65536 bytes passes, and a 65537-byte manifest fails. A directory and a named pipe fail with the regular-file text. The test does not generate a resource-exhaustion payload.",
+    "ADV-8: output composition retains the selected pack, asset name, and suffixes. PACK-16b already checks the asset name rule.",
+    "ADV-9: the debug startup line precedes the valid JSON. This is accepted behavior, not a finding.",
+    "ADV-10: all eight real tools reject a benign invalid pack selection with the exact resolver text and create no output or card folder. The eight argument-array call sites were inspected. No executable shell payload was used.",
+    "ADV-11: check returns the selected-pack missing-asset message. The default asset is present in the fixture, and no default fallback occurs.",
+    "M-04 to M-16 map to the frozen tests PACK-06/08, PACK-13b-k, PACK-14, PACK-09a-c, PACK-05/08, PACK-03, PACK-20a/e, PACK-18d-f, PACK-04, PACK-15/15b, PACK-16, PACK-17a, and PACK-17f. These rows pass. No fresh mutation run was made for these frozen killing rows.",
+    "M-17: the actual positive build starts Vite and writes a GLB. The unknown-pack run emits only the startup line and the resolver error. On a temporary copy with early Vite creation, the new row fails by assertion.",
+    "M-18: the actual wear lookup refuses a piece present only in the default pack. On the temporary copy with the default lookup, the new row fails by assertion.",
+    "The mutation run exits 1 with exactly the two selected rows failed by AssertionError. No import error is present. The unmodified rows pass in the targeted gate.",
+    "M-19 to M-22 map to MT-01, MT-04b, MT-04d, and MT-05. MT-05 uses a non-JSON source manifest and checks both pack counts, part exclusion, draft exclusion, and ghost-pack exclusion.",
+    "R2 A-F1/C-F1: empty positionals fail. R2 A-F2/C-F3: preview data has null score and status for the non-default pack, and the default control retains 7.5 and accepted.",
+    "R2 A-F3/C-F2 and R3 C-F9: both mesh-same option forms pass, and the hyphen-prefixed unknown id gives the resolver text. R3 B-F8/A-R2-F1: the pre-existing source remains byte-equal after a failed comparison and owned output is removed.",
+    "R2 B-F3/B-F5 and R3 B-F5/C-F10: the 64-character id, known-id list, byte limit, non-regular entries, and fixed schema text have exact assertions.",
+    "R2 B-F4/B-F6: the blank-name rule and both out-of-scope environment refusals pass. The first fixture lacked a scene dependency; the second run uses the complete script dependencies.",
+    "R2 B-F1, R4 B-F9, R5 B-F1/C-F19 and R6 F10: the flat file stays, only the real flat directory is removed, linked implicit roots and asset folders are refused, the linked stats file stays, and explicit output paths contain PNG files.",
+    "The prior Green proofs cover further link and sprite cleanup cases. The new suite does not independently repeat every link permutation or the recursive sprite cleanup proof.",
+    "A4: phase_counts on a temporary all-in-progress plan returns (2, 0, 2, 2, 0). A5: the targeted suite exits 0. A7: this phase has no banned-term exclusion filter. The new tests use exact error and structured data assertions.",
+    "The first targeted run reports 83 passes and one failure in the avatar tool fixture. The scene import was absent. No production change was made. The second run reports 86 passes across two files and 16 Node passes. Both final exit codes are 0.",
+    "The build-graph scan stopped at its configured memory limit. Static inspection of the exact diff supplied the dependency evidence instead. Graph checkpoint: no-report-warranted; the configured memory guard stopped the scan as intended.",
+    "Frozen hashes match the strategy: tests/pack.test.ts 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb; measure/tests/measure-tools.node.mjs 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127.",
+    "Task 10 was temporarily marked in progress when the shared guard blocked the temporary-copy preparation. The closing command restored the exact previous plan contents. No production or frozen test file changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat afa3691fbf277f931f6a559900c149c9a76997a3 HEAD; git diff for every changed pack implementation path",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts tests/pack-adversarial.test.ts; v=$?; node --test measure/tests/measure-tools.node.mjs; n=$?; echo vitest_exit=$v measure_exit=$n; test \"$v\" = 0 && test \"$n\" = 0'",
+    "Temporary copy: run selected M-17 and M-18 tests with both ordinary functional mutations; assertion failures, exit 1. Report: /tmp/opencode/riven-pack-mutations.json.",
+    "Temporary plan: phase_counts on two [~] tasks; incomplete=2.",
+    "repo-graph scan . /tmp/opencode/riven-adversarial-graph.db (configured RSS limit stopped scan)",
+    "git diff --cached --name-only; git commit -- <seven assigned changed paths plus restored plan>; git show --stat HEAD"
+  ],
+  "changed_files": [
+    "tests/pack-adversarial.test.ts",
+    "measure/runs/riven_pack_layout_20261009/review-a-59734669.json",
+    "measure/runs/riven_pack_layout_20261009/review-a-59734669.log",
+    "measure/runs/riven_pack_layout_20261009/review-b-59734669.json",
+    "measure/runs/riven_pack_layout_20261009/review-b-59734669.log",
+    "measure/runs/riven_pack_layout_20261009/review-c-59734669.json",
+    "measure/runs/riven_pack_layout_20261009/review-c-59734669.log",
+    "measure/runs/riven_pack_layout_20261009/adversarial-59734669.json",
+    "measure/runs/riven_pack_layout_20261009/adversarial-59734669.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "route": "openai/gpt-6.2-sol#high (duel pick adversarial --not-family tinsel --not-family claude, run_id 9363, no duel; Red tinsel (Phase 1 tests), Green Claude Sonnet).",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The final targeted command exits 0 for 86 Vitest and 16 Node tests."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "M-17 and M-18 each fail by assertion on the temporary mutated copy."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 7586cc38 lists the new test file and six review artifacts only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The final gate log records both exit codes, and the mutation JSON records the two assertion failures."
+    }
+  ]
+}
