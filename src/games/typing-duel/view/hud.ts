@@ -53,6 +53,8 @@ export class TypingHud {
   total = 1;
   /** Called with a tapped tile id. */
   onTile: ((tileId: string) => void) | null = null;
+  /** Set by dispose: a retained button then does nothing. */
+  private disposed = false;
   /** Called with the mode a button asks for. */
   onMode: ((mode: TypingMode) => void) | null = null;
   /** Called when the free scene area moves. */
@@ -104,16 +106,18 @@ export class TypingHud {
     this.modeButtons = { keyboard: q('[data-mode="keyboard"]'), touch: q('[data-mode="touch"]') };
 
     for (const m of ['keyboard', 'touch'] as const) {
-      this.modeButtons[m].addEventListener('click', () => this.onMode?.(m));
+      this.modeButtons[m].addEventListener('click', () => this.disposed || this.onMode?.(m));
     }
     this.tray.addEventListener('click', (e) => {
+      if (this.disposed) return;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
       if (!b || b.classList.contains('used')) return;
       this.onTile?.(b.dataset.tile!);
     });
-    this.panel.querySelector('[data-story]')?.addEventListener('click', () => host.openStory?.());
+    this.panel.querySelector('[data-story]')?.addEventListener('click', () => this.disposed || host.openStory?.());
     const mute = this.panel.querySelector<HTMLButtonElement>('[data-mute]');
     mute?.addEventListener('click', () => {
+      if (this.disposed) return;
       const muted = host.toggleMute?.() ?? false;
       mute.textContent = muted ? '🔇' : '🔊';
       mute.setAttribute('aria-pressed', String(!muted));
@@ -310,6 +314,8 @@ export class TypingHud {
   }
 
   dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
     this.resizeObserver?.disconnect();
     this.panel.remove();
     this.tray.remove();
