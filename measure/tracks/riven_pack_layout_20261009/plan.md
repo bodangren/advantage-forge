@@ -7,7 +7,7 @@ Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`.
 Orchestrator decisions of 2026-12-06 are in `spec.md`.
 This plan owns execution status.
 
-## Phase 1: Contract
+## Phase 1: Contract [checkpoint: 0c206f06]
 
 - [x] Task: Record the pack contract in `docs/pack-layout.md`. Make these edits: state the source pack term and the three other pack meanings; state the five-key manifest schema and the built-in default record; state the resolution order `--pack`, `FORGE_PACK`, default; state the output path rule; change the layout tree parts line to `assets/parts/` per pack; state the shared part import forms from FR-4 of `spec.md`. Commit `20e6bf4ae9e075328682cc63292e3c5938433def`. Fix commit `b391f0a5c6912ba457df2b6a4b4dce2d7b8eaa44`. Wording fix 3a69d150.
   - Evidence: commit `20e6bf4ae9e075328682cc63292e3c5938433def` for `docs/pack-layout.md` and `measure/tracks/riven_pack_layout_20261009/spec.md`.
@@ -66,8 +66,16 @@ This plan owns execution status.
 ## Phase 2: Implement
 
 - Note: Phase 2 carries two findings of Review A of Phase 1 (`review-a-f026a198.json`, accepted in `review-a-0c206f06.json`). F5: PACK-16 proves only that no output appears, so Phase 2 proves independently that the pack resolves before any build or server starts. F6: 51 PACK rows failed at the import of `src/pack.ts`, so Phase 2 shows that each of them passes by assertion, not by import.
-- [~] Task: Save the rogue baseline before any `src/` edit. Run `./forge render rogue --fast`. Run `node scripts/part-check.mjs save rogue`. The baseline lands in `out/_part-baseline/rogue/`.
-- [ ] Task: Create `src/pack.ts`. The file exports each symbol in FR-2 of `spec.md`. The file holds the zod schema with `.strict()`. The file holds `removeFlatFolder` moved from `src/cli/forge.ts`. The file keeps the present flat-folder guard logic.
+- [x] Task: Save the rogue baseline before any `src/` edit. Run `./forge render rogue --fast`. Run `node scripts/part-check.mjs save rogue`. The baseline lands in `out/_part-baseline/rogue/`. Commit d7a708f6.
+  - Evidence: `phase_base_sha=afa3691fbf277f931f6a559900c149c9a76997a3`, `role_base_sha=d7a708f6f1921ff0783d91965ac6a8dc7baee14e`. `git merge-base --is-ancestor` of the Red commit `7d2f246a` and of `phase_base_sha` against HEAD both exit 0.
+  - Evidence: `out/` is git-ignored, so the baseline adds no tracked file. The commit above is the HEAD that the baseline was built on. No `src/` file differed from it.
+  - Evidence: `owned_dirty=0 baseline_files=6 baseline_fresh=1 baseline_fast=1`. The six files are `render.png`, `rogue.glb`, and `views/{back,front,side,three-quarter}.png`. `./forge render rogue --fast` printed `texture  none (vertex colors)` and `render   out/rogue/render.png (1979 ms)`. `part-check save` printed `saved 6 files to out/_part-baseline/rogue`; `rb_exit=0`.
+  - Evidence: the first two render runs failed with `Could not create a WebGL context`. Cause: `DISPLAY=:0` made the headless browser try the X server (`Authorization required`). The run that passed used `unset DISPLAY` inside the heavy-run command. No source file changed.
+  - Evidence: control outputs for HELP-1, CLI-1, and LIST-1 saved before any edit: `/tmp/opencode/riven-p2-help-before.txt` (exit 0), `/tmp/opencode/riven-p2-check-before.txt` (`FORGE_SLOTS=0 ./forge check rogue`, exit 0, 17 lines), `/tmp/opencode/riven-p2-list-before.txt` (1027 lines).
+  - Evidence: Red command before any `src/` edit printed `vitest_exit=1 measure_exit=1`, `Tests  59 failed | 2 passed (61)`, `ℹ tests 16`, `ℹ pass 7`, `ℹ fail 9`, `ℹ skipped 0`, `ℹ todo 0`. The JSON run tagged `red` printed `rows=61 red_import_fail=51 red_assert_fail=8 red_other_fail=0 passed=2` (`/tmp/opencode/riven-p2-red.json`).
+  - Evidence: `TSC_RUN` tagged `before`: `tsc_exit=2 tsc_errors_before=53 tsc_owned_before=0` (`/tmp/opencode/riven-p2-tsc-before.txt`). The strategy measured 55 at `06d15c4d`; foreign commits changed the count.
+  - Evidence: SHA-256 `94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb` for `tests/pack.test.ts` and `092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127` for `measure/tests/measure-tools.node.mjs`, both before the first edit.
+- [~] Task: Create `src/pack.ts`. The file exports each symbol in FR-2 of `spec.md`. The file holds the zod schema with `.strict()`. The file holds `removeFlatFolder` moved from `src/cli/forge.ts`. The file keeps the present flat-folder guard logic.
 - [ ] Task: Change `src/pipeline.ts`. The file imports `REPO_ROOT` from `./pack.js`. The file keeps the exports `ROOT`, `ASSET_DIR`, and `OUT_DIR`. The file deletes the private `findRoot`. The file gives `listAssets`, `assetPath`, and `checkDefinition` the pack argument from FR-2.
 - [ ] Task: Change `src/cli/forge.ts`. Add `pack: { type: 'string' }` to `parseArgs`. Add one HELP line for `--pack`. Add one HELP line for `pack-paths`. Resolve the pack before `assetPath` and before server creation. Handle `pack-paths` before the asset name check. Pass the pack to `listAssets`, `assetPath`, the wear lookups, and the `avatar-base` lookup. Build the output folder with `sourcePackOutDir`. Pass `pack.outDir` to `removeFlatFolder`. Delete the local `removeFlatFolder` copy. Watch `pack.assetsDir` in watch mode. Keep the explicit `--out` and `--into` behaviour unchanged.
 - [ ] Task: Change `tsconfig.json`. Add `packs` to the include list after `scenes`. The new list is `src`, `assets`, `scenes`, `packs`, `tests`, `bench/*.ts`, `vite.config.ts`, `vitest.config.ts`.
