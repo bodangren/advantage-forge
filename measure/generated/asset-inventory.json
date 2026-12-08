@@ -19616,6 +19616,34 @@
       "source_present": true
     },
     {
+      "source_path": "src/games/typing-duel/core/content.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/core/evidence.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/core/index.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/core/input.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/core/sim.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/core/types.ts",
+      "source_present": true
+    },
+    {
+      "source_path": "src/games/typing-duel/qc/bot.ts",
+      "source_present": true
+    },
+    {
       "source_path": "src/games/village-guardian/briefing.ts",
       "source_present": true
     },

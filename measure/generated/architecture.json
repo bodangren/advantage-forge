@@ -189,6 +189,12 @@
       "registered": true
     },
     {
+      "id": "typing-duel",
+      "index": null,
+      "manifest": null,
+      "registered": false
+    },
+    {
       "id": "village-guardian",
       "index": "src/games/village-guardian/index.ts",
       "manifest": "src/games/village-guardian/manifest.ts",
@@ -210,7 +216,7 @@
     },
     {
       "path": "src/games",
-      "typescript_files": 440
+      "typescript_files": 447
     },
     {
       "path": "src/host",

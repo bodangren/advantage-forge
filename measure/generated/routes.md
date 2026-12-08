@@ -39,4 +39,5 @@ This report lists source entrypoints. It does not define URL routes.
 - sorcerer-ziggurat: [`src/games/sorcerer-ziggurat/index.ts`](../../src/games/sorcerer-ziggurat/index.ts), [`src/games/sorcerer-ziggurat/manifest.ts`](../../src/games/sorcerer-ziggurat/manifest.ts); registered by the host.
 - spellweavers-run: [`src/games/spellweavers-run/index.ts`](../../src/games/spellweavers-run/index.ts), [`src/games/spellweavers-run/manifest.ts`](../../src/games/spellweavers-run/manifest.ts); registered by the host.
 - storm-castle-tower: [`src/games/storm-castle-tower/index.ts`](../../src/games/storm-castle-tower/index.ts), [`src/games/storm-castle-tower/manifest.ts`](../../src/games/storm-castle-tower/manifest.ts); registered by the host.
+- typing-duel: no cartridge entrypoint; not registered by the host.
 - village-guardian: [`src/games/village-guardian/index.ts`](../../src/games/village-guardian/index.ts), [`src/games/village-guardian/manifest.ts`](../../src/games/village-guardian/manifest.ts); registered by the host.
