@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 1: Contract
+commits: none
+tests_run: RED_TEST_COMMAND exit 1 expected (PACK 59 failed / 2 passed; MT 9 failed / 7 passed); DOC-01..08 pass; PROD-1 empty, exit 0; SHA-256 both match; PROJECT_LINT exit 0; PROJECT_CHECKS exit 0
+files_changed: phase-acceptance-p1-0c206f06.json, phase-acceptance-p1-0c206f06.log
+plan_updates: none
+known_failures: Expected Red only. Phase 2 turns the two test files green.
+handoff: Acceptance PASS for audited Riven HEAD 0c206f0674de82fc63376a040ec7d386e8867257. Other-scope commits advance repository HEAD to 06d15c4d without Riven changes. Record F5 and F6 explicitly in the Phase 2 brief; the Phase 2 plan covers their work but does not name those finding IDs. Independently prove resolver order before server creation and build work. Run the Red rows with the new resolver and turn them green. Do not push before Green. The displaced Riven plan patch was restored in becf61f2.
+END_MEASURE_AGENT_RESULT

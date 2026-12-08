@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: riven_pack_layout_20261009
+phase: Phase 1: Contract
+commits: none
+tests_run: Structural doctor and generated facts check pass. Optional independent Red rerun did not return within 120 seconds. Committed Red evidence for matching hashes records 59 failed, 2 passed; Node 9 failed, 7 passed, expected Red.
+files_changed: review-a-0c206f06.json and review-a-0c206f06.log
+plan_updates: none
+known_failures: None in this review. F5 and F6 are accepted for Phase 2.
+handoff: All four findings under review are resolved. Proceed to Phase 1 acceptance. Phase 2 must prove command order independently and turn the Red rows green. No owner question is open.
+END_MEASURE_AGENT_RESULT

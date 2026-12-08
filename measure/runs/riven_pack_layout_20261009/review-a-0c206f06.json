@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 1: Contract",
+  "baseline_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "phase_base_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "role_base_sha": "0c206f0674de82fc63376a040ec7d386e8867257",
+  "audited_head_sha": "0c206f0674de82fc63376a040ec7d386e8867257",
+  "status": "pass",
+  "summary": "All four findings under review are resolved. The document changes agree with the specification and test strings. The two test hashes agree with the plan. No new defect remains. F5 and F6 are accepted for Phase 2.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returned 0c206f0674de82fc63376a040ec7d386e8867257 at entry and the final check. The observed entry value supplies role_base_sha. The phase base remains 0d2026f982bdaa833e863ba160773eb32378fb1a.",
+    "The exact phase diff and the remediation diff show no production changes. The Typing Duel commit 20a19258 in this remediation range changes other-track records. The scoped production diff for src, scripts, forge, packs, measure/tools, measure/scope-map.tsv and tsconfig.json is empty.",
+    "F3 withdrawn: measure/tests/measure-tools.node.mjs:416 now finds the blueprint by entry.source_id. This matches measure/tools/common.mjs:439. Lines 417-418 still assert the blueprint exists and has the correct default track. The distinct pack rows and asset and scene counts remain in lines 387-433.",
+    "F4 withdrawn: PACK-20b creates all three reserved folders with valid manifests at tests/pack.test.ts:854-856. The exact result at line 858 excludes them all. PACK-09a-c still require the reserved error for the missing or invalid manifest cases. PACK-09d still checks the entire reserved set.",
+    "F10 withdrawn: PACK-13 and PACK-14 at tests/pack.test.ts:521 and 535 use an anchored expression with a nonempty multiline diagnostic and final period. This matches the variable diagnostic form in FR-2:335-337. The schema failure and valid control assertions remain.",
+    "F11 withdrawn: docs/pack-layout.md:310-313 now states that the table lists fourteen tools and the forge check command. Lines 317-331 contain eight supported scripts, six out-of-scope scripts, and forge check. This agrees with spec.md:440-462.",
+    "F5 is accepted for Phase 2, as the brief records. The exact PACK-16 stderr check and the two before-and-after path checks did not change. Phase 2 must prove the resolver precedes server creation and build work.",
+    "F6 is accepted for Phase 2. The lazy import at tests/pack.test.ts:64 did not change. No production pack module exists in this phase. The Red log still records all 61 test rows and the expected 59 failures.",
+    "The stage 1 tree at docs/pack-layout.md:34-49 now includes the parts folder and avatar catalog. The fit stub, review content, scene and mockup keep files, and reference README agree with FR-1:80-99. The stage 2 target stays separate.",
+    "The two definition-error examples at docs/pack-layout.md:229-231 agree with the current default text, FR-2:263-265, and the exact assertions at tests/pack.test.ts:791 and 826. The existing CLI messages and nine-key JSON examples did not change.",
+    "The mesh-same exit text at docs/pack-layout.md:343-345 combines the general pack-paths exit 1 rule in FR-6:474-478 with the DIFF and build-error meanings in FR-6:480-486. The change preserves all three avatar refusals and the supported option forms.",
+    "sha256sum tests/pack.test.ts returned 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb. It equals plan.md:51 and the Red log.",
+    "sha256sum measure/tests/measure-tools.node.mjs returned 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127. It equals plan.md:62 and the Red log.",
+    "The completed task lines at plan.md:12,25,53 name 3a69d150, 7d2f246a and 3a738aef. git show --stat confirms each commit changed its named deliverable. No audited deliverable has an uncommitted change.",
+    "mid-red-p1-r3-f026a198.log:17-24 records the targeted test command, exit 1, 59 failed and 2 passed of 61 PACK rows, and 9 failed and 7 passed of 16 MT rows. The result agrees with plan.md:48-50,60-64. The recorded test hashes match the current files.",
+    "The optional independent Red rerun did not return within 120 seconds and moved to the background. There was no test output at the single read of its output file. I do not claim a completed independent rerun. This audit uses the committed Red result for the identical test files, and the review of the changed assertions.",
+    "./measure/doctor.sh --structural-only printed Measure doctor found no structural errors. node measure/tools/generate.mjs --check printed Measure facts are current (4 files).",
+    "The Green log at jr-green-p1-r4-3a69d150.log:11 records the DOC checks, PROD-1, and structural gate results. The plan also records these commands. No source export changed, so no changed-export graph query is necessary."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline f026a198..0c206f06; git diff --name-status 0d2026f9..0c206f06",
+    "git diff f026a198..0c206f06 -- tests/pack.test.ts measure/tests/measure-tools.node.mjs docs/pack-layout.md measure/tracks/riven_pack_layout_20261009",
+    "sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs",
+    "git diff --name-only 0d2026f9..0c206f06 -- src scripts forge packs measure/tools measure/scope-map.tsv tsconfig.json",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts; node --test measure/tests/measure-tools.node.mjs' (no result within 120 seconds; background command)",
+    "./measure/doctor.sh --structural-only; node measure/tools/generate.mjs --check (exit 0)",
+    "git show --stat 7d2f246a 3a738aef f8c32a25 3a69d150 0c206f06; git rev-parse HEAD",
+    "git status --short -- docs/pack-layout.md tests/pack.test.ts measure/tests/measure-tools.node.mjs measure/tracks/riven_pack_layout_20261009"
+  ],
+  "changed_files": [
+    "measure/runs/riven_pack_layout_20261009/review-a-0c206f06.json",
+    "measure/runs/riven_pack_layout_20261009/review-a-0c206f06.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 8633)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The new document wording and MT-05 blueprint key match the existing contract at common.mjs:439."},
+    {"axis": "test_meaning", "score": 4, "evidence": "PACK-20b now tests all reserved ids and MT-05 checks the correct blueprint field."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The production diff for the exact phase range is empty."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both test hashes match plan.md:51,62 and the committed Red log, but the optional independent rerun did not return."}
+  ]
+}

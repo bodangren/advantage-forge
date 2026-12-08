@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 1: Contract",
+  "baseline_sha": "0c206f0674de82fc63376a040ec7d386e8867257",
+  "phase_base_sha": "0d2026f982bdaa833e863ba160773eb32378fb1a",
+  "role_base_sha": "0c206f0674de82fc63376a040ec7d386e8867257",
+  "audited_head_sha": "0c206f0674de82fc63376a040ec7d386e8867257",
+  "current_head_sha": "0c206f0674de82fc63376a040ec7d386e8867257",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD equaled the requested SHA at entry and at the final check. The role base is the observed entry SHA.",
+  "applicability_evidence": [
+    "measure/tracks/riven_pack_layout_20261009/test-strategy.md:355-360 requires text review of the CLI contract in Phase 1.",
+    "The phase delivers docs/pack-layout.md, tests/pack.test.ts and measure/tests/measure-tools.node.mjs. The production path diff is empty.",
+    "The remediation range changes the document in 3a69d150 and Red assertions in 7d2f246a and 3a738aef. The Typing Duel commit 20a19258 changes separate run records."
+  ],
+  "status": "pass",
+  "summary": "F9, F10 and F11 are resolved. The revised definition errors match the tests and specification. The CLI and JSON contracts remain unchanged. No new defect blocks the phase.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F9 resolved: docs/pack-layout.md:34-49 now includes assets/parts/, avatar-catalog.tsv, review content and the fit.md stub. These agree with spec.md:80-99.",
+    "F10 resolved: docs/pack-layout.md:229-231 includes the exact default definition error and the Riven example. They match PACK-19b and PACK-19d in tests/pack.test.ts:787-792,817-827 and the substitution rule in spec.md:263-265.",
+    "F11 resolved: docs/pack-layout.md:310-331 lists eight in-scope scripts, six out-of-scope scripts and forge check. Lines 339-345 now state that mesh-same exit 1 means DIFF or a pack-paths failure. This agrees with the combined rules at spec.md:473-486.",
+    "The remediation diff leaves the option precedence, thirteen edge cases and all existing error texts unchanged. docs/pack-layout.md:133-149,197-252 matches spec.md:196-212,267-341 and PACK-05 through PACK-16b.",
+    "PACK-13 and PACK-14 in tests/pack.test.ts:518-537 now accept multiline diagnostic content. They retain the exact relative path prefix, nonempty diagnostic and final period required by spec.md:335-337. PACK-14 retains both id checks.",
+    "PACK-20b at tests/pack.test.ts:847-860 now includes all three reserved ids in its known-pack exclusion check. This matches docs/pack-layout.md:144-149 and spec.md:178-182,209-212.",
+    "The JSON table and examples at docs/pack-layout.md:254-306 retain the same nine keys and every value from spec.md:299-313 and tests/pack.test.ts:107-129. Booleans, null and relative POSIX path strings retain their types.",
+    "The CLI exit and stdout rules remain unchanged at docs/pack-layout.md:208-222,256-260. PACK-16 through PACK-17e at tests/pack.test.ts:581-654 retain their exact stderr, exit status and stdout assertions. The remediation diff changes none of those lines.",
+    "The three avatar refusal forms and exit 2 remain at docs/pack-layout.md:326-334, equal to spec.md:457-467. The Phase 2 guard checks remain in test-strategy.md:423.",
+    "The default parity statement at docs/pack-layout.md:76-78 matches spec.md:567. The Phase 2 and Phase 3 runtime verification remains necessary.",
+    "The latest Red log at measure/runs/riven_pack_layout_20261009/mid-red-p1-r3-f026a198.log:17-24,42-47 records the expected Red failures and passing characterization rows. This review did not run tests.",
+    "git rev-parse HEAD returned 0c206f0674de82fc63376a040ec7d386e8867257 at entry and at the final check. The scoped working-tree status was empty."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final check)",
+    "git log --format='%H %s' f026a198..0c206f06; git diff --name-status f026a198 0c206f06",
+    "git diff f026a198 0c206f06 -- docs/pack-layout.md tests/pack.test.ts measure/tracks/riven_pack_layout_20261009/spec.md measure/tracks/riven_pack_layout_20261009/test-strategy.md",
+    "git diff --name-only 0d2026f9 0c206f06 -- src scripts forge packs measure/tools measure/scope-map.tsv tsconfig.json (empty)",
+    "git diff --name-status f026a198 0c206f06 -- measure/tracks/riven_pack_layout_20261009/spec.md measure/tracks/riven_pack_layout_20261009/test-strategy.md (empty)",
+    "git log --oneline 0c206f06..HEAD; git status --short -- docs/pack-layout.md tests/pack.test.ts measure/tracks/riven_pack_layout_20261009 (empty)",
+    "Read the revised document and the Red and Green result logs. No tests, builds or browser runs."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-0c206f06.json", "measure/runs/riven_pack_layout_20261009/review-c-0c206f06.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "docs/pack-layout.md:34-49,229-231,310-345 resolves all three remaining documentation findings."},
+    {"axis": "test_meaning", "score": 4, "evidence": "PACK-13 and PACK-14 retain the required message form while allowing multiline diagnostics; the tool guards belong to Phase 2."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The full phase diff for production paths is empty."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The remediation diff and the Red result log at lines 17-24 document the changes and expected failure state."}
+  ]
+}
