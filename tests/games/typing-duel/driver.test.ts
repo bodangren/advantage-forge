@@ -6,6 +6,7 @@ import {
   FIXTURE,
   flushPlayer,
   makePlayer,
+  loadDriver,
   presentationNames,
   sfxNames,
   type PresentationRecorder,
@@ -260,5 +261,231 @@ describe('TD-D04 empty round', () => {
     expect(empty.done).toHaveLength(1);
     expect(empty.done[0]!.results.correctAnswers).toBe(0);
     expect(presentationNames(empty.rec)).not.toContain('showItem');
+  });
+});
+
+describe('TD-D05 switch hint (G1)', () => {
+  it('TD-D05: a non-Latin key shows the hint and dispatches nothing in every state', async () => {
+    const THAI = 'ก';
+    // Before start, in touch mode.
+    const before = await makePlayer(FIXTURE, { mode: 'touch' });
+    const beforeState = structuredClone(before.sim.state);
+    await before.player.pressKey({ key: THAI });
+    expect(before.hints).toEqual([true]);
+    expect(before.sim.state).toEqual(beforeState);
+    expect(before.sim.state.mode).toBe('touch');
+
+    // In a word: hint shows, the next accepted letter hides it and dispatches.
+    const mid = await makePlayer(FIXTURE);
+    await mid.player.start();
+    const midState = structuredClone(mid.sim.state);
+    await mid.player.pressKey({ key: THAI });
+    expect(mid.hints).toEqual([true]);
+    expect(mid.sim.state).toEqual(midState);
+    await mid.player.pressKey({ key: 'b' });
+    expect(mid.hints).toEqual([true, false]);
+    expect(mid.sim.state.current?.prefix).toBe('b');
+
+    // An ignored key dispatches nothing and does not change the hint.
+    const afterWrong = structuredClone(mid.sim.state);
+    await mid.player.pressKey({ key: 'Shift' });
+    await mid.player.pressKey({ key: 'r', repeat: true });
+    expect(mid.hints).toEqual([true, false]);
+    expect(mid.sim.state).toEqual(afterWrong);
+
+    // After the victory.
+    const done = await makePlayer(FIXTURE);
+    const bot = await loadBot();
+    await done.player.start();
+    for (let step = 0; step < 200 && !done.player.finished; step++) {
+      const command = bot.nextCommand(done.sim.state);
+      if (!command) break;
+      await done.player.dispatch(command);
+    }
+    expect(done.player.finished).toBe(true);
+    const victoryState = structuredClone(done.sim.state);
+    const hintsBefore = done.hints.length;
+    await done.player.pressKey({ key: THAI });
+    expect(done.hints.length).toBe(hintsBefore + 1);
+    expect(done.hints.at(-1)).toBe(true);
+    expect(done.sim.state).toEqual(victoryState);
+    expect(done.done).toHaveLength(1);
+  });
+});
+
+describe('TD-D06 setMode before the key (G2)', () => {
+  it('TD-D06: pressKey sends setMode first in touch mode and only the letter in keyboard mode', async () => {
+    const spy = (sim: { dispatch: (c: TypingCommand) => unknown }) => {
+      const seen: TypingCommand[] = [];
+      const original = sim.dispatch.bind(sim);
+      sim.dispatch = (c: TypingCommand) => {
+        seen.push(c);
+        return original(c);
+      };
+      return seen;
+    };
+
+    // Touch mode: a letter key sends setMode, then the letter. The prefix stays.
+    const touch = await makePlayer(FIXTURE, { mode: 'touch' });
+    await touch.player.start();
+    const tile = touch.sim.state.current!.tray.find((t) => !t.used && t.letter === 'b')!;
+    await touch.player.dispatch({ type: 'tile', tileId: tile.id });
+    expect(touch.sim.state.current?.prefix).toBe('b');
+    const seenTouch = spy(touch.sim);
+    await touch.player.pressKey({ key: 'r' });
+    expect(seenTouch).toEqual([
+      { type: 'setMode', mode: 'keyboard' },
+      { type: 'letter', letter: 'r' },
+    ]);
+    expect(touch.sim.state.current?.prefix).toBe('br');
+    expect(touch.sim.state.mode).toBe('keyboard');
+
+    // Touch mode: Backspace sends setMode, then backspace, also on an empty prefix.
+    const back = await makePlayer(FIXTURE, { mode: 'touch' });
+    await back.player.start();
+    const seenBack = spy(back.sim);
+    await back.player.pressKey({ key: 'Backspace' });
+    expect(seenBack).toEqual([
+      { type: 'setMode', mode: 'keyboard' },
+      { type: 'backspace' },
+    ]);
+
+    // Keyboard mode: only the letter is sent.
+    const keys = await makePlayer(FIXTURE);
+    await keys.player.start();
+    const seenKeys = spy(keys.sim);
+    await keys.player.pressKey({ key: 'b' });
+    expect(seenKeys).toEqual([{ type: 'letter', letter: 'b' }]);
+
+    // Touch mode: a non-Latin or ignored key sends nothing and keeps the mode.
+    const keep = await makePlayer(FIXTURE, { mode: 'touch' });
+    await keep.player.start();
+    const seenKeep = spy(keep.sim);
+    await keep.player.pressKey({ key: 'ก' });
+    await keep.player.pressKey({ key: 'Shift' });
+    expect(seenKeep).toEqual([]);
+    expect(keep.sim.state.mode).toBe('touch');
+  });
+});
+
+describe('TD-D07 listener removal (G3)', () => {
+  it('TD-D07: attachKeyboard wires one listener, reads targetEditable, and removes the same function', async () => {
+    const driver = await loadDriver();
+    const calls: Record<string, unknown>[] = [];
+    const stub = {
+      pressKey: async (event: Record<string, unknown>) => {
+        calls.push(event);
+      },
+    };
+    const added: ((ev: unknown) => void)[] = [];
+    const removed: ((ev: unknown) => void)[] = [];
+    const listeners = new Set<(ev: unknown) => void>();
+    const target = {
+      addEventListener(_type: string, fn: (ev: unknown) => void) {
+        added.push(fn);
+        listeners.add(fn);
+      },
+      removeEventListener(_type: string, fn: (ev: unknown) => void) {
+        removed.push(fn);
+        listeners.delete(fn);
+      },
+      emit(event: Record<string, unknown>) {
+        for (const fn of [...listeners]) fn(event);
+      },
+    };
+    const detach = driver.attachKeyboard(target, stub);
+    expect(added).toHaveLength(1);
+    target.emit({ key: 'b', code: 'KeyZ', target: { tagName: 'DIV' } });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.key).toBe('b');
+    expect('code' in calls[0]!).toBe(false);
+    expect(calls[0]!.targetEditable).toBe(false);
+
+    detach();
+    expect(removed).toEqual(added);
+    target.emit({ key: 'r', target: { tagName: 'DIV' } });
+    expect(calls).toHaveLength(1);
+    expect(added.length - removed.length).toBe(0);
+    expect(() => detach()).not.toThrow();
+
+    // Editable targets set targetEditable; a DIV and a null target do not.
+    const calls2: Record<string, unknown>[] = [];
+    const stub2 = {
+      pressKey: async (event: Record<string, unknown>) => {
+        calls2.push(event);
+      },
+    };
+    const listeners2 = new Set<(ev: unknown) => void>();
+    const target2 = {
+      addEventListener(_type: string, fn: (ev: unknown) => void) {
+        listeners2.add(fn);
+      },
+      removeEventListener(_type: string, fn: (ev: unknown) => void) {
+        listeners2.delete(fn);
+      },
+      emit(event: Record<string, unknown>) {
+        for (const fn of [...listeners2]) fn(event);
+      },
+    };
+    const detach2 = driver.attachKeyboard(target2, stub2);
+    for (const t of [{ tagName: 'INPUT' }, { tagName: 'TEXTAREA' }, { tagName: 'SELECT' }, { tagName: 'DIV', isContentEditable: true }]) {
+      target2.emit({ key: 'a', target: t });
+      expect(calls2.at(-1)!.targetEditable, JSON.stringify(t)).toBe(true);
+    }
+    target2.emit({ key: 'a', target: { tagName: 'DIV' } });
+    expect(calls2.at(-1)!.targetEditable).toBe(false);
+    target2.emit({ key: 'a', target: null });
+    expect(calls2.at(-1)!.targetEditable).toBe(false);
+    detach2();
+
+    // After destroy, a late key dispatches nothing.
+    const real = await makePlayer(FIXTURE);
+    await real.player.start();
+    const detachReal = driver.attachKeyboard(target2, real.player);
+    real.player.destroy();
+    const beforeState = structuredClone(real.sim.state);
+    target2.emit({ key: 'b', target: { tagName: 'DIV' } });
+    await flushPlayer(0);
+    expect(real.sim.state).toEqual(beforeState);
+    detachReal();
+
+    // Artifact scan: both views call attachKeyboard once and add no keydown listener themselves.
+    const { requireGameFile } = await import('./view-helpers.js');
+    for (const rel of ['view/game.ts', 'view2d/game.ts']) {
+      const text = requireGameFile(rel);
+      expect(text.split('attachKeyboard(').length - 1, `${rel} calls attachKeyboard once`).toBe(1);
+      expect(text, `${rel} adds no keydown listener itself`).not.toContain("addEventListener('keydown'");
+      expect(text, `${rel} adds no keydown listener itself`).not.toContain('addEventListener("keydown"');
+    }
+  });
+});
+
+describe('TD-D08 vocabulary array guard', () => {
+  it('TD-D08: requirePracticeInput throws for an array and returns a valid input as it is', async () => {
+    const driver = await loadDriver();
+    const guard = driver.requirePracticeInput;
+    expect(typeof guard).toBe('function');
+    const bad: unknown[] = [
+      [{ id: 'w-brave', term: 'brave', translation: 'courageous' }],
+      null,
+      undefined,
+      'saved',
+      42,
+      {},
+      { vocabulary: 'brave' },
+      { sentences: [] },
+    ];
+    for (const value of bad) {
+      expect(() => guard(value), `the guard throws for ${JSON.stringify(value)}`).toThrow();
+    }
+    expect(guard(FIXTURE)).toBe(FIXTURE);
+    const storyLike = { ...FIXTURE };
+    expect(guard(storyLike)).toBe(storyLike);
+
+    const { requireGameFile } = await import('./view-helpers.js');
+    for (const rel of ['view/game.ts', 'view2d/game.ts']) {
+      const text = requireGameFile(rel);
+      expect(text.split('requirePracticeInput(').length - 1, `${rel} calls requirePracticeInput once`).toBe(1);
+    }
   });
 });

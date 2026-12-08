@@ -192,9 +192,9 @@ describe('audio wiring', () => {
     }
   });
 
-  it('calls wireChibiSounds once in each of the 29 game hosts', () => {
+  it('TD-M05: calls wireChibiSounds once in each of the 30 game hosts', () => {
     const hosts = readHostPaths();
-    expect(hosts.length).toBe(29);
+    expect(hosts.length).toBe(30);
     for (const host of hosts) {
       const text = readFileSync(host, 'utf8');
       const calls = text.split('wireChibiSounds(').length - 1;
@@ -251,7 +251,7 @@ describe('audio wiring', () => {
 
   it('passes every event the host plays in its wireChibiSounds list', () => {
     const hosts = readHostPaths();
-    expect(hosts.length).toBe(29);
+    expect(hosts.length).toBe(30);
     const failures: string[] = [];
     for (const host of hosts) {
       const text = readFileSync(host, 'utf8');

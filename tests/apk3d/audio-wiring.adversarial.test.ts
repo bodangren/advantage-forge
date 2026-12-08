@@ -195,9 +195,9 @@ describe('audio wiring, adversarial', () => {
     }
   });
 
-  it('finds no play call inside a comment or a string in any of the 29 hosts', () => {
+  it('TD-M05: finds no play call inside a comment or a string in any of the 30 hosts', () => {
     const hosts = readHostPaths();
-    expect(hosts.length).toBe(29);
+    expect(hosts.length).toBe(30);
     const offenders: string[] = [];
     for (const host of hosts) {
       const text = readFileSync(host, 'utf8');

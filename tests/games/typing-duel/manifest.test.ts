@@ -18,6 +18,7 @@ import {
 import { createI18n } from '../../../src/apk3d/i18n/catalog.js';
 import { GAME_STRINGS, GAMES, playable } from '../../../src/host/registry.js';
 import { storyGameEvidenceSchema } from '../../../src/apk3d/contracts/evidence.js';
+import type { Catalog } from '../../../src/apk3d/contracts/i18n.js';
 import { FIXTURE, loadBriefing, loadManifest, loadScene, loadStrings } from './view-helpers.js';
 
 const OPTION_B_MODELS = [
@@ -181,7 +182,7 @@ describe('TD-M04 catalog and briefing', () => {
     for (const [k, v] of Object.entries(hud)) placeholders(v, k);
 
     const { briefing } = await loadBriefing();
-    const i18n = createI18n([catalog]).scope('typingDuel');
+    const i18n = createI18n([catalog as unknown as Catalog]).scope('typingDuel');
     const b = briefing(i18n, FIXTURE) as {
       title: string;
       startPhase: string;
