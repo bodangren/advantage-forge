@@ -169,8 +169,8 @@ export interface PresentationRecorder {
   presentation: Record<string, (...args: unknown[]) => Promise<void> | void>;
   calls: { name: string; args: unknown[] }[];
   names: () => string[];
-  holdBeats: () => void;
-  releaseBeats: () => void;
+  holdBeats: (name?: string) => void;
+  releaseBeats: (name?: string) => void;
   beatsHeld: () => number;
 }
 
@@ -187,6 +187,7 @@ export interface DriverModule {
     target: unknown,
     player: { pressKey(event: Record<string, unknown>): Promise<unknown> },
   ): () => void;
+  resolveInitialMode?: (choice: 'keyboard' | 'touch' | undefined, coarsePointer: boolean) => 'keyboard' | 'touch';
   requirePracticeInput(input: unknown): PracticeInput;
 }
 
@@ -197,19 +198,19 @@ export async function loadDriver(): Promise<DriverModule> {
   )) as DriverModule;
 }
 
-/** A recorder Presentation. `enemyDown` can be held by one gate; see TD-D01(d). */
+/** A recorder Presentation. Any beat can be held by a named gate; see TD-D01(d) and TD-R301. */
 export function makeRecorder(): PresentationRecorder {
   const calls: { name: string; args: unknown[] }[] = [];
-  let gate: Promise<void> | null = null;
-  let release: (() => void) | null = null;
+  const gates = new Map<string, { promise: Promise<void>; release: () => void }>();
   let beatsHeld = 0;
   const record =
-    (name: string, hold = false) =>
+    (name: string) =>
     (...args: unknown[]): Promise<void> | void => {
       calls.push({ name, args });
-      if (hold && gate) {
+      const gate = gates.get(name);
+      if (gate) {
         beatsHeld++;
-        return gate;
+        return gate.promise;
       }
       return undefined;
     };
@@ -224,7 +225,7 @@ export function makeRecorder(): PresentationRecorder {
     restShow: record('restShow'),
     itemSolved: record('itemSolved'),
     combo: record('combo'),
-    enemyDown: record('enemyDown', true),
+    enemyDown: record('enemyDown'),
     setMode: record('setMode'),
     victoryShow: record('victoryShow'),
     popup: record('popup'),
@@ -235,15 +236,21 @@ export function makeRecorder(): PresentationRecorder {
     presentation,
     calls,
     names: () => calls.map((c) => c.name),
-    holdBeats() {
-      gate = new Promise<void>((resolve) => {
+    holdBeats(name = 'enemyDown') {
+      let release: () => void = () => undefined;
+      const promise = new Promise<void>((resolve) => {
         release = resolve;
       });
+      gates.set(name, { promise, release });
     },
-    releaseBeats() {
-      release?.();
-      gate = null;
-      release = null;
+    releaseBeats(name?: string) {
+      if (name) {
+        gates.get(name)?.release();
+        gates.delete(name);
+        return;
+      }
+      for (const gate of gates.values()) gate.release();
+      gates.clear();
     },
     beatsHeld: () => beatsHeld,
   };

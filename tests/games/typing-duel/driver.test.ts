@@ -120,8 +120,8 @@ describe('TD-D02 setback, rest, and combo', () => {
     expect(slices[5]).toContain('setback');
     expect(slices[5]).toEqual(['attemptFailed', 'setback', 'showTray']);
     const setbackCall = rec.calls.filter((c) => c.name === 'setback').at(-1)!;
-    expect(JSON.stringify(setbackCall.args)).toContain('4');
-    expect(JSON.stringify(setbackCall.args)).toContain('6');
+    expect(setbackCall.args[0]).toEqual({ type: 'setback', courage: 4 });
+    expect(setbackCall.args[1]).toEqual({ type: 'enemyReset', distance: 6 });
     expect(sim.state.courage).toBe(4);
 
     // The same order for a wrong tile in touch mode.
@@ -487,5 +487,250 @@ describe('TD-D08 vocabulary array guard', () => {
       const text = requireGameFile(rel);
       expect(text.split('requirePracticeInput(').length - 1, `${rel} calls requirePracticeInput once`).toBe(1);
     }
+  });
+});
+
+describe('TD-R301 stale tray (A-F1, B-F1, C-F1)', () => {
+  it('TD-R301 (A-F1, B-F1, C-F1): a tap from the displayed old tray during the held transition enters no letter and no attempt for the next word', async () => {
+    const input = practiceWith(
+      [
+        { id: 'w-ab', term: 'ab', translation: 'first' },
+        { id: 'w-xy', term: 'xy', translation: 'second' },
+      ],
+      [],
+    );
+    const { player, sim, rec } = await makePlayer(input, { mode: 'touch' });
+    await player.start();
+    const displayed = rec.calls.filter((c) => c.name === 'showTray').at(-1)!;
+    const oldTray = (displayed.args[0] as { tray: { id: string; letter: string; used: boolean }[] }).tray;
+    const tapRight = async (letter: string) => {
+      const tile = sim.state.current!.tray.find((t) => !t.used && t.letter === letter)!;
+      await player.dispatch({ type: 'tile', tileId: tile.id });
+    };
+    await tapRight('a');
+    rec.holdBeats('enemyDown');
+    const finishing = player.dispatch({ type: 'tile', tileId: sim.state.current!.tray.find((t) => !t.used && t.letter === 'b')!.id });
+    await flushPlayer(0);
+    await flushPlayer(0);
+    // The sim has moved to the second word, but the displayed tray is still the first tray.
+    expect(sim.state.current?.itemId).toBe('w-xy');
+    expect(rec.calls.filter((c) => c.name === 'showTray')).toHaveLength(1);
+    const stale = oldTray.find((t) => !t.used)!;
+    void player.dispatch({ type: 'tile', tileId: stale.id });
+    await flushPlayer(0);
+    expect(sim.state.items[1]?.attempts, 'the stale tap counts no attempt on the next word').toBe(0);
+    expect(sim.state.current?.prefix, 'the stale tap enters no letter of the next word').toBe('');
+    expect(sim.state.courage).toBe(5);
+    rec.releaseBeats();
+    await finishing;
+    await flushPlayer();
+    // After the transition shows the new tray, a right tap on it works.
+    const fresh = sim.state.current!.tray.find((t) => !t.used && t.letter === 'x')!;
+    await player.dispatch({ type: 'tile', tileId: fresh.id });
+    expect(sim.state.current?.prefix).toBe('x');
+  });
+});
+
+describe('TD-R304 hit sound (A-F5)', () => {
+  it('TD-R304 (A-F5): a normal paired setback emits hit exactly once for that command', async () => {
+    const { player, rec } = await makePlayer(FIXTURE);
+    await player.start();
+    for (let i = 0; i < 5; i++) {
+      const sfxFrom = rec.calls.filter((c) => c.name === 'sfx').length;
+      await player.dispatch({ type: 'letter', letter: 'z' });
+      const slice = rec.calls.filter((c) => c.name === 'sfx').slice(sfxFrom).map((c) => c.args[0]);
+      expect(slice).toEqual(['wrong']);
+    }
+    const sfxFrom = rec.calls.filter((c) => c.name === 'sfx').length;
+    await player.dispatch({ type: 'letter', letter: 'z' });
+    const slice = rec.calls.filter((c) => c.name === 'sfx').slice(sfxFrom).map((c) => c.args[0]);
+    expect(slice).toEqual(['wrong', 'hit']);
+    expect(sfxNames(rec).filter((s) => s === 'hit')).toHaveLength(1);
+  });
+});
+
+describe('TD-R305 hint state (A-F6, C-F6)', () => {
+  it('TD-R305 (A-F6, C-F6): a non-Latin key during a held showItem beat shows the hint again after the beat', async () => {
+    const { player, rec, hints } = await makePlayer(FIXTURE);
+    rec.holdBeats('showItem');
+    const starting = player.start();
+    await flushPlayer(0);
+    await player.pressKey({ key: 'ก' });
+    expect(hints).toEqual([true]);
+    rec.releaseBeats('showItem');
+    await starting;
+    await flushPlayer();
+    expect(hints.at(-1), 'the hint is shown again after the held beat completes').toBe(true);
+    expect(hints.filter((h) => h === true).length).toBeGreaterThanOrEqual(2);
+    await player.pressKey({ key: 'ก' });
+    expect(hints.at(-1)).toBe(true);
+  });
+
+  it('TD-R305 (A-F6, C-F6): a non-Latin key during a held wrong-attempt beat shows the hint again after the beat', async () => {
+    const { player, rec, hints } = await makePlayer(FIXTURE);
+    await player.start();
+    rec.holdBeats('attemptFailed');
+    const wrong = player.dispatch({ type: 'letter', letter: 'z' });
+    await flushPlayer(0);
+    await player.pressKey({ key: 'ก' });
+    expect(hints).toEqual([true]);
+    rec.releaseBeats('attemptFailed');
+    await wrong;
+    await flushPlayer();
+    expect(hints.at(-1), 'the hint is shown again after the wrong-attempt beat').toBe(true);
+    expect(hints.filter((h) => h === true).length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('TD-R306 completion order (A-F7)', () => {
+  it('TD-R306 (A-F7): with victoryShow held, complete comes after victoryShow in one ordered record', async () => {
+    const driver = await loadDriver();
+    const core = await loadCore();
+    const bot = await loadBot();
+    const sim = core.createTypingDuel(FIXTURE, { seed: 7 });
+    const { makeRecorder: makeRec } = await import('./view-helpers.js');
+    const rec = makeRec();
+    const order: string[] = [];
+    const baseVictory = rec.presentation['victoryShow']!;
+    rec.presentation['victoryShow'] = (...args: unknown[]) => {
+      order.push('victoryShow');
+      return baseVictory(...args);
+    };
+    const player = new driver.TypingDuelPlayer({
+      sim,
+      story: { id: 'saved', level: 'A0' },
+      seed: 7,
+      presentation: rec.presentation,
+      complete: () => {
+        order.push('complete');
+      },
+      now: () => 0,
+      hint: () => undefined,
+    });
+    rec.holdBeats('victoryShow');
+    await player.start();
+    for (let step = 0; step < 200 && !player.finished; step++) {
+      const command = bot.nextCommand(sim.state);
+      if (!command) break;
+      void player.dispatch(command);
+      await flushPlayer(0);
+    }
+    await flushPlayer(0);
+    expect(order).toEqual(['victoryShow']);
+    rec.releaseBeats('victoryShow');
+    await flushPlayer();
+    await flushPlayer();
+    expect(order).toEqual(['victoryShow', 'complete']);
+    expect(player.finished).toBe(true);
+  });
+});
+
+describe('TD-R308 Backspace default (B-F3)', () => {
+  it('TD-R308 (B-F3): default cancellation happens only for an accepted Backspace while the game accepts input', async () => {
+    const driver = await loadDriver();
+    const makeTarget = () => {
+      const listeners = new Set<(ev: Record<string, unknown>) => void>();
+      return {
+        addEventListener: (_type: string, fn: (ev: Record<string, unknown>) => void) => listeners.add(fn),
+        removeEventListener: (_type: string, fn: (ev: Record<string, unknown>) => void) => listeners.delete(fn),
+        emit: (ev: Record<string, unknown>) => {
+          for (const fn of [...listeners]) fn(ev);
+        },
+      };
+    };
+    const backspace = (extra: Record<string, unknown> = {}) => {
+      let cancelled = 0;
+      const event: Record<string, unknown> = {
+        key: 'Backspace',
+        target: { tagName: 'BODY' },
+        preventDefault: () => {
+          cancelled++;
+        },
+        ...extra,
+      };
+      return { event, cancelled: () => cancelled };
+    };
+
+    const live = await makePlayer(FIXTURE);
+    await live.player.start();
+    const target = makeTarget();
+    const detach = driver.attachKeyboard(target, live.player);
+    const plain = backspace();
+    target.emit(plain.event);
+    expect(plain.cancelled(), 'a plain Backspace in play cancels the default').toBe(1);
+    for (const extra of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { repeat: true }, { isComposing: true }]) {
+      const ignored = backspace(extra);
+      target.emit(ignored.event);
+      expect(ignored.cancelled(), `no cancellation for ${JSON.stringify(extra)}`).toBe(0);
+    }
+    const editable = backspace({ target: { tagName: 'INPUT' } });
+    target.emit(editable.event);
+    expect(editable.cancelled(), 'no cancellation from an editable target').toBe(0);
+    live.player.destroy();
+    const destroyed = backspace();
+    target.emit(destroyed.event);
+    expect(destroyed.cancelled(), 'no cancellation after destroy').toBe(0);
+    detach();
+
+    // A finished player takes no key, so it cancels no default either.
+    const done = await makePlayer(FIXTURE);
+    const bot = await loadBot();
+    await done.player.start();
+    for (let step = 0; step < 200 && !done.player.finished; step++) {
+      const command = bot.nextCommand(done.sim.state);
+      if (!command) break;
+      await done.player.dispatch(command);
+    }
+    expect(done.player.finished).toBe(true);
+    const target2 = makeTarget();
+    const detach2 = driver.attachKeyboard(target2, done.player);
+    const finished = backspace();
+    target2.emit(finished.event);
+    expect(finished.cancelled(), 'no cancellation after the victory').toBe(0);
+    detach2();
+  });
+});
+
+describe('TD-R309 practice validation (B-F2)', () => {
+  it('TD-R309 (B-F2): malformed nested practice fields throw and a valid StoryInput passes unchanged', async () => {
+    const driver = await loadDriver();
+    const guard = driver.requirePracticeInput;
+    const word = { id: 'w-brave', term: 'brave', translation: 'courageous' };
+    const base = { schemaVersion: 1, id: 'saved', level: 'A0', vocabulary: [word], sentences: [] };
+    const malformed: unknown[] = [
+      { ...base, vocabulary: [{ id: 'w-brave', translation: 'courageous' }] },
+      { ...base, vocabulary: [{ id: 7, term: 'brave', translation: 'courageous' }] },
+      { ...base, vocabulary: [{ id: 'w-brave', term: 42, translation: 'courageous' }] },
+      { ...base, vocabulary: [{ id: 'w-brave', term: '  ', translation: 'courageous' }] },
+      { ...base, sentences: [{ id: 's-pip', text: 'Pip is brave.' }] },
+      { ...base, sentences: [{ id: 's-pip', text: 'Pip is brave.', words: 'Pip is brave.' }] },
+      { ...base, sentences: [{ id: 's-pip', text: 'Pip is brave.', words: ['Pip', 42] }] },
+      { ...base, sentences: [{ id: 's-pip', text: 'Pip is brave.', words: ['Pip', 'brave.'] }] },
+      { ...base, level: 'Z9' },
+      { ...base, schemaVersion: 2 },
+      { ...base, vocabulary: [word, word] },
+      { ...base, extra: true },
+    ];
+    for (const value of malformed) {
+      expect(() => guard(value), `the guard throws for ${JSON.stringify(value)}`).toThrow();
+    }
+    const story = {
+      schemaVersion: 1,
+      id: 'saved-story',
+      title: 'A Story',
+      series: 'Series',
+      lesson: 1,
+      level: 'A0',
+      genre: 'story',
+      paragraphs: [{ text: 'Pip is brave.' }],
+      images: [],
+      vocabulary: [{ id: 'w-brave', term: 'brave', translation: 'courageous', definition: 'not afraid' }],
+      sentences: [{ id: 's-pip', text: 'Pip is brave.', words: ['Pip', 'is', 'brave.'] }],
+      fills: [],
+      questions: [],
+      source: { file: 'story.md' },
+    };
+    expect(guard(story), 'a valid StoryInput passes unchanged').toBe(story);
+    expect(guard(FIXTURE), 'a valid PracticeInput passes unchanged').toBe(FIXTURE);
   });
 });

@@ -1,5 +1,6 @@
 /** TD-M01 to TD-M05: the manifest, model load, sprite files, catalog, and registry entry (Option B). */
-import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -20,7 +21,15 @@ import { createI18n } from '../../../src/apk3d/i18n/catalog.js';
 import { GAME_STRINGS, GAMES, playable } from '../../../src/host/registry.js';
 import { storyGameEvidenceSchema } from '../../../src/apk3d/contracts/evidence.js';
 import type { Catalog } from '../../../src/apk3d/contracts/i18n.js';
-import { FIXTURE, loadBriefing, loadManifest, loadScene, loadStrings } from './view-helpers.js';
+import {
+  FIXTURE,
+  loadBriefing,
+  loadDriver,
+  loadManifest,
+  loadScene,
+  loadStrings,
+  requireGameFile,
+} from './view-helpers.js';
 
 const OPTION_B_MODELS = [
   'avatar-base',
@@ -118,14 +127,25 @@ describe('TD-M03 sprite files', () => {
       'v1',
       'pack.json',
     );
-    const pack = JSON.parse(readFileSync(packPath, 'utf8')) as { files: Record<string, unknown> };
+    const pack = JSON.parse(readFileSync(packPath, 'utf8')) as {
+      files: Record<string, { path?: unknown; sha256?: unknown; byteSize?: unknown }>;
+    };
+    const packDir = join(process.cwd(), 'demo', 'public', 'assets', 'apk', 'primary-chibi-2d', 'v1');
     for (const id of FILES_2D) {
-      if (id === 'background.typing-duel') continue;
-      expect(pack.files, `the 2D pack holds ${id}`).toHaveProperty(id);
+      const entry = pack.files[id];
+      expect(entry, `the 2D pack holds ${id} after the bake`).toBeTypeOf('object');
+      expect(typeof entry!.path, `the pack entry for ${id} names a file path`).toBe('string');
+      const filePath = join(packDir, entry!.path as string);
+      expect(existsSync(filePath), `the PNG for ${id} exists at ${entry!.path as string}`).toBe(true);
+      const bytes = readFileSync(filePath);
+      expect(bytes.length, `the PNG for ${id} is not empty`).toBeGreaterThan(0);
+      if (typeof entry!.sha256 === 'string') {
+        expect(createHash('sha256').update(bytes).digest('hex'), `the PNG for ${id} matches its pack digest`).toBe(entry!.sha256);
+      }
+      if (typeof entry!.byteSize === 'number') {
+        expect(statSync(filePath).size, `the PNG for ${id} matches its pack byte size`).toBe(entry!.byteSize);
+      }
     }
-    expect(pack.files, 'the 2D pack holds background.typing-duel after the bake').toHaveProperty(
-      'background.typing-duel',
-    );
   });
 });
 
@@ -237,5 +257,52 @@ describe('TD-M05 registry entry and shared counts', () => {
     const registryText = readFileSync(join(process.cwd(), 'src/host/registry.ts'), 'utf8');
     expect(registryText).toContain('../games/typing-duel/manifest.js');
     expect(registryText).toContain('../games/typing-duel/index.js');
+  });
+});
+
+describe('TD-R302 mode choice (A-F2, C-F2)', () => {
+  it('TD-R302 (A-F2, C-F2): the briefing offers keyboard and touch controls and the chosen mode reaches the sim before start in both views', async () => {
+    const catalog = await loadStrings();
+    const { briefing } = await loadBriefing();
+    const i18n = createI18n([catalog as unknown as Catalog]).scope('typingDuel');
+    const b = briefing(i18n, FIXTURE) as { controls: readonly { mode: string }[] };
+    const modes = b.controls.map((c) => c.mode).sort();
+    expect(modes).toEqual(['keyboard', 'touch']);
+
+    const driver = await loadDriver();
+    expect(typeof driver.resolveInitialMode, 'the driver resolves the briefing choice to the initial mode').toBe('function');
+    const resolve = driver.resolveInitialMode!;
+    expect(resolve('touch', false)).toBe('touch');
+    expect(resolve('keyboard', true)).toBe('keyboard');
+    expect(resolve(undefined, true)).toBe('touch');
+    expect(resolve(undefined, false)).toBe('keyboard');
+
+    for (const rel of ['view/game.ts', 'view2d/game.ts']) {
+      const text = requireGameFile(rel);
+      expect(text, `${rel} passes the resolved briefing choice to the sim`).toContain('resolveInitialMode(');
+      expect(text, `${rel} creates the sim from the core`).toContain('createTypingDuel');
+    }
+  });
+});
+
+describe('TD-R310 free characters text (C-F4)', () => {
+  it('TD-R310 (C-F4): the English briefing text states that capitals, spaces, digits, and punctuation need no input', async () => {
+    const catalog = await loadStrings();
+    const scope = catalog['typingDuel'] as Record<string, unknown>;
+    const briefingKeys = scope['briefing'] as Record<string, unknown>;
+    const texts: string[] = [];
+    const collect = (value: unknown): void => {
+      if (typeof value === 'string') texts.push(value);
+      else if (value && typeof value === 'object') for (const v of Object.values(value)) collect(v);
+    };
+    collect(briefingKeys['objective']);
+    collect(briefingKeys['instructions']);
+    collect(briefingKeys['tip']);
+    const joined = texts.join(' ');
+    expect(joined).toMatch(/capital/i);
+    expect(joined).toMatch(/space/i);
+    expect(joined).toMatch(/digit/i);
+    expect(joined).toMatch(/punctuation/i);
+    expect(joined).toMatch(/no input|need no|never typed|do not type|don't type|not typed/i);
   });
 });

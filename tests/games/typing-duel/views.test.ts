@@ -119,6 +119,30 @@ describe('TD-V03 turn cover line', () => {
   });
 });
 
+describe('TD-R303 tray rows at narrow widths (A-F4, C-F5)', () => {
+  it('TD-R303 (A-F4, C-F5): rows and tray height follow the computed perRow at 320x568 and 360x640', async () => {
+    const layout = await loadLayout();
+    const cases: readonly { w: number; h: number; n: number; perRow: number; rows: number; trayHeight: number }[] = [
+      { w: 320, h: 568, n: 8, perRow: 6, rows: 2, trayHeight: 114 },
+      { w: 320, h: 568, n: 15, perRow: 6, rows: 3, trayHeight: 160 },
+      { w: 360, h: 640, n: 8, perRow: 7, rows: 2, trayHeight: 114 },
+      { w: 360, h: 640, n: 15, perRow: 7, rows: 3, trayHeight: 160 },
+    ];
+    for (const c of cases) {
+      const result = layout.tileTrayLayout(c.w, c.h, c.n);
+      expect(result.perRow, `perRow at ${c.w}x${c.h}`).toBe(c.perRow);
+      expect(result.rows, `rows at ${c.w}x${c.h} with ${c.n} tiles`).toBe(c.rows);
+      expect(
+        result.rows,
+        `rows equal ceil(n/perRow) at ${c.w}x${c.h} with ${c.n} tiles`,
+      ).toBe(Math.ceil(c.n / result.perRow));
+      const tray = normRect(result.tray);
+      expect(tray.height, `tray height at ${c.w}x${c.h} with ${c.n} tiles`).toBe(c.trayHeight);
+      expect(tray.bottom, `the tray fits at ${c.w}x${c.h}`).toBeLessThanOrEqual(c.h);
+    }
+  });
+});
+
 describe('TD-V04 2D parity for the empty round', () => {
   it('TD-V04: both views create the shared player and hold no own completion path', () => {
     for (const rel of ['view/game.ts', 'view2d/game.ts']) {

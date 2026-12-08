@@ -180,11 +180,10 @@ describe('TD-S02 enemy places, layout, and ground', () => {
     for (const entry of first) {
       expect(placeCoords(entry).every((v) => Number.isFinite(v))).toBe(true);
     }
-    const models = first.map(placeModel).filter((m): m is string => m !== null);
-    if (models.length > 0) {
-      for (const cover of scene.FLOOR_COVER) {
-        expect(models.filter((m) => m === cover).length, `${cover} appears at least 3 times`).toBeGreaterThanOrEqual(3);
-      }
+    const models = first.map(placeModel);
+    expect(models.every((m) => typeof m === 'string' && m.length > 0), 'every cover place names its model').toBe(true);
+    for (const cover of scene.FLOOR_COVER) {
+      expect(models.filter((m) => m === cover).length, `${cover} appears at least 3 times`).toBeGreaterThanOrEqual(3);
     }
     const laneLeft = e6[0]! - 0.6;
     const laneRight = scene.avatarPlace(0)[0]! + 0.6;
