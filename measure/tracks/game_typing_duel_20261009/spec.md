@@ -460,7 +460,7 @@ The core imports only contracts and sim, plus the game-local `input.ts`.
 - `type CueKind = 'fallback'` (stage 1 holds this one value).
 - `interface TargetItem` with `id`, `kind: 'word' | 'sentence'`, `label`, `tokens: string[]`, `translation`, `definition?`, `attempts`, `wrongAttempts`, `correctFirstTry`, `solved`.
 - `interface Tile` with `id`, `letter`, `used`.
-- `interface CurrentItem` with `itemId`, `kind`, `tokenIndex`, `tokenCount`, `tokenText`, `expectedLetters: string[]`, `prefix`, `tray: Tile[]`, `mode` (the mode at item start is in the record, not here).
+- `interface CurrentItem` with `itemId`, `kind`, `tokenIndex`, `tokenCount`, `tokenText`, `expectedLetters: string[]`, `prefix`, `tray: Tile[]`. It lists no `mode` field: the live mode is `state.mode`, and the mode at item start is in `records`.
 - `interface TypingItemRecord { itemId: string; cueKind: CueKind; mode: TypingMode }` (defined here; `evidence.ts` re-exports it).
 - `type TypingInputState = { kind: 'beforeStart' } | { kind: 'inWord'; tokenIndex: number; prefix: string; usedTileIds: string[]; attempts: number } | { kind: 'afterVictory' }`.
 - `TypingInputState` names the input phase only. It adds no new state field to `TypingDuelState`.

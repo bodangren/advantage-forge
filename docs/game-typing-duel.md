@@ -218,7 +218,8 @@ combo and the attack clip on a solved item.
 ## 5. Enemy steps and courage
 
 The enemy never moves on time. The tick method is not a command. It gives no events and changes
-no state. So a replay needs the seed and the ordered commands only.
+no state. So a replay needs the seed, the ordered commands, and the initial mode of the run
+(`options.mode`), which sets the mode of the first item before any `setMode` command.
 
 A wrong word attempt moves the enemy one step toward the avatar. A right word inside a sentence
 moves the enemy one step back, at most to its start place. A solved single-word item defeats its
