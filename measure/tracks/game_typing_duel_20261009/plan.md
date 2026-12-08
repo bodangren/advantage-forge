@@ -58,7 +58,7 @@ Review record: `measure/runs/game_typing_duel_20261009/spec-review-71dc9ff6.json
   - Evidence: SHA-256 input.test.ts 08ea518f6591d5f57ee5519569e590242aef602cff6516f1cb9ee231098bef1f. replay.test.ts 225d7711c813e933d44150bf95de16192e31ab7f337cd975147e151b8acbe151. bot.test.ts c07ea7d5a18178c2e2ab42d88c8f1ab0d28635708b18a617f7c01eedb75f69b8.
   - Evidence: TYPECHECK_COMMAND `node node_modules/typescript/bin/tsc --noEmit --pretty false` through heavy-run, exit=2 at the baseline. owned_ts_errors=0. total_ts_errors=53.
   - Evidence: `./measure/generate.sh` exit=0. `./measure/doctor.sh --structural-only` exit=0. `node measure/tools/generate.mjs --check` exit=0. Test commit a813de5750b936bb1c6a0987c25027b1e675d52b.
-- [ ] Task (Green): Implement `src/games/typing-duel/core/types.ts`, `content.ts`, `input.ts`, `sim.ts`, `evidence.ts`, and `index.ts` to the spec exports, constants, commands, events, and event order; run the tests of the implemented files green.
+- [~] Task (Green): Implement `src/games/typing-duel/core/types.ts`, `content.ts`, `input.ts`, `sim.ts`, `evidence.ts`, and `index.ts` to the spec exports, constants, commands, events, and event order; run the tests of the implemented files green.
 - [ ] Task (Green): Implement `src/games/typing-duel/qc/bot.ts` (`nextCommand`); run the tests of the implemented files green and `pnpm typecheck` green.
 
 ## Phase 3: Views, manifest, and registry, Red then Green
