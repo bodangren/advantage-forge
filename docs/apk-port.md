@@ -353,6 +353,7 @@ the three items below to the monorepo session.
 - Monorepo port: after the feature freeze, `scripts/port-game.mjs` in the games package copies
   the game `typing-duel` from this repository and rewrites its imports, as it does for the other
   games. The port waits for the Primary Advantage deployment.
+  PM decision (2026-12-09): defer this port until after the monorepo's higher-ranked cards; no date is set.
 - QC entry: the same port adds `typing-duel` to the ALL list of `qc/run.mjs` in the monorepo, so
   the monorepo QC run covers the game.
 
