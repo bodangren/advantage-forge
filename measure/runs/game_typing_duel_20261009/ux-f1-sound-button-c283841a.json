@@ -1,0 +1,24 @@
+{
+  "track": "game_typing_duel_20261009",
+  "task": "Phase 4 task 2 (UX Nit F1, sound button)",
+  "commit": "c283841a",
+  "probe": "~/.cache/tmp/td-a11y-probe/probe.mjs (outside the repo; Playwright, the demo Vite server, 390 x 844 touch)",
+  "command": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp timeout -k 10 420 node /home/daniebo/.cache/tmp/td-a11y-probe/probe.mjs'",
+  "exit": 0,
+  "results": {
+    "three": {
+      "before": { "label": "Sound", "pressed": "true", "icon": "🔊" },
+      "roleBefore": 1,
+      "after": { "label": "Sound", "pressed": "false", "icon": "🔇" },
+      "roleAfter": 1,
+      "errors": []
+    },
+    "phaser": {
+      "before": { "label": "Sound", "pressed": "true", "icon": "🔊" },
+      "roleBefore": 1,
+      "after": { "label": "Sound", "pressed": "false", "icon": "🔇" },
+      "roleAfter": 1,
+      "errors": []
+    }
+  }
+}
