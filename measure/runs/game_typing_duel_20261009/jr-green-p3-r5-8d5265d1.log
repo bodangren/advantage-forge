@@ -1,0 +1,28 @@
+Green log, Phase 3, round 5 (close of round 4), track game_typing_duel_20261009. Role: Green. Result: complete.
+
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 70efb7b706bd772980bfd75faf85d99a9a0a3485 (Red round 5, TD-R302 rewritten)
+role_base_sha: 8d5265d1
+implementation commit of round 4: 184b2440 (no code change in round 5)
+
+GREEN_TEST_COMMAND (heavy-run, env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp): exit=0. Test Files 12 passed (12). Tests 153 passed (153).
+Test freeze: the 14 SHA-256 values equal the plan; manifest.test.ts is 07ac0752cd12 (Red round 5). Other rows: adversarial c88f5a5e18fe, bot 4bed5655932d, driver 2eff7d060d99, helpers c523f5275671, input 09c4cf215405, replay cbca082ae700, rules 0900989c1dd9, scene a662dc5a438a, view-helpers 2ffe2c0ae0d8, views fe943370f38a, pack-bindings 780223f7db4a, audio-wiring 07aa7b752e41, audio-wiring.adversarial 4f9622819407.
+The gates of round 4 (neighbor 15 files 309 tests, typecheck 53 and 53 with owned 0, four smoke runs, doctor) stand; no source file changed after them.
+The Green task line is [x] with "Round 4 184b244."
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+status: complete
+role: measure-jr-green
+track: game_typing_duel_20261009
+phase: Phase 3: Views, manifest, and registry, Red then Green
+round: 5
+phase_base_sha: 96c562477cba88be54a4df68c05d62c601ca2e28
+red_freeze_sha: 70efb7b706bd772980bfd75faf85d99a9a0a3485
+role_base_sha: 8d5265d1
+commits: 184b2440 (implementation, round 4)
+tasks: the Green task of playTypingDuel is [x]; no task is [b]
+targeted_result: GREEN_TEST_COMMAND exit 0, Test Files 12 passed (12), Tests 153 passed (153)
+dispositions: none
+handoff: Phase 3 Green is complete. Next: the Phase 3 re-review and the UX browser review (the 2D strike order, the walk clip, and the long cue scroll have no still-shot proof).
+END_MEASURE_AGENT_RESULT
