@@ -1928,17 +1928,21 @@ Run each command by itself through heavy-run, one browser at a time. Set `env -u
 inside every command. Use `timeout -k 10 420`; exit 124 means not run, not pass.
 
 ```bash
-node --import tsx scripts/apk3d-shot.ts both --game typing-duel
-node --import tsx scripts/apk3d-shot.ts touch-landscape --game typing-duel
-node --import tsx scripts/apk3d-shot.ts both --game typing-duel --2d
-node --import tsx scripts/apk3d-shot.ts touch-landscape --game typing-duel --2d
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+  'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp timeout -k 10 420 node --import tsx scripts/apk3d-shot.ts both --game typing-duel'
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+  'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp timeout -k 10 420 node --import tsx scripts/apk3d-shot.ts touch-landscape --game typing-duel'
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+  'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp timeout -k 10 420 node --import tsx scripts/apk3d-shot.ts both --game typing-duel --2d'
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+  'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp timeout -k 10 420 node --import tsx scripts/apk3d-shot.ts touch-landscape --game typing-duel --2d'
 ```
 
 For each run, require exit 0, `errors none`, `diagnostics none`, a victory and results state, and readable shots.
 The script records browser exceptions and console errors as `errors`; non-empty output fails the gate.
-Treat a missing pack binding, avatar fallback diagnostic, or request to legacy `models/<name>.glb` or
-`models/<hero>/<preset>.webp` as a legacy-model load. Confirm the requested scene models resolve from the
-bound pack files. Fix the binding or load defect, then rerun the same QC command.
+Capture browser network request URLs for each run. Treat any request to legacy `models/<name>.glb` or
+`models/<hero>/<preset>.webp`, a missing pack binding, or an avatar fallback diagnostic as a legacy-model
+load. Confirm requested scene models resolve from the bound pack files. Fix the binding or load defect, then rerun.
 Falsifier: one page error, diagnostic, legacy model request, missing shot, or absent victory/results state.
 
 The four shot folders are `out/apk3d-shots/typing-duel/both`,
@@ -2014,7 +2018,7 @@ A1 and A8 are retired. Phase 4 defenses and falsifiers are:
 | --- | --- | --- |
 | A2 consent-blind publish | Not applicable: Phase 4 publishes no case study and changes no consent state. | A publish step appears without consent or anonymization evidence. |
 | A3 digit-only count | Record labeled values: `Test Files`, `Tests N passed (N)`, `owned_failures=`, `owned_ts_errors=`, `base_count=`, `head_count=`, and each `exit=`. | Any gate accepts a bare number, date, or unlabeled count. |
-| A4 vacuous pass | Require the complete named test set, four non-empty QC shot folders, all five screenshot states per folder, and actual U1–U3 interactions. | Empty test selection, missing shot, no interaction, or empty browser output passes. |
+| A4 vacuous pass | Require the complete named test set, four non-empty QC shot folders, all required screenshot states, and actual U1–U3 interactions. | Empty test selection, missing shot, no interaction, or empty browser output passes. |
 | A5 false claim | Quote each exact command, exit, and labeled result. State the typecheck exit 2 as known debt, not green. | A plan status disagrees with command output or calls the typecheck green. |
 | A6 registry overstatement | Keep roadmap/status incomplete until every Phase 4 task is evidenced. State only the PM phone waiver, not real-phone verification. | A shipped, complete, or phone-tested claim appears without proof. |
 | A7 over-broad filter | Run the exact targeted and aggregate commands. Review every `errors` and `diagnostics` line; do not filter by generic words. | A real failure disappears because a broad text filter removed it. |
