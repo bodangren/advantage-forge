@@ -1,13 +1,13 @@
 {
   "track_id": "riven_pack_layout_20261009",
   "type": "feature",
-  "status": "completed",
+  "status": "done",
   "created_at": "2026-10-09T12:00:00Z",
-  "updated_at": "2026-12-08T00:00:00Z",
+  "updated_at": "2026-12-09T00:00:00Z",
   "description": "Riven Lands pack layout stage 1: packs/riven-lands and the --pack option",
   "estimated_tasks": 11,
   "actual_tasks": 23,
-  "deviation_notes": "Created 2026-10-09 from the owner decisions in measure/riven-lands-roadmap.md. The cutover finished on 2026-10-20 and the build ran in three phases. Completed 2026-12-08 after the Phase 3 gates; not archived yet (the closeout role archives it).",
+  "deviation_notes": "Created 2026-10-09 from the owner decisions in measure/riven-lands-roadmap.md. The cutover finished on 2026-10-20 and the build ran in three phases. Completed 2026-12-08 after the Phase 3 gates; archived 2026-12-09 by the closeout role.",
   "workstream": "foundation",
   "retrospective": false,
   "pack": "riven-lands",
@@ -17,5 +17,6 @@
   ],
   "dependencies": [
     "repo_rename_advantage_forge_20261002"
-  ]
+  ],
+  "completed": "2026-12-09"
 }

@@ -1,6 +1,6 @@
 # Riven Lands pack layout (stage 1)
 
-Status: completed 2026-12-08, not archived yet. Start gate: met. The Primary Advantage cutover finished on 2026-10-20.
+Status: completed 2026-12-08, archived 2026-12-09. Start gate: met. The Primary Advantage cutover finished on 2026-10-20.
 Evidence: `../advantage-pr/08-strategy/product-strategy-2026-2027.md` line 183.
 Evidence: `measure/archive/apk_monorepo_sync_workflow_20261020/plan.md` line 81.
 Owner decisions of 2026-10-09 are in `measure/riven-lands-roadmap.md`.
@@ -259,3 +259,21 @@ This plan owns execution status.
   - Evidence: the closeout metadata is not changed here (orchestrator rule for this role): no change to `measure/tracks.md`, `metadata.json`, or the archive. The `[b]` line stays `[b]` with `deferred:deletion`, and the Google Task id is not yet in it (LK-2 open): the orchestrator opens the Google Task from the text in the link evidence task and writes the id. No `rm` ran.
   - Evidence: completion round (orchestrator decisions of 2026-12-08, after final acceptance `final-acceptance-33ac0c5a.json`): review B of Phase 3 wording fixes F1 and F2 are commit `a5ba9702015c0a30dc797e0be2097b927ec827e2` (`measure/tech-debt.md`, this plan, `test-strategy.md`). The rename track is completed in commit `05db0fd7dedfd1c599c81f42c1e56308e8095403` (task `Remove the ../fantasy-asset-forge compatibility link` is `[x]`, status `completed`). This track is `completed` in `metadata.json` and `[x]` in `measure/tracks.md` (commit `81b04799b51b9311a41c8f71a2720eb45fd155ca`), not archived; the closeout role archives it. Regenerated facts: commit `3379f8bf50b8f9ef5e2f8f035c1018695a758f2e`. The first generated-facts commit went stale because foreign working-tree files moved `architecture.json` and `asset-inventory.json` (`checks_exit=1`); a second generate and commit gave `checks_exit=0`.
   - Evidence: the full `./measure/doctor.sh` (heavy-run, `env -u DISPLAY`) printed the boundary test `Tests  4 passed (4)`, `Measure doctor found no structural errors.`, and `doctor_exit=0`. The doctor does not certify application tests, asset quality, or deployment.
+
+## Closeout (2026-12-09)
+
+This section is a record, not a task. The plan holds 23 `[x]` task lines. No `[~]`, `[ ]`, or `[b]` task line remains.
+
+- Acceptance chain at HEAD `806c4f8327fe7f319bf16bf405c647ad57ecb5e9`, all `pass`, all in `measure/runs/riven_pack_layout_20261009/`:
+  - Phase 1: `phase-acceptance-p1-0c206f06.json`.
+  - Phase 2: `phase-acceptance-p2-98c8c78d.json`.
+  - Phase 3: `phase-acceptance-p3-3372a2e9-r3.json`. It is the only passing Phase 3 result. `phase-acceptance-p3-5cf33dad.json` and `phase-acceptance-p3-3372a2e9.json` have status `fail`.
+  - Final acceptance: `final-acceptance-806c4f83-r4.json`. Its `audited_head_sha` equals the pre-closeout HEAD.
+- Debt: TD-83 in `measure/tech-debt.md` holds the ratings writer without a lock (review B F7) and the strict-child gap of the guard (review B F11). No call is known to reach F11, but this is not proven. TD-35 holds the foreign type errors.
+- Carried Nit of `review-a-p3-3372a2e9.json`: the F11 statement in `test-strategy.md` now says "no known reachable path" and "not proven". This matches TD-83.
+- Foreign failures, excluded from `PROJECT_TESTS` with a named owner:
+  - `tests/preset-colour.test.ts`: owner `workbooks_science_p3_l1_pictures_20261205`.
+  - `tests/games/magic-defense/views-*.test.ts` (view timeouts): owner `game_magic_defense_rebuild_20261029`.
+  - `tests/games/typing-duel/**`, `tests/apk3d/audio-wiring.test.ts`, `tests/apk3d/audio-wiring.adversarial.test.ts`: owner `game_typing_duel_20261009`, Phase 3 in progress.
+- `PROJECT_TESTS` command: `env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts' --exclude 'tests/games/typing-duel/**' --exclude tests/apk3d/audio-wiring.test.ts --exclude tests/apk3d/audio-wiring.adversarial.test.ts`. Final acceptance result: 310 files passed, 4 skipped; 4403 tests passed, 29 skipped; `owned_failures=0`.
+- The closeout manifest is `automation-supervisor-closeout-manifest.json` in this folder.

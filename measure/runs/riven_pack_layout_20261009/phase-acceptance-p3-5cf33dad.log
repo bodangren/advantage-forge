@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: riven_pack_layout_20261009
+phase: Phase 3: Verify and close
+commits: none
+tests_run: TARGET exit 0 (86 Vitest and 16 Node pass); structural doctor exit 1 (expected closeout error and foreign stale facts); generate --check exit 1 (four Typing Duel facts); three SHA-256 values match; P3-FROZEN clear; prior aggregate exit 0 and manual cases pass
+files_changed: measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-5cf33dad.json, measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-5cf33dad.log
+plan_updates: none
+known_failures: TD-35 foreign type errors; approved aggregate exclusions; metadata closeout and rename dependency; Typing Duel generated-fact drift; deletion Task ID pending; Review B F1/F2 wording.
+handoff: Superseded by phase-acceptance-p3-3372a2e9-r3.json. Later Phase 3 changes 955507ae..6995d71f needed fresh coverage. The original verification results at 5cf33dadbee7dd64035d96ba4155e9cf6843bab2 remain historical evidence.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

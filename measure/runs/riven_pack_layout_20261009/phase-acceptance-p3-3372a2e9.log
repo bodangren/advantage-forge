@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: riven_pack_layout_20261009
+phase: Phase 3: Verify and close
+commits: none
+tests_run: TARGET exit 0 (86 Vitest and 16 Node pass); audio-event-map pair exit 0 (29 pass); full doctor exit 0 (4 boundary tests); generate --check exit 0; frozen hashes match; link state confirmed
+files_changed: measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-3372a2e9.json, measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-3372a2e9.log
+plan_updates: none
+known_failures: Required Review A/B/C results predate in-scope completion commits. No product or structural failure found. Foreign Typing Duel guard SHA warning remains.
+handoff: FAIL at 3372a2e94e009e1951233406bcb34ce65d44be5a for review HEAD coverage only. The requested completion checks all pass. Route the completion record diff to Review A, B and C at the new scoped HEAD, then rerun acceptance. Do not change product code or remove any further path.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

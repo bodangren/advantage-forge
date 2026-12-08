@@ -66,7 +66,7 @@ the same bone, clip, and socket names, and one track per family. Later the same 
 2. P2 production (owner, 2026-10-08): the [wildlife](./tracks/asset_p2_wildlife_20260928/) round 22 review is done; one more rework of the gryphon mount, the riding lizard, and the dragon mount (two reviews each), then the [P2 NPCs](./tracks/asset_p2_npcs_20260928/). See the P2 status in the [asset roadmap](./asset-roadmap.md).
 3. [Restore asset quality gates](./tracks/asset_quality_20260928/): class A is done (451ce00); class B is done for P0, P1, and map sources; 31 type errors remain (30 in P2 and P3 sources).
 4. [Platform port](./tracks/game_platform_port_20260928/): the port reaches monorepo `master` with `primary-parity-integration` in the Primary cutover; then the graph refresh (TD-15), the 2D setting re-export (TD-26), and a real touch-device check. [Master CI](./tracks/monorepo_master_ci_20261006/) must be green first.
-5. [Riven Lands](./riven-lands-roadmap.md): after the cutover, start with the [pack layout](./tracks/riven_pack_layout_20261009/), the [base character](./tracks/riven_base_character_20261009/), the [game set](./tracks/riven_game_set_20261009/), and the [game skin](./tracks/riven_game_skin_20261009/).
+5. [Riven Lands](./riven-lands-roadmap.md): after the cutover, start with the [pack layout](./archive/riven_pack_layout_20261009/), the [base character](./tracks/riven_base_character_20261009/), the [game set](./tracks/riven_game_set_20261009/), and the [game skin](./tracks/riven_game_skin_20261009/).
 
 ## Navigation
 

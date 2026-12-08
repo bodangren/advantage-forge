@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 3: Verify and close",
+  "baseline_sha": "454cab701695648cc142a35b51d99c87ff426225",
+  "phase_base_sha": "a39479c5272f40f47dcf0c3544ae2313bbf84558",
+  "role_base_sha": "454cab701695648cc142a35b51d99c87ff426225",
+  "audited_head_sha": "454cab701695648cc142a35b51d99c87ff426225",
+  "current_head_sha": "948c1249316e93395f75f8aa3f99652ffab721e2",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "head_evidence": "HEAD exactly matched 454cab701695648cc142a35b51d99c87ff426225 at entry. The later commits be053100 and 948c1249 belong to Typing Duel. The scoped HEAD remains current and the audited files are unchanged.",
+  "applicability_evidence": [
+    "test-strategy.md:301 specifies the limited Phase 3 Review C of Nit text, the debug exception and the AGENTS.md loop lines.",
+    "The phase diff changes AGENTS.md, docs/pack-layout.md and spec.md. Commit 21258e67 records the carried contract corrections. Commit 267927b4 records the status and loop lines.",
+    "The phase diff for the CLI, resolver, relevant tool scripts and forge entry point is empty. Typing Duel changes are outside this track."
+  ],
+  "status": "pass",
+  "summary": "All six carried documentation findings are resolved. Both refusal texts and the debug exception agree with the code. The new AGENTS.md loop lines and the stage 1 status text are correct. No new finding remains in the limited scope.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F14 resolved: docs/pack-layout.md:419-420 and spec.md:533-534 quote the mesh ownership refusal exactly and specify exit 2. scripts/mesh-same.mjs:157,195 uses the same text and the typed exit-2 failure. Lines 176-199 register and remove only the owned temporary paths.",
+    "F15 resolved: docs/pack-layout.md:233-235 and spec.md:613 qualify the ownership rule with an explicitly requested replacement. The flat-pass replacement and part-check save are named. src/pack.ts:416-438 and scripts/part-check.mjs:121-125 implement the recorded replacement behavior.",
+    "F16 resolved: docs/pack-layout.md:182-186 and spec.md:393-399 limit the pre-build output check to asset commands. src/cli/forge.ts:203-211 returns from list and pack-paths before the check at line 243. Both commands returned the expected output in the read-only probes.",
+    "F17 resolved: docs/pack-layout.md:238-240 and spec.md:614 say that the refused path is not written and earlier outputs may exist. This matches the sequential GLB and stats writes at src/cli/forge.ts:374-377 and the sequential page writes.",
+    "F18 resolved: docs/pack-layout.md:245-250 and spec.md:615 distinguish the exact folder-type diagnostic from possible native filesystem errors. src/cli/forge.ts:847-860,947-960 has the exact guard text. The later mkdir guard retains kind any. The two page guards do not impose a folder-type check (scripts/character-review.mjs:62-76 and scripts/asset-preview.mjs:68-82).",
+    "F20 resolved: docs/pack-layout.md:245-247 and spec.md:615 now quote both exact strings: `output folder is outside the repository: <path>` and `output path is outside the output folder: <path>`. src/cli/forge.ts:944,946,959 combines the same prefixes with the reported path. scripts/character-review.mjs:65 and scripts/asset-preview.mjs:71 use the first prefix.",
+    "Debug exception resolved: docs/pack-layout.md:316-322 and spec.md:307-321 record `[<n> ms] cli start` before the JSON when FORGE_DEBUG=1. The real read-only probe printed `[1 ms] cli start`, then the nine-key JSON object starting on line 2. The ordinary output has no startup line.",
+    "AGENTS.md:178-184 records the Riven render example, the pack-paths example, and the pack selection sentence. The live HELP, Riven JSON and Riven list agree. The Phase 2 render evidence in plan.md:96-97 records exit 0 and out/riven-lands/pack-smoke/render.png. This reviewer did not start a render.",
+    "The default and Riven pack-paths JSON objects match the documented source and output directories. FORGE_PACK selects Riven without an option. Explicit chibi-quest overrides that environment value. The default list contains rogue, and the Riven list contains pack-smoke.",
+    "docs/pack-layout.md:3-6,518 records stage 1 done and removes the deferral statement. It leaves stage 2 subject to separate approval. The cutover date agrees with spec.md:10 and the canonical product strategy at ../advantage-pr/08-strategy/product-strategy-2026-2027.md:183. Plan task 8 at lines 240-244 specifically requires this status update.",
+    "Green Phase 3 log:28-40 records the successful manual tool cases, Nit text checks, document checks and frozen production paths. The implementation stage status is supported; final track closeout and the deferred deletion are separate tasks.",
+    "No in-scope production file changed in the Phase 3 diff. The later Typing Duel commits change only their plan, run log and generated shared status. The scoped working-tree status is empty."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and final); git diff --name-status a39479c HEAD; git log --format='%H %s' 454cab70..HEAD; git diff --name-status 454cab70 HEAD",
+    "git show --format=fuller 21258e67 -- docs/pack-layout.md measure/tracks/riven_pack_layout_20261009/spec.md; git diff a39479c HEAD -- AGENTS.md docs/pack-layout.md measure/tracks/riven_pack_layout_20261009/spec.md",
+    "rg for carried text in the documents and exact code strings in src/cli/forge.ts, scripts/mesh-same.mjs, scripts/part-check.mjs, scripts/character-review.mjs and scripts/asset-preview.mjs; read the Green Phase 3 log",
+    "rg -n '2026-10-20|cutover' ../advantage-pr/08-strategy/product-strategy-2026-2027.md (canonical date confirmed)",
+    "./forge --help | rg -- '--pack|pack-paths|render  '; ./forge pack-paths; ./forge pack-paths --pack riven-lands; FORGE_PACK=riven-lands ./forge pack-paths; FORGE_PACK=riven-lands ./forge pack-paths --pack chibi-quest",
+    "FORGE_DEBUG=1 ./forge pack-paths --pack riven-lands (startup line followed by JSON); ./forge list --pack riven-lands (pack-smoke); ./forge list | rg -x 'rogue|pack-smoke' (rogue)",
+    "git diff --name-only a39479c HEAD -- src/cli/forge.ts src/pack.ts scripts/mesh-same.mjs scripts/part-check.mjs scripts/asset-preview.mjs scripts/character-review.mjs forge (empty); scoped git status --short (empty)",
+    "No tests, builds, renders, browser runs or tool writes."
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-c-p3-454cab70.json", "measure/runs/riven_pack_layout_20261009/review-c-p3-454cab70.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Commit 21258e67 resolves F14-F18 and F20, and the live debug and ordinary pack-paths probes match the revised contract."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Green Phase 3 log:35-39 records the Nit, document and frozen-path checks, with direct read-only CLI confirmation in this review."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff leaves the audited production files unchanged and modifies the two assigned contract documents and AGENTS.md."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The exact documentation diff, code string references, canonical cutover record and live read-only probes support every finding disposition."}
+  ]
+}

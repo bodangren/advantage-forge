@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "riven_pack_layout_20261009",
+  "phase": "track review",
+  "baseline_sha": "806c4f8327fe7f319bf16bf405c647ad57ecb5e9",
+  "track_base_sha": "71dc9ff67215bd1375b7e07ae782c972d037e3ec",
+  "role_base_sha": "806c4f8327fe7f319bf16bf405c647ad57ecb5e9",
+  "audited_head_sha": "806c4f8327fe7f319bf16bf405c647ad57ecb5e9",
+  "status": "pass",
+  "summary": "Final acceptance passes. There is exactly one passing result per phase, and all later commits are covered. The independent structural, freshness, full doctor, aggregate and Measure node test gates pass. The track is ready for archive closeout.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "P3-R2-F1 [Nit] review-a: Qualify the historical F11 reachability statement in test-strategy.md:47-49 during closeout. TD-83 and the later strategy decision already record the evidence limit.",
+    "The approved aggregate excludes named foreign test groups. The approved typecheck baseline and the earlier mutation coverage limit remain recorded in the plan and strategy. This verdict does not claim that these exceptions are resolved."
+  ],
+  "evidence": [
+    "The track execution base is 71dc9ff67215bd1375b7e07ae782c972d037e3ec. Role base and audited HEAD are 806c4f8327fe7f319bf16bf405c647ad57ecb5e9. Entry and final HEAD checks return that exact SHA. git merge-base --is-ancestor 71dc9ff6 HEAD exits 0.",
+    "Each phase has exactly one passing phase acceptance result. Phase 1: phase-acceptance-p1-0c206f06.json. Phase 2: phase-acceptance-p2-98c8c78d.json. Phase 3: phase-acceptance-p3-3372a2e9-r3.json. The original phase-acceptance-p3-5cf33dad.json now has status fail and superseded_by phase-acceptance-p3-3372a2e9-r3.json. The intermediate phase-acceptance-p3-3372a2e9.json has status fail.",
+    "The three passing results have empty blocking and violation arrays. Each baseline equals its audited HEAD. The phase base ancestor checks 0d2026f9 to 0c206f06, afa3691f to 98c8c78d and a39479c5 to 3372a2e9 exit 0. Each audited HEAD is an ancestor of current HEAD, with exit 0.",
+    "git diff --name-only 806c4f83 HEAD (exit 0): empty at entry and after all tests. The final acceptance audited HEAD equals current HEAD.",
+    "git diff --name-only 3372a2e9 HEAD (exit 0): measure/runs/game_typing_duel_20261009/mid-red-p3-r4-92eb245f.log; measure/runs/game_typing_duel_20261009/review-a-p3-3372a2e9.json; measure/runs/game_typing_duel_20261009/review-a-p3-3372a2e9.log; measure/runs/game_typing_duel_20261009/review-b-p3-3372a2e9.json; measure/runs/game_typing_duel_20261009/review-b-p3-3372a2e9.log; measure/runs/game_typing_duel_20261009/review-c-p3-3372a2e9.json; measure/runs/game_typing_duel_20261009/review-c-p3-3372a2e9.log; measure/tracks/game_typing_duel_20261009/plan.md; tests/games/typing-duel/driver.test.ts; tests/games/typing-duel/manifest.test.ts; tests/games/typing-duel/scene.test.ts; tests/games/typing-duel/view-helpers.ts; tests/games/typing-duel/views.test.ts.",
+    "git log --format='%h %s' 3372a2e9..HEAD returns only 806c4f83 and 92eb245f. Both name game_typing_duel_20261009. The scoped track paths enumerated in the earlier final acceptance records do not intersect the diff. The commits only affect the other track and are covered under the track scope rule.",
+    "git diff --stat 3372a2e9 HEAD -- docs/pack-layout.md AGENTS.md src scripts packs tests/pack.test.ts tests/pack-adversarial.test.ts measure/tests measure/tools measure/tracks/riven_pack_layout_20261009 measure/tracks/repo_rename_advantage_forge_20261002 (exit 0): empty.",
+    "git diff --name-only 3372a2e9 HEAD -- measure/generated measure/tech-debt.md measure/tracks.md measure/tracks/riven_pack_layout_20261009 measure/runs/riven_pack_layout_20261009 (exit 0): empty. In particular, no shared generated or registry path changed after the latest Phase 3 audited HEAD.",
+    "PROJECT_LINT: ./measure/doctor.sh --structural-only exits 0 and prints Measure doctor found no structural errors. PROJECT_CHECKS: node measure/tools/generate.mjs --check exits 0 and prints Measure facts are current (4 files). Both commands pass independently before and after the aggregate suite.",
+    "Full doctor through heavy-run exits 0 at 806c4f83. It executes tests/apk3d/imports.test.ts, with one file passed and four tests passed, then prints Measure doctor found no structural errors.",
+    "PROJECT_TESTS: the independently executed approved aggregate through heavy-run exits 0. Actual output: Test Files 310 passed | 4 skipped (314); Tests 4403 passed | 29 skipped (4432); Duration 316.83s. No test failure occurred, so owned_failures=0. The formerly failing audio-event-map pair is within this run.",
+    "Approved aggregate command: env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts' --exclude 'tests/games/typing-duel/**' --exclude tests/apk3d/audio-wiring.test.ts --exclude tests/apk3d/audio-wiring.adversarial.test.ts. Named owners: science P3 assets; game_magic_defense_rebuild_20261029; game_typing_duel_20261009 Phase 3 in progress. The approved rule requires owned_failures=0 and a named owner for every foreign failure. The run exits 0 with no failures.",
+    "The aggregate is an independent pre-verdict gate run. The orchestrator can perform its scheduled mechanical gate separately. This artifact does not rely on an unexecuted future test.",
+    "node --test measure/tests/measure-tools.node.mjs exits 0 at 806c4f83: 16 tests, 16 pass, zero fail, zero cancelled, zero skipped, zero todo. The approved aggregate also includes the unchanged two pack Vitest files; the latest Phase 3 result records their 86 targeted passes.",
+    "SHA-256 tests/pack.test.ts: 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb; tests/pack-adversarial.test.ts: e687615d58bae5b21a36edbfa1d01b416d1afef16557da5a5bd21cde6a9e8ccc; measure/tests/measure-tools.node.mjs: 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127. All hashes match the accepted Phase 3 record.",
+    "The plan has 23 completed task lines and no unchecked, in-progress or blocked tasks. Riven metadata records completed and actual_tasks=23. Rename metadata records completed and actual_tasks=17. The registry contains the two completed track markers. The current doctor confirms the dependency and structural state.",
+    "The link test returns exit 0: /home/daniebo/Desktop/fantasy-asset-forge is absent, including as a dangling link, and /home/daniebo/Desktop/advantage-forge/package.json exists. The plan retains the PM decision, evidence and recovery command.",
+    "The earlier final acceptance records establish FR-1 to FR-8 against the resolver, CLI, loader, tools, scope map, inventory and documents. The exact frozen product paths have not changed. The new Phase 3 audit covers the completion records and the three fresh passing reviews. Those independent results and the current aggregate establish the full acceptance scope.",
+    "The accepted Phase 2 adversarial evidence and the mutation coverage limit remain recorded in plan.md and test-strategy.md. TD-35 records the approved foreign typecheck baseline. TD-83 records the remaining debt with its owner and exit condition. Commit a5ba9702 corrects the previous two wording findings; the separate historical strategy wording Nit remains for closeout.",
+    "Pre-closeout anti-pattern audit: A5 scan of the plan returns no PASS=N, FAIL=0 or all checks pass claim. Historical gate statements match the recorded results, and the completion statement has current passing gates. A6: the Riven registry marker makes no adversarial overstatement, and the accepted adversarial tests remain in the passing aggregate. A9: git ls-files 'tests/*.sh' returns no paths. The earlier canonical checklist results remain applicable.",
+    "The current working-tree check of the generated facts and both track paths is clean. No role command edits, commits or archives the track. The closeout role owns the archive move and the nonblocking strategy wording correction."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor for the track base, phase bases and passing phase audited HEADs",
+    "git diff --name-only 806c4f83 HEAD; git diff --name-only 3372a2e9 HEAD; git log --format='%h %s' 3372a2e9..HEAD",
+    "git diff --stat 3372a2e9 HEAD on the supplied Riven paths; git diff --name-only 3372a2e9 HEAD on shared Measure and Riven paths (both empty)",
+    "node measure/tools/generate.mjs --check (exit 0); ./measure/doctor.sh --structural-only (exit 0), both before and after the aggregate suite",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp bash measure/doctor.sh' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude \"tests/games/magic-defense/views-*.test.ts\" --exclude \"tests/games/typing-duel/**\" --exclude tests/apk3d/audio-wiring.test.ts --exclude tests/apk3d/audio-wiring.adversarial.test.ts' (exit 0)",
+    "node --test measure/tests/measure-tools.node.mjs (exit 0); sha256sum tests/pack.test.ts tests/pack-adversarial.test.ts measure/tests/measure-tools.node.mjs (match)",
+    "Inspect the five phase result statuses, previous final acceptance evidence, plan markers, metadata, registry, anti-pattern claims and link state."
+  ],
+  "changed_files": [
+    "measure/runs/riven_pack_layout_20261009/final-acceptance-806c4f83-r4.json",
+    "measure/runs/riven_pack_layout_20261009/final-acceptance-806c4f83-r4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, run_id 9477",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The independent aggregate passes 4403 tests and the full doctor exits 0."},
+    {"axis":"test_meaning","score":4,"evidence":"The frozen targeted tests and Measure node tests pass, and the earlier mutation coverage limit remains recorded."},
+    {"axis":"scope_discipline","score":5,"evidence":"The Riven and shared Measure path diffs after the latest Phase 3 acceptance are empty."},
+    {"axis":"evidence_quality","score":5,"evidence":"Unique passing phase results, exact SHA coverage and all independent configured gate outputs support the verdict."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9488, no duel)","agreed":true,"score":5,"evidence":"The current full doctor, metadata counts and freshness checks corroborate the review."},
+    {"reviewer_role":"review-b","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9489, no duel)","agreed":true,"score":5,"evidence":"The current link-state check and empty Riven path diff corroborate the limited review."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"The unchanged product paths and passing aggregate corroborate the accepted contract verdict."}
+  ]
+}

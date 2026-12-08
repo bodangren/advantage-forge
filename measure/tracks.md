@@ -43,9 +43,6 @@ The two tracks of this section are under "## Shelved Tracks".
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
 
-- [x] **Track: Riven Lands pack layout stage 1: packs/riven-lands and the --pack option**
-  *Link: [./tracks/riven_pack_layout_20261009/](./tracks/riven_pack_layout_20261009/)*
-
 - [ ] **Track: Riven Lands base character, fit contract, and porting recipe**
   *Link: [./tracks/riven_base_character_20261009/](./tracks/riven_base_character_20261009/)*
   *QUEUE item 7: the Riven Lands base character.*
@@ -605,3 +602,7 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
 
 - [x] Re-pin the Storytime L2 picture list from Workbooks v4 to v7 and repoint the cover brief test to its _old folder, completed 2026-12-02; the code and test pins moved from v4 (196 rows, SHA 6d05dfc5...) to v7 (227 rows, SHA ba3956fc...), CS6 passes against the _old brief folder, the book-pictures file passes 142 of 142 with no skip, and TD-40 and TD-69 are closed.
   *Link: [./archive/storytime_picture_list_v7_20261202/](./archive/storytime_picture_list_v7_20261202/)*
+
+- [x] Riven Lands pack layout stage 1: packs/riven-lands and the --pack option, completed 2026-12-08, archived 2026-12-09. The final acceptance at `806c4f83` passed the three phases in one chain. The track adds the pack resolver, the `--pack` option, `packs/riven-lands/`, the pack key in the scope tables, and `docs/pack-layout.md`. The plan holds 23 done tasks. The open items are debt TD-83 (the ratings writer lock and the strict-child guard gap F11) and TD-35. The Typing Duel and Magic Defense test exclusions have named owners.
+  *Link: [./archive/riven_pack_layout_20261009/](./archive/riven_pack_layout_20261009/)*
+  *Riven Lands pack layout stage 1: packs/riven-lands and the --pack option*

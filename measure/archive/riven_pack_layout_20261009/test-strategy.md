@@ -44,9 +44,9 @@ Sections 1 to 4, 10 to 17, 19, and 21 to 24 govern Phase 3. Section 17 names the
 - Fact: `assets/_flat-render-r2c-2505691.ts` is untracked (created 2026-12-08 18:31:21), predates the final Phase 2 gate, and is not a Riven defect
   (acceptance finding; owner: the render-options test track). It makes `measure/generated/asset-inventory.json` dirty in the working tree by one listing.
 - Fact: `measure/tech-debt.md` has 50 lines, the maximum of `scripts/measure/check_context_budget.sh`. Row TD-83 is the Riven row.
-- Fact: Review B F11 (the shared guard allows a target equal to the boundary root) has no reachable path. The four `rmGuarded` calls in `src/cli/forge.ts`
-  join a name below the root (`textures`, `views`, a clip folder, a frame file), and a clip name must exist in the asset (the CLI checks `--clip` against
-  the asset clips). Section 19 gives the choice.
+- Fact: Review B F11 (the shared guard allows a target equal to the boundary root) has no known reachable path. This is not proven. The four `rmGuarded` calls
+  in `src/cli/forge.ts` join a name below the root (`textures`, `views`, a clip folder, a frame file), and a clip name must exist in the asset (the CLI checks
+  `--clip` against the asset clips). Clip membership does not itself prove safe path segmentation. Section 19 gives the choice, and TD-83 records the debt.
 - Fact: the guard of the shared checkout blocked one shell command of this role outside `measure/` and named another track (Typing Duel).
   Per the brief, the first Phase 3 task line is `[~]` now and stays `[~]`. The guard also warns that three Phase 1 `[x]` task lines have no 7-character
   commit SHA at the line end. This role did not edit them.

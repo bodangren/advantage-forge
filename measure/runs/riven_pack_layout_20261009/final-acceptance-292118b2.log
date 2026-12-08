@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: blocked
+track: riven_pack_layout_20261009
+phase: track review
+commits: none
+tests_run: TARGET PASS (86 Vitest and 16 Node tests); PROJECT_LINT FAIL; PROJECT_CHECKS FAIL; full doctor FAIL (stale generated status, foreign Typing Duel row); PROJECT_TESTS orchestrator reports zero owned failures, not rerun by this role
+files_changed: measure/runs/riven_pack_layout_20261009/final-acceptance-292118b2.json and .log only
+plan_updates: none
+known_failures: Phase 3 acceptance at 5cf33dad does not cover later metadata, strategy, debt, registry and generated-fact edits; current structural, freshness and full doctor gates exit 1; aggregate gate not independently executed
+handoff: The completion round resolves the previous metadata and Review B findings. Have the owner refresh the Typing Duel generated status and obtain a new Phase 3 acceptance that supersedes the old passing result, preserving exactly one current passing result per phase. Run the configured gates and repeat final acceptance. Measure guard also reports SHA format warnings on the Typing Duel Phase 3 Red and 3D view Green tasks; route those to Typing Duel. Audited HEAD 292118b2639bbcddcd4e42bf369115c86f9f45c9.
+END_MEASURE_AGENT_RESULT

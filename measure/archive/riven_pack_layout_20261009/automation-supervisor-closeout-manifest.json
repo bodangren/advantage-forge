@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "track": "riven_pack_layout_20261009",
+  "archived_at": "2026-12-09T00:00:00Z",
+  "track_base_sha": "71dc9ff67215bd1375b7e07ae782c972d037e3ec",
+  "pre_closeout_head": "806c4f8327fe7f319bf16bf405c647ad57ecb5e9 (equals the audited_head_sha of final-acceptance-806c4f83-r4.json)",
+  "phase_acceptance_results": [
+    "measure/runs/riven_pack_layout_20261009/phase-acceptance-p1-0c206f06.json (pass, Phase 1, audited head 0c206f06)",
+    "measure/runs/riven_pack_layout_20261009/phase-acceptance-p2-98c8c78d.json (pass, Phase 2, audited head 98c8c78d)",
+    "measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-3372a2e9-r3.json (pass, Phase 3, audited head 3372a2e9; the only passing Phase 3 result)"
+  ],
+  "final_acceptance": "pass: measure/runs/riven_pack_layout_20261009/final-acceptance-806c4f83-r4.json (audited_head_sha 806c4f8327fe7f319bf16bf405c647ad57ecb5e9, blocking_findings empty, route openai/gpt-6.2-sol#high, run 9477). The plan holds 23 [x] task lines and no [~], [ ], or [b] task line.",
+  "gates": {
+    "PROJECT_LINT": "pass at final acceptance: ./measure/doctor.sh --structural-only exit 0. The full doctor ran again at closeout; see the closeout result.",
+    "PROJECT_CHECKS": "pass: node measure/tools/generate.mjs --check at final acceptance; ./measure/generate.sh ran again at closeout.",
+    "PROJECT_TESTS": "pass at final acceptance, not rerun at closeout: the closeout changes Measure records and Markdown links only. Command: env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts' --exclude 'tests/games/typing-duel/**' --exclude tests/apk3d/audio-wiring.test.ts --exclude tests/apk3d/audio-wiring.adversarial.test.ts. Result: 310 files passed, 4 skipped; 4403 tests passed, 29 skipped; owned_failures=0.",
+    "source": "measure/runs/riven_pack_layout_20261009/final-acceptance-806c4f83-r4.json"
+  },
+  "excluded_foreign_failures": [
+    { "path": "tests/preset-colour.test.ts", "owner": "workbooks_science_p3_l1_pictures_20261205" },
+    { "path": "tests/games/magic-defense/views-*.test.ts (view timeouts)", "owner": "game_magic_defense_rebuild_20261029" },
+    { "path": "tests/games/typing-duel/**, tests/apk3d/audio-wiring.test.ts, tests/apk3d/audio-wiring.adversarial.test.ts", "owner": "game_typing_duel_20261009 (Phase 3 in progress)" }
+  ],
+  "a9_archived_track_path": {
+    "grep": "grep -rn riven_pack_layout_20261009 over tests, scripts, src, .github, package.json, measure/tests, measure/tools, docs, AGENTS.md, README.md before the move",
+    "hits": [
+      "measure/tests/measure-tools.node.mjs:398 (a fixture string for a scope-map row; it does not resolve a track path)",
+      "docs/pack-layout.md:4 and :514 (the track id as text; no path)"
+    ],
+    "tests_sh_files": 0,
+    "fix": "none needed: no test or script resolves measure/tracks/riven_pack_layout_20261009/. The repo has no tests/_lib, so no track_dir_resolve helper exists. Link fixes in measure/ Markdown: tracks.md, status.md, tech-debt.md (TD-83), riven-lands-roadmap.md now point to ./archive/riven_pack_layout_20261009/."
+  },
+  "antipatterns_clean": [
+    "A5: the plan holds no PASS=N, FAIL=0, or all-checks-pass claim; the Closeout section restates recorded results only.",
+    "A6: the archived registry entry makes no adversarial claim.",
+    "A9: see a9_archived_track_path.",
+    "A10: ./measure/generate.sh ran after the archive move and the registry edit."
+  ],
+  "deferred": [],
+  "tech_debt": [
+    "TD-83 (open): the ratings writer without a lock (review B F7) and the strict-child gap of the guard (review B F11, not proven reachable). The link points to the archive; the owner text now reads 'a later track'. No row was added; measure/tech-debt.md keeps 50 lines.",
+    "TD-35 (open, foreign): the 53 foreign type errors behind the approved typecheck baseline."
+  ],
+  "lessons_learned": "No new lesson is warranted.",
+  "records_edits": [
+    "test-strategy.md: the F11 reachability Fact now says 'no known reachable path' and 'not proven' and names TD-83 (carried Nit P3-R2-F1 of review-a-p3-3372a2e9)",
+    "plan.md: the status line says archived 2026-12-09; a Closeout section records the acceptance chain, debts, foreign exclusions, and the PROJECT_TESTS command",
+    "metadata.json: status done, completed 2026-12-09, updated_at 2026-12-09, deviation note updated"
+  ],
+  "retained_evidence": "All of measure/runs/riven_pack_layout_20261009/ is committed, including every untracked Phase 3 and final acceptance record.",
+  "artifact_cleanup": "no run artifact was deleted; the orchestrator identified none. No file of another track was staged.",
+  "commands": [
+    "git rev-parse HEAD; confirm 806c4f83 equals the final acceptance audited_head_sha",
+    "grep -rn riven_pack_layout_20261009 for A9 before the move",
+    "git mv measure/tracks/riven_pack_layout_20261009 measure/archive/riven_pack_layout_20261009",
+    "./measure/generate.sh; ./measure/doctor.sh (results in the closeout result file)"
+  ],
+  "model_routes": "final acceptance on openai/gpt-6.2-sol#high (run 9477). This closeout ran on claude-agent/sonnet#high (run 9499); the first route opencode/tinsel-alpha-free failed at start and changed nothing.",
+  "commits": "recorded in the closeout result file; the manifest commit is the commit that adds this file"
+}

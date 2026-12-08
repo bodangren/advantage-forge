@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: blocked
+track: riven_pack_layout_20261009
+phase: track review
+commits: none
+tests_run: same-HEAD TARGET and audio test results verified from Phase 3 evidence (PASS); PROJECT_LINT FAIL; PROJECT_CHECKS FAIL; full doctor FAIL (foreign working-tree status row); PROJECT_TESTS pending mechanical gate
+files_changed: measure/runs/riven_pack_layout_20261009/final-acceptance-3372a2e9-r3.json and .log only
+plan_updates: none
+known_failures: two passing Phase 3 acceptance artifacts; current structural and generated-facts gates fail on an environmental Typing Duel change; aggregate verdict pending
+handoff: The latest Phase 3 coverage is correct and no new Riven defect was found. Retain the original Phase 3 record as superseded evidence without counting it as a current pass. Coordinate the Typing Duel status refresh and run the configured gates before a passing final acceptance. Carry the agreed strategy wording Nit to closeout. Audited HEAD 3372a2e94e009e1951233406bcb34ce65d44be5a.
+END_MEASURE_AGENT_RESULT

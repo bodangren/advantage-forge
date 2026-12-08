@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 3: Verify and close",
+  "baseline_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "phase_base_sha": "a39479c5272f40f47dcf0c3544ae2313bbf84558",
+  "role_base_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "audited_head_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "status": "fail",
+  "summary": "The completion changes, targeted tests, full doctor and freshness check pass. The required Phase 3 reviews do not cover the completion commits. The acceptance evidence chain is incomplete.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The latest Review A, B and C results audit 454cab70. The Riven completion commits after the first acceptance change the plan, strategy, debt, registry, metadata and generated facts. They are not test-only or run-record-only commits. Obtain the required review results for the new scoped HEAD before acceptance."
+  ],
+  "nonblocking_findings": [
+    "The Measure guard reports a SHA format warning for the Typing Duel Phase 3 Green task. This belongs to the foreign track."
+  ],
+  "evidence": [
+    "HEAD at entry and the current verification is 3372a2e94e009e1951233406bcb34ce65d44be5a. The immutable phase base is a39479c5272f40f47dcf0c3544ae2313bbf84558, as recorded in the first Phase 3 acceptance.",
+    "The prior Phase 3 acceptance passes at 5cf33dadbee7dd64035d96ba4155e9cf6843bab2. Final acceptance at 292118b2 requests coverage of the later completion changes. The new scoped diff contains no Riven implementation or test change.",
+    "The available Phase 3 review artifacts are review-a-p3-454cab70.json, review-b-p3-454cab70.json and review-c-p3-454cab70.json. All pass at 454cab70. No later review A, B or C artifact exists for the completion round. Adversarial and browser review do not apply to Phase 3.",
+    "The allowed foreign commits are tagged for Typing Duel. The Riven record changes are 955507ae, 33ac0c5a, a5ba9702, 81b04799, 3379f8bf, 6995d71f and 160f4ff0. Commit 05db0fd7 closes the linked rename-track dependency. These changes are within the supplied completion decisions.",
+    "The original reviews cover the implementation content, which remains unchanged. The completion changes include in-scope plan, strategy, registry and metadata records. They exceed the role's test-only and run-record-only exception. The supplied Green gates do not substitute for the required independent reviews.",
+    "Commit 955507ae changes only the Riven plan. It records the PM decision of 2026-12-08 22:40, the pre-removal check, the filesystem result and the superseded Google Task. Commit 33ac0c5a adds the matching Green log. The plan cites 3132e675 as the HEAD of the filesystem check, not as a commit of the removal.",
+    "The independent filesystem check exits 0. Both test ! -e and test ! -L succeed for the old compatibility path. The advantage-forge directory and package.json exist, and git rev-parse --show-toplevel returns /home/daniebo/Desktop/advantage-forge. This role performs no deletion.",
+    "Commit a5ba9702 changes only TD-83, the Riven plan and the strategy. The F1 wording now states that reachability is not proven and retains the recorded future test. The F2 wording distinguishes temporary index isolation from object-store isolation. Both prior Review B wording findings are corrected.",
+    "Commit 05db0fd7 changes only the rename plan and metadata. The final task cites 955507ae as removal evidence. All 17 rename tasks are complete, and metadata records completed with actual_tasks=17.",
+    "Commit 81b04799 changes the Riven metadata, plan header, tracks registry and generated facts. Both registry markers are complete. Riven metadata records completed with actual_tasks=23. Counts from both current plans match metadata and generated status: Riven 23/23 and rename 17/17.",
+    "Commit 3379f8bf refreshes the two generated files that became stale during the first completion command. Commit 6995d71f records the completion round and actual full doctor result. Commit 160f4ff0 adds the executor log.",
+    "The completed rename metadata satisfies the existing Riven dependency. The completion does not remove or bypass that dependency. Both tracks remain in place for the closeout role to archive.",
+    "The historical blocked-line and open Google Task evidence remains in the plan as a record of the earlier run. The later PM decision and completion evidence explicitly supersede it. There are no unchecked or blocked tasks in either current plan.",
+    "The three frozen hashes match: tests/pack.test.ts 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb; tests/pack-adversarial.test.ts e687615d58bae5b21a36edbfa1d01b416d1afef16557da5a5bd21cde6a9e8ccc; measure/tests/measure-tools.node.mjs 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127. The scoped implementation and contract test diff from 5cf33dad is empty.",
+    "Independent TARGET through heavy-run exits 0. Vitest reports two files passed and 86 tests passed. Node reports 16 pass, zero fail, zero skipped, zero todo. The command prints vitest_exit=0 measure_exit=0.",
+    "The orchestrator's aggregate at 292118b2 reports owned_failures=0. The four audio-event-map failures belong to Typing Duel after 596ea98f. Final-acceptance-292118b2.json records the named owner and other approved exclusions. This role does not rerun the aggregate.",
+    "The foreign Typing Duel commit d8b2188a changes its view and audio wiring only. The independent run of tests/audio-event-map.test.ts and tests/audio-event-map.adversarial.test.ts exits 0 with two files and 29 tests passed. The four prior foreign failures no longer reproduce.",
+    "The independent full doctor through heavy-run exits 0. It reports four passing boundary tests and Measure doctor found no structural errors. The independent generate --check exits 0 and reports four current facts. Typing Duel commit 0d307d6c refreshed the formerly stale status record.",
+    "A5: the current plan's historical target, aggregate, typecheck and doctor claims retain their actual results. The new completion evidence reports the successful doctor, confirmed independently. The typecheck baseline remains the approved TD-35 exception; this role does not claim zero compiler errors.",
+    "A6: the two changed registry completion marks agree with the task counts, metadata, current doctor and link state. The registry makes no new claim that a debt finding is resolved. The adversarial regression suite passes in TARGET.",
+    "A3, A4 and A7 do not require a new framework audit. This completion round does not modify a contract test, marker-consistency check or banned-term filter.",
+    "The scoped documentation and registry diff has no whitespace error. The assigned plan, metadata, registry and generated working-tree paths are clean. The only remaining acceptance blocker is the required review HEAD coverage."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 5cf33dad..HEAD; git show --stat 955507ae 33ac0c5a a5ba9702 05db0fd7 81b04799 3379f8bf 6995d71f 160f4ff0 0d307d6c d8b2188a",
+    "Read phase-acceptance-p3-5cf33dad.json, final-acceptance-292118b2.json, the prior review artifacts, jr-green-p3-r2-955507ae.log and jr-green-p3-r3-6995d71f.log. Inspect the full record diff and current metadata.",
+    "git diff --name-status 454cab70..HEAD on the two track folders, registry, debt and generated files; list Phase 3 review artifacts",
+    "test ! -e /home/daniebo/Desktop/fantasy-asset-forge && test ! -L /home/daniebo/Desktop/fantasy-asset-forge && test -d /home/daniebo/Desktop/advantage-forge && test -f /home/daniebo/Desktop/advantage-forge/package.json && git rev-parse --show-toplevel (exit 0)",
+    "sha256sum tests/pack.test.ts tests/pack-adversarial.test.ts measure/tests/measure-tools.node.mjs (all match); git diff --name-status 5cf33dad..HEAD on frozen Riven paths (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/pack.test.ts tests/pack-adversarial.test.ts; v=$?; node --test measure/tests/measure-tools.node.mjs; n=$?; echo \"vitest_exit=$v measure_exit=$n\"; [ \"$v\" -eq 0 ] && [ \"$n\" -eq 0 ]' (exit 0, 102 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 tests/audio-event-map.test.ts tests/audio-event-map.adversarial.test.ts' (exit 0, 29 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp bash measure/doctor.sh' (exit 0, four boundary tests passed); node measure/tools/generate.mjs --check (exit 0)",
+    "Count each plan's completed tasks and compare metadata actual_tasks and generated status. git diff --check 5cf33dad..HEAD on changed Measure paths; git status --short on those paths; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-3372a2e9.json",
+    "measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-3372a2e9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Both track task counts match and the independent full doctor, freshness check and TARGET pass."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TARGET passes 102 tests and the two previously failing foreign files pass 29 tests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The completion commits change the assigned Measure records only, with no new Riven implementation or test edit."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The independent commands corroborate the completion evidence, but independent review results do not cover the new scoped HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high (fresh pick run_id 9470, no duel)", "agreed": true, "score": 5, "evidence": "The frozen implementation and current TARGET corroborate the earlier review verdict at its own HEAD."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high (fresh pick run_id 9471, no duel)", "agreed": true, "score": 5, "evidence": "Commit a5ba9702 corrects both earlier wording findings, and the current link-state check confirms the recorded removal."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The reviewed contract text stays unchanged and the current targeted tests pass."}
+  ]
+}

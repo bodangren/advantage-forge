@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 3: Verify and close",
+  "baseline_sha": "a39479c5272f40f47dcf0c3544ae2313bbf84558",
+  "phase_base_sha": "a39479c5272f40f47dcf0c3544ae2313bbf84558",
+  "role_base_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "audited_head_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "status": "pass",
+  "summary": "Both tracks have consistent completed records. The link is absent and the Forge repository is intact. The independent full doctor and freshness checks pass. One old strategy sentence needs the same qualification as the corrected debt record.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "P3-R2-F1 [Nit] review-a: measure/tracks/riven_pack_layout_20261009/test-strategy.md:47-49 still states as a fact that F11 has no reachable path. The corrected decision at line 372 and TD-83 state that no reachable path is known and this is unproven. Qualify the old sentence during closeout. This is record drift only; the existing debt remains open."
+  ],
+  "evidence": [
+    "Entry and final HEAD equal 3372a2e94e009e1951233406bcb34ce65d44be5a. The phase base is a39479c5272f40f47dcf0c3544ae2313bbf84558. The exact phase diff includes the previously audited 454cab70 state and the completion records. The follow-up Riven and rename commits were inspected by commit and by path. The intervening Typing Duel commits have no Riven production change.",
+    "Commit 955507ae changes the link task from blocked to completed with a PM decision, before-and-after checks and a recovery note. The corresponding Green log:4-11 records the checks and removal exit 0. The historical Google Task instructions are explicitly void under the new decision.",
+    "Independent tests for both absence of the old path and absence of a dangling link return exit 0. Tests for the advantage-forge directory and package.json return exit 0. git rev-parse --show-toplevel returns /home/daniebo/Desktop/advantage-forge. The audited checkout is intact.",
+    "Commit a5ba9702 qualifies the strict-child reachability claim in TD-83, the plan task and the section 19 strategy decision. This qualification matches the code: asset.ts:251-254 records animation names, but membership alone does not prove safe path segmentation. The old section 1 statement remains as P3-R2-F1. The debt row still has its owner, reason and exit condition. The context-budget check passes.",
+    "The same commit corrects the T3 isolation record. scripts/commit-review-entry.mjs:51 writes a Git object before line 52 stages it. The raw T3 script:16 uses the real Git directory and a temporary index. Thus staging is isolated but object writes are not. The corrected plan and strategy accurately qualify the evidence.",
+    "Commit 05db0fd7 changes only the rename plan and metadata. The rename plan reports 17 completed tasks and zero unchecked tasks. Its metadata reports status completed and actual_tasks 17. The registry line is [x], and generated/status.md reports completed 17/17.",
+    "The Riven plan reports 23 completed tasks and zero unchecked tasks. Its metadata reports status completed, actual_tasks 23 and the completed rename dependency. Its registry marker is [x], and generated/status.md reports completed 23/23. The plan header states completed, not archived. These records satisfy measure/workflow.md:99-107. Archive movement belongs to the separate closeout role.",
+    "Commit 81b04799 updates status, metadata, registry and generated facts. Commit 3379f8bf refreshes the shared facts after foreign changes. Commit 6995d71f records the actual final doctor and freshness results. The completion log confirms both checks passed. No new phase production or test change is present in these commits.",
+    "The independent full ./measure/doctor.sh through heavy-run runs the boundary tests and reports one file passed, four tests passed, and Measure doctor found no structural errors. The command completes successfully. Independent node measure/tools/generate.mjs --check returns exit 0 and four current facts, including a repeat after doctor.",
+    "The exact scoped diff 454cab70..3372a2e9 is empty for all Riven production code and the three pack test files. The three hashes remain 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb, 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127 and e687615d58bae5b21a36edbfa1d01b416d1afef16557da5a5bd21cde6a9e8ccc. This confirmation reruns the required doctor and freshness checks, not the application aggregate suite.",
+    "The user-supplied Measure guard notice concerns a foreign Typing Duel task line with two commit identifiers. No foreign file was edited. This is a handoff note, not a Riven finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 454cab70..HEAD; git diff --name-only a39479c..HEAD",
+    "git diff 454cab70..3372a2e9 -- measure/tracks/riven_pack_layout_20261009 measure/tracks/repo_rename_advantage_forge_20261002 measure/tech-debt.md measure/tracks.md",
+    "git show --stat 955507ae 33ac0c5a a5ba9702 05db0fd7 81b04799 3379f8bf 6995d71f 160f4ff0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp ./measure/doctor.sh' (4 boundary tests passed; structural checks pass)",
+    "node measure/tools/generate.mjs --check (exit 0 twice)",
+    "test ! -e /home/daniebo/Desktop/fantasy-asset-forge; test ! -L /home/daniebo/Desktop/fantasy-asset-forge; test -d /home/daniebo/Desktop/advantage-forge; test -f /home/daniebo/Desktop/advantage-forge/package.json; git rev-parse --show-toplevel",
+    "grep counts of completed and unchecked task markers in both plans; rg on both metadata and registry entries",
+    "git diff --name-only 454cab70..3372a2e9 -- <Riven production and test paths> (empty); sha256sum tests/pack.test.ts measure/tests/measure-tools.node.mjs tests/pack-adversarial.test.ts",
+    "bash scripts/measure/check_context_budget.sh (exit 0); rg on the qualified F11 wording, script hash-object call and T3 isolation environment",
+    "git log --format='%h %s' --name-only --grep='track_id: riven_pack_layout_20261009' 454cab70..3372a2e9; git show --format='%h %s' --name-only 05db0fd7; git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/riven_pack_layout_20261009/review-a-p3-3372a2e9.json", "measure/runs/riven_pack_layout_20261009/review-a-p3-3372a2e9.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (fresh pick run_id 9488, no duel)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The full doctor passes, both task counts match metadata, and independent checks confirm the removed link and intact repository."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The full doctor reports four passing boundary tests and the generator reports four current facts."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The follow-up Riven and rename commits change only records and generated facts."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The corrected plan and raw checks agree, except for the old unqualified statement at test-strategy.md:47-49."}
+  ]
+}

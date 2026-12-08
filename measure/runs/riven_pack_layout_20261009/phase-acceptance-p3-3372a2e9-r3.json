@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "riven_pack_layout_20261009",
+  "phase": "Phase 3: Verify and close",
+  "baseline_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "phase_base_sha": "a39479c5272f40f47dcf0c3544ae2313bbf84558",
+  "role_base_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "audited_head_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "status": "pass",
+  "summary": "The three required reviews now pass at the audited HEAD. The round 2 verification results remain valid at the same HEAD. All Phase 3 acceptance conditions are met.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "P3-R2-F1 [Nit] review-a: Qualify the old F11 reachability statement at test-strategy.md:47-49 during closeout. TD-83 and section 19 already state the evidence limit.",
+    "The foreign Typing Duel SHA format warning remains for its owner."
+  ],
+  "evidence": [
+    "Entry and final HEAD are 3372a2e94e009e1951233406bcb34ce65d44be5a. The immutable phase base a39479c5272f40f47dcf0c3544ae2313bbf84558 remains an ancestor. The role base equals the audited HEAD.",
+    "F1 withdrawn: review-a-p3-3372a2e9.json, review-b-p3-3372a2e9.json and review-c-p3-3372a2e9.json each report status pass. Each names the same phase base, role base and audited HEAD as this result. Their blocking and violation arrays are empty. The corresponding logs report status complete. No test-only exception is necessary.",
+    "The fresh reviews cover the completion records at the exact audited HEAD. No implementation, contract test, plan, registry, metadata or generated fact changed since the round 2 audit. The scoped working tree remains clean.",
+    "Review A corroborates both completed task counts, link state, frozen hashes and the full doctor. Its independent full doctor and freshness checks pass. Review B corroborates the link decision, wording corrections and frozen paths. Review C confirms the existing product contract and completion records.",
+    "Review A identifies one old strategy sentence about F11 in section 1. The sentence still states the conclusion without the qualification in section 19 and TD-83. This is the agreed nonblocking closeout correction. It does not claim resolution of the underlying debt.",
+    "The round 2 artifact phase-acceptance-p3-3372a2e9.json documents the complete phase and completion-commit audit. Its only blocking finding was the absence of matching review coverage. The new reviews resolve that finding. All its independent command results remain applicable at the same unchanged HEAD.",
+    "Round 2 TARGET exits 0 with 86 Vitest passes and 16 Node passes. The two previously failing foreign audio-event-map test files pass all 29 tests. The full doctor exits 0 with four boundary tests passed. The generated-facts check exits 0. This confirmation does not rerun those same-HEAD tests.",
+    "The current structural doctor exits 0, and the independent fresh generate --check exits 0 with four current facts. The previously stale foreign Typing Duel status is current. No verification command writes a managed record.",
+    "The independent current link-state check exits 0. The old compatibility path is absent, including as a dangling link. The current advantage-forge package.json exists. The two metadata files record completed, with 23 Riven tasks and 17 rename tasks.",
+    "The frozen SHA-256 values remain tests/pack.test.ts 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb; tests/pack-adversarial.test.ts e687615d58bae5b21a36edbfa1d01b416d1afef16557da5a5bd21cde6a9e8ccc; measure/tests/measure-tools.node.mjs 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127.",
+    "The scoped diff from 5cf33dad to the current HEAD remains empty for the frozen implementation and contract test paths. The completion records are covered by the fresh reviews. The earlier acceptance scope and the recorded PM decision remain applicable.",
+    "Adversarial and browser reviews do not apply to Phase 3 under strategy section 14. Phase 2 adversarial coverage and its recorded evidence limit remain unchanged.",
+    "A5: the round 2 plan claims match actual command results, with a current successful structural and freshness confirmation. A6: the completed registry records agree with the metadata and task counts. The completion round changes no framework contract test, marker check or banned-term filter, so A3, A4 and A7 require no extra framework checks.",
+    "The orchestrator's aggregate evidence at 292118b2 reports owned_failures=0 with named foreign owners. The round 2 independent audio tests confirm the foreign failures no longer reproduce. This is not a new aggregate run.",
+    "No new commitment, product decision or implementation remediation is necessary. The closeout role owns archiving and the remaining nonblocking strategy wording correction."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor a39479c5272f40f47dcf0c3544ae2313bbf84558 HEAD (exit 0)",
+    "Read review-a-p3-3372a2e9.json, review-b-p3-3372a2e9.json, review-c-p3-3372a2e9.json and their logs. Read phase-acceptance-p3-3372a2e9.json and inspect the cited strategy lines.",
+    "git status --short on scoped Riven implementation, tests, contract records, metadata, registry, debt and generated paths (empty)",
+    "sha256sum tests/pack.test.ts tests/pack-adversarial.test.ts measure/tests/measure-tools.node.mjs (all match)",
+    "./measure/doctor.sh --structural-only (exit 0); node measure/tools/generate.mjs --check (exit 0)",
+    "test ! -e /home/daniebo/Desktop/fantasy-asset-forge && test ! -L /home/daniebo/Desktop/fantasy-asset-forge && test -f /home/daniebo/Desktop/advantage-forge/package.json (exit 0)",
+    "jq -r '.status,.actual_tasks' on both metadata files; git diff --name-only 5cf33dad..HEAD on frozen implementation and contract test paths (empty); git rev-parse HEAD",
+    "Same-HEAD prior commands and results are in phase-acceptance-p3-3372a2e9.json. These include TARGET (102 passes), audio event map pair (29 passes), and full doctor (four boundary passes, exit 0)."
+  ],
+  "changed_files": [
+    "measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-3372a2e9-r3.json",
+    "measure/runs/riven_pack_layout_20261009/phase-acceptance-p3-3372a2e9-r3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The completed task counts, link state, independent full doctor and TARGET match the Phase 3 exit conditions."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The same-HEAD TARGET has 102 passes and the prior failing foreign test pair has 29 passes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The frozen diff is empty and the completion records remain within the assigned phase scope."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "All three fresh review artifacts name the same audited HEAD and corroborate the prior independent verification."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high (fresh pick run_id 9488, no duel)", "agreed": true, "score": 5, "evidence": "The current structural check, freshness result and strategy text confirm the verdict and the remaining wording Nit."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high (fresh pick run_id 9489, no duel)", "agreed": true, "score": 5, "evidence": "The link-state check and a5ba9702 wording changes corroborate the limited security verdict."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The unchanged product contract and matching completed metadata corroborate the review verdict."}
+  ]
+}

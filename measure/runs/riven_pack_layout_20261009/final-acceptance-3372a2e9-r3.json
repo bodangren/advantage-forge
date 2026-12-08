@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "riven_pack_layout_20261009",
+  "phase": "track review",
+  "baseline_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "track_base_sha": "71dc9ff67215bd1375b7e07ae782c972d037e3ec",
+  "role_base_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "audited_head_sha": "3372a2e94e009e1951233406bcb34ce65d44be5a",
+  "status": "fail",
+  "summary": "The new Phase 3 acceptance covers the completion changes, and the same-HEAD product evidence passes. Final acceptance fails because two Phase 3 results still have status pass, the current structural gates fail on a foreign working-tree change, and the aggregate gate is pending.",
+  "blocking_findings": [
+    "F1 [Blocker] final-acceptance: Phase 3 has two passing results: phase-acceptance-p3-5cf33dad.json and phase-acceptance-p3-3372a2e9-r3.json. The role requires exactly one passing phase acceptance result per phase. Preserve the old evidence as a superseded record outside the current passing-result set.",
+    "F2 [Blocker] final-acceptance: PROJECT_LINT, PROJECT_CHECKS and the full doctor exit 1 on a stale generated status row. The sole cause is the foreign Typing Duel plan in the working tree. This is environmental, not a Riven implementation defect. The current configured gates nevertheless do not pass.",
+    "F3 [Blocker] final-acceptance: The aggregate gate remains pending. The orchestrator schedules PROJECT_TESTS after this verdict. The final acceptance role requires passing configured gates before a passing verdict."
+  ],
+  "nonblocking_findings": [
+    "P3-R2-F1 [Nit] review-a: Qualify the historical reachability statement in test-strategy.md:47-49 during closeout. TD-83 and the strategy decision already record the evidence limit.",
+    "The Typing Duel role owns its working-tree status change and its SHA format warnings. No Riven implementation, test or plan defect is established by these foreign conditions.",
+    "The aggregate exclusions and ownership rule are recorded. The previous aggregate failures no longer reproduce in the two audio-event-map test files according to the independent Phase 3 audit."
+  ],
+  "evidence": [
+    "The track execution base is 71dc9ff67215bd1375b7e07ae782c972d037e3ec. Role base and audited HEAD are 3372a2e94e009e1951233406bcb34ce65d44be5a. git merge-base --is-ancestor 71dc9ff6 3372a2e9 exits 0. All earlier phase audited HEADs and the new Phase 3 audited HEAD are ancestors of current HEAD.",
+    "The passing Phase 1 result is phase-acceptance-p1-0c206f06.json. The passing Phase 2 result is phase-acceptance-p2-98c8c78d.json. Phase 3 has phase-acceptance-p3-5cf33dad.json (pass), phase-acceptance-p3-3372a2e9.json (fail), and phase-acceptance-p3-3372a2e9-r3.json (pass). Their recorded baseline and role-base SHA fields agree with their audited HEADs. The old passing artifact has not been retired. The new pass audits the current HEAD and resolves the round 2 coverage blocker, but the passing-result count is two.",
+    "git diff --name-only 3372a2e9 HEAD (exit 0): empty, both at entry and at the final HEAD check. This command covers both the final role and the latest phase result because their audited HEADs equal 3372a2e9.",
+    "git diff --name-only 292118b2 3372a2e9 (exit 0): measure/generated/status.md; measure/runs/game_typing_duel_20261009/jr-green-p3-r3-d8b2188a.log; measure/runs/game_typing_duel_20261009/strategy-p3-r3-ff7116d8.log; measure/tracks/game_typing_duel_20261009/plan.md; measure/tracks/game_typing_duel_20261009/test-strategy.md; scripts/apk3d-shot.ts; src/games/typing-duel/view/driver.ts; src/games/typing-duel/view/scene.ts; src/games/typing-duel/view/typing-duel.css; src/games/typing-duel/view2d/game.ts; src/games/typing-duel/view2d/scene2d.ts. The commit range contains only Typing Duel tags. The latest Phase 3 audit covers the earlier completion changes and the generated status.",
+    "git diff --name-only 5cf33dad HEAD -- src/pack.ts src/pipeline.ts src/cli/forge.ts packs tests/pack.test.ts tests/pack-adversarial.test.ts measure/tests/measure-tools.node.mjs measure/tools measure/scope-map.tsv (exit 0): empty. The frozen production and contract test paths have no changes since the original Phase 3 audit.",
+    "The scope rule was applied in the round 1 and round 2 final acceptance records. No Riven product change occurs after the last accepted Phase 2 implementation, and the new Phase 3 audit covers all completion-record changes. Current HEAD coverage is valid if the unique passing-result condition is met.",
+    "The three new review artifacts at 3372a2e9 each report pass and no blocking finding. The new Phase 3 result records their same-HEAD review coverage. Review A reports one strategy wording Nit, Review B confirms the two prior evidence corrections, and Review C confirms the product contract and completion records.",
+    "The new Phase 3 acceptance cites the same-HEAD independent TARGET: 86 Vitest passes and 16 Node passes. It also cites the two audio-event-map test files with 29 passes and the same-HEAD full doctor with four boundary tests passed and exit 0. This role did not repeat the same-HEAD TARGET or audio test pair.",
+    "SHA-256 tests/pack.test.ts: 94a860298e549b3f96b4f9836220afbadbcc87b5c495551fa71d35cd2257bedb; tests/pack-adversarial.test.ts: e687615d58bae5b21a36edbfa1d01b416d1afef16557da5a5bd21cde6a9e8ccc; measure/tests/measure-tools.node.mjs: 092eba510f0fe4fbae58cbe4e4475e3f9a9b7f6675106784579b954bb830f127. The hashes match the frozen records.",
+    "Both metadata files remain completed: Riven has 23 tasks, rename has 17. There are no unchecked Riven plan tasks. The current link test checks absence of the old path and existence of advantage-forge/package.json and exits 0.",
+    "PROJECT_CHECKS: node measure/tools/generate.mjs --check exits 1 with error: measure/generated/status.md: stale generated fact. PROJECT_LINT: ./measure/doctor.sh --structural-only exits 1 with the same error. The full doctor through heavy-run also exits 1 with the same error.",
+    "A read-only comparison of current facts with the stored facts identifies only status.md. Removed line: | [game_typing_duel_20261009](../tracks/game_typing_duel_20261009/) | in_progress | games | 14/18 | 15 | — |. Added line: | [game_typing_duel_20261009](../tracks/game_typing_duel_20261009/) | in_progress | games | 12/18 | 15 | — |. No Riven fact differs. git status --short lists only the foreign Typing Duel plan among the checked plan and generated paths; git diff --stat on that plan shows two insertions and two deletions. This is an environmental working-tree change. No fact regeneration was performed because the role is gate-only.",
+    "The orchestrator schedules PROJECT_TESTS mechanically after the verdict: env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts --exclude 'tests/games/magic-defense/views-*.test.ts' --exclude 'tests/games/typing-duel/**' --exclude tests/apk3d/audio-wiring.test.ts --exclude tests/apk3d/audio-wiring.adversarial.test.ts. Approved classification: owned_failures=0 and a named owner for every foreign failure. Named owners: science P3 assets; game_magic_defense_rebuild_20261029; game_typing_duel_20261009 Phase 3 in progress. No result is available from this pending run, and this role does not claim an aggregate pass.",
+    "A5: no PASS=N, FAIL=0 or all checks pass claim occurs in the Riven plan. The recorded historical doctor results agree with their evidence. A6: the registry completion marker makes no adversarial overstatement, and the same-HEAD adversarial tests pass. A9: git ls-files 'tests/*.sh' returns no paths. The canonical anti-pattern audit is unchanged from the prior final acceptance records.",
+    "Review A's remaining Nit is confirmed against test-strategy.md:47-49. It concerns the historical wording rather than a new product change. The corrected TD-83 and strategy decision remain the authoritative debt disposition."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor for the track base and four audited phase HEADs; inspect all phase-acceptance JSON statuses",
+    "git diff --name-only 3372a2e9 HEAD; git diff --name-only 292118b2 3372a2e9; git diff --name-only 5cf33dad HEAD on frozen paths",
+    "node measure/tools/generate.mjs --check (exit 1); ./measure/doctor.sh --structural-only (exit 1)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DISPLAY TMPDIR=/home/daniebo/.cache/tmp bash measure/doctor.sh' (exit 1)",
+    "Read-only Node generated-fact comparison using facts(process.cwd()) (only foreign status row differs)",
+    "sha256sum tests/pack.test.ts tests/pack-adversarial.test.ts measure/tests/measure-tools.node.mjs (all match); current link state test (exit 0)",
+    "Read both new Phase 3 acceptance results, three fresh reviewer summaries, the earlier final acceptance records, current metadata and strategy Nit.",
+    "git status --short on Riven, generated files and Typing Duel plan; git diff --stat on Typing Duel plan; inspect task and registry markers."
+  ],
+  "changed_files": [
+    "measure/runs/riven_pack_layout_20261009/final-acceptance-3372a2e9-r3.json",
+    "measure/runs/riven_pack_layout_20261009/final-acceptance-3372a2e9-r3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, run_id 9477",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The same-HEAD Phase 3 TARGET passes and the frozen hashes still match."},
+    {"axis":"test_meaning","score":4,"evidence":"The current Phase 3 result records 102 targeted passes and 29 audio tests, with the earlier mutation coverage limit retained."},
+    {"axis":"scope_discipline","score":5,"evidence":"The frozen production diff from 5cf33dad is empty."},
+    {"axis":"evidence_quality","score":3,"evidence":"Two Phase 3 passing artifacts remain and the current configured gates do not pass."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9488, no duel)","agreed":true,"score":4,"evidence":"Current metadata and strategy inspection confirms the completed status and the remaining wording Nit."},
+    {"reviewer_role":"review-b","reviewer_route":"openai/gpt-6.2-sol#high (fresh pick run_id 9489, no duel)","agreed":true,"score":4,"evidence":"The independent link state test and frozen paths corroborate the limited review."},
+    {"reviewer_role":"review-c","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"The current completion records and unchanged product contract support the review verdict."}
+  ]
+}

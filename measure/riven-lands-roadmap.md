@@ -26,7 +26,7 @@ Every track starts with status `new` and has the same start gate. Measure runs o
 
 | Order | Track | Workstream | Scope | Depends on |
 | --- | --- | --- | --- | --- |
-| 1 | [Pack layout stage 1](./tracks/riven_pack_layout_20261009/) | foundation | `packs/riven-lands/`, the `--pack` option, `out/<pack>/`, the pack key in the scope tables and the review tools | `repo_rename_advantage_forge_20261002` |
+| 1 | [Pack layout stage 1](./archive/riven_pack_layout_20261009/) | foundation | `packs/riven-lands/`, the `--pack` option, `out/<pack>/`, the pack key in the scope tables and the review tools | `repo_rename_advantage_forge_20261002` |
 | 2 | [Base character and fit](./tracks/riven_base_character_20261009/) | assets | The Riven humanoid kind, the avatar base, every shared clip, `fit.md`, `PORTING.md`, two style proofs (knight, goblin warrior) | 1 |
 | 3 | [Game set](./tracks/riven_game_set_20261009/) | assets | Every asset that the games and the avatar pack load: 89 game rows, 142 avatar pieces, and the sunken vault (231 assets and one scene) | 2 |
 | 4 | [Game skin delivery](./tracks/riven_game_skin_20261009/) | games | Model packs, `secondary-riven-2d`, the avatar pack, the pack in the launch context, QC of 28 games, release to Reading Advantage | 2, 3 |

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: blocked
+track: riven_pack_layout_20261009
+phase: track review
+commits: none
+tests_run: TARGET PASS (86 Vitest and 16 Node tests); PROJECT_LINT FAIL (exit 1); PROJECT_CHECKS PASS; PROJECT_TESTS not rerun; full doctor not rerun
+files_changed: measure/runs/riven_pack_layout_20261009/final-acceptance-33ac0c5a.json and .log only
+plan_updates: none
+known_failures: PROJECT_LINT exits 1 due to in_progress metadata with no unchecked task; full doctor has no passing result; PROJECT_TESTS not run in this role; two previously identified evidence wording corrections remain
+handoff: The link is absent, all three phase results pass, hashes match and later commits are covered. The implementation is not the reason for the failed gate. Route the closeout prerequisites to remediation, including the dependency, metadata, registry, wording and generated facts. Then run the required configured gates and repeat final acceptance. Audited HEAD 33ac0c5ad4852594d1945b7f1ceb0c18325e2118; latest observed HEAD a49bcb185df353605e4929b07c2819030ec694f2.
+END_MEASURE_AGENT_RESULT
