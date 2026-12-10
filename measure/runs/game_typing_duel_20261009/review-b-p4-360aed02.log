@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 4: Verification and waits
+commits: none
+tests_run: No new tests run per brief. Prior adversarial record bf165003 reports exit 0, 14 files and 185 tests passed. The source and test diff to audited HEAD is empty.
+files_changed: review-b-p4-360aed02.json, review-b-p4-360aed02.log
+plan_updates: none
+known_failures: B-P4-1: the Sound button always reports sound on at mount, including when the host remains muted from a prior game.
+handoff: P4-A2 passes and the phase diff adds no unsafe data boundary. F1 works on a fresh unmuted mount and fails the initial-state check on a muted remount. Route B-P4-1 to Green for one bounded fix round under the wrong-result exception if the round limit permits it. Otherwise escalate. F2 remains TD-81.
+dispositions: none
+END_MEASURE_AGENT_RESULT

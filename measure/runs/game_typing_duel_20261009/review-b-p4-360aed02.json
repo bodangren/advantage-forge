@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 4: Verification and waits",
+  "baseline_sha": "a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+  "phase_base_sha": "a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+  "role_base_sha": "360aed0270e1b35e008fc5ca3e4a8a88a950f6f7",
+  "audited_head_sha": "360aed0270e1b35e008fc5ca3e4a8a88a950f6f7",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "P4-A2 is fixed. The Phase 4 diff adds no unsafe data boundary. F1 passes on a fresh unmuted mount but reports an incorrect sound state on a muted remount.",
+  "blocking_findings": [
+    "B-P4-1 [Blocker] review-b: src/games/typing-duel/view/hud.ts:87 always initializes Sound with aria-pressed=true and the sound-on icon. The host retains its AudioBus across game mounts (src/host/main.ts:78,241-251,374,386-389). A HUD that mounts while the host is muted reports sound on. Its next click enables sound, contrary to the state that the control reports. Initialize the control from the existing audio state in both renderers. Verify the initially muted and unmuted cases. Keep the stable name and disposal guard."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry and exit git rev-parse HEAD both return 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7. The tracked diff from HEAD for the game, QC script, game tests and track folder is empty. Unrelated workspace files are outside this audit.",
+    "Security applicability is narrow and applicable: test-strategy.md:2007 requires the F1 DOM state and a boundary review. The phase diff touches three source/script paths and one test path, including the HUD host callback boundary.",
+    "F1 fresh-mount behavior: strings.en.ts:34 supplies Sound. hud.ts:87 uses an escaped aria-label. hud.ts:119-123 calls the host once and derives aria-pressed from the inverse of its returned mute state. The name stays constant.",
+    "B-P4-1: plan.md:167 explicitly records the assumption that the host starts unmuted. src/host/main.ts:78 creates the audio bus once. Lines 241-251 destroy the game without resetting mute. Lines 374 and 386-389 pass the same bus and toggle its current state. AudioBus.setMuted stores the state (src/apk3d/audio/bus.ts:196-199). Both views construct TypingHud without the current mute state (view/game.ts:65 and view2d/game.ts:170-176). The initial pressed state and icon can therefore contradict the page mute state.",
+    "B-P4-1 test gap: tests/games/typing-duel/adversarial-p4.test.ts:66 initializes its mock with muted=false. Lines 81-96 prove six toggles and mode changes but do not prove a remount while muted. The historical browser probe ux-f1-sound-button-c283841a.json:9-21 also starts unmuted in each renderer.",
+    "P4-A2 resolved: hud.ts:316-323 sets disposed before removing children and disconnects the observer. The sound listener returns before the host call at lines 119-123. The mode, tile and story listeners check the same flag at lines 108-117. Repeated disposal returns without effect.",
+    "The P4-A2 assertion at adversarial-p4.test.ts:98-109 retains the actual button listener, calls dispose twice, clicks the retained button and checks the host call count and mute state. The adversarial-p4-bf165003.json record reports exit 0, 14 test files and 185 tests passed. It also records a mutation failure when the disposal guard was absent.",
+    "The exact bf165003..360aed02 diff for src, scripts and tests is empty. The previous adversarial result applies to identical source and tests, but it is not a fresh test run on this HEAD. The initial adversarial-p4-1aca0337.json record shows mutation proof for name, pressed state and duplicate toggles.",
+    "The F1 browser probe at c283841a reports exit 0 and one exact Sound role match before and after one click in both renderers. Subsequent HUD changes add only disposal checks. The live browser role owns the current-HEAD accessibility proof.",
+    "No HTML injection change: the only modified markup uses esc(t('mute')) in hud.ts:87. The escape helper handles ampersands, angle brackets and both quote characters (src/apk3d/hud/dom.ts:4). The updated icon uses textContent. Saved item text still uses textContent at hud.ts:182-183 and 239.",
+    "QC change: scripts/apk3d-shot.ts:906-934 passes values as Playwright arguments and uses a fixed DOM selector and bounded retry loop. It neither constructs executable text from input nor changes the network or output path handling. The P4-A3 and P4-A4 rows cover unchanged driver rejection and key fallback behavior.",
+    "No endpoint, authorization, tenant scope, secret, sensitive data persistence, migration or evidence schema change exists in the phase source diff. No new error response or log exposure exists. The audio state is page-local; the defect is its initial display.",
+    "A2: the phase source and test diff contains no draft-to-published transition or consent data. A6: measure/tracks.md:39 retains the active Typing Duel state. The phase diff for measure/tracks.md is empty. No security resolution claim in this track requires an additional test.",
+    "F2 stays out of scope. measure/tech-debt.md:48 records TD-81 with the Typing Duel banner finding and the shared kit owner.",
+    "Late finding B-P4-1 meets the wrong-result test: hud.ts is the product file explicitly listed in Phase 4 plan.md:165. The wrong user-visible output is the sound-on state on a muted mount. Request one bounded fix round if the round limit permits it. If the round limit prevents it, escalate instead."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse --verify a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+    "git diff --name-status a8dfb727a169eebc152e7eee5ecf3fa6e920c07c 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7",
+    "git diff a8dfb727a169eebc152e7eee5ecf3fa6e920c07c 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 -- src scripts tests",
+    "git diff --exit-code bf1650030a7159f8d0e4b9c7db939c976b5407bd 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 -- src scripts tests (exit 0)",
+    "git diff --name-status HEAD -- src/games/typing-duel scripts/apk3d-shot.ts tests/games/typing-duel measure/tracks/game_typing_duel_20261009 (empty)",
+    "git diff --exit-code a8dfb727a169eebc152e7eee5ecf3fa6e920c07c 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 -- measure/tracks.md (exit 0)",
+    "git grep -n -i 'typing duel\\|typing_duel' HEAD -- measure/tracks.md",
+    "git diff --check a8dfb727a169eebc152e7eee5ecf3fa6e920c07c 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 -- src scripts tests (exit 0)",
+    "rg -n '\\.setMuted\\(|\\.muted\\s*=' src/host src/apk3d/factory src/apk3d/audio",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "scripts/apk3d-shot.ts",
+    "src/games/typing-duel/strings.en.ts",
+    "src/games/typing-duel/view/hud.ts",
+    "tests/games/typing-duel/adversarial-p4.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota/duel run_id 9946; reason: no non-Claude, non-metered family other than openai remains for Review B; openai wrote only the Phase 3 Red fix, not Phase 4 product code).",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The click handler in hud.ts:119-123 reports the returned state correctly, but hud.ts:87 does not account for the retained host mute state."},
+    {"axis": "test_meaning", "score": 3, "evidence": "P4-A1 and P4-A2 assert real listener behavior, but adversarial-p4.test.ts:66 always initializes the mock unmuted."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff for src, scripts and tests contains only the sound control, its disposal guard, QC retries and their tests."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The bf165003 audit reports green tests and mutation proof, and the source diff to the current HEAD is empty."}
+  ]
+}

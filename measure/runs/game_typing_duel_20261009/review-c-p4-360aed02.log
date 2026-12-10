@@ -1,0 +1,52 @@
+Review C, Phase 4, UX and API end-to-end contract, track game_typing_duel_20261009. Route opencode/hy4-flash-free#high. Audit only: git records, files, and test text. No tests, builds, or browser runs.
+
+Final result: pass. Provenance and contract applicability are checked. Blockers 0. Majors 0. Nits 0.
+
+phase_base_sha: a8dfb727a169eebc152e7eee5ecf3fa6e920c07c
+role_base_sha: 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7
+audited_head_sha: 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7
+audited_head_is_current: yes (git rev-parse HEAD at entry and at the final check)
+
+Provenance and applicability:
+
+git rev-parse --verify resolved both supplied SHAs as commits. HEAD still equals the audited HEAD. test-strategy.md:2008 makes Review C applicable and narrow. Section 51 at :1992-2000 names the guardrails. The exact phase diff, git diff a8dfb727 360aed02 -- src scripts tests demo, lists four paths: scripts/apk3d-shot.ts, src/games/typing-duel/strings.en.ts, src/games/typing-duel/view/hud.ts, and the new tests/games/typing-duel/adversarial-p4.test.ts.
+
+Sound button name and pressed state:
+
+hud.ts:87 builds the button with aria-label from t('mute'). strings.en.ts:34 sets mute to 'Sound'. The icon is text content; aria-label is the accessible name. hud.ts:87 starts aria-pressed at true, and :121-123 sets it to String(!muted) after each host toggle. factory/types.ts:55 defines toggleMute?(): boolean. host/main.ts:386-390 sets the new audio mute state and returns audio.muted. bus.ts:97 and answer-choice.ts:412 start unmuted, so the initial true matches the host start state. These choices reverse the old label-based state and keep the sound-on meaning.
+
+ux-f1-sound-button-c283841a.json:8-22 records name Sound before and after one click in both renderers. The exact-role button count is one before and after. No page error appears. adversarial-p4.test.ts:76-104 runs six alternating clicks with mode changes and checks the name, one host call per click, the pressed state, and the icon. adversarial-p4-1aca0337.json:19,25,27 records that this row detects a changed label, an inverted pressed state, and a duplicate toggle in a mutation copy.
+
+Host and API behavior:
+
+The HUD still gates the story and sound buttons on optional host methods. It adds no required host method and does not change the toggleMute return type. hud.ts:53-56 holds the disposed flag. hud.ts:108-123 guards the mode, tray, story, and sound handlers. hud.ts:314-321 makes dispose idempotent. P4-A2 at adversarial-p4.test.ts:106-119 proves a retained button cannot call the host after dispose. adversarial-p4-bf165003.json:17-19 records the mutation that fails without the sound guard and the pass on the repository source. The same artifact at :21-22 records that both views call detach and destroy before hud.dispose.
+
+QC bot and screenshots:
+
+scripts/apk3d-shot.ts:903-934 retries a tile tap up to 40 times while the view shows a stale tray. counted() reads wrongAttempts from the game state. A key press stays the fallback. adversarial-p4.test.ts:121-173 covers the retry and the fallback. forge-qc-p4-9121e4b9.log:1-145 records four QC commands with exit 0, errors none, and diagnostics none. Eight layout runs reach a victory and a results state. U1 to U3 results are at :146-225.
+
+I checked the shot inventory, not the visual content. The six layout folders portrait, landscape, touch-landscape, portrait-2d, landscape-2d, and touch-landscape-2d each hold selector, reader, briefing, first item, wrong input, switch hint, setback, results, and class boss shots. Each touch folder adds 06-tile-tray.png. The checks folder holds the nine U1 to U3 shots. find reports no zero-byte PNG. plan.md:185 records that the both command writes one folder per layout and names the A11 drift. That drift is in the record, not in the shots. The dedicated UX browser review owns live visual proof.
+
+Unchanged contracts:
+
+git diff --name-only a8dfb727 360aed02 -- manifest.ts, index.ts, registry.ts, model-pack.ts, evidence.ts, the audio folder, demo/bake.ts, and scripts/apk2d-bake.ts printed nothing. strings.en.ts:34-36 still holds the mute, muted, and unmuted hud keys required by spec.md:632. plan.md:192-194 records the manifest, registry, and GAME_LOADS entries. No schema field, audio event name, model binding, or bake path changed.
+
+Scope limits:
+
+F2, the empty banner heading in shared kit code, stays routed to TD-81 per the brief and test-strategy.md:1994. The adversarial rerun at df718173 was cut by hold h-20261207-2; five render-options files failed for that reason only. I did not count those failures. git status --short shows unrelated dirty cover-headroom scripts and untracked bench and mockup files. They predate this review and I did not edit them. This role wrote only its two result artifacts.
+
+Retry recommendation: none. Confidence: high.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 4: Verification and waits
+commits: none
+tests_run: none (narrow contract review of records, files, and test text)
+files_changed: review-c-p4-360aed02.json, review-c-p4-360aed02.log
+plan_updates: none
+known_failures: none
+handoff: Phase 4 Review C passes at 360aed02. The sound button name is Sound and aria-pressed tracks sound on in both renderers. The host API, the screenshots, and the manifest, registry, GAME_LOADS, evidence, and audio contracts are unchanged. No finding is routed. F2 stays with TD-81 and the df718173 hold failures are not counted.
+dispositions: none
+END_MEASURE_AGENT_RESULT

@@ -36,9 +36,6 @@ The two tracks of this section are under "## Shelved Tracks".
 - [ ] **Track: Review Thai story content**
   *Link: [./tracks/game_thai_localization_20260928/](./tracks/game_thai_localization_20260928/)*
 
-- [~] **Track: Typing Duel: a typing game for saved words and sentences (keyboard and touch)**
-  *Link: [./tracks/game_typing_duel_20261009/](./tracks/game_typing_duel_20261009/)*
-
 ## Riven Lands pack
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
@@ -335,6 +332,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
 - [x] Rebuild Magic Defense as a missile defense game, completed 2026-12-05. Final acceptance passed at 7e51f089 with both phases accepted. The side-view missile defense game ships with one rules core and a 3D and a 2D view. The 17 open Nits moved to debt TD-81.
   *Link: [./archive/game_magic_defense_rebuild_20261029/](./archive/game_magic_defense_rebuild_20261029/)*
   *Rebuild Magic Defense as a side-view missile defense game with its own scene, off the Monster Encounters battle stage, with one rules core and a 3D and a 2D view*
+
+- [x] Typing Duel: a typing game for saved words and sentences, completed 2026-12-10. The Forge build finished its four phases. The PM waived the Phase 4 audit chain and final acceptance on 2026-12-10 12:35, because the shipped code is the monorepo port (PR #26, merge 40f2131) and Forge's copy does not ship. No Phase 4 acceptance or final acceptance result exists. The Thai catalog moved to a monorepo backlog line.
+  *Link: [./archive/game_typing_duel_20261009/](./archive/game_typing_duel_20261009/)*
+  *Typing Duel: a typing game for saved words and sentences (keyboard and touch)*
 
 - [x] Test drift on master: every failure named, Forge causes fixed, and other owners recorded, completed 2026-11-30. The baseline held 9 failed files and 27 failed tests; the final full suite had 0 failed tests, 3761 passed and 38 skipped of 3799. The fix commits are 4b1b7337 (runner path), 762650a8 (tree hash scope and the two new Quest shelves), and 23d08a5f (named skips and debt rows). Workbooks owns TD-40 (picture list v7, commit 95043edc); the handoff owner owns TD-69 (cover brief moved to _old). TD-54 stays open with an inspection note. No final acceptance role ran (light lane).
   *Link: [./archive/test_drift_master_20261130/](./archive/test_drift_master_20261130/)*

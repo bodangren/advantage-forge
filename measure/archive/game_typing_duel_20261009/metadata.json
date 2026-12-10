@@ -1,0 +1,23 @@
+{
+  "track_id": "game_typing_duel_20261009",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-10-09T13:43:51Z",
+  "updated_at": "2026-12-10T12:50:00Z",
+  "description": "Typing Duel: a typing game for saved words and sentences (keyboard and touch)",
+  "estimated_tasks": 15,
+  "actual_tasks": 25,
+  "deviation_notes": "Created 2026-10-09 on the owner's request: a new typing game, separate from Magic Defense, for keyboard and touch. Typing Duel is a working title. Closed 2026-12-10 under a PM order of 12:35 that waived the Phase 4 audit chain and final acceptance: the shipped code is the monorepo port (card typing_duel_port_20261209, PR #26, merge 40f2131127a7d77efb47ef4bd112e99bf0b6ad35), and Forge's copy does not ship. No Phase 4 acceptance result and no final acceptance result exist. Review B at 360aed02 found B-P4-1; Green round 3 fixed it at 5698b85e; Review C passed at 360aed02 and c165a578.",
+  "workstream": "games",
+  "retrospective": false,
+  "evidence": [
+    "docs/apk-2d3d-program.md",
+    "measure/archive/game_flashcard_input_20261004/spec.md"
+  ],
+  "dependencies": [
+    "game_platform_port_20260928",
+    "game_flashcard_input_20261004",
+    "avatar_in_games_20261006"
+  ],
+  "completed": "2026-12-10"
+}

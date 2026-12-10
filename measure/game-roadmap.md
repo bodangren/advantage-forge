@@ -65,7 +65,7 @@ The 3D model pack generator was missing at the audit. Games loaded 87 simplified
 
 | Game | Family | Measure track | Status |
 | --- | --- | --- | --- |
-| Typing Duel (working title) | Type and strike: the student types the word (new family 7) | [game_typing_duel_20261009](./tracks/game_typing_duel_20261009/) | Local build verified in Phase 4 (2026-12-09): the targeted and full suite gates, the Forge QC runs at 9121e4b9 (emulated phone), and the PM phone waiver. Closeout is open. The monorepo port waits for the end of the feature freeze (TD-PORT). The Thai catalog waits for Daniel's approval (TD-THAI). |
+| Typing Duel (working title) | Type and strike: the student types the word (new family 7) | [game_typing_duel_20261009](./archive/game_typing_duel_20261009/) | Closed 2026-12-10. The local build ran its Phase 4 gates and the Forge QC runs at 9121e4b9 (emulated phone). The PM waived the Phase 4 audit chain and final acceptance. The monorepo port (PR #26, 40f2131) ships the game. The Thai catalog is a monorepo backlog line. |
 
 ## Family order
 

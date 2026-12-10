@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 4: Verification and waits",
+  "baseline_sha": "a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+  "phase_base_sha": "a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+  "role_base_sha": "c165a578e5f14fbad005df30e02c06df8485ab19",
+  "audited_head_sha": "c165a578e5f14fbad005df30e02c06df8485ab19",
+  "current_head_sha": "c165a578e5f14fbad005df30e02c06df8485ab19",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:2008 makes Review C applicable and narrow in Phase 4: sound button name and pressed state, compatible host/API behavior, screenshots, and unchanged contracts.",
+    "test-strategy.md:1992-2000 guards the evidence schema, GAME_LOADS, registry contract, pack manifest, core rules, and audio event names; git diff --name-only on those paths is empty.",
+    "The exact phase diff phase_base..HEAD changes six paths: scripts/apk3d-shot.ts, src/games/typing-duel/strings.en.ts, src/games/typing-duel/view/game.ts, src/games/typing-duel/view/hud.ts, src/games/typing-duel/view2d/game.ts, and the new tests/games/typing-duel/adversarial-p4.test.ts."
+  ],
+  "status": "pass",
+  "summary": "The Review C contract applies and passes on c165a578. The Green round 3 fix initializes the Sound control from the host AudioBus.muted state in both renderers, closing Review B finding B-P4-1. The accessible name stays Sound and aria-pressed stays true when sound is on, on mount and after each toggle. Host API, QC screenshots, and the manifest, registry, GAME_LOADS, evidence, and audio contracts are unchanged. Blockers 0, nits 0.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned c165a578e5f14fbad005df30e02c06df8485ab19 at entry and at the final check. git rev-parse --verify resolved phase_base_sha a8dfb727a169eebc152e7eee5ecf3fa6e920c07c and role_base_sha c165a578e5f14fbad005df30e02c06df8485ab19 as commits. The audited HEAD is current.",
+    "Scope: git diff --stat a8dfb727 c165a578 -- src scripts tests demo lists six paths (228 insertions, 16 deletions). git diff --check on the same range exits 0. No other production path changed in the phase.",
+    "Sound name: strings.en.ts:34 sets hud mute to 'Sound'. hud.ts:88 builds the button with aria-label from esc(t('mute')). The on-click handler at hud.ts:120-124 no longer rewrites the label, so the accessible name stays Sound through every toggle.",
+    "Pressed state on mount: hud.ts:69 adds the optional soundMuted parameter defaulting to false. hud.ts:88 sets aria-pressed to String(!soundMuted) and the icon to soundMuted ? muted-icon : on-icon. With sound on the button reads pressed true; with sound muted it reads pressed false.",
+    "Pressed state after toggle: hud.ts:121-124 calls host.toggleMute once, then sets the icon from the returned muted value and aria-pressed to String(!muted). The sound-on equals pressed-true invariant holds on mount and after each click.",
+    "View 3D wiring: view/game.ts:65 passes ctx.audio.muted. Game3DContext declares audio: AudioBus as required (factory/types.ts:79,82), so the value is always present. AudioBus.muted is public (audio/bus.ts:97) and updated by setMuted (bus.ts:197).",
+    "View 2D wiring: view2d/game.ts:176 passes ctx.audio?.muted ?? false. Game2DContext declares audio?: AudioBus as optional (factory/types.ts:130,140), so the optional chain is correct. When the bus is absent, view2d/game.ts:80 creates a fresh AudioBus with muted false, matching the false passed to the HUD. Muted and unmuted mounts are consistent in both views.",
+    "B-P4-1 closed: the prior review at 360aed02 found that hud.ts always initialized sound on. Commit 5698b85e adds the soundMuted parameter and passes the host mute state from both views. The host retains one AudioBus (host/main.ts:386-389 sets and returns audio.muted), so a muted remount now reads pressed false and the muted icon.",
+    "Tests assert the fix: the new it.each rows in tests/games/typing-duel/adversarial-p4.test.ts:99-117 cover 3D and 2D with initialMuted false and true. Each asserts aria-label Sound, the expected initial aria-pressed and icon, one host toggle, the next mute state, and the updated aria-pressed and icon. The four rows match the four real mount states of the two views.",
+    "Regression proof: the targeted run through the heavy-run wrapper, pnpm vitest run tests/games/typing-duel/adversarial-p4.test.ts, reports Test Files 1 passed, Tests 8 passed, exit 0. Row F1 keeps the six-click name and state checks; P4-A2 keeps the disposal guard; P4-A3 and P4-A4 keep the stale-tray retry and key fallback checks.",
+    "Host/API compatibility: the HUD still gates the story and sound buttons on optional host methods and adds no required method. host/main.ts:386-389 keeps toggleMute returning audio.muted. No call site outside the two views constructs TypingHud with the new parameter, and its default keeps other callers unchanged.",
+    "Disposal: hud.ts:57,318-319 set disposed before removal and make dispose idempotent. hud.ts:110,113,118,121 guard the mode, tray, story, and sound handlers. P4-A2 at adversarial-p4.test.ts:119-130 proves a retained button cannot call the host after dispose. This behavior is unchanged from the prior passing head.",
+    "QC bot: scripts/apk3d-shot.ts:903-934 retries a tile tap up to 40 times while the view shows a stale tray, reading wrongAttempts through counted(), then falls back to one key press. The method passes values as page arguments and uses a fixed selector. P4-A3 and P4-A4 in adversarial-p4.test.ts cover the stale-tray retry and key fallback.",
+    "Screenshots: out/apk3d-shots/typing-duel holds seven folders: portrait, landscape, touch-landscape, portrait-2d, landscape-2d, touch-landscape-2d, and checks with 9 shots. The six layout folders each hold 10 or 11 PNGs. find reports no zero-byte PNG. I checked the inventory only; the UX browser role owns live visual proof.",
+    "Unchanged contracts: git diff --name-only a8dfb727 c165a578 -- src/games/typing-duel/manifest.ts src/games/typing-duel/index.ts src/host/registry.ts src/apk3d/contracts/model-pack.ts src/apk3d/evidence.ts src/apk3d/audio/ demo/bake.ts scripts/apk2d-bake.ts printed nothing. No export, manifest, registry binding, evidence schema, model binding, bake path, or audio event name changed.",
+    "Out of scope: F2, the empty banner heading in shared kit code, stays routed to TD-81 per test-strategy.md:1994 and the brief. The adversarial rerun at df718173 was cut by hold h-20261207-2; five render-options files failed for that reason only and are not counted here.",
+    "Known unrelated failure: pnpm typecheck exits 2 on pre-existing errors in assets/*, tests/games/castle-defense, tests/part.test.ts, tests/primary-covers-muse.test.ts, and tests/storytime-faces-r2-guards.test.ts. None of the six changed scope files appears in the error list, so the failure is outside this review's contract.",
+    "Worktree: git status --short shows unrelated dirty cover-headroom scripts and many untracked bench, mockup, and run files. They predate this review and I did not edit them. This role wrote only its two result artifacts."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse --verify a8dfb727a169eebc152e7eee5ecf3fa6e920c07c^{commit}; git rev-parse --verify c165a578e5f14fbad005df30e02c06df8485ab19^{commit}",
+    "git diff --stat a8dfb727a169eebc152e7eee5ecf3fa6e920c07c c165a578e5f14fbad005df30e02c06df8485ab19 -- src scripts tests demo",
+    "git diff a8dfb727a169eebc152e7eee5ecf3fa6e920c07c c165a578e5f14fbad005df30e02c06df8485ab19 -- src scripts tests demo",
+    "git show 5698b85e -- src scripts tests demo",
+    "git diff --name-only a8dfb727a169eebc152e7eee5ecf3fa6e920c07c c165a578e5f14fbad005df30e02c06df8485ab19 -- src/games/typing-duel/manifest.ts src/games/typing-duel/index.ts src/host/registry.ts src/apk3d/contracts/model-pack.ts src/apk3d/evidence.ts src/apk3d/audio/ demo/bake.ts scripts/apk2d-bake.ts",
+    "grep -n soundMuted, aria-pressed, aria-label, disposed on src/games/typing-duel/view/hud.ts; grep -n mute on src/games/typing-duel/strings.en.ts; grep -n toggleMute on src/host/main.ts",
+    "sed -n '125,145p' src/apk3d/factory/types.ts; sed -n '250,265p' src/apk3d/factory/types.ts; grep -n muted src/apk3d/audio/bus.ts",
+    "for d in out/apk3d-shots/typing-duel/*/; do echo -n \"$d \"; ls -1 \"$d\" | wc -l; done; find out/apk3d-shots/typing-duel -name '*.png' -size 0 -print",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && pnpm vitest run tests/games/typing-duel/adversarial-p4.test.ts' (1 file, 8 tests passed, exit 0)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/advantage-forge && pnpm typecheck' (exit 2, errors only in unrelated files)",
+    "git diff --check a8dfb727a169eebc152e7eee5ecf3fa6e920c07c c165a578e5f14fbad005df30e02c06df8485ab19 -- src scripts tests demo (exit 0); git rev-parse HEAD",
+    "Read test-strategy.md Part D, Review B finding review-b-p4-360aed02.json, prior review-c-p4-360aed02.json, and the Phase 4 run logs. No implementation file, test, or plan changed."
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/review-c-p4-c165a578.json",
+    "measure/runs/game_typing_duel_20261009/review-c-p4-c165a578.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "hud.ts:88 and :121-124 keep aria-pressed true for sound on and initialize it from soundMuted; view/game.ts:65 and view2d/game.ts:176 pass the host AudioBus.muted state."},
+    {"axis": "test_meaning", "score": 4, "evidence": "adversarial-p4.test.ts:99-117 asserts four mute/renderer states and the toggle result, and the wrapper run passes 8 tests; the rows exercise the shared HUD constructor, so the two view pass-through lines rest on source inspection."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only a8dfb727 c165a578 -- src scripts tests demo lists exactly six paths, and the unchanged-contract paths print nothing."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim cites a git command result, a file:line, or a named run artifact; the targeted test result is recorded above."}
+  ]
+}

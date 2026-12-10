@@ -3,7 +3,7 @@
 Working title. The owner can rename the game.
 The track ID and the game ID `typing-duel` stay.
 
-Status: in_progress. Phase 4 gates are recorded in `plan.md` on 2026-12-09. Closeout is open.
+Status: done. Archived 2026-12-10; the PM waived the Phase 4 audit chain and final acceptance (monorepo port PR #26, 40f2131). `plan.md` records the state.
 
 ## Purpose
 

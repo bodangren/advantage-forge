@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_typing_duel_20261009",
+  "phase": "Phase 4: Verification and waits",
+  "baseline_sha": "360aed0270e1b35e008fc5ca3e4a8a88a950f6f7",
+  "role_base_sha": "360aed0270e1b35e008fc5ca3e4a8a88a950f6f7",
+  "phase_base_sha": "a8dfb727a169eebc152e7eee5ecf3fa6e920c07c",
+  "audited_head_sha": "360aed0270e1b35e008fc5ca3e4a8a88a950f6f7",
+  "current_head_sha": "360aed0270e1b35e008fc5ca3e4a8a88a950f6f7",
+  "audited_head_is_current": true,
+  "contract_applicability": "applicable",
+  "applicability_evidence": [
+    "test-strategy.md:2008 makes Review C applicable and narrow in Phase 4. It names the sound button name and pressed state, host and API behavior, screenshots, and the unchanged contracts.",
+    "test-strategy.md:1992-2000 names the guardrails. Keep the evidence schema, GAME_LOADS, registry contract, pack manifest, core rules, and audio event names unchanged.",
+    "The phase diff changes four paths. Three are the sound button files and the QC bot. The fourth is the new regression test."
+  ],
+  "status": "pass",
+  "summary": "The Phase 4 Review C contract applies and passes at 360aed02. The sound button name is Sound and aria-pressed tracks sound on in both renderers, with live probe proof. The host API, the QC screenshots, and the manifest, registry, GAME_LOADS, evidence, and audio contracts are unchanged. Blockers 0, nits 0.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 at entry and at the final check. git rev-parse --verify resolved phase_base_sha a8dfb727a169eebc152e7eee5ecf3fa6e920c07c and role_base_sha 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 as commits. The audited HEAD is current.",
+    "Scope: git diff a8dfb727 360aed02 -- src scripts tests demo lists four paths. They are scripts/apk3d-shot.ts, src/games/typing-duel/strings.en.ts, src/games/typing-duel/view/hud.ts, and the new tests/games/typing-duel/adversarial-p4.test.ts. No other production path changed in the phase.",
+    "Sound name: hud.ts:87 builds the button with aria-label from t('mute'). strings.en.ts:34 sets mute to 'Sound'. The icon is text content and aria-label is the accessible name. ux-f1-sound-button-c283841a.json:8-22 records name Sound before and after one click in both renderers, one exact-role match before and after, and no page error.",
+    "Pressed state: hud.ts:87 starts aria-pressed at true. hud.ts:121-123 sets it to String(!muted) after each host toggle. factory/types.ts:55 defines toggleMute?(): boolean. host/main.ts:386-390 sets the new audio mute state and returns audio.muted. bus.ts:97 and answer-choice.ts:412 start unmuted. The initial true matches the host start state.",
+    "adversarial-p4.test.ts:76-104 runs six alternating clicks with mode changes. It asserts name Sound, one host call per click, aria-pressed equal to the sound-on state, and the icon state. adversarial-p4-1aca0337.json:19,25,27 records that this row detects a changed label, an inverted pressed state, and a duplicate toggle in a mutation copy.",
+    "Disposal: hud.ts:53-56 holds the disposed flag. hud.ts:108-123 guards the mode, tray, story, and sound handlers. hud.ts:314-321 makes dispose idempotent. P4-A2 at adversarial-p4.test.ts:106-119 proves a retained button cannot call the host after dispose. adversarial-p4-bf165003.json:17-19 records the mutation that fails without the sound guard and the pass on the repository source.",
+    "Host compatibility: the HUD still gates the story and sound buttons on the optional host methods. It adds no required host method and does not change the toggleMute return type. adversarial-p4-bf165003.json:21-22 records that both views call detach and destroy before hud.dispose and that the observer, frames, and listeners are removed.",
+    "QC bot: scripts/apk3d-shot.ts:903-934 retries a tile tap up to 40 times while the view shows a stale tray. counted() reads wrongAttempts from the game state. A key press stays the fallback. The method returns tile when a tap counts and key otherwise. adversarial-p4.test.ts:121-173 covers the stale tray retry and the key fallback.",
+    "forge-qc-p4-9121e4b9.log:1-145 records the four QC commands with exit 0, errors none, and diagnostics none. Eight layout runs reach a victory and a results state. The U1 to U3 results are at :146-225.",
+    "Screenshots: the six layout folders portrait, landscape, touch-landscape, portrait-2d, landscape-2d, and touch-landscape-2d each hold selector, reader, briefing, first item, wrong input, switch hint, setback, results, and class boss shots. Each touch folder adds 06-tile-tray.png. The checks folder holds the nine U1 to U3 shots. find reports no zero-byte PNG. plan.md:185 records that the both command writes one folder per layout and names the A11 drift. This is record drift and not a missing shot. I checked the inventory and not the visual content. The UX browser review owns live visual proof.",
+    "Unchanged contracts: git diff --name-only a8dfb727 360aed02 -- src/games/typing-duel/manifest.ts src/games/typing-duel/index.ts src/host/registry.ts src/apk3d/contracts/model-pack.ts src/apk3d/evidence.ts src/apk3d/audio/ demo/bake.ts scripts/apk2d-bake.ts printed nothing. strings.en.ts:34-36 still holds the mute, muted, and unmuted hud keys required by spec.md:632. plan.md:192-194 records the manifest, registry, and GAME_LOADS entries. No schema field, audio event name, model binding, or bake path changed.",
+    "Out of scope: F2, the empty banner heading in shared kit code, stays routed to TD-81 per the brief and test-strategy.md:1994. The adversarial rerun at df718173 was cut by hold h-20261207-2. Five render-options files failed for that reason only. I did not count those failures.",
+    "Worktree: git status --short shows unrelated dirty cover-headroom scripts and untracked bench and mockup files. They predate this review and I did not edit them. This role wrote only its two result artifacts."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse --verify a8dfb727a169eebc152e7eee5ecf3fa6e920c07c^{commit}; git rev-parse --verify 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7^{commit}",
+    "git diff a8dfb727a169eebc152e7eee5ecf3fa6e920c07c 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 -- src scripts tests demo",
+    "git diff --name-only a8dfb727a169eebc152e7eee5ecf3fa6e920c07c 360aed0270e1b35e008fc5ca3e4a8a88a950f6f7 -- src/games/typing-duel/manifest.ts src/games/typing-duel/index.ts src/host/registry.ts src/apk3d/contracts/model-pack.ts src/apk3d/evidence.ts src/apk3d/audio/ demo/bake.ts scripts/apk2d-bake.ts",
+    "sed -n '25,42p' src/games/typing-duel/strings.en.ts; sed -n '80,130p' src/games/typing-duel/view/hud.ts; sed -n '375,399p' src/host/main.ts",
+    "grep -rn toggleMute src/; grep -rn 'muted = false' src/apk3d/audio/",
+    "for d in out/apk3d-shots/typing-duel/{portrait,landscape,touch-landscape,portrait-2d,landscape-2d,touch-landscape-2d,checks}; do ls -1 \"$d\"; done; find out/apk3d-shots/typing-duel -name '*.png' -size 0 -print",
+    "Read test-strategy.md Part D, spec.md, plan.md Phase 4, and the Phase 4 run logs. No tests, builds, or browser runs."
+  ],
+  "changed_files": [
+    "measure/runs/game_typing_duel_20261009/review-c-p4-360aed02.json",
+    "measure/runs/game_typing_duel_20261009/review-c-p4-360aed02.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "hud.ts:87 and :121-123 plus ux-f1-sound-button-c283841a.json:8-22 prove the name Sound and the pressed state in both renderers."},
+    {"axis": "test_meaning", "score": 5, "evidence": "adversarial-p4-1aca0337.json:25-27 and adversarial-p4-bf165003.json:19 record failing mutations for all four P4 regression rows."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only a8dfb727 360aed02 -- src scripts tests demo lists exactly four paths and the contract files have no diff."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim cites a git command result, a file:line, or a named run artifact."}
+  ]
+}

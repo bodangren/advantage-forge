@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: game_typing_duel_20261009
+phase: Phase 4: Verification and waits
+commits: c165a578 (audited HEAD); 5698b85e sound-state fix; docs 96b5a932 b523527a cbaded9b
+tests_run: heavy-run pnpm vitest run tests/games/typing-duel/adversarial-p4.test.ts = 1 file, 8 tests passed, exit 0; heavy-run pnpm typecheck = exit 2 on unrelated files only
+files_changed: measure/runs/game_typing_duel_20261009/review-c-p4-c165a578.json and .log only
+plan_updates: none (report-only)
+known_failures: pnpm typecheck exit 2 in assets/*, tests/games/castle-defense, tests/part.test.ts, tests/primary-covers-muse.test.ts, tests/storytime-faces-r2-guards.test.ts; none in the six changed scope files; unrelated dirty worktree left untouched
+handoff: PASS on c165a578; Review B finding B-P4-1 is closed, with the HUD reading host AudioBus.muted in both views and stable name Sound; UX browser role owns live visual proof; F2 stays in TD-81; no CONTEST items were routed to this re-review
+dispositions: none
+END_MEASURE_AGENT_RESULT
