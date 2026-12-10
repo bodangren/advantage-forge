@@ -38,6 +38,8 @@ class ElementFixture extends EventTarget {
       }
       this.append(child);
     }
+    const muteMarkup = markup.match(/<button\b(?=[^>]*data-mute)[^>]*>([\s\S]*?)<\/button>/);
+    if (muteMarkup) this.querySelector('[data-mute]')!.textContent = muteMarkup[1]!;
   }
 
   setAttribute(name: string, value: string) { this.attributes.set(name, value); }
@@ -59,17 +61,19 @@ class ElementFixture extends EventTarget {
   click() { this.dispatchEvent(new Event('click')); }
 }
 
-function mountSound() {
+function mountSound(initialMuted = false) {
   const root = new ElementFixture();
   vi.stubGlobal('document', { createElement: () => new ElementFixture() });
   vi.stubGlobal('ResizeObserver', undefined);
-  let muted = false;
+  let muted = initialMuted;
   const toggleMute = vi.fn(() => (muted = !muted));
   const hud = new TypingHud(
     { el: root as unknown as HTMLElement, banner: { show: async () => {} } },
     createI18n([strings]).scope('typingDuel'),
     { toggleMute },
     'touch',
+    44,
+    initialMuted,
   );
   const buttons = root.querySelectorAll('[data-mute]');
   expect(buttons).toHaveLength(1);
@@ -92,6 +96,24 @@ it('F1 (P4-A1): one click toggles sound once and the name stays Sound', () => {
     expect(button.getAttribute('aria-pressed')).toBe(String(!off));
     expect(button.textContent).toBe(off ? '🔇' : '🔊');
   }
+  hud.dispose();
+});
+
+it.each([
+  { renderer: '3D', initialMuted: false, pressed: 'true', icon: '🔊', nextMuted: true },
+  { renderer: '3D', initialMuted: true, pressed: 'false', icon: '🔇', nextMuted: false },
+  { renderer: '2D', initialMuted: false, pressed: 'true', icon: '🔊', nextMuted: true },
+  { renderer: '2D', initialMuted: true, pressed: 'false', icon: '🔇', nextMuted: false },
+])('P4-B-P4-1: $renderer HUD reflects initial mute state and toggles it once', ({ initialMuted, pressed, icon, nextMuted }) => {
+  const { hud, button, toggleMute, muted } = mountSound(initialMuted);
+  expect(button.getAttribute('aria-label')).toBe('Sound');
+  expect(button.getAttribute('aria-pressed')).toBe(pressed);
+  expect(button.textContent).toBe(icon);
+  button.click();
+  expect(toggleMute).toHaveBeenCalledTimes(1);
+  expect(muted()).toBe(nextMuted);
+  expect(button.getAttribute('aria-pressed')).toBe(String(!nextMuted));
+  expect(button.textContent).toBe(nextMuted ? '🔇' : '🔊');
   hud.dispose();
 });
 

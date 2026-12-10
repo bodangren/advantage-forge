@@ -62,7 +62,7 @@ export async function createGame(ctx: Game3DContext): Promise<Game3DInstance> {
   const audio = ctx.audio;
   const touchPx = 'minimumTouchTargetPx' in ctx.composition ? ctx.composition.minimumTouchTargetPx : 44;
   const mode = firstMode(ctx.options.mode);
-  const hud = new TypingHud(ctx.hud, ctx.i18n, ctx.host, mode, touchPx);
+  const hud = new TypingHud(ctx.hud, ctx.i18n, ctx.host, mode, touchPx, ctx.audio.muted);
   // The student's avatar is the fighter; the base model stands in when the session has none.
   const avatarId = 'avatar-base';
   const [, avatarBody] = await Promise.all([

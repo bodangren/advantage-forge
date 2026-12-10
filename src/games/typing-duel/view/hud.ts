@@ -66,6 +66,7 @@ export class TypingHud {
     host: HostServices,
     mode: TypingMode,
     touchPx = 44,
+    soundMuted = false,
   ) {
     this.t = i18n.scope('hud').t;
     const t = this.t;
@@ -84,7 +85,7 @@ export class TypingHud {
           <button class="book td-mode" data-mode="touch" aria-pressed="false">${esc(t('modeTouch'))}</button>
         </span>
         ${host.openStory ? `<button class="book" data-story aria-label="${esc(t('story'))}">${esc(t('story'))}</button>` : ''}
-        ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}" aria-pressed="true">🔊</button>` : ''}
+        ${host.toggleMute ? `<button class="book" data-mute aria-label="${esc(t('mute'))}" aria-pressed="${String(!soundMuted)}">${soundMuted ? '🔇' : '🔊'}</button>` : ''}
       </div>
       <div class="td-cue" data-cue></div>
       <div class="td-translation" data-translation></div>

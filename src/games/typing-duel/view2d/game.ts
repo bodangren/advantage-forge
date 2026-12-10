@@ -173,6 +173,7 @@ export function createGameConfig(ctx: Game2DContext): Readonly<Record<string, un
       ctx.host ?? {},
       mode,
       touchPx,
+      ctx.audio?.muted ?? false,
     );
     hud.onLayout = (free) => {
       const { width: gw, height: gh } = scene.scale;
