@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: closeout
+status: pass
+track: game_typing_duel_20261009
+phase: track
+commits: 4dcc7ec5 (archive, registry, manifest, run records); a log-only follow-up commit holds the plan task SHA and this log
+tests_run: closeout checker (exit 1, one failing line: missing final acceptance, waived by the PM); ./measure/generate.sh (exit 0); ./measure/doctor.sh (exit 0); the project test gate was not rerun because no test reads the old track path and no code changed
+files_changed: measure/tracks/game_typing_duel_20261009 -> measure/archive/game_typing_duel_20261009 (plan.md, spec.md, metadata.json, automation-supervisor-closeout-manifest.json); measure/tracks.md; measure/game-roadmap.md; measure/generated/status.md; measure/runs/game_typing_duel_20261009/ (review-b-p4-360aed02.*, review-c-p4-360aed02.*, review-c-p4-c165a578.*, this log)
+plan_updates: P4-ACCEPT marked [x] as superseded by the monorepo port, reviewed there (PR #26, 40f2131); PM 2026-12-10 12:35. CLOSEOUT marked [x]. The plan states that the PM waived Phase 4 acceptance and final acceptance; it claims no pass for either. grep -c "deferred:pm" on the archived plan.md returns 0.
+known_failures: closeout checker line "FAIL: missing final acceptance: measure/runs/game_typing_duel_20261009/final-acceptance-*.json". The PM order of 2026-12-10 12:35 waives final acceptance. No final acceptance JSON was fabricated and no audit result was edited. Recorded in metadata.json, plan.md, and the manifest.
+handoff: none. Forge stays parked. Facts changed: Typing Duel Forge track archived as done on 2026-12-10; the monorepo port (PR #26, 40f2131) is the shipping code; the Thai catalog is a monorepo backlog line.
+dispositions: none
+END_MEASURE_AGENT_RESULT

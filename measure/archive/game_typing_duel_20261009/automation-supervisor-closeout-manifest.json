@@ -80,5 +80,5 @@
     "./measure/generate.sh; ./measure/doctor.sh"
   ],
   "model_routes": "closeout on claude-agent/sonnet#high (ra-quota run_id 9960)",
-  "commits": "recorded in the closeout result log; the manifest commit is the commit that adds this file"
+  "commits": "4dcc7ec5 (archive, registry, manifest, run records); a log-only follow-up commit records the plan task SHA and the closeout result log"
 }
