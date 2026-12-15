@@ -408,6 +408,64 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
   - Done-when: every file has an independent verdict, every fail is fixed within the caps or recorded, and both check tables hold no "pending".
   - Record: the route, the verdict counts, the cost.
 
+## Phase 6: Ink Blot boss strips (PM 2026-12-15 18:35)
+
+- [x] Task 9: Ink Blot boss front picture and three strips
+  - Due: 2027-01-08. The monorepo card `subject_skin_packs_20261215` builds `apps/primary-advantage/public/rpg/subjects/`
+    from this art with its own script. Until then the app uses the base boss sprite.
+  - Files (delivery folder `~/Desktop/handoff/subject-themes/art/zhongwen/boss/`): `ink-blot-front.webp` 512x512;
+    `ink-blot-idle-strip.webp`, `ink-blot-hit-strip.webp`, `ink-blot-death-strip.webp`, each 1280x160 (8 frames of
+    160x160 in one row). WebP with alpha, transparent ground. Name pattern chosen: `ink-blot-<action>-strip.webp`,
+    because the request named the strips only by action (it follows the dragon pattern `<name>-<action>-strip`).
+  - Method: one Muse front picture on a flat key-colour ground (#00ff00), cut out with the Task 3 method; every
+    strip frame made by code (sharp) from that one cut-out, so each frame is the same character. No image model for
+    strip frames. Code: `scripts/subject-theme-r9-strips.mjs`. Request: `docs/subject-themes/requests-9.json`.
+  - Cap: USD 1 for Muse calls (3 tries per picture). Log in `out/subject-themes/9/costs.tsv`.
+  - Done-when: 4 files at the exact sizes, same creature and same baseline in every frame, idle loops, hit reads as a
+    hit, death ends as a puddle, no text, palette ink and plum; manifest-result-9.tsv written; hand-off script merges it.
+  - Record: file names, pixel sizes, bytes, SHA-256, cost, look result.
+  - Look check: builder look check by this session; independent check pending, covered by Task 8.
+  - Result (2026-12-15): 4 files in `~/Desktop/handoff/subject-themes/art/zhongwen/boss/`, all WebP lossless with alpha.
+    Manifest `art/zhongwen/manifest-result-9.tsv`; `manifest.tsv` and `check-table.md` of `zhongwen` rebuilt by
+    `scripts/subject-theme-r6-handoff.mjs` (it now merges result 9 and knows `boss/`: WebP with alpha, exact size 512x512
+    or 1280x160, name pattern `ink-blot-(front|idle-strip|hit-strip|death-strip).webp`). Run result: no mismatch, 0 FAIL
+    cells, `sha256sum -c` 55 of 55 OK (zhongwen) and 44 of 44 OK (math). The `math` folder is byte-identical to before
+    (manifest.tsv and check-table.md compared with `cmp`). The column "independent look" reads "pending" for the 4 files.
+    `art/README.md` lists `boss/`, its four files and the frame rule.
+  - Name pattern: I chose `ink-blot-<action>-strip.webp` because the request named the strips only by action. It follows the
+    dragon pattern `<name>-<action>-strip` of the monorepo kit.
+  - Files (size, bytes, sha256), prompt id in `docs/subject-themes/requests-9.json` (front) and `scripts/subject-theme-r9-strips.mjs` (strips):
+    - zhongwen/boss/ink-blot-front.webp: 512x512, 112762 bytes, 4757293d636717777b847123ccb13e8d569381b5bfe343931c830e248d60ddd0
+    - zhongwen/boss/ink-blot-idle-strip.webp: 1280x160, 71536 bytes, 79394aac479a95af6bf1664846ea649cd2c704d0929823e5c5edad169659538e
+    - zhongwen/boss/ink-blot-hit-strip.webp: 1280x160, 65752 bytes, a5479524052d0e2f2ca1f95f5e1f52307bba54d5ce4151dc006c42df531a7dff
+    - zhongwen/boss/ink-blot-death-strip.webp: 1280x160, 52006 bytes, 9da1eb061ffa1dc8dc236c25682ff11eccb81ee95b0bee345a758c94a60b538d
+  - Cost: 1 Muse call, USD 0.01 by `out/subject-themes/9/costs.tsv` (try 1 accepted). Cap USD 1.
+  - Method: the Muse picture (1600x1600, reference `ink-blot-3d-turnaround.png`, flat green `#00ff00` ground) was cut out with
+    `cutout()` of `scripts/subject-theme-r3-cutout.mjs`, trimmed, and fitted into 512x512 with a margin of 8 percent (the
+    object box is 287x430 px; margins left/right 113/112 px, top/bottom 41/41 px). Strip frames: the cut-out is scaled
+    to a creature height of 96 px in the 160 px frame and split into a puddle layer and a body layer. Each frame is drawn
+    at 4 times the size by an inverse warp of the body (squash and stretch, spread at the base, tilt, own length of the drip
+    zone) around its anchor on the ground, composed with the puddle and ellipse droplets in the ink colour `#1c1917` with a
+    plum `#86198f` highlight, then reduced with a box filter. Idle: one period of sine terms (breath, sway, second harmonic for
+    the drips), so frame 8 flows into frame 1. Hit: frame 1 neutral, lean and squash on frames 2 and 3 with a white lift
+    (34 and 24 percent toward white), 6 droplets, frame 8 equal to frame 1 (pixel difference 0.00). Death: flinch with a
+    30 percent lift, a sag over frames 3 to 5 (eyes visible), the body sinks below the puddle line on frames 6 and 7, frame 8 is
+    the widened puddle with 4 flat droplets. No image model drew a frame.
+  - Checks by code (`out/subject-themes/9/checks.mjs`): every frame has 0 opaque pixels on the cell border; the last opaque row
+    of the puddle is row 129 in all 24 frames; the puddle of idle and hit is centred on column 80 (x 52 to 107) in every
+    frame; 0 pixels with a green cast in the 4 files; idle frame differences are 6.7 to 13.2 (frame 8 to frame 1: 13.2, the
+    same order as the other steps).
+  - Look (builder): contact sheet `out/subject-themes/9/work/contact.png` (strips at 1x and the front picture on the
+    dark `#1f2937` and the light `#fff7ed` ground) and 3x zoom sheets of each strip, both grounds, were viewed. Same creature
+    in every frame, no cut-off part, no green fringe, no halo, a stable baseline, idle loops, hit reads as a hit, death reads
+    as a melt and ends as a puddle, no text or digit, palette ink and plum. GIF previews for the PM are in
+    `out/subject-themes/9/work/preview-<idle|hit|death>.gif` (dark ground, 2x; not delivered).
+  - Weak points: the creature is 96 px tall in the cell (the dragon is 80 px); the flash frames look pale grey on the light ground
+    (a white lift of dark ink); the arms flatten into thin bars on death frames 4 and 5; the puddle is a thin line (about 7 px) at
+    160 px; the front picture shows the Muse design (smile and plum highlights) of the accepted sheet, with a faint warm rim light
+    on the left of the head. The independent look check is pending (Task 8).
+  - Facts changed: none for a customer. New files: 4 boss files in the zhongwen folder (55 files).
+
 ## Open points
 
 - (a) The app draws the lit-band tail counts 1 to 10 of Tik with code. The card does not deliver

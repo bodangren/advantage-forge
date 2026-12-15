@@ -4,7 +4,8 @@
 //   node scripts/subject-theme-r6-handoff.mjs [--root <folder>]
 //
 // For each theme folder (`math`, `zhongwen`) under the root, the script:
-//   1. reads `manifest-result-1.tsv` to `manifest-result-5.tsv`;
+//   1. reads `manifest-result-1.tsv` to `manifest-result-5.tsv`, and `manifest-result-9.tsv` when it
+//      exists (Task 9, the Ink Blot boss files of `zhongwen/boss/`);
 //   2. recomputes bytes, pixels and sha256 from each file on disk and reports every mismatch with
 //      the result manifest;
 //   3. writes `manifest.tsv` (file, bytes, pixels, sha256, result, prompt_id), one row for each file
@@ -21,6 +22,11 @@ import sharp from 'sharp';
 
 const THEMES = ['math', 'zhongwen'];
 const SUBFOLDERS = ['characters', 'backdrops', 'items', 'covers'];
+/** Subfolders of a later result: they count in a theme folder only when the folder exists. */
+const OPTIONAL_SUBFOLDERS = ['boss'];
+/** The result numbers whose manifest is required, and the results whose manifest is optional. */
+const REQUIRED_RESULTS = [1, 2, 3, 4, 5];
+const OPTIONAL_RESULTS = [9];
 const BACKDROP_LIMIT = 250000;
 const MIN_TRANSPARENT = 0.05;
 
@@ -84,6 +90,8 @@ const WEAK = [
     text: 'print file upscaled from the 1344x1792 Muse original; the kite tip starts at 24% of the height, so the clear title field is the top 24%; the face of May (warm tan skin) is a little older and rounder than on P3; skin-tone rework 2026-12-15' },
   { test: (b) => b === 'zhongwen-book1-cover', cols: ['thai'],
     text: 'print file upscaled from the 1344x1792 Muse original; skin-tone rework 2026-12-15 (same layout, roofs and sky as the earlier cover): Lin has warm tan skin; her mother is medium brown, deeper than the light brown that was asked for, so the two people differ clearly; the hair clip is light fuchsia and the apron plum purple; the left roof starts at 19% of the height, so the clear title field is the top 19%; no text, no Chinese character, no flag, no lantern, blank sign' },
+  { test: (b) => /^ink-blot-(front|(idle|hit|death)-strip)$/.test(b), cols: [],
+    text: 'Task 9 (2026-12-15): one Muse front picture on a green key ground, cut out; every strip frame is made by code (scripts/subject-theme-r9-strips.mjs) from that one cut-out, 8 frames of 160x160 on one baseline; the flash frames of the hit and death strips lift the colours toward white; no text, no digit, no Chinese character, no flag' },
   { test: (b) => /^lin-(3d|flat)-(poses|turnaround)$/.test(b), cols: [],
     text: 'skin-tone rework 2026-12-15: warm tan skin, a plain light fuchsia hair clip (pixel hue about 290, theme #e879f9 hue 292) and a plum purple apron (pixel hue 291 to 298, theme #86198f hue 296)' },
 ];
@@ -129,7 +137,7 @@ const readResultManifest = (path) => {
  */
 const listFiles = (themeDir) => {
   const files = [];
-  for (const sub of SUBFOLDERS) {
+  for (const sub of [...SUBFOLDERS, ...OPTIONAL_SUBFOLDERS]) {
     const dir = join(themeDir, sub);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) files.push(`${sub}/${name}`);
@@ -141,7 +149,7 @@ const listFiles = (themeDir) => {
  * Measures one file on disk.
  *
  * @param {string} path the file path
- * @returns {Promise<{bytes: number, sha256: string, width: number, height: number, format: string, transparent: number|null}>} the facts
+ * @returns {Promise<{bytes: number, sha256: string, width: number, height: number, format: string, hasAlpha: boolean, transparent: number|null}>} the facts
  */
 const measure = async (path) => {
   const buffer = readFileSync(path);
@@ -159,6 +167,7 @@ const measure = async (path) => {
     width: meta.width,
     height: meta.height,
     format: meta.format,
+    hasAlpha: Boolean(meta.hasAlpha),
     transparent,
   };
 };
@@ -188,6 +197,10 @@ const checkFormat = (category, file, m) => {
     const exact = m.width * 285 === m.height * 210;
     return { ok: m.format === 'png' && longSide >= 3000 && exact, detail: `${m.format} ${size}, ratio 210:285 ${exact ? 'exact' : 'not exact'}` };
   }
+  if (category === 'boss') {
+    const want = file.endsWith('-strip.webp') ? '1280x160' : '512x512';
+    return { ok: m.format === 'webp' && m.hasAlpha && size === want, detail: `${m.format} ${size}, alpha ${m.hasAlpha ? 'yes' : 'no'}` };
+  }
   return { ok: m.format === 'png', detail: `${m.format} ${size}` };
 };
 
@@ -204,6 +217,7 @@ const checkName = (category, file) => {
     items: /^[a-z0-9]+(-[a-z0-9]+)*\.png$/,
     characters: /^(tik|lin|mimi|ink-blot)-(3d|flat)-(poses|turnaround)\.png$/,
     covers: /^(math-p3|math-p4|zhongwen-book1)-cover\.png$/,
+    boss: /^ink-blot-(front|(idle|hit|death)-strip)\.webp$/,
   };
   return patterns[category].test(file);
 };
@@ -240,10 +254,10 @@ const handoffTheme = async (theme, root) => {
 
   // 1. The result manifests.
   const expected = new Map();
-  for (let n = 1; n <= 5; n += 1) {
+  for (const n of [...REQUIRED_RESULTS, ...OPTIONAL_RESULTS]) {
     const path = join(themeDir, `manifest-result-${n}.tsv`);
     if (!existsSync(path)) {
-      mismatches.push(`${theme}: missing ${path}`);
+      if (REQUIRED_RESULTS.includes(n)) mismatches.push(`${theme}: missing ${path}`);
       continue;
     }
     for (const row of readResultManifest(path)) {
@@ -327,7 +341,8 @@ const handoffTheme = async (theme, root) => {
     ]);
   }
   const perSub = {};
-  for (const sub of SUBFOLDERS) perSub[sub] = files.filter((f) => f.startsWith(`${sub}/`)).length;
+  for (const sub of [...SUBFOLDERS, ...OPTIONAL_SUBFOLDERS]) perSub[sub] = files.filter((f) => f.startsWith(`${sub}/`)).length;
+  const shown = [...SUBFOLDERS, ...OPTIONAL_SUBFOLDERS.filter((s) => perSub[s] > 0)];
   const md = [
     `# Check table: ${theme}`,
     '',
@@ -338,7 +353,7 @@ const handoffTheme = async (theme, root) => {
     'is pending: the independent non-Claude, non-Muse vision check has no GO route yet, and the',
     'orchestrator fills it later.',
     '',
-    `Files: ${files.length} (${SUBFOLDERS.map((s) => `${s} ${perSub[s]}`).join(', ')}).`,
+    `Files: ${files.length} (${shown.map((s) => `${s} ${perSub[s]}`).join(', ')}).`,
     '',
     `| ${header.join(' | ')} |`,
     `| ${header.map(() => '---').join(' | ')} |`,

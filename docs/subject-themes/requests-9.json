@@ -1,0 +1,23 @@
+{
+  "model": "meta/muse-image",
+  "result": 9,
+  "card": "subject_theme_art_20261215",
+  "task": "Task 9: Ink Blot boss front picture and three strips (PM 2026-12-15 18:35)",
+  "note": "Muse makes ONE front picture on a flat green key ground. The three strips are made by code (scripts/subject-theme-r9-strips.mjs) from the cut-out of that one picture. No image model draws a strip frame.",
+  "fixes": [],
+  "requests": [
+    {
+      "id": "ink-blot-front",
+      "theme": "zhongwen",
+      "output_file": "ink-blot-front.png",
+      "aspect_ratio": "1:1",
+      "ground": "#00ff00",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Ink Blot, a friendly but a little menacing smudge creature made of glossy dark ink (#1c1917) with glossy plum highlights (#86198f), a rounded blob body with a few small ink drips running down, two big round white eyes with dark pupils, a wide mischievous grin, two stubby ink arms held a little out from the body, and no legs. It stands on a small flat ink puddle that is the same dark ink. It is not a dragon. It has no wings, no horns, no fire and no writing. Exactly one character, seen straight from the front, standing upright and centred, the whole body and the whole puddle fully inside the picture with a clear margin of about 8 percent on every side. The ground behind it is one flat pure bright green (#00ff00), with no gradient, no shadow on the ground, no floor line, no vignette and no texture. The creature itself holds no green at all. Palette: dark ink #1c1917 and plum #86198f only, with white eyes. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "ink-blot-3d-turnaround.png"
+        }
+      ]
+    }
+  ]
+}
