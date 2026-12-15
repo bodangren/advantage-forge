@@ -19,12 +19,6 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
-- [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
-  *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
-  *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
-- [~] **Track: Subject theme art: Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane**
-  *Link: [./tracks/subject_theme_art_20261215/](./tracks/subject_theme_art_20261215/)*
-  *PM hand-off 2026-12-15 (Daniel, chat, 13:00). Light card: three phases, one task per result, the Muse picture path with a cost cap per result.*
 - [x] **Track: Science Advantage P3 Book 1 lesson 1: the 10 look pictures for Workbooks**
   *Link: [./tracks/workbooks_science_p3_l1_pictures_20261205/](./tracks/workbooks_science_p3_l1_pictures_20261205/)*
   *PM request 2026-12-05 14:40 ICT. Light card: one phase, one task per result, the free Forge pipeline only.*
@@ -99,6 +93,16 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 ## Shelved Tracks
 
 These tracks are not worked now. Their folders stay in `measure/tracks/`.
+
+- [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
+  *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
+  *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40. waiting: workbooks TSV files and the vision route.*
+  *Status: waiting: workbooks TSV files and the vision route (Lesson 1 of the five books is delivered; reopen when the art-requests TSV files exist and ra-quota gives a vision route).*
+
+- [~] **Track: Subject theme art: Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane**
+  *Link: [./tracks/subject_theme_art_20261215/](./tracks/subject_theme_art_20261215/)*
+  *PM hand-off 2026-12-15 (Daniel, chat, 13:00). Light card: three phases, one task per result, the Muse picture path with a cost cap per result. waiting: the vision route.*
+  *Status: waiting: the vision route (results 1 to 5 are delivered; reopen when ra-quota pick vision-review gives a route).*
 
 - [~] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*

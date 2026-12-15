@@ -401,7 +401,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 5: Independent look check
 
-- [ ] Task 8: Independent look check of the 95 delivered files (PM 2026-12-15 16:40: run it when ra-quota pick vision-review gives a route outside the builder families; do not archive the card before it).
+- [b] Task 8: Independent look check of the 95 delivered files (PM 2026-12-15 16:40: run it when ra-quota pick vision-review gives a route outside the builder families; do not archive the card before it). — deferred:vision-route (ra-quota pick vision-review has no route outside Claude, Muse and Nemotron; the orchestrator runs the check when it gives one)
   - Owner: orchestrator (not the PM).
   - Start-when: `ra-quota pick vision-review --json --not-family claude --not-family muse` returns a route (it returned exit 3 with no route at the board check of 2026-12-15).
   - Method: a vision session on the picked route reads each file (or contact sheets of at most 12 files) against the card rules and writes `out/subject-themes/<result>/look-<n>.json` with a verdict per file. The orchestrator then fills the "independent look" column of both `check-table.md` files and rebuilds with `scripts/subject-theme-r6-handoff.mjs`.

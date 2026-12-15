@@ -20,7 +20,7 @@ Tracks by workstream: assets: 31; games: 37; foundation: 3.
 | [asset_scenes_wilderness_20260928](../tracks/asset_scenes_wilderness_20260928/) | new | assets | 0/9 | 9 | — |
 | [audio_sources_expand_20261014](../tracks/audio_sources_expand_20261014/) | in_progress | assets | 8/11 | 10 | — |
 | [avatar_equipment_gp_20261127](../tracks/avatar_equipment_gp_20261127/) | in_progress | games | 2/4 | 3 | — |
-| [book1_art_20261215](../tracks/book1_art_20261215/) | in_progress | assets | 0/12 | 12 | — |
+| [book1_art_20261215](../tracks/book1_art_20261215/) | in_progress | assets | 6/7 | 12 | — |
 | [explicit_state_machines_20261129](../tracks/explicit_state_machines_20261129/) | in_progress | foundation | 2/6 | 5 | 2 |
 | [game_abyssal_well_20260928](../tracks/game_abyssal_well_20260928/) | in_progress | games | 7/8 | 8 | — |
 | [game_alchemists_synthesis_20260928](../tracks/game_alchemists_synthesis_20260928/) | in_progress | games | 7/8 | 8 | — |
@@ -75,7 +75,7 @@ Tracks by workstream: assets: 31; games: 37; foundation: 3.
 | [riven_scenes_20261009](../tracks/riven_scenes_20261009/) | new | assets | 0/8 | 8 | — |
 | [riven_vehicles_20261009](../tracks/riven_vehicles_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_wildlife_20261009](../tracks/riven_wildlife_20261009/) | new | assets | 0/9 | 9 | — |
-| [subject_theme_art_20261215](../tracks/subject_theme_art_20261215/) | in_progress | assets | 8/9 | 6 | — |
+| [subject_theme_art_20261215](../tracks/subject_theme_art_20261215/) | in_progress | assets | 8/8 | 6 | — |
 | [workbooks_science_p3_l1_pictures_20261205](../tracks/workbooks_science_p3_l1_pictures_20261205/) | completed | assets | 11/11 | 11 | — |
 
 ## Project health

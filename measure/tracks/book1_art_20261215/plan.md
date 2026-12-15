@@ -74,7 +74,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 1: Tools and model choice
 
-- [~] Task 1: Model bake-off for the Science photographs.
+- [x] Task 1: Model bake-off for the Science photographs.
+  - The model was chosen by the orchestrator look at the contact sheets; independent vision check: see Task 13.
   - Build `scripts/book1-art-gen.mjs` with the model id as a parameter, an aspect ratio, references,
     a `costs.tsv`, and a cap.
   - Make Science P3 photo 1 on 4 candidate models from
@@ -127,7 +128,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 2: Lesson 1 art (due 2026-12-20)
 
-- [~] Task 2: Math P3 Lesson 1 art. 3 pictures: hero, library corner, two children playing.
+- [x] Task 2: Math P3 Lesson 1 art. 3 pictures: hero, library corner, two children playing.
+  - Independent vision check: see Task 13.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
     `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers of
     card `subject_theme_art_20261215` as references.
@@ -169,7 +171,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `math-p3-l1-play.png` 2197x1465, 6800718 B, sha256 540856ff453730205bcf2ee9548745d67068136642cd07771b569fabd29f4e59
     Status: finished; orchestrator look done; vision look pending.
 
-- [~] Task 3: Science P3 Lesson 1 art. 6 photographs.
+- [x] Task 3: Science P3 Lesson 1 art. 6 photographs.
+  - Independent vision check: see Task 13.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
     clause and hair and clothes named.
   - Prompts (from `pack-fable/design.md` section 4, with skin clause and closing sentence added):
@@ -237,8 +240,9 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     factor is above 1.5.
     Status: finished; orchestrator look done; vision look pending.
 
-- [~] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
+- [x] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
   icon sheet of 12 flat icons.
+  - Independent vision check: see Task 13.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: fuchsia 400
     `#e879f9`, plum `#86198f`, shutter teal `#115e59`, cream `#fffbeb`. Use the Shophouse Lane
     character sheets and covers of card `subject_theme_art_20261215` as references.
@@ -345,7 +349,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
       300 dpi (hero 2551x1630, rows 898x620, icon sheet 2197x1465); icons 512x512 PNG with alpha.
     - Status: finished; orchestrator look done; vision look pending.
 
-- [~] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
+- [x] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
+  - Independent vision check: see Task 13.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
     `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers as
     references.
@@ -383,7 +388,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `math-p4-l1-play.png` 2197x1465, 6800718 B, sha256 540856ff453730205bcf2ee9548745d67068136642cd07771b569fabd29f4e59
     Status: finished; orchestrator look done; vision look pending.
 
-- [~] Task 6: Science P4 Lesson 1 art. 6 photographs.
+- [x] Task 6: Science P4 Lesson 1 art. 6 photographs.
+  - Independent vision check: see Task 13.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
     clause and hair and clothes named.
   - Prompts (from `pack-fable/design.md` section 4, with skin clause and closing sentence added):
@@ -451,7 +457,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 3: Lessons 2 to 14 (due 2027-01-12)
 
-- [ ] Task 7: Math P3 Lessons 2 to 14 art.
+- [b] Task 7: Math P3 Lessons 2 to 14 art. — deferred:workbooks (the art-requests TSV files of Workbooks do not exist yet in ~/Desktop/handoff/book1-redesign/art-requests/; the task starts when a TSV exists)
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p3-L<02..14>.tsv`. A lesson starts
     when its TSV exists.
   - Style and prompt rules as Task 2. Use the Tally Town references.
@@ -463,10 +469,10 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 8: Science P3 Lessons 2 to 14 art.
+- [b] Task 8: Science P3 Lessons 2 to 14 art. — deferred:workbooks (the art-requests TSV files of Workbooks do not exist yet in ~/Desktop/handoff/book1-redesign/art-requests/; the task starts when a TSV exists)
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/science-p3-L<02..14>.tsv`. A lesson
     starts when its TSV exists.
-  - Style and prompt rules as Task 3. Use the Task 1 model.
+  - Style and prompt rules as Task 3. Use the Task 1 model (meta/muse-image, Task 1 result).
   - Cap: USD 8.
   - Done-when: every picture of Lessons 2 to 14 exists at 300 dpi at the print size from its list.
     Requests and prompts are committed under `docs/book1-art/`. Each file is in the Science P3
@@ -475,7 +481,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 9: Zhongwen Book 1 Lessons 2 to 14 art.
+- [b] Task 9: Zhongwen Book 1 Lessons 2 to 14 art. — deferred:workbooks (the art-requests TSV files of Workbooks do not exist yet in ~/Desktop/handoff/book1-redesign/art-requests/; the task starts when a TSV exists)
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/zhongwen-b1-L<02..14>.tsv`. A lesson
     starts when its TSV exists.
   - Style and prompt rules as Task 4. Use the Shophouse Lane references.
@@ -487,7 +493,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 10: Math P4 Lessons 2 to 14 art.
+- [b] Task 10: Math P4 Lessons 2 to 14 art. — deferred:workbooks (the art-requests TSV files of Workbooks do not exist yet in ~/Desktop/handoff/book1-redesign/art-requests/; the task starts when a TSV exists)
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p4-L<02..14>.tsv`. A lesson starts
     when its TSV exists.
   - Style and prompt rules as Task 5. Use the Tally Town references.
@@ -499,10 +505,10 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 11: Science P4 Lessons 2 to 14 art.
+- [b] Task 11: Science P4 Lessons 2 to 14 art. — deferred:workbooks (the art-requests TSV files of Workbooks do not exist yet in ~/Desktop/handoff/book1-redesign/art-requests/; the task starts when a TSV exists)
   - Input: `~/Desktop/handoff/book1-redesign/art-requests/science-p4-L<02..14>.tsv`. A lesson
     starts when its TSV exists.
-  - Style and prompt rules as Task 6. Use the Task 1 model.
+  - Style and prompt rules as Task 6. Use the Task 1 model (meta/muse-image, Task 1 result).
   - Cap: USD 8.
   - Done-when: every picture of Lessons 2 to 14 exists at 300 dpi at the print size from its list.
     Requests and prompts are committed under `docs/book1-art/`. Each file is in the Science P4
@@ -514,6 +520,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 ## Phase 4: Hand-off and spend report
 
 - [ ] Task 12: The hand-off and the spend report.
+  - Lesson 1 hand-off is delivered per book; the final report waits for Tasks 7 to 11.
   - Each book folder in `~/Desktop/handoff/book1-redesign/art/<book>/` holds `manifest.tsv` and
     `check-table.md`.
   - Done-when: `manifest.tsv` holds one row per file with the columns file, bytes, pixels, sha256,
@@ -522,6 +529,10 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: the folder paths, the file counts, the spend per book and the total in USD against
     the USD 40 cap, and the report to the PM. The spend ledger is the sum of the `costs.tsv` files
     under `out/book1-art/<book>/`.
+
+## Phase 5: Independent vision check
+
+- [b] Task 13: Independent vision check of the Lesson 1 art of the five books — deferred:vision-route (ra-quota pick vision-review gave no route outside Claude, Muse and Nemotron on 2026-12-15; start when it gives a route). Owner: orchestrator. Method: a vision session on the picked route reads the files of each book folder in ~/Desktop/handoff/book1-redesign/art/<book>/ (contact sheets of at most 6) against the card rules, writes out/book1-art/<book>/look-1.json, and the check-table.md column 'independent vision check' is filled and rebuilt. Done-when: every file has a verdict and every fail is remade within the caps.
 
 ## Open points
 
