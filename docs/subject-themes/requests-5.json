@@ -1,0 +1,390 @@
+{
+  "model": "meta/muse-image",
+  "result": 5,
+  "requests": [
+    {
+      "id": "tile-works-portrait-day",
+      "theme": "math",
+      "output_file": "tile-works-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy tile workshop interior in morning light: wooden racks and shelves holding stacks of plain square tiles, triangle tiles and hexagon tiles in solid flat orange, navy and cream colours, a long wooden bench with loose tiles, a half-tiled wall. Plain solid colours only: no patterns, no drawings and no diagrams on any tile or wall. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "tile-works-portrait-night",
+      "theme": "math",
+      "output_file": "tile-works-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy tile workshop interior at night under a deep navy window sky: the same wooden racks with stacks of plain square, triangle and hexagon tiles in solid flat colours, the same long wooden bench with loose tiles, the same half-tiled wall. Warm orange glow spills in through the window. Plain solid colours only: no patterns, no drawings and no diagrams. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tile-works-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tile-works-landscape-day",
+      "theme": "math",
+      "output_file": "tile-works-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy tile workshop interior in morning light: wooden racks and shelves holding stacks of plain square tiles, triangle tiles and hexagon tiles in solid flat orange, navy and cream colours, a long wooden bench with loose tiles, a half-tiled wall. Plain solid colours only: no patterns, no drawings and no diagrams on any tile or wall. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tile-works-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tile-works-landscape-night",
+      "theme": "math",
+      "output_file": "tile-works-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy tile workshop interior at night under a deep navy window sky: the same wooden racks with stacks of plain square, triangle and hexagon tiles in solid flat colours, the same long wooden bench with loose tiles, the same half-tiled wall. Warm orange glow spills in through the window. Plain solid colours only: no patterns, no drawings and no diagrams. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tile-works-landscape-day.png"
+        }
+      ]
+    },
+    {
+      "id": "weigh-pier-portrait-day",
+      "theme": "math",
+      "output_file": "weigh-pier-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy river pier at morning: wooden planks and posts, burlap sacks stacked on the pier, a large brass balance on a wooden stand, glass measuring jugs with plain smooth sides and no marks and no scale lines, a small wooden boat tied at the pier, calm water. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "weigh-pier-portrait-night",
+      "theme": "math",
+      "output_file": "weigh-pier-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy river pier at night under a deep navy sky with a soft moon: the same wooden planks and posts, the same stacked burlap sacks, the same large brass balance on its wooden stand, the same plain glass measuring jugs with no marks, the same small wooden boat, calm water with moon glints. Warm orange light glows from the pier house window. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/weigh-pier-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "weigh-pier-landscape-day",
+      "theme": "math",
+      "output_file": "weigh-pier-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy river pier at morning: wooden planks and posts, burlap sacks stacked on the pier, a large brass balance on a wooden stand, glass measuring jugs with plain smooth sides and no marks and no scale lines, a small wooden boat tied at the pier, calm water. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/weigh-pier-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "weigh-pier-landscape-night",
+      "theme": "math",
+      "output_file": "weigh-pier-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy river pier at night under a deep navy sky with a soft moon: the same wooden planks and posts, the same stacked burlap sacks, the same large brass balance on its wooden stand, the same plain glass measuring jugs with no marks, the same small wooden boat, calm water with moon glints. Warm orange light glows from the pier house window. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/weigh-pier-landscape-day.png"
+        }
+      ]
+    },
+    {
+      "id": "clock-tower-portrait-day",
+      "theme": "math",
+      "output_file": "clock-tower-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy clock tower room in morning light: one large round clock face with plain tick marks only and no numerals, two plain hands, beside it a wall calendar shown as a blank grid of empty cream squares with no numbers and no words, wooden beams and gears at the edges. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "clock-tower-portrait-night",
+      "theme": "math",
+      "output_file": "clock-tower-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy clock tower room at night under a deep navy window sky with a soft moon: the same large round clock face with plain tick marks only and no numerals, the same plain hands, the same wall calendar as a blank grid of empty cream squares, the same wooden beams and gears. Warm orange light glows from the window. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/clock-tower-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "clock-tower-landscape-day",
+      "theme": "math",
+      "output_file": "clock-tower-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy clock tower room in morning light: one large round clock face with plain tick marks only and no numerals, two plain hands, beside it a wall calendar shown as a blank grid of empty cream squares with no numbers and no words, wooden beams and gears at the edges. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/clock-tower-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "clock-tower-landscape-night",
+      "theme": "math",
+      "output_file": "clock-tower-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy clock tower room at night under a deep navy window sky with a soft moon: the same large round clock face with plain tick marks only and no numerals, the same plain hands, the same wall calendar as a blank grid of empty cream squares, the same wooden beams and gears. Warm orange light glows from the window. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/clock-tower-landscape-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tally-hall-portrait-day",
+      "theme": "math",
+      "output_file": "tally-hall-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy records hall in morning light: tall wall boards left completely blank and dark, wooden shelves with wooden crates stacked in loose, uneven, natural piles at different heights. No chart, no axes, no bars, no graph, no drawing on the boards, and the crates are not lined up like a bar chart. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "tally-hall-portrait-night",
+      "theme": "math",
+      "output_file": "tally-hall-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy records hall at night under a deep navy sky: the same tall blank dark wall boards, the same wooden shelves with wooden crates in loose, uneven, natural piles. Warm orange light glows from the windows. No chart, no axes, no bars, no graph, no drawing on the boards, and the crates are not lined up like a bar chart. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tally-hall-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tally-hall-landscape-day",
+      "theme": "math",
+      "output_file": "tally-hall-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy records hall in morning light: tall wall boards left completely blank and dark, wooden shelves with wooden crates stacked in loose, uneven, natural piles at different heights. No chart, no axes, no bars, no graph, no drawing on the boards, and the crates are not lined up like a bar chart. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tally-hall-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tally-hall-landscape-night",
+      "theme": "math",
+      "output_file": "tally-hall-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy records hall at night under a deep navy sky: the same tall blank dark wall boards, the same wooden shelves with wooden crates in loose, uneven, natural piles. Warm orange light glows from the windows. No chart, no axes, no bars, no graph, no drawing on the boards, and the crates are not lined up like a bar chart. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tally-hall-landscape-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tea-house-portrait-day",
+      "theme": "zhongwen",
+      "output_file": "tea-house-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town tea house interior in morning light: round marble-topped tables with teal wooden chairs, a tall wall of shelves filled with round blank tea tins with plain lids and no labels as the bookshelf, a window with teal shutters. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "tea-house-portrait-night",
+      "theme": "zhongwen",
+      "output_file": "tea-house-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town tea house interior at night under a deep plum and navy window sky with a soft moon: the same round marble-topped tables with teal chairs, the same tall wall of shelves with round blank tea tins with no labels, the same window with teal shutters. Warm light glows softly from the window and the wall. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tea-house-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tea-house-landscape-day",
+      "theme": "zhongwen",
+      "output_file": "tea-house-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town tea house interior in morning light: round marble-topped tables with teal wooden chairs, a tall wall of shelves filled with round blank tea tins with plain lids and no labels as the bookshelf, a window with teal shutters. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tea-house-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "tea-house-landscape-night",
+      "theme": "zhongwen",
+      "output_file": "tea-house-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town tea house interior at night under a deep plum and navy window sky with a soft moon: the same round marble-topped tables with teal chairs, the same tall wall of shelves with round blank tea tins with no labels, the same window with teal shutters. Warm light glows softly from the window and the wall. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/tea-house-landscape-day.png"
+        }
+      ]
+    },
+    {
+      "id": "breakfast-shop-portrait-day",
+      "theme": "zhongwen",
+      "output_file": "breakfast-shop-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town breakfast shop in morning light: an open serving window with a wooden counter and teal shutters, steaming pots and bamboo steamers with soft steam, a round family table with stools in front, cream walls with fuchsia accents. No signs with writing. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "breakfast-shop-portrait-night",
+      "theme": "zhongwen",
+      "output_file": "breakfast-shop-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town breakfast shop at night under a deep plum and navy sky with a soft moon: the same open serving window with wooden counter and teal shutters, the same steaming pots and steamers with soft steam, the same round family table with stools. Warm light glows from the serving window. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/breakfast-shop-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "breakfast-shop-landscape-day",
+      "theme": "zhongwen",
+      "output_file": "breakfast-shop-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town breakfast shop in morning light: an open serving window with a wooden counter and teal shutters, steaming pots and bamboo steamers with soft steam, a round family table with stools in front, cream walls with fuchsia accents. No signs with writing. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/breakfast-shop-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "breakfast-shop-landscape-night",
+      "theme": "zhongwen",
+      "output_file": "breakfast-shop-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town breakfast shop at night under a deep plum and navy sky with a soft moon: the same open serving window with wooden counter and teal shutters, the same steaming pots and steamers with soft steam, the same round family table with stools. Warm light glows from the serving window. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/breakfast-shop-landscape-day.png"
+        }
+      ]
+    },
+    {
+      "id": "river-pier-portrait-day",
+      "theme": "zhongwen",
+      "output_file": "river-pier-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town river pier in calm late afternoon light: a wooden pier with posts, two small wooden boats tied at the pier, a quiet wooden bench at the end of the pier, a few shophouses with teal shutters on the far bank, still water. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "river-pier-portrait-night",
+      "theme": "zhongwen",
+      "output_file": "river-pier-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town river pier at night under a deep plum and navy sky with a soft moon: the same wooden pier with posts, the same two small wooden boats, the same quiet wooden bench, the same shophouses with teal shutters on the far bank, still water with moon glints. Warm light glows only from the shophouse windows. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/river-pier-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "river-pier-landscape-day",
+      "theme": "zhongwen",
+      "output_file": "river-pier-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town river pier in calm late afternoon light: a wooden pier with posts, two small wooden boats tied at the pier, a quiet wooden bench at the end of the pier, a few shophouses with teal shutters on the far bank, still water. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/river-pier-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "river-pier-landscape-night",
+      "theme": "zhongwen",
+      "output_file": "river-pier-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town river pier at night under a deep plum and navy sky with a soft moon: the same wooden pier with posts, the same two small wooden boats, the same quiet wooden bench, the same shophouses with teal shutters on the far bank, still water with moon glints. Warm light glows only from the shophouse windows. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. No readable text, no numbers, no Chinese characters, no flags, no emblems. No people, no characters, no lanterns, no hanging lamps, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/river-pier-landscape-day.png"
+        }
+      ]
+    },
+    {
+      "id": "festival-street-portrait-day",
+      "theme": "zhongwen",
+      "output_file": "festival-street-portrait-day.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town shophouse lane at dusk on the evening of the moon festival: two-storey shophouses with teal shutters, food stalls with fuchsia and cream awnings, a large festival drum on a wooden stand, a pale full moon rising in the sky, a few small round lanterns on strings over the lane as street light. Blank sign boards with no marks. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Lanterns appear only as small round street lights on strings over the lane, plain and without any marks. No readable text, no numbers, no Chinese characters, no flags, no emblems, no dragon, no sign text. No people, no characters, no temple, no shrine.",
+      "references": []
+    },
+    {
+      "id": "festival-street-portrait-night",
+      "theme": "zhongwen",
+      "output_file": "festival-street-portrait-night.png",
+      "aspect_ratio": "9:16",
+      "target_size": "1080x1920",
+      "prompt": "Mobile game backdrop, portrait. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town shophouse lane at night on the moon festival under a deep plum and navy sky with a bright full moon: the same two-storey shophouses with teal shutters, the same food stalls with fuchsia and cream awnings, the same large festival drum on its wooden stand, the same blank sign boards, and a few small round warm lanterns on strings over the lane as street light, plain and without any marks. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. Lanterns appear only as small round street lights on strings over the lane, plain and without any marks. No readable text, no numbers, no Chinese characters, no flags, no emblems, no dragon, no sign text. No people, no characters, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/festival-street-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "festival-street-landscape-day",
+      "theme": "zhongwen",
+      "output_file": "festival-street-landscape-day.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town shophouse lane at dusk on the evening of the moon festival: two-storey shophouses with teal shutters, food stalls with fuchsia and cream awnings, a large festival drum on a wooden stand, a pale full moon rising in the sky, a few small round lanterns on strings over the lane as street light. Blank sign boards with no marks. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same place in a wide composition, the same objects, the same style and colours, extended to fill a wide frame. Lanterns appear only as small round street lights on strings over the lane, plain and without any marks. No readable text, no numbers, no Chinese characters, no flags, no emblems, no dragon, no sign text. No people, no characters, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/festival-street-portrait-day.png"
+        }
+      ]
+    },
+    {
+      "id": "festival-street-landscape-night",
+      "theme": "zhongwen",
+      "output_file": "festival-street-landscape-night.png",
+      "aspect_ratio": "16:9",
+      "target_size": "1920x1080",
+      "prompt": "Mobile game backdrop, landscape. Chibi 3D fantasy game backdrop, soft clean render, mobile game art, no characters. A chibi 3D fantasy old-town shophouse lane at night on the moon festival under a deep plum and navy sky with a bright full moon: the same two-storey shophouses with teal shutters, the same food stalls with fuchsia and cream awnings, the same large festival drum on its wooden stand, the same blank sign boards, and a few small round warm lanterns on strings over the lane as street light, plain and without any marks. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. Keep the centre of the picture quiet, open and low in detail for UI panels; put the detail at the edges. Use the reference picture: the same scene at night, same layout, same camera, same objects in the same places. Lanterns appear only as small round street lights on strings over the lane, plain and without any marks. No readable text, no numbers, no Chinese characters, no flags, no emblems, no dragon, no sign text. No people, no characters, no temple, no shrine.",
+      "references": [
+        {
+          "path": "accepted/festival-street-landscape-day.png"
+        }
+      ]
+    }
+  ]
+}
