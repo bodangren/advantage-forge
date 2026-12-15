@@ -466,6 +466,10 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     on the left of the head. The independent look check is pending (Task 8).
   - Facts changed: none for a customer. New files: 4 boss files in the zhongwen folder (55 files).
 
+## Phase 7: Close out
+
+- [ ] Task 10: Record the independent verdicts and close out the card. Starts when Task 8 has run. Fill the "independent look" column of both `check-table.md` files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/` from `out/subject-themes/<result>/look-1.json` (rebuild with `scripts/subject-theme-r6-handoff.mjs`), fix any fail within the caps, then archive the card by the closeout of a light card. Owner: orchestrator.
+
 ## Open points
 
 - (a) The app draws the lit-band tail counts 1 to 10 of Tik with code. The card does not deliver
