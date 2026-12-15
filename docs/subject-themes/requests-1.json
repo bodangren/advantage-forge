@@ -1,0 +1,226 @@
+{
+  "model": "meta/muse-image",
+  "result": 1,
+  "fixes": [
+    {
+      "id": "lin-3d-turnaround",
+      "attempt": 2,
+      "suffix": "The middle picture is a true three-quarter view: the whole body and the face turned about 45 degrees toward the viewer, so both eyes and the front of the apron still show. The right picture is the pure side view."
+    },
+    {
+      "id": "mimi-3d-turnaround",
+      "attempt": 2,
+      "suffix": "Mimi is a real cat that stands on four legs on the ground, not upright on two legs, with a long tail that is fully visible in the side view. The middle picture is a true three-quarter view turned about 45 degrees toward the viewer."
+    },
+    {
+      "id": "tik-flat-turnaround",
+      "attempt": 2,
+      "suffix": "The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look."
+    },
+    {
+      "id": "lin-flat-turnaround",
+      "attempt": 2,
+      "suffix": "The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look."
+    },
+    {
+      "id": "mimi-flat-turnaround",
+      "attempt": 2,
+      "suffix": "The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look."
+    },
+    {
+      "id": "ink-blot-flat-turnaround",
+      "attempt": 2,
+      "suffix": "The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look."
+    }
+  ],
+  "requests": [
+    {
+      "id": "tik-3d-turnaround",
+      "theme": "math",
+      "output_file": "tik-3d-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Tik, a small round house gecko with a deep navy blue body, a deep navy outline, bright orange spots on the head and back, a soft cream belly, big friendly round eyes, and a tail of exactly ten equal bands that alternate navy and cream. All ten tail bands are plain and unlit. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": []
+    },
+    {
+      "id": "tik-3d-poses",
+      "theme": "math",
+      "output_file": "tik-3d-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Tik, a small round house gecko with a deep navy blue body, a deep navy outline, bright orange spots on the head and back, a soft cream belly, big friendly round eyes, and a tail of exactly ten equal bands that alternate navy and cream. All ten tail bands are plain and unlit. Pose sheet on a plain white ground. The same character appears 6 times, each in its own pose, in a grid of three columns and two rows. Each pose has clear white space around it. Nothing touches or overlaps. Poses: 1 pointing with one small hand to the side, 2 holding up a blank plain card with both hands, 3 the tail curled up in front so all ten equal tail bands show clearly, 4 cheering with both arms raised, 5 thinking with one hand on its chin, 6 sitting on the top edge of a plain empty wooden picture frame with no picture inside. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "tik-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "tik-flat-turnaround",
+      "theme": "math",
+      "output_file": "tik-flat-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Tik, a small round house gecko with a deep navy blue body, a deep navy outline, bright orange spots on the head and back, a soft cream belly, big friendly round eyes, and a tail of exactly ten equal bands that alternate navy and cream. All ten tail bands are plain and unlit. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "tik-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "tik-flat-poses",
+      "theme": "math",
+      "output_file": "tik-flat-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Tik, a small round house gecko with a deep navy blue body, a deep navy outline, bright orange spots on the head and back, a soft cream belly, big friendly round eyes, and a tail of exactly ten equal bands that alternate navy and cream. All ten tail bands are plain and unlit. Pose sheet on a plain white ground. The same character appears 6 times, each in its own pose, in a grid of three columns and two rows. Each pose has clear white space around it. Nothing touches or overlaps. Poses: 1 pointing with one small hand to the side, 2 holding up a blank plain card with both hands, 3 the tail curled up in front so all ten equal tail bands show clearly, 4 cheering with both arms raised, 5 thinking with one hand on its chin, 6 sitting on the top edge of a plain empty wooden picture frame with no picture inside. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. The first reference picture shows the poses to redraw. The second reference picture shows the final picture-book drawing style and the exact character design. Keep the same design, colours and poses. The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "tik-3d-poses.png"
+        },
+        {
+          "path": "tik-flat-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "lin-3d-turnaround",
+      "theme": "zhongwen",
+      "output_file": "lin-3d-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Lin, a girl about nine years old with a straight black bob haircut, a fuchsia hair clip, a white short-sleeved shirt, teal shorts, a plum canvas painter's apron with a front pocket that holds brushes, and simple sandals. Describe her only by her hair and clothes. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": []
+    },
+    {
+      "id": "lin-3d-poses",
+      "theme": "zhongwen",
+      "output_file": "lin-3d-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Lin, a girl about nine years old with a straight black bob haircut, a fuchsia hair clip, a white short-sleeved shirt, teal shorts, a plum canvas painter's apron with a front pocket that holds brushes, and simple sandals. Describe her only by her hair and clothes. Pose sheet on a plain white ground. The same character appears 6 times, each in its own pose, in a grid of three columns and two rows. Each pose has clear white space around it. Nothing touches or overlaps. Poses: 1 waving with one hand, 2 reading a blank plain card held in both hands, 3 pointing with one arm out, 4 painting a blank plain wooden sign with a brush, 5 listening with one hand cupped behind the ear, 6 cheering with both arms raised. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "lin-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "lin-flat-turnaround",
+      "theme": "zhongwen",
+      "output_file": "lin-flat-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Lin, a girl about nine years old with a straight black bob haircut, a fuchsia hair clip, a white short-sleeved shirt, teal shorts, a plum canvas painter's apron with a front pocket that holds brushes, and simple sandals. Describe her only by her hair and clothes. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "lin-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "lin-flat-poses",
+      "theme": "zhongwen",
+      "output_file": "lin-flat-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Lin, a girl about nine years old with a straight black bob haircut, a fuchsia hair clip, a white short-sleeved shirt, teal shorts, a plum canvas painter's apron with a front pocket that holds brushes, and simple sandals. Describe her only by her hair and clothes. Pose sheet on a plain white ground. The same character appears 6 times, each in its own pose, in a grid of three columns and two rows. Each pose has clear white space around it. Nothing touches or overlaps. Poses: 1 waving with one hand, 2 reading a blank plain card held in both hands, 3 pointing with one arm out, 4 painting a blank plain wooden sign with a brush, 5 listening with one hand cupped behind the ear, 6 cheering with both arms raised. Palette: fuchsia #e879f9, plum #86198f, shutter teal #115e59, cream #fffbeb. The first reference picture shows the poses to redraw. The second reference picture shows the final picture-book drawing style and the exact character design. Keep the same design, colours and poses. The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "lin-3d-poses.png"
+        },
+        {
+          "path": "lin-flat-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "mimi-3d-turnaround",
+      "theme": "zhongwen",
+      "output_file": "mimi-3d-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Mimi, a shop cat with white fur and ginger orange patches on the head, back and tail, a teal collar with one small plain round tag, a pink nose and bright round eyes. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: ginger orange, white, shutter teal #115e59, cream #fffbeb. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": []
+    },
+    {
+      "id": "mimi-3d-poses",
+      "theme": "zhongwen",
+      "output_file": "mimi-3d-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Mimi, a shop cat with white fur and ginger orange patches on the head, back and tail, a teal collar with one small plain round tag, a pink nose and bright round eyes. Pose sheet on a plain white ground. The same character appears 7 times, each in its own pose, in two rows: four poses in the top row and three poses in the bottom row. Every tail pose is a side view of the cat standing on four legs so the whole tail shape is easy to see. Each pose has clear white space around it. Nothing touches or overlaps. Poses: Top row: 1 sitting upright, 2 walking, 3 the tail held flat and high, straight out level behind the cat, 4 the tail rising, a smooth slant from low up to high. Bottom row: 5 the tail dipping then rising, a smooth shallow dip in the middle that rises again at the tip, 6 the tail falling, a smooth slant from high down to low, 7 the tail curled into a tight loop. Palette: ginger orange, white, shutter teal #115e59, cream #fffbeb. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "mimi-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "mimi-flat-turnaround",
+      "theme": "zhongwen",
+      "output_file": "mimi-flat-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Mimi, a shop cat with white fur and ginger orange patches on the head, back and tail, a teal collar with one small plain round tag, a pink nose and bright round eyes. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: ginger orange, white, shutter teal #115e59, cream #fffbeb. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "mimi-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "mimi-flat-poses",
+      "theme": "zhongwen",
+      "output_file": "mimi-flat-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Mimi, a shop cat with white fur and ginger orange patches on the head, back and tail, a teal collar with one small plain round tag, a pink nose and bright round eyes. Pose sheet on a plain white ground. The same character appears 7 times, each in its own pose, in two rows: four poses in the top row and three poses in the bottom row. Every tail pose is a side view of the cat standing on four legs so the whole tail shape is easy to see. Each pose has clear white space around it. Nothing touches or overlaps. Poses: Top row: 1 sitting upright, 2 walking, 3 the tail held flat and high, straight out level behind the cat, 4 the tail rising, a smooth slant from low up to high. Bottom row: 5 the tail dipping then rising, a smooth shallow dip in the middle that rises again at the tip, 6 the tail falling, a smooth slant from high down to low, 7 the tail curled into a tight loop. Palette: ginger orange, white, shutter teal #115e59, cream #fffbeb. The first reference picture shows the poses to redraw. The second reference picture shows the final picture-book drawing style and the exact character design. Keep the same design, colours and poses. The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "mimi-3d-poses.png"
+        },
+        {
+          "path": "mimi-flat-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "ink-blot-3d-turnaround",
+      "theme": "zhongwen",
+      "output_file": "ink-blot-3d-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Ink Blot, a friendly but a little menacing smudge creature made of glossy dark ink with glossy plum highlights, a rounded blob body with a few drips running down, two big round white eyes with dark pupils, a wide mischievous grin, two stubby ink arms, and no legs. It slides along on a small puddle. It is not a dragon. It has no wings, no horns, no fire and no writing. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: dark ink #1c1917 and plum #86198f only, with white eyes. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": []
+    },
+    {
+      "id": "ink-blot-3d-poses",
+      "theme": "zhongwen",
+      "output_file": "ink-blot-3d-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Chibi 3D game render in the style of a cute mobile fantasy game: smooth soft rounded shapes, a big head and a small body, soft studio light, gentle shading, a clean clay-like finish. Ink Blot, a friendly but a little menacing smudge creature made of glossy dark ink with glossy plum highlights, a rounded blob body with a few drips running down, two big round white eyes with dark pupils, a wide mischievous grin, two stubby ink arms, and no legs. It slides along on a small puddle. It is not a dragon. It has no wings, no horns, no fire and no writing. Pose sheet on a plain white ground. The same character appears 5 times, each in its own pose, in two rows: three poses in the top row and two poses in the bottom row. Each pose has clear white space around it. Nothing touches or overlaps. Poses: Top row: 1 idle, calm and wobbling a little, 2 looming, tall and leaning forward with a big grin, 3 spreading ink, both arms thrown wide while ink spreads out in a wide puddle. Bottom row: 4 hurt, squashed and flinching with the eyes squeezed shut and a few drops flying off, 5 defeated, a small shrunken flat puddle with two tiny dizzy eyes. Palette: dark ink #1c1917 and plum #86198f only, with white eyes. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "ink-blot-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "ink-blot-flat-turnaround",
+      "theme": "zhongwen",
+      "output_file": "ink-blot-flat-turnaround.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Ink Blot, a friendly but a little menacing smudge creature made of glossy dark ink with glossy plum highlights, a rounded blob body with a few drips running down, two big round white eyes with dark pupils, a wide mischievous grin, two stubby ink arms, and no legs. It slides along on a small puddle. It is not a dragon. It has no wings, no horns, no fire and no writing. Character turnaround sheet on a plain white ground. The same character appears three times in one row, evenly spaced and not touching: the front view on the left, the three-quarter view in the middle, the side view on the right. All three stand at the same size in a calm neutral pose. Nothing else is in the picture. Palette: dark ink #1c1917 and plum #86198f only, with white eyes. The reference picture shows the character design. Keep the same design, shapes, colours and proportions. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "ink-blot-3d-turnaround.png"
+        }
+      ]
+    },
+    {
+      "id": "ink-blot-flat-poses",
+      "theme": "zhongwen",
+      "output_file": "ink-blot-flat-poses.png",
+      "aspect_ratio": "3:2",
+      "prompt": "Printed picture-book illustration: soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. Ink Blot, a friendly but a little menacing smudge creature made of glossy dark ink with glossy plum highlights, a rounded blob body with a few drips running down, two big round white eyes with dark pupils, a wide mischievous grin, two stubby ink arms, and no legs. It slides along on a small puddle. It is not a dragon. It has no wings, no horns, no fire and no writing. Pose sheet on a plain white ground. The same character appears 5 times, each in its own pose, in two rows: three poses in the top row and two poses in the bottom row. Each pose has clear white space around it. Nothing touches or overlaps. Poses: Top row: 1 idle, calm and wobbling a little, 2 looming, tall and leaning forward with a big grin, 3 spreading ink, both arms thrown wide while ink spreads out in a wide puddle. Bottom row: 4 hurt, squashed and flinching with the eyes squeezed shut and a few drops flying off, 5 defeated, a small shrunken flat puddle with two tiny dizzy eyes. Palette: dark ink #1c1917 and plum #86198f only, with white eyes. The first reference picture shows the poses to redraw. The second reference picture shows the final picture-book drawing style and the exact character design. Keep the same design, colours and poses. The background of the whole sheet is plain flat pure white (#ffffff): no paper texture, no speckles, no tint, no vignette. Only the characters carry the pencil and gouache look. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "references": [
+        {
+          "path": "ink-blot-3d-poses.png"
+        },
+        {
+          "path": "ink-blot-flat-turnaround.png"
+        }
+      ]
+    }
+  ]
+}
