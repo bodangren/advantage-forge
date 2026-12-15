@@ -180,7 +180,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
   - Result: look result: self look check done; independent look check by the orchestrator pending.
     Dark and light check pictures are in `out/subject-themes/3/check/`. No halo, no green fringe, no
     missing part.
-- [~] Task 4: Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
+- [x] Task 4: Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
   light. Use the cover prompts of section 8 and the cover rows of section 7 of the theme files.
   - Math P3: morning. May lays cut paper squares in equal rows on a bench. Tik sits on a ruler. The
     market square and the bridge stand behind.
@@ -198,6 +198,24 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     and the look result.
   - Look check: an independent vision review by a family other than Muse and other than Claude,
     dispatched by the orchestrator; it writes `out/subject-themes/4/look-<n>.json`.
+  - Result (2026-12-15): 3 covers, each 2310x3135 PNG (exact page ratio 210:285). Math in
+    `art/math/covers/`, Zhongwen in `art/zhongwen/covers/`. Manifests:
+    `art/<math|zhongwen>/manifest-result-4.tsv`. The print files are upscaled with sharp lanczos3 from
+    the Muse original 1344x1792 (aspect 3:4), after a center crop to 1316x1786. The unscaled
+    originals are in `out/subject-themes/4/accepted/`.
+  - File, bytes, SHA-256: `math-p3-cover.png` 7849335 `fd0cd9b7c5559b67463e1fb86966ea010486af8178bc076d31eafe7a47f026a9`; `math-p4-cover.png` 7806818 `da87261b4d25a8821a93e322124dd03bc62fd3524080674f5c9ef9202a8e0d67`; `zhongwen-book1-cover.png` 11135355 `a736b1ead0d91e460b64e50de6882e983584ae9daa52ad2a945e98b8257375cc`.
+  - Cost: USD 0.07 by `out/subject-themes/4/costs.tsv` (7 Muse calls: 3 first tries and 4 retries). Cap
+    USD 1. Prompts and retry clauses: `docs/subject-themes/requests-4.json`, built by
+    `scripts/subject-theme-r4-requests.mjs`. Accepted: `math-p3-cover` try 1, `math-p4-cover` try 3,
+    `zhongwen-book1-cover` try 3.
+  - Retries: P4 try 1 had a drawn white box at the logo field; P4 try 2 had the kite in the title sky;
+    Zhongwen try 1 had a lattice panel that looked like characters; Zhongwen try 2 had roofs and
+    flowers in the title sky.
+  - Look: self look check done; independent look check pending. May is the same girl on both Math
+    covers (black ponytail, yellow star clip, yellow t-shirt, blue pleated skirt); the P4 face is a
+    little older and rounder. Weak points: on P4 the kite tip starts at 24% of the height, so the clear
+    title field is the top 24%; on the Zhongwen cover the top 24% is a flat pale block with a hard
+    edge, and the roofs are cut straight at that edge; the print files are upscaled, not native.
 
 ## Phase 2: Result 5
 
