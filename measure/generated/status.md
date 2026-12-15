@@ -1,7 +1,7 @@
 # Measure status
 
 Tracks: 71.
-Tracks by status: new: 18; in_progress: 51; completed: 2.
+Tracks by status: new: 17; in_progress: 52; completed: 2.
 Tracks by workstream: assets: 31; games: 37; foundation: 3.
 
 | Track | Status | Workstream | Plan tasks | Estimate | Actual |
@@ -60,7 +60,7 @@ Tracks by workstream: assets: 31; games: 37; foundation: 3.
 | [monorepo_master_ci_20261006](../tracks/monorepo_master_ci_20261006/) | in_progress | games | 0/17 | 16 | — |
 | [repo_rename_advantage_forge_20261002](../tracks/repo_rename_advantage_forge_20261002/) | completed | foundation | 17/17 | 17 | 17 |
 | [riven_architecture_20261009](../tracks/riven_architecture_20261009/) | new | assets | 0/9 | 9 | — |
-| [riven_base_character_20261009](../tracks/riven_base_character_20261009/) | new | assets | 0/15 | 15 | — |
+| [riven_base_character_20261009](../tracks/riven_base_character_20261009/) | in_progress | assets | 0/15 | 15 | — |
 | [riven_enemies_20261009](../tracks/riven_enemies_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_equipment_20261009](../tracks/riven_equipment_20261009/) | new | assets | 0/9 | 9 | — |
 | [riven_fx_geometry_20261009](../tracks/riven_fx_geometry_20261009/) | new | assets | 0/9 | 9 | — |

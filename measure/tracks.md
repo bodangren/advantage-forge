@@ -39,7 +39,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
 
-- [ ] **Track: Riven Lands base character, fit contract, and porting recipe**
+- [~] **Track: Riven Lands base character, fit contract, and porting recipe**
   *Link: [./tracks/riven_base_character_20261009/](./tracks/riven_base_character_20261009/)*
   *QUEUE item 7: the Riven Lands base character.*
 

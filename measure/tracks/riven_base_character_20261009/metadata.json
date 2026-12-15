@@ -1,9 +1,9 @@
 {
   "track_id": "riven_base_character_20261009",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-10-09T12:00:00Z",
-  "updated_at": "2026-10-09T12:00:00Z",
+  "updated_at": "2026-12-16T00:40:00Z",
   "description": "Riven Lands base character, fit contract, and porting recipe",
   "estimated_tasks": 15,
   "actual_tasks": null,
