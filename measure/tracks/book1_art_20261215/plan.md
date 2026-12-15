@@ -293,6 +293,38 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `zhongwen-b1-l1-icons-try2.png` 671724 B sha256 db5a929f167a8b07e2c9330200dc53c9f91d192a81510c949a2adc6d97edf44b
     Cost: 16 Muse calls, 0.1600 USD of cap 1. Native size 1920x1280 px for all. Candidates made;
     look check by the orchestrator pending.
+    Round 2 (2026-12-15, strong skin clause): `round2` section added to
+    `docs/book1-art/requests-zhongwen-b1-L01.json` (round 1 kept); print sizes unchanged
+    (`docs/book1-art/print-sizes-zhongwen-b1-L01.json`). Round 2 repeats all 5 prompts with the
+    strong skin clause and the Lin reference sentence; hero references the new Lin sheet
+    (`lin-flat-turnaround.png`, sha256 58cba9dc...b42a); chain A uses hero r2 try 1, chain B uses
+    hero r2 try 2; 2 tries each. Candidate manifest `out/book1-art/zhongwen-b1/candidates/manifest-r2.tsv`;
+    contact sheets `out/book1-art/zhongwen-b1/candidates/contact-r2-1.png` (1280x1281, 5182814 B,
+    sha256 6fb1b660f74cdfcedd7dc5e6e72dae9b32b4d1e3e59fe9e65ede71e3d3521547, key
+    `contact-r2-1.txt`), `contact-r2-2.png` (1280x1281, 5131991 B, sha256
+    9d76facffe8123ad611a32f71c26a3f8877a6bcd5dc576bdf596e00a24366256, key `contact-r2-2.txt`),
+    `contact-r2-3.png` (1280x854, 2102401 B, sha256
+    640739b6e1610d80962311e470ae5051c3b261bf0a580a7e3f9fb19ed5b0c27b, key `contact-r2-3.txt`).
+    Round 2 candidates in `out/book1-art/zhongwen-b1/candidates/`, all native 1920x1280 px (no
+    upscale yet):
+    - `zhongwen-b1-l1-hero-r2-try1.png` 6644493 B sha256 a4237d916710efda2aa88605f3c4e09b1f0678cbfd583199040c3ea30dd21084
+    - `zhongwen-b1-l1-hero-r2-try2.png` 6687553 B sha256 1ec8eb17da3709a209f8370157c64cea873a7cbc48eeffe358f9c01020e92dcb
+    - `zhongwen-b1-l1-row1-chainA-r2-try1.png` 6670336 B sha256 f82166c9343d954444be7b4018acfb63586ffbe8aa9ac97719e9407a2e40092a
+    - `zhongwen-b1-l1-row1-chainA-r2-try2.png` 6671993 B sha256 4ef9e128601240fbc206ee01fc3460bfa060f50e4cf11d660a0159af7464d919
+    - `zhongwen-b1-l1-row1-chainB-r2-try1.png` 6779449 B sha256 4945e31c0a8d4b9cddbe507028bada8f7890e6db638f5687d21d63362b7d1b9f
+    - `zhongwen-b1-l1-row1-chainB-r2-try2.png` 6317347 B sha256 e4851f51f315351b7d912cb8f94374eb2885a9093bdfb71a40f272dde3be3b89
+    - `zhongwen-b1-l1-row2-chainA-r2-try1.png` 6549367 B sha256 ee55a8eb3afa84d0fd0db2ebfebd45a57a5159f80414e3c727d77beee2b5545d
+    - `zhongwen-b1-l1-row2-chainA-r2-try2.png` 6358282 B sha256 ba368eaef35d4a7603bf6de70ec9c7e5e8305117631399e4dcc73e4895a3b73a
+    - `zhongwen-b1-l1-row2-chainB-r2-try1.png` 6726028 B sha256 b650f2b553240cd44ec37a4e0419c33ec6e9fb4bea1361641c4cc15109150ae2
+    - `zhongwen-b1-l1-row2-chainB-r2-try2.png` 6785799 B sha256 312bef548a56b063db8bdf8654c7fc60d45e48492de7f271a21a252e3dc62b19
+    - `zhongwen-b1-l1-row3-chainA-r2-try1.png` 6724734 B sha256 a0cd241ca071e786744c3d8b9c4062e1884646aed9e17720277d3aa965beb4f4
+    - `zhongwen-b1-l1-row3-chainA-r2-try2.png` 6690254 B sha256 e3f34e05b5d3b3f172bdabc3b0bd615d8cb3d966827df0ecf22b893235176d39
+    - `zhongwen-b1-l1-row3-chainB-r2-try1.png` 6795115 B sha256 9de709228e2ac8b52b31f31b85097d9f821542892fab531ff38ba0de1e08cdc5
+    - `zhongwen-b1-l1-row3-chainB-r2-try2.png` 6773063 B sha256 deaa2b1723085ec229758faef2e115594b085f87f0a7cb538b2aa52c4ccb5148
+    - `zhongwen-b1-l1-icons-r2-try1.png` 1245162 B sha256 2bf97247f46bda000415f0ac376f53931e8de516b0483f428dbf3cd6eb17b359
+    - `zhongwen-b1-l1-icons-r2-try2.png` 1106564 B sha256 2cc7c04d0bf175fa0e3f952e47307fa72433b008b126c60ee8f6b25ceb69a3ec
+    Round 2 cost: 16 Muse calls, 0.1600 USD. Total Task 4: 32 Muse calls, 0.3200 USD of cap 1.
+    Round 2 candidates made; look check by the orchestrator pending. Nothing delivered.
 
 - [~] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400

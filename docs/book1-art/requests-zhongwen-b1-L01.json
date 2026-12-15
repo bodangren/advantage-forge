@@ -54,5 +54,79 @@
       "references": [],
       "prompt": "Twelve small flat icons on white: a man's face, a heart, a bowl of noodles, a happy face, a tall man beside a child, a child at a height ruler, three steamed buns, a nose, an ear, a small school building. Arrange the twelve icons as twelve separate small icons, evenly spaced in a clean grid of four columns and three rows, with wide white gaps between them and white margins around them, each icon fully inside its own cell and apart from the others, so they can be cut apart later. No readable text, no numbers, no Chinese characters, no flags."
     }
-  ]
+  ],
+  "round2": {
+    "method": "Repeat all five prompts with a strong skin clause. Two chains of tries. Hero: try 1 and try 2 from the references. Chain A: rows 1 to 3 with hero round 2 try 1 as the reference. Chain B: rows 1 to 3 with hero round 2 try 2 as the reference. Icons: two tries with no reference. File names use the suffix -r2-try1.png and -r2-try2.png; rows add -chainA or -chainB before -r2.",
+    "reference_note": "Hero references: zhongwen-book1-cover.png, lin-flat-turnaround.png (new warm tan Lin sheet from ~/Desktop/handoff/subject-themes/art/zhongwen/characters/), mimi-flat-turnaround.png. Same girl (Lin), same lane, same cat as the references; the father is a new person. Round 1 files stay unchanged.",
+    "requests": [
+      {
+        "id": "zhongwen-b1-l1-hero",
+        "output_files": [
+          "zhongwen-b1-l1-hero-r2-try1.png",
+          "zhongwen-b1-l1-hero-r2-try2.png"
+        ],
+        "aspect_ratio": "3:2",
+        "theme": "zhongwen",
+        "references": [
+          { "path": "zhongwen-book1-cover.png" },
+          { "path": "lin-flat-turnaround.png" },
+          { "path": "mimi-flat-turnaround.png" }
+        ],
+        "prompt": "An old Thai shophouse lane in the morning, teal shutters. A girl about nine with a black bob, warm tan skin, a medium golden-brown skin tone and a yellow shirt sits at a noodle stall beside her father, a tall man with short black hair, brown skin, a medium brown skin tone, darker than the girl, and a light blue shirt. A white and ginger cat sits on a stool. All shop signs are blank. The girl has the same warm tan skin tone as in the Lin reference picture. No readable text, no numbers, no Chinese characters, no flags."
+      },
+      {
+        "id": "zhongwen-b1-l1-row1",
+        "output_files": [
+          "zhongwen-b1-l1-row1-chainA-r2-try1.png",
+          "zhongwen-b1-l1-row1-chainA-r2-try2.png",
+          "zhongwen-b1-l1-row1-chainB-r2-try1.png",
+          "zhongwen-b1-l1-row1-chainB-r2-try2.png"
+        ],
+        "aspect_ratio": "3:2",
+        "theme": "zhongwen",
+        "reference_chain": "zhongwen-b1-l1-hero-r2-try1.png (chain A) or zhongwen-b1-l1-hero-r2-try2.png (chain B)",
+        "references": [],
+        "prompt": "A tall man with short black hair, brown skin, a medium brown skin tone, darker than the girl, and a light blue shirt stands beside a girl about nine with a black bob, warm tan skin, a medium golden-brown skin tone and a yellow shirt. He is much taller. A teal door behind them. No readable text, no numbers, no Chinese characters, no flags."
+      },
+      {
+        "id": "zhongwen-b1-l1-row2",
+        "output_files": [
+          "zhongwen-b1-l1-row2-chainA-r2-try1.png",
+          "zhongwen-b1-l1-row2-chainA-r2-try2.png",
+          "zhongwen-b1-l1-row2-chainB-r2-try1.png",
+          "zhongwen-b1-l1-row2-chainB-r2-try2.png"
+        ],
+        "aspect_ratio": "3:2",
+        "theme": "zhongwen",
+        "reference_chain": "zhongwen-b1-l1-hero-r2-try1.png (chain A) or zhongwen-b1-l1-hero-r2-try2.png (chain B)",
+        "references": [],
+        "prompt": "The same tall man with short black hair, brown skin, a medium brown skin tone, darker than the girl, and a light blue shirt smiles at a large bowl of noodles with chopsticks on a marble table. No readable text, no numbers, no Chinese characters, no flags."
+      },
+      {
+        "id": "zhongwen-b1-l1-row3",
+        "output_files": [
+          "zhongwen-b1-l1-row3-chainA-r2-try1.png",
+          "zhongwen-b1-l1-row3-chainA-r2-try2.png",
+          "zhongwen-b1-l1-row3-chainB-r2-try1.png",
+          "zhongwen-b1-l1-row3-chainB-r2-try2.png"
+        ],
+        "aspect_ratio": "3:2",
+        "theme": "zhongwen",
+        "reference_chain": "zhongwen-b1-l1-hero-r2-try1.png (chain A) or zhongwen-b1-l1-hero-r2-try2.png (chain B)",
+        "references": [],
+        "prompt": "The same tall man with short black hair, brown skin, a medium brown skin tone, darker than the girl, and a light blue shirt lifts both arms and laughs, the girl with a black bob, warm tan skin, a medium golden-brown skin tone and a yellow shirt claps. No readable text, no numbers, no Chinese characters, no flags."
+      },
+      {
+        "id": "zhongwen-b1-l1-icons",
+        "output_files": [
+          "zhongwen-b1-l1-icons-r2-try1.png",
+          "zhongwen-b1-l1-icons-r2-try2.png"
+        ],
+        "aspect_ratio": "3:2",
+        "theme": "zhongwen",
+        "references": [],
+        "prompt": "Twelve small flat icons on white: a man's face, a heart, a bowl of noodles, a happy face, a tall man beside a child, a child at a height ruler, three steamed buns, a nose, an ear, a small school building. Arrange the twelve icons as twelve separate small icons, evenly spaced in a clean grid of four columns and three rows, with wide white gaps between them and white margins around them, each icon fully inside its own cell and apart from the others, so they can be cut apart later. All skin-coloured icons (face, nose, ear, foot, hand) in a warm tan brown colour, not peach, not pink; no beard; clean outlines, flat colour, white ground, wide gaps. No readable text, no numbers, no Chinese characters, no flags."
+      }
+    ]
+  }
 }
