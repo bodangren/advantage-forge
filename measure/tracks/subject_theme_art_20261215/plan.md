@@ -99,7 +99,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
   - Look: self look check done; independent look check by the orchestrator pending. Notes: the ten
     tail bands of Tik are close to ten, not counted by a tool; the Ink Blot "looming" pose is the
     weakest pose; the Ink Blot defeated pose shows spiral eyes (no text, no digit).
-- [~] Task 2: Wave 1 backdrops, day and night. WebP under 250 KB. Sizes 1080x1920 (portrait) and
+- [x] Task 2: Wave 1 backdrops, day and night. WebP under 250 KB. Sizes 1080x1920 (portrait) and
   1920x1080 (landscape).
   - Math: `market-square`, `carpenter-yard`, `counting-house`.
   - Zhongwen: `shophouse-lane`, `sign-shop`, `fresh-market`.
@@ -114,6 +114,47 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     and the look result.
   - Look check: an independent vision review by a family other than Muse and other than Claude,
     dispatched by the orchestrator; it writes `out/subject-themes/2/look-<n>.json`.
+  - Result (2026-12-15): 24 WebP files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/backdrops/`.
+    Each file is under 250000 bytes at the exact size. Manifests: `art/math/manifest-result-2.tsv` and
+    `art/zhongwen/manifest-result-2.tsv`; each sha256 was checked against the file with `sha256sum`.
+  - Muse output size test: 9:16 gives 1152x2048 and 16:9 gives 2048x1152, each at USD 0.01 a call.
+    Both are larger than the target, so every file was downscaled and none was upscaled.
+  - Cost: 30 Muse calls, 29 pictures and 1 network timeout at USD 0. Total USD 0.29 of the cap USD 4
+    (`out/subject-themes/2/costs.tsv`). Five pictures were replaced after the look check: lamps
+    or lanterns appeared in `market-square-landscape-night` (2 tries), `shophouse-lane-landscape-day`,
+    `shophouse-lane-landscape-night`, `sign-shop-portrait-night`, and `sign-shop-landscape-night`.
+    No picture needed a third try except `market-square-landscape-night` (try 3 accepted; try 1 was
+    the network timeout).
+  - Look result: self look check done; independent look check by the orchestrator pending. Weak
+    points: `shophouse-lane-landscape-day` has a different street layout than the portrait day
+    (the replacement try); the sign-shop wall frames hold faint paint smudges, no marks that read as
+    text.
+  - Files (size, bytes, sha256), prompt id = file name without `.webp`, prompts in
+    `docs/subject-themes/requests-2.json`, conversion `scripts/subject-theme-r2-webp.mjs`:
+    - math/market-square-portrait-day.webp: 1080x1920, 241796 bytes, 623760086b26d5a32ac22e69f84530cf2a84fd0cb9e9dcef9f37d76077cbe3c7
+    - math/market-square-portrait-night.webp: 1080x1920, 246034 bytes, f030a53e2f8f37abda4e4c91fa37cfe95783a1660eeb5ac97792197261df7eb2
+    - math/market-square-landscape-day.webp: 1920x1080, 242630 bytes, 632faf7ece329cc9c295fb4b4c91fac8e9a1d706f5f6bd60cc6a159d261f7ba5
+    - math/market-square-landscape-night.webp: 1920x1080, 244318 bytes, 064ea0b34ac287b8d18afee6f5fac27bb60d88ce6c7d31a6858d5e8e56373e93
+    - math/carpenter-yard-portrait-day.webp: 1080x1920, 245932 bytes, f31088678b6e380e102fbaef8e61b1b95795aafa4bb9e3ae80a9701f67afa81c
+    - math/carpenter-yard-portrait-night.webp: 1080x1920, 247246 bytes, 7a1f0316c499b9eefde5324821a3efdfe089b35a4519e23e4b03a05c8c6d2ba6
+    - math/carpenter-yard-landscape-day.webp: 1920x1080, 246762 bytes, 0ed25996c8dabda20da930964e5544128de50d04eebc5db4ede20ce45d506246
+    - math/carpenter-yard-landscape-night.webp: 1920x1080, 238126 bytes, 57ce14edc4339873191bc244f86bf25e9a161c9f7270f3953d106fd78d2817da
+    - math/counting-house-portrait-day.webp: 1080x1920, 240588 bytes, 811547c9e6dc58384a0690d4ab9045d1da3205b132b895a556225843e1fbb7ef
+    - math/counting-house-portrait-night.webp: 1080x1920, 237514 bytes, fc0d8a1006163b435d575973dd4b8240c24681a7babcd218129dd4c91cdcf057
+    - math/counting-house-landscape-day.webp: 1920x1080, 233730 bytes, 43a30560111d0a6f08a6c3a23ae0ea72cb245e6188438555060ee58743334aca
+    - math/counting-house-landscape-night.webp: 1920x1080, 236014 bytes, 13b9d6c11e696a4b43eaeca956ee8de147bbb69fcc6564178ee09965b4339ed6
+    - zhongwen/shophouse-lane-portrait-day.webp: 1080x1920, 243508 bytes, 1fba94e0833c68529292da6c1fe10e45c30a901bf148494d2eb800ff7814521e
+    - zhongwen/shophouse-lane-portrait-night.webp: 1080x1920, 239862 bytes, 0ecd4a11990a6eb0cf4e57196d6cbb51607b9f085d70c3e6def8c742392e5210
+    - zhongwen/shophouse-lane-landscape-day.webp: 1920x1080, 245378 bytes, d1607a012d8bd07833e3a4c9ee9f4d08a81ef282689a4001e6771871d17e424a
+    - zhongwen/shophouse-lane-landscape-night.webp: 1920x1080, 246690 bytes, aed66a2cdcf7aa01ad9c86b0bbb0dd954f42610d46703209ea61655359fd0bc6
+    - zhongwen/sign-shop-portrait-day.webp: 1080x1920, 240816 bytes, fdd181251575a5e5dba0168c5ae731655d093fe5d54bc658ef3a2623f57ebc6c
+    - zhongwen/sign-shop-portrait-night.webp: 1080x1920, 233374 bytes, 328156eb3de09f3dccc60aae44e0cf8c349a6ffa1ae74269226d2cbafc6612d5
+    - zhongwen/sign-shop-landscape-day.webp: 1920x1080, 239310 bytes, 821417d86a77023657eb297e1650c043d662548b17a0d5bc05e82b7c7dd2dcc1
+    - zhongwen/sign-shop-landscape-night.webp: 1920x1080, 226312 bytes, 3cf756542fa7d396e3be3c2d7daf14d15400e3a5ee3128d8c2c2ed2160cb8003
+    - zhongwen/fresh-market-portrait-day.webp: 1080x1920, 249378 bytes, 79ff4c4dec92c337719fc3311f0b7a2bd5c784bcc49fd3dedb142d9c7a33336a
+    - zhongwen/fresh-market-portrait-night.webp: 1080x1920, 246146 bytes, 22db47cf54a378e13e3deb90c9c67dcd1210f16dc5e2115c97be0c18393cfd34
+    - zhongwen/fresh-market-landscape-day.webp: 1920x1080, 247094 bytes, c65231efe2119a24e92d4213fd5af5d40a1c9a0ad79366acbb6a7fdca17d285e
+    - zhongwen/fresh-market-landscape-night.webp: 1920x1080, 249704 bytes, 6abdb7c0dd3197b92a8f2b37019d5dfa56f2c5a2b2689c4f064d24d3fc0845b6
 - [x] Task 3: Items, 256x256, transparent ground, PNG or WebP.
   - Math list (10): folding ruler, carpenter's square, bead belt, abacus shield, balance scale, sand
     timer, drawing compass, tally stick, builder's apron, paper kite.
@@ -139,7 +180,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
   - Result: look result: self look check done; independent look check by the orchestrator pending.
     Dark and light check pictures are in `out/subject-themes/3/check/`. No halo, no green fringe, no
     missing part.
-- [ ] Task 4: Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
+- [~] Task 4: Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
   light. Use the cover prompts of section 8 and the cover rows of section 7 of the theme files.
   - Math P3: morning. May lays cut paper squares in equal rows on a bench. Tik sits on a ruler. The
     market square and the bridge stand behind.
