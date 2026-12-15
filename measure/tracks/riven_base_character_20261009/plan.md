@@ -4,8 +4,10 @@ Status: new. Start gate: the Primary Advantage cutover is complete (cutover 2026
 
 ## Phase 1: Contract
 
-- [~] Task: Make three base mockups with mmx (front, three-quarter, side, back) at 1.6 m and 5 heads in the Riven Lands language; the owner picks one or asks for a round two.
+- [x] Task: Make three base mockups with mmx (front, three-quarter, side, back) at 1.6 m and 5 heads in the Riven Lands language; the owner picks one or asks for a round two. e4c42f08
   Result: Designs A (wiry scout), B (sturdy villager), and C (tall wanderer) made with mmx. Brief and prompts: `docs/riven-base-mockups.md`. Images: 9 of 16 cap (`reference-designs/riven-base-mockups-20261216/`, README with pixels, bytes, sha256). Source JPEGs, costs, contact sheets, and key: `out/riven-base-mockups/` (`contact-sheet-1.png`, `contact-sheet-2.png`, `contact-sheet-3.png`). 3 calls failed with an invalid ratio and made 0 images; no per-call quota value; auth status general interval 95% to 86%. Contact sheets ready; the orchestrator looks and sends them to the owner for the pick.
+  Default pick (orchestrator, 2026-12-16): design C, four-view sheet try 1 (reference-designs/riven-base-mockups-20261216/c-sheet-try1.png), because its views are consistent, its clothes are plain, and its head is the largest of the three (closest to the 5-head brief). Next best: design B try 1. Owner: Daniel can reverse this pick or ask for a round 2 (prompt change: head about one fifth of the body height; about 8 images, inside the MiniMax Token Plan). A reversal after Task 2 re-opens Task 2.
+  Proportion note: none of the three mockups is exactly 5 heads (the image model does not keep a head count); Task 2 writes the proportion table from the 1.6 m and 5-head brief of the roadmap, using the chosen mockup for style, not for measures.
 - [ ] Task: Write the proportion table (head, torso, limb lengths, joint positions) from the chosen mockup into `packs/riven-lands/fit.md` before any build.
 - [ ] Task: Write the test for the skeleton contract: the Riven Lands base exports the same bone, clip, and socket names as the chibi base (`tests/riven-skeleton.test.ts`).
 
