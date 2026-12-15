@@ -218,9 +218,24 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `science-p3-l1-photo5-try2.png` 1600x1600, 6300086 B sha256 2d3f1e170631e9351410230030e6148f6656859e4aebb216663b1a5492f60e97
     - `science-p3-l1-photo6-try1.png` 1616x1296, 4625102 B sha256 e789c45c7b6d27b7a5e7c50465248298e22343cb943e6c7f1db6ed4ddc8ee9cb
     - `science-p3-l1-photo6-try2.png` 1616x1296, 4963051 B sha256 2d6ba2e05552f765eba4c52044ba16cb5cb192361222c44da98aaf2926373fb8
-    Cost: 10 Muse calls, 0.1000 USD of cap 3 (photo 1 was in the Task 1 bake-off). Native sizes:
-    photos 2 to 4 2400x1024, photo 5 1600x1600, photo 6 1616x1296. Candidates made; look check
-    by the orchestrator pending. Finish and manifest step pending the look choice.
+    Cost: ledger `out/book1-art/science-p3/costs.tsv` 10 Muse calls, 0.1000 USD; bake-off share
+    0.0100 USD for photo 1 (Muse try2, from `out/book1-art/tools/candidates/costs.tsv`, total
+    bake-off 0.455650 USD); total for Task 3 0.1100 USD of cap 3.
+    Choice: `docs/book1-art/choice-science-p3-L01.json` (orchestrator look, try2 for photos 1, 2,
+    6; try1 for photos 3, 4, 5).
+    Delivered to `~/Desktop/handoff/book1-redesign/art/science-p3/` with `manifest.tsv` and
+    `check-table.md`. Sources are native Muse sizes; the finish step centre-cropped and resized
+    with lanczos3 (photo 1 2048x1145 crop 1.07x upscale; photos 2 to 4 2391x1024 crop 0.51x
+    downscale; photo 5 1553x1600 crop 0.34x downscale; photo 6 1616x1275 crop 0.76x downscale):
+    - `science-p3-l1-photo1.png` 2197x1228, 6803433 B, sha256 29360f8ea6705c3b022ec62a7a3346150bcad71d2e3794a26f418f0fbe6663ab
+    - `science-p3-l1-photo2.png` 1228x526, 1797912 B, sha256 2c24f8467b0c87d5366fdcec07a56f62bcd3f428130abde15d94a66142b0b822
+    - `science-p3-l1-photo3.png` 1228x526, 1540866 B, sha256 64d07d21a57804366ffcba5403da6ed0732a78ec63a726bf885fa75a3311ac4c
+    - `science-p3-l1-photo4.png` 1228x526, 1662983 B, sha256 6d0bde1febc346cc898afbd872d05f65f2443271a3d70ec20355363109e4a094
+    - `science-p3-l1-photo5.png` 527x543, 810786 B, sha256 b738cea3ea45f89e66ef6f4591d7292d4742625601e384018e4cedf59587a5b7
+    - `science-p3-l1-photo6.png` 1228x969, 3084309 B, sha256 61ca4a80415607bd0992de4832de374453519decbbd4f5fb42169b85b05f538c
+    Verification: sha256sum -c all OK; all PNG, exact print pixel size, 300 dpi. No upscale
+    factor is above 1.5.
+    Status: finished; orchestrator look done; vision look pending.
 
 - [~] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
   icon sheet of 12 flat icons.
@@ -348,7 +363,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
-  - Result (Task 6, in progress; candidates made; look check by the orchestrator pending):
+  - Result (2026-12-15):
     - Requests `docs/book1-art/requests-science-p4-L01.json`; print sizes
       `docs/book1-art/print-sizes-science-p4-L01.json`; ledger
       `out/book1-art/science-p4/costs.tsv`; candidate manifest
@@ -364,9 +379,24 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
       - photo 4: `science-p4-l1-photo4-try1.png` 2400x1024, 5113429 B, sha256 0e92046d1ec6856368677de5977f40217c4dae1b212286f8d22cffe649d30e9d; `science-p4-l1-photo4-try2.png` 2400x1024, 5485510 B, sha256 eca7b1493cf320525b326c32535f034e5ba5441c8cfcb43bf53c5927225fd2a3
       - photo 5: `science-p4-l1-photo5-try1.png` 1600x1600, 5204816 B, sha256 a348069a9ff33b86dae35355345590f791533e02939df30596c728c2824e593b; `science-p4-l1-photo5-try2.png` 1600x1600, 5287254 B, sha256 ffa2124f9d86dedaa076b270e315d0288a0a39e15aae3129fa152df901ec0916
       - photo 6: `science-p4-l1-photo6-try1.png` 1616x1296, 5356532 B, sha256 87dec9a2652dd6cb6c627adc763417a9cbe9207d2c25fcfca8f5fc255e0e8f01; `science-p4-l1-photo6-try2.png` 1616x1296, 5072764 B, sha256 02415d0e4acc236f38f976a5200b3e018c770915a48d64088ea3a99c569039a6
-    - Cost: 12 Muse calls (`meta/muse-image`), 0.1200 USD of cap 3. Aspect ratios: photo 1
-      16:9; photos 2 to 4 21:9; photo 5 1:1; photo 6 5:4. Candidates made; look check by the
-      orchestrator pending.
+    - Cost: ledger `out/book1-art/science-p4/costs.tsv` 12 Muse calls (`meta/muse-image`),
+      0.1200 USD of cap 3. Aspect ratios: photo 1 16:9; photos 2 to 4 21:9; photo 5 1:1;
+      photo 6 5:4. No bake-off share (photo 1 was made in Task 6).
+    - Choice: `docs/book1-art/choice-science-p4-L01.json` (orchestrator look, try1 for photos 1,
+      3, 4, 5; try2 for photos 2, 6).
+    - Delivered to `~/Desktop/handoff/book1-redesign/art/science-p4/` with `manifest.tsv` and
+      `check-table.md`. Sources are native Muse sizes; the finish step centre-cropped and resized
+      with lanczos3 (photo 1 2048x1123 crop 1.07x upscale; photos 2 to 4 2391x1024 crop 0.51x
+      downscale; photo 5 1553x1600 crop 0.34x downscale; photo 6 1616x1275 crop 0.76x downscale):
+      - `science-p4-l1-photo1.png` 2197x1205, 4402268 B, sha256 1534ef008d5ef1c3d1be235adb99046ca0f26ff67b93a1701b399b36cc282901
+      - `science-p4-l1-photo2.png` 1228x526, 1681850 B, sha256 ce9cd0ef3e81cc9e98f24c11118c7f569862817cd45840f414a16bd8ceed13bf
+      - `science-p4-l1-photo3.png` 1228x526, 1751327 B, sha256 40f85b14ad2ee533892c003549fab32adc0e9e91f58c092a5d55a2e5d0e65d81
+      - `science-p4-l1-photo4.png` 1228x526, 1522739 B, sha256 50a4b94782acdff39f50b93464ca9d1c57fcce5e436c134f85406562a45638c3
+      - `science-p4-l1-photo5.png` 527x543, 709056 B, sha256 c9a94e36dcd24c86d5409c7022dfbac92ef567e6911bb136a12fcf522dae3475
+      - `science-p4-l1-photo6.png` 1228x969, 3043152 B, sha256 a3876b5c7fbf84269ad11b202f082c2f87f4a7dc8b91715383bd14de7e6c3d4c
+    - Verification: sha256sum -c all OK; all PNG, exact print pixel size, 300 dpi. No upscale
+      factor is above 1.5.
+    - Status: finished; orchestrator look done; vision look pending.
 
 ## Phase 3: Lessons 2 to 14 (due 2027-01-12)
 
