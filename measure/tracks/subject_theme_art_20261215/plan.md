@@ -399,6 +399,15 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     `scripts/subject-theme-r6-handoff.mjs` (no mismatch, 0 FAIL cells); `sha256sum -c` 44 of 44 OK (math) and 51 of
     51 OK (zhongwen). Facts changed: none.
 
+## Phase 5: Independent look check
+
+- [ ] Task 8: Independent look check of the 95 delivered files (PM 2026-12-15 16:40: run it when ra-quota pick vision-review gives a route outside the builder families; do not archive the card before it).
+  - Owner: orchestrator (not the PM).
+  - Start-when: `ra-quota pick vision-review --json --not-family claude --not-family muse` returns a route (it returned exit 3 with no route at the board check of 2026-12-15).
+  - Method: a vision session on the picked route reads each file (or contact sheets of at most 12 files) against the card rules and writes `out/subject-themes/<result>/look-<n>.json` with a verdict per file. The orchestrator then fills the "independent look" column of both `check-table.md` files and rebuilds with `scripts/subject-theme-r6-handoff.mjs`.
+  - Done-when: every file has an independent verdict, every fail is fixed within the caps or recorded, and both check tables hold no "pending".
+  - Record: the route, the verdict counts, the cost.
+
 ## Open points
 
 - (a) The app draws the lit-band tail counts 1 to 10 of Tik with code. The card does not deliver
