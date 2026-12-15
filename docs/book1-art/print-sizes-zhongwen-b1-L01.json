@@ -1,0 +1,27 @@
+{
+  "zhongwen-b1-l1-hero": {
+    "mm": [216, 138],
+    "px": [2551, 1630],
+    "source": "zhongwen-b1-l1-spread-1.html (bleed hero: 210 page width + 15 mm margin each side = 216 mm, height 138 mm; design.md section 1.4: 216 x 138 mm, bleed)"
+  },
+  "zhongwen-b1-l1-row1": {
+    "mm": [76, 52.5],
+    "px": [898, 620],
+    "source": "zhongwen-b1-l1-spread-2.html (picture box 76 mm wide inside the 52.5 mm picture sentence row; inner drawing svg is 72 x 52 mm; design.md section 1.4: picture of 76 mm)"
+  },
+  "zhongwen-b1-l1-row2": {
+    "mm": [76, 52.5],
+    "px": [898, 620],
+    "source": "zhongwen-b1-l1-spread-2.html (picture box 76 mm wide inside the 52.5 mm picture sentence row; inner drawing svg is 72 x 52 mm; design.md section 1.4: picture of 76 mm)"
+  },
+  "zhongwen-b1-l1-row3": {
+    "mm": [76, 52.5],
+    "px": [898, 620],
+    "source": "zhongwen-b1-l1-spread-2.html (picture box 76 mm wide inside the 52.5 mm picture sentence row; inner drawing svg is 72 x 52 mm; design.md section 1.4: picture of 76 mm)"
+  },
+  "zhongwen-b1-l1-icons": {
+    "mm": [186, 124],
+    "px": [2197, 1465],
+    "source": "design.md section 1.4 and src/zhongwen.js (icon picture area inside a word tile 44.6 x 68 mm is 30.6 x 23 mm; the icon sheet is not placed whole in the HTML, so it is sized to the 186 mm page width at 3:2 and cut apart in the finishing step)"
+  }
+}

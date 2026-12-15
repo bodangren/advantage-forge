@@ -1,0 +1,58 @@
+{
+  "result": 4,
+  "track": "book1_art_20261215",
+  "book": "zhongwen-b1",
+  "lesson": "L01",
+  "model": "meta/muse-image",
+  "method": "Two chains of tries. Hero: try 1 and try 2 from the references. Chain A: rows 1 to 3 with hero try 1 as the reference. Chain B: rows 1 to 3 with hero try 2 as the reference. Icons: two tries with no reference. Every picture gets exactly one attempt per try in the run files under out/book1-art/zhongwen-b1/work/.",
+  "reference_note": "Hero references: zhongwen-book1-cover.png, lin-flat-turnaround.png, mimi-flat-turnaround.png. Same girl (Lin), same lane, same cat as the references; the father is a new person.",
+  "requests": [
+    {
+      "id": "zhongwen-b1-l1-hero",
+      "output_file": "zhongwen-b1-l1-hero-try1.png",
+      "aspect_ratio": "3:2",
+      "theme": "zhongwen",
+      "references": [
+        { "path": "zhongwen-book1-cover.png" },
+        { "path": "lin-flat-turnaround.png" },
+        { "path": "mimi-flat-turnaround.png" }
+      ],
+      "prompt": "An old Thai shophouse lane in the morning, teal shutters. A girl about nine with a black bob, warm tan skin and a yellow shirt sits at a noodle stall beside her father, a tall man with short black hair, light brown skin and a light blue shirt. A white and ginger cat sits on a stool. All shop signs are blank. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-l1-row1",
+      "output_file": "zhongwen-b1-l1-row1.png",
+      "aspect_ratio": "3:2",
+      "theme": "zhongwen",
+      "reference_chain": "zhongwen-b1-l1-hero-try1.png (chain A) or zhongwen-b1-l1-hero-try2.png (chain B)",
+      "references": [],
+      "prompt": "A tall man with short black hair, light brown skin and a light blue shirt stands beside a girl about nine with a black bob, warm tan skin and a yellow shirt. He is much taller. A teal door behind them. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-l1-row2",
+      "output_file": "zhongwen-b1-l1-row2.png",
+      "aspect_ratio": "3:2",
+      "theme": "zhongwen",
+      "reference_chain": "zhongwen-b1-l1-hero-try1.png (chain A) or zhongwen-b1-l1-hero-try2.png (chain B)",
+      "references": [],
+      "prompt": "The same tall man with short black hair, light brown skin and a light blue shirt smiles at a large bowl of noodles with chopsticks on a marble table. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-l1-row3",
+      "output_file": "zhongwen-b1-l1-row3.png",
+      "aspect_ratio": "3:2",
+      "theme": "zhongwen",
+      "reference_chain": "zhongwen-b1-l1-hero-try1.png (chain A) or zhongwen-b1-l1-hero-try2.png (chain B)",
+      "references": [],
+      "prompt": "The same tall man with short black hair, light brown skin and a light blue shirt lifts both arms and laughs, the girl with a black bob, warm tan skin and a yellow shirt claps. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "zhongwen-b1-l1-icons",
+      "output_file": "zhongwen-b1-l1-icons.png",
+      "aspect_ratio": "3:2",
+      "theme": "zhongwen",
+      "references": [],
+      "prompt": "Twelve small flat icons on white: a man's face, a heart, a bowl of noodles, a happy face, a tall man beside a child, a child at a height ruler, three steamed buns, a nose, an ear, a small school building. Arrange the twelve icons as twelve separate small icons, evenly spaced in a clean grid of four columns and three rows, with wide white gaps between them and white margins around them, each icon fully inside its own cell and apart from the others, so they can be cut apart later. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}
