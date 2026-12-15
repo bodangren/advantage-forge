@@ -19,6 +19,9 @@ The Blender trial card was shelved on 2026-11-28, resumed the same day after the
 
 The order of this list is the priority order (Daniel, 2026-11-27). These rows carry the open work now. The rows that moved out keep their QUEUE item on their own line. The item list comes from the retired `QUEUE.md` ([archive](./archive/QUEUE-2026-11-27.md)). The sections below keep their earlier order.
 
+- [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
+  *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*
+  *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40.*
 - [~] **Track: Subject theme art: Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane**
   *Link: [./tracks/subject_theme_art_20261215/](./tracks/subject_theme_art_20261215/)*
   *PM hand-off 2026-12-15 (Daniel, chat, 13:00). Light card: three phases, one task per result, the Muse picture path with a cost cap per result.*

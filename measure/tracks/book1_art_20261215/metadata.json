@@ -1,0 +1,22 @@
+{
+  "track_id": "book1_art_20261215",
+  "type": "chore",
+  "status": "in_progress",
+  "lane": "light",
+  "created_at": "2026-12-15T00:00:00Z",
+  "updated_at": "2026-12-15T00:00:00Z",
+  "description": "Book 1 art for Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks: illustrations and photographs through OpenRouter, up to USD 40 for all five books",
+  "estimated_tasks": 12,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-15 from the PM hand-off of 2026-12-15 20:15 (Daniel, 2026-12-15): the five Book 1 workbooks become picture-led student workbooks, and Forge makes the pictures. Daniel approved up to USD 40 for all five books. The books are math-p3, math-p4, science-p3, science-p4 and zhongwen-b1. The card has four phases: the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with the spend report. It runs no spec review, no review role, no gate and no final acceptance role. The status is in_progress: the Measure schema allows only new, in_progress and completed. The type is chore, as the other light cards use. The workstream is assets. The build source is design-book1.md and pack-fable/design.md of the Book 1 redesign. The Muse path scripts/primary-covers-muse.mjs (model meta/muse-image through OpenRouter) is the default for Math and Zhongwen. A generator script scripts/book1-art-gen.mjs takes the model id as a parameter for Science. Due: Lesson 1 art by 2026-12-20 and all lessons by 2027-01-12.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/book1_art_20261215/plan.md",
+    "measure/tracks/book1_art_20261215/spec.md",
+    "scripts/primary-covers-muse.mjs",
+    "/home/daniebo/Desktop/advantage-pr/measure/tracks/book1_redesign_20261215/design-book1.md",
+    "/home/daniebo/Desktop/handoff/book1-redesign/pack-fable/design.md"
+  ],
+  "dependencies": []
+}

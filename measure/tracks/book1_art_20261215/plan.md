@@ -1,0 +1,318 @@
+# Implementation plan: Book 1 art
+
+Status: in progress (opened 2026-12-15). The plan records execution state. Lane: light. Four phases.
+
+Track: `book1_art_20261215`.
+
+Source: PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Daniel's word: the Math, Science and
+Zhongwen Book 1 workbooks become picture-led student workbooks; Forge makes the pictures, up to
+USD 40 for all five books. The books are `math-p3`, `math-p4`, `science-p3`, `science-p4` and
+`zhongwen-b1`.
+
+The build sources are
+`~/Desktop/advantage-pr/measure/tracks/book1_redesign_20261215/design-book1.md` and
+`~/Desktop/handoff/book1-redesign/pack-fable/design.md`. Section 4 of `pack-fable/design.md` holds
+the Lesson 1 prompts. Section 1 holds the page sizes.
+
+The card is a light card. It runs no spec review, no review role, no gate and no final acceptance
+role. Each task below is one result and one evidence line.
+
+Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
+
+## Rules
+
+- Style. Math and Zhongwen: picture book, soft pencil outlines, flat gouache, warm light. The
+  Tally Town and Shophouse Lane art of card `subject_theme_art_20261215` stays in force. Use its
+  character sheets and covers as references. Science: photorealistic photographs in daylight, Thai
+  settings.
+- People are Thai, with diverse skin tones (warm tan, light brown, brown) and real primary ages.
+  No white Western teachers. A prompt with a person carries a skin clause (warm tan, light brown
+  or brown) and names hair and clothes. Vary the tones between people in one picture.
+- No prompt holds a count, a text, or a hanzi. Every prompt ends with: "No readable text, no
+  numbers, no Chinese characters, no flags."
+- Diagrams, charts, quantities, labels and hanzi are vector parts of the Workbooks build. They
+  never appear in a picture.
+- Picture path. The Muse path `scripts/primary-covers-muse.mjs` (model `meta/muse-image` through
+  OpenRouter, a requests JSON, a `costs.tsv`, a `--cap`, retries named `-tryN`) is the default for
+  Math and Zhongwen. For Science, Task 1 compares models of the OpenRouter image list and picks
+  the best photographic one. A build step writes `scripts/book1-art-gen.mjs`. It takes the model
+  id as a parameter and logs each paid call in `costs.tsv`.
+- Spend ledger. The spend ledger of the card is the sum of the `costs.tsv` files under
+  `out/book1-art/<book>/`. Report the spend at each delivery.
+- Cap USD 40 for the card. Caps per task: bake-off USD 1; Lesson 1: Math P3 USD 0.5, Science P3
+  USD 3, Zhongwen USD 1, Math P4 USD 0.5, Science P4 USD 3; Lessons 2 to 14: Math P3 USD 5,
+  Math P4 USD 5, Science P3 USD 8, Science P4 USD 8, Zhongwen USD 5. The sum of all caps is USD
+  40. At a cap, the session stops and reports to the orchestrator.
+- Route rule (PM 2026-12-15 21:40). A step that writes plans or runs scripts takes the route that
+  `ra-quota pick <role>` gives (`deepseek/deepseek-flash#high` is allowed). A step that must look
+  at a picture never runs on DeepSeek. It waits for a vision route from
+  `ra-quota pick vision-review`.
+- Builder and look check. A builder makes two tries of each picture blind where it cannot look.
+  The look check chooses between the tries. Keep the independence rules: a look check is done by
+  a family other than the picture model and other than the builder.
+- Do not use the `openchamber_image` tool. Do not use any other paid route.
+- Every build, render or test runs through
+  `bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. A Muse call
+  and a sharp resize are not builds.
+- Work folder: `out/book1-art/<book>/`. It is not delivered and not committed.
+- Requests and prompts are committed under `docs/book1-art/requests-<book>-L<nn>.json`. Helper
+  scripts live under `scripts/book1-art-*.mjs`. Do not change existing asset sources, scripts or
+  tests of other cards.
+- Output: `~/Desktop/handoff/book1-redesign/art/<book>/` with one `manifest.tsv` per book (columns:
+  file, bytes, pixels, sha256, prompt_id) at 300 dpi at the print size given in the list (pixels =
+  mm / 25.4 x 300). When a model gives fewer pixels, upscale with sharp lanczos3 and state the
+  native size in the Result lines.
+- Input: Workbooks writes the art lists to
+  `~/Desktop/handoff/book1-redesign/art-requests/<book>-L<nn>.tsv`. Lesson 1 of each book comes
+  first and starts from the Lesson 1 prompts of `pack-fable/design.md` section 4. The book order is
+  Math P3, Science P3, Zhongwen, Math P4, Science P4.
+- Commit by explicit path. Other sessions share the git checkout and the git index. Never push.
+- A task is `[x]` only with its result on the line or under it: the file paths, the pixel size, the
+  byte size, the SHA-256, the cost in USD, and the look result. A task with no recorded result is
+  not done. Use `[b]` with `deferred:<owner>` only for a real external owner.
+- The orchestrator tells the PM at each delivery. The report lists the facts changed.
+
+## Phase 1: Tools and model choice
+
+- [ ] Task 1: Model bake-off for the Science photographs.
+  - Build `scripts/book1-art-gen.mjs` with the model id as a parameter, an aspect ratio, references,
+    a `costs.tsv`, and a cap.
+  - Make Science P3 photo 1 on 4 candidate models from
+    `https://openrouter.ai/api/v1/models?output_modalities=image`: `meta/muse-image`,
+    `bytedance-seed/seedream-5-0-pro`, `google/gemini-nano-banana-3`,
+    `openai/gpt-image-2.6-flare`. Add or swap by price and photo quality if the call parameters
+    differ. Say what you used.
+  - Prompt: "Real photograph, soft morning light, eye level. In a Thai house yard, a girl about
+    eight with a black ponytail, warm tan skin and a yellow t-shirt, seen from the side, pours
+    water into a bowl for a small brown dog. A second bowl holds dog food. The dog looks at the
+    water. No readable text, no numbers, no Chinese characters, no flags."
+  - Write a contact sheet. Choose the model by a look check on a vision route (not DeepSeek).
+  - Cap: USD 1.
+  - Done-when: `scripts/book1-art-gen.mjs` exists, 4 candidate pictures and the contact sheet
+    exist, `costs.tsv` logs each paid call, and the chosen model is recorded with the look result.
+  - Record: the model ids and call parameters, the file paths, pixel sizes, byte sizes, SHA-256
+    values, the cost in USD, the chosen model, and the look result.
+  - Look check: a vision route from `ra-quota pick vision-review`. The family is not DeepSeek and
+    is independent of the picture model and the builder.
+
+## Phase 2: Lesson 1 art (due 2026-12-20)
+
+- [ ] Task 2: Math P3 Lesson 1 art. 3 pictures: hero, library corner, two children playing.
+  - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
+    `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers of
+    card `subject_theme_art_20261215` as references.
+  - Prompt 1 (Page 2 hero): "A Thai morning market square. A girl about eight with a black
+    ponytail, a yellow star hair clip, warm tan skin and a yellow t-shirt lays cut paper squares
+    on a wooden bench. A small round navy gecko with orange spots sits on a ruler. Three blank
+    wooden boards hang from the stall roofs. No readable text, no numbers, no Chinese characters,
+    no flags."
+  - Prompt 2 (Page 7, Step 6): "A school library corner in Thailand. A girl about nine with short
+    black hair, light brown skin and a white school shirt holds a blank card beside a tall shelf
+    of books. No readable text, no numbers, no Chinese characters, no flags."
+  - Prompt 3 (Page 9, Step 9): "Two Thai children at a low table play with blank square cards. A
+    boy with short black hair, brown skin and a blue shirt, a girl with two black braids, warm tan
+    skin and an orange shirt. No readable text, no numbers, no Chinese characters, no flags."
+  - Tik poses reuse the present sheet `tik-flat-poses.png`. No new art.
+  - Cap: USD 0.5.
+  - Done-when: 3 pictures exist at 300 dpi at the print size from the art list. Each prompt keeps
+    the style, the skin clause, and the closing sentence. Each file is in the Math P3 manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 3: Science P3 Lesson 1 art. 6 photographs.
+  - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
+    clause and hair and clothes named.
+  - Prompts (from `pack-fable/design.md` section 4, with skin clause and closing sentence added):
+    - Photo 1 (Page 2): "Real photograph, soft morning light, eye level. In a Thai house yard, a
+      girl about eight with a black ponytail, warm tan skin and a yellow t-shirt, seen from the
+      side, pours water into a bowl for a small brown dog. A second bowl holds dog food. The dog
+      looks at the water. No readable text, no numbers, no Chinese characters, no flags."
+    - Photo 2 (Page 4, food): "Real photograph from above on a wooden table. A plate of steamed
+      rice, one grilled fish and cut mango. No readable text, no numbers, no Chinese characters,
+      no flags."
+    - Photo 3 (Page 4, water): "Real photograph, close. A cat drinks water from a white bowl on a
+      tiled floor. No readable text, no numbers, no Chinese characters, no flags."
+    - Photo 4 (Page 4, air): "Real photograph. A boy about eight with short black hair, brown
+      skin and a blue school shirt runs in a school field and breathes with an open mouth, seen
+      from the side. No readable text, no numbers, no Chinese characters, no flags."
+    - Photo 5 (Page 6, Step 7): "Real photograph. A brown cow eats green grass in a Thai rice
+      field edge. No readable text, no numbers, no Chinese characters, no flags."
+    - Photo 6 (Page 9, Step 10): "Real photograph. A girl about eight with short black hair, warm
+      tan skin and a white t-shirt holds a small puppy on her lap, seen from the side. No readable
+      text, no numbers, no Chinese characters, no flags."
+  - Page 11, Step 12 has no picture; the child draws.
+  - Use the model chosen in Task 1 through `scripts/book1-art-gen.mjs`.
+  - Cap: USD 3.
+  - Done-when: 6 photographs exist at 300 dpi at the print size from the art list. Each file is
+    in the Science P3 manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
+  icon sheet of 12 flat icons.
+  - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: fuchsia 400
+    `#e879f9`, plum `#86198f`, shutter teal `#115e59`, cream `#fffbeb`. Use the Shophouse Lane
+    character sheets and covers of card `subject_theme_art_20261215` as references.
+  - Prompt 1 (Page 2 hero): "An old Thai shophouse lane in the morning, teal shutters. A girl
+    about nine with a black bob, warm tan skin and a yellow shirt sits at a noodle stall beside
+    her father, a tall man with short black hair, light brown skin and a light blue shirt. A white
+    and ginger cat sits on a stool. All shop signs are blank. No readable text, no numbers, no
+    Chinese characters, no flags."
+  - Prompt 2 (Page 4, row 1): "A tall man with short black hair, light brown skin and a light blue
+    shirt stands beside a girl about nine with a black bob, warm tan skin and a yellow shirt. He
+    is much taller. A teal door behind them. No readable text, no numbers, no Chinese characters,
+    no flags."
+  - Prompt 3 (Page 4, row 2): "The same tall man with short black hair, light brown skin and a
+    light blue shirt smiles at a large bowl of noodles with chopsticks on a marble table. No
+    readable text, no numbers, no Chinese characters, no flags."
+  - Prompt 4 (Page 4, row 3): "The same tall man with short black hair, light brown skin and a
+    light blue shirt lifts both arms and laughs, the girl with a black bob, warm tan skin and a
+    yellow shirt claps. No readable text, no numbers, no Chinese characters, no flags."
+  - Row 4 has no picture; the child draws.
+  - Prompt 5 (Page 3, icon sheet of 12 flat icons): "Twelve small flat icons on white: a man's
+    face, a heart, a bowl of noodles, a happy face, a tall man beside a child, a child at a height
+    ruler, three steamed buns, a nose, an ear, a small school building. No readable text, no
+    numbers, no Chinese characters, no flags."
+  - The two ten frames stay vector parts. Lin and Mimi poses reuse the present sheets. No new art.
+  - Cap: USD 1.
+  - Done-when: 5 pictures exist at 300 dpi at the print size from the art list: the hero, the 3
+    row pictures, and the icon sheet. Each file is in the Zhongwen manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
+  - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
+    `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers as
+    references.
+  - Prompt 1 (Page 2 hero): "A Thai market square in the afternoon. A girl about nine with a black
+    ponytail, warm tan skin and a yellow t-shirt holds a paper kite against the sky. A small round
+    navy gecko with orange spots sits on a bench. Two blank wooden boards hang from the stall
+    roofs. No readable text, no numbers, no Chinese characters, no flags."
+  - Prompt 2 (Page 7, Step 6): "A Thai town seen from a hill at evening, many small houses, a
+    river and a bridge. No readable text, no numbers, no Chinese characters, no flags."
+  - Prompt 3 (Page 9, Step 9): the same picture as Math P3 Prompt 3. Share the same file.
+  - Cap: USD 0.5.
+  - Done-when: 3 pictures exist at 300 dpi at the print size from the art list. The shared game
+    picture is the same file in Math P3 and Math P4. Each file is in the Math P4 manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 6: Science P4 Lesson 1 art. 6 photographs.
+  - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
+    clause and hair and clothes named.
+  - Prompts (from `pack-fable/design.md` section 4, with skin clause and closing sentence added):
+    - Photo 1 (Page 2): "Real photograph on a plain white ground, soft daylight. One whole
+      marigold plant lifted from the soil, laid flat: washed roots spread at the bottom, a green
+      stem, six leaves, one open orange flower and one bud. A little dark soil stays on the roots.
+      No hands. No readable text, no numbers, no Chinese characters, no flags."
+    - Photo 2 (Page 4, roots): "Real photograph, close. The roots of a young plant in dark wet
+      soil, seen through the side of a glass jar. No readable text, no numbers, no Chinese
+      characters, no flags."
+    - Photo 3 (Page 4, leaf): "Real photograph, close. One green leaf in sunlight, the veins
+      clear. No readable text, no numbers, no Chinese characters, no flags."
+    - Photo 4 (Page 4, flower and seeds): "Real photograph. A dry marigold flower head opened on a
+      white plate, the thin dark seeds beside it. No readable text, no numbers, no Chinese
+      characters, no flags."
+    - Photo 5 (Page 5, Step 5): "Real photograph. Two Thai children in white school shirts, seen
+      from behind, look at a small plant in a clear plastic cup on a desk. One child has warm tan
+      skin and short black hair, the other has brown skin and a black ponytail. No readable text,
+      no numbers, no Chinese characters, no flags."
+    - Photo 6 (Page 9, Step 10): "Real photograph. A wilted plant in a dry pot beside a healthy
+      plant in a wet pot, on a window shelf. No readable text, no numbers, no Chinese characters,
+      no flags."
+  - The labelled plant diagrams of pages 3 and 4 stay vector parts.
+  - Use the model chosen in Task 1 through `scripts/book1-art-gen.mjs`.
+  - Cap: USD 3.
+  - Done-when: 6 photographs exist at 300 dpi at the print size from the art list. Each file is
+    in the Science P4 manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+## Phase 3: Lessons 2 to 14 (due 2027-01-12)
+
+- [ ] Task 7: Math P3 Lessons 2 to 14 art.
+  - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p3-L<02..14>.tsv`. A lesson starts
+    when its TSV exists.
+  - Style and prompt rules as Task 2. Use the Tally Town references.
+  - Cap: USD 5.
+  - Done-when: every picture of Lessons 2 to 14 exists at 300 dpi at the print size from its list.
+    Requests and prompts are committed under `docs/book1-art/`. Each file is in the Math P3
+    manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 8: Science P3 Lessons 2 to 14 art.
+  - Input: `~/Desktop/handoff/book1-redesign/art-requests/science-p3-L<02..14>.tsv`. A lesson
+    starts when its TSV exists.
+  - Style and prompt rules as Task 3. Use the Task 1 model.
+  - Cap: USD 8.
+  - Done-when: every picture of Lessons 2 to 14 exists at 300 dpi at the print size from its list.
+    Requests and prompts are committed under `docs/book1-art/`. Each file is in the Science P3
+    manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 9: Zhongwen Book 1 Lessons 2 to 14 art.
+  - Input: `~/Desktop/handoff/book1-redesign/art-requests/zhongwen-b1-L<02..14>.tsv`. A lesson
+    starts when its TSV exists.
+  - Style and prompt rules as Task 4. Use the Shophouse Lane references.
+  - Cap: USD 5.
+  - Done-when: every picture of Lessons 2 to 14 exists at 300 dpi at the print size from its list.
+    Requests and prompts are committed under `docs/book1-art/`. Each file is in the Zhongwen
+    manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 10: Math P4 Lessons 2 to 14 art.
+  - Input: `~/Desktop/handoff/book1-redesign/art-requests/math-p4-L<02..14>.tsv`. A lesson starts
+    when its TSV exists.
+  - Style and prompt rules as Task 5. Use the Tally Town references.
+  - Cap: USD 5.
+  - Done-when: every picture of Lessons 2 to 14 exists at 300 dpi at the print size from its list.
+    Requests and prompts are committed under `docs/book1-art/`. Each file is in the Math P4
+    manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+- [ ] Task 11: Science P4 Lessons 2 to 14 art.
+  - Input: `~/Desktop/handoff/book1-redesign/art-requests/science-p4-L<02..14>.tsv`. A lesson
+    starts when its TSV exists.
+  - Style and prompt rules as Task 6. Use the Task 1 model.
+  - Cap: USD 8.
+  - Done-when: every picture of Lessons 2 to 14 exists at 300 dpi at the print size from its list.
+    Requests and prompts are committed under `docs/book1-art/`. Each file is in the Science P4
+    manifest.
+  - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
+    upscale, cost in USD, look result.
+  - Look check: a vision route, independent of the picture model and the builder.
+
+## Phase 4: Hand-off and spend report
+
+- [ ] Task 12: The hand-off and the spend report.
+  - Each book folder in `~/Desktop/handoff/book1-redesign/art/<book>/` holds `manifest.tsv` and
+    `check-table.md`.
+  - Done-when: `manifest.tsv` holds one row per file with the columns file, bytes, pixels, sha256,
+    prompt_id. `check-table.md` lists each file against each rule of this card. Every sha256
+    equals the file on disk. The spend per book and the total are reported.
+  - Record: the folder paths, the file counts, the spend per book and the total in USD against
+    the USD 40 cap, and the report to the PM. The spend ledger is the sum of the `costs.tsv` files
+    under `out/book1-art/<book>/`.
+
+## Open points
+
+- (a) The art-requests TSV files do not exist yet. They come from Workbooks under
+  `~/Desktop/handoff/book1-redesign/art-requests/`. Each Lessons 2 to 14 task starts when its TSV
+  files exist.
+- (b) Look checks wait for a vision route from `ra-quota pick vision-review`. No step that must
+  look at a picture runs on DeepSeek.
+- (c) Muse and the other image models are metered OpenRouter calls. Daniel approved USD 40 for all
+  five books. The orchestrator reports the spend at each delivery.
