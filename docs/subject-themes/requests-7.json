@@ -140,5 +140,43 @@
     "zhongwen-book1-cover try 1 text, the two sentences that differ from the prompt in this file: (a) the mother sentence read \"A woman with light brown skin, tied black hair and a blue blouse passes a cup from a shop window. Her skin is a clearly different, deeper tone than the skin of the girl.\"; (b) the first sentence read \"...the girl's skin is warm tan, the woman's skin is light brown (a clearly different, deeper tone than the girl), the girl's hair clip is a plain light fuchsia pink clip, and the girl's apron is plum purple.\". Tries 2 to 4 gave a woman and a girl of near equal tone (median lum 155 to 162 against 158 to 172) and a clip of pixel hue 330 to 340. Try 1 was delivered: exact clip colour (#e879fb) and two clearly different tones, but the woman is a medium brown (median rgb 162,92,63), deeper than light brown.",
     "zhongwen-book1-cover try 1 (USD 0.01, edit-style call): layout, sky and roofs kept, Lin warm tan with the right clip and apron, but the woman's skin was a medium-dark brown, rgb(146,83,58), not light brown. The clause \"a clearly different, deeper tone\" over-darkened her. Rejected. The prompt in this file is the one of try 2 and later (light caramel brown, only a little deeper than the girl, not dark).",
     "math-p3-cover try 1 (USD 0.01): skin tone correct, but the extra BOTTOM_PAPER clause (not in the Task 4 P3 prompt) gave hard rectangular picture edges and flat blocks top and bottom. Rejected. The clause was removed from the P3 prompt; the P3 prompt in this file is the one of try 2 and later."
-  ]
+  ],
+  "fix": {
+    "date": "2026-12-15",
+    "id": "math-p4-cover-kitefix",
+    "reason": "The P4 kite showed an X of cross-spars and read as four parts. The theme spec asks for a centre fold with two equal halves.",
+    "model": "meta/muse-image",
+    "aspect_ratio": "3:4",
+    "prompt": "Same picture, same girl, same layout, same town, same bridge, same bench and same gecko as the first reference picture. Change only the kite. The kite is a plain diamond of paper with exactly one straight vertical fold line from its top tip to its bottom tip. The left half of the kite is one flat orange (#fb923c). The right half of the kite is one flat cream (#fff7ed). The two halves are equal in size. The kite has no cross sticks, no X, no diagonal lines, no tail, no bows, no pattern and no other line. The fold line is the only line that divides the kite. The kite hangs from one plain thin string held in her hands. Keep May exactly as in the first reference picture: a girl about eight years old with warm tan skin, a black ponytail, a yellow star hair clip, a yellow t-shirt and a blue pleated skirt. Keep Tik, the small round deep navy gecko with bright orange spots and a cream belly, sitting on the wooden bench. Picture-book cover illustration, portrait page, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. The top third of the picture stays clear open pale sky with nothing in it. The bottom of the picture stays plain cream paper. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags, no emblems. The second reference picture is the morning cover of the same book: it shows the same girl and the same town.",
+    "references_try1_2": [
+      "7/fix/p4-v2-original.png (the delivered P4 Muse original of Task 7)",
+      "7/fix/p3-original.png (the Task 7 P3 Muse original)"
+    ],
+    "references_try3_4": [
+      "7/fix/p4-guide.png (try 3) or 7/fix/p4-guide2.png (try 4): the P4 original with a clean flat two-half kite drawn over the old kite by sharp (scripts-free, out/subject-themes/7/fix/guide.mjs and guide2.mjs)",
+      "7/fix/p3-original.png"
+    ],
+    "suffix_try2": "The kite must be drawn as exactly two large flat shapes: a left half and a right half, split by one single straight vertical line that runs from the top tip straight down to the bottom tip. Inside each half there is no line at all: no cross, no X, no diagonal line, no horizontal line, no second fold, no stick showing through. The left half is solid orange only. The right half is solid cream only. The only dark line inside the kite is the one vertical fold line. The kite string is attached below the kite and does not cross the kite.",
+    "suffix_try3": "The first reference picture is the picture to keep. Its kite is already correct: it has two flat halves, orange on the left and cream on the right, divided by one single straight fold line from the top tip to the bottom tip, and nothing else. Keep the girl, the town, the gecko and the kite exactly as in the first reference picture. Redraw the kite only in the same soft pencil outline and gouache style as the rest of the picture. Add no line inside the kite.",
+    "suffix_try4": "The first reference picture is the picture to keep. Its kite is already correct: it is symmetric, with two equal flat halves, orange on the left and cream on the right, divided by one single straight fold line from the top tip to the bottom tip, and nothing else. Keep the girl, the town, the gecko and the kite exactly as in the first reference picture, with the same size and the same two equal halves. Redraw the kite only in the same soft pencil outline and gouache style as the rest of the picture. Add no line inside the kite.",
+    "tries": [
+      {
+        "try": 1,
+        "result": "rejected: X of cross lines still drawn, kite reads as four parts"
+      },
+      {
+        "try": 2,
+        "result": "rejected: same X, the old kite in the reference was copied"
+      },
+      {
+        "try": 3,
+        "result": "one fold, two flat halves, no X; rejected: the guide was lopsided, the cream half about 60 percent of the kite"
+      },
+      {
+        "try": 4,
+        "result": "accepted: one fold, two flat halves, symmetric about the fold (corner distance 202 and 203 px); May, town, Tik, sky unchanged"
+      }
+    ],
+    "delivered": "try 4 (math-p4-cover-kitefix-try4.png, 1344x1792 Muse original, print by scripts/subject-theme-r7-print.mjs)"
+  }
 }

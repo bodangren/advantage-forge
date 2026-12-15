@@ -377,6 +377,27 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     "light brown" that was asked for. She differs clearly from Lin (warm tan, median rgb 221,151,104). The
     alternative tries (2 to 4) have a light caramel mother but nearly the same tone as Lin and a pink clip.
     P4 kite tip still starts at 24% of the height. The independent look check is pending.
+  - Task 7 fix (2026-12-15), P4 cover kite only: the Task 7 kite showed an X of cross-spars and read as four
+    parts. The new `art/math/covers/math-p4-cover.png` is 2310x3135, 9464369 bytes, SHA-256
+    `56b8ac6dfad3d8839c3bbbf715c497b1c9606796cb1a772639ff56bbb2062c66`. The old file had SHA-256
+    `5b574e88fcfba7b7c111aa1685ef21cdd49f47e47ca5a16e39d9f39af8998afd`; it is kept as
+    `out/subject-themes/7/old/math-p4-cover-v2.png`. Method: 4 Muse calls, USD 0.04 (`out/subject-themes/7/fix/costs.tsv`,
+    also appended to `out/subject-themes/7/costs.tsv`). Total of Task 4 now USD 0.21 of cap USD 1. Tries 1 and 2
+    (edit-style call with the old P4 original as reference) kept the X. Try 3 and try 4 used the old P4 original with
+    a clean two-half kite drawn over the old kite by sharp as the first reference; try 3 had a lopsided guide (cream
+    about 60 percent), so try 4 used a symmetric guide. Try 4 accepted. The order of this fix allowed a 4th call
+    when it clearly helps. Print: `scripts/subject-theme-r7-print.mjs`
+    (crop 1316x1786, lanczos3, 2310x3135). Prompt and clauses: `fix` section of `docs/subject-themes/requests-7.json`.
+    Work files: `out/subject-themes/7/fix/` (guides, tries, kite crops).
+  - Task 7 fix look (builder, full-size view of the picture and a 3x crop of the kite): the kite shows one straight
+    fold line from tip to tip and two flat halves, orange on the left and cream on the right; no X, no cross-spar, no
+    extra line, no tail bow; the corner distances from the fold are 202 px and 203 px, so the halves are equal in
+    size. May has the same warm tan skin, ponytail, star clip, yellow t-shirt and blue skirt; the town, the bridge and
+    Tik on the bench are as before; the top third is clear sky; no text, no digit, no flag, no emblem. Weak point: the
+    kite tip still starts at 24 percent of the height. The independent look check is pending.
+  - Task 7 fix hand-off: `art/math/manifest-result-4.tsv` row rewritten; `manifest.tsv` and `check-table.md` rebuilt by
+    `scripts/subject-theme-r6-handoff.mjs` (no mismatch, 0 FAIL cells); `sha256sum -c` 44 of 44 OK (math) and 51 of
+    51 OK (zhongwen). Facts changed: none.
 
 ## Open points
 
