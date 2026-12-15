@@ -1,0 +1,159 @@
+{
+  "result": 3,
+  "model": "meta/muse-image",
+  "requests": [
+    {
+      "id": "folding-ruler",
+      "output_file": "folding-ruler.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A wooden folding ruler, partly unfolded in a zigzag of four short hinged sections, warm wood with orange painted ends and navy hinge pins. It shows plain short tick marks only, with no numbers and no letters. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "carpenters-square",
+      "output_file": "carpenters-square.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A plain carpenter's square, an L-shaped tool with a long arm and a short arm, deep navy painted metal with cream edges and a few plain short tick marks only, no numbers, no letters. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "bead-belt",
+      "output_file": "bead-belt.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A child's bead belt coiled loosely, made of round orange, navy and cream wooden beads on a cord, with a small wooden toggle clasp. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "abacus-shield",
+      "output_file": "abacus-shield.png",
+      "aspect_ratio": "1:1",
+      "theme": "shared",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A round shield shaped like an abacus: a sturdy wooden frame with a cream face, horizontal rods holding round orange and navy beads in neat rows, a navy rim and a leather grip strap. A game equipment item. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "balance-scale",
+      "output_file": "balance-scale.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A brass balance scale with a navy base, a centre post, a level beam and two small round pans hanging on short chains, one orange ribbon on the beam. The beam is level and the pans are empty. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "sand-timer",
+      "output_file": "sand-timer.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A sand timer, two glass bulbs joined at a narrow neck, held between two round navy wooden caps and three posts, warm orange sand half in the upper bulb and half in the lower bulb. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "drawing-compass",
+      "output_file": "drawing-compass.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A drawing compass for circles, two slim navy metal legs joined at a round orange hinge knob, one leg ends in a sharp point and the other in a short pencil with an orange tip, legs opened a little. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "tally-stick",
+      "output_file": "tally-stick.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A smooth cream wooden tally stick, a flat rounded rod with a row of plain short navy notches cut along one edge and an orange cord tied through a hole at the top. Notches only, no numbers and no letters. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "builders-apron",
+      "output_file": "builders-apron.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A builder's work apron, orange canvas with a navy neck strap and waist ties, a large front pocket with a stitched navy edge holding a small folded ruler and a small pencil, cream stitching. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "paper-kite",
+      "output_file": "paper-kite.png",
+      "aspect_ratio": "1:1",
+      "theme": "math",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: orange #fb923c, deep navy #1e3a8a, cream #fff7ed. A paper kite in the classic diamond shape, divided by a centre cross frame into four panels coloured orange, navy, cream and orange, with a short curly tail of three small cream paper bows on a string. Plain, with no pattern, no text and no symbols. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "writing-brush",
+      "output_file": "writing-brush.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A calligraphy writing brush, a slim bamboo handle with a deep plum band and a fuchsia tip cap, a soft round tuft of dark ink-wet bristles with a fine point, resting at a slight angle. No writing. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "ink-stone",
+      "output_file": "ink-stone.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#ff00ff",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure magenta #ff00ff, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no magenta of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A traditional ink stone, a smooth dark slate block with a rounded rim and a shallow round well holding a small pool of black ink, a small cream ink stick lying beside it. The slate is dark grey with a hint of teal. No pink or fuchsia on the object. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "name-seal",
+      "output_file": "name-seal.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A traditional stone name seal, a small upright square stone stamp in cream stone, with a rounded cube shaped body and a small carved round knob on top as a handle, standing on its flat base, its sides plain and blank with no mark of any kind. Beside it sits a small shallow round red ink pad in a plum coloured box with the lid open, the ink a smooth shiny red circle. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems.",
+      "note": "attempt 2: the first picture read as a pouch"
+    },
+    {
+      "id": "teapot",
+      "output_file": "teapot.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#ff00ff",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure magenta #ff00ff, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no magenta of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A round belly teapot, glazed shutter teal with a cream lid, a curved spout, a curved cream handle and a small round cream lid knob, a thin cream band around the middle. Plain glaze with no pattern. No pink or fuchsia on the object. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "bun-basket",
+      "output_file": "bun-basket.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#ff00ff",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure magenta #ff00ff, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no magenta of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A round woven bamboo steamer basket with its lid set beside it, three plump white steamed buns showing inside, a thin teal cloth tucked under them. Warm tan bamboo, cream buns. No pink or fuchsia on the object. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "paper-fan",
+      "output_file": "paper-fan.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A folding paper fan, half open in a wide arc, a blank cream paper face with plain fuchsia edge bands and slim deep plum wooden ribs, a small plum tassel. The paper face is completely blank with no picture and no marks. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "festival-drum",
+      "output_file": "festival-drum.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A festival barrel drum on a small wooden stand, a deep plum painted wooden body with two cream drum skins and a row of round brass studs around each rim, two short wooden drumsticks resting on top, a fuchsia sash tied around the middle. Plain, no dragon, no emblem, no pattern. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "painters-apron",
+      "output_file": "painters-apron.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A sign painter's apron, cream canvas with a few soft fuchsia and plum paint smudges, shutter teal neck strap and waist ties, one front pocket holding two paint brushes. The apron is plain and blank with no writing. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    },
+    {
+      "id": "enamel-cup",
+      "output_file": "enamel-cup.png",
+      "aspect_ratio": "1:1",
+      "theme": "zh",
+      "ground": "#00ff00",
+      "prompt": "Game item icon in a chibi 3D look, smooth rounded shapes, soft light, a thin deep navy outline. One single object, centred, seen in three-quarter view, with a wide empty margin around it. The whole background is one flat even pure green #00ff00, with no shadow, no gradient, no floor and nothing else in the picture. The object itself holds no green of the background colour. Palette: fuchsia #e879f9, deep plum #86198f, shutter teal #115e59, cream #fffbeb. A classic enamel cup, a cream body with a thick fuchsia rim, a small curved handle in fuchsia, a slim shutter teal line under the rim, glossy enamel. Plain, no writing and no picture on it. No readable text, no numbers, no flags. No readable text, no Chinese characters, no flags, no emblems."
+    }
+  ]
+}
