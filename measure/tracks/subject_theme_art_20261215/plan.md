@@ -1,0 +1,165 @@
+# Implementation plan: Subject theme art
+
+Status: in progress (opened 2026-12-15). The plan records execution state. Lane: light. Three phases.
+
+Track: `subject_theme_art_20261215`. Portfolio outcome: `subject-themes-art`.
+
+Source: the PM hand-off of 2026-12-15 (Daniel, chat, 13:00: "I want you to synthesize them and
+implement"). Daniel approved this art until it is live, picture generation included, inside the
+paid plans. The PM order "Stay parked" of 2026-12-10 is lifted for this card only. Every other Forge
+card stays parked. The build sources are `~/Desktop/handoff/subject-themes/theme-math.md` and
+`~/Desktop/handoff/subject-themes/theme-zhongwen.md`. Section 8 of each file holds the image
+prompts. Section 6 of each file holds the backdrop tables and the item lists. Section 7 holds the
+cover rows.
+
+The card makes the art of two themes inside the Chibi Quest skin: Math Advantage "Tally Town" and
+Zhongwen Advantage "Shophouse Lane". Workbooks and the monorepo wait for it.
+
+The card is a light card. It runs no spec review, no review role, no gate and no final acceptance
+role. Each task below is one result and one evidence line.
+
+Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is set for result 5.
+
+## Rules
+
+- All people are Thai. A prompt describes hair and clothes only. It uses no ethnic word and no skin
+  word.
+- No picture holds readable text, a digit, a Chinese character, a flag, or an emblem. Signs, price
+  boards, notices, books, rulers, clocks, and the name seal stay blank or show plain marks only. A
+  ruler shows ticks without numbers. A clock shows ticks without numerals. The name seal face is
+  plain and holds no character.
+- No temple and no shrine backdrop. Lanterns appear only on `festival-street`, as street light.
+- An image model never draws a quantity, a digit, or a diagram (Math theme rule 5). Code draws the
+  count of lit tail bands and every diagram later. The tail of Tik shows ten equal bands, unlit.
+- Palette. Math: orange 400 `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Zhongwen: fuchsia 400
+  `#e879f9`, plum `#86198f`, shutter teal `#115e59`, cream `#fffbeb`. State the palette in the
+  prompts.
+- The Muse path is `scripts/primary-covers-muse.mjs`: model `meta/muse-image` through OpenRouter, a
+  requests JSON file, a `costs.tsv`, and a `--cap`. The card uses this path unless a task says
+  otherwise.
+- Log each paid call in `costs.tsv`. The caps are: result 1 USD 2, result 2 USD 4, result 3 USD 3,
+  result 4 USD 1, result 5 USD 5. A picture gets at most 3 tries. When a cap is reached, the
+  session stops and reports to the orchestrator.
+- Do not use the `openchamber_image` tool. Do not use any other paid route.
+- Every build, render, or test command runs through
+  `bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. A Muse call
+  and a sharp resize are not builds.
+- The work folder is `out/subject-themes/<result>/`. It is not delivered and not committed.
+- The request JSON files and the prompts are committed under `docs/subject-themes/`: one
+  `requests-<result>.json` for each result. Each prompt is then on record.
+- Helper scripts, if needed, go in `scripts/subject-theme-*.mjs`. Do not change any existing asset
+  source, script, or test.
+- The delivery folder is `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/`. Each of the two
+  folders holds the subfolders `characters/`, `backdrops/`, `items/`, `covers/` and one
+  `manifest.tsv`. The manifest columns are: file, bytes, pixels, sha256, result, prompt_id.
+- The shared abacus exists in both folders with the same SHA-256.
+- Commit by explicit path. Other sessions share this checkout and the git index. Never push. Never
+  rewrite history.
+- A task is `[x]` only with its result on the line or under it: the file paths, the pixel size, the
+  byte size, the SHA-256, the cost in USD, and the look result. A task with no recorded result is
+  not done.
+- A look check is an independent vision review by a family other than Muse and other than Claude,
+  dispatched by the orchestrator. It writes `out/subject-themes/<result>/look-<n>.json`.
+- The orchestrator tells the PM at each result.
+- No task needs Thai review: the card has no Thai text. If a wait for Daniel's Thai review ever
+  arises, use `[b]` with the field `deferred:thai` and the Task id.
+
+## Phase 1: Results 1 to 4
+
+- [ ] Task 1: Character sheets. Four characters, each in a chibi 3D version and a flat picture-book
+  version. That is 8 sheets. Each sheet shows front, three-quarter, and side views on a plain white
+  ground.
+  - Tik, the Math gecko. Poses: point, hold a blank card, tail curled to show ten equal bands,
+    cheer, think, sit on a frame.
+  - Lin, the Zhongwen guide. Poses: wave, read a card, point, paint a sign, listen, cheer.
+  - Mimi, the shop cat, white and ginger with a teal collar. Poses: sit, walk, and five tail poses:
+    flat and high, rising, dipping then rising, falling, curled.
+  - Ink Blot, the Zhongwen Class Quest boss. A smudge creature that covers the signs. Poses: idle,
+    looming, spreading ink, hurt, defeated.
+  - Prompt start: the "Image prompts" of section 8 of the two theme files.
+  - Delivery: `art/math/characters/` for Tik. `art/zhongwen/characters/` for Lin, Mimi, and Ink Blot.
+  - Cap: USD 2.
+  - Done-when: 8 sheets exist. Each pose reads on its own. No sheet holds text. The colors match the
+    palette.
+  - Record: the file names, the pixel sizes, the byte sizes, the SHA-256 values, the cost in USD,
+    and the look result.
+  - Look check: an independent vision review by a family other than Muse and other than Claude,
+    dispatched by the orchestrator; it writes `out/subject-themes/1/look-<n>.json`.
+- [ ] Task 2: Wave 1 backdrops, day and night. WebP under 250 KB. Sizes 1080x1920 (portrait) and
+  1920x1080 (landscape).
+  - Math: `market-square`, `carpenter-yard`, `counting-house`.
+  - Zhongwen: `shophouse-lane`, `sign-shop`, `fresh-market`.
+  - That is 6 backdrops x 4 files = 24 files.
+  - Prompt content: the contents column of the table in section 6 of each theme file.
+  - The center stays quiet for UI panels. The night file is made from the day file as a reference,
+    so the layout matches.
+  - Cap: USD 4.
+  - Done-when: 24 WebP files exist. Each file is under 250 KB at the exact pixel size. Each file is
+    reviewed for the rules.
+  - Record: the file names, the pixel sizes, the byte sizes, the SHA-256 values, the cost in USD,
+    and the look result.
+  - Look check: an independent vision review by a family other than Muse and other than Claude,
+    dispatched by the orchestrator; it writes `out/subject-themes/2/look-<n>.json`.
+- [ ] Task 3: Items, 256x256, transparent ground, PNG or WebP.
+  - Math list (10): folding ruler, carpenter's square, bead belt, abacus shield, balance scale, sand
+    timer, drawing compass, tally stick, builder's apron, paper kite.
+  - Zhongwen list (10): writing brush, ink stone, name seal, teapot, bun basket, paper fan, abacus,
+    festival drum, painter's apron, enamel cup with a fuchsia rim.
+  - The Zhongwen abacus IS the Math abacus shield. It is one shared item and one file. The card
+    copies it to both folders with the same SHA-256. That makes 19 unique items.
+  - Cap: USD 3.
+  - Done-when: 19 files plus the shared copy exist. Each file has a clean alpha edge on a dark and on
+    a light check ground, with no halo.
+  - Record: the file names, the pixel sizes, the byte sizes, the SHA-256 values, the cost in USD,
+    and the look result.
+  - Look check: an independent vision review by a family other than Muse and other than Claude,
+    dispatched by the orchestrator; it writes `out/subject-themes/3/look-<n>.json`.
+- [ ] Task 4: Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
+  light. Use the cover prompts of section 8 and the cover rows of section 7 of the theme files.
+  - Math P3: morning. May lays cut paper squares in equal rows on a bench. Tik sits on a ruler. The
+    market square and the bridge stand behind.
+  - Math P4: afternoon. May holds a paper kite against the sky with the center fold. Tik sits on the
+    bench.
+  - Zhongwen Book 1: Lin paints a blank sign. Her mother passes a cup from the shop window. Mimi
+    sits on a stool. Teal shutters recede along the lane.
+  - Each cover keeps clear sky for the title.
+  - This task needs the Task 1 sheets as references.
+  - Delivery: `covers/` of each theme folder.
+  - Cap: USD 1.
+  - Done-when: 3 covers exist at a print size of at least 3000 px on the long side, each with a clear
+    title field.
+  - Record: the file names, the pixel sizes, the byte sizes, the SHA-256 values, the cost in USD,
+    and the look result.
+  - Look check: an independent vision review by a family other than Muse and other than Claude,
+    dispatched by the orchestrator; it writes `out/subject-themes/4/look-<n>.json`.
+
+## Phase 2: Result 5
+
+- [ ] Task 5: Wave 2 backdrops, the same format as Task 2. Start after Tasks 1 to 4 are `[x]`.
+  - Math: `tile-works`, `weigh-pier`, `clock-tower`, `tally-hall`.
+  - Zhongwen: `tea-house`, `breakfast-shop`, `river-pier`, `festival-street`.
+  - That is 8 backdrops x 4 files = 32 files.
+  - Cap: USD 5.
+  - Done-when: 32 WebP files exist. Each file is under 250 KB at the exact pixel size. Each file is
+    reviewed for the rules. Lanterns appear only in `festival-street`.
+  - Record: the file names, the pixel sizes, the byte sizes, the SHA-256 values, the cost in USD,
+    and the look result.
+  - Look check: an independent vision review by a family other than Muse and other than Claude,
+    dispatched by the orchestrator; it writes `out/subject-themes/5/look-<n>.json`.
+
+## Phase 3: Hand-off
+
+- [ ] Task 6: The hand-off. Each theme folder holds `manifest.tsv` and `check-table.md`.
+  - `manifest.tsv` holds one row per file with the columns: file, bytes, pixels, sha256, result,
+    prompt_id.
+  - `check-table.md` lists each file against each rule of this card.
+  - Done-when: in each theme folder the manifest exists and every sha256 equals the file on disk
+    (check with `sha256sum`). The shared abacus has the same sha256 in both folders.
+  - Record: the folder paths, the file counts, the total spend in USD, and the PM report.
+
+## Open points
+
+- (a) The app draws the lit-band tail counts 1 to 10 of Tik with code. The card does not deliver
+  them as pictures.
+- (b) The Muse route is a metered OpenRouter call. Daniel's approval says "inside the paid plans".
+  The orchestrator reports the calls and the spend to the PM at each result.
