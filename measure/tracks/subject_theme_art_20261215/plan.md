@@ -216,10 +216,23 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     little older and rounder. Weak points: on P4 the kite tip starts at 24% of the height, so the clear
     title field is the top 24%; on the Zhongwen cover the top 24% is a flat pale block with a hard
     edge, and the roofs are cut straight at that edge; the print files are upscaled, not native.
+  - Rework (2026-12-15), Zhongwen Book 1 cover only: the new `zhongwen-book1-cover.png` is 2310x3135,
+    13335530 bytes, SHA-256 `f1a18907536a266f085ea5022781da8398b334369775d186821259941cc85954`. The old
+    file had SHA-256 `a736b1ead0d91e460b64e50de6882e983584ae9daa52ad2a945e98b8257375cc`; the old
+    Muse original is kept as `out/subject-themes/4/accepted/zhongwen-book1-cover-v1.png`. Method: 3
+    extension calls at 3:4 (try 1 and try 2 from the old cover; try 3 from try 2). Accepted: try 3
+    (`zhongwen-book1-cover-ext-from2`). Cost USD 0.03 for the rework (USD 0.10 in `costs.tsv` for the
+    whole task, extra cap USD 0.30). Prompts: `rework` section of `docs/subject-themes/requests-4.json`.
+    Manifest row rewritten in `art/zhongwen/manifest-result-4.tsv`.
+  - Rework look: self look check done; independent look check pending. Roofs, sky and faint clouds are
+    painted across the top; no hard edge; Lin, the woman, Mimi, the stool and the blank sign are the
+    same as before; no text, no Chinese character, no flag, no lantern. Weak point: the left roof
+    starts at 19% of the height, so it enters the top third at the left corner; the clear title field
+    is the top 19% across the full width. The bougainvillea is sparser than before.
 
 ## Phase 2: Result 5
 
-- [ ] Task 5: Wave 2 backdrops, the same format as Task 2. Start after Tasks 1 to 4 are `[x]`.
+- [x] Task 5: Wave 2 backdrops, the same format as Task 2. Start after Tasks 1 to 4 are `[x]`.
   - Math: `tile-works`, `weigh-pier`, `clock-tower`, `tally-hall`.
   - Zhongwen: `tea-house`, `breakfast-shop`, `river-pier`, `festival-street`.
   - That is 8 backdrops x 4 files = 32 files.
@@ -230,6 +243,55 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     and the look result.
   - Look check: an independent vision review by a family other than Muse and other than Claude,
     dispatched by the orchestrator; it writes `out/subject-themes/5/look-<n>.json`.
+  - Result (2026-12-15): 32 WebP files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/backdrops/`.
+    Each file is under 250000 bytes at the exact size. Manifests: `art/math/manifest-result-5.tsv` and
+    `art/zhongwen/manifest-result-5.tsv`; each sha256 was checked against the file with `sha256sum` and
+    each byte size with `stat` (32 of 32 equal). Muse sources 1152x2048 and 2048x1152, downscaled, none
+    upscaled. Prompts: `docs/subject-themes/requests-5.json`, built by `scripts/subject-theme-r5-requests.mjs`;
+    conversion `scripts/subject-theme-r5-webp.mjs`. Commit 6b325ffb.
+  - Cost: 32 Muse calls, all first tries, 32 accepted, no retry. USD 0.32 by `out/subject-themes/5/costs.tsv`.
+    Cap USD 5.
+  - Lantern rule: lanterns appear only in `festival-street` (day and night), as plain round street lights
+    on strings and small stall lamps, with no marks. No other backdrop holds a lantern.
+  - Look result: self look check done; independent look check by the orchestrator pending. Weak points:
+    `tea-house` landscape repeats the shelves in a mirror layout (the portrait has one shelf wall and a
+    framed abstract swirl panel that the landscape drops); `river-pier` holds one tiny porch lamp at the
+    middle house door (day and night, about 10 px); `festival-street` shop fronts carry carved fretwork
+    that is not readable as text; the `clock-tower` night calendar frame shows a sunset sky in the grid
+    (reads as a window).
+  - Files (size, bytes, sha256), prompt id = file name without `.webp`:
+     - math/tile-works-portrait-day.webp: 1080x1920, 246988 bytes, 9f189f3dfa56aa30fb907469cc589638dd43ef7d8b7ed2751592988b4518324b
+     - math/tile-works-portrait-night.webp: 1080x1920, 228520 bytes, f99219d300225313861929eac010cadeeef230c53717aba5d076c39233ec6627
+     - math/tile-works-landscape-day.webp: 1920x1080, 229816 bytes, 20808a40edbcc6c510acffc0c38413ff86c1fbbfbb8841f6d00b69c2cc4e2575
+     - math/tile-works-landscape-night.webp: 1920x1080, 231466 bytes, 62f353af2e3e3c3bccd6e3a1184aa8ab23132a3f17f173f9947578454d32eba8
+     - math/weigh-pier-portrait-day.webp: 1080x1920, 228542 bytes, 23dede6c1994e9f8b1167cd68e01724c28fee6ba427b1994ffb14379285ae760
+     - math/weigh-pier-portrait-night.webp: 1080x1920, 230822 bytes, 0534ed99ed6a09d777ed2e2db420775643e7aa947893770f6f75c6cfab866b05
+     - math/weigh-pier-landscape-day.webp: 1920x1080, 236548 bytes, b41d91438f5542714e24dca82c9fea201a4b7338cf352556c425c3294def97ca
+     - math/weigh-pier-landscape-night.webp: 1920x1080, 230786 bytes, b691a48712ed8b5ac612cc12d32911e6bc1732b74aee5f203c81b84952d6dfa0
+     - math/clock-tower-portrait-day.webp: 1080x1920, 245502 bytes, 286d023e729404c2a8c50c3384933616d56cf49edaaaa11ac013b6032f39047c
+     - math/clock-tower-portrait-night.webp: 1080x1920, 245004 bytes, 9526046d40ae6556bc632fb4fc1cbb0fb53e9ad87ffdf5fb75f2e7eee25000d4
+     - math/clock-tower-landscape-day.webp: 1920x1080, 248266 bytes, 0ef4265e2e6cf88ab11235fb9bcb38c9ef3a0aaad746d6af43d2d92029b87a48
+     - math/clock-tower-landscape-night.webp: 1920x1080, 231404 bytes, 2e8424be9af85510a9b2c2675ffb74df40f55d06925eec585590df98991bb092
+     - math/tally-hall-portrait-day.webp: 1080x1920, 228392 bytes, 6bf95fe79888797d815018eeb3516c0fb2aa1875ec65102f8956625a31a63598
+     - math/tally-hall-portrait-night.webp: 1080x1920, 242500 bytes, 356d314d89da65f7f659e15f4c8d13478fc1a4161e6f850f260eedd7f77cb433
+     - math/tally-hall-landscape-day.webp: 1920x1080, 248874 bytes, 3735e4bb380914d18ae5f7e703b1ddd7c34620a394184fcc8e0d186fd9ce6cdc
+     - math/tally-hall-landscape-night.webp: 1920x1080, 242192 bytes, f55fc1064970d3dc29b829aab37a0ee17cd015bbdf4287bd147c6e5118ad2c75
+     - zhongwen/tea-house-portrait-day.webp: 1080x1920, 245624 bytes, cdd3629bd0539ed30ba5e51d55ba821c3c62f93135d2cf56f6f37e99695cee19
+     - zhongwen/tea-house-portrait-night.webp: 1080x1920, 248434 bytes, cf00750b98d926187de41dff9f9c1b1ac6886628c89ef5cde8dcae1136a5ed84
+     - zhongwen/tea-house-landscape-day.webp: 1920x1080, 238664 bytes, db0db058521af210e9fb009b31c234b4acc0bd5a2363680fa9da427ddb1ff215
+     - zhongwen/tea-house-landscape-night.webp: 1920x1080, 233776 bytes, 2dff9760ca5aaed178bcddc66148048dcf7d8b976e0610f73c0e0e5a7679173c
+     - zhongwen/breakfast-shop-portrait-day.webp: 1080x1920, 249140 bytes, 7a0f00641db1060c92584916067fb3872829bb8a1f6eeb0d27ed2761b4acbf37
+     - zhongwen/breakfast-shop-portrait-night.webp: 1080x1920, 229508 bytes, 4c3ab3b9adbe5fa88b87a87328659cd315241b26fc4e69f93abc0ebfd2c9b045
+     - zhongwen/breakfast-shop-landscape-day.webp: 1920x1080, 241836 bytes, db17476fc70a21eb8c1831a0c97589b55cc37d2c45f5412b8a57715eed3114fa
+     - zhongwen/breakfast-shop-landscape-night.webp: 1920x1080, 249896 bytes, 62f9971b692545564a6e98f9dc18621b1bbc2520156bcd282bb66c907891e714
+     - zhongwen/river-pier-portrait-day.webp: 1080x1920, 232218 bytes, 59ea8f70ece39e613398054b8ed69be45e8839541c21b180ccdc784c76b31950
+     - zhongwen/river-pier-portrait-night.webp: 1080x1920, 237630 bytes, 43a37d9329e371e8abd5df44597bbcc864f56dff1a69592d5044a278776f7595
+     - zhongwen/river-pier-landscape-day.webp: 1920x1080, 241558 bytes, 4c7ff3584df1b2e1d27349289f548918dd6f523e3ad3980a92ead865e072c000
+     - zhongwen/river-pier-landscape-night.webp: 1920x1080, 249948 bytes, c69741d79eb957c5e69cd616779c8c160f8219c246b00e9af29b6e4127b19827
+     - zhongwen/festival-street-portrait-day.webp: 1080x1920, 241496 bytes, 203065b9fb98df0162a90ed61cff35234ea617132b673dbbb347aedc98829949
+     - zhongwen/festival-street-portrait-night.webp: 1080x1920, 243182 bytes, a941f060ebaaa14540ccd75218f3f8fb62d4c963469ed0f627546b84ff6ef8b6
+     - zhongwen/festival-street-landscape-day.webp: 1920x1080, 248868 bytes, b40d4b50a94b353d05a8a1451a6551a72213d8cc7fcafc3b08776c183ab284ee
+     - zhongwen/festival-street-landscape-night.webp: 1920x1080, 243506 bytes, dd9c21842b24c57b7afdf3ea7af2e84568a94038df32a635490d96a6708cc0cf
 
 ## Phase 3: Hand-off
 
