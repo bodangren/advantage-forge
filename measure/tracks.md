@@ -33,7 +33,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Games
 
-- [ ] **Track: Review Thai story content**
+- [~] **Track: Review Thai story content**
   *Link: [./tracks/game_thai_localization_20260928/](./tracks/game_thai_localization_20260928/)*
 
 ## Riven Lands pack
