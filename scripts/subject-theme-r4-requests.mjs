@@ -127,6 +127,72 @@ const FIXES = [
   },
 ];
 
+/**
+ * The rework of the Zhongwen Book 1 cover (2026-12-15). The accepted cover had a flat pale block in
+ * the top 24 percent with a hard edge, and the roofs were cut at that edge. Method 1 extends the
+ * accepted picture upward at 3:4. Method 2 is a fresh full call with the two flat sheets.
+ */
+const REWORK_CLOSING = `${CLOSING} Blank sign.`;
+const REWORK = {
+  note: 'Rework of zhongwen-book1-cover. Cap USD 0.30 on top of the USD 0.07 of the first run. Old entries stay on record above.',
+  cap_usd: 0.3,
+  requests: [
+    {
+      id: 'zhongwen-book1-cover-ext',
+      output_file: 'zhongwen-book1-cover-ext.png',
+      aspect_ratio: ASPECT,
+      theme: 'zhongwen',
+      method: 'extension of the accepted cover at 3:4',
+      references: [{ path: '4/accepted/zhongwen-book1-cover-v1.png' }],
+      prompt: [
+        'Same picture-book cover, same girl, woman, cat, stool and sign. Continue the shophouse fronts upward: finish the two-storey shophouse upper floors, roofs with clay tiles and shutters, and a soft painted morning sky with a few faint clouds. Keep the lower part the same. Clear sky across the top third. Blank sign. Soft pencil outlines, flat gouache, warm morning light.',
+        'The reference picture is the cover to extend: its top part is an empty flat pale block that must become painted shophouse upper floors, roofs and sky.',
+        ZH_PALETTE,
+        REWORK_CLOSING,
+      ].join(' '),
+    },
+    {
+      id: 'zhongwen-book1-cover-ext-from2',
+      output_file: 'zhongwen-book1-cover-ext-from2.png',
+      aspect_ratio: ASPECT,
+      theme: 'zhongwen',
+      method: 'try 3 of the extension method: the reference is try 2 of the extension, which still had roofs in the top third at the left',
+      references: [{ path: '4/zhongwen-book1-cover-ext-try2.png' }],
+      prompt: [
+        'Same picture-book cover, same girl, woman, cat, stool and sign, same size and same place. Keep the picture as it is, but lower the roofs of the shophouses: the roof line of every shophouse, also the nearest ones at the left, now stays below the top third of the picture. The whole top third is only soft painted morning sky with a few faint clouds, with no roof, no chimney and no branch in it. Make the upper floors of the shophouses shorter so that the clay tile roofs end in the second third. Soft pencil outlines, flat gouache, warm morning light.',
+        ZH_PALETTE,
+        REWORK_CLOSING,
+      ].join(' '),
+    },
+    {
+      id: 'zhongwen-book1-cover-fresh',
+      output_file: 'zhongwen-book1-cover-fresh.png',
+      aspect_ratio: ASPECT,
+      theme: 'zhongwen',
+      method: 'fresh full call with the Lin and Mimi flat sheets',
+      references: [
+        { path: '1/accepted/lin-flat-turnaround.png' },
+        { path: '1/accepted/mimi-flat-turnaround.png' },
+      ],
+      prompt: [
+        STYLE,
+        'Warm morning light. An old Thai shophouse lane with tall two-storey shophouses with roofs visible below a wide soft sky, and teal wooden shutters that recede along the lane. Pink bougainvillea hangs on the shophouses. No lanterns and no flags.',
+        'Lin is a girl about nine years old with a black bob and a fuchsia hair clip. She paints a blank wooden sign with a brush. The sign stays completely blank.',
+        'A woman with tied black hair and a blue blouse passes a cup from a shop window.',
+        'Mimi is a white and ginger cat with a teal collar. She sits on a stool.',
+        'The first reference picture shows the girl Lin. The second reference picture shows the cat Mimi. Keep the same designs, shapes and colours.',
+        'Composition: the roofs of the shophouses and a few faint soft clouds are painted across the upper part of the picture, and the sky above the roofline is a wide soft clear sky field across the top third, kept free for the title, with no flat block and no hard edge. A clear plain field at the bottom left of the picture stays empty ground, kept free for a logo. All the people and objects sit in the middle band of the picture.',
+        ZH_PALETTE,
+        REWORK_CLOSING,
+      ].join(' '),
+    },
+  ],
+  fixes: [],
+};
+
 mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, `${JSON.stringify({ result: 4, model: 'meta/muse-image', requests, fixes: FIXES }, null, 2)}\n`);
+writeFileSync(
+  OUT,
+  `${JSON.stringify({ result: 4, model: 'meta/muse-image', requests, fixes: FIXES, rework: REWORK }, null, 2)}\n`,
+);
 console.log(`wrote ${requests.length} requests to ${OUT}`);
