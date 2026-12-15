@@ -49,7 +49,7 @@ proportions and the surface treatment change (`docs/pack-layout.md`, `docs/hamle
 
 ## Functional requirements
 
-- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and catalog ID as its Chibi Quest source. Shared parts live in `packs/riven-lands/parts/`.
+- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and catalog ID as its Chibi Quest source. Shared parts live in `packs/riven-lands/assets/parts/`.
 - FR-2: This track ports each kind factory that its characters use (the Riven humanoid kind from `riven_base_character_20261009`, and the kinds of the five game monsters) once, with a proportion warp and a new surface treatment (`packs/riven-lands/PORTING.md`). The family tracks reuse them.
 - FR-3: Each row has an mmx mockup in the Riven Lands language in `packs/riven-lands/mockups/game-set/` before the build.
 - FR-4: Each accepted asset has a textured GLB, a turnaround (`render.png`), and sprites at 128 px in 8 directions that read in `sprites/preview.png`.

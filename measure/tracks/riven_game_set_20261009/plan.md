@@ -11,7 +11,7 @@ Status: new. Start gate: the Primary Advantage cutover is complete (cutover 2026
 ## Phase 2: Characters (21 rows)
 
 - [ ] Task: Make the mmx mockups for the character rows.
-- [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/parts/`; prove each with one monster.
+- [ ] Task: Port the kind factories of the five game monsters to `packs/riven-lands/assets/parts/`; prove each with one monster.
 - [ ] Task: Build the heroes, enemies, NPCs, and monsters (the knight and the goblin warrior come from the base track), with their clips and presets.
 - [ ] Task: Independent review of the characters (bar 7.5); rework rows below the bar; stop after three reviews.
 - [ ] Task: Run `./forge all <name> --pack riven-lands` and `./forge check <name> --pack riven-lands` for each accepted row; record the evidence.
