@@ -22,8 +22,12 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Rules
 
-- All people are Thai. A prompt describes hair and clothes only. It uses no ethnic word and no skin
-  word.
+- All people are Thai. A prompt describes hair and clothes only. It uses no ethnic word.
+- Skin tone (PM 2026-12-15 16:40, replaces the old rule "a prompt uses no skin word"; source: Daniel's
+  rule in `02-brand/visual-identity.md` line 86, "Thai students ... diverse skin tones"): every prompt
+  with a person carries a skin clause that names a warm tan or light brown skin tone. A prompt uses
+  tone words only and no ethnic, national, or race word. Where one picture shows two different people,
+  the two people get two different tones. Tasks 1 and 4 used the old rule; Task 7 reworks them.
 - No picture holds readable text, a digit, a Chinese character, a flag, or an emblem. Signs, price
   boards, notices, books, rulers, clocks, and the name seal stay blank or show plain marks only. A
   ruler shows ticks without numbers. A clock shows ticks without numerals. The name seal face is
@@ -323,6 +327,56 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     cost lines in Tasks 1 to 5 is the same. No call in Task 6.
   - PM report: "Results 1 to 5 delivered; independent look check pending".
   - Facts changed: none for a customer. The delivery folders and the spend total are new facts.
+
+## Phase 4: Skin tone rework (PM 2026-12-15 16:40)
+
+- [x] Task 7: Skin tone rework
+  - Scope (in this order): 7a the four Lin sheets (warm tan skin; the hair clip is a plain light
+    fuchsia clip, theme `#e879f9`; the painter's apron is plum purple, theme `#86198f`); 7b the Math
+    covers `math-p3-cover.png` and `math-p4-cover.png` (May warm tan); 7c `zhongwen-book1-cover.png`
+    (Lin warm tan, her mother light brown); 7d hand-off (old files copied to
+    `out/subject-themes/7/old/`, result manifests and `manifest.tsv` and `check-table.md` rebuilt).
+  - Caps: Task 1 cap USD 2 (USD 0.22 spent). Task 4 cap USD 1 (USD 0.10 spent). At most 3 tries per
+    picture.
+  - Done-when: 7 files are replaced (4 Lin sheets, 2 Math covers, 1 Zhongwen cover) with the same file
+    names, or a failed picture keeps its old file and is reported. `sha256sum -c` equals the manifests.
+  - Record: old and new SHA-256 of each file, pixel size, bytes, the cost in USD, and the look result.
+    Prompts: `docs/subject-themes/requests-7.json`.
+  - Look check: builder look check by this session. The independent look check is still pending.
+  - Result (2026-12-15): 7 files replaced in `~/Desktop/handoff/subject-themes/art/` with the same file names.
+    The old files are kept in `out/subject-themes/7/old/` (`<name>-v1.png`; the Zhongwen cover is `-v2`
+    because the delivered file was already the Task 4 rework). Prompts: `docs/subject-themes/requests-7.json`,
+    built by `scripts/subject-theme-r7-requests.mjs`. Print method: `scripts/subject-theme-r7-print.mjs` (it
+    reproduces the old delivered covers bit for bit from the old originals). Manifests rewritten by
+    `scripts/subject-theme-r7-manifests.mjs`; `manifest.tsv` and `check-table.md` rebuilt by
+    `scripts/subject-theme-r6-handoff.mjs` (run result: no mismatch, 0 FAIL cells; `sha256sum -c` 44 of 44
+    OK math and 51 of 51 OK zhongwen). The "independent look" column stays "pending".
+  - Files (old SHA-256 -> new SHA-256, new bytes, new pixels):
+    - zhongwen/characters/lin-3d-turnaround.png: `425a2b3a2e57a773ce69a4cf25d0a5f345671db782f98e0f2138a8322f4b1ad5` -> `25c7ca01b9e5618a47a29a35e312eb48cd29e8d947097a9d933bf2a51623c240`, 1385320, 1920x1280
+    - zhongwen/characters/lin-3d-poses.png: `4f415ea4c33e890cdf3b65a000f9ff84bc853cf2f5cca6014f66ffe9e45f4240` -> `6ba2189baf80e86d8052e8c27a1c1cde263021410ba32cb8e25d7b7913432f77`, 1602510, 1920x1280
+    - zhongwen/characters/lin-flat-turnaround.png: `d553ccac3b66f14797f5f0fe1e4133e6c8f7b927d32228d324cdf760a0867383` -> `58cba9dca1eb51122cf9461fea95bae9e803bc2dd3941310b6702a1f4540b42a`, 1633902, 1920x1280
+    - zhongwen/characters/lin-flat-poses.png: `957c21ae5ec099cf0c2856f2a5cfd9b24594a13b9d485c8f0ccac59b4faf8549` -> `c0be231c2c734c206f68854f75e970fe223aabef33df0aae8802f5ff388e0918`, 1861298, 1920x1280
+    - math/covers/math-p3-cover.png: `fd0cd9b7c5559b67463e1fb86966ea010486af8178bc076d31eafe7a47f026a9` -> `22628aec1c0746262965dbf8c0bae7e8e3d9f60db509e95d85cd08fc376f058f`, 9988574, 2310x3135
+    - math/covers/math-p4-cover.png: `da87261b4d25a8821a93e322124dd03bc62fd3524080674f5c9ef9202a8e0d67` -> `5b574e88fcfba7b7c111aa1685ef21cdd49f47e47ca5a16e39d9f39af8998afd`, 9152876, 2310x3135
+    - zhongwen/covers/zhongwen-book1-cover.png: `f1a18907536a266f085ea5022781da8398b334369775d186821259941cc85954` -> `7165fabb417a0bc5110c7465b254a4d32717e1ce7c2b5d9e5077cd4f46e1c998`, 11839077, 2310x3135
+  - Cost: 11 Muse calls, USD 0.11 by `out/subject-themes/7/costs.tsv`. Lin sheets (Task 1 cap USD 2): 4 calls,
+    USD 0.04, total of Task 1 now USD 0.26. Covers (Task 4 cap USD 1): 7 calls, USD 0.07 (P3 2, P4 1,
+    Zhongwen 4), total of Task 4 now USD 0.17. Card total USD 1.24.
+  - Tries: all four Lin sheets try 1. P3 try 1 rejected (my extra "bottom paper" clause gave hard rectangular
+    picture edges); P3 try 2 accepted. P4 try 1 accepted. Zhongwen: edit-style call from the old cover; try 1
+    kept layout, roofs and sky but the mother was a medium-dark brown; tries 2 to 4 gave a clip of hue 330 to
+    340 and a mother of nearly the same tone as Lin; try 4 was a 4th try, inside the caps, to fix both and did
+    not. Try 1 is delivered (the fresh-call fallback was not needed).
+  - Look (builder, full-size view of every picture): skin warm tan on Lin and May; clip, apron, shirt, shorts
+    and bob as on the sheets; no text, no digit, no Chinese character, no flag or emblem, no temple, no
+    lantern, blank sign; clear title sky and empty logo field on the covers. Pixel check of hues
+    (`scripts/subject-theme-r7-hue.mjs`, mean colour of a region): Lin apron hue 291 to 298 against theme
+    #86198f hue 296; clip hue 289 to 293 against theme #e879f9 hue 292; Lin skin hue 21 to 25, about
+    rgb(220,150,105). On the Zhongwen cover (try 1): clip rgb(232,121,251) hue 291; apron rgb(116,24,123) hue 296.
+  - Weak point: on the Zhongwen cover the mother is a medium brown (median rgb 162,92,63), deeper than the
+    "light brown" that was asked for. She differs clearly from Lin (warm tan, median rgb 221,151,104). The
+    alternative tries (2 to 4) have a light caramel mother but nearly the same tone as Lin and a pink clip.
+    P4 kite tip still starts at 24% of the height. The independent look check is pending.
 
 ## Open points
 

@@ -34,6 +34,16 @@ const SAMPLED = new Set([
   'math-p3-cover', 'math-p4-cover', 'zhongwen-book1-cover',
 ]);
 
+/**
+ * Files replaced by the skin tone rework (Task 7, 2026-12-15). The builder look cell of these files
+ * names the rework. The old orchestrator sample does not apply to the new file.
+ */
+const REWORKED = new Set([
+  'lin-3d-turnaround', 'lin-3d-poses', 'lin-flat-turnaround', 'lin-flat-poses',
+  'math-p3-cover', 'math-p4-cover', 'zhongwen-book1-cover',
+]);
+const REWORK_TAG = 'skin-tone rework 2026-12-15';
+
 /** The visual rule columns: key and header. */
 const VISUAL = [
   ['text', 'no readable text or digits'],
@@ -69,11 +79,13 @@ const WEAK = [
   { test: (b) => /^clock-tower-.*-night$/.test(b), cols: ['quantity'],
     text: 'the night calendar frame shows a sunset sky in the grid (reads as a window)' },
   { test: (b) => b === 'math-p3-cover', cols: [],
-    text: 'print file upscaled from the 1344x1792 Muse original; May has a black ponytail, a yellow star clip, a yellow t-shirt and a blue pleated skirt' },
+    text: 'print file upscaled from the 1344x1792 Muse original; May (warm tan skin) has a black ponytail, a yellow star clip, a yellow t-shirt and a blue pleated skirt; skin-tone rework 2026-12-15' },
   { test: (b) => b === 'math-p4-cover', cols: [],
-    text: 'print file upscaled from the 1344x1792 Muse original; the kite tip starts at 24% of the height, so the clear title field is the top 24%; the face of May is a little older and rounder than on P3' },
-  { test: (b) => b === 'zhongwen-book1-cover', cols: [],
-    text: 'print file upscaled from the 1344x1792 Muse original; reworked cover: the left roof starts at 19% of the height and enters the top third at the left corner, so the clear title field is the top 19%; the bougainvillea is sparser; no text, no Chinese character, no flag, no lantern' },
+    text: 'print file upscaled from the 1344x1792 Muse original; the kite tip starts at 24% of the height, so the clear title field is the top 24%; the face of May (warm tan skin) is a little older and rounder than on P3; skin-tone rework 2026-12-15' },
+  { test: (b) => b === 'zhongwen-book1-cover', cols: ['thai'],
+    text: 'print file upscaled from the 1344x1792 Muse original; skin-tone rework 2026-12-15 (same layout, roofs and sky as the earlier cover): Lin has warm tan skin; her mother is medium brown, deeper than the light brown that was asked for, so the two people differ clearly; the hair clip is light fuchsia and the apron plum purple; the left roof starts at 19% of the height, so the clear title field is the top 19%; no text, no Chinese character, no flag, no lantern, blank sign' },
+  { test: (b) => /^lin-(3d|flat)-(poses|turnaround)$/.test(b), cols: [],
+    text: 'skin-tone rework 2026-12-15: warm tan skin, a plain light fuchsia hair clip (pixel hue about 290, theme #e879f9 hue 292) and a plum purple apron (pixel hue 291 to 298, theme #86198f hue 296)' },
 ];
 
 /** Files whose subject holds no person (the people column reads n/a). */
@@ -208,8 +220,10 @@ const checkName = (category, file) => {
  */
 const visualCell = (key, category, base, sampled, touched) => {
   if (key === 'thai' && NO_PERSON(category, base)) return 'n/a (no person in the subject)';
+  const reworked = REWORKED.has(base);
   const parts = [touched ? 'builder look: weak point (see notes)' : 'builder look: pass'];
-  if (sampled) parts.push('orchestrator sampled');
+  if (reworked) parts[0] += ` (${REWORK_TAG})`;
+  if (sampled && !reworked) parts.push('orchestrator sampled');
   return parts.join('; ');
 };
 
