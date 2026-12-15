@@ -10,9 +10,9 @@ Status: new. The plan records execution state. Linked documents retain design de
 ## Phase 2: Review
 
 - [x] Task: Obtain a qualified Thai review for each pack.
-  - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit pending
+  - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit 5217c621
 - [x] Task: Record corrections, reviewer evidence, and unresolved terms.
-  - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit pending
+  - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit 5217c621
 
 ## Phase 3: Integration
 
