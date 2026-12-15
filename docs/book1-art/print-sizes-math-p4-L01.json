@@ -1,7 +1,7 @@
 {
   "math-p4-l1-hero": {
-    "mm": [216, 132],
-    "px": [2551, 1559],
+    "mm": [216, 136],
+    "px": [2551, 1607],
     "source": "design.md section 1.2 hero picture 216 x 132 mm bleed; task instruction 216 x 132 mm; math-p4-l1-spread-1.html hero div is 136mm high with margin -15mm each side of 186mm live area and svg 216mm x 136mm"
   },
   "math-p4-l1-hill": {

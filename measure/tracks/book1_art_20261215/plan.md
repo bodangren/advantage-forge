@@ -159,10 +159,17 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `math-p3-l1-library-try2.png` 4718203 B sha256 0cc286966346cb5ddd870fd24ebfac399dea49f3375e8eb45a21ad334a3a76da
     - `math-p3-l1-play-try1.png` 4702751 B sha256 0d9fed1c2bd7356a7564a7b054a1a223848fc4340107f11641db01a7f56b51dd
     - `math-p3-l1-play-try2.png` 4601355 B sha256 2bd280dcf14ff7234866afd16c4a7835a183775c16ec1af1a2819c7d9ca25729
-    Cost: 6 Muse calls, 0.0600 USD of cap 0.5. Play picture is shared with Math P4. Candidates
-    made; look check by the orchestrator pending.
+    Cost: 6 Muse calls, 0.0600 USD of cap 0.5. Play picture is shared with Math P4.
+    Choice: `docs/book1-art/choice-math-p3-L01.json` (orchestrator look, try1 for all three).
+    Delivered to `~/Desktop/handoff/book1-redesign/art/math-p3/` with `manifest.tsv` and
+    `check-table.md`; sources native 1920x1280, upscaled with lanczos3 (hero crop 1920x1173
+    1.33x; library and play 1.14x):
+    - `math-p3-l1-hero.png` 2551x1559, 8549170 B, sha256 ef129e3a06ab8cce72bbc2ec98793c74ee542f84848df1edca5085ec8d14d3f2
+    - `math-p3-l1-library.png` 2197x1465, 7102822 B, sha256 ac04da5922eae2640257eb840f2f93845908ced28c18c2c982807bc6cffe7734
+    - `math-p3-l1-play.png` 2197x1465, 6800718 B, sha256 540856ff453730205bcf2ee9548745d67068136642cd07771b569fabd29f4e59
+    Status: finished; orchestrator look done; vision look pending.
 
-- [ ] Task 3: Science P3 Lesson 1 art. 6 photographs.
+- [~] Task 3: Science P3 Lesson 1 art. 6 photographs.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
     clause and hair and clothes named.
   - Prompts (from `pack-fable/design.md` section 4, with skin clause and closing sentence added):
@@ -224,6 +231,30 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
+  - Result: `docs/book1-art/requests-zhongwen-b1-L01.json`,
+    `docs/book1-art/print-sizes-zhongwen-b1-L01.json`; ledger `out/book1-art/zhongwen-b1/costs.tsv`;
+    candidate manifest `out/book1-art/zhongwen-b1/candidates/manifest.tsv`; contact sheets
+    `out/book1-art/zhongwen-b1/candidates/contact-1.png` (1280x1281, key `contact-1.txt`),
+    `contact-2.png` (1280x1281, key `contact-2.txt`), `contact-3.png` (1280x855, key `contact-3.txt`).
+    Candidates in `out/book1-art/zhongwen-b1/candidates/`, all native 1920x1280 px (no upscale yet):
+    - `zhongwen-b1-l1-hero-try1.png` 6012853 B sha256 9ba330665677216d1954ae99873c74a2fdd4892549aabe8ea1270713539ba617
+    - `zhongwen-b1-l1-hero-try2.png` 5641008 B sha256 e225dd64561b308651e9c7b4f3867339295df075bfb8a8519ebfdf76abee8c83
+    - `zhongwen-b1-l1-row1-chainA-try1.png` 5334143 B sha256 a3145fb1783f8d8382d486d61fc62239d884d40d048932dd963a9c463574b52e
+    - `zhongwen-b1-l1-row1-chainA-try2.png` 5589271 B sha256 80b57ef6da2cfdb6954210d69daa117f65ea50755c90e62bcbb5b51e0b054d49
+    - `zhongwen-b1-l1-row1-chainB-try1.png` 5746457 B sha256 3062370b82240b899b5b885c55dbaf8196e6c68931f8d764f5e338f4344e859e
+    - `zhongwen-b1-l1-row1-chainB-try2.png` 5842507 B sha256 2f2a62ad7137e2dccb471e7ff804c26e3c7b3786a3fcad213e9494cdf08c4f70
+    - `zhongwen-b1-l1-row2-chainA-try1.png` 5583085 B sha256 ecbc051f0fb5ec1c95993e0fd9df9ae59062cc7d0ce75d5dab353e5868163f4b
+    - `zhongwen-b1-l1-row2-chainA-try2.png` 6209093 B sha256 efc7331e0180b429b2a0cb3d6bed7b6dba68baf93291e31514d99a8959bfe91c
+    - `zhongwen-b1-l1-row2-chainB-try1.png` 5577761 B sha256 79bcc8954d1376d949821693aede4e9f3e123c6dbb0accc4b30768e01da3f0ca
+    - `zhongwen-b1-l1-row2-chainB-try2.png` 5121077 B sha256 0b4df0506f17c80f3340ecc090a0c57c4318190a0ec5a29b787773e774889fd0
+    - `zhongwen-b1-l1-row3-chainA-try1.png` 6147428 B sha256 25b31fb6252fa07da7890c0f0d53a2279878cb4fa9a294014c9685a536bf5f9e
+    - `zhongwen-b1-l1-row3-chainA-try2.png` 6148868 B sha256 9c1a90a34bcab434fe58133baae50299fd6a8bbb740327025fc4109defbac666
+    - `zhongwen-b1-l1-row3-chainB-try1.png` 5855329 B sha256 9ada67b262e35ad8808f4a1af79b46a9c2cf6c637ad415b0904ffd8e83db96fb
+    - `zhongwen-b1-l1-row3-chainB-try2.png` 5843959 B sha256 4d7d55bd7eb8451eb6fc62437a66b74b3c4a5692ca04c536bb778044388b9e70
+    - `zhongwen-b1-l1-icons-try1.png` 549978 B sha256 c794dfcd17215ea477f7f87dc600d8935591843a6a2e4fe72f31a8e139d60fe2
+    - `zhongwen-b1-l1-icons-try2.png` 671724 B sha256 db5a929f167a8b07e2c9330200dc53c9f91d192a81510c949a2adc6d97edf44b
+    Cost: 16 Muse calls, 0.1600 USD of cap 1. Native size 1920x1280 px for all. Candidates made;
+    look check by the orchestrator pending.
 
 - [~] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
@@ -252,8 +283,16 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `math-p4-l1-hero-try2.png` 5049226 B sha256 05bd33baf114c98dfd424736a99a034e9e1840b9b7f68c0dd349745d4c122456
     - `math-p4-l1-hill-try1.png` 3883304 B sha256 3c3f4742653835cbfb5f6bd75f0c399c3cb2d378079fe2fd1c4d7e70e82ba757
     - `math-p4-l1-hill-try2.png` 4947687 B sha256 a13bfbcc52c9fe7f965a0eb7ae39219a875fd6d62ae1e534db148126bf9f3bb9
-    Cost: 4 Muse calls, 0.0400 USD of cap 0.5. Candidates made; look check by the orchestrator
-    pending.
+    Cost: 4 Muse calls, 0.0400 USD of cap 0.5. Choice:
+    `docs/book1-art/choice-math-p4-L01.json` (orchestrator look, try2 for hero and hill; play
+    copied from math-p3-l1-play.png, same bytes). Print sizes hero set to 216x136 mm and
+    2551x1607 px in `docs/book1-art/print-sizes-math-p4-L01.json`. Delivered to
+    `~/Desktop/handoff/book1-redesign/art/math-p4/` with `manifest.tsv` and `check-table.md`;
+    sources native 1920x1280, upscaled with lanczos3 (hero crop 1920x1210 1.33x; hill 1.14x):
+    - `math-p4-l1-hero.png` 2551x1607, 8890960 B, sha256 990fc17623359bbecf86899216e85a5b616dd63e549ed8f4f2ca00cc14cc909b
+    - `math-p4-l1-hill.png` 2197x1465, 6936677 B, sha256 54687f2b01eaabfabd7365387670da1bb53855a8d9a642c5e27bfd2237b53971
+    - `math-p4-l1-play.png` 2197x1465, 6800718 B, sha256 540856ff453730205bcf2ee9548745d67068136642cd07771b569fabd29f4e59
+    Status: finished; orchestrator look done; vision look pending.
 
 - [ ] Task 6: Science P4 Lesson 1 art. 6 photographs.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
