@@ -348,6 +348,25 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
+  - Result (Task 6, in progress; candidates made; look check by the orchestrator pending):
+    - Requests `docs/book1-art/requests-science-p4-L01.json`; print sizes
+      `docs/book1-art/print-sizes-science-p4-L01.json`; ledger
+      `out/book1-art/science-p4/costs.tsv`; candidate manifest
+      `out/book1-art/science-p4/candidates/manifest.tsv`; contact sheets
+      `out/book1-art/science-p4/contact-1.png` (1280x1080, 3670188 B, sha256
+      e261e673db57aaf6898196bf308976158ddcb34b00d52939785b90429d984dac, key `contact-1.txt`),
+      `out/book1-art/science-p4/contact-2.png` (1280x1080, 3909954 B, sha256
+      301254744d66f1364aa3d0fe105cc69ff50c13e71be0ff7c16afd19d5f9a8700, key `contact-2.txt`).
+    - Candidates in `out/book1-art/science-p4/candidates/`, native sizes, no upscale yet:
+      - photo 1: `science-p4-l1-photo1-try1.png` 2048x1152, 3907917 B, sha256 c4527a25494804591d3de655a712160cea9d404a9cf5fb9ec56cdee8c904c169; `science-p4-l1-photo1-try2.png` 2048x1152, 3040333 B, sha256 00b2f4a3de2c8d2219df0b02e4e5ceb98f6ff019d2a6a0c7b0fb8aa8552aed15
+      - photo 2: `science-p4-l1-photo2-try1.png` 2400x1024, 5970951 B, sha256 0e40d241487da124d05f4332436223448d9dc4a679e3df4612164ba6a0c88e97; `science-p4-l1-photo2-try2.png` 2400x1024, 5732281 B, sha256 bef449ede37d640e0ffaef4b0fa886503069cb7cd3377bcb356a6d10e54968a7
+      - photo 3: `science-p4-l1-photo3-try1.png` 2400x1024, 6054357 B, sha256 fe62518ac2b870e671132d4430964bc31e6cc4c12b9b07b4d16d8644899242d5; `science-p4-l1-photo3-try2.png` 2400x1024, 6249517 B, sha256 884139d4e81af62bc4486bbedf4aca5145b71aa30d8f15fe42fdfae692fb1983
+      - photo 4: `science-p4-l1-photo4-try1.png` 2400x1024, 5113429 B, sha256 0e92046d1ec6856368677de5977f40217c4dae1b212286f8d22cffe649d30e9d; `science-p4-l1-photo4-try2.png` 2400x1024, 5485510 B, sha256 eca7b1493cf320525b326c32535f034e5ba5441c8cfcb43bf53c5927225fd2a3
+      - photo 5: `science-p4-l1-photo5-try1.png` 1600x1600, 5204816 B, sha256 a348069a9ff33b86dae35355345590f791533e02939df30596c728c2824e593b; `science-p4-l1-photo5-try2.png` 1600x1600, 5287254 B, sha256 ffa2124f9d86dedaa076b270e315d0288a0a39e15aae3129fa152df901ec0916
+      - photo 6: `science-p4-l1-photo6-try1.png` 1616x1296, 5356532 B, sha256 87dec9a2652dd6cb6c627adc763417a9cbe9207d2c25fcfca8f5fc255e0e8f01; `science-p4-l1-photo6-try2.png` 1616x1296, 5072764 B, sha256 02415d0e4acc236f38f976a5200b3e018c770915a48d64088ea3a99c569039a6
+    - Cost: 12 Muse calls (`meta/muse-image`), 0.1200 USD of cap 3. Aspect ratios: photo 1
+      16:9; photos 2 to 4 21:9; photo 5 1:1; photo 6 5:4. Candidates made; look check by the
+      orchestrator pending.
 
 ## Phase 3: Lessons 2 to 14 (due 2027-01-12)
 

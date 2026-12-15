@@ -1,0 +1,44 @@
+{
+  "result": "L01",
+  "model": "meta/muse-image",
+  "book": "science-p4",
+  "notes": "Science P4 Lesson 1 art, card book1_art_20261215 Task 6. Six photograph requests, blind method (2 tries each). Model meta/muse-image chosen by the Task 1 bake-off for all books. Prompt text is the plan.md Task 6 prompt with counts removed (photo 1, photos 2 to 4), the photograph style clause added (real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting), the skin clause on photo 5, and the closing sentence kept. Aspect ratio is nearest the print ratio: photo 1 16:9; photos 2 to 4 21:9; photo 5 1:1; photo 6 5:4.",
+  "requests": [
+    {
+      "id": "science-p4-l1-photo1",
+      "output_file": "science-p4-l1-photo1.png",
+      "aspect_ratio": "16:9",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting, on a plain white ground, soft daylight. A whole marigold plant lifted from the soil, laid flat: washed roots spread at the bottom, a green stem with leaves, an open orange flower and a bud. A little dark soil stays on the roots. No hands. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-l1-photo2",
+      "output_file": "science-p4-l1-photo2.png",
+      "aspect_ratio": "21:9",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting, close. The roots of a young plant in dark wet soil, seen through the side of a glass jar. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-l1-photo3",
+      "output_file": "science-p4-l1-photo3.png",
+      "aspect_ratio": "21:9",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting, close. A green leaf in sunlight, the veins clear. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-l1-photo4",
+      "output_file": "science-p4-l1-photo4.png",
+      "aspect_ratio": "21:9",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A dry marigold flower head opened on a white plate, the thin dark seeds beside it. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-l1-photo5",
+      "output_file": "science-p4-l1-photo5.png",
+      "aspect_ratio": "1:1",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. Two Thai children in white school shirts, seen from behind, look at a small plant in a clear plastic cup on a desk. One child has warm tan skin, a medium golden-brown skin tone and short black hair, the other has brown skin, a medium brown skin tone and a black ponytail. Skin is visible on arms and neck. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p4-l1-photo6",
+      "output_file": "science-p4-l1-photo6.png",
+      "aspect_ratio": "5:4",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A wilted plant in a dry pot beside a healthy plant in a wet pot, on a window shelf. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}
