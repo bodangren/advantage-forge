@@ -14,7 +14,9 @@ Status: new. The plan records execution state. Linked documents retain design de
 
 ## Phase 3: Integration
 
-- [ ] Task: Update the story import pipeline with reviewed content markers.
+- [~] Task: Update the story import pipeline with reviewed content markers.
+  - Result: scoped: needs Red and Green; gap list in docs/thai-pipeline-scope.md.
+  - Gaps: G1, G2, G3, G4, G5, G6 (Forge); G7, G8 (monorepo only, out of scope for Forge).
 
 ## Phase 4: Verification
 
