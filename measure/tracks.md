@@ -33,8 +33,7 @@ The two tracks of this section are under "## Shelved Tracks".
 
 ## Games
 
-- [~] **Track: Review Thai story content**
-  *Link: [./tracks/game_thai_localization_20260928/](./tracks/game_thai_localization_20260928/)*
+
 
 ## Riven Lands pack
 
@@ -93,6 +92,10 @@ Execution order. The overview, the decisions, and the dependencies are in [riven
 ## Shelved Tracks
 
 These tracks are not worked now. Their folders stay in `measure/tracks/`.
+
+- [~] **Track: Review Thai story content**
+  *Link: [./tracks/game_thai_localization_20260928/](./tracks/game_thai_localization_20260928/)*
+  *Status: waiting: deferred:thai Task Uk9tNm93T1lSOGx3YU9uSw*
 
 - [~] **Track: Book 1 art: Math P3/P4, Science P3/P4 and Zhongwen Book 1 student workbooks**
   *Link: [./tracks/book1_art_20261215/](./tracks/book1_art_20261215/)*

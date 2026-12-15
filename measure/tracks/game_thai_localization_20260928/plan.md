@@ -9,14 +9,15 @@ Status: new. The plan records execution state. Linked documents retain design de
 
 ## Phase 2: Review
 
-- [b] Task: Obtain a qualified Thai review for each pack. — deferred:thai (Daniel's Thai-text gate; Task: Thai review of the packs listed in docs/thai-gloss-audit.md: the 4 demo packs with generated glosses and the 2 fixture packs the-new-student and the-school-garden with 3 missing glosses each)
-- [b] Task: Record corrections, reviewer evidence, and unresolved terms. — deferred:thai (Daniel's Thai-text gate; Task: Thai review of the packs listed in docs/thai-gloss-audit.md: the 4 demo packs with generated glosses and the 2 fixture packs the-new-student and the-school-garden with 3 missing glosses each)
+- [b] Task: Obtain a qualified Thai review for each pack. — deferred:thai Task Uk9tNm93T1lSOGx3YU9uSw (Daniel's Thai-text gate: the 60 generated Thai lines of the 4 demo packs aunt-anna-and-the-band, lilys-toy-box, mia-is-a-big-bear and mias-balloon-animals; doc https://docs.google.com/document/d/1nm7__GkPChIWmOoxXDae_zOtAz4E5YhfWJzhhHb0RCY/edit ; folder https://drive.google.com/drive/folders/1oAP31oDWsG_bmjD6lylwt3hDszyhUoVV ; PM 2026-12-15 23:35)
+- [b] Task: Record corrections, reviewer evidence, and unresolved terms. — deferred:thai Task Uk9tNm93T1lSOGx3YU9uSw (Daniel's Thai-text gate: the 60 generated Thai lines of the 4 demo packs aunt-anna-and-the-band, lilys-toy-box, mia-is-a-big-bear and mias-balloon-animals; doc https://docs.google.com/document/d/1nm7__GkPChIWmOoxXDae_zOtAz4E5YhfWJzhhHb0RCY/edit ; folder https://drive.google.com/drive/folders/1oAP31oDWsG_bmjD6lylwt3hDszyhUoVV ; PM 2026-12-15 23:35)
 
 ## Phase 3: Integration
 
-- [~] Task: Update the story import pipeline with reviewed content markers.
+- [ ] Task: Update the story import pipeline with reviewed content markers.
   - Result: scoped: needs Red and Green; gap list in docs/thai-pipeline-scope.md.
   - Gaps: G1, G2, G3, G4, G5, G6 (Forge); G7, G8 (monorepo only, out of scope for Forge).
+  - Starts after Daniel's Thai fixes come back (PM 2026-12-15 23:35). The first slice is G5: record a review without deleting the provenance; apply Daniel's fixes and set reviewed: true. It needs a managed track (strategy, Red, Green in different families, reviews); G7 and G8 belong to the monorepo.
 
 ## Phase 4: Verification
 

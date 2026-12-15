@@ -96,3 +96,9 @@ Neither monorepo fixture directory holds that pack.
 No Thai gloss catalog exists in this repository for the game UI strings.
 The monorepo `measure/tracks.md:45` holds the Typing Duel Thai catalog backlog line.
 The Thai story content lives in the pack files above, not in a separate catalog.
+
+## Decision of 2026-12-15 23:35 (PM)
+
+The two fixture packs `the-new-student` and `the-school-garden` are test data that
+no customer sees. They need no Thai review and no new Thai. Only the 4 demo packs
+(60 generated glosses) go through Daniel's gate, Task Uk9tNm93T1lSOGx3YU9uSw.
