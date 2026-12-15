@@ -195,7 +195,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
+- [~] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
     `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers as
     references.
@@ -212,6 +212,18 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
+  - Result (2026-12-15): requests `docs/book1-art/requests-math-p4-L01.json` (2 calls; the game
+    picture math-p4-l1-play is shared with math-p3-l1-play and made no new call); print sizes
+    `docs/book1-art/print-sizes-math-p4-L01.json`; ledger `out/book1-art/math-p4/costs.tsv`;
+    contact sheet `out/book1-art/math-p4/contact-1.png` (1630x1168, 4711768 B, key
+    `contact-1.txt`). Candidates in `out/book1-art/math-p4/candidates/`, all native 1920x1280 px
+    (no upscale yet):
+    - `math-p4-l1-hero-try1.png` 5320431 B sha256 2374a67aafa12d2b62abfd7dd4abe10952517a711db3f4ae6594aeb693fa5ebf
+    - `math-p4-l1-hero-try2.png` 5049226 B sha256 05bd33baf114c98dfd424736a99a034e9e1840b9b7f68c0dd349745d4c122456
+    - `math-p4-l1-hill-try1.png` 3883304 B sha256 3c3f4742653835cbfb5f6bd75f0c399c3cb2d378079fe2fd1c4d7e70e82ba757
+    - `math-p4-l1-hill-try2.png` 4947687 B sha256 a13bfbcc52c9fe7f965a0eb7ae39219a875fd6d62ae1e534db148126bf9f3bb9
+    Cost: 4 Muse calls, 0.0400 USD of cap 0.5. Candidates made; look check by the orchestrator
+    pending.
 
 - [ ] Task 6: Science P4 Lesson 1 art. 6 photographs.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin

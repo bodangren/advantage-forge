@@ -1,0 +1,41 @@
+{
+  "result": "L01",
+  "model": "meta/muse-image",
+  "book": "math-p4",
+  "notes": "Math P4 Lesson 1 art, card book1_art_20261215 Task 5. Two requests, blind method (2 tries each). The game picture math-p4-l1-play is the same file as Math P3 Lesson 1 math-p3-l1-play. No new call is made for it. Prompt text is the plan.md Task 5 prompt word for word, with the style sentence before it and the palette sentence before the closing sentence. Reference math-p4-cover.png is the style reference for both pictures; the hero also uses tik-flat-poses.png for the gecko.",
+  "shared": [
+    {
+      "id": "math-p4-l1-play",
+      "shared_with": "math-p3-l1-play"
+    }
+  ],
+  "requests": [
+    {
+      "id": "math-p4-l1-hero",
+      "output_file": "math-p4-l1-hero.png",
+      "aspect_ratio": "3:2",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        },
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/characters/tik-flat-poses.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A Thai market square in the afternoon. A girl about nine with a black ponytail, warm tan skin and a yellow t-shirt holds a paper kite against the sky. A small round navy gecko with orange spots sits on a bench. Two blank wooden boards hang from the stall roofs. The first reference picture shows the town and the girl, the second reference picture shows the gecko: same girl, same town, same gecko as the reference picture, picture-book style, new composition, afternoon light. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "math-p4-l1-hill",
+      "output_file": "math-p4-l1-hill.png",
+      "aspect_ratio": "3:2",
+      "theme": "math",
+      "references": [
+        {
+          "path": "/home/daniebo/Desktop/handoff/subject-themes/art/math/covers/math-p4-cover.png"
+        }
+      ],
+      "prompt": "Picture-book illustration, soft pencil outlines, flat gouache colour, warm light, a matte paper feel, no gradients, no 3D shading. A Thai town seen from a hill at evening, many small houses, a river and a bridge. Use the reference picture as a style reference only: same picture-book style. Palette: orange #fb923c, navy #1e3a8a, cream #fff7ed, with warm wood and soft sky blue. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}

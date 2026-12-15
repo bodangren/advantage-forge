@@ -1,0 +1,17 @@
+{
+  "math-p4-l1-hero": {
+    "mm": [216, 132],
+    "px": [2551, 1559],
+    "source": "design.md section 1.2 hero picture 216 x 132 mm bleed; task instruction 216 x 132 mm; math-p4-l1-spread-1.html hero div is 136mm high with margin -15mm each side of 186mm live area and svg 216mm x 136mm"
+  },
+  "math-p4-l1-hill": {
+    "mm": [186, 124],
+    "px": [2197, 1465],
+    "source": "design.md section 1.1 live area 186 mm; math-p4-l1-spread-1.html and -spread-2.html cover pages 2 to 5 only, so page 7 is not in the HTML files; 124 mm height matches the 3:2 picture aspect"
+  },
+  "math-p4-l1-play": {
+    "mm": [186, 124],
+    "px": [2197, 1465],
+    "source": "design.md section 1.1 live area 186 mm; math-p4-l1-spread-1.html and -spread-2.html cover pages 2 to 5 only, so page 9 is not in the HTML files; 124 mm height matches the 3:2 picture aspect; shared with Math P3 Lesson 1 math-p3-l1-play"
+  }
+}
