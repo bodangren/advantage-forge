@@ -9,8 +9,8 @@ Status: new. The plan records execution state. Linked documents retain design de
 
 ## Phase 2: Review
 
-- [ ] Task: Obtain a qualified Thai review for each pack.
-- [ ] Task: Record corrections, reviewer evidence, and unresolved terms.
+- [b] Task: Obtain a qualified Thai review for each pack. — deferred:thai (Daniel's Thai-text gate; Task: Thai review of the packs listed in docs/thai-gloss-audit.md: the 4 demo packs with generated glosses and the 2 fixture packs the-new-student and the-school-garden with 3 missing glosses each)
+- [b] Task: Record corrections, reviewer evidence, and unresolved terms. — deferred:thai (Daniel's Thai-text gate; Task: Thai review of the packs listed in docs/thai-gloss-audit.md: the 4 demo packs with generated glosses and the 2 fixture packs the-new-student and the-school-garden with 3 missing glosses each)
 
 ## Phase 3: Integration
 
