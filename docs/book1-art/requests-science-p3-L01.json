@@ -1,0 +1,45 @@
+{
+  "result": "L01",
+  "model": "meta/muse-image",
+  "book": "science-p3",
+  "notes": "Science P3 Lesson 1 art, card book1_art_20261215 Task 3. Six photograph requests, blind method (2 tries each). Photo 1 is the bake-off meta/muse-image result: its two tries were copied from out/book1-art/tools/candidates/ (science-p3-photo1-muse.png, science-p3-photo1-muse-try2.png) and made no new call; the photo 1 prompt is the bake-off prompt. Photos 2 to 6 were made with meta/muse-image on 2026-12-15. Aspect ratios are the Muse ratios nearest the print ratio: photo 1 16:9 for 186x104 mm; photos 2 to 4 2.35:1 for 104x44.5 mm; photo 5 1:1 for 44.6x46 mm; photo 6 5:4 for 104x82 mm. Prompts are the plan.md Task 3 prompts with the photo style phrase, expanded skin clause, and no count of countable objects (one grilled fish -> a grilled fish).",
+  "requests": [
+    {
+      "id": "science-p3-l1-photo1",
+      "output_file": "science-p3-l1-photo1.png",
+      "aspect_ratio": "16:9",
+      "notes": "Bake-off meta/muse-image candidates copied as science-p3-l1-photo1-try1.png and science-p3-l1-photo1-try2.png; no new call.",
+      "prompt": "Real photograph, soft morning light, eye level. In a Thai house yard, a girl about eight with a black ponytail, warm tan skin and a yellow t-shirt, seen from the side, pours water into a bowl for a small brown dog. A second bowl holds dog food. The dog looks at the water. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-l1-photo2",
+      "output_file": "science-p3-l1-photo2.png",
+      "aspect_ratio": "2.35:1",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting, from above on a wooden table. A plate of steamed rice, a grilled fish and cut mango. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-l1-photo3",
+      "output_file": "science-p3-l1-photo3.png",
+      "aspect_ratio": "2.35:1",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting, close. A cat drinks water from a white bowl on a tiled floor. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-l1-photo4",
+      "output_file": "science-p3-l1-photo4.png",
+      "aspect_ratio": "2.35:1",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A boy about eight with short black hair, brown skin, a medium brown skin tone, and a blue school shirt runs in a school field and breathes with an open mouth, seen from the side. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-l1-photo5",
+      "output_file": "science-p3-l1-photo5.png",
+      "aspect_ratio": "1:1",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A brown cow eats green grass in a Thai rice field edge. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-l1-photo6",
+      "output_file": "science-p3-l1-photo6.png",
+      "aspect_ratio": "5:4",
+      "prompt": "Real photograph, natural daylight, sharp subject, shallow depth of field, Thai setting. A girl about eight with short black hair, warm tan skin, a medium golden-brown skin tone, and a white t-shirt holds a small puppy on her lap, seen from the side. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}

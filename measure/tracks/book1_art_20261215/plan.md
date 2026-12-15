@@ -198,6 +198,29 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
+  - Result (2026-12-15): requests `docs/book1-art/requests-science-p3-L01.json` (photo 1 from
+    bake-off candidates, no new call; photos 2 to 6 two tries each); print sizes
+    `docs/book1-art/print-sizes-science-p3-L01.json` (from Task 1); ledger
+    `out/book1-art/science-p3/costs.tsv`; candidate manifest
+    `out/book1-art/science-p3/candidates/manifest.tsv`; contact sheets
+    `out/book1-art/science-p3/contact-1.png` (1920x1280, 3606443 B, key `contact-1.txt`),
+    `contact-2.png` (1920x1280, 5594553 B, key `contact-2.txt`). Candidates in
+    `out/book1-art/science-p3/candidates/` (native sizes, no upscale yet):
+    - `science-p3-l1-photo1-try1.png` 2048x1152, 5864180 B sha256 b7819cee8f00b2952de5af687881c2af60ab4ab665f04191797a56d86912ecb1
+    - `science-p3-l1-photo1-try2.png` 2048x1152, 5897951 B sha256 d05753faff3546a5abcf79a1dbb7a965f6ca4249ceafc68fdbb2a16a45e890e1
+    - `science-p3-l1-photo2-try1.png` 2400x1024, 6240306 B sha256 a7af6d362ecba65cdc9e43fa002e39a691268abc4f4e3116c525d9e40787cfb4
+    - `science-p3-l1-photo2-try2.png` 2400x1024, 6373390 B sha256 3c7c3f7bc82739fcf6262c18b3ccd67dcf14ec8a3803597a479f0eac83b4b61f
+    - `science-p3-l1-photo3-try1.png` 2400x1024, 5127485 B sha256 05102588796a41e61d3f128a03fc8aa68c56f8b4fe45d1e173b2d125572db61e
+    - `science-p3-l1-photo3-try2.png` 2400x1024, 5413500 B sha256 c8a8b0d946f37c597b4e7945b51fdca42e3ce07ce51f291e19080e2cc15e60f5
+    - `science-p3-l1-photo4-try1.png` 2400x1024, 5361211 B sha256 01791e547e865e35660b51d806e12b9bdc574f4659825658ce5a35f42fb36921
+    - `science-p3-l1-photo4-try2.png` 2400x1024, 5172486 B sha256 d2bf464da7ad4156ecf7edcece1c95e8c6171ceeb76907d7c948c4b1e4a42d29
+    - `science-p3-l1-photo5-try1.png` 1600x1600, 6754363 B sha256 a33f8172a269a5437d418564e635f2e6e97ba5deb28c384116ad3db76f96441e
+    - `science-p3-l1-photo5-try2.png` 1600x1600, 6300086 B sha256 2d3f1e170631e9351410230030e6148f6656859e4aebb216663b1a5492f60e97
+    - `science-p3-l1-photo6-try1.png` 1616x1296, 4625102 B sha256 e789c45c7b6d27b7a5e7c50465248298e22343cb943e6c7f1db6ed4ddc8ee9cb
+    - `science-p3-l1-photo6-try2.png` 1616x1296, 4963051 B sha256 2d6ba2e05552f765eba4c52044ba16cb5cb192361222c44da98aaf2926373fb8
+    Cost: 10 Muse calls, 0.1000 USD of cap 3 (photo 1 was in the Task 1 bake-off). Native sizes:
+    photos 2 to 4 2400x1024, photo 5 1600x1600, photo 6 1616x1296. Candidates made; look check
+    by the orchestrator pending. Finish and manifest step pending the look choice.
 
 - [~] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
   icon sheet of 12 flat icons.
@@ -294,7 +317,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `math-p4-l1-play.png` 2197x1465, 6800718 B, sha256 540856ff453730205bcf2ee9548745d67068136642cd07771b569fabd29f4e59
     Status: finished; orchestrator look done; vision look pending.
 
-- [ ] Task 6: Science P4 Lesson 1 art. 6 photographs.
+- [~] Task 6: Science P4 Lesson 1 art. 6 photographs.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
     clause and hair and clothes named.
   - Prompts (from `pack-fable/design.md` section 4, with skin clause and closing sentence added):
