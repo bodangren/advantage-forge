@@ -66,7 +66,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 1: Results 1 to 4
 
-- [ ] Task 1: Character sheets. Four characters, each in a chibi 3D version and a flat picture-book
+- [x] Task 1: Character sheets. Four characters, each in a chibi 3D version and a flat picture-book
   version. That is 8 sheets. Each sheet shows front, three-quarter, and side views on a plain white
   ground.
   - Tik, the Math gecko. Poses: point, hold a blank card, tail curled to show ten equal bands,
@@ -85,7 +85,21 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     and the look result.
   - Look check: an independent vision review by a family other than Muse and other than Claude,
     dispatched by the orchestrator; it writes `out/subject-themes/1/look-<n>.json`.
-- [ ] Task 2: Wave 1 backdrops, day and night. WebP under 250 KB. Sizes 1080x1920 (portrait) and
+  - Result (2026-12-15): 8 sheets as 16 files, each 1920x1280 PNG (original Muse size). Tik in
+    `art/math/characters/`. Lin, Mimi, Ink Blot in `art/zhongwen/characters/`. Accepted copies in
+    `out/subject-themes/1/accepted/`. Manifests: `art/<math|zhongwen>/manifest-result-1.tsv`.
+    Commit f6776878 (`docs/subject-themes/requests-1.json`, `scripts/subject-theme-r1-requests.mjs`).
+  - Math, file, bytes, SHA-256 (first 12 characters; full values in the manifest): `tik-3d-poses.png` 1897698 `ecc2696b5a31`; `tik-3d-turnaround.png` 1083155 `eb586af74229`; `tik-flat-poses.png` 2316276 `bebf135d5e47`; `tik-flat-turnaround.png` 1156536 `a176254aa543`.
+  - Zhongwen, file, bytes, SHA-256 (first 12 characters; full values in the manifest): `ink-blot-3d-poses.png` 2013197 `505a0e075153`; `ink-blot-3d-turnaround.png` 1604067 `93e1e4971007`; `ink-blot-flat-poses.png` 1963772 `a901520c1439`; `ink-blot-flat-turnaround.png` 1637629 `2d4f3d8a2211`; `lin-3d-poses.png` 1476717 `4f415ea4c33e`; `lin-3d-turnaround.png` 1268436 `425a2b3a2e57`; `lin-flat-poses.png` 2041152 `957c21ae5ec0`; `lin-flat-turnaround.png` 1352267 `d553ccac3b66`; `mimi-3d-poses.png` 1565184 `5215bd42c62a`; `mimi-3d-turnaround.png` 1216751 `7c6a90db0283`; `mimi-flat-poses.png` 1462613 `2e38a5f58c2c`; `mimi-flat-turnaround.png` 1199644 `ab46b5d70024`.
+  - Cost: USD 0.22 by `costs.tsv` (22 Muse calls: 16 first tries and 6 retries; the API reports
+    USD 0.01 a call). Cap USD 2.
+  - Retries: `lin-3d-turnaround` and `mimi-3d-turnaround` (middle view was not three-quarter; Mimi
+    stood on two legs), and the four flat turnarounds (paper texture, not a plain white ground). The
+    retry clauses are in `fixes` of `requests-1.json`.
+  - Look: self look check done; independent look check by the orchestrator pending. Notes: the ten
+    tail bands of Tik are close to ten, not counted by a tool; the Ink Blot "looming" pose is the
+    weakest pose; the Ink Blot defeated pose shows spiral eyes (no text, no digit).
+- [~] Task 2: Wave 1 backdrops, day and night. WebP under 250 KB. Sizes 1080x1920 (portrait) and
   1920x1080 (landscape).
   - Math: `market-square`, `carpenter-yard`, `counting-house`.
   - Zhongwen: `shophouse-lane`, `sign-shop`, `fresh-market`.
@@ -100,7 +114,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     and the look result.
   - Look check: an independent vision review by a family other than Muse and other than Claude,
     dispatched by the orchestrator; it writes `out/subject-themes/2/look-<n>.json`.
-- [ ] Task 3: Items, 256x256, transparent ground, PNG or WebP.
+- [x] Task 3: Items, 256x256, transparent ground, PNG or WebP.
   - Math list (10): folding ruler, carpenter's square, bead belt, abacus shield, balance scale, sand
     timer, drawing compass, tally stick, builder's apron, paper kite.
   - Zhongwen list (10): writing brush, ink stone, name seal, teapot, bun basket, paper fan, abacus,
@@ -114,6 +128,17 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     and the look result.
   - Look check: an independent vision review by a family other than Muse and other than Claude,
     dispatched by the orchestrator; it writes `out/subject-themes/3/look-<n>.json`.
+  - Result (2026-12-15): 19 unique items, 20 files delivered, all 256x256 PNG with alpha, in
+    `~/Desktop/handoff/subject-themes/art/math/items/` (10 files) and `.../zhongwen/items/` (10 files,
+    `abacus-shield.png` is the shared copy). Sizes in bytes and SHA-256 are in
+    `art/<math|zhongwen>/manifest-result-3.tsv`. `abacus-shield.png` is 75365 bytes, SHA-256
+    `b9166f5f0f147e6949fe9cbeb8f128d15c16380b57c41f4f780cd6da5bba8a8b` in both folders.
+  - Result: Muse calls 20 (19 first tries and 1 retry of `name-seal`). Cost USD 0.20 from
+    `out/subject-themes/3/costs.tsv`. Prompts: `docs/subject-themes/requests-3.json`. Cut-out code:
+    `scripts/subject-theme-r3-cutout.mjs`. Commit 6cead032.
+  - Result: look result: self look check done; independent look check by the orchestrator pending.
+    Dark and light check pictures are in `out/subject-themes/3/check/`. No halo, no green fringe, no
+    missing part.
 - [ ] Task 4: Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
   light. Use the cover prompts of section 8 and the cover rows of section 7 of the theme files.
   - Math P3: morning. May lays cut paper squares in equal rows on a bench. Tik sits on a ruler. The
