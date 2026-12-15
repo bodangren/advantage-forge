@@ -102,3 +102,21 @@ The Thai story content lives in the pack files above, not in a separate catalog.
 The two fixture packs `the-new-student` and `the-school-garden` are test data that
 no customer sees. They need no Thai review and no new Thai. Only the 4 demo packs
 (60 generated glosses) go through Daniel's gate, Task Uk9tNm93T1lSOGx3YU9uSw.
+
+## Review status of the 4 demo packs (2026-12-16)
+
+Daniel answered "OK" on the 60 generated Thai lines of the 4 demo packs.
+The PM relayed the decision on 2026-12-16 04:20. The lines are final with no corrections.
+The review document had no changes.
+
+| Pack id | Path | Glosses | Reviewed | Date |
+| --- | --- | ---: | --- | --- |
+| `aunt-anna-and-the-band` | `demo/public/stories/aunt-anna-and-the-band/story.json` | 15 | true | 2026-12-16 |
+| `lilys-toy-box` | `demo/public/stories/lilys-toy-box/story.json` | 15 | true | 2026-12-16 |
+| `mia-is-a-big-bear` | `demo/public/stories/mia-is-a-big-bear/story.json` | 15 | true | 2026-12-16 |
+| `mias-balloon-animals` | `demo/public/stories/mias-balloon-animals/story.json` | 15 | true | 2026-12-16 |
+
+The review removed `source.translationsGenerated` from each file.
+The contract `src/apk3d/contracts/story-input.ts:254` derives `reviewed: true` from that change.
+The fixture packs `the-new-student` and `the-school-garden` stay test data with no Thai review.
+Record: `docs/thai-review-record.md`. Handoff: `docs/thai-review-handoff.md`.

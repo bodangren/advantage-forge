@@ -9,8 +9,10 @@ Status: new. The plan records execution state. Linked documents retain design de
 
 ## Phase 2: Review
 
-- [b] Task: Obtain a qualified Thai review for each pack. — deferred:thai Task Uk9tNm93T1lSOGx3YU9uSw (Daniel's Thai-text gate: the 60 generated Thai lines of the 4 demo packs aunt-anna-and-the-band, lilys-toy-box, mia-is-a-big-bear and mias-balloon-animals; doc https://docs.google.com/document/d/1nm7__GkPChIWmOoxXDae_zOtAz4E5YhfWJzhhHb0RCY/edit ; folder https://drive.google.com/drive/folders/1oAP31oDWsG_bmjD6lylwt3hDszyhUoVV ; PM 2026-12-15 23:35)
-- [b] Task: Record corrections, reviewer evidence, and unresolved terms. — deferred:thai Task Uk9tNm93T1lSOGx3YU9uSw (Daniel's Thai-text gate: the 60 generated Thai lines of the 4 demo packs aunt-anna-and-the-band, lilys-toy-box, mia-is-a-big-bear and mias-balloon-animals; doc https://docs.google.com/document/d/1nm7__GkPChIWmOoxXDae_zOtAz4E5YhfWJzhhHb0RCY/edit ; folder https://drive.google.com/drive/folders/1oAP31oDWsG_bmjD6lylwt3hDszyhUoVV ; PM 2026-12-15 23:35)
+- [x] Task: Obtain a qualified Thai review for each pack.
+  - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit pending
+- [x] Task: Record corrections, reviewer evidence, and unresolved terms.
+  - Result: Daniel OK, 60 lines final, no corrections, no unresolved terms; Task Uk9tNm93T1lSOGx3YU9uSw, subtask Unl2OVYxejAxZHIyNVZLeQ; record docs/thai-review-record.md; data commit pending
 
 ## Phase 3: Integration
 
