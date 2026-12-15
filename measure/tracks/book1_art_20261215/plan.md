@@ -324,7 +324,26 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `zhongwen-b1-l1-icons-r2-try1.png` 1245162 B sha256 2bf97247f46bda000415f0ac376f53931e8de516b0483f428dbf3cd6eb17b359
     - `zhongwen-b1-l1-icons-r2-try2.png` 1106564 B sha256 2cc7c04d0bf175fa0e3f952e47307fa72433b008b126c60ee8f6b25ceb69a3ec
     Round 2 cost: 16 Muse calls, 0.1600 USD. Total Task 4: 32 Muse calls, 0.3200 USD of cap 1.
-    Round 2 candidates made; look check by the orchestrator pending. Nothing delivered.
+    Choice: `docs/book1-art/choice-zhongwen-b1-L01.json` (orchestrator look, chain B for one
+    consistent father; hero r2-try2; row1 chainB-r2-try2; row2 chainB-r2-try1; row3
+    chainB-r2-try1; icons r2-try1).
+    Delivered to `~/Desktop/handoff/book1-redesign/art/zhongwen-b1/` with `manifest.tsv` and
+    `check-table.md`. Sources are native 1920x1280 px; the finish step centre-cropped and resized
+    with lanczos3 (hero crop 1920x1227 1.33x upscale; rows 1 to 3 crop 1854x1280 0.48x downscale;
+    icon sheet crop 1920x1280 1.14x upscale). No upscale factor is above 1.5:
+    - `zhongwen-b1-l1-hero.png` 2551x1630, 11002890 B, sha256 4a931f6adc95850d6824000685b0987fb7d09c6a2405d29acb3f7fa56152c3e3
+    - `zhongwen-b1-l1-row1.png` 898x620, 1551491 B, sha256 ce7d281c5f2a2c5541970a430782bbf257706079c2496177a2f495be5946be62
+    - `zhongwen-b1-l1-row2.png` 898x620, 1590953 B, sha256 00341e4c45e07e5c72470113129f5d3f0b220d21e0ad494330384fa96024f461
+    - `zhongwen-b1-l1-row3.png` 898x620, 1607238 B, sha256 c3b8da0bfd6cd938b4eeaee8a179e2124e7ff66c9a58935b65763d0c8034caa6
+    - `zhongwen-b1-l1-icons.png` 2197x1465, 1729316 B, sha256 fe09aef63cd2c4c1b02a8387c969c14ce97af2ebb74b7442683eb1d254b5b245
+    - 12 icons `icons/zhongwen-b1-l1-icon-01.png` to `-12.png`, 512x512 PNG with alpha (300 dpi),
+      cut from the icon sheet's 4x3 grid by `scripts/book1-art-icons.mjs` (white keyed with a soft
+      threshold and de-fringe, 6 percent margin); rows added to `manifest.tsv` with prompt ids
+      `zhongwen-b1-l1-icon-01` to `-12`.
+    - Cost: 0.32 USD (32 Muse calls, ledger `out/book1-art/zhongwen-b1/costs.tsv`) of cap 1.
+    - Verification: sha256sum -c all OK (17 rows); all main files PNG at exact print pixel size and
+      300 dpi (hero 2551x1630, rows 898x620, icon sheet 2197x1465); icons 512x512 PNG with alpha.
+    - Status: finished; orchestrator look done; vision look pending.
 
 - [~] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
