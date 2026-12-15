@@ -94,6 +94,36 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     values, the cost in USD, the chosen model, and the look result.
   - Look check: a vision route from `ra-quota pick vision-review`. The family is not DeepSeek and
     is independent of the picture model and the builder.
+  - Result (Task 1, in progress; candidates made; look check by the orchestrator pending):
+    - Scripts: `scripts/book1-art-gen.mjs` (OpenRouter image adapter per family: muse, seedream,
+      gemini, flux3, openai), `scripts/book1-art-finish.mjs` (centre crop, lanczos3 resize, 300 dpi
+      PNG, manifest merge with existing rows; `--dest` for tests). Finish dry run passed to
+      `out/book1-art/tools/finish-test/` (2197x1228, 300 dpi, 6779902 bytes).
+    - Models used: `meta/muse-image` (16:9, 2048x1152, USD 0.01); `bytedance-seed/seedream-5-0-pro`
+      (resolution 2K, 16:9, seed 1001/1002, 2048x1152, USD 0.045); `google/gemini-nano-banana-3`
+      failed twice with HTTP 502 provider error (1K and 2K) and was swapped per the plan for
+      `black-forest-labs/flux-3-1-image` (resolution 4K, quality high, 16:9, 5333x3000, USD 0.14);
+      `openai/gpt-image-2.6-flare` (quality high, aspect_ratio 16:9, 1536x864, USD 0.032825). The
+      Gemini swap also failed HTTP 502 at 2K before the Flux swap.
+    - Candidates in `out/book1-art/tools/candidates/` (2 tries each), sizes and SHA-256:
+      - `science-p3-photo1-muse.png` 2048x1152, 5864180 B, sha256 b7819cee8f00b2952de5af687881c2af60ab4ab665f04191797a56d86912ecb1
+      - `science-p3-photo1-muse-try2.png` 2048x1152, 5897951 B, sha256 d05753faff3546a5abcf79a1dbb7a965f6ca4249ceafc68fdbb2a16a45e890e1
+      - `science-p3-photo1-seedream.png` 2048x1152, 6469444 B, sha256 bd695c6cb70b7c2ef2f14f35c2d1e928116b979c3ec5b073ea52efdec61ee8a1
+      - `science-p3-photo1-seedream-try2.png` 2048x1152, 6461392 B, sha256 f2fc4b70366f55ac5f5f12274f6ff2c913f08b10ffc3a7f9ea6a25229ad95d29
+      - `science-p3-photo1-flux31.png` 5333x3000, 43149025 B, sha256 fb19d7e0b031a3d517e69c01d830330294d52c8096ddb24f2ffbf8d7bf26e05e
+      - `science-p3-photo1-flux31-try2.png` 5333x3000, 42767724 B, sha256 e5095f46826143afba7c6f1aea77ab9692310e6c33dd6d255c20f73fa7be8b4a
+      - `science-p3-photo1-openai.png` 1536x864, 3522666 B, sha256 a4b6f183c89e67defdc462f196620517cc7b6162d56bd279d8a2ff4612c224aa
+      - `science-p3-photo1-openai-try2.png` 1536x864, 3471825 B, sha256 813b13017b6c6ee357d510e8cbac287632828d6a00f95fa0c1e7a52e2867ef3e
+    - Contact sheets: `out/book1-art/tools/contact-1.png` (muse, seedream; sha256 0f7e38e6f2811a5c9372fa6fa600fd20e9e28513f0691a70bcd3aa7c70e6d570),
+      `out/book1-art/tools/contact-2.png` (flux31, openai; sha256 d823400dfa5dc346ecdeceabaa9e8a2799ace31bb7846ee5d6f6c8f13e660efa);
+      keys in `contact-1.txt` and `contact-2.txt`.
+    - Costs: `out/book1-art/tools/candidates/costs.tsv`, 8 paid calls, total USD 0.455650 of cap
+      USD 1. Times: muse 16.15/19.91 s, seedream 46.63/63.84 s, flux31 40.12/47.47 s, openai
+      18.46/21.31 s.
+    - Print sizes: `docs/book1-art/print-sizes-science-p3-L01.json` (photo 1 186x104 mm from
+      `science-p3-l1-spread-1.html`; photos 2 to 6 from `design.md` section 1.3 and spread-2).
+    - Requests: `docs/book1-art/requests-science-p3-bakeoff.json`.
+    - Look check: candidates made; look check by the orchestrator pending. Chosen model pending.
 
 ## Phase 2: Lesson 1 art (due 2026-12-20)
 

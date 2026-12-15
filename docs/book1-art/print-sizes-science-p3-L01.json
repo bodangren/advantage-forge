@@ -1,0 +1,32 @@
+{
+  "science-p3-photo1": {
+    "mm": [186, 104],
+    "px": [2197, 1228],
+    "source": "science-p3-l1-spread-1.html (.ph width:186mm; height:104mm)"
+  },
+  "science-p3-photo2": {
+    "mm": [104, 44.5],
+    "px": [1228, 526],
+    "source": "science-p3-l1-spread-2.html (Read panel diagram 104mm x 44.5mm); design.md section 1.3"
+  },
+  "science-p3-photo3": {
+    "mm": [104, 44.5],
+    "px": [1228, 526],
+    "source": "science-p3-l1-spread-2.html (Read panel diagram 104mm x 44.5mm); design.md section 1.3"
+  },
+  "science-p3-photo4": {
+    "mm": [104, 44.5],
+    "px": [1228, 526],
+    "source": "science-p3-l1-spread-2.html (Read panel diagram 104mm x 44.5mm); design.md section 1.3"
+  },
+  "science-p3-photo5": {
+    "mm": [44.6, 46],
+    "px": [527, 543],
+    "source": "design.md section 1.3 (investigate strip box 44.6 x 46 mm); page 6 not in spreads"
+  },
+  "science-p3-photo6": {
+    "mm": [104, 82],
+    "px": [1228, 969],
+    "source": "design.md section 1.3 (picture problem box, estimate); page 9 not in spreads"
+  }
+}

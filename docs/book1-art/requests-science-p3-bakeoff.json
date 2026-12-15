@@ -1,0 +1,30 @@
+{
+  "result": "bake-off Task 1 book1_art_20261215",
+  "aspect_ratio": "16:9",
+  "requests": [
+    {
+      "id": "science-p3-photo1-muse",
+      "output_file": "science-p3-photo1-muse.png",
+      "aspect_ratio": "16:9",
+      "prompt": "Real photograph, soft morning light, eye level. In a Thai house yard, a girl about eight with a black ponytail, warm tan skin and a yellow t-shirt, seen from the side, pours water into a bowl for a small brown dog. A second bowl holds dog food. The dog looks at the water. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-photo1-seedream",
+      "output_file": "science-p3-photo1-seedream.png",
+      "aspect_ratio": "16:9",
+      "prompt": "Real photograph, soft morning light, eye level. In a Thai house yard, a girl about eight with a black ponytail, warm tan skin and a yellow t-shirt, seen from the side, pours water into a bowl for a small brown dog. A second bowl holds dog food. The dog looks at the water. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-photo1-flux31",
+      "output_file": "science-p3-photo1-flux31.png",
+      "aspect_ratio": "16:9",
+      "prompt": "Real photograph, soft morning light, eye level. In a Thai house yard, a girl about eight with a black ponytail, warm tan skin and a yellow t-shirt, seen from the side, pours water into a bowl for a small brown dog. A second bowl holds dog food. The dog looks at the water. No readable text, no numbers, no Chinese characters, no flags."
+    },
+    {
+      "id": "science-p3-photo1-openai",
+      "output_file": "science-p3-photo1-openai.png",
+      "aspect_ratio": "16:9",
+      "prompt": "Real photograph, soft morning light, eye level. In a Thai house yard, a girl about eight with a black ponytail, warm tan skin and a yellow t-shirt, seen from the side, pours water into a bowl for a small brown dog. A second bowl holds dog food. The dog looks at the water. No readable text, no numbers, no Chinese characters, no flags."
+    }
+  ]
+}
