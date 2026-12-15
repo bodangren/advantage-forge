@@ -295,13 +295,34 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 3: Hand-off
 
-- [ ] Task 6: The hand-off. Each theme folder holds `manifest.tsv` and `check-table.md`.
+- [x] Task 6: The hand-off. Each theme folder holds `manifest.tsv` and `check-table.md`.
   - `manifest.tsv` holds one row per file with the columns: file, bytes, pixels, sha256, result,
     prompt_id.
   - `check-table.md` lists each file against each rule of this card.
   - Done-when: in each theme folder the manifest exists and every sha256 equals the file on disk
     (check with `sha256sum`). The shared abacus has the same sha256 in both folders.
   - Record: the folder paths, the file counts, the total spend in USD, and the PM report.
+  - Result (2026-12-15): folders `~/Desktop/handoff/subject-themes/art/math/` (44 files: characters 4,
+    backdrops 28, items 10, covers 2) and `~/Desktop/handoff/subject-themes/art/zhongwen/` (51 files:
+    characters 12, backdrops 28, items 10, covers 1). Total 95 files: 16 character files, 56 backdrops,
+    20 item files (19 unique; the shared abacus is in both), 3 covers. Each folder holds `manifest.tsv`,
+    `check-table.md`, and the five `manifest-result-<n>.tsv` files. One `art/README.md` lists the folders,
+    the counts, the naming rules, the shared abacus, and the notes.
+  - Result: script `scripts/subject-theme-r6-handoff.mjs` (merges the result manifests, recomputes bytes,
+    pixels and sha256 from the files on disk, writes `manifest.tsv` and `check-table.md`). Run result: no
+    mismatch with the result manifests, no FAIL cell, all automatic columns PASS. `sha256sum -c` on the
+    list from each `manifest.tsv`: 44 of 44 OK (math) and 51 of 51 OK (zhongwen). The shared abacus
+    `abacus-shield.png` has SHA-256 `b9166f5f0f147e6949fe9cbeb8f128d15c16380b57c41f4f780cd6da5bba8a8b` in
+    both folders.
+  - Result: visual columns of `check-table.md` repeat the builder look lines of Tasks 1 to 5 and mark
+    "orchestrator sampled" for 21 named files. The column "independent look" reads "pending" for every
+    file. The independent look check (a family other than Muse and other than Claude) has no GO route yet;
+    the orchestrator fills the column later.
+  - Total spend: USD 1.13 by `out/subject-themes/<1..5>/costs.tsv` (result 1 USD 0.22, result 2 USD 0.29,
+    result 3 USD 0.20, result 4 USD 0.10 including the USD 0.03 rework, result 5 USD 0.32). The sum of the
+    cost lines in Tasks 1 to 5 is the same. No call in Task 6.
+  - PM report: "Results 1 to 5 delivered; independent look check pending".
+  - Facts changed: none for a customer. The delivery folders and the spend total are new facts.
 
 ## Open points
 
