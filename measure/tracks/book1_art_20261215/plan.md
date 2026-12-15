@@ -74,7 +74,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 1: Tools and model choice
 
-- [ ] Task 1: Model bake-off for the Science photographs.
+- [~] Task 1: Model bake-off for the Science photographs.
   - Build `scripts/book1-art-gen.mjs` with the model id as a parameter, an aspect ratio, references,
     a `costs.tsv`, and a cap.
   - Make Science P3 photo 1 on 4 candidate models from
@@ -97,7 +97,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 2: Lesson 1 art (due 2026-12-20)
 
-- [ ] Task 2: Math P3 Lesson 1 art. 3 pictures: hero, library corner, two children playing.
+- [~] Task 2: Math P3 Lesson 1 art. 3 pictures: hero, library corner, two children playing.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
     `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers of
     card `subject_theme_art_20261215` as references.
@@ -119,6 +119,18 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: file paths, pixel sizes, byte sizes, SHA-256 values, native sizes and any lanczos3
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
+  - Result (2026-12-15): requests `docs/book1-art/requests-math-p3-L01.json`; print sizes
+    `docs/book1-art/print-sizes-math-p3-L01.json`; ledger `out/book1-art/math-p3/costs.tsv`;
+    contact sheet `out/book1-art/math-p3/contact-1.png` (1624x1631, key `contact-1.txt`).
+    Candidates in `out/book1-art/math-p3/candidates/`, all native 1920x1280 px (no upscale yet):
+    - `math-p3-l1-hero-try1.png` 4981376 B sha256 0caf733cb24fbc9468be035519b0b7dea64a69baaab89190b003c5bb165930c2
+    - `math-p3-l1-hero-try2.png` 5154899 B sha256 6bca34f0ca72b6022684f298b27742fd6157ecb9d2966a1fe75d9a4d55b2fcec
+    - `math-p3-l1-library-try1.png` 4966141 B sha256 597a674567613b58b03955aa5ce4fecfec1010cf1f338f35edf50ac541c026d5
+    - `math-p3-l1-library-try2.png` 4718203 B sha256 0cc286966346cb5ddd870fd24ebfac399dea49f3375e8eb45a21ad334a3a76da
+    - `math-p3-l1-play-try1.png` 4702751 B sha256 0d9fed1c2bd7356a7564a7b054a1a223848fc4340107f11641db01a7f56b51dd
+    - `math-p3-l1-play-try2.png` 4601355 B sha256 2bd280dcf14ff7234866afd16c4a7835a183775c16ec1af1a2819c7d9ca25729
+    Cost: 6 Muse calls, 0.0600 USD of cap 0.5. Play picture is shared with Math P4. Candidates
+    made; look check by the orchestrator pending.
 
 - [ ] Task 3: Science P3 Lesson 1 art. 6 photographs.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
@@ -150,7 +162,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     upscale, cost in USD, look result.
   - Look check: a vision route, independent of the picture model and the builder.
 
-- [ ] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
+- [~] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
   icon sheet of 12 flat icons.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: fuchsia 400
     `#e879f9`, plum `#86198f`, shutter teal `#115e59`, cream `#fffbeb`. Use the Shophouse Lane
