@@ -34,7 +34,7 @@ No game loads a wildlife model today. The Chibi Quest wildlife uses the horse, d
 
 ## Functional requirements
 
-- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and the same catalog ID as the Chibi Quest source. Shared parts live in `packs/riven-lands/parts/`.
+- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and the same catalog ID as the Chibi Quest source. Shared parts live in `packs/riven-lands/assets/parts/`.
 - FR-2: Each row has an mmx mockup in the Riven Lands language in `packs/riven-lands/mockups/wildlife/` before the build (the Chibi Quest mockups are in `docs/wildlife-mockups/`).
 - FR-3: Each accepted asset has a textured GLB, a turnaround (`render.png`), and sprites at 128 px in 8 directions that read in `sprites/preview.png`.
 - FR-4: Every character uses the shared bone, clip, and socket names. `./forge check <name> --pack riven-lands` ends with `result ok` for every clip.

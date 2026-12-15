@@ -34,7 +34,7 @@ Ground tiles stay 0.3 m slabs with the top at y = 0. The game set builds 25 piec
 
 ## Functional requirements
 
-- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and the same catalog ID as the Chibi Quest source. Shared parts live in `packs/riven-lands/parts/`.
+- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and the same catalog ID as the Chibi Quest source. Shared parts live in `packs/riven-lands/assets/parts/`.
 - FR-2: Each row has an mmx mockup in the Riven Lands language in `packs/riven-lands/mockups/architecture/` before the build (the Chibi Quest mockups are in `docs/hamlet-mockups/`).
 - FR-3: Each accepted asset has a textured GLB, a turnaround (`render.png`), and sprites at 128 px in 8 directions that read in `sprites/preview.png`.
 - FR-4: World assets keep the footprint, the pivot, and the interaction points of the Chibi Quest source, so the shared scene layouts and game places stay valid.

@@ -34,7 +34,7 @@ The Chibi Quest P2 NPCs are not built yet (7 of 114 rows). Build the Riven Lands
 
 ## Functional requirements
 
-- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and the same catalog ID as the Chibi Quest source. Shared parts live in `packs/riven-lands/parts/`.
+- FR-1: Each source lives in `packs/riven-lands/assets/<name>.ts` with the same file name and the same catalog ID as the Chibi Quest source. Shared parts live in `packs/riven-lands/assets/parts/`.
 - FR-2: Each row has an mmx mockup in the Riven Lands language in `packs/riven-lands/mockups/npcs/` before the build (the Chibi Quest mockups are in `docs/npc-mockups/`).
 - FR-3: Each accepted asset has a textured GLB, a turnaround (`render.png`), and sprites at 128 px in 8 directions that read in `sprites/preview.png`.
 - FR-4: Every character uses the shared bone, clip, and socket names. `./forge check <name> --pack riven-lands` ends with `result ok` for every clip.
