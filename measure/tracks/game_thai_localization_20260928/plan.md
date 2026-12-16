@@ -5,7 +5,7 @@ Status: new. The plan records execution state. Linked documents retain design de
 ## Phase 1: Content contract
 
 - [x] Task: List story packs with missing or generated Thai glosses.
-  - Result: `docs/thai-gloss-audit.md`; script `scripts/thai-gloss-audit.mjs`. Found 4 demo packs (15/15 generated glosses each, reviewed false), 9 fixture packs (7 reviewed with 0 missing; `the-new-student` and `the-school-garden` have 3 missing and 5 generated glosses each, reviewed false), and monorepo copies of the same packs. Audit commit: 7625234e.
+  - Result: `docs/thai-gloss-audit.md`; script `scripts/thai-gloss-audit.mjs`. Found 4 demo packs (15/15 generated glosses each, reviewed false), 9 fixture packs (7 reviewed with 0 missing; `the-new-student` and `the-school-garden` have 3 missing and 5 generated glosses each, reviewed false), and monorepo copies of the same packs. Audit commit: 7625234e. Follow-up commit: 14e643a1.
 
 ## Phase 2: Review
 
