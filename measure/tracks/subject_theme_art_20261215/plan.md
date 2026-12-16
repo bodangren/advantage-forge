@@ -401,7 +401,20 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 5: Independent look check
 
-- [b] Task 8: Independent look check of the 95 delivered files (PM 2026-12-15 16:40: run it when ra-quota pick vision-review gives a route outside the builder families; do not archive the card before it). — deferred:vision-route (ra-quota pick vision-review has no route outside Claude, Muse and Nemotron; the orchestrator runs the check when it gives one)
+- [x] Task 8: Independent look check of the 95 delivered files (PM 2026-12-15 16:40: run it when ra-quota pick vision-review gives a route outside the builder families; do not archive the card before it).
+  - Result (2026-12-16): a vision session on the route `openai/gpt-6.3-astra#high` (ra-quota run 11576) checked the delivered
+    files. 98 of 99 files pass and 1 file fails. The failing file is `zhongwen/backdrops/breakfast-shop-landscape-night.webp`:
+    the rear wall with fuchsia trim vanished. The verdicts are in `out/subject-themes/{1,2,3,4,5,9}/look-1.json`. The 30
+    accepted weak points are recorded in the check tables. The judge made no paid image call.
+  - Remake of the failing file, inside the card caps: coder duel d-11581 made two tries (one for each side). An independent
+    look (run 11586, same route) chose side b. The new file is
+    `~/Desktop/handoff/subject-themes/art/zhongwen/backdrops/breakfast-shop-landscape-night.webp`, 1920x1080 WebP, 244770 bytes,
+    SHA-256 `ea43c6a8e4ae1ca803580077d445130321c9b6785423d14ab0a9783c79a3bf5e`. Verdict PASS in `out/subject-themes/look-2.json`.
+    The old file is saved in `out/subject-themes/replaced/`.
+  - Cost: the card spend before the remake was USD 1.29 (Task 6 total USD 1.13, plus USD 0.11 for Task 7, USD 0.04 for the Task 7
+    fix, and USD 0.01 for Task 9). The remake run cost USD 0.09 for both sides together
+    (`out/subject-themes/remake/costs-summary.tsv`). Of this, USD 0.02 is for the two night backdrop tries; the remaining USD 0.07
+    is the Book 1 icon work of the same run. The card total is USD 1.38 of the USD 15 cap (the sum of the five result caps).
   - Owner: orchestrator (not the PM).
   - Start-when: `ra-quota pick vision-review --json --not-family claude --not-family muse` returns a route (it returned exit 3 with no route at the board check of 2026-12-15).
   - Method: a vision session on the picked route reads each file (or contact sheets of at most 12 files) against the card rules and writes `out/subject-themes/<result>/look-<n>.json` with a verdict per file. The orchestrator then fills the "independent look" column of both `check-table.md` files and rebuilds with `scripts/subject-theme-r6-handoff.mjs`.
@@ -468,7 +481,13 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 7: Close out
 
-- [ ] Task 10: Record the independent verdicts and close out the card. Starts when Task 8 has run. Fill the "independent look" column of both `check-table.md` files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/` from `out/subject-themes/<result>/look-1.json` (rebuild with `scripts/subject-theme-r6-handoff.mjs`), fix any fail within the caps, then archive the card by the closeout of a light card. Owner: orchestrator.
+- [x] Task 10: Record the independent verdicts and close out the card. Starts when Task 8 has run. Fill the "independent look" column of both `check-table.md` files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/` from `out/subject-themes/<result>/look-1.json` (rebuild with `scripts/subject-theme-r6-handoff.mjs`), fix any fail within the caps, then archive the card by the closeout of a light card. Owner: orchestrator.
+  - Result (2026-12-16): both `check-table.md` files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/` now hold an
+    independent verdict for every file, with 0 pending. Math: 44 of 44 pass. Zhongwen: 55 of 55 pass after the remake of
+    `breakfast-shop-landscape-night.webp` (Task 8).
+  - Result: `scripts/subject-theme-r6-handoff.mjs` rebuilt both manifests with 0 mismatches. `sha256sum -c` reports all files OK.
+  - Facts changed: none for a customer. The one replaced file (Task 8) and the card spend of USD 1.38 are new facts.
+  - The closeout role archives the card in a separate step. This task does not archive the card.
 
 ## Open points
 
