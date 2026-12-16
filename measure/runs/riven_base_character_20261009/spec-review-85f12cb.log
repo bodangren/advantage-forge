@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 11490
+role: spec-review
+status: fail
+track: riven_base_character_20261009
+phase: track setup
+commits: none
+tests_run: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role spec-review (exit 1, only because status is fail with 3 Blocker findings; no format error reported); ./forge check avatar-base (read-only, exit 0); ./forge render pack-smoke --pack riven-lands --fast (exit 0, wrote git-ignored out/ only)
+files: measure/runs/riven_base_character_20261009/spec-review-85f12cb.json, measure/runs/riven_base_character_20261009/spec-review-85f12cb.log
+plan_updates: none (report-only role)
+known_failures: 3 Blocker findings (F1 sockets and joints are chibi-only constants in src/equip.ts; F2 no defined route or clip set for the knight and goblin style proofs; F3 the Phase 1 Red test has its Green task in Phase 2), 10 Major findings (F4 to F13), 2 Nit findings (F14, F15)
+handoff: Author fixes F1 to F3 in spec.md and plan.md, and the Major findings F4 to F13 (F5 also needs the same path fix in riven_game_set_20261009), then the orchestrator runs round 2 on the new HEAD. Human or vision routes needed and not yet named in the plan: the silhouette match to the mockup (F13), the face at 128 px (FR-6), the 7.5 rating of the base, the knight, and the goblin warrior (FR-8), and the review of clip strips for self-intersection (F8). The owner has not confirmed the default pick (design C try 1); a reversal re-opens Task 2. Author model line: spec-review.md does not exist, so the author family is unknown.
+END_MEASURE_AGENT_RESULT

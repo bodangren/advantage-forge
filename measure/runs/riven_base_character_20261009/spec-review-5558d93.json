@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "riven_base_character_20261009",
+  "phase": "track setup",
+  "round": 2,
+  "run_id": 11574,
+  "baseline_sha": "5558d9304a0ea76ac46e91ba2b54b5afb40ee657",
+  "audited_head_sha": "5558d9304a0ea76ac46e91ba2b54b5afb40ee657",
+  "status": "fail",
+  "summary": "Round 2 resolves 12 of 15 earlier findings. F2, F11 and F13 remain partly resolved. Three blockers remain: knight parity, socket selection in mesh workers, and the required clean typecheck. The review also identifies six Major findings and two Nits.",
+  "paraphrase": {
+    "proposes": "The track adapts the shared humanoid to a 1.6 m Riven Lands figure with a height of five heads. It defines pack-specific sockets and a fit contract, then checks two equipment pieces on the base and in the avatar composer. A knight and a goblin warrior demonstrate two porting methods. An independent reviewer rates both characters and the base.",
+    "current_system": "Forge loads sources by pack, but its equipment functions use Chibi Quest joints and sockets. The shared humanoid accepts new proportions and supplies the rig, clothes, face, and clips. The Chibi Quest knight defines its own rig, and the goblin warrior uses a separate family rig. The avatar pack tools reject alternate packs."
+  },
+  "blocking_findings": [
+    "F2 [Blocker] spec.md FR-7 and FR-8; plan.md Phase 4 Task 1 (107–109): The chosen knight route cannot pass the stated parity check. The test lists only the plume omission and the slot rename. Specify the complete knight differences, including knife.L/R, rest, cheer, cast and the feathers binding from plume to head. Test each exception and reject any other change. Rationale: The shared kind adds those bones and clips. Removing a bone does not authorize a different rigid binding under plan.md:98. The owner rule at spec.md:13 also requires the same names. Preserve the original names unless the owner accepts the exact exceptions.",
+    "F16 [Blocker] spec.md FR-4 (73–74); plan.md Phase 3 Task 1 (73–82): The socket table stops at the main thread for --wear. Include src/workers.ts and src/mesh-worker.ts in the change. Pass the table through openPool and workerData to wearAsset. Compare the worn helmet bounds with FORGE_WORKERS=1 and 2 against the Riven head. Rationale: src/asset.ts:337 starts the pool. src/workers.ts:32–34 sends only source, wear and worn. src/mesh-worker.ts:14–20 dresses the base again. The default table places the helmet at the chibi height even when the in-process fit check passes.",
+    "F17 [Blocker] plan.md Rules for every phase (7): Every phase requires a passing pnpm typecheck, but the project excludes that gate while TD-35 remains open. Use the pack-layout rule instead: record the raw results before and after each phase. Require no new diagnostics and no errors in owned files. Keep the full suite mandatory. Rationale: package.json:15 runs tsc --noEmit. measure/workflow.md:150 and measure/tech-debt.md:25 document unrelated failures. Phase 1 cannot meet the stated exit condition through its assigned changes."
+  ],
+  "nonblocking_findings": [
+    "F11 [Major] spec.md FR-4 (75–81); plan.md Phase 3 Task 2 (86): The general display rule conflicts with the allowed fit scales. Limit division and rounding to the 2x classes. Specify unchanged 1x pieces and exact reciprocal hand scales as exceptions. Test each class against validateEquip. Rationale: The helmet rule gives 1 / 1.6 = 0.625 before rounding, but head permits only 1. Rounding 1 / 0.72 to 1.40 exceeds the 0.5 percent tolerance in src/equip.ts:187. The measured-reason field does not name these exceptions.",
+    "F13 [Major] spec.md Review gates G5; plan.md Phase 4 Task 3 (118–123): The plan names the judge and recorder but gives no Riven target for the knight. Name a reference for knight identity and a Riven style reference. Override the chibi appeal criterion and judge base proportions against Measures. Rationale: The reviewer brief at lines 21–30 and 42–47 scores mockup match and chibi appeal. scripts/review-cards.py:79–86 can supply a panel marked 'no mockup'. The reviewer lacks a consistent basis for the 7.5 threshold.",
+    "F18 [Major] plan.md Phase 2 Tasks 1 and 4 (32–42, 55–60): Task 1 builds and rates the base before Task 4 adds its required color slots. Put the four default options in Task 1. Reserve the additional options, presets and texture checks for Task 4. Include the base source in the Task 4 file list. Rationale: assets/parts/humanoid-kind.ts:344,531–539 requires variants and reads all four slots. src/asset.ts:255–257 rejects absent slots before the skeleton test can run.",
+    "F19 [Major] plan.md Phase 2 Task 1 (35–40) and Phase 3 Task 2 (84–87): The tests allow the fit contract and the built figure to disagree. Compare the head radii, hip, ankle and torso profile directly with RIVEN. Add a fixture that changes one radius within tolerance for the overall proportions. Rationale: The joint checks omit hip and ankle. The range checks allow two different head widths. Equipment authors use the table to fit actual surfaces, not just the height.",
+    "F20 [Major] spec.md FR-1 and FR-4 (65–67, 73–74): The requirements prescribe import depth, specific callbacks, internal loader calls and individual source edits. Move these instructions to the corresponding Phase 2 and Phase 3 tasks. Keep observable behavior, the public contract and the reuse decision in the spec. Rationale: The implementation details duplicate the plan and omit a second build path, as F16 shows.",
+    "F21 [Major] spec.md Review gates G1–G2 (53–59); plan.md Phase 1 Task 1 and Phase 2 Task 1 (14–16, 32–42): The completed mockup task records the orchestrator's default, not Daniel's decision. Track G1 separately as pending. If Daniel changes the design, update the G2 cues, reference and affected review evidence together. Rationale: Reopening only the proportion task leaves the style review tied to design C even though the measures do not depend on the choice.",
+    "F22 [Nit] plan.md Phase 1 Task 2 (20–26): Replace 'Every cell is a finite number' with 'Every applicable coordinate is a finite number.' Rationale: The table also requires row labels and a dash for unused coordinates.",
+    "F23 [Nit] spec.md FR-7 (86): Attribute the 0.5 percent pixel limit only to part-check. Rationale: scripts/mesh-same.mjs:2–9 compares mesh statistics and binary data, not image pixels."
+  ],
+  "evidence": [
+    "Run 11574: HEAD equals 5558d9304a0ea76ac46e91ba2b54b5afb40ee657. Neither the worktree nor HEAD differs from 1db35ee0 for the two review documents.",
+    "Inputs: measure/index.md, tracks.md, product.md, tech-stack.md, workflow.md, riven-lands-roadmap.md, the track documents and both spec-review-85f12cb artifacts. The revision log at spec.md:115–133 lists FIX for every earlier finding. No CONTEST item arrived.",
+    "Input limit: measure/anti-patterns.md does not exist. The repository search found no anti-patterns.md. The installed spec review standard and audit contract were available.",
+    "F1 resolved: spec.md:72–81 names sockets.ts, SocketTable, socketTableOf, the defaults and allowed scales. plan.md:73–93 adds chibi output fixtures, pack validation and two fit proofs. F16 covers a separate defect in the new --wear path.",
+    "F2 partly resolved: spec.md:87–91 selects Route A and Route B, names both clip sets and assigns the goblin kind. plan.md:107–108 omits required parity exceptions. Compare assets/knight.ts:185–205 and assets/parts/knight-helm.ts:157 with assets/parts/humanoid-kind.ts:599–600,1080,1119,1149. The game set spec at lines 47 and 56 accepts the proof directly and excepts only the slot rename.",
+    "F3 resolved: plan.md:18–28 pairs the table test and its implementation in Phase 1. Lines 32–42 pair the skeleton test and base in Phase 2. F17 concerns a different gate.",
+    "F4 resolved: plan.md:32–69,73–100,104–128,132–136 names normal and edge cases across Phases 2–5. Lines 43–47 specify the median of three runs and the limit. src/asset.ts:507 records milliseconds.",
+    "F5 resolved: spec.md:65 and plan.md:32 use packs/riven-lands/assets/parts/. src/pack.ts:395 and docs/pack-layout.md:204–214 agree. The game set spec at line 52 and plan at line 14 use the same folder.",
+    "F6 resolved: spec.md:65–67 selects the shared factory, a full RIVEN table, a wrapper and face hooks. assets/parts/humanoid-kind.ts:370,398–400,526,755,837 provides those extension points.",
+    "F7 resolved: spec.md:31–43 defines the skin crown, vertical radius, count, shape, leg share and ranges. plan.md:20–27,38–40 tests the table and mesh separately. scripts/proportion-check.mjs:33–49 uses Kim and child tables.",
+    "F8 resolved: spec.md:55,61,69–71,101 and plan.md:48–54 separate ground tolerance from G3 contact review. src/clip-check.ts:365,406–408,453–461 confirms the distinct results.",
+    "F9 resolved: spec.md:84–86 and plan.md:94–100 replace cross-pack pixel checks with portParity and forge check. The helper checks names, bindings, clips and exceptions. F2 concerns the knight's specific exception list.",
+    "F10 resolved: spec.md:82 and plan.md:55–64 preserve the four slots, option order and preset picks. They bound HSL saturation and add pack selection to the checker. assets/avatar-base.ts:30–41 and src/apk3d/avatar/starters.ts:12 confirm the names.",
+    "F11 partly resolved: spec.md:72–81 covers all eleven sockets from src/equip.ts:119–139. plan.md:86 still applies a general rounding rule to classes with fixed or reciprocal scales. See docs/equipment-fit.md:23–33.",
+    "F12 resolved: spec.md:103,110 and plan.md:124–128 use in-process AvatarModel fixtures. src/apk3d/avatar/compose.ts:47–53,241–278 and tint.ts:70–79 support these checks. The game skin plan at line 15 owns the pack build.",
+    "F13 partly resolved: spec.md:47–61 gives the reviewer route, style cues and face checks. plan.md:119–123 names the card and rating tools. The G5 brief still targets Chibi Quest. assets/knight.ts:150 references a chibi image. No Riven knight target appears in the plan.",
+    "F14 resolved: plan.md:3 matches metadata.json:4, measure/tracks.md:43–45 and docs/pack-layout.md:3–5. The plan has 17 tasks, as metadata.json:8 states.",
+    "F15 resolved: plan.md:17–18 uses the 1.6 m and five-head brief for measures. The design sets style only.",
+    "F16 trace: src/cli/forge.ts:349–367 passes wear sources through src/pipeline.ts:60–74. src/tasks.ts:62–72 meshes the worker's own pending body. A local check alone cannot verify worker placement.",
+    "F17 baseline: measure/archive/riven_pack_layout_20261009/plan.md:123 records exit 2 before and after, with no new or owned errors. The TD-35 files, compiler configuration and dependency manifests show no changes from 98c8c78d to HEAD. This review did not run the compiler or the application suite.",
+    "The spec-review role gate exited 1 for the fail verdict and listed F2, F16 and F17. It reported no format or scope errors."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log -1 --oneline 1db35ee0 -- measure/tracks/riven_base_character_20261009/spec.md measure/tracks/riven_base_character_20261009/plan.md",
+    "git diff --exit-code 1db35ee0 -- measure/tracks/riven_base_character_20261009/spec.md measure/tracks/riven_base_character_20261009/plan.md",
+    "git diff --stat 1db35ee0 HEAD -- measure/tracks/riven_base_character_20261009/spec.md measure/tracks/riven_base_character_20261009/plan.md",
+    "git diff --stat 85f12cb 1db35ee0 -- measure/tracks/riven_base_character_20261009/spec.md measure/tracks/riven_base_character_20261009/plan.md",
+    "git diff --stat 98c8c78d HEAD -- assets/airship.ts assets/rowboat.ts assets/longship.ts assets/merchant-cart.ts assets/plank.ts assets/mushroom-cap.ts assets/waterskin.ts assets/wool.ts assets/storytime-nut.ts assets/storytime-crayon-box.ts assets/storytime-picture-book.ts tests/games/castle-defense/rules.adversarial.test.ts tests/part.test.ts tsconfig.json package.json pnpm-lock.yaml",
+    "read, grep and glob for the cited inputs and source paths",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role spec-review --track riven_base_character_20261009 --phase 'track setup' --baseline 5558d9304a0ea76ac46e91ba2b54b5afb40ee657 --result-file measure/runs/riven_base_character_20261009/spec-review-5558d93.json --log-file measure/runs/riven_base_character_20261009/spec-review-5558d93.log"
+  ],
+  "changed_files": ["measure/runs/riven_base_character_20261009/spec-review-5558d93.json", "measure/runs/riven_base_character_20261009/spec-review-5558d93.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

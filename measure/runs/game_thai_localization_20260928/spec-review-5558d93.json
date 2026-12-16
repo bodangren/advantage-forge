@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "game_thai_localization_20260928",
+  "phase": "track setup",
+  "round": 1,
+  "run_id": 11574,
+  "baseline_sha": "5558d9304a0ea76ac46e91ba2b54b5afb40ee657",
+  "role_base_sha": "5558d9304a0ea76ac46e91ba2b54b5afb40ee657",
+  "audited_head_sha": "5558d9304a0ea76ac46e91ba2b54b5afb40ee657",
+  "status": "fail",
+  "summary": "Phase 3 is not ready for strategy, Red, or Green. Five Blockers affect the review rules, demo data, importers, and reader. One Major concerns test coverage. Forge correctly excludes G7 and G8.",
+  "paraphrase": {
+    "proposes": "The track will record Daniel's approval of 60 Thai glosses without losing their generated origin. Phase 3 starts with the review marker, then covers the Forge importers and warnings in the demo selector and reader. The monorepo owns its contract and pack copies. Phase 4 checks the reading flow in both renderers.",
+    "current_system": "Primary Advantage uses saved flashcards, but the Forge demo still reads story packs. The importers use one generated flag per pack. Removing that flag made toStoryIndexEntry return true for the four approved packs. The stored demo index still says false for all four. Neither the selector nor the reader displays a warning."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] plan.md Phase 3 (G5) and spec.md Acceptance criteria: G5 calls for explicit approval but leaves the evidence fields and review rules open. Specify the required reviewer and evidence fields in storySourceSchema. Give toStoryIndexEntry expected results for absent, false, unsupported, partial, and fully documented approval, including legacy packs. Rationale: docs/thai-pipeline-scope.md:30-34,76,96-97 requires evidence but also says any model text prevents approval. That test would reject Daniel's approved generated glosses.",
+    "F2 [Blocker] plan.md Phase 3 (lines 19-22): The task still waits for corrections and tells Green to apply them. Replace that instruction with a metadata-only migration of the four packs in docs/thai-review-record.md. Restore translationsGenerated: true, link Daniel's approval, and require four true rows in demo/public/stories/index.json. Require unchanged Thai text throughout Phase 3 and exclude both A1 fixtures from approval. Rationale: Phase 2 recorded no corrections. The stored index still says false at lines 9, 18, 27, and 36, unlike the current derivation.",
+    "F3 [Blocker] plan.md Phase 3 (G1, G2, G4): The proposed translationStatus enum makes origin and review mutually exclusive. G4 offers two outcomes but G1 omits the strict sentence schema. Specify separate origin and review fields for paragraphs, vocabulary, and translated sentences. Map workbook, fallback, and missing values in buildStory. Mark hardcoded practice translations unreviewed in withPractice and specify their effect on the fixture index. Rationale: src/apk3d/contracts/story-input.ts:48-83 rejects undeclared keys. tests/apk3d/contracts.test.ts:218-240 expects reviewed: true for pip-the-curious-puppy-feels despite its practice translations.",
+    "F4 [Blocker] plan.md Phase 3 (G3): The bank task says to copy markers when present but defines no input fields or fallback. Specify the LessonPackage fields, how buildBankStory combines sentence pairs, and how absent or conflicting markers affect approval. Name the Forge source of review evidence for repeat imports. Limit approval to matching reviewed content. Rationale: scripts/apk3d-import-bank.ts:40-58,96-113,159-162,201-209 exposes only package approval and rewrites packs and the index. A repeat import can discard Daniel's approval or apply it to different text.",
+    "F5 [Blocker] plan.md Phase 3 (G6): G6 names the loader but omits the reader and the source of its review state. Assign the English warning to src/host/strings.en.ts, Selector.renderStories in src/host/selector.ts, and Reader.show in src/host/reader.ts. Specify the warning for read and lookback modes and the result when the index and pack disagree. Rationale: src/host/content.ts:13-24 loads the two inputs separately. src/host/main.ts:297,383 passes only the pack to the reader, so a selector warning cannot cover it."
+  ],
+  "nonblocking_findings": [
+    "F6 [Major] plan.md Phase 3 (test coverage): The single task lists G1-G6 but links only proposed Green tests. Assign each gap to a testable step, G5 first. Name Red cases in tests/apk3d/contracts.test.ts and tests/host/demo-stories.test.ts for approval, invalid evidence, legacy input, both indexes, and unchanged translations. Name importer and host test files for mixed sources, practice, repeat bank imports, and both warning states. Rationale: docs/thai-pipeline-scope.md:92-101 omits bank and reader cases. The existing index comparison covers fixtures only. Phase 4 screenshots cannot replace these assertions."
+  ],
+  "evidence": [
+    "Round 1 covered Phase 3 only. HEAD matched 5558d9304a0ea76ac46e91ba2b54b5afb40ee657. The checked review inputs had no working-tree diff against HEAD.",
+    "measure/tracks.md:34-37 lists the active track. metadata.json reports in_progress. plan.md:17-26 assigns G1-G6 to one Forge task and leaves visual checks in Phase 4.",
+    "docs/apk-port.md:37-49,56-74 and docs/thai-pipeline-scope.md:78-90 separate the Forge demo from the app. Forge has no G7 or G8 write or mirror test.",
+    "docs/thai-gloss-audit.md:100-122 excludes the-new-student and the-school-garden from review. docs/thai-review-record.md:14-39 records approval of 3 paragraphs and 12 vocabulary entries per demo pack, without corrections.",
+    "Commit 5217c621 changed four demo story files but not their index. Each source now has only file. src/apk3d/contracts/story-input.ts:124-132,245-255 derives approval from the absence of the generated flag.",
+    "src/apk3d/contracts/story-input.ts:293-295 reuses the vocabulary and sentence schemas for practice. Lines 399-425 preserve the legacy generated flag. tests/games/monster-encounters/content.test.ts:8-22 also checks fixture flags.",
+    "scripts/apk3d-import.ts:298-327,413-425 distinguishes workbook and fallback words but adds practice sentences separately. scripts/thai-gloss-audit.mjs:45-67 counts all present glosses as generated when the flag is true. It cannot verify mixed origins.",
+    "tests/host/demo-stories.test.ts:10-39 checks Thai presence, audio, and pictures, not unchanged text or index agreement. tests/apk3d/contracts.test.ts:54-61,109-120,236-240 checks the nine fixtures.",
+    "measure/index.md resolves the product, stack, and workflow. The repository has no measure/anti-patterns.md. The installed spec review standard was available."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-only HEAD -- measure/tracks/game_thai_localization_20260928/spec.md measure/tracks/game_thai_localization_20260928/plan.md measure/tracks/game_thai_localization_20260928/metadata.json docs/thai-pipeline-scope.md docs/thai-gloss-audit.md docs/thai-review-record.md src/apk3d/contracts/story-input.ts scripts/apk3d-import.ts scripts/apk3d-import-bank.ts src/host demo/public/stories tests/fixtures/stories",
+    "git show --stat --oneline 5217c621 -- demo/public/stories/ docs/thai-review-record.md",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --role spec-review --file measure/runs/game_thai_localization_20260928/spec-review-5558d93.json",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role spec-review --track game_thai_localization_20260928 --phase 'track setup' --baseline 5558d9304a0ea76ac46e91ba2b54b5afb40ee657 --result-file measure/runs/game_thai_localization_20260928/spec-review-5558d93.json --log-file measure/runs/game_thai_localization_20260928/spec-review-5558d93.log"
+  ],
+  "changed_files": ["measure/runs/game_thai_localization_20260928/spec-review-5558d93.json", "measure/runs/game_thai_localization_20260928/spec-review-5558d93.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

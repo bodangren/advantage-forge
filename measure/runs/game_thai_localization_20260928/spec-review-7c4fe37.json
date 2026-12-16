@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "game_thai_localization_20260928",
+  "phase": "track setup",
+  "round": 2,
+  "run_id": 11580,
+  "baseline_sha": "7c4fe379cdc34bbdc86df2655734ca3276f9b3f3",
+  "role_base_sha": "7c4fe379cdc34bbdc86df2655734ca3276f9b3f3",
+  "audited_head_sha": "7c4fe379cdc34bbdc86df2655734ca3276f9b3f3",
+  "status": "fail",
+  "summary": "Round 2 found six Blockers and one Major in Phase 3. F2 is resolved. F1 and F3–F6 are partly resolved. F7 and F8 concern sentence approval and the order of the contract changes.",
+  "paraphrase": {
+    "proposes": "Forge will keep the generated origin of each translation and record approval separately. G5 will restore the four demo flags, link Daniel’s review, and rebuild the index without changing Thai text. The importers will mark individual translations. The selector and reader will warn about unreviewed content. The monorepo owns G7 and G8.",
+    "current_system": "Primary Advantage uses saved flashcards, but the Forge demo loads story packs. The contract derives review from one generated flag per pack. Phase 2 removed that flag after Daniel approved 60 lines, so the contract now returns true while all four stored rows say false. The importers lack individual review fields. Neither host view shows a warning."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] plan.md Phase 3 (G5) and spec.md Acceptance criteria: Specify how explicit unreviewed entries override the workbook default and how missing review fields affect a documented approval. Distinguish schema rejection from a false index result for incomplete evidence. Rationale: spec.md:40-57 requires evidence but assigns false to incomplete claims. parseStoryInput throws on invalid data before indexing (src/apk3d/contracts/story-input.ts:209-212). The workbook row at line 53 ignores explicit unreviewed entries, contrary to line 34.",
+    "F3 [Blocker] plan.md Phase 3 (G1, G2, G4): G4 omits tests/fixtures/stories/pip-the-curious-puppy-feels/story.json from the migration. Specify its sentence metadata and generated flag. Align the existing flag assertions with that choice. Rationale: The stored pack has no markers (lines 66-105,181-184). Regenerating the index alone cannot change its derived row. tests/apk3d/contracts.test.ts:123-131,236-240 and tests/games/monster-encounters/content.test.ts:8-22 check the stored pack, not just withPractice.",
+    "F4 [Blocker] plan.md Phase 3 (G3): Define the pair and glossary marker keys, allowed values, and mixed paragraph origin. Specify which saved entry decisions survive an unchanged import without incoming markers. Rationale: scripts/apk3d-import-bank.ts:40-58 defines no entry markers. Under plan.md:75-86, unchanged entries without markers remain unreviewed even if the importer retains source.review. The partial rule at spec.md:56 then makes the rebuilt row false.",
+    "F5 [Blocker] plan.md Phase 3 (G6): The disagreement test requires both warnings, but spec.md:100-105 assigns independent inputs. Specify the expected warning in each view for both disagreement directions. Rationale: With a false index and an approved pack, Reader.show cannot see the false row. src/host/content.ts:13-24 loads each input separately. src/host/main.ts:297,383 passes no index to the reader.",
+    "F7 [Blocker] spec.md Index derivation and Demo pack migration (lines 56-70,75): The four true rows require approval of 39 sentence translations beyond the 60 entries in Daniel’s record. Specify whether verified extracts inherit paragraph approval or require separate review. Rationale: docs/thai-review-record.md:14-21 covers only paragraphs and vocabulary. scripts/apk3d-import-bank.ts:99-113 also writes sentence translations. No rule links those entries to the approval, and the index requires every translated gloss to have approval.",
+    "F8 [Blocker] plan.md Phase 3 (G5 before G1, lines 23-54): G5 requires partial and full review cases before G1 permits gloss metadata. Include the minimum gloss schema changes and demo markers in G5, or specify separate testable stages. Rationale: src/apk3d/contracts/story-input.ts:48-83,153-170 rejects the metadata that distinguishes partial from full approval. No later task adds individual review fields to the four stored demo packs."
+  ],
+  "nonblocking_findings": [
+    "F6 [Major] plan.md Phase 3 (test coverage): All six gaps name Red cases, but G6 omits the approved state with no warnings. Limit the G2 false case to model text without approval. Separate existing behavior checks from new failing cases. Rationale: A view that always warns can pass lines 107-115. Line 64 contradicts spec.md:57 for approved model text. scripts/apk3d-import-bank.ts:99-101 already joins pairs, so that assertion alone cannot fail before Green."
+  ],
+  "evidence": [
+    "Round 2 covered Phase 3 only. HEAD matched the supplied SHA before review. The review inputs matched HEAD. Commit 7c4fe379 changed the three review documents and measure/generated/status.md. Neither revision of those files contained Thai characters.",
+    "F1 partly resolved: spec.md:38-60 names the four evidence fields and the false, partial, full and legacy results. It leaves incomplete input handling and optional gloss states ambiguous. src/apk3d/contracts/story-input.ts:386-425 confirms the legacy flag mapping.",
+    "F2 resolved: spec.md:62-71 and plan.md:19-42 replace corrections with a metadata-only migration. They require four true demo rows, two false A1 fixture rows and an unchanged Thai text hash. The new sentence coverage issue is F7.",
+    "F2 compatibility: src/apk3d/contracts/story-input.ts:124-132,245-255 currently rejects source.review and returns false for translationsGenerated: true. G5 explicitly replaces both rules before rebuilding the index. docs/thai-review-record.md:34-39 calls for that change. Restoring the flag alone would fail.",
+    "Commit 5217c621 removed only the four flags. The demo packs still match that commit. demo/public/stories/index.json:9,18,27,36 still says false. The two A1 fixture flags remain true and tests/fixtures/stories/index.json:71,79 says false.",
+    "F3 partly resolved: spec.md:73-83 and plan.md:45-68,89-99 separate origin and review and select model/unreviewed for practice. scripts/apk3d-import.ts:298-327 permits absent paragraph translations but throws for a word without a fallback. Preserve that distinction in the missing case. Lines 413-425,452-461 write both a pack and its index.",
+    "F4 partly resolved: spec.md:85-94 and plan.md:75-86 name the saved record, pair join, sentence mapping and matching requirement. The importer currently replaces the pack and index at scripts/apk3d-import-bank.ts:201-209. The plan still calls the new input only 'an entry marker'.",
+    "F5 partly resolved: plan.md:104-115 names both methods, the English catalog and both modes. src/host/selector.ts:77-94,169-180 renders the rows before the selected pack arrives. src/host/reader.ts:85-129 uses the pack. src/host/strings.en.ts:12-37 has both catalog sections.",
+    "F6 partly resolved: plan.md:32-36,49-50,61-64,78-80,94-95,107-110 names Red files and cases for G5, G1, G2, G3, G4 and G6. tests/host/demo-stories.test.ts:10-39 checks presence, not equality. tests/apk3d/contracts.test.ts:236-240 already compares the fixture index.",
+    "F7 count: the four story.json files contain 24, 22, 27 and 26 translation fields respectively. Each has 15 reviewed paragraph and vocabulary entries. The sentence sections add 9 in aunt-anna-and-the-band:102-263, 7 in lilys-toy-box:102-189, 12 in mia-is-a-big-bear:102-256 and 11 in mias-balloon-animals:102-247. scripts/thai-gloss-audit.mjs:39-48 excludes sentences.",
+    "plan.md:19-25,118-124 puts G5 first, bars Thai edits, and excludes monorepo writes and mirror tests. docs/thai-pipeline-scope.md:82-94 agrees on ownership. Its list at lines 96-112 starts with G2 despite claiming plan order. The plan controls execution.",
+    "measure/index.md:21-28 resolves the product, stack and workflow. docs/apk-port.md:37-49,56-74,105-109 distinguishes the demo from the app and assigns monorepo writes to its own session."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git show --stat -1 HEAD",
+    "git diff --name-only HEAD -- measure/tracks/game_thai_localization_20260928/spec.md measure/tracks/game_thai_localization_20260928/plan.md docs/thai* src/host src/apk3d/contracts scripts/apk3d-import* demo/public/stories tests",
+    "git diff --unified=0 HEAD^ HEAD -- docs/thai-pipeline-scope.md measure/generated/status.md measure/tracks/game_thai_localization_20260928/spec.md measure/tracks/game_thai_localization_20260928/plan.md",
+    "git grep -nP '[\\x{0E00}-\\x{0E7F}]' HEAD -- docs/thai-pipeline-scope.md measure/tracks/game_thai_localization_20260928/spec.md measure/tracks/game_thai_localization_20260928/plan.md measure/generated/status.md",
+    "git grep -nP '[\\x{0E00}-\\x{0E7F}]' HEAD^ -- docs/thai-pipeline-scope.md measure/tracks/game_thai_localization_20260928/spec.md measure/tracks/game_thai_localization_20260928/plan.md measure/generated/status.md",
+    "git grep -c '\"translation\":' HEAD -- 'demo/public/stories/*/story.json'",
+    "git grep -n '\"translationsGenerated\"' HEAD -- 'tests/fixtures/stories/*/story.json'",
+    "git diff --stat 5217c621 HEAD -- demo/public/stories/ docs/thai-review-record.md",
+    "git diff 5217c621^ 5217c621 -- demo/public/stories/'*/story.json'",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --role spec-review --file measure/runs/game_thai_localization_20260928/spec-review-7c4fe37.json",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role spec-review --track game_thai_localization_20260928 --phase 'track setup' --baseline 7c4fe379cdc34bbdc86df2655734ca3276f9b3f3 --result-file measure/runs/game_thai_localization_20260928/spec-review-7c4fe37.json --log-file measure/runs/game_thai_localization_20260928/spec-review-7c4fe37.log"
+  ],
+  "changed_files": ["measure/runs/game_thai_localization_20260928/spec-review-7c4fe37.json", "measure/runs/game_thai_localization_20260928/spec-review-7c4fe37.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

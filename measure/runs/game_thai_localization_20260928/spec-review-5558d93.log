@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 11574
+role: spec-review
+status: fail
+track: game_thai_localization_20260928
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD matched the baseline. measure_interphase_checks.py audit-result passed. The spec-review role-gate failed on F1-F5.
+files: measure/runs/game_thai_localization_20260928/spec-review-5558d93.json, measure/runs/game_thai_localization_20260928/spec-review-5558d93.log
+plan_updates: none
+known_failures: F1-F5 block Phase 3: approval rules, demo migration, gloss markers, bank imports, and reader warnings. F6 is a Major test gap.
+handoff: The author should resolve F1-F6 before strategy, Red, and Green. Keep the Thai text unchanged. Return the revised scope for round 2.
+END_MEASURE_AGENT_RESULT

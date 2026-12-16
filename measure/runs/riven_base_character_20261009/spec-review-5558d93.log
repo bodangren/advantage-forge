@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: fail
+track: riven_base_character_20261009
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD matched 5558d93. git diff confirmed the documents match 1db35ee0. The spec-review role gate exited 1 for the fail verdict only.
+files_changed: measure/runs/riven_base_character_20261009/spec-review-5558d93.json, measure/runs/riven_base_character_20261009/spec-review-5558d93.log
+plan_updates: none
+known_failures: Blockers: F2 knight parity, F16 worker sockets, F17 typecheck gate. The repository lacks measure/anti-patterns.md.
+handoff: Run 11574, round 2. Escalate F2, F16 and F17. Majors: F11 scale exceptions, F13 rating targets, F18 color prerequisites, F19 fit consistency, F20 implementation details, F21 design approval. Nits: F22, F23.
+END_MEASURE_AGENT_RESULT
