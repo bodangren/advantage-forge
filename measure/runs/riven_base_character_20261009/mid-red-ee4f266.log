@@ -1,0 +1,39 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P1 (Phase 1: Contract)
+task: T2 Write the proportion table (head, torso, limb lengths, joint positions) into packs/riven-lands/fit.md before any build
+status: pass
+baseline_sha: ee4f266ca4041babe5863dfc0f55f39393f99d11
+phase_base_sha: ee4f266ca4041babe5863dfc0f55f39393f99d11
+role_base_sha: ee4f266ca4041babe5863dfc0f55f39393f99d11
+red_pre_commit_head: ee4f266ca4041babe5863dfc0f55f39393f99d11
+resulting_head: 452a1c83e7b6e3769089a34dbef93dd4f9fa9b9c
+commits:
+- 452a1c83e7b6e3769089a34dbef93dd4f9fa9b9c (test: add the Phase 1 fit table Red tests and parser helper)
+files:
+- tests/riven-fit-table.test.ts (owned test, new)
+- tests/helpers/riven-fit-table.ts (owned parser helper, new)
+- measure/tracks/riven_base_character_20261009/plan.md (task marked [~], Red evidence added)
+- measure/runs/riven_base_character_20261009/red-fit-table-ee4f266.log (Red gate output)
+- measure/runs/riven_base_character_20261009/red-fit-table-ee4f266.json (Red JSON reporter)
+- measure/runs/riven_base_character_20261009/tsc-before-ee4f266.log (typecheck before)
+- measure/runs/riven_base_character_20261009/tsc-after-ee4f266.log (typecheck after)
+- measure/runs/riven_base_character_20261009/mid-red-ee4f266.log (this log; committed as a follow-up commit, final HEAD in the role final message)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-fit-table-ee4f266.json > measure/runs/riven_base_character_20261009/red-fit-table-ee4f266.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=1, "Tests  15 failed | 91 passed (106)"
+- Red proof: rows_total=106 rows_real=15 rows_real_failed=15 rows_real_wrong_reason=0 rows_fixture=91 rows_fixture_failed=0 rows_not_run=0 rows_untagged=0
+- tsc before: tsc_exit=2, tsc_errors=53
+- tsc after: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0
+- no .only, .skip, or .todo in the new test or helper; A9 grep for measure/(tracks|archive)/ prints nothing
+- node measure/tools/generate.mjs --check: exit 0 ("Measure facts are current (4 files).")
+exact_remaining_failures:
+- N1 to N15 [real] (15 rows): every row calls readFitTable() first and fails with "packs/riven-lands/fit.md: no proportion table: missing exact heading line \"## The base (1x)\"" because fit.md is still the 200-byte stub. This is the expected Red state.
+- Fixture rows [fixture] (91 rows): 0 failed. They cover G0-G6, F1-F8, R1-R6, and O1-O6.
+handoff:
+- Next role: Green. Change only packs/riven-lands/fit.md per plan Task 2 and test-strategy C1 to C9. Keep the Red files and parser unchanged; the helper exports are FIT_PATH, parseFitTable, readFitTable, REQUIRED_ROWS, RANGES, measuresOf, and rangeErrors. rangeErrors returns range, order, consistency, torso, and foot rule failures.
+- Run the same RED_TEST_COMMAND as GREEN_TEST_COMMAND and expect vitest_exit=0 with rows_real=15 rows_real_failed=0 rows_fixture=91 rows_fixture_failed=0 rows_not_run=0 rows_untagged=0 and rows_real_flipped=15. Record the typecheck after, the frozen-file check, and the B0 full-suite rule.
+- The task stays [~]. The orchestrator updates the board when the gate closes.
+- No question for the orchestrator. The strategy defaults were used unchanged; no export was renamed.
+END_MEASURE_AGENT_RESULT
