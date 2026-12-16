@@ -26,7 +26,7 @@ Rules for every phase:
   Normal cases (order): The y values of `shoulder`, `elbow`, `wrist`, and `grip` descend. The y values of `hip`, `knee`, and `ankle` descend and stay above 0. The `eyes` y lies between the chin and the crown. The revolve rows descend in y.
   Edge cases: A missing row fails and names the row. A value outside a range fails and names the measure, the value, and the range. A `-` in a required cell fails. The stub text of the present `fit.md` fails with `no proportion table`.
   Edge cases (format): Rows in any order parse. A unit suffix (`0.16 m`) or a decimal comma fails and names the row. The edge cases run on inline fixture strings, and one case reads the real file.
-  Gate: none. The design pick (gate G1) stays Daniel's. A reversal of the pick re-opens this task.
+  Gate: none. The design pick (gate G1) stays Daniel's.
 
 ## Phase 2: Build the base
 
