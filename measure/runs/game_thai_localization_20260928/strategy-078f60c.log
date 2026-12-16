@@ -1,0 +1,72 @@
+MEASURE_AGENT_RESULT
+run_id: 11588
+role: measure-strategy
+status: complete
+track: game_thai_localization_20260928
+phase: P3 "Phase 3: Integration" (gaps in plan order G1, G5, G2, G3, G4, G6; G7 and G8 stay with the monorepo; Phase 4 not in this strategy)
+role_base_sha: 078f60c338f418aba235b1959caa44be397f4305
+commits:
+  - f08600929d9e74a2c5c04a195c73ef9498df5926 docs(measure): plan the Thai Phase 3 test strategy and record the type-check baseline (adds test-strategy.md and strategy-tsc-baseline-078f60c.txt)
+  - B = the commit that adds this log; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/strategy-078f60c.log
+files:
+  - measure/tracks/game_thai_localization_20260928/test-strategy.md
+  - measure/runs/game_thai_localization_20260928/strategy-tsc-baseline-078f60c.txt
+  - measure/runs/game_thai_localization_20260928/strategy-078f60c.log
+phase_base_sha_capture: after commit B (the commit that adds this log) and before Red writes the first test line. Value: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/strategy-078f60c.log . Do not use git rev-parse HEAD, because other sessions commit to the same branch. Commit B follows commit f0860092, so the strategy is in its history. test-strategy.md names no phase base SHA.
+risk:
+  phase_3: high
+  G1_schema: medium
+  G5a_derivation: high
+  G5b_demo_migration: high
+  G5c_review_list: low
+  G2_workbook_importer: medium
+  G3_bank_importer: high
+  G4_practice_pack: medium
+  G6_warning: high
+row_ids:
+  schema: SC1-SC10
+  derivation: DV1-DV12
+  demo_migration: DM1-DM8
+  review_list: RL1-RL6
+  workbook_importer: WI1-WI9
+  practice_pack: PP1-PP6
+  bank_importer: BI1-BI18
+  warning: UW1-UW13
+  mutations: MU1-MU48
+  closeout: CO1-CO10
+  hard_rules: H1-H7
+  seams: S1-S5
+  defaults: D1-D7
+gate_commands:
+  heavy_runner: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+  G1_G5a_red: timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts --maxWorkers=1
+  G5b_red: timeout -k 30 300 node_modules/.bin/vitest run tests/host/demo-stories.test.ts --maxWorkers=1
+  G5c_red: timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/thai-sentence-review-list.test.ts --maxWorkers=1
+  G2_red: timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts --maxWorkers=1
+  G3_red: timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/bank-import.test.ts --maxWorkers=1
+  G4_red: timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1
+  G6_red: timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts --maxWorkers=1
+  green: the Red command plus the neighbor files listed in section 4 of test-strategy.md; it must exit 0
+  inner_loop: vitest run --changed HEAD~1
+  full_suite: pnpm test (direct form: node node_modules/vitest/vitest.mjs run --maxWorkers=1), with timeout -k 30 3600; before the first Red edit and at closeout CO1
+  type_check: pnpm typecheck (direct form: node node_modules/typescript/bin/tsc --noEmit); closeout CO2 compares with the baseline file
+  thai_unchanged: CO3 command in test-strategy.md section 12; prints thai_files_checked, thai_strings_compared, thai_pack_diffs
+baselines_recorded_2026-12-16_tree_078f60c3:
+  neighbor_files: exit 0; Test Files 5 passed (5); Tests 82 passed (82) (contracts, i18n, imports, monster-encounters content, demo-stories)
+  type_check: exit 2; error TS lines 53; files with errors 15; errors in Thai-owned paths 0; raw output in strategy-tsc-baseline-078f60c.txt
+  importer_scripts_typecheck: scripts/apk3d-import.ts and scripts/apk3d-import-bank.ts type-checked alone: exit 0, no diagnostic (tsconfig does not include scripts/)
+  full_suite: NOT completed by this role. node node_modules/vitest/vitest.mjs run --maxWorkers=1 through heavy-run stopped at the 1500 s limit (exit 124). One failure showed before the stop: tests/preset-colour.test.ts. The first Red role records the baseline before its first edit. Last complete record (docs/thai-review-record.md, tree 5217c621): Test Files 1 failed | 347 passed | 4 skipped (352); Tests 1 failed | 4740 passed | 29 skipped (4770).
+  thai_text: whole-file SHA-256 of each demo story.json at 5217c621 and at 078f60c3 equals the "SHA-256 after" column of docs/thai-review-record.md for all four packs. thaiHash and projectionHash for the 13 packs are in section 5 of test-strategy.md.
+  thai_unchanged_command: ran against 5217c621^ and HEAD: thai_files_checked 13, thai_strings_compared 212, thai_pack_diffs 0, exit 0; a copy with one added Thai character gave thai_pack_diffs 1, exit 1. The command was also extracted from the document and run: same result.
+  feasibility_probes: Reader and Selector import and render in vitest node with a small DOM stub (no new dependency); buildStory and buildBankStory run on literal inputs; withPractice is not exported (seam S1). The probes ran from the scratchpad and wrote nothing in the repository.
+reviews_phase_3:
+  review_a_spec_and_tests: yes
+  review_b_security: yes, scoped to G1 evidence object and G3 importer (untrusted package and saved-pack JSON decide approval; record path read from JSON)
+  review_c_ux_api: yes (contract, importer signatures, package markers, the two warning texts)
+  adversarial_testing: yes (mutations MU1-MU48 and the probe list)
+  browser_review: no (G6 runs on a DOM stub; Phase 4 owns the real DOM and screenshots)
+anti_patterns_used: A2 A3 A4 A5 A6 A7 A9 A10 A11 (catalog at ~/.agents/skills/measure-orchestrator/references/anti-pattern-catalog.md; measure/anti-patterns.md does not exist in this repository; A1 and A8 retired)
+plan_updates: none. plan.md is not edited by this role.
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (card typecheck_td35_errors_20261216) are unrelated to Thai and stay out of scope. Full-suite baseline not recorded by this role (see baselines).
+handoff: Orchestrator. No spec gap makes a test impossible to write. Four seams need a Green-side name; defaults are in test-strategy.md section 3, and Red may change a name and records it in the plan. S1: export withPractice from scripts/apk3d-import.ts (G4 cannot test it otherwise). S2: add an optional saved-pack parameter to buildBankStory(id, file, pkg, imageCount, saved?) because the saved-pack read sits in main() and tests must not run main() (G3 repeat-import rows). S3: catalog keys host.selector.unreviewed and host.reader.unreviewed (G6). S4: list script command line and Markdown table format (G5c). Spec points where I chose a default (section 9, rows D1-D7), reverse any you disagree with: D1 not-counted rule 6 filters before rule 1, so a translation-less entry never makes a pack unreviewed; D2 incomplete evidence reads reviewed false even when every entry is workbook default, which adds a fourth false condition that the plan text ("three false conditions") does not list; D3 "sentence entries" means translated sentences only (39 in the packs), translation-less sentences get no marker; D4 reviewer string matches /Daniel/; D5 whitespace-only strings and calendar-invalid dates are probes, not assertions; D6 a paragraph that holds a conflicting pair reads unreviewed; D7 the warning wording is public-facing text (AGENTS.md section 6): the tests limit length, digits, tags and Thai only, and the PM confirms the wording. Deviations from plan.md that the orchestrator should accept: (1) the plan gives the three assertion edits at contracts.test.ts:123-131, :218-240 and content.test.ts:8-22 to Green; the strategy gives them to Red because they are test code (rows PP2-PP4); (2) the plan Red case "a mixed pack ... reads false" (G2) passes before Green; the strategy keeps it as guard WI4 and adds Red case WI5; (3) the plan Red case "rejects unknown origin and review values" passes for the wrong reason under .strict(), so the strategy pairs it with a control (SC3, SC8); (4) the first Red role records the full-suite baseline before its first edit, with a 3600 s limit. Questions for the PM, defaults chosen: none block work. Tests write no Thai literal; list-script test spawns the .mjs script instead of importing it, because the plan lists no .d.mts file. Phase 4 and the deferred G5 Task 4 are not planned here.
+END_MEASURE_AGENT_RESULT
