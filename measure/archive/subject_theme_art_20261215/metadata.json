@@ -1,0 +1,24 @@
+{
+  "track_id": "subject_theme_art_20261215",
+  "type": "chore",
+  "status": "done",
+  "lane": "light",
+  "created_at": "2026-12-15T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
+  "description": "Subject theme art for Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane: characters, wave 1 and wave 2 backdrops, items, and covers inside the Chibi Quest skin",
+  "estimated_tasks": 6,
+  "actual_tasks": 10,
+  "deviation_notes": "Light card opened 2026-12-15 from the PM hand-off of 2026-12-15 (Daniel, chat, 13:00: \"I want you to synthesize them and implement\"). Daniel approved this art until it is live, picture generation included, inside the paid plans. The PM order \"Stay parked\" of 2026-12-10 is lifted for this card only; every other Forge card stays parked. The card has one phase of four results, one phase for result 5, and one hand-off phase. It runs no spec review, no review role, no gate and no final acceptance role. The status is in_progress: the Measure schema allows only new, in_progress and completed. The type is chore, as the other light cards use. The workstream is assets and the portfolio outcome is subject-themes-art. The pictures come from the Muse path of scripts/primary-covers-muse.mjs (model meta/muse-image through OpenRouter) with a USD cap for each result. The theme sources are theme-math.md and theme-zhongwen.md in ~/Desktop/handoff/subject-themes/. The delivery folder is ~/Desktop/handoff/subject-themes/art/<math|zhongwen>/. Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. Closed 2026-12-16: archived after the independent look check (98 of 99 pass; the one fail remade and passed in run 11586). Delivered 99 files (44 Math, 55 Zhongwen); card spend USD 1.31 of the USD 15 cap. No final acceptance role ran (light lane).",
+  "workstream": "assets",
+  "portfolio_outcome": "subject-themes-art",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/subject_theme_art_20261215/plan.md",
+    "measure/tracks/workbooks_science_p3_l1_pictures_20261205/plan.md",
+    "scripts/primary-covers-muse.mjs",
+    "/home/daniebo/Desktop/handoff/subject-themes/theme-math.md",
+    "/home/daniebo/Desktop/handoff/subject-themes/theme-zhongwen.md"
+  ],
+  "dependencies": [],
+  "completed": "2026-12-16"
+}

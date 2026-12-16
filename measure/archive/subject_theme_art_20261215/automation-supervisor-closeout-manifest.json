@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "track": "subject_theme_art_20261215",
+  "archived_at": "2026-12-16T00:00:00Z",
+  "track_base_sha": "1c466ddbec9d38b97cc612b540cfd255729ca214",
+  "pre_closeout_head": "1c466ddbec9d38b97cc612b540cfd255729ca214",
+  "lane": "light",
+  "final_acceptance": "not required: the card is a light card (lane light in metadata.json). The closeout check reports 'INFO: light lane, no final acceptance'.",
+  "plan_markers": "All 10 tasks are [x]. No [~], [ ] or [b] task line exists in the plan.",
+  "facts": {
+    "delivered_files": 99,
+    "delivered_math": 44,
+    "delivered_zhongwen": 55,
+    "spend_usd": 1.31,
+    "spend_cap_usd": 15,
+    "independent_look_route": "openai/gpt-6.3-astra#high",
+    "independent_look_run": 11576,
+    "independent_look_result": "98 of 99 pass; 1 fail: zhongwen/backdrops/breakfast-shop-landscape-night.webp (the rear wall with fuchsia trim vanished)",
+    "remake_judged_by_run": 11586,
+    "remake_result": "side b accepted, PASS in out/subject-themes/look-2.json; SHA-256 ea43c6a8e4ae1ca803580077d445130321c9b6785423d14ab0a9783c79a3bf5e, 1920x1080 WebP, 244770 bytes"
+  },
+  "spend_correction": {
+    "before": "USD 1.38, as recorded in the plan Task 8 and Task 10 lines",
+    "after": "USD 1.31 of the USD 15 cap",
+    "reason": "The remake run of USD 0.09 includes USD 0.07 of Book 1 icon work that belongs to card book1_art_20261215. Only USD 0.02 (two night backdrop tries) belongs to this card. USD 1.29 before the remake plus USD 0.02 is USD 1.31.",
+    "files_changed": [
+      "measure/archive/subject_theme_art_20261215/plan.md"
+    ],
+    "not_touched": [
+      "measure/tracks/book1_art_20261215/"
+    ],
+    "metadata_or_registry_spend_field": "none exists in metadata.json or the tracks.md registry entry; the deviation note records the USD 1.31 figure"
+  },
+  "a9_archived_track_path": {
+    "grep": "grep -rn measure/tracks/subject_theme_art_20261215 . --exclude-dir=node_modules --exclude-dir=.git before the move",
+    "hits": [
+      "scripts/subject-theme-r6-handoff.mjs:15 (a comment naming the plan path; the script reads no track path)"
+    ],
+    "fix": "none needed: no test or script resolves measure/tracks/subject_theme_art_20261215/. The link in measure/tracks.md moved to ./archive/subject_theme_art_20261215/."
+  },
+  "antipatterns_clean": [
+    "A5: the plan text makes no false-check claim; the spend figure is corrected to USD 1.31.",
+    "A6: the archived registry entry makes no adversarial test claim.",
+    "A9: see a9_archived_track_path.",
+    "A10: ./measure/generate.sh ran after the archive move and the registry edit."
+  ],
+  "deferred": [],
+  "tech_debt": "No new debt row is warranted.",
+  "lessons_learned": "No new lesson is warranted.",
+  "records_edits": [
+    "plan.md: Task 8 Cost line and Task 10 Facts changed line now state USD 1.31 instead of USD 1.38",
+    "metadata.json: status done, completed 2026-12-16, updated_at 2026-12-16, actual_tasks 10, deviation note records the closeout and spend",
+    "measure/tracks.md: active entry removed, archived entry added with the metadata description"
+  ],
+  "retained_evidence": "All delivery evidence stays in ~/Desktop/handoff/subject-themes/art/ and out/subject-themes/. No picture file or output under out/ or ~/Desktop/handoff was deleted.",
+  "artifact_cleanup": "no run artifact was deleted; the orchestrator identified none. No file of another track was staged.",
+  "commands": [
+    "git rev-parse HEAD; confirm 1c466ddb equals the pre-closeout baseline",
+    "grep -rn measure/tracks/subject_theme_art_20261215 for A9 before the move",
+    "git mv measure/tracks/subject_theme_art_20261215 measure/archive/subject_theme_art_20261215",
+    "./measure/generate.sh",
+    "./measure/doctor.sh",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track subject_theme_art_20261215"
+  ],
+  "model_routes": "closeout on deepseek/deepseek-flash (ra-quota run 11596). Independent look on openai/gpt-6.3-astra#high (run 11576); remake judged by run 11586.",
+  "commits": "recorded in measure/runs/subject_theme_art_20261215/closeout-1c466dd.json; the manifest commit is the commit that adds this file"
+}

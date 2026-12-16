@@ -70,7 +70,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 1: Results 1 to 4
 
-- [x] Task 1: Character sheets. Four characters, each in a chibi 3D version and a flat picture-book
+- [x] Task 1 (commit 47801524): Character sheets. Four characters, each in a chibi 3D version and a flat picture-book
   version. That is 8 sheets. Each sheet shows front, three-quarter, and side views on a plain white
   ground.
   - Tik, the Math gecko. Poses: point, hold a blank card, tail curled to show ten equal bands,
@@ -103,7 +103,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
   - Look: self look check done; independent look check by the orchestrator pending. Notes: the ten
     tail bands of Tik are close to ten, not counted by a tool; the Ink Blot "looming" pose is the
     weakest pose; the Ink Blot defeated pose shows spiral eyes (no text, no digit).
-- [x] Task 2: Wave 1 backdrops, day and night. WebP under 250 KB. Sizes 1080x1920 (portrait) and
+- [x] Task 2 (commit 45107b13): Wave 1 backdrops, day and night. WebP under 250 KB. Sizes 1080x1920 (portrait) and
   1920x1080 (landscape).
   - Math: `market-square`, `carpenter-yard`, `counting-house`.
   - Zhongwen: `shophouse-lane`, `sign-shop`, `fresh-market`.
@@ -159,7 +159,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
     - zhongwen/fresh-market-portrait-night.webp: 1080x1920, 246146 bytes, 22db47cf54a378e13e3deb90c9c67dcd1210f16dc5e2115c97be0c18393cfd34
     - zhongwen/fresh-market-landscape-day.webp: 1920x1080, 247094 bytes, c65231efe2119a24e92d4213fd5af5d40a1c9a0ad79366acbb6a7fdca17d285e
     - zhongwen/fresh-market-landscape-night.webp: 1920x1080, 249704 bytes, 6abdb7c0dd3197b92a8f2b37019d5dfa56f2c5a2b2689c4f064d24d3fc0845b6
-- [x] Task 3: Items, 256x256, transparent ground, PNG or WebP.
+- [x] Task 3 (commit 6cead032): Items, 256x256, transparent ground, PNG or WebP.
   - Math list (10): folding ruler, carpenter's square, bead belt, abacus shield, balance scale, sand
     timer, drawing compass, tally stick, builder's apron, paper kite.
   - Zhongwen list (10): writing brush, ink stone, name seal, teapot, bun basket, paper fan, abacus,
@@ -184,7 +184,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
   - Result: look result: self look check done; independent look check by the orchestrator pending.
     Dark and light check pictures are in `out/subject-themes/3/check/`. No halo, no green fringe, no
     missing part.
-- [x] Task 4: Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
+- [x] Task 4 (commit d035d5da): Cover art in the printed picture-book style: soft pencil outlines, flat gouache, warm
   light. Use the cover prompts of section 8 and the cover rows of section 7 of the theme files.
   - Math P3: morning. May lays cut paper squares in equal rows on a bench. Tik sits on a ruler. The
     market square and the bridge stand behind.
@@ -236,7 +236,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 2: Result 5
 
-- [x] Task 5: Wave 2 backdrops, the same format as Task 2. Start after Tasks 1 to 4 are `[x]`.
+- [x] Task 5 (commit d2fed781): Wave 2 backdrops, the same format as Task 2. Start after Tasks 1 to 4 are `[x]`.
   - Math: `tile-works`, `weigh-pier`, `clock-tower`, `tally-hall`.
   - Zhongwen: `tea-house`, `breakfast-shop`, `river-pier`, `festival-street`.
   - That is 8 backdrops x 4 files = 32 files.
@@ -299,7 +299,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 3: Hand-off
 
-- [x] Task 6: The hand-off. Each theme folder holds `manifest.tsv` and `check-table.md`.
+- [x] Task 6 (commit 83bd5fc2): The hand-off. Each theme folder holds `manifest.tsv` and `check-table.md`.
   - `manifest.tsv` holds one row per file with the columns: file, bytes, pixels, sha256, result,
     prompt_id.
   - `check-table.md` lists each file against each rule of this card.
@@ -330,7 +330,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 4: Skin tone rework (PM 2026-12-15 16:40)
 
-- [x] Task 7: Skin tone rework
+- [x] Task 7 (commit 4e2c02ea): Skin tone rework
   - Scope (in this order): 7a the four Lin sheets (warm tan skin; the hair clip is a plain light
     fuchsia clip, theme `#e879f9`; the painter's apron is plum purple, theme `#86198f`); 7b the Math
     covers `math-p3-cover.png` and `math-p4-cover.png` (May warm tan); 7c `zhongwen-book1-cover.png`
@@ -401,7 +401,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 5: Independent look check
 
-- [x] Task 8: Independent look check of the 95 delivered files (PM 2026-12-15 16:40: run it when ra-quota pick vision-review gives a route outside the builder families; do not archive the card before it).
+- [x] Task 8 (commit ca82c4dd): Independent look check of the 95 delivered files (PM 2026-12-15 16:40: run it when ra-quota pick vision-review gives a route outside the builder families; do not archive the card before it).
   - Result (2026-12-16): a vision session on the route `openai/gpt-6.3-astra#high` (ra-quota run 11576) checked the delivered
     files. 98 of 99 files pass and 1 file fails. The failing file is `zhongwen/backdrops/breakfast-shop-landscape-night.webp`:
     the rear wall with fuchsia trim vanished. The verdicts are in `out/subject-themes/{1,2,3,4,5,9}/look-1.json`. The 30
@@ -414,7 +414,8 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
   - Cost: the card spend before the remake was USD 1.29 (Task 6 total USD 1.13, plus USD 0.11 for Task 7, USD 0.04 for the Task 7
     fix, and USD 0.01 for Task 9). The remake run cost USD 0.09 for both sides together
     (`out/subject-themes/remake/costs-summary.tsv`). Of this, USD 0.02 is for the two night backdrop tries; the remaining USD 0.07
-    is the Book 1 icon work of the same run. The card total is USD 1.38 of the USD 15 cap (the sum of the five result caps).
+    is the Book 1 icon work of the same run and belongs to card book1_art_20261215. The card total is USD 1.31 of the
+    USD 15 cap (the sum of the five result caps).
   - Owner: orchestrator (not the PM).
   - Start-when: `ra-quota pick vision-review --json --not-family claude --not-family muse` returns a route (it returned exit 3 with no route at the board check of 2026-12-15).
   - Method: a vision session on the picked route reads each file (or contact sheets of at most 12 files) against the card rules and writes `out/subject-themes/<result>/look-<n>.json` with a verdict per file. The orchestrator then fills the "independent look" column of both `check-table.md` files and rebuilds with `scripts/subject-theme-r6-handoff.mjs`.
@@ -423,7 +424,7 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 6: Ink Blot boss strips (PM 2026-12-15 18:35)
 
-- [x] Task 9: Ink Blot boss front picture and three strips
+- [x] Task 9 (commit 28a1ceac): Ink Blot boss front picture and three strips
   - Due: 2027-01-08. The monorepo card `subject_skin_packs_20261215` builds `apps/primary-advantage/public/rpg/subjects/`
     from this art with its own script. Until then the app uses the base boss sprite.
   - Files (delivery folder `~/Desktop/handoff/subject-themes/art/zhongwen/boss/`): `ink-blot-front.webp` 512x512;
@@ -481,12 +482,12 @@ Due: results 1 to 4 by 2027-01-08. Result 5 follows results 1 to 4. No date is s
 
 ## Phase 7: Close out
 
-- [x] Task 10: Record the independent verdicts and close out the card. Starts when Task 8 has run. Fill the "independent look" column of both `check-table.md` files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/` from `out/subject-themes/<result>/look-1.json` (rebuild with `scripts/subject-theme-r6-handoff.mjs`), fix any fail within the caps, then archive the card by the closeout of a light card. Owner: orchestrator.
+- [x] Task 10 (commit ca82c4dd): Record the independent verdicts and close out the card. Starts when Task 8 has run. Fill the "independent look" column of both `check-table.md` files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/` from `out/subject-themes/<result>/look-1.json` (rebuild with `scripts/subject-theme-r6-handoff.mjs`), fix any fail within the caps, then archive the card by the closeout of a light card. Owner: orchestrator.
   - Result (2026-12-16): both `check-table.md` files in `~/Desktop/handoff/subject-themes/art/<math|zhongwen>/` now hold an
     independent verdict for every file, with 0 pending. Math: 44 of 44 pass. Zhongwen: 55 of 55 pass after the remake of
     `breakfast-shop-landscape-night.webp` (Task 8).
   - Result: `scripts/subject-theme-r6-handoff.mjs` rebuilt both manifests with 0 mismatches. `sha256sum -c` reports all files OK.
-  - Facts changed: none for a customer. The one replaced file (Task 8) and the card spend of USD 1.38 are new facts.
+  - Facts changed: none for a customer. The one replaced file (Task 8) and the card spend of USD 1.31 are new facts.
   - The closeout role archives the card in a separate step. This task does not archive the card.
 
 ## Open points

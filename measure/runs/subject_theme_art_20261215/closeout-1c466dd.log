@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+run_id: 11596
+role: measure-closeout
+status: pass
+track: subject_theme_art_20261215
+phase: track
+baseline_sha: 1c466ddbec9d38b97cc612b540cfd255729ca214
+commits: the commit that adds this file (chore(measure): close out the subject theme art light card (track_id: subject_theme_art_20261215)); prior card commits 47801524, 45107b13, 6cead032, d035d5da, d2fed781, 83bd5fc2, 4e2c02ea, 28a1ceac, ca82c4dd
+tests_run: ./measure/generate.sh exit 0 (Generated 4 Measure facts); ./measure/doctor.sh exit 0 (Measure doctor found no structural errors); measure_interphase_checks.py closeout --repo . --track subject_theme_art_20261215: INFO: light lane, no final acceptance; PASS: closeout checks passed, exit 0; PROJECT_TESTS not rerun (closeout changes Measure records only; no test resolves the moved path)
+files: measure/archive/subject_theme_art_20261215/ (moved from measure/tracks, plan spend fixed to USD 1.31, task commit SHAs added, metadata done 2026-12-16, closeout manifest), measure/tracks.md (active entry removed, archived entry added), measure/generated/status.md, measure/runs/subject_theme_art_20261215/closeout-1c466dd.json and .log
+plan_updates: Task 1 to Task 10 lines carry commit SHAs; Task 8 Cost line and Task 10 Facts changed line corrected from USD 1.38 to USD 1.31; metadata deviation note records closeout and USD 1.31
+known_failures: none
+handoff: none; the card is archived. Facts: 99 files delivered (44 Math, 55 Zhongwen), spend USD 1.31 of USD 15, independent look openai/gpt-6.3-astra#high run 11576 (98 of 99 pass), remake judged by run 11586.
+END_MEASURE_AGENT_RESULT

@@ -99,11 +99,6 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *PM hand-off 2026-12-15 20:15 (Daniel, 2026-12-15). Light card: four phases, the Science photo model bake-off, Lesson 1 art, Lessons 2 to 14 art, and the hand-off with a cap of USD 40. waiting: workbooks TSV files and the vision route.*
   *Status: waiting: workbooks TSV files and the vision route (Lesson 1 of the five books is delivered; reopen when the art-requests TSV files exist and ra-quota gives a vision route).*
 
-- [~] **Track: Subject theme art: Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane**
-  *Link: [./tracks/subject_theme_art_20261215/](./tracks/subject_theme_art_20261215/)*
-  *PM hand-off 2026-12-15 (Daniel, chat, 13:00). Light card: three phases, one task per result, the Muse picture path with a cost cap per result. waiting: the vision route.*
-  *Status: waiting: the vision route (results 1 to 5 are delivered; reopen when ra-quota pick vision-review gives a route).*
-
 - [~] **Track: Complete asset exports and game delivery**
   *Link: [./tracks/asset_delivery_20260928/](./tracks/asset_delivery_20260928/)*
   *Status: shelved, not done (orchestrator 2026-12-06: the second spec review failed with 2 Blockers and 11 Majors, measure/runs/asset_delivery_20260928/spec-review-4b2f05f3.json; the remaining work is bookkeeping with no consumer; TD-04 and TD-10 stay open in tech-debt.md).*
@@ -330,6 +325,10 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
 
 ## Archived Tracks
+
+- [x] Subject theme art: Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane, completed 2026-12-16. The card delivered 99 files (44 Math, 55 Zhongwen) for USD 1.31 of the USD 15 cap. An independent look check on openai/gpt-6.3-astra#high (run 11576) passed 98 of 99 files; the one fail (the Zhongwen night breakfast-shop backdrop) was remade and passed in run 11586. The track moves to the archive. No final acceptance role ran (light lane).
+  *Link: [./archive/subject_theme_art_20261215/](./archive/subject_theme_art_20261215/)*
+  *Subject theme art for Math Advantage Tally Town and Zhongwen Advantage Shophouse Lane: characters, wave 1 and wave 2 backdrops, items, and covers inside the Chibi Quest skin*
 
 - [x] Plan deferred Forge capabilities: the scope decisions for LOD, realtime reduction, image projection, blend shapes, engine exporters, and IK, completed 2026-12-05. The plan at `docs/forge-capability-plan.md` (af6275c0) names the code today, the stale claims, the consumers, and one decision per capability. The reduction budget table and the IK README correction are the two build items. LOD and blend shapes wait for reopen triggers. Image projection and engine exporters are dropped. No production track was created. No final acceptance role ran (light lane).
   *Link: [./archive/asset_engine_backlog_20260928/](./archive/asset_engine_backlog_20260928/)*

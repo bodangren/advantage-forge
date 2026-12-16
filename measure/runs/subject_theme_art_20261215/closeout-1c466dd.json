@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Closeout passes. The light card subject_theme_art_20261215 sits in measure/archive/subject_theme_art_20261215/ with metadata status done and completion date 2026-12-16. The plan holds 10 [x] task lines and no [~], [ ] or [b] task line. The spend figure was corrected to USD 1.31 of the USD 15 cap. No final acceptance role ran (light lane).",
+  "role": "closeout",
+  "track": "subject_theme_art_20261215",
+  "phase": "track",
+  "baseline_sha": "1c466ddbec9d38b97cc612b540cfd255729ca214",
+  "role_base_sha": "1c466ddbec9d38b97cc612b540cfd255729ca214",
+  "audited_head_sha": "1c466ddbec9d38b97cc612b540cfd255729ca214",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The plan holds 10 [x] task lines and no [~], [ ], or [b] task line",
+    "Delivered 99 files: 44 Math, 55 Zhongwen; manifest.tsv rows 44 and 55",
+    "Spend corrected from USD 1.38 to USD 1.31 of the USD 15 cap: USD 1.29 before the remake plus USD 0.02 for the two night backdrop tries; USD 0.07 of the remake run belongs to card book1_art_20261215",
+    "Independent look on openai/gpt-6.3-astra#high (run 11576): 98 of 99 pass, 1 fail (zhongwen/backdrops/breakfast-shop-landscape-night.webp)",
+    "Remake judged by run 11586: side b accepted; SHA-256 ea43c6a8e4ae1ca803580077d445130321c9b6785423d14ab0a9783c79a3bf5e",
+    "A9: one grep hit, scripts/subject-theme-r6-handoff.mjs:15 (a comment only); no test or script resolves the old track path",
+    "The archived metadata reads status done and completed 2026-12-16; the registry entry sits in Archived Tracks with the metadata description",
+    "The closeout manifest is measure/archive/subject_theme_art_20261215/automation-supervisor-closeout-manifest.json",
+    "PROJECT_TESTS was not rerun: the closeout changes Measure records and Markdown links only, and no test references the moved path"
+  ],
+  "commands": [
+    "git mv measure/tracks/subject_theme_art_20261215 measure/archive/subject_theme_art_20261215",
+    "./measure/generate.sh: Generated 4 Measure facts. exit 0",
+    "./measure/doctor.sh: exit 0; Measure doctor found no structural errors.",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track subject_theme_art_20261215: INFO: light lane, no final acceptance; PASS: closeout checks passed; exit 0"
+  ],
+  "changed_files": [
+    "measure/archive/subject_theme_art_20261215/",
+    "measure/tracks.md",
+    "measure/generated/status.md",
+    "measure/runs/subject_theme_art_20261215/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash, run_id 11596"
+}
