@@ -20,50 +20,103 @@ Scope: the Forge demo, the two importers, and the host views. G7 and G8 stay wit
 Forge writes nothing in the monorepo. No task in this phase writes Thai text.
 Phase 4 screenshots do not replace the Red and Green assertions.
 
-Order: G5, G1, G2, G3, G4, G6. G5 comes first. Approval must not depend on deleting provenance.
-Each gap has one testable step. Red cases fail before Green. Green cases pass after the change.
-Do not pin test counts here or in spec.md.
+Order: G1, G5, G2, G3, G4, G6. G1 comes first. It only adds optional fields, so it deletes no provenance.
+G5 follows. It needs the G1 fields to test the partial and full cases and to migrate the demo packs.
+Each gap has one testable step. G5 has separate tasks.
+A Red case fails before Green. An existing-behaviour check passes before and after Green.
+Do not pin test counts here or in spec.md. Tests read counts from the packs.
 
-### G5: Record review evidence and migrate the demo packs
+Approval scope (orchestrator default, the PM can reverse it): Daniel's approval covers the 60 entries
+in `docs/thai-review-record.md`. It does not cover the sentence translations. The four demo rows stay
+partial (`reviewed: false`) until Daniel reviews the sentences in a separate gate.
 
-- [ ] Task: Add approval evidence to the contract. Migrate the four demo packs.
-  - Files: `src/apk3d/contracts/story-input.ts`; `demo/public/stories/<id>/story.json`;
-    `demo/public/stories/index.json`.
-  - Red file `tests/apk3d/contracts.test.ts`: case `approval evidence is required when approved is true`;
-    case `toStoryIndexEntry covers absent, false, unsupported, partial, fully documented, and legacy review`;
-    case `approved model text keeps the generated origin`.
-  - Red file `tests/host/demo-stories.test.ts`: case `the demo index rows match the packs`;
-    case `the thai text hash is unchanged`.
-  - Green: add optional `source.review` with `approved`, `reviewer`, `date`, `recordPath`.
-    Derive `reviewed` from the table in spec.md. Restore `translationsGenerated: true` on the
-    four packs. Add Daniel's record from `docs/thai-review-record.md`. Regenerate the demo index.
-  - Done when: the four demo rows read `reviewed: true`; the current false rows at lines 9, 18,
-    27, and 36 agree with the derivation; both A1 fixtures read `reviewed: false`; the hash check
-    reports no Thai text change.
-  - Result: pending.
+### G1: Add the minimum gloss schema and the source review
 
-### G1: Add per-gloss origin and review fields
-
-- [ ] Task: Add origin and review to the strict gloss schemas.
-  - Files: `src/apk3d/contracts/story-input.ts` (paragraph, vocabulary, sentence, and practice schemas).
-  - Red file `tests/apk3d/contracts.test.ts`: case `strict schemas accept origin and review`;
-    case `rejects unknown origin and review values`; case `legacy conversion keeps the generated origin`.
+- [ ] Task: Add origin, review, and `source.review` to the strict schemas.
+  - Files: `src/apk3d/contracts/story-input.ts` (paragraph, vocabulary, sentence, practice, and source schemas).
+  - Red file `tests/apk3d/contracts.test.ts`: case `strict schemas accept origin and review on paragraphs, vocabulary, and sentences`;
+    case `rejects unknown origin and review values`;
+    case `source.review accepts approved false without evidence`;
+    case `parseStoryInput throws when approved is true and reviewer, date, or recordPath is missing or empty`;
+    case `parseStoryInput throws on a date that is not an ISO date`.
+  - Existing-behaviour checks (not Red): extra keys still fail; a pack with no new field still parses;
+    legacy conversion keeps the generated flag and adds no review.
   - Green: add optional `origin` with workbook, model, missing. Add optional `review` with approved,
-    unreviewed. Keep `.strict()` on every schema.
-  - Done when: the three gloss schemas accept the declared values; unknown values fail validation;
-    extra keys still fail; the legacy pack keeps its model origin.
+    unreviewed. Add optional `source.review` with `approved`, `reviewer`, `date`, `recordPath`. Require
+    reviewer, date, and recordPath when `approved` is true. Keep `.strict()` on every schema.
+    Do not change `toStoryIndexEntry` in this task.
+  - Done when: the schemas accept the declared values; unknown values fail validation; incomplete
+    approval evidence fails `parseStoryInput`; extra keys still fail; the index derivation is unchanged.
   - Result: pending.
+
+### G5: Derive the index row and migrate the demo packs
+
+- [ ] Task: Derive `reviewed` from entry states and the documented approval.
+  - Files: `src/apk3d/contracts/story-input.ts` (`toStoryIndexEntry`).
+  - Red file `tests/apk3d/contracts.test.ts`: case `explicit unreviewed overrides the workbook default`;
+    case `source.review approved false reads false`;
+    case `incomplete approval evidence reads false from toStoryIndexEntry without throwing`;
+    case `approved entries without a documented approval read false`;
+    case `model entries with no review field stay unreviewed under a documented approval`;
+    case `partial approval reads false`;
+    case `full approval reads true`;
+    case `approved model text keeps the generated origin and reads true`.
+  - Existing-behaviour checks (not Red): a pack with no marker and no flag reads true; a legacy pack
+    with the generated flag reads false; `fromStoryPack` maps `thaiGlossesGenerated` to `translationsGenerated`.
+  - Green: derive `reviewed` with the entry rules and the three false conditions in spec.md. Never throw
+    from `toStoryIndexEntry`.
+  - Done when: each row of the derivation table in spec.md has a passing case; the existing-behaviour
+    checks still pass.
+  - Result: pending.
+
+- [ ] Task: Migrate the four demo packs with sentence-level markers.
+  - Files: `demo/public/stories/<id>/story.json` for the four packs; `demo/public/stories/index.json`.
+  - Red file `tests/host/demo-stories.test.ts`: case `each demo pack carries a documented approval from the record`;
+    case `paragraph and vocabulary entries are model origin and approved`;
+    case `sentence translations are model origin and unreviewed`;
+    case `the demo index rows match the packs and each pack reads partial`.
+  - Existing-behaviour checks (not Red): `the thai text hash is unchanged` (hash over the Thai strings
+    of each pack, stored in the test); both A1 fixtures read `reviewed: false`.
+  - Green: restore `translationsGenerated: true`. Add `source.review` with Daniel, 2026-12-16, and
+    `docs/thai-review-record.md`. Add origin `model` and `review: 'approved'` to paragraph and
+    vocabulary entries. Add origin `model` and `review: 'unreviewed'` to sentence entries.
+    Regenerate the demo index. Change no Thai string.
+  - Done when: the four rows read `reviewed: false` and agree with the derivation (lines 9, 18, 27, 36);
+    each pack derives partial; both A1 fixtures read `reviewed: false`; the hash check reports no
+    Thai text change.
+  - Result: pending.
+
+- [ ] Task: Prepare the sentence translations for Daniel's separate review.
+  - Files: `scripts/thai-sentence-review-list.mjs`; `docs/thai-sentence-review-list.md`.
+  - Red file `tests/apk3d/thai-sentence-review-list.test.ts`: case `the list holds every unreviewed sentence of the four demo packs`;
+    case `each list entry copies the Thai text unchanged`;
+    case `the list holds no approved sentence`.
+  - Green: the script reads the four packs and writes one list entry per unreviewed sentence translation.
+    Each entry names the pack id, the sentence id, the English text, and the existing Thai text.
+    The script copies the Thai text unchanged and writes no new Thai text.
+  - Done when: the list exists; the copy test passes; the PM can open the Thai gate from the list.
+  - Result: pending.
+
+- [b] Task: Record Daniel's sentence review. deferred:thai (Google Task id pending; the PM opens the gate from the list).
+  - Files: the four demo `story.json` files; `demo/public/stories/index.json`; `docs/thai-review-record.md`.
+  - Green: set `review: 'approved'` on each reviewed sentence. Apply a correction only when Daniel gives one.
+    Regenerate the index. The four rows then read `reviewed: true`.
+  - Result: waiting for the gate.
 
 ### G2: Set origins in the workbook importer
 
 - [ ] Task: Mark the origin of each gloss that `buildStory` writes.
   - Files: `scripts/apk3d-import.ts`.
   - Red file `tests/apk3d/story-import.test.ts`: case `workbook translation gets workbook origin`;
-    case `fallback gloss gets model origin`; case `absent translation gets missing origin`;
-    case `one model gloss keeps the pack generated flag`.
-  - Red file `tests/apk3d/contracts.test.ts`: case `pack reviewed false when any gloss is model text`.
+    case `fallback gloss gets model origin`;
+    case `absent paragraph translation gets missing origin`.
+  - Red file `tests/apk3d/contracts.test.ts`: case `a mixed pack of workbook text and unapproved model text reads false`.
+    The case holds no approval. Approved model text is a G5 case.
+  - Existing-behaviour checks (not Red): `one model gloss keeps the pack generated flag`;
+    a word with no meaning and no fallback still throws.
   - Green: read the word source for each translation. Set origin from that source. Keep
     `translationsGenerated: true` when any gloss has model origin. Do not change Thai text.
+    Regenerate a stored fixture pack only when the importer output changes. The Thai hash stays equal.
   - Done when: a mixed pack carries both workbook and model origins; the pack flag stays true for
     model text; no Thai string differs from its workbook value.
   - Result: pending.
@@ -72,31 +125,53 @@ Do not pin test counts here or in spec.md.
 
 - [ ] Task: Use lesson package markers for bank glosses and repeat imports.
   - Files: `scripts/apk3d-import-bank.ts`.
-  - Input fields: `text.paragraphs`; `thai.paragraphs` with `en`, `th`, and an entry marker;
-    `glossary` with `word`, `definition`, `thai`, `example`, and an entry marker;
-    `approval.thai.status`.
-  - Red file `tests/apk3d/bank-import.test.ts`: case `sentence pairs join into a paragraph translation`;
-    case `absent pair marker leaves the entry unreviewed`; case `conflicting markers leave the entry unreviewed`;
-    case `repeat import keeps approval only for matching text`.
-  - Green: join the `th` values of `thai.paragraphs[i]` with a space. Map `en` to `th` for extracted
-    sentences. Set origin and review from the entry markers. Keep the saved pack `source.review`
-    only when the reviewed text matches. Use `docs/thai-review-record.md` as the Forge evidence
-    source.
+  - Input fields: `text.paragraphs`; `thai.paragraphs` (pairs with `en`, `th`, and optional `origin` and `review`);
+    `glossary` (items with `word`, `definition`, `thai`, `example`, and optional `origin` and `review`);
+    `approval.thai.status`. Allowed values: `origin` is workbook or model; `review` is approved or unreviewed.
+    The key rules, the mixed paragraph origin, and the saved decisions are in spec.md ("Bank import approval").
+  - Red file `tests/apk3d/bank-import.test.ts`: case `absent pair marker writes an explicit unreviewed entry`;
+    case `conflicting markers leave the entry unreviewed`;
+    case `an approved marker is not accepted when approval.thai.status is not approved`;
+    case `mixed pair origins give the paragraph model origin`;
+    case `a paragraph is approved only when every pair is approved`;
+    case `a sentence takes the markers of its matching pair`;
+    case `an unknown marker value stops the import`;
+    case `repeat import keeps a saved decision for an unchanged entry that has no marker`;
+    case `repeat import makes a changed entry unreviewed`;
+    case `repeat import keeps source.review while a saved approved entry survives`;
+    case `repeat import drops source.review when its record path does not exist`.
+  - Existing-behaviour checks (not Red): `sentence pairs join into a paragraph translation`
+    (`scripts/apk3d-import-bank.ts:99-102` does this now); sentence translations map `en` to `th`.
+  - Green: read the markers from pairs and glossary items. Write origin and review on each entry.
+    Write an explicit `review: 'unreviewed'` for an absent or conflicting marker. Set the pack flag
+    when any counted entry has no workbook origin. Read the saved pack of the same id before the write.
+    Apply the saved decisions as spec.md defines. Take no approval from `approval.thai.status` alone.
   - Done when: approval applies only to matching reviewed content; absent and conflicting markers
-    yield unreviewed entries; a repeat import keeps Daniel's approval for unchanged text.
+    yield unreviewed entries; a repeat import keeps Daniel's approval for unchanged text and the
+    rebuilt row matches the derivation, including the partial rule.
   - Result: pending.
 
-### G4: Mark practice translations unreviewed
+### G4: Migrate the practice pack and mark practice translations unreviewed
 
-- [ ] Task: Mark the hardcoded practice sentence translations in `withPractice`.
-  - Files: `scripts/apk3d-import.ts`; `tests/fixtures/stories/index.json`;
-    `tests/apk3d/contracts.test.ts`.
-  - Red file `tests/apk3d/story-import.test.ts`: case `hardcoded practice sentences get model origin and unreviewed`.
+- [ ] Task: Mark the hardcoded practice sentence translations and migrate the stored practice pack.
+  - Files: `scripts/apk3d-import.ts` (`withPractice`);
+    `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json`; `tests/fixtures/stories/index.json`;
+    `tests/apk3d/contracts.test.ts` (lines 123-131 and 218-240);
+    `tests/games/monster-encounters/content.test.ts` (lines 8-22).
+  - Red file `tests/apk3d/story-import.test.ts`: case `hardcoded practice sentences get model origin and unreviewed`;
+    case `the stored practice pack carries the flag and the sentence markers the importer writes`.
   - Red file `tests/apk3d/contracts.test.ts`: case `practice pack is reviewed false`.
-  - Green: set origin `model` and review `unreviewed` on those sentences. Regenerate the fixture
-    index. Update the expectations at `tests/apk3d/contracts.test.ts:218-240`.
-  - Done when: `pip-the-curious-puppy-feels` reads `reviewed: false`; the fixture index agrees with
-    the derivation; the two A1 fixtures stay false; no Thai string changes.
+  - Existing-behaviour checks (not Red): the two A1 fixtures read `reviewed: false`; the Thai hash of the
+    practice pack is unchanged; the other fixtures read `reviewed: true`.
+  - Green: set origin `model` and `review: 'unreviewed'` on the three practice sentence translations in
+    `withPractice` and in the stored pack. Set `source.translationsGenerated: true` on the stored pack.
+    Regenerate the fixture index. Change the flag assertions at `tests/apk3d/contracts.test.ts:123-131`
+    and `tests/games/monster-encounters/content.test.ts:8-22` so that the practice pack and the two
+    A1 fixtures expect `true` and the other fixtures expect no flag. Change the index assertions at
+    `tests/apk3d/contracts.test.ts:218-240` so that the practice pack expects `reviewed: false`.
+  - Done when: `pip-the-curious-puppy-feels` reads `reviewed: false` in the pack derivation and in the
+    fixture index; the fixture index agrees with the derivation; the two A1 fixtures stay false;
+    no Thai string changes.
   - Result: pending.
 
 ### G6: Show the unreviewed warning in the demo
@@ -105,14 +180,21 @@ Do not pin test counts here or in spec.md.
   - Files: `src/host/strings.en.ts`; `src/host/selector.ts` (`Selector.renderStories`);
     `src/host/reader.ts` (`Reader.show`).
   - Red file `tests/host/unreviewed-warning.test.ts`: case `selector warns when an index row is unreviewed`;
-    case `reader warns in read mode`; case `reader warns in lookback mode`;
-    case `index and pack disagree but both warnings show`.
+    case `selector shows no warning when an index row is reviewed`;
+    case `reader warns in read mode for an unapproved pack`;
+    case `reader warns in lookback mode for an unapproved pack`;
+    case `reader shows no warning in read mode for an approved pack`;
+    case `reader shows no warning in lookback mode for an approved pack`;
+    case `index false and pack approved: the selector warns and the reader does not`;
+    case `index true and pack not approved: the selector does not warn and the reader warns`;
+    case `index false and pack not approved: both views warn`.
   - Red file `tests/host/demo-stories.test.ts`: case `the warning strings exist in the english catalog`.
   - Green: add one English selector warning and one English reader warning. Read the index row in
-    `Selector.renderStories`. Read the pack in `Reader.show` for both modes. Show no approved label
-    on an unreviewed row.
-  - Done when: both warnings appear for unreviewed content; disagreement keeps both warnings;
-    `main.ts` still passes only the pack to the reader.
+    `Selector.renderStories`. Derive the pack state with `toStoryIndexEntry` in `Reader.show` for both
+    modes. Show no approved label on an unreviewed row.
+  - Done when: both warnings appear for unreviewed content; the approved cases show no warning;
+    each view follows its own input as the table in spec.md states; `main.ts` still passes only the
+    pack to the reader.
   - Result: pending.
 
 G7 and G8 are monorepo tasks. Forge records the dependency in `docs/thai-pipeline-scope.md`.

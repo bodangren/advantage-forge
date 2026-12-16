@@ -33,11 +33,14 @@ A reviewed content marker must mean three things.
    reviewer approves the glosses.
 3. Per index row: `reviewed` is true only for complete approval of the matching glosses.
 
-Origin and review are separate fields. Daniel approved generated glosses on 2026-12-16.
-Their origin stays `model`. The approval makes their review `approved`.
+Origin and review are separate fields. Daniel approved 60 generated entries on 2026-12-16:
+3 paragraph and 12 vocabulary translations in each demo pack. Their origin stays `model`.
+The approval makes their review `approved`. It does not cover the sentence translations.
+The sentences stay `unreviewed` until a separate review by Daniel (orchestrator default, the PM can reverse it).
 A pack-level flag alone cannot meet rule 1. One pack can mix workbook glosses, model
 glosses from `THAI_GLOSSES`, and hardcoded practice sentences.
-Model text with complete approval reads `reviewed: true`.
+Model text reads `reviewed: true` only when every entry is approved and a documented approval exists.
+Until the sentence review, the four demo rows read `reviewed: false` (partial).
 No task in Phase 3 writes Thai text. A hash check proves that the text did not change.
 
 ## 2. Current pipeline state
@@ -67,18 +70,18 @@ The packs on disk follow the same split.
 - `demo/public/stories/index.json` sets `reviewed: false` for all 4 packs.
 - `tests/fixtures/stories/index.json:71`, `:79` sets `reviewed: false` for the two A1 packs.
 - `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json` has no pack flag and
-  `reviewed: true`, although its import adds hardcoded sentence translations.
+  `reviewed: true`, although its import adds hardcoded sentence translations. G4 changes this.
 
 ## 3. Gaps
 
 | Gap | Path and line | Missing | Smallest change | Owner |
 | --- | --- | --- | --- | --- |
-| G1 | `src/apk3d/contracts/story-input.ts:48-83`, `:293-295` | No per-gloss origin or review; strict objects reject extra keys | Add optional `origin` (`workbook`, `model`, `missing`) and `review` (`approved`, `unreviewed`) to paragraph, vocabulary, and sentence schemas | Forge contract copy, then monorepo mirror |
+| G1 | `src/apk3d/contracts/story-input.ts:48-83`, `:124-132`, `:293-295` | No per-gloss origin or review; no `source.review`; strict objects reject extra keys | First in plan order. Add optional `origin` (`workbook`, `model`, `missing`) and `review` (`approved`, `unreviewed`) to paragraph, vocabulary, and sentence schemas. Add `source.review` with `approved`, `reviewer`, `date`, `recordPath`. The parser rejects incomplete evidence | Forge contract copy, then monorepo mirror |
 | G2 | `scripts/apk3d-import.ts:310-318`, `:389` | One fallback gloss sets the flag for a mixed pack | Set origin from the word source; keep `translationsGenerated: true` when any gloss has model origin | Forge |
-| G3 | `scripts/apk3d-import-bank.ts:44-58`, `:96-113`, `:201-209` | Pack flag from `approval.thai.status` only; a repeat import can lose approval | Read `thai.paragraphs` pairs and `glossary` markers; keep the saved pack `source.review` only for matching text | Forge |
-| G4 | `scripts/apk3d-import.ts:62-66`, `:420-425` | Hardcoded practice sentence translations have no marker; the fixture index reads true | Set origin `model` and review `unreviewed`; regenerate the fixture index | Forge |
-| G5 | `src/apk3d/contracts/story-input.ts:124-132`, `:245-255` | The flag alone drives `reviewed`; approval must not delete provenance | Add `source.review` with `approved`, `reviewer`, `date`, `recordPath`; derive `reviewed` from the table in spec.md; migrate the four demo packs | Forge contract copy, then monorepo mirror |
-| G6 | `src/host/selector.ts:169-180`, `src/host/reader.ts:85-129`, `src/host/strings.en.ts` | The selector and reader show no warning | Add two English warning strings; `Selector.renderStories` uses the index; `Reader.show` uses the pack in both modes | Forge |
+| G3 | `scripts/apk3d-import-bank.ts:40-58`, `:99-113`, `:201-209` | Pairs and glossary items carry no markers; pack flag from `approval.thai.status` only; a repeat import can lose approval | Read `origin` and `review` on pairs and glossary items (keys and values in spec.md); keep saved entry decisions only for unchanged text; keep the saved pack `source.review` while a saved approved entry survives | Forge |
+| G4 | `scripts/apk3d-import.ts:62-66`, `:420-425`; `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json` | Hardcoded practice sentence translations have no marker; the stored pack has no flag; the fixture index reads true | Set origin `model` and review `unreviewed` in `withPractice` and in the stored pack; set the pack flag; align the flag assertions; regenerate the fixture index | Forge |
+| G5 | `src/apk3d/contracts/story-input.ts:245-255` | The flag alone drives `reviewed`; approval must not delete provenance | Derive `reviewed` from entry states and the documented approval (spec.md); migrate the four demo packs with entry markers; the 39 sentences stay unreviewed; prepare a review list for Daniel | Forge contract copy, then monorepo mirror |
+| G6 | `src/host/selector.ts:169-180`, `src/host/reader.ts:85-129`, `src/host/strings.en.ts` | The selector and reader show no warning | Add two English warning strings; `Selector.renderStories` uses the index; `Reader.show` uses the pack in both modes; each view follows its own input (table in spec.md) | Forge |
 | G7 | monorepo `packages/game-contracts/src/story-input.ts:135-136`, `:272`, `:310`; monorepo `packages/advantage-play-kit-3d/src/contracts/story-compat.ts:84`, `:99`, `:123` | Monorepo shipping contract has no per-gloss marker or explicit review state | Mirror the Forge contract change in the monorepo | Monorepo only; out of scope for Forge, Forge writes nothing there |
 | G8 | monorepo `apps/www-reading-advantage/public/experience/stories`; monorepo `packages/game-cartridges-3d/assets/stories`; monorepo `packages/game-cartridges-3d/tests/fixtures/stories` | Monorepo pack copies carry pack flags only | Regenerate or update those copies after the monorepo contract change | Monorepo only; out of scope for Forge, Forge writes nothing there |
 
@@ -93,23 +96,34 @@ No per-gloss marker exists. The pack flag is coarse and can be wrong for mixed p
 A review cannot be recorded without erasing provenance. The demo view shows no label.
 G7 and G8 belong to the monorepo only. Forge writes nothing in the monorepo.
 
-Red case list (names only). Green turns each case to pass. Order follows the plan.
+Red case list (names only). Green turns each case to pass. The plan holds the full lists, the order
+(G1, G5, G2, G3, G4, G6), and the existing-behaviour checks that pass before and after Green.
 
-- `workbook translation gets workbook origin`
-- `fallback gloss gets model origin`
-- `absent translation gets missing origin`
-- `hardcoded practice sentences get model origin and unreviewed`
-- `approval evidence is required when approved is true`
-- `toStoryIndexEntry covers absent, false, unsupported, partial, fully documented, and legacy review`
-- `approved model text keeps the generated origin`
-- `rejects unknown origin and review values in strict schemas`
-- `the demo index rows match the packs`
-- `the thai text hash is unchanged`
-- `selector warns when an index row is unreviewed`
-- `reader warns in read mode and in lookback mode`
-- `index and pack disagree but both warnings show`
-- `repeat import keeps approval only for matching text`
-- `monorepo contract mirror check is out of scope for Forge`
+- G1: `strict schemas accept origin and review on paragraphs, vocabulary, and sentences`
+- G1: `rejects unknown origin and review values`
+- G1: `parseStoryInput throws when approved is true and reviewer, date, or recordPath is missing or empty`
+- G5: `explicit unreviewed overrides the workbook default`
+- G5: `approved entries without a documented approval read false`
+- G5: `model entries with no review field stay unreviewed under a documented approval`
+- G5: `partial approval reads false`
+- G5: `full approval reads true`
+- G5: `approved model text keeps the generated origin and reads true`
+- G5: `the demo index rows match the packs and each pack reads partial`
+- G5: `the list holds every unreviewed sentence of the four demo packs`
+- G2: `workbook translation gets workbook origin`
+- G2: `fallback gloss gets model origin`
+- G2: `absent paragraph translation gets missing origin`
+- G3: `absent pair marker writes an explicit unreviewed entry`
+- G3: `mixed pair origins give the paragraph model origin`
+- G3: `repeat import keeps a saved decision for an unchanged entry that has no marker`
+- G4: `hardcoded practice sentences get model origin and unreviewed`
+- G4: `the stored practice pack carries the flag and the sentence markers the importer writes`
+- G6: `index false and pack approved: the selector warns and the reader does not`
+- G6: `index true and pack not approved: the selector does not warn and the reader warns`
+- G6: `reader shows no warning in read mode for an approved pack`
+- Out of scope for Forge: `monorepo contract mirror check` (G7 and G8 stay with the monorepo)
+
+Existing-behaviour check: `the thai text hash is unchanged`. It passes before and after Green.
 
 ## 5. Phase state
 
