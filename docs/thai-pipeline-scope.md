@@ -27,14 +27,18 @@ and Typing Duel decision D8.
 
 A reviewed content marker must mean three things.
 
-1. Per pack: `index.reviewed` is false until a named reviewer approves every gloss in the pack.
-2. Per gloss: each `translation` (paragraph and vocabulary) records its provenance
-   (`workbook`, `model`, or `missing`) and its review state.
-3. Review: a review record (reviewer and evidence) can turn `reviewed` to true without
-   deleting the provenance of generated text.
+1. Per gloss: each translated paragraph, vocabulary item, and sentence records its origin
+   (`workbook`, `model`, or `missing`) and its review (`approved` or `unreviewed`).
+2. Per pack: `source.review` records the reviewer, the date, and the record path when a
+   reviewer approves the glosses.
+3. Per index row: `reviewed` is true only for complete approval of the matching glosses.
 
-A pack-level flag alone cannot meet rule 2. One pack can mix workbook glosses, model
+Origin and review are separate fields. Daniel approved generated glosses on 2026-12-16.
+Their origin stays `model`. The approval makes their review `approved`.
+A pack-level flag alone cannot meet rule 1. One pack can mix workbook glosses, model
 glosses from `THAI_GLOSSES`, and hardcoded practice sentences.
+Model text with complete approval reads `reviewed: true`.
+No task in Phase 3 writes Thai text. A hash check proves that the text did not change.
 
 ## 2. Current pipeline state
 
@@ -50,7 +54,7 @@ marker. No view reads the `reviewed` flag.
 | Index build | `scripts/apk3d-import.ts:459`, `scripts/apk3d-import-bank.ts:207` | Calls `toStoryIndexEntry` | Derived from pack flag |
 | Schema | `src/apk3d/contracts/story-input.ts:48-69`, `:130` | Strict paragraphs and vocabulary; source has `translationsGenerated` | No per-gloss field |
 | Index schema | `src/apk3d/contracts/story-input.ts:228` | Requires `reviewed: boolean` | Per-pack boolean |
-| Derivation | `src/apk3d/contracts/story-input.ts:254` | `reviewed: story.source.translationsGenerated !== true` | No separate review state |
+| Derivation | `src/apk3d/contracts/story-input.ts:254` | `reviewed` from `translationsGenerated` only | No separate review state; revised in G5 |
 | Legacy conversion | `src/apk3d/contracts/story-input.ts:386-425` | Maps `thaiGlossesGenerated` to `translationsGenerated` | Pack flag only |
 | Loader | `src/host/content.ts:13-24` | Parses index and packs | Carries `reviewed` unchanged |
 | Selector view | `src/host/selector.ts:49-90` | Reads `StoryIndexEntry` rows | Never reads `reviewed` |
@@ -69,12 +73,12 @@ The packs on disk follow the same split.
 
 | Gap | Path and line | Missing | Smallest change | Owner |
 | --- | --- | --- | --- | --- |
-| G1 | `src/apk3d/contracts/story-input.ts:48-69` | No per-gloss provenance or review field; strict objects reject extra keys | Add an optional per-gloss `translationStatus` (`workbook`, `model`, `missing`, `reviewed`) to paragraph and vocabulary schemas | Forge contract copy, then monorepo mirror |
-| G2 | `scripts/apk3d-import.ts:310-318`, `:389` | One model gloss sets the flag for every gloss in the pack | Set the per-gloss marker from the word source, and keep the pack flag when any gloss is model text | Forge |
-| G3 | `scripts/apk3d-import-bank.ts:159-162` | Pack flag from package approval only; no per-entry marker | Copy a per-entry marker from package data when present; keep the pack flag | Forge |
-| G4 | `scripts/apk3d-import.ts:62-66`, `:420-425` | Hardcoded practice sentence translations carry no marker; pack shows `reviewed: true` | Mark those sentence translations as `model` or record an owner review, so the pack is not `reviewed: true` by default | Forge |
-| G5 | `src/apk3d/contracts/story-input.ts:254` | `reviewed` derives only from `translationsGenerated`; a review cannot clear it without deleting provenance | Add optional `source.reviewed` and reviewer evidence, and derive `reviewed` from it while the flag stays true | Forge contract copy, then monorepo mirror |
-| G6 | `src/host/selector.ts:49-90`, `src/host/content.ts:13-24` | The demo selector and reader never show that a story is unreviewed | Show an "unreviewed translation" label when `reviewed` is false and block an approved label | Forge |
+| G1 | `src/apk3d/contracts/story-input.ts:48-83`, `:293-295` | No per-gloss origin or review; strict objects reject extra keys | Add optional `origin` (`workbook`, `model`, `missing`) and `review` (`approved`, `unreviewed`) to paragraph, vocabulary, and sentence schemas | Forge contract copy, then monorepo mirror |
+| G2 | `scripts/apk3d-import.ts:310-318`, `:389` | One fallback gloss sets the flag for a mixed pack | Set origin from the word source; keep `translationsGenerated: true` when any gloss has model origin | Forge |
+| G3 | `scripts/apk3d-import-bank.ts:44-58`, `:96-113`, `:201-209` | Pack flag from `approval.thai.status` only; a repeat import can lose approval | Read `thai.paragraphs` pairs and `glossary` markers; keep the saved pack `source.review` only for matching text | Forge |
+| G4 | `scripts/apk3d-import.ts:62-66`, `:420-425` | Hardcoded practice sentence translations have no marker; the fixture index reads true | Set origin `model` and review `unreviewed`; regenerate the fixture index | Forge |
+| G5 | `src/apk3d/contracts/story-input.ts:124-132`, `:245-255` | The flag alone drives `reviewed`; approval must not delete provenance | Add `source.review` with `approved`, `reviewer`, `date`, `recordPath`; derive `reviewed` from the table in spec.md; migrate the four demo packs | Forge contract copy, then monorepo mirror |
+| G6 | `src/host/selector.ts:169-180`, `src/host/reader.ts:85-129`, `src/host/strings.en.ts` | The selector and reader show no warning | Add two English warning strings; `Selector.renderStories` uses the index; `Reader.show` uses the pack in both modes | Forge |
 | G7 | monorepo `packages/game-contracts/src/story-input.ts:135-136`, `:272`, `:310`; monorepo `packages/advantage-play-kit-3d/src/contracts/story-compat.ts:84`, `:99`, `:123` | Monorepo shipping contract has no per-gloss marker or explicit review state | Mirror the Forge contract change in the monorepo | Monorepo only; out of scope for Forge, Forge writes nothing there |
 | G8 | monorepo `apps/www-reading-advantage/public/experience/stories`; monorepo `packages/game-cartridges-3d/assets/stories`; monorepo `packages/game-cartridges-3d/tests/fixtures/stories` | Monorepo pack copies carry pack flags only | Regenerate or update those copies after the monorepo contract change | Monorepo only; out of scope for Forge, Forge writes nothing there |
 
@@ -89,15 +93,22 @@ No per-gloss marker exists. The pack flag is coarse and can be wrong for mixed p
 A review cannot be recorded without erasing provenance. The demo view shows no label.
 G7 and G8 belong to the monorepo only. Forge writes nothing in the monorepo.
 
-Proposed test list (names only, for the Green phase):
+Red case list (names only). Green turns each case to pass. Order follows the plan.
 
-- `sets per-gloss marker for workbook and model glosses in one pack`
-- `marks hardcoded practice sentence translations`
-- `keeps pack reviewed false when any gloss is model text`
-- `records reviewer evidence and keeps generated provenance`
-- `rejects unknown marker values in strict schemas`
-- `selector shows unreviewed label when reviewed is false`
-- `index.json matches rebuilt entries for all packs`
+- `workbook translation gets workbook origin`
+- `fallback gloss gets model origin`
+- `absent translation gets missing origin`
+- `hardcoded practice sentences get model origin and unreviewed`
+- `approval evidence is required when approved is true`
+- `toStoryIndexEntry covers absent, false, unsupported, partial, fully documented, and legacy review`
+- `approved model text keeps the generated origin`
+- `rejects unknown origin and review values in strict schemas`
+- `the demo index rows match the packs`
+- `the thai text hash is unchanged`
+- `selector warns when an index row is unreviewed`
+- `reader warns in read mode and in lookback mode`
+- `index and pack disagree but both warnings show`
+- `repeat import keeps approval only for matching text`
 - `monorepo contract mirror check is out of scope for Forge`
 
 ## 5. Phase state
