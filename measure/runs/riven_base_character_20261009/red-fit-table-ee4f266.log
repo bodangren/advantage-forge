@@ -1,0 +1,321 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-fit-table.test.ts (106 tests | 15 failed) 52ms
+   ❯ Phase 1 fit table contract (106)
+     ❯ Real fit.md cases (15)
+       × N1 [real] the real fit.md parses without an error 8ms
+       × N2 [real] the table holds the 17 required fit rows 1ms
+       × N3 [real] the required cells hold 48 numbers and 3 dashes, all finite 0ms
+       × N4 [real] the height (crown y) lies in 1.55 to 1.65 0ms
+       × N5 [real] the head radius lies in 0.15 to 0.17 0ms
+       × N6 [real] the head count lies in 4.75 to 5.25 0ms
+       × N7 [real] the head shape x and z lie in 0.75 to 1.0 0ms
+       × N8 [real] the leg share lies in 0.45 to 0.55 0ms
+       × N9 [real] shoulder, elbow, wrist, and grip y descend without a tie 0ms
+       × N10 [real] hip, knee, and ankle y descend without a tie and the ankle is above 0 0ms
+       × N11 [real] the eyes y lies above the chin and below the crown 0ms
+       × N12 [real] the torso table has 5 or more rows with zero ends and descending y 0ms
+       × N13 [real] the midline rows have x equal to 0 and the left rows have x above 0 0ms
+       × N14 [real] the crown y equals head center y plus head radii y within 1e-6 0ms
+       × N15 [real] the foot rows stay above the ground and below the ankle with toe ahead of heel 0ms
+     ✓ Guard fixture cases (7)
+       ✓ G0 [fixture] the golden table parses and passes every range, order, and consistency rule 3ms
+       ✓ G1 [fixture] the 078f60c3 stub text throws no proportion table and matches its sha256 1ms
+       ✓ G2 [fixture] rows in a shuffled order parse to the same values and each row is distinct 5ms
+       ✓ G3 [fixture] a CRLF copy parses to the same values as the LF table 1ms
+       ✓ G4 [fixture] extra content does not change the parsed table 1ms
+       ✓ G5 [fixture] a duplicate fit row fails and names the row 0ms
+       ✓ G6 [fixture] the helper exports exist and FIT_PATH equals the pack fitContractPath 1ms
+     ✓ Format fixture cases (29)
+       ✓ F1 [fixture] a unit suffix fails and names the fit row, the column, and the raw cell 0ms
+       ✓ F2 [fixture] a decimal comma fails and names the fit row 0ms
+       ✓ F3 [fixture] the plus sign form fails and names the fit row 0ms
+       ✓ F3 [fixture] the leading dot form fails and names the fit row 0ms
+       ✓ F3 [fixture] the trailing dot form fails and names the fit row 0ms
+       ✓ F3 [fixture] the exponent form fails and names the fit row 0ms
+       ✓ F3 [fixture] the NaN form fails and names the fit row 0ms
+       ✓ F3 [fixture] the Infinity form fails and names the fit row 0ms
+       ✓ F3 [fixture] the hex form fails and names the fit row 0ms
+       ✓ F3 [fixture] the empty cell form fails and names the fit row 0ms
+       ✓ F3 [fixture] the en dash form fails and names the fit row 0ms
+       ✓ F3 [fixture] the Unicode minus form fails and names the fit row 0ms
+       ✓ F3 [fixture] the double dot form fails and names the fit row 0ms
+       ✓ F4 [fixture] a dash in a required cell fails and names the row and column 0ms
+       ✓ F4 [fixture] a dash in a does-not-apply cell passes 0ms
+       ✓ F4 [fixture] a number in a does-not-apply cell fails and names the cell 0ms
+       ✓ F5 [fixture] a negative head radius fails and names the fit row 0ms
+       ✓ F5 [fixture] a left-side x of 0 fails and names the fit row 1ms
+       ✓ F5 [fixture] a negative left-side x fails and names the fit row 0ms
+       ✓ F5 [fixture] a midline x of 0.1 fails and names the fit row 0ms
+       ✓ F6 [fixture] a data line with 3 cells fails and names the fit row 0ms
+       ✓ F7 [fixture] a base header with only three columns fails and names the table 0ms
+       ✓ F7 [fixture] a base header with swapped columns fails and names the table 0ms
+       ✓ F7 [fixture] a torso header with z in place of y fails and names the torso table 0ms
+       ✓ F7 [fixture] a missing separator line fails and names the table 0ms
+       ✓ F8 [fixture] the heading ### The base (1x) gives no proportion table 0ms
+       ✓ F8 [fixture] the heading ## The base (1X) gives no proportion table 0ms
+       ✓ F8 [fixture] the heading ## The base gives no proportion table 0ms
+       ✓ F8 [fixture] a missing ## Torso revolve heading fails and names it 0ms
+     ✓ Range fixture cases (36)
+       ✓ R1 [fixture] height 0.001 inside the low edge passes 0ms
+       ✓ R1 [fixture] height 0.001 inside the high edge passes 0ms
+       ✓ R1 [fixture] head radius 0.001 inside the low edge passes 0ms
+       ✓ R1 [fixture] head radius 0.001 inside the high edge passes 0ms
+       ✓ R1 [fixture] head count 0.001 inside the low edge passes 0ms
+       ✓ R1 [fixture] head count 0.001 inside the high edge passes 0ms
+       ✓ R1 [fixture] head shape 0.001 inside the low edge passes 0ms
+       ✓ R1 [fixture] head shape 0.001 inside the high edge passes 1ms
+       ✓ R1 [fixture] leg share 0.001 inside the low edge passes 0ms
+       ✓ R1 [fixture] leg share 0.001 inside the high edge passes 0ms
+       ✓ R2 [fixture] height 0.0001 below the low edge fails 0ms
+       ✓ R2 [fixture] height 0.0001 above the high edge fails 0ms
+       ✓ R2 [fixture] head radius 0.0001 below the low edge fails 0ms
+       ✓ R2 [fixture] head radius 0.0001 above the high edge fails 0ms
+       ✓ R2 [fixture] head count 0.0001 below the low edge fails 1ms
+       ✓ R2 [fixture] head count 0.0001 above the high edge fails 0ms
+       ✓ R2 [fixture] head shape x 0.0001 below the low edge fails 0ms
+       ✓ R2 [fixture] head shape z 0.0001 above the high edge fails 0ms
+       ✓ R2 [fixture] leg share 0.0001 below the low edge fails 0ms
+       ✓ R2 [fixture] leg share 0.0001 above the high edge fails 0ms
+       ✓ R3 [fixture] height at the low edge passes 0ms
+       ✓ R3 [fixture] height at the high edge passes 0ms
+       ✓ R3 [fixture] head radius at the low edge passes 0ms
+       ✓ R3 [fixture] head radius at the high edge passes 0ms
+       ✓ R3 [fixture] head count at the low edge (radius 0.168421052631579) passes 0ms
+       ✓ R3 [fixture] head count at the high edge (radius 0.152380952380952) passes 0ms
+       ✓ R3 [fixture] head shape x at the low edge passes 0ms
+       ✓ R3 [fixture] head shape z at the high edge passes 0ms
+       ✓ R3 [fixture] head shape radii 0.12, 0.16, 0.16 at both edges passes 0ms
+       ✓ R3 [fixture] leg share at the low edge passes 0ms
+       ✓ R3 [fixture] leg share at the high edge passes 0ms
+       ✓ R3 [fixture] the head shape radii 0.12, 0.16, 0.16 give exactly 0.75 and 1 0ms
+       ✓ R4 [fixture] height comes from crown: crown 1.7 with center and radii unchanged fails and names height 0ms
+       ✓ R5 [fixture] head count is 5.0 for crown 1.6 and radius 0.16 0ms
+       ✓ R5 [fixture] head count is 4.7059 and fails for crown 1.6 and radius 0.17 0ms
+       ✓ R6 [fixture] leg share comes from hip: a changed knee y does not change the leg share 0ms
+     ✓ Order and consistency fixture cases (19)
+       ✓ O1 [fixture] elbow y equal to shoulder y fails and names both rows 0ms
+       ✓ O1 [fixture] wrist y equal to elbow y fails and names both rows 0ms
+       ✓ O1 [fixture] grip y equal to wrist y fails and names both rows 0ms
+       ✓ O2 [fixture] knee y equal to hip y fails 0ms
+       ✓ O2 [fixture] ankle y of 0 fails 0ms
+       ✓ O3 [fixture] eyes y equal to the chin fails 0ms
+       ✓ O3 [fixture] eyes y equal to the crown fails 0ms
+       ✓ O3 [fixture] eyes y between the chin and the crown passes 0ms
+       ✓ O4 [fixture] a torso table with 4 rows fails and names the row count 0ms
+       ✓ O4 [fixture] an ascending torso y fails and names the row 0ms
+       ✓ O4 [fixture] an equal torso y fails and names the row 0ms
+       ✓ O4 [fixture] a first torso radius above 0 fails and names the row 0ms
+       ✓ O4 [fixture] a negative torso radius fails and names the row 0ms
+       ✓ O4 [fixture] a last torso radius above 0 fails and names the row 0ms
+       ✓ O5 [fixture] a foot toe behind the heel fails 0ms
+       ✓ O5 [fixture] a foot heel y below 0 fails 0ms
+       ✓ O5 [fixture] a foot heel y at the ankle y fails 0ms
+       ✓ O5 [fixture] a foot heel y above the ankle y fails 0ms
+       ✓ O6 [fixture] crown 1.62 with center 1.44 and radius 0.16 fails and names crown 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N1 [real] the real fit.md parses without an error
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:296:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N2 [real] the table holds the 17 required fit rows
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:301:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N3 [real] the required cells hold 48 numbers and 3 dashes, all finite
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:310:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N4 [real] the height (crown y) lies in 1.55 to 1.65
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:334:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N5 [real] the head radius lies in 0.15 to 0.17
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:341:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N6 [real] the head count lies in 4.75 to 5.25
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:348:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N7 [real] the head shape x and z lie in 0.75 to 1.0
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:355:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N8 [real] the leg share lies in 0.45 to 0.55
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:364:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N9 [real] shoulder, elbow, wrist, and grip y descend without a tie
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:371:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N10 [real] hip, knee, and ankle y descend without a tie and the ankle is above 0
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:379:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N11 [real] the eyes y lies above the chin and below the crown
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:387:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N12 [real] the torso table has 5 or more rows with zero ends and descending y
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:397:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N13 [real] the midline rows have x equal to 0 and the left rows have x above 0
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:411:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N14 [real] the crown y equals head center y plus head radii y within 1e-6
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:436:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  tests/riven-fit-table.test.ts > Phase 1 fit table contract > Real fit.md cases > N15 [real] the foot rows stay above the ground and below the ankle with toe ahead of heel
+Error: packs/riven-lands/fit.md: no proportion table: missing exact heading line "## The base (1x)"
+ ❯ readFitTable tests/helpers/riven-fit-table.ts:389:11
+    387|   } catch (error) {
+    388|     const message = error instanceof Error ? error.message : String(er…
+    389|     throw new Error(`${path}: ${message}`);
+       |           ^
+    390|   }
+    391| }
+ ❯ tests/riven-fit-table.test.ts:444:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 91 passed (106)
+   Start at  19:23:36
+   Duration  395ms (transform 52%, tests 29%, import 16%, worker 3%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/red-fit-table-ee4f266.json

@@ -16,7 +16,7 @@ Rules for every phase:
   Default pick (orchestrator, 2026-12-16): design C, four-view sheet try 1 (reference-designs/riven-base-mockups-20261216/c-sheet-try1.png), because its views are consistent, its clothes are plain, and its head is the largest of the three (closest to the 5-head brief). Next best: design B try 1. Owner: Daniel can reverse this pick or ask for a round 2 (prompt change: head about one fifth of the body height; about 8 images, inside the MiniMax Token Plan). A reversal after Task 2 re-opens Task 2.
   Proportion note: none of the three mockups is exactly 5 heads (the image model does not keep a head count); Task 2 writes the proportion table from the 1.6 m and 5-head brief of the roadmap, using the chosen mockup for style, not for measures.
   Gate: G1 is pending Daniel's decision. The default pick above is a working input and is not the decision. If Daniel changes the design, update the G2 cues, the `reference` of Phase 2 Task 1, and the affected G2 and G5 evidence together.
-- [ ] Task: Write the proportion table (head, torso, limb lengths, joint positions) into `packs/riven-lands/fit.md` before any build. Take the measures from the 1.6 m and 5-head brief. Take only the style from the chosen design (design C try 1; see the Task 1 default pick note).
+- [~] Task: Write the proportion table (head, torso, limb lengths, joint positions) into `packs/riven-lands/fit.md` before any build. Take the measures from the 1.6 m and 5-head brief. Take only the style from the chosen design (design C try 1; see the Task 1 default pick note).
   Files: create `tests/riven-fit-table.test.ts` and `tests/helpers/riven-fit-table.ts` (the parser). Change `packs/riven-lands/fit.md`.
   Format: the heading `## The base (1x)` holds a table with the columns `Measure`, `x`, `y`, and `z`. The values are plain numbers in meters. A cell that does not apply holds `-`.
   Rows: `head center`, `head radii` (x, y, and z hold the three radii), `crown` (y only), and `eyes` (x for each side, and y). Then `shoulder`, `elbow`, `wrist`, `grip`, `hip`, `knee`, and `ankle` (left side, x above 0). Then `foot heel`, `foot toe`, `bone hips`, `bone chest`, `bone head`, and `bone cloak`.
@@ -27,6 +27,13 @@ Rules for every phase:
   Edge cases: A missing row fails and names the row. A value outside a range fails and names the measure, the value, and the range. A `-` in a required cell fails. The stub text of the present `fit.md` fails with `no proportion table`.
   Edge cases (format): Rows in any order parse. A unit suffix (`0.16 m`) or a decimal comma fails and names the row. The edge cases run on inline fixture strings, and one case reads the real file.
   Gate: none. The design pick (gate G1) stays Daniel's.
+  Red evidence (measure-mid-red, baseline `ee4f266ca4041babe5863dfc0f55f39393f99d11`):
+  - Gate command: `HEAVY_MIN_AVAIL_MB=1500 bash ../advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-fit-table-ee4f266.json > measure/runs/riven_base_character_20261009/red-fit-table-ee4f266.log 2>&1; echo vitest_exit=$?"`. Result: `vitest_exit=1`.
+  - Red proof: `rows_total=106 rows_real=15 rows_real_failed=15 rows_real_wrong_reason=0 rows_fixture=91 rows_fixture_failed=0 rows_not_run=0 rows_untagged=0`. Every real row failed with `no proportion table`. Every fixture row passed.
+  - Typecheck before: `tsc_exit=2`, `tsc_errors=53` (`measure/runs/riven_base_character_20261009/tsc-before-ee4f266.log`). Typecheck after: `tsc_exit=2`, `tsc_errors=53`, `tsc_owned_errors=0`, `tsc_new_lines=0` (`tsc-after-ee4f266.log`).
+  - Helper interface: all C11 export names stayed (`FIT_PATH`, `parseFitTable`, `readFitTable`, `REQUIRED_ROWS`, `RANGES`, `measuresOf`, `rangeErrors`). `rangeErrors` returns range, order, consistency, torso, and foot rule failures. No strategy addition was dropped.
+  - Frozen Red file SHA-256: `tests/riven-fit-table.test.ts` `88f7dcbdd9a24c0db356ea66b988f91168fd8a4d4446efb6759439b8d6596d11`; `tests/helpers/riven-fit-table.ts` `768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb`.
+  - The task stays `[~]`. Green changes `packs/riven-lands/fit.md` only.
 
 ## Phase 2: Build the base
 
