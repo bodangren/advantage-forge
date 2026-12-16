@@ -74,7 +74,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 1: Tools and model choice
 
-- [x] Task 1: Model bake-off for the Science photographs.
+- [x] Task 1: Model bake-off for the Science photographs. (c94b7cc9)
   - The model was chosen by the orchestrator look at the contact sheets; independent vision check: see Task 13.
   - Build `scripts/book1-art-gen.mjs` with the model id as a parameter, an aspect ratio, references,
     a `costs.tsv`, and a cap.
@@ -128,7 +128,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 2: Lesson 1 art (due 2026-12-20)
 
-- [x] Task 2: Math P3 Lesson 1 art. 3 pictures: hero, library corner, two children playing.
+- [x] Task 2: Math P3 Lesson 1 art. 3 pictures: hero, library corner, two children playing. (340b7557)
   - Independent vision check: see Task 13.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
     `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers of
@@ -171,7 +171,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `math-p3-l1-play.png` 2197x1465, 6800718 B, sha256 540856ff453730205bcf2ee9548745d67068136642cd07771b569fabd29f4e59
     Status: finished; orchestrator look done; vision look pending.
 
-- [x] Task 3: Science P3 Lesson 1 art. 6 photographs.
+- [x] Task 3: Science P3 Lesson 1 art. 6 photographs. (a7cf97b0)
   - Independent vision check: see Task 13.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
     clause and hair and clothes named.
@@ -241,7 +241,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     Status: finished; orchestrator look done; vision look pending.
 
 - [x] Task 4: Zhongwen Book 1 Lesson 1 art: hero, 3 picture-sentence rows with the father, and the
-  icon sheet of 12 flat icons.
+  icon sheet of 12 flat icons. (ee5f57d8)
   - Independent vision check: see Task 13.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: fuchsia 400
     `#e879f9`, plum `#86198f`, shutter teal `#115e59`, cream `#fffbeb`. Use the Shophouse Lane
@@ -349,7 +349,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
       300 dpi (hero 2551x1630, rows 898x620, icon sheet 2197x1465); icons 512x512 PNG with alpha.
     - Status: finished; orchestrator look done; vision look pending.
 
-- [x] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures.
+- [x] Task 5: Math P4 Lesson 1 art: hero, town from a hill, the shared game picture. 3 pictures. (340b7557)
   - Independent vision check: see Task 13.
   - Style: picture book, soft pencil outlines, flat gouache, warm light. Palette: orange 400
     `#fb923c`, navy `#1e3a8a`, cream `#fff7ed`. Use the Tally Town character sheets and covers as
@@ -388,7 +388,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
     - `math-p4-l1-play.png` 2197x1465, 6800718 B, sha256 540856ff453730205bcf2ee9548745d67068136642cd07771b569fabd29f4e59
     Status: finished; orchestrator look done; vision look pending.
 
-- [x] Task 6: Science P4 Lesson 1 art. 6 photographs.
+- [x] Task 6: Science P4 Lesson 1 art. 6 photographs. (a7cf97b0)
   - Independent vision check: see Task 13.
   - Style: photorealistic photographs in daylight, Thai settings. People are Thai, with the skin
     clause and hair and clothes named.
@@ -532,7 +532,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 5: Independent vision check
 
-- [b] Task 13: Independent vision check of the Lesson 1 art of the five books — deferred:vision-route (ra-quota pick vision-review gave no route outside Claude, Muse and Nemotron on 2026-12-15; start when it gives a route). Owner: orchestrator. Method: a vision session on the picked route reads the files of each book folder in ~/Desktop/handoff/book1-redesign/art/<book>/ (contact sheets of at most 6) against the card rules, writes out/book1-art/<book>/look-1.json, and the check-table.md column 'independent vision check' is filled and rebuilt. Done-when: every file has a verdict and every fail is remade within the caps.
+- [~] Task 13: Independent vision check of the Lesson 1 art of the five books. Owner: orchestrator. Method: a vision session on the picked route reads the files of each book folder in ~/Desktop/handoff/book1-redesign/art/<book>/ (contact sheets of at most 6) against the card rules, writes out/book1-art/<book>/look-1.json, and the check-table.md column 'independent vision check' is filled and rebuilt. Done-when: every file has a verdict and every fail is remade within the caps.
 
 ## Open points
 
