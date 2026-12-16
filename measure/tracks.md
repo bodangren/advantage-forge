@@ -319,6 +319,16 @@ These tracks are not worked now. Their folders stay in `measure/tracks/`.
   *Link: [./tracks/game_village_guardian_20260928/](./tracks/game_village_guardian_20260928/)*
   *Status: shelved, not done (PM 2026-11-27); reopen by moving it back.*
 
+- [ ] **Track: Preset pin gap for Science P3 wrappers**
+  *Link: [./tracks/tests_preset_colour_pin_20261216/](./tracks/tests_preset_colour_pin_20261216/)*
+  *Light card: one phase, one task per result. `tests/preset-colour.test.ts` fails on the pin file: `science-p3-ben` and `science-p3-lily` are missing from `tests/fixtures/preset-pin.json` (from commit `9af37d95`). Owner: `workbooks_science_p3_l1_pictures_20261205` (reopened Science P3 pictures card).*
+  *Status: open. Task: add the two pins, or decide they stay unpinned, and make the test pass. The full suite has no other failing test.*
+
+- [ ] **Track: Typecheck errors of TD-35**
+  *Link: [./tracks/typecheck_td35_errors_20261216/](./tracks/typecheck_td35_errors_20261216/)*
+  *Light card: one phase, one task per result. `pnpm typecheck` exits 2 with 53 pre-existing errors in 15 files under `assets/` and `tests/` (TD-35, `measure/tech-debt.md`:25).*
+  *Status: open. Task: list the 15 files and the 53 errors in the card, group them by cause, and fix them, or record each as accepted.*
+
 ## Archived Tracks
 
 - [x] Plan deferred Forge capabilities: the scope decisions for LOD, realtime reduction, image projection, blend shapes, engine exporters, and IK, completed 2026-12-05. The plan at `docs/forge-capability-plan.md` (af6275c0) names the code today, the stale claims, the consumers, and one decision per capability. The reduction budget table and the IK README correction are the two build items. LOD and blend shapes wait for reopen triggers. Image projection and engine exporters are dropped. No production track was created. No final acceptance role ran (light lane).

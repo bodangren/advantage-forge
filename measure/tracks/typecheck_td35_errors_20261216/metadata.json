@@ -1,0 +1,18 @@
+{
+  "track_id": "typecheck_td35_errors_20261216",
+  "type": "chore",
+  "status": "new",
+  "created_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
+  "description": "List the 53 TD-35 typecheck errors in 15 files under assets/ and tests/, group them by cause, and fix them or record each as accepted",
+  "estimated_tasks": 1,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-16 from the failing typecheck gate. pnpm typecheck exits 2 with 53 pre-existing errors in 15 files under assets/ and tests/ (TD-35, measure/tech-debt.md:25). The card runs no spec review, no review role, no gate and no final acceptance role. Task status is open.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/typecheck_td35_errors_20261216/plan.md",
+    "measure/tech-debt.md"
+  ],
+  "dependencies": []
+}

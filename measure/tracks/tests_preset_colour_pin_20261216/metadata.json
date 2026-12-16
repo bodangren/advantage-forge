@@ -1,0 +1,22 @@
+{
+  "track_id": "tests_preset_colour_pin_20261216",
+  "type": "chore",
+  "status": "new",
+  "created_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
+  "description": "Fix the preset pin gap: science-p3-ben and science-p3-lily are missing from tests/fixtures/preset-pin.json after commit 9af37d95, so tests/preset-colour.test.ts fails",
+  "estimated_tasks": 1,
+  "actual_tasks": null,
+  "deviation_notes": "Light card opened 2026-12-16 from the failing full suite. The gap comes from commit 9af37d95, which adds the two Science P3 preset wrappers without their pin entries. The card is owned by workbooks_science_p3_l1_pictures_20261205, the reopened Science P3 pictures card. It runs no spec review, no review role, no gate and no final acceptance role. Task status is open.",
+  "workstream": "assets",
+  "retrospective": false,
+  "evidence": [
+    "measure/tracks/tests_preset_colour_pin_20261216/plan.md",
+    "tests/preset-colour.test.ts",
+    "tests/fixtures/preset-pin.json",
+    "measure/tracks/workbooks_science_p3_l1_pictures_20261205/plan.md"
+  ],
+  "dependencies": [
+    "workbooks_science_p3_l1_pictures_20261205"
+  ]
+}
