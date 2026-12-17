@@ -143,7 +143,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - Mutations MU16 to MU19 were not run here. The adversarial role runs them.
     - The full suite was not run. The orchestrator runs it at the phase gate (CO1).
 
-- [~] Task: Prepare the sentence translations for Daniel's separate review.
+- [x] Task: Prepare the sentence translations for Daniel's separate review. (840d8995)
   - Files: `scripts/thai-sentence-review-list.mjs`; `docs/thai-sentence-review-list.md`.
   - Red file `tests/apk3d/thai-sentence-review-list.test.ts`: case `the list holds every unreviewed sentence of the four demo packs`;
     case `each list entry copies the Thai text unchanged`;
@@ -168,7 +168,19 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     character (H6) and the list copies only demo pack Thai. RL6 compares the copy tree hash, the real demo
     tree hash, and `git status --short` before and after. The test file holds no Thai character and no
     `measure/` path (A9).
-  - Result: pending.
+  - Result: 840d8995b0123d22c2cbfe21529d0b508f6822f1. Green evidence (run 11795):
+    - Implementation commit: `840d8995` `feat(thai): add the sentence review list script and the generated list` (only `scripts/thai-sentence-review-list.mjs` and `docs/thai-sentence-review-list.md`).
+    - Targeted Red command before the change: exit 1; `Test Files 1 failed (1)`; `Tests 6 failed (6)`. The six rows RL1 to RL6 fail on `script missing: scripts/thai-sentence-review-list.mjs`.
+    - GREEN_TEST_COMMAND: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/thai-sentence-review-list.test.ts --maxWorkers=1"`; exit 0; `Test Files 1 passed (1)`; `Tests 6 passed (6)`.
+    - Neighbour files `tests/host/demo-stories.test.ts` and `tests/apk3d/contracts.test.ts`: exit 0; `Test Files 2 passed (2)`; `Tests 80 passed (80)`.
+    - The list holds 39 rows and the script prints `entries: 39`. The count comes from the packs (H5).
+    - The four packs give seven, eleven, twelve, and nine rows. The script copies each English text and each Thai text unchanged. It writes no new Thai text and holds no Thai character.
+    - CO3 (`node` script of section 12, base `d5157717` and base `5217c621`): `thai_files_checked: 13`; `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0 in both runs.
+    - Type check (`node node_modules/typescript/bin/tsc --noEmit`): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the key files against `strategy-tsc-baseline-078f60c.txt` is empty; no output line names a Thai path.
+    - Red test file unchanged: `git diff d8eee9cb HEAD -- tests/apk3d/thai-sentence-review-list.test.ts` is empty.
+    - `node measure/tools/generate.mjs --check` exits 0 (Measure facts are current, 4 files); `./measure/doctor.sh` reports no structural errors.
+    - The full suite was not run. The orchestrator runs it at the phase gate (CO1).
+    - Mutations MU20 to MU22 were not run here. The adversarial role runs them.
 
 - [b] Task: Record Daniel's sentence review. deferred:thai (Google Task id pending; the PM opens the gate from the list).
   - Files: the four demo `story.json` files; `demo/public/stories/index.json`; `docs/thai-review-record.md`.
