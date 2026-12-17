@@ -1,0 +1,53 @@
+MEASURE_AGENT_RESULT
+run_id: 11769
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: G5 Derive `reviewed` from entry states and the documented approval (session P3 G5a)
+status: pass
+baseline_sha: 717299c21538a7f780b5c452d46c2bbb9d2fdbb6
+phase_base_sha: 717299c21538a7f780b5c452d46c2bbb9d2fdbb6
+role_base_sha: 717299c21538a7f780b5c452d46c2bbb9d2fdbb6
+red_pre_commit_head: 717299c21538a7f780b5c452d46c2bbb9d2fdbb6
+resulting_head: ad2f2da5bd57186f8989dfd4d212c47f410e265a
+commits:
+- ad2f2da5bd57186f8989dfd4d212c47f410e265a (test(thai): red tests for the reviewed derivation from entry states and approval)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-717299c.log)
+files:
+- tests/apk3d/contracts.test.ts (owned test; new describe "story review derivation (G5a)" with 12 cases, rows DV1 to DV12; G1 describe untouched)
+- measure/tracks/game_thai_localization_20260928/plan.md (G5 first task stays [~]; Red evidence added; Result stays pending for Green)
+- measure/runs/game_thai_localization_20260928/mid-red-717299c.log (this log)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 1 failed (1); Tests 9 failed | 50 passed (59)
+- guards that pass at Red: DV1, DV10, DV11
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (comm -13 of the key files is empty), no error names a Thai path; baseline file strategy-tsc-baseline-078f60c.txt
+- full-suite baseline not rerun: recorded at measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log (one known failure, tests/preset-colour.test.ts)
+- H6 met: the new block holds no Thai character. H1 met: no Thai text and no production file changed. H7 met: the rows read files and build synthetic copies only. G5 task 2 and task 3 tests are not written in this round.
+exact_remaining_failures:
+- DV2 explicit unreviewed overrides the workbook default (expects false on the paragraph, word, and sentence unreviewed cases; flag absent gives true)
+- DV3 source.review approved false reads false (expects false; flag absent gives true)
+- DV4 incomplete approval evidence reads false from toStoryIndexEntry without throwing (expects false; flag absent gives true)
+- DV5 approved entries without a documented approval read false (expects false; flag absent gives true)
+- DV6 model entries with no review field stay unreviewed under a documented approval (flag absent case expects false; gives true)
+- DV7 partial approval reads false (expects false; flag absent gives true)
+- DV8 full approval reads true and a mixed approval reads true (case a, flag true, gives false)
+- DV9 approved model text keeps the generated origin and reads true (flag true gives reviewed false)
+- DV12 the nine derivation table rows give the stated parse and reviewed results (fails at row 3; expects false; gives true)
+- Each of the 9 fails on its own assertion. The current toStoryIndexEntry uses story.source.translationsGenerated !== true only. This is the expected Red state.
+design_notes:
+- DV9 includes the reviewed true assertion from the plan case name "approved model text keeps the generated origin and reads true"; it then checks every entry origin and the deep clone compare.
+- DV12 row 5 skips the parser (approved true alone throws in parseStoryInput) and calls toStoryIndexEntry on the object, expecting false without throwing.
+- Rows DV3 to DV9 build packs with the flag absent where needed, so the current flag-only derivation fails on the derivation assertion rather than on the flag.
+anti_patterns_used: A3 (no digit-only count; counts are labeled expectations), A4 (DV10 asserts a counted entry exists; DV12 asserts both true and false occur; DV4 asserts the 7 review variants were checked), A7 (no bare English word in a filter)
+plan_updates: G5 first task: marker set to [~]; Red evidence line added; Result stays pending (Green).
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none (no company-facing fact moved; no Thai text changed).
+handoff:
+- Next role: Green. Change only toStoryIndexEntry in src/apk3d/contracts/story-input.ts. Derive reviewed from entry states and the documented approval as spec.md defines. Filter rule 6 first (an entry with no translation or with origin missing is not counted). Apply rules 1 to 5 in order: review unreviewed gives unreviewed; review approved gives approved but needs a documented approval; no review and origin workbook gives approved; no review and origin model gives unreviewed; no review and no origin gives unreviewed when translationsGenerated is true and approved otherwise. Return false when source.review.approved is false, when any counted entry is unreviewed, when any entry is approved by review 'approved' with no documented approval, or when source.review has approved true with incomplete evidence (missing or empty reviewer, date, or recordPath; default D2). Never throw from toStoryIndexEntry (default D1 and D2). Keep origin on every entry and do not change the argument. Do not change the G1 schema fields.
+- GREEN_TEST_COMMAND: the Red command plus tests/apk3d/imports.test.ts tests/games/monster-encounters/content.test.ts tests/host/demo-stories.test.ts (test-strategy.md section 4). Expect exit 0. Keep the Red test file unchanged.
+- G5 task 2 (demo migration) and task 3 (sentence review list) are separate rounds and their tests are not written yet.
+- The task stays [~]. The orchestrator updates the board when the gate closes.
+- No question for the orchestrator. The strategy defaults were used unchanged.
+END_MEASURE_AGENT_RESULT
