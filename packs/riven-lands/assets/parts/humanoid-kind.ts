@@ -1,13 +1,15 @@
 import { humanoidAsset } from '../../../../assets/parts/humanoid-kind.js';
-import type { HumanoidKind, HumanoidProportions, HumanoidShape } from '../../../../assets/parts/humanoid-kind.js';
+import type { ArmJoints, HumanoidKind, HumanoidProportions, HumanoidShape } from '../../../../assets/parts/humanoid-kind.js';
 import { profile, sdf } from '../../../../src/index.js';
 import type { AssetDefinition, Sdf } from '../../../../src/index.js';
 
 /**
  * The Riven Lands humanoid kind: the shared humanoid factory with the 1.6 m, 5-head adult
  * proportions of `packs/riven-lands/fit.md`. The skeleton, clip names, loop flags, and socket bones
- * stay those of the Chibi Quest kind. The wrapper repaints the face as an adult face and adds a
- * Riven-sized hair body, because the shared face and hair sizes are written for the chibi head.
+ * stay those of the Chibi Quest kind. The wrapper carves the jaw for a short visible neck, repaints
+ * the face as an adult face, builds the tunic in the cloth slot colour with a crisp belt, and adds
+ * a Riven-sized hair body, because the shared face, trim, and hair sizes are written for the chibi
+ * head.
  */
 
 type V3 = readonly [number, number, number];
@@ -20,17 +22,19 @@ export const RIVEN: HumanoidProportions = {
   head: [0.13, 0.16, 0.15],
   eye: [0.055, 1.43],
   face: {
-    cheekAt: [0.085, 1.39, 0.05],
-    cheekR: 0.06,
-    chinSize: [0.06, 0.035, 0.055],
-    chinAt: [0, 1.3, 0.045],
+    // High, flat cheekbones: a small sphere at y 1.42 that only widens the sides (no puffy lobe).
+    cheekAt: [0.097, 1.42, 0.03],
+    cheekR: 0.042,
+    chinSize: [0.05, 0.03, 0.05],
+    chinAt: [0, 1.325, 0.035],
     noseY: 1.39,
     earAt: [0.122, 1.4, -0.01],
     browY: 1.49,
     smileY: 1.345,
-    blushY: 1.39,
+    blushY: 1.42,
   },
-  neck: { y0: 1.19, y1: 1.31, r: 0.04 },
+  // A slim neck whose capsule enters the head; the jaw carve in paintSkin exposes it.
+  neck: { y0: 1.19, y1: 1.32, r: 0.034 },
   bones: {
     hips: [0, 0.8, 0],
     spine: [0, 0.96, 0],
@@ -47,7 +51,7 @@ export const RIVEN: HumanoidProportions = {
   knee: [0.088, 0.43, 0.01],
   ankle: [0.09, 0.08, 0],
   split: 0.03,
-  limb: { upper: [0.034, 0.028], fore: [0.028, 0.024], thigh: 0.05, shin: 0.04 },
+  limb: { upper: [0.034, 0.028], fore: [0.028, 0.024], thigh: 0.026, shin: 0.03 },
   fist: {
     palmSize: [0.042, 0.05, 0.048],
     palmAt: [0.205, 0.725, 0.035],
@@ -82,16 +86,20 @@ export const RIVEN: HumanoidProportions = {
     sleeveStart: [0.155, 1.255, 0],
     sleeveEnd: [0.17, 1.13, 0.008],
     sleeveR: [0.046, 0.04],
-    collarY: 1.255,
-    hemY: 0.735,
+    // The custom tunic in extra() paints no collar or hem trim; keep the values at the torso top
+    // and hem so the kind table stays truthful.
+    collarY: 1.275,
+    hemY: 0.715,
     belt: [0.94, 0.99],
   },
+  // A low, narrow waist: the trousers stay inside the pinned tunic hem (torso radius 0.13 at y 0.76)
+  // so no trouser hump shows above the hem.
   pants: {
-    thighR: 0.068,
-    shinR: [0.055, 0.045],
+    thighR: 0.035,
+    shinR: [0.042, 0.036],
     cuff: [0.09, 0.1, 0.005],
-    hipsSize: [0.118, 0.085, 0.092],
-    hipsY: 0.79,
+    hipsSize: [0.08, 0.042, 0.066],
+    hipsY: 0.732,
   },
   shoe: {
     cylinder: [0.05, 0.07, 0.018],
@@ -121,7 +129,19 @@ const FACE = {
   pupil: '#14100e',
 };
 
-/** Repaint the face as an adult face: smaller eyes and brows, a closed mouth, no big blush. */
+/**
+ * Cut the underside of the head to a jaw line (about y 1.303) outside the neck column. The pinned
+ * head ellipsoid reaches y 1.28 and the pinned torso top reaches y 1.275, so without this cut the
+ * chin rests on the collar and no neck shows. The cut keeps the neck capsule and leaves a clean
+ * taper from the cheekbones to the chin.
+ */
+function carveJaw(skin: Sdf): Sdf {
+  const neck = sdf.capsule([0, RIVEN.neck.y0, -0.01], [0, RIVEN.neck.y1 + 0.02, -0.01], RIVEN.neck.r + 0.006);
+  const jaw = sdf.ellipsoid([0.16, 0.05, 0.13]).at(0, 1.253, 0.03);
+  return skin.smoothSubtract(0.008, sdf.subtract(jaw, neck));
+}
+
+/** Repaint the face as an adult face: smaller eyes and brows, a visible smile, no big blush. */
 function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
   const [eyeX, eyeY] = h.joints.EYE;
   const at = (s: Sdf, x: number, y: number): Sdf => h.onFace(s, x, y);
@@ -140,7 +160,8 @@ function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
   );
   const lid = pair(sdf.extrude(profile.arc(0.028, 0.005, 30, 150), 0.3).at(eyeX, eyeY - 0.004, 0.1));
   const brows = pair(sdf.extrude(profile.arc(0.04, 0.0065, 48, 132), 0.3).at(0.06, 1.435, 0.1));
-  const mouth = sdf.extrude(profile.arc(0.03, 0.005, 240, 300), 0.3).at(0, 1.38, 0.1);
+  // A wide, shallow smile: 5 cm across at the face scale, with a crisp painted edge.
+  const mouth = sdf.extrude(profile.arc(0.05, 0.009, 240, 300), 0.3).at(0, RIVEN.face.smileY + 0.05, 0.1);
   return skin
     .paintWhere(erase, h.tint.skin!, 0.002)
     .paintWhere(eyeWhite, FACE.white)
@@ -151,27 +172,65 @@ function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
     .paintWhere(lid, FACE.lid)
     .paintWhere(shine, '#ffffff')
     .paintWhere(brows, h.tint.brow!, 0.001)
-    .paintWhere(mouth, h.tint.mouth!, 0.001);
+    .paintWhere(mouth, h.tint.mouth!);
+}
+
+// ----------------------------------------------------------------------------- Riven tunic
+
+/** The muted belt colour fixed on the tunic (low saturation, earth brown). */
+const BELT = '#685846';
+
+/**
+ * The Riven tunic: the pinned torso revolve, short sleeves, and a painted belt band. The shared
+ * undershirt paints a fixed saturated blue trim at the collar and hem and a soft belt edge; on the
+ * taller figure that trim covers the sleeve caps and the under-hem surface, and the soft belt paint
+ * smears after triangle reduction. This body keeps the cloth slot colour on every surface and
+ * paints the belt with a crisp edge (soft 0), so the paint seams split cleanly at the belt lines.
+ */
+function rivenTunic(h: HumanoidShape): Sdf {
+  const s = RIVEN.shirt;
+  const sleeveEnd = (j: ArmJoints): V3 =>
+    j.ELBOW === RIVEN.elbow ? s.sleeveEnd : [j.ELBOW[0] - 0.008, j.ELBOW[1] + 0.016, j.ELBOW[2] - 0.002];
+  const sleeves = h.perArm((j) => sdf.cone(s.sleeveStart, sleeveEnd(j), ...s.sleeveR).bone('upperarm.L'));
+  const body = sdf.smoothUnion(0.012, h.weighted(h.torso), sleeves);
+  const [belt0, belt1] = s.belt;
+  return body.paintWhere(h.band(belt0, belt1), BELT);
 }
 
 // ----------------------------------------------------------------------------- Riven hair
 
-/** The Riven hair body: a cap that hugs the skull, a nape mass, and two braids. */
+/**
+ * The Riven hair body: a slim cap that hugs the skull, a small tie at the nape, a braid down the
+ * back, and two slim locks framing the face (design C try 1). The cap bulge behind the head is
+ * kept to about 1 cm beyond the skull.
+ */
 function rivenHair(): Sdf {
-  const faceMask = sdf.ellipsoid([0.13, 0.135, 0.135]).at(0, 1.39, 0.1);
-  const cap = sdf.ellipsoid([0.142, 0.17, 0.16]).at(0, 1.446, -0.008).smoothSubtract(0.02, faceMask);
-  const back = sdf.ellipsoid([0.1, 0.14, 0.07]).at(0, 1.33, -0.105);
-  const braid = sdf.chain(
+  const faceMask = sdf.ellipsoid([0.128, 0.135, 0.135]).at(0, 1.392, 0.1);
+  const cap = sdf.ellipsoid([0.139, 0.168, 0.158]).at(0, 1.444, -0.004).smoothSubtract(0.018, faceMask);
+  const knot = sdf.ellipsoid([0.038, 0.03, 0.03]).at(0, 1.34, -0.132);
+  const backBraid = sdf.chain(
     [
-      [0.115, 1.36, 0.035, 0.024],
-      [0.122, 1.29, 0.05, 0.022],
-      [0.12, 1.21, 0.06, 0.018],
-      [0.114, 1.13, 0.062, 0.013],
-      [0.108, 1.07, 0.056, 0.007],
+      [0, 1.33, -0.13, 0.024],
+      [0.012, 1.27, -0.142, 0.023],
+      [-0.01, 1.21, -0.136, 0.02],
+      [0.01, 1.155, -0.126, 0.017],
+      [-0.006, 1.105, -0.12, 0.013],
+      [0.003, 1.06, -0.116, 0.009],
+      [0, 1.03, -0.114, 0.005],
     ],
-    0.012,
+    0.01,
   );
-  return sdf.smoothUnion(0.015, cap, back, pair(braid));
+  const lock = sdf.chain(
+    [
+      [0.106, 1.375, 0.045, 0.02],
+      [0.116, 1.31, 0.052, 0.019],
+      [0.115, 1.24, 0.058, 0.016],
+      [0.11, 1.16, 0.06, 0.012],
+      [0.105, 1.1, 0.057, 0.007],
+    ],
+    0.01,
+  );
+  return sdf.smoothUnion(0.012, cap, knot, backBraid, pair(lock));
 }
 
 /** The Riven humanoid kind: every Chibi Quest kind option, on the Riven proportions and face. */
@@ -179,15 +238,22 @@ export function rivenHumanoid(kind: HumanoidKind): AssetDefinition {
   const paintSkin = kind.paintSkin;
   const extra = kind.extra;
   const withHair = kind.hair !== false;
+  const withShirt = kind.undershirt !== false;
   return humanoidAsset({
     ...kind,
     hair: false,
+    undershirt: false,
     proportions: RIVEN,
     paintSkin(skin, h) {
-      const repainted = rivenFace(skin, h);
+      const repainted = rivenFace(carveJaw(skin), h);
       return paintSkin ? paintSkin(repainted, h) : repainted;
     },
     extra(k, h) {
+      if (withShirt)
+        k.body('undershirt', rivenTunic(h), {
+          color: k.tint('cloth'),
+          roughness: 0.85,
+        });
       if (withHair)
         k.body('hair', rivenHair(), {
           color: k.tint('hair'),
