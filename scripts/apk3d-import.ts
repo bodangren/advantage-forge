@@ -295,25 +295,29 @@ export function buildStory(id: string, file: string, wb: Workbook, imageCount: n
     );
   }
 
-  // Paragraphs and their translations ("Paragraph N" labels, else by position).
+  // Paragraphs and their translations ("Paragraph N" labels, else by position). Each translation
+  // names its source: `workbook`, or `missing` when the paragraph has none.
   const translations = new Map<number, string>();
   (wb.translation_paragraphs ?? []).forEach((t, i) => {
     const n = Number(/(\d+)/.exec(t.label ?? '')?.[1] ?? i + 1);
     translations.set(n - 1, t.text.trim());
   });
-  const paragraphs: StoryParagraph[] = paragraphTexts.map((text, i) => {
+  const paragraphs: StoryParagraph[] = paragraphTexts.map((text, i): StoryParagraph => {
     const translation = translations.get(i);
-    return translation ? { text, translation } : { text };
+    return translation ? { text, translation, origin: 'workbook' } : { text, origin: 'missing' };
   });
 
-  // Vocabulary: the term in its story case, with a meaning from the workbook or the gloss table.
+  // Vocabulary: the term in its story case, with a meaning from the workbook (origin `workbook`)
+  // or the gloss table (origin `model`, which marks the pack as generated).
   let translationsGenerated = false;
   const vocabulary: StoryVocabulary[] = wb.vocabulary.map((v) => {
     const term = storyCase(v.word.trim(), story);
     let translation = v.thai_definition?.trim();
+    let origin: 'workbook' | 'model' = 'workbook';
     if (!translation) {
       translation = THAI_GLOSSES[id]?.[v.word.trim().toLowerCase()];
       if (!translation) throw new Error(`${id}: no Thai meaning for "${v.word}" (add one to THAI_GLOSSES)`);
+      origin = 'model';
       translationsGenerated = true;
     }
     const phonetic = v.phonetic?.trim();
@@ -323,6 +327,7 @@ export function buildStory(id: string, file: string, wb: Workbook, imageCount: n
       translation,
       definition: v.definition.trim(),
       ...(phonetic ? { phonetic } : {}),
+      origin,
     };
   });
 
