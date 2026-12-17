@@ -348,7 +348,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G4: Migrate the practice pack and mark practice translations unreviewed
 
-- [~] Task: Mark the hardcoded practice sentence translations and migrate the stored practice pack.
+- [x] Task: Mark the hardcoded practice sentence translations and migrate the stored practice pack. (b0612e4323ebd714e9e6976f2359741eaf6382ee)
   - Files: `scripts/apk3d-import.ts` (`withPractice`);
     `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json`; `tests/fixtures/stories/index.json`;
     `tests/apk3d/contracts.test.ts` (lines 123-131 and 218-240);
@@ -391,7 +391,19 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     the file holds no Thai character (H6) and names no Measure path (A9). It never runs `main()`
     and never writes a pack (H7). Dirty files belong to the Riven track and other work and stay
     untouched. The task stays `[~]` for Green.
-  - Result: pending.
+  - Result: b0612e4323ebd714e9e6976f2359741eaf6382ee. Green evidence (run 11828):
+    - Green command (`GREEN_TEST_COMMAND`, heavy runner): exit 0; `Test Files 3 passed (3)`; `Tests 91 passed (91)`. Rows PP1 to PP6 pass (6 failed at Red).
+    - Changed files: `scripts/apk3d-import.ts`, `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json`, `tests/fixtures/stories/index.json`. No test, no `src/` file, no `THAI_GLOSSES` entry, and no other pack changed.
+    - Importer: `withPractice` is exported (seam S1). It marks each practice sentence `origin: model` and `review: unreviewed`. It also sets `source.translationsGenerated: true` on the result, so a rerun of the import writes the same flag that the stored pack holds. The earlier `source` keys keep their order.
+    - Stored pack: the three practice sentences carry `origin: model` and `review: unreviewed`; `source.translationsGenerated` is `true`. The edit used a parse and write script with the file indentation and a trailing newline.
+    - Index: the practice row came from `toStoryIndexEntry(parseStoryInput(pack))` and reads `reviewed: false`. The other rows are byte-equal.
+    - Word-level diff (`git diff --word-diff=plain`): only the sentence markers, the `translationsGenerated` flag, the index `reviewed` value, and the JSON commas that those additions require changed.
+    - CO3 Thai check against the phase base `d5bdbefb`: `thai_files_checked: 13`; `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0.
+    - Type check, whole repository (`node node_modules/typescript/bin/tsc --noEmit`, heavy runner): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` against `strategy-tsc-baseline-078f60c.txt` is empty; no error names `scripts/apk3d-import.ts`. `scripts` is outside the root `include`, so `scripts/apk3d-import.ts` was also checked alone with a scratch tsconfig: exit 0, no diagnostic.
+    - Red test files unchanged: `git diff c017616b HEAD -- tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts` is empty.
+    - `node measure/tools/generate.mjs --check`: exit 0. `./measure/doctor.sh`: exit 0.
+    - Full suite: not run here. The orchestrator runs it at the phase gate (CO1).
+    - Mutations were not run by Green. The adversarial role runs them.
 
 ### G6: Show the unreviewed warning in the demo
 
