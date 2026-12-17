@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2
+task: Task 3 rework (G3 round 1 fail: skin through the tunic in cheer and a tiny fleck in run; task stays [~])
+phase_base_sha: 7bd0ce25f41885c5e7b7b87c096c6e1b0467b8e9
+role_base_sha: ddddb08bda929f2209a18cdaf9a2042d6a4bbbc3
+red_commit: dffd2165c835bf05913d3c83118b0351db506711
+red_route: deepseek/deepseek-flash#high (Red run 11832; all 32 rows of tests/riven-clips.test.ts pass as guards)
+builder_route: deepseek/deepseek-flash#high (this rework, run 11846)
+builder_family: deepseek
+run_id: 11846
+commits: implementation 86f198a59c48982fe0efd9c05256e11497169692 ("fix(riven): tie the tunic weights to the skin surface"); plan-evidence commit "docs(measure): record the Riven Phase 2 Task 3 G3 round 1 rework evidence (track_id: riven_base_character_20261009)" (its SHA is the HEAD commit that holds this log; a commit cannot hold its own SHA).
+tests_run:
+  - Gate (exit 0, "Test Files  5 passed (5)", "Tests  260 passed (260)"): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-clips.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1".
+  - Check (exit 0, output "ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)"): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge check avatar-base --pack riven-lands". Run without --fast, as the plan command states.
+  - Render (exit 0, no warning line, 25,133 triangles, 0.494 x 1.612 x 0.329 m, built in 2074 ms): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge render avatar-base --pack riven-lands --fast". Output render.png keeps the G2-pass four views and silhouette.
+  - Animate (exit 0 each, through the same heavy-run guard, all with --fast): idle, walk, run, attack, hit, rest, cheer, cast. Command form: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge animate avatar-base --pack riven-lands --fast --clip <name>". All 8 were rebuilt from the implementation commit 1 source.
+  - Strip and GIF files (bytes), under out/riven-lands/avatar-base/anim/:
+    - idle.png 355688; idle.gif 649176
+    - walk.png 489274; walk.gif 240548
+    - run.png 505257; run.gif 141864
+    - attack.png 437637; attack.gif 188454
+    - hit.png 434061; hit.gif 107709
+    - rest.png 301265; rest.gif 895119
+    - cheer.png 463096; cheer.gif 206761
+    - cast.png 339167; cast.gif 228028
+  - In-process pose probe (tsx through the heavy-run guard): skin torso triangle centroids outside the tunic mesh at 17 phases per clip are 0 in cheer, run, idle, walk, hit, rest, and cast (before the change: cheer reached 11.4 mm, run 3.2 mm, attack 9.0 mm). The attack clip reports skin torso centroids in front of a tunic facet at t 0.39 to 0.44 only where the crossing right arm covers them; all 14 GIF frames and all strips show no skin.
+  - Vision read: all 8 strip PNGs read. Cheer shows no skin through the tunic in any frame (both views); the above-belt fleck and the run t 0.42 hem fleck are gone. No new overlap and no sinking foot seen. GIF frames of attack were read as a contact sheet.
+  - Typecheck (exit 2 expected): `node_modules/.bin/tsc --noEmit > measure/runs/riven_base_character_20261009/tsc-after-green-rework-g3-f486bad.log 2>&1` through the heavy-run guard. Counts: 53 errors, identical error lines to tsc-before-ee4f266.log, 0 in packs/riven-lands.
+  - generate: node measure/tools/generate.mjs --check printed "Measure facts are current (4 files)." (exit 0).
+  - doctor: bash measure/doctor.sh exit 0 ("Measure doctor found no structural errors.").
+files:
+  - packs/riven-lands/assets/parts/humanoid-kind.ts (implementation commit 86f198a5)
+  - measure/tracks/riven_base_character_20261009/plan.md (Green rework evidence block added under the Task 3 Red/Green evidence; task stays [~])
+  - measure/runs/riven_base_character_20261009/jr-green-rework-g3-f486bad.log (this log)
+  - measure/runs/riven_base_character_20261009/tsc-after-green-rework-g3-f486bad.log
+frozen_red_files: tests/riven-clips.test.ts, tests/riven-skeleton.test.ts, tests/riven-proportions.test.ts, and tests/helpers/riven-fit-table.ts are unchanged. git diff 5608fbe0 HEAD -- tests/riven-skeleton.test.ts tests/riven-proportions.test.ts is empty (0 bytes); git diff dffd2165 HEAD -- tests/riven-clips.test.ts is empty (0 bytes). No test, fit.md, assets/**, src/, or RIVEN pinned field changed.
+implementation_change: rivenHumanoid captures the built skin shape in paintSkin. rivenTunic passes the skin body's bone tags through skinSurfaceTags, which projects each tunic vertex to the nearest skin surface point. Each tunic vertex therefore shares the weights of the skin point beneath it. Cause measured: the skin torso picked up leg weights 0.02 to 0.16 and hand weights 0.01 to 0.02 from the shared skin body tags; the tunic did not, so the skin moved relative to the cloth. The tunic SDF, geometry, silhouette, colours, belt, and hem do not change.
+plan_updates:
+  - Task 3 stays [~] (gate G3 round 2 open; gate G2 round 3 open for the hem-line ask).
+  - One Green rework evidence block added under the Task 3 Red/Green evidence: cause, change, gate result (260 passed), check result, render result, 8 strip and GIF paths with byte sizes, pose probe counts, tsc compare, Red file checks, generate and doctor results.
+  - No task flipped to [x] or [b]. No deferred:<owner> item.
+new_files: measure/runs/riven_base_character_20261009/jr-green-rework-g3-f486bad.log; measure/runs/riven_base_character_20261009/tsc-after-green-rework-g3-f486bad.log. No production or test file added. No generated measure/generated file changed (facts current).
+known_failures:
+  - tests/preset-colour.test.ts baseline foreign row (card tests_preset_colour_pin_20261216, not caused by this task). Not rerun here.
+  - tsc 53 errors (TD-35 baseline, none in owned files), identical lines to tsc-before-ee4f266.log.
+  - Attack clip pose probe: skin torso centroids sit in front of a tunic facet at t 0.39 to 0.44 under the crossing right arm; no strip or GIF frame shows skin. Watch at G3 round 2.
+facts_changed: none (no price, date, status, number, or name of a company-facing fact moved).
+handoff:
+  - Gate G3 round 2: the orchestrator reruns the vision review of the 8 regenerated strips and GIFs against spec.md. The cheer skin-through-tunic defect and the run fleck are fixed. The tunic silhouette is unchanged; the orchestrator may still run gate G2 round 3 for the hem-line ask.
+  - HEAD before the implementation commit carried Thai commits c67a99cd, 59ef1470, 4a915d86; they were not touched. Unrelated working tree changes (scripts/cover-*.mjs and untracked bench/, measure/runs/, and other files) were not staged or touched.
+  - No question for the orchestrator.
+final_green_head: the commit that holds this log (see git log -1 -- measure/runs/riven_base_character_20261009/jr-green-rework-g3-f486bad.log)
+run_id: 11846
+END_MEASURE_AGENT_RESULT

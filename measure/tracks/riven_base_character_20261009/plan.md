@@ -153,6 +153,28 @@ Rules for every phase:
     - cast: forearm crosses the chest at t 0.51 to 0.77; in front, not inside. Watch at G3.
   - Source change: none. No file under `packs/riven-lands/**`, `assets/**`, or `src/**` changed. No commit by Green for this task. The G2 picture stays valid.
   - Gate G3: open. The vision reviewer reads each strip and GIF with the contact pairs of `spec.md`. The task stays `[~]`.
+  Green rework evidence round 2 (measure-jr-green, `phase_base_sha` `7bd0ce25f41885c5e7b7b87c096c6e1b0467b8e9`, `role_base_sha` `ddddb08bda929f2209a18cdaf9a2042d6a4bbbc3`, run_id 11846, builder route `deepseek/deepseek-flash#high`, builder family `deepseek`):
+  - Trigger: gate G3 round 1 returned fail (`measure/runs/riven_base_character_20261009/g3-round1-f486bad.json`, commit `ddddb08b`). The single defect is a skin-coloured triangle through the tunic front near the hem in every cheer frame, a smaller fleck above the belt in cheer, and a tiny fleck at the hem in run t 0.42. All 40 contact-pair keys and all 8 `reads_as_name` keys pass.
+  - Cause (measured, not verified by the judge): the skin `torso.round(-0.008)` keeps the same band tags as the tunic, but the skin body also carries the arm, leg, hand, and neck tags. The lower torso skin picks up leg weights `0.02` to `0.16` and hand weights `0.01` to `0.02`. The tunic did not. The skin moved relative to the cloth in cheer and run.
+  - Implementation commit `86f198a59c48982fe0efd9c05256e11497169692` changes `packs/riven-lands/assets/parts/humanoid-kind.ts` only. `rivenHumanoid` captures the built skin shape in `paintSkin`. `rivenTunic` gives the tunic the skin body's bone tags, projected to the nearest skin surface point (`skinSurfaceTags`). Each tunic vertex then shares the weights of the skin surface beneath it. The tunic SDF, geometry, silhouette, colours, belt, and hem do not change. No source outside the pack kind changed.
+  - Geometry check: the built base stays at 25,133 triangles (skin 10,217; undershirt 3,798). In-process pose probe at 17 phases per clip: skin torso triangle centroids outside the tunic mesh are 0 in cheer, run, idle, walk, hit, rest, and cast. The attack clip reports skin torso centroids in front of a tunic facet at t 0.39 to 0.44 only where the crossing right arm covers them; all 14 GIF frames and all strips show no skin.
+  - Gate command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-clips.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1"`. Result: `vitest_exit=0`, `Test Files  5 passed (5)`, `Tests  260 passed (260)`.
+  - Check: `./forge check avatar-base --pack riven-lands` exits 0 and prints `ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)`.
+  - Render: `./forge render avatar-base --pack riven-lands --fast` exits 0 with 25,133 triangles and 0.494 x 1.612 x 0.329 m. It prints no `warning:` line. `render.png` keeps the G2-pass four views and silhouette.
+  - Strips (`./forge animate avatar-base --pack riven-lands --fast --clip <name>`, each exit 0, each built from the commit 1 source). Paths under `out/riven-lands/avatar-base/anim/`, sizes in bytes:
+    - idle: `idle.png` 355688; `idle.gif` 649176
+    - walk: `walk.png` 489274; `walk.gif` 240548
+    - run: `run.png` 505257; `run.gif` 141864
+    - attack: `attack.png` 437637; `attack.gif` 188454
+    - hit: `hit.png` 434061; `hit.gif` 107709
+    - rest: `rest.png` 301265; `rest.gif` 895119
+    - cheer: `cheer.png` 463096; `cheer.gif` 206761
+    - cast: `cast.png` 339167; `cast.gif` 228028
+  - Vision read of the 8 strips: no skin shows through the tunic in cheer (all frames, both views). The run fleck is gone. Cheer, run, idle, walk, attack, hit, rest, and cast keep the earlier contact-pair results; no new overlap or sinking foot seen.
+  - Typecheck after: `tsc_exit=2`, `tsc_errors=53`, identical error lines to `tsc-before-ee4f266.log`, no diagnostic in `packs/riven-lands` (`tsc-after-green-rework-g3-f486bad.log`).
+  - Red files are unchanged: `git diff 5608fbe0 HEAD -- tests/riven-skeleton.test.ts tests/riven-proportions.test.ts` and `git diff dffd2165 HEAD -- tests/riven-clips.test.ts` are empty. `test(riven)` Red commit `dffd2165c835bf05913d3c83118b0351db506711` lies inside `phase_base_sha..HEAD` (`7bd0ce25..86f198a5`). No test, `fit.md`, `assets/**`, or `src/**` file changed.
+  - `node measure/tools/generate.mjs --check` prints `Measure facts are current (4 files)`. `bash measure/doctor.sh` exits 0 (`Measure doctor found no structural errors.`).
+  - The task stays `[~]`. Gate G3 round 2 is open, and the hem-line ask needs gate G2 round 3. No task flipped to `[x]` or `[b]`. New files: `measure/runs/riven_base_character_20261009/jr-green-rework-g3-f486bad.log` and `tsc-after-green-rework-g3-f486bad.log`.
 - [ ] Task: Add the color slots and the muted presets. Add `--pack` to `scripts/preset-colour-check.mjs`. Build textured once with `./forge all avatar-base --pack riven-lands`. Check the tint mask and the presets in the GLB.
   Files: create `tests/riven-variants.test.ts`. Change `packs/riven-lands/assets/parts/humanoid-kind.ts`, `packs/riven-lands/assets/avatar-base.ts`, `tests/preset-colour.test.ts`, `scripts/preset-colour-check.mjs`, and the Tools table of `docs/pack-layout.md` (the script moves from out of scope to in scope).
   Scope: Task 1 supplies the four default options. This task adds the remaining options, the presets, and the textured checks.
