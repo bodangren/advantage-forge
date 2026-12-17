@@ -570,7 +570,7 @@ describe('model assets', () => {
 });
 
 // ---------------------------------------------------------------- G1: origin, review, source.review
-// Rows SC1 to SC10 of measure/tracks/game_thai_localization_20260928/test-strategy.md section 6.
+// Rows SC1 to SC10 of section 6 of the Thai localization test strategy.
 // No Thai literal: translations are ASCII placeholders (hard rule H6).
 
 type Pack = Record<string, any>;
@@ -623,22 +623,34 @@ const expectParses = (pack: unknown, why: string): Pack => {
 
 describe('story review markers (G1)', () => {
   it('strict schemas accept origin and review on paragraphs, vocabulary, and sentences', () => {
+    // Origin `missing` names an entry with no translation, so it applies to the two kinds whose
+    // translation is optional and carries no translation (rows OM1 to OM3 pin the pair).
+    const kindsOf = (origin: string): readonly (typeof ENTRY_KINDS)[number][] =>
+      origin === 'missing' ? ['paragraphs', 'sentences'] : ENTRY_KINDS;
+    const markedInput = (patch: Pack, origin: string): Pack => {
+      const input = withMarkers(patch, kindsOf(origin));
+      if (origin === 'missing') for (const kind of kindsOf(origin)) delete input[kind][0].translation;
+      return input;
+    };
     let checked = 0;
+    let expected = 0;
     for (const origin of ORIGINS) {
       for (const review of REVIEWS) {
-        const input = withMarkers({ origin, review });
+        const input = markedInput({ origin, review }, origin);
         const parsed = expectParses(input, `origin ${origin}, review ${review}`);
-        for (const kind of ENTRY_KINDS) {
+        for (const kind of kindsOf(origin)) {
           expect(parsed[kind][0].origin, `${kind} origin ${origin}`).toBe(origin);
           expect(parsed[kind][0].review, `${kind} review ${review}`).toBe(review);
           expect(parsed[kind][0], `${kind} entry`).toEqual(input[kind][0]);
           checked += 1;
         }
+        expected += kindsOf(origin).length;
       }
     }
-    expect(checked).toBe(ORIGINS.length * REVIEWS.length * ENTRY_KINDS.length);
+    expect(expected).toBe(ENTRY_KINDS.length * 2 * REVIEWS.length + 2 * REVIEWS.length);
+    expect(checked).toBe(expected);
     // Each field also stands alone.
-    for (const origin of ORIGINS) expectParses(withMarkers({ origin }), `origin ${origin} alone`);
+    for (const origin of ORIGINS) expectParses(markedInput({ origin }, origin), `origin ${origin} alone`);
     for (const review of REVIEWS) expectParses(withMarkers({ review }), `review ${review} alone`);
   });
 
@@ -819,7 +831,7 @@ describe('story review markers (G1)', () => {
 });
 
 // ---------------------------------------------------------------- G5a: derive reviewed from entries
-// Rows DV1 to DV12 of measure/tracks/game_thai_localization_20260928/test-strategy.md section 6.
+// Rows DV1 to DV12 of section 6 of the Thai localization test strategy.
 // Tests read Thai from the fixture packs and use ASCII placeholders for new translation text (H6).
 
 type DeriveKind = (typeof ENTRY_KINDS)[number];
@@ -998,11 +1010,13 @@ describe('story review derivation (G5a)', () => {
       expect('origin' in s).toBe(false);
       expect('review' in s).toBe(false);
     }
-    pack.vocabulary = pack.vocabulary.map((w: Pack, i: number) => (i === 0 ? { ...w, origin: 'missing' } : w));
-    expect('review' in pack.vocabulary[0]).toBe(false);
+    // A missing-origin entry has no translation (the schema rejects the pair, rows OM1 to OM3).
+    // Its explicit unreviewed marker must not count either.
+    pack.paragraphs[0] = { ...pack.paragraphs[0], origin: 'missing', review: 'unreviewed' };
+    expect('translation' in pack.paragraphs[0]).toBe(false);
     pack.source.review = { ...COMPLETE_REVIEW };
     const countedApproved =
-      pack.paragraphs.filter((p: Pack) => 'translation' in p).length + (pack.vocabulary.length - 1);
+      pack.paragraphs.filter((p: Pack) => 'translation' in p).length + pack.vocabulary.length;
     expect(countedApproved).toBeGreaterThan(0);
     expect(deriveReviewed(pack)).toBe(true);
   });
@@ -1082,5 +1096,137 @@ describe('story review derivation (G5a)', () => {
     }
     expect(results).toContain(true);
     expect(results).toContain(false);
+  });
+});
+
+// ---------------------------------------------------------------- Phase 3 remediation: origin missing and evidence
+// Rows OM1 to OM2 and EV1 to EV3 pin the review findings of the Phase 3 audit (R4 and R5).
+// No Thai literal (H6). The invisible characters below are written as escape sequences.
+
+describe('origin missing carries no translation (Phase 3 remediation R4)', () => {
+  /** The base pack with the first entry of `kind` given a translation and origin `missing`. */
+  const missingWithTranslation = (kind: DeriveKind): Pack => {
+    const pack = basePack();
+    pack[kind] = pack[kind].map((entry: Pack, i: number) =>
+      i === 0 ? { ...entry, translation: 't-1', origin: 'missing' } : entry,
+    );
+    return pack;
+  };
+
+  it('OM1 the schema rejects origin missing together with a translation and names the entry', () => {
+    // Controls: the same entries parse with origin model, and an untranslated entry parses with origin missing.
+    for (const kind of ENTRY_KINDS) {
+      const pack = missingWithTranslation(kind);
+      pack[kind][0].origin = 'model';
+      expectParses(pack, `control ${kind}: origin model with a translation`);
+    }
+    for (const kind of ['paragraphs', 'sentences'] as const) {
+      const pack = basePack();
+      const { translation: _translation, ...rest } = pack[kind][0];
+      pack[kind][0] = { ...rest, origin: 'missing' };
+      expect('translation' in pack[kind][0], `control ${kind}: no translation`).toBe(false);
+      expectParses(pack, `control ${kind}: origin missing without a translation`);
+    }
+    // The contract: origin missing with a translation cannot exist after parsing.
+    const parsed: string[] = [];
+    const unnamed: string[] = [];
+    for (const kind of ENTRY_KINDS) {
+      const pack = missingWithTranslation(kind);
+      const issues = issuesOf(pack);
+      if (issues.length === 0) {
+        parsed.push(kind);
+        continue;
+      }
+      const names = issues.some(
+        (i) => i.path[0] === kind && i.path[1] === 0 && (lastKey(i) === 'origin' || lastKey(i) === 'translation'),
+      );
+      if (!names) unnamed.push(`${kind}: ${JSON.stringify(issues)}`);
+      expect(() => parseStoryInput(pack), `${kind}: parseStoryInput throws`).toThrow(/origin|translation/);
+    }
+    expect(parsed, 'kinds where origin missing with a translation still parses').toEqual([]);
+    expect(unnamed, 'rejections whose issue path does not name the entry and its origin or translation').toEqual([]);
+  });
+
+  it('OM2 an entry with origin missing, a translation, and no approval counts as unreviewed', () => {
+    // Control: every entry is a workbook entry and the pack reads reviewed.
+    expect(deriveUnparsed(markEveryEntry({ origin: 'workbook' })), 'control: workbook entries read reviewed').toBe(true);
+    const reads: string[] = [];
+    for (const kind of ENTRY_KINDS) {
+      for (const review of ['unreviewed', undefined] as const) {
+        const pack = markEveryEntry({ origin: 'workbook' });
+        pack[kind][0] = { ...pack[kind][0], origin: 'missing', ...(review === undefined ? {} : { review }) };
+        expect(pack[kind][0].translation, `${kind}: the entry keeps its translation`).toBe('t-1');
+        if (deriveUnparsed(pack)) reads.push(`${kind} review ${review ?? 'absent'}`);
+      }
+    }
+    expect(reads, 'unparsed packs with a translated missing-origin entry that still read reviewed').toEqual([]);
+  });
+});
+
+describe('source.review evidence is checked (Phase 3 remediation R5)', () => {
+  /** The thrown message of parseStoryInput for a source.review, or undefined when it parses. */
+  const thrownBy = (review: Pack): string | undefined => {
+    try {
+      parseStoryInput(withReview(review));
+      return undefined;
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+  };
+
+  /** The values of `field` that parse, and the rejected ones whose message does not name the field. */
+  const audit = (field: 'date' | 'reviewer' | 'recordPath', values: string[]) => {
+    const accepted: string[] = [];
+    const unnamed: string[] = [];
+    for (const value of values) {
+      const message = thrownBy({ ...COMPLETE_REVIEW, [field]: value });
+      if (message === undefined) accepted.push(JSON.stringify(value));
+      else if (!message.includes(field)) unnamed.push(JSON.stringify(value));
+    }
+    return { accepted, unnamed };
+  };
+
+  it('EV1 the date must be a real calendar date', () => {
+    for (const date of ['2026-12-17', '2026-12-16', '2024-02-29']) {
+      expect(thrownBy({ ...COMPLETE_REVIEW, date }), `control: ${date} parses`).toBeUndefined();
+    }
+    const bad = ['2026-99-99', '2026-02-30', '2026-02-29', '2026-13-01', '2026-00-10', '2026-04-31', '0000-00-00'];
+    const { accepted, unnamed } = audit('date', bad);
+    expect(accepted, 'dates that parse but are not calendar dates').toEqual([]);
+    expect(unnamed, 'rejected dates whose error does not name the date field').toEqual([]);
+  });
+
+  it('EV2 the reviewer must contain a visible character', () => {
+    for (const reviewer of ['Reviewer A', 'Daniel']) {
+      expect(thrownBy({ ...COMPLETE_REVIEW, reviewer }), `control: ${reviewer} parses`).toBeUndefined();
+    }
+    // Guard: whitespace-only text is rejected today.
+    const whitespace = audit('reviewer', ['   ', '\t\n ']);
+    expect(whitespace.accepted, 'whitespace-only reviewers that parse').toEqual([]);
+    // Zero-width characters are not visible (zero-width space, joiner, word joiner, byte order mark).
+    const invisible = audit('reviewer', ['\u200B', '\u200B\u200B\u200B', ' \u200B ', '\u200D', '\u2060', '\uFEFF']);
+    expect(invisible.accepted, 'zero-width-only reviewers that parse').toEqual([]);
+    expect(invisible.unnamed, 'rejected reviewers whose error does not name the reviewer field').toEqual([]);
+  });
+
+  it('EV3 the record path must be a plain relative path', () => {
+    for (const recordPath of ['docs/thai-review-record.md', 'docs/sub/record.md']) {
+      expect(thrownBy({ ...COMPLETE_REVIEW, recordPath }), `control: ${recordPath} parses`).toBeUndefined();
+    }
+    const bad = [
+      '/etc/passwd',
+      '/docs/thai-review-record.md',
+      'http://evil.example/x',
+      'https://evil.example/x.md',
+      'file:///etc/passwd',
+      'docs/a\u0000b.md',
+      '../docs/thai-review-record.md',
+      'docs/../../x.md',
+      'docs/..',
+      'C:\\docs\\record.md',
+    ];
+    const { accepted, unnamed } = audit('recordPath', bad);
+    expect(accepted, 'record paths that parse but are not plain relative paths').toEqual([]);
+    expect(unnamed, 'rejected record paths whose error does not name the recordPath field').toEqual([]);
   });
 });

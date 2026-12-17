@@ -472,6 +472,64 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - Full suite: not run here. The orchestrator runs it at the phase gate (CO1).
     - Mutations were not run by Green. The adversarial role runs them.
 
+#### Phase 3 remediation (round P3 R1): Red evidence
+
+The three Phase 3 reviews at `d9f43bd842482dfc82690812d778dc726fd6ac8a` (Review B fail, Review A and
+Review C pass with findings) opened this remediation round. No task checkbox changes. The round
+adds tests only. The Red role changed no production file, no script, no demo data, and no Thai text.
+
+- Role: measure-mid-red, run 11847. `phase_base_sha` = `role_base_sha` = `d9f43bd842482dfc82690812d778dc726fd6ac8a`.
+- RED command: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts --maxWorkers=1"`.
+  Exit 1; `Test Files 3 failed | 1 passed (4)`; `Tests 11 failed | 109 passed (120)`.
+  Raw output: `measure/runs/game_thai_localization_20260928/red-remediation-d9f43bd-vitest.log`.
+- Item map and failing rows (each fails on its own labeled assertion):
+  - R1 (Review B F1, blocker), `bank-import.test.ts` row BI19: `repeat imports of changed text that read reviewed: expected [ ...(3) ] to deeply equal []`.
+    Three cases: a changed Thai paragraph, a changed English paragraph, and a changed Thai word,
+    each with an approved marker and status approved, over a saved pack that reads reviewed. Today all
+    three read reviewed true. The row also lists the cases that keep `source.review` while an
+    approved entry is not an unchanged saved entry. BI10 to BI13 stay green.
+  - R2 (Review B F2): not testable without running `main()` (H7). `main()` writes each story before it
+    builds the next story and writes `index.json` last. `buildBankStory` builds one story and has no
+    seam for the loop order. No test row was added. Green must build every story first and write
+    all packs and the index after the loop. Green adds the seam (a pure helper) and a code-review
+    note; a later Red round may then add a row.
+  - R3 (Review A F4, Review C F1 and F5), `thai-sentence-review-list.test.ts` rows RL8 to RL13:
+    RL8 `a run with the default --out and 0 entries: the exit code is non-zero (stdout: "entries: 0")`;
+    RL9 the same for an existing `--out` file; RL10 `--force run exit code` (the script reports
+    `unknown argument: --force`); RL12 `an unknown flag: stderr holds no stack trace`; RL13
+    `a missing --packs folder: stderr holds no stack trace`. RL11 passes as a guard: 0 entries with no
+    file still writes, and a non-empty list replaces an existing file with no flag. RL8 runs a copy of the
+    script in a temporary root with a copy of the committed list, so the committed list is never written.
+    Every row asserts that the hash of `docs/thai-sentence-review-list.md` is unchanged.
+  - R4 (Review C F3, Review B F5), `contracts.test.ts` rows OM1 and OM2: OM1 `kinds where origin
+    missing with a translation still parses: expected [ 'paragraphs', 'vocabulary', ...(1) ]`; OM2
+    `unparsed packs with a translated missing-origin entry that still read reviewed: expected [ Array(6) ]`.
+    Contract (default, the orchestrator can reverse it): the schema rejects origin `missing` with a
+    translation on a paragraph, a word, and a sentence, and `toStoryIndexEntry` counts such an
+    unparsed entry as unreviewed (reads false with review `unreviewed` and with no review).
+  - R5 (Review B F4), `contracts.test.ts` rows EV1, EV2, EV3: EV1 `dates that parse but are not
+    calendar dates: expected [ Array(7) ]`; EV2 `zero-width-only reviewers that parse: expected [ ...(5) ]`
+    (the whitespace-only guard passes); EV3 `record paths that parse but are not plain relative
+    paths: expected [ ...(10) ]`. Controls: 2026-12-17, 2026-12-16, 2024-02-29, `Reviewer A`, `Daniel`, and
+    `docs/thai-review-record.md` parse. The zero-width and NUL values are written as escape sequences.
+  - R6 (Review A F1 and F5): guards, pass now. The three comments in `contracts.test.ts` and
+    `demo-stories.test.ts` no longer name a `measure/` path (A9). DM3 asserts that the demo packs hold
+    untranslated sentences before it loops over them (A4); the guard sums the list across the four packs.
+- Two existing rows changed to follow the R4 contract (both pass at Red and after Green):
+  the G1 row `strict schemas accept origin and review ...` now builds origin `missing` only on a
+  paragraph and a sentence with no translation; DV10 now marks an untranslated paragraph with origin
+  `missing` and review `unreviewed` (it marked a translated word before, a state that R4 rejects).
+  The Green reviewer must confirm both edits.
+- Type check (CO2 form): `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"`:
+  exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the
+  sorted lines against `strategy-tsc-baseline-078f60c.txt` is empty (0 new lines); no error names a Thai
+  path or a changed test. Raw output: `red-remediation-d9f43bd-tsc.log`.
+- H6 met: a PCRE scan of the four test files for non-ASCII bytes finds none. H7 met: no row runs
+  `main()`; the only writes go to the OS temporary folder. A9 met: no changed test file names a
+  `measure/` path. Full suite: not run (the task forbids it).
+- Open risk for Green (BI19): a package that re-asserts an approved marker on unchanged text is not a
+  surviving saved entry in the importer today. The row does not pin that case.
+
 G7 and G8 are monorepo tasks. Forge records the dependency in `docs/thai-pipeline-scope.md`.
 Forge writes no monorepo file and runs no mirror test for those gaps.
 

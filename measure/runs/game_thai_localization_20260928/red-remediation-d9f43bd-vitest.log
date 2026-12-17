@@ -1,0 +1,299 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts (13 tests | 5 failed) 619ms
+   ❯ the sentence review list refuses to lose a record (Phase 3 remediation R3) (6)
+     × RL8 a run without --out refuses to replace the default list with an empty list 56ms
+     × RL9 an existing --out file is not replaced with an empty list 48ms
+     × RL10 --force replaces an existing file with the empty list 25ms
+     × RL12 an unknown flag gives one plain error and writes no file 48ms
+     × RL13 a missing --packs folder gives one plain error and writes no file 25ms
+ ❯ tests/apk3d/contracts.test.ts (65 tests | 5 failed) 145ms
+   ❯ origin missing carries no translation (Phase 3 remediation R4) (2)
+     × OM1 the schema rejects origin missing together with a translation and names the entry 8ms
+     × OM2 an entry with origin missing, a translation, and no approval counts as unreviewed 2ms
+   ❯ source.review evidence is checked (Phase 3 remediation R5) (3)
+     × EV1 the date must be a real calendar date 4ms
+     × EV2 the reviewer must contain a visible character 3ms
+     × EV3 the record path must be a plain relative path 4ms
+ ❯ tests/apk3d/bank-import.test.ts (19 tests | 1 failed) 46ms
+   ❯ the bank importer review markers (G3) (19)
+     × BI19 a package marker cannot approve changed text under a saved source.review 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI19 a package marker cannot approve changed text under a saved source.review
+AssertionError: repeat imports of changed text that read reviewed: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "a changed Thai paragraph with approved pairs",
++   "a changed English paragraph with approved pairs",
++   "a changed Thai word with an approved marker",
++ ]
+
+ ❯ tests/apk3d/bank-import.test.ts:883:79
+    881|       }
+    882|     }
+    883|     expect(readReviewed, 'repeat imports of changed text that read rev…
+       |                                                                               ^
+    884|     expect(keptRecord, 'repeat imports that keep source.review for cha…
+    885|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > origin missing carries no translation (Phase 3 remediation R4) > OM1 the schema rejects origin missing together with a translation and names the entry
+AssertionError: kinds where origin missing with a translation still parses: expected [ 'paragraphs', 'vocabulary', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "paragraphs",
++   "vocabulary",
++   "sentences",
++ ]
+
+ ❯ tests/apk3d/contracts.test.ts:1146:82
+    1144|       expect(() => parseStoryInput(pack), `${kind}: parseStoryInput th…
+    1145|     }
+    1146|     expect(parsed, 'kinds where origin missing with a translation stil…
+       |                                                                                  ^
+    1147|     expect(unnamed, 'rejections whose issue path does not name the ent…
+    1148|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > origin missing carries no translation (Phase 3 remediation R4) > OM2 an entry with origin missing, a translation, and no approval counts as unreviewed
+AssertionError: unparsed packs with a translated missing-origin entry that still read reviewed: expected [ Array(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "paragraphs review unreviewed",
++   "paragraphs review absent",
++   "vocabulary review unreviewed",
++   "vocabulary review absent",
++   "sentences review unreviewed",
++   "sentences review absent",
++ ]
+
+ ❯ tests/apk3d/contracts.test.ts:1162:101
+    1160|       }
+    1161|     }
+    1162|     expect(reads, 'unparsed packs with a translated missing-origin ent…
+       |                                                                                                     ^
+    1163|   });
+    1164| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > source.review evidence is checked (Phase 3 remediation R5) > EV1 the date must be a real calendar date
+AssertionError: dates that parse but are not calendar dates: expected [ Array(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "\"2026-99-99\"",
++   "\"2026-02-30\"",
++   "\"2026-02-29\"",
++   "\"2026-13-01\"",
++   "\"2026-00-10\"",
++   "\"2026-04-31\"",
++   "\"0000-00-00\"",
++ ]
+
+ ❯ tests/apk3d/contracts.test.ts:1195:69
+    1193|     const bad = ['2026-99-99', '2026-02-30', '2026-02-29', '2026-13-01…
+    1194|     const { accepted, unnamed } = audit('date', bad);
+    1195|     expect(accepted, 'dates that parse but are not calendar dates').to…
+       |                                                                     ^
+    1196|     expect(unnamed, 'rejected dates whose error does not name the date…
+    1197|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > source.review evidence is checked (Phase 3 remediation R5) > EV2 the reviewer must contain a visible character
+AssertionError: zero-width-only reviewers that parse: expected [ '"​"', '"​​​"', '" ​ "', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "\"​\"",
++   "\"​​​\"",
++   "\" ​ \"",
++   "\"‍\"",
++   "\"⁠\"",
++ ]
+
+ ❯ tests/apk3d/contracts.test.ts:1208:72
+    1206|     // Zero-width characters are not visible (zero-width space, joiner…
+    1207|     const invisible = audit('reviewer', ['\u200B', '\u200B\u200B\u200B…
+    1208|     expect(invisible.accepted, 'zero-width-only reviewers that parse')…
+       |                                                                        ^
+    1209|     expect(invisible.unnamed, 'rejected reviewers whose error does not…
+    1210|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > source.review evidence is checked (Phase 3 remediation R5) > EV3 the record path must be a plain relative path
+AssertionError: record paths that parse but are not plain relative paths: expected [ '"/etc/passwd"', …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "\"/etc/passwd\"",
++   "\"/docs/thai-review-record.md\"",
++   "\"http://evil.example/x\"",
++   "\"https://evil.example/x.md\"",
++   "\"file:///etc/passwd\"",
++   "\"docs/a\\u0000b.md\"",
++   "\"../docs/thai-review-record.md\"",
++   "\"docs/../../x.md\"",
++   "\"docs/..\"",
++   "\"C:\\\\docs\\\\record.md\"",
++ ]
+
+ ❯ tests/apk3d/contracts.test.ts:1229:82
+    1227|     ];
+    1228|     const { accepted, unnamed } = audit('recordPath', bad);
+    1229|     expect(accepted, 'record paths that parse but are not plain relati…
+       |                                                                                  ^
+    1230|     expect(unnamed, 'rejected record paths whose error does not name t…
+    1231|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/apk3d/thai-sentence-review-list.test.ts > the sentence review list refuses to lose a record (Phase 3 remediation R3) > RL8 a run without --out refuses to replace the default list with an empty list
+AssertionError: a run with the default --out and 0 entries: the exit code is non-zero (stdout: "entries: 0\n", stderr: ""): expected 0 to be greater than 0
+ ❯ expectPlainError tests/apk3d/thai-sentence-review-list.test.ts:499:70
+    497| const expectPlainError = (run: RawRun, why: string): void => {
+    498|   const shown = `stdout: ${JSON.stringify(run.stdout)}, stderr: ${JSON…
+    499|   expect(run.status, `${why}: the exit code is non-zero (${shown})`).t…
+       |                                                                      ^
+    500|   expect(run.stderr, `${why}: stderr holds no stack trace (${shown})`)…
+    501|   const lines = run.stderr.split('\n').filter((line) => line.trim().le…
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts:531:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/apk3d/thai-sentence-review-list.test.ts > the sentence review list refuses to lose a record (Phase 3 remediation R3) > RL9 an existing --out file is not replaced with an empty list
+AssertionError: a run with an existing --out file and 0 entries: the exit code is non-zero (stdout: "entries: 0\n", stderr: ""): expected 0 to be greater than 0
+ ❯ expectPlainError tests/apk3d/thai-sentence-review-list.test.ts:499:70
+    497| const expectPlainError = (run: RawRun, why: string): void => {
+    498|   const shown = `stdout: ${JSON.stringify(run.stdout)}, stderr: ${JSON…
+    499|   expect(run.status, `${why}: the exit code is non-zero (${shown})`).t…
+       |                                                                      ^
+    500|   expect(run.stderr, `${why}: stderr holds no stack trace (${shown})`)…
+    501|   const lines = run.stderr.split('\n').filter((line) => line.trim().le…
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts:543:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/apk3d/thai-sentence-review-list.test.ts > the sentence review list refuses to lose a record (Phase 3 remediation R3) > RL10 --force replaces an existing file with the empty list
+AssertionError: --force run exit code (stderr: "file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:31\n      throw new Error(`unknown argument: ${arg}`);\n            ^\n\nError: unknown argument: --force\n    at parseArgs (file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:31:13)\n    at file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:121:17\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.19.0\n"): expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts:553:91
+    551|       writeFileSync(out, SENTINEL);
+    552|       const run = runRaw(SCRIPT, args.map((arg) => (arg === 'FILE' ? o…
+    553|       expect(run.status, `--force run exit code (stderr: ${JSON.string…
+       |                                                                                           ^
+    554|       expect(parseEntriesCount(run.stdout), 'the --force run reports 0…
+    555|       const written = readFileSync(out, 'utf8');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/apk3d/thai-sentence-review-list.test.ts > the sentence review list refuses to lose a record (Phase 3 remediation R3) > RL12 an unknown flag gives one plain error and writes no file
+AssertionError: an unknown flag: stderr holds no stack trace (stdout: "", stderr: "file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:31\n      throw new Error(`unknown argument: ${arg}`);\n            ^\n\nError: unknown argument: --bogus\n    at parseArgs (file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:31:13)\n    at file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:121:17\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.19.0\n"): expected 'file:///home/daniebo/Desktop/advantag…' not to match /\n\s+at |node:internal|Node\.js v/
+
+- Expected:
+/\n\s+at |node:internal|Node\.js v/
+
++ Received:
+"file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:31
+      throw new Error(`unknown argument: ${arg}`);
+            ^
+
+Error: unknown argument: --bogus
+    at parseArgs (file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:31:13)
+    at file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:121:17
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.19.0
+"
+
+ ❯ expectPlainError tests/apk3d/thai-sentence-review-list.test.ts:500:76
+    498|   const shown = `stdout: ${JSON.stringify(run.stdout)}, stderr: ${JSON…
+    499|   expect(run.status, `${why}: the exit code is non-zero (${shown})`).t…
+    500|   expect(run.stderr, `${why}: stderr holds no stack trace (${shown})`)…
+       |                                                                            ^
+    501|   const lines = run.stderr.split('\n').filter((line) => line.trim().le…
+    502|   expect(lines.length, `${why}: stderr is one line (${shown})`).toBe(1…
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts:586:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/apk3d/thai-sentence-review-list.test.ts > the sentence review list refuses to lose a record (Phase 3 remediation R3) > RL13 a missing --packs folder gives one plain error and writes no file
+AssertionError: a missing --packs folder: stderr holds no stack trace (stdout: "", stderr: "node:fs:1631\n  const result = binding.readdir(\n                         ^\n\nError: ENOENT: no such file or directory, scandir '/var/tmp/ra-tmp-1001/thai-sentence-review-list-WkXEFj/rl13-no-such-packs-folder'\n    at Object.readdirSync (node:fs:1631:26)\n    at packIds (file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:47:6)\n    at file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:123:18\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'scandir',\n  path: '/var/tmp/ra-tmp-1001/thai-sentence-review-list-WkXEFj/rl13-no-such-packs-folder'\n}\n\nNode.js v24.19.0\n"): expected 'node:fs:1631\n  const result = bindin…' not to match /\n\s+at |node:internal|Node\.js v/
+
+- Expected:
+/\n\s+at |node:internal|Node\.js v/
+
++ Received:
+"node:fs:1631
+  const result = binding.readdir(
+                         ^
+
+Error: ENOENT: no such file or directory, scandir '/var/tmp/ra-tmp-1001/thai-sentence-review-list-WkXEFj/rl13-no-such-packs-folder'
+    at Object.readdirSync (node:fs:1631:26)
+    at packIds (file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:47:6)
+    at file:///home/daniebo/Desktop/advantage-forge/scripts/thai-sentence-review-list.mjs:123:18
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'scandir',
+  path: '/var/tmp/ra-tmp-1001/thai-sentence-review-list-WkXEFj/rl13-no-such-packs-folder'
+}
+
+Node.js v24.19.0
+"
+
+ ❯ expectPlainError tests/apk3d/thai-sentence-review-list.test.ts:500:76
+    498|   const shown = `stdout: ${JSON.stringify(run.stdout)}, stderr: ${JSON…
+    499|   expect(run.status, `${why}: the exit code is non-zero (${shown})`).t…
+    500|   expect(run.stderr, `${why}: stderr holds no stack trace (${shown})`)…
+       |                                                                            ^
+    501|   const lines = run.stderr.split('\n').filter((line) => line.trim().le…
+    502|   expect(lines.length, `${why}: stderr is one line (${shown})`).toBe(1…
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts:596:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  11 failed | 109 passed (120)
+   Start at  17:09:32
+   Duration  1.58s (tests 66%, import 23%, transform 10%, worker 1%)
+

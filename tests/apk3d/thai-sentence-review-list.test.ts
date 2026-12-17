@@ -1,5 +1,6 @@
 /**
  * Rows RL1 to RL6 of the Phase 3 test strategy: the sentence review list (G5c).
+ * Rows RL7 to RL13 follow the real packs and the Phase 3 remediation (overwrite guard, plain errors).
  *
  * The rows run `scripts/thai-sentence-review-list.mjs` with `spawnSync` into a temporary folder.
  * They never write in `docs/` and never write in `demo/public/stories` (H7). The file holds no Thai
@@ -7,7 +8,17 @@
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -455,5 +466,135 @@ describe('the sentence review list for Daniel (G5c)', () => {
     expect(existsSync(DOCS_LIST), 'the committed list exists: docs/thai-sentence-review-list.md').toBe(true);
     const committedRows = parseList(readFileSync(DOCS_LIST, 'utf8'));
     expect(committedRows.length, 'the committed list records every approved sentence').toBe(translated);
+  });
+});
+
+// ---------------------------------------------------------------- Phase 3 remediation R3
+// Rows RL8 to RL13 pin the overwrite guard and the plain error output of the list script.
+// The default output file is the committed list, which records Daniel's approved sentences. The rows
+// that run without `--out` use a copy of the script in a temporary root, so the default output is a
+// copy of the committed list. The committed list itself is never written (its hash is asserted).
+
+const sha256 = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
+
+const COMMITTED_LIST_HASH = existsSync(DOCS_LIST) ? sha256(DOCS_LIST) : 'absent';
+
+const expectCommittedListIntact = (why: string): void => {
+  expect(existsSync(DOCS_LIST), `${why}: the committed list exists`).toBe(true);
+  expect(sha256(DOCS_LIST), `${why}: the committed list hash is unchanged`).toBe(COMMITTED_LIST_HASH);
+};
+
+type RawRun = { status: number | null; stdout: string; stderr: string };
+
+/** Runs a copy or the real script with raw arguments. It asserts nothing about the exit code. */
+const runRaw = (script: string, args: string[], cwd: string): RawRun => {
+  const result = spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' });
+  expect(result.error, `script launch error: ${String(result.error)}`).toBeUndefined();
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+};
+
+/** A refusal or a usage error: a non-zero exit and one plain English line, with no stack trace. */
+const expectPlainError = (run: RawRun, why: string): void => {
+  const shown = `stdout: ${JSON.stringify(run.stdout)}, stderr: ${JSON.stringify(run.stderr)}`;
+  expect(run.status, `${why}: the exit code is non-zero (${shown})`).toBeGreaterThan(0);
+  expect(run.stderr, `${why}: stderr holds no stack trace (${shown})`).not.toMatch(/\n\s+at |node:internal|Node\.js v/);
+  const lines = run.stderr.split('\n').filter((line) => line.trim().length > 0);
+  expect(lines.length, `${why}: stderr is one line (${shown})`).toBe(1);
+  expect(lines[0], `${why}: the line is English text`).toMatch(/[A-Za-z]{3,}/);
+  expect(THAI.test(run.stderr), `${why}: the line holds no Thai character`).toBe(false);
+};
+
+/** A temporary repository root: the script copy, the real packs, and a copy of the committed list. */
+const makeRoot = (name: string): { root: string; script: string; list: string } => {
+  const root = join(tempDir, name);
+  mkdirSync(join(root, 'scripts'), { recursive: true });
+  mkdirSync(join(root, 'docs'), { recursive: true });
+  copyFileSync(SCRIPT, join(root, 'scripts', 'thai-sentence-review-list.mjs'));
+  cpSync(DEMO_DIR, join(root, 'demo', 'public', 'stories'), { recursive: true });
+  const list = join(root, 'docs', 'thai-sentence-review-list.md');
+  writeFileSync(list, readFileSync(DOCS_LIST));
+  return { root, script: join(root, 'scripts', 'thai-sentence-review-list.mjs'), list };
+};
+
+const SENTINEL = 'sentinel: an earlier list that must stay\n';
+
+describe('the sentence review list refuses to lose a record (Phase 3 remediation R3)', () => {
+  it('RL8 a run without --out refuses to replace the default list with an empty list', () => {
+    const { root, script, list } = makeRoot('rl8-root');
+    // Control: the packs of the copy list no entry, and the default list holds rows.
+    const control = runList(join(tempDir, 'rl8-control.md'), join(root, 'demo', 'public', 'stories'));
+    expect(control.count, 'control: the copied packs list no entry').toBe(0);
+    const before = sha256(list);
+    expect(parseList(readFileSync(list, 'utf8')).length, 'control: the default list holds the approved rows').toBeGreaterThan(0);
+
+    const run = runRaw(script, [], root);
+    expectPlainError(run, 'a run with the default --out and 0 entries');
+    expect(sha256(list), 'the default list file is unchanged after the refusal').toBe(before);
+    expectCommittedListIntact('RL8');
+  });
+
+  it('RL9 an existing --out file is not replaced with an empty list', () => {
+    const out = join(tempDir, 'rl9-existing.md');
+    writeFileSync(out, SENTINEL);
+    // Control: the real packs list no entry, so the refusal is about the empty list.
+    expect(runList(join(tempDir, 'rl9-control.md')).count, 'control: the real packs list no entry').toBe(0);
+
+    const run = runRaw(SCRIPT, ['--out', out], process.cwd());
+    expectPlainError(run, 'a run with an existing --out file and 0 entries');
+    expect(readFileSync(out, 'utf8'), 'the existing file is unchanged after the refusal').toBe(SENTINEL);
+    expectCommittedListIntact('RL9');
+  });
+
+  it('RL10 --force replaces an existing file with the empty list', () => {
+    for (const args of [['--out', 'FILE', '--force'], ['--force', '--out', 'FILE']]) {
+      const out = join(tempDir, `rl10-${args[0]!.replace(/-/g, '')}.md`);
+      writeFileSync(out, SENTINEL);
+      const run = runRaw(SCRIPT, args.map((arg) => (arg === 'FILE' ? out : arg)), process.cwd());
+      expect(run.status, `--force run exit code (stderr: ${JSON.stringify(run.stderr)})`).toBe(0);
+      expect(parseEntriesCount(run.stdout), 'the --force run reports 0 entries').toBe(0);
+      const written = readFileSync(out, 'utf8');
+      expect(written, 'the file no longer holds the earlier text').not.toContain('sentinel');
+      expect(parseList(written), 'the --force file holds an empty table').toEqual([]);
+    }
+    expectCommittedListIntact('RL10');
+  });
+
+  it('RL11 an empty list is written when no file exists, and a non-empty list replaces a file', () => {
+    // 0 entries, no existing file, and a folder that does not exist yet: the script still writes.
+    const fresh = join(tempDir, 'rl11-new-folder', 'list.md');
+    expect(existsSync(fresh), 'control: the file does not exist before the run').toBe(false);
+    const empty = runList(fresh);
+    expect(empty.count, 'the fresh run lists no entry').toBe(0);
+    expect(existsSync(fresh), 'the empty list is written when no file exists').toBe(true);
+
+    // A non-empty list may replace an existing file without --force.
+    const packsDir = resetCopy('rl11-packs');
+    const out = join(tempDir, 'rl11-existing.md');
+    writeFileSync(out, SENTINEL);
+    const full = runList(out, packsDir);
+    expect(full.rows.length, 'the reset packs list rows').toBeGreaterThan(0);
+    expect(readFileSync(out, 'utf8'), 'the existing file is replaced by the non-empty list').toBe(full.markdown);
+    expect(full.markdown, 'the new list no longer holds the earlier text').not.toContain('sentinel');
+    expectCommittedListIntact('RL11');
+  });
+
+  it('RL12 an unknown flag gives one plain error and writes no file', () => {
+    // Control: the same command line without the unknown flag succeeds.
+    const out = join(tempDir, 'rl12.md');
+    expect(runList(join(tempDir, 'rl12-control.md')).count, 'control: a valid command line runs').toBe(0);
+    const run = runRaw(SCRIPT, ['--bogus', '--out', out], process.cwd());
+    expectPlainError(run, 'an unknown flag');
+    expect(existsSync(out), 'no list file is written after an unknown flag').toBe(false);
+    expectCommittedListIntact('RL12');
+  });
+
+  it('RL13 a missing --packs folder gives one plain error and writes no file', () => {
+    const out = join(tempDir, 'rl13.md');
+    const missing = join(tempDir, 'rl13-no-such-packs-folder');
+    expect(existsSync(missing), 'control: the packs folder does not exist').toBe(false);
+    const run = runRaw(SCRIPT, ['--packs', missing, '--out', out], process.cwd());
+    expectPlainError(run, 'a missing --packs folder');
+    expect(existsSync(out), 'no list file is written after a missing packs folder').toBe(false);
+    expectCommittedListIntact('RL13');
   });
 });

@@ -1,5 +1,6 @@
 /**
  * Rows BI1 to BI18 of the Phase 3 test strategy: the bank importer review markers (G3).
+ * Row BI19 is the Phase 3 remediation row for review finding F1 (changed text under a saved record).
  *
  * The rows build small lesson package literals with ASCII placeholders and call
  * `buildBankStory`. The repeat-import rows pass a saved pack through seam S2.
@@ -797,5 +798,89 @@ describe('the bank importer review markers (G3)', () => {
       const row = toStoryIndexEntry(output);
       expect(typeof row.reviewed, `the reviewed flag of output ${index}`).toBe('boolean');
     }
+  });
+
+  it('BI19 a package marker cannot approve changed text under a saved source.review', () => {
+    const approvedMark = { origin: 'workbook', review: 'approved' };
+    const saved = makeSavedPack();
+
+    // Control: the saved pack reads reviewed, and an unchanged repeat import keeps it. A kept
+    // record on changed text is then a real regression, not a state that never held.
+    expect(toStoryIndexEntry(parseStoryInput(saved)).reviewed, 'the saved pack reads reviewed').toBe(
+      true,
+    );
+    const unchanged = build(basePkg(), saved);
+    expect((unchanged.source as Loose).review, 'the unchanged import keeps the record').toEqual(
+      REVIEW_RECORD,
+    );
+    expect(toStoryIndexEntry(unchanged).reviewed, 'the unchanged import reads reviewed').toBe(true);
+
+    /** The approved output entries that no saved approved entry matches by text and Thai text. */
+    const approvedNotSaved = (story: StoryInput): string[] => {
+      const out: string[] = [];
+      for (const [i, entry] of story.paragraphs.entries()) {
+        if (entry.translation === undefined || (entry as Loose).review !== 'approved') continue;
+        const old = (saved.paragraphs as Loose[])[i];
+        const match =
+          old?.review === 'approved' && old.text === entry.text && old.translation === entry.translation;
+        if (!match) out.push(`paragraph ${i}`);
+      }
+      for (const entry of story.vocabulary as Loose[]) {
+        if (entry.review !== 'approved') continue;
+        const match = (saved.vocabulary as Loose[]).some(
+          (old) =>
+            old.review === 'approved' &&
+            old.id === entry.id &&
+            old.term === entry.term &&
+            old.definition === entry.definition &&
+            old.translation === entry.translation,
+        );
+        if (!match) out.push(`word ${String(entry.id)}`);
+      }
+      for (const entry of story.sentences as Loose[]) {
+        if (entry.translation === undefined || entry.review !== 'approved') continue;
+        const match = (saved.sentences as Loose[]).some(
+          (old) =>
+            old.review === 'approved' &&
+            old.id === entry.id &&
+            old.text === entry.text &&
+            old.translation === entry.translation,
+        );
+        if (!match) out.push(`sentence ${String(entry.id)}`);
+      }
+      return out;
+    };
+
+    const changedThai = pkgWithPairs(0, [pair(S1, 't-1x', approvedMark), pair(S2, 't-2x', approvedMark)]);
+
+    const changedEnglish = basePkg();
+    changedEnglish.text.paragraphs = ['Pip is a tiny dog. Pip runs fast.', P1];
+    changedEnglish.thai.paragraphs[0] = [
+      pair('Pip is a tiny dog.', 't-1', approvedMark),
+      pair(S2, 't-2', approvedMark),
+    ];
+
+    const changedWord = pkgWithGlossaryMarker({ ...approvedMark, thai: 't-4x' });
+
+    const cases: { label: string; pkg: Loose }[] = [
+      { label: 'a changed Thai paragraph with approved pairs', pkg: changedThai },
+      { label: 'a changed English paragraph with approved pairs', pkg: changedEnglish },
+      { label: 'a changed Thai word with an approved marker', pkg: changedWord },
+    ];
+    const readReviewed: string[] = [];
+    const keptRecord: string[] = [];
+    for (const { label, pkg } of cases) {
+      expect(pkg.approval.thai.status, `${label}: the package status is approved`).toBe('approved');
+      const story = build(pkg, saved);
+      const unsaved = approvedNotSaved(story);
+      // The changed text was never seen by the reviewer, so the pack cannot read reviewed.
+      if (toStoryIndexEntry(story).reviewed) readReviewed.push(label);
+      // A kept record may not cover an approved entry that is not an unchanged saved entry.
+      if (unsaved.length > 0 && (story.source as Loose).review !== undefined) {
+        keptRecord.push(`${label} (approved but not saved: ${unsaved.join(', ')})`);
+      }
+    }
+    expect(readReviewed, 'repeat imports of changed text that read reviewed').toEqual([]);
+    expect(keptRecord, 'repeat imports that keep source.review for changed approved text').toEqual([]);
   });
 });

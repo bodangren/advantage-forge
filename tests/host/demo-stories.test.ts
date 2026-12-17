@@ -45,7 +45,7 @@ describe('the published demo stories (one extra article per level)', () => {
 });
 
 // ---------------------------------------------------------------- G5b: the demo pack migration
-// Rows DM1 to DM9 of measure/tracks/game_thai_localization_20260928/test-strategy.md section 6.
+// Rows DM1 to DM9 of section 6 of the Thai localization test strategy.
 // The rows read the four demo packs, the demo index, and the review record from disk. They hold no
 // Thai character (H6): the hash helper reads the Thai text from the packs and the test never types
 // it. The rows write nothing and run no importer (H7).
@@ -136,6 +136,11 @@ describe('the demo packs carry the review state (G5b)', () => {
   });
 
   it('DM3 sentence translations are model origin and approved', () => {
+    // Guard (A4): the loop over untranslated sentences must have members, or it passes vacuously.
+    const untranslatedTotal = DEMO_IDS.flatMap((id) =>
+      demoStory(id).sentences.filter((sentence) => !hasTranslation(sentence)),
+    );
+    expect(untranslatedTotal.length, 'the demo packs hold sentences with no translation').toBeGreaterThan(0);
     let translatedSentences = 0;
     for (const id of DEMO_IDS) {
       const pack = demoStory(id);
