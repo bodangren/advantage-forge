@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2
+task: Task 4 (add the color slots and the muted presets; add --pack to scripts/preset-colour-check.mjs; build textured once and check the GLB; task flipped to [x] with implementation commit cc16e930)
+phase_base_sha: ba1f2b3dcb00485c767519582a31d88f8e22ffb4
+role_base_sha: 86a7c1bf80bc4e20b1f91e1087bd2a540c7e649b
+red_commit: c496a9ae360a2fd846eebae0b817117bb748411d
+red_route: claude-agent/sonnet#high (Red run 11860)
+builder_route: deepseek/deepseek-flash#high
+builder_family: deepseek
+run_id: 11862
+commits:
+- cc16e930ac6571d2caab14ec9de84810f7257b9f (feat(riven): add the muted options, presets, and --pack for preset-colour-check)
+- plan-evidence commit "docs(measure): record the Riven Phase 2 Task 4 Green result (track_id: riven_base_character_20261009)" (its SHA is the HEAD commit that holds this log; a commit cannot hold its own SHA)
+tests_run:
+- Targeted Red rerun before the edit: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/preset-colour.test.ts --maxWorkers=1". Exit 1, "Test Files  2 failed (2)", "Tests  41 failed | 41 passed (82)". The result equals the Red record (32 real rows in tests/riven-variants.test.ts, 8 pack rows in tests/preset-colour.test.ts, and the 1 foreign baseline row).
+- Green gate command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/preset-colour.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts --maxWorkers=1". Exit 1, "Test Files  1 failed | 4 passed (5)", "Tests  1 failed | 195 passed (196)".
+- New rows: tests/riven-variants.test.ts passes 67 of 67 rows (36 real and 31 fixture). The 11 new rows of tests/preset-colour.test.ts pass (3 guard rows P0 to P2 and 8 pack rows P3 to P9). The old rows pass 3 of 4. tests/riven-skeleton.test.ts and tests/riven-proportions.test.ts pass 82 rows. tests/riven-clips.test.ts passes 32 rows.
+- The one failure is the foreign baseline row "keeps every pinned asset, preset, and slot, and reports each change by name" in tests/preset-colour.test.ts. It reports "science-p3-ben: asset is not in the pin" and "science-p3-lily: asset is not in the pin" (card tests_preset_colour_pin_20261216, B0). The task does not fix or hide it.
+- Textured build (once): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge all avatar-base --pack riven-lands". Exit 0. Output: "avatar-base: 24,132 triangles, 0.494 x 1.612 x 0.329 m, built in 16979 ms". The log has no "warning:" line (grep exits 1). No geometry source changed, so the G2 and G3 pictures stand.
+- Command check: node scripts/preset-colour-check.mjs avatar-base --pack riven-lands. Exit 0. Output ends "result ok: every checked preset slot lands on its option". Every preset slot is ok. The maximum anchor error is 5 (night/eyes and frost/eyes). Formula residuals are 0 or 1.
+- Legacy assets check: node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot. Exit 0, "result ok: every checked preset slot lands on its option".
+- GLB check: extras.forgeVariants holds slots skin (R), hair (G), eyes (B), cloth (A), options 5/6/5/5 (skin fair/light/tan/brown/deep; hair brown/black/blond/auburn/silver/teal; eyes brown/blue/green/hazel/violet; cloth sky/linen/moss/rose/slate), and presets sunny, forest, night, frost. The GLB images are baseColor, normal, occlusionRoughnessMetallic, tintMask, baseColor:sunny, baseColor:forest, baseColor:night, baseColor:frost. The 5 textured materials (skin, pants, shoes, undershirt, hair) each have a :sunny, :forest, :night, and :frost copy. Non-zero mask texel counts in textures/tint-mask.png (1024 x 1024, 4 channels): skin(R)=687632, hair(G)=87748, eyes(B)=552, cloth(A)=85083. textures/baseColor.{sunny,forest,night,frost}.png each exist at 1024 x 1024 with 3 channels. sprites/presets/{sunny,forest,night,frost}/ each hold the 8 direction PNGs and the clip folders.
+- Typecheck after: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 against measure/runs/riven_base_character_20261009/tsc-before-ee4f266.log (15 files, identical error lines).
+- ./measure/generate.sh prints "Generated 4 Measure facts." and updates measure/generated/status.md (task count 5/17 to 6/17). node measure/tools/generate.mjs --check exits 0 ("Measure facts are current (4 files)."). bash measure/doctor.sh exits 0 ("Measure doctor found no structural errors.").
+files:
+- packs/riven-lands/assets/avatar-base.ts (slots, 21 muted options, 4 presets; the 4 Task 1 defaults keep their name and hex)
+- scripts/preset-colour-check.mjs (--pack <id> through ./forge pack-paths; unknown pack exit 1; missing value exit 2; anchor and formula residual fix disclosed in handoff)
+- docs/pack-layout.md (Tools section: fourteen tools, nine in scope, five out of scope; the preset-colour-check row moves in scope; the out-scope check paragraph names two tools)
+- measure/tracks/riven_base_character_20261009/plan.md (task marked [x] with cc16e930; Green evidence block added under the Red evidence)
+- measure/generated/status.md (regenerated by ./measure/generate.sh)
+- measure/runs/riven_base_character_20261009/jr-green-p2t4-ba1f2b3.log (this log)
+frozen_red_files: tests/riven-variants.test.ts SHA-256 d5d58b4f7096035b760edf547d215e78095739d30ae1b3e584ef6580f0976231 and tests/preset-colour.test.ts SHA-256 1fdcb3d17c3fdfeae736f51af3d884a8952dc64b2224d016941a4da41f0eb3f7 equal the Red record. git diff c496a9ae HEAD -- tests/riven-variants.test.ts tests/preset-colour.test.ts prints nothing. git diff --name-only ba1f2b3dcb00485c767519582a31d88f8e22ffb4 HEAD -- assets src packs/riven-lands/fit.md prints nothing. No Red test, fit.md, shared source, or src file was edited.
+plan_updates:
+- Task 4 is [x] with implementation commit cc16e930 in parentheses. One Green evidence block is added under the Red evidence.
+- The next task (sprites and gate G4) stays [ ]. Gate G4 is not marked. No task flipped to [b]. No deferred:<owner> item.
+new_files: measure/runs/riven_base_character_20261009/jr-green-p2t4-ba1f2b3.log. No production or test file is added. Regenerated file: measure/generated/status.md (task count 5/17 to 6/17).
+known_failures:
+- tests/preset-colour.test.ts foreign baseline row (card tests_preset_colour_pin_20261216, B0): science-p3-ben and science-p3-lily "asset is not in the pin". It stays red. Not fixed or hidden.
+- tsc 53 errors in 15 files equal the baseline tsc-before-ee4f266.log; none are in owned files.
+- Full suite not run.
+facts_changed: none (no price, date, status, number, or name of a company-facing fact moved).
+handoff:
+- Task flipped to [x]: Task 4 in Phase 2, implementation commit cc16e930ac6571d2caab14ec9de84810f7257b9f (plan evidence commit holds this log). No task flipped to [b].
+- New files: measure/runs/riven_base_character_20261009/jr-green-p2t4-ba1f2b3.log. Changed source files: packs/riven-lands/assets/avatar-base.ts, scripts/preset-colour-check.mjs, docs/pack-layout.md. Regenerated file: measure/generated/status.md.
+- Immutable phase_base_sha: ba1f2b3dcb00485c767519582a31d88f8e22ffb4. role_base_sha: 86a7c1bf80bc4e20b1f91e1087bd2a540c7e649b. Final Green HEAD: the plan-evidence commit that holds this log (git log -1 -- measure/runs/riven_base_character_20261009/jr-green-p2t4-ba1f2b3.log). The foreign Thai commit fe320b7f sits between role_base_sha and the implementation commit; it is not Green work.
+- Script check fix for review: the old checker allowed other mask channels up to 0.02 in anchor texels and compared those blended soft-edge texels against the raw option. It also computed the formula residual from one slot only, while recolor in src/variants.ts sums all slots. The old rule failed the chibi out/avatar-base with 9 drifting slots. The fix requires other mask channels at 0 for anchors and sums all slot contributions for the residual. The 8/255 drift limit and the drift detection did not change; the fixture rows P1 and P6 still report DRIFT at 40/255, and the legacy assets ball, kite, paint-splash, and paint-pot still exit 0. Reviewers should read scripts/preset-colour-check.mjs against docs/color-variants.md.
+- Geometry: no geometry source changed in this task. The textured build reports 24,132 triangles; the Task 3 --fast render record reported 25,133. The default option colors and the geometry source did not change, so the G2 and G3 pictures stand.
+- The one failing row in the Green command is the known foreign baseline row of tests/preset-colour.test.ts (science-p3-ben and science-p3-lily missing, card tests_preset_colour_pin_20261216, B0). All 195 other rows pass, including all 67 rows of tests/riven-variants.test.ts and all 11 new --pack rows.
+- The next task is sprites and gate G4. This task does not mark G4.
+- No question for the orchestrator.
+- Unrelated working tree changes (scripts/cover-*.mjs and untracked bench/, measure/runs/, and other files) were not staged or touched.
+final_green_head: the commit that holds this log (see git log -1 -- measure/runs/riven_base_character_20261009/jr-green-p2t4-ba1f2b3.log)
+run_id: 11862
+END_MEASURE_AGENT_RESULT
