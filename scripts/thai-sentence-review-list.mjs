@@ -2,7 +2,7 @@
 // The list supports Daniel's separate sentence review gate. The script reads the pack files,
 // writes one Markdown file, and changes nothing else. It types no Thai text: it copies the
 // Thai text that the packs already hold.
-// Usage: node scripts/thai-sentence-review-list.mjs [--packs <dir>] [--out <file>]
+// Usage: node scripts/thai-sentence-review-list.mjs [--packs <dir>] [--out <file>] [--force]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,12 +13,14 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const defaultPacks = path.join(repoRoot, 'demo', 'public', 'stories');
 const defaultOut = path.join(repoRoot, 'docs', 'thai-sentence-review-list.md');
 
-/** Reads the two options of the command line. A relative path starts at the working directory. */
+/** Reads the options of the command line. A relative path starts at the working directory. */
 function parseArgs(argv) {
-  const options = { packs: defaultPacks, out: defaultOut };
+  const options = { packs: defaultPacks, out: defaultOut, force: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--packs' || arg === '--out') {
+    if (arg === '--force') {
+      options.force = true;
+    } else if (arg === '--packs' || arg === '--out') {
       const value = argv[i + 1];
       if (value === undefined) throw new Error(`missing value for ${arg}`);
       options[arg === '--packs' ? 'packs' : 'out'] = path.resolve(process.cwd(), value);
@@ -118,21 +120,37 @@ const header = [
   '',
 ];
 
-const options = parseArgs(process.argv.slice(2));
-const rows = [];
-for (const id of packIds(options.packs)) {
-  const story = readJson(path.join(options.packs, id, 'story.json'));
-  for (const sentence of listSentences(story)) rows.push({ pack: id, ...sentence });
+function main() {
+  const options = parseArgs(process.argv.slice(2));
+  if (!fs.existsSync(options.packs)) {
+    throw new Error(`packs folder not found: ${options.packs}`);
+  }
+  const rows = [];
+  for (const id of packIds(options.packs)) {
+    const story = readJson(path.join(options.packs, id, 'story.json'));
+    for (const sentence of listSentences(story)) rows.push({ pack: id, ...sentence });
+  }
+
+  const table = [
+    '| Pack | Sentence | English | Thai |',
+    '| --- | --- | --- | --- |',
+    ...rows.map((row) => `|${cell(row.pack)}|${cell(row.id)}|${cell(row.english)}|${cell(row.thai)}|`),
+  ];
+
+  const markdown = `${header.join('\n')}\n${table.join('\n')}\n`;
+  if (rows.length === 0 && !options.force && fs.existsSync(options.out)) {
+    throw new Error(`refusing to replace ${options.out} with an empty list; pass --force to overwrite`);
+  }
+  fs.mkdirSync(path.dirname(options.out), { recursive: true });
+  fs.writeFileSync(options.out, markdown, 'utf8');
+
+  console.log(`entries: ${rows.length}`);
 }
 
-const table = [
-  '| Pack | Sentence | English | Thai |',
-  '| --- | --- | --- | --- |',
-  ...rows.map((row) => `|${cell(row.pack)}|${cell(row.id)}|${cell(row.english)}|${cell(row.thai)}|`),
-];
-
-const markdown = `${header.join('\n')}\n${table.join('\n')}\n`;
-fs.mkdirSync(path.dirname(options.out), { recursive: true });
-fs.writeFileSync(options.out, markdown, 'utf8');
-
-console.log(`entries: ${rows.length}`);
+try {
+  main();
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(message.split('\n')[0]);
+  process.exitCode = 1;
+}

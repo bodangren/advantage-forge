@@ -45,6 +45,38 @@ const id = z.string().min(1);
 const text = z.string().trim().min(1);
 const paragraphIndex = z.number().int().nonnegative();
 
+// Characters that take no visible space: zero-width marks, bidi controls, and the byte order mark.
+const INVISIBLE_CHARACTERS = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFEFF]/g;
+
+/** True when the text has at least one character that is not whitespace or an invisible mark. */
+const hasVisibleCharacter = (value: string): boolean => value.replace(INVISIBLE_CHARACTERS, '').trim().length > 0;
+
+/** True when the value is a real calendar day written as YYYY-MM-DD. */
+const isCalendarDate = (value: string): boolean => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1) return false;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] ?? 0;
+  return day <= days;
+};
+
+/** True when the value is a plain relative path: no absolute root, scheme, NUL, `..`, or backslash. */
+const isPlainRelativePath = (value: string): boolean =>
+  !value.includes('\u0000') &&
+  !value.includes('\\') &&
+  !value.includes('://') &&
+  !value.startsWith('/') &&
+  !/^[A-Za-z]:/.test(value) &&
+  !value.split('/').some((segment) => segment === '..');
+
+/** Origin `missing` names an entry with no translation, so it cannot carry one. */
+const missingHasNoTranslation = (entry: { origin?: string | undefined; translation?: string | undefined }) =>
+  !(entry.origin === 'missing' && entry.translation !== undefined);
+
 /** Name of the source of a translation. */
 export const glossOriginSchema = z.enum(['workbook', 'model', 'missing']);
 /** Review state of a gloss. */
@@ -59,9 +91,10 @@ export const storyParagraphSchema = z
     origin: glossOriginSchema.optional(),
     review: glossReviewSchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine(missingHasNoTranslation, { message: 'origin missing cannot carry a translation', path: ['origin'] });
 
-export const storyVocabularySchema = z
+const vocabularyFields = z
   .object({
     /** Stable id within the story, e.g. "w-brave". */
     id,
@@ -77,6 +110,11 @@ export const storyVocabularySchema = z
   })
   .strict();
 
+export const storyVocabularySchema = vocabularyFields.refine(missingHasNoTranslation, {
+  message: 'origin missing cannot carry a translation',
+  path: ['origin'],
+});
+
 export const storySentenceSchema = z
   .object({
     id,
@@ -91,7 +129,8 @@ export const storySentenceSchema = z
     review: glossReviewSchema.optional(),
   })
   .strict()
-  .refine((s) => s.words.join(' ') === s.text, { message: 'words do not join to text', path: ['words'] });
+  .refine((s) => s.words.join(' ') === s.text, { message: 'words do not join to text', path: ['words'] })
+  .refine(missingHasNoTranslation, { message: 'origin missing cannot carry a translation', path: ['origin'] });
 
 export const storyFillSchema = z
   .object({
@@ -143,12 +182,12 @@ export const storySourceSchema = z
     review: z
       .object({
         approved: z.boolean(),
-        reviewer: text.optional(),
+        reviewer: text.refine(hasVisibleCharacter, 'reviewer must include a visible character').optional(),
         date: z
           .string()
-          .regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be an ISO date (YYYY-MM-DD)')
+          .refine(isCalendarDate, 'date must be a real calendar date (YYYY-MM-DD)')
           .optional(),
-        recordPath: text.optional(),
+        recordPath: text.refine(isPlainRelativePath, 'recordPath must be a plain relative path').optional(),
       })
       .strict()
       .superRefine((review, ctx) => {
@@ -288,12 +327,12 @@ const hasTranslation = (entry: ReviewableEntry): boolean =>
   typeof entry.translation === 'string' && entry.translation.trim() !== '';
 
 /**
- * Rule 6 of the derivation: an entry with no translation, or with origin `missing`, is not counted.
- * The filter runs first (default D1 of the test strategy), so the markers of an uncounted entry
- * do not change the pack.
+ * Rule 6 of the derivation: an entry with no translation is not counted. The filter runs first
+ * (default D1 of the test strategy), so the markers of an uncounted entry do not change the pack.
+ * A translated entry with origin `missing` is rejected by the schema; on an object that skipped
+ * the parser it counts as unreviewed, because origin `missing` never approves text.
  */
-const isCounted = (entry: ReviewableEntry): boolean =>
-  hasTranslation(entry) && entry.origin !== 'missing';
+const isCounted = (entry: ReviewableEntry): boolean => hasTranslation(entry);
 
 /**
  * The state of one counted entry. Rules 1 to 5 of spec.md; the first rule that matches wins.
@@ -395,7 +434,10 @@ export function isCompatible(
  * saved flashcards (the ids are the record ids); in the demo they are a story's items. Every
  * `StoryInput` is a valid `PracticeInput`, so a game typed on it plays both.
  */
-export const practiceWordSchema = storyVocabularySchema.extend({ definition: text.optional() }).strict();
+export const practiceWordSchema = vocabularyFields
+  .extend({ definition: text.optional() })
+  .strict()
+  .refine(missingHasNoTranslation, { message: 'origin missing cannot carry a translation', path: ['origin'] });
 
 export const practiceSentenceSchema = storySentenceSchema;
 

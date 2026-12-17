@@ -223,12 +223,9 @@ export function buildBankStory(
     pair.review === 'approved' && approvalOpen && !conflicts.has(pair.en);
   const contested = (pair: MarkedPair) => hasMarker(pair) || conflicts.has(pair.en);
 
-  let survivors = 0;
-  /** A saved decision: it keeps its origin and review, and an approved one counts as a survivor. */
-  const kept = (hit: { origin?: Origin | 'missing' | undefined; review?: Review | undefined }) => {
-    if (hit.review === 'approved') survivors += 1;
-    return marks({ origin: hit.origin, review: hit.review ?? 'unreviewed' });
-  };
+  /** A saved decision: it keeps its saved origin and review. */
+  const kept = (hit: { origin?: Origin | 'missing' | undefined; review?: Review | undefined }) =>
+    marks({ origin: hit.origin, review: hit.review ?? 'unreviewed' });
 
   const paragraphs = paragraphTexts.map((text, i): StoryInput['paragraphs'][number] => {
     const list = pairs[i] ?? [];
@@ -299,12 +296,35 @@ export function buildBankStory(
     ...sentences.filter((s) => s.translation !== undefined),
   ];
   const generated = counted.some((entry) => entry.origin !== 'workbook');
-  // The saved approval survives only while a saved approved entry survives and its record file exists.
+  // Every approved output entry must match a saved approved entry with the same text and Thai text.
+  // A package marker that approves changed or new text leaves the approval unmatched, so the
+  // saved record is dropped and the pack reads unreviewed.
+  const approvedSaved: boolean[] = [];
+  for (const [i, entry] of paragraphs.entries()) {
+    if (entry.review !== 'approved') continue;
+    const old = entry.translation === undefined ? undefined : savedParagraph(prior, i, entry.text, entry.translation);
+    approvedSaved.push(old?.review === 'approved');
+  }
+  for (const entry of vocabulary) {
+    if (entry.review !== 'approved') continue;
+    approvedSaved.push(
+      savedWord(prior, entry.id, entry.term, entry.definition, entry.translation)?.review === 'approved',
+    );
+  }
+  for (const entry of sentences) {
+    if (entry.review !== 'approved') continue;
+    const old = entry.translation === undefined ? undefined : savedSentence(prior, entry.id, entry.text, entry.translation);
+    approvedSaved.push(old?.review === 'approved');
+  }
+  const everyApprovedSaved = approvedSaved.length > 0 && approvedSaved.every(Boolean);
+  // The saved approval survives only while every approved output entry is a saved approved entry
+  // and the record file exists. A package that re-asserts an approved marker on unchanged text
+  // matches the saved entry, so the approval is kept.
   const priorReview = prior?.source.review;
   const keepReview =
     priorReview !== undefined &&
     priorReview.approved &&
-    survivors > 0 &&
+    everyApprovedSaved &&
     priorReview.recordPath !== undefined &&
     isRecordFile(priorReview.recordPath);
 
@@ -348,20 +368,29 @@ function pictures(pkg: LessonPackage): string[] {
 
 async function main(): Promise<void> {
   if (!existsSync(PACKAGES)) throw new Error(`package folder not found: ${PACKAGES} (set DEMO_PACKAGES)`);
-  const index: StoryIndexEntry[] = [];
-  const keep = new Set<string>();
+  // Build every story before any write, so a bad package leaves every pack and the index untouched.
+  const plans: { id: string; path: string; pkg: LessonPackage; dir: string; files: string[]; built: StoryInput }[] = [];
   for (const file of BANK_STORIES) {
     const path = join(PACKAGES, `${file}.json`);
     const pkg = JSON.parse(readFileSync(path, 'utf8')) as LessonPackage;
     const id = slug(pkg.meta.title.replace(/['’]/g, ''));
-    keep.add(id);
     const dir = join(OUT, id);
     // The saved pack of this id, read before any write. buildBankStory validates it.
     const savedPath = join(dir, 'story.json');
     const saved: unknown = existsSync(savedPath) ? JSON.parse(readFileSync(savedPath, 'utf8')) : undefined;
+    const files = pictures(pkg);
+    for (const [name, source] of [['article.mp3', pkg.audio?.article], ['words.mp3', pkg.audio?.words]] as const) {
+      const from = source ? join(PACKAGES, source) : '';
+      if (from && existsSync(from)) continue;
+      if (pkg.audio?.[name === 'article.mp3' ? 'article' : 'words']) throw new Error(`${id}: the package lists ${name}, but the file is missing`);
+    }
+    const built = buildBankStory(id, file, pkg, files.length, saved);
+    plans.push({ id, path, pkg, dir, files, built });
+  }
+  const index: StoryIndexEntry[] = [];
+  for (const { id, path, pkg, dir, files, built } of plans) {
     mkdirSync(dir, { recursive: true });
     console.log(`${id} <- ${path}`);
-    const files = pictures(pkg);
     for (const [i, source] of files.entries()) {
       const target = join(dir, `img-${i + 1}.webp`);
       if (existsSync(target) && !FORCE) continue;
@@ -373,7 +402,6 @@ async function main(): Promise<void> {
       if (from && existsSync(from)) copyFileSync(from, join(dir, name));
       else if (pkg.audio?.[name === 'article.mp3' ? 'article' : 'words']) throw new Error(`${id}: the package lists ${name}, but the file is missing`);
     }
-    const built = buildBankStory(id, file, pkg, files.length, saved);
     writeFileSync(join(dir, 'story.json'), JSON.stringify(built, null, 2) + '\n');
     console.log(
       `  story.json: ${built.level}, ${built.paragraphs.length} paragraphs, ${built.vocabulary.length} words, ` +
