@@ -1,0 +1,42 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P2 (Phase 2: Build the base)
+task: T3 Retarget every shared clip to the Riven joints (RIVEN.clips: leg, stride, lift, heelZ, toeZ, reach); Red: tests/riven-clips.test.ts
+status: partial
+run_id: 11832
+baseline_sha: 7bd0ce25f41885c5e7b7b87c096c6e1b0467b8e9
+phase_base_sha: 7bd0ce25f41885c5e7b7b87c096c6e1b0467b8e9
+role_base_sha: 7bd0ce25f41885c5e7b7b87c096c6e1b0467b8e9
+red_pre_commit_head: d9f43bd842482dfc82690812d778dc726fd6ac8a
+resulting_head: dffd2165c835bf05913d3c83118b0351db506711
+commits:
+- dffd2165c835bf05913d3c83118b0351db506711 (test(riven): red tests for the Phase 2 base clips)
+files:
+- tests/riven-clips.test.ts (owned test, new)
+- measure/tracks/riven_base_character_20261009/plan.md (task marked [~], Red evidence and the zero-failing-row finding added)
+- measure/runs/riven_base_character_20261009/red-clips-7bd0ce2.log (Red gate output)
+- measure/runs/riven_base_character_20261009/red-clips-7bd0ce2.json (Red JSON reporter)
+- measure/runs/riven_base_character_20261009/red-clips-check-7bd0ce2.log (./forge check avatar-base --pack riven-lands --fast output)
+- measure/runs/riven_base_character_20261009/tsc-before-7bd0ce2.log (typecheck before)
+- measure/runs/riven_base_character_20261009/tsc-after-7bd0ce2.log (typecheck after)
+- measure/runs/riven_base_character_20261009/mid-red-7bd0ce2.log (this log; committed as a follow-up commit, final HEAD in the role final message)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-clips.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-clips-7bd0ce2.json > measure/runs/riven_base_character_20261009/red-clips-7bd0ce2.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=0, "Test Files  1 passed (1)", "Tests  32 passed (32)"
+- Red proof: rows_total=32 rows_real=24 rows_real_failed=0 rows_fixture=8 rows_fixture_failed=0 rows_not_run=0 rows_untagged=0 passed=32 failed=0
+- finding (zero failing rows): every strategy row for T3 already passes at phase_base_sha 7bd0ce25. Task 1 Green (commit 8942fa08) set RIVEN.clips (leg, stride, lift, heelZ, toeZ, reach) and the shared clips already satisfy checkGround at 0.015 m. ./forge check avatar-base --pack riven-lands --fast exits 0 and prints "ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)" (red-clips-check-7bd0ce2.log). The built checkGround result has rest 4.5e-12 and 0 sinks. The base has the 8 clips in the chibi order. Each duration ratio is 1 (the chibi duration). No test is invented to fail.
+- guards (all 32 rows pass at Red): 24 [real] rows hold C0 to C9 (sources exist; 8 clips; whole-base checkGround; rest floor; 8 one-clip checkGround rows; 8 duration rows; RIVEN.clips fields; heelZ and toeZ equal the fit.md foot rows; reach maps the chibi right shoulder frame to the Riven right shoulder; the table retunes and does not copy the chibi values). 8 [fixture] rows hold G0 to G7 (positive control; a fixture clip that sinks 0.03 m fails checkGround and names the clip; a one-clip filter checks only the named clip; tolerance edge 0.010 m passes and 0.016 m fails; rest floor edge; duration edges; the RIVEN.clips field checker; the fit.md and reach checkers).
+- tsc before: tsc_exit=2, tsc_errors=53, tsc_files=15 (same as baseline tsc-before-ee4f266.log)
+- tsc after: tsc_exit=2, tsc_errors=53, tsc_files=15, tsc_owned_errors=0, tsc_new_lines=0
+- no .only, .skip, or .todo in the new test; A9 grep for measure/(tracks|archive)/ prints nothing
+- frozen SHA-256: tests/riven-clips.test.ts ad1c22b22adf2284f5517bad8f7223d95413dc8b3c5b9ed451207e9389483d2d; tests/helpers/riven-fit-table.ts (unchanged) 768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb; tests/riven-skeleton.test.ts and tests/riven-proportions.test.ts unchanged
+- no change to packs/riven-lands/**, assets/**, src/**, or any production file; full suite not run
+exact_remaining_failures:
+- 0 failed rows in tests/riven-clips.test.ts. All 32 rows pass at phase_base_sha 7bd0ce25: the contract named by the strategy is already satisfied by Task 1 Green, so the failing-first Red state does not exist.
+- The task stays [~]. The remaining work of Task 3 is not a Red test: the command checks (./forge check avatar-base --pack riven-lands exits 0 and prints ground ok; ./forge animate avatar-base --pack riven-lands --fast --clip <name> for the 8 clips) and gate G3 (vision review of each strip and GIF for the 5 contact pairs).
+handoff:
+- Question: how should the orchestrator dispose of a T3 Red round with zero failing rows? Options: (a) accept tests/riven-clips.test.ts as guard rows and send Task 3 to Green for the command checks and gate G3; (b) refresh the strategy to name gap_closing for T3 and declare gaps: and breakage_proof: in a follow-up round; (c) name a new real contract that the current clips fail. Default recommendation: (a). The strategy names no gap_closing, so this log declares no red_kind line; the mid-red gate will see RED_TEST_COMMAND exit 0 instead of a failure.
+- If option (a): Green must not change the 32 guard rows. Green runs ./forge check avatar-base --pack riven-lands (exit 0, prints ground ok), ./forge animate avatar-base --pack riven-lands --fast --clip <name> for idle, walk, run, attack, hit, rest, cheer, and cast, records the strip and GIF paths, and runs gate G3 with a vision reviewer whose family differs from the builder family (deepseek) and from minimax. The G3 record schema is section 9 of the strategy: 8 clips times 5 contact pairs plus 8 reads_as_name keys.
+- If option (c): the plan fixes the T3 rows and no strategy row currently fails. A changed contract needs a plan or strategy update before Red can test it.
+END_MEASURE_AGENT_RESULT
