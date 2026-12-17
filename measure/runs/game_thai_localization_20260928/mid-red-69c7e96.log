@@ -1,0 +1,48 @@
+MEASURE_AGENT_RESULT
+run_id: 11746
+role: measure-mid-red
+status: complete
+red_kind: failing_first
+track: game_thai_localization_20260928
+phase: P3 "Phase 3: Integration"
+task: G1 "Add origin, review, and source.review to the strict schemas." (session P3 G1)
+baseline_sha: 69c7e96c17c7052c7a125c963842419f1f900e8b
+phase_base_sha: 69c7e96c17c7052c7a125c963842419f1f900e8b
+role_base_sha: 69c7e96c17c7052c7a125c963842419f1f900e8b
+head_at_finish: the commit that adds this log; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-69c7e96.log
+commits:
+  - 1deead339249ee8e30a92541f53b5cde173c8e7e test(thai): red tests for origin, review, and source.review in the strict schemas
+  - L = the commit that adds this log (find it with the git log command above)
+tests:
+  - tests/apk3d/contracts.test.ts, new describe "story review markers (G1)" with 12 cases (rows SC1 to SC10)
+files:
+  - tests/apk3d/contracts.test.ts
+  - measure/tracks/game_thai_localization_20260928/plan.md (the [~] marker on the G1 task kept; Red evidence added; Result stays pending for Green)
+  - measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log
+  - measure/runs/game_thai_localization_20260928/red-g1-69c7e96.log
+  - measure/runs/game_thai_localization_20260928/mid-red-69c7e96.log
+red_command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts --maxWorkers=1"
+red_result: exit 1; Test Files 1 failed (1); Tests 8 failed | 39 passed (47)
+remaining_failures (exact; each is the Red target and fails on `unrecognized_keys` for origin, review, or source.review):
+  - SC1 strict schemas accept origin and review on paragraphs, vocabulary, and sentences
+  - SC2 practice words and sentences accept origin and review, and toPracticeInput keeps them
+  - SC3 rejects unknown origin and review values (control fails first)
+  - SC4 source.review accepts approved false without evidence
+  - SC5 parseStoryInput throws when approved is true and reviewer, date, or recordPath is missing or empty (control fails first)
+  - SC6 parseStoryInput throws on a date that is not an ISO date (control fails first)
+  - SC8 source.review rejects an unknown key with the unrecognized_keys code (control fails first)
+  - SC10 (APK shapes part) a story with markers still maps to the two APK shapes without them
+guards_passing_at_red: SC7 (two cases: extra keys, every fixture and demo pack parses), SC9, SC10 (legacy conversion part)
+baseline_full_suite: exit 1 in 2528 s; Test Files 1 failed | 348 passed | 4 skipped (353); Tests 1 failed | 4846 passed | 29 skipped (4876); the one failed file is tests/preset-colour.test.ts (known). Record: red-baseline-fullsuite-69c7e96.log. Taken before the first test edit.
+typecheck_compare: tsc --noEmit exit 2; error TS lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the key files is empty; no new diagnostic; none names a Thai path. Record: red-g1-69c7e96.log.
+hard_rules: H6 met (the two Thai literals of the practice fixture are now the ASCII placeholders t-bridge and t-lantern; the new block has no Thai character). H1 met (no Thai text and no production file changed). H7 met (the new rows read files only).
+design_notes:
+  - The first Red draft (scratchpad g1-block.ts) was checked against rows SC1 to SC10 and used with three changes: SC2 parses the marked story with safeParse so a Red failure is an assertion, not a thrown parse; SC10 is split in two cases so the legacy guard passes at Red and only the APK shapes part fails; `.at(-1)` became an index read to avoid a lib dependency.
+  - Rows PP2 to PP4 (contracts.test.ts:123-131 and :218-240, content.test.ts:8-22) are not edited. They belong to the G4 Red round.
+  - After G1 Green, SC5 and SC8 need `source.review` to be an object schema with `.strict()`; the message check `toThrow(field)` needs the field name in the issue path, which a zod issue path gives.
+anti_patterns_used: A3 (no digit-only count; counts are labeled expectations), A4 (every loop first asserts a non-empty list or a control), A7 (no bare English word in a filter)
+plan_updates: G1 task: Red evidence line added; marker stays [~]; Result stays pending (Green).
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none (no company-facing fact moved; no Thai text changed).
+handoff: Orchestrator. Send G1 to Green with GREEN_TEST_COMMAND = the Red command plus tests/apk3d/imports.test.ts tests/games/monster-encounters/content.test.ts tests/host/demo-stories.test.ts (section 4 of test-strategy.md). Green changes only src/apk3d/contracts/story-input.ts: optional `origin` (workbook, model, missing) and `review` (approved, unreviewed) on the paragraph, vocabulary, and sentence schemas (the practice schemas extend them), and an optional strict `source.review` object (approved, reviewer, date, recordPath) that requires reviewer, date (YYYY-MM-DD), and recordPath when approved is true. Do not change toStoryIndexEntry in G1. The practice sentence schema is storySentenceSchema, so adding the fields there covers practice sentences; practiceWordSchema extends storyVocabularySchema. Questions for the PM: none; no default needed beyond the strategy defaults.
+END_MEASURE_AGENT_RESULT
