@@ -143,7 +143,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - Mutations MU16 to MU19 were not run here. The adversarial role runs them.
     - The full suite was not run. The orchestrator runs it at the phase gate (CO1).
 
-- [ ] Task: Prepare the sentence translations for Daniel's separate review.
+- [~] Task: Prepare the sentence translations for Daniel's separate review.
   - Files: `scripts/thai-sentence-review-list.mjs`; `docs/thai-sentence-review-list.md`.
   - Red file `tests/apk3d/thai-sentence-review-list.test.ts`: case `the list holds every unreviewed sentence of the four demo packs`;
     case `each list entry copies the Thai text unchanged`;
@@ -152,6 +152,22 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     Each entry names the pack id, the sentence id, the English text, and the existing Thai text.
     The script copies the Thai text unchanged and writes no new Thai text.
   - Done when: the list exists; the copy test passes; the PM can open the Thai gate from the list.
+  - Red evidence (strategy rows RL1 to RL6, run 11792): `tests/apk3d/thai-sentence-review-list.test.ts` exits 1
+    with `Test Files 1 failed (1)` and `Tests 6 failed (6)`. All six rows RL1 to RL6 fail on their own
+    assertion (`script missing: scripts/thai-sentence-review-list.mjs`) before any spawn. G5c has no guard
+    row: all six rows are `fail` rows. The type-check compare (exit 2, 53 errors, 15 files, no new diagnostic
+    against `strategy-tsc-baseline-078f60c.txt`, no error names the new test) is in
+    `measure/runs/game_thai_localization_20260928/mid-red-d515771.log`.
+  - Red notes: the rows follow seam S4. The test spawns `node scripts/thai-sentence-review-list.mjs
+    [--packs <dir>] [--out <file>]` with an explicit `--out` under a temporary folder; it never writes in
+    `docs/`. It parses the Markdown table with the columns Pack, Sentence, English, Thai in this order, and
+    reads the labeled integer `entries: <n>` from stdout (A3). RL1 computes the expected set from the packs:
+    translated sentences whose `review` is `unreviewed` (H5: no fixed count). RL2 also checks a synthetic
+    `|` escape and whitespace copied exactly. RL3 uses synthetic approved, unreviewed, model-default, and
+    workbook-default sentences with presence controls first (A4). RL5 checks the script holds no Thai
+    character (H6) and the list copies only demo pack Thai. RL6 compares the copy tree hash, the real demo
+    tree hash, and `git status --short` before and after. The test file holds no Thai character and no
+    `measure/` path (A9).
   - Result: pending.
 
 - [b] Task: Record Daniel's sentence review. deferred:thai (Google Task id pending; the PM opens the gate from the list).
