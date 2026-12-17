@@ -97,7 +97,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - The full suite was not run here. The orchestrator runs it at the phase gate.
     - Design: rule 6 filters first (default D1), so an entry with no translation or with origin `missing` is not counted and its markers do not change the pack. The three false conditions of spec.md and the fourth one of default D2 (incomplete evidence) each return false. The function never throws.
 
-- [ ] Task: Migrate the four demo packs with sentence-level markers.
+- [~] Task: Migrate the four demo packs with sentence-level markers. (Red round P3 G5b, run 11781)
   - Files: `demo/public/stories/<id>/story.json` for the four packs; `demo/public/stories/index.json`.
   - Red file `tests/host/demo-stories.test.ts`: case `each demo pack carries a documented approval from the record`;
     case `paragraph and vocabulary entries are model origin and approved`;
@@ -112,6 +112,23 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
   - Done when: the four rows read `reviewed: false` and agree with the derivation (lines 9, 18, 27, 36);
     each pack derives partial; both A1 fixtures read `reviewed: false`; the hash check reports no
     Thai text change.
+  - Red evidence (strategy rows DM1 to DM8, run 11781): `tests/host/demo-stories.test.ts` exits 1 with
+    `Test Files 1 failed (1)` and `Tests 5 failed | 16 passed (21)`. Rows DM1 to DM5 fail on their own
+    assertions. DM1 finds no `translationsGenerated` and no `source.review`. DM2 finds no `origin` on a
+    paragraph. DM3 finds no `origin` on a sentence. DM4 finds a derived `reviewed: true` against the
+    `reviewed: false` of the index row. DM5 finds a derived `reviewed: true` and a clone whose sentences
+    read `approved` that reads `false`. Guard rows DM6, DM7, and DM8 pass. The neighbour files
+    `tests/apk3d/contracts.test.ts` and `tests/games/monster-encounters/content.test.ts` pass with the
+    Red file in place (`Test Files 2 passed (2)`, `Tests 77 passed (77)`). The type-check compare (exit 2,
+    53 errors, 15 files, no new diagnostic against `strategy-tsc-baseline-078f60c.txt`) and the CO3 Thai
+    check (`thai_files_checked: 13`, `thai_strings_compared: 212`, `thai_pack_diffs: 0`) are in
+    `measure/runs/game_thai_localization_20260928/mid-red-557d542.log`.
+  - Red notes: the new helper `tests/apk3d/thai-hash.ts` holds the hash definitions and the baseline
+    table of the strategy. The Thai range of the existing regex now reads `\u0E00-\u0E7F`, so the
+    changed test file holds no Thai character (H6); the check is unchanged. The rows read every count
+    from the packs and from the `Glosses` cell of `docs/thai-review-record.md` (H5, A3). The packs hold
+    60 approved entries (3 paragraph glosses and 12 vocabulary glosses per pack) and 39 translated
+    sentences; the rows hold no fixed count. The task stays `[~]` for Green.
   - Result: pending.
 
 - [ ] Task: Prepare the sentence translations for Daniel's separate review.
