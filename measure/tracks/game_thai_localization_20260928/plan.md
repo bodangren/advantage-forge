@@ -407,7 +407,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G6: Show the unreviewed warning in the demo
 
-- [~] Task: Add the warning to the selector and the reader.
+- [x] Task: Add the warning to the selector and the reader. (bd44d2d5bc7456e530a81809f2060c5964eca5e8)
   - Files: `src/host/strings.en.ts`; `src/host/selector.ts` (`Selector.renderStories`);
     `src/host/reader.ts` (`Reader.show`).
   - Red file `tests/host/unreviewed-warning.test.ts`: case `selector warns when an index row is unreviewed`;
@@ -456,7 +456,21 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     (default D7); the PM confirms the wording. The new test files hold no Thai character (H6) and
     name no `measure/` path (A9). No row writes a file or runs `main()` (H7). No production file
     changed, and the dirty paths of other sessions stay untouched. The task stays `[~]` for Green.
-  - Result: pending.
+  - Result: bd44d2d5bc7456e530a81809f2060c5964eca5e8. Green evidence (run 11835):
+    - Green command (`GREEN_TEST_COMMAND`, heavy runner): exit 0; `Test Files 4 passed (4)`; `Tests 54 passed (54)`. Rows UW1 to UW13 pass (13 failed at Red).
+    - Changed files: `src/host/strings.en.ts`, `src/host/selector.ts`, `src/host/reader.ts`. No test, no `main.ts`, no data, and no Thai text changed. The code holds no Thai literal that Green wrote.
+    - Warning strings for the PM to confirm (D7, public-facing text):
+      - `host.selector.unreviewed`: "A Thai reviewer has not checked the Thai meanings of this story yet."
+      - `host.reader.unreviewed`: "A Thai reviewer has not checked the Thai meanings in this story yet."
+    - Selector: `renderStories` shows the selector warning in a `<small class="unreviewed">` inside the card of a row that reads `reviewed: false`. A reviewed row shows no warning. The selector shows no approved label on any card.
+    - Reader: `Reader.show` derives the state with `toStoryIndexEntry(story).reviewed`. When it is false, `show` writes a `<div class="unreviewed" role="note">` under the hint in read mode and in lookback mode. Each `show` rebuilds `innerHTML`, so a later show of an approved pack carries no warning. The signature of `show` is unchanged and `main.ts` is unchanged (UW11).
+    - Both warnings go through `esc(t(key))`. Neither element has a `hidden` attribute or an inline `display:none` (UW12). No style rule for the class `unreviewed` exists yet. Phase 4 reviews how the warning looks.
+    - Type check, whole repository (`node node_modules/typescript/bin/tsc --noEmit`, heavy runner): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the key lines against `strategy-tsc-baseline-078f60c.txt` is empty; no error names a `src/host` file or a Thai path.
+    - CO3 Thai check against `5217c621` and against the phase base `76e1c063`: `thai_files_checked: 13`; `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0 in both runs.
+    - Red test files unchanged: `git diff dc70aff1 HEAD -- tests/host/unreviewed-warning.test.ts tests/host/dom-stub.ts tests/host/demo-stories.test.ts` is empty.
+    - `node measure/tools/generate.mjs --check`: exit 0. `./measure/doctor.sh`: exit 0.
+    - Full suite: not run here. The orchestrator runs it at the phase gate (CO1).
+    - Mutations were not run by Green. The adversarial role runs them.
 
 G7 and G8 are monorepo tasks. Forge records the dependency in `docs/thai-pipeline-scope.md`.
 Forge writes no monorepo file and runs no mirror test for those gaps.
