@@ -1,0 +1,1140 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/preset-colour.test.ts (15 tests | 9 failed) 3844ms
+   ✓ preset colour contract: a texel at the slot default becomes the option (2)
+     ✓ recolours the exact default to the option within 3/255 2ms
+     ✓ recolours the -0.25 shade to the option shade within 6/255 0ms
+   ✓ preset colour contract: the baked preset atlases land on their option (1)
+     ✓ scripts/preset-colour-check.mjs exits 0 for ball, kite, paint-splash, paint-pot 1033ms
+   ❯ preset colour contract: the pinned table of every variant asset (1)
+     × keeps every pinned asset, preset, and slot, and reports each change by name 1993ms
+   ❯ preset colour contract: --pack reads the pack output folder (11)
+     ✓ [guard] P0 the fixture is valid: a call without --pack reads out/<asset>/ as before and exits 0 98ms
+     ✓ [guard] P1 the fixture drift is real: a drifting out/<asset>/ exits 1 and names the slot 71ms
+     ✓ [guard] P2 a call without --pack never reads the pack folder: only out/riven-lands/<asset>/ exists, exit 2 67ms
+     × [pack] P3 --pack riven-lands reads out/riven-lands/<asset>/ and exits 0 65ms
+     × [pack] P4 --pack riven-lands before the asset name reads the same folder 71ms
+     × [pack] P5 --pack riven-lands ignores a drifting out/<asset>/ and checks the pack folder 74ms
+     × [pack] P6 --pack riven-lands reports drift of the pack folder and exits 1 70ms
+     × [pack] P7 --pack riven-lands with no pack folder for the asset exits 2 and names the pack path 72ms
+     × [pack] P8 an unknown pack exits 1 with the pack text of docs/pack-layout.md 70ms
+     × [pack] P9 --pack as the last token exits 2 with the usage line 67ms
+     × [pack] P9 --pack alone exits 2 with the usage line 69ms
+ ❯ tests/riven-variants.test.ts (67 tests | 32 failed) 43ms
+   ✓ riven variants: slots and defaults (Task 1 already supplies these) (2)
+     ✓ [real] V1 the slot names are skin, hair, eyes, cloth, in the chibi order 5ms
+     ✓ [real] V2 the four default options of Task 1 stay unchanged 1ms
+   ❯ riven variants: option names and order equal the chibi base (4)
+     × [real] V3 slot skin has the chibi option names in the chibi order 6ms
+     × [real] V3 slot hair has the chibi option names in the chibi order 1ms
+     × [real] V3 slot eyes has the chibi option names in the chibi order 2ms
+     × [real] V3 slot cloth has the chibi option names in the chibi order 1ms
+   ❯ riven variants: each option is no more saturated than the chibi option (5)
+     × [real] V4 slot skin: HSL saturation at or below the chibi option of the same name 1ms
+     × [real] V4 slot hair: HSL saturation at or below the chibi option of the same name 1ms
+     × [real] V4 slot eyes: HSL saturation at or below the chibi option of the same name 1ms
+     × [real] V4 slot cloth: HSL saturation at or below the chibi option of the same name 1ms
+     ✓ [real] V5 the default option of each slot is below the chibi default in saturation (cloth sky is sage) 1ms
+   ❯ riven variants: presets equal the chibi base (9)
+     × [real] V6 the preset names equal the chibi preset names 1ms
+     × [real] V7 preset sunny: every pick equals the chibi pick 1ms
+     × [real] V7 preset forest: every pick equals the chibi pick 1ms
+     × [real] V7 preset night: every pick equals the chibi pick 1ms
+     × [real] V7 preset frost: every pick equals the chibi pick 1ms
+     × [real] V8 preset sunny: every pick names a Riven slot and option 1ms
+     × [real] V8 preset forest: every pick names a Riven slot and option 1ms
+     × [real] V8 preset night: every pick names a Riven slot and option 1ms
+     × [real] V8 preset frost: every pick names a Riven slot and option 1ms
+   ❯ riven variants: the starter sets resolve on the Riven options (16)
+     ✓ [real] V9 the starter sets are listed, so the starter rows are not vacuous 0ms
+     × [real] V10 starter knight: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter wizard: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter cleric: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter rogue: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter ranger: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter bard: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter witch: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter druid: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter shaman: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter duelist: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter swashbuckler: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter treasure-hunter: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter explorer: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter gladiator: every tints pair names an existing Riven option 1ms
+     × [real] V10 starter shield-maiden: every tints pair names an existing Riven option 1ms
+   ✓ riven variants: checkers on fixtures (31)
+     ✓ [fixture] G0 positive control: the good fixture passes every checker 1ms
+     ✓ [fixture] G1 the chibi base is a valid reference: four slots, more than one option each, and presets 0ms
+     ✓ [fixture] G2 the HSL saturation function matches hand values 0ms
+     ✓ [fixture] G3 a slot named outfit instead of cloth fails and names the slot 0ms
+     ✓ [fixture] G3 a slot named clothing instead of cloth fails and names the slot 0ms
+     ✓ [fixture] G4 an extra slot named outfit fails and names the slot 0ms
+     ✓ [fixture] G4 an extra slot named clothing fails and names the slot 0ms
+     ✓ [fixture] G5 a changed slot order fails 0ms
+     ✓ [fixture] G6 slot skin without option light fails and names both 0ms
+     ✓ [fixture] G6 slot skin without option deep fails and names both 0ms
+     ✓ [fixture] G6 slot hair without option black fails and names both 0ms
+     ✓ [fixture] G6 slot hair without option teal fails and names both 0ms
+     ✓ [fixture] G6 slot eyes without option blue fails and names both 0ms
+     ✓ [fixture] G6 slot eyes without option violet fails and names both 0ms
+     ✓ [fixture] G6 slot cloth without option linen fails and names both 0ms
+     ✓ [fixture] G6 slot cloth without option slate fails and names both 0ms
+     ✓ [fixture] G7 slot skin with an extra option fails and names both 0ms
+     ✓ [fixture] G7 slot hair with an extra option fails and names both 0ms
+     ✓ [fixture] G7 slot eyes with an extra option fails and names both 0ms
+     ✓ [fixture] G7 slot cloth with an extra option fails and names both 0ms
+     ✓ [fixture] G8 the same options in another order fail and name the slot 0ms
+     ✓ [fixture] G9 a changed default option name or color fails and names the slot 0ms
+     ✓ [fixture] G10 saturation: equal to the chibi passes, above it fails with the slot, the option, and both values 0ms
+     ✓ [fixture] G11 a color that is not #rrggbb fails and names the slot and the option 0ms
+     ✓ [fixture] G12 a missing option makes the saturation check fail, not pass vacuously 0ms
+     ✓ [fixture] G13 a base with no presets fails the preset name check and says so 0ms
+     ✓ [fixture] G14 a missing and an extra preset each fail and name the preset 0ms
+     ✓ [fixture] G15 a changed pick fails and names the preset and the slot 0ms
+     ✓ [fixture] G16 a preset that names a missing option fails and names the preset, the slot, and the option 0ms
+     ✓ [fixture] G17 a preset that names an unknown slot fails and names the slot 0ms
+     ✓ [fixture] G18 a starter pair that is not a Riven option fails and names the starter, the slot, and the option 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 41 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: the pinned table of every variant asset > keeps every pinned asset, preset, and slot, and reports each change by name
+AssertionError: preset pin changed:
+science-p3-ben: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)
+science-p3-lily: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "science-p3-ben: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)",
++   "science-p3-lily: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)",
++ ]
+
+ ❯ tests/preset-colour.test.ts:178:67
+    176|     for (const name of pinAssetNames) if (!seen.has(name)) changes.pus…
+    177|     expect(compared, 'every pinned preset slot must be compared').toBe…
+    178|     expect(changes, `preset pin changed:\n${changes.join('\n')}`).toEq…
+       |                                                                   ^
+    179|   }, 240_000);
+    180| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/40]⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P3 --pack riven-lands reads out/riven-lands/<asset>/ and exits 0
+AssertionError: status 2
+stdout:
+
+stderr:
+preset-colour-check: missing out/avatar-base/textures/tint-mask.png
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/preset-colour.test.ts:302:43
+    300|     const root = await setOut({ riven: 0 });
+    301|     const result = runCheck(root, [ASSET, '--pack', PACK]);
+    302|     expect(result.status, report(result)).toBe(0);
+       |                                           ^
+    303|     expect(result.stdout).toContain('result ok: every checked preset s…
+    304|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/40]⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P4 --pack riven-lands before the asset name reads the same folder
+AssertionError: status 2
+stdout:
+
+stderr:
+preset-colour-check: missing out/--pack/textures/tint-mask.png
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/preset-colour.test.ts:309:43
+    307|     const root = await setOut({ riven: 0 });
+    308|     const result = runCheck(root, ['--pack', PACK, ASSET]);
+    309|     expect(result.status, report(result)).toBe(0);
+       |                                           ^
+    310|     expect(result.stdout).toContain(`${ASSET}: every preset slot lands…
+    311|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/40]⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P5 --pack riven-lands ignores a drifting out/<asset>/ and checks the pack folder
+AssertionError: status 2
+stdout:
+
+## avatar-base preset "moss" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+cloth      moss     #64773f  #7a826c       #8c773f          64       64          40        40           40  DRIFT (anchor error 40)
+
+avatar-base: 1 drifting slot(s) over 8/255: avatar-base/moss/cloth
+
+stderr:
+preset-colour-check: missing out/--pack/textures/tint-mask.png
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/preset-colour.test.ts:316:43
+    314|     const root = await setOut({ chibi: 40, riven: 0 });
+    315|     const result = runCheck(root, [ASSET, '--pack', PACK]);
+    316|     expect(result.status, report(result)).toBe(0);
+       |                                           ^
+    317|     expect(result.stdout).not.toContain('DRIFT');
+    318|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/40]⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P6 --pack riven-lands reports drift of the pack folder and exits 1
+AssertionError: status 2
+stdout:
+
+## avatar-base preset "moss" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+cloth      moss     #64773f  #7a826c       #64773f          64       64           0         0            0  ok (anchor error 0)
+
+avatar-base: every preset slot lands on its option within 8/255
+
+stderr:
+preset-colour-check: missing out/--pack/textures/tint-mask.png
+: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/preset-colour.test.ts:323:43
+    321|     const root = await setOut({ chibi: 0, riven: 40 });
+    322|     const result = runCheck(root, [ASSET, '--pack', PACK]);
+    323|     expect(result.status, report(result)).toBe(1);
+       |                                           ^
+    324|     expect(result.stdout).toContain(`DRIFT: ${ASSET}/moss/cloth`);
+    325|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/40]⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P7 --pack riven-lands with no pack folder for the asset exits 2 and names the pack path
+AssertionError: expected 'preset-colour-check: missing out/--pa…' to contain 'missing out/riven-lands/avatar-base/'
+
+- Expected
++ Received
+
+- missing out/riven-lands/avatar-base/
++ preset-colour-check: missing out/--pack/textures/tint-mask.png
++
+
+ ❯ tests/preset-colour.test.ts:331:27
+    329|     const result = runCheck(root, [ASSET, '--pack', PACK]);
+    330|     expect(result.status, report(result)).toBe(2);
+    331|     expect(result.stderr).toContain(`missing out/${PACK}/${ASSET}/`);
+       |                           ^
+    332|   }, 120_000);
+    333|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/40]⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P8 an unknown pack exits 1 with the pack text of docs/pack-layout.md
+AssertionError: status 2
+stdout:
+
+## avatar-base preset "moss" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+cloth      moss     #64773f  #7a826c       #64773f          64       64           0         0            0  ok (anchor error 0)
+
+avatar-base: every preset slot lands on its option within 8/255
+
+stderr:
+preset-colour-check: missing out/--pack/textures/tint-mask.png
+: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/preset-colour.test.ts:337:43
+    335|     const root = await setOut({ chibi: 0, riven: 0 });
+    336|     const result = runCheck(root, [ASSET, '--pack', 'nope']);
+    337|     expect(result.status, report(result)).toBe(1);
+       |                                           ^
+    338|     expect(result.stderr).toContain(`Unknown source pack 'nope'. Known…
+    339|     expect(result.stderr, 'the pack error comes before any texture rea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/40]⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P9 --pack as the last token exits 2 with the usage line
+ FAIL  tests/preset-colour.test.ts > preset colour contract: --pack reads the pack output folder > [pack] P9 --pack alone exits 2 with the usage line
+AssertionError: expected 'preset-colour-check: missing out/--pa…' to match /…/preset-colour-check\.mjs .*--pack <?id>?
+
+- Expected:
+/usage: node scripts\/preset-colour-check\.mjs .*--pack <?id>?/
+
++ Received:
+"preset-colour-check: missing out/--pack/textures/tint-mask.png
+"
+
+ ❯ tests/preset-colour.test.ts:350:27
+    348|     const result = runCheck(root, [...args]);
+    349|     expect(result.status, report(result)).toBe(2);
+    350|     expect(result.stderr).toMatch(/usage: node scripts\/preset-colour-…
+       |                           ^
+    351|     expect(result.stderr, 'a missing value is a usage error, not a tex…
+    352|     expect(result.stdout).not.toContain('result ok');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: option names and order equal the chibi base > [real] V3 slot skin has the chibi option names in the chibi order
+AssertionError: slot skin: option light missing
+slot skin: option tan missing
+slot skin: option brown missing
+slot skin: option deep missing: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot skin: option light missing",
++   "slot skin: option tan missing",
++   "slot skin: option brown missing",
++   "slot skin: option deep missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:245:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: option names and order equal the chibi base > [real] V3 slot hair has the chibi option names in the chibi order
+AssertionError: slot hair: option black missing
+slot hair: option blond missing
+slot hair: option auburn missing
+slot hair: option silver missing
+slot hair: option teal missing: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot hair: option black missing",
++   "slot hair: option blond missing",
++   "slot hair: option auburn missing",
++   "slot hair: option silver missing",
++   "slot hair: option teal missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:245:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: option names and order equal the chibi base > [real] V3 slot eyes has the chibi option names in the chibi order
+AssertionError: slot eyes: option blue missing
+slot eyes: option green missing
+slot eyes: option hazel missing
+slot eyes: option violet missing: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot eyes: option blue missing",
++   "slot eyes: option green missing",
++   "slot eyes: option hazel missing",
++   "slot eyes: option violet missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:245:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: option names and order equal the chibi base > [real] V3 slot cloth has the chibi option names in the chibi order
+AssertionError: slot cloth: option linen missing
+slot cloth: option moss missing
+slot cloth: option rose missing
+slot cloth: option slate missing: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot cloth: option linen missing",
++   "slot cloth: option moss missing",
++   "slot cloth: option rose missing",
++   "slot cloth: option slate missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:245:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: each option is no more saturated than the chibi option > [real] V4 slot skin: HSL saturation at or below the chibi option of the same name
+AssertionError: slot skin: option light missing, so its saturation is not comparable
+slot skin: option tan missing, so its saturation is not comparable
+slot skin: option brown missing, so its saturation is not comparable
+slot skin: option deep missing, so its saturation is not comparable: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot skin: option light missing, so its saturation is not comparable",
++   "slot skin: option tan missing, so its saturation is not comparable",
++   "slot skin: option brown missing, so its saturation is not comparable",
++   "slot skin: option deep missing, so its saturation is not comparable",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:252:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: each option is no more saturated than the chibi option > [real] V4 slot hair: HSL saturation at or below the chibi option of the same name
+AssertionError: slot hair: option black missing, so its saturation is not comparable
+slot hair: option blond missing, so its saturation is not comparable
+slot hair: option auburn missing, so its saturation is not comparable
+slot hair: option silver missing, so its saturation is not comparable
+slot hair: option teal missing, so its saturation is not comparable: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot hair: option black missing, so its saturation is not comparable",
++   "slot hair: option blond missing, so its saturation is not comparable",
++   "slot hair: option auburn missing, so its saturation is not comparable",
++   "slot hair: option silver missing, so its saturation is not comparable",
++   "slot hair: option teal missing, so its saturation is not comparable",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:252:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: each option is no more saturated than the chibi option > [real] V4 slot eyes: HSL saturation at or below the chibi option of the same name
+AssertionError: slot eyes: option blue missing, so its saturation is not comparable
+slot eyes: option green missing, so its saturation is not comparable
+slot eyes: option hazel missing, so its saturation is not comparable
+slot eyes: option violet missing, so its saturation is not comparable: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot eyes: option blue missing, so its saturation is not comparable",
++   "slot eyes: option green missing, so its saturation is not comparable",
++   "slot eyes: option hazel missing, so its saturation is not comparable",
++   "slot eyes: option violet missing, so its saturation is not comparable",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:252:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: each option is no more saturated than the chibi option > [real] V4 slot cloth: HSL saturation at or below the chibi option of the same name
+AssertionError: slot cloth: option linen missing, so its saturation is not comparable
+slot cloth: option moss missing, so its saturation is not comparable
+slot cloth: option rose missing, so its saturation is not comparable
+slot cloth: option slate missing, so its saturation is not comparable: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "slot cloth: option linen missing, so its saturation is not comparable",
++   "slot cloth: option moss missing, so its saturation is not comparable",
++   "slot cloth: option rose missing, so its saturation is not comparable",
++   "slot cloth: option slate missing, so its saturation is not comparable",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:252:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V6 the preset names equal the chibi preset names
+AssertionError: presets: none declared, the chibi base has 4
+preset sunny: missing
+preset forest: missing
+preset night: missing
+preset frost: missing: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "presets: none declared, the chibi base has 4",
++   "preset sunny: missing",
++   "preset forest: missing",
++   "preset night: missing",
++   "preset frost: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:272:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V7 preset sunny: every pick equals the chibi pick
+AssertionError: preset sunny: missing: expected [ 'preset sunny: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset sunny: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:277:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V7 preset forest: every pick equals the chibi pick
+AssertionError: preset forest: missing: expected [ 'preset forest: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset forest: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:277:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V7 preset night: every pick equals the chibi pick
+AssertionError: preset night: missing: expected [ 'preset night: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset night: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:277:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V7 preset frost: every pick equals the chibi pick
+AssertionError: preset frost: missing: expected [ 'preset frost: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset frost: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:277:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V8 preset sunny: every pick names a Riven slot and option
+AssertionError: preset sunny: missing: expected [ 'preset sunny: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset sunny: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:282:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V8 preset forest: every pick names a Riven slot and option
+AssertionError: preset forest: missing: expected [ 'preset forest: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset forest: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:282:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V8 preset night: every pick names a Riven slot and option
+AssertionError: preset night: missing: expected [ 'preset night: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset night: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:282:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: presets equal the chibi base > [real] V8 preset frost: every pick names a Riven slot and option
+AssertionError: preset frost: missing: expected [ 'preset frost: missing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "preset frost: missing",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:282:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter knight: every tints pair names an existing Riven option
+AssertionError: starter knight: eyes option blue is not a Riven option: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter knight: eyes option blue is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter wizard: every tints pair names an existing Riven option
+AssertionError: starter wizard: skin option light is not a Riven option
+starter wizard: hair option silver is not a Riven option
+starter wizard: eyes option violet is not a Riven option
+starter wizard: cloth option slate is not a Riven option: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter wizard: skin option light is not a Riven option",
++   "starter wizard: hair option silver is not a Riven option",
++   "starter wizard: eyes option violet is not a Riven option",
++   "starter wizard: cloth option slate is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter cleric: every tints pair names an existing Riven option
+AssertionError: starter cleric: skin option tan is not a Riven option
+starter cleric: hair option blond is not a Riven option
+starter cleric: eyes option hazel is not a Riven option
+starter cleric: cloth option linen is not a Riven option: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter cleric: skin option tan is not a Riven option",
++   "starter cleric: hair option blond is not a Riven option",
++   "starter cleric: eyes option hazel is not a Riven option",
++   "starter cleric: cloth option linen is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter rogue: every tints pair names an existing Riven option
+AssertionError: starter rogue: skin option light is not a Riven option
+starter rogue: hair option black is not a Riven option
+starter rogue: eyes option green is not a Riven option
+starter rogue: cloth option moss is not a Riven option: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter rogue: skin option light is not a Riven option",
++   "starter rogue: hair option black is not a Riven option",
++   "starter rogue: eyes option green is not a Riven option",
++   "starter rogue: cloth option moss is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter ranger: every tints pair names an existing Riven option
+AssertionError: starter ranger: skin option tan is not a Riven option
+starter ranger: hair option auburn is not a Riven option
+starter ranger: eyes option green is not a Riven option
+starter ranger: cloth option moss is not a Riven option: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter ranger: skin option tan is not a Riven option",
++   "starter ranger: hair option auburn is not a Riven option",
++   "starter ranger: eyes option green is not a Riven option",
++   "starter ranger: cloth option moss is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter bard: every tints pair names an existing Riven option
+AssertionError: starter bard: hair option auburn is not a Riven option
+starter bard: eyes option blue is not a Riven option
+starter bard: cloth option rose is not a Riven option: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter bard: hair option auburn is not a Riven option",
++   "starter bard: eyes option blue is not a Riven option",
++   "starter bard: cloth option rose is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter witch: every tints pair names an existing Riven option
+AssertionError: starter witch: skin option light is not a Riven option
+starter witch: hair option black is not a Riven option
+starter witch: eyes option violet is not a Riven option
+starter witch: cloth option slate is not a Riven option: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter witch: skin option light is not a Riven option",
++   "starter witch: hair option black is not a Riven option",
++   "starter witch: eyes option violet is not a Riven option",
++   "starter witch: cloth option slate is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter druid: every tints pair names an existing Riven option
+AssertionError: starter druid: skin option brown is not a Riven option
+starter druid: eyes option green is not a Riven option
+starter druid: cloth option moss is not a Riven option: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter druid: skin option brown is not a Riven option",
++   "starter druid: eyes option green is not a Riven option",
++   "starter druid: cloth option moss is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter shaman: every tints pair names an existing Riven option
+AssertionError: starter shaman: skin option deep is not a Riven option
+starter shaman: hair option black is not a Riven option
+starter shaman: cloth option linen is not a Riven option: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter shaman: skin option deep is not a Riven option",
++   "starter shaman: hair option black is not a Riven option",
++   "starter shaman: cloth option linen is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter duelist: every tints pair names an existing Riven option
+AssertionError: starter duelist: hair option black is not a Riven option
+starter duelist: cloth option rose is not a Riven option: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter duelist: hair option black is not a Riven option",
++   "starter duelist: cloth option rose is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter swashbuckler: every tints pair names an existing Riven option
+AssertionError: starter swashbuckler: skin option tan is not a Riven option
+starter swashbuckler: hair option black is not a Riven option
+starter swashbuckler: eyes option hazel is not a Riven option
+starter swashbuckler: cloth option rose is not a Riven option: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter swashbuckler: skin option tan is not a Riven option",
++   "starter swashbuckler: hair option black is not a Riven option",
++   "starter swashbuckler: eyes option hazel is not a Riven option",
++   "starter swashbuckler: cloth option rose is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter treasure-hunter: every tints pair names an existing Riven option
+AssertionError: starter treasure-hunter: skin option tan is not a Riven option
+starter treasure-hunter: eyes option hazel is not a Riven option
+starter treasure-hunter: cloth option linen is not a Riven option: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter treasure-hunter: skin option tan is not a Riven option",
++   "starter treasure-hunter: eyes option hazel is not a Riven option",
++   "starter treasure-hunter: cloth option linen is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter explorer: every tints pair names an existing Riven option
+AssertionError: starter explorer: skin option brown is not a Riven option
+starter explorer: hair option blond is not a Riven option
+starter explorer: eyes option blue is not a Riven option
+starter explorer: cloth option linen is not a Riven option: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter explorer: skin option brown is not a Riven option",
++   "starter explorer: hair option blond is not a Riven option",
++   "starter explorer: eyes option blue is not a Riven option",
++   "starter explorer: cloth option linen is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter gladiator: every tints pair names an existing Riven option
+AssertionError: starter gladiator: skin option deep is not a Riven option
+starter gladiator: hair option black is not a Riven option
+starter gladiator: cloth option rose is not a Riven option: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter gladiator: skin option deep is not a Riven option",
++   "starter gladiator: hair option black is not a Riven option",
++   "starter gladiator: cloth option rose is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/40]⎯
+
+ FAIL  tests/riven-variants.test.ts > riven variants: the starter sets resolve on the Riven options > [real] V10 starter shield-maiden: every tints pair names an existing Riven option
+AssertionError: starter shield-maiden: hair option blond is not a Riven option
+starter shield-maiden: eyes option blue is not a Riven option: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "starter shield-maiden: hair option blond is not a Riven option",
++   "starter shield-maiden: eyes option blue is not a Riven option",
++ ]
+
+ ❯ none tests/riven-variants.test.ts:177:37
+    175| /** A real row asserts the checker output with the messages as the ass…
+    176| function none(errors: string[]): void {
+    177|   expect(errors, errors.join('\n')).toEqual([]);
+       |                                     ^
+    178| }
+    179|
+ ❯ tests/riven-variants.test.ts:294:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/40]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  41 failed | 41 passed (82)
+   Start at  17:45:29
+   Duration  4.22s (tests 96%, import 3%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/red-variants-ba1f2b3.json

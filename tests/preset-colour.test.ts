@@ -5,6 +5,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { rgb, type Rgb } from '../src/sdf/color.js';
 import { ratio, recolor, slotTable, type Slot } from '../src/variants.js';
+import { spawnSync } from 'node:child_process';
+import { cpSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import sharp from 'sharp';
+import { afterAll } from 'vitest';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = path.join(ROOT, 'assets');
@@ -172,4 +177,178 @@ describe('preset colour contract: the pinned table of every variant asset', () =
     expect(compared, 'every pinned preset slot must be compared').toBe(pinSlots);
     expect(changes, `preset pin changed:\n${changes.join('\n')}`).toEqual([]);
   }, 240_000);
+});
+
+// Phase 2 Task 4, Red 2: `--pack` for scripts/preset-colour-check.mjs (docs/pack-layout.md, Tools).
+// Each row runs a copied script in a temporary repository tree, as tests/pack-adversarial.test.ts
+// does. The tree holds the real `forge`, `src`, and the Riven manifest, and a tiny fixture asset
+// (a GLB with a slot table and the texture files). The rows never read or write the real `out/`.
+// Rows tagged [guard] describe the behaviour that exists before `--pack` and must keep passing.
+// Rows tagged [pack] fail until the script takes `--pack`. No row builds a textured asset.
+describe('preset colour contract: --pack reads the pack output folder', () => {
+  const PACK = 'riven-lands';
+  const ASSET = 'avatar-base';
+  const FIXTURE_SKY = '#7a826c';
+  const FIXTURE_MOSS = '#64773f';
+  const SIZE = 8;
+  let tree: string | undefined;
+
+  /** One temporary repository tree for the file. Every row clears its `out/` folder first. */
+  function getTree(): string {
+    if (tree) return tree;
+    const root = mkdtempSync(path.join(tmpdir(), 'preset-colour-pack-'));
+    mkdirSync(path.join(root, 'scripts'));
+    mkdirSync(path.join(root, 'packs', PACK), { recursive: true });
+    cpSync(path.join(ROOT, 'src'), path.join(root, 'src'), { recursive: true });
+    for (const file of ['forge', 'package.json', 'tsconfig.json']) copyFileSync(path.join(ROOT, file), path.join(root, file));
+    copyFileSync(path.join(ROOT, 'scripts', 'preset-colour-check.mjs'), path.join(root, 'scripts', 'preset-colour-check.mjs'));
+    copyFileSync(path.join(ROOT, 'packs', PACK, 'pack.json'), path.join(root, 'packs', PACK, 'pack.json'));
+    symlinkSync(path.join(ROOT, 'node_modules'), path.join(root, 'node_modules'), 'dir');
+    tree = root;
+    return root;
+  }
+  afterAll(() => {
+    if (tree) rmSync(tree, { recursive: true, force: true });
+  });
+
+  /** A GLB with only a JSON chunk: the header, the chunk length, the chunk type, and the padded JSON. */
+  function glbOf(json: unknown): Buffer {
+    const text = JSON.stringify(json);
+    const body = Buffer.from(text + ' '.repeat((4 - (text.length % 4)) % 4), 'utf8');
+    const head = Buffer.alloc(20);
+    head.writeUInt32LE(0x46546c67, 0);
+    head.writeUInt32LE(2, 4);
+    head.writeUInt32LE(20 + body.length, 8);
+    head.writeUInt32LE(body.length, 12);
+    head.writeUInt32LE(0x4e4f534a, 16);
+    return Buffer.concat([head, body]);
+  }
+
+  /**
+   * One asset folder: the GLB slot table (slot `cloth` on channel R, default `sky`, preset `moss`
+   * picks `moss`), the tint mask, the base color atlas at the slot default, and the preset atlas.
+   * `drift` adds that many bytes to the red channel of the preset atlas, so the preset misses its option.
+   */
+  async function writeAsset(outDir: string, drift: number): Promise<void> {
+    const folder = path.join(outDir, ASSET);
+    mkdirSync(path.join(folder, 'textures'), { recursive: true });
+    const sky = rgb(FIXTURE_SKY);
+    const moss = rgb(FIXTURE_MOSS);
+    writeFileSync(
+      path.join(folder, `${ASSET}.glb`),
+      glbOf({
+        asset: { version: '2.0' },
+        extras: { forgeVariants: { slots: { cloth: { channel: 'R', default: 'sky', options: { sky, moss } } }, presets: { moss: { cloth: 'moss' } } } },
+      }),
+    );
+    const texels = SIZE * SIZE;
+    const fill = (channels: number, value: readonly number[]): Buffer => {
+      const data = Buffer.alloc(texels * channels);
+      for (let i = 0; i < texels; i++) for (let c = 0; c < channels; c++) data[i * channels + c] = value[c]!;
+      return data;
+    };
+    const write = (name: string, channels: 3 | 4, value: readonly number[]) =>
+      sharp(fill(channels, value), { raw: { width: SIZE, height: SIZE, channels } }).png().toFile(path.join(folder, 'textures', name));
+    const mossBytes = linearToBytes(moss);
+    await write('tint-mask.png', 4, [255, 0, 0, 0]);
+    await write('baseColor.png', 3, linearToBytes(sky));
+    await write('baseColor.moss.png', 3, [Math.min(255, mossBytes[0]! + drift), mossBytes[1]!, mossBytes[2]!]);
+  }
+
+  /** Clear `out/`, then write the named folders: `out/` for the default pack and `out/riven-lands/` for the pack. */
+  async function setOut(layout: { chibi?: number; riven?: number }): Promise<string> {
+    const root = getTree();
+    rmSync(path.join(root, 'out'), { recursive: true, force: true });
+    if (layout.chibi !== undefined) await writeAsset(path.join(root, 'out'), layout.chibi);
+    if (layout.riven !== undefined) await writeAsset(path.join(root, 'out', PACK), layout.riven);
+    return root;
+  }
+
+  function runCheck(root: string, args: string[]): { status: number | null; stdout: string; stderr: string } {
+    const env = { ...process.env, FORGE_SLOTS: '0', FORGE_WORKERS: '1' } as NodeJS.ProcessEnv;
+    delete env.FORGE_PACK;
+    delete env.FORGE_DEBUG;
+    const result = spawnSync(process.execPath, ['scripts/preset-colour-check.mjs', ...args], { cwd: root, env, encoding: 'utf8', timeout: 120_000 });
+    return { status: result.status, stdout: result.stdout ?? '', stderr: `${result.stderr ?? ''}${result.error ? String(result.error) : ''}` };
+  }
+  const report = (r: { status: number | null; stdout: string; stderr: string }): string => `status ${r.status}\nstdout:\n${r.stdout}\nstderr:\n${r.stderr}`;
+
+  it('[guard] P0 the fixture is valid: a call without --pack reads out/<asset>/ as before and exits 0', async () => {
+    const root = await setOut({ chibi: 0 });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stdout).toContain('result ok: every checked preset slot lands on its option');
+    expect(result.stdout).toContain(`${ASSET}: every preset slot lands on its option within 8/255`);
+  }, 120_000);
+
+  it('[guard] P1 the fixture drift is real: a drifting out/<asset>/ exits 1 and names the slot', async () => {
+    const root = await setOut({ chibi: 40 });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(1);
+    expect(result.stdout).toContain(`DRIFT: ${ASSET}/moss/cloth`);
+  }, 120_000);
+
+  it('[guard] P2 a call without --pack never reads the pack folder: only out/riven-lands/<asset>/ exists, exit 2', async () => {
+    const root = await setOut({ riven: 0 });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(2);
+    expect(result.stderr).toContain(`missing out/${ASSET}/`);
+    expect(result.stderr, 'the pack folder is not the one read').not.toContain(`out/${PACK}/`);
+  }, 120_000);
+
+  it('[pack] P3 --pack riven-lands reads out/riven-lands/<asset>/ and exits 0', async () => {
+    const root = await setOut({ riven: 0 });
+    const result = runCheck(root, [ASSET, '--pack', PACK]);
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stdout).toContain('result ok: every checked preset slot lands on its option');
+  }, 120_000);
+
+  it('[pack] P4 --pack riven-lands before the asset name reads the same folder', async () => {
+    const root = await setOut({ riven: 0 });
+    const result = runCheck(root, ['--pack', PACK, ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stdout).toContain(`${ASSET}: every preset slot lands on its option within 8/255`);
+  }, 120_000);
+
+  it('[pack] P5 --pack riven-lands ignores a drifting out/<asset>/ and checks the pack folder', async () => {
+    const root = await setOut({ chibi: 40, riven: 0 });
+    const result = runCheck(root, [ASSET, '--pack', PACK]);
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stdout).not.toContain('DRIFT');
+  }, 120_000);
+
+  it('[pack] P6 --pack riven-lands reports drift of the pack folder and exits 1', async () => {
+    const root = await setOut({ chibi: 0, riven: 40 });
+    const result = runCheck(root, [ASSET, '--pack', PACK]);
+    expect(result.status, report(result)).toBe(1);
+    expect(result.stdout).toContain(`DRIFT: ${ASSET}/moss/cloth`);
+  }, 120_000);
+
+  it('[pack] P7 --pack riven-lands with no pack folder for the asset exits 2 and names the pack path', async () => {
+    const root = await setOut({ chibi: 0 });
+    const result = runCheck(root, [ASSET, '--pack', PACK]);
+    expect(result.status, report(result)).toBe(2);
+    expect(result.stderr).toContain(`missing out/${PACK}/${ASSET}/`);
+  }, 120_000);
+
+  it('[pack] P8 an unknown pack exits 1 with the pack text of docs/pack-layout.md', async () => {
+    const root = await setOut({ chibi: 0, riven: 0 });
+    const result = runCheck(root, [ASSET, '--pack', 'nope']);
+    expect(result.status, report(result)).toBe(1);
+    expect(result.stderr).toContain(`Unknown source pack 'nope'. Known packs: chibi-quest, ${PACK}.`);
+    expect(result.stderr, 'the pack error comes before any texture read').not.toContain('missing out/');
+    expect(result.stdout).not.toContain('result ok');
+  }, 120_000);
+
+  it.each([
+    ['--pack as the last token', [ASSET, '--pack']],
+    ['--pack alone', ['--pack']],
+  ] as const)('[pack] P9 %s exits 2 with the usage line', async (_label, args) => {
+    const root = await setOut({ chibi: 0, riven: 0 });
+    const result = runCheck(root, [...args]);
+    expect(result.status, report(result)).toBe(2);
+    expect(result.stderr).toMatch(/usage: node scripts\/preset-colour-check\.mjs .*--pack <?id>?/);
+    expect(result.stderr, 'a missing value is a usage error, not a texture error').not.toContain('missing out/');
+    expect(result.stdout).not.toContain('result ok');
+  }, 120_000);
 });
