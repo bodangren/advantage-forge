@@ -1,0 +1,59 @@
+MEASURE_AGENT_RESULT
+run_id: 11798
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: G2 "Set origins in the workbook importer" - "Mark the origin of each gloss that buildStory writes." (session P3 G2)
+status: pass
+baseline_sha: 865e7f2ecd0e109fa51cf218d24781b8953c86fb
+phase_base_sha: 865e7f2ecd0e109fa51cf218d24781b8953c86fb
+role_base_sha: 865e7f2ecd0e109fa51cf218d24781b8953c86fb
+red_pre_commit_head: 865e7f2ecd0e109fa51cf218d24781b8953c86fb
+resulting_head: 9e60c2f488ff5135db185338b472aa1e7b048a18
+commits:
+- 9e60c2f488ff5135db185338b472aa1e7b048a18 (test(thai): red tests for the workbook importer origins)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-865e7f2.log)
+files:
+- tests/apk3d/story-import.test.ts (new owned test file; describe "the workbook importer origins (G2)" with 9 rows WI1 to WI9)
+- measure/tracks/game_thai_localization_20260928/plan.md (G2 task marked [~]; Red file list corrected; Red evidence and Red notes added; Result stays pending for Green)
+- measure/runs/game_thai_localization_20260928/red-g2-865e7f2-vitest.log (raw output of the RED_TEST_COMMAND)
+- measure/runs/game_thai_localization_20260928/red-g2-865e7f2-tsc.log (raw output of the type check)
+- measure/runs/game_thai_localization_20260928/mid-red-865e7f2.log (this log)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 1 failed | 1 passed (2); Tests 4 failed | 64 passed (68)
+- failing rows: WI1, WI2, WI3, WI5. Each fails on its own assertion because buildStory writes no origin. WI1: the workbook paragraph origin is undefined (expected workbook). WI2: the THAI_GLOSSES origin is undefined (expected model). WI3: the absent paragraph origin is undefined (expected missing). WI5: the approved mixed pack reads false (expected true), because the workbook entries have no origin and rule 5 of the derivation reads them unreviewed under the generated flag.
+- guards at Red: WI4, WI6, WI7, WI8, WI9 pass. WI4 reads false for the mixed pack without an approval and true for the workbook-only pack. WI6 keeps the generated flag with one model gloss and leaves it absent without one. WI7 still throws "no Thai meaning for". WI8 finds no approved entry, no source.review, and no marker on a sentence without a translation. WI9 matches the baseline table for the nine fixture packs. No load error: the importer module loads and every row reaches its own assertion.
+- neighbour file: tests/apk3d/contracts.test.ts passes with the Red file in place (the 59 rows of G1 and G5a are unchanged).
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (comm -13 of the key files against strategy-tsc-baseline-078f60c.txt is empty), no error names the new test file or a Thai path
+- full-suite baseline not rerun: recorded at measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log (one known failure, tests/preset-colour.test.ts). The task instruction forbids the full suite in this round.
+- H6 met: the new test file holds no Thai character (grep over the Thai code point range returns exit 1); the Thai gloss comes from THAI_GLOSSES and the hashes come from the pack files. H1 met: no Thai text and no production file changed. H5 met: no row holds a fixed count of Thai entries. H7 met: no importer main() runs and no pack file is written. A9 met: the file names no measure/ path (grep prints nothing).
+- dirty tree classification before editing: scripts/cover-headroom-local.mjs, scripts/cover-headroom-repair-local.mjs, bench/**, docs mockups, reference images, download.html, measure/graph.db, and measure/runs files of other tracks are unrelated user or other-session work; no dirty path touched this track. This Red round wrote only its owned paths.
+exact_remaining_failures:
+- WI1 workbook text gets the workbook origin (fails on "the workbook paragraph origin: expected undefined to be 'workbook'")
+- WI2 a gloss from the table gets the model origin (fails on "the gloss origin: expected undefined to be 'model'")
+- WI3 a paragraph without a translation gets the missing origin (fails on "the absent origin: expected undefined to be 'missing'")
+- WI5 a mixed pack with a documented approval and approved model glosses reads true (fails on "the approved mixed pack: expected false to be true")
+- All 4 rows are expected to pass after Green sets the origin of every gloss buildStory writes. The production change in scripts/apk3d-import.ts does not exist yet.
+design_notes:
+- The test follows the strategy: it builds small Workbook literals with the ASCII placeholders t-1 and t-2 and calls buildStory. It never runs main() and never writes a pack file.
+- The mixed pack uses the id "the-new-student", the only id besides "the-school-garden" that THAI_GLOSSES holds, so the model gloss comes from the table and the test types no Thai text.
+- The strategy row WI4 replaces the plan Red case "a mixed pack of workbook text and unapproved model text reads false" from tests/apk3d/contracts.test.ts. That case passes before Green, because the flag already gives false, so the strategy keeps it as a guard row. It lives in the Red-owned file tests/apk3d/story-import.test.ts; tests/apk3d/contracts.test.ts holds the G1 and G5a rows and was not changed. The plan now names this seam decision.
+- WI5 is the new Red case of the strategy. It takes the mixed pack from the importer, adds a complete documented approval, sets review "approved" on the model gloss only, and reads the row.
+- WI8 follows the strategy wording: no entry carries review "approved" and the source holds no review. A sentence without a translation holds no marker at all. The harmful direction of the importer (a false approved) is also caught by WI4 and WI5, where a workbook entry that reads unreviewed fails the pack state.
+- WI9 reads the Thai hash and the projection hash of the nine fixture packs from the helper tests/apk3d/thai-hash.ts and the baseline table of the strategy. The helper was written by the G5b Red round and was not changed.
+- The mutations of the strategy for this task map to the rows: MU23 (a table gloss gets origin workbook) fails WI2, MU24 (the importer writes review approved) fails WI8, MU25 (the importer writes no workbook origin) fails WI1 and WI5.
+anti_patterns_used: A3 (no count of Thai entries; the row counts read the packs and the baseline table); A4 (every row asserts a non-empty list first; WI3 runs the neighbour control before the absence check; WI7 runs a control build before the throw check; WI8 asserts the source file before the source.review absence); A5 (this log and the plan quote the command, the exit code, and the labeled counts); A6 (no registry text changed); A7 (no bare English word in a filter; the gloss is found by the exact term); A9 (the new test names no measure/ path); A11 (the plan Red file list was corrected to the file that holds the case).
+plan_updates: G2 task: marker set to [~]; Red file list corrected to tests/apk3d/story-import.test.ts; Red evidence and Red notes added; Result stays pending (Green).
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none (no company-facing fact moved; no Thai text changed; no index row changed).
+handoff:
+- Next role: Green (use a non-minimax family). Change only scripts/apk3d-import.ts. Do not change tests/apk3d/story-import.test.ts, tests/apk3d/contracts.test.ts, or the other test files.
+- Green contract for buildStory: a paragraph with a workbook translation gets origin "workbook"; a paragraph with no translation gets no translation and origin "missing"; a word with thai_definition gets origin "workbook"; a word that only THAI_GLOSSES can translate gets origin "model" and keeps the pack flag source.translationsGenerated true; the flag stays absent when no gloss has model origin; a word with no meaning and no fallback still throws "no Thai meaning for"; buildStory writes no review marker on any entry and no source.review; a sentence without a translation holds no marker. Change no Thai text.
+- GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1". Expect exit 0 and Test Files 3 passed (3). The test count is 86: 9 rows of story-import, 59 rows of contracts, and 18 rows of content.
+- The Red test file must stay unchanged between the Red commit 9e60c2f4 and the Green commit. When Green needs a test change, Red makes it in a separate commit with a reason in the plan.
+- Mutations for this task are MU23 to MU25 (strategy section 7). The adversarial role records each result.
+- The task stays [~]. The orchestrator updates the board. G3 and G4 are separate rounds.
+- No question for the orchestrator. The strategy defaults D1 to D7 were used unchanged.
+END_MEASURE_AGENT_RESULT
