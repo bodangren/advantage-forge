@@ -1,0 +1,80 @@
+MEASURE_AGENT_RESULT
+run_id: 11829
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: G6 "Add the warning to the selector and the reader." (session P3 G6)
+status: pass
+baseline_sha: b6fc907521e8bb7348b64862333c25cd56eee3d1
+phase_base_sha: b6fc907521e8bb7348b64862333c25cd56eee3d1
+role_base_sha: b6fc907521e8bb7348b64862333c25cd56eee3d1
+red_pre_commit_head: d9526ae2a39d8e92eacd770151dc05912b81325a
+resulting_head: dc70aff1b7043cdef385fbc44d7b610ff9df21cd
+commits:
+- dc70aff1b7043cdef385fbc44d7b610ff9df21cd (test(thai): red tests for the unreviewed warning in the selector and reader)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-b6fc907.log)
+files:
+- tests/host/unreviewed-warning.test.ts (new G6 rows UW2 to UW13; synthetic packs from pip-is-brave; DOM stub)
+- tests/host/dom-stub.ts (new seam S5 helper: StubNode, renderedText, createDocumentStub, enclosingOpeningTag)
+- tests/host/demo-stories.test.ts (new row UW1 in a G6 describe; imports createI18n, hasKey, hostStrings)
+- measure/tracks/game_thai_localization_20260928/plan.md (G6 task set to [~]; Red evidence and Red notes added; Result stays pending for Green)
+- measure/runs/game_thai_localization_20260928/red-g6-b6fc907-vitest.log (raw output of RED_TEST_COMMAND)
+- measure/runs/game_thai_localization_20260928/red-g6-b6fc907-tsc.log (raw output of the type check)
+- measure/runs/game_thai_localization_20260928/mid-red-b6fc907.log (this log)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 2 failed (2); Tests 13 failed | 25 passed (38)
+- failing rows: UW1 in demo-stories.test.ts and UW2, UW3, UW4, UW6, UW7, UW8, UW9, UW10a, UW10b, UW10c, UW10d, and UW12 in unreviewed-warning.test.ts. Each fails on its own labeled assertion.
+  - UW1 the warning strings exist in the english catalog: "host.selector.unreviewed exists in the English catalog: expected false to be true".
+  - UW2 selector warns when an index row is unreviewed and shows no warning when it is reviewed: "the unreviewed row card holds the selector warning: expected ... to contain 'host.selector.unreviewed'".
+  - UW3 three rows give exactly one selector warning inside the unreviewed card: "the warning appears exactly once: expected +0 to be 1".
+  - UW4 the unreviewed card shows no approved label after the warning is removed: "the unreviewed card holds the warning before it is removed: expected ... to contain 'host.selector.unreviewed'".
+  - UW6 reader warns in read mode for an unapproved pack: "read mode warning for the generated flag pack: expected ... to contain 'host.reader.unreviewed'". Both unapproved packs derive false first.
+  - UW7 reader warns in lookback mode for an unapproved pack with and without a paragraph index: "lookback warning for the generated flag pack without a paragraph: expected ... to contain 'host.reader.unreviewed'".
+  - UW8 reader shows no warning in read mode and in lookback mode for an approved pack: "control: the unapproved pack shows the warning: expected ... to contain 'host.reader.unreviewed'". Both approved packs derive true.
+  - UW9 showing an approved pack after an unapproved pack clears the reader warning: "control: the unapproved pack shows the warning: expected ... to contain 'host.reader.unreviewed'".
+  - UW10a index false and pack approved: the selector warns and the reader does not: "the selector card holds the warning: expected ... to contain 'host.selector.unreviewed'".
+  - UW10b index true and pack not approved: the selector does not warn and the reader warns: "the reader warns in read mode: expected ... to contain 'host.reader.unreviewed'".
+  - UW10c index false and pack not approved: both views warn: "the selector card holds the warning: expected ... to contain 'host.selector.unreviewed'".
+  - UW10d index true and pack approved: neither view warns: "control: the selector warns for an unreviewed row: expected ... to contain 'host.selector.unreviewed'".
+  - UW12 the opening tag of the element that holds the warning has no hidden attribute or display none: "the selector warning appears before its tag is checked: expected ... to contain 'host.selector.unreviewed'".
+- guards at Red: UW5, UW11, and UW13 pass in unreviewed-warning.test.ts. The 22 existing checks of demo-stories.test.ts pass. No load error: both files load and every row reaches its own assertion. The warnings and the two catalog keys do not exist yet, so every fail row fails on a labeled assertion.
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (LC_ALL=C comm -13 of the key lines against strategy-tsc-baseline-078f60c.txt is empty), no error names tests/host/unreviewed-warning.test.ts, tests/host/dom-stub.ts, tests/host/demo-stories.test.ts, or a Thai path.
+- full-suite baseline not rerun: recorded at measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log (one known failure, tests/preset-colour.test.ts). The task instruction forbids the full suite in this round.
+- H6 met: grep over the Thai code point range returns no match in the new and changed test files. H1 met: no Thai text, no production file, and no demo or fixture data changed. H5 met: every count is computed from the synthetic packs or read from the source. H7 met: no row runs main() and no row writes a file. A9 met: the new test file and helper hold no measure/ path.
+- dirty tree classification before editing: scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs are modified by another session; untracked bench/**, docs mockups, reference images, download.html, measure/graph.db, and measure/runs files of other tracks are unrelated user or other-session work. No dirty path was touched. This Red round wrote only its owned files.
+exact_remaining_failures:
+- UW1 the warning strings exist in the english catalog (fails on "host.selector.unreviewed exists in the English catalog: expected false to be true")
+- UW2 selector warns when an index row is unreviewed and shows no warning when it is reviewed (fails on the unreviewed card warning assertion)
+- UW3 three rows give exactly one selector warning inside the unreviewed card (fails on "the warning appears exactly once: expected +0 to be 1")
+- UW4 the unreviewed card shows no approved label after the warning is removed (fails on the warning control before removal)
+- UW6 reader warns in read mode for an unapproved pack (fails on the generated flag pack read mode warning)
+- UW7 reader warns in lookback mode for an unapproved pack with and without a paragraph index (fails on the generated flag pack lookback warning)
+- UW8 reader shows no warning in read mode and in lookback mode for an approved pack (fails on the unapproved pack control)
+- UW9 showing an approved pack after an unapproved pack clears the reader warning (fails on the unapproved pack control)
+- UW10a index false and pack approved: the selector warns and the reader does not (fails on the selector card warning)
+- UW10b index true and pack not approved: the selector does not warn and the reader warns (fails on the reader read mode warning)
+- UW10c index false and pack not approved: both views warn (fails on the selector card warning)
+- UW10d index true and pack approved: neither view warns (fails on the selector warning control)
+- UW12 the opening tag of the element that holds the warning has no hidden attribute or display none (fails on the selector warning presence control)
+- All 13 failures are expected to pass after Green adds the two English catalog keys, shows the selector warning on a card whose index row reads reviewed false, and shows the reader warning in both modes when toStoryIndexEntry(pack).reviewed is false.
+design_notes:
+- Seam S5 adds tests/host/dom-stub.ts. StubNode records innerHTML, textContent, queried child nodes, and appended children; assigning innerHTML clears the recorded children. renderedText joins the node and its children. enclosingOpeningTag finds the innermost element around the warning text for UW12.
+- No test depends on a demo pack row state. The inputs are parsed synthetic clones of the base fixture pip-is-brave: (a) base workbook pack with no flag, (b) flag true with no marker, (c) model origin with no flag, and (d) a documented approval with every counted entry explicitly approved and flag true. Every derived state is asserted before the view assertion.
+- Selector rows are synthetic StoryIndexEntry values with cover and without cover, an escaped title, and a level pill. UW10 gives the selector the pack through setStory before setStories, so a selector that reads the loaded pack fails; the reader receives only the pack.
+- Absence checks carry controls: UW2 asserts the unreviewed card warning first; UW4 asserts the warning before removing it; UW8 and UW9 assert the unapproved warning control first; UW10d runs both warning controls before its true/true absence checks. UW1 limits the warning text only by non-empty, length, digits, tags, and Thai characters (default D7).
+- UW11 parses the two reader.show calls in src/host/main.ts with stripComments and a balanced argument extractor. UW13 loads the catalogs as i18n.test.ts does and checks host t literals and literal innerHTML assignments.
+- The test file holds no Thai literal, no measure/ path in new lines, and no production import from scripts/.
+anti_patterns_used: A3 (the type check counts and test counts use labeled values; the packs carry no fixed Thai count); A4 (each absence row has a warning control and every list check asserts a member first); A5 (this log and the plan quote the command, the exit code, and the labeled counts); A6 (the registry text is not changed; no claim that the Thai content is reviewed); A7 (UW4 removes only the escaped catalog warning text before checking approved marks); A9 (no new test line names a measure/ path); A11 (the plan Red evidence names the rows and the files that Green changes).
+plan_updates: G6 task set to [~]; Red evidence block and Red notes added; Result stays pending for Green.
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none. No Thai text changed; no shipped demo pack, fixture, production file, or user-facing warning string changed.
+handoff:
+- Next role: Green (use a non-deepseek family). Change only src/host/strings.en.ts, src/host/selector.ts, and src/host/reader.ts. Do not change tests/host/unreviewed-warning.test.ts, tests/host/dom-stub.ts, tests/host/demo-stories.test.ts, any demo or fixture data, any Thai text, or src/host/main.ts.
+- Green contract: add host.selector.unreviewed and host.reader.unreviewed to src/host/strings.en.ts. Each text is non-empty English with no digit, no HTML tag, no Thai character, and 25 words or fewer. In Selector.renderStories, read the index row and show the selector warning inside the card whose row reads reviewed false; show no approved label on that card. In Reader.show, derive the pack state with toStoryIndexEntry(pack).reviewed and show the reader warning in both read and lookback modes when it is false; show no warning when it is true. Put the warning in the view markup (visible, no hidden attribute or display none) and use the catalog key through t(); a literal text assignment to innerHTML fails UW13. main.ts must keep passing only the pack to show (UW11). The warning must not stay in a recorded child node after a later show (UW9). No imports from scripts/ and host may import ../apk3d/contracts/index.js.
+- GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/imports.test.ts --maxWorkers=1". Expect exit 0. The row counts are read from the run output; do not pin them in the plan.
+- The Red test files and helper must stay unchanged between commit dc70aff1b7043cdef385fbc44d7b610ff9df21cd and the Green commit. When Green needs a test change, Red makes it in a separate commit with a reason in the plan.
+- The task stays [~]. The orchestrator updates the board. Phase 4 (real DOM, screenshots) is out of scope for this round.
+- No blocking question for the orchestrator. Default D7 applied: the tests limit only the warning text length, digits, tags, and Thai characters; the PM confirms the warning wording at the Green gate. If the PM edits the wording, no test change is needed while it meets D7.
+END_MEASURE_AGENT_RESULT
