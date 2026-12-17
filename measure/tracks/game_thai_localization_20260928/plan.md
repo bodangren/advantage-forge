@@ -32,7 +32,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G1: Add the minimum gloss schema and the source review
 
-- [~] Task: Add origin, review, and `source.review` to the strict schemas.
+- [x] Task: Add origin, review, and `source.review` to the strict schemas.
   - Files: `src/apk3d/contracts/story-input.ts` (paragraph, vocabulary, sentence, practice, and source schemas).
   - Red file `tests/apk3d/contracts.test.ts`: case `strict schemas accept origin and review on paragraphs, vocabulary, and sentences`;
     case `rejects unknown origin and review values`;
@@ -53,7 +53,14 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     literals of the practice fixture are now ASCII placeholders (H6). Rows PP2 to PP4 stay with the G4 Red round.
     The full-suite baseline and the type-check compare (53 errors, 15 files, no new diagnostic) are in
     `measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log` and `red-g1-69c7e96.log`.
-  - Result: pending (Green).
+  - Result: 312c0f2d. Green evidence:
+    - Implementation commit: `312c0f2d` `feat(thai): add optional gloss origin, review, and source review evidence to the strict schemas` (only `src/apk3d/contracts/story-input.ts`).
+    - Targeted Red command before the change: exit 1; `Test Files 1 failed (1)`; `Tests 8 failed | 39 passed (47)`.
+    - GREEN_TEST_COMMAND: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts tests/apk3d/imports.test.ts tests/games/monster-encounters/content.test.ts tests/host/demo-stories.test.ts --maxWorkers=1"`; exit 0; `Test Files 4 passed (4)`; `Tests 82 passed (82)`.
+    - Type check (`node node_modules/typescript/bin/tsc --noEmit`): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the key files is empty; no error names a Thai path.
+    - Full suite (`timeout -k 30 3600 node node_modules/vitest/vitest.mjs run --maxWorkers=1`): exit 1; `Test Files 1 failed | 349 passed | 4 skipped (354)`; `Tests 1 failed | 4898 passed | 29 skipped (4928)`. The one failed file is the known `tests/preset-colour.test.ts`. An earlier run failed two `tests/games/magic-defense/views-live-2d-*` live files under load; both pass alone (`Test Files 2 passed (2)`, `Tests 5 passed (5)`) and the rerun shows only the known failure.
+    - Red test file unchanged from `1deead33`: `git diff 1deead33 -- tests/apk3d/contracts.test.ts` is empty.
+    - `node measure/tools/generate.mjs --check` exits 0; `./measure/doctor.sh` reports no structural errors.
 
 ### G5: Derive the index row and migrate the demo packs
 
