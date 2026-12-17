@@ -1,0 +1,448 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/riven-skeleton.test.ts (53 tests | 40 failed) 43ms
+   ❯ riven skeleton: sources (4)
+     × [real] S1 missing source: the pack kind file exists 6ms
+     × [real] S2 missing source: the pack base file exists 1ms
+     × [real] S3 the base is avatar-base and names the design C try 1 reference 2ms
+     × [real] S4 the kind imports the shared kind and builds from RIVEN, with a full table 1ms
+   ❯ riven skeleton: bones, clips, sockets (8)
+     × [real] S5 the bone names equal the Chibi Quest base 10ms
+     × [real] S6 the parents equal the Chibi Quest base 1ms
+     × [real] S7 shin.L and shin.R have a split equal to RIVEN.split 1ms
+     × [real] S8 the clip names and their order equal the Chibi Quest base 0ms
+     × [real] S9 the loop flags equal the Chibi Quest base 0ms
+     × [real] S10 the bone of every socket exists 0ms
+     × [real] S11 each .R joint mirrors its .L joint in x 0ms
+     × [real] S12 no joint lies below y = 0 0ms
+   ❯ riven skeleton: joints equal fit.md (11)
+     × [real] J hips equals the fit.md row "bone hips" within 1e-6 1ms
+     × [real] J chest equals the fit.md row "bone chest" within 1e-6 0ms
+     × [real] J head equals the fit.md row "bone head" within 1e-6 0ms
+     × [real] J cloak equals the fit.md row "bone cloak" within 1e-6 0ms
+     × [real] J upperarm.L equals the fit.md row "shoulder" within 1e-6 0ms
+     × [real] J forearm.L equals the fit.md row "elbow" within 1e-6 0ms
+     × [real] J hand.L equals the fit.md row "wrist" within 1e-6 0ms
+     × [real] J knife.L equals the fit.md row "grip" within 1e-6 0ms
+     × [real] J leg.L equals the fit.md row "hip" within 1e-6 0ms
+     × [real] J shin.L equals the fit.md row "knee" within 1e-6 0ms
+     × [real] J foot.L equals the fit.md row "ankle" within 1e-6 0ms
+   ❯ riven skeleton: RIVEN equals fit.md (15)
+     × [real] R RIVEN.headY equals fit.md within 1e-6 1ms
+     × [real] R RIVEN.head equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.eye equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.shoulder equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.elbow equals fit.md within 1e-6 1ms
+     × [real] R RIVEN.wrist equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.grip equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.hip equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.knee equals fit.md within 1e-6 1ms
+     × [real] R RIVEN.ankle equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.bones.hips equals fit.md within 1e-6 1ms
+     × [real] R RIVEN.bones.chest equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.bones.head equals fit.md within 1e-6 0ms
+     × [real] R RIVEN.bones.cloak equals fit.md within 1e-6 0ms
+     × [real] R15 the torso revolve of RIVEN equals the fit.md torso table 1ms
+   ❯ riven skeleton: color slots and the face (2)
+     × [real] V1 the slots are skin, hair, eyes, and cloth in the chibi order, each with a default option 0ms
+     × [real] V2 the build does not throw for the blush stencil at x = 0.135 m, and the skin body covers it 0ms
+   ✓ riven skeleton: the checkers (13)
+     ✓ [fixture] G0 the Chibi Quest base passes every skeleton checker (positive control) 1ms
+     ✓ [fixture] G1 a missing bone fails and names the bone 0ms
+     ✓ [fixture] G2 an extra bone fails and names the bone 0ms
+     ✓ [fixture] G3 a changed parent fails and names the bone 0ms
+     ✓ [fixture] G4 a missing split fails and names the bone and the value 0ms
+     ✓ [fixture] G5 a right joint that does not mirror fails and names the bone 0ms
+     ✓ [fixture] G6 a changed loop flag, a missing clip, and an extra clip fail and name the clip 0ms
+     ✓ [fixture] G7 a socket whose bone is missing fails and names the socket 0ms
+     ✓ [fixture] G8 the joint map names 11 fit.md rows that exist, and a joint 0.001 m off fails and names the bone 1ms
+     ✓ [fixture] G9 RIVEN fields that differ from fit.md fail and name the field; a table built from fit.md passes 1ms
+     ✓ [fixture] G10 a torso row that differs from fit.md fails and names the row 0ms
+     ✓ [fixture] G11 the slot checker names a missing slot, an empty slot, a renamed default, a wrong color, and an unexpected slot 0ms
+     ✓ [fixture] G12 a base without the cloth slot fails before the skeleton check and names the slot 1ms
+ ❯ tests/riven-proportions.test.ts (29 tests | 13 failed) 20ms
+   ❯ riven proportions: the built base (13)
+     × [real] P0 missing source: the pack kind and the pack base exist 6ms
+     × [real] P1 the height (the top of the skin body in the mesh) lies in the range 1ms
+     × [real] P2 the head radius lies in the range 1ms
+     × [real] P3 the head count (the height divided by twice the head radius) lies in the range 0ms
+     × [real] P4 the head shape in x and in z lies in the range 0ms
+     × [real] P5 the leg share (the hip joint y divided by the height) lies in the range 0ms
+     × [real] P6 head radius x of RIVEN equals fit.md within 1e-6 1ms
+     × [real] P6 head radius y of RIVEN equals fit.md within 1e-6 0ms
+     × [real] P6 head radius z of RIVEN equals fit.md within 1e-6 0ms
+     × [real] P7 the built crown by sdf.raycast on the skin body equals the fit.md crown within 1e-4 0ms
+     × [real] P8 the crown in the skin mesh differs from the fit.md crown by 0.005 m or less 0ms
+     × [real] P9 the height ignores the hair body: the build has both bodies and the height is the skin top 0ms
+     × [real] P10 no body reaches below y = -0.001 0ms
+   ✓ riven proportions: the checkers (16)
+     ✓ [fixture] G0 the fit.md numbers pass the five ranges (positive control) 1ms
+     ✓ [fixture] G1 a height outside its range fails and names the measure, the value, and the range 1ms
+     ✓ [fixture] G1 a head radius outside its range fails and names the measure, the value, and the range 0ms
+     ✓ [fixture] G1 a head count outside its range fails and names the measure, the value, and the range 0ms
+     ✓ [fixture] G1 a head shape x outside its range fails and names the measure, the value, and the range 0ms
+     ✓ [fixture] G1 a head shape z outside its range fails and names the measure, the value, and the range 0ms
+     ✓ [fixture] G1 a leg share outside its range fails and names the measure, the value, and the range 0ms
+     ✓ [fixture] G2 a chibi base fails the head shape and the leg share, and the range edges pass 0ms
+     ✓ [fixture] G3 a head radius x changed inside the range fails the direct comparison, and the ranges still pass 1ms
+     ✓ [fixture] G3 a head radius y changed inside the range fails the direct comparison, and the ranges still pass 0ms
+     ✓ [fixture] G3 a head radius z changed inside the range fails the direct comparison, and the ranges still pass 0ms
+     ✓ [fixture] G4 a hair body taller than the skin does not change the height 2ms
+     ✓ [fixture] G5 a build without a skin body fails the height and names the bodies it has 1ms
+     ✓ [fixture] G6 the crown checks accept the edge and fail a crown past the tolerance 0ms
+     ✓ [fixture] G7 a body below y = -0.001 fails and names the body 0ms
+     ✓ [fixture] G8 the skin raycast reads the top of a sphere shape within 1e-4 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 53 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P0 missing source: the pack kind and the pack base exist
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ tests/riven-proportions.test.ts:176:62
+    174|   it('[real] P0 missing source: the pack kind and the pack base exist'…
+    175|     const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSyn…
+    176|     expect(missing, `missing source: ${missing.join(', ')}`).toEqual([…
+       |                                                              ^
+    177|   });
+    178|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P1 the height (the top of the skin body in the mesh) lies in the range
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P2 the head radius lies in the range
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P3 the head count (the height divided by twice the head radius) lies in the range
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P4 the head shape in x and in z lies in the range
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P5 the leg share (the hip joint y divided by the height) lies in the range
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P7 the built crown by sdf.raycast on the skin body equals the fit.md crown within 1e-4
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P8 the crown in the skin mesh differs from the fit.md crown by 0.005 m or less
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P9 the height ignores the hair body: the build has both bodies and the height is the skin top
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P10 no body reaches below y = -0.001
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-proportions.test.ts:37:60
+     35| function requireSources(): void {
+     36|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     37|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     38| }
+     39|
+ ❯ loadKind tests/riven-proportions.test.ts:41:3
+ ❯ tests/riven-proportions.test.ts:61:24
+ ❯ built tests/riven-proportions.test.ts:70:4
+ ❯ tests/riven-proportions.test.ts:180:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P6 head radius x of RIVEN equals fit.md within 1e-6
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P6 head radius y of RIVEN equals fit.md within 1e-6
+ FAIL  tests/riven-proportions.test.ts > riven proportions: the built base > [real] P6 head radius z of RIVEN equals fit.md within 1e-6
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-proportions.test.ts:37:60
+     35| function requireSources(): void {
+     36|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     37|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     38| }
+     39|
+ ❯ loadKind tests/riven-proportions.test.ts:41:3
+ ❯ tests/riven-proportions.test.ts:211:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: sources > [real] S1 missing source: the pack kind file exists
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/riven-skeleton.test.ts:302:53
+    300|   it('[real] S1 missing source: the pack kind file exists', () => {
+    301|     const missing = !existsSync(resolve(ROOT, KIND_PATH));
+    302|     expect(missing, `missing source: ${KIND_PATH}`).toBe(false);
+       |                                                     ^
+    303|   });
+    304|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: sources > [real] S2 missing source: the pack base file exists
+AssertionError: missing source: packs/riven-lands/assets/avatar-base.ts: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/riven-skeleton.test.ts:307:53
+    305|   it('[real] S2 missing source: the pack base file exists', () => {
+    306|     const missing = !existsSync(resolve(ROOT, BASE_PATH));
+    307|     expect(missing, `missing source: ${BASE_PATH}`).toBe(false);
+       |                                                     ^
+    308|   });
+    309|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: sources > [real] S3 the base is avatar-base and names the design C try 1 reference
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadBase tests/riven-skeleton.test.ts:49:3
+ ❯ tests/riven-skeleton.test.ts:311:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: sources > [real] S4 the kind imports the shared kind and builds from RIVEN, with a full table
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadKind tests/riven-skeleton.test.ts:44:3
+ ❯ tests/riven-skeleton.test.ts:318:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S5 the bone names equal the Chibi Quest base
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S6 the parents equal the Chibi Quest base
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S8 the clip names and their order equal the Chibi Quest base
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S9 the loop flags equal the Chibi Quest base
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S10 the bone of every socket exists
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S11 each .R joint mirrors its .L joint in x
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S12 no joint lies below y = 0
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J hips equals the fit.md row "bone hips" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J chest equals the fit.md row "bone chest" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J head equals the fit.md row "bone head" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J cloak equals the fit.md row "bone cloak" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J upperarm.L equals the fit.md row "shoulder" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J forearm.L equals the fit.md row "elbow" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J hand.L equals the fit.md row "wrist" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J knife.L equals the fit.md row "grip" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J leg.L equals the fit.md row "hip" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J shin.L equals the fit.md row "knee" within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: joints equal fit.md > [real] J foot.L equals the fit.md row "ankle" within 1e-6
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadBase tests/riven-skeleton.test.ts:49:3
+ ❯ collectRiven tests/riven-skeleton.test.ts:56:22
+ ❯ tests/riven-skeleton.test.ts:332:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: bones, clips, sockets > [real] S7 shin.L and shin.R have a split equal to RIVEN.split
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadKind tests/riven-skeleton.test.ts:44:3
+ ❯ tests/riven-skeleton.test.ts:344:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.headY equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.head equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.eye equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.shoulder equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.elbow equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.wrist equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.grip equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.hip equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.knee equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.ankle equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.bones.hips equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.bones.chest equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.bones.head equals fit.md within 1e-6
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R RIVEN.bones.cloak equals fit.md within 1e-6
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadKind tests/riven-skeleton.test.ts:44:3
+ ❯ tests/riven-skeleton.test.ts:395:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: RIVEN equals fit.md > [real] R15 the torso revolve of RIVEN equals the fit.md torso table
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadKind tests/riven-skeleton.test.ts:44:3
+ ❯ tests/riven-skeleton.test.ts:403:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: color slots and the face > [real] V1 the slots are skin, hair, eyes, and cloth in the chibi order, each with a default option
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadBase tests/riven-skeleton.test.ts:49:3
+ ❯ tests/riven-skeleton.test.ts:413:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  tests/riven-skeleton.test.ts > riven skeleton: color slots and the face > [real] V2 the build does not throw for the blush stencil at x = 0.135 m, and the skin body covers it
+AssertionError: missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "packs/riven-lands/assets/parts/humanoid-kind.ts",
++   "packs/riven-lands/assets/avatar-base.ts",
++ ]
+
+ ❯ requireSources tests/riven-skeleton.test.ts:40:60
+     38| function requireSources(): void {
+     39|   const missing = [KIND_PATH, BASE_PATH].filter((path) => !existsSync(…
+     40|   expect(missing, `missing source: ${missing.join(', ')}`).toEqual([]);
+       |                                                            ^
+     41| }
+     42|
+ ❯ loadKind tests/riven-skeleton.test.ts:44:3
+ ❯ tests/riven-skeleton.test.ts:421:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  53 failed | 29 passed (82)
+   Start at  16:03:15
+   Duration  589ms (import 43%, transform 35%, tests 21%, worker 2%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/red-base-117567e.json
