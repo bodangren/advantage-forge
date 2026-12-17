@@ -273,9 +273,82 @@ export function parseStoryIndex(json: unknown): StoryIndexEntry[] {
   return result.data;
 }
 
+/** The state of one entry: approved or unreviewed. */
+type EntryState = 'approved' | 'unreviewed';
+
+/** The fields of an entry that the derivation reads (a paragraph, a vocabulary item, or a sentence). */
+type ReviewableEntry = {
+  translation?: string | undefined;
+  origin?: string | undefined;
+  review?: string | undefined;
+};
+
+/** True when the entry carries a translation to review. */
+const hasTranslation = (entry: ReviewableEntry): boolean =>
+  typeof entry.translation === 'string' && entry.translation.trim() !== '';
+
+/**
+ * Rule 6 of the derivation: an entry with no translation, or with origin `missing`, is not counted.
+ * The filter runs first (default D1 of the test strategy), so the markers of an uncounted entry
+ * do not change the pack.
+ */
+const isCounted = (entry: ReviewableEntry): boolean =>
+  hasTranslation(entry) && entry.origin !== 'missing';
+
+/**
+ * The state of one counted entry. Rules 1 to 5 of spec.md; the first rule that matches wins.
+ * Rule 2 marks the entry approved; the pack check below decides whether that approval counts.
+ */
+const entryState = (entry: ReviewableEntry, generated: boolean): EntryState => {
+  if (entry.review === 'unreviewed') return 'unreviewed';
+  if (entry.review === 'approved') return 'approved';
+  if (entry.origin === 'workbook') return 'approved';
+  if (entry.origin === 'model') return 'unreviewed';
+  if (entry.origin === undefined) return generated ? 'unreviewed' : 'approved';
+  return 'unreviewed'; // an unknown origin never approves text
+};
+
+/** True when the value is text with at least one character (empty evidence is no evidence). */
+const isEvidence = (value: unknown): boolean => typeof value === 'string' && value.trim() !== '';
+
+/**
+ * A documented approval: `source.review` with `approved: true` and complete evidence
+ * (reviewer, date, and record path). An incomplete object is no approval.
+ */
+const hasDocumentedApproval = (review: StoryInput['source']['review']): boolean => {
+  if (!review || review.approved !== true) return false;
+  return isEvidence(review.reviewer) && isEvidence(review.date) && isEvidence(review.recordPath);
+};
+
+/**
+ * True when the pack is reviewed: every counted entry is approved and a documented approval exists.
+ * The result is false when the source review rejects the text, when the approval evidence is
+ * incomplete, when an entry claims an approval that no evidence backs, or when a counted entry is
+ * unreviewed. The check never throws, so a caller may pass an object that skipped the parser.
+ */
+function isStoryReviewed(story: StoryInput): boolean {
+  const source = story.source;
+  const review = source?.review;
+  if (review && review.approved === false) return false;
+  const documented = hasDocumentedApproval(review);
+  if (review && review.approved === true && !documented) return false;
+  const generated = source?.translationsGenerated === true;
+  const entries: ReviewableEntry[] = [
+    ...(story.paragraphs ?? []),
+    ...(story.vocabulary ?? []),
+    ...(story.sentences ?? []),
+  ];
+  for (const entry of entries) {
+    if (!isCounted(entry)) continue;
+    if (entry.review === 'approved' && !documented) return false;
+    if (entryState(entry, generated) === 'unreviewed') return false;
+  }
+  return true;
+}
+
 /** The index row for a story. `cover` is its first image. */
 export function toStoryIndexEntry(story: StoryInput): StoryIndexEntry {
-  const cover = story.images[0];
+  const cover = story.images?.[0];
   return {
     id: story.id,
     title: story.title,
@@ -283,7 +356,7 @@ export function toStoryIndexEntry(story: StoryInput): StoryIndexEntry {
     series: story.series,
     lesson: story.lesson,
     ...(cover === undefined ? {} : { cover }),
-    reviewed: story.source.translationsGenerated !== true,
+    reviewed: isStoryReviewed(story),
   };
 }
 
