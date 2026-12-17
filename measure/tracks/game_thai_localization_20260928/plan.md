@@ -32,7 +32,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G1: Add the minimum gloss schema and the source review
 
-- [x] Task: Add origin, review, and `source.review` to the strict schemas.
+- [x] Task: Add origin, review, and `source.review` to the strict schemas. (312c0f2d)
   - Files: `src/apk3d/contracts/story-input.ts` (paragraph, vocabulary, sentence, practice, and source schemas).
   - Red file `tests/apk3d/contracts.test.ts`: case `strict schemas accept origin and review on paragraphs, vocabulary, and sentences`;
     case `rejects unknown origin and review values`;
