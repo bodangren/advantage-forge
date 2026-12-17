@@ -131,6 +131,28 @@ Rules for every phase:
   - `grep -nE '\.(only|skip|todo)\b'` on `tests/riven-clips.test.ts` prints nothing. The A9 grep for `measure/(tracks|archive)/` prints nothing.
   - Frozen Red file SHA-256: `tests/riven-clips.test.ts` `ad1c22b22adf2284f5517bad8f7223d95413dc8b3c5b9ed451207e9389483d2d`; `tests/helpers/riven-fit-table.ts` (unchanged) `768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb`; `tests/riven-skeleton.test.ts` and `tests/riven-proportions.test.ts` unchanged.
   - The task stays `[~]`. The remaining work is the command checks (`./forge check avatar-base --pack riven-lands`; `./forge animate avatar-base --pack riven-lands --fast --clip <name>` for the 8 clips) and gate G3. The orchestrator decides the Red disposition because the Red has no failing row.
+  Green evidence (measure-jr-green, `phase_base_sha` and `role_base_sha` `f486bad2040a98dd44d0e1d951803fb6a305c6bd`, run_id 11841; builder route `claude-agent/haiku` (Haiku 5.5, Green of this task); Red route `deepseek/deepseek-flash#high`, run 11832):
+  - Check: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge check avatar-base --pack riven-lands"`. Exit 0. Output: `ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)`. Run without `--fast`, as the plan command states. The check did not wait for a build slot.
+  - Strips (`./forge animate avatar-base --pack riven-lands --fast --clip <name>`, each through the same heavy-run guard, each exit 0). Paths under `out/riven-lands/avatar-base/anim/`, sizes in bytes:
+    - idle: `idle.png` 351512; `idle.gif` 647497
+    - walk: `walk.png` 488637; `walk.gif` 240454
+    - run: `run.png` 504894; `run.gif` 142059
+    - attack: `attack.png` 437552; `attack.gif` 188180
+    - hit: `hit.png` 433606; `hit.gif` 108066
+    - rest: `rest.png` 299857; `rest.gif` 886543
+    - cheer: `cheer.png` 465349; `cheer.gif` 207657
+    - cast: `cast.png` 333498; `cast.gif` 227606
+  - Observations (strip PNGs read; the GIFs were not viewed, because the viewer reads still images only):
+    - idle: feet stay planted; no sink, no overlap seen.
+    - walk: legs alternate; arms swing at the sides; no sink or overlap seen.
+    - run: strong arm swing; feet alternate; no sink seen. Forearms pass near the torso at t 0.07 to 0.14; watch at G3.
+    - attack: right forearm crosses in front of the chest at t 0.30 to 0.40; in front, not inside. Watch at G3.
+    - hit: both forearms sit in front of the belly at t 0.06 to 0.11 (side view); watch at G3 for an overlap with the torso.
+    - rest: knees bend inward; feet stay planted; no sink seen.
+    - cheer: both arms rise above the head; in the side view the right hand comes near the hair at t 0.40 to 0.60. Possible overlap with the hair; watch at G3.
+    - cast: forearm crosses the chest at t 0.51 to 0.77; in front, not inside. Watch at G3.
+  - Source change: none. No file under `packs/riven-lands/**`, `assets/**`, or `src/**` changed. No commit by Green for this task. The G2 picture stays valid.
+  - Gate G3: open. The vision reviewer reads each strip and GIF with the contact pairs of `spec.md`. The task stays `[~]`.
 - [ ] Task: Add the color slots and the muted presets. Add `--pack` to `scripts/preset-colour-check.mjs`. Build textured once with `./forge all avatar-base --pack riven-lands`. Check the tint mask and the presets in the GLB.
   Files: create `tests/riven-variants.test.ts`. Change `packs/riven-lands/assets/parts/humanoid-kind.ts`, `packs/riven-lands/assets/avatar-base.ts`, `tests/preset-colour.test.ts`, `scripts/preset-colour-check.mjs`, and the Tools table of `docs/pack-layout.md` (the script moves from out of scope to in scope).
   Scope: Task 1 supplies the four default options. This task adds the remaining options, the presets, and the textured checks.
