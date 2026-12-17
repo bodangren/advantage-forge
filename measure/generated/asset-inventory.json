@@ -19168,8 +19168,22 @@
       ]
     },
     {
+      "id": "avatar-base",
+      "source_path": "packs/riven-lands/assets/avatar-base.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
       "id": "pack-smoke",
       "source_path": "packs/riven-lands/assets/pack-smoke.ts",
+      "pack": "riven-lands",
+      "family": null,
+      "catalog_source_ids": []
+    },
+    {
+      "id": "humanoid-kind",
+      "source_path": "packs/riven-lands/assets/parts/humanoid-kind.ts",
       "pack": "riven-lands",
       "family": null,
       "catalog_source_ids": []
@@ -19977,7 +19991,7 @@
       }
     },
     "riven-lands": {
-      "asset_sources": 1,
+      "asset_sources": 2,
       "scene_sources": 0,
       "by_family": {}
     }

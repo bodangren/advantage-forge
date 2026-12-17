@@ -69,6 +69,15 @@ Rules for every phase:
   - `grep -nE '\.(only|skip|todo)\b'` and the A9 grep for `measure/(tracks|archive)/` print nothing on both files.
   - Frozen Red file SHA-256: `tests/riven-skeleton.test.ts` `74b68a604d9dfbf078820d08af6194d655eba2f0ef78c3a91c69d9b061d83fd9`; `tests/riven-proportions.test.ts` `2514a957367308b6afa087a3e98bf5f71a0bf0e5febffeba5d0ab278438e77b3`; `tests/helpers/riven-fit-table.ts` (unchanged) `768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb`.
   - The task stays `[~]`. Green writes the two pack sources only and keeps the Red files unchanged.
+  Green evidence (measure-jr-green, `phase_base_sha` and `role_base_sha` `117567ea7def924df8337daac97625050991f355`, run_id 11815):
+  - Implementation commit `8942fa08a6d5ff8a280ef1fbbd5f04e19fb891eb` adds `packs/riven-lands/assets/parts/humanoid-kind.ts` and `packs/riven-lands/assets/avatar-base.ts` only.
+  - Gate command: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1"`. Result: `vitest_exit=0`, `Test Files  4 passed (4)`, `Tests  228 passed (228)` (`green-base-117567e.log`).
+  - Rows: `tests/riven-skeleton.test.ts` passes 40 real rows and 13 fixture rows. `tests/riven-proportions.test.ts` passes 13 real rows and 16 fixture rows. `tests/riven-fit-table.test.ts` and `tests/riven-fit-table.adversarial.test.ts` stay green.
+  - Typecheck after: `tsc_exit=2`, `tsc_errors=53`, `tsc_owned_errors=0`, `tsc_new_lines=0` (`tsc-after-green-117567e.log`). The result equals `tsc-before-ee4f266.log`.
+  - Render: `./forge render avatar-base --pack riven-lands --fast` exits 0 with 24,902 triangles and 0.494 x 1.616 x 0.337 m. It prints no `warning:` line. Output: `out/riven-lands/avatar-base/render.png` and `out/riven-lands/avatar-base/avatar-base.glb`. `./forge inspect avatar-base --pack riven-lands --fast` reports `lowest point y = 0 m` and `Warnings: none`.
+  - Frozen Red files are unchanged from `5608fbe0dd80f3c784f7e4ce04d79106112855a3`. The three SHA-256 values equal the Red record. `git diff 117567ea7def924df8337daac97625050991f355 -- assets src` prints nothing.
+  - `./measure/generate.sh` regenerates `measure/generated/asset-inventory.json` for the two new sources. `node measure/tools/generate.mjs --check` exits 0. `./measure/doctor.sh` exits 0 after the plan-evidence commit.
+  - The task stays `[~]`. Gate G2 (vision review of `render.png`) is still open. The full suite was not run; the orchestrator runs it at the phase gate.
 - [ ] Task: Measure the `--fast` build time of the base. Run `./forge render avatar-base --pack riven-lands --fast` three times through the heavy-run guard. The median `milliseconds` in `out/riven-lands/avatar-base/stats.json` must be 10 000 or less.
   Files: none. Record the three values and the median under this task.
   Red: none. The limit depends on the machine, so it stays out of the suite.
