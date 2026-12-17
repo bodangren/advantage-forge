@@ -1,0 +1,33 @@
+G3 round 1 vision verdict: FAIL
+judge_route: claude-agent/sonnet#xhigh (judge_family claude, builder_family deepseek)
+audited_head: 402d3a0c (clips built by commit e2365f06; strips made by the Task 3 Green at f486bad)
+inputs: out/riven-lands/avatar-base/anim/<clip>.png and <clip>.gif for idle, walk, run, attack, hit, rest, cheer, cast
+record: g3-round1-f486bad.json
+
+Freshness: the 16 files (16:50:44 to 16:51:15) are newer than every file in packs/riven-lands/assets and than assets/parts/humanoid-kind.ts. The pack sources are unchanged since e2365f06.
+GIFs: opened for frame counts, two cheer frames viewed as stills. The motion was not played. The clips are judged from the strips.
+
+Why fail: one defect outside the five named contact pairs.
+  cheer: a skin-coloured triangle shows through the front of the tunic just above the hem in every frame, and a smaller fleck above the belt. The skin torso surfaces through the tunic. Run t 0.42 shows a very small fleck at the same spot.
+  By the literal key rule all 48 keys are true, so the verdict would be pass. The orchestrator can rule that this defect does not block G3.
+
+Per clip (pairs: hand and thigh, forearm and torso, upper arm and torso, knee and chest, hair and shoulder; then reads as its name)
+  idle:   5 of 5 pass; reads as idle.
+  walk:   5 of 5 pass; reads as walk.
+  run:    5 of 5 pass; reads as run (advisory: a fast jog, no flight phase, no forward lean). Watch item (forearms near torso) cleared: the side view shows the forearm ahead of the chest.
+  attack: 5 of 5 pass; reads as attack (advisory: unarmed one-arm swing). Watch item (right forearm crosses the chest) cleared: it is in front of the chest, whole, not clipped.
+  hit:    5 of 5 pass; reads as hit. Watch item (forearms near the belly) cleared: a visible gap in the side view. Advisory: at t 0.06 the back-braid tip touches the upper back; no visible sink.
+  rest:   5 of 5 pass; reads as rest.
+  cheer:  5 of 5 pass on the named pairs; reads as cheer. Watch item (right hand near the hair) cleared: the three-quarter view shows a wide V clear of the head. FAIL on the unlisted skin-through-tunic defect above.
+  cast:   5 of 5 pass; reads as cast (advisory: the two hands coincide at t 0.51 to 0.64). Watch item (forearm crosses the chest) cleared: the side view shows the forearms ahead of the torso.
+
+Feet: no sinking foot and no sliding foot seen in any strip.
+
+Rework ask (cheer, and the run fleck):
+  File: packs/riven-lands/assets/parts/humanoid-kind.ts (rivenTunic).
+  The tunic uses h.weighted(h.torso), the same revolve as the skin torso. The shared kind builds the skin torso at torso.round(-0.008), 8 mm inside. The cause is not verified.
+  Keep the tunic outside the skin torso in the cheer pose. For example, inflate the tunic revolve by a few millimetres, or set detail, maxError, or maxTriangles on the undershirt body.
+  Then rebuild, run ./forge animate avatar-base --pack riven-lands --fast --clip cheer, and look at the hem and the belt line again.
+  A fix changes the hem silhouette, so it needs a new G2 look. No RIVEN.clips field needs a change for the five named pairs.
+
+facts changed: none
