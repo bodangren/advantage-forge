@@ -594,6 +594,25 @@ adds tests only. The Red role changed no production file, no script, no demo dat
 G7 and G8 are monorepo tasks. Forge records the dependency in `docs/thai-pipeline-scope.md`.
 Forge writes no monorepo file and runs no mirror test for those gaps.
 
+#### Phase 3 gate record (2026-12-17)
+
+- Review round 1 (d9f43bd8): Review A pass with 5 nits. Review B fail with blocker F1. Review C pass
+  with 4 Majors.
+- Remediation commits: c67a99cd, 59ef1470, 4a915d86, 4559a844, fad385e9.
+- Review round 2 (fad385e9): Review A pass (run 11852). Review B pass (run 11853). Review C pass
+  (run 11854). Audited files: `measure/runs/game_thai_localization_20260928/review-{a,b,c}-fad385e.json`.
+- Adversarial duel d-11858: side a sonnet (run 11858, commit 27c60174), side b opus (run 11859,
+  commit fe320b7f). Outcome: tie, both pass. Evidence: `adversarial-fad385e.json` and
+  `adversarial-duel-fad385e.json` in the run folder.
+- Test repair 8dd45e73: the old-browser pin of `reader.ts` moved from line 198 to line 200 after G6.
+- Full suite at the gate: the adversarial role gate ran the full suite with
+  `tests/preset-colour.test.ts` excluded (baseline failure, card `tests_preset_colour_pin_20261216`).
+  The first run had 2 transient Phaser import failures in `tests/games/magic-defense/` (known flake;
+  the files pass alone). The next run passed.
+- Late finding F1: tech-debt (round 3; a blank Thai pair loses a saved approval or stops the import; both results are safe; no shipped package holds a blank pair)
+- Late finding F3: tech-debt (round 3; seven known gaps, each safe, latent, or in a tool script; rows ADV24, ADV25, ADV27, ADV28, ADV30, ADV34, ADV38b pin them)
+- Open for the PM: confirm the wording of the two warning strings (strategy D7): selector "A Thai reviewer must still check the Thai meanings of this story." reader "A Thai reviewer must still check the Thai meanings in this story."; Phase 4 owns the missing .unreviewed style and the real-DOM screenshots.
+
 ## Phase 4: Verification
 
 - [ ] Task: Test the reading flow in both renderers and review localized screenshots.

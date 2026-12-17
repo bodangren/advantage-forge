@@ -341,6 +341,12 @@ The monorepo copy does not have them yet (gap G7 of `docs/thai-pipeline-scope.md
 - `review` on a paragraph, a vocabulary item, and a sentence: optional, `approved` or `unreviewed`.
 - `source.review` on the pack: optional evidence (`approved`, `reviewer`, `date`, `recordPath`).
   The contract derives `reviewed` in the index row from these fields (`toStoryIndexEntry`).
+- Validation rule: origin `missing` cannot carry a translation. This holds for a paragraph, a vocabulary item,
+  a sentence, and a practice word.
+- Validation rule: the `source.review.date` must be a real calendar day written as YYYY-MM-DD.
+- Validation rule: the `source.review.reviewer` must hold a visible character. Whitespace and zero-width marks do not count.
+- Validation rule: the `source.review.recordPath` must be a plain relative path. It has no leading slash, no `://`,
+  no NUL, no `..` segment, and no backslash or drive prefix.
 
 ## 8. Removal list
 

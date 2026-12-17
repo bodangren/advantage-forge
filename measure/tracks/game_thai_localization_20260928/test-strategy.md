@@ -341,7 +341,7 @@ of the task and records the failing row. Then it reverts the mutation.
 | MU11 | G5a | Incomplete evidence counts as documented. | DV4 |
 | MU12 | G5a | `toStoryIndexEntry` throws on incomplete evidence. | DV4 |
 | MU13 | G5a | An explicit `unreviewed` is ignored on a workbook entry. | DV2 |
-| MU14 | G5a | An `origin: 'missing'` entry counts as unreviewed. | DV10 |
+| MU14 | G5a | An `origin: 'missing'` entry counts as unreviewed. | DV10 (updated 2026-12-17 after the Phase 3 reviews: the schema rejects origin `missing` with a translation, and an unparsed object counts it as unreviewed. The mutation changes no derivation result, so DV10 no longer catches it.) |
 | MU15 | G5a | The function clears `origin` on the story. | DV9 |
 | MU16 | G5b | One sentence gets `review: 'approved'`. | DM2, DM3, DM5 (updated 2026-12-17 after the gate: DM2 counts paragraphs and vocabulary only. Every translated sentence reads approved, so the mutation is one sentence that reads unreviewed. DM3 and DM5 catch it.) |
 | MU17 | G5b | One Thai character, or one title, changes. | DM6 |
@@ -361,11 +361,11 @@ of the task and records the failing row. Then it reverts the mutation.
 | MU31 | G3 | A paragraph is approved when any pair is approved. | BI5 |
 | MU32 | G3 | A sentence takes the paragraph markers. | BI6 |
 | MU33 | G3 | An unknown marker value is ignored. | BI7 |
-| MU34 | G3 | The repeat match uses the text only. | BI9 |
-| MU35 | G3 | A saved approval survives a changed entry. | BI9 |
+| MU34 | G3 | The repeat match uses the text only. | BI9 (updated 2026-12-17 after the Phase 3 reviews: adversarial side b catches this mutation for words only, not for paragraphs and sentences. Rows ADV3 and ADVB1 to ADVB3 cover them.) |
+| MU35 | G3 | A saved approval survives a changed entry. | BI9 (updated 2026-12-17 after the Phase 3 reviews: adversarial side b catches this mutation for words only, not for paragraphs and sentences. Rows ADV3 and ADVB1 to ADVB3 cover them.) |
 | MU36 | G3 | `source.review` survives with no approved entry. | BI10 |
 | MU37 | G3 | The record-path check is missing. | BI11 |
-| MU38 | G3 | The saved decision always wins over an incoming marker. | BI12 |
+| MU38 | G3 | The saved decision always wins over an incoming marker. | BI12 (updated 2026-12-17 after the Phase 3 reviews: adversarial side b catches this mutation for words only, not for paragraphs and sentences. Rows ADV3 and ADVB1 to ADVB3 cover them.) |
 | MU39 | G3 | The importer copies `source.review` from the package. | BI14 |
 | MU40 | G6 | The selector warns on every card. | UW2, UW3 |
 | MU41 | G6 | The selector never warns. | UW2 |
@@ -408,7 +408,7 @@ No gap blocks a test. The points below need a default. Each row of section 6 use
 
 | Id | Point | Default |
 | --- | --- | --- |
-| D1 | Rule 6 of the derivation ("not counted") comes after rule 1 in the list. A translation-less entry with an explicit `review` could read unreviewed. | Rule 6 filters first. DV10 uses entries with no marker. The migration gives no marker to a sentence with no translation. |
+| D1 | Rule 6 of the derivation ("not counted") comes after rule 1 in the list. A translation-less entry with an explicit `review` could read unreviewed. | Rule 6 filters first. DV10 uses entries with no marker. The migration gives no marker to a sentence with no translation. (updated 2026-12-17 after the Phase 3 reviews: rule 6 counts only entries with a translation. The schema rejects origin `missing` with a translation, and an unparsed object counts it as unreviewed.) |
 | D2 | Incomplete evidence with only workbook-default entries. The three false conditions list does not name it. The "Index result" paragraph and table row 5 say `false`. | The result is `false`. Green adds the fourth condition. DV4 asserts it. |
 | D3 | "The sentence entries of each pack" in the migration. | An entry is a translation (spec Terms). Only a translated sentence gets `origin: 'model'` and `review: 'unreviewed'`. |
 | D4 | The reviewer string for Daniel. | DM1 matches `/Daniel/`. |

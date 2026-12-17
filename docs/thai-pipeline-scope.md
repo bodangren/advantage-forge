@@ -10,14 +10,14 @@ The rules come from `docs/thai-gloss-audit.md`, the card `spec.md`, the story co
 and Typing Duel decision D8.
 
 - The `reviewed` flag is one boolean per pack in `index.json`
-  (`src/apk3d/contracts/story-input.ts:250-262`).
+  (`src/apk3d/contracts/story-input.ts:289-301`).
 - The contract derives `reviewed` from the entry states and the documented approval
-  (`toStoryIndexEntry`, `src/apk3d/contracts/story-input.ts:329-365`).
+  (`toStoryIndexEntry`, `src/apk3d/contracts/story-input.ts:389-400`).
   Before G5 it derived `reviewed` from `source.translationsGenerated` alone.
 - `source.translationsGenerated: true` marks every gloss in the pack as generated
   (`scripts/apk3d-import.ts:77`, `scripts/apk3d-import-bank.ts:161`).
 - The old field `source.thaiGlossesGenerated` maps to `translationsGenerated`
-  (`src/apk3d/contracts/story-input.ts:491`, `:506`).
+  (`src/apk3d/contracts/story-input.ts:533`, `:548`).
 - Typing Duel decision D8 holds Thai UI text behind Daniel's gate and closes the track
   without a Thai catalog (`measure/archive/game_typing_duel_20261009/spec.md:73`).
   D8 means unreviewed Thai text must not ship or present as approved.
@@ -56,11 +56,11 @@ show the warning. The table below follows the code at that state.
 | Workbook import marker | `scripts/apk3d-import.ts:298-331` | Sets `origin` on each paragraph and word; sets `translationsGenerated` when a model gloss exists | Per-gloss origin |
 | Practice import write | `scripts/apk3d-import.ts:422-441` (`withPractice`) | Adds practice sentences with hardcoded Thai text | Origin `model`, review `unreviewed` |
 | Bank import marker | `scripts/apk3d-import-bank.ts:113-337` | Reads pair and glossary markers; `approval.thai.status` only permits an approved marker | Per-gloss origin and review |
-| Index build | `scripts/apk3d-import.ts:458`, `:477`, `scripts/apk3d-import-bank.ts:382` | Calls `toStoryIndexEntry` | Derived from entry states |
-| Schema | `src/apk3d/contracts/story-input.ts:48-164` | Strict entries with optional `origin` and `review`; `source.review` holds the evidence | Per-gloss and per-pack |
-| Index schema | `src/apk3d/contracts/story-input.ts:250-262` | Requires `reviewed: boolean` | Per-pack boolean |
-| Derivation | `src/apk3d/contracts/story-input.ts:329-365` (`toStoryIndexEntry`) | `reviewed` from entry states and the documented approval | Revised in G5 |
-| Legacy conversion | `src/apk3d/contracts/story-input.ts:486-530` | Maps `thaiGlossesGenerated` to `translationsGenerated` | Pack flag only |
+| Index build | `scripts/apk3d-import.ts:458`, `:477`, `scripts/apk3d-import-bank.ts:410` | Calls `toStoryIndexEntry` | Derived from entry states |
+| Schema | `src/apk3d/contracts/story-input.ts:48-203` | Strict entries with optional `origin` and `review`; `source.review` holds the evidence | Per-gloss and per-pack |
+| Index schema | `src/apk3d/contracts/story-input.ts:289-301` | Requires `reviewed: boolean` | Per-pack boolean |
+| Derivation | `src/apk3d/contracts/story-input.ts:315-400` (`toStoryIndexEntry` at `:389-400`) | `reviewed` from entry states and the documented approval | Revised in G5 |
+| Legacy conversion | `src/apk3d/contracts/story-input.ts:489-576` | Maps `thaiGlossesGenerated` to `translationsGenerated` | Pack flag only |
 | Loader | `src/host/content.ts:13-24` | Parses index and packs | Carries `reviewed` unchanged |
 | Selector view | `src/host/selector.ts:176` | Shows the warning when the index row reads `reviewed: false` | Reads `reviewed` (G6) |
 | Reader view | `src/host/reader.ts:104` | Shows the warning when `toStoryIndexEntry(story).reviewed` is false | Reads the pack (G6) |

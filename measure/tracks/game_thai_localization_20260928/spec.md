@@ -112,7 +112,9 @@ The state of one entry follows these rules. The first rule that matches wins.
 4. With no `review` field and origin `model`, the entry is unreviewed.
 5. With no `review` field and no origin, the entry is unreviewed when `translationsGenerated` is true.
    It is approved when the flag is absent (legacy default).
-6. An entry with no translation, or with origin `missing`, is not counted.
+6. An entry with no translation is not counted. The schema rejects origin `missing` together with a
+   translation. On an object that skipped the parser, such an entry counts as unreviewed.
+   (updated 2026-12-17 after the Phase 3 reviews)
 
 A documented approval never changes an entry state. A model entry with no `review` field stays
 unreviewed under a documented approval. Daniel's approval reaches an entry only through that
@@ -209,7 +211,10 @@ The importer reads `text.paragraphs`, `thai.paragraphs`, `glossary`, and `approv
   - Both saved values survive: `origin` and `review` (`approved` or `unreviewed`).
   - A changed or new entry becomes unreviewed.
   - An incoming marker that passes the checks above wins over the saved decision.
-- The saved `source.review` survives while any saved approved entry survives. Otherwise the importer drops it.
+- The saved `source.review` survives only when every approved output entry matches a saved approved entry.
+  The Thai text and the English text of the entry must be unchanged. Changed or new approved text drops
+  `source.review`, so the pack reads `reviewed: false`. A package that re-asserts an approved marker on
+  unchanged text keeps the approval. (updated 2026-12-17 after the Phase 3 reviews)
 - Approval applies only to matching reviewed content.
 
 ### Unreviewed warning (F5)

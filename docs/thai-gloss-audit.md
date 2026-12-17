@@ -8,7 +8,7 @@ It prints counts, paths, and pack ids only. It contains no Thai text.
 > The script no longer reproduces its tables. The four demo rows now read `reviewed: true`.
 > `pip-the-curious-puppy-feels` now reads `reviewed: false` with 9 generated entries.
 > The contract lines cited below moved. The derivation is now `toStoryIndexEntry` in
-> `src/apk3d/contracts/story-input.ts:329-365`. The tables stay as they were.
+> `src/apk3d/contracts/story-input.ts:389-400`. The tables stay as they were.
 
 ## What I searched
 
