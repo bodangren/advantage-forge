@@ -173,7 +173,8 @@ export class Selector {
       .map((s) => {
         const url = this.coverUrl(s);
         const cover = url ? `<img src="${esc(url)}" alt="" loading="lazy" />` : `<div class="plain-cover" aria-hidden="true">📖<b>${esc(s.title.slice(0, 1))}</b></div>`;
-        return `<button class="story-card ${s.id === this.choice.story ? 'sel' : ''}" data-story="${esc(s.id)}">${cover}<div>${esc(s.title)}<br /><span class="pill">${esc(s.level)}</span></div></button>`;
+        const warning = s.reviewed ? '' : `<br /><small class="unreviewed">${esc(this.t('host.selector.unreviewed'))}</small>`;
+        return `<button class="story-card ${s.id === this.choice.story ? 'sel' : ''}" data-story="${esc(s.id)}">${cover}<div>${esc(s.title)}<br /><span class="pill">${esc(s.level)}</span>${warning}</div></button>`;
       })
       .join('');
     box.querySelector('.sel')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });

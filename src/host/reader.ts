@@ -3,7 +3,7 @@
  * story words to tap for their meaning, a translation per paragraph, and read-aloud. In look-back
  * mode (from a game) it opens at a paragraph over the paused game and returns to it.
  */
-import type { StoryInput, Translate } from '../apk3d/contracts/index.js';
+import { toStoryIndexEntry, type StoryInput, type Translate } from '../apk3d/contracts/index.js';
 import { canSpeak, ClipPlayer, speak, stopSpeaking } from '../apk3d/audio/index.js';
 import { esc } from '../apk3d/hud/index.js';
 import { lastIndexWhere } from '../apk3d/sim/index.js';
@@ -101,6 +101,7 @@ export class Reader {
         return `<section class="para" data-p="${i}">${img}<p>${body}</p>${tr}<div class="tools">${tools}</div></section>`;
       })
       .join('');
+    const warning = toStoryIndexEntry(story).reviewed ? '' : `<div class="unreviewed" role="note">${esc(t('host.reader.unreviewed'))}</div>`;
     const end =
       mode === 'read'
         ? `<div class="end"><p>${esc(t('host.reader.finished'))}</p><button class="btn gold" data-next>${esc(t('host.reader.next', { game: gameTitle }))}</button></div>`
@@ -113,6 +114,7 @@ export class Reader {
       </div>
       <div class="page">
         <div class="hint">${mode === 'read' ? t('host.reader.readHint') : esc(t('host.reader.lookHint'))}</div>
+        ${warning}
         ${story.audio ? `<button class="listen-all" data-read-all>${esc(t('host.reader.listenAll'))}</button>` : ''}
         ${paras}
         ${end}

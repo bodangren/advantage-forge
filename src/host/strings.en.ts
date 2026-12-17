@@ -22,6 +22,7 @@ export default {
       read: '📖 Read the story',
       foot: 'A demo of Reading Advantage · primary stories · no sign-in',
       plainCover: 'Story',
+      unreviewed: 'A Thai reviewer has not checked the Thai meanings of this story yet.',
     },
     reader: {
       readHint: 'Read the story. Tap a <b>yellow word</b> to see what it means.',
@@ -34,6 +35,7 @@ export default {
       backToGame: 'Back to the game',
       close: 'Close',
       listen: 'Listen',
+      unreviewed: 'A Thai reviewer has not checked the Thai meanings in this story yet.',
     },
     briefing: {
       eyebrow: 'How to play',
