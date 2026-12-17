@@ -4,6 +4,12 @@ This document records the Phase 1 audit of track `game_thai_localization_2026092
 The audit counts glosses in the story packs of this repository and the monorepo.
 It prints counts, paths, and pack ids only. It contains no Thai text.
 
+> Historical note (2026-12-17): this document is the Phase 1 audit of the tree of 2026-12-16.
+> The script no longer reproduces its tables. The four demo rows now read `reviewed: true`.
+> `pip-the-curious-puppy-feels` now reads `reviewed: false` with 9 generated entries.
+> The contract lines cited below moved. The derivation is now `toStoryIndexEntry` in
+> `src/apk3d/contracts/story-input.ts:329-365`. The tables stay as they were.
+
 ## What I searched
 
 - `demo/public/stories` and `tests/fixtures/stories` in this repository.

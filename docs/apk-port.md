@@ -334,6 +334,14 @@ not ported.
 - QC: `scripts/apk3d-shot.ts` becomes a `qc/` driver behind `BrowserQcDriver`; the `__apk3d`
   hook stays; screenshots run in the app's Playwright suite.
 
+Differences of the Forge story contract (2026-12-17, track `game_thai_localization_20260928`).
+The monorepo copy does not have them yet (gap G7 of `docs/thai-pipeline-scope.md`):
+
+- `origin` on a paragraph, a vocabulary item, and a sentence: optional, `workbook`, `model`, or `missing`.
+- `review` on a paragraph, a vocabulary item, and a sentence: optional, `approved` or `unreviewed`.
+- `source.review` on the pack: optional evidence (`approved`, `reviewer`, `date`, `recordPath`).
+  The contract derives `reviewed` in the index row from these fields (`toStoryIndexEntry`).
+
 ## 8. Removal list
 
 `src/host` (the app pages replace it), `src/host/classBoss.ts` (the simulated boss),

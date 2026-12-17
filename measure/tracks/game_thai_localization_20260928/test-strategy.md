@@ -14,7 +14,7 @@ review round 2. The remaining review findings are accepted risks. This strategy 
 | H1 | No Thai text is written or changed. | Rows DM6, WI9, PP5 (hash tests). Closeout CO3 and CO4. |
 | H2 | The A1 fixtures `the-new-student` and `the-school-garden` stay excluded. They get no approval and no change. | Rows DM7 and PP4. Closeout CO6 (empty diff). |
 | H3 | Forge writes nothing in the monorepo. | Closeout CO5 (path allowlist). No test imports a monorepo path. |
-| H4 | G5 Task 4 (`[b] deferred:thai`) gets no Red and no Green. | No test sets or expects an approved sentence. Row DM3 expects unreviewed sentences. |
+| H4 | G5 Task 4 (`[b] deferred:thai`) gets no Red and no Green. (updated 2026-12-17 after the gate: G5 task 4 got a Red and a Green round after the gate released on 2026-12-17.) | No test sets or expects an approved sentence. Row DM3 expects unreviewed sentences. (updated 2026-12-17 after the gate: the retargeted rows expect the approved state of the 39 sentences.) |
 | H5 | No new test holds a fixed count of Thai entries. | Tests read counts from the packs. Row DM2 reads the approved count from `docs/thai-review-record.md`. |
 | H6 | No new or changed test file holds a Thai character. | Tests use ASCII placeholders, or read Thai from the packs and from `THAI_GLOSSES`. Closeout CO4. |
 | H7 | No test runs `main()` of an importer or writes in `demo/public/stories` or `tests/fixtures/stories`. | Rows BI17 and RL6 compare the tree hash before and after. |
@@ -343,7 +343,7 @@ of the task and records the failing row. Then it reverts the mutation.
 | MU13 | G5a | An explicit `unreviewed` is ignored on a workbook entry. | DV2 |
 | MU14 | G5a | An `origin: 'missing'` entry counts as unreviewed. | DV10 |
 | MU15 | G5a | The function clears `origin` on the story. | DV9 |
-| MU16 | G5b | One sentence gets `review: 'approved'`. | DM2, DM3, DM5 |
+| MU16 | G5b | One sentence gets `review: 'approved'`. | DM2, DM3, DM5 (updated 2026-12-17 after the gate: DM2 counts paragraphs and vocabulary only. Every translated sentence reads approved, so the mutation is one sentence that reads unreviewed. DM3 and DM5 catch it.) |
 | MU17 | G5b | One Thai character, or one title, changes. | DM6 |
 | MU18 | G5b | An A1 fixture gets a `source.review`. | DM7 |
 | MU19 | G5b | The demo index keeps a stale `true` row. | DM4 |
@@ -354,7 +354,7 @@ of the task and records the failing row. Then it reverts the mutation.
 | MU24 | G2 | The importer writes `review: 'approved'`. | WI8 |
 | MU25 | G2 | The importer writes no `workbook` origin. | WI1, WI5 |
 | MU26 | G4 | `withPractice` writes no marker. | PP1 |
-| MU27 | G4 | The stored pack misses the flag. | PP2, PP3 |
+| MU27 | G4 | The stored pack misses the flag. | PP2, PP3 (updated 2026-12-17 after the gate: PP3 stays false without the stored flag because its sentences read unreviewed, so PP3 does not fail for this mutation) |
 | MU28 | G3 | `approval.thai.status` approves entries with no marker. | BI1 |
 | MU29 | G3 | An `approved` marker passes with status `pending`. | BI3 |
 | MU30 | G3 | Any duplicate pair is a conflict. | BI2 |
@@ -446,9 +446,9 @@ No gap blocks a test. The points below need a default. Each row of section 6 use
 | CO2 | `tsc --noEmit` after the phase. Make a key file from each output: `grep 'error TS' <file> \| sed -E 's/\([0-9]+,[0-9]+\)//' \| sort`. Then run `comm -13 <baseline key> <after key>`. | The `comm` output is empty. The count of `error TS` lines is not above 53. No line names a Thai path (section 5). |
 | CO3 | Thai text unchanged (command below). Run it with the base `5217c621` and with the `phase_base_sha`. | `thai_pack_diffs: 0` and `thai_strings_compared` above 0, in both runs. |
 | CO4 | No added Thai line outside the packs (command below). | The command prints nothing, except lines of `docs/thai-sentence-review-list.md`. |
-| CO5 | The CO5 command (below) lists the paths that the commits of this track touched and that are not on the allowlist. | The output is empty. The allowlist is in the command: the four demo `story.json` files and the demo index; the practice pack and the fixture index; `story-input.ts`; the three host files; the two importers and the list script; three docs; files under `tests/`; the registry files and generated facts; the track folder and its run folder. |
+| CO5 | The CO5 command (below) lists the paths that the commits of this track touched and that are not on the allowlist. | The output is empty. The allowlist is in the command: the four demo `story.json` files and the demo index; the practice pack and the fixture index; `story-input.ts`; the three host files; the two importers and the list script; three docs; files under `tests/`; the registry files and generated facts; the track folder and its run folder. (updated 2026-12-17 after the gate: the allowlist also includes `docs/thai-review-record.md`, `docs/thai-sentence-review-list.md`, `scripts/thai-sentence-review-list.mjs`, and, for the review refresh commit, `docs/thai-gloss-audit.md`.) |
 | CO6 | A1 fixtures. `git diff <phase_base_sha>..HEAD -- tests/fixtures/stories/the-new-student tests/fixtures/stories/the-school-garden`. | Empty. |
-| CO7 | `docs/thai-review-record.md` and the other fixture packs. | The record diff is empty. A fixture pack other than the practice pack changes only if CO3 passes. |
+| CO7 | `docs/thai-review-record.md` and the other fixture packs. | The record diff is empty. A fixture pack other than the practice pack changes only if CO3 passes. (updated 2026-12-17 after the gate: the record diff is NOT empty. It holds Daniel's two answers and the status note.) |
 | CO8 | `./measure/doctor.sh --structural-only` and `node measure/tools/generate.mjs --check`. | Both exit 0. The orchestrator runs the generator and commits `measure/generated/*` (A10). |
 | CO9 | Mutation record. | Each MU row of the closed tasks has a recorded failing row. |
 | CO10 | Registry text (A6). | `measure/tracks.md`, `measure/status.md`, and TD-12 do not say that the Thai content is reviewed, approved, or resolved. The four demo rows read `reviewed: false` until the deferred gate. |
@@ -519,7 +519,7 @@ CO5 command. It prints each path that is not on the allowlist. The output must b
 ```
 for c in $(git log --format=%H --grep='track_id: game_thai_localization_20260928' <phase_base_sha>..HEAD); do
   git diff-tree --no-commit-id --name-only -r "$c"
-done | sort -u | grep -Ev '^(demo/public/stories/(aunt-anna-and-the-band|lilys-toy-box|mia-is-a-big-bear|mias-balloon-animals)/story\.json|demo/public/stories/index\.json|tests/fixtures/stories/(pip-the-curious-puppy-feels/story|index)\.json|src/apk3d/contracts/story-input\.ts|src/host/(selector|reader|strings\.en)\.ts|scripts/(apk3d-import|apk3d-import-bank)\.ts|scripts/thai-sentence-review-list\.mjs|docs/(thai-sentence-review-list|thai-pipeline-scope|apk-port)\.md|tests/.*|measure/(tracks|status|tech-debt)\.md|measure/generated/.*|measure/tracks/game_thai_localization_20260928/.*|measure/runs/game_thai_localization_20260928/.*)$'
+done | sort -u | grep -Ev '^(demo/public/stories/(aunt-anna-and-the-band|lilys-toy-box|mia-is-a-big-bear|mias-balloon-animals)/story\.json|demo/public/stories/index\.json|tests/fixtures/stories/(pip-the-curious-puppy-feels/story|index)\.json|src/apk3d/contracts/story-input\.ts|src/host/(selector|reader|strings\.en)\.ts|scripts/(apk3d-import|apk3d-import-bank)\.ts|scripts/thai-sentence-review-list\.mjs|docs/(thai-sentence-review-list|thai-pipeline-scope|thai-review-record|thai-gloss-audit|apk-port)\.md|tests/.*|measure/(tracks|status|tech-debt)\.md|measure/generated/.*|measure/tracks/game_thai_localization_20260928/.*|measure/runs/game_thai_localization_20260928/.*)$'
 ```
 
 CO5 also checks, by hand, that no new line in `tests/` or `scripts/` names the monorepo path
@@ -548,7 +548,7 @@ CO5 also checks, by hand, that no new line in `tests/` or `scripts/` names the m
 | A5 false claim | The plan quotes the command, the exit code, and the labeled counts of each gate. The plan never says "all tests pass" while the known failure exists. | The plan claim and the quoted output disagree. |
 | A6 registry overstatement | CO10. The four demo rows stay `reviewed: false` until Daniel reviews the sentences. TD-12 stays open. | A note that says the Thai content is reviewed or resolved. |
 | A7 over-broad filter | RL1 compares exact id sets. UW4 removes only the exact catalog text before it looks for approved marks. CO3 compares whole strings with their paths. CO4 uses a code point range, not words. | A filter drops a real hit. |
-| A9 archived track paths | No test names a `measure/` path. The evidence record sits in `docs/`. | `grep -rn "measure/" tests/apk3d/bank-import.test.ts tests/apk3d/story-import.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/unreviewed-warning.test.ts` prints a track path. |
+| A9 archived track paths | No test names a `measure/` path. The evidence record sits in `docs/`. | `grep -rn "measure/" tests/apk3d/bank-import.test.ts tests/apk3d/story-import.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/unreviewed-warning.test.ts` prints a track path. (updated 2026-12-17 after the gate: the proof command covers every changed test file: `tests/apk3d/contracts.test.ts`, `tests/host/demo-stories.test.ts`, `tests/games/monster-encounters/content.test.ts`, `tests/apk3d/thai-hash.ts`, and `tests/host/dom-stub.ts` too.) |
 | A10 generated-facts drift | CO8. The orchestrator runs the generator at the closeout. | The generated facts disagree with the plan. |
 | A11 doc-to-code drift | `docs/thai-pipeline-scope.md` cites lines such as `story-input.ts:254` and `apk3d-import.ts:310-318`. G1 and G5a move them. The closeout refreshes each cited line. `docs/thai-review-record.md` stays unchanged (CO7). | A cited line that holds other code. |
 

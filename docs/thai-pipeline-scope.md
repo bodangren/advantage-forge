@@ -9,14 +9,15 @@ It contains no Thai text.
 The rules come from `docs/thai-gloss-audit.md`, the card `spec.md`, the story contract,
 and Typing Duel decision D8.
 
-- The existing `reviewed` flag is one boolean per pack in `index.json`
-  (`src/apk3d/contracts/story-input.ts:228`).
-- The contract derives `reviewed` from `source.translationsGenerated`
-  (`src/apk3d/contracts/story-input.ts:254`).
+- The `reviewed` flag is one boolean per pack in `index.json`
+  (`src/apk3d/contracts/story-input.ts:250-262`).
+- The contract derives `reviewed` from the entry states and the documented approval
+  (`toStoryIndexEntry`, `src/apk3d/contracts/story-input.ts:329-365`).
+  Before G5 it derived `reviewed` from `source.translationsGenerated` alone.
 - `source.translationsGenerated: true` marks every gloss in the pack as generated
   (`scripts/apk3d-import.ts:77`, `scripts/apk3d-import-bank.ts:161`).
 - The old field `source.thaiGlossesGenerated` maps to `translationsGenerated`
-  (`src/apk3d/contracts/story-input.ts:386`, `:425`).
+  (`src/apk3d/contracts/story-input.ts:491`, `:506`).
 - Typing Duel decision D8 holds Thai UI text behind Daniel's gate and closes the track
   without a Thai catalog (`measure/archive/game_typing_duel_20261009/spec.md:73`).
   D8 means unreviewed Thai text must not ship or present as approved.
@@ -36,41 +37,44 @@ A reviewed content marker must mean three things.
 Origin and review are separate fields. Daniel approved 60 generated entries on 2026-12-16:
 3 paragraph and 12 vocabulary translations in each demo pack. Their origin stays `model`.
 The approval makes their review `approved`. It does not cover the sentence translations.
-The sentences stay `unreviewed` until a separate review by Daniel (orchestrator default, the PM can reverse it).
+Daniel approved the 39 sentence translations on 2026-12-17. Their origin stays `model`
+and their review is `approved` (`docs/thai-review-record.md`).
 A pack-level flag alone cannot meet rule 1. One pack can mix workbook glosses, model
 glosses from `THAI_GLOSSES`, and hardcoded practice sentences.
 Model text reads `reviewed: true` only when every entry is approved and a documented approval exists.
-Until the sentence review, the four demo rows read `reviewed: false` (partial).
+After Daniel's two answers, the four demo rows read `reviewed: true`.
 No task in Phase 3 writes Thai text. A hash check proves that the text did not change.
 
 ## 2. Current pipeline state
 
-The Forge pipeline carries one pack-level flag end to end. It does not carry a per-gloss
-marker. No view reads the `reviewed` flag.
+State after Phase 3 (2026-12-17): G1 to G6 landed. The pipeline carries a per-gloss
+`origin` and `review` marker and a pack `source.review`. The selector and the reader
+show the warning. The table below follows the code at that state.
 
 | Stage | Path and line | What it does | Marker state |
 | --- | --- | --- | --- |
-| Workbook import marker | `scripts/apk3d-import.ts:310-318` | Sets `translationsGenerated` when `THAI_GLOSSES` supplies a word | Sets pack flag for a mixed pack |
-| Workbook import write | `scripts/apk3d-import.ts:386-390` | Writes `source.translationsGenerated` | Pack flag only |
-| Practice import write | `scripts/apk3d-import.ts:420-425` | Adds practice sentences with hardcoded Thai text | Marker not set |
-| Bank import write | `scripts/apk3d-import-bank.ts:159-162` | Sets pack flag from `pkg.approval.thai.status` | Pack flag only |
-| Index build | `scripts/apk3d-import.ts:459`, `scripts/apk3d-import-bank.ts:207` | Calls `toStoryIndexEntry` | Derived from pack flag |
-| Schema | `src/apk3d/contracts/story-input.ts:48-69`, `:130` | Strict paragraphs and vocabulary; source has `translationsGenerated` | No per-gloss field |
-| Index schema | `src/apk3d/contracts/story-input.ts:228` | Requires `reviewed: boolean` | Per-pack boolean |
-| Derivation | `src/apk3d/contracts/story-input.ts:254` | `reviewed` from `translationsGenerated` only | No separate review state; revised in G5 |
-| Legacy conversion | `src/apk3d/contracts/story-input.ts:386-425` | Maps `thaiGlossesGenerated` to `translationsGenerated` | Pack flag only |
+| Workbook import marker | `scripts/apk3d-import.ts:298-331` | Sets `origin` on each paragraph and word; sets `translationsGenerated` when a model gloss exists | Per-gloss origin |
+| Practice import write | `scripts/apk3d-import.ts:422-441` (`withPractice`) | Adds practice sentences with hardcoded Thai text | Origin `model`, review `unreviewed` |
+| Bank import marker | `scripts/apk3d-import-bank.ts:113-337` | Reads pair and glossary markers; `approval.thai.status` only permits an approved marker | Per-gloss origin and review |
+| Index build | `scripts/apk3d-import.ts:458`, `:477`, `scripts/apk3d-import-bank.ts:382` | Calls `toStoryIndexEntry` | Derived from entry states |
+| Schema | `src/apk3d/contracts/story-input.ts:48-164` | Strict entries with optional `origin` and `review`; `source.review` holds the evidence | Per-gloss and per-pack |
+| Index schema | `src/apk3d/contracts/story-input.ts:250-262` | Requires `reviewed: boolean` | Per-pack boolean |
+| Derivation | `src/apk3d/contracts/story-input.ts:329-365` (`toStoryIndexEntry`) | `reviewed` from entry states and the documented approval | Revised in G5 |
+| Legacy conversion | `src/apk3d/contracts/story-input.ts:486-530` | Maps `thaiGlossesGenerated` to `translationsGenerated` | Pack flag only |
 | Loader | `src/host/content.ts:13-24` | Parses index and packs | Carries `reviewed` unchanged |
-| Selector view | `src/host/selector.ts:49-90` | Reads `StoryIndexEntry` rows | Never reads `reviewed` |
+| Selector view | `src/host/selector.ts:176` | Shows the warning when the index row reads `reviewed: false` | Reads `reviewed` (G6) |
+| Reader view | `src/host/reader.ts:104` | Shows the warning when `toStoryIndexEntry(story).reviewed` is false | Reads the pack (G6) |
 | Audit | `scripts/thai-gloss-audit.mjs:45-68` | Reads pack flag and index flag only | No per-gloss read |
 | Monorepo contract copy | monorepo `packages/game-contracts/src/story-input.ts:135-136`, `:272`, `:310` | Same pack flag and derivation | Same limit |
 | Monorepo legacy conversion | monorepo `packages/advantage-play-kit-3d/src/contracts/story-compat.ts:84`, `:99`, `:123` | Maps `thaiGlossesGenerated` | Pack flag only |
 
-The packs on disk follow the same split.
+The packs on disk read as follows.
 
-- `demo/public/stories/index.json` sets `reviewed: false` for all 4 packs.
-- `tests/fixtures/stories/index.json:71`, `:79` sets `reviewed: false` for the two A1 packs.
-- `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json` has no pack flag and
-  `reviewed: true`, although its import adds hardcoded sentence translations. G4 changes this.
+- `demo/public/stories/index.json` sets `reviewed: true` for all 4 packs
+  (Daniel approved the glosses on 2026-12-16 and the sentences on 2026-12-17).
+- `tests/fixtures/stories/index.json` sets `reviewed: false` for the two A1 packs.
+- `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json` has the pack flag,
+  sentence markers `model` and `unreviewed`, and `reviewed: false` (G4).
 
 ## 3. Gaps
 
@@ -85,12 +89,16 @@ The packs on disk follow the same split.
 | G7 | monorepo `packages/game-contracts/src/story-input.ts:135-136`, `:272`, `:310`; monorepo `packages/advantage-play-kit-3d/src/contracts/story-compat.ts:84`, `:99`, `:123` | Monorepo shipping contract has no per-gloss marker or explicit review state | Mirror the Forge contract change in the monorepo | Monorepo only; out of scope for Forge, Forge writes nothing there |
 | G8 | monorepo `apps/www-reading-advantage/public/experience/stories`; monorepo `packages/game-cartridges-3d/assets/stories`; monorepo `packages/game-cartridges-3d/tests/fixtures/stories` | Monorepo pack copies carry pack flags only | Regenerate or update those copies after the monorepo contract change | Monorepo only; out of scope for Forge, Forge writes nothing there |
 
+Status of 2026-12-17: G1 to G6 landed in Forge. The gap table above is the scoping
+record. G7 and G8 stay with the monorepo.
+
 Open decision 1 in `spec.md` affects G6 and G8. If the owner closes the port path as
 superseded, G7 and G8 stop blocking the card. The Forge demo still needs G1 to G6 for TD-12.
 
 ## 4. Verdict
 
-**Verdict (b): Forge code change needed.**
+**Verdict (b): Forge code change needed.** This verdict is the scoping result.
+G1 to G6 made the change (section 5).
 
 No per-gloss marker exists. The pack flag is coarse and can be wrong for mixed packs.
 A review cannot be recorded without erasing provenance. The demo view shows no label.
@@ -127,6 +135,6 @@ Existing-behaviour check: `the thai text hash is unchanged`. It passes before an
 
 ## 5. Phase state
 
-Phase 3 stays `[~]` until Red and Green finish the gap list above.
+G1 to G6 landed in Phase 3. G7 and G8 stay with the monorepo.
 Phase 4 (test the reading flow in both renderers and review localized screenshots)
 stays open.

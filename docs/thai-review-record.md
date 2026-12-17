@@ -60,3 +60,9 @@ The later change must keep provenance and must derive `reviewed` from an explici
 - Sentences per pack: `lilys-toy-box` 7, `mias-balloon-animals` 11, `mia-is-a-big-bear` 12, `aunt-anna-and-the-band` 9.
 - Pack change: each translated sentence in the four demo packs has `review` set to `approved`. The `origin` stays `model`. No Thai text changed.
 - Index: the four demo rows in `demo/public/stories/index.json` read `reviewed: true` after this answer.
+
+Status note (2026-12-17): the pack `source.review.date` of 2026-12-16 is the date of the 60 gloss
+answers. The 39 sentence answers carry the date 2026-12-17. The "SHA-256 after" table above is the
+state at 2026-12-16 (data commit `5217c621`). The packs now carry origin and review markers that
+were added later, so their whole-file hashes differ. Every Thai string is byte-identical: the hash
+of the Thai text did not change (test row DM6).
