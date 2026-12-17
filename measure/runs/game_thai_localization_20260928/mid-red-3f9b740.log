@@ -1,0 +1,68 @@
+MEASURE_AGENT_RESULT
+run_id: 11825
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: G4 "Mark the hardcoded practice sentence translations and migrate the stored practice pack." (session P3 G4)
+status: pass
+baseline_sha: 3f9b74043eca2350a6b6c7c863e50faa324b6177
+phase_base_sha: 3f9b74043eca2350a6b6c7c863e50faa324b6177
+role_base_sha: 3f9b74043eca2350a6b6c7c863e50faa324b6177
+red_pre_commit_head: 3f9b74043eca2350a6b6c7c863e50faa324b6177
+resulting_head: c017616babe184e221ef915080850f14f403f519
+commits:
+- c017616babe184e221ef915080850f14f403f519 (test(thai): red tests for the practice pack markers)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-3f9b740.log)
+files:
+- tests/apk3d/story-import.test.ts (new G4 describe: rows PP1, PP2, PP5, PP6; namespace import of scripts/apk3d-import.ts for seam S1)
+- tests/apk3d/contracts.test.ts (PP4 flag assertion edit via FLAGGED_IDS; PP4 index assertion edit with the practice branch; new row PP3 "practice pack is reviewed false" with A1 guards)
+- tests/games/monster-encounters/content.test.ts (PP4 flag assertion edit via FLAGGED_IDS)
+- measure/tracks/game_thai_localization_20260928/plan.md (G4 task set to [~]; Red evidence and Red notes added; Result stays pending for Green)
+- measure/runs/game_thai_localization_20260928/red-g4-3f9b740-vitest.log (raw output of RED_TEST_COMMAND)
+- measure/runs/game_thai_localization_20260928/red-g4-3f9b740-tsc.log (raw output of the type check)
+- measure/runs/game_thai_localization_20260928/mid-red-3f9b740.log (this log)
+- tests/apk3d/thai-hash.ts is unchanged: projectionHash drops origin, review, source.review, and translationsGenerated, so the baseline table stays valid
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 3 failed (3); Tests 6 failed | 85 passed (91)
+- failing rows: PP1, PP2, PP3, and PP4 (three assertions across two files). Each fails on its own labeled assertion.
+  - PP1 hardcoded practice sentences get model origin and unreviewed: "S1: withPractice is exported by scripts/apk3d-import.ts: expected 'undefined' to be 'function'". The test reads withPractice through a namespace import and checks typeof first (seam S1).
+  - PP2 the stored practice pack carries the flag and the sentence markers the importer writes: "the stored translationsGenerated flag: expected undefined to be true".
+  - PP3 practice pack is reviewed false: "the practice pack derivation: expected true to be false".
+  - PP4 per-pack flag assertion in contracts.test.ts: "accepts the real pack pip-the-curious-puppy-feels as written by the importer: expected undefined to be true".
+  - PP4 per-pack flag assertion in content.test.ts: "pip-the-curious-puppy-feels parses and has content for every encounter: expected undefined to be true".
+  - PP4 index assertion in contracts.test.ts: "builds an entry per real pack with level, cover, and reviewed: expected true to be false".
+- guards at Red: PP5 and PP6 pass. The two A1 fixture assertions in PP3 pass before the practice assertion. The pre-existing rows of the three files stay as they are. No load error: every file loads and every row reaches its own assertion.
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (comm -13 of the key files against strategy-tsc-baseline-078f60c.txt is empty), no error names tests/apk3d/story-import.test.ts, tests/apk3d/contracts.test.ts, tests/games/monster-encounters/content.test.ts, scripts/apk3d-import, or a Thai path.
+- full-suite baseline not rerun: recorded at measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log (one known failure, tests/preset-colour.test.ts). The task instruction forbids the full suite in this round.
+- H6 met: no added or changed line of the three test files holds a Thai character (grep over the Thai code point range returns no match on the diff). The pre-existing Thai literal at tests/games/monster-encounters/content.test.ts:75 is unchanged. H1 met: no Thai text, no production file, and no demo or fixture data changed. H5 met: every count is read from the pack, STORIES, or the fixture list. H7 met: no row runs main() and no row writes a file. A9 met: no new line names a measure/ path.
+- dirty tree classification before editing: packs/riven-lands/assets/*.ts, scripts/cover-headroom-*.mjs edits, and untracked bench/**, docs mockups, reference images, download.html, measure/graph.db, and measure/runs files of other tracks are unrelated user or other-session work; no dirty path touched this track. This Red round wrote only its owned paths.
+exact_remaining_failures:
+- PP1 hardcoded practice sentences get model origin and unreviewed (fails on "S1: withPractice is exported by scripts/apk3d-import.ts: expected 'undefined' to be 'function'")
+- PP2 the stored practice pack carries the flag and the sentence markers the importer writes (fails on "the stored translationsGenerated flag: expected undefined to be true")
+- PP3 practice pack is reviewed false (fails on "the practice pack derivation: expected true to be false")
+- PP4 contracts per-pack flag row for pip-the-curious-puppy-feels (fails on "expected undefined to be true")
+- PP4 content per-pack flag row for pip-the-curious-puppy-feels (fails on "expected undefined to be true")
+- PP4 contracts index loop for pip-the-curious-puppy-feels (fails on "expected true to be false")
+- All six failures are expected to pass after Green exports withPractice, sets origin model and review unreviewed on the three practice sentence translations in withPractice and the stored pack, sets source.translationsGenerated true on the stored pack, and regenerates tests/fixtures/stories/index.json.
+design_notes:
+- Seam S1: withPractice is not exported at Red. The test imports the module namespace and reads withPractice with typeof before calling it, so the row fails on a labeled assertion and no load error occurs. Green exports it from scripts/apk3d-import.ts.
+- The G4 test builds a Workbook literal from STORIES (the practice entry of pip-the-curious-puppy-feels): the practice words with ASCII Thai placeholders and one article paragraph per practice sentence. It calls buildStory and then withPractice. It never runs main() and writes nothing.
+- PP1 checks each practice sentence has origin model, review unreviewed, and a translation equal to the STORIES value. PP2 checks the stored pack flag and compares the stored sentence markers with the markers withPractice writes, by sentence id, plus the stored translations equal the produced translations.
+- PP3 lives in contracts.test.ts as "practice pack is reviewed false": the two A1 fixtures stay false in the derivation and index (guard), then the practice pack derivation reads false and its fixture index row reads false and equals the derivation.
+- PP4 edits the three existing assertion locations assigned to Red by the strategy: contracts.test.ts:123-131 and content.test.ts:8-22 share FLAGGED_IDS (two A1 fixtures plus the practice pack) so the flag assertion expects true for those three and no flag for the others; contracts.test.ts:218-240 gains a practice branch expecting reviewed false while the A1 and other branches stay unchanged.
+- PP5 guard checks thaiHash and projectionHash of the stored practice pack against BASELINE and the stored word and sentence counts against the STORIES practice set. PP6 guard checks the other six workbook fixtures read reviewed true.
+- The test file holds no Thai character: Thai text comes from the stored pack and STORIES. It names no Measure path.
+anti_patterns_used: A3 (the type check counts and fixture checks use labeled values; the test reads counts from STORIES and packs); A4 (the practice sentence, word, and other-fixture loops assert their lists are non-empty first; the A1 guard runs before the practice assertion); A5 (this log and the plan quote the command, the exit code, and the labeled counts); A6 (the registry text is not changed; the practice pack stays unreviewed); A7 (no bare English word in a filter); A9 (no new test line names a measure/ path); A11 (the plan Red evidence names the rows that the tests change).
+plan_updates: G4 task set to [~]; Red evidence block and Red notes added; Result stays pending for Green.
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none. No Thai text changed; no shipped demo pack changed. The practice fixture pack and fixture index are pending Green.
+handoff:
+- Next role: Green (use a non-deepseek family). Change only scripts/apk3d-import.ts, tests/fixtures/stories/pip-the-curious-puppy-feels/story.json, and tests/fixtures/stories/index.json. Do not change tests/apk3d/story-import.test.ts, tests/apk3d/contracts.test.ts, tests/games/monster-encounters/content.test.ts, tests/apk3d/thai-hash.ts, or any Thai text.
+- Green contract: export withPractice from scripts/apk3d-import.ts; in withPractice set origin "model" and review "unreviewed" on the three practice sentence translations; in the stored pack set source.translationsGenerated true and origin "model" with review "unreviewed" on its three practice sentence translations; regenerate tests/fixtures/stories/index.json so the practice row agrees with toStoryIndexEntry(pack) and reads reviewed false. Change no Thai text.
+- GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1". Expect exit 0. The row counts are read from the run output; do not pin them in the plan.
+- The Red test files must stay unchanged between commit c017616babe184e221ef915080850f14f403f519 and the Green commit. When Green needs a test change, Red makes it in a separate commit with a reason in the plan.
+- The task stays [~]. The orchestrator updates the board. G6 is a separate round.
+- No question for the orchestrator. Defaults applied: seam S1 namespace import; guards PP5 and PP6 live in story-import.test.ts; the A1 guard lives in the PP3 case; the type check baseline comparison uses strategy-tsc-baseline-078f60c.txt.
+END_MEASURE_AGENT_RESULT
