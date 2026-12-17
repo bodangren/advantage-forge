@@ -414,8 +414,12 @@ async function importImage(url: string, target: string): Promise<void> {
 
 // ---------------------------------------------------------------- practice sets
 
-/** Keeps only the practice words and sentences of a story, in the practice order. */
-function withPractice(story: StoryInput, practice: PracticeSet): StoryInput {
+/**
+ * Keeps only the practice words and sentences of a story, in the practice order. The sentence
+ * translations are hardcoded in `STORIES`, so each is marked `model` and `unreviewed`, and the pack
+ * is flagged as generated until a native speaker approves them.
+ */
+export function withPractice(story: StoryInput, practice: PracticeSet): StoryInput {
   const vocabulary = practice.words.map((word) => {
     const v = story.vocabulary.find((x) => x.term.toLowerCase() === word.toLowerCase());
     if (!v) throw new Error(`${story.id}: practice word "${word}" is not in the workbook vocabulary`);
@@ -425,9 +429,18 @@ function withPractice(story: StoryInput, practice: PracticeSet): StoryInput {
   const sentences: StorySentence[] = practice.sentences.map(({ text, translation }, i) => {
     const paragraph = story.paragraphs.findIndex((p) => p.text.includes(text));
     if (paragraph < 0) throw new Error(`${story.id}: practice sentence "${text}" is not in the article`);
-    return { id: `s-${i + 1}`, text, words: text.split(' '), translation, paragraph };
+    return {
+      id: `s-${i + 1}`,
+      text,
+      words: text.split(' '),
+      translation,
+      paragraph,
+      origin: 'model',
+      review: 'unreviewed',
+    };
   });
-  return parseStoryInput({ ...story, vocabulary, sentences }, `${story.id} story`);
+  const source = { ...story.source, translationsGenerated: true };
+  return parseStoryInput({ ...story, vocabulary, sentences, source }, `${story.id} story`);
 }
 
 // ---------------------------------------------------------------- main

@@ -75,7 +75,9 @@
         "blanket."
       ],
       "translation": "ปิ๊ปเห็นผ้าห่มสีฟ้า",
-      "paragraph": 0
+      "paragraph": 0,
+      "origin": "model",
+      "review": "unreviewed"
     },
     {
       "id": "s-2",
@@ -88,7 +90,9 @@
         "rug."
       ],
       "translation": "ปิ๊ปเดินบนพรม",
-      "paragraph": 1
+      "paragraph": 1,
+      "origin": "model",
+      "review": "unreviewed"
     },
     {
       "id": "s-3",
@@ -100,7 +104,9 @@
         "smooth."
       ],
       "translation": "ลูกบอลนี้มันเรียบ",
-      "paragraph": 1
+      "paragraph": 1,
+      "origin": "model",
+      "review": "unreviewed"
     }
   ],
   "fills": [
@@ -180,6 +186,7 @@
   ],
   "source": {
     "file": "primary/origins-2-a0/01-Pip the Curious Puppy Feels _workbook.json",
-    "url": "https://primary.reading-advantage.com/student/read/cmgqx8v6602p3t79btatvfjuw"
+    "url": "https://primary.reading-advantage.com/student/read/cmgqx8v6602p3t79btatvfjuw",
+    "translationsGenerated": true
   }
 }
