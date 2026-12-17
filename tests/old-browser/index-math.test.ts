@@ -295,7 +295,7 @@ const SITES: Site[] = [
   },
   {
     file: 'src/host/reader.ts',
-    line: 198,
+    line: 200,
     expect: 'lastIndexWhere(audio.sentences, (s) => s.paragraph >= from && s.paragraph <= to)',
     oldCall: '.findLastIndex(',
   },
