@@ -532,7 +532,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 5: Independent vision check
 
-- [~] Task 13: Independent vision check of the Lesson 1 art of the five books. Owner: orchestrator. Method: a vision session on the picked route reads the files of each book folder in ~/Desktop/handoff/book1-redesign/art/<book>/ (contact sheets of at most 6) against the card rules, writes out/book1-art/<book>/look-1.json, and the check-table.md column 'independent vision check' is filled and rebuilt. Done-when: every file has a verdict and every fail is remade within the caps.
+- [x] Task 13: Independent vision check of the Lesson 1 art of the five books. Owner: orchestrator. Method: a vision session on the picked route reads the files of each book folder in ~/Desktop/handoff/book1-redesign/art/<book>/ (contact sheets of at most 6) against the card rules, writes out/book1-art/<book>/look-1.json, and the check-table.md column 'independent vision check' is filled and rebuilt. Done-when: every file has a verdict and every fail is remade within the caps. (ccfb2437)
+  Result: independent vision check of the Lesson 1 art of the five books (35 files): 32 passed, 3 failed. The 3 fails (Zhongwen icon 05 same skin tone for both figures, icon 06 label-like marks, the source sheet) and the night shop backdrop were remade in duel d-11581; icons 05 and 06 and the backdrop were recomposed into the sheet; second look: sheet PASS, 0 pending cells, all 35 verdicts filled in look-2.json; manifests pass sha256sum -c. Spend: look-check and remake USD 1.14 + 0.07. Run ids 11576, 11586.
 
 ## Open points
 
