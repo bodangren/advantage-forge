@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2
+task: Task 5 rework 2 (G4 round 2 fail: nose and mouth in SW and SE; task stays [~])
+phase_base_sha: 43ee375ccf9b9a60aab4cbcd368ddede09be57f8
+role_base_sha: aedeb2567b4d117483a0b746fda575fef5d5c0fd
+red_commit: c496a9ae360a2fd846eebae0b817117bb748411d and dffd2165c835bf05913d3c83118b0351db506711 (earlier task Reds; no Red commit exists for Task 5)
+red_route: deepseek/deepseek-flash#high (Red runs 11832 and 11862)
+builder_route: deepseek/deepseek-flash#high (this rework, run 11870)
+builder_family: deepseek
+run_id: 11870
+commits: implementation 9e8b8463d8721c12d131c79eb93f43b467215892 ("fix(riven): give the 3/4 face a clear nose stroke and dark mouth line (track_id: riven_base_character_20261009)"); plan-evidence commit "docs(measure): record the Riven Phase 2 Task 5 G4 round 2 rework evidence (track_id: riven_base_character_20261009)" (its SHA is the HEAD commit that holds this log; a commit cannot hold its own SHA).
+tests_run:
+  - Gate (exit 0, "Test Files  6 passed (6)", "Tests  327 passed (327)"): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1".
+  - Check (exit 0, output "ground  ok: no clip sinks more than 1.5 cm below the rest pose (rest lowest 0.0 cm)"): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge check avatar-base --pack riven-lands".
+  - Colour check (exit 0, last line "result ok: every checked preset slot lands on its option", anchor error 6 or less, formula residual 1 or less): node scripts/preset-colour-check.mjs avatar-base --pack riven-lands.
+  - Final textured build (exit 0, no warning line, 24,392 triangles, 0.494 x 1.612 x 0.368 m, built in 26285 ms): HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge all avatar-base --pack riven-lands". It rebuilds render.png, the four preset renders, sprites/preview.png, the 8 base direction PNGs, the 32 preset direction PNGs, the 8 clip strips and GIFs, and the preset clip sprites.
+  - Iterations (3, each exit 0, no warning line): ./forge render avatar-base --pack riven-lands --fast, then ./forge sprites avatar-base --pack riven-lands through the heavy-run guard. Iteration 1 used a 17 cm arc (profile.arc(0.12, 0.024, 224, 316)) that made a Joker-like grin in render.png; iterations 2 and 3 used the final flat arc and thicker, darker mouth.
+  - Sprite size check (exit 0): expected=45 found=45 missing=0 wrong_size=0. All 40 direction PNGs are 128 x 128. All 5 preview.png files exist (1536 x 768).
+  - Occupied sizes: S 34x99  SW 27x100  W 26x99  NW 27x98  N 34x96  NE 27x98  E 26x99  SE 27x100.
+  - Typecheck (exit 2 expected): node_modules/.bin/tsc --noEmit > measure/runs/riven_base_character_20261009/tsc-after-green-rework2-g4-43ee375.log 2>&1. Counts: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0, tsc_removed_lines=0 against tsc-before-ee4f266.log.
+  - generate check: node measure/tools/generate.mjs --check printed "Measure facts are current (4 files)." (exit 0).
+  - generate: ./measure/generate.sh printed "Generated 4 Measure facts." No generated file changed.
+  - doctor: bash measure/doctor.sh exit 0 ("Measure doctor found no structural errors.").
+files:
+  - packs/riven-lands/assets/parts/humanoid-kind.ts (implementation commit 9e8b8463)
+  - measure/tracks/riven_base_character_20261009/plan.md (Green rework 2 evidence block added under Task 5; task stays [~])
+  - measure/runs/riven_base_character_20261009/jr-green-rework2-g4-43ee375.log (this log)
+  - measure/runs/riven_base_character_20261009/tsc-after-green-rework2-g4-43ee375.log
+frozen_red_files: tests/riven-variants.test.ts, tests/riven-clips.test.ts, tests/riven-skeleton.test.ts, tests/riven-proportions.test.ts, and tests/helpers/riven-fit-table.ts are unchanged. git diff c496a9ae HEAD -- tests/riven-variants.test.ts is empty (0 bytes). git diff dffd2165 HEAD -- tests/riven-clips.test.ts is empty (0 bytes). Both Red commits are ancestors of phase_base_sha. No test, fit.md, assets/**, src/, scripts/, or docs/ file changed by this role. The only test diff from phase_base_sha to HEAD is the foreign Thai commit 27c60174 (tests/apk3d/thai-adversarial-a.test.ts).
+implementation_change:
+  - Ask 1 (nose in SW and SE): the nose tip moves 2.0 cm forward (tipZ = noseZ + 0.034) and reaches 5.8 cm in front of the face plane. The tip breaks the 45 degree head silhouette by about 1 px in SW and SE. The near side gets a dark stroke (FACE.noseStroke #2d1b13, luma 30) on two ellipsoids from the bridge to the tip, with a light ridge (FACE.noseLight #f4d7b4) beside it. The nostril colour is #3a2318. In SW the dark stroke is x56 rows 35 to 38 at luma 38, 24, 16, 34 against skin at 90 to 140. In SE it is x71 and x72 rows 36 to 39 at luma 19, 12, 24, 34. Contrast is 60 luma points or more. The silhouette edge steps out 1 px at the nose rows (SW x53 rows 33 to 37; SE x74 rows 33 to 37).
+  - Ask 2 (mouth in SW and SE): FACE.mouth changes from #552a20 to #2a100c (luma 21). The mouth is profile.arc(0.16, 0.028, 246, 294) at y smileY + 0.145. Its bottom centerline is y 1.330 (1.5 cm below smileY). It is 13.0 cm across and 28 mm thick. In SW the dark mark spans rows 36 to 37 at x58 to x63 (5 to 6 px long) with core luma 29 to 36 on skin at 114 to 136. In SE it spans rows 36 to 37 at x64 to x68 with core luma 29 to 37 on skin at 120 to 140. Contrast is 70 luma points or more. A skin gap of about 2.2 px remains between the nose and the mouth at the center.
+  - Ask 3 (check at native size): I read sprites/preview.png, render.png, 12x nearest crops of the S, SW, and SE heads, and the luminance grids. The nose stroke and the mouth line read in SW and SE. The S mouth is an 8 to 9 px dark line. The near half of the 3/4 mouth is about 4 px and the full 3/4 mouth mark is 5 to 6 px.
+  - Unchanged: every RIVEN pinned field, the face shape, the hair, the tunic, the body, the blush surface point, the brow, the eye, the sclera, the four slots, the 21 options, and the four presets. No RIVEN pinned field, slot, option name, or default hex value changed.
+plan_updates:
+  - Task 5 stays [~] (gate G4 round 3 open).
+  - One Green rework 2 evidence block added under Task 5: trigger, asks 1 to 3, iteration note, build result, sprite paths and sizes, gate results, tsc compare, Red file checks, generate and doctor results.
+  - No task flipped to [x] or [b]. No deferred:<owner> item.
+new_files: measure/runs/riven_base_character_20261009/jr-green-rework2-g4-43ee375.log; measure/runs/riven_base_character_20261009/tsc-after-green-rework2-g4-43ee375.log. No production, test, or generated measure/generated file added or changed. Scratch crops are under /tmp/opencode only.
+known_failures:
+  - tests/preset-colour.test.ts baseline foreign row (card tests_preset_colour_pin_20261216, not caused by this task). Not rerun here.
+  - tsc 53 errors (TD-35 baseline, none in owned files), identical lines to tsc-before-ee4f266.log.
+  - The full suite was not run, per the handoff.
+  - Residual risk for G4 round 3: the near half of the 3/4 mouth measures about 4 px (not 5 px); the full 3/4 mouth mark is 5 to 6 px with 70 or more contrast. The mouth is wider than the round 2 mockup face and the nose tip is longer in the W and E profiles, as directed by the G4 round 2 ask.
+facts_changed: none (no price, date, status, number, or name of a company-facing fact moved).
+handoff:
+  - Gate G4 round 3: the orchestrator reruns the vision review of sprites/preview.png (and the base direction PNGs S, SW, SE, W, E). SW and SE now show a dark near-side nose stroke (4 rows, luma 12 to 38), a nose silhouette bump of about 1 px, a light nose ridge, and a dark 5 to 6 px mouth line (core luma 29 to 37). S keeps visible eyes, brows, nose, and mouth.
+  - Task 5 stays [~]. Nothing flipped to [x]. No task flipped to [b].
+  - Immutable phase_base_sha: 43ee375ccf9b9a60aab4cbcd368ddede09be57f8 (Task 5 base, as recorded in the Task 5 Green log; Task 5 has no Red commit). role_base_sha: aedeb2567b4d117483a0b746fda575fef5d5c0fd (G4 round 2 verdict commit).
+  - Unrelated working tree changes (scripts/cover-headroom-*.mjs, scripts/cover-layers-*.mjs, bench/, docs mockups, measure/runs/ and other untracked files) were not staged or touched. Foreign Thai commit 27c60174 landed before role_base_sha; this role did not touch it.
+  - No question for the orchestrator.
+final_green_head: the commit that holds this log (see git log -1 -- measure/runs/riven_base_character_20261009/jr-green-rework2-g4-43ee375.log)
+run_id: 11870
+END_MEASURE_AGENT_RESULT
