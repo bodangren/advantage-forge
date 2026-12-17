@@ -1,0 +1,46 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P2 (Phase 2: Build the base)
+task: T4 Add the color slots and the muted presets; add --pack to scripts/preset-colour-check.mjs (Red: tests/riven-variants.test.ts, --pack rows of tests/preset-colour.test.ts)
+status: pass
+run_id: 11860
+baseline_sha: ba1f2b3dcb00485c767519582a31d88f8e22ffb4
+phase_base_sha: ba1f2b3dcb00485c767519582a31d88f8e22ffb4
+role_base_sha: ba1f2b3dcb00485c767519582a31d88f8e22ffb4
+red_pre_commit_head: ba1f2b3dcb00485c767519582a31d88f8e22ffb4
+resulting_head: c496a9ae360a2fd846eebae0b817117bb748411d
+commits:
+- c496a9ae360a2fd846eebae0b817117bb748411d (test(riven): red tests for the Phase 2 variants, presets, and the preset-colour --pack option)
+files:
+- tests/riven-variants.test.ts (owned test, new)
+- tests/preset-colour.test.ts (owned test, append only: 5 import lines and one new describe; 179 added lines, 0 removed lines)
+- measure/tracks/riven_base_character_20261009/plan.md (task marked [~], Red evidence added)
+- measure/runs/riven_base_character_20261009/red-variants-ba1f2b3.log (Red gate output)
+- measure/runs/riven_base_character_20261009/red-variants-ba1f2b3.json (Red JSON reporter)
+- measure/runs/riven_base_character_20261009/tsc-after-ba1f2b3.log (typecheck after)
+- measure/runs/riven_base_character_20261009/mid-red-ba1f2b3.log (this log; committed as a follow-up commit, final HEAD in the role final message)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/preset-colour.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-variants-ba1f2b3.json > measure/runs/riven_base_character_20261009/red-variants-ba1f2b3.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=1, "Tests  41 failed | 41 passed (82)", "Test Files  2 failed (2)"
+- Red proof: variants_real=36 variants_real_failed=32 variants_real_wrong_reason=0 variants_fixture=31 variants_fixture_failed=0 preset_guard=3 preset_guard_failed=0 preset_pack=8 preset_pack_failed=8 preset_pack_wrong_reason=0 preset_old=4 rows_not_run=0 rows_untagged_variants=0
+- real rows that pass at Red (4, Task 1 supplied the four defaults): V1 slot names and order, V2 the four default options with name and hex, V5 default saturation at or below the chibi default (cloth sky sage 0.0924 against chibi sky 0.3223), V9 15 or more starter sets with four tint slots
+- guard rows that pass at Red (3): P0 call without --pack reads out/<asset>/ and exits 0, P1 drifting out/<asset>/ exits 1, P2 call without --pack never reads out/riven-lands/
+- tsc before: tsc_exit=2, tsc_errors=53, tsc_files=15 (baseline tsc-before-ee4f266.log, none owned)
+- tsc after: tsc_exit=2, tsc_errors=53, tsc_files=15, tsc_owned_errors=0, tsc_new_lines=0
+- no .only, .skip, or .todo in the two test files; A9 grep for measure/(tracks|archive)/ prints nothing; node measure/tools/generate.mjs --check exits 0
+- frozen SHA-256: tests/riven-variants.test.ts d5d58b4f7096035b760edf547d215e78095739d30ae1b3e584ef6580f0976231; tests/preset-colour.test.ts 1fdcb3d17c3fdfeae736f51af3d884a8952dc64b2224d016941a4da41f0eb3f7; tests/helpers/riven-fit-table.ts (unchanged) 768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb
+- full suite not run (B0 stays the Phase 1 closeout result; the foreign row below is part of B0)
+exact_remaining_failures:
+- 32 [real] rows in tests/riven-variants.test.ts, each with a labeled message: V3 x4 (slot skin: option light missing; slot hair: option black missing; slot eyes: option blue missing; slot cloth: option linen missing), V4 x4 (the same missing options, so saturation is not comparable), V6 (presets: none declared, the chibi base has 4), V7 x4 and V8 x4 (preset sunny, forest, night, frost: missing), V10 x15 (one per starter set, for example "starter knight: eyes option blue is not a Riven option"). The base has one option per slot and no presets.
+- 8 [pack] rows in tests/preset-colour.test.ts: P3 to P6 fail with status 2 (the script reads --pack as an asset name), P7 fails on the missing text out/riven-lands/avatar-base/, P8 fails with status 2 instead of 1 and the unknown pack text, P9 x2 fail on the usage line.
+- 1 foreign row (not fixed, not hidden): tests/preset-colour.test.ts "keeps every pinned asset, preset, and slot, and reports each change by name" reports science-p3-ben and science-p3-lily "asset is not in the pin" (card tests_preset_colour_pin_20261216). It is the baseline failure of B0 and stays red until that card closes.
+handoff:
+- Next role: Green (non-Claude family). Change only these paths: packs/riven-lands/assets/avatar-base.ts (add the remaining options with the chibi names in the chibi order, muted colors with HSL saturation at or below the chibi option of the same name, keep the four Task 1 defaults and their hex values, and add the four presets sunny, forest, night, frost with the chibi picks; rivenHumanoid passes presets through), scripts/preset-colour-check.mjs (--pack through ./forge pack-paths: unknown pack exit 1 with the stderr text of the CLI, --pack without a value exit 2 with a usage line that holds "--pack <id>", no --pack reads out/<asset>/ as before, with --pack reads <outDir>/<asset>/), and the Tools table and the note below it in docs/pack-layout.md (the script moves from out of scope to in scope; the table counts "fourteen tools", "Eight in scope", and "six out of scope" change too). Keep the Red files unchanged.
+- Green also runs the textured build once, "./forge all avatar-base --pack riven-lands" through the heavy-run guard, then "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands" (exit 0), and checks the tint mask and the presets in the GLB. The Red tests do not build textured.
+- Defaults pinned by hex (reversible, the plan says the defaults stay unchanged): fair #c99a78, brown #3d2f26, brown #5a4030, sky #7a826c. If gate G4 asks for a color change, the orchestrator decides whether to unpin them in a new Red round.
+- The shared files assets/** and src/** stay unchanged in Phase 2 (git diff --name-only <phase_base_sha>..HEAD -- assets src prints no path).
+- Run ./measure/generate.sh after the Green source change (A10) and the A11 scan on docs/pack-layout.md at closeout.
+- The task stays [~]. The measure-guard pointed at an unmarked Thai-track task and blocked the first write. Marking the Riven task [~] cleared it. This role did not touch the Thai plan.
+- No question for the orchestrator. The strategy defaults were used.
+END_MEASURE_AGENT_RESULT
