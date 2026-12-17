@@ -239,7 +239,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G3: Carry review markers through the bank importer
 
-- [ ] Task: Use lesson package markers for bank glosses and repeat imports.
+- [~] Task: Use lesson package markers for bank glosses and repeat imports.
   - Files: `scripts/apk3d-import-bank.ts`.
   - Input fields: `text.paragraphs`; `thai.paragraphs` (pairs with `en`, `th`, and optional `origin` and `review`);
     `glossary` (items with `word`, `definition`, `thai`, `example`, and optional `origin` and `review`);
@@ -255,7 +255,14 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     case `repeat import keeps a saved decision for an unchanged entry that has no marker`;
     case `repeat import makes a changed entry unreviewed`;
     case `repeat import keeps source.review while a saved approved entry survives`;
-    case `repeat import drops source.review when its record path does not exist`.
+    case `repeat import drops source.review when its record path does not exist`;
+    case `an incoming marker that passes the checks wins`;
+    case `a saved pack rebuilds to its derived reviewed state`;
+    case `a package supplies no source review`;
+    case `pair translations join with a space and sentences map their pair`;
+    case `fills, questions, audio, and levels stay unchanged`;
+    case `the demo stories tree does not change`;
+    case `every output parses and derives a boolean row`.
   - Existing-behaviour checks (not Red): `sentence pairs join into a paragraph translation`
     (`scripts/apk3d-import-bank.ts:99-102` does this now); sentence translations map `en` to `th`.
   - Green: read the markers from pairs and glossary items. Write origin and review on each entry.
@@ -265,6 +272,30 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
   - Done when: approval applies only to matching reviewed content; absent and conflicting markers
     yield unreviewed entries; a repeat import keeps Daniel's approval for unchanged text and the
     rebuilt row matches the derivation, including the partial rule.
+  - Red evidence (strategy rows BI1 to BI18, run 11809):
+    `tests/apk3d/bank-import.test.ts` exits 1 with `Test Files 1 failed (1)` and
+    `Tests 13 failed | 5 passed (18)`. Rows BI1 to BI13 fail on their own labeled assertions because
+    the importer writes no origin or review marker on an entry and has no saved-pack parameter.
+    BI1 finds no `review` on a paragraph; BI2 finds no marker on the control pair; BI3 finds no
+    marker on the control pair; BI4 finds `origin` undefined against `model`; BI5 finds no review
+    against `approved`; BI6 finds no review on a sentence; BI7 sees no throw for an unknown marker;
+    BI8 finds no kept paragraph review; BI9 finds no changed-word review; BI10 and BI11 find no
+    `source.review` in the control; BI12 finds no incoming marker review; BI13 finds no partial
+    paragraph review. Guard rows BI14 to BI18 pass. No load error: the importer module loads and
+    every row reaches its own assertion. The type-check compare (exit 2, 53 errors, 15 files, no new
+    diagnostic against `strategy-tsc-baseline-078f60c.txt`, no error names `bank-import` or a Thai
+    path) and the raw command outputs are in
+    `measure/runs/game_thai_localization_20260928/red-g3-bc3f751-tsc.log` and
+    `measure/runs/game_thai_localization_20260928/red-g3-bc3f751-vitest.log`.
+  - Red notes: the test follows seam S2. `buildBankStory` is called through a loose cast with the
+    fifth optional saved-pack parameter. The repeated saved packs are built in the test with
+    explicit markers and `source.review`, so the fixture is the same at Red and Green. The
+    record-path rows use the real `docs/thai-review-record.md` and a path that does not exist; the
+    test checks existence with `existsSync(join(process.cwd(), path))`. The test never runs `main()`
+    and never writes a file (H7). It holds no Thai character (H6) and names no Measure path (A9).
+    Security Review B rows BI3, BI11, and BI14 are present: a status alone does not approve, a
+    missing record path drops the evidence, and a package cannot supply `source.review`. The task
+    stays `[~]` for Green.
   - Result: pending.
 
 ### G4: Migrate the practice pack and mark practice translations unreviewed

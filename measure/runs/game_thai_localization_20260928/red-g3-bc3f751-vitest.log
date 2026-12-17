@@ -1,0 +1,284 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/apk3d/bank-import.test.ts (18 tests | 13 failed) 38ms
+   ❯ the bank importer review markers (G3) (18)
+     × BI1 absent pair marker writes an explicit unreviewed entry 11ms
+     × BI2 conflicting markers leave the entry unreviewed 1ms
+     × BI3 an approved marker is not accepted when approval.thai.status is not approved 1ms
+     × BI4 mixed pair origins give the paragraph model origin 1ms
+     × BI5 a paragraph is approved only when every pair is approved 1ms
+     × BI6 a sentence takes the markers of its matching pair 1ms
+     × BI7 an unknown marker value stops the import 2ms
+     × BI8 repeat import keeps a saved decision for an unchanged entry that has no marker 1ms
+     × BI9 repeat import makes a changed entry unreviewed 1ms
+     × BI10 repeat import keeps source.review while a saved approved entry survives 1ms
+     × BI11 repeat import drops source.review when its record path does not exist 1ms
+     × BI12 an incoming marker that passes the checks wins 1ms
+     × BI13 a saved pack rebuilds to its derived reviewed state 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI1 absent pair marker writes an explicit unreviewed entry
+AssertionError: the paragraph review: expected { …(2) } to have property "review" with value 'unreviewed'
+
+- Expected:
+"unreviewed"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:188:49
+    186|     const paragraphs = entriesOf(story.paragraphs, 'paragraphs');
+    187|     for (const paragraph of paragraphs) {
+    188|       expect(paragraph, 'the paragraph review').toHaveProperty('review…
+       |                                                 ^
+    189|     }
+    190|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI2 conflicting markers leave the entry unreviewed
+AssertionError: the identical pair paragraph review: expected undefined to be 'approved' // Object.is equality
+
+- Expected:
+"approved"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:216:76
+    214|     );
+    215|     const controlParagraph = entriesOf(control.paragraphs, 'paragraphs…
+    216|     expect(controlParagraph.review, 'the identical pair paragraph revi…
+       |                                                                            ^
+    217|     expect(controlParagraph.origin, 'the identical pair paragraph orig…
+    218|     const controlSentence = sentenceByText(control, S1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI3 an approved marker is not accepted when approval.thai.status is not approved
+AssertionError: the approved pair review: expected undefined to be 'approved' // Object.is equality
+
+- Expected:
+"approved"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:263:65
+    261|     const control = build(controlPkg);
+    262|     const controlParagraph = entriesOf(control.paragraphs, 'paragraphs…
+    263|     expect(controlParagraph.review, 'the approved pair review').toBe('…
+       |                                                                 ^
+    264|     expect(controlParagraph.origin, 'the approved pair origin').toBe('…
+    265|     const controlWord = wordByTerm(control, 'dog');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI4 mixed pair origins give the paragraph model origin
+AssertionError: the workbook then model origin: expected undefined to be 'model' // Object.is equality
+
+- Expected:
+"model"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:305:7
+    303|       entriesOf(workbookModel.paragraphs, 'paragraphs')[0]!.origin,
+    304|       'the workbook then model origin',
+    305|     ).toBe('model');
+       |       ^
+    306|
+    307|     const modelWorkbook = build(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI5 a paragraph is approved only when every pair is approved
+AssertionError: the all approved paragraph review: expected undefined to be 'approved' // Object.is equality
+
+- Expected:
+"approved"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:347:7
+    345|       entriesOf(allApproved.paragraphs, 'paragraphs')[0]!.review,
+    346|       'the all approved paragraph review',
+    347|     ).toBe('approved');
+       |       ^
+    348|
+    349|     const approvedUnreviewed = build(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI6 a sentence takes the markers of its matching pair
+AssertionError: the first sentence review: expected undefined to be 'approved' // Object.is equality
+
+- Expected:
+"approved"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:381:55
+    379|     const first = sentenceByText(marked, S1);
+    380|     expect(first.translation, 'the first sentence translation').toBe('…
+    381|     expect(first.review, 'the first sentence review').toBe('approved');
+       |                                                       ^
+    382|     expect(first.origin, 'the first sentence origin').toBe('workbook');
+    383|     const second = sentenceByText(marked, S2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI7 an unknown marker value stops the import
+AssertionError: a pair with an unknown origin stops the import: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:458:73
+    456|     ];
+    457|     for (const item of invalid) {
+    458|       expect(() => build(item.pkg()), `${item.label} stops the import`…
+       |                                                                         ^
+    459|     }
+    460|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI8 repeat import keeps a saved decision for an unchanged entry that has no marker
+AssertionError: the kept paragraph review: expected undefined to be 'approved' // Object.is equality
+
+- Expected:
+"approved"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:468:61
+    466|     const paragraphs = entriesOf(story.paragraphs, 'paragraphs');
+    467|     for (const paragraph of paragraphs) {
+    468|       expect(paragraph.review, 'the kept paragraph review').toBe('appr…
+       |                                                             ^
+    469|       expect(paragraph.origin, 'the kept paragraph origin').toBe('work…
+    470|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI9 repeat import makes a changed entry unreviewed
+AssertionError: the changed Thai word review: expected undefined to be 'unreviewed' // Object.is equality
+
+- Expected:
+"unreviewed"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:496:88
+    494|     changedThai.glossary[0].thai = 't-4x';
+    495|     const changedThaiStory = build(changedThai, makeSavedPack());
+    496|     expect(wordByTerm(changedThaiStory, 'dog').review, 'the changed Th…
+       |                                                                                        ^
+    497|       'unreviewed',
+    498|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI10 repeat import keeps source.review while a saved approved entry survives
+AssertionError: the kept source review: expected undefined to deeply equal { approved: true, …(3) }
+
+- Expected:
+{
+  "approved": true,
+  "date": "2026-12-16",
+  "recordPath": "docs/thai-review-record.md",
+  "reviewer": "Reviewer A",
+}
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:583:69
+    581|       0,
+    582|     );
+    583|     expect((kept.source as Loose).review, 'the kept source review').to…
+       |                                                                     ^
+    584|
+    585|     // Every saved approved entry changed: only the word was approved,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI11 repeat import drops source.review when its record path does not exist
+AssertionError: the kept source review: expected undefined to deeply equal { approved: true, …(3) }
+
+- Expected:
+{
+  "approved": true,
+  "date": "2026-12-16",
+  "recordPath": "docs/thai-review-record.md",
+  "reviewer": "Reviewer A",
+}
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:618:69
+    616|     expect(existsSync(join(process.cwd(), RECORD_PATH)), 'the real rec…
+    617|     const kept = build(basePkg(), makeSavedPack());
+    618|     expect((kept.source as Loose).review, 'the kept source review').to…
+       |                                                                     ^
+    619|
+    620|     // A record path that does not exist drops source.review, though a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI12 an incoming marker that passes the checks wins
+AssertionError: the incoming unreviewed marker over a saved approved: expected undefined to be 'unreviewed' // Object.is equality
+
+- Expected:
+"unreviewed"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:643:7
+    641|       wordByTerm(incomingUnreviewed, 'dog').review,
+    642|       'the incoming unreviewed marker over a saved approved',
+    643|     ).toBe('unreviewed');
+       |       ^
+    644|
+    645|     // Incoming approved (status approved) over a saved unreviewed wor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  tests/apk3d/bank-import.test.ts > the bank importer review markers (G3) > BI13 a saved pack rebuilds to its derived reviewed state
+AssertionError: the partial paragraph review: expected undefined to be 'approved' // Object.is equality
+
+- Expected:
+"approved"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/bank-import.test.ts:671:64
+    669|     const partialParagraphs = entriesOf(partial.paragraphs, 'paragraph…
+    670|     for (const paragraph of partialParagraphs) {
+    671|       expect(paragraph.review, 'the partial paragraph review').toBe('a…
+       |                                                                ^
+    672|     }
+    673|     const partialWords = entriesOf(partial.vocabulary, 'words');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 5 passed (18)
+   Start at  15:57:11
+   Duration  409ms (import 46%, transform 39%, tests 14%, worker 1%)
+
