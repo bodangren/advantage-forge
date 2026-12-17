@@ -182,7 +182,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - The full suite was not run. The orchestrator runs it at the phase gate (CO1).
     - Mutations MU20 to MU22 were not run here. The adversarial role runs them.
 
-- [b] Task: Record Daniel's sentence review. deferred:thai (Google Task id pending; the PM opens the gate from the list).
+- [b] Task: Record Daniel's sentence review. deferred:thai Task Z28zcy1Xa3czS1QtaFhUZw (Google Task "Thai check: 39 sentences in the 4 Forge demo stories"; list docs/thai-sentence-review-list.md; Drive list https://docs.google.com/document/d/1bPpsaHnvSvPbrTO9AAc6Oaq1lqxSXeBo6mn2gss8jrU/edit; the PM delivers Daniel's answer).
   - Files: the four demo `story.json` files; `demo/public/stories/index.json`; `docs/thai-review-record.md`.
   - Green: set `review: 'approved'` on each reviewed sentence. Apply a correction only when Daniel gives one.
     Regenerate the index. The four rows then read `reviewed: true`.
