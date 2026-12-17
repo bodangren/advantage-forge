@@ -1,0 +1,40 @@
+G4 round 2 vision verdict: FAIL (8 of 12 keys true; round 1 was 6 of 12)
+judge_route: claude-agent/sonnet#xhigh (judge_family claude, builder_family deepseek)
+audited_head: 2e631fac (sprites built from the face rework commit 38d67d2c)
+inputs: out/riven-lands/avatar-base/sprites/preview.png, S.png, SW.png, SE.png, W.png (18:14:30, newer than packs/riven-lands/assets/parts/humanoid-kind.ts at 18:14:04), reference-designs/riven-base-mockups-20261216/c-sheet-try1.png
+record: g4-round2-38d67d2.json
+method: native read of preview.png (3x contact sheet), then 3x, 8x, 20x and 28x nearest-neighbour head crops, plus a luminance grid of the face (scale 0 to 99). Crops stayed in the scratchpad, not in the repo.
+rule: a feature is visible when a viewer finds it at native size. The crops only say what is there.
+
+S (front)
+- eyes: PASS. Two eyes, pale sclera, dark pupil.
+- brows: PASS. Two dark brown bars, 3 px wide, below the fringe. Luma 15 to 23 on skin at 70.
+- nose: PASS (faint). A 3 by 2 px light tip, side shade, and an under-nose shadow. About 25 luma points of contrast.
+- mouth: PASS (faint). A 4 to 5 px dark rose-brown patch just above the collar. About 22 luma points of contrast.
+
+SW (front three-quarter)
+- eyes: PASS. The near eye is clear. The far eye is a 1 px sliver at most.
+- brows: PASS (changed from fail). A dark bar 5 px wide above the near eye, luma 34 to 43 (one pixel at 15) on skin at 66. A skin gap separates it from the fringe on the outer end.
+- nose: FAIL. The profile is a straight slanted line. The nose is 0.3 px inside the silhouette. Only 1 px shaded pixels at the face edge. A viewer sees a smooth cheek under the eye.
+- mouth: FAIL. A 3 by 2 px brown patch at x 58 to 60, y 36, luma 34 to 41 on skin at 50. About 15 points. It reads as a skin shadow, not as a lip line.
+
+SE (front three-quarter)
+- eyes: PASS. The near eye is clear. The far eye is a 1 px sliver at most.
+- brows: PASS (changed from fail). A dark bar 5 to 6 px wide above the near eye, luma 15 to 40 on skin at 60 to 70.
+- nose: FAIL. No bump, no distinct light or dark mark.
+- mouth: FAIL. A 3 by 2 px brown patch at x 67 to 69, y 36 to 37, luma 34 to 42 on skin at 54. About 15 points. Not findable as a mouth.
+
+One character: PASS. Same braid, sage tunic, belt, dark trousers, dark shoes in all 8 views. Occupied heights 96 to 101 px. No holes, no stray pixels, no wrong colours.
+Cartoonish or off-style: not cartoonish. It is a plain pixel-sprite adult face. Next to c-sheet-try1.png it is off in three ways:
+- The head is bowed. The fringe and hair dome cover about 40 percent of the head and the chin sits on the collar with no neck.
+- The sclera in S still reads as a grey ring (a glasses look).
+- The brows are heavy dark bars. The reference has soft arched brows.
+Also: W and E now show the nose in the profile silhouette. The 3/4 faces still show a large blank skin plane beside the single eye.
+
+Rework asks (the judge fixes nothing; the same asks go to Green)
+1. Nose in SW and SE (4 keys need it). The nose must show in a 3/4 view at native size. Move the tip forward about 1.5 cm (1 px is about 1.6 cm at this scale) so it breaks the 45 degree silhouette by 1 px. Or add a dark side stroke (luma 30 or lower, 2 px long) on the near side of the nose from the eye line to the tip, with a light 2 px highlight next to it. The target is a mark of 2 px or more with 25 or more luma points of contrast, as in S.
+2. Mouth in SW and SE. Make the near half of the arc at least 5 px long and darker (about #3a1a14, luma 25 or lower) so the contrast against the skin is 25 or more luma points, as in S. Widen the arc span (now 228 to 312 degrees) so more of it faces the camera in a 3/4 view. Keep a skin gap between the nose and the mouth.
+3. Check the result with the same method: read preview.png at native size, then the luminance grid. The nose and mouth of SW and SE need the same contrast as in S.
+4. Optional, not a key: lift the head pitch so the chin clears the collar, soften the brows (thinner at the outer end), and lighten the sclera again so S does not read as glasses.
+
+facts changed: none

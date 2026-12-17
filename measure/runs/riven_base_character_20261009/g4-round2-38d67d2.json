@@ -1,0 +1,37 @@
+{
+  "gate": "G4",
+  "round": 2,
+  "judge_route": "claude-agent/sonnet#xhigh",
+  "judge_family": "claude",
+  "builder_family": "deepseek",
+  "audited_head": "2e631fac",
+  "built_by_commit": "38d67d2c",
+  "inputs": [
+    "out/riven-lands/avatar-base/sprites/preview.png",
+    "out/riven-lands/avatar-base/sprites/S.png",
+    "out/riven-lands/avatar-base/sprites/SW.png",
+    "out/riven-lands/avatar-base/sprites/SE.png",
+    "out/riven-lands/avatar-base/sprites/W.png",
+    "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+    "measure/tracks/riven_base_character_20261009/spec.md",
+    "measure/tracks/riven_base_character_20261009/test-strategy.md",
+    "measure/runs/riven_base_character_20261009/g4-round1-43ee375.json",
+    "measure/runs/riven_base_character_20261009/jr-green-rework-g4-43ee375.log"
+  ],
+  "verdict": "fail",
+  "checks": {
+    "S_eyes": true,
+    "S_brows": true,
+    "S_nose": true,
+    "S_mouth": true,
+    "SW_eyes": true,
+    "SW_brows": true,
+    "SW_nose": false,
+    "SW_mouth": false,
+    "SE_eyes": true,
+    "SE_brows": true,
+    "SE_nose": false,
+    "SE_mouth": false
+  },
+  "notes": "8 of 12 keys true (round 1: 6 of 12). Sprites and preview.png (18:14:30) are newer than packs/riven-lands/assets/parts/humanoid-kind.ts (18:14:04). S passes all four keys: two eyes with a pale sclera and a dark pupil; two dark brown brow bars 3 px wide that sit below the fringe (luma 15 to 23 on skin at 70, strong); a 3 by 2 px light nose tip with side shade and an under-nose shadow; a 4 to 5 px dark rose-brown mouth patch just above the collar. Nose and mouth are faint at 3x (about 22 to 25 luma points above the skin) but a viewer finds them. SW and SE: the near eye is clear (3 by 2 px pale sclera, dark pupil); the far eye is at most a 1 px sliver on the silhouette edge, so the eyes key passes on the near eye as in round 1. The near brow is now a dark bar 5 to 6 px wide, 1 to 2 px thick, at luma 15 to 40 on skin at 65, and a skin gap separates it from the fringe on its outer end, so SW_brows and SE_brows pass (round 1: fail). The nose fails in both: the face profile at eye level and below is a straight slanted line, the nose is 0.3 px inside the 45 degree silhouette (the Green log says so), and the only marks are 1 px shaded pixels at the face edge (SW at about x 55 y 32 and x 57 y 34, SE nothing distinct). A viewer sees a smooth cheek plane under the eye. The mouth fails in both: the only candidate is a 3 by 2 px brown patch at luma 34 to 42 on skin at 50 to 55 (about 15 points; S has about 22 to 25) at SW x 58 to 60 y 36 and SE x 67 to 69 y 36 to 37. It reads as a skin shadow and not as a lip line. In W and E the nose now breaks the profile silhouette. One character: the 8 sprites read as one figure (same braid, sage tunic, belt, dark trousers, dark shoes; occupied heights 96 to 101 px); no holes, no stray pixels, no wrong colours. Style: no cartoon look (no big eyes, no outline blobs); the face is a plain pixel-sprite adult face. Next to c-sheet-try1.png it is off in three ways: the head is bowed so the fringe and hair dome cover about 40 percent of the head and the chin sits on the collar with no neck; the sclera still reads as a grey ring (glasses look) in S; and the brows are heavy dark bars where the reference has soft arched brows. The 3/4 faces still show a large blank skin plane beside the single eye."
+}
