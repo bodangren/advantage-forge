@@ -1,0 +1,11 @@
+Some extensions were not registered for I/O, and will not be written.
+avatar-base: 24,132 triangles, 0.494 x 1.612 x 0.329 m, built in 16539 ms
+  skin                      9338 tris  (1125 ms)
+  pants                     2234 tris  (198 ms)
+  shoes                     2556 tris  (171 ms)
+  undershirt                3792 tris  (327 ms)
+  hair                      6212 tris  (352 ms)
+texture  1024x1024 atlas: base color, normal, occlusion/roughness/metal (14450 ms)
+glb      out/riven-lands/avatar-base/avatar-base.glb  (2857 KB)
+sprites  out/riven-lands/avatar-base/sprites/preview.png  (447 ms)
+         occupied: S 34x100  SW 28x102  W 24x100  NW 28x99  N 34x97  NE 28x98  E 24x100  SE 28x102

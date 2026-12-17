@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2
+task: Task 5 (render the 128 px sprites in 8 directions and check sprites/preview.png; command check only; task stays [~] because gate G4 is open)
+phase_base_sha: 43ee375ccf9b9a60aab4cbcd368ddede09be57f8
+role_base_sha: 43ee375ccf9b9a60aab4cbcd368ddede09be57f8
+red_commit: none (Task 5 has no Red commit and no vitest test; out/ is gitignored)
+red_route: none (Red none for this command-check task)
+builder_route: deepseek/deepseek-flash#high
+builder_family: deepseek
+run_id: 11864
+commits:
+- plan-evidence commit "docs(measure): record the Riven Phase 2 Task 5 sprite checks (track_id: riven_base_character_20261009)" (its SHA is the HEAD commit that holds this log; a commit cannot hold its own SHA)
+- no implementation commit: no source, test, fit.md, or tool file changed
+tests_run:
+- Red: none. The plan lists no vitest test for this task. No Red command exists for Task 5.
+- Sprite command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge sprites avatar-base --pack riven-lands". Exit 0. Output: "avatar-base: 24,132 triangles, 0.494 x 1.612 x 0.329 m, built in 16539 ms"; "sprites  out/riven-lands/avatar-base/sprites/preview.png  (447 ms)"; "occupied: S 34x100  SW 28x102  W 24x100  NW 28x99  N 34x97  NE 28x98  E 24x100  SE 28x102". The log has no "warning:" line. Log: measure/runs/riven_base_character_20261009/sprites-green-43ee375.log.
+- Size check: scratchpad script /tmp/opencode/check-riven-sprites-43ee375.mjs lists 45 expected files: sprites/preview.png, the 8 base direction PNGs, and the 8 direction PNGs of each preset folder (sunny, forest, night, frost). It reads every size with sharp (a repo dependency). Command: node /tmp/opencode/check-riven-sprites-43ee375.mjs. Exit 0. Counts: expected=45 found=45 missing=0 wrong_size=0 size_not_checked_preview=5. Output ends "SPRITE_CHECK_OK". Log: measure/runs/riven_base_character_20261009/sprite-check-43ee375.log.
+- Sizes: the 8 base direction PNGs (S, SE, E, NE, N, NW, W, SW) are 128 x 128 each. All 32 preset direction PNGs (4 presets x 8 directions) are 128 x 128 each. No direction is missing and no preset folder is missing.
+- Previews: sprites/preview.png and the 4 preset preview.png files exist. Each preview is the 1536 x 768 contact sheet, not a direction sprite. The 128 x 128 rule applies to the direction PNGs.
+- Observations from sprites/preview.png (4 x 2 contact sheet; top row S, SW, W, NW; bottom row N, NE, E, SE):
+  - S: front view. Eyes, brows, and mouth read at 128 px. Dark brown hair with a short fringe. Sage green short-sleeve tunic with a brown belt line. Dark slate trousers and brown shoes.
+  - SW: three-quarter front-left. Face and eyes read. The fringe covers the forehead. The braid shows behind the shoulder. The tunic and belt read.
+  - W: left profile. Nose and chin line read. Dark hair with the braid down the back. Green tunic. One shoe shows.
+  - NW: three-quarter back-left. The back of the hair and the braid read. The tunic back and the belt read.
+  - N: back view. Hair cap with the braid down the middle of the back. Tunic back, belt line, trousers, and shoes read.
+  - NE: three-quarter back-right. Hair and braid read. Arms hang at the sides. Tunic and trousers read.
+  - E: right profile. Face reads. Hair dome and braid read. Green tunic and shoes read.
+  - SE: three-quarter front-right. Face and eyes read. Fringe, tunic, belt, trousers, and shoes read.
+  - Broken items: none seen. No missing pixels, no holes, and no stray colours. The earlier advisory points still apply: the neck is short, the hands and shoes are plain, and the hair dome is large in the side view.
+- ./measure/generate.sh prints "Generated 4 Measure facts." (status.md content did not change; task count stays 6/17 because the task stays [~]). node measure/tools/generate.mjs --check exits 0 ("Measure facts are current (4 files)."). bash measure/doctor.sh exits 0 ("Measure doctor found no structural errors.").
+files:
+- measure/tracks/riven_base_character_20261009/plan.md (task marked [~]; Green evidence block added; task stays [~] because gate G4 is open)
+- measure/runs/riven_base_character_20261009/jr-green-p2t5-43ee375.log (this log)
+- measure/runs/riven_base_character_20261009/sprites-green-43ee375.log (sprite command log)
+- measure/runs/riven_base_character_20261009/sprite-check-43ee375.log (sharp size-check log)
+frozen_red_files: tests/riven-variants.test.ts SHA-256 d5d58b4f7096035b760edf547d215e78095739d30ae1b3e584ef6580f0976231 and tests/preset-colour.test.ts SHA-256 1fdcb3d17c3fdfeae736f51af3d884a8952dc64b2224d016941a4da41f0eb3f7 equal the Red record. No Red commit exists for Task 5. git diff --name-only 43ee375ccf9b9a60aab4cbcd368ddede09be57f8 HEAD -- packs/ assets/ src/ tests/ scripts/ docs/ prints nothing before this plan edit. No source, test, fit.md, or tool file changed.
+plan_updates:
+- Task 5 stays [~] with a Green evidence block under the task. Gate G4 is open. No task flipped to [x] or [b]. No deferred:<owner> item.
+new_files: measure/runs/riven_base_character_20261009/jr-green-p2t5-43ee375.log, measure/runs/riven_base_character_20261009/sprites-green-43ee375.log, measure/runs/riven_base_character_20261009/sprite-check-43ee375.log. Scratchpad check script (not committed): /tmp/opencode/check-riven-sprites-43ee375.mjs. measure/generated/status.md did not change.
+known_failures:
+- None for this task. The pre-existing foreign baseline row of tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216, B0) and the 53 baseline tsc errors are unchanged. No vitest run was needed for this task.
+facts_changed: none (no price, date, status, number, or name of a company-facing fact moved).
+handoff:
+- Task 5 stays [~]. Nothing flipped to [x]. No task flipped to [b]. Gate G4 (vision review of sprites/preview.png) is open. The task passes its command check and size check.
+- New files: measure/runs/riven_base_character_20261009/jr-green-p2t5-43ee375.log, measure/runs/riven_base_character_20261009/sprites-green-43ee375.log, measure/runs/riven_base_character_20261009/sprite-check-43ee375.log. Changed tracked file: measure/tracks/riven_base_character_20261009/plan.md. No production, test, or fit.md file changed.
+- Immutable phase_base_sha: not named separately in the handoff. Task 5 has no Red commit, so phase_base_sha equals role_base_sha 43ee375ccf9b9a60aab4cbcd368ddede09be57f8. role_base_sha: 43ee375ccf9b9a60aab4cbcd368ddede09be57f8. Default: if the orchestrator holds a different phase_base_sha for Phase 2, correct this field in the record. Final Green HEAD: the plan-evidence commit that holds this log (git log -1 -- measure/runs/riven_base_character_20261009/jr-green-p2t5-43ee375.log).
+- The Red requirement: no Red change exists for Task 5. `git diff --name-only c496a9ae HEAD -- tests/` lists only tests/apk3d/thai-adversarial-b.test.ts from foreign Thai commit fe320b7f. The Riven Red files are byte-identical to their Red record.
+- G4 input: the 8-direction preview shows a readable face at 128 px, dark brown hair with a fringe and back braid, sage green tunic with a brown belt line, dark slate trousers, and brown shoes. No broken pixels, holes, or stray colours seen. Advisory points from G2 and G3 remain (short neck, plain hands and shoes, large side hair dome).
+- Preview size note: the 5 preview.png files are 1536 x 768 contact sheets; all 40 direction PNGs are 128 x 128. The plan edge case matches the direction PNGs. If the orchestrator reads the size rule as including preview.png, report it as a plan-text issue; do not change the sprite source.
+- Question for the orchestrator: none. Default for the handoff gap: phase_base_sha is recorded equal to role_base_sha because Task 5 has no Red commit.
+- Unrelated working tree changes (scripts/cover-*.mjs, bench/, docs mockups, measure/runs/ and other untracked files) were not staged or touched.
+final_green_head: the commit that holds this log (see git log -1 -- measure/runs/riven_base_character_20261009/jr-green-p2t5-43ee375.log)
+run_id: 11864
+END_MEASURE_AGENT_RESULT

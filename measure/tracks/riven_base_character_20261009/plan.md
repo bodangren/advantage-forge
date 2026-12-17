@@ -233,11 +233,30 @@ Rules for every phase:
   - `./measure/generate.sh` prints `Generated 4 Measure facts.` and updates `measure/generated/status.md` (task count 5/17 to 6/17). `node measure/tools/generate.mjs --check` exits 0 (`Measure facts are current (4 files).`). `bash measure/doctor.sh` exits 0 (`Measure doctor found no structural errors.`).
   - Frozen Red files: `git diff c496a9ae HEAD -- tests/riven-variants.test.ts tests/preset-colour.test.ts` prints nothing. `git diff --name-only ba1f2b3d HEAD -- assets src packs/riven-lands/fit.md` prints nothing.
   - The task is `[x]`. The next task (sprites and gate G4) is not marked. No task flipped to `[b]`. New file: `measure/runs/riven_base_character_20261009/jr-green-p2t4-ba1f2b3.log`. Regenerated file: `measure/generated/status.md`.
-- [ ] Task: Render the 128 px sprites in 8 directions and check `sprites/preview.png`.
+- [~] Task: Render the 128 px sprites in 8 directions and check `sprites/preview.png`.
   Files: none. The output goes to `out/riven-lands/avatar-base/sprites/`. Git ignores it, so no vitest test reads it.
   Command check: `./forge sprites avatar-base --pack riven-lands` writes `preview.png` and one PNG for each of the 8 directions. Reading each size with `sharp` gives 128 x 128. The `./forge all` run of the color task writes 8 PNGs in each folder `sprites/presets/<preset>/`.
   Edge cases: A missing direction, a missing preset folder, or a size other than 128 x 128 fails the task.
   Gate: G4 by a vision reviewer on `sprites/preview.png`. Rework for up to three rounds.
+  Green evidence (measure-jr-green, `role_base_sha` `43ee375ccf9b9a60aab4cbcd368ddede09be57f8`, run_id 11864, builder route `deepseek/deepseek-flash#high`, builder family `deepseek`):
+  - Red: none. The plan lists no vitest test for this task, and `out/` is gitignored. No Red commit exists for Task 5. The handoff does not name a separate `phase_base_sha` for this command-check task. The starting HEAD equals `role_base_sha` `43ee375ccf9b9a60aab4cbcd368ddede09be57f8`.
+  - Sprite command: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge sprites avatar-base --pack riven-lands"`. Exit 0. Output: `avatar-base: 24,132 triangles, 0.494 x 1.612 x 0.329 m, built in 16539 ms`, `sprites  out/riven-lands/avatar-base/sprites/preview.png  (447 ms)`, and `occupied: S 34x100  SW 28x102  W 24x100  NW 28x99  N 34x97  NE 28x98  E 24x100  SE 28x102`. The log has no `warning:` line. Log: `measure/runs/riven_base_character_20261009/sprites-green-43ee375.log`.
+  - Size check: scratchpad script `/tmp/opencode/check-riven-sprites-43ee375.mjs` lists 45 expected files: `sprites/preview.png`, the 8 base direction PNGs, and the 8 direction PNGs of each preset folder (`sunny`, `forest`, `night`, `frost`). It reads every size with `sharp`. Command: `node /tmp/opencode/check-riven-sprites-43ee375.mjs`. Exit 0. Counts: `expected=45 found=45 missing=0 wrong_size=0 size_not_checked_preview=5`. Output ends `SPRITE_CHECK_OK`. Log: `measure/runs/riven_base_character_20261009/sprite-check-43ee375.log`.
+  - Sizes: the 8 base direction PNGs (`S`, `SE`, `E`, `NE`, `N`, `NW`, `W`, `SW`) and all 32 preset direction PNGs are 128 x 128. No direction is missing and no preset folder is missing.
+  - Previews: `sprites/preview.png` and the 4 preset `preview.png` files exist. Each preview is the 1536 x 768 contact sheet, not a direction sprite. The 128 x 128 rule applies to the direction PNGs.
+  - Observations from `sprites/preview.png` (4 x 2 contact sheet; top row S, SW, W, NW; bottom row N, NE, E, SE):
+    - S: front view. Eyes, brows, and mouth read at 128 px. Dark brown hair with a short fringe. Sage green short-sleeve tunic with a brown belt line. Dark slate trousers and brown shoes.
+    - SW: three-quarter front-left. Face and eyes read. The fringe covers the forehead. The braid shows behind the shoulder. The tunic and belt read.
+    - W: left profile. Nose and chin line read. Dark hair with the braid down the back. Green tunic. One shoe shows.
+    - NW: three-quarter back-left. The back of the hair and the braid read. The tunic back and the belt read.
+    - N: back view. Hair cap with the braid down the middle of the back. Tunic back, belt line, trousers, and shoes read.
+    - NE: three-quarter back-right. Hair and braid read. Arms hang at the sides. Tunic and trousers read.
+    - E: right profile. Face reads. Hair dome and braid read. Green tunic and shoes read.
+    - SE: three-quarter front-right. Face and eyes read. Fringe, tunic, belt, trousers, and shoes read.
+    - Broken items: none seen. No missing pixels, no holes, and no stray colours. The earlier advisory points still apply (short neck, plain hands and shoes, large hair dome in the side view).
+  - Source change: none. `git diff --name-only 43ee375ccf9b9a60aab4cbcd368ddede09be57f8 HEAD -- packs assets src tests scripts docs` prints nothing. `packs/riven-lands/fit.md` and the Red test files are unchanged.
+  - `./measure/generate.sh` and `./measure/doctor.sh`: recorded in the Green log `measure/runs/riven_base_character_20261009/jr-green-p2t5-43ee375.log`.
+  - The task stays `[~]`. Gate G4 (vision review of `sprites/preview.png`) is open. No task flipped to `[x]` or `[b]`. New files: `measure/runs/riven_base_character_20261009/jr-green-p2t5-43ee375.log`, `sprites-green-43ee375.log`, `sprite-check-43ee375.log`. Regenerated file: `measure/generated/status.md`.
 
 ## Phase 3: Fit contract and porting recipe
 
