@@ -45,12 +45,19 @@ const id = z.string().min(1);
 const text = z.string().trim().min(1);
 const paragraphIndex = z.number().int().nonnegative();
 
+/** Name of the source of a translation. */
+export const glossOriginSchema = z.enum(['workbook', 'model', 'missing']);
+/** Review state of a gloss. */
+export const glossReviewSchema = z.enum(['approved', 'unreviewed']);
+
 export const storyParagraphSchema = z
   .object({
     /** English paragraph text as the student reads it. */
     text,
     /** Translation of the paragraph (the reader's translation toggle). */
     translation: text.optional(),
+    origin: glossOriginSchema.optional(),
+    review: glossReviewSchema.optional(),
   })
   .strict();
 
@@ -65,6 +72,8 @@ export const storyVocabularySchema = z
     /** Simple English definition. */
     definition: text,
     phonetic: text.optional(),
+    origin: glossOriginSchema.optional(),
+    review: glossReviewSchema.optional(),
   })
   .strict();
 
@@ -78,6 +87,8 @@ export const storySentenceSchema = z
     translation: text.optional(),
     /** Zero-based paragraph the sentence comes from. */
     paragraph: paragraphIndex.optional(),
+    origin: glossOriginSchema.optional(),
+    review: glossReviewSchema.optional(),
   })
   .strict()
   .refine((s) => s.words.join(' ') === s.text, { message: 'words do not join to text', path: ['words'] });
@@ -128,6 +139,27 @@ export const storySourceSchema = z
     url: z.string().optional(),
     /** True when a model wrote the translations (a native speaker should review them). */
     translationsGenerated: z.boolean().optional(),
+    /** Approval evidence for the translations. `approved: true` requires reviewer, date, and recordPath. */
+    review: z
+      .object({
+        approved: z.boolean(),
+        reviewer: text.optional(),
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be an ISO date (YYYY-MM-DD)')
+          .optional(),
+        recordPath: text.optional(),
+      })
+      .strict()
+      .superRefine((review, ctx) => {
+        if (!review.approved) return;
+        for (const field of ['reviewer', 'date', 'recordPath'] as const) {
+          if (review[field] === undefined) {
+            ctx.addIssue({ code: 'custom', message: `approved review requires ${field}`, path: [field] });
+          }
+        }
+      })
+      .optional(),
   })
   .strict();
 
