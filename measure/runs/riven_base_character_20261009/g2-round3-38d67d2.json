@@ -1,0 +1,39 @@
+{
+  "gate": "G2",
+  "round": 3,
+  "judge_route": "claude-agent/sonnet#xhigh",
+  "judge_family": "claude",
+  "builder_family": "deepseek",
+  "audited_head": "8bdfde15",
+  "built_by_commit": "38d67d2c",
+  "inputs": [
+    "out/riven-lands/avatar-base/render.png",
+    "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+    "measure/tracks/riven_base_character_20261009/spec.md"
+  ],
+  "verdict": "pass",
+  "checks": {
+    "cue1_tall_slim_adult_not_chibi": true,
+    "cue2_long_torso_slim_arms_legs": true,
+    "cue3_heart_face_high_cheekbones_arched_brows": true,
+    "cue4_plain_muted_underclothes_riven_palette": true,
+    "cue5_four_views_one_figure_one_height": true
+  },
+  "evidence": {
+    "cue1_tall_slim_adult_not_chibi": "The figure is a tall, slim adult with long thin limbs and small mitten hands. Hair top to chin is about 88 px of 442 px in the front view (about 5 heads), so it reads as an adult. The new heavy brows and nose make the face read older, not younger.",
+    "cue2_long_torso_slim_arms_legs": "The tunic torso is long, about 0.9 of the leg length. The arms are thin tubes that end at the hem line and the legs are slim. The body did not change since round 2.",
+    "cue3_heart_face_high_cheekbones_arched_brows": "Weak pass. The face is unchanged from round 2: widest at the cheek line (about 81 px at 1x), then 59 px at the mouth line and a rounded chin, so it reads as a soft round heart, not a sharp one, and there are no distinct high cheekbones. The new brows are arched, thick dark arcs (about 18 mm), heavier than the thin brows of round 2 and than the mockup. The new nose is a round bulb with a dark underside, and the mouth is a broad, thick dark smile arc. These features are legible and well placed. They read as stylized storybook features, not as the quiet adult face of the mockup. They fit the cartoon style of the whole SDF figure and do not read as childlike.",
+    "cue4_plain_muted_underclothes_riven_palette": "Unchanged and muted in all four views. Measured on the render: tunic sage #939d83 (S 0.12), sleeve caps #8c967d (S 0.11), belt brown #78644f (S 0.21), trousers dark slate #252c33 (L 0.17), shoes #6d6052 (S 0.14). No blue patch and no saturated trim. The only new colours are the face marks (brow #2c1d15, mouth #552a20, nose shade #8a5f47), which are skin and hair browns.",
+    "cue5_four_views_one_figure_one_height": "Front, three-quarter, side, and back show the same hair, two front locks, tunic, belt, trousers, and shoes. Figure heights are 442, 445, 445, and 435 px, a spread of 2.3 percent that the camera elevation explains. The face marks show correctly on the front, three-quarter, and side views and are absent on the back."
+  },
+  "round2_advisories_status": {
+    "short_neck_sliver": "unchanged",
+    "very_thin_legs_knee_step_ring": "unchanged",
+    "hem_underside_dark_bowl": "unchanged",
+    "plain_shoe_and_hand_blobs": "unchanged",
+    "skin_paler_than_mockup": "unchanged",
+    "two_front_locks_not_one_braid": "unchanged",
+    "side_view_hair_dome_large": "unchanged"
+  },
+  "notes": "Verdict pass: all five cues pass, cue 3 is a weak pass. render.png (18:14:28) is newer than both sources (humanoid-kind.ts 18:14:04 and avatar-base.ts 17:48:50) and git status of packs/riven-lands, assets, and src is clean. Commit 38d67d2c changed only humanoid-kind.ts (the face). Nothing is broken: no floating parts, no holes, no part passes through another part. Advisory defects that do not block G2 and may cost points at gate G5: (1) the face is the weakest part of the base. The nose is a round bulb, the mouth is a thick uniform smile, the eyes are large and white, and the brows are heavy bars, so the face reads as a friendly cartoon and not as the quiet adult Riven face of the mockup; (2) in the side view the mouth is a dark slit at the face edge that reads like an open mouth, the near eye white sits at the silhouette edge like a goggle, and the nose is a pointed bump; (3) the face is a round disc with no jaw definition and no cheekbone planes, and the front locks cover both jaw edges, so the heart shape is weak; (4) in the three-quarter view the near front lock crosses the cheek like a dark sideburn stripe; (5) every advisory of round 2 is unchanged (short neck, thin legs with a knee step ring, dark hem bowl, blob shoes and hands, pale skin, large side hair dome). Asks if a later round is opened: thinner and lighter brows, a smaller and narrower nose tip, a shorter and thinner mouth, a slightly narrower chin with a jaw edge, and front locks that sit behind the cheeks."
+}

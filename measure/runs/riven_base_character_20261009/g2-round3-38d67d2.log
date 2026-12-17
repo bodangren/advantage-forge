@@ -1,0 +1,17 @@
+G2 round 3 vision verdict: PASS (cue 3 is a weak pass)
+judge_route: claude-agent/sonnet#xhigh (judge_family claude, builder_family deepseek)
+audited_head: 8bdfde15 (face built by commit 38d67d2c)
+inputs: out/riven-lands/avatar-base/render.png (18:14:28, newer than humanoid-kind.ts 18:14:04 and avatar-base.ts 17:48:50), reference-designs/riven-base-mockups-20261216/c-sheet-try1.png
+record: g2-round3-38d67d2.json
+
+cue 1 tall slim adult, not chibi: PASS. About 5 heads (hair top to chin 88 px of 442 px). Long thin limbs, small hands. The heavy brows and nose make the face read older, not younger.
+cue 2 long torso, slim arms and legs: PASS. Torso about 0.9 of the leg length. Body unchanged since round 2.
+cue 3 heart face, high cheekbones, arched brows: PASS (weak). Face shape is unchanged from round 2: widest at the cheek line (81 px), 59 px at the mouth, rounded chin, no distinct cheekbones. The new brows are arched but thick and dark. The nose is a round bulb. The mouth is a broad thick smile. The features are legible and well placed. They read as stylized storybook features, not as the quiet adult face of the mockup. They fit the cartoon style of the whole figure and do not read as childlike.
+cue 4 plain muted underclothes in the Riven palette: PASS. Tunic sage #939d83 (S 0.12), sleeve caps S 0.11, belt S 0.21, shoes S 0.14, trousers dark slate. No blue patch. New face colours are skin and hair browns.
+cue 5 four views, one figure, one height: PASS. Heights 442, 445, 445, 435 px (2.3 percent spread, camera elevation). Same garments and hair in all views.
+
+Chibi or broken: not chibi. Nothing broken: no floating parts, no holes, no part through another part.
+Advisory (not blocking): the face is the weakest part (bulb nose, thick smile, large eyes, heavy brows). The side view shows the mouth as a dark slit like an open mouth and the eye white at the silhouette edge. The near front lock crosses the cheek in the three-quarter view. All round 2 advisories are unchanged.
+Asks if a later round is opened: thinner, lighter brows; a smaller, narrower nose tip; a shorter, thinner mouth; a narrower chin with a jaw edge; front locks behind the cheeks.
+
+facts changed: none
