@@ -1,0 +1,313 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/host/unreviewed-warning.test.ts (15 tests | 12 failed) 60ms
+   ❯ the unreviewed warning in the host views (G6) (15)
+     × UW2 selector warns when an index row is unreviewed and shows no warning when it is reviewed 7ms
+     × UW3 three rows give exactly one selector warning inside the unreviewed card 2ms
+     × UW4 the unreviewed card shows no approved label after the warning is removed 1ms
+     × UW6 reader warns in read mode for an unapproved pack 7ms
+     × UW7 reader warns in lookback mode for an unapproved pack with and without a paragraph index 2ms
+     × UW8 reader shows no warning in read mode and in lookback mode for an approved pack 2ms
+     × UW9 showing an approved pack after an unapproved pack clears the reader warning 2ms
+     × UW10a index false and pack approved: the selector warns and the reader does not 2ms
+     × UW10b index true and pack not approved: the selector does not warn and the reader warns 2ms
+     × UW10c index false and pack not approved: both views warn 1ms
+     × UW10d index true and pack approved: neither view warns 3ms
+     × UW12 the opening tag of the element that holds the warning has no hidden attribute or display none 1ms
+ ❯ tests/host/demo-stories.test.ts (23 tests | 1 failed) 30ms
+   ❯ the unreviewed warning catalog (G6) (1)
+     × UW1 the warning strings exist in the english catalog 6ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/host/demo-stories.test.ts > the unreviewed warning catalog (G6) > UW1 the warning strings exist in the english catalog
+AssertionError: host.selector.unreviewed exists in the English catalog: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/host/demo-stories.test.ts:271:80
+    269|   it('UW1 the warning strings exist in the english catalog', () => {
+    270|     for (const key of KEYS) {
+    271|       expect(hasKey(hostStrings, key), `${key} exists in the English c…
+       |                                                                                ^
+    272|       const text = t(key);
+    273|       expect(text, `${key} resolves to text`).not.toBe(key);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW2 selector warns when an index row is unreviewed and shows no warning when it is reviewed
+AssertionError: the unreviewed row card holds the selector warning: expected '<button class="story-card sel" data-s…' to contain 'host.selector.unreviewed'
+
+Expected: "host.selector.unreviewed"
+Received: "<button class="story-card sel" data-story="pack-a"><img src="covers/img-a.webp" alt="" loading="lazy" /><div>Alpha &lt;One&gt; &amp; Two<br /><span class="pill">A0</span></div></button>"
+
+ ❯ tests/host/unreviewed-warning.test.ts:222:73
+    220|     const cardA = cardHtml(html, 'pack-a');
+    221|     const cardB = cardHtml(html, 'pack-b');
+    222|     expect(cardA, 'the unreviewed row card holds the selector warning'…
+       |                                                                         ^
+    223|     expect(cardB, 'the reviewed row card shows no selector warning').n…
+    224|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW3 three rows give exactly one selector warning inside the unreviewed card
+AssertionError: the warning appears exactly once: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/host/unreviewed-warning.test.ts:234:75
+    232|     const html = selectorHtml(rows);
+    233|     const needle = selectorNeedle();
+    234|     expect(occurrences(html, needle), 'the warning appears exactly onc…
+       |                                                                           ^
+    235|     expect(cardHtml(html, 'pack-f'), 'the warning sits in the unreview…
+    236|     expect(cardHtml(html, 'pack-t1'), 'the first reviewed card holds n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW4 the unreviewed card shows no approved label after the warning is removed
+AssertionError: the unreviewed card holds the warning before it is removed: expected '<button class="story-card sel" data-s…' to contain 'host.selector.unreviewed'
+
+Expected: "host.selector.unreviewed"
+Received: "<button class="story-card sel" data-story="pack-u"><div class="plain-cover" aria-hidden="true">📖<b>U</b></div><div>Unreviewed story<br /><span class="pill">A0</span></div></button>"
+
+ ❯ tests/host/unreviewed-warning.test.ts:244:80
+    242|     const needle = selectorNeedle();
+    243|     const card = cardHtml(html, 'pack-u');
+    244|     expect(card, 'the unreviewed card holds the warning before it is r…
+       |                                                                                ^
+    245|     const cleaned = card.replaceAll(needle, '');
+    246|     expect(cleaned, 'no approved word remains on the unreviewed card')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW6 reader warns in read mode for an unapproved pack
+AssertionError: read mode warning for the generated flag pack: expected '\n      <div class="top">\n        <b…' to contain 'host.reader.unreviewed'
+
+- Expected
++ Received
+
+- host.reader.unreviewed
++
++       <div class="top">
++         <button class="btn ghost" data-back aria-label="Back" style="padding:6px 12px;font-size:16px">←</button>
++         <h1>Pip is Brave</h1>
++         <span class="pill">A0</span>
++       </div>
++       <div class="page">
++         <div class="hint">Read the story. Tap a <b>yellow word</b> to see what it means.</div>
++         
++         <section class="para" data-p="0"><img src="file/pip-is-brave/img-1.webp" alt="" loading="eager" /><p>This is Pip. Pip is a <button class="vocab" data-word="w-puppy">puppy</button>. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-puppy">puppy</button>. Pip is small. Pip is brown. Pip is in a room. The room is <button class="vocab" data-word="w-dark">dark</button>. This room is very <button class="vocab" data-word="w-dark">dark</button>. A big <button class="vocab" data-word="w-sound">sound</button>. That is a big <button class="vocab" data-word="w-sound">sound</button>. Pip <button class="vocab" data-word="w-hears">hears</button> the <button class="vocab" data-word="w-sound">sound</button>. Pip is not happy. Pip is not good. Pip feels not good. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-afraid">afraid</button>. Pip is not <button class="vocab" data-word="w-brave">brave</button>.</p><div class="th" hidden>นี่คือปิ๊ป ปิ๊ปเป็นลูกสุนัข ปิ๊ปเป็นลูกสุนัขตัวเล็ก ปิ๊ปตัวเล็ก ปิ๊ปเป็นสีน้ำตาล ปิ๊ปอยู่ในห้อง ห้องมืด ห้องนี้มืดมาก เสียงดัง นั่นคือเสียงดัง ปิ๊ปได้ยินเสียง ปิ๊ปไม่สบายใจ ปิ๊ปไม่ดี ปิ๊ปรู้สึกไม่ดี ปิ๊ปกลัวเล็กน้อย ปิ๊ปไม่กล้าหาญ</div><div class="tools"><button data-th="0">ไทย</button></div></section><section class="para" data-p="1"><img src="file/pip-is-brave/img-2.webp" alt="" loading="lazy" /><p>Mom is here. Dad is here. Mom sees <button class="vocab" data-word="w-little">little</button> Pip. Dad sees <button class="vocab" data-word="w-little">little</button> Pip. Mom <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Dad <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Mom sits down. Dad sits down. Mom <button class="vocab" data-word="w-pets">pets</button> Pip. Dad <button class="vocab" data-word="w-pets">pets</button> Pip. This is my <button class="vocab" data-word="w-puppy">puppy</button>. Pip feels Mom&#39;s <button class="vocab" data-word="w-hand">hand</button>. Pip feels Dad&#39;s <button class="vocab" data-word="w-hand">hand</button>. That is a good <button class="vocab" data-word="w-hand">hand</button>. This is <button class="vocab" data-word="w-comfort">comfort</button>. Pip feels <button class="vocab" data-word="w-comfort">comfort</button>.</p><div class="th" hidden>แม่มาแล้ว พ่อมาแล้ว แม่เห็นปิ๊ปตัวเล็ก พ่อเห็นปิ๊ปตัวเล็ก แม่เข้ามาใกล้ปิ๊ป พ่อเข้ามาใกล้ปิ๊ป แม่นั่งลง พ่อนั่งลง แม่ลูบปิ๊ป พ่ลูบปิ๊ป นี่คือลูกสุนัขของฉัน ปิ๊ปรู้สึกถึงมือแม่ ปิ๊ปรู้สึกถึงมือพ่อ นั่นคือมือที่ดี นี่คือความสบาย ปิ๊ปรู้สึกสบาย</div><div class="tools"><button data-th="1">ไทย</button></div></section><section class="para" data-p="2"><img src="file/pip-is-brave/img-3.webp" alt="" loading="lazy" /><p>Pip feels good. This is a good <button class="vocab" data-word="w-feeling">feeling</button>. Mom says, &quot;Good <button class="vocab" data-word="w-puppy">puppy</button>, Pip.&quot; Dad says, &quot;Good Pip.&quot; Pip is good now. Pip is happy. Mom is happy. Dad is happy. The <button class="vocab" data-word="w-family">family</button> is happy. This is a good <button class="vocab" data-word="w-family">family</button>. Pip loves Mom. Pip loves Dad. Pip loves <button class="vocab" data-word="w-family">family</button>. <button class="vocab" data-word="w-family">Family</button> loves Pip. Pip is a happy <button class="vocab" data-word="w-puppy">puppy</button>. Yes, Pip is a <button class="vocab" data-word="w-brave">brave</button> <button class="vocab" data-word="w-puppy">puppy</button> now.</p><div class="th" hidden>ปิ๊ปรู้สึกดี นี่คือความรู้สึกที่ดี แม่พูดว่า &#39;ลูกหมาดีนะ ปิ๊ป&#39; พ่อพูดว่า &#39;ปิ๊ปดี&#39; ตอนนี้ปิ๊ปดีแล้ว ปิ๊ปมีความสุข แม่มีความสุข พ่อมีความสุข ครอบครัวมีความสุข นี่คือครอบครัวที่ดี ปิ๊ปรักแม่ ปิ๊ปรักพ่อ ปิ๊ปรักครอบครัว ครอบครัวรักปิ๊ป ปิ๊ปเป็นลูกสุนัขที่มีความสุข ใช่ ตอนนี้ปิ๊ปเป็นลูกสุนัขที่กล้าหาญแล้ว</div><div class="tools"><button data-th="2">ไทย</button></div></section>
++         <div class="end"><p>You finished the story! Now use its words in the game.</p><button class="btn gold" data-next>Play Monster Encounters ▶</button></div>
++       </div>
+
+ ❯ tests/host/unreviewed-warning.test.ts:280:72
+    278|       const { reader, node } = makeReader();
+    279|       showReader(reader, pack, 'read');
+    280|       expect(renderedText(node), `read mode warning for the ${label}`)…
+       |                                                                        ^
+    281|     }
+    282|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW7 reader warns in lookback mode for an unapproved pack with and without a paragraph index
+AssertionError: lookback warning for the generated flag pack without a paragraph: expected '\n      <div class="top">\n        <b…' to contain 'host.reader.unreviewed'
+
+- Expected
++ Received
+
+- host.reader.unreviewed
++
++       <div class="top">
++         <button class="btn ghost" data-back aria-label="Back" style="padding:6px 12px;font-size:16px">←</button>
++         <h1>Pip is Brave</h1>
++         <span class="pill">A0</span>
++       </div>
++       <div class="page">
++         <div class="hint">Look for the answer in the story.</div>
++         
++         <section class="para" data-p="0"><img src="file/pip-is-brave/img-1.webp" alt="" loading="eager" /><p>This is Pip. Pip is a <button class="vocab" data-word="w-puppy">puppy</button>. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-puppy">puppy</button>. Pip is small. Pip is brown. Pip is in a room. The room is <button class="vocab" data-word="w-dark">dark</button>. This room is very <button class="vocab" data-word="w-dark">dark</button>. A big <button class="vocab" data-word="w-sound">sound</button>. That is a big <button class="vocab" data-word="w-sound">sound</button>. Pip <button class="vocab" data-word="w-hears">hears</button> the <button class="vocab" data-word="w-sound">sound</button>. Pip is not happy. Pip is not good. Pip feels not good. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-afraid">afraid</button>. Pip is not <button class="vocab" data-word="w-brave">brave</button>.</p><div class="th" hidden>นี่คือปิ๊ป ปิ๊ปเป็นลูกสุนัข ปิ๊ปเป็นลูกสุนัขตัวเล็ก ปิ๊ปตัวเล็ก ปิ๊ปเป็นสีน้ำตาล ปิ๊ปอยู่ในห้อง ห้องมืด ห้องนี้มืดมาก เสียงดัง นั่นคือเสียงดัง ปิ๊ปได้ยินเสียง ปิ๊ปไม่สบายใจ ปิ๊ปไม่ดี ปิ๊ปรู้สึกไม่ดี ปิ๊ปกลัวเล็กน้อย ปิ๊ปไม่กล้าหาญ</div><div class="tools"><button data-th="0">ไทย</button></div></section><section class="para" data-p="1"><img src="file/pip-is-brave/img-2.webp" alt="" loading="lazy" /><p>Mom is here. Dad is here. Mom sees <button class="vocab" data-word="w-little">little</button> Pip. Dad sees <button class="vocab" data-word="w-little">little</button> Pip. Mom <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Dad <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Mom sits down. Dad sits down. Mom <button class="vocab" data-word="w-pets">pets</button> Pip. Dad <button class="vocab" data-word="w-pets">pets</button> Pip. This is my <button class="vocab" data-word="w-puppy">puppy</button>. Pip feels Mom&#39;s <button class="vocab" data-word="w-hand">hand</button>. Pip feels Dad&#39;s <button class="vocab" data-word="w-hand">hand</button>. That is a good <button class="vocab" data-word="w-hand">hand</button>. This is <button class="vocab" data-word="w-comfort">comfort</button>. Pip feels <button class="vocab" data-word="w-comfort">comfort</button>.</p><div class="th" hidden>แม่มาแล้ว พ่อมาแล้ว แม่เห็นปิ๊ปตัวเล็ก พ่อเห็นปิ๊ปตัวเล็ก แม่เข้ามาใกล้ปิ๊ป พ่อเข้ามาใกล้ปิ๊ป แม่นั่งลง พ่อนั่งลง แม่ลูบปิ๊ป พ่ลูบปิ๊ป นี่คือลูกสุนัขของฉัน ปิ๊ปรู้สึกถึงมือแม่ ปิ๊ปรู้สึกถึงมือพ่อ นั่นคือมือที่ดี นี่คือความสบาย ปิ๊ปรู้สึกสบาย</div><div class="tools"><button data-th="1">ไทย</button></div></section><section class="para" data-p="2"><img src="file/pip-is-brave/img-3.webp" alt="" loading="lazy" /><p>Pip feels good. This is a good <button class="vocab" data-word="w-feeling">feeling</button>. Mom says, &quot;Good <button class="vocab" data-word="w-puppy">puppy</button>, Pip.&quot; Dad says, &quot;Good Pip.&quot; Pip is good now. Pip is happy. Mom is happy. Dad is happy. The <button class="vocab" data-word="w-family">family</button> is happy. This is a good <button class="vocab" data-word="w-family">family</button>. Pip loves Mom. Pip loves Dad. Pip loves <button class="vocab" data-word="w-family">family</button>. <button class="vocab" data-word="w-family">Family</button> loves Pip. Pip is a happy <button class="vocab" data-word="w-puppy">puppy</button>. Yes, Pip is a <button class="vocab" data-word="w-brave">brave</button> <button class="vocab" data-word="w-puppy">puppy</button> now.</p><div class="th" hidden>ปิ๊ปรู้สึกดี นี่คือความรู้สึกที่ดี แม่พูดว่า &#39;ลูกหมาดีนะ ปิ๊ป&#39; พ่อพูดว่า &#39;ปิ๊ปดี&#39; ตอนนี้ปิ๊ปดีแล้ว ปิ๊ปมีความสุข แม่มีความสุข พ่อมีความสุข ครอบครัวมีความสุข นี่คือครอบครัวที่ดี ปิ๊ปรักแม่ ปิ๊ปรักพ่อ ปิ๊ปรักครอบครัว ครอบครัวรักปิ๊ป ปิ๊ปเป็นลูกสุนัขที่มีความสุข ใช่ ตอนนี้ปิ๊ปเป็นลูกสุนัขที่กล้าหาญแล้ว</div><div class="tools"><button data-th="2">ไทย</button></div></section>
++         <div class="end"><button class="btn" data-back>Back to the game</button></div>
++       </div>
+
+ ❯ tests/host/unreviewed-warning.test.ts:293:91
+    291|       const { reader, node } = makeReader();
+    292|       showReader(reader, pack, 'lookback');
+    293|       expect(renderedText(node), `lookback warning for the ${label} wi…
+       |                                                                                           ^
+    294|       showReader(reader, pack, 'lookback', 0);
+    295|       expect(renderedText(node), `lookback warning for the ${label} wi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW8 reader shows no warning in read mode and in lookback mode for an approved pack
+AssertionError: control: the unapproved pack shows the warning: expected '\n      <div class="top">\n        <b…' to contain 'host.reader.unreviewed'
+
+- Expected
++ Received
+
+- host.reader.unreviewed
++
++       <div class="top">
++         <button class="btn ghost" data-back aria-label="Back" style="padding:6px 12px;font-size:16px">←</button>
++         <h1>Pip is Brave</h1>
++         <span class="pill">A0</span>
++       </div>
++       <div class="page">
++         <div class="hint">Read the story. Tap a <b>yellow word</b> to see what it means.</div>
++         
++         <section class="para" data-p="0"><img src="file/pip-is-brave/img-1.webp" alt="" loading="eager" /><p>This is Pip. Pip is a <button class="vocab" data-word="w-puppy">puppy</button>. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-puppy">puppy</button>. Pip is small. Pip is brown. Pip is in a room. The room is <button class="vocab" data-word="w-dark">dark</button>. This room is very <button class="vocab" data-word="w-dark">dark</button>. A big <button class="vocab" data-word="w-sound">sound</button>. That is a big <button class="vocab" data-word="w-sound">sound</button>. Pip <button class="vocab" data-word="w-hears">hears</button> the <button class="vocab" data-word="w-sound">sound</button>. Pip is not happy. Pip is not good. Pip feels not good. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-afraid">afraid</button>. Pip is not <button class="vocab" data-word="w-brave">brave</button>.</p><div class="th" hidden>นี่คือปิ๊ป ปิ๊ปเป็นลูกสุนัข ปิ๊ปเป็นลูกสุนัขตัวเล็ก ปิ๊ปตัวเล็ก ปิ๊ปเป็นสีน้ำตาล ปิ๊ปอยู่ในห้อง ห้องมืด ห้องนี้มืดมาก เสียงดัง นั่นคือเสียงดัง ปิ๊ปได้ยินเสียง ปิ๊ปไม่สบายใจ ปิ๊ปไม่ดี ปิ๊ปรู้สึกไม่ดี ปิ๊ปกลัวเล็กน้อย ปิ๊ปไม่กล้าหาญ</div><div class="tools"><button data-th="0">ไทย</button></div></section><section class="para" data-p="1"><img src="file/pip-is-brave/img-2.webp" alt="" loading="lazy" /><p>Mom is here. Dad is here. Mom sees <button class="vocab" data-word="w-little">little</button> Pip. Dad sees <button class="vocab" data-word="w-little">little</button> Pip. Mom <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Dad <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Mom sits down. Dad sits down. Mom <button class="vocab" data-word="w-pets">pets</button> Pip. Dad <button class="vocab" data-word="w-pets">pets</button> Pip. This is my <button class="vocab" data-word="w-puppy">puppy</button>. Pip feels Mom&#39;s <button class="vocab" data-word="w-hand">hand</button>. Pip feels Dad&#39;s <button class="vocab" data-word="w-hand">hand</button>. That is a good <button class="vocab" data-word="w-hand">hand</button>. This is <button class="vocab" data-word="w-comfort">comfort</button>. Pip feels <button class="vocab" data-word="w-comfort">comfort</button>.</p><div class="th" hidden>แม่มาแล้ว พ่อมาแล้ว แม่เห็นปิ๊ปตัวเล็ก พ่อเห็นปิ๊ปตัวเล็ก แม่เข้ามาใกล้ปิ๊ป พ่อเข้ามาใกล้ปิ๊ป แม่นั่งลง พ่อนั่งลง แม่ลูบปิ๊ป พ่ลูบปิ๊ป นี่คือลูกสุนัขของฉัน ปิ๊ปรู้สึกถึงมือแม่ ปิ๊ปรู้สึกถึงมือพ่อ นั่นคือมือที่ดี นี่คือความสบาย ปิ๊ปรู้สึกสบาย</div><div class="tools"><button data-th="1">ไทย</button></div></section><section class="para" data-p="2"><img src="file/pip-is-brave/img-3.webp" alt="" loading="lazy" /><p>Pip feels good. This is a good <button class="vocab" data-word="w-feeling">feeling</button>. Mom says, &quot;Good <button class="vocab" data-word="w-puppy">puppy</button>, Pip.&quot; Dad says, &quot;Good Pip.&quot; Pip is good now. Pip is happy. Mom is happy. Dad is happy. The <button class="vocab" data-word="w-family">family</button> is happy. This is a good <button class="vocab" data-word="w-family">family</button>. Pip loves Mom. Pip loves Dad. Pip loves <button class="vocab" data-word="w-family">family</button>. <button class="vocab" data-word="w-family">Family</button> loves Pip. Pip is a happy <button class="vocab" data-word="w-puppy">puppy</button>. Yes, Pip is a <button class="vocab" data-word="w-brave">brave</button> <button class="vocab" data-word="w-puppy">puppy</button> now.</p><div class="th" hidden>ปิ๊ปรู้สึกดี นี่คือความรู้สึกที่ดี แม่พูดว่า &#39;ลูกหมาดีนะ ปิ๊ป&#39; พ่อพูดว่า &#39;ปิ๊ปดี&#39; ตอนนี้ปิ๊ปดีแล้ว ปิ๊ปมีความสุข แม่มีความสุข พ่อมีความสุข ครอบครัวมีความสุข นี่คือครอบครัวที่ดี ปิ๊ปรักแม่ ปิ๊ปรักพ่อ ปิ๊ปรักครอบครัว ครอบครัวรักปิ๊ป ปิ๊ปเป็นลูกสุนัขที่มีความสุข ใช่ ตอนนี้ปิ๊ปเป็นลูกสุนัขที่กล้าหาญแล้ว</div><div class="tools"><button data-th="2">ไทย</button></div></section>
++         <div class="end"><p>You finished the story! Now use its words in the game.</p><button class="btn gold" data-next>Play Monster Encounters ▶</button></div>
++       </div>
+
+ ❯ tests/host/unreviewed-warning.test.ts:304:90
+    302|     const control = makeReader();
+    303|     showReader(control.reader, packGenerated(), 'read');
+    304|     expect(renderedText(control.node), 'control: the unapproved pack s…
+       |                                                                                          ^
+    305|
+    306|     const approvedPacks = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW9 showing an approved pack after an unapproved pack clears the reader warning
+AssertionError: control: the unapproved pack shows the warning: expected '\n      <div class="top">\n        <b…' to contain 'host.reader.unreviewed'
+
+- Expected
++ Received
+
+- host.reader.unreviewed
++
++       <div class="top">
++         <button class="btn ghost" data-back aria-label="Back" style="padding:6px 12px;font-size:16px">←</button>
++         <h1>Pip is Brave</h1>
++         <span class="pill">A0</span>
++       </div>
++       <div class="page">
++         <div class="hint">Read the story. Tap a <b>yellow word</b> to see what it means.</div>
++         
++         <section class="para" data-p="0"><img src="file/pip-is-brave/img-1.webp" alt="" loading="eager" /><p>This is Pip. Pip is a <button class="vocab" data-word="w-puppy">puppy</button>. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-puppy">puppy</button>. Pip is small. Pip is brown. Pip is in a room. The room is <button class="vocab" data-word="w-dark">dark</button>. This room is very <button class="vocab" data-word="w-dark">dark</button>. A big <button class="vocab" data-word="w-sound">sound</button>. That is a big <button class="vocab" data-word="w-sound">sound</button>. Pip <button class="vocab" data-word="w-hears">hears</button> the <button class="vocab" data-word="w-sound">sound</button>. Pip is not happy. Pip is not good. Pip feels not good. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-afraid">afraid</button>. Pip is not <button class="vocab" data-word="w-brave">brave</button>.</p><div class="th" hidden>นี่คือปิ๊ป ปิ๊ปเป็นลูกสุนัข ปิ๊ปเป็นลูกสุนัขตัวเล็ก ปิ๊ปตัวเล็ก ปิ๊ปเป็นสีน้ำตาล ปิ๊ปอยู่ในห้อง ห้องมืด ห้องนี้มืดมาก เสียงดัง นั่นคือเสียงดัง ปิ๊ปได้ยินเสียง ปิ๊ปไม่สบายใจ ปิ๊ปไม่ดี ปิ๊ปรู้สึกไม่ดี ปิ๊ปกลัวเล็กน้อย ปิ๊ปไม่กล้าหาญ</div><div class="tools"><button data-th="0">ไทย</button></div></section><section class="para" data-p="1"><img src="file/pip-is-brave/img-2.webp" alt="" loading="lazy" /><p>Mom is here. Dad is here. Mom sees <button class="vocab" data-word="w-little">little</button> Pip. Dad sees <button class="vocab" data-word="w-little">little</button> Pip. Mom <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Dad <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Mom sits down. Dad sits down. Mom <button class="vocab" data-word="w-pets">pets</button> Pip. Dad <button class="vocab" data-word="w-pets">pets</button> Pip. This is my <button class="vocab" data-word="w-puppy">puppy</button>. Pip feels Mom&#39;s <button class="vocab" data-word="w-hand">hand</button>. Pip feels Dad&#39;s <button class="vocab" data-word="w-hand">hand</button>. That is a good <button class="vocab" data-word="w-hand">hand</button>. This is <button class="vocab" data-word="w-comfort">comfort</button>. Pip feels <button class="vocab" data-word="w-comfort">comfort</button>.</p><div class="th" hidden>แม่มาแล้ว พ่อมาแล้ว แม่เห็นปิ๊ปตัวเล็ก พ่อเห็นปิ๊ปตัวเล็ก แม่เข้ามาใกล้ปิ๊ป พ่อเข้ามาใกล้ปิ๊ป แม่นั่งลง พ่อนั่งลง แม่ลูบปิ๊ป พ่ลูบปิ๊ป นี่คือลูกสุนัขของฉัน ปิ๊ปรู้สึกถึงมือแม่ ปิ๊ปรู้สึกถึงมือพ่อ นั่นคือมือที่ดี นี่คือความสบาย ปิ๊ปรู้สึกสบาย</div><div class="tools"><button data-th="1">ไทย</button></div></section><section class="para" data-p="2"><img src="file/pip-is-brave/img-3.webp" alt="" loading="lazy" /><p>Pip feels good. This is a good <button class="vocab" data-word="w-feeling">feeling</button>. Mom says, &quot;Good <button class="vocab" data-word="w-puppy">puppy</button>, Pip.&quot; Dad says, &quot;Good Pip.&quot; Pip is good now. Pip is happy. Mom is happy. Dad is happy. The <button class="vocab" data-word="w-family">family</button> is happy. This is a good <button class="vocab" data-word="w-family">family</button>. Pip loves Mom. Pip loves Dad. Pip loves <button class="vocab" data-word="w-family">family</button>. <button class="vocab" data-word="w-family">Family</button> loves Pip. Pip is a happy <button class="vocab" data-word="w-puppy">puppy</button>. Yes, Pip is a <button class="vocab" data-word="w-brave">brave</button> <button class="vocab" data-word="w-puppy">puppy</button> now.</p><div class="th" hidden>ปิ๊ปรู้สึกดี นี่คือความรู้สึกที่ดี แม่พูดว่า &#39;ลูกหมาดีนะ ปิ๊ป&#39; พ่อพูดว่า &#39;ปิ๊ปดี&#39; ตอนนี้ปิ๊ปดีแล้ว ปิ๊ปมีความสุข แม่มีความสุข พ่อมีความสุข ครอบครัวมีความสุข นี่คือครอบครัวที่ดี ปิ๊ปรักแม่ ปิ๊ปรักพ่อ ปิ๊ปรักครอบครัว ครอบครัวรักปิ๊ป ปิ๊ปเป็นลูกสุนัขที่มีความสุข ใช่ ตอนนี้ปิ๊ปเป็นลูกสุนัขที่กล้าหาญแล้ว</div><div class="tools"><button data-th="2">ไทย</button></div></section>
++         <div class="end"><p>You finished the story! Now use its words in the game.</p><button class="btn gold" data-next>Play Monster Encounters ▶</button></div>
++       </div>
+
+ ❯ tests/host/unreviewed-warning.test.ts:324:82
+    322|     const { reader, node } = makeReader();
+    323|     showReader(reader, packGenerated(), 'read');
+    324|     expect(renderedText(node), 'control: the unapproved pack shows the…
+       |                                                                                  ^
+    325|     showReader(reader, packBase(), 'read');
+    326|     const second = renderedText(node);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW10a index false and pack approved: the selector warns and the reader does not
+AssertionError: the selector card holds the warning: expected '<button class="story-card sel" data-s…' to contain 'host.selector.unreviewed'
+
+Expected: "host.selector.unreviewed"
+Received: "<button class="story-card sel" data-story="pip-is-brave"><div class="plain-cover" aria-hidden="true">📖<b>S</b></div><div>Synthetic pack<br /><span class="pill">A0</span></div></button>"
+
+ ❯ tests/host/unreviewed-warning.test.ts:338:90
+    336|     expect(toStoryIndexEntry(pack).reviewed, 'the pack derives reviewe…
+    337|     const { node } = makeSelectorWithPack(pack, row(pack.id, false, { …
+    338|     expect(cardHtml(renderedText(node), pack.id), 'the selector card h…
+       |                                                                                          ^
+    339|     const { reader, node: readerNode } = makeReader();
+    340|     showReader(reader, pack, 'read');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW10b index true and pack not approved: the selector does not warn and the reader warns
+AssertionError: the reader warns in read mode: expected '\n      <div class="top">\n        <b…' to contain 'host.reader.unreviewed'
+
+- Expected
++ Received
+
+- host.reader.unreviewed
++
++       <div class="top">
++         <button class="btn ghost" data-back aria-label="Back" style="padding:6px 12px;font-size:16px">←</button>
++         <h1>Pip is Brave</h1>
++         <span class="pill">A0</span>
++       </div>
++       <div class="page">
++         <div class="hint">Read the story. Tap a <b>yellow word</b> to see what it means.</div>
++         
++         <section class="para" data-p="0"><img src="file/pip-is-brave/img-1.webp" alt="" loading="eager" /><p>This is Pip. Pip is a <button class="vocab" data-word="w-puppy">puppy</button>. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-puppy">puppy</button>. Pip is small. Pip is brown. Pip is in a room. The room is <button class="vocab" data-word="w-dark">dark</button>. This room is very <button class="vocab" data-word="w-dark">dark</button>. A big <button class="vocab" data-word="w-sound">sound</button>. That is a big <button class="vocab" data-word="w-sound">sound</button>. Pip <button class="vocab" data-word="w-hears">hears</button> the <button class="vocab" data-word="w-sound">sound</button>. Pip is not happy. Pip is not good. Pip feels not good. Pip is a <button class="vocab" data-word="w-little">little</button> <button class="vocab" data-word="w-afraid">afraid</button>. Pip is not <button class="vocab" data-word="w-brave">brave</button>.</p><div class="th" hidden>นี่คือปิ๊ป ปิ๊ปเป็นลูกสุนัข ปิ๊ปเป็นลูกสุนัขตัวเล็ก ปิ๊ปตัวเล็ก ปิ๊ปเป็นสีน้ำตาล ปิ๊ปอยู่ในห้อง ห้องมืด ห้องนี้มืดมาก เสียงดัง นั่นคือเสียงดัง ปิ๊ปได้ยินเสียง ปิ๊ปไม่สบายใจ ปิ๊ปไม่ดี ปิ๊ปรู้สึกไม่ดี ปิ๊ปกลัวเล็กน้อย ปิ๊ปไม่กล้าหาญ</div><div class="tools"><button data-th="0">ไทย</button></div></section><section class="para" data-p="1"><img src="file/pip-is-brave/img-2.webp" alt="" loading="lazy" /><p>Mom is here. Dad is here. Mom sees <button class="vocab" data-word="w-little">little</button> Pip. Dad sees <button class="vocab" data-word="w-little">little</button> Pip. Mom <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Dad <button class="vocab" data-word="w-comes-near">comes near</button> Pip. Mom sits down. Dad sits down. Mom <button class="vocab" data-word="w-pets">pets</button> Pip. Dad <button class="vocab" data-word="w-pets">pets</button> Pip. This is my <button class="vocab" data-word="w-puppy">puppy</button>. Pip feels Mom&#39;s <button class="vocab" data-word="w-hand">hand</button>. Pip feels Dad&#39;s <button class="vocab" data-word="w-hand">hand</button>. That is a good <button class="vocab" data-word="w-hand">hand</button>. This is <button class="vocab" data-word="w-comfort">comfort</button>. Pip feels <button class="vocab" data-word="w-comfort">comfort</button>.</p><div class="th" hidden>แม่มาแล้ว พ่อมาแล้ว แม่เห็นปิ๊ปตัวเล็ก พ่อเห็นปิ๊ปตัวเล็ก แม่เข้ามาใกล้ปิ๊ป พ่อเข้ามาใกล้ปิ๊ป แม่นั่งลง พ่อนั่งลง แม่ลูบปิ๊ป พ่ลูบปิ๊ป นี่คือลูกสุนัขของฉัน ปิ๊ปรู้สึกถึงมือแม่ ปิ๊ปรู้สึกถึงมือพ่อ นั่นคือมือที่ดี นี่คือความสบาย ปิ๊ปรู้สึกสบาย</div><div class="tools"><button data-th="1">ไทย</button></div></section><section class="para" data-p="2"><img src="file/pip-is-brave/img-3.webp" alt="" loading="lazy" /><p>Pip feels good. This is a good <button class="vocab" data-word="w-feeling">feeling</button>. Mom says, &quot;Good <button class="vocab" data-word="w-puppy">puppy</button>, Pip.&quot; Dad says, &quot;Good Pip.&quot; Pip is good now. Pip is happy. Mom is happy. Dad is happy. The <button class="vocab" data-word="w-family">family</button> is happy. This is a good <button class="vocab" data-word="w-family">family</button>. Pip loves Mom. Pip loves Dad. Pip loves <button class="vocab" data-word="w-family">family</button>. <button class="vocab" data-word="w-family">Family</button> loves Pip. Pip is a happy <button class="vocab" data-word="w-puppy">puppy</button>. Yes, Pip is a <button class="vocab" data-word="w-brave">brave</button> <button class="vocab" data-word="w-puppy">puppy</button> now.</p><div class="th" hidden>ปิ๊ปรู้สึกดี นี่คือความรู้สึกที่ดี แม่พูดว่า &#39;ลูกหมาดีนะ ปิ๊ป&#39; พ่อพูดว่า &#39;ปิ๊ปดี&#39; ตอนนี้ปิ๊ปดีแล้ว ปิ๊ปมีความสุข แม่มีความสุข พ่อมีความสุข ครอบครัวมีความสุข นี่คือครอบครัวที่ดี ปิ๊ปรักแม่ ปิ๊ปรักพ่อ ปิ๊ปรักครอบครัว ครอบครัวรักปิ๊ป ปิ๊ปเป็นลูกสุนัขที่มีความสุข ใช่ ตอนนี้ปิ๊ปเป็นลูกสุนัขที่กล้าหาญแล้ว</div><div class="tools"><button data-th="2">ไทย</button></div></section>
++         <div class="end"><p>You finished the story! Now use its words in the game.</p><button class="btn gold" data-next>Play Monster Encounters ▶</button></div>
++       </div>
+
+ ❯ tests/host/unreviewed-warning.test.ts:352:76
+    350|       const { reader, node: readerNode } = makeReader();
+    351|       showReader(reader, pack, mode);
+    352|       expect(renderedText(readerNode), `the reader warns in ${mode} mo…
+       |                                                                            ^
+    353|     }
+    354|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW10c index false and pack not approved: both views warn
+AssertionError: the selector card holds the warning: expected '<button class="story-card sel" data-s…' to contain 'host.selector.unreviewed'
+
+Expected: "host.selector.unreviewed"
+Received: "<button class="story-card sel" data-story="pip-is-brave"><div class="plain-cover" aria-hidden="true">📖<b>S</b></div><div>Synthetic pack<br /><span class="pill">A0</span></div></button>"
+
+ ❯ tests/host/unreviewed-warning.test.ts:360:90
+    358|     expect(toStoryIndexEntry(pack).reviewed, 'the pack derives unrevie…
+    359|     const { node } = makeSelectorWithPack(pack, row(pack.id, false, { …
+    360|     expect(cardHtml(renderedText(node), pack.id), 'the selector card h…
+       |                                                                                          ^
+    361|     const { reader, node: readerNode } = makeReader();
+    362|     showReader(reader, pack, 'read');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW10d index true and pack approved: neither view warns
+AssertionError: control: the selector warns for an unreviewed row: expected '<button class="story-card sel" data-s…' to contain 'host.selector.unreviewed'
+
+Expected: "host.selector.unreviewed"
+Received: "<button class="story-card sel" data-story="pip-is-brave"><div class="plain-cover" aria-hidden="true">📖<b>C</b></div><div>Control<br /><span class="pill">A0</span></div></button>"
+
+ ❯ tests/host/unreviewed-warning.test.ts:376:7
+    374|       cardHtml(renderedText(controlSelector.node), controlApproved.id),
+    375|       'control: the selector warns for an unreviewed row',
+    376|     ).toContain(selectorNeedle());
+       |       ^
+    377|     const controlPack = packGenerated();
+    378|     const controlReader = makeReader();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  tests/host/unreviewed-warning.test.ts > the unreviewed warning in the host views (G6) > UW12 the opening tag of the element that holds the warning has no hidden attribute or display none
+AssertionError: the selector warning appears before its tag is checked: expected '<button class="story-card sel" data-s…' to contain 'host.selector.unreviewed'
+
+Expected: "host.selector.unreviewed"
+Received: "<button class="story-card sel" data-story="pack-vis"><div class="plain-cover" aria-hidden="true">📖<b>V</b></div><div>Visible warning<br /><span class="pill">A0</span></div></button>"
+
+ ❯ tests/host/unreviewed-warning.test.ts:416:84
+    414|     const selectorCard = cardHtml(selectorHtmlText, 'pack-vis');
+    415|     const selectorText = selectorNeedle();
+    416|     expect(selectorCard, 'the selector warning appears before its tag …
+       |                                                                                    ^
+    417|     const selectorTag = enclosingOpeningTag(selectorCard, selectorText…
+    418|     expect(selectorTag, 'the selector warning sits inside an element')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed | 25 passed (38)
+   Start at  16:44:18
+   Duration  2.06s (transform 83%, import 11%, tests 5%)
+

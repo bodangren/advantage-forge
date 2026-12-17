@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseStoryIndex, parseStoryInput, toStoryIndexEntry } from '../../src/apk3d/contracts/index.js';
+import { createI18n, hasKey } from '../../src/apk3d/i18n/catalog.js';
+import hostStrings from '../../src/host/strings.en.js';
 import { BASELINE, DEMO_IDS, demoStory, fixtureStory, projectionHash, thaiHash } from '../apk3d/thai-hash.js';
 import type { RawEntry, RawStory } from '../apk3d/thai-hash.js';
 
@@ -253,5 +255,30 @@ describe('the demo packs carry the review state (G5b)', () => {
       recordText.includes(`${sentenceCount} sentences approved, no correction`),
       'the record states that Daniel approved the sentences with no correction',
     ).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------- G6: the unreviewed warning catalog
+// Row UW1 of the test strategy. The wording is public-facing text (default D7): this row limits
+// only its length, digits, tags, and Thai characters. The test holds no Thai literal (H6).
+
+describe('the unreviewed warning catalog (G6)', () => {
+  const KEYS = ['host.selector.unreviewed', 'host.reader.unreviewed'] as const;
+  const t = createI18n([hostStrings]).t;
+
+  it('UW1 the warning strings exist in the english catalog', () => {
+    for (const key of KEYS) {
+      expect(hasKey(hostStrings, key), `${key} exists in the English catalog`).toBe(true);
+      const text = t(key);
+      expect(text, `${key} resolves to text`).not.toBe(key);
+      const trimmed = text.trim();
+      expect(trimmed.length, `${key} is not empty`).toBeGreaterThan(0);
+      expect(THAI.test(text), `${key} holds no Thai character`).toBe(false);
+      expect(/\d/.test(text), `${key} holds no digit`).toBe(false);
+      expect(/<[a-z/][^>]*>/i.test(text), `${key} holds no HTML tag`).toBe(false);
+      const words = trimmed.split(/\s+/).filter(Boolean);
+      expect(words.length, `${key} has at least one word`).toBeGreaterThan(0);
+      expect(words.length, `${key} has 25 words or fewer`).toBeLessThanOrEqual(25);
+    }
   });
 });

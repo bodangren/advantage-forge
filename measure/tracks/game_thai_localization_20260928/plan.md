@@ -407,7 +407,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G6: Show the unreviewed warning in the demo
 
-- [ ] Task: Add the warning to the selector and the reader.
+- [~] Task: Add the warning to the selector and the reader.
   - Files: `src/host/strings.en.ts`; `src/host/selector.ts` (`Selector.renderStories`);
     `src/host/reader.ts` (`Reader.show`).
   - Red file `tests/host/unreviewed-warning.test.ts`: case `selector warns when an index row is unreviewed`;
@@ -426,6 +426,36 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
   - Done when: both warnings appear for unreviewed content; the approved cases show no warning;
     each view follows its own input as the table in spec.md states; `main.ts` still passes only the
     pack to the reader.
+  - Red evidence (strategy rows UW1 to UW13, run 11829): the RED command is
+    `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts --maxWorkers=1"`.
+    It exits 1 with `Test Files 2 failed (2)` and `Tests 13 failed | 25 passed (38)`. Failing rows:
+    UW1 (`host.selector.unreviewed exists in the English catalog`: expected false to be true);
+    UW2 (`the unreviewed row card holds the selector warning`); UW3 (`the warning appears exactly
+    once`: expected 0 to be 1); UW4 (`the unreviewed card holds the warning before it is removed`);
+    UW6 (`read mode warning for the generated flag pack`); UW7 (`lookback warning for the generated
+    flag pack without a paragraph`); UW8 (`control: the unapproved pack shows the warning`); UW9
+    (`control: the unapproved pack shows the warning`); UW10a, UW10c, and UW10d (`the selector card
+    holds the warning` / `control: the selector warns for an unreviewed row`); UW10b (`the reader
+    warns in read mode`); UW12 (`the selector warning appears before its tag is checked`). Each
+    fails on its own labeled assertion, because the catalog keys and the warning markup do not
+    exist. Guard rows UW5, UW11, and UW13 pass, and `demo-stories.test.ts` keeps its 22 existing
+    checks. The type-check compare (CO2 form), command
+    `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"`,
+    exits 2 with 53 `error TS` lines (baseline 53), 15 files with errors (baseline 15), and an empty
+    `comm -13` of the key lines against `strategy-tsc-baseline-078f60c.txt`. No error names a host
+    test or a Thai path. Raw outputs: `measure/runs/game_thai_localization_20260928/red-g6-b6fc907-vitest.log`
+    and `red-g6-b6fc907-tsc.log`.
+  - Red notes: seam S5 adds `tests/host/dom-stub.ts` with `StubNode`, `renderedText`,
+    `createDocumentStub`, and `enclosingOpeningTag`. The test builds `t` with
+    `createI18n([hostStrings]).t` and searches the rendered output for `esc(t(key))`. No row uses a
+    demo pack state: the inputs are synthetic clones of `pip-is-brave` (flag true, model origin
+    with no flag, base workbook pack, and a documented approval with every counted entry approved),
+    parsed with `parseStoryInput`. UW10 gives the selector the pack through `setStory` before
+    `setStories`, so a selector that reads the loaded pack fails. UW10d and UW8 run a warning control
+    before their absence checks. UW1 limits only the text length, digits, tags, and Thai characters
+    (default D7); the PM confirms the wording. The new test files hold no Thai character (H6) and
+    name no `measure/` path (A9). No row writes a file or runs `main()` (H7). No production file
+    changed, and the dirty paths of other sessions stay untouched. The task stays `[~]` for Green.
   - Result: pending.
 
 G7 and G8 are monorepo tasks. Forge records the dependency in `docs/thai-pipeline-scope.md`.
