@@ -1,0 +1,71 @@
+{
+  "gate": "G4",
+  "round": 3,
+  "judge_route": "claude-agent/sonnet#xhigh",
+  "judge_family": "claude",
+  "builder_family": "deepseek",
+  "audited_head": "97c069e1",
+  "built_by_commit": "9e8b8463",
+  "inputs": [
+    "out/riven-lands/avatar-base/sprites/preview.png",
+    "out/riven-lands/avatar-base/sprites/S.png",
+    "out/riven-lands/avatar-base/sprites/SW.png",
+    "out/riven-lands/avatar-base/sprites/SE.png",
+    "out/riven-lands/avatar-base/sprites/W.png",
+    "out/riven-lands/avatar-base/sprites/E.png",
+    "out/riven-lands/avatar-base/render.png",
+    "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+    "measure/tracks/riven_base_character_20261009/spec.md",
+    "measure/tracks/riven_base_character_20261009/test-strategy.md",
+    "measure/runs/riven_base_character_20261009/g4-round1-43ee375.json",
+    "measure/runs/riven_base_character_20261009/g4-round2-38d67d2.json",
+    "measure/runs/riven_base_character_20261009/g2-round3-38d67d2.json",
+    "measure/runs/riven_base_character_20261009/jr-green-rework2-g4-43ee375.log"
+  ],
+  "verdict": "pass",
+  "checks": {
+    "S_eyes": true,
+    "S_brows": true,
+    "S_nose": true,
+    "S_mouth": true,
+    "SW_eyes": true,
+    "SW_brows": true,
+    "SW_nose": true,
+    "SW_mouth": true,
+    "SE_eyes": true,
+    "SE_brows": true,
+    "SE_nose": true,
+    "SE_mouth": true
+  },
+  "notes": "12 of 12 keys true (round 2: 8 of 12; round 1: 6 of 12). Sprites and render.png (18:29) are newer than packs/riven-lands/assets/parts/humanoid-kind.ts (18:28:14), and git status of packs/riven-lands, assets, and src is clean. S: two pale-sclera eyes with a grey pupil (sclera 183 to 196 on skin 150 to 170); two dark brow bars (luma 59 to 109 on skin 180) that slope down toward the nose; a light nose tip (luma 171 to 177) with dark nostril pixels under it (luma 35 to 47); a dark 9 to 10 px mouth band (luma 46 to 80) directly above the collar. All four are found at 128 px. The mouth is the dark band that touches the collar, so S reads close to a goatee at 1x, but it sits where a mouth belongs. SW and SE: the near eye is a 3 by 2 px pale sclera with a grey pupil. The far eye is hidden by the 45 degree turn (at most a sliver on the silhouette), the same standard as rounds 1 and 2. The near brow is a dark bar 5 to 6 px wide that a skin gap separates from the fringe. The nose now passes. In SW a 4 row dark stroke (x 55 to 56, rows 35 to 38, luma 17 to 51 on skin 120 to 150) lies under the eye, the silhouette steps out 1 px at the nose rows (x 53, rows 33 to 37), and a light strip sits between the two. SE is the mirror: dark stroke x 71 to 72 rows 36 to 39, luma 12 to 43, with the 1 px bump at x 74. Round 2 had only 1 px marks at 15 luma points. The contrast is now 80 to 120 points, so a viewer finds a nose mark at once. It is a weak pass: the 1 px bump is small, and the stroke can also read as a profile shade. The mouth now passes. In SW it is a dark red-brown line at row 37, x 59 to 65, core luma 30 to 38, on a surround of 80 to 135. In SE it is row 37, x 62 to 68, core luma 31 to 39, on a surround of 90 to 110. Round 2 had about 15 points. It is a weak pass in SE: the line sits next to the dark front lock and the collar shade at x 58 to 62, with a 3 px skin gap, so at 1x the SE lower face reads as a dark mass with a mouth in it. In W and E the nose is now a pointed beak that breaks the profile by about 5 px. The 8 sprites read as one character: same braid and lock, sage tunic, brown belt, dark trousers, dark shoes; occupied heights 96 to 100 px; no hole, no stray pixel, no wrong colour, no floating part. Asks for a later polish pass (not needed for G4): in SE keep the front lock off the jaw so the mouth line stands alone, a shorter nose tip in W and E, and a shorter mouth (see g2_regression). Any face change needs a new G4 check, because the 3/4 marks pass with a small margin.",
+  "g2_regression": {
+    "advisory_only": true,
+    "not_one_of_the_12_keys": true,
+    "reference_round": "g2-round3-38d67d2.json (pass)",
+    "inputs": [
+      "out/riven-lands/avatar-base/render.png",
+      "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+      "measure/tracks/riven_base_character_20261009/spec.md"
+    ],
+    "checks": {
+      "cue1_tall_slim_adult_not_chibi": true,
+      "cue2_long_torso_slim_arms_legs": true,
+      "cue3_heart_face_high_cheekbones_arched_brows": true,
+      "cue4_plain_muted_underclothes_riven_palette": true,
+      "cue5_four_views_one_figure_one_height": true
+    },
+    "evidence": {
+      "cue1_tall_slim_adult_not_chibi": "Pass. The body, head size, and height are unchanged since round 3 (about 5 heads, thin limbs, small hands). The new mouth and nose make the face more cartoon, but not more childlike.",
+      "cue2_long_torso_slim_arms_legs": "Pass. The body did not change since round 3: the long tunic torso, thin arm tubes, and slim legs are the same.",
+      "cue3_heart_face_high_cheekbones_arched_brows": "Weak pass, with less margin than round 3. The face shape (a round disc, widest at the cheeks, no cheekbone planes) and the arched dark brows did not change, so the literal cue holds as it did in round 3. The new mouth is a flat dark slab 13 cm wide, about two thirds of the face width in the front view. It reads as a wide grimace, not as a quiet adult mouth. The nose tip is 2 cm longer: a round peg in the three-quarter view and a pointed beak in the side view. Together they push the face from friendly storybook toward cartoon, and the mockup face (small mouth, quiet nose) is further away than in round 3. A stricter reader could fail the heart shape and the quiet adult face. I keep it a pass because the cue names face shape and brows, and both are unchanged.",
+      "cue4_plain_muted_underclothes_riven_palette": "Pass. Tunic, belt, trousers, and shoes are unchanged and muted. The only colour changes are the darker mouth (#2a100c) and the nose stroke (#2d1b13), both skin and hair browns.",
+      "cue5_four_views_one_figure_one_height": "Pass. Front, three-quarter, side, and back show the same hair, front locks, tunic, belt, trousers, and shoes at one height. The face marks show on the front, three-quarter, and side views and not on the back."
+    },
+    "answer_to_orchestrator": "The face changes since G2 round 3 (nose tip 2 cm longer, mouth wider and darker) do not break any cue. Cue 3 is the only one that moved: it stays a weak pass with less margin, and the face is more cartoon than in round 3. If gate G5 scores 'proportion and appeal' against the quiet adult Riven face, the mouth width and the beak in profile will cost points.",
+    "asks_if_g2_reopens_or_for_g5_polish": [
+      "Shorten the mouth to about 8 to 9 cm and thin it to about 15 mm, and keep a dark core. Check G4 again after the change, because the 3/4 mouth passes with a small margin.",
+      "Shorten the nose tip in the side view by about 1 cm so it is a nose and not a beak. Keep the dark nose stroke in the 3/4 sprites.",
+      "Narrow the chin a little so the face reads heart shaped."
+    ]
+  }
+}

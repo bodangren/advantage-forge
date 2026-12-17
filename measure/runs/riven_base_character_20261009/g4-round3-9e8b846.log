@@ -1,0 +1,38 @@
+Gate G4, round 3. Vision judge: claude-agent/sonnet#xhigh (family claude). Builder family: deepseek.
+Audited head: 97c069e1. Built by commit 9e8b8463 (Green run 11870).
+
+Freshness: sprites and render.png (18:29) are newer than packs/riven-lands/assets/parts/humanoid-kind.ts (18:28:14).
+git status of packs/riven-lands, assets, and src is clean.
+
+Files read: sprites/preview.png, S.png, SW.png, SE.png, W.png, E.png, render.png, c-sheet-try1.png.
+Crops: head crops at 10x and 16x nearest, full sprites at 3x nearest, and luma grids of the S, SW, and SE faces.
+
+Verdict: pass. 12 of 12 keys true (round 2: 8 of 12; round 1: 6 of 12).
+
+S    eyes true, brows true, nose true, mouth true.
+SW   eyes true (near eye), brows true, nose true (weak), mouth true (weak).
+SE   eyes true (near eye), brows true, nose true (weak), mouth true (weak).
+
+What changed since round 2:
+- SW nose: a dark 4 row stroke (luma 17 to 51) under the eye, and a 1 px silhouette step at the nose rows. Round 2 had 1 px marks.
+- SE nose: the mirror (dark stroke x 71 to 72, luma 12 to 43, bump at x 74).
+- SW mouth: dark red-brown line at row 37, x 59 to 65, core luma 30 to 38. Round 2 had about 15 points of contrast. Now it has 50 to 80.
+- SE mouth: row 37, x 62 to 68, core luma 31 to 39. It sits next to the dark front lock, with a 3 px skin gap.
+
+Weak points (still a pass):
+- The 3/4 nose is a small mark (1 px bump). It can also read as a profile shade.
+- The SE mouth is near the front lock and the collar shade, so the lower face reads as a dark mass with a mouth in it.
+- The far eye in SW and SE is hidden by the turn. The same standard as rounds 1 and 2.
+- In S the mouth band touches the collar and reads close to a goatee at 1x.
+
+One character: yes. Same braid and locks, sage tunic, brown belt, dark trousers, dark shoes. Occupied heights 96 to 100 px.
+Nothing is broken: no hole, no stray pixel, no wrong colour, no floating part.
+In W and E the nose is now a pointed beak about 5 px past the face edge.
+
+g2_regression (advisory, not one of the 12 keys):
+- cue 1 pass, cue 2 pass, cue 4 pass, cue 5 pass.
+- cue 3 weak pass, less margin than round 3. Face shape and brows are unchanged. The mouth is a flat dark slab about two thirds of the face width. The nose is a peg in 3/4 and a beak in profile. The face is more cartoon, and further from the quiet adult mockup face.
+- The nose and mouth change does not break any cue. It can cost points at gate G5 (proportion and appeal).
+- Asks for a later polish: mouth 8 to 9 cm wide and about 15 mm thick, nose tip 1 cm shorter in profile, chin a little narrower. Check G4 again after any face change.
+
+Facts changed: none.
