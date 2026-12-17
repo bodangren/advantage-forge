@@ -1,0 +1,94 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/apk3d/story-import.test.ts (9 tests | 4 failed) 21ms
+   ❯ the workbook importer origins (G2) (9)
+     × WI1 workbook text gets the workbook origin 10ms
+     × WI2 a gloss from the table gets the model origin 1ms
+     × WI3 a paragraph without a translation gets the missing origin 1ms
+     × WI5 a mixed pack with a documented approval and approved model glosses reads true 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/apk3d/story-import.test.ts > the workbook importer origins (G2) > WI1 workbook text gets the workbook origin
+AssertionError: the workbook paragraph origin: expected undefined to be 'workbook' // Object.is equality
+
+- Expected:
+"workbook"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/story-import.test.ts:125:63
+    123|     const paragraph = paragraphAt(story, 0);
+    124|     expect(paragraph.translation, 'the workbook paragraph text').toBe(…
+    125|     expect(paragraph.origin, 'the workbook paragraph origin').toBe('wo…
+       |                                                               ^
+    126|
+    127|     const word = wordAt(story, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/apk3d/story-import.test.ts > the workbook importer origins (G2) > WI2 a gloss from the table gets the model origin
+AssertionError: the gloss origin: expected undefined to be 'model' // Object.is equality
+
+- Expected:
+"model"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/story-import.test.ts:138:45
+    136|     const word = wordByTerm(story, MODEL_WORD);
+    137|     expect(word.translation, 'the gloss text').toBe(glossFor(MIXED_ID,…
+    138|     expect(word.origin, 'the gloss origin').toBe('model');
+       |                                             ^
+    139|   });
+    140|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/apk3d/story-import.test.ts > the workbook importer origins (G2) > WI3 a paragraph without a translation gets the missing origin
+AssertionError: the absent origin: expected undefined to be 'missing' // Object.is equality
+
+- Expected:
+"missing"
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/story-import.test.ts:151:48
+    149|     const absent = paragraphAt(story, 1);
+    150|     expect(absent.translation, 'the absent translation').toBeUndefined…
+    151|     expect(absent.origin, 'the absent origin').toBe('missing');
+       |                                                ^
+    152|
+    153|     expect(translated.origin, 'the neighbour origin').toBe('workbook');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/apk3d/story-import.test.ts > the workbook importer origins (G2) > WI5 a mixed pack with a documented approval and approved model glosses reads true
+AssertionError: the approved mixed pack: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/apk3d/story-import.test.ts:174:62
+    172|     for (const word of modelGlosses) word.review = 'approved';
+    173|
+    174|     expect(reviewedOfLoose(pack), 'the approved mixed pack').toBe(true…
+       |                                                              ^
+    175|   });
+    176|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 64 passed (68)
+   Start at  15:39:05
+   Duration  673ms (import 34%, transform 33%, tests 31%, worker 1%)
+

@@ -190,13 +190,15 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G2: Set origins in the workbook importer
 
-- [ ] Task: Mark the origin of each gloss that `buildStory` writes.
+- [~] Task: Mark the origin of each gloss that `buildStory` writes.
   - Files: `scripts/apk3d-import.ts`.
   - Red file `tests/apk3d/story-import.test.ts`: case `workbook translation gets workbook origin`;
     case `fallback gloss gets model origin`;
-    case `absent paragraph translation gets missing origin`.
-  - Red file `tests/apk3d/contracts.test.ts`: case `a mixed pack of workbook text and unapproved model text reads false`.
-    The case holds no approval. Approved model text is a G5 case.
+    case `absent paragraph translation gets missing origin`;
+    case `a mixed pack of workbook text and unapproved model text reads false` (strategy row WI4).
+  - The mixed pack case is a guard row of the strategy: it passes before Green, because the flag already
+    gives false. The strategy keeps it in the Red-owned file. `tests/apk3d/contracts.test.ts` holds the G1
+    and G5a rows and was not changed. The case holds no approval. Approved model text is a G5 case.
   - Existing-behaviour checks (not Red): `one model gloss keeps the pack generated flag`;
     a word with no meaning and no fallback still throws.
   - Green: read the word source for each translation. Set origin from that source. Keep
@@ -205,6 +207,23 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
   - Done when: a mixed pack carries both workbook and model origins; the pack flag stays true for
     model text; no Thai string differs from its workbook value.
   - Result: pending.
+  - Red evidence (strategy rows WI1 to WI9, run 11798): `tests/apk3d/story-import.test.ts` exits 1 with
+    `Test Files 1 failed | 1 passed (2)` and `Tests 4 failed | 64 passed (68)`. The failing rows are WI1,
+    WI2, WI3, and WI5. Each fails on its own assertion, because `buildStory` writes no origin. WI1 finds
+    `origin` undefined on a workbook paragraph and on a workbook word. WI2 finds `origin` undefined on a
+    gloss of `THAI_GLOSSES`. WI3 finds `origin` undefined on a paragraph with no translation. WI5 reads
+    `false` for the approved mixed pack: the workbook entries have no origin, so rule 5 of the derivation
+    reads them unreviewed under the generated flag. Guard rows WI4, WI6, WI7, WI8, and WI9 pass. The
+    neighbour file `tests/apk3d/contracts.test.ts` passes with the Red file in place. The type-check
+    compare (exit 2, 53 errors, 15 files, no new diagnostic against `strategy-tsc-baseline-078f60c.txt`)
+    and the raw command output are in `measure/runs/game_thai_localization_20260928/red-g2-865e7f2-tsc.log`
+    and `measure/runs/game_thai_localization_20260928/red-g2-865e7f2-vitest.log`.
+  - Red notes: the test builds small `Workbook` literals with the ASCII placeholders `t-1` and `t-2` and
+    calls `buildStory`. It never runs `main()` and never writes in a pack folder (H7). The Thai gloss comes
+    from `THAI_GLOSSES['the-new-student']`, so the file holds no Thai character (H6). The rows read no
+    fixed count of Thai entries (H5). WI9 reads the Thai and projection hashes of the nine fixture packs
+    from the helper `tests/apk3d/thai-hash.ts` and the baseline table of the strategy. The task stays `[~]`
+    for Green.
 
 ### G3: Carry review markers through the bank importer
 
