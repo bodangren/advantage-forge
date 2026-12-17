@@ -182,7 +182,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - The full suite was not run. The orchestrator runs it at the phase gate (CO1).
     - Mutations MU20 to MU22 were not run here. The adversarial role runs them.
 
-- [~] Task: Record Daniel's sentence review. Task Z28zcy1Xa3czS1QtaFhUZw (Google Task "Thai check: 39 sentences in the 4 Forge demo stories"; list docs/thai-sentence-review-list.md; Drive list https://docs.google.com/document/d/1bPpsaHnvSvPbrTO9AAc6Oaq1lqxSXeBo6mn2gss8jrU/edit; the PM delivers Daniel's answer).
+- [x] Task: Record Daniel's sentence review. Task Z28zcy1Xa3czS1QtaFhUZw (Google Task "Thai check: 39 sentences in the 4 Forge demo stories"; list docs/thai-sentence-review-list.md; Drive list https://docs.google.com/document/d/1bPpsaHnvSvPbrTO9AAc6Oaq1lqxSXeBo6mn2gss8jrU/edit; the PM delivers Daniel's answer) (3ee85f0445c10ae92b3532e403d065dfad69bf51).
   - Gate released (PM fact, 2026-12-17 16:06 ICT): Daniel answered "Ok" on Google Task Z28zcy1Xa3czS1QtaFhUZw, reply subtask S3V6c2NRd1VMLVliUWU1aw. Daniel approved all 39 sentences of docs/thai-sentence-review-list.md as they stand, with no correction. The gate answer is Daniel's.
   - Files: the four demo `story.json` files; `demo/public/stories/index.json`; `docs/thai-review-record.md`; `tests/host/demo-stories.test.ts`; `tests/apk3d/thai-sentence-review-list.test.ts`.
   - Green: set `review: 'approved'` on every translated sentence of the four demo packs (origin stays `model`). Keep `source.review` as it is. Regenerate the demo index so the four rows read `reviewed: true`. Record Daniel's answer in `docs/thai-review-record.md`: Task id, subtask id, date 2026-12-17, "39 sentences approved, no correction". Change no Thai text and keep `docs/thai-sentence-review-list.md` unchanged as the record of the approved list.
@@ -213,7 +213,16 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     `red-g5t4-2f2bc33-tsc.log`. H6 met: the two test files hold no Thai character. H7 met: the
     rows write only in the temporary folder and no row runs an importer main. The gate answer is
     Daniel's.
-  - Result: pending.
+  - Result: 3ee85f0445c10ae92b3532e403d065dfad69bf51. Green evidence (run 11824):
+    - Data commit `3ee85f04` (explicit paths): the four demo `story.json` files, `demo/public/stories/index.json`, and `docs/thai-review-record.md`. The plan and log commit follows.
+    - Sentences: 39 translated sentences set `review: approved`; `origin` stays `model`. Per pack: `lilys-toy-box` 7, `mias-balloon-animals` 11, `mia-is-a-big-bear` 12, `aunt-anna-and-the-band` 9. The untranslated sentences of `aunt-anna-and-the-band` keep no marker.
+    - Index: the four rows read `reviewed: true`. The rows come from `toStoryIndexEntry`; only the `reviewed` value changed.
+    - Record: `docs/thai-review-record.md` section "Sentence review" names the Task id, the subtask id, 2026-12-17, and "39 sentences approved, no correction".
+    - GREEN_TEST_COMMAND: exit 0; `Test Files 4 passed (4)`; `Tests 106 passed (106)`.
+    - Red test files unchanged: `git diff b4452dfb HEAD -- tests/host/demo-stories.test.ts tests/apk3d/thai-sentence-review-list.test.ts` is empty.
+    - Type check: exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); no new line against `strategy-tsc-baseline-078f60c.txt`; no error names a Thai path, `demo-stories`, or `sentence-review`. Raw output: `measure/runs/game_thai_localization_20260928/green-g5t4-2f2bc33-tsc.log`.
+    - CO3 (base `f60073df`): `thai_files_checked: 13`; `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0.
+    - The full suite was not run. The orchestrator runs it at the phase gate.
 
 ### G2: Set origins in the workbook importer
 
