@@ -64,7 +64,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G5: Derive the index row and migrate the demo packs
 
-- [ ] Task: Derive `reviewed` from entry states and the documented approval.
+- [~] Task: Derive `reviewed` from entry states and the documented approval.
   - Files: `src/apk3d/contracts/story-input.ts` (`toStoryIndexEntry`).
   - Red file `tests/apk3d/contracts.test.ts`: case `explicit unreviewed overrides the workbook default`;
     case `source.review approved false reads false`;
@@ -80,6 +80,12 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     from `toStoryIndexEntry`.
   - Done when: each row of the derivation table in spec.md has a passing case; the existing-behaviour
     checks still pass.
+  - Red evidence (strategy rows DV1 to DV12, run 11769): `tests/apk3d/contracts.test.ts` exits 1 with
+    `Test Files 1 failed (1)` and `Tests 9 failed | 50 passed (59)`. Rows DV2 to DV9 and DV12 fail on their
+    own assertions because `toStoryIndexEntry` reads the `translationsGenerated` flag only. Guard rows DV1,
+    DV10, and DV11 pass. The type-check compare (exit 2, 53 errors, 15 files, no new diagnostic) is in
+    `measure/runs/game_thai_localization_20260928/mid-red-717299c.log` against
+    `strategy-tsc-baseline-078f60c.txt`.
   - Result: pending.
 
 - [ ] Task: Migrate the four demo packs with sentence-level markers.

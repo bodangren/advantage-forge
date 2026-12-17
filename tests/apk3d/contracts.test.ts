@@ -790,3 +790,270 @@ describe('story review markers (G1)', () => {
     expect(Object.keys(toSentenceInput(marked)[0]!)).toEqual(['term', 'translation']);
   });
 });
+
+// ---------------------------------------------------------------- G5a: derive reviewed from entries
+// Rows DV1 to DV12 of measure/tracks/game_thai_localization_20260928/test-strategy.md section 6.
+// Tests read Thai from the fixture packs and use ASCII placeholders for new translation text (H6).
+
+type DeriveKind = (typeof ENTRY_KINDS)[number];
+
+/** The base pack with every entry of `kinds` given a translation and `patch` (origin/review). */
+const markEveryEntry = (patch: Pack, kinds: readonly DeriveKind[] = ENTRY_KINDS): Pack => {
+  const pack = basePack();
+  for (const kind of kinds) {
+    pack[kind] = pack[kind].map((entry: Pack) => ({ ...entry, translation: 't-1', ...patch }));
+  }
+  return pack;
+};
+
+/** Parse a pack and derive its index row's reviewed flag. */
+const deriveReviewed = (pack: Pack): boolean => toStoryIndexEntry(parseStoryInput(pack)).reviewed;
+
+/** Derive the row from an object that skipped the parser. */
+const deriveUnparsed = (pack: Pack): boolean => toStoryIndexEntry(pack as unknown as StoryInput).reviewed;
+
+/** An old-shape demo pack built from the fixture, with `thaiGlossesGenerated: true`. */
+const legacyGeneratedPack = (): Pack => {
+  const story = loadStory('pip-is-brave');
+  const old: Pack = {
+    ...story,
+    level: 'CEFR A0',
+    paragraphs: story.paragraphs.map(({ text, translation }) => ({ text, th: translation })),
+    vocabulary: story.vocabulary.map(({ term, translation, ...rest }) => ({ ...rest, word: term, th: translation })),
+    sentences: story.sentences.map(({ text, ...rest }) => ({ ...rest, answer: text })),
+    source: { file: story.source.file, thaiGlossesGenerated: true },
+  };
+  delete old.schemaVersion;
+  return old;
+};
+
+describe('story review derivation (G5a)', () => {
+  it('DV1 no marker and flag absent reads true; flag true and legacy generated read false', () => {
+    expect(deriveReviewed(basePack())).toBe(true);
+    const flagged = basePack();
+    flagged.source.translationsGenerated = true;
+    expect(deriveReviewed(flagged)).toBe(false);
+    const converted = fromStoryPack(legacyGeneratedPack());
+    expect(converted.source.translationsGenerated).toBe(true);
+    expect(toStoryIndexEntry(converted).reviewed).toBe(false);
+  });
+
+  it('DV2 explicit unreviewed overrides the workbook default', () => {
+    expect(deriveReviewed(markEveryEntry({ origin: 'workbook' }))).toBe(true);
+    for (const kind of ENTRY_KINDS) {
+      const pack = markEveryEntry({ origin: 'workbook' });
+      pack[kind][0].review = 'unreviewed';
+      expect(deriveReviewed(pack), `${kind} review unreviewed`).toBe(false);
+    }
+  });
+
+  it('DV3 source.review approved false reads false', () => {
+    const rejected = basePack();
+    rejected.source.review = { approved: false };
+    expect(deriveReviewed(rejected)).toBe(false);
+    const allApproved = markEveryEntry({ origin: 'model', review: 'approved' });
+    allApproved.source.review = { approved: false };
+    expect(deriveReviewed(allApproved)).toBe(false);
+  });
+
+  it('DV4 incomplete approval evidence reads false from toStoryIndexEntry without throwing', () => {
+    const explicitApproved = markEveryEntry({ origin: 'model', review: 'approved' });
+    const reviews: Pack[] = [{ approved: true }];
+    for (const field of ['reviewer', 'date', 'recordPath'] as const) {
+      const missing: Pack = { ...COMPLETE_REVIEW };
+      delete missing[field];
+      reviews.push(missing, { ...COMPLETE_REVIEW, [field]: '' });
+    }
+    expect(reviews.length).toBe(7);
+    let checked = 0;
+    for (const review of reviews) {
+      const pack = JSON.parse(JSON.stringify(explicitApproved)) as Pack;
+      pack.source.review = review;
+      let reviewed: boolean | undefined;
+      expect(() => {
+        reviewed = deriveUnparsed(pack);
+      }, `review ${JSON.stringify(review)} does not throw`).not.toThrow();
+      expect(reviewed, `review ${JSON.stringify(review)}`).toBe(false);
+      checked += 1;
+    }
+    expect(checked).toBe(7);
+    // Default D2: incomplete evidence with only workbook-default entries also reads false.
+    const workbookDefault = markEveryEntry({ origin: 'workbook' });
+    workbookDefault.source.review = { approved: true };
+    let reviewed: boolean | undefined;
+    expect(() => {
+      reviewed = deriveUnparsed(workbookDefault);
+    }, 'workbook-default entries do not throw').not.toThrow();
+    expect(reviewed).toBe(false);
+  });
+
+  it('DV5 approved entries without a documented approval read false', () => {
+    for (const origin of ['model', 'workbook'] as const) {
+      const pack = markEveryEntry({ origin: 'workbook' });
+      pack.vocabulary[0].origin = origin;
+      pack.vocabulary[0].review = 'approved';
+      expect('review' in pack.source, 'no source.review').toBe(false);
+      expect(deriveReviewed(pack), `explicit approved ${origin} entry`).toBe(false);
+    }
+  });
+
+  it('DV6 model entries with no review field stay unreviewed under a documented approval', () => {
+    for (const mode of ['absent', 'true'] as const) {
+      const pack = markEveryEntry({ origin: 'model' });
+      if (mode === 'true') pack.source.translationsGenerated = true;
+      else expect('translationsGenerated' in pack.source).toBe(false);
+      pack.source.review = { ...COMPLETE_REVIEW };
+      expect(deriveReviewed(pack), `flag ${mode}`).toBe(false);
+    }
+  });
+
+  it('DV7 partial approval reads false', () => {
+    const pack = basePack();
+    pack.paragraphs = pack.paragraphs.map((p: Pack) => ({ ...p, origin: 'model', review: 'approved' }));
+    pack.vocabulary = pack.vocabulary.map((w: Pack) => ({ ...w, origin: 'model', review: 'approved' }));
+    pack.sentences = pack.sentences.map((s: Pack) => ({
+      ...s,
+      translation: 't-1',
+      origin: 'model',
+      review: 'unreviewed',
+    }));
+    pack.source.review = { ...COMPLETE_REVIEW };
+    expect(pack.paragraphs.length).toBeGreaterThan(0);
+    expect(pack.vocabulary.length).toBeGreaterThan(0);
+    expect(pack.sentences.length).toBeGreaterThan(0);
+    expect('translationsGenerated' in pack.source).toBe(false);
+    expect(deriveReviewed(pack)).toBe(false);
+  });
+
+  it('DV8 full approval reads true and a mixed approval reads true', () => {
+    const full = markEveryEntry({ origin: 'model', review: 'approved' });
+    full.source.translationsGenerated = true;
+    full.source.review = { ...COMPLETE_REVIEW };
+    expect(deriveReviewed(full), 'flag true, every counted entry approved').toBe(true);
+
+    const mixed = basePack();
+    mixed.paragraphs = mixed.paragraphs.map((p: Pack, i: number) =>
+      i === 0 ? { ...p, origin: 'model', review: 'approved' } : { ...p, origin: 'workbook' },
+    );
+    mixed.vocabulary = mixed.vocabulary.map((w: Pack, i: number) =>
+      i === 0 ? { ...w, origin: 'model', review: 'approved' } : { ...w, origin: 'workbook' },
+    );
+    mixed.sentences = mixed.sentences.map((s: Pack) => ({ ...s, translation: 't-1', origin: 'workbook' }));
+    mixed.source.review = { ...COMPLETE_REVIEW };
+    expect('translationsGenerated' in mixed.source).toBe(false);
+    expect(deriveReviewed(mixed), 'mix of explicit approved model entries and workbook defaults').toBe(true);
+  });
+
+  it('DV9 approved model text keeps the generated origin and reads true', () => {
+    const pack = markEveryEntry({ origin: 'model', review: 'approved' });
+    pack.source.translationsGenerated = true;
+    pack.source.review = { ...COMPLETE_REVIEW };
+    const story = parseStoryInput(pack);
+    const before = JSON.parse(JSON.stringify(story)) as Pack;
+    const entry = toStoryIndexEntry(story);
+    expect(entry.reviewed).toBe(true);
+    for (const kind of ENTRY_KINDS) {
+      expect(story[kind].length, kind).toBeGreaterThan(0);
+      for (const e of story[kind] as Pack[]) expect(e.origin, `${kind} origin`).toBe('model');
+    }
+    expect(story as unknown as Pack).toEqual(before);
+  });
+
+  it('DV10 translation-less entries and missing-origin entries are not counted', () => {
+    const pack = basePack();
+    delete pack.paragraphs[0].translation;
+    expect('translation' in pack.paragraphs[0]).toBe(false);
+    expect('origin' in pack.paragraphs[0]).toBe(false);
+    expect('review' in pack.paragraphs[0]).toBe(false);
+    const untranslated = pack.sentences.filter((s: Pack) => !('translation' in s));
+    expect(untranslated.length).toBeGreaterThan(0);
+    for (const s of untranslated) {
+      expect('origin' in s).toBe(false);
+      expect('review' in s).toBe(false);
+    }
+    pack.vocabulary = pack.vocabulary.map((w: Pack, i: number) => (i === 0 ? { ...w, origin: 'missing' } : w));
+    expect('review' in pack.vocabulary[0]).toBe(false);
+    pack.source.review = { ...COMPLETE_REVIEW };
+    const countedApproved =
+      pack.paragraphs.filter((p: Pack) => 'translation' in p).length + (pack.vocabulary.length - 1);
+    expect(countedApproved).toBeGreaterThan(0);
+    expect(deriveReviewed(pack)).toBe(true);
+  });
+
+  it('DV11 the derived row passes the index schema and holds no marker keys', () => {
+    const story = parseStoryInput(markEveryEntry({ origin: 'model', review: 'unreviewed' }));
+    const entry = toStoryIndexEntry(story);
+    expect(storyIndexEntrySchema.safeParse(entry).success).toBe(true);
+    expect(Object.keys(entry).sort()).toEqual(['cover', 'id', 'lesson', 'level', 'reviewed', 'series', 'title']);
+
+    const noImages = basePack();
+    noImages.images = [];
+    const noCoverEntry = toStoryIndexEntry(parseStoryInput(noImages));
+    expect(storyIndexEntrySchema.safeParse(noCoverEntry).success).toBe(true);
+    expect(Object.keys(noCoverEntry).sort()).toEqual(['id', 'lesson', 'level', 'reviewed', 'series', 'title']);
+    expect('cover' in noCoverEntry).toBe(false);
+  });
+
+  it('DV12 the nine derivation table rows give the stated parse and reviewed results', () => {
+    const row1 = basePack();
+
+    const row2 = basePack();
+    row2.source.translationsGenerated = true;
+
+    const row3 = markEveryEntry({ origin: 'workbook' });
+    row3.vocabulary[0].review = 'unreviewed';
+
+    const row4 = basePack();
+    row4.source.review = { approved: false };
+
+    const row5 = markEveryEntry({ origin: 'model', review: 'approved' });
+    row5.source.review = { approved: true };
+
+    const row6 = markEveryEntry({ origin: 'model', review: 'approved' });
+
+    const row7 = markEveryEntry({ origin: 'model' });
+    row7.source.review = { ...COMPLETE_REVIEW };
+
+    const row8 = markEveryEntry({ origin: 'model', review: 'approved' });
+    row8.sentences[0].review = 'unreviewed';
+    row8.source.review = { ...COMPLETE_REVIEW };
+
+    const row9 = markEveryEntry({ origin: 'model', review: 'approved' });
+    row9.vocabulary = row9.vocabulary.map((w: Pack) => {
+      const { review: _review, ...rest } = w;
+      return { ...rest, origin: 'workbook' };
+    });
+    row9.source.review = { ...COMPLETE_REVIEW };
+
+    const rows: { name: string; pack: Pack; parses: boolean; reviewed: boolean }[] = [
+      { name: 'row 1: no review, no markers, flag absent (workbook text)', pack: row1, parses: true, reviewed: true },
+      { name: 'row 2: no review, no markers, flag true (legacy generated)', pack: row2, parses: true, reviewed: false },
+      { name: 'row 3: one workbook entry review unreviewed', pack: row3, parses: true, reviewed: false },
+      { name: 'row 4: source.review approved false', pack: row4, parses: true, reviewed: false },
+      { name: 'row 5: approved true with incomplete evidence', pack: row5, parses: false, reviewed: false },
+      { name: 'row 6: explicit approved entries, no documented approval', pack: row6, parses: true, reviewed: false },
+      { name: 'row 7: documented approval, model entries with no review field', pack: row7, parses: true, reviewed: false },
+      { name: 'row 8: documented approval, partial (one entry unreviewed)', pack: row8, parses: true, reviewed: false },
+      { name: 'row 9: documented approval, every counted entry approved', pack: row9, parses: true, reviewed: true },
+    ];
+    expect(rows.length).toBe(9);
+    const results: boolean[] = [];
+    for (const row of rows) {
+      if (row.parses) {
+        const entry = toStoryIndexEntry(parseStoryInput(row.pack));
+        expect(entry.reviewed, row.name).toBe(row.reviewed);
+        results.push(entry.reviewed);
+      } else {
+        expect(() => parseStoryInput(row.pack), `${row.name}: parser throws`).toThrow();
+        let reviewed: boolean | undefined;
+        expect(() => {
+          reviewed = deriveUnparsed(row.pack);
+        }, `${row.name}: derivation does not throw`).not.toThrow();
+        expect(reviewed, row.name).toBe(row.reviewed);
+        results.push(reviewed === true);
+      }
+    }
+    expect(results).toContain(true);
+    expect(results).toContain(false);
+  });
+});
