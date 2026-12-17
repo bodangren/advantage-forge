@@ -1,0 +1,44 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: riven_base_character_20261009
+phase: P2 (Phase 2: Build the base)
+task: T1 Build packs/riven-lands/assets/parts/humanoid-kind.ts and packs/riven-lands/assets/avatar-base.ts (Red: tests/riven-skeleton.test.ts, tests/riven-proportions.test.ts)
+status: pass
+run_id: 11806
+baseline_sha: 117567ea7def924df8337daac97625050991f355
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 117567ea7def924df8337daac97625050991f355
+red_pre_commit_head: 56c81e931c3de765faa83e9326dee9a1ab395599
+resulting_head: 5608fbe0dd80f3c784f7e4ce04d79106112855a3
+commits:
+- 5608fbe0dd80f3c784f7e4ce04d79106112855a3 (test(riven): red tests for the Phase 2 base skeleton and proportions)
+files:
+- tests/riven-skeleton.test.ts (owned test, new)
+- tests/riven-proportions.test.ts (owned test, new)
+- measure/tracks/riven_base_character_20261009/plan.md (task marked [~], Red evidence added)
+- measure/runs/riven_base_character_20261009/red-base-117567e.log (Red gate output)
+- measure/runs/riven_base_character_20261009/red-base-117567e.json (Red JSON reporter)
+- measure/runs/riven_base_character_20261009/tsc-before-117567e.log (typecheck before)
+- measure/runs/riven_base_character_20261009/tsc-after-117567e.log (typecheck after)
+- measure/runs/riven_base_character_20261009/mid-red-117567e.log (this log; committed as a follow-up commit, final HEAD in the role final message)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=measure/runs/riven_base_character_20261009/red-base-117567e.json > measure/runs/riven_base_character_20261009/red-base-117567e.log 2>&1; echo vitest_exit=$?"
+- vitest_exit=1, "Tests  53 failed | 29 passed (82)", "Test Files  2 failed (2)"
+- Red proof: rows_total=82 rows_real=53 rows_real_failed=53 rows_real_wrong_reason=0 rows_fixture=29 rows_fixture_failed=0 rows_not_run=0 rows_untagged=0
+- tsc before: tsc_exit=2, tsc_errors=53 (same as the baseline tsc-before-ee4f266.log)
+- tsc after: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0
+- no .only, .skip, or .todo in the new tests; A9 grep for measure/(tracks|archive)/ prints nothing
+- frozen SHA-256: tests/riven-skeleton.test.ts 74b68a604d9dfbf078820d08af6194d655eba2f0ef78c3a91c69d9b061d83fd9; tests/riven-proportions.test.ts 2514a957367308b6afa087a3e98bf5f71a0bf0e5febffeba5d0ab278438e77b3; tests/helpers/riven-fit-table.ts (unchanged) 768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb
+- full suite not run (the strategy asks for no Red baseline record; B0 stays the Phase 1 closeout result: one failed test in tests/preset-colour.test.ts, plus the render-options host-guard rows)
+exact_remaining_failures:
+- 53 [real] rows (40 in tests/riven-skeleton.test.ts, 13 in tests/riven-proportions.test.ts): each fails with the labeled assertion "missing source: packs/riven-lands/assets/parts/humanoid-kind.ts, packs/riven-lands/assets/avatar-base.ts" because Green has not written the two sources. This is the expected Red state.
+- 29 [fixture] rows: 0 failed. They guard the checkers on the Chibi Quest base, on fit.md, and on small three.js meshes.
+handoff:
+- Next role: Green (non-Claude family). Create only packs/riven-lands/assets/parts/humanoid-kind.ts (exports RIVEN, a full HumanoidProportions table with the same keys as HERO, and rivenHumanoid) and packs/riven-lands/assets/avatar-base.ts (default export, name 'avatar-base', reference reference-designs/riven-base-mockups-20261216/c-sheet-try1.png). The kind must import '../../../../assets/parts/humanoid-kind.js' and contain "proportions: RIVEN". Keep the Red files unchanged.
+- Blush pin (row V2): assets/parts/humanoid-kind.ts:722 paints the blush at x 0.135 m, outside the Riven head x radius 0.13 m. faceZ (line 628) throws on a null raycast before paintSkin runs. RIVEN.face.cheekAt and RIVEN.face.cheekR must give the skin body a surface at x 0.135 and y RIVEN.face.blushY.
+- Torso top: no test pins a built torso top. Row R15 pins only RIVEN.torso.profile against the fit.md torso table within 1e-6. The 0.005 m crown tolerance (P8) applies to the skin-mesh crown (the head), and P7 pins the crown by sdf.raycast within 1e-4.
+- Slots: the pack base must keep the order skin, hair, eyes, cloth. The first option of each slot must have the chibi name (fair, brown, brown, sky) and a #rrggbb color. This reads FR-5 and the plan text "the default option of the chibi kind" as the option name. The orchestrator can reverse this pin.
+- Phase 1 heading shows no [checkpoint: <sha>] (measure-guard note). The acceptance run 11799 passed at ab54e7af. The orchestrator decides whether to write the checkpoint.
+- The task stays [~]. The measure-guard once pointed at an unmarked Thai-track task and blocked the first write. Marking the Riven task [~] cleared it. This role did not touch the Thai plan.
+- No question for the orchestrator. The strategy defaults were used.
+END_MEASURE_AGENT_RESULT
