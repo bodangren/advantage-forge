@@ -9,15 +9,21 @@
   "paragraphs": [
     {
       "text": "Mia is at Lily's house. They play an animal game. They have fun. \"I am a big bear,\" says Mia. Her body is big and brown. \"Look at my big arms!\" says Mia. \"Now I am a bat,\" says Lily. She opens her arms and runs. \"Look at me, Mia!\" \"You are a good bat!\" says Mia.",
-      "translation": "มีอาอยู่ที่บ้านของลิลลี่ พวกเธอเล่นเกมสัตว์ พวกเธอสนุกกัน \"ฉันเป็นหมีตัวใหญ่\" มีอาพูด ตัวของเธอใหญ่และเป็นสีน้ำตาล \"ดูแขนใหญ่ๆ ของฉันสิ!\" มีอาพูด \"ตอนนี้ฉันเป็นค้างคาว\" ลิลลี่พูด เธอกางแขนออกแล้ววิ่ง \"ดูฉันสิ มีอา!\" \"เธอเป็นค้างคาวที่เก่งมาก!\" มีอาพูด"
+      "translation": "มีอาอยู่ที่บ้านของลิลลี่ พวกเธอเล่นเกมสัตว์ พวกเธอสนุกกัน \"ฉันเป็นหมีตัวใหญ่\" มีอาพูด ตัวของเธอใหญ่และเป็นสีน้ำตาล \"ดูแขนใหญ่ๆ ของฉันสิ!\" มีอาพูด \"ตอนนี้ฉันเป็นค้างคาว\" ลิลลี่พูด เธอกางแขนออกแล้ววิ่ง \"ดูฉันสิ มีอา!\" \"เธอเป็นค้างคาวที่เก่งมาก!\" มีอาพูด",
+      "origin": "model",
+      "review": "approved"
     },
     {
       "text": "Pip comes to the room. He sees the big bear. \"Woof! Woof!\" says Pip. Mia stops. Pip runs behind the sofa. He looks at Mia with big eyes. \"Is Pip sad?\" asks Lily. \"Pip, it is me,\" says Mia. \"It is a game!\"",
-      "translation": "ปิ๊ปเดินเข้ามาในห้อง เขาเห็นหมีตัวใหญ่ \"โฮ่ง! โฮ่ง!\" ปิ๊ปเห่า มีอาหยุด ปิ๊ปวิ่งไปหลังโซฟา เขามองมีอาด้วยตากลมโต \"ปิ๊ปเสียใจหรือเปล่า\" ลิลลี่ถาม \"ปิ๊ป นี่ฉันเอง\" มีอาพูด \"นี่เป็นแค่เกมนะ!\""
+      "translation": "ปิ๊ปเดินเข้ามาในห้อง เขาเห็นหมีตัวใหญ่ \"โฮ่ง! โฮ่ง!\" ปิ๊ปเห่า มีอาหยุด ปิ๊ปวิ่งไปหลังโซฟา เขามองมีอาด้วยตากลมโต \"ปิ๊ปเสียใจหรือเปล่า\" ลิลลี่ถาม \"ปิ๊ป นี่ฉันเอง\" มีอาพูด \"นี่เป็นแค่เกมนะ!\"",
+      "origin": "model",
+      "review": "approved"
     },
     {
       "text": "Mia sits on the floor. \"Come here, Pip,\" she says. Pip looks at her face. Then he comes to her. Mia says, \"Sorry, Pip.\" She holds his small head. \"Woof!\" says Pip. Pip is happy now. Lily smiles. \"Is Pip a bear?\" asks Lily. \"No, Pip is a dog!\" says Mia.",
-      "translation": "มีอานั่งลงบนพื้น \"มานี่สิ ปิ๊ป\" เธอพูด ปิ๊ปมองหน้าของเธอ แล้วเขาก็เดินมาหาเธอ มีอาพูดว่า \"ขอโทษนะ ปิ๊ป\" เธอจับหัวเล็กๆ ของเขาเบาๆ \"โฮ่ง!\" ปิ๊ปเห่า ตอนนี้ปิ๊ปมีความสุข ลิลลี่ยิ้ม \"ปิ๊ปเป็นหมีหรือเปล่า\" ลิลลี่ถาม \"ไม่ใช่ ปิ๊ปเป็นหมา!\" มีอาพูด"
+      "translation": "มีอานั่งลงบนพื้น \"มานี่สิ ปิ๊ป\" เธอพูด ปิ๊ปมองหน้าของเธอ แล้วเขาก็เดินมาหาเธอ มีอาพูดว่า \"ขอโทษนะ ปิ๊ป\" เธอจับหัวเล็กๆ ของเขาเบาๆ \"โฮ่ง!\" ปิ๊ปเห่า ตอนนี้ปิ๊ปมีความสุข ลิลลี่ยิ้ม \"ปิ๊ปเป็นหมีหรือเปล่า\" ลิลลี่ถาม \"ไม่ใช่ ปิ๊ปเป็นหมา!\" มีอาพูด",
+      "origin": "model",
+      "review": "approved"
     }
   ],
   "images": [
@@ -30,72 +36,96 @@
       "id": "w-animal",
       "term": "animal",
       "translation": "สัตว์",
+      "origin": "model",
+      "review": "approved",
       "definition": "A living thing like a dog, a bird, or a bear."
     },
     {
       "id": "w-bear",
       "term": "bear",
       "translation": "หมี",
+      "origin": "model",
+      "review": "approved",
       "definition": "A big animal with brown or black hair."
     },
     {
       "id": "w-bat",
       "term": "bat",
       "translation": "ค้างคาว",
+      "origin": "model",
+      "review": "approved",
       "definition": "A small animal that flies in the night."
     },
     {
       "id": "w-arm",
       "term": "arm",
       "translation": "แขน",
+      "origin": "model",
+      "review": "approved",
       "definition": "The part of your body between your shoulder and your hand."
     },
     {
       "id": "w-body",
       "term": "body",
       "translation": "ร่างกาย, ตัว",
+      "origin": "model",
+      "review": "approved",
       "definition": "All of a person or an animal, from the head to the feet."
     },
     {
       "id": "w-sofa",
       "term": "sofa",
       "translation": "โซฟา",
+      "origin": "model",
+      "review": "approved",
       "definition": "A big soft seat for two or three people."
     },
     {
       "id": "w-floor",
       "term": "floor",
       "translation": "พื้น (ในห้อง)",
+      "origin": "model",
+      "review": "approved",
       "definition": "The flat part of a room under your feet."
     },
     {
       "id": "w-eye",
       "term": "eye",
       "translation": "ตา",
+      "origin": "model",
+      "review": "approved",
       "definition": "You see with it."
     },
     {
       "id": "w-face",
       "term": "face",
       "translation": "ใบหน้า",
+      "origin": "model",
+      "review": "approved",
       "definition": "The front of your head, with eyes, a nose, and a mouth."
     },
     {
       "id": "w-head",
       "term": "head",
       "translation": "ศีรษะ, หัว",
+      "origin": "model",
+      "review": "approved",
       "definition": "The part of the body above the neck."
     },
     {
       "id": "w-sorry",
       "term": "Sorry",
       "translation": "ขอโทษ",
+      "origin": "model",
+      "review": "approved",
       "definition": "You say it when you are sad about a bad thing you did."
     },
     {
       "id": "w-game",
       "term": "game",
       "translation": "เกม",
+      "origin": "model",
+      "review": "approved",
       "definition": "Something you play with other people."
     }
   ],
@@ -111,6 +141,8 @@
         "house."
       ],
       "translation": "มีอาอยู่ที่บ้านของลิลลี่",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -124,6 +156,8 @@
         "game."
       ],
       "translation": "พวกเธอเล่นเกมสัตว์",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -135,6 +169,8 @@
         "fun."
       ],
       "translation": "พวกเธอสนุกกัน",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -149,6 +185,8 @@
         "brown."
       ],
       "translation": "ตัวของเธอใหญ่และเป็นสีน้ำตาล",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -162,6 +200,8 @@
         "room."
       ],
       "translation": "ปิ๊ปเดินเข้ามาในห้อง",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -175,6 +215,8 @@
         "bear."
       ],
       "translation": "เขาเห็นหมีตัวใหญ่",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -188,6 +230,8 @@
         "sofa."
       ],
       "translation": "ปิ๊ปวิ่งไปหลังโซฟา",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -203,6 +247,8 @@
         "eyes."
       ],
       "translation": "เขามองมีอาด้วยตากลมโต",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -216,6 +262,8 @@
         "floor."
       ],
       "translation": "มีอานั่งลงบนพื้น",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -229,6 +277,8 @@
         "face."
       ],
       "translation": "ปิ๊ปมองหน้าของเธอ",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -242,6 +292,8 @@
         "her."
       ],
       "translation": "แล้วเขาก็เดินมาหาเธอ",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -254,6 +306,8 @@
         "now."
       ],
       "translation": "ตอนนี้ปิ๊ปมีความสุข",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     }
   ],
@@ -429,7 +483,14 @@
     }
   ],
   "source": {
-    "file": "content/primary/bank-3/b001.json"
+    "file": "content/primary/bank-3/b001.json",
+    "translationsGenerated": true,
+    "review": {
+      "approved": true,
+      "reviewer": "Daniel",
+      "date": "2026-12-16",
+      "recordPath": "docs/thai-review-record.md"
+    }
   },
   "audio": {
     "article": "article.mp3",

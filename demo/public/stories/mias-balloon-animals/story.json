@@ -9,15 +9,21 @@
   "paragraphs": [
     {
       "text": "Mia has a lot of balloons. \"Look, Lily!\" says Mia. \"I make animal balloons.\" Mia makes a red bear. Then she makes a black bat. \"Is it scary?\" asks Lily. \"No, it is funny,\" says Mia. Lily smiles.",
-      "translation": "เมียมีบอลลูนเยอะมาก \"ดูนี่สิ ลิลลี่!\" เมียพูด \"ฉันทำบอลลูนรูปสัตว์\" เมียทำหมีสีแดง แล้วเธอก็ทำค้างคาวสีดำ \"มันน่ากลัวไหม\" ลิลลี่ถาม \"ไม่หรอก มันตลกต่างหาก\" เมียพูด ลิลลี่ยิ้ม"
+      "translation": "เมียมีบอลลูนเยอะมาก \"ดูนี่สิ ลิลลี่!\" เมียพูด \"ฉันทำบอลลูนรูปสัตว์\" เมียทำหมีสีแดง แล้วเธอก็ทำค้างคาวสีดำ \"มันน่ากลัวไหม\" ลิลลี่ถาม \"ไม่หรอก มันตลกต่างหาก\" เมียพูด ลิลลี่ยิ้ม",
+      "origin": "model",
+      "review": "approved"
     },
     {
       "text": "Leo comes to the door. He has a green hat. It has two big eyes. \"I am an alien!\" says Leo. \"Hello, Mia! Hello, Lily!\" Leo wants a balloon. \"A bear, please,\" he says. Mia gives him the red bear. Leo holds it and says, \"Thank you!\"",
-      "translation": "ลีโอมาที่ประตู เขาใส่หมวกสีเขียว หมวกมีตาโตสองดวง \"ฉันเป็นมนุษย์ต่างดาว!\" ลีโอพูด \"สวัสดี เมีย! สวัสดี ลิลลี่!\" ลีโออยากได้บอลลูน \"ขอหมีหน่อยนะ\" เขาพูด เมียให้หมีสีแดงกับเขา ลีโอถือมันไว้และพูดว่า \"ขอบคุณ!\""
+      "translation": "ลีโอมาที่ประตู เขาใส่หมวกสีเขียว หมวกมีตาโตสองดวง \"ฉันเป็นมนุษย์ต่างดาว!\" ลีโอพูด \"สวัสดี เมีย! สวัสดี ลิลลี่!\" ลีโออยากได้บอลลูน \"ขอหมีหน่อยนะ\" เขาพูด เมียให้หมีสีแดงกับเขา ลีโอถือมันไว้และพูดว่า \"ขอบคุณ!\"",
+      "origin": "model",
+      "review": "approved"
     },
     {
       "text": "Pip runs into the room. \"Woof!\" Pip hits the bat balloon. The black bat is on the floor. \"Is Pip angry?\" asks Lily. \"No, he wants to play,\" says Mia. Mia makes a small dog balloon. Pip sits next to Leo. They are happy.",
-      "translation": "ปิ๊ปวิ่งเข้ามาในห้อง \"โฮ่ง!\" ปิ๊ปตีบอลลูนค้างคาว ค้างคาวสีดำอยู่บนพื้น \"ปิ๊ปโกรธหรือเปล่า\" ลิลลี่ถาม \"ไม่ใช่ เขาอยากเล่น\" เมียพูด เมียทำบอลลูนหมาตัวเล็ก ปิ๊ปนั่งอยู่ข้างลีโอ พวกเขามีความสุข"
+      "translation": "ปิ๊ปวิ่งเข้ามาในห้อง \"โฮ่ง!\" ปิ๊ปตีบอลลูนค้างคาว ค้างคาวสีดำอยู่บนพื้น \"ปิ๊ปโกรธหรือเปล่า\" ลิลลี่ถาม \"ไม่ใช่ เขาอยากเล่น\" เมียพูด เมียทำบอลลูนหมาตัวเล็ก ปิ๊ปนั่งอยู่ข้างลีโอ พวกเขามีความสุข",
+      "origin": "model",
+      "review": "approved"
     }
   ],
   "images": [
@@ -30,72 +36,96 @@
       "id": "w-animal",
       "term": "animal",
       "translation": "สัตว์",
+      "origin": "model",
+      "review": "approved",
       "definition": "A living thing like a dog, a cat, or a bear."
     },
     {
       "id": "w-bat",
       "term": "bat",
       "translation": "ค้างคาว",
+      "origin": "model",
+      "review": "approved",
       "definition": "A small black animal that flies at night."
     },
     {
       "id": "w-bear",
       "term": "bear",
       "translation": "หมี",
+      "origin": "model",
+      "review": "approved",
       "definition": "A big animal with brown fur."
     },
     {
       "id": "w-alien",
       "term": "alien",
       "translation": "มนุษย์ต่างดาว",
+      "origin": "model",
+      "review": "approved",
       "definition": "A funny person from another planet."
     },
     {
       "id": "w-balloon",
       "term": "balloon",
       "translation": "บอลลูน, ลูกโป่ง",
+      "origin": "model",
+      "review": "approved",
       "definition": "A toy that you fill with air."
     },
     {
       "id": "w-scary",
       "term": "scary",
       "translation": "น่ากลัว",
+      "origin": "model",
+      "review": "approved",
       "definition": "Not nice. It makes you afraid."
     },
     {
       "id": "w-funny",
       "term": "funny",
       "translation": "ตลก, น่าขัน",
+      "origin": "model",
+      "review": "approved",
       "definition": "Not sad. It makes you smile."
     },
     {
       "id": "w-hold",
       "term": "hold",
       "translation": "ถือ, จับ",
+      "origin": "model",
+      "review": "approved",
       "definition": "To have something in your hands."
     },
     {
       "id": "w-hit",
       "term": "hit",
       "translation": "ตี",
+      "origin": "model",
+      "review": "approved",
       "definition": "To touch something fast with your hand."
     },
     {
       "id": "w-floor",
       "term": "floor",
       "translation": "พื้น",
+      "origin": "model",
+      "review": "approved",
       "definition": "The part of a room under your feet."
     },
     {
       "id": "w-small",
       "term": "small",
       "translation": "เล็ก",
+      "origin": "model",
+      "review": "approved",
       "definition": "Not big."
     },
     {
       "id": "w-smile",
       "term": "smile",
       "translation": "ยิ้ม",
+      "origin": "model",
+      "review": "approved",
       "definition": "To look happy with your mouth."
     }
   ],
@@ -112,6 +142,8 @@
         "balloons."
       ],
       "translation": "เมียมีบอลลูนเยอะมาก",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -126,6 +158,8 @@
         "bat."
       ],
       "translation": "แล้วเธอก็ทำค้างคาวสีดำ",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -139,6 +173,8 @@
         "door."
       ],
       "translation": "ลีโอมาที่ประตู",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -152,6 +188,8 @@
         "hat."
       ],
       "translation": "เขาใส่หมวกสีเขียว",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -165,6 +203,8 @@
         "eyes."
       ],
       "translation": "หมวกมีตาโตสองดวง",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -179,6 +219,8 @@
         "bear."
       ],
       "translation": "เมียให้หมีสีแดงกับเขา",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -192,6 +234,8 @@
         "room."
       ],
       "translation": "ปิ๊ปวิ่งเข้ามาในห้อง",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -207,6 +251,8 @@
         "floor."
       ],
       "translation": "ค้างคาวสีดำอยู่บนพื้น",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -221,6 +267,8 @@
         "balloon."
       ],
       "translation": "เมียทำบอลลูนหมาตัวเล็ก",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -234,6 +282,8 @@
         "Leo."
       ],
       "translation": "ปิ๊ปนั่งอยู่ข้างลีโอ",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -245,6 +295,8 @@
         "happy."
       ],
       "translation": "พวกเขามีความสุข",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     }
   ],
@@ -421,7 +473,14 @@
     }
   ],
   "source": {
-    "file": "content/primary/bank-2/b001.json"
+    "file": "content/primary/bank-2/b001.json",
+    "translationsGenerated": true,
+    "review": {
+      "approved": true,
+      "reviewer": "Daniel",
+      "date": "2026-12-16",
+      "recordPath": "docs/thai-review-record.md"
+    }
   },
   "audio": {
     "article": "article.mp3",

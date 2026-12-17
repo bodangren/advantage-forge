@@ -9,15 +9,21 @@
   "paragraphs": [
     {
       "text": "Lily has a big toy box. It is in her bedroom. \"Mia, look!\" says Lily. \"How many animals?\" asks Mia. Lily counts. \"One bear.\" \"Two bats.\" \"Three frogs.\"",
-      "translation": "ลิลลี่มีกล่องของเล่นใบใหญ่ กล่องอยู่ในห้องนอนของเธอ \"มีอา ดูนี่!\" ลิลลี่พูด \"มีสัตว์กี่ตัว\" มีอาถาม ลิลลี่นับ \"หมีหนึ่งตัว\" \"ค้างคาวสองตัว\" \"กบสามตัว\""
+      "translation": "ลิลลี่มีกล่องของเล่นใบใหญ่ กล่องอยู่ในห้องนอนของเธอ \"มีอา ดูนี่!\" ลิลลี่พูด \"มีสัตว์กี่ตัว\" มีอาถาม ลิลลี่นับ \"หมีหนึ่งตัว\" \"ค้างคาวสองตัว\" \"กบสามตัว\"",
+      "origin": "model",
+      "review": "approved"
     },
     {
       "text": "\"Four ducks.\" Mia claps. \"Ten animals!\" says Mia. Lily looks in the box again. She sees an alien. It is green. \"Is it a toy?\" asks Mia. \"Yes, it is,\" says Lily.",
-      "translation": "\"เป็ดสี่ตัว\" มีอาตบมือ \"สัตว์สิบตัว!\" มีอาพูด ลิลลี่มองในกล่องอีกครั้ง เธอเห็นเอเลี่ยน มันเป็นสีเขียว \"นั่นเป็นของเล่นหรือเปล่า\" มีอาถาม \"ใช่ เป็นของเล่น\" ลิลลี่ตอบ"
+      "translation": "\"เป็ดสี่ตัว\" มีอาตบมือ \"สัตว์สิบตัว!\" มีอาพูด ลิลลี่มองในกล่องอีกครั้ง เธอเห็นเอเลี่ยน มันเป็นสีเขียว \"นั่นเป็นของเล่นหรือเปล่า\" มีอาถาม \"ใช่ เป็นของเล่น\" ลิลลี่ตอบ",
+      "origin": "model",
+      "review": "approved"
     },
     {
       "text": "Then Lily sees balloons. \"How many balloons?\" asks Lily. \"Five red balloons and one blue balloon.\" \"Six balloons!\" says Lily. Lily and Mia are happy. \"I like my toys,\" says Lily.",
-      "translation": "แล้วลิลลี่ก็เห็นลูกโป่ง \"มีลูกโป่งกี่ลูก\" ลิลลี่ถาม \"ลูกโป่งสีแดงห้าลูกกับสีน้ำเงินหนึ่งลูก\" \"ลูกโป่งหกลูก!\" ลิลลี่พูด ลิลลี่กับมีอามีความสุข \"ฉันชอบของเล่นของฉัน\" ลิลลี่พูด"
+      "translation": "แล้วลิลลี่ก็เห็นลูกโป่ง \"มีลูกโป่งกี่ลูก\" ลิลลี่ถาม \"ลูกโป่งสีแดงห้าลูกกับสีน้ำเงินหนึ่งลูก\" \"ลูกโป่งหกลูก!\" ลิลลี่พูด ลิลลี่กับมีอามีความสุข \"ฉันชอบของเล่นของฉัน\" ลิลลี่พูด",
+      "origin": "model",
+      "review": "approved"
     }
   ],
   "images": [
@@ -30,72 +36,96 @@
       "id": "w-toy",
       "term": "toy",
       "translation": "ของเล่น",
+      "origin": "model",
+      "review": "approved",
       "definition": "A thing that you play with."
     },
     {
       "id": "w-box",
       "term": "box",
       "translation": "กล่อง",
+      "origin": "model",
+      "review": "approved",
       "definition": "A thing with a lid. You put things in it."
     },
     {
       "id": "w-bedroom",
       "term": "bedroom",
       "translation": "ห้องนอน",
+      "origin": "model",
+      "review": "approved",
       "definition": "The room where you sleep."
     },
     {
       "id": "w-count",
       "term": "count",
       "translation": "นับ",
+      "origin": "model",
+      "review": "approved",
       "definition": "To say numbers: one, two, three."
     },
     {
       "id": "w-many",
       "term": "many",
       "translation": "มาก, หลาย",
+      "origin": "model",
+      "review": "approved",
       "definition": "A lot of."
     },
     {
       "id": "w-animal",
       "term": "animal",
       "translation": "สัตว์",
+      "origin": "model",
+      "review": "approved",
       "definition": "A dog, a cat, or a bird is an animal."
     },
     {
       "id": "w-bear",
       "term": "bear",
       "translation": "หมี",
+      "origin": "model",
+      "review": "approved",
       "definition": "A big brown animal with thick hair."
     },
     {
       "id": "w-bat",
       "term": "bat",
       "translation": "ค้างคาว",
+      "origin": "model",
+      "review": "approved",
       "definition": "A small animal that flies at night."
     },
     {
       "id": "w-frog",
       "term": "frog",
       "translation": "กบ",
+      "origin": "model",
+      "review": "approved",
       "definition": "A small green animal that jumps."
     },
     {
       "id": "w-alien",
       "term": "alien",
       "translation": "มนุษย์ต่างดาว, เอเลี่ยน",
+      "origin": "model",
+      "review": "approved",
       "definition": "A person from another planet in a story."
     },
     {
       "id": "w-balloon",
       "term": "balloon",
       "translation": "ลูกโป่ง",
+      "origin": "model",
+      "review": "approved",
       "definition": "A round toy with air in it."
     },
     {
       "id": "w-clap",
       "term": "clap",
       "translation": "ตบมือ",
+      "origin": "model",
+      "review": "approved",
       "definition": "To hit your hands together."
     }
   ],
@@ -112,6 +142,8 @@
         "box."
       ],
       "translation": "ลิลลี่มีกล่องของเล่นใบใหญ่",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -125,6 +157,8 @@
         "bedroom."
       ],
       "translation": "กล่องอยู่ในห้องนอนของเธอ",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 0
     },
     {
@@ -139,6 +173,8 @@
         "again."
       ],
       "translation": "ลิลลี่มองในกล่องอีกครั้ง",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -151,6 +187,8 @@
         "alien."
       ],
       "translation": "เธอเห็นเอเลี่ยน",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -162,6 +200,8 @@
         "green."
       ],
       "translation": "มันเป็นสีเขียว",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 1
     },
     {
@@ -174,6 +214,8 @@
         "balloons."
       ],
       "translation": "แล้วลิลลี่ก็เห็นลูกโป่ง",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     },
     {
@@ -187,6 +229,8 @@
         "happy."
       ],
       "translation": "ลิลลี่กับมีอามีความสุข",
+      "origin": "model",
+      "review": "unreviewed",
       "paragraph": 2
     }
   ],
@@ -362,7 +406,14 @@
     }
   ],
   "source": {
-    "file": "content/primary/bank-1/b001.json"
+    "file": "content/primary/bank-1/b001.json",
+    "translationsGenerated": true,
+    "review": {
+      "approved": true,
+      "reviewer": "Daniel",
+      "date": "2026-12-16",
+      "recordPath": "docs/thai-review-record.md"
+    }
   },
   "audio": {
     "article": "article.mp3",
