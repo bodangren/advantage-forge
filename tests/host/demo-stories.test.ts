@@ -43,7 +43,7 @@ describe('the published demo stories (one extra article per level)', () => {
 });
 
 // ---------------------------------------------------------------- G5b: the demo pack migration
-// Rows DM1 to DM8 of measure/tracks/game_thai_localization_20260928/test-strategy.md section 6.
+// Rows DM1 to DM9 of measure/tracks/game_thai_localization_20260928/test-strategy.md section 6.
 // The rows read the four demo packs, the demo index, and the review record from disk. They hold no
 // Thai character (H6): the hash helper reads the Thai text from the packs and the test never types
 // it. The rows write nothing and run no importer (H7).
@@ -122,16 +122,18 @@ describe('the demo packs carry the review state (G5b)', () => {
         expect(word.origin, `${id} word origin`).toBe('model');
         expect(word.review, `${id} word review`).toBe('approved');
       }
-      const approved = [...pack.paragraphs, ...pack.vocabulary, ...pack.sentences].filter(
+      // The record counts glosses: the paragraph and vocabulary entries. The sentence approvals
+      // are checked separately in DM3 and DM9.
+      const approved = [...pack.paragraphs, ...pack.vocabulary].filter(
         (entry) => entry.review === 'approved',
       ).length;
       const recorded = glossCountOf(id);
       expect(recorded, `${id} recorded gloss count`).toBeGreaterThan(0);
-      expect(approved, `${id} approved entries`).toBe(recorded);
+      expect(approved, `${id} approved gloss entries`).toBe(recorded);
     }
   });
 
-  it('DM3 sentence translations are model origin and unreviewed', () => {
+  it('DM3 sentence translations are model origin and approved', () => {
     let translatedSentences = 0;
     for (const id of DEMO_IDS) {
       const pack = demoStory(id);
@@ -140,7 +142,7 @@ describe('the demo packs carry the review state (G5b)', () => {
       expect(translated.length, `${id} sentences with a translation`).toBeGreaterThan(0);
       for (const sentence of translated) {
         expect(sentence.origin, `${id} sentence origin`).toBe('model');
-        expect(sentence.review, `${id} sentence review`).toBe('unreviewed');
+        expect(sentence.review, `${id} sentence review`).toBe('approved');
       }
       for (const sentence of untranslated) {
         expect(sentence.review, `${id} untranslated sentence review`).not.toBe('approved');
@@ -151,30 +153,33 @@ describe('the demo packs carry the review state (G5b)', () => {
     expect(translatedSentences, 'the translated sentences of the four packs').toBeGreaterThan(0);
   });
 
-  it('DM4 the demo index rows match the packs and each pack reads partial', () => {
+  it('DM4 the demo index rows match the packs and each pack reads reviewed true', () => {
     expect(index.map((row) => row.id), 'the demo index order').toEqual([...DEMO_IDS]);
     expect(index.map((row) => row.level), 'the demo index levels').toEqual(['Pre-A1', 'A0', 'A0+', 'A1']);
     for (const row of index) {
       expect(derivedRow(demoStory(row.id)), `${row.id} index row`).toEqual(row);
+      expect(row.reviewed, `${row.id} index row reviewed`).toBe(true);
     }
   });
 
-  it('DM5 each demo row reads false because the sentences stay unreviewed', () => {
+  it('DM5 each demo row reads true because the sentences are approved', () => {
     for (const id of DEMO_IDS) {
       const row = index.find((candidate) => candidate.id === id);
       expect(row, `${id} index row`).toBeDefined();
-      expect(row!.reviewed, `${id} index row reviewed`).toBe(false);
+      expect(row!.reviewed, `${id} index row reviewed`).toBe(true);
       const pack = demoStory(id);
-      expect(derivedRow(pack).reviewed, `${id} derived reviewed`).toBe(false);
+      expect(derivedRow(pack).reviewed, `${id} derived reviewed`).toBe(true);
+      // The true result comes from the sentence approvals: a clone with every translated sentence
+      // marked unreviewed reads false.
       const clone = JSON.parse(JSON.stringify(pack)) as RawStory;
-      let approvedSentences = 0;
+      let resetSentences = 0;
       for (const sentence of clone.sentences) {
         if (!hasTranslation(sentence)) continue;
-        sentence.review = 'approved';
-        approvedSentences += 1;
+        sentence.review = 'unreviewed';
+        resetSentences += 1;
       }
-      expect(approvedSentences, `${id} sentences with a translation`).toBeGreaterThan(0);
-      expect(derivedRow(clone).reviewed, `${id} clone with approved sentences`).toBe(true);
+      expect(resetSentences, `${id} sentences with a translation`).toBeGreaterThan(0);
+      expect(derivedRow(clone).reviewed, `${id} clone with unreviewed sentences`).toBe(false);
     }
   });
 
@@ -230,5 +235,23 @@ describe('the demo packs carry the review state (G5b)', () => {
       expect(recordText.includes(`\`${id}\``), `the record names ${id}`).toBe(true);
       expect(glossCountOf(id), `${id} recorded gloss count`).toBeGreaterThan(0);
     }
+  });
+
+  it('DM9 the review record holds the sentence review answer', () => {
+    expect(existsSync(RECORD_FILE), 'the approval record exists').toBe(true);
+    let sentenceCount = 0;
+    for (const id of DEMO_IDS) {
+      const translated = demoStory(id).sentences.filter(hasTranslation);
+      expect(translated.length, `${id} sentences with a translation`).toBeGreaterThan(0);
+      sentenceCount += translated.length;
+    }
+    expect(sentenceCount, 'the translated sentences of the four packs').toBeGreaterThan(0);
+    expect(recordText.includes('Z28zcy1Xa3czS1QtaFhUZw'), 'the record names the Google Task id').toBe(true);
+    expect(recordText.includes('S3V6c2NRd1VMLVliUWU1aw'), 'the record names the reply subtask id').toBe(true);
+    expect(recordText.includes('2026-12-17'), 'the record names the answer date').toBe(true);
+    expect(
+      recordText.includes(`${sentenceCount} sentences approved, no correction`),
+      'the record states that Daniel approved the sentences with no correction',
+    ).toBe(true);
   });
 });

@@ -60,10 +60,10 @@ const hasTranslation = (sentence: StorySentence): boolean =>
   typeof sentence.translation === 'string' && sentence.translation.trim() !== '';
 
 /** The rows the strategy expects: translated sentences whose review marker is `unreviewed`. */
-const expectedDemoEntries = (): ListRow[] => {
+const expectedDemoEntries = (dir: string = DEMO_DIR): ListRow[] => {
   const out: ListRow[] = [];
   for (const id of DEMO_IDS) {
-    const pack = readPack(DEMO_DIR, id);
+    const pack = readPack(dir, id);
     for (const sentence of pack.sentences) {
       if (!hasTranslation(sentence) || sentence.review !== 'unreviewed') continue;
       out.push({
@@ -75,6 +75,29 @@ const expectedDemoEntries = (): ListRow[] => {
     }
   }
   return out;
+};
+
+/**
+ * A temporary copy of the real demo packs with every translated sentence review reset to
+ * `unreviewed`. The committed list `docs/thai-sentence-review-list.md` is the record of Daniel's
+ * review, so the rows that compare the script output with that record run on this copy. The copy
+ * is edited by JSON only and holds no Thai literal (H6).
+ */
+const resetCopy = (name: string): string => {
+  const dir = join(tempDir, name);
+  cpSync(DEMO_DIR, dir, { recursive: true });
+  for (const id of DEMO_IDS) {
+    const pack = readPack(dir, id);
+    let reset = 0;
+    for (const sentence of pack.sentences) {
+      if (!hasTranslation(sentence)) continue;
+      sentence.review = 'unreviewed';
+      reset += 1;
+    }
+    expect(reset, `${id} sentences reset to unreviewed`).toBeGreaterThan(0);
+    writeFileSync(join(dir, id, 'story.json'), JSON.stringify(pack, null, 2));
+  }
+  return dir;
 };
 
 const listFiles = (dir: string): string[] => {
@@ -137,7 +160,7 @@ const parseList = (markdown: string): ListRow[] => {
     .split('\n')
     .map((line) => line.trim())
     .filter((line) => line.startsWith('|') && line.endsWith('|'));
-  expect(lines.length, 'the list holds a table with a header, a separator, and rows').toBeGreaterThanOrEqual(3);
+  expect(lines.length, 'the list holds a table with a header and a separator').toBeGreaterThanOrEqual(2);
 
   const cellsOf = (line: string): string[] => {
     const cells = splitRawCells(line);
@@ -225,10 +248,11 @@ const gitStatus = (): string => {
 
 describe('the sentence review list for Daniel (G5c)', () => {
   it('RL1 the list holds every unreviewed sentence of the four demo packs', () => {
+    const packsDir = resetCopy('rl1-packs');
     const outPath = join(tempDir, 'rl1.md');
-    const { rows } = runList(outPath);
-    const expected = expectedDemoEntries();
-    expect(expected.length, 'the demo packs hold unreviewed sentence translations').toBeGreaterThan(0);
+    const { rows } = runList(outPath, packsDir);
+    const expected = expectedDemoEntries(packsDir);
+    expect(expected.length, 'the reset packs hold unreviewed sentence translations').toBeGreaterThan(0);
     for (const id of DEMO_IDS) {
       expect(
         expected.filter((entry) => entry.pack === id).length,
@@ -248,9 +272,10 @@ describe('the sentence review list for Daniel (G5c)', () => {
   });
 
   it('RL2 each list entry copies the Thai text unchanged', () => {
-    const { rows } = runList(join(tempDir, 'rl2-real.md'));
-    expect(rows.length, 'the real list has rows').toBeGreaterThan(0);
-    const expected = new Map(expectedDemoEntries().map((entry) => [`${entry.pack}\u0000${entry.sentence}`, entry]));
+    const realCopy = resetCopy('rl2-real-packs');
+    const { rows } = runList(join(tempDir, 'rl2-real.md'), realCopy);
+    expect(rows.length, 'the reset list has rows').toBeGreaterThan(0);
+    const expected = new Map(expectedDemoEntries(realCopy).map((entry) => [`${entry.pack}\u0000${entry.sentence}`, entry]));
     for (const row of rows) {
       const key = `${row.pack}\u0000${row.sentence}`;
       const source = expected.get(key);
@@ -263,7 +288,7 @@ describe('the sentence review list for Daniel (G5c)', () => {
 
     // A synthetic pack: a pipe in the text round-trips through the escape, and whitespace is copied
     // exactly (a script that trims, normalizes, or re-encodes the text fails here).
-    const packsDir = join(tempDir, 'rl2-packs');
+    const packsDir = join(tempDir, 'rl2-synthetic-packs');
     const sentences: StorySentence[] = [
       { id: 's-pipe', text: 'left | right', translation: 'pipe | translation', origin: 'model', review: 'unreviewed' },
       {
@@ -325,15 +350,37 @@ describe('the sentence review list for Daniel (G5c)', () => {
     const expectedListed = ['s-unreviewed', 's-model-default'];
     expect(new Set(listed), 'the list holds exactly the expected synthetic sentences').toEqual(new Set(expectedListed));
     expect(listed.length, 'the synthetic list holds no duplicate row').toBe(expectedListed.length);
+
+    // Real packs: every translated sentence now reads approved (control), and the script run on
+    // the real packs lists none of them.
+    const approvedKeys: string[] = [];
+    for (const id of DEMO_IDS) {
+      const pack = readPack(DEMO_DIR, id);
+      let approvedHere = 0;
+      for (const sentence of pack.sentences) {
+        if (!hasTranslation(sentence) || sentence.review !== 'approved') continue;
+        approvedKeys.push(`${id}\u0000${String(sentence.id ?? '')}`);
+        approvedHere += 1;
+      }
+      expect(approvedHere, `${id} approved translated sentences`).toBeGreaterThan(0);
+    }
+    expect(approvedKeys.length, 'the real packs hold approved sentence translations').toBeGreaterThan(0);
+    const real = runList(join(tempDir, 'rl3-real.md'));
+    const realKeys = new Set(real.rows.map((row) => `${row.pack}\u0000${row.sentence}`));
+    expect(approvedKeys.filter((key) => realKeys.has(key)), 'no approved real sentence is listed').toEqual([]);
   });
 
   it('RL4 the committed sentence review list equals the script output', () => {
-    const { markdown, rows } = runList(join(tempDir, 'rl4.md'));
+    const packsDir = resetCopy('rl4-packs');
+    const { markdown, rows } = runList(join(tempDir, 'rl4.md'), packsDir);
     expect(rows.length, 'the script output has rows').toBeGreaterThan(0);
     expect(existsSync(DOCS_LIST), 'the committed list exists: docs/thai-sentence-review-list.md').toBe(true);
     const committed = readFileSync(DOCS_LIST, 'utf8');
     expect(committed.trim().length, 'the committed list is not empty').toBeGreaterThan(0);
-    expect(committed, 'the committed list equals the script output for the real packs').toBe(markdown);
+    expect(
+      committed,
+      'the committed list equals the script output for the packs with the sentence reviews reset',
+    ).toBe(markdown);
   });
 
   it('RL5 the script holds no Thai character and the list copies only demo pack Thai', () => {
@@ -341,7 +388,8 @@ describe('the sentence review list for Daniel (G5c)', () => {
     const scriptSource = readFileSync(SCRIPT, 'utf8');
     expect(THAI.test(scriptSource), 'the script file holds no Thai character').toBe(false);
 
-    const { markdown, rows } = runList(join(tempDir, 'rl5.md'));
+    const packsDir = resetCopy('rl5-packs');
+    const { markdown, rows } = runList(join(tempDir, 'rl5.md'), packsDir);
     expect(rows.length, 'the script output has rows').toBeGreaterThan(0);
     const demoThaiStrings = new Set<string>();
     for (const id of DEMO_IDS) {
@@ -387,5 +435,25 @@ describe('the sentence review list for Daniel (G5c)', () => {
     expect(treeHash(copyDir), 'every copied file is byte-equal after the script run').toBe(copyBefore);
     expect(treeHash(DEMO_DIR), 'the real demo stories tree is unchanged').toBe(realTreeBefore);
     expect(gitStatus(), 'git status is unchanged after the script runs').toBe(statusBefore);
+  });
+
+  it('RL7 the real packs list no entry and every translated sentence reads approved', () => {
+    const { rows, count } = runList(join(tempDir, 'rl7-real.md'));
+    expect(count, 'the real packs entries count').toBe(0);
+    expect(rows, 'the real packs list rows').toEqual([]);
+    let translated = 0;
+    for (const id of DEMO_IDS) {
+      const pack = readPack(DEMO_DIR, id);
+      const sentences = pack.sentences.filter(hasTranslation);
+      expect(sentences.length, `${id} translated sentences`).toBeGreaterThan(0);
+      for (const sentence of sentences) {
+        expect(sentence.review, `${id}/${String(sentence.id ?? '')} sentence review`).toBe('approved');
+      }
+      translated += sentences.length;
+    }
+    expect(translated, 'the translated sentences of the four packs').toBeGreaterThan(0);
+    expect(existsSync(DOCS_LIST), 'the committed list exists: docs/thai-sentence-review-list.md').toBe(true);
+    const committedRows = parseList(readFileSync(DOCS_LIST, 'utf8'));
+    expect(committedRows.length, 'the committed list records every approved sentence').toBe(translated);
   });
 });

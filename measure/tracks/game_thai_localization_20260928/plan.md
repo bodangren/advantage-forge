@@ -182,11 +182,38 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - The full suite was not run. The orchestrator runs it at the phase gate (CO1).
     - Mutations MU20 to MU22 were not run here. The adversarial role runs them.
 
-- [b] Task: Record Daniel's sentence review. deferred:thai Task Z28zcy1Xa3czS1QtaFhUZw (Google Task "Thai check: 39 sentences in the 4 Forge demo stories"; list docs/thai-sentence-review-list.md; Drive list https://docs.google.com/document/d/1bPpsaHnvSvPbrTO9AAc6Oaq1lqxSXeBo6mn2gss8jrU/edit; the PM delivers Daniel's answer).
-  - Files: the four demo `story.json` files; `demo/public/stories/index.json`; `docs/thai-review-record.md`.
-  - Green: set `review: 'approved'` on each reviewed sentence. Apply a correction only when Daniel gives one.
-    Regenerate the index. The four rows then read `reviewed: true`.
-  - Result: waiting for the gate.
+- [~] Task: Record Daniel's sentence review. Task Z28zcy1Xa3czS1QtaFhUZw (Google Task "Thai check: 39 sentences in the 4 Forge demo stories"; list docs/thai-sentence-review-list.md; Drive list https://docs.google.com/document/d/1bPpsaHnvSvPbrTO9AAc6Oaq1lqxSXeBo6mn2gss8jrU/edit; the PM delivers Daniel's answer).
+  - Gate released (PM fact, 2026-12-17 16:06 ICT): Daniel answered "Ok" on Google Task Z28zcy1Xa3czS1QtaFhUZw, reply subtask S3V6c2NRd1VMLVliUWU1aw. Daniel approved all 39 sentences of docs/thai-sentence-review-list.md as they stand, with no correction. The gate answer is Daniel's.
+  - Files: the four demo `story.json` files; `demo/public/stories/index.json`; `docs/thai-review-record.md`; `tests/host/demo-stories.test.ts`; `tests/apk3d/thai-sentence-review-list.test.ts`.
+  - Green: set `review: 'approved'` on every translated sentence of the four demo packs (origin stays `model`). Keep `source.review` as it is. Regenerate the demo index so the four rows read `reviewed: true`. Record Daniel's answer in `docs/thai-review-record.md`: Task id, subtask id, date 2026-12-17, "39 sentences approved, no correction". Change no Thai text and keep `docs/thai-sentence-review-list.md` unchanged as the record of the approved list.
+  - Red evidence (run 11821): `tests/host/demo-stories.test.ts` and
+    `tests/apk3d/thai-sentence-review-list.test.ts` exit 1 with `Test Files 2 failed (2)` and
+    `Tests 6 failed | 23 passed (29)`. Failing rows: DM3 (sentence review `unreviewed`, expected
+    `approved`), DM4 (index row `reviewed` false, expected true), DM5 (index row `reviewed` false,
+    expected true), DM9 (the record holds no sentence review answer), RL3 (the real packs hold 0
+    approved sentences, expected more than 0), RL7 (the real packs list 39 entries, expected 0).
+    Each fails on its own assertion. Guard rows DM1, DM2, DM6, DM7, DM8, RL1, RL2, RL4, RL5, and
+    RL6 pass. DM2 now counts the approved paragraph and vocabulary entries against the
+    "Glosses" cell; DM3 and DM9 check the sentence approvals. DM3, DM4, DM5, and DM9 were
+    retargeted from the partial state to the approved state. RL1, RL2, RL4, and RL5 now run the
+    script on a temporary copy of the demo packs with every translated sentence review reset to
+    `unreviewed` by JSON edit, so the unchanged committed list `docs/thai-sentence-review-list.md`
+    stays the record of Daniel's list. RL3 keeps its synthetic filter rows and adds a real-pack
+    control: the real packs hold approved sentences and the list omits them. RL7 is new: the real
+    packs list 0 entries and every translated sentence reads `reviewed: approved`; the committed
+    list row count equals the translated sentence count. `tests/apk3d/thai-hash.ts` is unchanged:
+    `projectionHash` drops `origin`, `review`, `source.review`, and `translationsGenerated`, so
+    the baseline table stays valid and DM6 passes (the Thai hash is unchanged). The type-check
+    compare (CO2 form): command
+    `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"`;
+    exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); the `comm -13`
+    key-file diff against `strategy-tsc-baseline-078f60c.txt` is empty; no error names a Thai
+    path, `demo-stories`, or `sentence-review`. Raw outputs:
+    `measure/runs/game_thai_localization_20260928/red-g5t4-2f2bc33-vitest.log` and
+    `red-g5t4-2f2bc33-tsc.log`. H6 met: the two test files hold no Thai character. H7 met: the
+    rows write only in the temporary folder and no row runs an importer main. The gate answer is
+    Daniel's.
+  - Result: pending.
 
 ### G2: Set origins in the workbook importer
 

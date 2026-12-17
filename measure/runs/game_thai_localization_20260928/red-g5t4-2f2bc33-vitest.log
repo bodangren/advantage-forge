@@ -1,0 +1,126 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts (7 tests | 2 failed) 388ms
+   ❯ the sentence review list for Daniel (G5c) (7)
+     × RL3 the list holds no approved sentence 32ms
+     × RL7 the real packs list no entry and every translated sentence reads approved 31ms
+ ❯ tests/host/demo-stories.test.ts (22 tests | 4 failed) 29ms
+   ❯ the demo packs carry the review state (G5b) (9)
+     × DM3 sentence translations are model origin and approved 5ms
+     × DM4 the demo index rows match the packs and each pack reads reviewed true 2ms
+     × DM5 each demo row reads true because the sentences are approved 0ms
+     × DM9 the review record holds the sentence review answer 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/apk3d/thai-sentence-review-list.test.ts > the sentence review list for Daniel (G5c) > RL3 the list holds no approved sentence
+AssertionError: lilys-toy-box approved translated sentences: expected 0 to be greater than 0
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts:365:67
+    363|         approvedHere += 1;
+    364|       }
+    365|       expect(approvedHere, `${id} approved translated sentences`).toBe…
+       |                                                                   ^
+    366|     }
+    367|     expect(approvedKeys.length, 'the real packs hold approved sentence…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/apk3d/thai-sentence-review-list.test.ts > the sentence review list for Daniel (G5c) > RL7 the real packs list no entry and every translated sentence reads approved
+AssertionError: the real packs entries count: expected 39 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 39
+
+ ❯ tests/apk3d/thai-sentence-review-list.test.ts:442:51
+    440|   it('RL7 the real packs list no entry and every translated sentence r…
+    441|     const { rows, count } = runList(join(tempDir, 'rl7-real.md'));
+    442|     expect(count, 'the real packs entries count').toBe(0);
+       |                                                   ^
+    443|     expect(rows, 'the real packs list rows').toEqual([]);
+    444|     let translated = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/host/demo-stories.test.ts > the demo packs carry the review state (G5b) > DM3 sentence translations are model origin and approved
+AssertionError: lilys-toy-box sentence review: expected 'unreviewed' to be 'approved' // Object.is equality
+
+Expected: "approved"
+Received: "unreviewed"
+
+ ❯ tests/host/demo-stories.test.ts:145:58
+    143|       for (const sentence of translated) {
+    144|         expect(sentence.origin, `${id} sentence origin`).toBe('model');
+    145|         expect(sentence.review, `${id} sentence review`).toBe('approve…
+       |                                                          ^
+    146|       }
+    147|       for (const sentence of untranslated) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/host/demo-stories.test.ts > the demo packs carry the review state (G5b) > DM4 the demo index rows match the packs and each pack reads reviewed true
+AssertionError: lilys-toy-box index row reviewed: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/host/demo-stories.test.ts:161:60
+    159|     for (const row of index) {
+    160|       expect(derivedRow(demoStory(row.id)), `${row.id} index row`).toE…
+    161|       expect(row.reviewed, `${row.id} index row reviewed`).toBe(true);
+       |                                                            ^
+    162|     }
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/host/demo-stories.test.ts > the demo packs carry the review state (G5b) > DM5 each demo row reads true because the sentences are approved
+AssertionError: lilys-toy-box index row reviewed: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/host/demo-stories.test.ts:169:57
+    167|       const row = index.find((candidate) => candidate.id === id);
+    168|       expect(row, `${id} index row`).toBeDefined();
+    169|       expect(row!.reviewed, `${id} index row reviewed`).toBe(true);
+       |                                                         ^
+    170|       const pack = demoStory(id);
+    171|       expect(derivedRow(pack).reviewed, `${id} derived reviewed`).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/host/demo-stories.test.ts > the demo packs carry the review state (G5b) > DM9 the review record holds the sentence review answer
+AssertionError: the record names the Google Task id: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/host/demo-stories.test.ts:249:98
+    247|     }
+    248|     expect(sentenceCount, 'the translated sentences of the four packs'…
+    249|     expect(recordText.includes('Z28zcy1Xa3czS1QtaFhUZw'), 'the record …
+       |                                                                                                  ^
+    250|     expect(recordText.includes('S3V6c2NRd1VMLVliUWU1aw'), 'the record …
+    251|     expect(recordText.includes('2026-12-17'), 'the record names the an…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 23 passed (29)
+   Start at  16:18:41
+   Duration  874ms (tests 61%, import 21%, transform 17%, worker 1%)
+
