@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2
+task: Task 1 (rework round 1 of gate G2: packs/riven-lands/assets/parts/humanoid-kind.ts and packs/riven-lands/assets/avatar-base.ts)
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 99eaaf3f8ad49a12bd135082fd5e318492fe7730
+red_commit: 5608fbe0dd80f3c784f7e4ce04d79106112855a3
+builder_route: deepseek/deepseek-flash#high
+builder_family: deepseek
+run_id: 11822
+commits: e2365f06db254a052daf05fd3e153919be858d26 (implementation rework, two source files only); plan-evidence commit "docs(measure): record the Phase 2 Task 1 Green rework round 1 evidence (track_id: riven_base_character_20261009)" (its SHA is the HEAD commit that holds this log; a commit cannot hold its own SHA)
+tests_run:
+  - Gate command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1" > measure/runs/riven_base_character_20261009/green-rework1-117567e.log 2>&1
+  - Result: vitest_exit=0, Test Files  4 passed (4), Tests  228 passed (228) (green-rework1-117567e.log).
+  - Rows: tests/riven-skeleton.test.ts passes 40 real rows and 13 fixture rows (row V2 blush at x 0.135 m passes with the new cheek). tests/riven-proportions.test.ts passes 13 real rows and 16 fixture rows. tests/riven-fit-table.test.ts and tests/riven-fit-table.adversarial.test.ts stay green.
+  - The committed Red files were not edited. The Red change lies inside phase_base_sha..HEAD (commit 5608fbe0). git diff 5608fbe0dd80f3c784f7e4ce04d79106112855a3 HEAD -- tests/riven-skeleton.test.ts tests/riven-proportions.test.ts is empty.
+  - tsc after: tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 (tsc-after-green-rework1-117567e.log). comm -13 against tsc-before-ee4f266.log prints nothing; grep of packs/riven-lands prints nothing.
+  - Render: ./forge render avatar-base --pack riven-lands --fast exits 0, 25,133 triangles, 0.494 x 1.612 x 0.329 m, built in 2543 ms (not the Task 2 median). It prints no warning: line. Outputs: out/riven-lands/avatar-base/render.png and out/riven-lands/avatar-base/avatar-base.glb. Four render iterations were made (stop rule 4).
+  - node measure/tools/generate.mjs --check exits 0 (Measure facts are current (4 files)).
+  - ./measure/doctor.sh exits 0.
+  - Full suite not run (the orchestrator runs it at the phase gate; B0 stays the Phase 1 closeout result).
+files:
+  - packs/riven-lands/assets/parts/humanoid-kind.ts (implementation rework, e2365f06db254a052daf05fd3e153919be858d26)
+  - packs/riven-lands/assets/avatar-base.ts (implementation rework, e2365f06db254a052daf05fd3e153919be858d26)
+  - measure/tracks/riven_base_character_20261009/plan.md (plan evidence block appended; task stays [~])
+  - measure/runs/riven_base_character_20261009/green-rework1-117567e.log (gate output)
+  - measure/runs/riven_base_character_20261009/tsc-after-green-rework1-117567e.log (typecheck after)
+  - measure/runs/riven_base_character_20261009/jr-green-rework1-117567e.log (this log)
+  - No generated file changed: node measure/tools/generate.mjs --check reports current facts.
+frozen_red_files: tests/riven-skeleton.test.ts, tests/riven-proportions.test.ts, and tests/helpers/riven-fit-table.ts are unchanged from 5608fbe0 and the Red SHA-256 record. git diff 117567ea7def924df8337daac97625050991f355 -- assets src packs/riven-lands/fit.md prints nothing.
+plan_updates:
+  - The Phase 2 Task 1 task stays [~]. Gate G2 round 2 is the orchestrator's; it is still open.
+  - A Green rework round 1 evidence block sits under the Green evidence block. It names the builder route deepseek/deepseek-flash#high (builder family deepseek), run_id 11822, the implementation commit, the gate result, typecheck, render, the seven asks, and the frozen-file check.
+  - No task flipped to [x] or [b]. No deferred:<owner> item.
+new_files: measure/runs/riven_base_character_20261009/jr-green-rework1-117567e.log, green-rework1-117567e.log, tsc-after-green-rework1-117567e.log. No production file added; the two owned sources were modified.
+rework_asks:
+  1. Colour (sleeve caps and under-hem): FIX. rivenTunic replaces the shared undershirt; every tunic surface is the cloth slot colour (#7a826c). No trim is painted. Rendered saturation: tunic 0.096, under-hem 0.100, max green pixel 0.189 (limit 0.2).
+  2. Colour (earth palette): FIX. Tunic #7a826c (sage, near #7a8467); trousers #3a3f43; shoes #544a3e; belt #685846; skin #c99a78; hair #3d2f26. The cloth default keeps the pinned name 'sky' (the Red slot pin holds fair, brown, brown, sky), so the name and the sage colour do not match; this is an intentional pin constraint.
+  3. Garment (trouser hump and hem): FIX. Lower narrow trouser waist (pants.thighR 0.035, shinR [0.042, 0.036], hipsSize [0.08, 0.042, 0.066], hipsY 0.732) and slimmer skin legs (limb.thigh 0.026, limb.shin 0.03). No trouser shows above the hem; one smooth hem line.
+  4. Garment (belt streak and notch): FIX. Belt painted on the plain torso with a crisp edge (soft 0), so paint seams split cleanly; streak and back notch are gone. A raised ring was tried in render iteration 1 and removed in iteration 2 because its ledge fringed.
+  5. Face: FIX. cheekAt [0.097, 1.42, 0.03], cheekR 0.042, blushY 1.42; smaller chin; high cheekbones and clean taper; 5 cm wide, 9 mm stroke smile. Row V2 passes (skin has a surface at x 0.135 m and blushY).
+  6. Shape (neck): FIX. carveJaw in paintSkin cuts the head underside below the jaw line (about y 1.303) outside the neck column; RIVEN.neck r 0.034, y1 1.32. A short neck is visible between the chin and the collar.
+  7. Hair: FIX. Slim cap (about 1 cm beyond the skull), a tie knot at the nape, a braid down the back, and two slim front locks. The side view has less bulk behind the head; the back view shows the tie and braid.
+known_failures:
+  - tests/preset-colour.test.ts baseline foreign row (card tests_preset_colour_pin_20261216, not caused by this task).
+  - tsc 53 errors (TD-35 baseline, none in owned files).
+facts_changed: none (no price, date, status, number, or name of a company-facing fact moved).
+handoff:
+  - Run gate G2 round 2 (vision review) on out/riven-lands/avatar-base/render.png beside reference-designs/riven-base-mockups-20261216/c-sheet-try1.png, with the five style cues of spec.md. The builder family is deepseek (deepseek/deepseek-flash#high); the judge family is claude.
+  - The cloth default option name 'sky' stays because the Red slot pin holds the chibi option names (fair, brown, brown, sky). Its colour is now muted sage #7a826c. This name/colour mismatch is expected.
+  - Next in this track: Task 2 (build-time median), Task 3 (clip retune and tests/riven-clips.test.ts), Task 4 (variants and presets).
+  - Unrelated working tree changes (other sessions' files and untracked bench/ and docs/ files) were not staged or touched.
+  - No question for the orchestrator. Default if G2 round 2 still fails: tune the face and hair inside the same fit.md numbers and keep the Red tests unchanged.
+final_green_head: the commit that holds this log (see git log -1 -- measure/runs/riven_base_character_20261009/jr-green-rework1-117567e.log)
+END_MEASURE_AGENT_RESULT
