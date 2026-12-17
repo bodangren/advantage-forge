@@ -233,7 +233,7 @@ Rules for every phase:
   - `./measure/generate.sh` prints `Generated 4 Measure facts.` and updates `measure/generated/status.md` (task count 5/17 to 6/17). `node measure/tools/generate.mjs --check` exits 0 (`Measure facts are current (4 files).`). `bash measure/doctor.sh` exits 0 (`Measure doctor found no structural errors.`).
   - Frozen Red files: `git diff c496a9ae HEAD -- tests/riven-variants.test.ts tests/preset-colour.test.ts` prints nothing. `git diff --name-only ba1f2b3d HEAD -- assets src packs/riven-lands/fit.md` prints nothing.
   - The task is `[x]`. The next task (sprites and gate G4) is not marked. No task flipped to `[b]`. New file: `measure/runs/riven_base_character_20261009/jr-green-p2t4-ba1f2b3.log`. Regenerated file: `measure/generated/status.md`.
-- [~] Task: Render the 128 px sprites in 8 directions and check `sprites/preview.png`.
+- [x] Task: Render the 128 px sprites in 8 directions and check `sprites/preview.png`. (9e8b8463)
   Files: none. The output goes to `out/riven-lands/avatar-base/sprites/`. Git ignores it, so no vitest test reads it.
   Command check: `./forge sprites avatar-base --pack riven-lands` writes `preview.png` and one PNG for each of the 8 directions. Reading each size with `sharp` gives 128 x 128. The `./forge all` run of the color task writes 8 PNGs in each folder `sprites/presets/<preset>/`.
   Edge cases: A missing direction, a missing preset folder, or a size other than 128 x 128 fails the task.
@@ -293,6 +293,15 @@ Rules for every phase:
   - Red files are unchanged: `git diff c496a9ae HEAD -- tests/riven-variants.test.ts` and `git diff dffd2165 HEAD -- tests/riven-clips.test.ts` are empty. The two earlier Red commits are ancestors of `phase_base_sha`. No test, `fit.md`, `assets/**`, `src/`, `scripts/`, or `docs/` file changed by this role. The only test diff from `phase_base_sha` to HEAD is the foreign Thai commit `27c60174` (`tests/apk3d/thai-adversarial-a.test.ts`).
   - `./measure/generate.sh` prints `Generated 4 Measure facts.` and changes no generated file. `node measure/tools/generate.mjs --check` prints `Measure facts are current (4 files).` `bash measure/doctor.sh` exits 0 and prints `Measure doctor found no structural errors.`
   - The task stays `[~]`. Gate G4 round 3 is open. No task flipped to `[x]` or `[b]`. New files: `measure/runs/riven_base_character_20261009/jr-green-rework2-g4-43ee375.log`, `tsc-after-green-rework2-g4-43ee375.log`. Regenerated files: none.
+  Gate G4 evidence (vision review):
+  - Round 1: FAIL, 6 of 12 keys true (judge `claude-agent/sonnet#xhigh`, run 11865, commit `fc91df60`). S passed faintly. SW and SE passed the eyes only.
+  - Green rework 1 (builder `deepseek/deepseek-flash#high`, run 11866, commit `38d67d2c`): brows, nose, mouth, and sclera.
+  - Round 2: FAIL, 8 of 12 keys true (commit `aedeb256`). The SW and SE nose and mouth keys failed.
+  - Green rework 2 (run 11870, commit `9e8b8463`): the nose tip moved 2 cm forward with a dark near-side stroke and a light ridge, and the mouth became darker and wider.
+  - Round 3: PASS, 12 of 12 keys true (commit `ae23fc5b`). The records are `measure/runs/riven_base_character_20261009/g4-round1-43ee375.json`, `g4-round2-38d67d2.json`, and `g4-round3-9e8b846.json`.
+  - G2 note: G2 passed round 3 (record `2e631fac`, commit `38d67d2c`) and used all three rounds. The face then changed again in `9e8b8463` (nose tip and mouth). The G4 round 3 judge ran an advisory `g2_regression` block. Cues 1, 2, 4, and 5 pass. Cue 3 is a weak pass with less margin: the mouth is a flat slab about two thirds of the face width, and the nose is a peg in three-quarter view and a beak in profile. The orchestrator accepted this by default (the PM can reverse it).
+  - Polish pass for later: shorten the mouth to about 8 to 9 cm wide and 15 mm thick, and keep a dark core. Shorten the nose tip in profile by about 1 cm. Narrow the chin a little. Keep the front lock off the jaw in SE. Any face change needs a G4 re-check, because the 3/4 marks pass with a small margin.
+  - Advisory (may cost points at gate G5): short neck; plain hands and shoes; large hair dome in the side view.
 
 ## Phase 3: Fit contract and porting recipe
 
