@@ -1,0 +1,17 @@
+G2 round 2 vision verdict: PASS
+judge_route: claude-agent/sonnet#xhigh (judge_family claude, builder_family deepseek)
+audited_head: b0612e43 (base built by commit e2365f06)
+inputs: out/riven-lands/avatar-base/render.png (16:33:19, newer than both sources), reference-designs/riven-base-mockups-20261216/c-sheet-try1.png
+record: g2-round2-e2365f0.json
+
+cue 1 tall slim adult, not chibi: PASS. About 4.9 heads (hair top to chin 90 px of 441 px). Long thin limbs and small hands. Not chibi.
+cue 2 long torso, slim arms and legs: PASS. Torso about 0.9 of the leg length. The arms and legs are thin.
+cue 3 heart face, high cheekbones, arched brows: PASS (weak). Widest at the cheek line, tapers to a rounded chin, no cheek lobes, thin arched brows, a visible smile. The face reads round and soft.
+cue 4 plain muted underclothes in the Riven palette: PASS. Sage tunic S 0.10, sleeve caps S 0.06 to 0.11, under-hem S 0.13 to 0.14 (same hue), belt, trousers, and shoes plain. No blue patch. Extra slot options belong to Phase 2 Task 4 and are not judged.
+cue 5 four views, one figure, one height: PASS. Heights 441, 443, 444, 431 px (3.0 percent spread, camera elevation). The same garments and hair show in all views.
+
+Round 1 asks: 1 muted caps and under-hem fixed; 2 sage tunic fixed; 3 no trouser hump and smooth hem fixed; 4 no belt streak or notch fixed; 5 flatter cheeks and visible mouth fixed; 6 short neck partly fixed (a skin sliver about 3 px high under the chin); 7 braid or tie hair fixed.
+
+Chibi or broken: not chibi. No floating parts, no holes. Advisory (not blocking): the neck is very short; the legs are very thin with a step ring at the knee; the hem underside shows a darker bowl; the skin is paler than the mockup; the side view hair dome is still large.
+
+facts changed: none

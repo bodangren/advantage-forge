@@ -1,0 +1,39 @@
+{
+  "gate": "G2",
+  "round": 2,
+  "judge_route": "claude-agent/sonnet#xhigh",
+  "judge_family": "claude",
+  "builder_family": "deepseek",
+  "audited_head": "b0612e43",
+  "built_by_commit": "e2365f06",
+  "inputs": [
+    "out/riven-lands/avatar-base/render.png",
+    "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+    "measure/tracks/riven_base_character_20261009/spec.md"
+  ],
+  "verdict": "pass",
+  "checks": {
+    "cue1_tall_slim_adult_not_chibi": true,
+    "cue2_long_torso_slim_arms_legs": true,
+    "cue3_heart_face_high_cheekbones_arched_brows": true,
+    "cue4_plain_muted_underclothes_riven_palette": true,
+    "cue5_four_views_one_figure_one_height": true
+  },
+  "evidence": {
+    "cue1_tall_slim_adult_not_chibi": "The figure is a tall, slim adult with long thin limbs and small hands. The head is about 1/4.9 of the figure height (hair top to chin 90 px of 441 px in the front view), so it reads as a 5-head adult and not as chibi.",
+    "cue2_long_torso_slim_arms_legs": "The tunic torso from shoulder to crotch is about 0.9 of the leg length, so it reads long. The arms are thin tubes down to the hem line and the legs are slim, thinner than the baggy mockup trousers.",
+    "cue3_heart_face_high_cheekbones_arched_brows": "The face is widest at the eye and cheek line and tapers to a rounder chin (about 490 to 380 to 230 px at 6x from cheek to mouth to chin). The cheek lobes are gone, the brows are thin and arched, and the smile is a visible red-brown line about a fifth of the face width. Weak pass: the face reads round and soft, not sharply heart-shaped.",
+    "cue4_plain_muted_underclothes_riven_palette": "Tunic, belt, trousers, and shoes are plain and muted in all four views. Measured on the render: tunic sage #889279 (S 0.10), sleeve caps S 0.06 to 0.11 in the same sage, under-hem the same hue (81 degrees) at S 0.13 to 0.14, belt brown S 0.21, trousers dark slate S 0.10, shoes S 0.13. No blue patch remains. One shadowed back under-hem sample reads S 0.21 at L 0.18 with the tunic hue, which is shading of the same sage. The slot options are one per slot, so the saturation family of extra options is not judged here (Phase 2 Task 4 owns the extra options); the four default colours are all less saturated than the chibi options of the same name.",
+    "cue5_four_views_one_figure_one_height": "Front, three-quarter, side, and back show the same hair, tunic, belt, trousers, and shoes. Figure heights are 441, 443, 444, and 431 px with the hair tops within 2 px, a spread of 3.0 percent that the camera elevation explains (the feet rise in the back view)."
+  },
+  "round1_asks": {
+    "1_muted_sleeve_caps_and_under_hem": "fixed",
+    "2_sage_tunic": "fixed",
+    "3_no_trouser_hump_smooth_hem": "fixed",
+    "4_no_belt_streak_or_notch": "fixed",
+    "5_flatter_cheekbones_visible_mouth": "fixed",
+    "6_short_neck": "partly fixed",
+    "7_braid_or_tie_hair": "fixed"
+  },
+  "notes": "Verdict pass: all five cues pass. render.png (16:33:19) is newer than both sources (humanoid-kind.ts 16:32:48 and avatar-base.ts 16:33:12), the pack sources are unchanged since commit e2365f06, and git status of packs/riven-lands is clean. Advisory defects that do not block G2 and may cost points at gate G5: (1) the neck is only a sliver of skin about 3 px high at 1x under the chin, with a stand collar rising to the chin; (2) the legs are very thin and show a step ring at the knee where the shin is wider than the thigh; (3) the hem underside shows a darker rounded bowl below the straight hem line; (4) the shoes are plain rounded blobs and the hands are plain mitten balls; (5) the default skin is paler and pinker than the warm tan of the mockup; (6) two slim front locks replace the single front braid of the mockup, while the back view shows a tied knot and a wavy braid; (7) the side view still shows a large hair dome, though it is about 1 cm slimmer than in round 1. No floating parts, no holes, no part passes through another part. The face is readable."
+}
