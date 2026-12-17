@@ -1,0 +1,13 @@
+Orchestrator rerun note: tests/render-options* (Phase 1 Task 2 Green, full suite at df19b8a3)
+date: 2026-12-17
+scope: the 14 render-options failures seen in green-full-suite-df19b8a.log
+run_on: main tree at df19b8a3 and later commits (orchestrator run)
+result: Test Files 6 passed (6); Tests 22 passed | 1 skipped (23)
+files:
+  - tests/render-options.test.ts
+  - tests/render-options.adversarial.test.ts
+  - tests/render-options.adversarial-r2.test.ts
+  - tests/render-options.adversarial-r3.test.ts
+  - tests/render-options.validation.test.ts
+  - tests/render-options.validation-r2.test.ts
+note: The orchestrator reported this result text. The original command line, exit code, and raw output were not saved to this folder. This note keeps the reported result for the plan record.

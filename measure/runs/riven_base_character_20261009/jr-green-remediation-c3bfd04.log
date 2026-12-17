@@ -1,0 +1,39 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+task: Task 2 remediation of Review A non-blocking findings A1 to A5 (review-a-c3bfd04.json)
+run_id: 11747
+audited_head: c3bfd04b
+phase_base_sha: b69ded37
+role_base_sha: c3bfd04b
+commits:
+  - 4e4c1393 fix(riven): lower the torso top below the chin and correct the hem value (packs/riven-lands/fit.md only)
+  - plan-evidence commit "docs(measure): record the Phase 1 Green remediation evidence (track_id: riven_base_character_20261009)" (its SHA is the HEAD commit that holds this log; a commit cannot hold its own SHA)
+findings:
+  - A1: accepted as a gap. No fixture added. tests/riven-fit-table.test.ts and tests/helpers/riven-fit-table.ts stay frozen. Recorded in plan.md Green evidence.
+  - A2: plan.md Green evidence now states the HOLD guard line as the failure cause, the labeled full-suite counts, and the exit code gap. Rerun note saved at green-render-options-rerun.log (dated 2026-12-17).
+  - A3: fit.md torso top rows lowered below the chin (y 1.275, 1.27, 1.25, 1.245). The z scale 0.78 sentence added.
+  - A4: fit.md hem value now 0.065 m. "radii" used. The line 9 sentence split into two sentences.
+  - A5: plan.md typecheck line now has tsc_owned_errors=0 and tsc_new_lines=0.
+dispositions: A1=CONTEST(accepted as a gap per orchestrator; no fixture; recorded in plan.md); A2=FIX; A3=FIX; A4=FIX; A5=FIX
+tests_run:
+  - tests/riven-fit-table.test.ts: 106 passed of 106 (through the heavy-run guard, after the fit change). Frozen Red sha256 unchanged: 88f7dcbd... and 768951f2....
+  - node measure/tools/generate.mjs --check: Measure facts are current (4 files).
+  - ./measure/doctor.sh: no structural errors; exit 0.
+files:
+  - packs/riven-lands/fit.md (4e4c1393)
+  - measure/tracks/riven_base_character_20261009/plan.md (plan evidence)
+  - measure/runs/riven_base_character_20261009/green-render-options-rerun.log (new)
+  - measure/runs/riven_base_character_20261009/jr-green-remediation-c3bfd04.log (new)
+known_failures:
+  - tests/preset-colour.test.ts (baseline, card tests_preset_colour_pin_20261216).
+  - Full-suite exit code not recorded in green-full-suite-df19b8a.log. Not rerun in this remediation.
+  - tsc 53 errors (TD-35 baseline, none in owned files).
+not_done:
+  - The Phase 2 build task (humanoid-kind.ts and avatar-base.ts) was not started. This remediation is Phase 1 only. No task was marked [~].
+facts_changed: none
+handoff: Review A findings are fixed or accepted. Phase 1 Task 2 stays [x]. The next task is the Phase 2 build, which waits for gate G1 (design pick) with Daniel. No question for the orchestrator. Default: none.
+final_green_head: the commit that holds this log (see git log -1 for measure/runs/riven_base_character_20261009/jr-green-remediation-c3bfd04.log)
+END_MEASURE_AGENT_RESULT
