@@ -46,7 +46,7 @@ Rules for every phase:
 
 ## Phase 2: Build the base
 
-- [~] Task: Build `packs/riven-lands/assets/parts/humanoid-kind.ts` and `packs/riven-lands/assets/avatar-base.ts`. Iterate with `./forge render avatar-base --pack riven-lands --fast` until gate G2 passes (the five style cues of design C try 1; the cues carry no measure).
+- [x] Task: Build `packs/riven-lands/assets/parts/humanoid-kind.ts` and `packs/riven-lands/assets/avatar-base.ts`. Iterate with `./forge render avatar-base --pack riven-lands --fast` until gate G2 passes (the five style cues of design C try 1; the cues carry no measure). (e2365f06)
   Files: create the two sources, `tests/riven-skeleton.test.ts`, and `tests/riven-proportions.test.ts`. The tests read `fit.md` through `tests/helpers/riven-fit-table.ts`.
   Implementation: the pack kind imports the shared kind from `../../../../assets/parts/humanoid-kind.js` (`docs/pack-layout.md`, Parts and imports). `rivenHumanoid` calls `humanoidAsset` with `proportions: RIVEN`. Declare `variants` with the four slots `skin`, `hair`, `eyes`, and `cloth`. Give each slot the default option of the chibi kind. Use the `extra` callback to repaint the face if the shared face reads as chibi. If a repaint cannot fix the face, stop and report.
   Red 1: `tests/riven-skeleton.test.ts` (the skeleton test that stood in Phase 1).
@@ -94,6 +94,17 @@ Rules for every phase:
   - `node measure/tools/generate.mjs --check` exits 0 (Measure facts are current (4 files)). `./measure/doctor.sh` exits 0.
   - Frozen Red files are unchanged from `5608fbe0dd80f3c784f7e4ce04d79106112855a3`; the Red change lies inside `phase_base_sha..HEAD`; `git diff 5608fbe0 HEAD -- tests/riven-skeleton.test.ts tests/riven-proportions.test.ts` is empty. `git diff 117567ea7def924df8337daac97625050991f355 -- assets src packs/riven-lands/fit.md` prints nothing.
   - The task stays `[~]`. Gate G2 round 2 is open. No task flipped to `[x]` or `[b]`. New files: `measure/runs/riven_base_character_20261009/jr-green-rework1-117567e.log`, `green-rework1-117567e.log`, and `tsc-after-green-rework1-117567e.log`.
+  Gate G2 evidence (vision review):
+  - Round 1 FAIL (judge `claude-agent/sonnet#xhigh`, run 11820, commit `99eaaf3f`). Cue 4 failed: saturated sleeve caps and an off-palette tunic.
+  - Green rework round 1 (builder `deepseek/deepseek-flash#high`, run 11822, commits `e2365f06` and `61eed975`).
+  - Round 2 PASS. All five cues pass (judge `claude-agent/sonnet#xhigh`, run 11827, commit `ceaee4fd`). Records: `measure/runs/riven_base_character_20261009/g2-round1-ae0f3d1.json` and `measure/runs/riven_base_character_20261009/g2-round2-e2365f0.json`.
+  - Advisory points of the judge. They are advisory and may cost points at gate G5:
+    - The neck is very short.
+    - The legs are very thin, with a step ring at the knee.
+    - The hem underside is darker and rounded.
+    - The shoes and hands are plain blobs.
+    - The default skin is paler than the warm tan of the mockup.
+    - The hair dome is large in the side view.
 - [ ] Task: Measure the `--fast` build time of the base. Run `./forge render avatar-base --pack riven-lands --fast` three times through the heavy-run guard. The median `milliseconds` in `out/riven-lands/avatar-base/stats.json` must be 10 000 or less.
   Files: none. Record the three values and the median under this task.
   Red: none. The limit depends on the machine, so it stays out of the suite.
