@@ -348,7 +348,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G4: Migrate the practice pack and mark practice translations unreviewed
 
-- [ ] Task: Mark the hardcoded practice sentence translations and migrate the stored practice pack.
+- [~] Task: Mark the hardcoded practice sentence translations and migrate the stored practice pack.
   - Files: `scripts/apk3d-import.ts` (`withPractice`);
     `tests/fixtures/stories/pip-the-curious-puppy-feels/story.json`; `tests/fixtures/stories/index.json`;
     `tests/apk3d/contracts.test.ts` (lines 123-131 and 218-240);
@@ -367,6 +367,30 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
   - Done when: `pip-the-curious-puppy-feels` reads `reviewed: false` in the pack derivation and in the
     fixture index; the fixture index agrees with the derivation; the two A1 fixtures stay false;
     no Thai string changes.
+  - Red evidence (strategy rows PP1 to PP6, run 11825): `tests/apk3d/story-import.test.ts`,
+    `tests/apk3d/contracts.test.ts`, and `tests/games/monster-encounters/content.test.ts` exit 1 with
+    `Test Files 3 failed (3)` and `Tests 6 failed | 85 passed (91)`. Failing rows: PP1
+    (`typeof withPractice` is `undefined`, expected `function`; seam S1), PP2 (stored
+    `source.translationsGenerated` is `undefined`, expected `true`), PP3 (the practice pack
+    derivation reads `true`, expected `false`), and PP4 (the practice pack flag reads `undefined`
+    in the contracts per-pack row and the content per-pack row; the contracts index loop reads
+    `reviewed: true`, expected `false`). Each fails on its own labeled assertion. Guard rows PP5 and
+    PP6 pass, and the two A1 fixture assertions in PP3 pass. The type-check compare (exit 2, 53
+    errors, 15 files, `comm -13` empty against `strategy-tsc-baseline-078f60c.txt`, no error names a
+    changed test file or a Thai path) and the raw outputs are in
+    `measure/runs/game_thai_localization_20260928/red-g4-3f9b740-vitest.log` and
+    `red-g4-3f9b740-tsc.log`.
+  - Red notes: the three assertion edits assigned to Red by the strategy are test code and land
+    here. The per-pack flag assertions in `contracts.test.ts:123-131` and `content.test.ts:8-22`
+    use `FLAGGED_IDS` (the two A1 fixtures and the practice pack): those three expect `true` and the
+    other fixtures expect no flag. The index assertions at `contracts.test.ts:218-240` gain a
+    practice branch that expects `reviewed: false`; the A1 and other branches stay unchanged. The
+    new contracts case `practice pack is reviewed false` checks the practice derivation and the
+    fixture index row; `story-import.test.ts` adds PP1, PP2, PP5, and PP6. The test builds the
+    practice workbook from `STORIES` and reads Thai text from the pack and the `STORIES` value, so
+    the file holds no Thai character (H6) and names no Measure path (A9). It never runs `main()`
+    and never writes a pack (H7). Dirty files belong to the Riven track and other work and stay
+    untouched. The task stays `[~]` for Green.
   - Result: pending.
 
 ### G6: Show the unreviewed warning in the demo

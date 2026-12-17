@@ -57,6 +57,10 @@ const loadStory = (id: string): StoryInput =>
 
 /** The A1 stories: no images, generated Thai glosses, `reviewed: false`. */
 const GENERATED_IDS = ['the-new-student', 'the-school-garden'];
+/** The practice pack: three practice sentences carry model origin and unreviewed (G4). */
+const PRACTICE_ID = 'pip-the-curious-puppy-feels';
+/** Packs whose `source.translationsGenerated` flag is true: the two A1 stories and the practice pack. */
+const FLAGGED_IDS = [...GENERATED_IDS, PRACTICE_ID];
 /** Packs that keep only a chosen practice set (scripts/apk3d-import.ts `practice`): exact counts. */
 const PRACTICE_IDS: Record<string, { words: number; sentences: number }> = { 'pip-the-curious-puppy-feels': { words: 6, sentences: 3 } };
 
@@ -127,7 +131,7 @@ describe('story input', () => {
     expect(story.schemaVersion).toBe(1);
     expect(story.id).toBe(id);
     expect(story.level).toBe(generated ? 'A1' : 'A0');
-    expect(story.source.translationsGenerated).toBe(generated ? true : undefined);
+    expect(story.source.translationsGenerated).toBe(FLAGGED_IDS.includes(id) ? true : undefined);
     expect(story.images.length).toBe(generated ? 0 : 3);
     expect(story.vocabulary.length).toBeGreaterThan(0);
     const practice = PRACTICE_IDS[id];
@@ -225,12 +229,35 @@ describe('story index', () => {
         expect(e.level).toBe('A1');
         expect(e.cover).toBeUndefined();
         expect(e.reviewed).toBe(false);
+      } else if (e.id === PRACTICE_ID) {
+        expect(e.level).toBe('A0');
+        expect(e.cover).toBe('img-1.webp');
+        expect(e.reviewed).toBe(false);
       } else {
         expect(e.level).toBe('A0');
         expect(e.cover).toBe('img-1.webp');
         expect(e.reviewed).toBe(true);
       }
     }
+  });
+
+  it('practice pack is reviewed false', () => {
+    const index = parseStoryIndex(readJson(join(STORIES_DIR, 'index.json')));
+    // Existing behaviour: the two A1 fixtures stay unreviewed and hold no approval (H2).
+    for (const id of GENERATED_IDS) {
+      expect(toStoryIndexEntry(loadStory(id)).reviewed, `${id} derivation`).toBe(false);
+      const a1Row = index.find((e) => e.id === id);
+      expect(a1Row, `${id} fixture index row`).toBeDefined();
+      expect(a1Row?.reviewed, `${id} fixture index row reviewed`).toBe(false);
+    }
+    const pack = loadStory(PRACTICE_ID);
+    const derived = toStoryIndexEntry(pack);
+    expect(derived.reviewed, 'the practice pack derivation').toBe(false);
+    const row = index.find((e) => e.id === PRACTICE_ID);
+    expect(row, 'the practice fixture index row').toBeDefined();
+    if (!row) throw new Error('no practice fixture index row');
+    expect(row.reviewed, 'the practice fixture index row reviewed').toBe(false);
+    expect(row, 'the practice fixture index row equals the derivation').toEqual(derived);
   });
 
   it('index.json on disk is what the importer builds from the packs', () => {

@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { parseStoryIndex, parseStoryInput } from '../../../src/apk3d/contracts/index.js';
 import { GENERATED_IDS, PRACTICE_SENTENCES, STORIES_DIR, STORY_IDS, loadStory, makeStory } from './helpers.js';
 
+/** Packs whose `source.translationsGenerated` flag is true: the two A1 stories and the practice pack. */
+const FLAGGED_IDS = [...GENERATED_IDS, 'pip-the-curious-puppy-feels'];
+
 describe('imported stories (the Monster Encounters content)', () => {
   it.each(STORY_IDS)('%s parses and has content for every encounter', (id) => {
     const pack = loadStory(id);
@@ -19,7 +22,7 @@ describe('imported stories (the Monster Encounters content)', () => {
     }
     expect(pack.fills.length).toBe(4);
     expect(pack.images.length).toBe(generated ? 0 : 3);
-    expect(pack.source.translationsGenerated).toBe(generated ? true : undefined);
+    expect(pack.source.translationsGenerated).toBe(FLAGGED_IDS.includes(id) ? true : undefined);
     for (const w of pack.vocabulary) expect(w.translation.length).toBeGreaterThan(0);
     for (const f of pack.fills) expect(f.sentence).not.toMatch(/<|_{4,}/);
     for (const img of pack.images) expect(existsSync(join(STORIES_DIR, id, img))).toBe(true);

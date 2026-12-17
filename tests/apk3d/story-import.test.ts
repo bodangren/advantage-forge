@@ -14,7 +14,8 @@ import {
   type StoryParagraph,
   type StoryVocabulary,
 } from '../../src/apk3d/contracts/index.js';
-import { buildStory, THAI_GLOSSES, type Workbook } from '../../scripts/apk3d-import.js';
+import * as importer from '../../scripts/apk3d-import.js';
+import { buildStory, STORIES, THAI_GLOSSES, type Workbook } from '../../scripts/apk3d-import.js';
 import { BASELINE, FIXTURE_IDS, fixtureStory, projectionHash, thaiHash } from './thai-hash.js';
 
 /** A loose copy of a pack, for the rows that change a marker before the derivation reads it. */
@@ -113,6 +114,53 @@ const reviewedOfLoose = (pack: Loose): boolean => toStoryIndexEntry(parseStoryIn
 
 /** A writable copy of a pack. */
 const looseCopy = (story: unknown): Loose => JSON.parse(JSON.stringify(story)) as Loose;
+
+// ---------------------------------------------------------------- G4: practice pack markers
+// Rows PP1, PP2, PP5, and PP6 of the Phase 3 test strategy. The practice input comes from
+// `STORIES`; the test holds no Thai character (H6) and names no Measure path (A9).
+
+/** The pack with a practice set: its `STORIES` entry holds the words and sentence translations. */
+const PRACTICE_ID = 'pip-the-curious-puppy-feels';
+/** The workbook path of the practice pack: lesson 1, series Origins 2. */
+const PRACTICE_FILE = 'origins-2-a0/01-Pip the Curious Puppy Feels _workbook.json';
+/** The two A1 fixture packs: they stay unreviewed and hold no approval (H2). */
+const A1_FIXTURE_IDS = ['the-new-student', 'the-school-garden'] as const;
+
+/** The practice set shape of a `STORIES` entry. */
+type PracticeSetShape = { words: string[]; sentences: { text: string; translation: string }[] };
+
+/** The practice set of `STORIES` for the practice pack. */
+const practiceSet = (): PracticeSetShape => {
+  const entry = STORIES.find((story) => story.id === PRACTICE_ID);
+  const practice = entry?.practice;
+  if (!practice) throw new Error(`STORIES has no practice set for ${PRACTICE_ID}`);
+  return practice;
+};
+
+/** Seam S1: Green exports `withPractice`; Red reads it through the namespace import and checks `typeof` first. */
+const withPracticeFromImporter = (): ((story: StoryInput, practice: PracticeSetShape) => StoryInput) | undefined => {
+  const exported = (importer as unknown as Record<string, unknown>).withPractice;
+  return typeof exported === 'function'
+    ? (exported as (story: StoryInput, practice: PracticeSetShape) => StoryInput)
+    : undefined;
+};
+
+/** A workbook whose paragraphs hold the practice sentences and whose words are the practice words. */
+const practiceWorkbook = (practice: PracticeSetShape): Workbook => ({
+  lesson_title: 'Practice Lesson',
+  cefr_level: 'CEFR A0',
+  lesson_number: '1',
+  article_paragraphs: practice.sentences.map((sentence) => ({ text: sentence.text })),
+  comprehension_questions: [{ number: 1, question: 'Who is Pip?', options: ['Pip', 'Mom'] }],
+  mc_answers: [{ number: 1, letter: 'A', text: 'Pip' }],
+  vocabulary: practice.words.map((word) => ({ word, definition: 'a test word', thai_definition: 't-2' })),
+});
+
+/** The practice pack the importer builds, after `withPractice` keeps the practice set. */
+const practiceStory = (withPractice: (story: StoryInput, practice: PracticeSetShape) => StoryInput): StoryInput => {
+  const practice = practiceSet();
+  return withPractice(buildStory(PRACTICE_ID, PRACTICE_FILE, practiceWorkbook(practice), 0), practice);
+};
 
 describe('the workbook importer origins (G2)', () => {
   it('WI1 workbook text gets the workbook origin', () => {
@@ -226,6 +274,88 @@ describe('the workbook importer origins (G2)', () => {
       if (!baseline) throw new Error(`no baseline for ${id}`);
       expect(thaiHash(story), `the Thai hash of ${id}`).toBe(baseline.thaiHash);
       expect(projectionHash(story), `the projection hash of ${id}`).toBe(baseline.projectionHash);
+    }
+  });
+});
+
+describe('the practice pack markers (G4)', () => {
+  it('hardcoded practice sentences get model origin and unreviewed', () => {
+    const practice = practiceSet();
+    expect(practice.sentences.length, 'the practice sentences').toBeGreaterThan(0);
+    expect(practice.words.length, 'the practice words').toBeGreaterThan(0);
+
+    const withPractice = withPracticeFromImporter();
+    expect(typeof withPractice, 'S1: withPractice is exported by scripts/apk3d-import.ts').toBe('function');
+    if (!withPractice) return;
+
+    const story = practiceStory(withPractice);
+    expect(story.sentences.length, 'the practice sentences of the pack').toBe(practice.sentences.length);
+    let checked = 0;
+    for (const [i, practiceSentence] of practice.sentences.entries()) {
+      const id = `s-${i + 1}`;
+      const sentence = story.sentences.find((entry) => entry.id === id);
+      expect(sentence, `the pack sentence ${id}`).toBeDefined();
+      if (!sentence) continue;
+      expect(sentence.text, `${id} text`).toBe(practiceSentence.text);
+      expect(sentence.translation, `${id} translation equals the STORIES value`).toBe(practiceSentence.translation);
+      expect(sentence.origin, `${id} origin`).toBe('model');
+      expect(sentence.review, `${id} review`).toBe('unreviewed');
+      checked += 1;
+    }
+    expect(checked, 'the checked practice sentences').toBe(practice.sentences.length);
+  });
+
+  it('the stored practice pack carries the flag and the sentence markers the importer writes', () => {
+    const stored = fixtureStory(PRACTICE_ID);
+    expect(stored.sentences.length, 'the stored sentences').toBeGreaterThan(0);
+    expect(stored.source.translationsGenerated, 'the stored translationsGenerated flag').toBe(true);
+
+    const practice = practiceSet();
+    const withPractice = withPracticeFromImporter();
+    expect(typeof withPractice, 'S1: withPractice is exported by scripts/apk3d-import.ts').toBe('function');
+    if (!withPractice) return;
+
+    const produced = practiceStory(withPractice);
+    expect(stored.sentences.length, 'the stored practice sentence count').toBe(practice.sentences.length);
+    let checked = 0;
+    for (const producedSentence of produced.sentences) {
+      const storedSentence = stored.sentences.find((entry) => entry.id === producedSentence.id);
+      expect(storedSentence, `the stored sentence ${producedSentence.id}`).toBeDefined();
+      if (!storedSentence) continue;
+      expect(producedSentence.translation, `${producedSentence.id} produced translation`).toBeTruthy();
+      expect(storedSentence.translation, `${producedSentence.id} stored translation`).toBe(producedSentence.translation);
+      expect(storedSentence.origin, `${producedSentence.id} stored origin equals the importer marker`).toBe(
+        producedSentence.origin,
+      );
+      expect(storedSentence.review, `${producedSentence.id} stored review equals the importer marker`).toBe(
+        producedSentence.review,
+      );
+      expect(storedSentence.origin, `${producedSentence.id} stored origin`).toBe('model');
+      expect(storedSentence.review, `${producedSentence.id} stored review`).toBe('unreviewed');
+      checked += 1;
+    }
+    expect(checked, 'the checked stored sentences').toBe(practice.sentences.length);
+  });
+
+  it('PP5 the practice pack keeps its Thai and projection hashes and the practice set counts', () => {
+    const practice = practiceSet();
+    const stored = fixtureStory(PRACTICE_ID);
+    const baseline = BASELINE[`fixture/${PRACTICE_ID}`];
+    expect(baseline, 'the baseline of the practice pack').toBeDefined();
+    if (!baseline) throw new Error('no baseline for the practice pack');
+    expect(thaiHash(stored), 'the Thai hash of the practice pack').toBe(baseline.thaiHash);
+    expect(projectionHash(stored), 'the projection hash of the practice pack').toBe(baseline.projectionHash);
+    expect(stored.vocabulary.length, 'the stored practice word count').toBe(practice.words.length);
+    expect(stored.sentences.length, 'the stored practice sentence count').toBe(practice.sentences.length);
+  });
+
+  it('PP6 the other six workbook fixtures read reviewed true', () => {
+    const excluded = new Set<string>([...A1_FIXTURE_IDS, PRACTICE_ID]);
+    const others = FIXTURE_IDS.filter((id) => !excluded.has(id));
+    expect(others.length, 'the other workbook fixtures').toBeGreaterThan(0);
+    for (const id of others) {
+      const story = parseStoryInput(fixtureStory(id), id);
+      expect(toStoryIndexEntry(story).reviewed, `${id} reads reviewed true`).toBe(true);
     }
   });
 });

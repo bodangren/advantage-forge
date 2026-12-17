@@ -1,0 +1,136 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/apk3d/contracts.test.ts (60 tests | 3 failed) 130ms
+   ❯ story input (13)
+     × accepts the real pack pip-the-curious-puppy-feels as written by the importer 6ms
+   ❯ story index (4)
+     × builds an entry per real pack with level, cover, and reviewed 10ms
+     × practice pack is reviewed false 1ms
+ ❯ tests/games/monster-encounters/content.test.ts (18 tests | 1 failed) 28ms
+   ❯ imported stories (the Monster Encounters content) (13)
+     × pip-the-curious-puppy-feels parses and has content for every encounter 4ms
+ ❯ tests/apk3d/story-import.test.ts (13 tests | 2 failed) 26ms
+   ❯ the practice pack markers (G4) (4)
+     × hardcoded practice sentences get model origin and unreviewed 4ms
+     × the stored practice pack carries the flag and the sentence markers the importer writes 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > story input > accepts the real pack pip-the-curious-puppy-feels as written by the importer
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/contracts.test.ts:134:48
+    132|     expect(story.id).toBe(id);
+    133|     expect(story.level).toBe(generated ? 'A1' : 'A0');
+    134|     expect(story.source.translationsGenerated).toBe(FLAGGED_IDS.includ…
+       |                                                ^
+    135|     expect(story.images.length).toBe(generated ? 0 : 3);
+    136|     expect(story.vocabulary.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > story index > builds an entry per real pack with level, cover, and reviewed
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/apk3d/contracts.test.ts:235:28
+    233|         expect(e.level).toBe('A0');
+    234|         expect(e.cover).toBe('img-1.webp');
+    235|         expect(e.reviewed).toBe(false);
+       |                            ^
+    236|       } else {
+    237|         expect(e.level).toBe('A0');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/apk3d/contracts.test.ts > story index > practice pack is reviewed false
+AssertionError: the practice pack derivation: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/apk3d/contracts.test.ts:255:62
+    253|     const pack = loadStory(PRACTICE_ID);
+    254|     const derived = toStoryIndexEntry(pack);
+    255|     expect(derived.reviewed, 'the practice pack derivation').toBe(fals…
+       |                                                              ^
+    256|     const row = index.find((e) => e.id === PRACTICE_ID);
+    257|     expect(row, 'the practice fixture index row').toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/apk3d/story-import.test.ts > the practice pack markers (G4) > hardcoded practice sentences get model origin and unreviewed
+AssertionError: S1: withPractice is exported by scripts/apk3d-import.ts: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/apk3d/story-import.test.ts:288:92
+    286|
+    287|     const withPractice = withPracticeFromImporter();
+    288|     expect(typeof withPractice, 'S1: withPractice is exported by scrip…
+       |                                                                                            ^
+    289|     if (!withPractice) return;
+    290|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/apk3d/story-import.test.ts > the practice pack markers (G4) > the stored practice pack carries the flag and the sentence markers the importer writes
+AssertionError: the stored translationsGenerated flag: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/apk3d/story-import.test.ts:311:90
+    309|     const stored = fixtureStory(PRACTICE_ID);
+    310|     expect(stored.sentences.length, 'the stored sentences').toBeGreate…
+    311|     expect(stored.source.translationsGenerated, 'the stored translatio…
+       |                                                                                          ^
+    312|
+    313|     const practice = practiceSet();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/games/monster-encounters/content.test.ts > imported stories (the Monster Encounters content) > pip-the-curious-puppy-feels parses and has content for every encounter
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/games/monster-encounters/content.test.ts:25:47
+     23|     expect(pack.fills.length).toBe(4);
+     24|     expect(pack.images.length).toBe(generated ? 0 : 3);
+     25|     expect(pack.source.translationsGenerated).toBe(FLAGGED_IDS.include…
+       |                                               ^
+     26|     for (const w of pack.vocabulary) expect(w.translation.length).toBe…
+     27|     for (const f of pack.fills) expect(f.sentence).not.toMatch(/<|_{4,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 85 passed (91)
+   Start at  16:33:54
+   Duration  5.81s (import 61%, transform 36%, tests 3%)
+
