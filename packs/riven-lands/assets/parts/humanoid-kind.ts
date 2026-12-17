@@ -1,7 +1,7 @@
 import { humanoidAsset } from '../../../../assets/parts/humanoid-kind.js';
 import type { ArmJoints, HumanoidKind, HumanoidProportions, HumanoidShape } from '../../../../assets/parts/humanoid-kind.js';
-import { profile, sdf } from '../../../../src/index.js';
-import type { AssetDefinition, Sdf } from '../../../../src/index.js';
+import { Sdf, profile, sdf } from '../../../../src/index.js';
+import type { AssetDefinition } from '../../../../src/index.js';
 
 /**
  * The Riven Lands humanoid kind: the shared humanoid factory with the 1.6 m, 5-head adult
@@ -181,20 +181,60 @@ function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
 const BELT = '#685846';
 
 /**
+ * The skin body's bone tags, evaluated at the nearest point of the skin surface. A tunic vertex
+ * sits a few millimetres outside the skin, so raw skin tags would favour the nearby arm and leg
+ * tags. Projecting each vertex onto the skin surface gives the cloth vertex the same weights as
+ * the skin point beneath it, so the two surfaces keep their gap in every pose.
+ */
+function skinSurfaceTags(skin: Sdf): Sdf['tags'] {
+  let lastKey = '';
+  let lastQ: V3 | undefined;
+  const e = 0.0005;
+  const project = (x: number, y: number, z: number): V3 => {
+    const key = `${x},${y},${z}`;
+    if (key === lastKey && lastQ) return lastQ;
+    let p: V3 = [x, y, z];
+    for (let step = 0; step < 2; step++) {
+      const d = skin.dist(p[0], p[1], p[2]);
+      if (Math.abs(d) < 1e-5) break;
+      const gx = skin.dist(p[0] + e, p[1], p[2]) - skin.dist(p[0] - e, p[1], p[2]);
+      const gy = skin.dist(p[0], p[1] + e, p[2]) - skin.dist(p[0], p[1] - e, p[2]);
+      const gz = skin.dist(p[0], p[1], p[2] + e) - skin.dist(p[0], p[1], p[2] - e);
+      const l = Math.hypot(gx, gy, gz);
+      if (l < 1e-9) break;
+      p = [p[0] - (d * gx) / l, p[1] - (d * gy) / l, p[2] - (d * gz) / l];
+    }
+    lastKey = key;
+    lastQ = p;
+    return p;
+  };
+  return skin.tags.map((t) => ({
+    bone: t.bone,
+    dist: (x: number, y: number, z: number) => {
+      const q = project(x, y, z);
+      return t.dist(q[0], q[1], q[2]);
+    },
+  }));
+}
+
+/**
  * The Riven tunic: the pinned torso revolve, short sleeves, and a painted belt band. The shared
  * undershirt paints a fixed saturated blue trim at the collar and hem and a soft belt edge; on the
  * taller figure that trim covers the sleeve caps and the under-hem surface, and the soft belt paint
  * smears after triangle reduction. This body keeps the cloth slot colour on every surface and
  * paints the belt with a crisp edge (soft 0), so the paint seams split cleanly at the belt lines.
+ * The tunic takes the skin body's weights, so each cloth vertex follows the skin surface beneath
+ * it and the skin torso cannot move through the cloth in a pose.
  */
-function rivenTunic(h: HumanoidShape): Sdf {
+function rivenTunic(h: HumanoidShape, skin: Sdf | undefined): Sdf {
   const s = RIVEN.shirt;
   const sleeveEnd = (j: ArmJoints): V3 =>
     j.ELBOW === RIVEN.elbow ? s.sleeveEnd : [j.ELBOW[0] - 0.008, j.ELBOW[1] + 0.016, j.ELBOW[2] - 0.002];
   const sleeves = h.perArm((j) => sdf.cone(s.sleeveStart, sleeveEnd(j), ...s.sleeveR).bone('upperarm.L'));
   const body = sdf.smoothUnion(0.012, h.weighted(h.torso), sleeves);
   const [belt0, belt1] = s.belt;
-  return body.paintWhere(h.band(belt0, belt1), BELT);
+  const tunic = body.paintWhere(h.band(belt0, belt1), BELT);
+  return skin ? new Sdf(tunic.dist, tunic.bounds, tunic.color, skinSurfaceTags(skin)) : tunic;
 }
 
 // ----------------------------------------------------------------------------- Riven hair
@@ -239,6 +279,7 @@ export function rivenHumanoid(kind: HumanoidKind): AssetDefinition {
   const extra = kind.extra;
   const withHair = kind.hair !== false;
   const withShirt = kind.undershirt !== false;
+  let skinShape: Sdf | undefined;
   return humanoidAsset({
     ...kind,
     hair: false,
@@ -246,11 +287,13 @@ export function rivenHumanoid(kind: HumanoidKind): AssetDefinition {
     proportions: RIVEN,
     paintSkin(skin, h) {
       const repainted = rivenFace(carveJaw(skin), h);
-      return paintSkin ? paintSkin(repainted, h) : repainted;
+      const out = paintSkin ? paintSkin(repainted, h) : repainted;
+      skinShape = out;
+      return out;
     },
     extra(k, h) {
       if (withShirt)
-        k.body('undershirt', rivenTunic(h), {
+        k.body('undershirt', rivenTunic(h, skinShape), {
           color: k.tint('cloth'),
           roughness: 0.85,
         });
