@@ -1,0 +1,24 @@
+G2 round 1 vision verdict: FAIL
+judge_route: claude-agent/sonnet#xhigh (judge_family claude)
+audited_head: ae0f3d1c (base built by commit 8942fa08)
+inputs: out/riven-lands/avatar-base/render.png (16:12:12, newer than both sources), reference-designs/riven-base-mockups-20261216/c-sheet-try1.png
+record: g2-round1-ae0f3d1.json
+
+cue 1 tall slim adult, not chibi: PASS. Tall slim figure, long thin limbs, about 4.5 heads with the hair. The head reads large and no neck is visible.
+cue 2 long torso, slim arms and legs: PASS. Torso about 0.8 of the leg length (the mockup has the same ratio). Arms and legs are thin.
+cue 3 heart face, high cheekbones, arched brows: PASS (weak). Widest at the cheeks, narrow chin, arched brows. The cheeks are puffy lobes and the mouth is a tiny dot.
+cue 4 plain muted underclothes in the Riven palette: FAIL. Sleeve caps are saturated blue (S 0.36 against tunic S 0.18). A navy patch (S 0.59) shows under the tunic hem. The sky-blue tunic is off the earth palette.
+cue 5 four views, one figure, one height: PASS. Heights 419, 429, 435, 421 px (3.8 percent spread). The same garments and hair show in all views.
+
+Chibi or broken: not chibi. No floating parts, no holes, face readable. Defects: trousers poke above the tunic hem at both hips, jagged hem, brown streak under the belt, belt notch at the back, no neck, lumpy cheeks.
+
+Rework asks for Green (cue 4 blocks the gate; the others are advised):
+1. Colour: give the sleeve caps and the under-hem surface the same slot colour and saturation as the tunic (S at or below 0.2).
+2. Colour: move the tunic to the earth family of design C (sage or olive, for example near #7a8467) and keep the trousers and shoes dark and low in saturation.
+3. Garment: lower the trouser waist or lengthen the tunic hem so no trouser hump shows at the hips. Make the hem one smooth line.
+4. Garment: remove the brown streak below the belt and the notch in the back of the belt. Long sleeves rolled to the elbow, as in the mockup, are optional.
+5. Face: replace the puffy cheek lobes with higher, flatter cheekbone planes and a clean taper from cheek to chin. Give the mouth a visible width.
+6. Shape: add a short neck so the chin does not rest on the collar.
+7. Hair: add a braid or a tie so the hairstyle reads like the mockup. Reduce the bulk of the dome behind the head in the side view.
+
+facts changed: none

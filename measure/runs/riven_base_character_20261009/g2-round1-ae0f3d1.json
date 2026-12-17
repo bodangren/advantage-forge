@@ -1,0 +1,30 @@
+{
+  "gate": "G2",
+  "round": 1,
+  "judge_route": "claude-agent/sonnet#xhigh",
+  "judge_family": "claude",
+  "builder_family": "unknown",
+  "audited_head": "ae0f3d1c",
+  "built_by_commit": "8942fa08",
+  "inputs": [
+    "out/riven-lands/avatar-base/render.png",
+    "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+    "measure/tracks/riven_base_character_20261009/spec.md"
+  ],
+  "verdict": "fail",
+  "checks": {
+    "cue1_tall_slim_adult_not_chibi": true,
+    "cue2_long_torso_slim_arms_legs": true,
+    "cue3_heart_face_high_cheekbones_arched_brows": true,
+    "cue4_plain_muted_underclothes_riven_palette": false,
+    "cue5_four_views_one_figure_one_height": true
+  },
+  "evidence": {
+    "cue1_tall_slim_adult_not_chibi": "The figure is tall and slim with long thin limbs, about 4.5 heads with the hair. It does not show the big head and short limbs of chibi. The round head, with no visible neck, reads large for an adult.",
+    "cue2_long_torso_slim_arms_legs": "The torso from shoulder to crotch is about 0.8 of the leg length, the arms are thin tubes that reach mid-thigh, and the legs are slim. The same ratio holds in the mockup.",
+    "cue3_heart_face_high_cheekbones_arched_brows": "The face is widest at the cheeks and tapers to a narrow chin, and the brows are thin and arched. The cheeks read as puffy lobes, not as cheekbones. The mouth is a tiny pink dot. Weak pass.",
+    "cue4_plain_muted_underclothes_riven_palette": "Tunic, belt, trousers, and shoes are all present and plain. Saturated blue patches break the muted rule: the sleeve caps (about #5982b3, S 0.36) against the tunic (#7790a0, S 0.18), and a navy patch (about #163756, S 0.59) under the tunic hem. The cool sky-blue tunic is also off the earth palette of design C (sage). The source declares one option per slot, so options in the default saturation family are not visible in the render.",
+    "cue5_four_views_one_figure_one_height": "Front, three-quarter, side, and back show the same hair, tunic, belt, trousers, and shoes. Measured figure heights are 419, 429, 435, and 421 px, a spread of 3.8 percent that the camera and the forward feet explain."
+  },
+  "notes": "Verdict fail: cue 4 fails, the other four cues pass. builder_family is unknown because the Green route is not recorded in jr-green-117567e.log; the judge family is claude and the orchestrator must confirm it differs from the builder family. render.png (16:12:12) is newer than both sources (16:08:37 and 16:10:28) and the sources match commit 8942fa08. Other findings: the trousers rise above the tunic hem as dark humps at both hips and the hem is jagged; a brown streak below the belt on the front reads as a stain; the belt has a notch at the back; there is no visible neck; the cheeks are lumpy; the mouth is nearly invisible at 128 px; the hair is a smooth cap with two front locks and no braid; the default skin is pale against the warm tan of the mockup. No floating parts and no holes. The face is readable."
+}
