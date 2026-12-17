@@ -6,7 +6,7 @@
     "series": "Level 1",
     "lesson": 1,
     "cover": "img-1.webp",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": "mias-balloon-animals",
@@ -15,7 +15,7 @@
     "series": "Level 2",
     "lesson": 1,
     "cover": "img-1.webp",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": "mia-is-a-big-bear",
@@ -24,7 +24,7 @@
     "series": "Level 3",
     "lesson": 1,
     "cover": "img-1.webp",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": "aunt-anna-and-the-band",
@@ -33,6 +33,6 @@
     "series": "Level 4",
     "lesson": 1,
     "cover": "img-1.webp",
-    "reviewed": false
+    "reviewed": true
   }
 ]

@@ -47,3 +47,16 @@ The later change must keep provenance and must derive `reviewed` from an explici
   (`assets/` and unrelated `tests/` files). No error names a changed file.
 - Known unrelated test failure at the time of this change: tests/preset-colour.test.ts
   (science-p3-ben, science-p3-lily missing from the pin), from commit 9af37d95.
+
+## Sentence review
+
+- Owner decision: Daniel answered "Ok".
+- Google Task id: `Z28zcy1Xa3czS1QtaFhUZw`.
+- Reply subtask id: `S3V6c2NRd1VMLVliUWU1aw`.
+- Date: 2026-12-17.
+- Reviewer: Daniel.
+- Review list: `docs/thai-sentence-review-list.md`. The list stays unchanged.
+- Result: 39 sentences approved, no correction.
+- Sentences per pack: `lilys-toy-box` 7, `mias-balloon-animals` 11, `mia-is-a-big-bear` 12, `aunt-anna-and-the-band` 9.
+- Pack change: each translated sentence in the four demo packs has `review` set to `approved`. The `origin` stays `model`. No Thai text changed.
+- Index: the four demo rows in `demo/public/stories/index.json` read `reviewed: true` after this answer.

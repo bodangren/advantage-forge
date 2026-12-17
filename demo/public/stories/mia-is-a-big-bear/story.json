@@ -142,7 +142,7 @@
       ],
       "translation": "มีอาอยู่ที่บ้านของลิลลี่",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 0
     },
     {
@@ -157,7 +157,7 @@
       ],
       "translation": "พวกเธอเล่นเกมสัตว์",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 0
     },
     {
@@ -170,7 +170,7 @@
       ],
       "translation": "พวกเธอสนุกกัน",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 0
     },
     {
@@ -186,7 +186,7 @@
       ],
       "translation": "ตัวของเธอใหญ่และเป็นสีน้ำตาล",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 0
     },
     {
@@ -201,7 +201,7 @@
       ],
       "translation": "ปิ๊ปเดินเข้ามาในห้อง",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 1
     },
     {
@@ -216,7 +216,7 @@
       ],
       "translation": "เขาเห็นหมีตัวใหญ่",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 1
     },
     {
@@ -231,7 +231,7 @@
       ],
       "translation": "ปิ๊ปวิ่งไปหลังโซฟา",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 1
     },
     {
@@ -248,7 +248,7 @@
       ],
       "translation": "เขามองมีอาด้วยตากลมโต",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 1
     },
     {
@@ -263,7 +263,7 @@
       ],
       "translation": "มีอานั่งลงบนพื้น",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 2
     },
     {
@@ -278,7 +278,7 @@
       ],
       "translation": "ปิ๊ปมองหน้าของเธอ",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 2
     },
     {
@@ -293,7 +293,7 @@
       ],
       "translation": "แล้วเขาก็เดินมาหาเธอ",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 2
     },
     {
@@ -307,7 +307,7 @@
       ],
       "translation": "ตอนนี้ปิ๊ปมีความสุข",
       "origin": "model",
-      "review": "unreviewed",
+      "review": "approved",
       "paragraph": 2
     }
   ],
