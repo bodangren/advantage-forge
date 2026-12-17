@@ -190,7 +190,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G2: Set origins in the workbook importer
 
-- [~] Task: Mark the origin of each gloss that `buildStory` writes.
+- [x] Task: Mark the origin of each gloss that `buildStory` writes. (916c48b9b3ce1e35193b991da78065963075a2ed)
   - Files: `scripts/apk3d-import.ts`.
   - Red file `tests/apk3d/story-import.test.ts`: case `workbook translation gets workbook origin`;
     case `fallback gloss gets model origin`;
@@ -206,7 +206,6 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     Regenerate a stored fixture pack only when the importer output changes. The Thai hash stays equal.
   - Done when: a mixed pack carries both workbook and model origins; the pack flag stays true for
     model text; no Thai string differs from its workbook value.
-  - Result: pending.
   - Red evidence (strategy rows WI1 to WI9, run 11798): `tests/apk3d/story-import.test.ts` exits 1 with
     `Test Files 1 failed | 1 passed (2)` and `Tests 4 failed | 64 passed (68)`. The failing rows are WI1,
     WI2, WI3, and WI5. Each fails on its own assertion, because `buildStory` writes no origin. WI1 finds
@@ -224,6 +223,19 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     fixed count of Thai entries (H5). WI9 reads the Thai and projection hashes of the nine fixture packs
     from the helper `tests/apk3d/thai-hash.ts` and the baseline table of the strategy. The task stays `[~]`
     for Green.
+  - Result: 916c48b9b3ce1e35193b991da78065963075a2ed. Green evidence (run 11807):
+    - Implementation commit: `916c48b9` `feat(thai): mark the origin of each workbook gloss` (only `scripts/apk3d-import.ts`).
+    - Paragraphs with a workbook translation get `origin: workbook`. Paragraphs without one get `origin: missing` and no translation.
+    - A word with `thai_definition` gets `origin: workbook`. A word that only `THAI_GLOSSES` can translate gets `origin: model` and sets `source.translationsGenerated: true`. The flag stays absent with no model gloss.
+    - The importer writes no `review` marker and no `source.review`. A sentence without a translation gets no marker.
+    - No Thai text, no table entry, no test, and no pack file changed. The stored fixture packs are not regenerated, so they carry no origin fields until a regeneration.
+    - GREEN_TEST_COMMAND: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"`; exit 0; `Test Files 3 passed (3)`; `Tests 86 passed (86)`. Rows WI1 to WI9 pass.
+    - Importer type check (`tsc --noEmit` on `scripts/apk3d-import.ts` with a scratch tsconfig that extends the repo tsconfig): exit 0.
+    - Type check (`node node_modules/typescript/bin/tsc --noEmit`): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the key files against `strategy-tsc-baseline-078f60c.txt` is empty; no output line names `apk3d-import`.
+    - CO3 (`node` script of section 12, base `865e7f2e`): `thai_files_checked: 13`; `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0.
+    - Red test file unchanged: `git diff 9e60c2f4 HEAD -- tests/apk3d/story-import.test.ts` is empty.
+    - `node measure/tools/generate.mjs --check` exits 0 (Measure facts are current, 4 files); `./measure/doctor.sh` exits 0.
+    - The full suite was not run. The orchestrator runs it at the phase gate.
 
 ### G3: Carry review markers through the bank importer
 
