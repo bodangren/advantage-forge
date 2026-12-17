@@ -1,0 +1,60 @@
+MEASURE_AGENT_RESULT
+run_id: 11792
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: G5 third task "Prepare the sentence translations for Daniel's separate review." (session P3 G5c)
+status: pass
+baseline_sha: d515771745615bcbccccd0a775cf4a4970d93cbc
+phase_base_sha: d515771745615bcbccccd0a775cf4a4970d93cbc
+role_base_sha: d515771745615bcbccccd0a775cf4a4970d93cbc
+red_pre_commit_head: d515771745615bcbccccd0a775cf4a4970d93cbc
+resulting_head: d8eee9cba0782aa09af82b7fc57f5e7b42105d25
+commits:
+- d8eee9cba0782aa09af82b7fc57f5e7b42105d25 (test(thai): red tests for the sentence review list)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-d515771.log)
+files:
+- tests/apk3d/thai-sentence-review-list.test.ts (new owned test file; describe "the sentence review list for Daniel (G5c)" with 6 rows RL1 to RL6)
+- measure/tracks/game_thai_localization_20260928/plan.md (G5 third task marked [~]; Red evidence and Red notes added; Result stays pending for Green)
+- measure/runs/game_thai_localization_20260928/mid-red-d515771.log (this log)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/thai-sentence-review-list.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 1 failed (1); Tests 6 failed (6)
+- failing rows: RL1, RL2, RL3, RL4, RL5, RL6. Each fails on its own assertion with `script missing: scripts/thai-sentence-review-list.mjs` before any spawn. No spawn error is thrown.
+- guards at Red: none. G5c has no guard row: all six strategy rows are fail rows. G5 tasks 1 and 2 tests were not changed or rerun.
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (comm -13 of the key files against strategy-tsc-baseline-078f60c.txt is empty), no error names the new test file or a Thai path
+- full-suite baseline not rerun: recorded at measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log (one known failure, tests/preset-colour.test.ts)
+- H6 met: the new test file holds no Thai character (grep over the Thai code point range returns exit 1); the Thai detection regex uses \u0E00-\u0E7F escapes. H1 met: no Thai text and no production file changed. H5 met: no row holds a fixed count of Thai entries; RL1 computes the expected set from the packs and the labeled count comes from stdout `entries: <n>` (A3). H7 met: the rows spawn the script with --out in a temporary folder; no importer main runs; the real demo stories tree hash and git status are compared before and after.
+- dirty tree classification before editing: scripts/cover-headroom-*.mjs, bench/**, docs mockups, reference images, download.html, measure/graph.db, and measure/runs files of other tracks are unrelated user or other-session work; no dirty path touched this track. This Red round wrote only its three owned paths.
+exact_remaining_failures:
+- RL1 the list holds every unreviewed sentence of the four demo packs (fails on `script missing: scripts/thai-sentence-review-list.mjs`, expected exists true)
+- RL2 each list entry copies the Thai text unchanged (fails on the same script-missing assertion)
+- RL3 the list holds no approved sentence (fails on the same script-missing assertion)
+- RL4 the committed sentence review list equals the script output (fails on the same script-missing assertion)
+- RL5 the script holds no Thai character and the list copies only demo pack Thai (fails on the same script-missing assertion)
+- RL6 the script changes no pack file and no repository file (fails on the same script-missing assertion)
+- All 6 rows are expected to pass after Green writes the script and the committed list. The script docs/thai-sentence-review-list.md and scripts/thai-sentence-review-list.mjs do not exist yet.
+design_notes:
+- The test follows seam S4: it spawns `node scripts/thai-sentence-review-list.mjs [--packs <dir>] [--out <file>]` with an explicit --out under a temporary folder (mkdtempSync, removed in afterAll). The real-pack runs omit --packs so the default packs folder demo/public/stories is exercised. It never writes in docs/.
+- The Markdown parser expects one table with the columns Pack, Sentence, English, Thai in this order, a Markdown separator, and one row per entry. It decodes backslash-pipe to a pipe and accepts one optional padding space each side; cell text is otherwise compared with === to the pack values.
+- The current review marker is not a fifth column: S4 and plan.md pin the four columns. The marker is the filter `review: 'unreviewed'`; RL1 computes that set from the packs and RL3 checks approved sentences are absent. If the PM wants a visible marker column, the strategy seam S4 must change first.
+- RL1 keys rows by pack id plus sentence id and proves no missing, extra, or duplicate entry; each of the four packs has at least one expected and at least one listed row (A4). Counts come from the packs; no fixed count appears.
+- RL2 also uses a synthetic pack with a pipe in the English and Thai text and a second sentence with leading, trailing, and double internal spaces; it catches a script that trims, normalizes, or re-encodes the text (MU20).
+- RL3 uses synthetic sentences: one approved, one unreviewed, one model with no review field (listed, rule 4), and one workbook with no review field (not listed, rule 3). The presence controls run before the absence checks (A4).
+- RL4 compares docs/thai-sentence-review-list.md byte-for-byte with the script output for the real packs.
+- RL5 checks the script source holds no Thai character (H6) and every Thai cell equals a demo pack sentence translation with no Thai left outside those cells.
+- RL6 copies demo/public/stories into the temporary folder, runs the script on the copy and on the real packs with --out in the temporary folder, and compares the copied tree hash, the real demo stories tree hash captured at module load, and `git status --short` before and after.
+anti_patterns_used: A3 (the only count is the parsed labeled integer `entries: <n>`, compared with the parsed rows); A4 (RL1 asserts a non-empty expected set and a non-empty row set per pack before membership checks; RL2 checks rows first; RL3 asserts the positive rows before the absence rows; RL5 asserts rows and demo Thai strings first); A5 (the plan and this log quote the command, exit code, and labeled counts); A7 (no bare English word in a filter; membership is by exact pack id plus sentence id); A9 (the new test names no measure/ path; grep prints nothing).
+plan_updates: G5 third task: marker set to [~]; Red evidence and Red notes added; Result stays pending (Green).
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none (no company-facing fact moved; no Thai text changed).
+handoff:
+- Next role: Green (use a non-deepseek family). Create scripts/thai-sentence-review-list.mjs and generate docs/thai-sentence-review-list.md only. Do not change tests/apk3d/thai-sentence-review-list.test.ts.
+- Script contract (seam S4): command line `node scripts/thai-sentence-review-list.mjs [--packs <dir>] [--out <file>]`, defaults `demo/public/stories` and `docs/thai-sentence-review-list.md`. It reads each pack's story.json (each pack folder under the packs dir; reading index.json for order is optional and both files exist in synthetic folders). It lists one row per translated sentence whose review state is unreviewed under the entry rules: `review: 'unreviewed'`; model or no origin with no `review` field and a translation (rule 4); exclude `review: 'approved'`, exclude workbook default with no `review` field (rule 3), and exclude a sentence with no translation. The table has the columns Pack, Sentence, English, Thai in this order. The Sentence cell holds the sentence id (for example `s-1`). Copy the text unchanged (no trim or normalize). In a cell, write a pipe character as backslash-pipe (`|` -> `\|`). Print exactly the labeled line `entries: <n>` to stdout, with n equal to the row count. Write only the --out file; never rewrite a pack.
+- Generate docs/thai-sentence-review-list.md with the script (run it with the default packs and default out, or with --out docs/thai-sentence-review-list.md). The script source must hold no Thai character: it reads Thai from the packs.
+- GREEN_TEST_COMMAND: the same targeted command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/thai-sentence-review-list.test.ts --maxWorkers=1". Expect exit 0, Test Files 1 passed (1), Tests 6 passed (6).
+- Mutations for this task are MU20 to MU22 (strategy section 7): trimming the Thai text must fail RL2; listing approved sentences must fail RL3; rewriting a pack file must fail RL6.
+- The task stays [~]. G5 task 4 (Daniel's gate) stays [b] deferred:thai. The orchestrator updates the board.
+- No question for the orchestrator. The strategy defaults D1 to D7 were used unchanged.
+END_MEASURE_AGENT_RESULT
