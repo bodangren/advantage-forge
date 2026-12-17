@@ -279,8 +279,8 @@ describe('practice input', () => {
     id: 'saved',
     level: 'A1',
     vocabulary: [
-      { id: '3f1c0d52-0000-4000-8000-000000000001', term: 'bridge', translation: 'สะพาน' },
-      { id: '3f1c0d52-0000-4000-8000-000000000002', term: 'lantern', translation: 'โคมไฟ' },
+      { id: '3f1c0d52-0000-4000-8000-000000000001', term: 'bridge', translation: 't-bridge' },
+      { id: '3f1c0d52-0000-4000-8000-000000000002', term: 'lantern', translation: 't-lantern' },
     ],
     sentences: [
       { id: '3f1c0d52-0000-4000-8000-000000000003', text: 'The river is wide.', words: ['The', 'river', 'is', 'wide.'] },
@@ -539,5 +539,254 @@ describe('model assets', () => {
       }).success,
     ).toBe(false);
     expect(runtimeEdition3DSchema.safeParse({ ...edition, id: 'huge' }).success).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------- G1: origin, review, source.review
+// Rows SC1 to SC10 of measure/tracks/game_thai_localization_20260928/test-strategy.md section 6.
+// No Thai literal: translations are ASCII placeholders (hard rule H6).
+
+type Pack = Record<string, any>;
+type Issue = { code: string; path: PropertyKey[]; message: string };
+
+const ENTRY_KINDS = ['paragraphs', 'vocabulary', 'sentences'] as const;
+const ORIGINS = ['workbook', 'model', 'missing'] as const;
+const REVIEWS = ['approved', 'unreviewed'] as const;
+const DEMO_DIR = join(process.cwd(), 'demo', 'public', 'stories');
+const DEMO_IDS = readdirSync(DEMO_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
+
+/** A writable copy of the base pack (the parsed fixture `pip-is-brave`: workbook text, flag absent). */
+const basePack = (): Pack => JSON.parse(JSON.stringify(loadStory('pip-is-brave')));
+
+/** The base pack with `patch` on the first entry of each kind in `kinds`. Each gets a placeholder translation. */
+const withMarkers = (patch: Pack, kinds: readonly (typeof ENTRY_KINDS)[number][] = ENTRY_KINDS): Pack => {
+  const pack = basePack();
+  for (const kind of kinds) {
+    pack[kind] = pack[kind].map((e: Pack, i: number) => (i === 0 ? { ...e, translation: 't-1', ...patch } : e));
+  }
+  return pack;
+};
+
+const COMPLETE_REVIEW = {
+  approved: true,
+  reviewer: 'Reviewer A',
+  date: '2026-12-16',
+  recordPath: 'docs/thai-review-record.md',
+};
+
+const withReview = (review: unknown): Pack => {
+  const pack = basePack();
+  return { ...pack, source: { ...pack.source, review } };
+};
+
+const lastKey = (issue: Issue): PropertyKey | undefined => issue.path[issue.path.length - 1];
+
+const issuesOf = (pack: unknown): Issue[] => {
+  const result = storyInputSchema.safeParse(pack);
+  return result.success ? [] : (result.error.issues as unknown as Issue[]);
+};
+
+const expectParses = (pack: unknown, why: string): Pack => {
+  const result = storyInputSchema.safeParse(pack);
+  expect(result.success, `${why}: ${result.success ? '' : JSON.stringify(result.error.issues)}`).toBe(true);
+  return result.success ? (result.data as unknown as Pack) : {};
+};
+
+describe('story review markers (G1)', () => {
+  it('strict schemas accept origin and review on paragraphs, vocabulary, and sentences', () => {
+    let checked = 0;
+    for (const origin of ORIGINS) {
+      for (const review of REVIEWS) {
+        const input = withMarkers({ origin, review });
+        const parsed = expectParses(input, `origin ${origin}, review ${review}`);
+        for (const kind of ENTRY_KINDS) {
+          expect(parsed[kind][0].origin, `${kind} origin ${origin}`).toBe(origin);
+          expect(parsed[kind][0].review, `${kind} review ${review}`).toBe(review);
+          expect(parsed[kind][0], `${kind} entry`).toEqual(input[kind][0]);
+          checked += 1;
+        }
+      }
+    }
+    expect(checked).toBe(ORIGINS.length * REVIEWS.length * ENTRY_KINDS.length);
+    // Each field also stands alone.
+    for (const origin of ORIGINS) expectParses(withMarkers({ origin }), `origin ${origin} alone`);
+    for (const review of REVIEWS) expectParses(withMarkers({ review }), `review ${review} alone`);
+  });
+
+  it('practice words and sentences accept origin and review, and toPracticeInput keeps them', () => {
+    const input = withMarkers({ origin: 'model', review: 'unreviewed' }, ['vocabulary', 'sentences']);
+    const story = expectParses(input, 'marked story') as unknown as StoryInput;
+    const practice = toPracticeInput(story) as unknown as Pack;
+    expect(practice.vocabulary[0].origin).toBe('model');
+    expect(practice.vocabulary[0].review).toBe('unreviewed');
+    expect(practice.sentences[0].origin).toBe('model');
+    expect(practice.sentences[0].review).toBe('unreviewed');
+    const parsed = parsePracticeInput(practice) as unknown as Pack;
+    expect(parsed.vocabulary[0]).toEqual(practice.vocabulary[0]);
+    expect(parsed.sentences[0]).toEqual(practice.sentences[0]);
+    // A saved-flashcard input with markers (record ids, no English definition).
+    const flashcards = {
+      schemaVersion: 1,
+      id: 'saved',
+      level: 'A1',
+      vocabulary: [{ id: 'rec-1', term: 'bridge', translation: 't-1', origin: 'model', review: 'approved' }],
+      sentences: [
+        { id: 'rec-2', text: 'The river is wide.', words: ['The', 'river', 'is', 'wide.'], translation: 't-2', origin: 'workbook', review: 'unreviewed' },
+      ],
+    };
+    const savedParsed = parsePracticeInput(flashcards) as unknown as Pack;
+    expect(savedParsed.vocabulary[0].origin).toBe('model');
+    expect(savedParsed.vocabulary[0].review).toBe('approved');
+    expect(savedParsed.sentences[0].origin).toBe('workbook');
+    expect(savedParsed.sentences[0].review).toBe('unreviewed');
+  });
+
+  it('rejects unknown origin and review values', () => {
+    // Control: the allowed values parse. Without it, the strict schema alone passes the loop below.
+    for (const kind of ENTRY_KINDS) {
+      expectParses(withMarkers({ origin: 'model', review: 'approved' }, [kind]), `control ${kind}`);
+    }
+    const bad = ['generated', '', null, 'Model', 'pending', true, 1];
+    let rejected = 0;
+    for (const kind of ENTRY_KINDS) {
+      for (const field of ['origin', 'review'] as const) {
+        for (const value of bad) {
+          const issues = issuesOf(withMarkers({ [field]: value }, [kind]));
+          const tag = `${kind}.${field}=${JSON.stringify(value)}`;
+          expect(issues.length, `${tag} is rejected`).toBeGreaterThan(0);
+          expect(
+            issues.some((i) => lastKey(i) === field),
+            `${tag}: an issue path ends in ${field}: ${JSON.stringify(issues)}`,
+          ).toBe(true);
+          expect(
+            issues.some((i) => i.code === 'unrecognized_keys'),
+            `${tag}: the value fails, not the key`,
+          ).toBe(false);
+          rejected += 1;
+        }
+      }
+    }
+    expect(rejected).toBe(ENTRY_KINDS.length * 2 * bad.length);
+  });
+
+  it('source.review accepts approved false without evidence', () => {
+    const notApproved = expectParses(withReview({ approved: false }), 'approved false alone');
+    expect(notApproved.source.review).toEqual({ approved: false });
+    const approved = expectParses(withReview(COMPLETE_REVIEW), 'complete approval');
+    expect(approved.source.review).toEqual(COMPLETE_REVIEW);
+    // Evidence may accompany approved false.
+    expectParses(withReview({ ...COMPLETE_REVIEW, approved: false }), 'approved false with evidence');
+  });
+
+  it('parseStoryInput throws when approved is true and reviewer, date, or recordPath is missing or empty', () => {
+    // Control: a complete approval parses.
+    expect(() => parseStoryInput(withReview(COMPLETE_REVIEW))).not.toThrow();
+    let thrown = 0;
+    for (const field of ['reviewer', 'date', 'recordPath'] as const) {
+      const missing: Pack = { ...COMPLETE_REVIEW };
+      delete missing[field];
+      expect(() => parseStoryInput(withReview(missing)), `${field} missing`).toThrow(field);
+      expect(() => parseStoryInput(withReview({ ...COMPLETE_REVIEW, [field]: '' })), `${field} empty`).toThrow(field);
+      thrown += 2;
+    }
+    expect(() => parseStoryInput(withReview({ approved: true })), 'approved true alone').toThrow();
+    expect(thrown).toBe(6);
+  });
+
+  it('parseStoryInput throws on a date that is not an ISO date', () => {
+    // Control: an ISO date parses.
+    expect(() => parseStoryInput(withReview(COMPLETE_REVIEW))).not.toThrow();
+    const bad = ['16/12/2026', '2026-1-6', 'Dec 16 2026', '20261216', '2026-12-16T04:20:00Z'];
+    for (const date of bad) {
+      expect(() => parseStoryInput(withReview({ ...COMPLETE_REVIEW, date })), `date ${date}`).toThrow(/date/);
+    }
+  });
+
+  it('extra keys still fail at the story, a paragraph, a word, a sentence, and source', () => {
+    const pack = basePack();
+    const variants: Record<string, Pack> = {
+      story: { ...pack, extra: 1 },
+      paragraph: { ...pack, paragraphs: pack.paragraphs.map((p: Pack, i: number) => (i === 0 ? { ...p, extra: 1 } : p)) },
+      word: { ...pack, vocabulary: pack.vocabulary.map((w: Pack, i: number) => (i === 0 ? { ...w, extra: 1 } : w)) },
+      sentence: { ...pack, sentences: pack.sentences.map((s: Pack, i: number) => (i === 0 ? { ...s, extra: 1 } : s)) },
+      source: { ...pack, source: { ...pack.source, extra: 1 } },
+    };
+    expect(Object.keys(variants).length).toBe(5);
+    for (const [where, variant] of Object.entries(variants)) {
+      expect(storyInputSchema.safeParse(variant).success, `extra key on ${where}`).toBe(false);
+    }
+    expect(storyInputSchema.safeParse(pack).success).toBe(true);
+  });
+
+  it('every fixture pack and every demo pack still parses', () => {
+    expect(STORY_IDS.length).toBeGreaterThan(0);
+    expect(DEMO_IDS.length).toBeGreaterThan(0);
+    for (const id of STORY_IDS) {
+      expect(storyInputSchema.safeParse(readJson(join(STORIES_DIR, id, 'story.json'))).success, `fixture ${id}`).toBe(true);
+    }
+    for (const id of DEMO_IDS) {
+      expect(storyInputSchema.safeParse(readJson(join(DEMO_DIR, id, 'story.json'))).success, `demo ${id}`).toBe(true);
+    }
+  });
+
+  it('source.review rejects an unknown key with the unrecognized_keys code', () => {
+    // Control: a valid source.review parses. Without it this row passes before the schema exists.
+    expectParses(withReview(COMPLETE_REVIEW), 'control');
+    expectParses(withReview({ approved: false }), 'control approved false');
+    const issues = issuesOf(withReview({ ...COMPLETE_REVIEW, extra: 1 }));
+    expect(issues.some((i) => i.code === 'unrecognized_keys' && lastKey(i) === 'review')).toBe(true);
+    const falseIssues = issuesOf(withReview({ approved: false, extra: 1 }));
+    expect(falseIssues.some((i) => i.code === 'unrecognized_keys' && lastKey(i) === 'review')).toBe(true);
+  });
+
+  it('a pack with no marker parses to entries with no origin, no review, and no source.review key', () => {
+    const parsed = expectParses(basePack(), 'base pack');
+    let seen = 0;
+    for (const kind of ENTRY_KINDS) {
+      expect(parsed[kind].length, kind).toBeGreaterThan(0);
+      for (const entry of parsed[kind] as Pack[]) {
+        expect('origin' in entry, `${kind} origin key`).toBe(false);
+        expect('review' in entry, `${kind} review key`).toBe(false);
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+    expect('review' in parsed.source).toBe(false);
+  });
+
+  it('legacy conversion keeps the generated flag and adds no marker', () => {
+    const story = loadStory('pip-is-brave');
+    const old = {
+      ...story,
+      level: 'CEFR A0',
+      paragraphs: story.paragraphs.map(({ text, translation }) => ({ text, th: translation })),
+      vocabulary: story.vocabulary.map(({ term, translation, ...rest }) => ({ ...rest, word: term, th: translation })),
+      sentences: story.sentences.map(({ text, ...rest }) => ({ ...rest, answer: text })),
+      source: { file: story.source.file, thaiGlossesGenerated: true },
+    };
+    delete (old as { schemaVersion?: number }).schemaVersion;
+    const converted = fromStoryPack(old) as unknown as Pack;
+    expect(converted.source.translationsGenerated).toBe(true);
+    expect('review' in converted.source).toBe(false);
+    for (const kind of ENTRY_KINDS) {
+      expect(converted[kind].length, kind).toBeGreaterThan(0);
+      for (const entry of converted[kind] as Pack[]) {
+        expect('origin' in entry, `${kind} origin key`).toBe(false);
+        expect('review' in entry, `${kind} review key`).toBe(false);
+      }
+    }
+  });
+
+  it('a story with markers still maps to the two APK shapes without them', () => {
+    const marked = expectParses(
+      withMarkers({ origin: 'model', review: 'unreviewed' }),
+      'marked story',
+    ) as unknown as StoryInput;
+    expect(toVocabularyInput(marked).length).toBeGreaterThan(0);
+    expect(toSentenceInput(marked).length).toBeGreaterThan(0);
+    expect(Object.keys(toVocabularyInput(marked)[0]!)).toEqual(['term', 'translation']);
+    expect(Object.keys(toSentenceInput(marked)[0]!)).toEqual(['term', 'translation']);
   });
 });

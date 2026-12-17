@@ -1,0 +1,30 @@
+Red evidence, task G1 (origin, review, source.review in the strict schemas). Role: measure-mid-red, run_id 11746.
+phase_base_sha = role_base_sha = 69c7e96c17c7052c7a125c963842419f1f900e8b
+
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts --maxWorkers=1"
+Exit code: 1
+ Test Files  1 failed (1)
+      Tests  8 failed | 39 passed (47)
+
+Failed rows (each fails on its own assertion; the cause is `unrecognized_keys` for origin, review, or source.review):
+  SC1  strict schemas accept origin and review on paragraphs, vocabulary, and sentences
+  SC2  practice words and sentences accept origin and review, and toPracticeInput keeps them
+  SC3  rejects unknown origin and review values (control `model`/`approved` fails first)
+  SC4  source.review accepts approved false without evidence
+  SC5  parseStoryInput throws when approved is true and reviewer, date, or recordPath is missing or empty (control fails first)
+  SC6  parseStoryInput throws on a date that is not an ISO date (control fails first)
+  SC8  source.review rejects an unknown key with the unrecognized_keys code (control fails first)
+  SC10 (second part) a story with markers still maps to the two APK shapes without them
+
+Guard rows that pass at Red:
+  SC7  extra keys still fail; every fixture pack and every demo pack still parses
+  SC9  a pack with no marker parses to entries with no origin, no review, and no source.review key
+  SC10 (first part) legacy conversion keeps the generated flag and adds no marker
+
+Other edits (hard rule H6): the two Thai literals of the practice input fixture are now the ASCII placeholders `t-bridge` and `t-lantern`.
+Not edited: the assertions of contracts.test.ts lines 123-131 and 218-240 and of content.test.ts lines 8-22 (rows PP2 to PP4 belong to the G4 Red round).
+Baseline full suite before the first edit: red-baseline-fullsuite-69c7e96.log (1 failed file: tests/preset-colour.test.ts).
+
+Type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+  exit 2; `error TS` lines: 53 (baseline 53); files with errors: 15 (baseline 15).
+  `comm -13 <baseline key> <after key>`: empty. No new diagnostic. No error names a Thai path.

@@ -32,7 +32,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G1: Add the minimum gloss schema and the source review
 
-- [ ] Task: Add origin, review, and `source.review` to the strict schemas.
+- [~] Task: Add origin, review, and `source.review` to the strict schemas.
   - Files: `src/apk3d/contracts/story-input.ts` (paragraph, vocabulary, sentence, practice, and source schemas).
   - Red file `tests/apk3d/contracts.test.ts`: case `strict schemas accept origin and review on paragraphs, vocabulary, and sentences`;
     case `rejects unknown origin and review values`;
@@ -47,7 +47,13 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     Do not change `toStoryIndexEntry` in this task.
   - Done when: the schemas accept the declared values; unknown values fail validation; incomplete
     approval evidence fails `parseStoryInput`; extra keys still fail; the index derivation is unchanged.
-  - Result: pending.
+  - Red evidence (strategy rows SC1 to SC10, run 11746): `tests/apk3d/contracts.test.ts` exits 1 with
+    `Test Files 1 failed (1)` and `Tests 8 failed | 39 passed (47)`. Rows SC1 to SC6, SC8, and SC10 (APK shapes
+    with markers) fail on `unrecognized_keys`. Rows SC7, SC9, and SC10 (legacy part) pass as guards. The two Thai
+    literals of the practice fixture are now ASCII placeholders (H6). Rows PP2 to PP4 stay with the G4 Red round.
+    The full-suite baseline and the type-check compare (53 errors, 15 files, no new diagnostic) are in
+    `measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log` and `red-g1-69c7e96.log`.
+  - Result: pending (Green).
 
 ### G5: Derive the index row and migrate the demo packs
 

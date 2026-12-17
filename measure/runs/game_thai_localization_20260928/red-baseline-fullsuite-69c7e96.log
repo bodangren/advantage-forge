@@ -1,0 +1,11 @@
+Full-suite baseline before the first Phase 3 Red edit (role: measure-mid-red, task G1, run_id 11746)
+Tree: HEAD c3bfd04b over phase_base_sha 69c7e96c17c7052c7a125c963842419f1f900e8b. No test file edited before the run.
+Command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 3600 node node_modules/vitest/vitest.mjs run --maxWorkers=1"
+Exit code: 1
+Wall time: 2528 s
+ Test Files  1 failed | 348 passed | 4 skipped (353)
+      Tests  1 failed | 4846 passed | 29 skipped (4876)
+Failed file: tests/preset-colour.test.ts (the known failure, card tests_preset_colour_pin_20261216).
+Failed test: "keeps every pinned asset, preset, and slot, and reports each change by name"
+Reason: science-p3-ben and science-p3-lily are not in the pin. It is not a Thai track failure.
+No other failed file.
