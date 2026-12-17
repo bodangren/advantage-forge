@@ -6,7 +6,7 @@ Phase 1 of the track writes the proportion table and the torso revolve. Phase 3 
 
 ## The base (1x)
 
-The measures come from the brief of 1.6 m and 5 heads (`measure/tracks/riven_base_character_20261009/spec.md`, Measures). They do not come from a mockup. The style of design C try 1 (a tall figure with a long torso, slim limbs, and a narrow heart-shaped head) sets the choices inside the ranges. The tests in `tests/riven-fit-table.test.ts` check the table against the ranges.
+The measures come from the brief of 1.6 m and 5 heads (`measure/tracks/riven_base_character_20261009/spec.md`, Measures). They do not come from a mockup. The style of design C try 1 sets the choices inside the ranges. Design C try 1 is a tall figure with a long torso, slim limbs, and a narrow heart-shaped head. The tests in `tests/riven-fit-table.test.ts` check the table against the ranges.
 
 Units are meters. The figure stands on y = 0 and faces +Z. +X is the character's left. A joint row holds the left joint, and the right joint mirrors it in x. A cell that does not apply holds `-`.
 
@@ -44,13 +44,13 @@ How to read the table:
 
 ## Torso revolve
 
-The torso is a revolve of this profile, from the neck down to the hem. The first and the last radius are 0, which closes the shape. The y values descend. The hem lies 0.06 m below the hip joint.
+The torso is a revolve of this profile, from the neck down to the hem. The build scales the revolve by 0.78 in z. The first and the last radii are 0, which closes the shape. The y values descend. The top row lies below the chin (y 1.28). The hem lies 0.065 m below the hip joint.
 
 | Radius | y |
 | --- | --- |
-| 0 | 1.31 |
-| 0.055 | 1.305 |
-| 0.09 | 1.285 |
+| 0 | 1.275 |
+| 0.055 | 1.27 |
+| 0.09 | 1.25 |
 | 0.12 | 1.245 |
 | 0.13 | 1.19 |
 | 0.12 | 1.1 |
