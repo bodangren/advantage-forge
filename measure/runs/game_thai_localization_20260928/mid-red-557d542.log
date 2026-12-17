@@ -1,0 +1,59 @@
+MEASURE_AGENT_RESULT
+run_id: 11781
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: G5 Migrate the four demo packs with sentence-level markers (session P3 G5b)
+status: pass
+baseline_sha: 557d542c8d5a995ebf712617e57399f3aac0d8a9
+phase_base_sha: 557d542c8d5a995ebf712617e57399f3aac0d8a9
+role_base_sha: 557d542c8d5a995ebf712617e57399f3aac0d8a9
+red_pre_commit_head: 557d542c8d5a995ebf712617e57399f3aac0d8a9
+resulting_head: 0421c1a66e08237b835555280a46825e3fdc8587
+commits:
+- 0421c1a66e08237b835555280a46825e3fdc8587 (test(thai): red tests for the demo pack review markers)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-557d542.log)
+files:
+- tests/host/demo-stories.test.ts (owned test; new describe "the demo packs carry the review state (G5b)" with 8 cases, rows DM1 to DM8; the 13 existing rows are unchanged)
+- tests/apk3d/thai-hash.ts (new helper; the hash definitions and the baseline table of strategy section 5; vitest does not collect it)
+- measure/tracks/game_thai_localization_20260928/plan.md (G5 second task marked [~]; Red evidence added; Result stays pending for Green)
+- measure/runs/game_thai_localization_20260928/mid-red-557d542.log (this log)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/demo-stories.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 1 failed (1); Tests 5 failed | 16 passed (21)
+- failing rows: DM1, DM2, DM3, DM4, DM5 (each fails on its own assertion)
+- guards that pass at Red: DM6 (thai hash and projection hash), DM7 (the two A1 fixtures), DM8 (the review record names every demo pack); the 13 existing rows pass
+- neighbour files with the Red file in place: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"; exit 0; Test Files 2 passed (2); Tests 77 passed (77)
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (comm -13 of the key files against strategy-tsc-baseline-078f60c.txt is empty), no error names a Thai path
+- CO3 Thai check, command: node /tmp/opencode/co3-thai.mjs 557d542c8d5a995ebf712617e57399f3aac0d8a9 (the command of strategy section 12); exit 0; thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0
+- full-suite baseline not rerun: recorded at measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log (one known failure, tests/preset-colour.test.ts)
+- H6 met: the changed test file and the helper hold no Thai character; the Thai range of the existing regex now reads \u0E00-\u0E7F, so the changed file holds none. H1 met: no Thai text and no production file changed. H7 met: the rows read files and build clones in memory only; no importer runs and nothing is written. H5 met: no row holds a fixed count; the counts come from the packs and from the Glosses cell of the record.
+exact_remaining_failures:
+- DM1 each demo pack carries a documented approval from the record (finds translationsGenerated undefined, expected true; source.review is absent)
+- DM2 paragraph and vocabulary entries are model origin and approved (finds the paragraph origin undefined, expected model)
+- DM3 sentence translations are model origin and unreviewed (finds the sentence origin undefined, expected model)
+- DM4 the demo index rows match the packs and each pack reads partial (the derived row reads reviewed true against the reviewed false of the index row)
+- DM5 each demo row reads false because the sentences stay unreviewed (the derived row reads true, expected false; the clone whose sentences read approved reads false, expected true)
+- Each of the 5 fails on its own assertion. The four demo packs carry no markers and no flag today, so the derivation reads true while the index rows read false. This is the expected Red state.
+design_notes:
+- DM2 counts every approved entry of the pack (paragraphs, words, and sentences) and compares it with the Glosses cell of the pack row in docs/thai-review-record.md. The column comes from the table header, so the count is a labeled integer and a sentence approval raises it above the record (A3).
+- DM4 compares each index row with toStoryIndexEntry of the pack and keeps the order and the levels Pre-A1, A0, A0+, and A1. The row order and the levels pass today; only the reviewed flag differs.
+- DM5 proves that the false result comes from the sentences: a clone with every translated sentence set to approved must read true. The clone of the current packs reads false because no documented approval backs the sentence markers.
+- DM6 holds the baseline table of strategy section 5 and checks the helper against it. The self-test changes one Thai character and moves one translation without typing any Thai character: the mutation takes a character from the same Thai string.
+- DM7 reads the fixture index and the two A1 packs from disk; neither carries source.review and both read reviewed false.
+- The Red file adds rows only. The 13 existing rows of demo-stories.test.ts are unchanged except for the escaped Thai range, which keeps the same check.
+anti_patterns_used: A3 (the approved count is read from the named Glosses column of the record row, never from a bare digit); A4 (every list check asserts a member first: paragraphs with a translation, vocabulary entries, translated sentences, and the recorded gloss count are all above 0, and the helper self-test asserts a changed Thai string); A5 (the plan and this log quote the command, the exit code, and the labeled counts); A7 (no bare English word in a filter; the record row is found by the exact backticked pack id)
+plan_updates: G5 second task: marker set to [~]; Red evidence and Red notes added; Result stays pending (Green).
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none (no company-facing fact moved; no Thai text changed).
+handoff:
+- Next role: Green. Change the four demo packs demo/public/stories/<id>/story.json and demo/public/stories/index.json only. Restore source.translationsGenerated: true. Add source.review with approved true, reviewer Daniel, date 2026-12-16, and recordPath docs/thai-review-record.md. Give every paragraph with a translation and every vocabulary entry origin model and review approved. Give every sentence with a translation origin model and review unreviewed. Give a sentence without a translation no marker. The four index rows then read reviewed false and stay byte-equal; the derivation agrees with them because the sentences stay unreviewed. Change no Thai string.
+- The counts the rows read: each pack holds 3 paragraph glosses and 12 vocabulary glosses (60 approved entries over the four packs) and 7, 11, 12, and 9 translated sentences (39 in all, which the four rows leave unreviewed). The record holds 15 per pack. No test holds these numbers.
+- The orchestrator instruction named the 60 entries as "workbook/approved". The strategy row DM2 and spec.md ("The paragraph and vocabulary entries of each pack get origin model and review: 'approved'") both require origin model, because the record says the 60 lines were machine-generated. The tests follow the strategy and the spec. The orchestrator can reverse this.
+- GREEN_TEST_COMMAND: the Red command plus tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts (test-strategy.md section 4). Expect exit 0. Keep the Red test files unchanged.
+- The mutation record for this task is MU16 to MU19 (strategy section 7): one approved sentence must fail DM2, DM3, and DM5; a changed Thai character or title must fail DM6; an approval on an A1 fixture must fail DM7; a stale true row in the demo index must fail DM4.
+- G5 task 3 (the sentence review list) and task 4 (the deferred Thai gate) are separate rounds and their tests are not written yet.
+- The task stays [~]. The orchestrator updates the board when the gate closes.
+- No question for the orchestrator. The strategy defaults D1 to D7 were used unchanged.
+END_MEASURE_AGENT_RESULT
