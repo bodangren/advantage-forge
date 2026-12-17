@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "duel": "d-11858 side b",
+  "session": "P3 (duel b)",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 3: Integration",
+  "run_id": 11859,
+  "phase_base_sha": "69c7e96c17c7052c7a125c963842419f1f900e8b",
+  "role_base_sha": "fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+  "audited_head_sha": "fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+  "status": "pass",
+  "summary": "The run applied 144 mutations to a detached worktree of fad385e9. The 9 Phase 3 test files killed 105 and 39 survived. 28 survivors were real test gaps. The new file tests/apk3d/thai-adversarial-b.test.ts adds 23 rows, and the 28 gaps are now killed. The 11 mutations that still survive are equivalent, unreachable through the seam, or in main(), which has no test seam. Every new row passes on the current code. The probes found no blocking defect: no path lets a package marker, a changed text, or a conflict make a pack read reviewed without a matching saved approval and an existing record file. Nine non-blocking findings remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Minor] adversarial-b: test gaps in the Phase 3 suite. 28 of the 39 surviving mutations changed real behavior. (a) scripts/apk3d-import-bank.ts:306, :311, :317: the review-a survivor old !== undefined lets a package marker approve unchanged text that the reviewer left unreviewed, keep source.review, and make the pack read reviewed true. (b) The match keys at :151, :156, :167: no row changes the Thai text of a sentence, the Thai or English text of a paragraph, or the definition of a word without a marker. Under these mutations a changed paragraph keeps its saved approval, and for a changed English paragraph the pack reads reviewed true. (c) :234 and :261: the incoming marker that wins (MU38) is tested only for a word. (d) :216 and :224: a conflict made only by another origin, by another review with the approved pair last, or by another Thai text with no marker is not tested. (e) Smaller gaps: a day of 00 (story-input.ts:61), a backslash alone or a drive letter alone in recordPath (:70, :73), origin missing on a practice word (:440), withPractice setting translationsGenerated (apk3d-import.ts:442), the missing origin and the generated flag for an untranslated bank paragraph (apk3d-import-bank.ts:233, :294), a folder as recordPath (:177), a list pack that the index does not name and a rule 5 sentence (thai-sentence-review-list.mjs:70, :86), and three derivation guards for objects that skipped the parser (story-input.ts:327, :358, :369-376). Fix: done in this run. Rows ADVB1 to ADVB23 kill all 28. The test strategy section 7 claims that BI9 kills MU34 and MU35 and that BI12 kills MU38; those claims hold only for the word kind. Owner: orchestrator, to record the strategy correction.",
+    "F2 [Minor] adversarial-b: scripts/apk3d-import-bank.ts:232. A paragraph translation joins the pair Thai values before any trim of the result. One pair with an empty Thai value gives origin missing (correct). Two pairs with empty Thai values give the translation ' ', and parseStoryInput throws 'Too small ... at paragraphs[1].translation', so the import stops. A paragraph with one real pair and one empty pair gives 't-1 ', and the schema trims it to 't-1' in the output. On the next import savedParagraph compares 't-1' with 't-1 ', so an unchanged paragraph loses its saved approval every time. The failure is fail-closed: the pack reads reviewed false. The real packages hold no empty Thai value (probe over bank-1 to bank-4: emptyTh 0). Fix (Green): filter empty Thai values before the join, or trim the joined text. Add a row for both cases.",
+    "F3 [Minor] adversarial-b: scripts/apk3d-import-bank.ts:252-255. A package marker with review approved and no origin on an unchanged word wins over the saved entry, and the output drops the saved origin model. The probe gave origin undefined, review approved, and reviewed true. spec.md:90 says 'Approval never deletes a model origin.' The pack flag translationsGenerated stays true, so the reviewed result is correct. Fix (Green, or accept with a spec note): keep the saved origin when the incoming marker has no origin and the text is unchanged.",
+    "F4 [Nit] adversarial-b: src/apk3d/contracts/story-input.ts:49. The reviewer check misses more code points than the two that the reviews name. U+00AD, U+3164, U+2800, U+180E, U+034F, U+115F, and U+FFA0 each pass parseStoryInput as the only reviewer character, and the pack then reads reviewed true. Fix: add these code points to INVISIBLE_CHARACTERS, or require one letter or digit (\\p{L} or \\p{N}) that is not a filler character.",
+    "F5 [Nit] adversarial-b: src/apk3d/contracts/story-input.ts:351-359 and :362-367. For an object that skipped the parser, hasDocumentedApproval accepts a reviewer of '\\u200B' and a date of 'no-date', so the pack reads reviewed true. The schema rejects both values. A paragraph list of [null] throws a TypeError, but the comment says 'The check never throws'. Every caller parses first (src/host/content.ts:14, :21, and both importers), so the gap is latent. Fix: reuse hasVisibleCharacter and isCalendarDate in hasDocumentedApproval, and skip non-object entries, or narrow the comment.",
+    "F6 [Nit] adversarial-b: scripts/thai-sentence-review-list.mjs:109. escapeCell escapes only the pipe. A translation that holds a newline splits the table row. A translation that holds a backslash before a pipe gives '\\\\|', which ends the cell. The schema allows both characters in a translation. The script also skips a sentence with an unknown review value or an unknown origin (lines 82 and 87), and the derivation reads both unreviewed. This is the same class as review C F6 and review A F4. Fix: write a newline as <br> or a space, escape a backslash before the pipe, and list the unknown values.",
+    "F7 [Nit] adversarial-b: scripts/apk3d-import-bank.ts:188-195. buildBankStory does not check that the saved pack has the same id as the story. A probe that passed a saved pack with id 'other-story' kept its source.review, and the pack read reviewed true. main() reads the saved pack from the folder of the same id (line 379), so the risk is limited to a copied or renamed folder. Fix: ignore or reject a saved pack whose id differs.",
+    "F8 [Nit] adversarial-b: main() of scripts/apk3d-import-bank.ts:369-414 has no test seam (review A F8). Two mutations survive: index rows written as reviewed true for every story, and the build moved out of the plan loop. Fix: extract a pure plan step (build every story and every index row) and test it, or record the gap in TD-86.",
+    "F9 [Nit] adversarial-b: mutation MU34-sentence-id survives. savedSentence (scripts/apk3d-import-bank.ts:156) without the id comparison still matches only the same English and Thai text, so the change is safe. spec.md names 'the sentence id with its text' as the key, and no row pins the id. Fix: none needed, or pin the key with a row that shifts the sentence ids."
+  ],
+  "evidence": [
+    "Mutation method: git worktree add --detach /tmp/thai-adv-b fad385e9, node_modules as a symlink, and a driver script that writes one mutation, runs the 9 Phase 3 test files with a JSON reporter, and restores the file. No repository file was changed in place. The worktree and the symlink were removed after the run.",
+    "Baseline in the worktree: 9 test files, 182 tests passed. This equals the Green claim 'Tests 182 passed (182)' in plan.md (A5 check).",
+    "First pass, 144 mutations: 105 killed, 39 survived. Killed in full: MU1a, MU1b, MU2 to MU26, MU26-approved, MU27-stored, MU28 to MU33 (pair and word variants), MU36, MU37, MU39, MU40 to MU44, MU47 (reader and selector), MU16 to MU19, the DM extras, MU20 to MU22, and 15 of 17 list-script mutations.",
+    "Not applicable: MU45 (the selector has no pack input), MU46 (a signature change), and MU48 (the reader replaces its markup on each show). A text mutation cannot express them.",
+    "Second pass, the 39 survivors with tests/apk3d/thai-adversarial-b.test.ts added: 28 killed, 11 survived.",
+    "The 11 remaining survivors. G1-date-month13 is equivalent: days[12] ?? 0 rejects month 13. BI-record-abs-dotdot and BI-record-root-prefix cannot be reached through buildBankStory, because the schema rejects absolute and '..' record paths first. BI-record-real-root needs a symlink inside the repository. BI-prior-approved-off is equivalent for reviewed, because approved false reads false either way. BI-main-index-true and BI-main-build-in-write-loop are in main() (F8). RL-missing-value is equivalent, because path.resolve throws a one-line error and the exit code stays 1. G6-string-empty is by design: the rows read the key through t(). G6-reader-no-esc is equivalent: the English string has no HTML character. MU34-sentence-id is safe (F9).",
+    "Real re-import probe (read only, no write): buildBankStory on the 4 real packages in ../Workbooks/content/primary/bank-1..4 with the saved demo packs. All 4 keep every Thai string, every origin, every review, and source.review, and read reviewed true. Without the saved pack, all 4 read false and drop the record. The only output differences are question option order (the package changed after the import) and origin missing on 3 untranslated sentences of aunt-anna-and-the-band.",
+    "Edge probes on the current code: 2000 duplicate pairs build in 1 ms. A cross-paragraph pair with another marker makes the sentence and both paragraphs unreviewed. Approval status 'Approved' (capital A) does not open approval. A null, empty, or 'missing' package marker stops the import. An invalid or null saved pack stops the import. A record path of 'docs' or 'data:x' drops the record. A record path of './docs/thai-review-record.md' keeps it.",
+    "No Thai literal: grep for U+0E00 to U+0E7F in tests/apk3d/thai-adversarial-b.test.ts finds no match.",
+    "Production files: git diff --stat fad385e9 -- scripts/apk3d-import.ts scripts/apk3d-import-bank.ts scripts/thai-sentence-review-list.mjs src/apk3d src/host demo/public/stories tests/fixtures/stories is empty after the run.",
+    "Side effect in the worktree only: mutation MU22 rewrote the 4 worktree demo packs as minified JSON with the same content. The main repository was not touched. Later results stay valid: the mutations that ran after MU22 and survived (G6-string-empty, G6-reader-no-esc) show that the minified packs make no test fail.",
+    "Scope: git show --stat 4559a844 lists only scripts/apk3d-import-bank.ts, scripts/thai-sentence-review-list.mjs, src/apk3d/contracts/story-input.ts, and src/host/strings.en.ts.",
+    "A4 and A7 of the role brief apply to a plan-marker checker and a banned-term filter. This track has neither in scope, so the run did not apply them."
+  ],
+  "commands": [
+    "git worktree add --detach /tmp/thai-adv-b fad385e9c6cf6dee8f84d6a985510c2422f506ec => worktree created",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run <9 Phase 3 test files> --maxWorkers=1\" (worktree) => exit 0; Test Files 9 passed (9); Tests 182 passed (182)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c \"node scratchpad/mutate.mjs scratchpad/mutations.json\" (worktree) => total 144, killed 105, survived 39",
+    "HEAVY_MIN_AVAIL_MB=1500 EXTRA=tests/apk3d/thai-adversarial-b.test.ts bash heavy-run.sh -c \"node scratchpad/mutate.mjs scratchpad/rerun.json <39 survivors>\" (worktree) => total 39, killed 28, survived 11",
+    "node --import tsx scratchpad/probe.ts => 41 edge probes; results quoted in F2 to F7 and the evidence",
+    "node --import tsx scratchpad/probe-real.ts => 4 real bank packages: reviewed true with the saved pack, false without it; Thai text and markers unchanged",
+    "node scripts/thai-sentence-review-list.mjs --packs scratchpad/rlpacks --out scratchpad/rl-out.md => entries: 3; a newline splits row s-1; a backslash before a pipe ends a cell; s-3 (translated missing), s-4 (review pending), and s-5 (origin other) are skipped",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/thai-adversarial-b.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts --maxWorkers=1\" => exit 0; Test Files 3 passed (3); Tests 107 passed (107)",
+    "grep -P '[\\x{0E00}-\\x{0E7F}]' tests/apk3d/thai-adversarial-b.test.ts => no match",
+    "git diff --stat fad385e9 -- <Thai-track production paths, demo packs, fixtures> => empty",
+    "git worktree remove --force /tmp/thai-adv-b; git worktree prune => removed; node_modules in the repository is intact"
+  ],
+  "changed_files": [
+    "tests/apk3d/thai-adversarial-b.test.ts",
+    "measure/runs/game_thai_localization_20260928/adversarial-duel-fad385e.json",
+    "measure/runs/game_thai_localization_20260928/adversarial-duel-fad385e.log"
+  ],
+  "test_strategy_violations": [
+    "test-strategy.md section 7: MU34 and MU35 name BI9, and MU38 names BI12, as the killing rows. The run shows that these rows kill only the word variants. The paragraph and sentence variants survived until ADVB13 to ADVB18 were added."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "144 mutations and 41 probes found no path to a false reviewed true, but scripts/apk3d-import-bank.ts:232 stops the import on two empty Thai pairs and never keeps the saved decision of a paragraph with one empty pair (F2)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The Phase 3 suite let 39 of 144 mutations survive, 28 of them real gaps such as the match keys at apk3d-import-bank.ts:151 and :156, and rows ADVB1 to ADVB23 now kill all 28."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 4559a844 lists only the four owned files, and git diff --stat fad385e9 over the production paths is empty after the run."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The worktree baseline (Tests 182 passed (182)) matches the plan.md Green claim, but test-strategy.md section 7 names BI9 and BI12 as killers for paragraph and sentence variants that they do not kill."
+    }
+  ]
+}

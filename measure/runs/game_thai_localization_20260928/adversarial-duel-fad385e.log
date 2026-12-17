@@ -1,0 +1,28 @@
+Adversarial testing, Phase 3 of game_thai_localization_20260928, duel d-11858 side b (run 11859).
+Audited HEAD: fad385e9c6cf6dee8f84d6a985510c2422f506ec. Phase base: 69c7e96c17c7052c7a125c963842419f1f900e8b.
+
+Mutation run (detached worktree /tmp/thai-adv-b, removed after the run):
+- Baseline: 9 Phase 3 test files, Tests 182 passed (182). This equals the plan.md Green claim.
+- First pass: 144 mutations, 105 killed, 39 survived.
+- Second pass with tests/apk3d/thai-adversarial-b.test.ts: 39 survivors, 28 killed, 11 survived.
+- The 11 remaining survivors are equivalent, unreachable through the seam, or in main(), which has no seam.
+
+New rows: ADVB1 to ADVB23 in tests/apk3d/thai-adversarial-b.test.ts. All pass on the current code.
+Targeted run: Test Files 3 passed (3); Tests 107 passed (107).
+
+Findings: none blocking. Nine non-blocking findings (F1 to F9) are in adversarial-duel-fad385e.json.
+Production files: git diff --stat fad385e9 over the Thai-track production paths is empty.
+
+MEASURE_AGENT_RESULT
+run_id: 11859
+role: measure-adversarial-testing
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 3: Integration
+commits: the commit "test(thai): adversarial probes for Phase 3, duel side b (track_id: game_thai_localization_20260928)" that holds this log
+tests_run: mutation pass 1 => 144 mutations, 105 killed, 39 survived; mutation pass 2 with the new file => 39 survivors, 28 killed, 11 survived (equivalent or no seam); heavy-run vitest run tests/apk3d/thai-adversarial-b.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts --maxWorkers=1 => exit 0, Tests 107 passed (107)
+files: tests/apk3d/thai-adversarial-b.test.ts; measure/runs/game_thai_localization_20260928/adversarial-duel-fad385e.json; measure/runs/game_thai_localization_20260928/adversarial-duel-fad385e.log
+plan_updates: none
+known_failures: none in the targeted run; baselines tests/preset-colour.test.ts and tsc 53 errors in 15 files were not run
+handoff: Orchestrator: compare with duel side a. Route F2 (empty Thai pair at scripts/apk3d-import-bank.ts:232) and F3 (approved marker drops a saved model origin) to Green as optional fixes, and record the MU34, MU35, and MU38 strategy correction. No product question is open.
+END_MEASURE_AGENT_RESULT
