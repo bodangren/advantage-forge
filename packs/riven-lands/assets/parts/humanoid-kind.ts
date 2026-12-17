@@ -130,9 +130,11 @@ const FACE = {
   // Fixed muted brown and rose-brown so the brow and the lip keep contrast in every hair and skin
   // option. A hair-following brow blends into the fringe shadow on the blond sunny preset.
   brow: '#2c1d15',
-  mouth: '#552a20',
-  nostril: '#4c3024',
+  mouth: '#2a100c',
+  nostril: '#3a2318',
   noseShade: '#8a5f47',
+  noseStroke: '#2d1b13',
+  noseLight: '#f4d7b4',
 };
 
 /**
@@ -156,9 +158,11 @@ function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
   const [eyeX, eyeY] = h.joints.EYE;
   const at = (s: Sdf, x: number, y: number): Sdf => h.onFace(s, x, y);
   const noseZ = h.faceZ(0, RIVEN.face.noseY);
-  // The grown nose: a narrow bridge and a tip that reaches about 3.8 cm in front of the face plane.
-  const bridge = sdf.ellipsoid([0.013, 0.036, 0.017]).at(0, RIVEN.face.noseY + 0.014, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.006);
-  const tip = sdf.ellipsoid([0.023, 0.016, 0.024]).at(0, RIVEN.face.noseY + 0.002, noseZ + 0.014);
+  // The grown nose: a narrow bridge and a tip that reaches about 5.8 cm in front of the face plane.
+  // The forward tip breaks the 45 degree silhouette by about 1 px in the SW and SE sprites.
+  const tipZ = noseZ + 0.034;
+  const bridge = sdf.ellipsoid([0.013, 0.036, 0.017]).at(0, RIVEN.face.noseY + 0.014, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.008);
+  const tip = sdf.ellipsoid([0.023, 0.018, 0.024]).at(0, RIVEN.face.noseY + 0.002, tipZ);
   const nose = sdf.smoothUnion(0.005, bridge, tip).bone('head');
   const shaped = skin.smoothUnion(0.008, nose);
   // Erase the shared face paint (eyes, lids, lashes, shine, brows, mouth, blush).
@@ -178,18 +182,28 @@ function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
   // Arched brows: 6.2 cm long and 18 mm thick. The arc sits under the fringe and leaves a skin gap
   // above the lid, so the brow covers two sprite rows in the front and 3/4 views.
   const brows = pair(sdf.extrude(profile.arc(0.042, 0.018, 42, 138), 0.3).at(0.062, 1.434, 0.1));
-  // A shallow smile: 6.7 cm across and 20 mm thick, wrapping toward the cheeks so the near half
-  // shows in the three-quarter views. Its bottom sits 1.7 cm below smileY so the nose and the mouth
-  // keep a skin gap between them in the 128 px sprites.
-  const mouth = sdf.extrude(profile.arc(0.05, 0.02, 228, 312), 0.3).at(0, RIVEN.face.smileY + 0.033, 0.1);
-  // Nose shading: the underside and both side walls carry a muted skin shadow, and two dark
-  // nostril dots sit at the base.
-  const noseUnder = sdf.ellipsoid([0.02, 0.006, 0.018]).at(0, RIVEN.face.noseY - 0.012, noseZ + 0.018);
-  const noseSides = pair(sdf.ellipsoid([0.006, 0.018, 0.018]).at(0.017, RIVEN.face.noseY + 0.002, noseZ + 0.016));
-  const nostrils = pair(sdf.ellipsoid([0.006, 0.004, 0.012]).at(0.007, RIVEN.face.noseY - 0.007, noseZ + 0.022));
+  // A wide shallow smile: 13 cm across and 28 mm thick, wrapping around the lower face so the near
+  // half reads in the three-quarter views. Its bottom sits 1.5 cm below smileY so the nose and the
+  // mouth keep a skin gap between them in the 128 px sprites.
+  const mouth = sdf.extrude(profile.arc(0.16, 0.028, 246, 294), 0.3).at(0, RIVEN.face.smileY + 0.145, 0.1);
+  // Nose shading: the underside carries a muted skin shadow, the near side carries a dark stroke
+  // from the bridge to the tip with a light ridge beside it, and two dark nostril dots sit at the
+  // base. The stroke and the ridge give the 3/4 sprites the same contrast the front sprite has.
+  const noseUnder = sdf.ellipsoid([0.02, 0.006, 0.018]).at(0, RIVEN.face.noseY - 0.012, tipZ + 0.004);
+  const noseSideTip = pair(sdf.ellipsoid([0.008, 0.022, 0.014]).at(0.017, RIVEN.face.noseY, tipZ + 0.01));
+  const noseSideBridge = pair(
+    sdf.ellipsoid([0.006, 0.012, 0.009]).at(0.011, RIVEN.face.noseY + 0.018, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.018),
+  );
+  const noseLight = sdf.union(
+    sdf.ellipsoid([0.005, 0.014, 0.009]).at(0.002, RIVEN.face.noseY + 0.018, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.018),
+    sdf.ellipsoid([0.006, 0.014, 0.009]).at(0.002, RIVEN.face.noseY - 0.001, tipZ + 0.023),
+  );
+  const nostrils = pair(sdf.ellipsoid([0.006, 0.004, 0.012]).at(0.007, RIVEN.face.noseY - 0.007, tipZ + 0.018));
   return shaped
     .paintWhere(erase, h.tint.skin!, 0.002)
-    .paintWhere(noseSides, FACE.noseShade, 0.003)
+    .paintWhere(noseSideTip, FACE.noseStroke, 0.001)
+    .paintWhere(noseSideBridge, FACE.noseStroke, 0.001)
+    .paintWhere(noseLight, FACE.noseLight, 0.001)
     .paintWhere(noseUnder, FACE.noseShade, 0.003)
     .paintWhere(nostrils, FACE.nostril, 0.001)
     .paintWhere(eyeWhite, FACE.white)
