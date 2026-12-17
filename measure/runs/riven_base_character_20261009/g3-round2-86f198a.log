@@ -1,0 +1,39 @@
+G3 round 2 vision verdict: PASS
+judge_route: claude-agent/sonnet#xhigh (judge_family claude, builder_family deepseek)
+audited_head: fad385e9 (rework built by commit 86f198a5)
+inputs: out/riven-lands/avatar-base/anim/<clip>.png and <clip>.gif for idle, walk, run, attack, hit, rest, cheer, cast; out/riven-lands/avatar-base/render.png
+record: g3-round2-86f198a.json (49 keys, all true: 40 contact pairs, 8 reads_as_name, tunic_clean)
+
+Freshness: the 16 clip files (17:10:37 to 17:11:27) and render.png (17:10:31) are newer than packs/riven-lands/assets/parts/humanoid-kind.ts (17:09:59).
+
+tunic_clean: PASS. No skin shows through the tunic in any clip, strip cell, or GIF frame.
+  cheer: 16 of 16 strip cells and 16 of 16 GIF frames show 0 skin-coloured pixels between the tunic edges. The hem and the belt line are clean.
+  run t 0.42: the hem fleck is gone.
+  Before and after: a scratch build of the pre-rework source (commit 4a915d86) in the scratchpad shows the fleck at the hem. The new build shows none.
+  Where skin shows over the tunic in idle, walk, run, attack, and cast, a fist or a forearm lies in front of the cloth. Each one is whole.
+
+Per clip (pairs: hand and thigh, forearm and torso, upper arm and torso, knee and chest, hair and shoulder; then reads as its name)
+  idle:   5 of 5 pass; reads as idle.
+  walk:   5 of 5 pass; reads as walk.
+  run:    5 of 5 pass; reads as run (advisory: a fast jog, no flight phase).
+  attack: 5 of 5 pass; reads as attack (advisory: unarmed one-arm swing).
+  hit:    5 of 5 pass; reads as hit (advisory: the back braid tip touches the upper back at t 0.06, no sink).
+  rest:   5 of 5 pass; reads as rest.
+  cheer:  5 of 5 pass; reads as cheer.
+  cast:   5 of 5 pass; reads as cast (advisory: the two hands coincide at t 0.51 to 0.64).
+
+Feet: no sinking foot and no sliding foot seen in any strip.
+
+render.png against the G2 pass: unchanged. A scratch render of the pre-rework source differs by 1 pixel of 2,117,680, by 1 unit in the blue channel. The pre-rework pack sources equal the G2 round 2 sources (empty git diff e2365f06..4a915d86). G2 needs no new look.
+
+New defect from the rework (item 5): no tear at the hem, no hem seam, no stretched hem triangles seen.
+  Advisory, not blocking: a small grey-green patch shows on the tunic side just under the sleeve cap, in run (side view t 0.07 to 0.49) and cheer (side view t 0.30 to 0.60).
+  It has the tunic hue (RGB about 101,106,91 against 107,115,94). It is not skin. It is no hole.
+  The pre-rework build shows only a thin line there, so the rework made it more visible. The cause is not verified.
+  It is about 13 px wide in a strip frame and cannot be seen at the 128 px sprite size.
+  Dark soft patches on the lower tunic in cast and hit exist in the same places before the rework. The rework did not cause them.
+  A dark speck of about 4 px under the sleeve cap in the rest side view is also the same before the rework.
+
+Method: each strip read at 1.5x in two halves. Tunic-centred 3x crops of all 16 cells per clip. Zooms of 6x to 14x on hem, belt line, sleeve caps, shoulders, and underarm. Every frame of the 8 GIFs scanned for skin-coloured pixels between the tunic edges. The GIF motion was not played.
+
+facts changed: none
