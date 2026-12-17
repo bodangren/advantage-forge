@@ -114,7 +114,7 @@ Rules for every phase:
   Result: Build-time run 2 (label `build-time-2`): same command, exit code 0, `out/riven-lands/avatar-base/stats.json` `milliseconds` 2022 (render output: built in 2432 ms).
   Result: Build-time run 3 (label `build-time-3`): same command, exit code 0, `out/riven-lands/avatar-base/stats.json` `milliseconds` 1962 (render output: built in 2408 ms).
   Result: Median `milliseconds` = 1962 (limit 10 000 or less). Measured at code commit e2365f06. No `detail` change and no source change. Evidence: `measure/runs/riven_base_character_20261009/jr-green-p2t2-d9526ae.log`.
-- [~] Task: Retarget every shared clip to the Riven joints (`RIVEN.clips`: `leg`, `stride`, `lift`, `heelZ`, `toeZ`, and `reach`). Fix sinking feet. Review each strip and GIF for self-intersection.
+- [x] Task: Retarget every shared clip to the Riven joints (`RIVEN.clips`: `leg`, `stride`, `lift`, `heelZ`, `toeZ`, and `reach`). Fix sinking feet. Review each strip and GIF for self-intersection. (86f198a5)
   Files: create `tests/riven-clips.test.ts`. Change `RIVEN` in the kind file.
   Red: `tests/riven-clips.test.ts` builds the base in process.
   Normal cases: The base has the clips idle, walk, run, attack, hit, rest, cheer, and cast. `checkGround` is ok for every clip, with the tolerance 0.015 m. Each duration is 0.5 to 2 times the chibi duration.
@@ -175,6 +175,18 @@ Rules for every phase:
   - Red files are unchanged: `git diff 5608fbe0 HEAD -- tests/riven-skeleton.test.ts tests/riven-proportions.test.ts` and `git diff dffd2165 HEAD -- tests/riven-clips.test.ts` are empty. `test(riven)` Red commit `dffd2165c835bf05913d3c83118b0351db506711` lies inside `phase_base_sha..HEAD` (`7bd0ce25..86f198a5`). No test, `fit.md`, `assets/**`, or `src/**` file changed.
   - `node measure/tools/generate.mjs --check` prints `Measure facts are current (4 files)`. `bash measure/doctor.sh` exits 0 (`Measure doctor found no structural errors.`).
   - The task stays `[~]`. Gate G3 round 2 is open, and the hem-line ask needs gate G2 round 3. No task flipped to `[x]` or `[b]`. New files: `measure/runs/riven_base_character_20261009/jr-green-rework-g3-f486bad.log` and `tsc-after-green-rework-g3-f486bad.log`.
+  Gate G3 evidence (vision review):
+  - Round 1: FAIL (judge `claude-agent/sonnet#xhigh`, run 11843, commit `ddddb08b`). All 40 contact pairs and all 8 `reads_as_name` keys were true. One defect lay outside the pairs: skin showed through the tunic in cheer, and a fleck showed in run.
+  - Green rework (builder `deepseek/deepseek-flash#high`, run 11846, commit `86f198a5` and its evidence commit). Cause: the tunic did not share the skin torso bone weights. Fix: the tunic vertices take the weights of the nearest skin surface point.
+  - Round 2: PASS. All 49 keys were true, including `tunic_clean` (judge `claude-agent/sonnet#xhigh`, same route as round 1, commit `703b6ef8`). Records: `measure/runs/riven_base_character_20261009/g3-round1-f486bad.json` and `measure/runs/riven_base_character_20261009/g3-round2-86f198a.json`.
+  - `render.png` is unchanged against the G2 pass (1 pixel, 1 blue unit). Gate G2 needs no new look.
+  - Red note: The Red round (run 11832) had zero failing rows. The orchestrator accepted the 32 rows as guards (option a). The mid-red role gate could not apply, because it needs a failing Red command. The gate G3 vision review carried the acceptance.
+  - Advisory points of the judge (advisory; may cost points at gate G5):
+    - The run clip reads as a fast jog.
+    - The attack clip is unarmed.
+    - The braid tip touches the upper back at hit t 0.06.
+    - The two hands coincide in cast at t 0.51 to 0.64.
+    - A small grey-green patch (about 13 px) shows on the tunic side under the sleeve cap in run and cheer. The cause is likely the armpit triangle weights. Look at the sleeve and torso join in the next tunic change.
 - [ ] Task: Add the color slots and the muted presets. Add `--pack` to `scripts/preset-colour-check.mjs`. Build textured once with `./forge all avatar-base --pack riven-lands`. Check the tint mask and the presets in the GLB.
   Files: create `tests/riven-variants.test.ts`. Change `packs/riven-lands/assets/parts/humanoid-kind.ts`, `packs/riven-lands/assets/avatar-base.ts`, `tests/preset-colour.test.ts`, `scripts/preset-colour-check.mjs`, and the Tools table of `docs/pack-layout.md` (the script moves from out of scope to in scope).
   Scope: Task 1 supplies the four default options. This task adds the remaining options, the presets, and the textured checks.
