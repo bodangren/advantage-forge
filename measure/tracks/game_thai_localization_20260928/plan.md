@@ -239,7 +239,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G3: Carry review markers through the bank importer
 
-- [~] Task: Use lesson package markers for bank glosses and repeat imports.
+- [x] Task: Use lesson package markers for bank glosses and repeat imports. (ebf2be56)
   - Files: `scripts/apk3d-import-bank.ts`.
   - Input fields: `text.paragraphs`; `thai.paragraphs` (pairs with `en`, `th`, and optional `origin` and `review`);
     `glossary` (items with `word`, `definition`, `thai`, `example`, and optional `origin` and `review`);
@@ -296,7 +296,19 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     Security Review B rows BI3, BI11, and BI14 are present: a status alone does not approve, a
     missing record path drops the evidence, and a package cannot supply `source.review`. The task
     stays `[~]` for Green.
-  - Result: pending.
+  - Result: ebf2be56. Green evidence (run 11810):
+    - Implementation commit: `ebf2be56` `feat(thai): carry review markers through the bank importer` (only `scripts/apk3d-import-bank.ts`).
+    - Targeted Red command before the change: run 11809, exit 1; `Test Files 1 failed (1)`; `Tests 13 failed | 5 passed (18)`. Rows BI1 to BI13 failed.
+    - GREEN_TEST_COMMAND: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/bank-import.test.ts tests/apk3d/story-import.test.ts tests/apk3d/contracts.test.ts --maxWorkers=1"`; exit 0; `Test Files 3 passed (3)`; `Tests 86 passed (86)`.
+    - Type check of `scripts/apk3d-import-bank.ts` alone (scratch tsconfig): exit 0.
+    - Type check (`node node_modules/typescript/bin/tsc --noEmit`): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); no new key line against `strategy-tsc-baseline-078f60c.txt`; no error names a bank or Thai path. Raw output: `measure/runs/game_thai_localization_20260928/green-g3-bc3f751-tsc.log`.
+    - CO3 Thai check against the phase base `bc3f7511`: `thai_files_checked: 13`; `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0.
+    - Red test file unchanged: `git diff 9c4c54af HEAD -- tests/apk3d/bank-import.test.ts` is empty.
+    - `node measure/tools/generate.mjs --check`: exit 0 (`Measure facts are current (4 files)`).
+    - `./measure/doctor.sh`: exit 0 (`Measure doctor found no structural errors`).
+    - Full suite: not run here. The orchestrator runs it at the phase gate (CO1).
+    - Design: a marker value that is not `workbook`, `model`, `approved`, or `unreviewed` stops the import. `approval.thai.status` permits an approved marker. It never approves an entry alone. A saved decision survives only for unchanged text with no incoming marker. A saved approval survives only with a surviving approved entry and a record path that names an existing regular file inside the repository. This is stricter than the `existsSync` default of S2: an absolute path, a `..` segment, and a link that leaves the repository all drop the approval.
+    - Mutations MU28 to MU39 were not run by Green. The adversarial role runs them.
 
 ### G4: Migrate the practice pack and mark practice translations unreviewed
 
