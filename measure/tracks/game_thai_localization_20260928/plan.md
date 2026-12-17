@@ -97,7 +97,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     - The full suite was not run here. The orchestrator runs it at the phase gate.
     - Design: rule 6 filters first (default D1), so an entry with no translation or with origin `missing` is not counted and its markers do not change the pack. The three false conditions of spec.md and the fourth one of default D2 (incomplete evidence) each return false. The function never throws.
 
-- [~] Task: Migrate the four demo packs with sentence-level markers. (Red round P3 G5b, run 11781)
+- [x] Task: Migrate the four demo packs with sentence-level markers. (e769a2fc)
   - Files: `demo/public/stories/<id>/story.json` for the four packs; `demo/public/stories/index.json`.
   - Red file `tests/host/demo-stories.test.ts`: case `each demo pack carries a documented approval from the record`;
     case `paragraph and vocabulary entries are model origin and approved`;
@@ -129,7 +129,19 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     from the packs and from the `Glosses` cell of `docs/thai-review-record.md` (H5, A3). The packs hold
     60 approved entries (3 paragraph glosses and 12 vocabulary glosses per pack) and 39 translated
     sentences; the rows hold no fixed count. The task stays `[~]` for Green.
-  - Result: pending.
+  - Result: e769a2fc83f54b9c21f752b3ac26a664c34fb63e. Green evidence (run 11788):
+    - Implementation commit: `e769a2fc` `feat(thai): add sentence-level review markers and the documented approval to the four demo packs` (the four `story.json` files only).
+    - `demo/public/stories/index.json` is byte-equal. Its four rows already read `reviewed: false`.
+    - Each pack: `source.translationsGenerated: true` and `source.review` with `approved: true`, reviewer Daniel, date 2026-12-16, and recordPath `docs/thai-review-record.md`.
+    - Paragraph and vocabulary entries with a translation: `origin: model`, `review: approved`. Fifteen per pack, sixty in all, equal to the Glosses column of the record.
+    - Sentence translations: `origin: model`, `review: unreviewed`. Seven, eleven, twelve, and nine per pack, thirty-nine in all. A sentence with no translation has no marker.
+    - Targeted Red command before the change: not rerun by Green. The Red log records exit 1; `Test Files 1 failed (1)`; `Tests 5 failed | 16 passed (21)`. Rows DM1 to DM5 failed.
+    - GREEN_TEST_COMMAND: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/demo-stories.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"`; exit 0; `Test Files 3 passed (3)`; `Tests 98 passed (98)`.
+    - CO3 (`node` script of section 12, base `557d542c` and base `5217c621`): `thai_files_checked: 13`; `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0 in both runs.
+    - Type check (`node node_modules/typescript/bin/tsc --noEmit`): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the key files is empty; no Thai text in the output.
+    - Red test files unchanged: `git diff 0421c1a6 HEAD -- tests/host/demo-stories.test.ts tests/apk3d/thai-hash.ts` is empty.
+    - Mutations MU16 to MU19 were not run here. The adversarial role runs them.
+    - The full suite was not run. The orchestrator runs it at the phase gate (CO1).
 
 - [ ] Task: Prepare the sentence translations for Daniel's separate review.
   - Files: `scripts/thai-sentence-review-list.mjs`; `docs/thai-sentence-review-list.md`.
