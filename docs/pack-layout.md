@@ -369,7 +369,7 @@ The Riven Lands pack prints this JSON:
 
 ## Tools
 
-The table lists fourteen tools and the `forge check` command. Eight tools are in scope and six tools are out of scope. Each in-scope
+The table lists fourteen tools and the `forge check` command. Nine tools are in scope and five tools are out of scope. Each in-scope
 tool takes `--pack <id>`. The table gives each tool, the stage 1 decision, and the option form. In the tools in scope, exit code 2
 means a usage error in the tool. Exit code 1 means a pack resolution error or a tool failure. `scripts/mesh-same.mjs` has its own
 exit code meanings, which follow the table.
@@ -384,12 +384,12 @@ exit code meanings, which follow the table.
 | `scripts/commit-review-entry.mjs` | In | `<name>... [--pack <id>]`. The staged file is the `reviewsFile` path. |
 | `scripts/character-review.mjs` | In | `[--pack <id>] [--watch]`. The scanned folder is `assetsDir`. The ratings file is `reviewsFile`. The page folder is out/review for the default pack. The page folder is `out/<pack>/review` for a non-default pack. |
 | `scripts/asset-preview.mjs` | In | `[--pack <id>] [--watch]`. The scanned folder is `outDir`. The ratings file is `reviewsFile`. The catalog source folder is `assetsDir`. The page folder stays out/preview for every pack. The production state in `bench/sonnet/state.tsv`, the fallback scores, and the mockup folders `docs/*-mockups` belong to the default pack. A non-default pack reads only its own `reviewsFile` and its own `packs/<id>/mockups/` folder. |
+| `scripts/preset-colour-check.mjs` | In | `<asset> [<asset> ...] [--pack <id>]`. The asset folder is `<outDir>/<asset>`. The default `<outDir>` is `out`. |
 | `forge check` | In | `check <asset> [--pack <id>]`. The piece and the `avatar-base` come from the same pack. |
 | `scripts/avatar-pack.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the header-only Riven catalog has no ready row. The avatar pack work belongs to the game skin track. |
 | `scripts/avatar-price.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the Riven catalog has no rows in stage 1. |
 | `scripts/rpg-skin.ts` | Out | No `--pack` support. A `--pack` token exits 2 with one refusal line. Reason: the skin table lists Chibi Quest jobs only. |
 | `scripts/proportion-check.mjs` | Out | No `--pack` support. Reason: the tables hold Chibi Quest proportion ranges. The base character track owns Riven ranges. |
-| `scripts/preset-colour-check.mjs` | Out | No `--pack` support. Reason: the smoke source has no colour variants. A Riven variant asset comes in a later track. |
 | `scripts/typecheck-asset.mjs` | Out | No `--pack` support. Reason: the tool takes an explicit `.ts` path already. The call uses `packs/riven-lands/assets/pack-smoke.ts`. |
 
 Each out-scope avatar tool prints one refusal line. The line form is `<tool>: --pack is not supported in stage 1`. The line goes to
@@ -400,9 +400,8 @@ The tools `scripts/avatar-pack.ts` and `scripts/rpg-skin.ts` start Forge child p
 empty value pass. The refusal line is `<tool>: FORGE_PACK other than chibi-quest is not supported in stage 1`. The line goes to
 stderr. The exit code is 2. The tool `scripts/avatar-price.ts` starts no Forge process and needs no environment refusal.
 
-The three out-scope check tools keep present behaviour. Each tool needs no code change in stage 1. An unknown `--pack` token gives a
+The two out-scope check tools keep present behaviour. Each tool needs no code change in stage 1. An unknown `--pack` token gives a
 different result in each tool. The tool `scripts/proportion-check.mjs` prints `unknown option --pack`. The tool
-`scripts/preset-colour-check.mjs` reads `--pack` as an asset name and reports a missing texture file. The tool
 `scripts/typecheck-asset.mjs` reads `--pack` as a source path and reports `no such source`. The typecheck tool accepts the explicit
 pack source path today.
 
