@@ -1,0 +1,13 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-clips.test.ts (32 tests) 2765ms
+   ✓ riven clips: the built base (19)
+     ✓ [real] C1 the base has the clips idle, walk, run, attack, hit, rest, cheer, and cast 2505ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  16:47:17
+   Duration  3.32s (tests 86%, transform 12%, import 3%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/red-clips-7bd0ce2.json
