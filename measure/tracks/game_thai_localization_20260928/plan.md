@@ -64,7 +64,7 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
 
 ### G5: Derive the index row and migrate the demo packs
 
-- [~] Task: Derive `reviewed` from entry states and the documented approval.
+- [x] Task: Derive `reviewed` from entry states and the documented approval. (92dae2c0)
   - Files: `src/apk3d/contracts/story-input.ts` (`toStoryIndexEntry`).
   - Red file `tests/apk3d/contracts.test.ts`: case `explicit unreviewed overrides the workbook default`;
     case `source.review approved false reads false`;
@@ -86,7 +86,16 @@ partial (`reviewed: false`) until Daniel reviews the sentences in a separate gat
     DV10, and DV11 pass. The type-check compare (exit 2, 53 errors, 15 files, no new diagnostic) is in
     `measure/runs/game_thai_localization_20260928/mid-red-717299c.log` against
     `strategy-tsc-baseline-078f60c.txt`.
-  - Result: pending.
+  - Result: 92dae2c0. Green evidence:
+    - Implementation commit: `92dae2c0` `feat(thai): derive reviewed from entry states and the documented approval` (only `src/apk3d/contracts/story-input.ts`).
+    - Targeted Red command before the change: exit 1; `Test Files 1 failed (1)`; `Tests 9 failed | 50 passed (59)`. The failing cases are DV2, DV3, DV4, DV5, DV6, DV7, DV8, DV9, and DV12.
+    - GREEN_TEST_COMMAND: `HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts tests/apk3d/imports.test.ts tests/games/monster-encounters/content.test.ts tests/host/demo-stories.test.ts --maxWorkers=1"`; exit 0; `Test Files 4 passed (4)`; `Tests 94 passed (94)`.
+    - Targeted Red command after the change: exit 0; `Test Files 1 passed (1)`; `Tests 59 passed (59)`.
+    - Type check (`node node_modules/typescript/bin/tsc --noEmit`): exit 2; `error TS` lines 53 (baseline 53); files with errors 15 (baseline 15); `comm -13` of the key files against `strategy-tsc-baseline-078f60c.txt` is empty; no error names a Thai path.
+    - Red test file unchanged: `git diff ad2f2da5 HEAD -- tests/apk3d/contracts.test.ts` is empty.
+    - `node measure/tools/generate.mjs --check` exits 0 (Measure facts are current, 4 files); `./measure/doctor.sh` reports no structural errors.
+    - The full suite was not run here. The orchestrator runs it at the phase gate.
+    - Design: rule 6 filters first (default D1), so an entry with no translation or with origin `missing` is not counted and its markers do not change the pack. The three false conditions of spec.md and the fourth one of default D2 (incomplete evidence) each return false. The function never throws.
 
 - [ ] Task: Migrate the four demo packs with sentence-level markers.
   - Files: `demo/public/stories/<id>/story.json` for the four packs; `demo/public/stories/index.json`.
