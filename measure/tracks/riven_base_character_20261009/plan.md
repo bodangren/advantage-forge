@@ -105,11 +105,15 @@ Rules for every phase:
     - The shoes and hands are plain blobs.
     - The default skin is paler than the warm tan of the mockup.
     - The hair dome is large in the side view.
-- [ ] Task: Measure the `--fast` build time of the base. Run `./forge render avatar-base --pack riven-lands --fast` three times through the heavy-run guard. The median `milliseconds` in `out/riven-lands/avatar-base/stats.json` must be 10 000 or less.
+- [x] Task: Measure the `--fast` build time of the base. Run `./forge render avatar-base --pack riven-lands --fast` three times through the heavy-run guard. The median `milliseconds` in `out/riven-lands/avatar-base/stats.json` must be 10 000 or less. (e2365f06)
   Files: none. Record the three values and the median under this task.
   Red: none. The limit depends on the machine, so it stays out of the suite.
   Normal case: The median is 10 000 or less.
   Edge case: If the median is higher, raise `detail` of the large bodies in `rivenHumanoid` (0.006 to 0.008; `AGENTS.md`, Performance). Run `tests/riven-proportions.test.ts` again, and measure again. After three tuning rounds, record the best median in `deviation_notes` and report it to the orchestrator.
+  Result: Build-time run 1 (label `build-time-1`): command `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "./forge render avatar-base --pack riven-lands --fast"`, exit code 0, `out/riven-lands/avatar-base/stats.json` `milliseconds` 1807 (render output: built in 2201 ms).
+  Result: Build-time run 2 (label `build-time-2`): same command, exit code 0, `out/riven-lands/avatar-base/stats.json` `milliseconds` 2022 (render output: built in 2432 ms).
+  Result: Build-time run 3 (label `build-time-3`): same command, exit code 0, `out/riven-lands/avatar-base/stats.json` `milliseconds` 1962 (render output: built in 2408 ms).
+  Result: Median `milliseconds` = 1962 (limit 10 000 or less). Measured at code commit e2365f06. No `detail` change and no source change. Evidence: `measure/runs/riven_base_character_20261009/jr-green-p2t2-d9526ae.log`.
 - [ ] Task: Retarget every shared clip to the Riven joints (`RIVEN.clips`: `leg`, `stride`, `lift`, `heelZ`, `toeZ`, and `reach`). Fix sinking feet. Review each strip and GIF for self-intersection.
   Files: create `tests/riven-clips.test.ts`. Change `RIVEN` in the kind file.
   Red: `tests/riven-clips.test.ts` builds the base in process.
