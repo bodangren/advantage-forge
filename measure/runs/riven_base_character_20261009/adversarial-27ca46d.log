@@ -1,0 +1,36 @@
+Adversarial testing Phase 1: Contract (run_id 11750). Verdict: pass. Zero blockers; eight frozen-test coverage gaps closed by the new adversarial file.
+Phase base: b69ded3741d83f7e2654f9b4cdf6360266eea6a2
+Role base and audited HEAD: 27ca46dfc4b08ffac0fac788189ef5611f8d3d2c
+Test commit: a99df563e77ad8987d5303068273ea5a36c95730 (tests/riven-fit-table.adversarial.test.ts only)
+
+Mutation results (scratch copy /tmp/opencode/riven-adv-27ca46d; production tree untouched):
+- Frozen suite (tests/riven-fit-table.test.ts): baseline exit 0, 106 passed of 106; restored exit 0, 106 passed of 106.
+- M1 to M14: all 14 KILLED (each exit 1):
+  M1 parseFloat (9 failed: F1, F2, F3); M2 lone - as 0 (83 failed: F4 and downstream); M3 substring lookup (5 failed: G2, G0, N2, G3, G4); M4 empty table on missing heading (31 failed: G1, F1-F8); M5 exclusive range (14 failed: R3, R1); M6 tolerance 1e-3 (10 failed: R2); M7 order tie allowed (4 failed: O1, O2); M8 first table of file (105 failed: F8); M9 reads inside fence (1 failed: G4); M10 silent duplicate (1 failed: G5); M11 torso minimum removed (1 failed: O4); M12 height from head center + 0.16 (2 failed: G0, R4); M13 head count divides by radius (29 failed: N6, G0, R5); M14 hard-coded default path (16 failed: G6, N1-N15).
+- Extra probes against the frozen suite:
+  M15 (completeness loop removed, Review A A1), M16 (foot toe y >= 0 relaxed), M17 (foot toe < ankle removed), M18 (separator column count removed), M19 (torso separator removed), M20b (crown tolerance 1e-3), M21 (eyes x > 0 relaxed), and F-MUT-1 (Review A A3 torso top above chin in fit.md) all SURVIVED (exit 0, 106 passed).
+  M20 (crown tolerance 5e-2) was killed by O6 (exit 1, 1 failed).
+- With tests/riven-fit-table.adversarial.test.ts (40 new rows): control exit 0, 146 passed of 146. Every survivor now exits 1 in the adversarial file only: M15 (19 failed: ADV-1, ADV-9), M16 (1: ADV-2), M17 (2: ADV-3), M18 (3: ADV-4), M19 (2: ADV-4), M20b (1: ADV-7), M21 (3: ADV-5, ADV-8), F-MUT-1 (1: ADV-6). Restored control: exit 0, 146 passed of 146.
+- None of the survivors is an implementation defect: the helper already enforces M15-M21, and the real fit.md already satisfies ADV-6 (torso top 1.275 < chin 1.28; hem 0.715 < hip 0.78).
+
+Checks:
+- Final gate at a99df563: heavy-run.sh vitest run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1 -> exit 0, Test Files 2 passed (2), Tests 146 passed (146).
+- Frozen SHA-256 values match plan.md:35 (88f7dcbd..., 768951f2...). git diff 27ca46df..HEAD on fit.md, frozen tests, src, assets, scripts is empty (exit 0).
+- No .only/.skip/.todo and no measure/(tracks|archive)/ path in the new test file (both greps exit 1, no output).
+- node measure/tools/generate.mjs --check: exit 0 (Measure facts are current (4 files)). ./measure/doctor.sh --structural-only: exit 0. A11 scan on fit.md: a11_candidates=3 a11_missing=0.
+- tsc --noEmit through heavy-run.sh: exit 2, tsc_errors=53 (TD-35 baseline), 0 errors in owned or new files.
+- Full suite not run, per the brief. Known baselines unchanged: tests/preset-colour.test.ts and tsc 53 errors.
+
+MEASURE_AGENT_RESULT
+run_id: 11750
+role: adversarial-testing
+status: pass
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+commits: a99df563 (new adversarial test file); evidence commit holds adversarial-27ca46d.json, adversarial-27ca46d.log, and adversarial-27ca46d-mutations.json
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts --maxWorkers=1" (exit 0, 106 passed); scratch M1-M14 + M15-M21 + F-MUT-1 runs via heavy-run.sh (all M1-M14 killed; 8 extra survivors killed by the new file); final heavy-run.sh vitest on tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1 (exit 0, 2 files passed, 146 passed); node measure/tools/generate.mjs --check (exit 0); ./measure/doctor.sh --structural-only (exit 0); tsc --noEmit via heavy-run.sh (exit 2, tsc_errors=53 baseline, 0 owned)
+files_changed: tests/riven-fit-table.adversarial.test.ts, measure/runs/riven_base_character_20261009/adversarial-27ca46d-mutations.json, measure/runs/riven_base_character_20261009/adversarial-27ca46d.json, measure/runs/riven_base_character_20261009/adversarial-27ca46d.log
+plan_updates: none (audit role; no plan checkbox or plan text changed)
+known_failures: tests/preset-colour.test.ts (baseline, card tests_preset_colour_pin_20261216); tsc 53 errors (TD-35 baseline, 0 in owned files); full suite not run per the brief
+handoff: Pass at audited HEAD 27ca46df (phase base b69ded37). M1-M14 all die in the frozen suite. Eight extra surviving probes (M15-M19, M20b, M21, F-MUT-1) were test gaps only and are now killed by tests/riven-fit-table.adversarial.test.ts (commit a99df563, 40 rows; combined 146/146 pass). No defect routes to Green; Review A A1 and the A3 regression risk are now covered by ADV-1 and ADV-6. Phase 2 note: humanoid-kind.ts:722 hard-codes blush at x=0.135 m, outside the Riven skull x-radius 0.13 m (fit.md:16); RIVEN face.cheekAt/face.cheekR must cover x=0.135 at blushY because faceZ (line 628) throws on a null raycast before paintSkin runs. Gate G1 stays pending Daniel.
+END_MEASURE_AGENT_RESULT

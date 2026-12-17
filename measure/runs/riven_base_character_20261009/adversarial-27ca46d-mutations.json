@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 1: Contract",
+  "run_id": "11750",
+  "role": "adversarial-testing",
+  "phase_base_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "role_base_sha": "27ca46dfc4b08ffac0fac788189ef5611f8d3d2c",
+  "scratch_dir": "/tmp/opencode/riven-adv-27ca46d",
+  "method": "Copied tests/riven-fit-table.test.ts, tests/helpers/riven-fit-table.ts, tests/riven-fit-table.adversarial.test.ts, packs/riven-lands/fit.md, packs/riven-lands/pack.json, and docs/equipment-fit.md into /tmp/opencode/riven-adv-27ca46d with a node_modules symlink. Mutated only scratch copies, ran vitest --maxWorkers=1 under one heavy-run.sh call per batch, and restored each scratch file in a finally block. The repository working tree was never mutated.",
+  "frozen_suite": {
+    "file": "tests/riven-fit-table.test.ts",
+    "baseline_exit": 0,
+    "baseline_passed": 106,
+    "baseline_total": 106,
+    "restored_exit": 0,
+    "restored_passed": 106,
+    "restored_total": 106
+  },
+  "combined_suite": {
+    "files": [
+      "tests/riven-fit-table.test.ts",
+      "tests/riven-fit-table.adversarial.test.ts"
+    ],
+    "control_exit": 0,
+    "control_passed": 146,
+    "control_total": 146,
+    "restored_exit": 0,
+    "restored_passed": 146,
+    "restored_total": 146
+  },
+  "mutations": [
+    {"id": "M1", "fault": "The cell parse uses parseFloat", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 9, "killed_by": ["F1", "F2", "F3"]},
+    {"id": "M2", "fault": "A lone - reads as 0", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 83, "killed_by": ["F4", "N1-N15", "G0", "R1-R6"]},
+    {"id": "M3", "fault": "The row lookup uses a substring or the first match", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 5, "killed_by": ["G2", "G0", "N2", "G3", "G4"]},
+    {"id": "M4", "fault": "A missing table returns an empty table", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 31, "killed_by": ["G1", "F1-F8"]},
+    {"id": "M5", "fault": "A range check is exclusive", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 14, "killed_by": ["R3", "R1"]},
+    {"id": "M6", "fault": "The tolerance is 1e-3", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 10, "killed_by": ["R2"]},
+    {"id": "M7", "fault": "An order check allows a tie", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 4, "killed_by": ["O1", "O2"]},
+    {"id": "M8", "fault": "The parser reads the first table of the file", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 105, "killed_by": ["F8"]},
+    {"id": "M9", "fault": "The parser reads inside a fenced block", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 1, "killed_by": ["G4"]},
+    {"id": "M10", "fault": "A duplicate row wins silently", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 1, "killed_by": ["G5"]},
+    {"id": "M11", "fault": "The torso minimum is removed", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 1, "killed_by": ["O4"]},
+    {"id": "M12", "fault": "Height reads head center y plus a constant", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 2, "killed_by": ["G0", "R4"]},
+    {"id": "M13", "fault": "Head count divides by the radius", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 29, "killed_by": ["N6", "G0", "R5"]},
+    {"id": "M14", "fault": "The readFitTable default path is hard-coded to docs/equipment-fit.md", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 16, "killed_by": ["G6", "N1-N15"]},
+    {"id": "M15", "fault": "The required-row completeness loop is removed (Review A A1)", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 19, "killed_by": ["ADV-1", "ADV-9"]},
+    {"id": "M16", "fault": "The foot toe y >= 0 matrix constraint is relaxed to number", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 1, "killed_by": ["ADV-2"]},
+    {"id": "M17", "fault": "The foot toe y < ankle y rule is removed", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 2, "killed_by": ["ADV-3"]},
+    {"id": "M18", "fault": "The separator column count check is removed", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 3, "killed_by": ["ADV-4"]},
+    {"id": "M19", "fault": "The torso separator check is removed", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 2, "killed_by": ["ADV-4"]},
+    {"id": "M20", "fault": "The crown consistency tolerance is widened from 1e-6 to 5e-2", "frozen_result": "killed", "frozen_exit": 1, "frozen_failed": 1, "killed_by": ["O6"]},
+    {"id": "M20b", "fault": "The crown consistency tolerance is widened from 1e-6 to 1e-3", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 1, "killed_by": ["ADV-7"]},
+    {"id": "M21", "fault": "The eyes x > 0 matrix constraint is relaxed to number", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 3, "killed_by": ["ADV-5", "ADV-8"]},
+    {"id": "F-MUT-1", "fault": "Review A A3 regression in fit.md: torso top rows 1.31, 1.305, 1.285 rise above chin 1.28", "frozen_result": "survived", "frozen_exit": 0, "frozen_failed": 0, "combined_exit": 1, "combined_failed": 1, "killed_by": ["ADV-6"]}
+  ]
+}
