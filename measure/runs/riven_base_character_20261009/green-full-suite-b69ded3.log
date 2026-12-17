@@ -1,0 +1,6 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/preset-colour.test.ts (4 tests | 1 failed) 2929ms
+   ❯ preset colour contract: the pinned table of every variant asset (1)
+     × keeps every pinned asset, preset, and slot, and reports each change by name 2028ms

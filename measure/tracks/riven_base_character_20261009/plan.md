@@ -16,7 +16,7 @@ Rules for every phase:
   Default pick (orchestrator, 2026-12-16): design C, four-view sheet try 1 (reference-designs/riven-base-mockups-20261216/c-sheet-try1.png), because its views are consistent, its clothes are plain, and its head is the largest of the three (closest to the 5-head brief). Next best: design B try 1. Owner: Daniel can reverse this pick or ask for a round 2 (prompt change: head about one fifth of the body height; about 8 images, inside the MiniMax Token Plan). A reversal after Task 2 re-opens Task 2.
   Proportion note: none of the three mockups is exactly 5 heads (the image model does not keep a head count); Task 2 writes the proportion table from the 1.6 m and 5-head brief of the roadmap, using the chosen mockup for style, not for measures.
   Gate: G1 is pending Daniel's decision. The default pick above is a working input and is not the decision. If Daniel changes the design, update the G2 cues, the `reference` of Phase 2 Task 1, and the affected G2 and G5 evidence together.
-- [~] Task: Write the proportion table (head, torso, limb lengths, joint positions) into `packs/riven-lands/fit.md` before any build. Take the measures from the 1.6 m and 5-head brief. Take only the style from the chosen design (design C try 1; see the Task 1 default pick note).
+- [x] Task: Write the proportion table (head, torso, limb lengths, joint positions) into `packs/riven-lands/fit.md` before any build. Take the measures from the 1.6 m and 5-head brief. Take only the style from the chosen design (design C try 1; see the Task 1 default pick note).
   Files: create `tests/riven-fit-table.test.ts` and `tests/helpers/riven-fit-table.ts` (the parser). Change `packs/riven-lands/fit.md`.
   Format: the heading `## The base (1x)` holds a table with the columns `Measure`, `x`, `y`, and `z`. The values are plain numbers in meters. A cell that does not apply holds `-`.
   Rows: `head center`, `head radii` (x, y, and z hold the three radii), `crown` (y only), and `eyes` (x for each side, and y). Then `shoulder`, `elbow`, `wrist`, `grip`, `hip`, `knee`, and `ankle` (left side, x above 0). Then `foot heel`, `foot toe`, `bone hips`, `bone chest`, `bone head`, and `bone cloak`.
@@ -34,6 +34,13 @@ Rules for every phase:
   - Helper interface: all C11 export names stayed (`FIT_PATH`, `parseFitTable`, `readFitTable`, `REQUIRED_ROWS`, `RANGES`, `measuresOf`, `rangeErrors`). `rangeErrors` returns range, order, consistency, torso, and foot rule failures. No strategy addition was dropped.
   - Frozen Red file SHA-256: `tests/riven-fit-table.test.ts` `88f7dcbdd9a24c0db356ea66b988f91168fd8a4d4446efb6759439b8d6596d11`; `tests/helpers/riven-fit-table.ts` `768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb`.
   - The task stays `[~]`. Green changes `packs/riven-lands/fit.md` only.
+  Green evidence (measure-jr-green, `phase_base_sha` `b69ded37`, run_id 11741):
+  - Implementation commit `df19b8a3` changes `packs/riven-lands/fit.md` only. Evidence: `tests/riven-fit-table.test.ts` passes 106 of 106 rows (`green-fit-table-b69ded3.log`, `green-fit-table-b69ded3.json`; rerun on the finish step also 106 of 106).
+  - The frozen Red files `tests/riven-fit-table.test.ts` and `tests/helpers/riven-fit-table.ts` are unchanged from the Red commit `452a1c83`.
+  - Typecheck after: `tsc_exit=2`, `tsc_errors=53`, the same as the base, no diagnostic in an owned file (`tsc-after-green-b69ded3.log`).
+  - Full suite at `df19b8a3` (`green-full-suite-df19b8a.log`): no new failure from this task. One baseline failure remains: `tests/preset-colour.test.ts` (card `tests_preset_colour_pin_20261216`). The first full run also showed 14 failures in 6 `tests/render-options*` files. They were transient (the run used `env -u DISPLAY` while other sessions were active). The orchestrator reran `tests/render-options*` on the main tree at `df19b8a3` and later commits: 6 files passed, 22 tests passed, 1 skipped.
+  - `node measure/tools/generate.mjs --check` reports: Measure facts are current (4 files).
+  - Gate G1 (the design pick) stays pending with Daniel. A reversal re-opens this task.
 
 ## Phase 2: Build the base
 

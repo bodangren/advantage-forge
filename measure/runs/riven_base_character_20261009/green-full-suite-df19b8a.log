@@ -1,0 +1,2527 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/preset-colour.test.ts (4 tests | 1 failed) 5090ms
+   ✓ preset colour contract: a texel at the slot default becomes the option (2)
+     ✓ recolours the exact default to the option within 3/255 4ms
+     ✓ recolours the -0.25 shade to the option shade within 6/255 1ms
+   ✓ preset colour contract: the baked preset atlases land on their option (1)
+     ✓ scripts/preset-colour-check.mjs exits 0 for ball, kite, paint-splash, paint-pot 1458ms
+   ❯ preset colour contract: the pinned table of every variant asset (1)
+     × keeps every pinned asset, preset, and slot, and reports each change by name 3625ms
+ ✓ tests/games/magic-defense/views-thai-resize.test.ts (3 tests) 262766ms
+   ✓ live resize 360x640 -> 390x844 keeps the rail equal to a fresh mount 105015ms
+   ✓ seed 7 rotation 390x844 -> 844x390 -> 390x844 keeps the rail inside with no overlap 50220ms
+   ✓ resize storm across five sizes ends with the rail equal to the fresh mount 106990ms
+ ✓ tests/games/magic-defense/views-cover.test.ts (5 tests) 243084ms
+   ✓ the kit turn cover shows and fills every compact landscape viewport 50888ms
+   ✓ the cover exposes an accessible instruction a screen reader announces 47087ms
+   ✓ everything under the cover is inert: Tab never reaches the spell card and clicks do nothing 47231ms
+   ✓ a reader-open rotation keeps the pause until the reader closes (A-R15-PAUSE) 49290ms
+   ✓ rotating back without the reader resumes the round 48310ms
+stdout | tests/games/magic-defense/views-layout-spec.test.ts > the layout spec holds in 2D at every screen class
+LAYOUT_NARROW_COVER 844x390 phaser narrowing cover {"coverShown":true,"heldCount":3}
+
+ ✓ tests/games/magic-defense/views-layout-spec.test.ts (2 tests) 312021ms
+   ✓ the layout spec holds in 3D at every screen class 233491ms
+   ✓ the layout spec holds in 2D at every screen class 78249ms
+ ✓ tests/games/magic-defense/views-rail-scene.test.ts (4 tests) 276514ms
+   ✓ scene share three crowded keeps the scene and drops badges 81062ms
+   ✓ scene share three crowded Helper on keeps the scene at 320x568 @ 150% 40853ms
+   ✓ scene share three seed-7 keeps the scene at 390x844 @ 100% 126834ms
+   ✓ scene share two crowded keeps the scene and drops badges 27455ms
+ ✓ tests/games/magic-defense/views-tray.test.ts (22 tests) 179849ms
+   ✓ crowded rail 320x480 @ 100% helper-off keeps every meaning clear 57364ms
+   ✓ crowded rail 320x480 @ 100% helper-on keeps every meaning clear 49594ms
+   ✓ crowded rail 320x568 @ 100% helper-off keeps every meaning clear 4247ms
+   ✓ crowded rail 320x568 @ 100% helper-on keeps every meaning clear 3202ms
+   ✓ crowded rail 320x568 @ 150% helper-off keeps every meaning clear 3949ms
+   ✓ crowded rail 320x568 @ 150% helper-on keeps every meaning clear 3232ms
+   ✓ crowded rail 360x640 @ 100% helper-off keeps every meaning clear 3569ms
+   ✓ crowded rail 360x640 @ 100% helper-on keeps every meaning clear 3101ms
+   ✓ crowded rail 360x640 @ 150% helper-off keeps every meaning clear 4240ms
+   ✓ crowded rail 360x640 @ 150% helper-on keeps every meaning clear 3343ms
+   ✓ crowded rail 390x844 @ 100% helper-off keeps every meaning clear 4444ms
+   ✓ crowded rail 390x844 @ 100% helper-on keeps every meaning clear 3441ms
+   ✓ crowded rail 390x844 @ 150% helper-off keeps every meaning clear 4038ms
+   ✓ crowded rail 390x844 @ 150% helper-on keeps every meaning clear 3188ms
+   ✓ crowded rail 844x390 @ 100% helper-off keeps every meaning clear 4505ms
+   ✓ crowded rail 844x390 @ 100% helper-on keeps every meaning clear 3314ms
+   ✓ crowded rail 844x390 @ 150% helper-off keeps every meaning clear 4077ms
+   ✓ crowded rail 844x390 @ 150% helper-on keeps every meaning clear 3087ms
+   ✓ crowded rail 1280x720 @ 100% helper-off keeps every meaning clear 3825ms
+   ✓ crowded rail 1280x720 @ 100% helper-on keeps every meaning clear 3119ms
+   ✓ crowded rail 1280x720 @ 150% helper-off keeps every meaning clear 3341ms
+   ✓ crowded rail 1280x720 @ 150% helper-on keeps every meaning clear 3140ms
+ ✓ tests/games/magic-defense/views-rail-tall-card.test.ts (2 tests) 242922ms
+   ✓ the tallest card keeps the scene share in 3D 175557ms
+   ✓ the tallest card keeps the scene share in 2D 67133ms
+ ✓ tests/games/magic-defense/views-association.test.ts (22 tests) 156408ms
+   ✓ marker association 320x480 @ 100% helper-off links each missile to one rail item 53001ms
+   ✓ marker association 320x480 @ 100% helper-on links each missile to one rail item 47358ms
+   ✓ marker association 320x568 @ 100% helper-off links each missile to one rail item 3647ms
+   ✓ marker association 320x568 @ 100% helper-on links each missile to one rail item 2522ms
+   ✓ marker association 320x568 @ 150% helper-off links each missile to one rail item 2892ms
+   ✓ marker association 320x568 @ 150% helper-on links each missile to one rail item 2518ms
+   ✓ marker association 360x640 @ 100% helper-off links each missile to one rail item 2766ms
+   ✓ marker association 360x640 @ 100% helper-on links each missile to one rail item 2488ms
+   ✓ marker association 360x640 @ 150% helper-off links each missile to one rail item 2747ms
+   ✓ marker association 360x640 @ 150% helper-on links each missile to one rail item 2511ms
+   ✓ marker association 390x844 @ 100% helper-off links each missile to one rail item 2677ms
+   ✓ marker association 390x844 @ 100% helper-on links each missile to one rail item 2733ms
+   ✓ marker association 390x844 @ 150% helper-off links each missile to one rail item 2771ms
+   ✓ marker association 390x844 @ 150% helper-on links each missile to one rail item 2850ms
+   ✓ marker association 844x390 @ 100% helper-off links each missile to one rail item 3521ms
+   ✓ marker association 844x390 @ 100% helper-on links each missile to one rail item 2586ms
+   ✓ marker association 844x390 @ 150% helper-off links each missile to one rail item 2646ms
+   ✓ marker association 844x390 @ 150% helper-on links each missile to one rail item 2530ms
+   ✓ marker association 1280x720 @ 100% helper-off links each missile to one rail item 2709ms
+   ✓ marker association 1280x720 @ 100% helper-on links each missile to one rail item 2807ms
+   ✓ marker association 1280x720 @ 150% helper-off links each missile to one rail item 2847ms
+   ✓ marker association 1280x720 @ 150% helper-on links each missile to one rail item 2761ms
+ ✓ tests/games/magic-defense/views-tag-contract.test.ts (19 tests) 134622ms
+   ✓ meaning rail 320x480 @ 100% holds every held meaning 51106ms
+   ✓ meaning rail 320x568 @ 100% holds every held meaning 3945ms
+   ✓ meaning rail 320x568 @ 125% holds every held meaning 2970ms
+   ✓ meaning rail 320x568 @ 150% holds every held meaning 3402ms
+   ✓ meaning rail 360x640 @ 100% holds every held meaning 3259ms
+   ✓ meaning rail 360x640 @ 150% holds every held meaning 2882ms
+   ✓ meaning rail 390x844 @ 100% holds every held meaning 3860ms
+   ✓ meaning rail 390x844 @ 150% holds every held meaning 3956ms
+   ✓ meaning rail 844x390 @ 100% holds every held meaning 3948ms
+   ✓ meaning rail 844x390 @ 150% holds every held meaning 3830ms
+   ✓ meaning rail 1280x720 @ 100% holds every held meaning 3817ms
+   ✓ meaning rail 1280x720 @ 150% holds every held meaning 3747ms
+   ✓ turn cover 480x320 @ 100% (compact landscape is out of play) 6000ms
+   ✓ turn cover 480x320 @ 150% (compact landscape is out of play) 6305ms
+   ✓ turn cover 568x320 @ 100% (compact landscape is out of play) 6097ms
+   ✓ turn cover 568x320 @ 125% (compact landscape is out of play) 6272ms
+   ✓ turn cover 568x320 @ 150% (compact landscape is out of play) 6550ms
+   ✓ turn cover 640x360 @ 100% (compact landscape is out of play) 6157ms
+   ✓ turn cover 640x360 @ 150% (compact landscape is out of play) 6205ms
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps drawn answers and native buttons on one coordinate space through rotation
+LIVE_ANSWER_GEOMETRY first mount 390x844 crowded longest 2D answers {"viewport":{"width":390,"height":844},"canvas":{"left":0,"top":0,"right":390,"bottom":844},"rendering":{"width":390,"height":844,"bufferWidth":390,"bufferHeight":844},"aspectDrift":0,"chips":[{"id":"0","box":{"left":24,"top":730,"right":190.75,"bottom":772}},{"id":"1","box":{"left":199.25,"top":730,"right":366,"bottom":772}},{"id":"2","box":{"left":24,"top":782.5,"right":190.75,"bottom":824.5}}],"buttons":[{"id":"0","box":{"left":24,"top":729,"right":190.75,"bottom":773}},{"id":"1","box":{"left":199.25,"top":729,"right":366,"bottom":773}},{"id":"2","box":{"left":24,"top":781.5,"right":190.75,"bottom":825.5}}],"rail":{"left":0,"top":517,"right":390,"bottom":575},"items":[{"key":"m-9","active":true,"box":{"left":6,"top":523,"right":384,"bottom":565}},{"key":"m-11","active":false,"box":{"left":6,"top":569,"right":384,"bottom":595}},{"key":"m-12","active":false,"box":{"left":6,"top":599,"right":384,"bottom":625}}],"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps drawn answers and native buttons on one coordinate space through rotation
+LIVE_ANSWER_GEOMETRY_COVER 390x844 -> 844x390 crowded longest 2D answers {"viewport":{"width":844,"height":390},"canvas":{"left":0,"top":0,"right":844,"bottom":390},"rendering":{"width":844,"height":390,"bufferWidth":844,"bufferHeight":390},"aspectDrift":0,"chips":[{"id":"0","box":{"left":20,"top":255,"right":126.75,"bottom":319}},{"id":"1","box":{"left":135.25,"top":266,"right":242,"bottom":308}},{"id":"2","box":{"left":20,"top":328.5,"right":126.75,"bottom":370.5}}],"buttons":[{"id":"0","box":{"left":20,"top":255,"right":126.75,"bottom":319}},{"id":"1","box":{"left":135.25,"top":265,"right":242,"bottom":309}},{"id":"2","box":{"left":20,"top":327.5,"right":126.75,"bottom":371.5}}],"rail":{"left":472.625,"top":50,"right":837.984375,"bottom":390},"items":[{"key":"m-9","active":true,"box":{"left":478.625,"top":56,"right":831.984375,"bottom":98}},{"key":"m-11","active":false,"box":{"left":478.625,"top":102,"right":831.984375,"bottom":128}},{"key":"m-12","active":false,"box":{"left":478.625,"top":132,"right":831.984375,"bottom":158}}],"coverShown":true}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps drawn answers and native buttons on one coordinate space through rotation
+LIVE_ANSWER_GEOMETRY 844x390 -> 1280x720 crowded longest 2D answers {"viewport":{"width":1280,"height":720},"canvas":{"left":0,"top":0,"right":1280,"bottom":720},"rendering":{"width":1280,"height":720,"bufferWidth":1280,"bufferHeight":720},"aspectDrift":0,"chips":[{"id":"0","box":{"left":20,"top":585,"right":126.75,"bottom":649}},{"id":"1","box":{"left":135.25,"top":596,"right":242,"bottom":638}},{"id":"2","box":{"left":20,"top":658.5,"right":126.75,"bottom":700.5}}],"buttons":[{"id":"0","box":{"left":20,"top":585,"right":126.75,"bottom":649}},{"id":"1","box":{"left":135.25,"top":595,"right":242,"bottom":639}},{"id":"2","box":{"left":20,"top":657.5,"right":126.75,"bottom":701.5}}],"rail":{"left":716.796875,"top":50,"right":1273.984375,"bottom":720},"items":[{"key":"m-9","active":true,"box":{"left":722.796875,"top":56,"right":1267.984375,"bottom":82}},{"key":"m-11","active":false,"box":{"left":722.796875,"top":86,"right":1267.984375,"bottom":112}},{"key":"m-12","active":false,"box":{"left":722.796875,"top":116,"right":1267.984375,"bottom":142}}],"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY fresh mount 320x568 opening 2D answers {"viewport":{"width":320,"height":568},"canvas":{"left":0,"top":0,"right":320,"bottom":568},"rendering":{"width":320,"height":568,"bufferWidth":320,"bufferHeight":568},"aspectDrift":0,"chips":[{"id":"0","box":{"left":24,"top":454,"right":155.75,"bottom":496}},{"id":"1","box":{"left":164.25,"top":454,"right":296,"bottom":496}},{"id":"2","box":{"left":24,"top":506.5,"right":155.75,"bottom":548.5}}],"buttons":[{"id":"0","box":{"left":24,"top":453,"right":155.75,"bottom":497}},{"id":"1","box":{"left":164.25,"top":453,"right":296,"bottom":497}},{"id":"2","box":{"left":24,"top":505.5,"right":155.75,"bottom":549.5}}],"rail":{"left":0,"top":327,"right":320,"bottom":369},"items":[{"key":"m-1","active":false,"box":{"left":6,"top":311,"right":314,"bottom":337}},{"key":"m-2","active":true,"box":{"left":6,"top":341,"right":314,"bottom":367}},{"key":"m-3","active":false,"box":{"left":6,"top":371,"right":314,"bottom":397}}],"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY_COVER fresh mount 844x390 opening 2D answers {"viewport":{"width":844,"height":390},"canvas":null,"rendering":null,"aspectDrift":null,"chips":[],"buttons":[],"rail":{"left":0,"top":0,"right":0,"bottom":0},"items":[],"coverShown":true}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY fresh mount 1280x720 opening 2D answers {"viewport":{"width":1280,"height":720},"canvas":{"left":0,"top":0,"right":1280,"bottom":720},"rendering":{"width":1280,"height":720,"bufferWidth":1280,"bufferHeight":720},"aspectDrift":0,"chips":[{"id":"0","box":{"left":20,"top":585,"right":126.75,"bottom":649}},{"id":"1","box":{"left":135.25,"top":596,"right":242,"bottom":638}},{"id":"2","box":{"left":20,"top":658.5,"right":126.75,"bottom":700.5}}],"buttons":[{"id":"0","box":{"left":20,"top":585,"right":126.75,"bottom":649}},{"id":"1","box":{"left":135.25,"top":595,"right":242,"bottom":639}},{"id":"2","box":{"left":20,"top":657.5,"right":126.75,"bottom":701.5}}],"rail":{"left":716.796875,"top":50,"right":1273.984375,"bottom":720},"items":[{"key":"m-1","active":false,"box":{"left":722.796875,"top":56,"right":1267.984375,"bottom":82}},{"key":"m-2","active":true,"box":{"left":722.796875,"top":86,"right":1267.984375,"bottom":112}},{"key":"m-3","active":false,"box":{"left":722.796875,"top":116,"right":1267.984375,"bottom":142}}],"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-answer-geometry.test.ts > keeps the canvas aspect and the answer overlay on fresh mounts
+LIVE_ANSWER_GEOMETRY_COVER 320x568 -> 844x390 opening 2D cover {"viewport":{"width":844,"height":390},"canvas":{"left":0,"top":0,"right":844,"bottom":390},"rendering":{"width":844,"height":390,"bufferWidth":844,"bufferHeight":390},"aspectDrift":0,"chips":[{"id":"0","box":{"left":20,"top":255,"right":126.75,"bottom":319}},{"id":"1","box":{"left":135.25,"top":266,"right":242,"bottom":308}},{"id":"2","box":{"left":20,"top":328.5,"right":126.75,"bottom":370.5}}],"buttons":[{"id":"0","box":{"left":20,"top":255,"right":126.75,"bottom":319}},{"id":"1","box":{"left":135.25,"top":265,"right":242,"bottom":309}},{"id":"2","box":{"left":20,"top":327.5,"right":126.75,"bottom":371.5}}],"rail":{"left":472.625,"top":50,"right":837.984375,"bottom":390},"items":[{"key":"m-1","active":false,"box":{"left":478.625,"top":56,"right":831.984375,"bottom":82}},{"key":"m-2","active":true,"box":{"left":478.625,"top":86,"right":831.984375,"bottom":112}},{"key":"m-3","active":false,"box":{"left":478.625,"top":116,"right":831.984375,"bottom":142}}],"coverShown":true}
+
+ ✓ tests/games/magic-defense/views-live-2d-answer-geometry.test.ts (2 tests) 138788ms
+   ✓ keeps drawn answers and native buttons on one coordinate space through rotation 62655ms
+   ✓ keeps the canvas aspect and the answer overlay on fresh mounts 75883ms
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > landscape under 480 px high shows the kit turn cover with input off and resumes the round
+LIVE_NARROW_BASELINE {"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > landscape under 480 px high shows the kit turn cover with input off and resumes the round
+LIVE_NARROW_COVER 2D landscape 844x390 turn cover {"found":true,"display":"flex","box":{"left":0,"top":0,"right":844,"bottom":390},"role":"dialog","name":"Rotate your device to continue.","text":"📱↻Rotate your device to continue.","ariaHidden":"false","actionable":[],"enabledAnswers":0}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > landscape under 480 px high shows the kit turn cover with input off and resumes the round
+LIVE_NARROW_COVER 2D landscape 932x430 turn cover {"found":true,"display":"flex","box":{"left":0,"top":0,"right":932,"bottom":430},"role":"dialog","name":"Rotate your device to continue.","text":"📱↻Rotate your device to continue.","ariaHidden":"false","actionable":[],"enabledAnswers":0}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > landscape under 480 px high shows the kit turn cover with input off and resumes the round
+LIVE_NARROW_COVER 2D landscape 568x320 turn cover {"found":true,"display":"flex","box":{"left":0,"top":0,"right":568,"bottom":320},"role":"dialog","name":"Rotate your device to continue.","text":"📱↻Rotate your device to continue.","ariaHidden":"false","actionable":[],"enabledAnswers":0}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > landscape under 480 px high shows the kit turn cover with input off and resumes the round
+LIVE_NARROW_RESUMED {"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > fresh desktop, tablet, and portrait stay playable with buffer, aspect, and scene guards
+LIVE_NARROW_GUARD fresh mount 390x844 2D answers {"viewport":{"width":390,"height":844},"canvas":{"left":0,"top":0,"right":390,"bottom":844},"rendering":{"width":390,"height":844,"bufferWidth":390,"bufferHeight":844},"aspectDrift":0,"chips":[{"id":"0","box":{"left":24,"top":730,"right":190.75,"bottom":772}},{"id":"1","box":{"left":199.25,"top":730,"right":366,"bottom":772}},{"id":"2","box":{"left":24,"top":782.5,"right":190.75,"bottom":824.5}}],"buttons":[{"id":"0","box":{"left":24,"top":729,"right":190.75,"bottom":773}},{"id":"1","box":{"left":199.25,"top":729,"right":366,"bottom":773}},{"id":"2","box":{"left":24,"top":781.5,"right":190.75,"bottom":825.5}}],"rail":{"left":0,"top":603,"right":390,"bottom":645},"items":[{"key":"m-1","active":false,"box":{"left":6,"top":587,"right":384,"bottom":613}},{"key":"m-2","active":true,"box":{"left":6,"top":617,"right":384,"bottom":643}},{"key":"m-3","active":false,"box":{"left":6,"top":647,"right":384,"bottom":673}}],"topHud":[{"left":198,"top":6,"right":382,"bottom":50}],"cardBox":{"left":10,"top":645,"right":380,"bottom":834},"cardCaptured":true,"mages":[{"left":13.63839285714289,"top":259.5933730257011,"right":111.71875000000003,"bottom":357.6737301685582},{"left":145.95982142857144,"top":259.5933730257011,"right":244.04017857142858,"bottom":357.6737301685582},{"left":278.28125,"top":259.5933730257011,"right":376.3616071428571,"bottom":357.6737301685582}],"coverShown":false,"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > fresh desktop, tablet, and portrait stay playable with buffer, aspect, and scene guards
+LIVE_NARROW_GUARD fresh mount 1280x720 2D answers {"viewport":{"width":1280,"height":720},"canvas":{"left":0,"top":0,"right":1280,"bottom":720},"rendering":{"width":1280,"height":720,"bufferWidth":1280,"bufferHeight":720},"aspectDrift":0,"chips":[{"id":"0","box":{"left":20,"top":585,"right":126.75,"bottom":649}},{"id":"1","box":{"left":135.25,"top":596,"right":242,"bottom":638}},{"id":"2","box":{"left":20,"top":658.5,"right":126.75,"bottom":700.5}}],"buttons":[{"id":"0","box":{"left":20,"top":585,"right":126.75,"bottom":649}},{"id":"1","box":{"left":135.25,"top":595,"right":242,"bottom":639}},{"id":"2","box":{"left":20,"top":657.5,"right":126.75,"bottom":701.5}}],"rail":{"left":716.796875,"top":50,"right":1273.984375,"bottom":720},"items":[{"key":"m-1","active":false,"box":{"left":722.796875,"top":56,"right":1267.984375,"bottom":82}},{"key":"m-2","active":true,"box":{"left":722.796875,"top":86,"right":1267.984375,"bottom":112}},{"key":"m-3","active":false,"box":{"left":722.796875,"top":116,"right":1267.984375,"bottom":142}}],"topHud":[{"left":1088,"top":6,"right":1272,"bottom":50}],"cardBox":{"left":6,"top":482,"right":256,"bottom":710},"cardCaptured":true,"mages":[{"left":151.3770114942529,"top":180.9835900690186,"right":261.712643678161,"bottom":291.31922225292664},{"left":300.232183908046,"top":180.9835900690186,"right":410.56781609195406,"bottom":291.31922225292664},{"left":449.0873563218391,"top":180.9835900690186,"right":559.4229885057472,"bottom":291.31922225292664}],"coverShown":false,"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > fresh desktop, tablet, and portrait stay playable with buffer, aspect, and scene guards
+LIVE_NARROW_GUARD fresh mount 1024x768 2D answers {"viewport":{"width":1024,"height":768},"canvas":{"left":0,"top":0,"right":1024,"bottom":768},"rendering":{"width":1024,"height":768,"bufferWidth":1024,"bufferHeight":768},"aspectDrift":0,"chips":[{"id":"0","box":{"left":20,"top":633,"right":126.75,"bottom":697}},{"id":"1","box":{"left":135.25,"top":644,"right":242,"bottom":686}},{"id":"2","box":{"left":20,"top":706.5,"right":126.75,"bottom":748.5}}],"buttons":[{"id":"0","box":{"left":20,"top":633,"right":126.75,"bottom":697}},{"id":"1","box":{"left":135.25,"top":643,"right":242,"bottom":687}},{"id":"2","box":{"left":20,"top":705.5,"right":126.75,"bottom":749.5}}],"rail":{"left":573.4375,"top":50,"right":1017.984375,"bottom":768},"items":[{"key":"m-1","active":false,"box":{"left":579.4375,"top":56,"right":1011.984375,"bottom":82}},{"key":"m-2","active":true,"box":{"left":579.4375,"top":86,"right":1011.984375,"bottom":112}},{"key":"m-3","active":false,"box":{"left":579.4375,"top":116,"right":1011.984375,"bottom":142}}],"topHud":[{"left":832,"top":6,"right":1016,"bottom":50}],"cardBox":{"left":6,"top":530,"right":256,"bottom":758},"cardCaptured":true,"mages":[{"left":56.70850574712648,"top":195.74230444299252,"right":179.47632183908053,"bottom":318.51012053494657},{"left":222.336091954023,"top":195.74230444299252,"right":345.10390804597705,"bottom":318.51012053494657},{"left":387.9636781609195,"top":195.74230444299252,"right":510.7314942528736,"bottom":318.51012053494657}],"coverShown":false,"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > the current card reflows for the new portrait width with the round unchanged
+LIVE_REFLOW_FRESH {"viewport":{"width":390,"height":844},"canvas":{"left":0,"top":0,"right":390,"bottom":844},"rendering":{"width":390,"height":844,"bufferWidth":390,"bufferHeight":844},"aspectDrift":0,"chips":[{"id":"0","box":{"left":24,"top":730,"right":190.75,"bottom":772}},{"id":"1","box":{"left":199.25,"top":730,"right":366,"bottom":772}},{"id":"2","box":{"left":24,"top":782.5,"right":190.75,"bottom":824.5}}],"buttons":[{"id":"0","box":{"left":24,"top":729,"right":190.75,"bottom":773}},{"id":"1","box":{"left":199.25,"top":729,"right":366,"bottom":773}},{"id":"2","box":{"left":24,"top":781.5,"right":190.75,"bottom":825.5}}],"rail":{"left":0,"top":603,"right":390,"bottom":645},"items":[{"key":"m-1","active":false,"box":{"left":6,"top":587,"right":384,"bottom":613}},{"key":"m-2","active":true,"box":{"left":6,"top":617,"right":384,"bottom":643}},{"key":"m-3","active":false,"box":{"left":6,"top":647,"right":384,"bottom":673}}],"topHud":[{"left":198,"top":6,"right":382,"bottom":50}],"cardBox":{"left":10,"top":645,"right":380,"bottom":834},"cardCaptured":true,"mages":[{"left":13.63839285714289,"top":259.5933730257011,"right":111.71875000000003,"bottom":357.6737301685582},{"left":145.95982142857144,"top":259.5933730257011,"right":244.04017857142858,"bottom":357.6737301685582},{"left":278.28125,"top":259.5933730257011,"right":376.3616071428571,"bottom":357.6737301685582}],"coverShown":false,"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > the current card reflows for the new portrait width with the round unchanged
+LIVE_REFLOW 390x844 -> 320x568 2D answers {"viewport":{"width":320,"height":568},"canvas":{"left":0,"top":0,"right":320,"bottom":568},"rendering":{"width":320,"height":568,"bufferWidth":320,"bufferHeight":568},"aspectDrift":0,"chips":[{"id":"0","box":{"left":24,"top":454,"right":155.75,"bottom":496}},{"id":"1","box":{"left":164.25,"top":454,"right":296,"bottom":496}},{"id":"2","box":{"left":24,"top":506.5,"right":155.75,"bottom":548.5}}],"buttons":[{"id":"0","box":{"left":24,"top":453,"right":155.75,"bottom":497}},{"id":"1","box":{"left":164.25,"top":453,"right":296,"bottom":497}},{"id":"2","box":{"left":24,"top":505.5,"right":155.75,"bottom":549.5}}],"rail":{"left":0,"top":327,"right":320,"bottom":369},"items":[{"key":"m-1","active":false,"box":{"left":6,"top":311,"right":314,"bottom":337}},{"key":"m-2","active":true,"box":{"left":6,"top":341,"right":314,"bottom":367}},{"key":"m-3","active":false,"box":{"left":6,"top":371,"right":314,"bottom":397}}],"topHud":[{"left":128,"top":6,"right":312,"bottom":50}],"cardBox":{"left":10,"top":369,"right":310,"bottom":558},"cardCaptured":true,"mages":[{"left":33.08429118773948,"top":143.48040227298105,"right":101.72030651340998,"bottom":212.11641759865154},{"left":125.68199233716476,"top":143.48040227298105,"right":194.31800766283527,"bottom":212.11641759865154},{"left":218.27969348659002,"top":143.48040227298105,"right":286.9157088122605,"bottom":212.11641759865154}],"coverShown":false,"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+stdout | tests/games/magic-defense/views-live-2d-narrowing.test.ts > the current card reflows for the new portrait width with the round unchanged
+LIVE_REFLOW 844x390 -> 320x568 2D answers {"viewport":{"width":320,"height":568},"canvas":{"left":0,"top":0,"right":320,"bottom":568},"rendering":{"width":320,"height":568,"bufferWidth":320,"bufferHeight":568},"aspectDrift":0,"chips":[{"id":"0","box":{"left":24,"top":454,"right":155.75,"bottom":496}},{"id":"1","box":{"left":164.25,"top":454,"right":296,"bottom":496}},{"id":"2","box":{"left":24,"top":506.5,"right":155.75,"bottom":548.5}}],"buttons":[{"id":"0","box":{"left":24,"top":453,"right":155.75,"bottom":497}},{"id":"1","box":{"left":164.25,"top":453,"right":296,"bottom":497}},{"id":"2","box":{"left":24,"top":505.5,"right":155.75,"bottom":549.5}}],"rail":{"left":0,"top":327,"right":320,"bottom":369},"items":[{"key":"m-1","active":false,"box":{"left":6,"top":311,"right":314,"bottom":337}},{"key":"m-2","active":true,"box":{"left":6,"top":341,"right":314,"bottom":367}},{"key":"m-3","active":false,"box":{"left":6,"top":371,"right":314,"bottom":397}}],"topHud":[{"left":128,"top":6,"right":312,"bottom":50}],"cardBox":{"left":10,"top":369,"right":310,"bottom":558},"cardCaptured":true,"mages":[{"left":33.08429118773948,"top":143.48040227298105,"right":101.72030651340998,"bottom":212.11641759865154},{"left":125.68199233716476,"top":143.48040227298105,"right":194.31800766283527,"bottom":212.11641759865154},{"left":218.27969348659002,"top":143.48040227298105,"right":286.9157088122605,"bottom":212.11641759865154}],"coverShown":false,"triple":{"wordId":"w-friend","prompt":"เพื่อน","missileIds":["m-1","m-2","m-3"],"casts":0}}
+
+ ✓ tests/games/magic-defense/views-live-2d-narrowing.test.ts (3 tests) 115439ms
+   ✓ landscape under 480 px high shows the kit turn cover with input off and resumes the round 29296ms
+   ✓ fresh desktop, tablet, and portrait stay playable with buffer, aspect, and scene guards 64759ms
+   ✓ the current card reflows for the new portrait width with the round unchanged 21194ms
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T80: exclusive output writes and the smoke writer refuse existing paths and symlink escapes
+fixture interior ink: 0.00%
+fixture ring rays: 360/360
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T80: exclusive output writes and the smoke writer refuse existing paths and symlink escapes
+fixture interior ink: 0.00%
+fixture ring rays: 360/360
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T84: release rechecks calibration while plain verification does not
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T84: release rechecks calibration while plain verification does not
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T84: release rechecks calibration while plain verification does not
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T84: release rechecks calibration while plain verification does not
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review B security remediation > T85: an empty or absent style sample list fails every twin
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T7: a retry preserves v1 bytes and writes v2 or refuses
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T22: a production render stops until all four calibration verdicts pass
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T26: one capture binds both written twins to one stage, time, and camera
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T27: competing twin bindings and a changed line-art hash fail release
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T27: competing twin bindings and a changed line-art hash fail release
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T27: competing twin bindings and a changed line-art hash fail release
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T27: competing twin bindings and a changed line-art hash fail release
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T27: competing twin bindings and a changed line-art hash fail release
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T27: competing twin bindings and a changed line-art hash fail release
+Line-art line width: 169 px (minimum 12 px).
+Line-art ink coverage: 6.00% (405000 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T28: line-art size equals the color size, including the last pixel row
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T28: line-art size equals the color size, including the last pixel row
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337350 of 6747000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T29: one pixel of 1, 128, or 254 fails the binary check
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T29: one pixel of 1, 128, or 254 fails the binary check
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T29: one pixel of 1, 128, or 254 fails the binary check
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T29: one pixel of 1, 128, or 254 fails the binary check
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T30: line art requires one opaque 8-bit grey channel
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T30: line art requires one opaque 8-bit grey channel
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T30: line art requires one opaque 8-bit grey channel
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T30: line art requires one opaque 8-bit grey channel
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T31: line art rejects an inverted background and a black edge frame
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T31: line art rejects an inverted background and a black edge frame
+Line-art line width: 1884 px (minimum 12 px).
+Line-art ink coverage: 95.00% (6412500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T31: line art rejects an inverted background and a black edge frame
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.84% (866700 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T34: changed twins write v2 together and preserve both v1 hashes
+Line-art line width: 169 px (minimum 12 px).
+Line-art ink coverage: 6.00% (405000 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T35: line-art batches have independent hashes and complete version records
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T35: line-art batches have independent hashes and complete version records
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T36: line-art readiness needs color, binding, person, and owner style evidence
+Line-art line width: 0 px (minimum 12 px).
+Line-art ink coverage: 0.00% (0 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T37: release checks both twins unless an output filter limits the selection
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T37: release checks both twins unless an output filter limits the selection
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T37: release checks both twins unless an output filter limits the selection
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T37: release checks both twins unless an output filter limits the selection
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T37: release checks both twins unless an output filter limits the selection
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T37: release checks both twins unless an output filter limits the selection
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T39: contact sheets show both twins side by side without changing either file
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T40: a missing or failed line-art pass writes neither twin nor evidence
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T41: a size parameter writes a new twin version from unchanged stage bytes and camera
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T41: a size parameter writes a new twin version from unchanged stage bytes and camera
+Line-art line width: 219 px (minimum 12 px).
+Line-art ink coverage: 5.00% (870159 of 17403188 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T51: smoke capture stays isolated, leaves v1 available, and has a capture-free dry run
+fixture interior ink: 0.00%
+fixture ring rays: 360/360
+
+stdout | tests/storytime-book-pictures.test.ts > Storytime picture contract > T51: smoke capture stays isolated, leaves v1 available, and has a capture-free dry run
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > T111: the seam scans a 65,536-byte answer at depth 400 within 2000 ms
+decoded scan ms: 117
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > T115: the seam scans a wide answer with 1200 injected secrets within 2000 ms
+rule scan ms: 137
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > JSON string token remediation > T121: the seam scans 65,536 unmatched opening braces within 2000 ms
+malformed scan ms: 117
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T129: both providers refuse the unterminated token
+unterminated token refused
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T130: both providers refuse the trailing backslash
+trailing backslash refused
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T131: both providers refuse the raw control character and the MiniMax envelope
+raw control character refused
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T132: both providers refuse the invalid escape
+invalid escape refused
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T133: both providers refuse the stray prose quote
+stray prose quote refused
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T134: the seeded generator finds every credential case and no twin
+generated cases: 240
+generated findings: 240
+generated twin findings: 0
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T135: both providers refuse the sampled generated cases
+sample cases: 12
+sample refusals: 24
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T136: the seam scans the wide answer with the T115 rules within the labeled bound
+wide scan ms: 126
+wide tokens: 9543
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T137: the seam scans the chain answer within the labeled bound
+chain levels: 14
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T137: the seam scans the chain answer within the labeled bound
+chain scan ms: 131
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T138: the safe twins yield no finding and both providers accept them
+twin cases: 245
+twin findings: 0
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T139: the seam finds the deepest credential in the 66-level fold chain
+fold chain levels: 66
+fold chain scan ms: 205
+fold chain twin scan ms: 217
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T140: the seam scans 5,572 escaped tokens within the wide bound
+escaped wide tokens: 5572
+escaped wide scan ms: 235
+escaped wide twin scan ms: 226
+
+stdout | tests/storytime-book-pictures.test.ts > Decoded answer security remediation > Decoded layer remediation > Malformed string remediation > T141: the decoder preserves every single-character escape kind
+decoder escape cases: 8
+decoder escape findings: 8
+decoder escape twin findings: 0
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T62: the shared loader accepts no notes and rejects a note before any seek
+capture path: captureBookStill
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T64: one style look covers other twins of the same technique and validates the sample bytes
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T71: render evidence and smoke evidence name the view-distance technique
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T71: render evidence and smoke evidence name the view-distance technique
+fixture interior ink: 0.00%
+fixture ring rays: 360/360
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T72: a completed newest version prints the next version and an explicit v2 needs no v1
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Review A remediation > T72: a completed newest version prints the next version and an explicit v2 needs no v1
+Line-art line width: 141 px (minimum 12 px).
+Line-art ink coverage: 5.00% (337500 of 6750000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Phase 3 picture specification v1 > T146: the line-art check rejects a line thinner than 12 px and prints the measured width
+Line-art line width: 6 px (minimum 12 px).
+Line-art ink coverage: 0.75% (1200 of 160000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Phase 3 picture specification v1 > T146: the line-art check rejects a line thinner than 12 px and prints the measured width
+Line-art line width: 11 px (minimum 12 px).
+Line-art ink coverage: 1.38% (2200 of 160000 pixels black).
+
+stdout | tests/storytime-book-pictures.test.ts > Phase 4 picture list version 7 > T183: the cover calm-top gate reads the top 900 rows, passes a calm top, and fails a busy top
+top 30 percent differing share: 0
+top 30 percent rows: 900
+
+stdout | tests/storytime-book-pictures.test.ts > Phase 4 picture list version 7 > T183: the cover calm-top gate reads the top 900 rows, passes a calm top, and fails a busy top
+top 30 percent differing share: 0.05898805555555556
+top 30 percent rows: 900
+
+stdout | tests/storytime-book-pictures.test.ts > Phase 4 picture list version 7 > T183: the cover calm-top gate reads the top 900 rows, passes a calm top, and fails a busy top
+top 30 percent differing share: 0
+top 30 percent rows: 900
+
+stdout | tests/storytime-book-pictures.test.ts > Phase 4 picture list version 7 > T183: the cover calm-top gate reads the top 900 rows, passes a calm top, and fails a busy top
+top 30 percent differing share: 0.1111111111111111
+top 30 percent rows: 900
+
+ ✓ tests/storytime-book-pictures.test.ts (142 tests) 79514ms
+   ✓ Review B security remediation (9)
+     ✓ T82: raw answers reject credentials and unsafe files and preserve safe bytes 3419ms
+     ✓ T83: Kimi refuses credential reasons and long reasons before any write 1432ms
+     ✓ T84: release rechecks calibration while plain verification does not 1090ms
+     ✓ T85: an empty or absent style sample list fails every twin 1793ms
+   ✓ Second security remediation (6)
+     ✓ T89: the MiniMax decoded review fields pass the credential check before any write 593ms
+     ✓ T90: the Kimi decoded review fields pass the credential check before any write 656ms
+     ✓ T94: the Kimi failure reason limit counts characters 323ms
+   ✓ Storytime picture contract (46)
+     ✓ T15: PNG checks reject alpha, deep channels, wrong sizes, grey, flat color, and dark small corners 1514ms
+     ✓ T16: cover validation distinguishes a calm title region from a focal prop in the top 30 percent 664ms
+     ✓ T17: release requires valid model logs and a named person log bound to the file and rubric 1309ms
+     ✓ T19: selection keeps ready v1 over pending v2 and then selects ready v3 443ms
+     ✓ T27: competing twin bindings and a changed line-art hash fail release 1250ms
+     ✓ T28: line-art size equals the color size, including the last pixel row 413ms
+     ✓ T29: one pixel of 1, 128, or 254 fails the binary check 816ms
+     ✓ T30: line art requires one opaque 8-bit grey channel 1110ms
+     ✓ T31: line art rejects an inverted background and a black edge frame 649ms
+     ✓ T32: ink coverage has labeled measurements and inclusive provisional limits 1557ms
+     ✓ T35: line-art batches have independent hashes and complete version records 364ms
+     ✓ T36: line-art readiness needs color, binding, person, and owner style evidence 2712ms
+     ✓ T37: release checks both twins unless an output filter limits the selection 1948ms
+     ✓ T39: contact sheets show both twins side by side without changing either file 424ms
+     ✓ T41: a size parameter writes a new twin version from unchanged stage bytes and camera 1131ms
+   ✓ Decoded answer security remediation (46)
+     ✓ T96: both providers refuse an escaped top-level model before evidence writes 326ms
+     ✓ T97: both providers inspect plain and fenced content models 635ms
+     ✓ T98: malformed FAIL and PASS count keys are inspected before schema fallback 625ms
+     ✓ T99: unknown fields retain credential keys and strings at every depth 1301ms
+     ✓ T100: unknown arrays retain string elements and object keys 637ms
+     ✓ T101: safe controls preserve raw bytes, models, and malformed parser results 1603ms
+     ✓ T102: the shared walker inspects every object before selection and status fallback 1276ms
+     ✓ T103: decoded refusal messages share the exact suffix through the final CLI boundary 313ms
+     ✓ Decoded layer remediation (38)
+       ✓ T104: both providers refuse Review B case 1 with an extra string layer 313ms
+       ✓ T105: both providers refuse three string layers 308ms
+       ✓ T106: both providers refuse Review B case 3 with a root array 307ms
+       ✓ T107: both providers refuse Review B case 2 with a scalar array element 313ms
+       ✓ T108: both providers refuse a nonzero-status envelope with a string-layer array 316ms
+       ✓ T109: both providers refuse an escaped credential at object depth 4000 without a RangeError 672ms
+       ✓ T110: a safe object at depth 4000 keeps the parser result and the raw bytes 697ms
+       ✓ T112: both providers accept safe string layers, a safe root array, and safe encoded arrays 1295ms
+       ✓ JSON string token remediation (13)
+         ✓ T116: both providers refuse Review B case 1, the fenced root array 661ms
+         ✓ T117: both providers refuse Review B case 2, a safe review then a root array 664ms
+         ✓ T118: both providers refuse Review B case 3, the earlier duplicate value 662ms
+         ✓ T119: both providers refuse Review B case 4, the duplicate key 1343ms
+         ✓ T120: both providers refuse Review B case 5, the malformed unknown field 666ms
+         ✓ T122: both providers refuse the fence, the duplicate key, and the malformed tail 1339ms
+         ✓ T123: both providers accept the safe answers and keep the bytes, the models, and the writes 2718ms
+         ✓ T124: the long pattern name is cut and the task 10 suffix stays in every message 656ms
+         ✓ T127: the MiniMax path writes no evidence for every refused construction 2750ms
+         ✓ T128: the Kimi path writes no evidence for every refused construction 2694ms
+       ✓ Malformed string remediation (13)
+         ✓ T129: both providers refuse the unterminated token 656ms
+         ✓ T130: both providers refuse the trailing backslash 667ms
+         ✓ T131: both providers refuse the raw control character and the MiniMax envelope 1000ms
+         ✓ T132: both providers refuse the invalid escape 652ms
+         ✓ T133: both providers refuse the stray prose quote 655ms
+         ✓ T135: both providers refuse the sampled generated cases 8090ms
+         ✓ T138: the safe twins yield no finding and both providers accept them 3607ms
+         ✓ T139: the seam finds the deepest credential in the 66-level fold chain 544ms
+         ✓ T140: the seam scans 5,572 escaped tokens within the wide bound 595ms
+   ✓ Review A remediation (12)
+     ✓ T64: one style look covers other twins of the same technique and validates the sample bytes 1668ms
+     ✓ T67: Kimi failure records close one call and refuse invalid or duplicate records without writes 1293ms
+     ✓ T68: provider logs label declared models and preserve a reported MiniMax model 455ms
+     ✓ T69: repeated MiniMax calls keep separate callId raw files and bind each review 313ms
+     ✓ T72: a completed newest version prints the next version and an explicit v2 needs no v1 451ms
+   ✓ Phase 3 picture specification v1 (10)
+     ✓ T149: a class B row runs the calm top check and a class C row runs the white-corner check 876ms
+     ✓ T151: the render command prints the peak memory of the capture process 442ms
+   ✓ Phase 4 picture list version 7 (6)
+     ✓ T183: the cover calm-top gate reads the top 900 rows, passes a calm top, and fails a busy top 1592ms
+ ✓ tests/games/magic-defense/views-rail-scroll.test.ts (3 tests) 72308ms
+   ✓ a manual rail scroll persists across frames 9308ms
+   ✓ an active change scrolls the new active item into view 8597ms
+   ✓ every rail meaning stays whole at 320x568 with 150% text 54197ms
+ ✓ tests/games/magic-defense/views-compact-boundary.test.ts (10 tests) 57211ms
+   ✓ compact boundary 320x480: every status control stays inside the viewport 47492ms
+   ✓ compact boundary 336x480: every status control stays inside the viewport 1015ms
+   ✓ compact boundary 344x480: every status control stays inside the viewport 1100ms
+   ✓ compact boundary 352x480: every status control stays inside the viewport 1118ms
+   ✓ compact boundary 359x480: every status control stays inside the viewport 1032ms
+   ✓ compact boundary 360x480: every status control stays inside the viewport 1102ms
+   ✓ compact boundary 361x480: every status control stays inside the viewport 1030ms
+   ✓ compact boundary 375x640: every status control stays inside the viewport 1133ms
+   ✓ compact boundary 390x640: every status control stays inside the viewport 1033ms
+   ✓ compact boundary 400x640: every status control stays inside the viewport 1000ms
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_COVER 320x568 -> 844x390 @ 150% crowded longest 2D {"viewport":{"width":844,"height":390},"canvas":{"left":0,"top":0,"right":844,"bottom":390},"rendering":{"width":844,"height":390,"bufferWidth":844,"bufferHeight":390},"rail":{"left":472.625,"top":50,"right":837.984375,"bottom":390},"controls":[{"left":643,"top":6,"right":836,"bottom":50},{"left":643,"top":6,"right":687,"bottom":50},{"left":693,"top":6,"right":786,"bottom":50},{"left":792,"top":6,"right":836,"bottom":50},{"left":20,"top":255,"right":126.75,"bottom":319},{"left":135.25,"top":265,"right":242,"bottom":309},{"left":20,"top":327.5,"right":126.75,"bottom":371.5}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":177.296875,"top":69,"right":201.296875,"bottom":93}},{"missileId":"m-11","marker":"2","box":{"left":265.328125,"top":69,"right":289.328125,"bottom":93}},{"missileId":"m-12","marker":"3","box":{"left":221.3125,"top":59.375,"right":245.3125,"bottom":83.375}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":217.59586206896554,"y":73.37633882747676},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":249.0441379310345,"y":73.37633882747676},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":233.32000000000002,"y":73.37633882747676}],"mages":[{"left":205.09586206896554,"top":54.228018863531595,"right":230.09586206896554,"bottom":79.22801886353159},{"left":220.82000000000002,"top":54.228018863531595,"right":245.82000000000002,"bottom":79.22801886353159},{"left":236.5441379310345,"top":54.228018863531595,"right":261.54413793103447,"bottom":79.22801886353159}],"heldCount":3,"coverShown":true}
+
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_FRAME 844x390 -> 390x844 @ 150% crowded longest 2D {"viewport":{"width":390,"height":844},"canvas":{"left":0,"top":0,"right":390,"bottom":844},"rendering":{"width":390,"height":844,"bufferWidth":390,"bufferHeight":844},"rail":{"left":0,"top":472,"right":390,"bottom":575},"controls":[{"left":189,"top":6,"right":382,"bottom":50},{"left":189,"top":6,"right":233,"bottom":50},{"left":239,"top":6,"right":332,"bottom":50},{"left":338,"top":6,"right":382,"bottom":50},{"left":24,"top":729,"right":190.75,"bottom":773},{"left":199.25,"top":729,"right":366,"bottom":773},{"left":24,"top":781.5,"right":190.75,"bottom":825.5}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":50.671875,"top":300.359375,"right":74.671875,"bottom":324.359375}},{"missileId":"m-11","marker":"2","box":{"left":315.3125,"top":300.359375,"right":339.3125,"bottom":324.359375}},{"missileId":"m-12","marker":"3","box":{"left":183,"top":300.359375,"right":207,"bottom":324.359375}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":62.67857142857147,"y":274.3745477222933},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":327.32142857142856,"y":274.3745477222933},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":195,"y":274.3745477222933}],"mages":[{"left":13.63839285714289,"top":194.0933730257011,"right":111.71875000000003,"bottom":292.1737301685582},{"left":145.95982142857144,"top":194.0933730257011,"right":244.04017857142858,"bottom":292.1737301685582},{"left":278.28125,"top":194.0933730257011,"right":376.3616071428571,"bottom":292.1737301685582}],"heldCount":3,"coverShown":false}
+
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_COVER 390x844 -> 844x390 @ 150% crowded longest 2D {"viewport":{"width":844,"height":390},"canvas":{"left":0,"top":0,"right":844,"bottom":390},"rendering":{"width":844,"height":390,"bufferWidth":844,"bufferHeight":390},"rail":{"left":472.625,"top":50,"right":837.984375,"bottom":390},"controls":[{"left":643,"top":6,"right":836,"bottom":50},{"left":643,"top":6,"right":687,"bottom":50},{"left":693,"top":6,"right":786,"bottom":50},{"left":792,"top":6,"right":836,"bottom":50},{"left":20,"top":248.40625,"right":126.75,"bottom":312.40625},{"left":135.25,"top":258.40625,"right":242,"bottom":302.40625},{"left":20,"top":320.90625,"right":126.75,"bottom":364.90625}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":179.609375,"top":62.40625,"right":203.609375,"bottom":86.40625}},{"missileId":"m-11","marker":"2","box":{"left":263.015625,"top":62.40625,"right":287.015625,"bottom":86.40625}},{"missileId":"m-12","marker":"3","box":{"left":221.3125,"top":55.953125,"right":245.3125,"bottom":79.953125}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":219.89806552239136,"y":69.9537608640228},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":246.74193447760868,"y":69.9537608640228},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":233.32000000000002,"y":69.9537608640228}],"mages":[{"left":207.39806552239136,"top":50.973568793525736,"right":232.39806552239136,"bottom":75.97356879352573},{"left":220.82000000000002,"top":50.973568793525736,"right":245.82000000000002,"bottom":75.97356879352573},{"left":234.24193447760868,"top":50.973568793525736,"right":259.24193447760865,"bottom":75.97356879352573}],"heldCount":3,"coverShown":true}
+
+stdout | tests/games/magic-defense/views-live-2d-rotation.test.ts > keeps every crowded 2D badge on its missile through live rotations at 150% text
+LIVE_2D_FRAME 844x390 -> 1280x720 @ 150% crowded longest 2D {"viewport":{"width":1280,"height":720},"canvas":{"left":0,"top":0,"right":1280,"bottom":720},"rendering":{"width":1280,"height":720,"bufferWidth":1280,"bufferHeight":720},"rail":{"left":716.796875,"top":50,"right":1273.984375,"bottom":720},"controls":[{"left":1079,"top":6,"right":1272,"bottom":50},{"left":1079,"top":6,"right":1123,"bottom":50},{"left":1129,"top":6,"right":1222,"bottom":50},{"left":1228,"top":6,"right":1272,"bottom":50},{"left":20,"top":578.40625,"right":126.75,"bottom":642.40625},{"left":135.25,"top":588.40625,"right":242,"bottom":632.40625},{"left":20,"top":650.90625,"right":126.75,"bottom":694.90625}],"badges":[{"missileId":"m-9","marker":"1","box":{"left":214.65625,"top":267.375,"right":238.65625,"bottom":291.375}},{"missileId":"m-11","marker":"2","box":{"left":472.125,"top":267.375,"right":496.125,"bottom":291.375}},{"missileId":"m-12","marker":"3","box":{"left":343.390625,"top":267.375,"right":367.390625,"bottom":291.375}}],"missiles":[{"id":"m-9","enemyId":"w3-l0-mimic","prompt":"การทำงานเป็นทีม/การทำงานเป็นทีม/การทำงานเป็นทีม","x":226.66772069480518,"y":241.38024559885235},{"id":"m-11","enemyId":"w3-l2-mimic","prompt":"เล็ก/เล็ก/เล็ก","x":484.13227930519486,"y":241.38024559885235},{"id":"m-12","enemyId":"w3-l1-skeleton","prompt":"ลูกสุนัข/ลูกสุนัข/ลูกสุนัข","x":355.40000000000003,"y":241.38024559885235}],"mages":[{"left":178.9577312154676,"top":163.27665560917796,"right":274.37771017414275,"bottom":258.6966345678531},{"left":307.69001052066244,"top":163.27665560917796,"right":403.10998947933757,"bottom":258.6966345678531},{"left":436.42228982585726,"top":163.27665560917796,"right":531.8422687845324,"bottom":258.6966345678531}],"heldCount":3,"coverShown":false}
+
+ ✓ tests/games/magic-defense/views-live-2d-rotation.test.ts (1 test) 53696ms
+   ✓ keeps every crowded 2D badge on its missile through live rotations at 150% text 53534ms
+ ✓ tests/games/magic-defense/views-adversarial-tag-overlap.test.ts (1 test) 46723ms
+   ✓ shows the kit turn cover at 480x320 with 150% text and resumes on return to portrait 46722ms
+ ✓ tests/pack-adversarial.test.ts (25 tests) 45415ms
+   ✓ pack integration boundaries (25)
+     ✓ ADV-1 ADV-2: equals and repeated options select the last pack 2640ms
+     ✓ ADV-3: a missing option value fails before a build 974ms
+     ✓ R2 B-F3 / R3 C-F10: the 64-character id boundary also applies to the known list 966ms
+     ✓ R2 B-F5: a schema error uses a fixed sentence 964ms
+     ✓ ADV-5 / R2 B-F2: a linked manifest is not a regular pack entry 973ms
+     ✓ ADV-9: debug mode prints the startup line before the JSON 956ms
+     ✓ ADV-10: all eight tools reject an invalid pack selection before work 7481ms
+     ✓ ADV-11: check does not fall back to a default asset 944ms
+     ✓ M-17: successful build starts Vite; unknown pack does not 2135ms
+     ✓ M-18: a wear piece that exists only in the default pack is not loaded 1486ms
+     ✓ R2 A-F1 C-F1: even an empty positional counts 1807ms
+     ✓ R2 A-F2 C-F3: preview ratings and state belong to the selected pack 1808ms
+     ✓ R2 A-F3 C-F2 / R3 C-F9: mesh-same forwards the equals form and keeps the last option 7523ms
+     ✓ R3 B-F8 A-R2-F1: a failed mesh comparison preserves an existing temporary source 2184ms
+     ✓ R2 B-F6: avatar-pack and rpg-skin refuse a non-default environment pack 627ms
+     ✓ R2 B-F4: both tools refuse a blank asset name 1890ms
+     ✓ R3 B-F5: the manifest must be a regular file, not a named pipe 982ms
+     ✓ R5 B-F1 / R6 F10: an implicit output root must be a real folder 2773ms
+     ✓ R6 F10: an asset output must be a real folder 1007ms
+     ✓ R4 B-F9 / R5 C-F19: a linked output file receives a one-line refusal 1211ms
+     ✓ R6 F10: explicit sprite and cutout roots can be outside the fixture repository 3833ms
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: 'apk3d-turn', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 480 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 479 479 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 568 320 cover true { focus: '', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: '', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":437.053125,"right":155.75,"bottom":479.053125},{"left":164.25,"top":437.053125,"right":296,"bottom":479.053125},{"left":24,"top":489.553125,"right":155.75,"bottom":531.553125}],"buttons":[{"left":24,"top":436.046875,"right":155.75,"bottom":480.046875},{"left":164.25,"top":436.046875,"right":296,"bottom":480.046875},{"left":24,"top":488.546875,"right":155.75,"bottom":532.546875}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":437.053125,"right":155.75,"bottom":479.053125},{"left":164.25,"top":437.053125,"right":296,"bottom":479.053125},{"left":24,"top":489.553125,"right":155.75,"bottom":531.553125}],"buttons":[{"left":24,"top":436.046875,"right":155.75,"bottom":480.046875},{"left":164.25,"top":436.046875,"right":296,"bottom":480.046875},{"left":24,"top":488.546875,"right":155.75,"bottom":532.546875}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: 'apk3d-turn', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 2 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":454,"right":155.75,"bottom":496},{"left":164.25,"top":454,"right":296,"bottom":496},{"left":24,"top":506.5,"right":155.75,"bottom":548.5}],"buttons":[{"left":24,"top":453,"right":155.75,"bottom":497},{"left":164.25,"top":453,"right":296,"bottom":497},{"left":24,"top":505.5,"right":155.75,"bottom":549.5}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 390 844 cover false { focus: '', enabled: 2 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: 'apk2d-answer right', enabled: 2 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 800 479 cover true { focus: 'apk3d-turn', enabled: 0 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 viewport 320 568 cover false { focus: '', enabled: 3 }
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps input off across the exact landscape boundary and an in-flight wrong cast
+R26 geometry {"chips":[{"left":24,"top":454,"right":155.75,"bottom":496},{"left":164.25,"top":454,"right":296,"bottom":496},{"left":24,"top":506.5,"right":155.75,"bottom":548.5}],"buttons":[{"left":24,"top":453,"right":155.75,"bottom":497},{"left":164.25,"top":453,"right":296,"bottom":497},{"left":24,"top":505.5,"right":155.75,"bottom":549.5}],"canvas":{"left":0,"top":0,"right":320,"bottom":568},"matched":[1,1,1],"pair":[0,0,0],"thai":27}
+
+stdout | tests/games/magic-defense/views-adversarial-r26.test.ts > keeps a non-Magic Defense Card2D game on the canvas answer path
+R26 foreign card {"native":false,"targets":[{"kind":"option","id":"o1","x":130,"y":871},{"kind":"option","id":"o2","x":350,"y":871},{"kind":"option","id":"o3","x":130,"y":921},{"kind":"option","id":"o4","x":350,"y":921}],"widths":[212,212,212,212]}
+
+ ✓ tests/games/magic-defense/views-adversarial-r26.test.ts (2 tests) 39540ms
+   ✓ keeps input off across the exact landscape boundary and an in-flight wrong cast 23613ms
+   ✓ keeps a non-Magic Defense Card2D game on the canvas answer path 15778ms
+ ✓ tests/games/magic-defense/views-rail-2d.test.ts (2 tests) 20394ms
+   ✓ 2D rail badges 390x844 link every missile to one item 10355ms
+   ✓ 2D rail badges 360x640 link every missile to one item 9881ms
+ ❯ tests/render-options.validation-r2.test.ts (5 tests | 2 failed) 2066ms
+   ❯ render validation round 2 (views, cutout list, linked output) (5)
+     × rejects inherited view names on render before the build 688ms
+     ✓ rejects inherited view names on animate and cutout before the build 342ms
+     × cutout drops empty view members like the base (front, and ,front and front,,side) 512ms
+     ✓ cutout still rejects an unknown member before the build 177ms
+     ✓ 'output folder is a link' refuses render --flat before any write 344ms
+ ✓ tests/sprout-cast-panel.test.ts (30 tests) 11400ms
+   ✓ sprout cast panel and sheet (Red pin) (30)
+     ✓ writes one 1416 x 900 panel at the exact cast path 335ms
+     ✓ three cells share the 700 px band, row 780 baseline and row 80 crown 361ms
+     ✓ caption changes with the date, row result and crop state 1384ms
+     ✓ bun pixels stay above the body band inside the 56 px headroom 414ms
+     ✓ F3 sheet caption includes the fifth cell crop state inside the sheet width 472ms
+     ✓ F3 sheet prints and captions cropped state for every cell 461ms
+     ✓ F1 all five committed drawings produce panels 1688ms
+     ✓ F1 noisy JPEG uses the fixed chin, drops stray ink, and centres on the head 417ms
+     ✓ F7 crop state reads yes when an off-axis arm tip is cut 336ms
+     ✓ 1600 px drawing crops to 440 px while its head band fits 418ms
+     ✓ a head wider than its cell fails with the named line 345ms
+     ✓ F8 --all validates every input before writing any panel 378ms
+     ✓ F18 a planted temp-path symlink never overwrites the outside target 325ms
+     ✓ --asset writes one panel and no sheet 323ms
+     ✓ --all writes five panels and the sheet 1020ms
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T152 writes one manifest.json in the StorytimeManifest shape at the delivery folder
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T152 writes one manifest.json in the StorytimeManifest shape at the delivery folder
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T152 writes one manifest.json in the StorytimeManifest shape at the delivery folder
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T153 gives one job for each approved row and none for an unapproved row
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T153 gives one job for each approved row and none for an unapproved row
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T153 gives one job for each approved row and none for an unapproved row
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T154 names the delivered color and line files as the picture list names them
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T154 names the delivered color and line files as the picture list names them
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T154 names the delivered color and line files as the picture list names them
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T155 copies the approved Muse print files with the same SHA-256
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T155 copies the approved Muse print files with the same SHA-256
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T155 copies the approved Muse print files with the same SHA-256
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.24% (367200 of 3000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T156 takes the pixel sizes from the row size class and refuses a wrong-size file
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T157 accepts a pure black and white line art and refuses a gray value
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T157 accepts a pure black and white line art and refuses a gray value
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T157 accepts a pure black and white line art and refuses a gray value
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T157 accepts a pure black and white line art and refuses a gray value
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T157 accepts a pure black and white line art and refuses a gray value
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T157 accepts a pure black and white line art and refuses a gray value
+Line-art line width: 1 px (minimum 12 px).
+Line-art ink coverage: 0.05% (1100 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T158 leaves the Muse originals unchanged
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T158 leaves the Muse originals unchanged
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T158 leaves the Muse originals unchanged
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T159 maps a Kimi review to reviews.kimi and invents no review
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T159 maps a Kimi review to reviews.kimi and invents no review
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T159 maps a Kimi review to reviews.kimi and invents no review
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T160 hashes the delivered files with the existing batch hash algorithm
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T160 hashes the delivered files with the existing batch hash algorithm
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T160 hashes the delivered files with the existing batch hash algorithm
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse week 1 delivery manifest > T161 refuses a different manifest and repeats the same bytes on a second run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T162 refuses an approval list whose pictureListSha256 does not match the list bytes
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T162 refuses an approval list whose pictureListSha256 does not match the list bytes
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T162 refuses an approval list whose pictureListSha256 does not match the list bytes
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T164 refuses a deliver CLI run whose paths leave the repository out folder
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T165 refuses a dangling symlink at a delivery target and writes no byte outside
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T165 refuses a dangling symlink at a delivery target and writes no byte outside
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T165 refuses a dangling symlink at a delivery target and writes no byte outside
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T170 writes no manifest.json when a copy fails at write time
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T171 refuses a color print that is a palette, one-channel, 16-bit, or four-channel PNG
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T171 refuses a color print that is a palette, one-channel, 16-bit, or four-channel PNG
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T171 refuses a color print that is a palette, one-channel, 16-bit, or four-channel PNG
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T171 refuses a color print that is a palette, one-channel, 16-bit, or four-channel PNG
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T172 reports a row that has no approval entry
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T172 reports a row that has no approval entry
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery hardening (Red remediation round 2) > T172 reports a row that has no approval entry
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T181 delivers 27 week 2 rows in two week 2 batches with the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of another week > T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T184 delivers the v2 names and candidate version when the entry sets fileVersion 2
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T184 delivers the v2 names and candidate version when the entry sets fileVersion 2
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T184 delivers the v2 names and candidate version when the entry sets fileVersion 2
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T185 gives one candidate per job and writes no v1 file for a v2 row
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T186 accepts the v1 color bytes under the v2 name for a line-only row
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T186 accepts the v1 color bytes under the v2 name for a line-only row
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.08% (729600 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T187 repeats the same manifest bytes for a mixed v1 and v2 run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T187 repeats the same manifest bytes for a mixed v1 and v2 run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T187 repeats the same manifest bytes for a mixed v1 and v2 run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T187 repeats the same manifest bytes for a mixed v1 and v2 run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T187 repeats the same manifest bytes for a mixed v1 and v2 run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T187 repeats the same manifest bytes for a mixed v1 and v2 run
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 11.95% (268800 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T189 refuses a v2 run into a folder that holds a different manifest.json
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery file versions > T189 refuses a v2 run into a folder that holds a different manifest.json
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of a D4 prompt row > T2A1 delivers a row whose name holds a digit under the list names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery.test.ts > Muse delivery of a D4 prompt row > T2A2 delivers a D4 row under the v2 names when the entry sets fileVersion 2
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+ ✓ tests/storytime-muse-delivery.test.ts (41 tests) 10625ms
+   ✓ Muse week 1 delivery manifest (10)
+     ✓ T152 writes one manifest.json in the StorytimeManifest shape at the delivery folder 448ms
+     ✓ T156 takes the pixel sizes from the row size class and refuses a wrong-size file 508ms
+     ✓ T157 accepts a pure black and white line art and refuses a gray value 339ms
+     ✓ T161 refuses a different manifest and repeats the same bytes on a second run 629ms
+   ✓ Muse delivery hardening (Red remediation round 2) (11)
+     ✓ T171 refuses a color print that is a palette, one-channel, 16-bit, or four-channel PNG 1175ms
+   ✓ Muse delivery of another week (2)
+     ✓ T181 delivers 27 week 2 rows in two week 2 batches with the list names 2939ms
+     ✓ T182 deliver --week 2 refuses a week 3 entry and skips only week 2 rows 1403ms
+   ✓ Muse delivery file versions (6)
+     ✓ T187 repeats the same manifest bytes for a mixed v1 and v2 run 327ms
+   ✓ Muse delivery of the Level 2 cover (color only) (10)
+     ✓ T192 refuses a wrong-size cover, an alpha channel, and a file that is not a PNG 339ms
+ ✓ tests/games/magic-defense/views-adversarial-compact.test.ts (1 test) 8939ms
+   ✓ keeps the sound control and the missile labels inside the 320px touch viewport during keyboard navigation 8938ms
+ ✓ tests/pack.test.ts (61 tests) 8761ms
+   ✓ riven pack layout contract (61)
+     ✓ PACK-16 the CLI gives the pack error before the asset error and builds nothing 872ms
+     ✓ PACK-16b the CLI keeps only the asset error for a valid pack 872ms
+     ✓ PACK-17a pack-paths prints the nine default JSON values only 867ms
+     ✓ PACK-17b pack-paths with the pack option prints the pack JSON values 881ms
+     ✓ PACK-17c pack-paths honours FORGE_PACK and the pack option wins 1701ms
+     ✓ PACK-17d pack-paths with an extra positional exits 1 with no stdout 849ms
+     ✓ PACK-17e pack-paths with an unknown pack exits 1 with no stdout 851ms
+     ✓ PACK-17f list honours the pack option and the default 1700ms
+ ❯ tests/render-options.adversarial-r3.test.ts (3 tests | 2 failed | 1 skipped) 685ms
+   ❯ view list and flat output adversarial checks (3)
+     × uses command defaults for an explicit empty list on animate and inspect 346ms
+     × rejects a list with only empty members for animate and inspect before the build 336ms
+     ↓ refuses a linked output swapped in after the preflight check — PM 2026-11-23: F12 and N1 are tech debt (local writer needed); fix: check the link at every rebuild and write
+stdout | tests/games/typing-duel/adversarial.test.ts > typing-duel tray index regressions > M32 M35 M54: two million letter and Backspace pairs keep retained heap bounded
+Tray index memory probe: { cycles: 2000000, growthBytes: 88736, elapsedMs: 323 }
+
+ ✓ tests/games/typing-duel/adversarial.test.ts (13 tests) 6053ms
+   ✓ typing-duel large inputs (3)
+     ✓ M16 M17 M32 M46: many items and ten 10000-letter words 364ms
+     ✓ M29 M30 M32 M46: one 100000-letter token 1691ms
+   ✓ typing-duel tray index regressions (3)
+     ✓ M32 M35 M54: two million letter and Backspace pairs keep retained heap bounded 512ms
+     ✓ M33 M35 M38 M39 M52: touch taps and Backspace survive repeated wrong attempts 1351ms
+     ✓ M12 M13 M33 M35 M37 M38 M40 M41: long mixed command stream replays with the same index behavior 1471ms
+ ✓ tests/proportion-cast-options.test.ts (21 tests) 4979ms
+   ✓ cast proportion options and fixtures (Red pin) (21)
+     ✓ invalid base stems fail with unknown base before measurement 1042ms
+     ✓ child table is selected and unknown table names are refused 775ms
+     ✓ named record path holds the table rows, lit pairs, base and final hashes 470ms
+     ✓ projected crown drives the head rows and the mask guard is one-sided 315ms
+     ✓ missing variants.hair exits with hair colour not declared 451ms
+     ✓ record links, directories and outside paths are refused without tree changes 515ms
+ ❯ tests/render-options.test.ts (9 tests | 8 failed) 346ms
+   ❯ render options (orthographic flat pin) (9)
+     ✓ fails closed when the actual fixture path already exists 2ms
+     × writes both flat views at 256x256 173ms
+     × leaves the corner pixel transparent 1ms
+     × renders the body colour within 1 of 255 0ms
+     × renders the block colour within 1 of 255 0ms
+     × keeps both view heights within 2 px 0ms
+     × places the side block left of centre by 0.02 m ppm or more (decision j) 0ms
+     × writes the named view without --ortho and rejects --flat without --fast 166ms
+     × protects an existing fixture path and leaves no fixture behind 1ms
+ ❯ tests/render-options.adversarial-r2.test.ts (2 tests | 1 failed) 477ms
+   ❯ flat output removal containment (2)
+     × refuses linked flat and output folders without changing their targets 311ms
+     ✓ does not remove a flat directory through a read-only asset parent 164ms
+ ✓ tests/games/magic-defense/views-regress.test.ts (22 tests) 3592ms
+   ✓ A-R7-3/F18: unanswered rotation keeps usable answer geometry (1)
+     ✓ an unanswered portrait-landscape-portrait rotation keeps separated targets and the same round 315ms
+   ✓ F20: projected mage rectangles and measured Thai tags stay disjoint (1)
+     ✓ the longest Thai label clears every mage at all three viewports and measured sizes 1489ms
+   ✓ F21: projected Thai tags clear HUD controls, progress, and mages (1)
+     ✓ the longest Thai label clears every HUD and mage rectangle at all three viewports 1461ms
+ ✓ tests/sprout-mom-kim.test.ts (29 tests) 3153ms
+   ✓ sprout-mom-kim measurement (Red pin) (29)
+     ✓ synthetic figure pass holds every row 413ms
+     ✓ real hand: both hands pass all seven checks 432ms
+     ✓ end to end: the script passes sprout-mom-kim and writes measure.json 463ms
+ ❯ tests/render-options.validation.test.ts (2 tests | 1 failed) 523ms
+   ❯ render validation (unknown view, asset-name validation) (2)
+     × rejects an unknown render view before the build with one error line 177ms
+     ✓ rejects an asset name with a path separator before any path is computed 343ms
+stdout | tests/audio-event-map.adversarial.test.ts > audio event map adversarial checks > matches the live source names in both directions with the syntax-aware scan
+adversarial src event count: 58; play: 370; defineSfx: 139; sfx: 29; double-quoted: 0; spaced: 0
+
+ ✓ tests/audio-event-map.adversarial.test.ts (21 tests) 2995ms
+   ✓ audio event map adversarial checks (21)
+     ✓ runs all original cases against an unchanged map copy 367ms
+     ✓ rejects a header-only map through every original case 392ms
+     ✓ rejects CRLF bytes through the original cases 364ms
+     ✓ rejects an extra trailing blank line through the original header case 389ms
+     ✓ rejects a duplicate name without changing the number of rows 413ms
+     ✓ rejects a wrong source that is still an allowed source 374ms
+     ✓ matches the live source names in both directions with the syntax-aware scan 676ms
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV1 copies the print that the entry names, and never mixes two rows of one size class
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV1 copies the print that the entry names, and never mixes two rows of one size class
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV2 refuses another row's print when its format is the other one
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV2 refuses another row's print when its format is the other one
+Line-art line width: 0 px (minimum 12 px).
+Line-art ink coverage: 0.00% (0 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV3 refuses a line print with one pixel at 254, 128, or 1, and accepts 0 and 255
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV3 refuses a line print with one pixel at 254, 128, or 1, and accepts 0 and 255
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV3 refuses a line print with one pixel at 254, 128, or 1, and accepts 0 and 255
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV3 refuses a line print with one pixel at 254, 128, or 1, and accepts 0 and 255
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV4 refuses a color print with alpha, and a JPEG under a .png name
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV4 refuses a color print with alpha, and a JPEG under a .png name
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV5 stops on one changed byte in manifest.json and leaves the folder byte-identical
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV5 stops on one changed byte in manifest.json and leaves the folder byte-identical
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV5 stops on one changed byte in manifest.json and leaves the folder byte-identical
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV5 stops on one changed byte in manifest.json and leaves the folder byte-identical
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV6 stops on a different file or a folder under a delivered name and keeps every byte
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV6 stops on a different file or a folder under a delivered name and keeps every byte
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV6 stops on a different file or a folder under a delivered name and keeps every byte
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV6 stops on a different file or a folder under a delivered name and keeps every byte
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV6 stops on a different file or a folder under a delivered name and keeps every byte
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV6 stops on a different file or a folder under a delivered name and keeps every byte
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV7 refuses a week 3 entry in a `deliver --week 2` run and keeps the week 2 delivery identical
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV7 refuses a week 3 entry in a `deliver --week 2` run and keeps the week 2 delivery identical
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 12.80% (288000 of 2250000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV11 refuses fileVersion 1e21 and accepts 2 on the same list
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV12 refuses a symlink at a delivered name even when its bytes match, and keeps the link
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV12 refuses a symlink at a delivered name even when its bytes match, and keeps the link
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV12 refuses a symlink at a delivered name even when its bytes match, and keeps the link
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV12 refuses a symlink at a delivered name even when its bytes match, and keeps the link
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+stdout | tests/storytime-muse-delivery-adversarial.test.ts > Muse delivery adversarial probes > ADV13 refuses a symlinked delivery root and writes no byte through the link
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.40% (768000 of 12000000 pixels black).
+
+ ✓ tests/storytime-muse-delivery-adversarial.test.ts (13 tests) 2351ms
+   ✓ Muse delivery adversarial probes (13)
+     ✓ ADV1 copies the print that the entry names, and never mixes two rows of one size class 526ms
+     ✓ ADV5 stops on one changed byte in manifest.json and leaves the folder byte-identical 317ms
+     ✓ ADV6 stops on a different file or a folder under a delivered name and keeps every byte 436ms
+ ❯ tests/render-options.adversarial.test.ts (2 tests | 2 skipped) 185ms
+   ↓ flat render state restoration (same browser page) (2)
+     ↓ restores live mesh materials after the flat render pass
+     ↓ restores the original material and ground visibility
+ ✓ tests/games/griffin-sky-joust/bot.test.ts (13 tests) 1908ms
+ ✓ tests/sound-set.adversarial.test.ts (67 tests) 1882ms
+ ✓ tests/storytime-family-word-delivery.test.ts (15 tests) 1744ms
+   ✓ the family-word color delivery (FD) (15)
+     ✓ FD5 writes 19 jobs and five color batches 406ms
+     ✓ FD8 refuses a row id outside the family-word form 550ms
+ ✓ tests/sprout-mom-kim.validation.test.ts (19 tests) 1495ms
+ ✓ tests/mom-kim-sheet.adversarial.test.ts (5 tests) 1494ms
+   ✓ mom-kim judge panel privacy invariant (5)
+     ✓ contains only the two lit render cells and no Kim panel pixels 573ms
+     ✓ renders the named pass result in the caption strip 524ms
+ ✓ tests/games/archers-revenge/rules.test.ts (87 tests) 1475ms
+ ✓ tests/maps/review-reject.test.ts (13 tests) 1399ms
+   ✓ reject CLI contract (13)
+     ✓ C2: an invalid seed exits 2 and leaves rejected.json unchanged 365ms
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D1 copies a color and line entry under the list names and writes manifest.json
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D1 copies a color and line entry under the list names and writes manifest.json
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D1 copies a color and line entry under the list names and writes manifest.json
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D2 copies the reuse color file and its line twin under the new row names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D2 copies the reuse color file and its line twin under the new row names
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D3 refuses a missing reuse source and names the row id
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D4 refuses a color print of the wrong size and names the row id
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D4 refuses a color print of the wrong size and names the row id
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D5 refuses a color print with an alpha channel
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D5 refuses a color print with an alpha channel
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D6 refuses a line file that holds gray pixels
+Line-art line width: 1 px (minimum 12 px).
+Line-art ink coverage: 0.05% (1100 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D6 refuses a line file that holds gray pixels
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D8 reports a row with no entry and no reuse, and gives it no job
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D8 reports a row with no entry and no reuse, and gives it no job
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D10 copies an earlier-row reuse from the earlier row approval prints
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D10 copies an earlier-row reuse from the earlier row approval prints
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D10 copies an earlier-row reuse from the earlier row approval prints
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D10 copies an earlier-row reuse from the earlier row approval prints
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D11 stops the write when the earlier-row reuse has no approval entry
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-delivery.test.ts > the unit 2 delivery writer (U2D) > U2D11 stops the write when the earlier-row reuse has no approval entry
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+ ✓ tests/storytime-u2-delivery.test.ts (12 tests) 1182ms
+   ✓ the unit 2 delivery writer (U2D) (12)
+     ✓ U2D1 copies a color and line entry under the list names and writes manifest.json 340ms
+stdout | tests/storytime-picture-rows.test.ts > Picture list rows (specification v1 names) > writes one twin pair and its evidence, then refuses the same version
+Line-art line width: 14 px (minimum 12 px).
+Line-art ink coverage: 4.14% (93184 of 2250000 pixels black).
+
+stdout | tests/storytime-picture-rows.test.ts > Picture list rows (specification v1 names) > writes one twin pair and its evidence, then refuses the same version
+Line-art line width: 14 px (minimum 12 px).
+Line-art ink coverage: 4.14% (93184 of 2250000 pixels black).
+
+stdout | tests/storytime-picture-rows.test.ts > Picture list rows (specification v1 names) > writes nothing when the line art is thinner than 12 px or the class C corners are not white
+Line-art line width: 4 px (minimum 12 px).
+Line-art ink coverage: 1.21% (27264 of 2250000 pixels black).
+
+stdout | tests/storytime-picture-rows.test.ts > Picture list rows (specification v1 names) > writes nothing when the line art is thinner than 12 px or the class C corners are not white
+Line-art line width: 14 px (minimum 12 px).
+Line-art ink coverage: 4.14% (93184 of 2250000 pixels black).
+
+stdout | tests/storytime-picture-rows.test.ts > Picture list rows (specification v1 names) > verify reports a changed twin file
+Line-art line width: 14 px (minimum 12 px).
+Line-art ink coverage: 4.14% (93184 of 2250000 pixels black).
+
+stdout | tests/storytime-picture-rows.test.ts > Picture list rows (specification v1 names) > verify reports a changed twin file
+Line-art line width: 16 px (minimum 12 px).
+Line-art ink coverage: 4.71% (105984 of 2250000 pixels black).
+
+ ✓ tests/storytime-picture-rows.test.ts (5 tests) 956ms
+   ✓ Picture list rows (specification v1 names) (5)
+     ✓ writes one twin pair and its evidence, then refuses the same version 357ms
+     ✓ writes nothing when the line art is thinner than 12 px or the class C corners are not white 315ms
+ ✓ tests/games/realm-carver/bot.test.ts (17 tests) 958ms
+ ✓ tests/maps/seeded-cli.test.ts (4 tests) 838ms
+   ✓ generator CLI seed validation (4)
+     ✓ A-F2: bad seeds exit 2 with the usage text and write no file 378ms
+ ✓ tests/sound-set.adversarial-p2.test.ts (19 tests) 831ms
+ ✓ tests/games/griffin-sky-joust/rules.test.ts (24 tests) 828ms
+ ✓ tests/maps/check-map-seeds.test.ts (42 tests) 811ms
+   ✓ check CLI usage (4)
+     ✓ U1: bad invocations exit 2 with the usage error and no report 552ms
+ ✓ tests/storytime-cover-judge-copy.test.ts (5 tests) 722ms
+ ✓ tests/sound-set.test.ts (19 tests) 666ms
+ ✓ tests/cast-isolation.test.ts (3 tests) 332ms
+   ✓ cast isolation baseline (passing regression) (3)
+     ✓ ADULT, AGE5 and HERO keep their serialized export values 323ms
+ ✓ tests/mom-kim-sheet.test.ts (8 tests) 631ms
+   ✓ mom-kim sheet layout (Red pin) (8)
+     ✓ writes the review sheet and the judge panel 470ms
+ ✓ tests/sprout-grandpa-kim.test.ts (3 tests) 574ms
+   ✓ sprout-grandpa-kim adult pin (3)
+     ✓ measures eleven Kim rows, both palms, glasses, moustache, and side hair 516ms
+stdout | tests/storytime-u2-retry-delivery.test.ts > the approvalsOnly option of the retry delivery (R1 to R4) > R1 delivers only the approval rows, and keeps the reuse row and the skip callback out
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the approvalsOnly option of the retry delivery (R1 to R4) > R2 keeps the old output without the option
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 6.56% (787200 of 12000000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the approvalsOnly option of the retry delivery (R1 to R4) > R2 keeps the old output without the option
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R5 gives the candidate and the selected version the version of the picture list
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R6 keeps the Muse version without the option
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R7 gives the review of the approval entry the version of the picture list
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R8 waives the line width error of a listed row
+Line-art line width: 8 px (minimum 12 px).
+Line-art ink coverage: 1.84% (41344 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R9 stops the delivery when the measured width of the exception differs
+Line-art line width: 8 px (minimum 12 px).
+Line-art ink coverage: 1.84% (41344 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R10 refuses a listed row with one more line error
+Line-art line width: 8 px (minimum 12 px).
+Line-art ink coverage: 1.84% (41344 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R11 refuses a narrow line of a row without an exception
+Line-art line width: 8 px (minimum 12 px).
+Line-art ink coverage: 1.84% (41344 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R12 keeps the manifest bytes without the options
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+stdout | tests/storytime-u2-retry-delivery.test.ts > the repair options of D19 (R5 to R12) > R12 keeps the manifest bytes without the options
+Line-art line width: 60 px (minimum 12 px).
+Line-art ink coverage: 13.65% (307200 of 2250000 pixels black).
+
+ ✓ tests/storytime-u2-retry-delivery.test.ts (12 tests) 585ms
+ ✓ tests/sprout-lily-kim.test.ts (1 test) 537ms
+   ✓ sprout-lily-kim child pin (1)
+     ✓ measures child rows and palms with hair declared and all Lily guards absent 536ms
+ ✓ tests/sprout-grandma-kim.test.ts (3 tests) 519ms
+   ✓ sprout-grandma-kim adult pin (3)
+     ✓ measures eleven Kim rows, both palms, and the high white bun 469ms
+ ✓ tests/sprout-dad-kim.test.ts (3 tests) 530ms
+   ✓ sprout-dad-kim adult pin (3)
+     ✓ measures eleven Kim rows, both palms, and the black swept hair 478ms
+ ✓ tests/games/labyrinth/bot.test.ts (28 tests) 546ms
+ ✓ tests/sdf.test.ts (14 tests) 546ms
+   ✓ mesher on blended, painted shapes (2)
+     ✓ keeps every reduced triangle on the surface and facing outward 336ms
+ ✓ tests/sprout-tom-kim.test.ts (1 test) 489ms
+   ✓ sprout-tom-kim child pin (1)
+     ✓ measures eleven child rows, both palms, and the named record 488ms
+ ✓ tests/maps/overlap-rule.test.ts (18 tests) 550ms
+ ✓ tests/maps/exit-clearance.test.ts (7 tests) 511ms
+ ✓ tests/storytime-card-adversarial.test.ts (20 tests) 464ms
+   ✓ storytime card adversarial (ADVC) (20)
+     ✓ ADVC13 refuses a mixed card and non-card CLI call in every ordering 314ms
+ ✓ tests/audio-budget.test.ts (5 tests | 1 skipped) 502ms
+   ✓ audio preload budget (5)
+     ✓ prints usage for --help and rejects a bad --game without a stack trace 497ms
+ ✓ tests/storytime-stage-check.test.ts (3 tests) 507ms
+   ✓ Week staging check (3)
+     ✓ T179 refuses every fixture mutation with exit 1 and names the row 407ms
+ ✓ tests/audit-gate.adversarial.test.ts (13 tests) 459ms
+ ✓ tests/storytime-card-guards.test.ts (15 tests) 431ms
+ ✓ tests/audit-gate.test.ts (17 tests) 417ms
+ ✓ tests/sound-set-lookup.test.ts (7 tests) 385ms
+ ✓ tests/sound-set-mp3.test.ts (5 tests) 452ms
+ ✓ tests/storytime-family-word-judge.test.ts (9 tests) 341ms
+ ✓ tests/asset.test.ts (4 tests) 350ms
+ ✓ tests/audio-handoff.test.ts (10 tests | 5 skipped) 217ms
+ ✓ tests/sound-set.adversarial-p2-r2.test.ts (6 tests) 319ms
+ ✓ tests/games/dungeon-liberator/rules.test.ts (25 tests) 275ms
+ ✓ tests/games/devourer-slime/rules.test.ts (22 tests) 267ms
+ ✓ tests/games/magic-defense/rules.test.ts (58 tests) 260ms
+ ✓ tests/games/dungeon-liberator/bot.test.ts (17 tests) 252ms
+ ✓ tests/games/shadow-gate-dungeon/bot.test.ts (81 tests) 267ms
+ ✓ tests/maps/cave-pool.test.ts (51 tests) 232ms
+ ✓ tests/games/village-guardian/bot.test.ts (17 tests) 252ms
+ ✓ tests/cover-placement-check.test.ts (4 tests) 240ms
+ ✓ tests/games/archers-revenge/driver.test.ts (7 tests) 224ms
+ ✓ tests/games/typing-duel/adversarial-p3.test.ts (28 tests) 245ms
+ ✓ tests/storytime-judge-batch.test.ts (8 tests) 217ms
+ ✓ tests/games/castle-defense/driver.test.ts (7 tests) 219ms
+ ✓ tests/games/griffin-sky-joust/replay.test.ts (2 tests) 213ms
+ ✓ tests/maps/village-seed.test.ts (18 tests) 220ms
+ ✓ tests/storytime-u2-judge-batch.test.ts (11 tests) 213ms
+ ✓ tests/maps/dungeon-seed.test.ts (20 tests) 226ms
+ ✓ tests/storytime-u2-guards.test.ts (13 tests) 209ms
+ ✓ tests/maps/forest-seed.test.ts (18 tests) 201ms
+ ✓ tests/apk3d/no-unpolyfilled-builtins.test.ts (11 tests) 173ms
+ ✓ tests/mom-kim-sheet.adversarial-r2.test.ts (2 tests) 181ms
+ ✓ tests/apk3d/answer-choice.test.ts (11 tests) 173ms
+ ✓ tests/games/rune-match/rules.test.ts (108 tests) 162ms
+ ✓ tests/games/archers-revenge/bot.test.ts (27 tests) 164ms
+ ✓ tests/games/paladins-twin-soul/rules.adversarial.test.ts (45 tests) 164ms
+ ✓ tests/games/typing-duel/bot.test.ts (3 tests) 162ms
+ ✓ tests/games/hero-vs-zombie/rules.test.ts (21 tests) 152ms
+ ✓ tests/maps/cave-seed.test.ts (18 tests) 155ms
+ ✓ tests/old-browser/index-math.test.ts (5 tests) 143ms
+ ✓ tests/games/archers-revenge/replay.test.ts (5 tests) 139ms
+ ✓ tests/apk3d/i18n.test.ts (12 tests) 116ms
+ ✓ tests/maps/portal-solid.test.ts (5 tests) 130ms
+ ✓ tests/equip.test.ts (13 tests) 126ms
+ ✓ tests/maps/labyrinth-entrance.test.ts (3 tests) 123ms
+ ✓ tests/storytime-u2-family-words.test.ts (17 tests) 118ms
+ ✓ tests/games/typing-duel/driver.test.ts (20 tests) 120ms
+ ✓ tests/rig.test.ts (6 tests) 113ms
+ ✓ tests/games/typing-duel/rules.test.ts (12 tests) 109ms
+ ✓ tests/maps/review-page-adversarial.test.ts (5 tests) 102ms
+ ✓ tests/maps/tavern-dressing.test.ts (4 tests) 109ms
+ ✓ tests/games/castle-defense/rules.test.ts (37 tests) 104ms
+ ✓ tests/games/magic-defense/scene.test.ts (5 tests) 103ms
+ ✓ tests/games/paladins-twin-soul/views-qc.test.ts (6 tests) 101ms
+ ✓ tests/games/potion-rush/rules.test.ts (24 tests) 94ms
+ ✓ tests/maps/sidecar-isolation.test.ts (7 tests) 96ms
+ ✓ tests/games/paladins-twin-soul/scene.test.ts (9 tests) 88ms
+stderr | tests/variants.test.ts > color variants > bakes a tint mask and exports the slot table and the presets as material variants
+Some extensions were not registered for I/O, and will not be written.
+
+ ✓ tests/variants.test.ts (6 tests) 88ms
+ ✓ tests/maps/tavern-seed.test.ts (18 tests) 92ms
+ ✓ tests/games/paladins-twin-soul/views-qc.adversarial.test.ts (5 tests) 86ms
+ ✓ tests/games/typing-duel/manifest.test.ts (7 tests) 85ms
+ ✓ tests/games/village-guardian/rules.test.ts (20 tests) 85ms
+ ✓ tests/games/realm-carver/replay.test.ts (2 tests) 81ms
+ ✓ tests/apk3d/audio-files.adversarial.test.ts (17 tests) 85ms
+ ✓ tests/games/labyrinth/replay.test.ts (2 tests) 84ms
+ ✓ tests/apk3d/hero-2d-wiring.test.ts (41 tests) 74ms
+ ✓ tests/apk3d/arena.test.ts (18 tests) 72ms
+ ✓ tests/sprout-child-base.test.ts (6 tests) 74ms
+ ✓ tests/games/rune-match/bot.test.ts (25 tests) 73ms
+ ✓ tests/games/castle-defense/rules.adversarial.test.ts (29 tests) 72ms
+ ✓ tests/games/storm-castle-tower/bot.test.ts (50 tests) 70ms
+ ✓ tests/games/paladins-twin-soul/views-browser-teardown.test.ts (51 tests) 61ms
+ ✓ tests/games/typing-duel/scene.test.ts (2 tests) 68ms
+ ✓ tests/games/devourer-slime/bot.test.ts (17 tests) 70ms
+ ✓ tests/games/paladins-twin-soul/rules.test.ts (88 tests) 67ms
+ ✓ tests/games/typing-duel/replay.test.ts (4 tests) 64ms
+ ✓ tests/mom-kim-sheet.adversarial-r3.test.ts (4 tests | 3 skipped) 64ms
+ ✓ tests/games/castle-defense/bot.test.ts (35 tests) 61ms
+ ✓ tests/games/paladins-twin-soul/bot.test.ts (49 tests) 65ms
+ ✓ tests/games/labyrinth/rules.test.ts (28 tests) 60ms
+ ✓ tests/games/potion-rush/bot.test.ts (17 tests) 59ms
+ ✓ tests/games/griffin-riders-escape/bot.test.ts (61 tests) 57ms
+ ✓ tests/games/realm-carver/rules.test.ts (24 tests) 58ms
+ ✓ tests/games/griffin-riders-escape/rules.test.ts (15 tests) 47ms
+ ✓ tests/storytime-u2-specs.test.ts (20 tests) 47ms
+ ✓ tests/apk3d/contracts.test.ts (35 tests) 51ms
+ ✓ tests/apk3d/imports.test.ts (4 tests) 38ms
+ ✓ tests/apk3d/audio-files.test.ts (11 tests) 50ms
+ ✓ tests/games/magic-defense/views-browser-teardown.test.ts (12 tests) 59ms
+ ✓ tests/games/hero-vs-zombie/answer-audio.test.ts (8 tests) 50ms
+ ✓ tests/games/archers-revenge/rules.adversarial.test.ts (29 tests) 51ms
+ ✓ tests/games/gryphon-patrol/rules.test.ts (18 tests) 43ms
+ ✓ tests/games/enchanted-library/rules.test.ts (19 tests) 42ms
+ ✓ tests/games/rpg-battle/rules.test.ts (52 tests) 33ms
+ ✓ tests/games/magic-defense/bot.test.ts (25 tests) 45ms
+ ✓ tests/games/rpg-battle/driver.test.ts (6 tests) 46ms
+ ✓ tests/games/typing-duel/input.test.ts (12 tests) 44ms
+stdout | tests/old-browser/deep-copy.test.ts > state types: every game snapshot holds only the allowed plain-data kinds
+state types abyssal-well: array, boolean, number, plain-object, string
+state types alchemists-synthesis: array, boolean, null, number, plain-object, string
+state types archers-revenge: array, boolean, number, plain-object, string
+state types astral-mage: array, boolean, null, number, plain-object, string
+state types castle-defense: array, boolean, number, plain-object, string
+state types devourer-slime: array, boolean, number, plain-object, string
+state types dragon-flight: array, boolean, null, number, plain-object, string
+state types dragon-rider: array, boolean, null, number, plain-object, string
+state types dungeon-liberator: array, boolean, number, plain-object, string
+state types enchanted-library: array, boolean, null, number, plain-object, string
+state types griffin-riders-escape: array, boolean, number, plain-object, string
+state types griffin-sky-joust: array, boolean, number, plain-object, string
+state types gryphon-patrol: array, boolean, null, number, plain-object, string
+state types haunted-library: array, boolean, number, plain-object, string
+state types hero-vs-zombie: array, boolean, number, plain-object, string
+state types labyrinth: array, boolean, null, number, plain-object, string
+state types magic-defense: array, boolean, number, plain-object, string
+state types monster-encounters: array, null, number, plain-object, string
+state types paladins-twin-soul: array, boolean, number, plain-object, string
+state types potion-rush: array, boolean, null, number, plain-object, string
+state types realm-carver: array, boolean, null, number, plain-object, string
+state types rpg-battle: array, boolean, null, number, plain-object, string
+state types rune-forge-chamber: array, boolean, null, number, plain-object, string
+state types rune-match: array, boolean, number, plain-object, string
+state types shadow-gate-dungeon: array, boolean, number, plain-object, string
+state types sorcerer-ziggurat: array, boolean, number, plain-object, string
+state types spellweavers-run: array, boolean, null, number, plain-object, string
+state types storm-castle-tower: array, boolean, number, plain-object, string
+state types village-guardian: array, boolean, number, plain-object, string
+
+ ✓ tests/old-browser/deep-copy.test.ts (7 tests) 43ms
+ ✓ tests/games/monster-encounters/quest.test.ts (40 tests) 47ms
+ ✓ tests/games/magic-defense/rules.adversarial.test.ts (14 tests) 45ms
+ ✓ tests/storytime-card-fixtures.test.ts (5 tests) 44ms
+ ✓ tests/apk3d/audio-files.adversarial-r2.test.ts (9 tests | 2 skipped) 37ms
+ ✓ tests/apk3d/pack-bindings.test.ts (61 tests) 39ms
+ ✓ tests/games/dungeon-liberator/replay.test.ts (2 tests) 64ms
+ ✓ tests/games/magic-defense/driver.test.ts (8 tests) 36ms
+ ✓ tests/games/rune-forge-chamber/bot.test.ts (49 tests) 43ms
+ ✓ tests/games/rpg-battle/bot.test.ts (25 tests) 39ms
+ ✓ tests/riven-fit-table.test.ts (106 tests) 28ms
+ ✓ tests/games/shadow-gate-dungeon/rules.test.ts (19 tests) 35ms
+ ✓ tests/games/magic-defense/views-adversarial.test.ts (16 tests) 33ms
+ ✓ tests/games/village-guardian/replay.test.ts (2 tests) 37ms
+ ✓ tests/audio-handoff.adversarial.test.ts (1 test) 148ms
+ ✓ tests/games/hero-vs-zombie/bot.test.ts (17 tests) 28ms
+ ✓ tests/apk3d/audio-wiring.adversarial.test.ts (8 tests) 33ms
+ ✓ tests/song-still-hook.test.ts (3 tests) 36ms
+ ✓ tests/games/dragon-flight/answer-audio.test.ts (5 tests) 32ms
+ ✓ tests/games/dragon-flight/rules.test.ts (22 tests) 39ms
+ ✓ tests/games/sorcerer-ziggurat/bot.test.ts (49 tests) 30ms
+ ✓ tests/maps/rock-wall-variant.test.ts (3 tests) 33ms
+ ✓ tests/storytime-family-word-specs.test.ts (13 tests) 28ms
+ ✓ tests/games/hero-vs-zombie/replay.test.ts (2 tests) 23ms
+ ✓ tests/games/haunted-library/bot.test.ts (21 tests) 32ms
+ ✓ tests/games/dragon-rider/answer-audio.test.ts (4 tests) 30ms
+ ✓ tests/games/typing-duel/views.test.ts (5 tests) 31ms
+ ✓ tests/games/shadow-gate-dungeon/replay.test.ts (2 tests) 31ms
+ ✓ tests/games/rune-forge-chamber/rules.test.ts (20 tests) 33ms
+stdout | tests/audio-event-map.test.ts > audio event map > matches the src literal-name set from the three call patterns
+src event count: 58
+
+ ✓ tests/audio-event-map.test.ts (8 tests) 35ms
+ ✓ tests/apk3d/pack-loader.test.ts (4 tests) 29ms
+ ✓ tests/games/astral-mage/rules.test.ts (18 tests) 40ms
+ ✓ tests/clip-check.test.ts (1 test) 34ms
+ ✓ tests/storytime-line-art-pass.test.ts (5 tests) 30ms
+ ✓ tests/apk3d/audio-wiring.test.ts (6 tests) 32ms
+ ✓ tests/apk3d/avatar-body.test.ts (11 tests) 25ms
+ ✓ tests/games/sorcerer-ziggurat/rules.test.ts (15 tests) 23ms
+ ✓ tests/storytime-card-specs.test.ts (10 tests) 26ms
+ ✓ tests/games/astral-mage/bot.test.ts (17 tests) 24ms
+ ✓ tests/games/magic-defense/views-review.test.ts (22 tests) 24ms
+ ✓ tests/games/paladins-twin-soul/driver.test.ts (7 tests) 32ms
+ ✓ tests/storytime-u2-extra-try.test.ts (24 tests) 161ms
+ ✓ tests/games/archers-revenge/aim-green.test.ts (3 tests) 21ms
+ ✓ tests/games/gryphon-patrol/bot.test.ts (17 tests) 25ms
+ ✓ tests/games/storm-castle-tower/rules.test.ts (26 tests) 26ms
+ ✓ tests/apk3d/factory.test.ts (14 tests) 22ms
+ ✓ tests/games/dragon-rider/bot.test.ts (50 tests) 25ms
+ ✓ tests/games/monster-encounters/content.test.ts (18 tests) 29ms
+ ✓ tests/games/rune-match/replay.test.ts (3 tests) 23ms
+ ✓ tests/games/enchanted-library/bot.test.ts (17 tests) 24ms
+ ✓ tests/games/haunted-library/rules.test.ts (27 tests) 23ms
+ ✓ tests/apk3d/sprite-parity.test.ts (106 tests) 19ms
+ ✓ tests/games/griffin-riders-escape/replay.test.ts (2 tests) 20ms
+ ✓ tests/games/shared/challenge.test.ts (6 tests) 18ms
+ ✓ tests/games/haunted-library/manifest.test.ts (4 tests) 21ms
+ ✓ tests/games/castle-defense/replay.test.ts (5 tests) 18ms
+ ✓ tests/games/devourer-slime/replay.test.ts (2 tests) 15ms
+ ✓ tests/games/dragon-rider/rules.test.ts (18 tests) 19ms
+ ✓ tests/games/spellweavers-run/rules.test.ts (15 tests) 23ms
+ ✓ tests/games/magic-defense/replay.test.ts (5 tests) 18ms
+ ✓ tests/apk3d/budget.test.ts (56 tests) 19ms
+ ✓ tests/maps/footprints-schema.test.ts (8 tests) 21ms
+ ✓ tests/apk3d/sprite-2d-budget.test.ts (3 tests) 19ms
+ ✓ tests/games/griffin-riders-escape/manifest.test.ts (5 tests) 19ms
+ ✓ tests/storytime-u2-look1.test.ts (15 tests) 18ms
+ ✓ tests/part.test.ts (3 tests) 19ms
+ ✓ tests/sprout-gesture-offset.test.ts (12 tests | 9 skipped) 17ms
+ ✓ tests/apk3d/audio-files.adversarial-r3.test.ts (7 tests) 17ms
+ ✓ tests/games/alchemists-synthesis/rules.test.ts (20 tests) 21ms
+ ✓ tests/games/spellweavers-run/bot.test.ts (17 tests) 16ms
+ ✓ tests/games/shadow-gate-dungeon/manifest.test.ts (5 tests) 17ms
+ ✓ tests/apk3d/avatar-compose.test.ts (7 tests) 13ms
+ ✓ tests/games/haunted-library/replay.test.ts (3 tests) 18ms
+ ✓ tests/storytime-muse-attempts.test.ts (30 tests) 16ms
+ ✓ tests/games/labyrinth/mazes.test.ts (9 tests) 15ms
+ ✓ tests/games/abyssal-well/rules.test.ts (21 tests) 23ms
+ ✓ tests/games/typing-duel/adversarial-p4.test.ts (8 tests) 15ms
+ ✓ tests/games/shared/answer-audio.test.ts (3 tests) 17ms
+ ✓ tests/apk3d/sprite-asset.test.ts (9 tests) 15ms
+ ✓ tests/apk3d/avatar-version.test.ts (6 tests) 15ms
+ ✓ tests/games/enchanted-library/replay.test.ts (2 tests) 14ms
+ ✓ tests/games/shared/xp-display.test.ts (3 tests) 14ms
+ ✓ tests/games/abyssal-well/bot.test.ts (17 tests) 14ms
+ ✓ tests/host/edition-2d-preset.test.ts (5 tests) 14ms
+ ✓ tests/apk3d/monorepo-handoff.test.ts (18 tests) 14ms
+ ✓ tests/games/alchemists-synthesis/bot.test.ts (17 tests) 15ms
+ ✓ tests/games/dragon-flight/bot.test.ts (18 tests) 15ms
+ ✓ tests/maps/map-seed.test.ts (14 tests) 12ms
+ ✓ tests/maps/instanced-variant.test.ts (8 tests) 15ms
+ ✓ tests/games/abyssal-well/manifest.test.ts (5 tests) 12ms
+ ✓ tests/games/paladins-twin-soul/views-layout.test.ts (8 tests) 12ms
+ ✓ tests/games/rune-match/driver.test.ts (5 tests) 12ms
+ ✓ tests/host/demo-stories.test.ts (13 tests) 9ms
+ ✓ tests/games/gryphon-patrol/manifest.test.ts (5 tests) 12ms
+ ✓ tests/games/magic-defense/views-overlay.test.ts (9 tests) 11ms
+ ✓ tests/games/magic-defense/views-access.test.ts (11 tests) 11ms
+ ✓ tests/games/labyrinth/view.test.ts (15 tests) 11ms
+ ✓ tests/games/monster-encounters/sim.test.ts (3 tests) 12ms
+ ✓ tests/games/storm-castle-tower/manifest.test.ts (5 tests) 13ms
+ ✓ tests/games/potion-rush/replay.test.ts (2 tests) 13ms
+ ✓ tests/storytime-cover-guards.test.ts (10 tests) 12ms
+ ✓ tests/games/castle-defense/manifest.test.ts (6 tests) 11ms
+ ✓ tests/song-timeline.test.ts (22 tests) 12ms
+ ✓ tests/games/storm-castle-tower/replay.test.ts (2 tests) 11ms
+ ✓ tests/maps/seeded-sign-bounds.test.ts (13 tests) 11ms
+ ✓ tests/host/classBoss.test.ts (5 tests) 11ms
+ ✓ tests/games/astral-mage/replay.test.ts (2 tests) 11ms
+ ✓ tests/games/realm-carver/manifest.test.ts (4 tests) 8ms
+ ✓ tests/maps/place-variant.test.ts (18 tests) 13ms
+ ✓ tests/games/sorcerer-ziggurat/manifest.test.ts (5 tests) 11ms
+ ✓ tests/apk3d/model-pack.test.ts (18 tests) 11ms
+ ✓ tests/storytime-faces-r2-guards.test.ts (8 tests) 10ms
+ ✓ tests/games/magic-defense/manifest.test.ts (6 tests) 9ms
+ ✓ tests/games/archers-revenge/manifest.test.ts (5 tests) 10ms
+ ✓ tests/apk3d/avatar-catalog.test.ts (2 tests) 7ms
+ ✓ tests/apk3d/hero-2d-roster.test.ts (41 tests) 11ms
+ ✓ tests/games/paladins-twin-soul/replay.test.ts (7 tests) 11ms
+ ✓ tests/games/gryphon-patrol/replay.test.ts (2 tests) 10ms
+ ✓ tests/games/rpg-battle/replay.test.ts (4 tests) 10ms
+ ✓ tests/apk3d/listening-contracts.test.ts (14 tests) 11ms
+ ✓ tests/games/rpg-battle/manifest.test.ts (4 tests) 13ms
+ ✓ tests/games/spellweavers-run/replay.test.ts (2 tests) 12ms
+ ✓ tests/games/alchemists-synthesis/manifest.test.ts (4 tests) 10ms
+ ✓ tests/games/filled-shelves.adversarial.test.ts (2 tests) 13ms
+ ✓ tests/apk3d/avatar-launch.test.ts (19 tests) 9ms
+ ✓ tests/sign-language.test.ts (6 tests) 13ms
+ ✓ tests/games/rune-forge-chamber/manifest.test.ts (4 tests) 11ms
+ ✓ tests/games/spellweavers-run/manifest.test.ts (4 tests) 8ms
+ ✓ tests/apk3d/sim.test.ts (14 tests) 8ms
+ ✓ tests/games/abyssal-well/replay.test.ts (3 tests) 9ms
+ ✓ tests/maps/move-fixed.test.ts (12 tests) 9ms
+ ✓ tests/motion.test.ts (8 tests) 9ms
+ ✓ tests/apk3d/preset-sprite-key.test.ts (9 tests) 9ms
+ ✓ tests/games/enchanted-library/manifest.test.ts (4 tests) 9ms
+ ✓ tests/games/astral-mage/manifest.test.ts (3 tests) 8ms
+ ✓ tests/storytime-card-line-retry.test.ts (8 tests) 8ms
+ ✓ tests/storytime-cover-specs.test.ts (10 tests) 7ms
+ ✓ tests/games/labyrinth/turns.test.ts (4 tests) 9ms
+ ✓ tests/apk3d/device.test.ts (17 tests) 8ms
+ ✓ tests/games/dragon-rider/manifest.test.ts (4 tests) 9ms
+ ✓ tests/games/rune-forge-chamber/replay.test.ts (2 tests) 8ms
+ ✓ tests/games/griffin-sky-joust/manifest.test.ts (4 tests) 8ms
+ ✓ tests/games/village-guardian/manifest.test.ts (3 tests) 7ms
+ ✓ tests/games/dragon-flight/replay.test.ts (2 tests) 9ms
+ ✓ tests/apk3d/avatar-starters.test.ts (2 tests) 6ms
+ ✓ tests/storytime-l2u2-audit-fix.test.ts (10 tests) 6ms
+ ✓ tests/games/hero-vs-zombie/input.test.ts (3 tests) 8ms
+ ✓ tests/games/sorcerer-ziggurat/replay.test.ts (2 tests) 6ms
+ ✓ tests/games/alchemists-synthesis/replay.test.ts (2 tests) 6ms
+ ✓ tests/games/filled-shelves.test.ts (16 tests) 6ms
+ ✓ tests/games/paladins-twin-soul/views-review-fix1.test.ts (10 tests) 6ms
+ ✓ tests/games/dragon-rider/replay.test.ts (2 tests) 6ms
+ ✓ tests/maps/seeded-engine.test.ts (7 tests) 6ms
+ ✓ tests/games/magic-defense/views-rail-frame-unit.test.ts (10 tests) 6ms
+ ✓ tests/grounding.test.ts (1 test) 7ms
+ ✓ tests/maps/seeded-route.test.ts (8 tests) 6ms
+ ✓ tests/storytime-sky-set.test.ts (9 tests) 5ms
+ ✓ tests/song-room-filter.test.ts (7 tests) 6ms
+ ✓ tests/games/paladins-twin-soul/manifest.test.ts (6 tests) 6ms
+ ✓ tests/cutout.test.ts (9 tests) 7ms
+ ✓ tests/apk3d/rng.test.ts (7 tests) 5ms
+ ✓ tests/quest-village-green.test.ts (3 tests) 6ms
+ ✓ tests/quest-farmyard.test.ts (3 tests) 5ms
+ ✓ tests/games/vault-places.test.ts (1 test) 5ms
+ ✓ tests/apk3d/renderer-setting.test.ts (8 tests) 5ms
+ ✓ tests/apk3d/avatar-portrait.test.ts (4 tests) 5ms
+ ✓ tests/games/shared/battle.test.ts (1 test) 4ms
+ ✓ tests/maps/portrait-mask.test.ts (1 test) 5ms
+ ✓ tests/primary-covers-muse.test.ts (8 tests) 4ms
+ ✓ tests/flame-lights.test.ts (3 tests) 5ms
+ ✓ tests/apk3d/spread.test.ts (5 tests) 4ms
+ ✓ tests/arrival-framing.test.ts (4 tests) 4ms
+ ✓ tests/apk3d/avatar-price.test.ts (4 tests) 4ms
+ ✓ tests/games/paladins-twin-soul/views-fix3-card.test.ts (3 tests) 4ms
+ ✓ tests/quest-hero-home.test.ts (3 tests) 3ms
+ ✓ tests/quest-healer-clinic.test.ts (3 tests) 3ms
+ ✓ tests/storytime-school-street.test.ts (4 tests) 3ms
+ ✓ tests/games/paladins-twin-soul/views-fix2-floor.test.ts (3 tests) 4ms
+ ✓ tests/storytime-kindergarten.test.ts (4 tests) 3ms
+ ✓ tests/storytime-handwash.test.ts (3 tests) 3ms
+ ✓ tests/storytime-school-health.test.ts (4 tests) 3ms
+ ✓ tests/apk3d/view2d.test.ts (4 tests) 3ms
+ ✓ tests/quest-world-hub.test.ts (3 tests) 3ms
+ ✓ tests/games/monster-encounters/stage.test.ts (1 test) 3ms
+ ✓ tests/key-light.test.ts (2 tests) 3ms
+ ✓ tests/host/challenge-games.test.ts (1 test) 3ms
+ ✓ tests/phone-preset.test.ts (2 tests) 3ms
+ ✓ tests/apk3d/vitest-harness.test.ts (1 test) 2ms
+ ✓ tests/old-browser/adversarial-check.test.ts (1 test) 2ms
+ ↓ tests/audio-handoff.adversarial-r2.test.ts (1 test | 1 skipped)
+ ↓ tests/sprout-base.test.ts (2 tests | 2 skipped)
+ ↓ tests/sprout-gestures.test.ts (4 tests | 4 skipped)
+ ↓ tests/old-browser/adversarial-check-r2.test.ts (1 test | 1 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/render-options.adversarial.test.ts [ tests/render-options.adversarial.test.ts ]
+Error: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)
+
+ ❯ tests/render-options.adversarial.test.ts:62:33
+     60|   ownsOutputPath = true;
+     61|   const built = runForge(`build ${PIN_NAME} --fast`);
+     62|   if (built.status !== 0) throw new Error(built.stderr || built.stdout…
+       |                                 ^
+     63|   if (!existsSync(GLB_PATH)) throw new Error(`missing ${GLB_PATH}`);
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: the pinned table of every variant asset > keeps every pinned asset, preset, and slot, and reports each change by name
+AssertionError: preset pin changed:
+science-p3-ben: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)
+science-p3-lily: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "science-p3-ben: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)",
++   "science-p3-lily: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)",
++ ]
+
+ ❯ tests/preset-colour.test.ts:173:67
+    171|     for (const name of pinAssetNames) if (!seen.has(name)) changes.pus…
+    172|     expect(compared, 'every pinned preset slot must be compared').toBe…
+    173|     expect(changes, `preset pin changed:\n${changes.join('\n')}`).toEq…
+       |                                                                   ^
+    174|   }, 240_000);
+    175| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  tests/render-options.adversarial-r2.test.ts > flat output removal containment > refuses linked flat and output folders without changing their targets
+AssertionError: expected 'HOLD h-20261209-1: new starts blocked…' to contain 'output folder is a link'
+
+Expected: "output folder is a link"
+Received: "HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)"
+
+ ❯ tests/render-options.adversarial-r2.test.ts:146:26
+    144|     const flatLines = nonEmptyLines(`${flatRun.stdout || ''}\n${flatRu…
+    145|     expect(flatLines).toHaveLength(1);
+    146|     expect(flatLines[0]).toContain('output folder is a link');
+       |                          ^
+    147|     expect(readFileSync(flatMarker, 'utf8')).toBe('keep-flat-target\n'…
+    148|     expect(existsSync(join(flatTarget, 'front-level.png'))).toBe(false…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  tests/render-options.adversarial-r3.test.ts > view list and flat output adversarial checks > uses command defaults for an explicit empty list on animate and inspect
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "animate: expected command defaults, exit 4",
++   "animate: command did not start",
++   "animate: did not write the idle strip",
++   "inspect: expected command defaults, exit 4",
++   "inspect: command did not start",
++   "inspect: did not report its default view set",
++ ]
+
+ ❯ tests/render-options.adversarial-r3.test.ts:153:22
+    151|       fixtureOwned = false;
+    152|     }
+    153|     expect(problems).toEqual([]);
+       |                      ^
+    154|   });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  tests/render-options.adversarial-r3.test.ts > view list and flat output adversarial checks > rejects a list with only empty members for animate and inspect before the build
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "animate: expected one empty-member error line, got HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "inspect: expected one empty-member error line, got HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++ ]
+
+ ❯ tests/render-options.adversarial-r3.test.ts:179:24
+    177|         removeOutputSafely(OUT_ASSET);
+    178|       }
+    179|       expect(problems).toEqual([]);
+       |                        ^
+    180|     },
+    181|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > writes both flat views at 256x256
+AssertionError: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)
+: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/render-options.test.ts:151:59
+    149|     expect(existsSync(HEAVY_RUN), `missing runner ${HEAVY_RUN}`).toBe(…
+    150|     const result = ensureRendered();
+    151|     expect(result.status, result.stderr || result.stdout).toBe(0);
+       |                                                           ^
+    152|     for (const pngPath of [FRONT_PNG, SIDE_PNG]) {
+    153|       expect(existsSync(pngPath), `missing ${pngPath}`).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > leaves the corner pixel transparent
+AssertionError: missing /home/daniebo/Desktop/advantage-forge/out/_flat-render-pin-590428/flat/front-level.png: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/render-options.test.ts:164:59
+    162|   it('leaves the corner pixel transparent', { timeout: 600_000 }, asyn…
+    163|     ensureRendered();
+    164|     expect(existsSync(FRONT_PNG), `missing ${FRONT_PNG}`).toBe(true);
+       |                                                           ^
+    165|     const [, , , a] = await pixel(FRONT_PNG, 0, 0);
+    166|     expect(a).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > renders the body colour within 1 of 255
+AssertionError: missing /home/daniebo/Desktop/advantage-forge/out/_flat-render-pin-590428/flat/front-level.png: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/render-options.test.ts:171:59
+    169|   it('renders the body colour within 1 of 255', { timeout: 600_000 }, …
+    170|     ensureRendered();
+    171|     expect(existsSync(FRONT_PNG), `missing ${FRONT_PNG}`).toBe(true);
+       |                                                           ^
+    172|     const meta = await sharp(FRONT_PNG).metadata();
+    173|     const [rr, gg, bb] = hexToRgb(BODY_HEX);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > renders the block colour within 1 of 255
+AssertionError: missing /home/daniebo/Desktop/advantage-forge/out/_flat-render-pin-590428/flat/front-level.png: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/render-options.test.ts:183:59
+    181|   it('renders the block colour within 1 of 255', { timeout: 600_000 },…
+    182|     ensureRendered();
+    183|     expect(existsSync(FRONT_PNG), `missing ${FRONT_PNG}`).toBe(true);
+       |                                                           ^
+    184|     const meta = await sharp(FRONT_PNG).metadata();
+    185|     const [rr, gg, bb] = hexToRgb(BLOCK_HEX);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > keeps both view heights within 2 px
+AssertionError: missing /home/daniebo/Desktop/advantage-forge/out/_flat-render-pin-590428/flat/front-level.png: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/render-options.test.ts:195:59
+    193|   it('keeps both view heights within 2 px', { timeout: 600_000 }, asyn…
+    194|     ensureRendered();
+    195|     expect(existsSync(FRONT_PNG), `missing ${FRONT_PNG}`).toBe(true);
+       |                                                           ^
+    196|     expect(existsSync(SIDE_PNG), `missing ${SIDE_PNG}`).toBe(true);
+    197|     const front = await maskRows(FRONT_PNG);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > places the side block left of centre by 0.02 m ppm or more (decision j)
+AssertionError: missing /home/daniebo/Desktop/advantage-forge/out/_flat-render-pin-590428/flat/side-level.png: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/render-options.test.ts:207:59
+    205|     async () => {
+    206|       ensureRendered();
+    207|       expect(existsSync(SIDE_PNG), `missing ${SIDE_PNG}`).toBe(true);
+       |                                                           ^
+    208|       const { data, info } = await sharp(SIDE_PNG).ensureAlpha().raw()…
+    209|       const width = info.width!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > writes the named view without --ortho and rejects --flat without --fast
+AssertionError: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)
+: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/render-options.test.ts:235:56
+    233|     if (!created) createFixture(pinSource());
+    234|     const named = runForge(`render ${PIN_NAME} --views front-level --s…
+    235|     expect(named.status, named.stderr || named.stdout).toBe(0);
+       |                                                        ^
+    236|     expect(existsSync(join(OUT_DIR, 'views', 'front-level.png'))).toBe…
+    237|     const flat = runForge(`render ${PIN_NAME} --views front-level --fl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  tests/render-options.test.ts > render options (orthographic flat pin) > protects an existing fixture path and leaves no fixture behind
+AssertionError: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)
+: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/render-options.test.ts:262:59
+    260|     rmSync(probePath, { force: true });
+    261|     const result = ensureRendered();
+    262|     expect(result.status, result.stderr || result.stdout).toBe(0);
+       |                                                           ^
+    263|     removeOwned();
+    264|     expect(existsSync(FIXTURE_PATH)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  tests/render-options.validation-r2.test.ts > render validation round 2 (views, cutout list, linked output) > rejects inherited view names on render before the build
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "render --views constructor: error line names no view: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "render --views constructor: error line lists no known views",
++   "render --views toString: error line names no view: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "render --views toString: error line lists no known views",
++   "render --views __proto__: error line names no view: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "render --views __proto__: error line lists no known views",
++   "render --views hasOwnProperty: error line names no view: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "render --views hasOwnProperty: error line lists no known views",
++ ]
+
+ ❯ tests/render-options.validation-r2.test.ts:163:24
+    161|         if (existsSync(outDir(pin))) problems.push(`${label}: build ou…
+    162|       }
+    163|       expect(problems).toEqual([]);
+       |                        ^
+    164|     } finally {
+    165|       removeFixture(pin);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  tests/render-options.validation-r2.test.ts > render validation round 2 (views, cutout list, linked output) > cutout drops empty view members like the base (front, and ,front and front,,side)
+AssertionError: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "cutout --views front,: exit 4: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "cutout --views front,: missing front.png",
++   "cutout --views ,front: exit 4: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "cutout --views ,front: missing front.png",
++   "cutout --views front,,side: exit 4: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "cutout --views front,,side: missing front.png",
++   "cutout --views front,,side: missing side.png",
++ ]
+
+ ❯ tests/render-options.validation-r2.test.ts:236:26
+    234|           }
+    235|         });
+    236|         expect(problems).toEqual([]);
+       |                          ^
+    237|       } finally {
+    238|         removeFixture(pin);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  tests/render-options.validation.test.ts > render validation (unknown view, asset-name validation) > rejects an unknown render view before the build with one error line
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "error line names no view: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++   "error line lists no known views: HOLD h-20261209-1: new starts blocked (Stop until the model-choice system tracks and ranks the models (card duel_fix_20261216, Lending duel_ratings_20261207 C2). PM, PR and lending stay open for that work only.)",
++ ]
+
+ ❯ tests/render-options.validation.test.ts:134:22
+    132|     if (/^\s*at\s/m.test(combined)) problems.push('stack trace frames …
+    133|     if (existsSync(VOUT)) problems.push(`build outputs appeared: ${sna…
+    134|     expect(problems).toEqual([]);
+       |                      ^
+    135|     rmSync(VFIXTURE, { force: true });
+    136|     created = false;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  7 failed | 342 passed | 4 skipped (353)
+      Tests  15 failed | 4830 passed | 31 skipped (4876)
+   Start at  20:03:05
+   Duration  2649.44s (tests 99%, import 1%)
+
+    Isolate  353 workers spawned · ~73ms startup each (spawn + environment, per file)
+             at least ~25.74s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/green-full-suite-df19b8a.json

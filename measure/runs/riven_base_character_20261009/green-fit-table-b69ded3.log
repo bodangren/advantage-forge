@@ -1,0 +1,11 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ✓ tests/riven-fit-table.test.ts (106 tests) 35ms
+
+ Test Files  1 passed (1)
+      Tests  106 passed (106)
+   Start at  19:29:34
+   Duration  157ms (tests 54%, import 31%, transform 9%, worker 6%)
+
+JSON report written to /home/daniebo/Desktop/advantage-forge/measure/runs/riven_base_character_20261009/green-fit-table-b69ded3.json

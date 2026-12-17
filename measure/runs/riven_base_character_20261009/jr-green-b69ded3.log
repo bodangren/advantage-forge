@@ -1,0 +1,41 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 1
+task: Task 2 (proportion table in packs/riven-lands/fit.md)
+phase_base_sha: b69ded37
+role_base_sha: b69ded37
+red_commit: 452a1c83
+commits: df19b8a3 (implementation, packs/riven-lands/fit.md only); plan-evidence commit "docs(measure): record the Phase 1 Green evidence (track_id: riven_base_character_20261009)" (its SHA is the HEAD commit that holds this log; a commit cannot hold its own SHA)
+tests_run:
+  - tests/riven-fit-table.test.ts: 106 passed of 106 (first Green run and finish-step rerun). Targeted Red command exits 0.
+  - node measure/tools/generate.mjs --check: Measure facts are current (4 files).
+  - tsc: exit 2, 53 errors, same as base, 0 in owned files, 0 new lines (tsc-after-green-b69ded3.log).
+  - Full suite at df19b8a3 (green-full-suite-df19b8a.log): 15 failures. 1 baseline failure tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216). 14 failures in 6 tests/render-options* files were transient. The orchestrator reran tests/render-options* on the main tree at df19b8a3 and later commits: 6 files passed, 22 passed, 1 skipped.
+  - The finish step did not rerun the full suite. The orchestrator rerun of render-options is the confirmation.
+files:
+  - packs/riven-lands/fit.md (implementation, df19b8a3)
+  - measure/tracks/riven_base_character_20261009/plan.md (plan evidence)
+  - measure/generated/status.md (regenerated; track count 2/17)
+  - measure/runs/riven_base_character_20261009/green-fit-table-b69ded3.json
+  - measure/runs/riven_base_character_20261009/green-fit-table-b69ded3.log
+  - measure/runs/riven_base_character_20261009/green-full-suite-b69ded3.log
+  - measure/runs/riven_base_character_20261009/green-full-suite-df19b8a.json
+  - measure/runs/riven_base_character_20261009/green-full-suite-df19b8a.log
+  - measure/runs/riven_base_character_20261009/tsc-after-green-b69ded3.log
+  - measure/runs/riven_base_character_20261009/jr-green-b69ded3.log
+frozen_red_files: tests/riven-fit-table.test.ts and tests/helpers/riven-fit-table.ts are unchanged from 452a1c83 (git diff empty).
+plan_updates:
+  - Phase 1 Task 2 flipped [~] to [x] with the evidence lines (commit df19b8a3, 106/106 rows, tsc same as base, transient render-options failures).
+  - No task flipped to [b]. No deferred:<owner> item.
+  - Task 1 (G1 design pick) left unchanged. G1 stays pending with Daniel.
+new_files: none in production. fit.md is an existing file with new content.
+known_failures:
+  - tests/preset-colour.test.ts (baseline, card tests_preset_colour_pin_20261216, not caused by this task).
+  - tsc 53 errors (TD-35 baseline, none in owned files).
+facts_changed: none (no price, date, status, number, or name of a company-facing fact moved).
+handoff: Phase 1 has both tasks done. Run phase acceptance and review on the range b69ded37..HEAD. Confirm that the full-suite result matches the baseline. Note the default pick of design C (G1) is a working input; a reversal by Daniel re-opens Task 2. No question for the orchestrator. Default if G1 is reversed: re-run Red and Green for the table on the new design.
+final_green_head: the commit that holds this log (see git log -1 for measure/runs/riven_base_character_20261009/jr-green-b69ded3.log)
+run_id: 11741
+END_MEASURE_AGENT_RESULT
