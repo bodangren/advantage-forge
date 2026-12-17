@@ -1,0 +1,77 @@
+MEASURE_AGENT_RESULT
+run_id: 11847
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: Phase 3 remediation round for the reviews at d9f43bd (session P3 R1). No task checkbox changed; the remediation is recorded as evidence under the G6 section of plan.md.
+status: pass
+baseline_sha: d9f43bd842482dfc82690812d778dc726fd6ac8a
+phase_base_sha: d9f43bd842482dfc82690812d778dc726fd6ac8a
+role_base_sha: d9f43bd842482dfc82690812d778dc726fd6ac8a
+red_pre_commit_head: c67a99cd07051317e35835926a1e19d7b3d1e6c8
+resulting_head: 59ef1470c194af4e51c2793b79c53d82648150a1
+commits:
+- 59ef1470c194af4e51c2793b79c53d82648150a1 (test(thai): red tests for the Phase 3 review remediation)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-remediation-d9f43bd.log)
+files:
+- tests/apk3d/bank-import.test.ts (new row BI19; header note)
+- tests/apk3d/contracts.test.ts (new rows OM1, OM2, EV1, EV2, EV3; two comments reworded; the G1 row for origin and review and row DV10 follow the R4 contract)
+- tests/apk3d/thai-sentence-review-list.test.ts (new rows RL8 to RL13 with helpers runRaw, expectPlainError, makeRoot)
+- tests/host/demo-stories.test.ts (comment reworded; non-empty guard in DM3)
+- measure/tracks/game_thai_localization_20260928/plan.md (Phase 3 remediation Red evidence block under G6; no checkbox changed)
+- measure/runs/game_thai_localization_20260928/red-remediation-d9f43bd-vitest.log (raw output of RED_TEST_COMMAND)
+- measure/runs/game_thai_localization_20260928/red-remediation-d9f43bd-tsc.log (raw output of the type check)
+- measure/runs/game_thai_localization_20260928/mid-red-remediation-d9f43bd.log (this log)
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 3 failed | 1 passed (4); Tests 11 failed | 109 passed (120)
+- failing rows (each on its own labeled assertion):
+  - BI19 (R1) "repeat imports of changed text that read reviewed: expected [ ...(3) ] to deeply equal []": all three cases (changed Thai paragraph, changed English paragraph, changed Thai word) read reviewed true today.
+  - OM1 (R4) "kinds where origin missing with a translation still parses: expected [ 'paragraphs', 'vocabulary', ...(1) ] to deeply equal []".
+  - OM2 (R4) "unparsed packs with a translated missing-origin entry that still read reviewed: expected [ Array(6) ] to deeply equal []".
+  - EV1 (R5) "dates that parse but are not calendar dates: expected [ Array(7) ] to deeply equal []".
+  - EV2 (R5) "zero-width-only reviewers that parse: expected [ ...(5) ] to deeply equal []".
+  - EV3 (R5) "record paths that parse but are not plain relative paths: expected [ ...(10) ] to deeply equal []".
+  - RL8 (R3) "a run with the default --out and 0 entries: the exit code is non-zero (stdout: "entries: 0\n", stderr: ""): expected 0 to be greater than 0".
+  - RL9 (R3) "a run with an existing --out file and 0 entries: the exit code is non-zero (stdout: "entries: 0\n", stderr: ""): expected 0 to be greater than 0".
+  - RL10 (R3) "--force run exit code": the script stops on "unknown argument: --force".
+  - RL12 (R3) "an unknown flag: stderr holds no stack trace".
+  - RL13 (R3) "a missing --packs folder: stderr holds no stack trace".
+- guards at Red (pass): RL11 (0 entries with no file still writes; a non-empty list replaces a file with no flag), the two edited existing rows (G1 origin and review row, DV10), the three comment rewords (A9), and the DM3 non-empty guard (R6). All other rows of the four files pass (109 passed). BI10 to BI13 stay green.
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (LC_ALL=C comm -13 of the sorted lines against strategy-tsc-baseline-078f60c.txt is empty), no error names a Thai path or a changed test file.
+- full suite not run (the task forbids it).
+- H6 met: no non-ASCII byte in the four changed test files; zero-width and NUL values are escape sequences. H1 met: no production file, script, demo data, doc, or Thai text changed. H7 met: no row runs main(); the rows write only in the OS temporary folder. A9 met: no changed test file names a measure/ path. The rows of R3 assert that the SHA-256 of docs/thai-sentence-review-list.md is unchanged.
+- dirty tree classification before editing: scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs are modified by another session; untracked bench/**, docs mockups, scripts/cover-layers-*.mjs, and review files of this track (review-a/b/c d9f43bd) are unrelated or input material. No dirty path outside the owned files was touched or committed.
+exact_remaining_failures:
+- BI19 a package marker cannot approve changed text under a saved source.review (fails on "repeat imports of changed text that read reviewed")
+- OM1 the schema rejects origin missing together with a translation and names the entry (fails on "kinds where origin missing with a translation still parses")
+- OM2 an entry with origin missing, a translation, and no approval counts as unreviewed (fails on "unparsed packs with a translated missing-origin entry that still read reviewed")
+- EV1 the date must be a real calendar date (fails on "dates that parse but are not calendar dates")
+- EV2 the reviewer must contain a visible character (fails on "zero-width-only reviewers that parse")
+- EV3 the record path must be a plain relative path (fails on "record paths that parse but are not plain relative paths")
+- RL8 a run without --out refuses to replace the default list with an empty list (fails on the non-zero exit code)
+- RL9 an existing --out file is not replaced with an empty list (fails on the non-zero exit code)
+- RL10 --force replaces an existing file with the empty list (fails on the --force exit code)
+- RL12 an unknown flag gives one plain error and writes no file (fails on "stderr holds no stack trace")
+- RL13 a missing --packs folder gives one plain error and writes no file (fails on "stderr holds no stack trace")
+- All 11 failures are expected to pass after Green: (R1) apk3d-import-bank.ts keeps source.review only when every approved output entry is a surviving saved entry; (R4) story-input.ts rejects origin missing with a translation on paragraph, word, and sentence, and isCounted no longer skips a translated missing-origin entry; (R5) story-input.ts checks source.review date (calendar date), reviewer (visible character), and recordPath (relative, no scheme, no NUL, no .. segment, no backslash drive); (R3) thai-sentence-review-list.mjs refuses an empty list over an existing file unless --force and prints one plain error line for refusals, unknown flags, and a missing packs folder.
+design_notes:
+- R2 (Review B F2, main() writes each story before it builds the next): not testable without running main() (H7). buildBankStory builds one story and has no seam for the loop order. No row was added. Green must build every story first, then write all packs and the index, and may add a pure helper (for example a function that builds all stories from the packages) so that a later Red round can add a row. Recorded in plan.md.
+- BI19 checks the repeat import through buildBankStory only. It asserts reviewed false, and it asserts that a kept source.review covers only approved entries that match a saved approved entry by text and Thai text. It does not pin whether the changed entry reads unreviewed or the record is dropped, so both designs of Green pass.
+- R4 contract is the default that the orchestrator can reverse: OM1 pins the schema rejection and OM2 pins the unparsed derivation (review unreviewed and no review both read false). If the orchestrator reverses R4, delete OM1 and OM2 and restore the translated origin-missing cases in the G1 row and DV10.
+- Two existing rows changed to follow R4: the G1 row "strict schemas accept origin and review" builds origin missing only without a translation (paragraph and sentence); DV10 marks an untranslated paragraph with origin missing and review unreviewed instead of a translated word. Both pass at Red.
+- RL8 runs a copy of the script in a temporary root, so the default out file is a copy of the committed list. RL9 to RL13 use the real script with an explicit --out in the OS temporary folder. The error shape that the rows pin: non-zero exit, one non-empty stderr line, English letters, no Thai, no stack trace. The rows do not pin the wording.
+anti_patterns_used: A3 (counts come from labeled stdout lines and list lengths); A4 (every absence row has a control; the DM3 loop has a non-empty guard; the EV and OM rows run controls first); A5 (this log and the plan quote the command, the exit code, and the counts); A6 (no registry text changed); A7 (no bare English word in an rg exclusion); A9 (no changed test file names a measure/ path).
+plan_updates: Phase 3 remediation Red evidence block added under the G6 section of plan.md. No task checkbox changed.
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: none. No Thai text, shipped pack, fixture, production file, or user-facing string changed.
+handoff:
+- Next role: Green (use a non-claude family, as the route says). Change only scripts/apk3d-import-bank.ts, src/apk3d/contracts/story-input.ts, and scripts/thai-sentence-review-list.mjs. Do not change the four test files, any demo or fixture data, or any Thai text.
+- GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts tests/apk3d/story-import.test.ts tests/host/unreviewed-warning.test.ts --maxWorkers=1". Expect exit 0. Read the counts from the run output.
+- R2 for Green: build every story with buildBankStory first, then write the folders, the audio, the packs, and index.json. A bad marker in story 2 must leave story 1 and index.json untouched. Add a code-review note in the plan. Do not run main() in a test.
+- R4 question for the orchestrator (default applied, no answer needed): origin missing with a translation is rejected by the schema, and an unparsed entry of that kind counts as unreviewed. Reverse the default only with an explicit instruction.
+- The open BI19 risk: a package that re-asserts an approved marker on unchanged text is not counted as a surviving saved entry today, so the strict rule drops source.review for it. BI19 does not pin that case. Green decides and records the choice.
+- Other review items stay out of this round (documents, warning wording, escapeCell, isRecordFile matrix, audio path containment): they need doc edits, wording confirmation, or the tech-debt registry, not Red tests.
+- No blocking question.
+END_MEASURE_AGENT_RESULT
