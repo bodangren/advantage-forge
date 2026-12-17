@@ -530,6 +530,67 @@ adds tests only. The Red role changed no production file, no script, no demo dat
 - Open risk for Green (BI19): a package that re-asserts an approved marker on unchanged text is not a
   surviving saved entry in the importer today. The row does not pin that case.
 
+#### Phase 3 remediation (round P3 R1): Green evidence
+
+- Role: measure-jr-green, run 11849 (non-claude family; Red ran on claude-agent/sonnet, run 11847).
+  No coder subagent was used. No task checkbox changed.
+- `phase_base_sha` = `c67a99cd07051317e35835926a1e19d7b3d1e6c8`; `role_base_sha` =
+  `4a915d86c2ea73b727d7f176144d9d5396074e52` (the Red log commit); Red test commit
+  `59ef1470c194af4e51c2793b79c53d82648150a1`. Both Red commits lie inside `phase_base_sha..role_base_sha`.
+- Implementation commit: `4559a8445a8f8e4ad827cfac776392154655b517`.
+- Red test files unchanged: `git diff 59ef1470 4559a844 -- tests/` is empty.
+- Files changed (only the four owned files): `scripts/apk3d-import-bank.ts`,
+  `src/apk3d/contracts/story-input.ts`, `scripts/thai-sentence-review-list.mjs`, and
+  `src/host/strings.en.ts` (the two warning strings). No test, plan checkbox, demo data, fixture,
+  registry, or Thai text changed. `docs/thai-sentence-review-list.md` is byte-identical. No Thai
+  literal was written in code.
+- GREEN_TEST_COMMAND: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"`.
+  Exit 0; `Test Files 9 passed (9)`; `Tests 182 passed (182)`. The 11 failing Red rows (BI19,
+  OM1, OM2, EV1 to EV3, RL8 to RL10, RL12, RL13) pass. RL11 stays a guard.
+- Implementation notes:
+  - R1 (BI19): `buildBankStory` counts every approved output entry and keeps `source.review` only
+    when at least one exists and every approved output entry matches a saved approved entry by the
+    existing match keys (paragraph index, English text, Thai text; word id, term, definition, Thai
+    text; sentence id, English text, Thai text). Changed or new approved text drops `source.review`,
+    so the pack reads reviewed false. Decision: a package that re-asserts an approved marker on
+    unchanged text matches the saved approved entry, so the approval and the record are kept.
+  - R2 (Review B F2): `main()` builds every story with `buildBankStory` (and checks every listed
+    audio file exists) before any write. Only after all stories build without error does it create
+    folders, convert pictures, copy audio, write each `story.json`, and write `index.json`. A bad
+    marker in a later story leaves every pack and `index.json` untouched. Code-reviewed, not
+    test-covered; no row calls `main()` (H7).
+  - R3 (RL8 to RL13): the list script accepts `--force`, prints one plain English error line, and
+    exits non-zero (no stack trace) for an unknown flag, a missing `--packs` folder, or an empty
+    run that would replace an existing file without `--force`. An empty list with no existing file
+    still writes, and a non-empty list still replaces a file. The output format and header are
+    unchanged.
+  - R4 (OM1, OM2): the paragraph, vocabulary, and sentence schemas reject origin `missing` with a
+    translation and name the entry (path at the entry's `origin`). `isCounted` no longer skips a
+    translated `missing` entry, so an unparsed object of that kind reads unreviewed. All 13 packs on
+    disk still parse.
+  - R5 (EV1 to EV3): the date must be a real calendar day; the reviewer must hold a visible
+    character (zero-width and whitespace marks do not count); the record path must be a plain
+    relative path (no leading slash, no `://`, no NUL, no `..` segment, no backslash or drive
+    prefix). `docs/thai-review-record.md` passes.
+  - Warning text (`src/host/strings.en.ts`): `host.selector.unreviewed` = "A Thai reviewer must
+    still check the Thai meanings of this story." and `host.reader.unreviewed` = "A Thai reviewer
+    must still check the Thai meanings in this story." (PM confirmation pending; D7; ASD-STE100;
+    UW1 passes).
+- Type check (CO2 form): `HEAVY_MIN_AVAIL_MB=1500 bash ... heavy-run.sh -c "node
+  node_modules/typescript/bin/tsc --noEmit"`: exit 2; `error TS` lines 53 (baseline 53); files with
+  errors 15 (baseline 15); `comm -13` against `strategy-tsc-baseline-078f60c.txt` is empty (0 new
+  lines); no error names a Thai path or a changed file.
+- Importer scripts type check: `scripts/apk3d-import.ts` and `scripts/apk3d-import-bank.ts` alone
+  with a scratch tsconfig: exit 0, no diagnostic.
+- CO3 Thai-unchanged check against `5217c621` and against `c67a99cd`: `thai_files_checked: 13`;
+  `thai_strings_compared: 212`; `thai_pack_diffs: 0`; exit 0 in both runs.
+- All 13 packs parse with `parseStoryInput` and derive an index row.
+- `node measure/tools/generate.mjs --check`: exit 0. `./measure/doctor.sh`: exit 0.
+- Dirty tree before editing: `scripts/cover-headroom-local.mjs`,
+  `scripts/cover-headroom-repair-local.mjs`, and `packs/riven-lands/...` belong to other sessions
+  and were not touched or committed.
+- Full suite: not run here. The orchestrator runs it at the phase gate (CO1).
+
 G7 and G8 are monorepo tasks. Forge records the dependency in `docs/thai-pipeline-scope.md`.
 Forge writes no monorepo file and runs no mirror test for those gaps.
 

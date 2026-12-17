@@ -1,0 +1,56 @@
+MEASURE_AGENT_RESULT
+run_id: 11849
+role: measure-jr-green
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: Phase 3 remediation round for the reviews at d9f43bd (session P3 R1). No task checkbox changed; the remediation is recorded as evidence under the G6 section of plan.md.
+status: pass
+baseline_sha: c67a99cd07051317e35835926a1e19d7b3d1e6c8
+phase_base_sha: c67a99cd07051317e35835926a1e19d7b3d1e6c8
+role_base_sha: 4a915d86c2ea73b727d7f176144d9d5396074e52
+red_commit: 59ef1470c194af4e51c2793b79c53d82648150a1
+resulting_head: the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/jr-green-remediation-c67a99c.log)
+commits:
+- 4559a8445a8f8e4ad827cfac776392154655b517 (fix(thai): close the Phase 3 review findings)
+- the commit that adds this log and the plan evidence (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/jr-green-remediation-c67a99c.log)
+files:
+- scripts/apk3d-import-bank.ts (R1 BI19 approved-output match for source.review; R2 build all stories before writes)
+- src/apk3d/contracts/story-input.ts (R4 origin missing rejects a translation and isCounted counts it as unreviewed on unparsed input; R5 date, reviewer, recordPath checks)
+- scripts/thai-sentence-review-list.mjs (R3 --force, empty-list overwrite guard, one-line plain errors)
+- src/host/strings.en.ts (the two warning strings host.selector.unreviewed and host.reader.unreviewed)
+- measure/tracks/game_thai_localization_20260928/plan.md (Green evidence block under the Red remediation block; no checkbox changed)
+- measure/runs/game_thai_localization_20260928/jr-green-remediation-c67a99c.log (this log)
+- No measure/generated file changed: node measure/tools/generate.mjs wrote 4 facts with no diff.
+- No new test, data, fixture, or doc file. docs/thai-sentence-review-list.md is byte-identical.
+tests:
+- Red test files unchanged: git diff 59ef1470 4559a844 -- tests/ is empty.
+- GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"
+- GREEN result: exit 0; Test Files 9 passed (9); Tests 182 passed (182). The 11 failing Red rows (BI19, OM1, OM2, EV1, EV2, EV3, RL8, RL9, RL10, RL12, RL13) pass. RL11 stays a guard.
+- Type check (whole repository, heavy runner): node node_modules/typescript/bin/tsc --noEmit: exit 2; error TS lines 53 (baseline 53); files with errors 15 (baseline 15); comm -13 of the key lines against strategy-tsc-baseline-078f60c.txt is empty; no error names a Thai path or a changed file.
+- Importer scripts type check: scripts/apk3d-import.ts and scripts/apk3d-import-bank.ts alone with a scratch tsconfig in the scratchpad: exit 0, no diagnostic.
+- CO3 Thai-unchanged check (strategy section 12) against 5217c621 and against c67a99cd: thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0 in both runs.
+- All 13 packs parse with parseStoryInput and derive an index row: packs_parsed: 13.
+- node measure/tools/generate.mjs --check: exit 0. ./measure/doctor.sh: exit 0.
+- Full suite: not run here. The orchestrator runs it at the phase gate (CO1).
+design_notes:
+- R1 (BI19) decision: buildBankStory counts every approved output entry and keeps source.review only when at least one such entry exists and every approved output entry matches a saved approved entry by the existing match keys (paragraph index, English text, Thai text; word id, term, definition, Thai text; sentence id, English text, Thai text). Changed or new approved text drops source.review, so the pack reads reviewed false. A package that re-asserts an approved marker on unchanged text matches the saved approved entry, so the approval and the record are kept.
+- R2 (Review B F2) is code-reviewed, not test-covered: main() builds every story with buildBankStory (and checks every listed audio file exists) before any write. Only after all stories build without error does it create folders, convert pictures, copy audio, write each story.json, and write index.json. A bad marker in a later story leaves every pack and index.json untouched. No test row calls main() (H7).
+- R3: the list script accepts --force in any position, prints one plain English error line, and exits non-zero with no stack trace for an unknown flag, a missing --packs folder, or an empty run that would replace an existing file without --force. An empty list with no existing file still writes, and a non-empty list still replaces a file. The output format and header are unchanged.
+- R4: the paragraph, vocabulary, and sentence schemas reject origin missing with a translation and name the entry (path at the entry's origin). isCounted no longer skips a translated missing entry, so an unparsed object of that kind reads unreviewed. All 13 packs on disk still parse.
+- R5: the date must be a real calendar day; the reviewer must hold a visible character (zero-width and whitespace marks do not count); the record path must be a plain relative path (no leading slash, no ://, no NUL, no .. segment, no backslash or drive prefix). docs/thai-review-record.md passes.
+- Warning texts in src/host/strings.en.ts: host.selector.unreviewed = "A Thai reviewer must still check the Thai meanings of this story." and host.reader.unreviewed = "A Thai reviewer must still check the Thai meanings in this story." Each has 11 or 12 words, no digit, no HTML tag, and no Thai character; UW1 passes.
+- Dirty tree before editing: scripts/cover-headroom-local.mjs, scripts/cover-headroom-repair-local.mjs, and packs/riven-lands/... belong to other sessions and were not touched or committed.
+anti_patterns_used: A3 (counts come from labeled run output and list lengths); A4 (Red rows carry controls; the new schema checks keep their controls); A5 (this log quotes the command, the exit codes, and the labeled counts; the full suite is not claimed); A6 (no registry text changed); A7 (no filter changed); A9 (no changed test file names a measure/ path).
+plan_updates: Green evidence block added under the Red remediation block in plan.md. No task checkbox changed.
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) is outside this track and was not rerun. The TD-35 type errors (53 lines, 15 files) are unchanged.
+facts_changed: The two host warning strings changed to the PM default wording. The bank importer drops source.review when an approved output entry is not a saved approved entry. The list script refuses to replace an existing file with an empty list without --force. The schema rejects origin missing with a translation and weak review evidence. No Thai text, price, date, or status changed.
+handoff:
+- Next role: the orchestrator runs the Phase 3 gate (CO1 full suite) and the Phase 3 review roles on the Green HEAD.
+- phase_base_sha: c67a99cd07051317e35835926a1e19d7b3d1e6c8. role_base_sha: 4a915d86c2ea73b727d7f176144d9d5396074e52. Green HEAD: the commit that adds this log. Find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/jr-green-remediation-c67a99c.log
+- Task flipped to [x]: none. No task checkbox changed in this round.
+- No task was flipped to [b] in this round.
+- New files: this log only. No new test or source file.
+- Security review scope: scripts/apk3d-import-bank.ts and src/apk3d/contracts/story-input.ts changed (approval matching, input validation); scripts/thai-sentence-review-list.mjs error handling; src/host/strings.en.ts two strings.
+- PM question with default: the two warning strings use the default wording from the brief. The PM confirms; no test change is needed if the PM edits the wording while it meets D7 (UW1).
+- Model route: deepseek/deepseek-flash#high, run 11849. Red ran on claude-agent/sonnet#high, run 11847. No coder subagent was used.
+END_MEASURE_AGENT_RESULT
