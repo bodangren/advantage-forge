@@ -124,9 +124,15 @@ export const RIVEN: HumanoidProportions = {
 
 const FACE = {
   lid: '#2a1c16',
-  white: '#efe9e0',
+  white: '#fbf8f2',
   rim: '#2b1c14',
   pupil: '#14100e',
+  // Fixed muted brown and rose-brown so the brow and the lip keep contrast in every hair and skin
+  // option. A hair-following brow blends into the fringe shadow on the blond sunny preset.
+  brow: '#2c1d15',
+  mouth: '#552a20',
+  nostril: '#4c3024',
+  noseShade: '#8a5f47',
 };
 
 /**
@@ -141,10 +147,20 @@ function carveJaw(skin: Sdf): Sdf {
   return skin.smoothSubtract(0.008, sdf.subtract(jaw, neck));
 }
 
-/** Repaint the face as an adult face: smaller eyes and brows, a visible smile, no big blush. */
+/**
+ * Repaint the face as an adult face: smaller eyes and brows, a grown nose, a visible smile, no big
+ * blush. The shared nose is a 2 cm chibi bump that the 128 px three-quarter sprites do not show, so
+ * the Riven face unions a longer, forward nose in the head bone and paints its underside and sides.
+ */
 function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
   const [eyeX, eyeY] = h.joints.EYE;
   const at = (s: Sdf, x: number, y: number): Sdf => h.onFace(s, x, y);
+  const noseZ = h.faceZ(0, RIVEN.face.noseY);
+  // The grown nose: a narrow bridge and a tip that reaches about 3.8 cm in front of the face plane.
+  const bridge = sdf.ellipsoid([0.013, 0.036, 0.017]).at(0, RIVEN.face.noseY + 0.014, h.faceZ(0, RIVEN.face.noseY + 0.014) + 0.006);
+  const tip = sdf.ellipsoid([0.023, 0.016, 0.024]).at(0, RIVEN.face.noseY + 0.002, noseZ + 0.014);
+  const nose = sdf.smoothUnion(0.005, bridge, tip).bone('head');
+  const shaped = skin.smoothUnion(0.008, nose);
   // Erase the shared face paint (eyes, lids, lashes, shine, brows, mouth, blush).
   const erase = sdf.box([0.32, 0.26, 0.3]).at(0, 1.415, 0.16);
   const eyeWhite = pair(at(sdf.ellipsoid([0.028, 0.021, 0.06]), eyeX, eyeY));
@@ -159,11 +175,23 @@ function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
     ]),
   );
   const lid = pair(sdf.extrude(profile.arc(0.028, 0.005, 30, 150), 0.3).at(eyeX, eyeY - 0.004, 0.1));
-  const brows = pair(sdf.extrude(profile.arc(0.04, 0.0065, 48, 132), 0.3).at(0.06, 1.435, 0.1));
-  // A wide, shallow smile: 5 cm across at the face scale, with a crisp painted edge.
-  const mouth = sdf.extrude(profile.arc(0.05, 0.009, 240, 300), 0.3).at(0, RIVEN.face.smileY + 0.05, 0.1);
-  return skin
+  // Arched brows: 6.2 cm long and 18 mm thick. The arc sits under the fringe and leaves a skin gap
+  // above the lid, so the brow covers two sprite rows in the front and 3/4 views.
+  const brows = pair(sdf.extrude(profile.arc(0.042, 0.018, 42, 138), 0.3).at(0.062, 1.434, 0.1));
+  // A shallow smile: 6.7 cm across and 20 mm thick, wrapping toward the cheeks so the near half
+  // shows in the three-quarter views. Its bottom sits 1.7 cm below smileY so the nose and the mouth
+  // keep a skin gap between them in the 128 px sprites.
+  const mouth = sdf.extrude(profile.arc(0.05, 0.02, 228, 312), 0.3).at(0, RIVEN.face.smileY + 0.033, 0.1);
+  // Nose shading: the underside and both side walls carry a muted skin shadow, and two dark
+  // nostril dots sit at the base.
+  const noseUnder = sdf.ellipsoid([0.02, 0.006, 0.018]).at(0, RIVEN.face.noseY - 0.012, noseZ + 0.018);
+  const noseSides = pair(sdf.ellipsoid([0.006, 0.018, 0.018]).at(0.017, RIVEN.face.noseY + 0.002, noseZ + 0.016));
+  const nostrils = pair(sdf.ellipsoid([0.006, 0.004, 0.012]).at(0.007, RIVEN.face.noseY - 0.007, noseZ + 0.022));
+  return shaped
     .paintWhere(erase, h.tint.skin!, 0.002)
+    .paintWhere(noseSides, FACE.noseShade, 0.003)
+    .paintWhere(noseUnder, FACE.noseShade, 0.003)
+    .paintWhere(nostrils, FACE.nostril, 0.001)
     .paintWhere(eyeWhite, FACE.white)
     .paintWhere(irisRim, FACE.rim)
     .paintWhere(iris, h.tint.iris!)
@@ -171,8 +199,8 @@ function rivenFace(skin: Sdf, h: HumanoidShape): Sdf {
     .paintWhere(pupil, FACE.pupil)
     .paintWhere(lid, FACE.lid)
     .paintWhere(shine, '#ffffff')
-    .paintWhere(brows, h.tint.brow!, 0.001)
-    .paintWhere(mouth, h.tint.mouth!);
+    .paintWhere(brows, FACE.brow, 0.001)
+    .paintWhere(mouth, FACE.mouth, 0.001);
 }
 
 // ----------------------------------------------------------------------------- Riven tunic
