@@ -1,0 +1,37 @@
+{
+  "gate": "G4",
+  "round": 1,
+  "judge_route": "claude-agent/sonnet#xhigh",
+  "judge_family": "claude",
+  "builder_family": "deepseek",
+  "audited_head": "5090dee9",
+  "built_by_commit": "43ee375c",
+  "inputs": [
+    "out/riven-lands/avatar-base/sprites/preview.png",
+    "out/riven-lands/avatar-base/sprites/S.png",
+    "out/riven-lands/avatar-base/sprites/SW.png",
+    "out/riven-lands/avatar-base/sprites/SE.png",
+    "out/riven-lands/avatar-base/sprites/W.png",
+    "out/riven-lands/avatar-base/sprites/E.png",
+    "out/riven-lands/avatar-base/sprites/presets/sunny/preview.png",
+    "reference-designs/riven-base-mockups-20261216/c-sheet-try1.png",
+    "measure/tracks/riven_base_character_20261009/spec.md",
+    "measure/runs/riven_base_character_20261009/g4-round1-43ee375.log"
+  ],
+  "verdict": "fail",
+  "checks": {
+    "S_eyes": true,
+    "S_brows": true,
+    "S_nose": true,
+    "S_mouth": true,
+    "SW_eyes": true,
+    "SW_brows": false,
+    "SW_nose": false,
+    "SW_mouth": false,
+    "SE_eyes": true,
+    "SE_brows": false,
+    "SE_nose": false,
+    "SE_mouth": false
+  },
+  "notes": "6 of 12 keys true. Sprites (17:54:58) are newer than packs/riven-lands/assets/** (newest 17:48:50). S: two eyes with grey-white sclera and a dark pupil are clear; the brows are two symmetric tan bars 3 to 4 px wide and 1 px thick at about 20 percent contrast (faint); the nose is a 2 to 3 px light highlight (faint); the mouth is a 5 by 2 px reddish-brown patch (faint). All four are found at 5x and above. They are weak at native size. SW and SE: one near eye is clear (sclera ring, pupil). The far eye shows only as a 1 px pale sliver on the silhouette edge, which is enough for the eyes key. The brow is one 2 to 3 px tan fleck that merges with the fringe shadow and does not read as a brow. No nose: no highlight and no bump on the silhouette. No mouth: only a smooth darker skin gradient under the cheek. Both 3/4 faces show a large blank skin plane to the side of the single eye. Other observations (not keys): the 8 sprites read as one character (same braid, sage tunic, belt, dark trousers, dark shoes, height 97 to 102 px). No holes, no stray pixels, no wrong colours. The head looks bowed because the 30 degree camera shows the hair dome and the fringe over about 40 percent of the head and the chin sits on the collar. The sclera is grey, so the eyes read like pale rings. In W and E the hair dome hides the side of the face and the nose does not break the profile. The sunny preset face reads the same as the base (S eyes clear, SW and SE one eye, no nose and no mouth in the 3/4 views)."
+}

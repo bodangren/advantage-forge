@@ -1,0 +1,42 @@
+G4 round 1 vision verdict: FAIL (6 of 12 keys true)
+judge_route: claude-agent/sonnet#xhigh (judge_family claude, builder_family deepseek)
+audited_head: 5090dee9 (sprites built from the base of commit 43ee375c)
+inputs: out/riven-lands/avatar-base/sprites/preview.png, S.png, SW.png, SE.png (17:54:58, newer than packs/riven-lands/assets/** at 17:48:50), reference-designs/riven-base-mockups-20261216/c-sheet-try1.png, presets/sunny/preview.png
+record: g4-round1-43ee375.json
+method: native 128 px read of preview.png, then 5x, 12x, 18x and 24x nearest-neighbour crops of the head, plus a pixel luminance dump of the face. Crops were kept in the scratchpad, not in the repo.
+
+S (front)
+- eyes: PASS. Two eyes with grey-white sclera, a brown iris and a dark pupil.
+- brows: PASS (faint). Two symmetric tan bars, 3 to 4 px wide, 1 px thick, about 20 percent darker than the skin.
+- nose: PASS (faint). A 2 to 3 px light highlight in the middle of the face, below the eye line.
+- mouth: PASS (faint). A reddish-brown patch about 5 by 2 px above the collar.
+
+SW (front three-quarter)
+- eyes: PASS. One near eye is clear. The far eye shows as a 1 px pale sliver at the silhouette edge.
+- brows: FAIL. One 2 to 3 px tan fleck above the eye. It merges with the fringe shadow and does not read as a brow.
+- nose: FAIL. No highlight and no bump on the silhouette.
+- mouth: FAIL. Only a smooth darker skin gradient under the cheek. No lip shape.
+
+SE (front three-quarter)
+- eyes: PASS. One near eye is clear. The far eye shows as a 1 px pale sliver at the silhouette edge.
+- brows: FAIL. One or two faint tan pixels above the eye.
+- nose: FAIL. No highlight and no bump on the silhouette.
+- mouth: FAIL. No lip shape.
+
+One character: PASS. Same braid, sage tunic, belt, dark trousers, dark shoes in all 8 views. Heights 97 to 102 px.
+Broken: nothing found. No holes, no stray pixels, no wrong colours. The outline is clean.
+Other observations (not keys, not blocking):
+- The head looks bowed. At the 30 degree camera the hair dome and fringe cover about 40 percent of the head, and the chin sits on the collar with no neck visible.
+- The sclera is grey, not near white. The eyes read as pale rings, close to spectacles.
+- In W and E the hair dome hides the side of the face and the nose does not break the profile.
+- The 3/4 faces show a large blank skin plane beside the single eye, a beak-like cheek and jaw mass.
+- Sunny preset: the face reads the same as the base. Same fail pattern in SW and SE.
+
+Rework asks (the same asks go to Green; the judge fixes nothing)
+1. Nose in SW and SE (6 keys need it): give the nose real shape so it breaks the 3/4 silhouette or casts a side shadow. The nose in assets/parts/humanoid-kind.ts is ellipsoid([0.02, 0.016, 0.015]) at RIVEN.face.noseY (1.39). For the Riven face, grow it (about 0.026, 0.022, 0.022) and move it forward, or add a darker paintWhere stroke on the nose side and a nostril dot in rivenFace.
+2. Mouth in SW and SE: the mouth is one arc, profile.arc(0.05, 0.009, 240, 300) at smileY + 0.05. At 128 px it is under 2 px high. Make the stroke thicker (about 0.013 to 0.015) and darker (h.tint.mouth or a fixed darker lip colour), and make it wrap to the side so the near half shows in a 3/4 view.
+3. Brows in SW and SE: the brow arc is profile.arc(0.04, 0.0065, 48, 132) at (0.06, 1.435). Make it thicker (about 0.010 to 0.012), longer, and darker than the fringe shadow. Keep a gap between the brow and the hairline so the stroke does not merge with the fringe.
+4. Same asks help the S sprite, where nose, mouth and brows are only 20 percent contrast. Raise the contrast so that they read at native size, not only at 5x.
+5. Optional: lighten the sclera (FACE.white) so the eyes do not read as grey rings.
+
+facts changed: none
