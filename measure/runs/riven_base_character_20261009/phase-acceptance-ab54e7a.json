@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 1: Contract",
+  "run_id": "11799",
+  "baseline_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "phase_base_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "role_base_sha": "ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff",
+  "audited_head_sha": "ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff",
+  "current_head_sha": "865e7f2ecd0e109fa51cf218d24781b8953c86fb",
+  "audited_head_is_current": true,
+  "status": "pass",
+  "summary": "Phase 1 passes acceptance at ab54e7af. The phase diff b69ded37..ab54e7af changes packs/riven-lands/fit.md only as production content (Green df19b8a3, remediation 4e4c1393), plus tests/riven-fit-table.adversarial.test.ts (test-only a99df563) and measure files. Both Phase 1 tasks are [x] with commits and evidence. Gate G1 stays pending with Daniel by design and does not block. Review A passed twice (c3bfd04b with five non-blocking findings; 27ca46df pass with all closed or withdrawn). Adversarial testing passed at 27ca46df with eight extra survivors killed by a99df563. The acceptance re-ran the combined gate itself: tests/riven-fit-table.test.ts plus tests/riven-fit-table.adversarial.test.ts give 2 files passed, 146 tests passed (146) through the heavy-run guard. The frozen Red file hashes match plan.md:35. generate.mjs --check and doctor.sh --structural-only both exit 0. The fit.md table meets the 1.6 m / 5-head brief and every spec Measures range. No prerequisite result is invalidated: every commit between 27ca46df and ab54e7af touches only test files or measure/runs/ (test-only commit allowed: a99df563).",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "notes": [
+    "The adversarial role gate passed with a PROJECT_TESTS override that excludes tests/preset-colour.test.ts (baseline failure, card tests_preset_colour_pin_20261216) and tests/host/demo-stories.test.ts (another track's Red tests). Recorded per the brief as a note; the acceptance ran the targeted riven checks itself instead of relying on the overridden aggregate.",
+    "Test-only commit allowed after the prerequisite results: a99df563 (adds tests/riven-fit-table.adversarial.test.ts only). Commit ab54e7af adds only measure/runs/**. The frozen Red files and fit.md are unchanged between the prerequisite HEAD 27ca46df and the audited HEAD ab54e7af.",
+    "HEAD moved past ab54e7af to 865e7f2e with Thai-track commits (demo stories, docs/thai-sentence-review-list.md, src/apk3d/contracts/story-input.ts, tests/apk3d/*, scripts/thai-sentence-review-list.mjs, tests/host/demo-stories.test.ts, Thai run logs and plan). git diff ab54e7af..HEAD touches no file of this track (packs/riven-lands, tests/riven*, tests/helpers/riven-fit-table.ts, measure/tracks/riven_base_character_20261009), so ab54e7af stays the audited HEAD for this track.",
+    "measure/runs/riven_base_character_20261009/review-a-c3bfd04.json/.log and review-a-27ca46d.json/.log are untracked worktree files; the run records exist on disk with correct HEAD binding but are not yet committed. Non-blocking housekeeping for the orchestrator.",
+    "Known baselines (not findings): tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and tsc 53 errors (TD-35, none in owned files)."
+  ],
+  "evidence": [
+    "Verify run 1: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\" gives Test Files 2 passed (2), Tests 146 passed (146), duration 253ms. This confirms the plan's 106-of-106 claim (A5) and the adversarial combined-gate claim at the audited HEAD content.",
+    "Verify run 2: node measure/tools/generate.mjs --check prints 'Measure facts are current (4 files).' and exits 0.",
+    "Verify run 3: ./measure/doctor.sh --structural-only prints 'Measure doctor found no structural errors.' and exits 0.",
+    "Verify run 4: sha256sum gives tests/riven-fit-table.test.ts 88f7dcbdd9a24c0db356ea66b988f91168fd8a4d4446efb6759439b8d6596d11 and tests/helpers/riven-fit-table.ts 768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb, both equal to plan.md:35 (frozen_changed=0).",
+    "Focus guard: grep for .only, .skip, .todo over tests/riven-fit-table.test.ts and tests/riven-fit-table.adversarial.test.ts prints nothing.",
+    "A11 inputs: the three backticked paths of packs/riven-lands/fit.md (docs/equipment-fit.md, measure/tracks/riven_base_character_20261009/spec.md, tests/riven-fit-table.test.ts) all exist; no DRIFT candidate.",
+    "tests/riven-fit-table.adversarial.test.ts is unchanged since a99df563 (git diff a99df563..HEAD on the file is empty), so the 146-test run executed the committed adversarial probes.",
+    "SHAs: phase_base_sha b69ded3741d83f7e2654f9b4cdf6360266eea6a2 (git rev-parse b69ded37); audited HEAD ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff is the last commit that touched this track.",
+    "Phase commits b69ded37..ab54e7af: df19b8a3 (Green, fit.md only), a4cf48e4 and 27ca46df (Green and remediation evidence, measure only), c3bfd04b (task 2 sha record plus a book1_art plan close, measure only), 4e4c1393 (remediation, fit.md only), a99df563 (adversarial tests, tests only), ab54e7af (adversarial evidence, measure/runs only). Thai commits f0860092 and 69c7e96c are out of scope.",
+    "git diff --name-only b69ded37..ab54e7af -- src assets scripts docs prints nothing: no production code outside packs/riven-lands/fit.md changed in the phase.",
+    "Frozen check: git diff --name-only 452a1c83..ab54e7af -- tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts prints nothing (frozen_changed=0).",
+    "fit.md measures recomputed from packs/riven-lands/fit.md:13-31: height (crown y) 1.6 in 1.55-1.65; head radius 0.16 in 0.15-0.17; head count 1.6/(2x0.16)=5.0 in 4.75-5.25; head shape 0.13/0.16=0.8125 and 0.15/0.16=0.9375 in 0.75-1.0; leg share 0.78/1.6=0.4875 in 0.45-0.55. Crown 1.44+0.16=1.6. Arm order 1.26>1.0>0.76>0.7. Leg order 0.78>0.43>0.08>0. Eyes 1.43 between chin 1.28 and crown 1.6. All 17 required rows present.",
+    "Torso revolve at fit.md:49-62: 12 rows descend from y 1.275 to 0.715, first and last radius 0, top row 1.275 below the chin 1.28 (remediation 4e4c1393 held), z scale 0.78 stated at fit.md:47, hem 0.715 = hip 0.78 - 0.065 and the prose says 0.065 m.",
+    "Plan claims vs reality (A5): plan.md:38 records the Green run 106 of 106 with logs green-fit-table-b69ded3.log/.json (numPassedTests 106, numFailedTests 0); plan.md:40 records tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, tsc_new_lines=0 with the log tsc-after-green-b69ded3.log; plan.md:41 quotes the full-suite labeled counts (Test Files 7 failed | 342 passed | 4 skipped; Tests 15 failed | 4830 passed | 31 skipped), names the HOLD h-20261209-1 guard cause at green-full-suite-df19b8a.log:2183,2223,2287, and discloses the unrecorded exit code and rerun output with the note file green-render-options-rerun.log. The plan claims no clean full-suite pass, so no false-claim text stands.",
+    "A6: measure/tracks.md:43-45 holds the track at [~] with a link and a QUEUE note. No resolved or done claim exists for this track.",
+    "A3/A4/A7 spot checks on tests/riven-fit-table.test.ts and tests/riven-fit-table.adversarial.test.ts: labeled counts (rows_total/rows_real/rows_real_failed), N3 asserts 48 numeric and 3 dash cells with rows.size >= 17 asserted first, ADV-1 asserts REQUIRED_ROWS.length === 17 and rows.size === 17, and error assertions are anchored exact patterns. No banned-term filter drops real hits.",
+    "Prerequisite HEAD binding: review-a-c3bfd04.json binds audited_head_sha c3bfd04b (current at its run); review-a-27ca46d.json binds audited_head_sha 27ca46df (current); adversarial-27ca46d.json binds audited_head_sha 27ca46df with current_head_sha and test_commit_sha a99df563 and audited_head_is_current false, recording the test-only advance. All three target the same phase base b69ded37.",
+    "Gate G1: plan.md:18 and spec.md:53,61 keep the design pick pending with Daniel; the default pick (design C try 1) is recorded as a working input, not the decision. A reversal re-opens Task 2. This pending human gate does not block Phase 1 acceptance by design."
+  ],
+  "commands": [
+    "git rev-parse b69ded37 (b69ded3741d83f7e2654f9b4cdf6360266eea6a2); git rev-parse HEAD (865e7f2e...)",
+    "git log --oneline b69ded37..ab54e7af; git show --stat df19b8a3 4e4c1393 a4cf48e4 c3bfd04b a99df563 ab54e7af 452a1c83",
+    "git diff --name-only b69ded37..ab54e7af; git diff --name-only b69ded37..ab54e7af -- src assets scripts docs (empty); git diff --name-only 452a1c83..ab54e7af -- tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts (empty)",
+    "git diff --name-only ab54e7af..HEAD -- measure/tracks/riven_base_character_20261009 packs/riven-lands tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/helpers/riven-fit-table.ts (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\" (Test Files 2 passed (2), Tests 146 passed (146))",
+    "node measure/tools/generate.mjs --check (Measure facts are current (4 files.); exit 0)",
+    "./measure/doctor.sh --structural-only (Measure doctor found no structural errors.; exit 0)",
+    "sha256sum tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts (88f7dcbd... and 768951f2..., equal to plan.md:35)",
+    "grep \\.(only|skip|todo) over tests/riven-fit-table*.ts (no output); git diff --name-only ab54e7af..HEAD -- measure/tracks/riven_base_character_20261009 packs/riven-lands tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/helpers/riven-fit-table.ts (empty); git diff --name-only a99df563..HEAD -- tests/riven-fit-table.adversarial.test.ts (empty); ls docs/equipment-fit.md measure/tracks/riven_base_character_20261009/spec.md tests/riven-fit-table.test.ts (all exist)"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/phase-acceptance-ab54e7a.json",
+    "measure/runs/riven_base_character_20261009/phase-acceptance-ab54e7a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "packs/riven-lands/fit.md:13-31 and :49-62 satisfy every spec.md:33-39 range, the crown consistency rule, both order rules, and the remediated torso top 1.275 below the chin 1.28."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The frozen 106-test suite failed all 15 real rows at Red with 'no proportion table' (red-fit-table-ee4f266.json) and the adversarial file kills all 22 mutation probes; the combined 146-test run is re-executed by this acceptance."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff b69ded37..ab54e7af shows packs/riven-lands/fit.md as the only production change, tests/riven-fit-table.adversarial.test.ts as the only test change, and measure files otherwise; the frozen Red files are byte-identical to 452a1c83."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every plan claim cites a saved log or JSON, but the render-options rerun note (green-render-options-rerun.log) discloses that its raw command output was not saved, and the two Review A result files are still untracked."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "deepseek/deepseek-flash#high", "agreed": true, "score": 5, "evidence": "review-a-c3bfd04.json raised A1-A5; each finding reproduced on check (missing-row gap, HOLD cause, torso top above chin, hem 0.06 vs 0.065, tsc labels)."},
+    {"reviewer_role": "review-a", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "review-a-27ca46d.json closes A2-A5 against plan.md:40-43 and fit.md:47-53; I re-read each closure in the current files and it holds."},
+    {"reviewer_role": "adversarial", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "adversarial-27ca46d.json records M1-M14 killed and eight survivors closed by a99df563; this acceptance reruns the combined 146-test gate itself."}
+  ],
+  "handoff": "No blocker. Phase 1 is accepted at ab54e7af with run_id 11799. Gate G1 (design C try 1) stays pending with Daniel by design; a reversal re-opens Phase 1 Task 2 only if a measure changes. Next step: Phase 2 Task 1 (packs/riven-lands/assets/parts/humanoid-kind.ts and avatar-base.ts), which waits on gate G1 for its G2 cues. Housekeeping: commit the two untracked Review A result files."
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 1: Contract",
+  "baseline_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "phase_base_sha": "b69ded3741d83f7e2654f9b4cdf6360266eea6a2",
+  "role_base_sha": "27ca46dfc4b08ffac0fac788189ef5611f8d3d2c",
+  "audited_head_sha": "27ca46dfc4b08ffac0fac788189ef5611f8d3d2c",
+  "current_head_sha": "27ca46dfc4b08ffac0fac788189ef5611f8d3d2c",
+  "audited_head_is_current": true,
+  "status": "pass",
+  "summary": "Pass. No blocking or non-blocking finding remains. A1 is withdrawn as an orchestrator-accepted gap recorded in plan.md:42. A2 to A5 are closed by 4e4c1393 and 27ca46df. The table in packs/riven-lands/fit.md meets every range of spec.md:33-39 and the 1.6 m / 5-head brief. The remediation broke no range or order rule. The frozen tests pass 106 of 106 at 27ca46df.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "A1 withdrawn: tests/helpers/riven-fit-table.ts:309-313 implements the missing-row error, plan.md:42 records the orchestrator decision to accept the gap, and test-strategy.md:60,251 freeze tests/riven-fit-table.test.ts after Red.",
+    "A2 closed: plan.md:41 quotes the labeled full-suite counts and names the HOLD h-20261209-1 guard cause at green-full-suite-df19b8a.log:2183,2223,2287. It discloses the unrecorded exit code and raw rerun output, and green-render-options-rerun.log records the 6-file pass.",
+    "A3 closed: fit.md:51-53 lowers the top torso rows to y 1.275, 1.27, and 1.25, all below the chin at 1.28. fit.md:47 states the z scale 0.78, which matches assets/parts/humanoid-kind.ts:670 and docs/equipment-fit.md:16.",
+    "A4 closed: fit.md:47 states the hem as 0.065 m (0.78 - 0.715 = 0.065) and uses 'radii'. The split sentences at fit.md:9 and :47 each hold 20 words or fewer.",
+    "A5 closed: plan.md:40 records tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, and tsc_new_lines=0. Both tsc logs hold 53 'error TS' lines, 0 in owned paths, and an empty sorted diff.",
+    "HEAD: git rev-parse HEAD returned 27ca46dfc4b08ffac0fac788189ef5611f8d3d2c, equal to role_base_sha and audited_head_sha. The phase base is b69ded3741d83f7e2654f9b4cdf6360266eea6a2.",
+    "Track scope: b69ded37..27ca46df holds five commits of this track (df19b8a3, a4cf48e4, c3bfd04b, 4e4c1393, 27ca46df) and two Thai commits (69c7e96c, f0860092). The Thai commits are excluded. 4e4c1393 changes packs/riven-lands/fit.md only; 27ca46df changes plan.md and two run logs.",
+    "Measures at fit.md:15-31: height 1.6 (1.55 to 1.65), head radius 0.16 (0.15 to 0.17), head count 5 (4.75 to 5.25), head shape 0.8125 and 0.9375 (0.75 to 1.0), and leg share 0.4875 (0.45 to 0.55). All agree with spec.md:33-39.",
+    "Geometry: crown 1.44 + 0.16 = 1.6; arm y 1.26 > 1.0 > 0.76 > 0.7; leg y 0.78 > 0.43 > 0.08 > 0; thigh and shin each 0.35 m; eyes y 1.43 between 1.28 and 1.6. The 12 torso rows descend from 1.275 to 0.715 with radius 0 at both ends.",
+    "Targeted test run through heavy-run.sh: Test Files 1 passed (1), Tests 106 passed (106), duration 143ms. Frozen sha256 values match plan.md:35 (88f7dcbd... and 768951f2...). git diff 452a1c83..27ca46df lists no test file.",
+    "Phase 2 note (not a finding): the shared builder smooths the profile as a closed Catmull-Rom spline (src/sdf/profile.ts:166) and deflates it by 0.008 m (assets/parts/humanoid-kind.ts:674). The built skin top reaches about y 1.307, down from 1.345 before the fix. Phase 2 tests and gate G2 check the built mesh.",
+    "Closeout: the A11 path scan on fit.md prints no DRIFT candidate. The A9 grep and the .only/.skip/.todo grep on both test files print nothing. node measure/tools/generate.mjs --check and ./measure/doctor.sh --structural-only exit 0. git diff --check b69ded37..27ca46df prints nothing.",
+    "No TypeScript symbol changed in this phase, so build-graph caller analysis adds no blast radius beyond readFitTable in tests/helpers/riven-fit-table.ts."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git status --short && git log --oneline b69ded37..27ca46df",
+    "git show 4e4c1393 && git show --stat 27ca46df && git diff --check b69ded37..27ca46df (no whitespace output)",
+    "git diff b69ded37..27ca46df -- packs/riven-lands/fit.md measure/tracks/riven_base_character_20261009/plan.md measure/tracks/riven_base_character_20261009/spec.md measure/tracks/riven_base_character_20261009/test-strategy.md tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts --maxWorkers=1\" (Test Files 1 passed (1), Tests 106 passed (106))",
+    "sha256sum tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts && node measure/tools/generate.mjs --check && ./measure/doctor.sh --structural-only (hashes match plan.md:35; both checks exit 0)",
+    "node -e computation of Measures and lengths from fit.md rows (height=1.6 headRadius=0.16 headCount=5 shapeX=0.8125 shapeZ=0.9375 legShare=0.4875 chin=1.28 thigh=0.35 shin=0.35 hemBelowHip=0.065)",
+    "node -e closed Catmull-Rom sampling of the torso profile (top spline peak 1.31517, skin top after round(-0.008) about 1.30717, down from 1.35273 and 1.34473)",
+    "A11 path scan on packs/riven-lands/fit.md (no output); A9 grep and .only/.skip/.todo grep on both test files (exit 1, no output); git diff --name-only 452a1c83..27ca46df (no test file)",
+    "grep -c 'error TS' and sorted diff on tsc-before-ee4f266.log and tsc-after-green-b69ded3.log (53 and 53; 0 owned; diff exit 0); sed -n '2183p;2223p;2287p' on green-full-suite-df19b8a.log (HOLD lines confirmed)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --track riven_base_character_20261009 --phase \"Phase 1: Contract\" --baseline b69ded3741d83f7e2654f9b4cdf6360266eea6a2 --result-file measure/runs/riven_base_character_20261009/review-a-27ca46d.json --log-file measure/runs/riven_base_character_20261009/review-a-27ca46d.log (PASS: review-a gate passed)"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-27ca46d.json",
+    "measure/runs/riven_base_character_20261009/review-a-27ca46d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "fit.md:15-31 meets every spec.md:33-39 range, and fit.md:47-62 puts the torso top below the chin with the exact 0.065 m hem and 0.78 z scale."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/riven-fit-table.test.ts passes 106 of 106 with all range and order falsifiers, but the missing-row edge case of plan.md:27 stays untested by accepted gap (plan.md:42)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Remediation commits 4e4c1393 and 27ca46df touch only packs/riven-lands/fit.md, this track's plan.md, and measure/runs/**; the frozen Red files match plan.md:35 and Thai commits stay outside the audit."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "plan.md:40-43 cites verified log lines and labeled counts; the unrecorded full-suite exit code and raw rerun output are disclosed as missing."}
+  ],
+  "handoff": "No blocker. Phase 1 passes Review A re-review at 27ca46df (phase base b69ded37). A1 is withdrawn as an accepted gap (plan.md:42); A2 to A5 are closed. Default: accept Phase 1 and start Phase 2 Task 1 (packs/riven-lands/assets/parts/humanoid-kind.ts and avatar-base.ts) once gate G1 allows. Gate G1 (design C try 1) stays pending with Daniel; a design reversal re-opens Phase 1 Task 2. No owner question is open."
+}

@@ -1,0 +1,34 @@
+Review A re-review, Phase 1: Contract. Run id 11751. Verdict: pass. Zero blockers, zero non-blocking findings.
+
+Phase base: b69ded3741d83f7e2654f9b4cdf6360266eea6a2
+Role base and audited HEAD: 27ca46dfc4b08ffac0fac788189ef5611f8d3d2c (git rev-parse HEAD equals this value).
+Track scope: five track commits (df19b8a3, a4cf48e4, c3bfd04b, 4e4c1393, 27ca46df); Thai commits 69c7e96c and f0860092 are excluded.
+
+Disposition of the five earlier findings:
+- A1 withdrawn: tests/helpers/riven-fit-table.ts:309-313 implements the missing-row error. plan.md:42 records the orchestrator decision to accept the gap. test-strategy.md:60,251 freeze tests/riven-fit-table.test.ts after Red.
+- A2 closed: plan.md:41 quotes the labeled full-suite counts and names the HOLD h-20261209-1 guard cause at green-full-suite-df19b8a.log:2183,2223,2287. It discloses the unrecorded exit code and raw rerun output. green-render-options-rerun.log records the 6-file pass.
+- A3 closed: fit.md:51-53 lowers the top torso rows to y 1.275, 1.27, and 1.25, all below the chin at 1.28. fit.md:47 states the z scale 0.78, matching assets/parts/humanoid-kind.ts:670 and docs/equipment-fit.md:16.
+- A4 closed: fit.md:47 states the hem as 0.065 m (0.78 - 0.715 = 0.065) and uses 'radii'. The split sentences at fit.md:9 and :47 each hold 20 words or fewer.
+- A5 closed: plan.md:40 records tsc_exit=2, tsc_errors=53, tsc_owned_errors=0, and tsc_new_lines=0. Both tsc logs hold 53 'error TS' lines, 0 in owned paths, and an empty sorted diff.
+
+Table and test checks at 27ca46df:
+- Height 1.6 (1.55 to 1.65), head radius 0.16 (0.15 to 0.17), head count 5 (4.75 to 5.25), head shape 0.8125 and 0.9375 (0.75 to 1.0), leg share 0.4875 (0.45 to 0.55). All match spec.md:33-39.
+- Crown 1.44 + 0.16 = 1.6. Arm y 1.26 > 1.0 > 0.76 > 0.7. Leg y 0.78 > 0.43 > 0.08 > 0. Thigh and shin each 0.35 m. Eyes y 1.43 between 1.28 and 1.6.
+- The 12 torso rows descend from 1.275 to 0.715 with radius 0 at both ends and positive interior radii.
+- tests/riven-fit-table.test.ts passes 106 of 106 through heavy-run.sh (143ms). Frozen sha256 values match plan.md:35. git diff 452a1c83..27ca46df lists no test file.
+- Phase 2 note (not a finding): the shared builder uses a closed Catmull-Rom spline (src/sdf/profile.ts:166) and torso.round(-0.008) (assets/parts/humanoid-kind.ts:674). The built skin top reaches about y 1.307, down from 1.345 before the fix. Phase 2 tests and gate G2 check the built mesh.
+- A11 path scan on fit.md prints nothing. A9 and .only/.skip/.todo greps print nothing. generate.mjs --check and doctor.sh --structural-only exit 0. git diff --check prints nothing.
+
+MEASURE_AGENT_RESULT
+run_id: 11751
+role: review-a
+status: pass
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts --maxWorkers=1" (Test Files 1 passed (1), Tests 106 passed (106)); node measure/tools/generate.mjs --check exit 0; ./measure/doctor.sh --structural-only exit 0
+files: measure/runs/riven_base_character_20261009/review-a-27ca46d.json, measure/runs/riven_base_character_20261009/review-a-27ca46d.log
+plan_updates: none, this role writes no plan file
+known_failures: tests/preset-colour.test.ts (baseline, card tests_preset_colour_pin_20261216); tsc 53 errors (TD-35 baseline, 0 in owned files)
+handoff: No blocker. Phase 1 passes Review A re-review at 27ca46df (phase base b69ded37). A1 is withdrawn as an accepted gap (plan.md:42); A2 to A5 are closed by 4e4c1393 and 27ca46df. The proportion table, the 106 frozen tests, and the 1.6 m / 5-head brief agree. Default: accept Phase 1 and start Phase 2 Task 1 (packs/riven-lands/assets/parts/humanoid-kind.ts and avatar-base.ts) once gate G1 allows. Gate G1 (design C try 1) stays pending with Daniel; a design reversal re-opens Phase 1 Task 2. No owner question is open.
+END_MEASURE_AGENT_RESULT

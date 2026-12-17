@@ -1,0 +1,46 @@
+Review A, Phase 1: Contract. Run id 11745. Verdict: pass. Zero blockers, five non-blocking findings.
+
+Phase base: b69ded3741d83f7e2654f9b4cdf6360266eea6a2
+Role base and audited HEAD: c3bfd04b79e4fd3adfa2a39a3fc8605e8bc4ce73 (git rev-parse HEAD equals this value).
+The Thai commits 69c7e96c and f0860092 in the range are ignored per the brief. df19b8a3 changes packs/riven-lands/fit.md only. a4cf48e4 and c3bfd04b change plan.md, run artifacts, and status.md. c3bfd04b also closes the book1_art Task 13 record, outside this track's deliverable.
+
+Table checks (packs/riven-lands/fit.md:15-31, 49-62):
+- Height crown y 1.6 in 1.55 to 1.65.
+- Head radius head radii y 0.16 in 0.15 to 0.17.
+- Head count 1.6 / 0.32 = 5 in 4.75 to 5.25.
+- Head shape 0.13/0.16 = 0.8125 and 0.15/0.16 = 0.9375 in 0.75 to 1.0.
+- Leg share 0.78/1.6 = 0.4875 in 0.45 to 0.55.
+- Crown 1.44 + 0.16 = 1.6. Thigh and shin are each 0.35 m. Arm rows 1.26 > 1.0 > 0.76 > 0.7. Leg rows 0.78 > 0.43 > 0.08 > 0. The eyes y 1.43 lies between the chin 1.28 and the crown 1.6. Torso rows descend from 1.31 to 0.715 with 12 rows and radius 0 at both ends.
+- All spec.md:33-39 Measures pass.
+
+Test checks:
+- tests/riven-fit-table.test.ts passes 106 of 106 at HEAD through the heavy-run guard.
+- Red JSON parse gives rows_total=106 rows_real=15 rows_real_failed=15 rows_real_wrong_reason=0 rows_fixture=91 rows_fixture_failed=0 rows_not_run=0 rows_untagged=0.
+- Frozen file hashes match plan.md:35; both files are unchanged from 452a1c83.
+- No .only, .skip, or .todo. Contract C1 to C11 matches tests/helpers/riven-fit-table.ts.
+- The helper tests throw the exact messages the cases assert, and the range and order cases have falsifiers.
+
+Non-blocking findings:
+- A1 [Major] review-a: plan.md:27 lists the edge case 'A missing row fails and names the row', but no test in tests/riven-fit-table.test.ts deletes a required row. The check exists at tests/helpers/riven-fit-table.ts:309-313. A mutation that removes it survives the suite. Fix: add a [fixture] case that deletes a row from GOOD and asserts 'fit row \"hip\": missing required row', or record the dropped edge case in plan.md as test-strategy.md:102 allows.
+- A2 [Major] review-a: plan.md:41 does not match the recorded full-suite run. green-full-suite-df19b8a.log reports 7 failed files and 15 failed tests, not a subset of B0. The cause is not env -u DISPLAY: lines 2183 and 2287 show the HOLD h-20261209-1 new-starts-blocked guard line on the forge CLI stderr. The rerun claim (6 files, 22 passed, 1 skipped) has no saved log, command, or exit code. My rerun at c3bfd04b matches that result. Fix: correct the cause, quote the full-suite labeled counts and exit code, and save the rerun command, exit, and log path.
+- A3 [Major] review-a: fit.md:51-53 puts the torso top at y 1.31 (0.03 m above the chin at 1.28) and radius 0.09 at 1.285, wider than the head cross-section there (about 0.032 x, 0.037 z). The shared kind revolves this profile and scales z by 0.78 (assets/parts/humanoid-kind.ts:663-670), and plan.md:52 requires the Phase 2 profile to equal fit.md within 1e-6 m. The collar will cover the lower about 0.02 m of the head and hide the chin tip. fit.md:47 also omits the z scale 0.78 of docs/equipment-fit.md:16. Fix: lower the top rows below y 1.28 and state the z scale.
+- A4 [Nit] review-a: fit.md:47 says the hem lies 0.06 m below the hip; 0.78 - 0.715 = 0.065 m. The line also says 'radius' where 'radii' fits, and fit.md:9 is a 27-word sentence (limit 25).
+- A5 [Nit] review-a: plan.md:40 lacks the tsc_owned_errors=0 and tsc_new_lines=0 labels required by test-strategy.md:56. Both are true from the before and after tsc logs.
+
+Closeout checks I ran: A11 path scan on fit.md prints no DRIFT candidate; grep for measure/(tracks|archive)/ in both test files prints nothing; node measure/tools/generate.mjs --check exits 0 with 'Measure facts are current (4 files).'; ./measure/doctor.sh --structural-only exits 0; git diff --check b69ded37..c3bfd04b prints nothing.
+
+Gate G1 (design C try 1) stays pending Daniel's decision. A reversal re-opens Task 2. No owner question is open.
+
+MEASURE_AGENT_RESULT
+run_id: 11745
+role: review-a
+status: pass
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts --maxWorkers=1" (Test Files 1 passed, Tests 106 passed (106)); the same wrapper ran the 6 tests/render-options* files (Test Files 6 passed (6), Tests 22 passed | 1 skipped (23)); node measure/tools/generate.mjs --check exit 0; ./measure/doctor.sh --structural-only exit 0
+files: measure/runs/riven_base_character_20261009/review-a-c3bfd04.json, measure/runs/riven_base_character_20261009/review-a-c3bfd04.log
+plan_updates: none, this role writes no plan file
+known_failures: tests/preset-colour.test.ts (baseline, card tests_preset_colour_pin_20261216); tsc 53 errors (TD-35 baseline, 0 in owned files)
+handoff: No blocker. Phase 1 passes review A at c3bfd04b (phase base b69ded37). The table meets the 1.6 m and 5-head brief and all Measures ranges; the frozen tests pass 106 of 106 and the Red proof shows 15 real rows failing with no proportion table and 91 fixture rows passing. Route the five non-blocking findings to Green or the plan owner: add a missing-row fixture test or record the dropped edge case (plan.md:27); correct the plan.md:41 full-suite cause to the HOLD guard line, quote the failed counts and exit code, and save the render-options rerun log; lower the torso-top rows below the chin and add the z scale 0.78 sentence in fit.md before Phase 2; fix the hem prose at fit.md:47 to 0.065 m; and add the tsc_owned_errors=0 and tsc_new_lines=0 labels at plan.md:40. Gate G1 stays pending Daniel's decision. No owner question is open; default if G1 is reversed is to re-open Task 2.
+END_MEASURE_AGENT_RESULT

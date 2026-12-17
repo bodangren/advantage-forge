@@ -1,0 +1,43 @@
+Phase acceptance log: riven_base_character_20261009, Phase 1 (Contract), HEAD ab54e7af. run_id 11799.
+
+Verify results (run by this acceptance):
+- HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1": Test Files 2 passed (2), Tests 146 passed (146), duration 253ms. Confirms the plan's 106-of-106 claim and the adversarial combined gate at the audited HEAD content.
+- node measure/tools/generate.mjs --check: "Measure facts are current (4 files).", exit 0.
+- ./measure/doctor.sh --structural-only: "Measure doctor found no structural errors.", exit 0.
+- sha256sum tests/riven-fit-table.test.ts tests/helpers/riven-fit-table.ts: 88f7dcbdd9a24c0db356ea66b988f91168fd8a4d4446efb6759439b8d6596d11 and 768951f28fd863e6fd9db570a1382ff1909c299125f1c6dbdab30ee2cd3aacbb, equal to plan.md:35 (frozen_changed=0).
+- Focus guard over both test files: no .only, .skip, or .todo line. A11 inputs: the three backticked paths of fit.md all exist. tests/riven-fit-table.adversarial.test.ts is unchanged since a99df563, so the run executed the committed probes.
+
+HEAD check: git rev-parse b69ded37 gives b69ded3741d83f7e2654f9b4cdf6360266eea6a2 (phase base). The immutable audited HEAD is ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff, the last commit that touched this track. Branch HEAD is 865e7f2e (Thai track commits); git diff ab54e7af..HEAD touches no file of this track.
+
+Phase diff: b69ded37..ab54e7af holds six track commits. df19b8a3 (Green) and 4e4c1393 (remediation) change packs/riven-lands/fit.md only. a99df563 adds tests/riven-fit-table.adversarial.test.ts only. a4cf48e4, c3bfd04b, and ab54e7af change measure files only. No commit changes src, assets, scripts, or docs. The frozen Red files (tests/riven-fit-table.test.ts, tests/helpers/riven-fit-table.ts) are byte-identical to the Red commit 452a1c83.
+
+Prerequisite results: Review A pass twice (c3bfd04b with five non-blocking findings A1-A5; 27ca46df pass with A1 withdrawn as an accepted gap at plan.md:42 and A2-A5 closed). Adversarial pass at 27ca46df (M1-M14 killed; eight survivors M15-M19, M20b, M21, F-MUT-1 killed by a99df563; combined 146 of 146 at a99df563). Every commit between 27ca46df and ab54e7af touches only test files or measure/runs/, so the prerequisite results still apply. Test-only commit allowed: a99df563.
+
+Adversarial gate note: the adversarial role gate passed with a PROJECT_TESTS override that excludes tests/preset-colour.test.ts (baseline failure, card tests_preset_colour_pin_20261216) and tests/host/demo-stories.test.ts (another track's Red tests). This acceptance runs the targeted riven checks itself instead of relying on the overridden aggregate. Known baselines, not findings: tests/preset-colour.test.ts and tsc 53 errors (TD-35, none in owned files).
+
+Tasks and gates: both Phase 1 tasks are [x] with commits and evidence lines (Task 1 mockups e4c42f08, Task 2 df19b8a3). Gate G1 (design pick) stays pending with Daniel by design; the default pick of design C try 1 is recorded as a working input, not the decision. A reversal re-opens Task 2. Gate G1 does not block this acceptance.
+
+A5 (false-claim text): the plan quotes labeled counts with logs and JSON files for every claim and claims no clean full-suite pass (it names the HOLD guard cause, the B0 preset failure, and the unrecorded exit code as disclosures). A6: measure/tracks.md:43-45 keeps the track [~] with no resolved claim. A3/A4/A7: labeled counts, non-empty assertions before loops (N3, ADV-1), and anchored exact error patterns; no banned-term filter drops real hits.
+
+fit.md brief check: height 1.6 m (crown y), head radius 0.16, head count 5.0, head shape 0.8125 and 0.9375, leg share 0.4875; crown equals head center plus radius; arm and leg orders descend; eyes between chin and crown; torso revolve 12 rows descending 1.275 to 0.715 with radius 0 at both ends, top below the chin 1.28, z scale 0.78 stated, hem 0.065 m below the hip.
+
+MEASURE_AGENT_RESULT
+status: pass
+role: measure-phase-acceptance
+track: riven_base_character_20261009
+phase: Phase 1: Contract
+run_id: 11799
+audited_head_sha: ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff
+phase_base_sha: b69ded3741d83f7e2654f9b4cdf6360266eea6a2
+role_base_sha: ab54e7af7d36ab3011f3ebccec2ee0edf753f4ff
+retry_recommendation: none
+blocking_findings: 0
+nonblocking_findings: 0
+test_only_commits_allowed: a99df563 (adversarial probes, tests only)
+adversarial_testing_required: yes (passed at 27ca46df, survivors closed by a99df563)
+ux_browser_review_required: no (test-strategy.md section 4.7)
+review_b_review_c_required: no (test-strategy.md Phase 1, per the brief)
+result_json: measure/runs/riven_base_character_20261009/phase-acceptance-ab54e7a.json
+notes: adversarial PROJECT_TESTS override excluded tests/preset-colour.test.ts (baseline, card tests_preset_colour_pin_20261216) and tests/host/demo-stories.test.ts (another track's Red); targeted checks rerun by this acceptance and passed (146 of 146). Known baselines not findings: tests/preset-colour.test.ts, tsc 53 errors. Review A result files are untracked worktree files.
+handoff: No blocker. Phase 1 accepted at ab54e7af (run_id 11799). Gate G1 (design C try 1) stays pending with Daniel by design; a reversal re-opens Task 2 only if a measure changes. Next step: Phase 2 Task 1 after gate G1 allows. Housekeeping: commit the two untracked Review A result files.
+END_MEASURE_AGENT_RESULT
