@@ -1,0 +1,60 @@
+MEASURE_AGENT_RESULT
+run_id: 11821
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+task: G5 task 4 "Record Daniel's sentence review." - Google Task Z28zcy1Xa3czS1QtaFhUZw, reply subtask S3V6c2NRd1VMLVliUWU1aw (session P3 G5 T4)
+status: pass
+baseline_sha: 2f2bc3321f4282ba5ec8e2e60ad03e091fc1f6c8
+phase_base_sha: 2f2bc3321f4282ba5ec8e2e60ad03e091fc1f6c8
+role_base_sha: 2f2bc3321f4282ba5ec8e2e60ad03e091fc1f6c8
+red_pre_commit_head: 2f2bc3321f4282ba5ec8e2e60ad03e091fc1f6c8
+resulting_head: b4452dfbe8f27473d18085cde89d31922463b805
+commits:
+- b4452dfbe8f27473d18085cde89d31922463b805 (test(thai): red tests for Daniel's sentence review record)
+- the commit that adds this log (follow-up; find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/mid-red-2f2bc33.log)
+files:
+- tests/host/demo-stories.test.ts (DM2 retargeted to gloss entries; DM3, DM4, DM5 retargeted to the approved state; new row DM9 for the record sentence answer)
+- tests/apk3d/thai-sentence-review-list.test.ts (resetCopy helper; RL1, RL2, RL4, RL5 run on the reset copy; RL3 gains a real-pack control; new row RL7 on the real packs)
+- measure/tracks/game_thai_localization_20260928/plan.md (G5 task 4 set to [~] with the gate fact; Files and Green updated; Red evidence added; Result stays pending for Green)
+- measure/runs/game_thai_localization_20260928/red-g5t4-2f2bc33-vitest.log (raw output of RED_TEST_COMMAND)
+- measure/runs/game_thai_localization_20260928/red-g5t4-2f2bc33-tsc.log (raw output of the type check)
+- measure/runs/game_thai_localization_20260928/mid-red-2f2bc33.log (this log)
+- tests/apk3d/thai-hash.ts is unchanged: projectionHash drops origin, review, source.review, and translationsGenerated, so the baseline table stays valid
+tests:
+- RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/demo-stories.test.ts tests/apk3d/thai-sentence-review-list.test.ts --maxWorkers=1"
+- vitest_exit=1; Test Files 2 failed (2); Tests 6 failed | 23 passed (29)
+- failing rows: DM3, DM4, DM5, DM9, RL3, RL7. Each fails on its own labeled assertion. DM3: lilys-toy-box sentence review is unreviewed (expected approved). DM4: lilys-toy-box index row reviewed is false (expected true). DM5: lilys-toy-box index row reviewed is false (expected true). DM9: the record does not hold the Google Task id Z28zcy1Xa3czS1QtaFhUZw. RL3: lilys-toy-box has 0 approved translated sentences (control expects more than 0). RL7: the real packs entries count is 39 (expected 0).
+- guards at Red: DM1, DM2, DM6, DM7, DM8, RL1, RL2, RL4, RL5, RL6 pass. DM6 confirms the Thai hash and projection hash are unchanged. RL4 confirms the unchanged committed docs/thai-sentence-review-list.md equals the script output on the reset copy. No load error: both files load and every row reaches its own assertion.
+- type check compare (CO2 form), command: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/typescript/bin/tsc --noEmit"
+- tsc_exit=2, tsc_errors=53 (baseline 53), files with errors 15 (baseline 15), tsc_new_lines=0 (comm -13 of the key files against strategy-tsc-baseline-078f60c.txt is empty), no error names tests/host/demo-stories.test.ts, tests/apk3d/thai-sentence-review-list.test.ts, or a Thai path.
+- full-suite baseline not rerun: recorded at measure/runs/game_thai_localization_20260928/red-baseline-fullsuite-69c7e96.log (one known failure, tests/preset-colour.test.ts). The task instruction forbids the full suite in this round.
+- H6 met: the two changed test files hold no Thai character (grep over the Thai code point range returns no match). H1 met: no Thai text, no production file, and no demo data changed. H5 met: DM9 and RL7 read the sentence count from the packs. H7 met: the rows write only in the OS temporary folder; RL6 rehashes the copy tree and the real demo tree. A9 met: no new line of the two test files names a measure/ path; the pre-existing comment line 46 of demo-stories.test.ts stays as it was.
+- dirty tree classification before editing: script/cover-headroom-*.mjs edits plus bench/**, docs mockups, reference images, download.html, measure/graph.db, and measure/runs files of other tracks are unrelated user or other-session work; no dirty path touched this track. This Red round wrote only its owned paths.
+exact_remaining_failures:
+- DM3 sentence translations are model origin and approved (fails on "lilys-toy-box sentence review: expected 'unreviewed' to be 'approved'")
+- DM4 the demo index rows match the packs and each pack reads reviewed true (fails on "lilys-toy-box index row reviewed: expected false to be true")
+- DM5 each demo row reads true because the sentences are approved (fails on "lilys-toy-box index row reviewed: expected false to be true")
+- DM9 the review record holds the sentence review answer (fails on "the record names the Google Task id: expected false to be true")
+- RL3 the list holds no approved sentence (fails on "lilys-toy-box approved translated sentences: expected 0 to be greater than 0")
+- RL7 the real packs list no entry and every translated sentence reads approved (fails on "the real packs entries count: expected 39 to be +0")
+- All 6 rows are expected to pass after Green approves the sentences in the four demo packs, regenerates the demo index, and records Daniel's answer in docs/thai-review-record.md.
+design_notes:
+- The gate answer is Daniel's: PM fact of 2026-12-17 16:06 ICT says Daniel answered "Ok" on Google Task Z28zcy1Xa3czS1QtaFhUZw, reply subtask S3V6c2NRd1VMLVliUWU1aw; all 39 sentences are approved as they stand with no correction. The plan task line now carries the Task id without the deferred marker and reads [~].
+- Retargeted rows and why: DM2 counted approved entries across paragraphs, vocabulary, and sentences against the record Glosses cell (15 per pack). After approval the sentence approvals would raise that count above the record, so DM2 now counts paragraphs and vocabulary only; DM3 and DM9 check the sentences. DM3 changed from unreviewed to approved. DM4 and DM5 changed from false to true; DM5's clone control now resets translated sentences to unreviewed and expects false, so the true result must come from the sentence approvals. DM9 is new: the record names the Task id, the subtask id, the date 2026-12-17, and "<sentence count> sentences approved, no correction", with the count read from the packs.
+- Retargeted rows and why: docs/thai-sentence-review-list.md stays unchanged as the record of the list Daniel approved. The script now lists 0 entries on the real packs, so RL1, RL2, RL4, and RL5 run the script on a temporary copy of the real demo packs with every translated sentence review reset to unreviewed by JSON edit (no Thai literal) and compare that output with the committed list. RL3 keeps its synthetic filter rows and adds a real-pack control: the real packs must hold approved sentences and the real list must omit them. RL7 is new: it runs the script on the real packs and asserts entries 0, every translated sentence reads review approved, and the committed list row count equals the translated sentence count.
+- The hash helper tests/apk3d/thai-hash.ts did not change. projectionHash drops origin, review, source.review, and translationsGenerated, so a metadata-only approval keeps the projection hash; thaiHash covers Thai text only. DM6 therefore stays a guard.
+- parseList now requires a header and a separator (two table lines), not at least one row, so the real-pack zero-row output parses.
+- The tests add no temporary files in the repository; every temporary copy lives under the OS temp folder and is removed in afterAll.
+anti_patterns_used: A3 (the failure counts and entries count are labeled integers; the sentence count is read from the packs); A4 (every list check asserts a non-empty list first; RL3 checks the approved real sentences as a control before the absence; RL7 checks translated sentences above 0; DM9 checks the sentence count above 0); A5 (this log and the plan quote the command, the exit code, and the labeled counts); A6 (the registry text is not changed; the four demo rows now legitimately read reviewed true after Green); A7 (no bare English word in a filter); A9 (no new test line names a measure/ path); A11 (the plan Red evidence names the rows that the tests change).
+plan_updates: G5 task 4 set to [~] with the gate fact and the Task id kept; Files and Green updated; Red evidence added; Result stays pending for Green.
+known_failures: tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216) and the TD-35 type errors (53 lines, 15 files) are outside this track.
+facts_changed: Daniel approved the 39 demo sentence translations on 2026-12-17 (Google Task Z28zcy1Xa3czS1QtaFhUZw, reply subtask S3V6c2NRd1VMLVliUWU1aw, no correction); the four demo story rows become reviewed after Green. No Thai text changed.
+handoff:
+- Next role: Green (use a non-deepseek family). Change only the four demo story.json files, demo/public/stories/index.json, and docs/thai-review-record.md. Do not change tests/host/demo-stories.test.ts, tests/apk3d/thai-sentence-review-list.test.ts, tests/apk3d/thai-hash.ts, docs/thai-sentence-review-list.md, or any Thai text.
+- Green contract: set review "approved" on every translated sentence of the four demo packs; keep origin "model"; leave untranslated sentences without a marker. Keep source.translationsGenerated true and keep source.review as it is (approved true, reviewer Daniel, date 2026-12-16, recordPath docs/thai-review-record.md). Regenerate demo/public/stories/index.json so each of the four rows agrees with toStoryIndexEntry(pack) and reads reviewed true. Append to docs/thai-review-record.md a sentence review record that names Task Z28zcy1Xa3czS1QtaFhUZw, subtask S3V6c2NRd1VMLVliUWU1aw, the date 2026-12-17, and the phrase "39 sentences approved, no correction". Change no Thai text; docs/thai-sentence-review-list.md stays unchanged.
+- GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/demo-stories.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/apk3d/contracts.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1". Expect exit 0. The row counts are read from the run output; do not pin them in the plan.
+- The Red test files must stay unchanged between commit b4452dfbe8f27473d18085cde89d31922463b805 and the Green commit. When Green needs a test change, Red makes it in a separate commit with a reason in the plan.
+- The task stays [~]. The orchestrator updates the board. G4 and G6 are separate rounds.
+- No question for the orchestrator. Defaults applied: docs/thai-sentence-review-list.md stays unchanged as Daniel's record; RL1, RL2, RL4, RL5 run on the reset copy; RL7 checks the real packs; the type check baseline comparison uses strategy-tsc-baseline-078f60c.txt.
+END_MEASURE_AGENT_RESULT
