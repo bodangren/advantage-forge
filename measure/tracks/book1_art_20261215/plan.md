@@ -519,7 +519,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 4: Hand-off and spend report
 
-- [ ] Task 12: The hand-off and the spend report.
+- [~] Task 12: The hand-off and the spend report.
   - Lesson 1 hand-off is delivered per book; the final report waits for Tasks 7 to 11.
   - Each book folder in `~/Desktop/handoff/book1-redesign/art/<book>/` holds `manifest.tsv` and
     `check-table.md`.
@@ -529,6 +529,29 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
   - Record: the folder paths, the file counts, the spend per book and the total in USD against
     the USD 40 cap, and the report to the PM. The spend ledger is the sum of the `costs.tsv` files
     under `out/book1-art/<book>/`.
+  - Interim result (2026-12-18):
+    Report: `~/Desktop/handoff/book1-redesign/art/handoff-report-lesson1.md`
+
+    All 35 pictures passed the SHA-256 and byte checks. Each manifest has the five required columns and one row per picture.
+    Each check table lists every picture. All 35 independent vision checks show PASS.
+    The tables group visual rules under one verdict. They do not show separate results for each style and prompt rule.
+
+    | Folder | Pictures | SHA-256 | Book ledger (USD) | Lesson 1 cap (USD) |
+    | --- | ---: | --- | ---: | ---: |
+    | `~/Desktop/handoff/book1-redesign/art/math-p3/` | 3 | PASS | 0.06 | 0.50 |
+    | `~/Desktop/handoff/book1-redesign/art/science-p3/` | 6 | PASS | 0.10 | 3.00 |
+    | `~/Desktop/handoff/book1-redesign/art/zhongwen-b1/` | 17 | PASS | 0.32 | 1.00 |
+    | `~/Desktop/handoff/book1-redesign/art/math-p4/` | 3 | PASS | 0.04 | 0.50 |
+    | `~/Desktop/handoff/book1-redesign/art/science-p4/` | 6 | PASS | 0.12 | 3.00 |
+
+    The five book ledgers total USD 0.64. Each book stayed within its cap.
+    The Science model comparison cost USD 0.455650 of USD 1.00 (`out/book1-art/tools/candidates/costs.tsv`).
+    Science P3 used USD 0.01 of that amount for photo 1. This brings Task 3 to USD 0.11 without a second charge.
+    None of the six ledgers includes the Task 13 vision checks (USD 1.14) or remakes (USD 0.07).
+    The five books and Task 13 total USD 1.85. With the model comparison, the total is USD 2.305650 of USD 40.00.
+    The remaining budget is USD 37.694350.
+
+    Tasks 7 to 11 wait for the art-requests TSV files from Workbooks. The folder `~/Desktop/handoff/book1-redesign/art-requests/` does not exist.
 
 ## Phase 5: Independent vision check
 
