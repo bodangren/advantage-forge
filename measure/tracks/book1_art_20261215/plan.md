@@ -519,16 +519,7 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 ## Phase 4: Hand-off and spend report
 
-- [~] Task 12: The hand-off and the spend report.
-  - Lesson 1 hand-off is delivered per book; the final report waits for Tasks 7 to 11.
-  - Each book folder in `~/Desktop/handoff/book1-redesign/art/<book>/` holds `manifest.tsv` and
-    `check-table.md`.
-  - Done-when: `manifest.tsv` holds one row per file with the columns file, bytes, pixels, sha256,
-    prompt_id. `check-table.md` lists each file against each rule of this card. Every sha256
-    equals the file on disk. The spend per book and the total are reported.
-  - Record: the folder paths, the file counts, the spend per book and the total in USD against
-    the USD 40 cap, and the report to the PM. The spend ledger is the sum of the `costs.tsv` files
-    under `out/book1-art/<book>/`.
+- [x] Task 12a: The Lesson 1 hand-off and the interim spend report. (f70242b9)
   - Interim result (2026-12-18):
     Report: `~/Desktop/handoff/book1-redesign/art/handoff-report-lesson1.md`
 
@@ -553,6 +544,17 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
     Tasks 7 to 11 wait for the art-requests TSV files from Workbooks. The folder `~/Desktop/handoff/book1-redesign/art-requests/` does not exist.
 
+- [b] Task 12b: The final hand-off and the spend report for Lessons 2 to 14. — deferred:workbooks (Tasks 7 to 11 wait for the art-request TSV files from Workbooks after its acceptance; the five Lesson 1 manifests are outputs, not requests)
+  - The final report waits for Tasks 7 to 11.
+  - Each book folder in `~/Desktop/handoff/book1-redesign/art/<book>/` holds `manifest.tsv` and
+    `check-table.md`.
+  - Done-when: `manifest.tsv` holds one row per file with the columns file, bytes, pixels, sha256,
+    prompt_id. `check-table.md` lists each file against each rule of this card. Every sha256
+    equals the file on disk. The spend per book and the total are reported.
+  - Record: the folder paths, the file counts, the spend per book and the total in USD against
+    the USD 40 cap, and the report to the PM. The spend ledger is the sum of the `costs.tsv` files
+    under `out/book1-art/<book>/`.
+
 ## Phase 5: Independent vision check
 
 - [x] Task 13: Independent vision check of the Lesson 1 art of the five books. Owner: orchestrator. Method: a vision session on the picked route reads the files of each book folder in ~/Desktop/handoff/book1-redesign/art/<book>/ (contact sheets of at most 6) against the card rules, writes out/book1-art/<book>/look-1.json, and the check-table.md column 'independent vision check' is filled and rebuilt. Done-when: every file has a verdict and every fail is remade within the caps. (ccfb2437)
@@ -562,7 +564,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
 - (a) The art-requests TSV files do not exist yet. They come from Workbooks under
   `~/Desktop/handoff/book1-redesign/art-requests/`. Each Lessons 2 to 14 task starts when its TSV
-  files exist.
+  files exist. The PM confirmed on 2026-12-18 that Workbooks supplies the TSVs after its
+  acceptance.
 - (b) Look checks wait for a vision route from `ra-quota pick vision-review`. No step that must
   look at a picture runs on DeepSeek.
 - (c) Muse and the other image models are metered OpenRouter calls. Daniel approved USD 40 for all
