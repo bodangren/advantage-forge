@@ -5,7 +5,6 @@ route: opencode/iceman-free
 phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
 role_base_sha: 22ad1218db693cf4c08dc2ad6a10f654909cec1f
 baseline_sha: a226f0f3817184167b5595a51b9be54a8bd89950
-red_kind: failing_first
 prior_runs: 11962 (claude-agent/sonnet#high, partial, wrote provisional record), 12004 (opencode/iceman-free, stalled no output), 12016 (openrouter/recursive/flint-v1.1:free, hit OpenRouter free daily limit after gates)
 
 Progress:
@@ -37,7 +36,6 @@ baseline_sha: a226f0f3817184167b5595a51b9be54a8bd89950
 phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
 role_base_sha: 22ad1218db693cf4c08dc2ad6a10f654909cec1f
 head_sha: 22ad1218db693cf4c08dc2ad6a10f654909cec1f
-red_kind: failing_first
 commits: pending (test files + plan/run record)
 tests: "BR-WARN exit 1; Tests 3 failed | 12 passed (15) failing rows WR2,WR3a,WR3b (runs 11962,12016). UNIT 9 passed. BR-READ 17 passed. BR-LB3 9 passed. BR-LB2 flaky: 2x exit 124 timeout + 1x exit 1 (5 failed | 5 passed, LB4/LB5/CAP/CP1/CP2 timeout in wrongUntilLookBack). NEIGHBORS 128 passed | 1 skipped. TSC exit 2 (53 errors, 15 files, baseline). Full suite started but not completed."
 files: tests/host/thai-shots.ts, tests/host/thai-shots.test.ts, tests/host/thai-read.browser.test.ts, tests/host/thai-warning.browser.test.ts, tests/host/thai-lookback-3d.browser.test.ts, tests/host/thai-lookback-2d.browser.test.ts, tests/host/thai-lookback-2d-scroll.browser.test.ts, measure/tracks/game_thai_localization_20260928/plan.md, measure/runs/game_thai_localization_20260928/red-p4-a226f0f.json, measure/runs/game_thai_localization_20260928/red-p4-a226f0f.log

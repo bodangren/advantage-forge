@@ -11,7 +11,6 @@
   "baseline_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
   "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
   "role_base_sha": "22ad1218db693cf4c08dc2ad6a10f654909cec1f",
-  "red_kind": "failing_first",
   "prior_runs": "11962 claude-agent/sonnet#high partial; 12004 opencode/iceman-free stalled; 12016 openrouter/recursive/flint-v1.1:free rate-limited",
   "unit": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 9 passed (9) (run 12016)",
   "br_read": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-read.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 17 passed (17) (run 12016)",
