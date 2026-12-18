@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12172,
+  "route": "opencode-go/deepseek-v4.1-flash",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "baseline_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+  "audited_head_sha": "cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+  "head_at_end": "03fe43f8 (master advanced by another session's docs commit while the campaign ran; this run touched only four files by explicit path)",
+  "status": "pass",
+  "summary": "No blocking finding. I ran 68 distinct mutations (69 runs) on a detached scratch worktree of cafc6a9f. MU49 to MU71: 21 killed at their named rows; MU62 and MU63 survive as equivalent (z-index values that still paint above, proved by LB1/LB3 failing on XZ1-XZ3). Extras covered the warning visibility rule, the font probe controls, the route, WR7, the seed pin, the vision record checker, and the screenshot freshness rule. 15 survivors were real coverage gaps in captureProblems, manifestProblems, checkRealRecords, and the seed pin; new rows ADV-P4-1 to ADV-P4-14 (unit, with ADV-P4-14 it.fails) and ADV-P4-B1 (browser) kill them. Two equivalent mutants remain (XU7, XU14). Findings are non-blocking: U4b hardcodes the main checkout path, checkRealRecords accepts a record without audited_head/built_by_commit, and the Phase 4 unit file left eight capture/manifest checks and seven real-record checks untested. Unit gate exits 0 (13 passed | 1 expected fail, 14); browser adversarial file exits 0 (1 passed); tsc unchanged (53 errors, 15 files, no new file named); no Thai character in any new file.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Minor] adversarial-testing: The Phase 4 unit row U4b hardcodes the main checkout path and a scratch temp parent, so it fails in every worktree or copy. Evidence: tests/host/thai-shots.test.ts:207-208 uses '/home/daniebo/Desktop/advantage-forge' and mkdtempSync(join('/home/daniebo/.cache/opencode-scratch', ...)); in the detached scratch worktree at cafc6a9f the unit file exits 1 with 9 passed and U4b failed ENOENT '/home/daniebo/.cache/.cache/opencode-scratch/thai-p4-unit-.../manifest-read.json'. On the main tree it passes (10 passed). Row: none: the existing U4b row is the failing proof; the fix belongs in the Red-owned tests/host/thai-shots.test.ts (use ROOT and os.tmpdir()).",
+    "F2 [Minor] adversarial-testing: checkRealRecords accepts a vision record missing audited_head and built_by_commit. Evidence: tests/host/thai-shots.ts:607-617: audited_head is not validated; an empty value (missing field) falls back to 'HEAD' in pathsChanged(head_sha, 'HEAD'), which returns false when the manifest head equals HEAD. Probe node --import tsx with a record minus audited_head or minus built_by_commit returned ok: true, p4v_keys_true: 22. Source: checkVisionRecord has no field-presence check for either key. Row: tests/host/thai-adversarial.test.ts row ADV-P4-14 [it.fails] pins it (a record missing audited_head or built_by_commit must be rejected).",
+    "F3 [Minor] adversarial-testing: The Phase 4 unit file does not test captureProblems or manifestProblems; eight of their checks survived mutations. Evidence: tests/host/thai-shots.test.ts imports neither function; mutations XU18-XU25 (CP1 stale-file, duplicate-hash, size, missing-record; CP2 head, dirty, item set, sha256 cross-check) survived all existing rows while browser CP1/CP2 only see healthy captures. CP1 still killed MU66 (stale PNG) in the browser. Row: tests/host/thai-adversarial.test.ts rows ADV-P4-1 to ADV-P4-8 kill XU18-XU25.",
+    "F4 [Minor] adversarial-testing: PC7 wiring in checkRealRecords and two record-checker guards survived the Phase 4 unit rows. Evidence: tests/host/thai-shots.test.ts imports checkVisionRecord and checkFreshness only. Mutations XU26 (Thai char in log/record), XU27 (fresh.ok dropped), XU28 (round-2 fail accepted), XU29 (wrong gate id), XU30 (empty judge_family), XU31 (changed freshness-path head) and XU32 (dirty manifest) each left all ten existing unit rows unchanged in the scratch worktree (only the pre-existing U4b worktree failure). Row: tests/host/thai-adversarial.test.ts rows ADV-P4-9 to ADV-P4-13 kill XU26-XU32.",
+    "F5 [Minor] adversarial-testing: No row asserts that the 2D look-back seed pin is in effect. Evidence: Mutation XS3 (seedInitScript pins a two-entry Uint32Array instead of the single randomSeed draw) survived the existing 2D LB1 row (exit 0, 1 passed with a random seed). Probe XS1 (seed 4, full 2D file) passed LB1, LB2, LB3, LB6 and CP3; CAP failed once on the look-tap path (TD-87 family) and passed alone on rerun. Known production defect TD-87 is not filed. Row: tests/host/thai-adversarial.browser.test.ts row ADV-P4-B1 asserts the single-entry pin returns the seed for two different seed options and a two-entry draw is not pinned; it kills XS3.",
+    "F6 [Nit] adversarial-testing: Strategy mutations MU62 and MU63 are equivalent and cannot fail LB1 or LB3; the rows do kill real stacking defects. Evidence: MU62 (.reader.over-game z-index 0) passed LB1 and MU63 (.gloss z-index 1) passed LB3. The reader follows the stage canvas in DOM order, so a positioned z-index 0 box still paints above it; the gloss is appended to document.body outside the app stacking context, so z-index 1 stays above. Stronger mutations XZ1 (reader z-index -1), XZ2 (canvas.stage z-index 30) failed LB1 and XZ3 (gloss z-index -1) failed LB3. Row: none: equivalent mutants with no visible behavior difference to assert.",
+    "F7 [Nit] adversarial-testing: Mutations XU7 and XU14 survive because the record checker has redundant guards. Evidence: XU7 removes the missing-key loop; a missing key still fails the pass-with-false-key rule (U4 still green). XU14 removes the trim of the empty-evidence check; a whitespace evidence still fails the image-id rule (U4 still green). Row: none: equivalent mutants, no wrong record is accepted."
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "Minor",
+      "title": "The Phase 4 unit row U4b hardcodes the main checkout path and a scratch temp parent, so it fails in every worktree or copy",
+      "evidence": "tests/host/thai-shots.test.ts:207-208 uses '/home/daniebo/Desktop/advantage-forge' and mkdtempSync(join('/home/daniebo/.cache/opencode-scratch', ...)); in the detached scratch worktree at cafc6a9f the unit file exits 1 with 9 passed and U4b failed ENOENT '/home/daniebo/.cache/.cache/opencode-scratch/thai-p4-unit-.../manifest-read.json'. On the main tree it passes (10 passed).",
+      "row_added": "none: the existing U4b row is the failing proof; the fix belongs in the Red-owned tests/host/thai-shots.test.ts (use ROOT and os.tmpdir())."
+    },
+    {
+      "id": "F2",
+      "severity": "Minor",
+      "title": "checkRealRecords accepts a vision record missing audited_head and built_by_commit",
+      "evidence": "tests/host/thai-shots.ts:607-617: audited_head is not validated; an empty value (missing field) falls back to 'HEAD' in pathsChanged(head_sha, 'HEAD'), which returns false when the manifest head equals HEAD. Probe node --import tsx with a record minus audited_head or minus built_by_commit returned ok: true, p4v_keys_true: 22. Source: checkVisionRecord has no field-presence check for either key.",
+      "row_added": "tests/host/thai-adversarial.test.ts row ADV-P4-14 [it.fails] pins it (a record missing audited_head or built_by_commit must be rejected)."
+    },
+    {
+      "id": "F3",
+      "severity": "Minor",
+      "title": "The Phase 4 unit file does not test captureProblems or manifestProblems; eight of their checks survived mutations",
+      "evidence": "tests/host/thai-shots.test.ts imports neither function; mutations XU18-XU25 (CP1 stale-file, duplicate-hash, size, missing-record; CP2 head, dirty, item set, sha256 cross-check) survived all existing rows while browser CP1/CP2 only see healthy captures. CP1 still killed MU66 (stale PNG) in the browser.",
+      "row_added": "tests/host/thai-adversarial.test.ts rows ADV-P4-1 to ADV-P4-8 kill XU18-XU25."
+    },
+    {
+      "id": "F4",
+      "severity": "Minor",
+      "title": "PC7 wiring in checkRealRecords and two record-checker guards survived the Phase 4 unit rows",
+      "evidence": "tests/host/thai-shots.test.ts imports checkVisionRecord and checkFreshness only. Mutations XU26 (Thai char in log/record), XU27 (fresh.ok dropped), XU28 (round-2 fail accepted), XU29 (wrong gate id), XU30 (empty judge_family), XU31 (changed freshness-path head) and XU32 (dirty manifest) each left all ten existing unit rows unchanged in the scratch worktree (only the pre-existing U4b worktree failure).",
+      "row_added": "tests/host/thai-adversarial.test.ts rows ADV-P4-9 to ADV-P4-13 kill XU26-XU32."
+    },
+    {
+      "id": "F5",
+      "severity": "Minor",
+      "title": "No row asserts that the 2D look-back seed pin is in effect",
+      "evidence": "Mutation XS3 (seedInitScript pins a two-entry Uint32Array instead of the single randomSeed draw) survived the existing 2D LB1 row (exit 0, 1 passed with a random seed). Probe XS1 (seed 4, full 2D file) passed LB1, LB2, LB3, LB6 and CP3; CAP failed once on the look-tap path (TD-87 family) and passed alone on rerun. Known production defect TD-87 is not filed.",
+      "row_added": "tests/host/thai-adversarial.browser.test.ts row ADV-P4-B1 asserts the single-entry pin returns the seed for two different seed options and a two-entry draw is not pinned; it kills XS3."
+    },
+    {
+      "id": "F6",
+      "severity": "Nit",
+      "title": "Strategy mutations MU62 and MU63 are equivalent and cannot fail LB1 or LB3; the rows do kill real stacking defects",
+      "evidence": "MU62 (.reader.over-game z-index 0) passed LB1 and MU63 (.gloss z-index 1) passed LB3. The reader follows the stage canvas in DOM order, so a positioned z-index 0 box still paints above it; the gloss is appended to document.body outside the app stacking context, so z-index 1 stays above. Stronger mutations XZ1 (reader z-index -1), XZ2 (canvas.stage z-index 30) failed LB1 and XZ3 (gloss z-index -1) failed LB3.",
+      "row_added": "none: equivalent mutants with no visible behavior difference to assert."
+    },
+    {
+      "id": "F7",
+      "severity": "Nit",
+      "title": "Mutations XU7 and XU14 survive because the record checker has redundant guards",
+      "evidence": "XU7 removes the missing-key loop; a missing key still fails the pass-with-false-key rule (U4 still green). XU14 removes the trim of the empty-evidence check; a whitespace evidence still fails the image-id rule (U4 still green).",
+      "row_added": "none: equivalent mutants, no wrong record is accepted."
+    }
+  ],
+  "mutation_results": [
+    "MU49 remove reader .unreviewed rule => WR2 failed (kill)",
+    "MU50 reader warning display none => WR2, WR6 failed (kill)",
+    "MU51 reader warning colour equals background => WR2 failed (kill)",
+    "MU52 reader warning font-size 8px => WR2 failed (kill)",
+    "MU53 selector warning font-size 8px => WR3a failed (kill)",
+    "MU54 selector warning display none => WR1 failed (kill)",
+    "MU55 .para .th display block => RF2 failed (kill)",
+    "MU56 .para .th overflow hidden height 1.2em => RF9 failed (kill)",
+    "MU57 .para .th line-height 1 => RF8 failed (kill)",
+    "MU58 .para .th font-family sans-serif => RF6 failed (kill)",
+    "MU59 .para .th white-space nowrap => RF5 failed (kill)",
+    "MU60 .para .th word-break break-all => RF7 failed (kill; Chromium breaks the cluster here)",
+    "MU61 .gloss .thm overflow hidden height 1em => RF9 failed (kill)",
+    "MU62 .reader.over-game z-index 0 => SURVIVOR (equivalent: positioned z-index 0 still paints above the stage canvas in DOM order)",
+    "MU63 .gloss z-index 1 => SURVIVOR (equivalent: gloss is appended to body outside the app stacking context and stays above)",
+    "MU64 helper analyzeLineBreaks returns zeros => U2 failed (kill)",
+    "MU65 helper contrastRatio returns 21 => U3 failed (kill)",
+    "MU66 helper capture writer reuses an older PNG (no wipe, no overwrite of existing file) => CP1 failed (kill)",
+    "MU67 helper rewritePack changes one Thai string => WR5 failed (kill)",
+    "MU68 record checker ignores family clash => U4 failed (kill)",
+    "MU69 record checker accepts pass with a false key => U4 failed (kill)",
+    "MU70 freshness checker skips mtime compare => U5 failed (kill)",
+    "MU71 WR4 rewrites the index row for the pack case => WR4 (true, not approved) failed (kill)",
+    "XW1 reader warning opacity 0.85 => WR2 failed (kill)",
+    "XW2 reader warning visibility hidden => WR2 failed (kill)",
+    "XW3 selector warning font-size 10px => WR3a failed (kill)",
+    "XZ1 .reader.over-game z-index -1 => LB1 failed (kill)",
+    "XZ2 .app canvas.stage z-index 30 above the reader => LB1 failed (kill)",
+    "XZ3 .gloss z-index -1 => LB3 failed (kill)",
+    "XF1 fontReport treats every used font as Mitr => HX3 failed (kill)",
+    "XF2 fontReport isFace exact familyName only (no CDP prefix) => HX3 failed (kill)",
+    "XF3 fontProbeControl Mitr positive control reads the Fredoka node => HX3 failed (kill)",
+    "XH2 route aborted non-local requests not recorded => HX2 failed (kill)",
+    "XW7 reader renders an approved check mark outside the catalog text => WR7 failed (kill)",
+    "XS1 seed pin changed 2 -> 4, full 2D look-back file => LB1, LB2, LB3, LB6, CP3 passed; CAP failed once with a look-tap error, CAP alone passed on rerun; only the TD-87 card/tap path appears (known defect, not filed)",
+    "XS3 seed init pins a two-entry Uint32Array instead of the single randomSeed draw => survived existing 2D LB1 (random seed; exit 0, 1 passed); killed by new row ADV-P4-B1",
+    "XU1 record checker skips Thai-character check => U4 failed (kill)",
+    "XU2 record checker skips evidence image-id check => U4 failed (kill)",
+    "XU3 record checker accepts round 4 => U4 failed (kill)",
+    "XU4 freshness checker skips dirty-tree check => U5 failed (kill)",
+    "XU5 freshness checker skips head-mismatch check => U5 failed (kill)",
+    "XU6 freshness checker skips hash-changed check => U5 failed (kill)",
+    "XU7 record checker skips missing-key loop => SURVIVOR (equivalent: pass-with-false-key still rejects the missing key)",
+    "XU8 record checker skips extra-key check => U4 failed (kill)",
+    "XU9 record checker skips fail-with-all-true check => U4 failed (kill)",
+    "XU10 record checker skips repeated-round check => U4 failed (kill)",
+    "XU11 record checker skips images_read count check => U4 failed (kill)",
+    "XU12 record checker accepts a missing input => U4 failed (kill)",
+    "XU13 record checker accepts judge_family minimax => U4 failed (kill)",
+    "XU14 record checker accepts a non-empty whitespace evidence text (trim removed) => SURVIVOR (equivalent: missing image id still rejects)",
+    "XU15 argmax picks the last index on a tie => U1 failed (kill)",
+    "XU16 readPngSize accepts a zero size => U7 failed (kill)",
+    "XU17 filesWithThai returns no file => U7 failed (kill)",
+    "XU18 captureProblems skips older-than-start check => survived existing rows; killed by new ADV-P4-1",
+    "XU19 captureProblems skips duplicate-hash check => survived existing rows; killed by new ADV-P4-2",
+    "XU20 captureProblems skips size check => survived existing rows; killed by new ADV-P4-3",
+    "XU21 captureProblems skips missing-record problem => survived existing rows; killed by new ADV-P4-4",
+    "XU22 manifestProblems skips head mismatch => survived existing rows; killed by new ADV-P4-5",
+    "XU23 manifestProblems skips dirty mismatch => survived existing rows; killed by new ADV-P4-6",
+    "XU24 manifestProblems skips item set check => survived existing rows; killed by new ADV-P4-7",
+    "XU25 manifestProblems skips sha256 cross-check => survived existing rows; killed by new ADV-P4-8",
+    "XU26 checkRealRecords ignores Thai characters in record and log => survived existing rows; killed by new ADV-P4-9",
+    "XU27 checkRealRecords ignores fresh.ok => survived existing rows; killed by new ADV-P4-10 and ADV-P4-12",
+    "XU28 checkRealRecords accepts a round-2 fail record => survived existing rows; killed by new ADV-P4-11",
+    "XU29 record checker accepts another gate id => survived existing rows; killed by new ADV-P4-13",
+    "XU30 record checker accepts an empty judge_family => survived existing rows; killed by new ADV-P4-13",
+    "XU31 checkRealRecords never reports a changed freshness path => survived existing rows; killed by new ADV-P4-12",
+    "XU32 checkRealRecords ignores the manifest dirty flag => survived existing rows; killed by new ADV-P4-12"
+  ],
+  "evidence": [
+    "git rev-parse HEAD at start => cafc6a9fc50e74d37542d7a89389e89f70cc813c (audited head). Master later advanced to 03fe43f8 by another session's docs commit; git status showed only this run's four files changed by this role.",
+    "git worktree add --detach /home/daniebo/.cache/opencode-scratch/thai-adv-12172 HEAD => exit 0; every mutation was applied in that worktree and restored; git worktree remove /home/daniebo/.cache/opencode-scratch/thai-adv-12172 (no force) => exit 0; fresh worktree's test copies and out/ removed before removal.",
+    "unit baseline in the scratch worktree: HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1' => exit 1; Test Files 1 failed (1); Tests 1 failed | 9 passed (10); the one failure is U4b (F1 path portability).",
+    "unit new-file gate on the main tree: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-adversarial.test.ts --maxWorkers=1' => exit 0; Test Files 1 passed (1); Tests 13 passed | 1 expected fail (14); Duration 436ms.",
+    "browser new-file gate on the main tree: HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-adversarial.browser.test.ts --maxWorkers=1' => exit 0; Test Files 1 passed (1); Tests 1 passed (1); Duration 4.33s.",
+    "existing Phase 4 unit file on the main tree: same heavy-runner run with tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts => exit 0; Test Files 2 passed (2); Tests 23 passed | 1 expected fail (24).",
+    "existing warning browser file on the main tree: HEAVY_MIN_AVAIL_MB=1500 bash .../heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1' => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.56s (matches the plan Green count).",
+    "new rows verified against survivors in the scratch worktree: XU18->ADV-P4-1, XU19->ADV-P4-2, XU20->ADV-P4-3, XU21->ADV-P4-4, XU22->ADV-P4-5, XU23->ADV-P4-6, XU24->ADV-P4-7, XU25->ADV-P4-8, XU26->ADV-P4-9, XU27->ADV-P4-10/ADV-P4-12, XU28->ADV-P4-11, XU29/XU30->ADV-P4-13, XU31/XU32->ADV-P4-12; each run exited 1 with that row's labeled test failed. XU7 and XU14 stayed green (equivalent). XS3 exited 1 on ADV-P4-B1; XS3b exited 0 on existing 2D LB1.",
+    "record probe (node --import tsx) in the worktree: good record => ok true; missing audited_head => ok true; missing built_by_commit => ok true; audited_head '0'*40 => ok false with the changed-head problem; dirty manifest => ok false; stale manifest head => ok false."
+  ],
+  "commands": [
+    "git rev-parse HEAD => cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+    "git worktree add --detach /home/daniebo/.cache/opencode-scratch/thai-adv-12172 HEAD => exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1' (scratch worktree baseline) => exit 1; 1 failed (U4b path portability), 9 passed",
+    "python3 adv-p4-12172-driver.py <worktree> spec-unit1/2, css1/2a/2b, browser2/3, seed1, newkills, xs3b (heavy runner per mutation) => 69 runs; 63 killed, 4 equivalent survivors (MU62, MU63, XU7, XU14); 1 probe (XS1); see mutation_results",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-adversarial.test.ts --maxWorkers=1' => exit 0; Test Files 1 passed (1); Tests 13 passed | 1 expected fail (14)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-adversarial.browser.test.ts --maxWorkers=1' => exit 0; 1 passed (1)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts --maxWorkers=1' => exit 0; Test Files 2 passed (2); Tests 23 passed | 1 expected fail (24)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1' => exit 0; 15 passed (15)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c 'timeout -k 30 300 node node_modules/typescript/bin/tsc --noEmit' => exit 2; error TS lines 53; files with errors 15; no error names thai-adversarial or thai-shots",
+    "LC_ALL=C.UTF-8 grep -rnP '[\\x{0E00}-\\x{0E7F}]' tests/host/thai-adversarial.test.ts tests/host/thai-adversarial.browser.test.ts => no output (no Thai character); grep -n 'measure/\\|/home/' on both => no output",
+    "git worktree remove /home/daniebo/.cache/opencode-scratch/thai-adv-12172 => exit 0; git worktree list no longer lists it"
+  ],
+  "changed_files": [
+    "tests/host/thai-adversarial.test.ts",
+    "tests/host/thai-adversarial.browser.test.ts",
+    "measure/runs/game_thai_localization_20260928/adversarial-cafc6a9.json",
+    "measure/runs/game_thai_localization_20260928/adversarial-cafc6a9.log"
+  ],
+  "mutation_summary": {
+    "total_distinct": 68,
+    "runs": 69,
+    "strategy_table_MU49_to_MU71": {
+      "total": 23,
+      "killed": 21,
+      "survived_equivalent": [
+        "MU62",
+        "MU63"
+      ]
+    },
+    "extra_distinct": 45,
+    "extra_killed": 42,
+    "extra_equivalent_survivors": [
+      "XU7",
+      "XU14"
+    ],
+    "probe_not_a_row": [
+      "XS1"
+    ],
+    "real_coverage_gaps_closed_by_new_rows": 15,
+    "new_rows": [
+      "ADV-P4-1",
+      "ADV-P4-2",
+      "ADV-P4-3",
+      "ADV-P4-4",
+      "ADV-P4-5",
+      "ADV-P4-6",
+      "ADV-P4-7",
+      "ADV-P4-8",
+      "ADV-P4-9",
+      "ADV-P4-10",
+      "ADV-P4-11",
+      "ADV-P4-12",
+      "ADV-P4-13",
+      "ADV-P4-14 (it.fails pin)",
+      "ADV-P4-B1 (browser)"
+    ]
+  },
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All 21 named MU rows and real defect mutations XZ1-XZ3, XF1-XF3, XH2, XW1-XW3, XW7 fail on their rows; helper gaps F2 (missing audited_head/built_by_commit accepted) and equivalent mutants remain."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Phase 4 rows kill real CSS/font/route defects, but 15 checks in captureProblems, manifestProblems, checkRealRecords and the seed pin survived until ADV-P4-1..14 and ADV-P4-B1 were added (runs in scratch worktree)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git status shows only tests/host/thai-adversarial.test.ts, tests/host/thai-adversarial.browser.test.ts and the two run files; no production, existing test, Thai text, or Riven file changed; scratch worktree removed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "69 mutation runs recorded with exit code and failing row in mutation_results; gate commands, tsc and Thai grep results are quoted with counts in evidence/commands."
+    }
+  ]
+}

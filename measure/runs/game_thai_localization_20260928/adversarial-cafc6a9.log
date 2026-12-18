@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+run_id: 12172
+role: measure-adversarial-testing
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+route: opencode-go/deepseek-v4.1-flash
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+baseline_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: cafc6a9fc50e74d37542d7a89389e89f70cc813c
+audited_head_sha: cafc6a9fc50e74d37542d7a89389e89f70cc813c
+summary: No blocking finding. I ran 68 distinct mutations (69 runs) on a detached scratch worktree of cafc6a9f and recorded the failing row or the survivor of each. MU49 to MU71: 21 killed at their named rows, MU62 and MU63 survive as equivalent (stronger stacking defects XZ1 to XZ3 fail LB1/LB3). Extras covered the warning visibility rule, the font probe controls, the route, WR7, the seed pin, the vision record checker, and the screenshot freshness rule. 15 real coverage gaps survived the existing rows (captureProblems, manifestProblems, checkRealRecords, the seed pin); the new rows ADV-P4-1 to ADV-P4-14 (unit, ADV-P4-14 is an it.fails pin) and ADV-P4-B1 (browser) kill them. XU7 and XU14 stay as equivalent survivors. Seven non-blocking findings (F1 to F7). Production code, existing tests, Thai text, and Riven files are unchanged. The scratch worktree was removed with git worktree remove (no force).
+commits: one commit by explicit path with the message 'test(thai): add the Phase 4 adversarial rows (track_id: game_thai_localization_20260928)' adds tests/host/thai-adversarial.test.ts, tests/host/thai-adversarial.browser.test.ts, measure/runs/game_thai_localization_20260928/adversarial-cafc6a9.json, and measure/runs/game_thai_localization_20260928/adversarial-cafc6a9.log.
+tests_run: unit gate tests/host/thai-adversarial.test.ts => exit 0; Test Files 1 passed (1); Tests 13 passed | 1 expected fail (14); Duration 436ms. Browser adversarial file => exit 0; 1 passed (1); 4.33s. Existing unit file with the new one => exit 0; Test Files 2 passed (2); Tests 23 passed | 1 expected fail (24). Existing warning browser file => exit 0; 15 passed (15); 32.56s. tsc => exit 2; 53 error TS lines; 15 files with errors; no error names the new files. Thai grep on both new files => no output.
+files: tests/host/thai-adversarial.test.ts, tests/host/thai-adversarial.browser.test.ts, measure/runs/game_thai_localization_20260928/adversarial-cafc6a9.json, measure/runs/game_thai_localization_20260928/adversarial-cafc6a9.log
+plan_updates: none (I did not edit plan.md; the non-blocking findings are in the JSON and below)
+findings: F1 [Minor] tests/host/thai-shots.test.ts:207-208 hardcodes the main checkout path /home/daniebo/Desktop/advantage-forge and the scratch temp parent, so U4b fails in any worktree or copy (scratch run: exit 1, 9 passed, U4b ENOENT); row added: none (the existing U4b row is the proof; fix in the Red-owned file). F2 [Minor] checkRealRecords accepts a record missing audited_head and built_by_commit (probe: ok true for both; thai-shots.ts:607-617 falls back to 'HEAD'); row added: ADV-P4-14 [it.fails]. F3 [Minor] tests/host/thai-shots.test.ts does not test captureProblems or manifestProblems; XU18 to XU25 survived; rows added ADV-P4-1 to ADV-P4-8. F4 [Minor] call-site wiring gaps survived: XU26 Thai chars, XU27 fresh.ok, XU28 round-2 fail, XU29 gate id, XU30 empty judge_family, XU31 changed head, XU32 dirty manifest; rows added ADV-P4-9 to ADV-P4-13. F5 [Minor] the 2D look-back seed pin is not asserted; XS3 survived existing LB1 (exit 0) and ADV-P4-B1 kills it; probe XS1 (seed 4) passed LB1/LB2/LB3/LB6 and had one CAP look-tap flake that passed alone on rerun (TD-87 known, not filed). F6 [Nit] MU62 and MU63 are equivalent mutations; LB1/LB3 still kill real stacking defects XZ1 to XZ3; no row added. F7 [Nit] XU7 and XU14 are equivalent (redundant guards); no row added.
+known_failures: TD-87 (Card2D over-tall card, owner games 2D view) is known and not filed. Known baselines not counted: tests/preset-colour.test.ts and 53 tsc errors in 15 files. In the scratch worktree only, tests/host/thai-shots.test.ts U4b fails because of the hardcoded path (F1); on the main tree it passes.
+handoff: Orchestrator: commit the worktree cleanup is done. Non-blocking routing: F1 goes to Red (fix tests/host/thai-shots.test.ts:207-208 to use ROOT and os.tmpdir()). F2 is an it.fails pin in tests/host/thai-adversarial.test.ts (ADV-P4-14); if Red/Green adds audited_head and built_by_commit presence checks to checkVisionRecord or checkRealRecords, change ADV-P4-14 from it.fails to it and rerun the adversarial gate. F3 to F5 are closed by the new rows; no production change. F6 and F7 are equivalent-mutant records for the strategy correction (MU62/MU63). Master advanced to 03fe43f8 by another session's docs commit while this run was active; this run's commit adds only the four files named above.
+evidence:
+  - git rev-parse HEAD at start => cafc6a9fc50e74d37542d7a89389e89f70cc813c (audited head)
+  - git log --oneline -5 at cleanup => 03fe43f8 docs(measure): add the Card2D over-tall card track card (foreign docs commit; only this run's four files changed by this role)
+  - git worktree add --detach /home/daniebo/.cache/opencode-scratch/thai-adv-12172 HEAD => exit 0
+  - HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1" (scratch worktree baseline) => exit 1; Test Files 1 failed (1); Tests 1 failed | 9 passed (10); failure U4b (hardcoded main path, F1)
+  - HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts --maxWorkers=1" (main tree, after HEAD moved) => exit 0; Test Files 2 passed (2); Tests 23 passed | 1 expected fail (24)
+  - HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-adversarial.test.ts --maxWorkers=1" (gate command) => exit 0; Test Files 1 passed (1); Tests 13 passed | 1 expected fail (14); Duration 436ms
+  - HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-adversarial.browser.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 1 passed (1); Duration 4.33s
+  - HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.56s
+  - HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c "timeout -k 30 300 node node_modules/typescript/bin/tsc --noEmit" => exit 2; 53 error TS lines; 15 files with errors; no error names thai-adversarial or thai-shots
+  - LC_ALL=C.UTF-8 grep -rnP "[\x{0E00}-\x{0E7F}]" tests/host/thai-adversarial.test.ts tests/host/thai-adversarial.browser.test.ts => no output
+  - grep -n "measure/\|/home/" tests/host/thai-adversarial.test.ts tests/host/thai-adversarial.browser.test.ts => no output
+  - node --import tsx record probe in worktree: good => ok true; missing audited_head => ok true; missing built_by_commit => ok true; wrong audited_head => ok false; dirty manifest => ok false; stale manifest head => ok false
+  - git worktree remove /home/daniebo/.cache/opencode-scratch/thai-adv-12172 => exit 0 (worktree no longer in git worktree list)
+commands:
+  - scratch worktree add and remove => exit 0 both; only four main-tree files changed by this run
+  - mutation driver (heavy runner, 68 distinct mutations, 69 runs) => 63 killed, 4 equivalent survivors (MU62, MU63, XU7, XU14), 1 probe (XS1); every NEW row verified to fail on its survivor mutant in the scratch worktree
+  - mutation MU49..MU71 => 21 killed, MU62 and MU63 survived as equivalent
+  - mutation extras: XW1..XW3, XZ1..XZ3, XF1..XF3, XH2, XW7, XU1..XU32 killed or accounted; XS1 probe; XS3/XS3b seed-pin runs
+  - gate commands and checks quoted in evidence; all exit 0 where required
+END_MEASURE_AGENT_RESULT
