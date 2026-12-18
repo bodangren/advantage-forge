@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+run_id: 12140
+role: measure-review-a-correctness
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 44051795bd15a152024aa2b4b82493d67036073d
+audited_head_sha: 44051795bd15a152024aa2b4b82493d67036073d
+current_head_sha: 44051795bd15a152024aa2b4b82493d67036073d
+commits: none (audit only; audited 15 Thai-track commits in a226f0f3..44051795)
+tests_run: TSC via heavy runner => exit 2; 53 error TS lines; 15 files; 0 new key lines vs strategy-tsc-baseline-078f60c.txt; no Thai or new-test error; BR-WARN via heavy runner => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.78s; NEIGHBORS via heavy runner => exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129); CO3 at 5217c621 and a226f0f3 => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0
+files: measure/runs/game_thai_localization_20260928/review-a-4405179.json; measure/runs/game_thai_localization_20260928/review-a-4405179.log
+plan_updates: none (audit only)
+known_failures: tests/preset-colour.test.ts baseline card tests_preset_colour_pin_20261216; tsc 53 errors in 15 files (not findings)
+handoff: Orchestrator: accept Phase 4 rows task ad6b764b as pass; no blocker. The P4V vision task stays [~] deferred and was not reviewed as work. Fix F1 [Major] before P4V/PC7: checkRealRecords at tests/host/thai-shots.ts:621-624 looks up capture_manifest_sha256 by the resolved absolute m.path, so a record using the same repo-relative path in capture_manifests and capture_manifest_sha256 fails PC7; normalize the key lookup and add a good-record unit row. F2 [Minor] add thai-lookback-2d-scroll.browser.test.ts to U7's newFiles list. F3 [Minor] make CP2 assert head_sha, dirty, item metadata values, and sizes/hashes. F4 to F6 [Nit] record the warning_above_fold key suffix, add LB6 mitr_missing === 0, and record the settle infinite-animation rule and the -scroll manifest set in plan.md. Evidence note for the orchestrator: the Red/Green full-suite runs used --exclude tests/preset-colour.test.ts while strategy lines 103/143 say not to exclude; PC1 asks for a Red failed-count baseline that those excluded runs do not supply. All seven recorded deviations are sound; the seed pin touches only the two 2D look-back files' P/L/F contexts and hides only TD-87; no Thai character was added and CO3 reports 0 diffs.
+END_MEASURE_AGENT_RESULT

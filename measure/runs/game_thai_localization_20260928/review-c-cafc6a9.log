@@ -1,0 +1,25 @@
+Review C progress log (track game_thai_localization_20260928, Phase 4, run_id 12168, audited HEAD cafc6a9fc50e74d37542d7a89389e89f70cc813c).
+Progress:
+- 2026-12-19: wrote provisional result JSON and log (pass).
+- 2026-12-19: checked git rev-parse HEAD (cafc6a9f), phase base (a226f0f), and the diff 44051795..HEAD: empty under src, demo, and packs; 7 files under tests/host and measure.
+- 2026-12-19: re-read host.css .unreviewed rules and the strings diff (empty since phase base); the round 1 UX verdict holds.
+- 2026-12-19: checked measure/tech-debt.md line 48 (50 lines): D11, D9, N4 true and present; TD-87 keeps its 390x780 exit condition and says the pinned seed does not close it.
+- 2026-12-19: checked U7 scans 7 files including thai-lookback-2d-scroll.browser.test.ts; Thai grep over the 7 files finds no match.
+- 2026-12-19: compared the four r<k> manifests with the -scroll manifest: 24 + 5 + 3 + 3 = 35 images; scroll duplicates the 3 lookback-2d ids; section 8 UX cases remain covered.
+- 2026-12-19: ran UNIT through heavy-run: exit 0; Test Files 1 passed (1); Tests 10 passed (10); Duration 327ms.
+- 2026-12-19: ran BR-WARN through heavy-run: exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.96s; scratch warning manifest refreshed to head cafc6a9f dirty false.
+- 2026-12-19: wrote the final result JSON and this log.
+
+MEASURE_AGENT_RESULT
+run_id: 12168
+role: review-c
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1" => exit 0, Test Files 1 passed (1), Tests 10 passed (10), Duration 327ms. HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1" => exit 0, Test Files 1 passed (1), Tests 15 passed (15), Duration 32.96s. No other browser file or full suite run by this role. Known baselines not counted: tests/preset-colour.test.ts and 53 tsc errors in 15 files.
+files: measure/runs/game_thai_localization_20260928/review-c-cafc6a9.json, measure/runs/game_thai_localization_20260928/review-c-cafc6a9.log
+plan_updates: none
+known_failures: none blocking. Three nonblocking items: R2-1 [Major, tracked] TD-87 over-tall 2D sentence card still open (card2d.ts:794-802); tech-debt.md:48 keeps the 390x780 exit condition and states the seed 2 pin does not close it; fix before students on the 2D phone path; R2-2 [Nit] TD-87 and the D11, D9, N4 advisories sit inside the TD-81 row at measure/tech-debt.md:48 (file is 50 lines, within limit); R2-3 [Nit] tests/host/thai-shots.test.ts:207 hardcodes the main checkout root in U4b.
+handoff: Round 2 pass with no blocking finding. (1) UX verdict of round 1 holds: git diff 44051795..HEAD -- src demo packs is empty; host.css .unreviewed rules and the warning strings are unchanged (D7 holds); BR-WARN passes 15/15 at HEAD cafc6a9f. (2) D11, D9, and N4 are now recorded in measure/tech-debt.md:48 with true text; the file is 50 lines; TD-87 keeps its exit condition and says the pinned seed does not close it. (3) N6 is fixed: U7 scans all 7 new test files (thai-shots.test.ts:384-390), UNIT passes 10/10, Thai grep over the 7 files is empty. (4) P4V with only the four r<k> manifests still covers all 35 images and every section 8 UX case: the -scroll manifest duplicates the 3 lookback-2d image ids, so excluding it loses nothing. Orchestrator actions: run the four ROUND commands with THAI_P4_ROUND=r1 at the audited head and commit only out/thai-p4/r1/manifest-*.json copies, not r1-scroll; note that my BR-WARN run refreshed out/thai-p4/scratch/manifest-warning.json only; keep TD-87 as its own Games 2D track funded before students on the 2D phone path; at closeout archive one resolved row and give TD-87 a standalone Medium row; optionally replace the hardcoded root at tests/host/thai-shots.test.ts:207 with ROOT. No Green round is needed.
+END_MEASURE_AGENT_RESULT

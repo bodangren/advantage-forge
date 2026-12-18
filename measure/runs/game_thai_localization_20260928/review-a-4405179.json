@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12140,
+  "route": "opencode-go/deepseek-v4.1-flash",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "44051795bd15a152024aa2b4b82493d67036073d",
+  "audited_head_sha": "44051795bd15a152024aa2b4b82493d67036073d",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "No blocking finding. All 15 Thai-track Phase 4 commits in a226f0f3..HEAD are audited at HEAD 44051795. Every strategy row U1 to U7, HX1 to HX3, RF1 to RF10, WR1 to WR7, LB1 to LB6, CAP, and CP1 to CP3 exists and asserts its row; MU49 to MU71 map to rows that fail (MU60 carries the strategy caveat). No row was weakened after Red: the three repair commits changed only tests/host/thai-shots.ts and the seed option in the two 2D test files. host.css is the only production change (23 lines); BR-WARN passes 15 of 15 in 32.78 s and WR2/WR3a/WR3b measure real computed styles. The seed pin is limited to the two 2D look-back files' P/L/F contexts and overrides only crypto.getRandomValues for Uint32Array length 1; the tap stays a real tap; TD-87 is the only defect it sidesteps. No Thai character is in any changed file and CO3 reports 0 diffs at both bases. Plan counts match the logs. Six non-blocking findings: one Major latent path bug in checkRealRecords, two Minor row gaps (U7 file list, CP2 value checks), three Nits (advisory key suffix, LB6 mitr assertion, settle/scroll-documentation items). P4V is correctly deferred ([~]) and not claimed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] review-a: tests/host/thai-shots.ts:621-624 and :558-562. checkRealRecords looks up capture_manifest_sha256 by the resolved m.path (join(ROOT, p) for a relative capture_manifests entry), while the strategy record template keys capture_manifest_sha256 by the same path string. A record that uses the natural repo-relative path in both capture_manifests and capture_manifest_sha256 gets expected === undefined and counts every manifest as a hash problem, so checkRealRecords returns ok false (PC7 p4v_hash_mismatch fails). U4b (tests/host/thai-shots.test.ts:195-204) only tests the empty run folder, so no row covers a good real record. Fix: resolve the lookup key consistently (look up by the raw record path, or normalize both sides to ROOT-relative paths) and add a unit row that builds a valid record with relative manifest paths and expects ok true (and rejects a wrong manifest hash).",
+    "F2 [Minor] review-a: tests/host/thai-shots.test.ts:290-299. Row U7 lists six new files and omits tests/host/thai-lookback-2d-scroll.browser.test.ts, which is one of the seven new Phase 4 test files (present in Red commit 92d1452f and in the phase diff). Strategy U7 says the scan of the new files finds no Thai character. I verified all seven files are ASCII-only and the closeout PC5 grep covers tests/host/thai-*, so no rule is broken; the row is incomplete. Fix: add the scroll file to newFiles and update or derive the count (or scan tests/host/thai-*.ts).",
+    "F3 [Minor] review-a: tests/host/thai-shots.ts:1412-1424. CP2 manifestProblems checks only field presence, round, a 40-hex head_sha, boolean dirty, and counts. It does not assert head_sha === headSha() (git rev-parse HEAD), dirty === treeDirty(), item metadata (set, device, renderer, story, lang_view in en|th, warning in none|shown, forced) against the case definition, or width/height/sha against the item. The strategy CP2 row states those values and domains, so a manifest with wrong values would pass CP2. The current manifest is correct (head_sha 44051795bd15a152024aa2b4b82493d67036073d, dirty false, 5 items for warning). Fix: add those value assertions in manifestProblems.",
+    "F4 [Nit] review-a: tests/host/thai-lookback-3d.browser.test.ts:125 and tests/host/thai-lookback-2d.browser.test.ts:122 record advisory keys warning_above_fold_3d and warning_above_fold_2d; strategy LB2 and plan.md:632 name advisory.warning_above_fold. Both values are false (verified in out/thai-p4/scratch manifests). Fix: use warning_above_fold in each manifest or record the suffix in plan.md.",
+    "F5 [Nit] review-a: tests/host/thai-lookback-2d.browser.test.ts:178-183. LB6 asserts fallback_glyphs 0 and the font probe control but not report.mitr_missing === 0, unlike LB3 in both look-back files. Strategy LB6 says RF6 holds. A node with no reported fonts has fallback_glyphs 0 and would not be counted by mitr_missing. Fix: add expect(report.mitr_missing).toBe(0).",
+    "F6 [Nit] review-a: tests/host/thai-shots.ts:840-848. settle() waits for finite running animations and treats infinite-iteration animations as settled, while strategy section 8 says document.getAnimations() is empty. The adaptation is sound for a running game but is not in the seven recorded deviations. Fix: record it in plan.md as an eighth deviation. Also thai-lookback-2d-scroll.browser.test.ts:62 writes a duplicate manifest-lookback-2d.json and duplicate captures under out/thai-p4/<round>-scroll/, outside section 8's out/thai-p4/r<k>/; plan.md:627 records the suffix, but the P4V record must include only the four r<k> manifests or checkRealRecords (which reads out/thai-p4/r<k>/) can mismatch the scroll copies. Fix: state the manifest set in plan.md before P4V."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD prints 44051795bd15a152024aa2b4b82493d67036073d, equal to role_base_sha and the immutable audited HEAD; the audit covers a226f0f3817184167b5595a51b9be54a8bd89950..44051795bd15a152024aa2b4b82493d67036073d filtered by track_id. The phase diff is 22 files, 4114 insertions, 7 deletions; 15 Thai-track commits; the union of paths they touch is src/host/host.css, the seven tests/host/thai-* files, measure/tracks/game_thai_localization_20260928/plan.md, measure/runs/game_thai_localization_20260928/{red,green}-p4-* files, measure/tech-debt.md, and measure/generated/status.md.",
+    "Rows: thai-shots.test.ts has U1 (2 its), U2, U3, U4, U4b, U5, U6, U7 (9 tests); thai-read.browser.test.ts has HX1 to HX3, RF1 to RF10, CAP, CP1 to CP3 (17); thai-warning.browser.test.ts has WR1, WR2, WR3a, WR3b, four WR4 its, WR5, WR6, WR7, CAP, CP1 to CP3 (15); thai-lookback-3d.browser.test.ts has LB1 to LB5, CAP, CP1 to CP3 (9); thai-lookback-2d.browser.test.ts has LB1, LB2, LB3, LB6, CAP, CP1 to CP3 (8); thai-lookback-2d-scroll.browser.test.ts has LB4, LB5, CAP, CP1 to CP3 (6). Each row was read against its strategy text; assertions match, including the controls for absences (WR1, WR2 hint, RF2 fixture, HX2 route, U2, U4, U5). MU49 to MU71 map to a failing row; MU60 keeps the strategy caveat that Chromium may not break the cluster and the lines_ok vision key is then the guard.",
+    "D8 and repairs: Red run 12029 recorded the guard failures LB4, LB5, CAP, CP1, CP2 in thai-lookback-2d.browser.test.ts (5 failed | 5 passed, 517.01 s) and did not weaken them. Repair commits 523c34c4, 75734622, fb0f8470 touch only tests/host/thai-shots.ts and add seed options in the two 2D files; git diff 92d1452f..HEAD over the row files changes no assertion (scroll and 2D files only add seed arguments; thai-shots.test.ts, thai-read, thai-warning, thai-lookback-3d are byte-identical). The repairs bound the tap with real input and a clear failure trace; no assertion was lowered. The seven recorded deviations are sound: prefix font matching (thai-shots.ts:990-991), Fredoka/Mitr probe controls (:1012-1040), crop tolerance scale+1 (:1397), same-tag style probe (:1056-1084; the warning still differs on at least color, background alpha, border and padding), 3D canvas.stage (:1868; src/host/main.ts:62,63), bounded wrongUntilLookBack with maxTurns 40 (:1666), and per-file capture wipe (:1175-1176).",
+    "Production change: git diff --stat a226f0f3..HEAD -- src/ scripts/ demo/ tests/fixtures/ docs/ shows only src/host/host.css, 23 insertions. Commit ad6b764b is that file alone. host.css:147-157 (.story-card .unreviewed: 11 px, border, #fff1cc, #5c3310, weight 700, padding) and :243-252 (.reader .unreviewed: 15 px, 2 px border, padding, same colors) are the styles. BR-WARN at HEAD: exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.78 s. WR2 measures font-size >= 14, contrast >= 4.5 (computed #5c3310 on sampled #fff1cc background), and >= 2 differing properties; WR3a measures the warning >= 11 px against the 11 px .pill control; WR3b measures >= 2 differing properties, contrast >= 4.5, and the warning rect inside the card. These pass from getComputedStyle of the real DOM and CSS, not a test-side trick.",
+    "Old-browser: tests/old-browser/index-math.test.ts:297 pins src/host/reader.ts line 200; reader.ts:200 still holds lastIndexWhere(audio.sentences, ...). reader.ts and tests/old-browser are unchanged in the phase diff. NEIGHBORS at HEAD: exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129). PC8 files (unreviewed-warning.test.ts, demo-stories.test.ts, dom-stub.ts, thai-hash.ts) have an empty diff.",
+    "Seed pin: PINNED_2D_LOOKBACK_SEED = 2 (thai-shots.ts:682); seedInitScript (:684-693) replaces crypto.getRandomValues only when array instanceof Uint32Array and array.length === 1, else calls the real function. Only tests/host/thai-lookback-2d.browser.test.ts:68-70 and thai-lookback-2d-scroll.browser.test.ts:66-68 pass seed, for P/L/F game contexts; 3D, read, warning, and LB6 pass no seed. The only src/ caller of getRandomValues is src/host/main.ts:45 randomSeed(); Phaser and three do not call it. tapPoint (:1539-1542) uses page.touchscreen.tap or page.mouse.click, and tapLookUntilReader (:1557-1576) retries the real tap at the stable target and fails after 3 misses with the trace. Seed 1 failed with the card action at y=1034 below the 480x960 canvas; seed 2 passed BR-LB2 three times (repair3 log, 8 passed each) and scroll once. TD-87 records the Card2D over-tall card defect and states the pin does not close it; no other defect is hidden by the pin.",
+    "Thai text: no Thai character in any added line of the non-pack phase diff (grep -cP on added lines => 0) and no changed file holds a Thai character (grep -lP over all changed files => none); the seven new test files are ASCII-only. CO3 via measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs at 5217c621 and at a226f0f3 both print thai_files_checked: 13, thai_strings_compared: 212, thai_pack_diffs: 0, exit 0. demo/public/stories and tests/fixtures/stories have no diff.",
+    "Repair rounds: the three repair commits (523c34c4, 75734622, fb0f8470) changed tests only; no src/ change between ad6b764b and HEAD. The final src/ diff is host.css only.",
+    "Plan evidence: Red and Green blocks quote counts that equal the run logs (Red UNIT 9, BR-READ 17, BR-WARN 3 failed | 12 passed (15), BR-LB3 9, BR-LB2 5 failed | 5 passed (10); Green BR-WARN 15, UNIT 9, BR-READ 17, BR-LB3 9, BR-LB2 3 failed | 5 passed (8), BR-LB2-SCROLL 6, NEIGHBORS 128 passed | 1 skipped (129), full suite 361 passed | 4 skipped (365), 5245 passed | 11 expected fail | 29 skipped (5285), 2379.69 s). The Green full-suite raw log at /home/daniebo/.cache/opencode-scratch/p4-green-full-12071.log shows the same counts. Note: the Red and Green full-suite commands pass --exclude tests/preset-colour.test.ts while strategy lines 103 and 143 say do not pass --exclude and do not exclude it; the known baseline itself is accepted, but PC1 asks for a Red baseline failed count that these excluded runs do not supply. TSC at HEAD (my run): exit 2, 53 error TS lines, 15 files, 0 new key lines against strategy-tsc-baseline-078f60c.txt, no Thai or new-test error. Repair 1, 2, and 3 logs match the plan counts and durations.",
+    "P4V: the second Phase 4 task is [~] deferred:vision-gate (plan.md:641) and no vision record exists yet; the plan claims none. generate.mjs --check exits 0 and doctor.sh --structural-only exits 0. TD-87 is recorded in measure/tech-debt.md:48 inside the TD-81 row because the file is at its 50-line limit (TD-84 to TD-86 sit in TD-12 the same way); it is findable by grep and the plan links to it."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 44051795bd15a152024aa2b4b82493d67036073d",
+    "git diff --stat a226f0f3817184167b5595a51b9be54a8bd89950..HEAD => 22 files changed, 4114 insertions(+), 7 deletions(-)",
+    "git diff --stat a226f0f3817184167b5595a51b9be54a8bd89950..HEAD -- src/ scripts/ demo/ tests/fixtures/ docs/ => src/host/host.css | 23 +++++++++++++++++++++++",
+    "git log --format=%H --grep='track_id: game_thai_localization_20260928' a226f0f3..HEAD => 15 commits; union of changed paths in scope (host.css, 7 thai test files, plan, run records, tech-debt, status)",
+    "node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs 5217c621 => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0",
+    "node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs a226f0f3817184167b5595a51b9be54a8bd89950 => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0",
+    "LC_ALL=C.UTF-8 git diff a226f0f3..HEAD -- . ':(exclude)demo/public/stories' ':(exclude)tests/fixtures/stories' | grep -cP '^\\+(?!\\+\\+).*[\\x{0E00}-\\x{0E7F}]' => 0; grep -lP Thai over all changed files => none",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\" => exit 2; 53 error TS lines; 15 files; 0 new key lines vs strategy-tsc-baseline-078f60c.txt; no Thai or new-test error",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.78s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser --maxWorkers=1\" => exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129)",
+    "node measure/tools/generate.mjs --check => Measure facts are current (4 files); exit 0; ./measure/doctor.sh --structural-only => no structural errors; exit 0",
+    "git show 523c34c4 / 75734622 / fb0f8470 --stat => tests/host/thai-shots.ts and the two 2D browser files only; no assertion changed; src/ unchanged",
+    "out/thai-p4/scratch/manifest-warning.json => round scratch, part warning, head_sha 44051795bd15a152024aa2b4b82493d67036073d, dirty false, images 5, 5 items with all required keys"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-a-4405179.json",
+    "measure/runs/game_thai_localization_20260928/review-a-4405179.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The rows and src/host/host.css behave as the spec says (BR-WARN 15/15, 32.78s; CO3 13/212/0), but checkRealRecords at tests/host/thai-shots.ts:621-624 rejects a valid record keyed by a repo-relative manifest path."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Rows fail first (WR2, WR3a, WR3b at Red; mutations MU49-MU71 map to failing rows), but CP2 in tests/host/thai-shots.ts:1412-1424 checks only manifest key presence and U7 omits thai-lookback-2d-scroll.browser.test.ts."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat a226f0f3..HEAD -- src/ scripts/ demo/ tests/fixtures/ docs/ shows only src/host/host.css (+23 lines); the repair commits touch tests only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Plan counts equal the logs (green full-suite log 361 passed | 4 skipped, 5245 passed | 11 expected fail | 29 skipped; tsc 53/15/0 new), but the full-suite runs used --exclude tests/preset-colour.test.ts against strategy lines 103/143 and the settle/advisory/scroll deviations are not in the seven-item list."
+    }
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

@@ -696,3 +696,23 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
       - `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1"` => exit 0; Test Files 1 passed (1); Tests 8 passed (8); Duration 126.34s (seed pin stays; TD-87 stays open).
       - `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d-scroll.browser.test.ts --maxWorkers=1"` => exit 0; Test Files 1 passed (1); Tests 6 passed (6); Duration 123.09s.
 
+#### Phase 4 gate record (2026-12-19)
+
+- Review A round 1: pass (run 12140, commit 44051795). Finding F1 is Major and was fixed. Findings F2, F3, and F5 were fixed. Findings F4 and F6 were recorded as evidence only.
+- Review C round 1: pass (run 12142). Finding N3 is Major and names the product defect TD-87.
+- Remediation commits: 8a27563f and cafc6a9f (run 12156). These commits change test files only.
+- Review A round 2: pass (run 12167, commit cafc6a9f). One new Nit, F7: the row U4b hard-codes the main checkout root at `tests/host/thai-shots.test.ts:207-208`.
+- Review C round 2: pass (run 12168). Finding R2-1 is Major and is the tracked defect TD-87. Finding R2-3 is a Nit about the same hard-coded root as F7.
+- Review B: not applicable in this phase (strategy section 15).
+- Adversarial run 12172 at commit cafc6a9f: pass. The commit of the test rows adds `tests/host/thai-adversarial.test.ts` (13 pass, 1 expected fail ADV-P4-14) and `tests/host/thai-adversarial.browser.test.ts`.
+- Runs 12210 and 12235 corrected the result file format (commits 14d4c77b and 7ea21647).
+- The adversarial role gate PASSED with the full suite on 2026-12-19. The suite excluded `tests/preset-colour.test.ts` (baseline card `tests_preset_colour_pin_20261216`).
+- The review records are in `measure/runs/game_thai_localization_20260928/`: `review-a-4405179`, `review-a-cafc6a9`, `review-c-4405179`, and `review-c-cafc6a9`. Each name has a `.json` file and a `.log` file.
+
+Follow-ups stay with the Thai track. No new row is needed in `measure/tech-debt.md`.
+
+- F1, F7, and R2-3 name the same line. The row U4b must use ROOT and `os.tmpdir()` at `tests/host/thai-shots.test.ts:207-208`. The file belongs to Red, so the next round that edits the file makes the fix.
+- Adversarial F2: `checkRealRecords` accepts a record without `audited_head` and `built_by_commit`. The row ADV-P4-14 pins this with `it.fails`. The pin becomes a normal row when the check is added.
+- The product defect TD-87 is tracked as the unfunded card `game_card2d_overtall_card_20261219` (commit 03fe43f8). The pinned seed 2 does not close it.
+- The next gates are the P4V vision rounds, then phase acceptance.
+

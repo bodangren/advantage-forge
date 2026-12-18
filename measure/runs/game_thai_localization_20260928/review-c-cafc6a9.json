@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12168,
+  "route": "opencode-go/deepseek-v4.1-flash",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+  "audited_head_sha": "cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Round 2 Review C passes with no blocking finding. HEAD cafc6a9f is current and the diff 44051795..HEAD touches no file under src, demo, or packs (empty), so the round 1 UX verdict still holds: the .unreviewed styles, stacking, and warning strings are unchanged, and BR-WARN passes 15/15 at this HEAD. The round 1 advisories are now recorded in measure/tech-debt.md line 48 with true text inside the 50-line limit: D11 (missing lang=\"th\"), D9 (look-back warning above the fold), and N4 (selector warning border contrast 2.0 to 2.3:1). TD-87 keeps its phone 390x780 exit condition and states that the pinned seed does not close it. N6 is fixed: U7 scans all 7 new test files and UNIT passes 10/10. The four P4V manifests (read 24, warning 5, lookback-3d 3, lookback-2d 3) hold all 35 images; the excluded -scroll manifest duplicates the 3 lookback-2d cases, so the screenshot set still covers every section 8 UX case (warning on both views, look-back over three.js and Phaser, Thai layout, English layout). Three nonblocking items remain: TD-87 (tracked, not fixed in Phase 4, fix before students on the 2D phone path), record placement at tech-debt.md:48, and a hardcoded root path in the new U4b test.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R2-1 [Major] review-c src/apk3d/view2d/card2d.ts:794-802, tests/host/thai-shots.ts:682, measure/tech-debt.md:48 (TD-87): Still open and correctly not fixed in Phase 4 (P4H3 allows only src/host/host.css). The measure/tech-debt.md:48 text keeps the exit condition (phone 390x780, tallest supported sentence-challenge card, both the look action and the continue action reachable by a real tap with elementFromPoint not null, unpinned seed, largest supported content) and states that the Phase 4 seed 2 pin is for reproducibility and does not close the defect. UX effect for children on 2D phones is Major: an over-tall bottom-anchored feedback card puts its actions below the canvas. Fix: keep TD-87 as its own Games 2D track funded first, and do not close it with the seed pin.",
+    "R2-2 [Nit] review-c measure/tech-debt.md:48: The advisories D11, D9, and N4 and the whole TD-87 text sit at the end of the TD-81 row (TD-81 reads Low, Open, 2026-12-05; TD-87 is Medium, 2026-12-18). The file is 50 lines, the stated limit. The descriptions are true: D11 names the Thai boxes, the gloss meaning, and the Thai toggle button; D9 names the look-back reader opening at a paragraph; N4 states the 2.0 to 2.3:1 border contrast. Fix at closeout: archive or trim one resolved row, then give TD-87 a standalone Medium row and split the advisories into Low rows.",
+    "R2-3 [Nit] review-c tests/host/thai-shots.test.ts:207: The new U4b row hardcodes root = '/home/daniebo/Desktop/advantage-forge' to compute the repo-relative manifest path. In a checkout at another path the fixture resolves to a wrong relative path and the row fails loudly. It passes in this repo (UNIT 10/10). Fix: use ROOT from tests/host/thai-shots.ts."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD prints cafc6a9fc50e74d37542d7a89389e89f70cc813c, the audited HEAD. phase_base_sha a226f0f3817184167b5595a51b9be54a8bd89950. contract_applicability applicable from test-strategy-phase4.md section 15 (UX yes, API no). No CONTEST items were supplied. git diff --stat 44051795..HEAD -- src demo packs is empty (exit 0), so production code is unchanged since round 1. The full diff 44051795..HEAD is 7 files: tests/host/thai-lookback-2d.browser.test.ts (+1), tests/host/thai-shots.test.ts (+99/-?), tests/host/thai-shots.ts (+39), measure/tech-debt.md (2 lines changed in place), plan.md (+17), and two red-p4-remediation run files. No API, route, or contract change.",
+    "Round 1 UX verdict holds (check 1): src/host/host.css is unchanged since round 1; .story-card .unreviewed at host.css:147-158 (11 px, weight 700, #5c3310 on #fff1cc, 1 px #c98a2a, padding, radius) and .reader .unreviewed at host.css:243-253 (15 px, weight 700, 2 px #c98a2a, 10x12 padding) are present. git diff a226f0f..HEAD -- src/host/strings.en.ts demo/public/stories tests/fixtures/stories demo/index.html is empty, so D7 and P4H8 hold. BR-WARN on this HEAD exits 0 with Test Files 1 passed (1), Tests 15 passed (15), Duration 32.96s; out/thai-p4/scratch/manifest-warning.json refreshed to head cafc6a9f, dirty false, 5 WN images.",
+    "Advisory records (check 2): wc -l measure/tech-debt.md prints 50, within the 50-line limit. Line 48 keeps the TD-87 text including 'the pin does not close the defect' and its exit condition 'a phone case (390x780) where the tallest supported sentence-challenge card keeps both the look action and the continue action reachable by a real tap (elementFromPoint is not null for both targets), shown with an unpinned seed and with the largest supported content; the fix stays in a separate Games 2D track and is funded first.' Line 48 also adds D11 (Low; Thai boxes, gloss meaning, Thai toggle button carry no lang=\"th\"; add in a later track), D9 (Low; look-back reader opens at a paragraph and scrolls the unreviewed warning above the fold; a later task when unreviewed packs ship), and N4 (Nit; selector warning border contrast 2.0 to 2.3 to 1). Each matches the measured facts of round 1: reader.ts:93 .th, reader.ts:100 toggle button, reader.ts:234 .thm have no lang attribute and demo/index.html:2 sets html lang=\"en\"; reader.ts:123-129 scrolls to the paragraph; border #c98a2a measures 2.02:1 and 2.33:1 against the two parchment fills.",
+    "N6 fix (check 3): tests/host/thai-shots.test.ts:384-390 lists 7 newFiles including tests/host/thai-lookback-2d-scroll.browser.test.ts, and line 390 asserts newFiles.length is 7. UNIT on this HEAD exits 0, Test Files 1 passed (1), Tests 10 passed (10), Duration 327ms. LC_ALL=C.UTF-8 grep -rnP '[\\x{0E00}-\\x{0E7F}]' over all 7 tests/host/thai-* files finds no match (exit 1), so P4H4 holds.",
+    "P4V manifests and UX coverage (check 4): the four r<k> capture parts match strategy section 8: read holds 24 images (PH 3 x 4 stories, PG 2 x 4 stories, WD 4), warning holds 5 (WN selector P and L, reader P, forced P and L), lookback-3d holds 3 (OG 3D P and L, WN forced 3D P), lookback-2d holds 3 (OG 2D P and L, WN forced 2D P); total 35. The scroll browser test uses the same lookback-2d PART_CASES with round suffix <round>-scroll and writes ids og-mias-balloon-animals-p-2d, og-mias-balloon-animals-l-2d, wn-mias-balloon-animals-p-lookback-2d, identical to the three lookback-2d cases; excluding its manifest loses no distinct image. UX coverage holds: warning on the selector and reader views (WN 5 + forced look-back WN in lookback-3d and lookback-2d), look-back over three.js and over Phaser (OG 3D and OG 2D on P and L), Thai reader and gloss layout (PH, PG, WD 24 images), and English layout (WN images are English UI; EN.english_ok judges all 35). NW.none_shown still has its 24 read images plus 4 OG images, and EN.english_ok keeps all 35 inputs.",
+    "Test-harness note: my BR-WARN run refreshed out/thai-p4/scratch/manifest-warning.json to head cafc6a9f. The other scratch manifests (read, lookback-3d, lookback-2d) still show head 44051795 from round 1, so the orchestrator must run the four ROUND commands with THAI_P4_ROUND=r1 before P4V and must commit only out/thai-p4/r1/manifest-*.json copies, not r1-scroll. No src, demo, pack, or test file was edited by this review; git status shows only the two new review-c-cafc6a9 files from this run plus foreign files of other sessions."
+  ],
+  "commands": [
+    "git rev-parse HEAD => cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+    "git diff --stat 44051795..HEAD -- src demo packs => empty (exit 0)",
+    "git diff --stat 44051795..HEAD => 7 files changed, 253 insertions(+), 8 deletions(-); tests/host/thai-shots.test.ts, tests/host/thai-shots.ts, tests/host/thai-lookback-2d.browser.test.ts, measure/tech-debt.md, plan.md, two red-p4-remediation files",
+    "git diff a226f0f3817184167b5595a51b9be54a8bd89950..HEAD --stat -- src/host/strings.en.ts demo/public/stories tests/fixtures/stories demo/index.html => empty (exit 0)",
+    "sed -n '140,160p;238,256p' src/host/host.css => .story-card .unreviewed and .reader .unreviewed unchanged",
+    "wc -l measure/tech-debt.md => 50",
+    "grep -n 'lang=' demo/index.html src/host/reader.ts src/host/selector.ts src/host/main.ts => only demo/index.html:2 <html lang=\"en\">",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 10 passed (10); Duration 327ms",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.96s",
+    "LC_ALL=C.UTF-8 grep -rnP '[\\x{0E00}-\\x{0E7F}]' tests/host/thai-shots.ts tests/host/thai-shots.test.ts tests/host/thai-read.browser.test.ts tests/host/thai-warning.browser.test.ts tests/host/thai-lookback-3d.browser.test.ts tests/host/thai-lookback-2d.browser.test.ts tests/host/thai-lookback-2d-scroll.browser.test.ts => no match (exit 1)",
+    "node -e <read manifest-warning.json> => head cafc6a9fc50e74d37542d7a89389e89f70cc813c, dirty false, images 5, ids wn-fixtures-a0-p-selector,wn-fixtures-a0-l-selector,wn-pip-the-curious-puppy-feels-p-reader,wn-aunt-anna-and-the-band-p-forced,wn-aunt-anna-and-the-band-l-forced",
+    "node -e <read scratch manifests and counts> => read 24 (PH/PG/WD), warning 5, lookback-3d 3, lookback-2d 3; total 35; scratch-scroll lookback-2d 3 with identical ids",
+    "grep -n 'casesOfPart\\|new Capture' tests/host/thai-lookback-2d-scroll.browser.test.ts => PART_CASES = casesOfPart(cases, 'lookback-2d'); new Capture('lookback-2d', PART_CASES, `${process.env.THAI_P4_ROUND ?? 'scratch'}-scroll`)",
+    "git status --short -- measure/runs/game_thai_localization_20260928 src demo packs tests/host => only untracked prior review files and the two review-c-cafc6a9 files; no product or test change from this run"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-c-cafc6a9.json",
+    "measure/runs/game_thai_localization_20260928/review-c-cafc6a9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Production is unchanged since round 1 (git diff 44051795..HEAD -- src demo packs empty) and BR-WARN passes 15/15 on HEAD cafc6a9f; edge gaps stay tracked: TD-87 (card2d.ts:794-802), D9 (reader.ts:123-129), D11 (reader.ts:93,100,234)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "U7 now scans all 7 new files (tests/host/thai-shots.test.ts:384-390, UNIT 10/10) and U4b pins the relative manifest lookup, but the 2D look-back evidence still pins seed 2 only (tests/host/thai-shots.ts:682)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Red's two commits change only tests/host/thai-shots.ts, tests/host/thai-shots.test.ts, tests/host/thai-lookback-2d.browser.test.ts and measure docs; git diff 44051795..HEAD -- src demo packs is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "measure/tech-debt.md:48 now records D11, D9, N4, and the TD-87 exit condition inside the 50-line limit, and the four r<k> manifests cover 35 images, but TD-87 and the advisories still live inside the TD-81 row."
+    }
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

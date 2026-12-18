@@ -1,0 +1,21 @@
+Review C progress log (track game_thai_localization_20260928, Phase 4, run_id 12142, audited HEAD 44051795bd15a152024aa2b4b82493d67036073d).
+Progress:
+- 2026-12-18: checked git rev-parse HEAD, phase diff, strategy section 15, and the provenance. HEAD matches; contract_applicability applicable (UX yes, API no).
+- 2026-12-18: read src/host/host.css, reader.ts, selector.ts, strings.en.ts, theme.css, and the warning, read, and look-back test files plus thai-shots.ts.
+- 2026-12-18: computed warning contrast and inspected the manifests in out/thai-p4/scratch.
+- 2026-12-18: ran BR-WARN once through heavy-run: exit 0, Test Files 1 passed (1), Tests 15 passed (15), Duration 40.15s.
+- 2026-12-18: judged D9, D11, TD-87, and wrote the result JSON and this log.
+
+MEASURE_AGENT_RESULT
+run_id: 12142
+role: review-c
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1" => exit 0, Test Files 1 passed (1), Tests 15 passed (15), Duration 40.15s. No other browser file or full suite run by this role. Known baselines not counted: tests/preset-colour.test.ts and 53 tsc errors in 15 files.
+files: measure/runs/game_thai_localization_20260928/review-c-4405179.json, measure/runs/game_thai_localization_20260928/review-c-4405179.log
+plan_updates: none
+known_failures: none blocking. Six nonblocking findings: N1 [Minor] missing lang="th" on the Thai boxes, gloss meaning, and Thai toggle button (confirm as Minor accessibility; D11 debt row not yet present); N2 [Minor] D9 warning_above_fold false in look-back, a later task is needed for unreviewed packs; N3 [Major] TD-87 over-tall 2D sentence feedback card blocks the actions on 2D phones and the tests pin seed 2 only; must be fixed before the Thai work reaches students on the 2D phone path; N4 [Nit] selector warning border contrast 2.0-2.3:1; N5 [Nit] TD-87 sits inside the TD-81 row at the 50-line limit; N6 [Nit] U7 scans 6 of 7 new test files.
+handoff: Pass with no blocking finding. UX: the .unreviewed style meets every strategy threshold (reader 15 px, selector 11 px, text contrast 9.66:1, non-colour border and weight), sits in normal flow with reader z-index 20 over the game and gloss z-index 30 over the reader, and leaves Thai text and gloss untouched. Thai rows are live: Mitr only with probe controls, fallback 0, line-break and clip checks with controls. Strings unchanged since phase_base (D7 holds). Orchestrator actions: (1) ask the PM whether to fix lang="th" now or open the Low debt row; default: open the row (D11) and add it in the same closeout that gives TD-87 a standalone row (measure/tech-debt.md is at 50 lines); (2) schedule a later Low task for the look-back warning above the fold when unreviewed packs ship (D9); (3) keep TD-87 as its own Games 2D track funded before the Thai work reaches students on the 2D phone path, with an unpinned seed and the tallest card as its exit test; do not close it with the seed pin; (4) run the four BR commands with THAI_P4_ROUND=r1 for the vision gate P4V and commit the p4v records and manifest copies; note that my BR-WARN run refreshed out/thai-p4/scratch only (head 44051795, dirty false); (5) send N4 and N6 to the debt list or the vision gate; no Green round is needed.
+END_MEASURE_AGENT_RESULT

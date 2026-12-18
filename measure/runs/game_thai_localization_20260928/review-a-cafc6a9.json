@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12167,
+  "route": "opencode-go/deepseek-v4.1-flash",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+  "audited_head_sha": "cafc6a9fc50e74d37542d7a89389e89f70cc813c",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "No blocking finding. Round 2 audit of the Review A remediation at HEAD cafc6a9f (commits 8a27563f tests, cafc6a9f docs/evidence; diff 44051795..cafc6a9f is 7 files, 253 insertions, 8 deletions). F1 is fixed: checkRealRecords finds capture_manifest_sha256 by the resolved absolute path, the repo-relative path, or the raw record path, and my probe shows relative key and absolute key pass while a missing hash entry, an absent hash map, or a wrong hash fails (p4v_hash_mismatch 1). Row U4b proves the good relative-path record passes and a wrong hash fails. F2 is fixed: U7 scans 7 files including thai-lookback-2d-scroll.browser.test.ts. F3 is fixed: manifestProblems now fails on a wrong head_sha, wrong dirty flag, wrong item set/warning/sha/width, and a missing item (probe); the good manifest returns []. F5 is fixed: LB6 asserts report.mitr_missing === 0 on the real DOM layout report. F4 and F6 are recorded in plan.md:687-688. No row was weakened, no production file changed (git diff 44051795..HEAD -- src demo packs is empty), no Thai character was added, and CO3 reports 13 files, 212 strings, 0 pack diffs at both bases. tech-debt.md holds 50 lines; D11, D9 and Review C N4 sit in the TD-81 row with true facts. Plan counts and durations equal the red-p4-remediation log block; UNIT rerun passes 10 of 10. One new Nit: U4b hard-codes the main checkout path at tests/host/thai-shots.test.ts:207. P4V stays [~] deferred and is not claimed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F7 [Nit] review-a: tests/host/thai-shots.test.ts:207,257. Row U4b hard-codes `const root = '/home/daniebo/Desktop/advantage-forge'` and builds `const manifestRel = relative(root, manifestPath)`. checkRealRecords resolves a relative capture_manifests entry with `join(ROOT, p)` where `ROOT = process.cwd()` (tests/host/thai-shots.ts:22,563). In any checkout or worktree whose root is not that exact path, the join resolves to a missing manifest and the row throws. The test already imports ROOT (line 15). Fix: use `relative(ROOT, manifestPath)` (and the same relative string in capture_manifests, capture_manifest_sha256 and inputs), or use absolute scratch paths. Note: the title says repo-relative, but the fixture is outside the repo through ../..; ROOT-relative keeps the same lookup branch and works in worktrees."
+  ],
+  "evidence": [
+    "HEAD and diff: git rev-parse HEAD prints cafc6a9fc50e74d37542d7a89389e89f70cc813c, equal to role_base_sha and the immutable audited HEAD; phase_base_sha is a226f0f3817184167b5595a51b9be54a8bd89950. git log 44051795..HEAD lists only 8a27563f and cafc6a9f. git diff --name-only 44051795..HEAD lists the 7 remediation paths (tests/host/thai-shots.ts, tests/host/thai-shots.test.ts, tests/host/thai-lookback-2d.browser.test.ts, measure/tracks/game_thai_localization_20260928/plan.md, measure/tech-debt.md, measure/runs/game_thai_localization_20260928/red-p4-remediation-4405179.json and .log). git diff --stat 44051795..HEAD -- src demo packs is empty.",
+    "F1 fixed (tests/host/thai-shots.ts:619-631): the lookup builds candidates [m.path, rel, raw] where rel strips ROOT + '/' and raw is the record capture_manifests string that resolves to m.path. It returns a problem when no candidate key holds a string, and compares sha256File(m.path) to the hash. Scratch probe (tmpdir under /home/daniebo/.cache/opencode-scratch): rel_key ok=true p4v_hash_mismatch: 0; abs_key ok=true p4v_hash_mismatch: 0; no_entry (capture_manifest_sha256 {}) ok=false p4v_hash_mismatch: 1; no_map (field absent) ok=false p4v_hash_mismatch: 1; wrong_hash ok=false p4v_hash_mismatch: 1. So the hash check is not weakened. Probe abs_list_rel_key (absolute capture_manifests outside the repo with a relative-only hash key) fails because rel is defined only for paths under ROOT; a real manifest under ROOT with a repo-relative hash key hits the rel branch.",
+    "U4b row (tests/host/thai-shots.test.ts:206-294): builds a valid record with capture_manifests [manifestRel] and capture_manifest_sha256 {[manifestRel]: manifestSha}, asserts good.ok true and good.lines contains 'p4v_hash_mismatch: 0', then rewrites the map with 64 zeros and asserts badResult.ok false and a nonzero p4v_hash_mismatch line. The UNIT file passes 10 of 10 at HEAD (Duration 263ms). Before the fix the good record looked up map[m.path] with a relative key and returned undefined, so this row fails on the old code.",
+    "F2 fixed (tests/host/thai-shots.test.ts:384-396): U7 newFiles lists 7 files including tests/host/thai-lookback-2d-scroll.browser.test.ts, asserts existsSync for each, asserts newFiles.length is 7, and calls filesWithThai(newFiles) with a planted Thai-character control that returns the planted file (line 378). Strategy U7 (test-strategy-phase4.md:177) and PC5 are satisfied.",
+    "F3 fixed (tests/host/thai-shots.ts:1419-1456): manifestProblems checks round, 40-hex head_sha and head_sha === headSha(), boolean dirty and dirty === treeDirty(), images and items counts against cases, the item key list, item set/device/renderer/story against the case, lang_view in en|th, warning in none|shown, forced as boolean, and item sha256/width/height/file against the capture record. Scratch probe: good manifest => []; wrong head_sha => ['head_sha bbbb... differs from HEAD cafc6a9f...']; wrong dirty => ['dirty true differs from tree false']; wrong set => ['ph-a-p-page: set PG expected PH']; wrong warning => ['...warning maybe not in none|shown']; wrong sha256 => ['...sha256 differs from capture record']; wrong width => ['...width 99 differs from capture 100']; missing item => ['images: 0, cases: 1','items: 0, cases: 1','ph-a-p-page: not in the manifest']. CP2 rows in all five browser files call manifestProblems and expect [].",
+    "F5 fixed (tests/host/thai-lookback-2d.browser.test.ts:181): LB6 adds expect(report.mitr_missing, 'nodes with no Mitr glyph').toBe(0). thaiLayoutReport counts mitr_missing as nodes among boxes and gloss whose fontReport.mitr_glyphs === 0 (tests/host/thai-shots.ts:1287-1294); LB6 asserts report.boxes > 0 at line 179, so the assertion reads real DOM nodes and can fail. No row in LB6 was removed or lowered; the only change to the file is this one added line.",
+    "F4 and F6 recorded (measure/tracks/game_thai_localization_20260928/plan.md:687-688): F4 records that the look-back advisory keys are warning_above_fold_3d and warning_above_fold_2d while the strategy names warning_above_fold, and that both are false in the scratch manifests (out/thai-p4/scratch/manifest-lookback-3d.json and manifest-lookback-2d.json hold warning_above_fold_3d: false and warning_above_fold_2d: false). F6 records the settle() infinite-animation rule against strategy section 8 and the -scroll manifest copy with the rule that P4V includes only the four r<k> manifests.",
+    "No row weakened: git diff 44051795..cafc6a9f on tests shows only additions plus the U7 count line changed from 6 to 7 and import lines updated; no assertion or expectation was deleted or relaxed. tests/host/thai-lookback-2d-scroll.browser.test.ts is unchanged. No production file changed: git diff --stat 44051795..HEAD -- src demo packs is empty; SRC/DEMO/PACKS unchanged.",
+    "Thai text and Thai characters: LC_ALL=C.UTF-8 git diff 44051795..HEAD (excluding the story pack paths) has 0 added lines with a code point in U+0E00..U+0E7F; grep -lP over the 7 changed files prints none. node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs 5217c621 => thai_files_checked: 13, thai_strings_compared: 212, thai_pack_diffs: 0, exit 0; the same at a226f0f3817184167b5595a51b9be54a8bd89950 => identical, exit 0. grep -rnP Thai over tests/host/thai-*, test-strategy-phase4.md, strategy-p4-*, red-p4-remediation-* prints nothing (no p4v-* file exists yet).",
+    "tech-debt.md facts: wc -l measure/tech-debt.md => 50; D11, D9 and Review C N4 are appended in the TD-81 row at line 48 after the TD-87 text. D11 facts: src/host/reader.ts:93 (.th), :100 (Thai toggle button) and :234 (.thm) carry no lang=\"th\". D9 facts: reader.ts:123-129 scrolls the look-back reader to the target paragraph with scrollTop -= 60, and the warning sits above the first paragraph. N4 facts: src/host/host.css:150 and :246 use border #c98a2a; Review C N4 measures 2.33:1 against #f3e4c3 and 2.02:1 against #e9d4a8, matching the '2.0 to 2.3 to 1' text.",
+    "Evidence honesty: the plan.md remediation command lines (lines 690-697) match the red-p4-remediation-4405179 log block: UNIT 10 passed (10) 422ms; tsc exit 2, 53 error TS lines, 15 files, 0 new; BR-WARN 15 passed (15) 42.25s; BR-READ 17 passed (17) 72.34s; BR-LB3 9 passed (9) 142.11s; BR-LB2 8 passed (8) 126.34s; BR-LB2-SCROLL 6 passed (6) 123.09s. My UNIT rerun exits 0 with 10 passed (10) in 263ms. node measure/tools/generate.mjs --check => Measure facts are current (4 files), exit 0; ./measure/doctor.sh --structural-only => no structural errors, exit 0. P4V stays [~] deferred:vision-gate at plan.md:641 and no p4v record exists; checkRealRecords on the real records prints p4v_latest_round: 0 and 'problem: no p4v record' (expected, not a finding).",
+    "Anti-pattern checks: A4 (vacuous pass) - the new record and manifest checks fail on a missing or wrong deliverable in the probe (no_entry, no_map, wrong hash, wrong_head, wrong dirty, wrong set/warning/sha/width, missing item). A3 (digit-only counts) - the plan cites labeled counts (Tests <n> passed (<n>), error TS lines 53, files with errors 15) equal to the log. A5 (false claim) - the plan claims for the remediation match the log exit and counts; my UNIT rerun confirms exit 0 and 10 tests."
+  ],
+  "commands": [
+    "git rev-parse HEAD => cafc6a9fc50e74d37542d7a89389e89f70cc813c (equals role_base_sha and audited_head_sha)",
+    "git diff --stat 44051795..cafc6a9f => 7 files changed, 253 insertions(+), 8 deletions(-)",
+    "git diff --stat 44051795..HEAD -- src demo packs => empty",
+    "git log --oneline 44051795..HEAD => cafc6a9f docs(measure): record the Thai Phase 4 review remediation; 8a27563f test(thai): fix the vision record manifest lookup and tighten the Phase 4 helper rows",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 10 passed (10); Duration 263ms",
+    "node --import tsx scratch probe of checkRealRecords (valid synthetic record in /home/daniebo/.cache/opencode-scratch tmpdir) => rel_key ok=true p4v_hash_mismatch: 0; abs_key ok=true p4v_hash_mismatch: 0; no_entry ok=false p4v_hash_mismatch: 1; no_map ok=false p4v_hash_mismatch: 1; wrong_hash ok=false p4v_hash_mismatch: 1",
+    "node --import tsx scratch probe of manifestProblems => good []; wrong_head ['head_sha bbbb... differs from HEAD cafc6a9f...']; wrong_dirty ['dirty true differs from tree false']; wrong_set ['ph-a-p-page: set PG expected PH']; wrong_warning ['ph-a-p-page: warning maybe not in none|shown']; wrong_sha ['ph-a-p-page: sha256 differs from capture record']; wrong_width ['ph-a-p-page: width 99 differs from capture 100']; missing_item ['images: 0, cases: 1','items: 0, cases: 1','ph-a-p-page: not in the manifest']",
+    "LC_ALL=C.UTF-8 git diff 44051795..HEAD -- . ':(exclude)demo/public/stories' ':(exclude)tests/fixtures/stories' | grep -cP '^\\\\+(?!\\\\+\\\\+).*[\\\\x{0E00}-\\\\x{0E7F}]' => 0; grep -lP Thai over the 7 changed files => none",
+    "node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs 5217c621 => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0",
+    "node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs a226f0f3817184167b5595a51b9be54a8bd89950 => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0",
+    "wc -l measure/tech-debt.md => 50",
+    "LC_ALL=C.UTF-8 grep -rnP '[\\\\x{0E00}-\\\\x{0E7F}]' tests/host/thai-* measure/tracks/game_thai_localization_20260928/test-strategy-phase4.md measure/runs/game_thai_localization_20260928/strategy-p4-* measure/runs/game_thai_localization_20260928/red-p4-remediation-4405179.* => no output; p4v-* absent (P4V deferred)",
+    "node measure/tools/generate.mjs --check => Measure facts are current (4 files); exit 0",
+    "./measure/doctor.sh --structural-only => Measure doctor found no structural errors; exit 0",
+    "node --import tsx checkRealRecords on measure/runs/game_thai_localization_20260928 and out/thai-p4 => p4v_latest_round: 0; problem: no p4v record; ok=false (expected while P4V is deferred)"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-a-cafc6a9.json",
+    "measure/runs/game_thai_localization_20260928/review-a-cafc6a9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "checkRealRecords passes rel_key and abs_key and fails no_entry, no_map and wrong_hash in my probe; U4b at tests/host/thai-shots.test.ts:206-294 and UNIT 10/10 pass; the only edge is the hard-coded checkout root at tests/host/thai-shots.test.ts:207."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "U4b fails on the pre-fix lookup and on a wrong hash; U7 has a planted Thai control and 7 files; LB6 reads report.mitr_missing on real DOM nodes; CP2 falsifiers fail in my probe, but no committed unit row pins the new CP2 value checks against a bad manifest."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 44051795..HEAD -- src demo packs is empty and the diff touches only 3 test files, plan.md, tech-debt.md and the two remediation run files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Plan remediation counts and durations match the red-p4-remediation-4405179 log block (10/15/17/9/8/6 tests, tsc 53 in 15 files), my UNIT rerun confirms 10 passed, and CO3 prints 13 files, 212 strings, 0 diffs at both bases."
+    }
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

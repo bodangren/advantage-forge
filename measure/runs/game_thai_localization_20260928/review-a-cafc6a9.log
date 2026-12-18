@@ -1,0 +1,24 @@
+progress: run 12167 started; provisional verdict pass written before final verification
+progress: HEAD cafc6a9fc50e74d37542d7a89389e89f70cc813c matches role_base_sha and audited_head_sha; diff 44051795..cafc6a9f is 7 files, 253 insertions, 8 deletions; src demo packs diff empty
+progress: read round 1 review, remediation diff, test-strategy-phase4.md, plan.md, tech-debt.md, routing artifacts, and the three changed test files
+progress: UNIT tests/host/thai-shots.test.ts via heavy runner => exit 0; Test Files 1 passed (1); Tests 10 passed (10); Duration 263ms
+progress: scratch probe => checkRealRecords rel_key/abs_key ok true; no_entry/no_map/wrong_hash ok false; manifestProblems good [] and 7 wrong-value variants nonempty
+progress: Thai scan 0 added characters; CO3 13 files / 212 strings / 0 pack diffs at 5217c621 and a226f0f3; tech-debt.md 50 lines; generate --check and doctor --structural-only exit 0
+progress: final JSON and log written; verdict pass; one new Nit F7 (U4b hard-coded checkout root)
+MEASURE_AGENT_RESULT
+run_id: 12167
+role: measure-review-a-correctness
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: cafc6a9fc50e74d37542d7a89389e89f70cc813c
+audited_head_sha: cafc6a9fc50e74d37542d7a89389e89f70cc813c
+current_head_sha: cafc6a9fc50e74d37542d7a89389e89f70cc813c
+commits: none (audit only; audited remediation commits 8a27563f and cafc6a9f in 44051795..cafc6a9f)
+tests_run: UNIT via heavy runner tests/host/thai-shots.test.ts => exit 0; Test Files 1 passed (1); Tests 10 passed (10); Duration 263ms; checkRealRecords probe => rel_key and abs_key ok true, no_entry/no_map/wrong_hash ok false with p4v_hash_mismatch 1; manifestProblems probe => good [], wrong_head/wrong_dirty/wrong_set/wrong_warning/wrong_sha/wrong_width/missing_item nonempty; CO3 at 5217c621 and a226f0f3 => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0; generate --check and doctor --structural-only => exit 0
+files: measure/runs/game_thai_localization_20260928/review-a-cafc6a9.json; measure/runs/game_thai_localization_20260928/review-a-cafc6a9.log
+plan_updates: none (audit only)
+known_failures: tests/preset-colour.test.ts baseline card tests_preset_colour_pin_20261216; tsc 53 errors in 15 files (not findings); no p4v record while P4V is deferred (not a finding)
+handoff: Orchestrator: accept the Phase 4 remediation (8a27563f, cafc6a9f) at cafc6a9f as pass; no blocker. F1 fixed and verified: checkRealRecords resolves capture_manifest_sha256 by absolute, relative and raw path; a valid record passes and a manifest with no hash entry or a wrong hash fails; U4b covers good and wrong hash and UNIT passes 10 of 10. F2 fixed: U7 scans 7 files including thai-lookback-2d-scroll.browser.test.ts. F3 fixed: CP2 asserts head_sha, dirty, item metadata, sizes and hashes; probe shows each wrong value fails. F5 fixed: LB6 asserts report.mitr_missing === 0. F4 and F6 are recorded in plan.md:687-688. No row was weakened, no production file changed, no Thai character added, CO3 reports 0 diffs over 212 strings, tech-debt.md holds 50 lines with true D11, D9 and N4 text. Plan counts and durations equal the red-p4-remediation log block. One new nonblocking Nit F7: U4b at tests/host/thai-shots.test.ts:207 hard-codes the main checkout root; use relative(ROOT, manifestPath) so the row works in worktrees. P4V stays [~] deferred and is not claimed; P4V must include only the four r<k> manifests, not the -scroll copy.
+END_MEASURE_AGENT_RESULT
