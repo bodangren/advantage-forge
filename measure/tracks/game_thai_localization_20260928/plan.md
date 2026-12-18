@@ -611,7 +611,8 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
   the files pass alone). The next run passed.
 - Late finding F1: tech-debt (round 3; a blank Thai pair loses a saved approval or stops the import; both results are safe; no shipped package holds a blank pair)
 - Late finding F3: tech-debt (round 3; seven known gaps, each safe, latent, or in a tool script; rows ADV24, ADV25, ADV27, ADV28, ADV30, ADV34, ADV38b pin them)
-- Open for the PM: confirm the wording of the two warning strings (strategy D7): selector "A Thai reviewer must still check the Thai meanings of this story." reader "A Thai reviewer must still check the Thai meanings in this story."; Phase 4 owns the missing .unreviewed style and the real-DOM screenshots.
+- Decided 2026-12-18 by the orchestrator: the two warning strings stand as written (strategy D7); the PM may reverse it. Phase 4 owns the missing .unreviewed style and the real-DOM screenshots.
+- Phase 3 acceptance (2026-12-18): pass at e3f34c4b, run 11901 (volcengine-agent-plan/glm-5.3-flash), measure/runs/game_thai_localization_20260928/phase-acceptance-e3f34c4.json; role gate PASS; zero blocking findings; zero strategy violations after the CO10 note.
 
 ## Phase 4: Verification
 
