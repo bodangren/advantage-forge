@@ -36,6 +36,9 @@ The two tracks of this section are under "## Shelved Tracks".
 - [~] **Track: Review Thai story content**
   *Link: [./tracks/game_thai_localization_20260928/](./tracks/game_thai_localization_20260928/)*
 
+- [ ] **Track: Card2D: keep the action row of an over-tall feedback card reachable on phones**
+  *Link: [./tracks/game_card2d_overtall_card_20261219/](./tracks/game_card2d_overtall_card_20261219/)*
+
 ## Riven Lands pack
 
 Execution order. The overview, the decisions, and the dependencies are in [riven-lands-roadmap.md](./riven-lands-roadmap.md).
