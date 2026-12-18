@@ -1427,28 +1427,127 @@ export async function answer3D(page: Page, wrong: boolean): Promise<void> {
   }, wrong);
 }
 
-/** Taps a game-pixel point of the 2D canvas: a finger on a phone, the mouse on a wide screen. */
-async function tap2d(page: Page, x: number, y: number): Promise<void> {
-  const p = await page.evaluate(
-    ([gx, gy]) => {
-      const g = (window as any).__apk3d.game();
-      const c = document.querySelector('.game-layer canvas')!.getBoundingClientRect();
-      const size = g.size();
-      return { x: c.x + (gx! * c.width) / size.width, y: c.y + (gy! * c.height) / size.height };
-    },
-    [x, y],
-  );
-  if (page.viewportSize()!.width < 700) await page.touchscreen.tap(p.x, p.y);
-  else await page.mouse.click(p.x, p.y);
+/** One reading of a card target: its game point, its CSS point, and the state around it. */
+export interface TapReading {
+  awaiting: string | null;
+  challenge: string | null;
+  targets: string[];
+  target: { x: number; y: number } | null;
+  css: { x: number; y: number } | null;
+  elementAtPoint: string | null;
+  canvas: { x: number; y: number; width: number; height: number } | null;
+  size: { width: number; height: number } | null;
+  readerOpen: boolean;
 }
 
-/** Taps the card target of a kind and id on the 2D canvas. */
+/** One tap attempt of the look action, with what the tap saw and whether the reader opened. */
+export interface LookTapAttempt extends TapReading {
+  attempt: number;
+  opened: boolean;
+}
+
+/** Diagnostic lines of the 2D look taps; printed only when THAI_P4_TRACE is set. */
+const trace = (line: string): void => {
+  if (process.env.THAI_P4_TRACE) console.log(`[thai-p4] ${line}`);
+};
+
+/** The description of an attempt, for a trace line and a failure message. */
+const describeTap = (a: LookTapAttempt): string =>
+  `attempt ${a.attempt}: challenge ${a.challenge} target ${JSON.stringify(a.target)} css ${JSON.stringify(a.css)} at ${a.elementAtPoint} awaiting ${a.awaiting} canvas ${JSON.stringify(a.canvas)} size ${JSON.stringify(a.size)} opened ${a.opened} targets ${a.targets.join(',')}`;
+
+/** Reads a card target of the 2D canvas: the game point, the CSS point, and what is at that point. */
+async function readTap(page: Page, kind: string, id: string): Promise<TapReading> {
+  return page.evaluate(
+    ([k, i]) => {
+      const w = window as any;
+      const game = w.__apk3d?.game?.();
+      const card = game?.card?.();
+      const t = card?.targets?.find((x: any) => x.kind === k && x.id === i) ?? null;
+      const canvas = document.querySelector('.game-layer canvas') as HTMLCanvasElement | null;
+      const rect = canvas?.getBoundingClientRect() ?? null;
+      const size = game?.size?.() ?? null;
+      let css: { x: number; y: number } | null = null;
+      let elementAtPoint: string | null = null;
+      if (t && rect && size) {
+        css = { x: rect.x + (t.x * rect.width) / size.width, y: rect.y + (t.y * rect.height) / size.height };
+        const el = document.elementFromPoint(css.x, css.y);
+        elementAtPoint = el ? `${el.tagName.toLowerCase()}.${(el as HTMLElement).className ?? ''}` : null;
+      }
+      return {
+        awaiting: card?.awaiting ?? null,
+        challenge: game?.state?.()?.challenge?.kind ?? null,
+        targets: (card?.targets ?? []).map((x: any) => `${x.kind}:${x.id}@${Math.round(x.x)},${Math.round(x.y)}`),
+        target: t ? { x: t.x, y: t.y } : null,
+        css,
+        elementAtPoint,
+        canvas: rect ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height } : null,
+        size,
+        readerOpen: document.querySelectorAll('.reader.on.over-game').length > 0,
+      };
+    },
+    [kind, id],
+  );
+}
+
+/**
+ * The target reading after two animation frames report the same target point: the card has
+ * stopped moving (a resume or a reflow can move it for a frame or two).
+ */
+async function stableTap(page: Page, kind: string, id: string, timeoutMs = 8000): Promise<TapReading> {
+  const start = Date.now();
+  let prev: { x: number; y: number } | null = null;
+  for (;;) {
+    const now = await readTap(page, kind, id);
+    if (now.target && prev && now.target.x === prev.x && now.target.y === prev.y) return now;
+    prev = now.target;
+    if (Date.now() - start > timeoutMs) return now;
+    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  }
+}
+
+/** Taps a CSS point with real input: a finger on a phone, the mouse on a wide screen. */
+async function tapPoint(page: Page, css: { x: number; y: number }): Promise<void> {
+  if (page.viewportSize()!.width < 700) await page.touchscreen.tap(css.x, css.y);
+  else await page.mouse.click(css.x, css.y);
+}
+
+/** Taps the card target of a kind and id on the 2D canvas, at its stable centre. */
 async function tapCard(page: Page, kind: string, id: string): Promise<void> {
-  const t = await page.evaluate(([k, i]) => (window as any).__apk3d.game().card().targets.find((x: any) => x.kind === k && x.id === i) ?? null, [kind, id]);
-  if (!t) throw new Error(`No ${kind} ${id} on the card`);
-  await tap2d(page, t.x, t.y);
+  const t = await stableTap(page, kind, id);
+  if (!t.target || !t.css) throw new Error(`No ${kind} ${id} on the card`);
+  await tapPoint(page, t.css);
   await page.waitForTimeout(160);
 }
+
+/**
+ * Taps the look action until the reader opens over the game. Each attempt reads the target again
+ * after two equal frames, taps its centre with real input, and waits for the reader. Bounded:
+ * after `attempts` misses it returns the trace; the caller fails with it.
+ */
+export async function tapLookUntilReader(page: Page, attempts = 3): Promise<{ opened: boolean; trace: LookTapAttempt[] }> {
+  const traceList: LookTapAttempt[] = [];
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    const point = await stableTap(page, 'action', 'look');
+    if (!point.target || !point.css) {
+      traceList.push({ ...point, attempt, opened: false });
+      trace(`look tap: no look target on the card (${describeTap(traceList[traceList.length - 1]!)})`);
+      return { opened: false, trace: traceList };
+    }
+    await tapPoint(page, point.css);
+    const opened = await page
+      .waitForSelector('.reader.on.over-game', { timeout: 8000 })
+      .then(() => true, () => false);
+    traceList.push({ ...point, attempt, opened });
+    trace(`look tap: ${describeTap(traceList[traceList.length - 1]!)}`);
+    if (opened) return { opened: true, trace: traceList };
+    await page.waitForTimeout(500);
+  }
+  return { opened: false, trace: traceList };
+}
+
+/** The failure message of a look tap that never opened the reader. */
+export const lookTapFailure = (where: string, traceList: readonly LookTapAttempt[]): Error =>
+  new Error(`${where}: the look action was offered but the reader did not open after ${traceList.length} taps: ${traceList.map(describeTap).join(' | ')}`);
 
 /** The 2D answer: every tap by real input. */
 async function answer2D(page: Page, wrong: boolean): Promise<void> {
@@ -1609,11 +1708,9 @@ export async function wrongUntilLookBack(dev: Dev, renderer: '3D' | '2D', maxTur
         if (feedback.look) {
           lookTaps += 1;
           if (lookTaps > 6) throw new Error(`Look action stayed available but the reader did not open after ${lookTaps - 1} taps (${renderer}, turn ${turn})`);
-          await tapCard(page, 'action', 'look');
-          const open = await page.waitForSelector('.reader.on.over-game', { timeout: 4000 }).then(() => true, () => false);
-          if (open) return { offered: true, turns: turn };
-          await page.waitForTimeout(600);
-          continue;
+          const tapped = await tapLookUntilReader(page);
+          if (tapped.opened) return { offered: true, turns: turn };
+          throw lookTapFailure(`${renderer}, turn ${turn}`, tapped.trace);
         }
         if (feedback.go) {
           await tapCard(page, 'action', 'go');
@@ -1642,11 +1739,9 @@ export async function wrongUntilLookBack(dev: Dev, renderer: '3D' | '2D', maxTur
       if (canLook) {
         lookTaps += 1;
         if (lookTaps > 6) throw new Error(`Look action stayed available but the reader did not open after ${lookTaps - 1} taps (${renderer}, turn ${turn})`);
-        await tapCard(page, 'action', 'look');
-        const open = await page.waitForSelector('.reader.on.over-game', { timeout: 4000 }).then(() => true, () => false);
-        if (open) return { offered: true, turns: turn };
-        await page.waitForTimeout(600);
-        continue;
+        const tapped = await tapLookUntilReader(page);
+        if (tapped.opened) return { offered: true, turns: turn };
+        throw lookTapFailure(`${renderer}, turn ${turn}`, tapped.trace);
       }
       await tapCard(page, 'action', 'go');
       await page.waitForTimeout(1600);
@@ -1664,27 +1759,32 @@ export async function openLookBack(dev: Dev, renderer: '3D' | '2D'): Promise<boo
   const page = dev.page;
   const readerOpen = (): Promise<boolean> =>
     page.waitForSelector('.reader.on.over-game', { timeout: 4000 }).then(() => true, () => false);
-  /** The action is offered again and taken. A tap right after the game resumes can miss: take it again. */
+  /**
+   * The action is offered again and taken. In 2D, the tap is retried on the stable target until
+   * the reader opens, then it fails with the trace. In 3D, a click right after the game resumes
+   * can miss: take it again.
+   */
   const take = async (): Promise<boolean> => {
+    if (renderer === '2D') {
+      const offered = await page
+        .waitForFunction(
+          () => {
+            const card = (window as any).__apk3d.game()?.card();
+            return card?.awaiting === 'feedback' && card.targets.some((x: any) => x.kind === 'action' && x.id === 'look');
+          },
+          undefined,
+          { timeout: 5000, polling: 150 },
+        )
+        .then(() => true, () => false);
+      if (!offered) return false;
+      const tapped = await tapLookUntilReader(page);
+      if (tapped.opened) return true;
+      throw lookTapFailure('2D look-back', tapped.trace);
+    }
     for (let attempt = 0; attempt < 3; attempt++) {
-      if (renderer === '3D') {
-        const offered = await page.waitForSelector('[data-action="look"]', { timeout: 5000 }).then(() => true, () => false);
-        if (!offered) return false;
-        await page.click('[data-action="look"]');
-      } else {
-        const offered = await page
-          .waitForFunction(
-            () => {
-              const card = (window as any).__apk3d.game()?.card();
-              return card?.awaiting === 'feedback' && card.targets.some((x: any) => x.kind === 'action' && x.id === 'look');
-            },
-            undefined,
-            { timeout: 5000, polling: 150 },
-          )
-          .then(() => true, () => false);
-        if (!offered) return false;
-        await tapCard(page, 'action', 'look');
-      }
+      const offered = await page.waitForSelector('[data-action="look"]', { timeout: 5000 }).then(() => true, () => false);
+      if (!offered) return false;
+      await page.click('[data-action="look"]');
       if (await readerOpen()) return true;
     }
     return false;
@@ -1731,6 +1831,7 @@ export async function closeLookBack(page: Page): Promise<void> {
   await page.waitForFunction(() => document.querySelector('.reader.on') === null);
   // The game resumes on the next frames; an immediate tap on its canvas can miss.
   await page.waitForTimeout(500);
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 }
 
 /** The canvas of the running game: the 3D stage canvas, or the canvas in the 2D game layer. */
