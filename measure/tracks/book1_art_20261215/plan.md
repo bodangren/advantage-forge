@@ -544,7 +544,8 @@ Due: Lesson 1 art by 2026-12-20. All lessons by 2027-01-12.
 
     Tasks 7 to 11 wait for the art-requests TSV files from Workbooks. The folder `~/Desktop/handoff/book1-redesign/art-requests/` does not exist.
 
-- [b] Task 12b: The final hand-off and the spend report for Lessons 2 to 14. — deferred:workbooks (Tasks 7 to 11 wait for the art-request TSV files from Workbooks after its acceptance; the five Lesson 1 manifests are outputs, not requests)
+- [ ] Task 12b: The final hand-off and the spend report for Lessons 2 to 14. — deferred:workbooks (Tasks 7 to 11 wait for the art-request TSV files from Workbooks after its acceptance; the five Lesson 1 manifests are outputs, not requests)
+  - Marker is [ ] only so that doctor counts the track as open; the task is blocked by deferred:workbooks.
   - The final report waits for Tasks 7 to 11.
   - Each book folder in `~/Desktop/handoff/book1-redesign/art/<book>/` holds `manifest.tsv` and
     `check-table.md`.
