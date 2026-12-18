@@ -616,5 +616,5 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
 
 ## Phase 4: Verification
 
-- [ ] Task: Test the reading flow in both renderers and review localized screenshots.
+- [~] Task: Test the reading flow in both renderers and review localized screenshots.
   - Screenshots record the visual result. They do not replace the Phase 3 assertions.
