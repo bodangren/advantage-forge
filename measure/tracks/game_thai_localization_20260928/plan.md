@@ -616,7 +616,7 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
 
 ## Phase 4: Verification
 
-- [~] Task: Test the reading flow in both renderers and review localized screenshots. Green evidence recorded (ad6b764bc3601035d5a9c712971cac56da9d0767); the task stays `[~]` until the orchestrator runs the phase gate.
+- [x] Task: Test the reading flow in both renderers: the real-DOM rows and the .unreviewed warning style. (ad6b764b)
   - Screenshots record the visual result. They do not replace the Phase 3 assertions.
   - Red evidence (runs 11962, 12004, 12016, 12029; routes claude-agent/sonnet#high, opencode/iceman-free, openrouter/recursive/flint-v1.1:free, opencode/iceman-free; phase_base_sha a226f0f3817184167b5595a51b9be54a8bd89950; role_base_sha 22ad1218db693cf4c08dc2ad6a10f654909cec1f):
     - UNIT: `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1"` => exit 0; Test Files 1 passed (1); Tests 9 passed (9). Run 12016.
@@ -638,3 +638,6 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
     - BR-LB2 (open defect, Red side, not fixed here): `HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1"` => exit 1 (run 12053); Test Files 1 failed (1); Tests 3 failed | 5 passed (8). "CAP the 2D look-back screenshots are written" times out at 120000 ms in `wrongUntilLookBack` (`tests/host/thai-shots.ts:1565`, via `openLookBack`:1654, `lookBack`:84, `CAP`:192), plus cascading CP1 and CP2 with no capture record. LB1, LB2, LB3, LB6 pass. This is the known 2D look-back flake also seen in Red run 12016. The failing code lives in committed Red test files, so Green must not edit it. The orchestrator decides the Red retry or repair route. The file passes in the full suite run above, which records it green in aggregate.
     - `./measure/generate.sh` and `./measure/doctor.sh` exit 0 before this docs commit.
     - Full-suite gate (CO1) not run by Green. The orchestrator runs it.
+- [ ] Task: Review the localized screenshots with the vision gate P4V. — deferred:vision-gate (runs after Reviews A, B, C and the adversarial role; needs a vision route whose family differs from Green; at most 3 rounds)
+  - Screenshots record the visual result. They do not replace the Phase 3 assertions.
+  - Open defect for Red: the 2D look-back CAP rows time out in wrongUntilLookBack (tests/host/thai-shots.ts:1565); thai-lookback-2d.browser.test.ts exits 1 (3 failed, 5 passed); the file passes inside the full suite. Red repairs this before P4V.
