@@ -1,0 +1,42 @@
+P4V round 1 vision gate log
+judge_route: claude-agent/sonnet#xhigh
+audited_head: 12e1d21009ccd25de57fd1d2e154d2dd4ffd6b0e
+progress: 5 of 35 images read (lilys-toy-box PH 3, PG 2); no defect so far
+progress: 10 of 35 images read (mias-balloon-animals PH 3, PG 2); no defect so far
+progress: 15 of 35 images read (mia-is-a-big-bear PH 3, PG 2); no defect so far; 4x enlargements read for the PH crops
+progress: 20 of 35 images read (aunt-anna-and-the-band PH 3, PG 2); D-collide found in the PH images of aunt-anna (a tone mark or silencer mark fused with the hook of the next leading vowel)
+progress: 24 of 35 images read (WD 4); the same D-collide shows in the wide aunt-anna page
+progress: 29 of 35 images read (WN warning part 5); notice legible, distinct, not blocking
+progress: 35 of 35 images read (OG 4, WN look-back 2); OG shows no contact
+progress: pixel scans of PG gloss texts and OG pages done; the strip under the gloss sheet in pg-aunt-anna-and-the-band-p-gloss-long shows the same contact
+progress: judgement written; 19 of 22 keys true; false keys PH.marks_clear, PG.marks_clear, WD.marks_clear
+
+keys_true: 19
+keys_total: 22
+images_read: 35
+verdict: fail
+false_key: PH.marks_clear
+false_key: PG.marks_clear
+false_key: WD.marks_clear
+
+MEASURE_AGENT_RESULT
+run_id: 12264
+role: vision-review (gate P4V, round 1)
+status: fail
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+audited_head_sha: 12e1d21009ccd25de57fd1d2e154d2dd4ffd6b0e
+built_by_commit: 12e1d21009ccd25de57fd1d2e154d2dd4ffd6b0e
+judge_route: claude-agent/sonnet#xhigh (judge family claude; builder family mimo)
+verdict: fail
+keys_true: 19
+keys_total: 22
+images_read: 35
+false_keys: PH.marks_clear, PG.marks_clear, WD.marks_clear
+commits: the one docs commit that adds the p4v-round1 files (the sha is in the report of this run)
+tests_run: node --import tsx -e checkRealRecords from tests/host/thai-shots.ts on measure/runs/game_thai_localization_20260928 with out/thai-p4. Run 1 reported two record-format problems (evidence for PH.one_face and OG.one_face named no image id); I fixed the record, not the helper. Run 2: p4v_latest_round 1, p4v_keys_total 22, p4v_keys_true 19, p4v_stale_images 0, p4v_hash_mismatch 0, p4v_thai_chars 0, p4v_false_keys PH.marks_clear,PG.marks_clear,WD.marks_clear, no problem line; ok is false only because the verdict is fail before round 3. Pixel scans and enlargements ran in the session scratch folders and under /home/daniebo/.cache/opencode-scratch/p4v-r1. No test suite ran.
+files: measure/runs/game_thai_localization_20260928/p4v-round1-12e1d21.json; measure/runs/game_thai_localization_20260928/p4v-round1-12e1d21.log; measure/runs/game_thai_localization_20260928/p4v-round1-manifest-read.json; measure/runs/game_thai_localization_20260928/p4v-round1-manifest-warning.json; measure/runs/game_thai_localization_20260928/p4v-round1-manifest-lookback-3d.json; measure/runs/game_thai_localization_20260928/p4v-round1-manifest-lookback-2d.json
+plan_updates: none
+known_failures: PH.marks_clear, PG.marks_clear and WD.marks_clear are false. One cause: a tone mark or silencer mark touches the hook of the next leading vowel in the aunt-anna-and-the-band story (paragraph 0 indexes 66-67; paragraph 2 indexes 13-14 and 142-143). First failing images: ph-aunt-anna-and-the-band-p-page, pg-aunt-anna-and-the-band-p-gloss-long, wd-aunt-anna-and-the-band-l-page. The 19 other keys are true.
+handoff: Orchestrator: the gate verdict is fail (V5). Send the three false keys to Green as one CSS task in src/host/host.css only (P4H3): open a gap between a mark at the right end of a Thai syllable and the hook of the next leading vowel in the .para .th reader text (for example a small letter-spacing), and check that the gloss .thm text is not worse. Never change a Thai string. Then capture round 2 on a new head with THAI_P4_ROUND=r2 (V4: the same head and image hashes make a round invalid) and run P4V round 2. Advisories go to the review and the debt list (V6): warning_above_fold, lang_attribute_missing (D11), ascii_punctuation_weight, mid_word_line_breaks, green_level_pill, english_punctuation_orphan. Facts changed: none.
+END_MEASURE_AGENT_RESULT

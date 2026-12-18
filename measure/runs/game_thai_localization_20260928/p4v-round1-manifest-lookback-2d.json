@@ -1,0 +1,85 @@
+{
+  "round": "r1",
+  "part": "lookback-2d",
+  "head_sha": "12e1d21009ccd25de57fd1d2e154d2dd4ffd6b0e",
+  "dirty": false,
+  "started_ms": 1797626189212,
+  "images": 3,
+  "advisory": {
+    "warning_above_fold_2d": false
+  },
+  "items": [
+    {
+      "id": "og-mias-balloon-animals-p-2d",
+      "set": "OG",
+      "file": "og-mias-balloon-animals-p-2d.png",
+      "sha256": "119c2bc913078722874db8157da9b5a0752ac6bff030ad12942e66befc8404d9",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "2D",
+      "story": "mias-balloon-animals",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 173,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "og-mias-balloon-animals-l-2d",
+      "set": "OG",
+      "file": "og-mias-balloon-animals-l-2d.png",
+      "sha256": "5935d8f64c4cab777ec8a9721d6c1ff4843b1b2669f97ad7e5179dc0d1675320",
+      "width": 1280,
+      "height": 720,
+      "device": "L",
+      "renderer": "2D",
+      "story": "mias-balloon-animals",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 173,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 1280,
+      "expect_height": 720
+    },
+    {
+      "id": "wn-mias-balloon-animals-p-lookback-2d",
+      "set": "WN",
+      "file": "wn-mias-balloon-animals-p-lookback-2d.png",
+      "sha256": "4f8943a053e2ac807764a4438ec6a4364f60754670dcc2a7fdf626f5a467b9c0",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "2D",
+      "story": "mias-balloon-animals",
+      "lang_view": "en",
+      "warning": "shown",
+      "forced": true,
+      "fonts": null,
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    }
+  ]
+}
