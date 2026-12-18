@@ -5,10 +5,10 @@
  * All Thai test data comes from the packs at run time or from code point numbers (P4H4).
  * The rows pass at Red: they test the helper that Red writes, with synthetic controls.
  */
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   DEMO_DIR,
@@ -203,6 +203,96 @@ describe('thai-shots helper (U1 to U7)', () => {
     }
   });
 
+  it('U4b a good record with repo-relative manifest paths passes and a wrong hash fails', async () => {
+    const root = '/home/daniebo/Desktop/advantage-forge';
+    const base = mkdtempSync(join('/home/daniebo/.cache/opencode-scratch', 'thai-p4-unit-'));
+    try {
+      const runDir = join(base, 'run');
+      const outDir = join(base, 'out');
+      const roundDir = join(outDir, 'r1');
+      mkdirSync(runDir, { recursive: true });
+      mkdirSync(roundDir, { recursive: true });
+
+      const imageId = 'ph-a-p-page';
+      const imageFile = `${imageId}.png`;
+      const imagePath = join(roundDir, imageFile);
+      writeFileSync(imagePath, Buffer.from('png-bytes'));
+      const future = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+      utimesSync(imagePath, future, future);
+      const imageSha = createHash('sha256').update(readFileSync(imagePath)).digest('hex');
+
+      const head = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+      const manifest = {
+        round: 'r1',
+        part: 'read',
+        head_sha: head,
+        dirty: false,
+        started_ms: Date.now(),
+        images: 1,
+        advisory: {},
+        items: [
+          {
+            id: imageId,
+            set: 'PH',
+            file: imageFile,
+            sha256: imageSha,
+            width: 100,
+            height: 100,
+            device: 'P',
+            renderer: 'phaser',
+            story: 's',
+            lang_view: 'th',
+            warning: 'none',
+            forced: false,
+            fonts: [],
+            kind: 'page',
+            expect_width: 100,
+            expect_height: 100,
+          },
+        ],
+      };
+      const manifestPath = join(base, 'manifest-read.json');
+      writeFileSync(manifestPath, JSON.stringify(manifest));
+      const manifestSha = createHash('sha256').update(readFileSync(manifestPath)).digest('hex');
+      const manifestRel = relative(root, manifestPath);
+
+      const record = {
+        gate: 'P4V',
+        round: 1,
+        judge_route: 'claude-agent/sonnet#xhigh',
+        judge_family: 'claude',
+        builder_family: 'glm',
+        audited_head: head,
+        built_by_commit: 'bbbbbbbb',
+        capture_manifests: [manifestRel],
+        capture_manifest_sha256: { [manifestRel]: manifestSha },
+        images_read: 1,
+        inputs: [manifestRel],
+        verdict: 'pass',
+        checks: Object.fromEntries(VISION_KEYS.map((key) => [key, true])),
+        evidence: Object.fromEntries(VISION_KEYS.map((key) => [key, `read ${imageId} and found it fine`])),
+        advisory: {},
+        notes: 'synthetic',
+      };
+      writeFileSync(join(runDir, 'p4v-round1-aaaaaaaa.json'), JSON.stringify(record));
+
+      const good = await checkRealRecords({ runDir, outDir });
+      expect(good.ok, `relative manifest path should pass: ${good.lines.join(' | ')}`).toBe(true);
+      expect(good.lines).toContain('p4v_hash_mismatch: 0');
+
+      const bad = {
+        ...record,
+        capture_manifest_sha256: { [manifestRel]: '0'.repeat(64) },
+      };
+      writeFileSync(join(runDir, 'p4v-round1-aaaaaaaa.json'), JSON.stringify(bad));
+      const badResult = await checkRealRecords({ runDir, outDir });
+      expect(badResult.ok, 'wrong manifest hash must fail').toBe(false);
+      expect(badResult.lines.some((line) => line.startsWith('p4v_hash_mismatch:') && line !== 'p4v_hash_mismatch: 0')).toBe(true);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
   it('U5 the freshness checker accepts fresh images and rejects each defect', () => {
     const fresh = (): FreshnessInput => ({
       images: [
@@ -294,9 +384,10 @@ describe('thai-shots helper (U1 to U7)', () => {
       'thai-warning.browser.test.ts',
       'thai-lookback-3d.browser.test.ts',
       'thai-lookback-2d.browser.test.ts',
+      'thai-lookback-2d-scroll.browser.test.ts',
     ].map((name) => join(ROOT, 'tests', 'host', name));
     for (const file of newFiles) expect(existsSync(file), `${file} exists`).toBe(true);
-    expect(newFiles.length).toBe(6);
+    expect(newFiles.length).toBe(7);
     expect(filesWithThai(newFiles), 'no new file holds a Thai character').toEqual([]);
     expect(readFileSync(newFiles[0]!, 'utf8').length, 'the scan reads real content').toBeGreaterThan(1000);
   });

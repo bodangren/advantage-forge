@@ -619,8 +619,15 @@ export async function checkRealRecords(options: { runDir: string; outDir: string
   const staleImages = fresh.problems.filter((p) => p.includes('older than a source file')).length;
   const hashMismatch = fresh.problems.filter((p) => p.includes('hash changed') || p.includes('file is missing')).length;
   const manifestHashProblems = manifests.filter((m) => {
-    const expected = isObject(record.capture_manifest_sha256) ? record.capture_manifest_sha256[m.path] : undefined;
-    return typeof expected !== 'string' ? true : sha256File(m.path) !== expected;
+    const map = isObject(record.capture_manifest_sha256) ? (record.capture_manifest_sha256 as Record<string, unknown>) : null;
+    if (!map) return true;
+    const rel = m.path.startsWith(ROOT + '/') ? m.path.slice(ROOT.length + 1) : m.path;
+    const raw = Array.isArray(record.capture_manifests)
+      ? (record.capture_manifests as string[]).find((p) => (p.startsWith('/') ? p : join(ROOT, p)) === m.path)
+      : undefined;
+    const expected = [m.path, rel, raw].find((k): k is string => typeof k === 'string' && typeof map[k] === 'string');
+    const hash = expected ? map[expected] : undefined;
+    return typeof hash !== 'string' ? true : sha256File(m.path) !== hash;
   }).length;
   const falseKeys = VISION_KEYS.filter((key) => checks[key] !== true);
   const thaiChars = countThai(raw) + countThai(log);
@@ -1414,12 +1421,38 @@ export function manifestProblems(path: string, capture: Capture, cases: readonly
   const m = JSON.parse(readFileSync(path, 'utf8')) as Manifest;
   if (m.round !== capture.round) problems.push('round differs');
   if (!/^[0-9a-f]{40}$/.test(m.head_sha)) problems.push('head_sha is not a git sha');
+  const head = headSha();
+  if (m.head_sha !== head) problems.push(`head_sha ${m.head_sha} differs from HEAD ${head}`);
   if (typeof m.dirty !== 'boolean') problems.push('dirty is not a boolean');
+  const dirty = treeDirty();
+  if (m.dirty !== dirty) problems.push(`dirty ${String(m.dirty)} differs from tree ${String(dirty)}`);
   if (m.images !== cases.length) problems.push(`images: ${m.images}, cases: ${cases.length}`);
   if (m.items.length !== cases.length) problems.push(`items: ${m.items.length}, cases: ${cases.length}`);
   const keys = ['id', 'set', 'file', 'sha256', 'width', 'height', 'device', 'renderer', 'story', 'lang_view', 'warning', 'forced', 'fonts'];
   for (const item of m.items) for (const key of keys) if (!(key in item)) problems.push(`${item.id}: no ${key}`);
-  for (const c of cases) if (!m.items.some((i) => i.id === c.id)) problems.push(`${c.id}: not in the manifest`);
+  for (const c of cases) {
+    const item = m.items.find((i) => i.id === c.id);
+    if (!item) {
+      problems.push(`${c.id}: not in the manifest`);
+      continue;
+    }
+    if (item.set !== c.set) problems.push(`${c.id}: set ${String(item.set)} expected ${c.set}`);
+    if (item.device !== c.device) problems.push(`${c.id}: device ${String(item.device)} expected ${c.device}`);
+    if (item.renderer !== c.renderer) problems.push(`${c.id}: renderer ${String(item.renderer)} expected ${c.renderer}`);
+    if (item.story !== c.story) problems.push(`${c.id}: story ${String(item.story)} expected ${c.story}`);
+    if (item.lang_view !== 'en' && item.lang_view !== 'th') problems.push(`${c.id}: lang_view ${String(item.lang_view)} not in en|th`);
+    if (item.warning !== 'none' && item.warning !== 'shown') problems.push(`${c.id}: warning ${String(item.warning)} not in none|shown`);
+    if (typeof item.forced !== 'boolean') problems.push(`${c.id}: forced is not a boolean`);
+    const cap = capture.items.find((i) => i.id === c.id);
+    if (!cap) {
+      problems.push(`${c.id}: no capture record`);
+      continue;
+    }
+    if (item.sha256 !== cap.sha256) problems.push(`${c.id}: sha256 differs from capture record`);
+    if (item.width !== cap.width) problems.push(`${c.id}: width ${String(item.width)} differs from capture ${String(cap.width)}`);
+    if (item.height !== cap.height) problems.push(`${c.id}: height ${String(item.height)} differs from capture ${String(cap.height)}`);
+    if (item.file !== cap.file) problems.push(`${c.id}: file differs from capture record`);
+  }
   return problems;
 }
 

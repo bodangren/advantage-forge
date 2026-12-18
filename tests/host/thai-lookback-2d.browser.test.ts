@@ -178,6 +178,7 @@ describe('2D look-back rows (LB1 to LB3, LB6)', () => {
       const report = await thaiLayoutReport(dev.page, SAMPLE);
       expect(report.boxes, 'Thai boxes probed').toBeGreaterThan(0);
       expect(report.probeFredokaLeaksMitr, 'the font probe control').toBe(false);
+      expect(report.mitr_missing, 'nodes with no Mitr glyph').toBe(0);
       expect(report.fallback_glyphs, `fallback_glyphs: ${report.fallback_glyphs}`).toBe(0);
       expect(report.break_before_nonstarter, `break_before_nonstarter: ${report.break_before_nonstarter}`).toBe(0);
       expect(report.leading_vowel_stranded, `leading_vowel_stranded: ${report.leading_vowel_stranded}`).toBe(0);
