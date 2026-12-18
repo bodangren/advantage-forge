@@ -1,0 +1,37 @@
+Phase acceptance log: game_thai_localization_20260928, Phase 3: Integration, HEAD 4d3bf8c3 (run_id 11901).
+
+HEAD check: git rev-parse HEAD returns 4d3bf8c352b3432debed34d0f46471e9ad641edb. It matches the immutable audited HEAD, so audited_head_is_current is true. The phase base is 69c7e96c. The working tree holds no change to any Thai-track path; the dirty files belong to other sessions.
+
+Phase diff: 69c7e96c..4d3bf8c3 holds 99 commits, of which 48 carry track_id game_thai_localization_20260928 (the audit set). Riven-track commits interleave and are out of scope per the brief. The 48-commit path union stays on the CO5 allowlist of test-strategy.md section 12. Between the prerequisite HEAD fad385e9 and the audited HEAD, the Thai-track commits are 27c60174 (adversarial side a tests), fe320b7f (duel side b tests), 8dd45e73 (one-line old-browser test repair), and 4d3bf8c3 (docs, spec, strategy, plan, tech-debt). All four touch only tests, docs, and Measure files. git diff --stat fad385e9..4d3bf8c3 -- src scripts demo packs lists only Riven files (packs/riven-lands assets and scripts/preset-colour-check.mjs), so no Thai production code changed after the prerequisite state and the round-2 and adversarial results still apply.
+
+Tasks: all nine Phase 3 tasks are [x] with implementation shas in plan.md (G1 312c0f2d, G5a 92dae2c0, G5b e769a2fc, G5c 840d8995, G5 task 4 3ee85f04, G2 916c48b9, G3 ebf2be56, G4 b0612e43, G6 bd44d2d5; remediation Green 4559a844). G7 and G8 are named monorepo tasks and Phase 4 is [ ] by design. The three late-finding dispositions are recorded: plan.md:612-613 holds late findings F1 (blank Thai pair, safe on both sides) and F3 (seven it.fails pins), and measure/tech-debt.md:12 holds TD-84 (review B F3 path handling, round-2 deferral ruling, remediation plan, reopen trigger) plus both round-3 late findings.
+
+Prerequisites: the round-1 artifacts bind d9f43bd8 (A pass with 5 nits, B fail on blocker F1 run 11839, C pass with 4 Majors run 11840). The round-2 and adversarial artifacts bind fad385e9 (A 11852, B 11853, C 11854 all pass; side a run 11858 with test commit 27c60174, side b run 11859 with test commit fe320b7f, both pass). The plan gate record matches every artifact. The full suite was not rerun here: the adversarial role gate ran it at fad385e9 (preset-colour excluded per the known baseline card; one transient Phaser flake reran clean; plan.md:608-611).
+
+Live verification at the audited HEAD: the CO3 equivalent script in this run folder gives thai_files_checked 13, thai_strings_compared 212, thai_pack_diffs 0 against 5217c621^ and against 69c7e96c, both exit 0 (212 strings is the expected count). The 12-file Phase 3 suite through the heavy runner exits 0 with Test Files 12 passed (12) and Tests 249 passed | 9 expected fail (258); the 9 expected fails are exactly the recorded it.fails pins ADV13b, ADV17b, ADV24, ADV25, ADV27, ADV28, ADV30, ADV34, ADV38b, so no stale intentional-red row hides in the aggregate. node measure/tools/generate.mjs --check and ./measure/doctor.sh --structural-only both exit 0. Registry text (A6/CO10): tracks.md [~], status.md in_progress 12/13, TD-12 Open; no resolved claim anywhere. Demo index rows read reviewed: true, the released-gate state recorded by plan.md.
+
+Nonblocking note routed to the orchestrator: the strategy CO10 row keeps its pre-gate clause (the rows now read true after the released sentence gate) and names measure/status.md where the file is measure/generated/status.md; rows CO5, CO7, MU14, MU16, MU34, MU35, MU38, and D1 got dated notes in 4d3bf8c3 but CO10 did not. No gate effect. Housekeeping: the Thai run artifacts (round-1 and round-2 review results, adversarial files, this acceptance) are untracked and the orchestrator commits them at closeout.
+
+Verdict: PASS. Phase 3 is accepted at 4d3bf8c3. Open items that are not findings: the PM confirmation of the two warning strings (D7) and Phase 4.
+
+MEASURE_AGENT_RESULT
+status: pass
+role: measure-phase-acceptance
+track: game_thai_localization_20260928
+phase: Phase 3: Integration
+run_id: 11901
+audited_head_sha: 4d3bf8c352b3432debed34d0f46471e9ad641edb
+phase_base_sha: 69c7e96c17c7052c7a125c963842419f1f900e8b
+role_base_sha: 4d3bf8c352b3432debed34d0f46471e9ad641edb
+current_head_sha: 4d3bf8c352b3432debed34d0f46471e9ad641edb
+retry_recommendation: none
+blocking_findings: 0
+nonblocking_findings: 0
+test_strategy_violations: 1 (stale pre-gate clause in the CO10 row; no gate effect; dated note suggested for the next docs refresh)
+adversarial_testing_required: yes (done at fad385e9, duel d-11858 both sides pass; test-only commits after it verified)
+ux_browser_review_required: no (Phase 3 runs on a stub per test-strategy.md section 13; Phase 4 owns the real DOM and screenshots)
+full_suite: not rerun by the acceptance; the adversarial role gate ran it at fad385e9 and passed (plan.md:608-611)
+live_checks: CO3 thai_pack_diffs 0 with thai_strings_compared 212 against 5217c621^ and 69c7e96c; 12-file Phase 3 suite 12 passed, 249 passed | 9 expected fail (258); generate.mjs --check exit 0; doctor.sh --structural-only exit 0
+result_json: measure/runs/game_thai_localization_20260928/phase-acceptance-4d3bf8c.json
+handoff: No blocker. PM confirms the two warning strings (D7), then Phase 4 starts. Housekeeping: commit the untracked Thai run files and add a dated note to the CO10 row.
+END_MEASURE_AGENT_RESULT

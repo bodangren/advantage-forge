@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 3: Integration",
+  "run_id": 11852,
+  "phase_base_sha": "69c7e96c17c7052c7a125c963842419f1f900e8b",
+  "role_base_sha": "fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+  "audited_head_sha": "fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+  "status": "pass",
+  "summary": "The remediation closes the review B blocker. The bank importer keeps source.review only when every approved output entry is an unchanged saved approved entry (BI19), and main() builds every story before any write. The schema rejects origin missing with a translation and weak evidence (OM1, OM2, EV1 to EV3). The list script refuses an empty overwrite (RL8 to RL13). The two warning strings are simple present and true for every unreviewed state. The targeted run passed 9 files and 182 tests. The 13 packs keep every Thai character (212 Thai strings). No blocking finding remains. Nine non-blocking findings remain: spec.md rules 6 and the source.review survival line now disagree with the code, one importer mutation survives the tests, and seven small code, doc, and registry items.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] review-a: measure/tracks/game_thai_localization_20260928/spec.md:115 (rule 6: 'An entry with no translation, or with origin `missing`, is not counted') and spec.md:212 ('The saved `source.review` survives while any saved approved entry survives') now disagree with the code. src/apk3d/contracts/story-input.ts:335 counts every translated entry, so an unparsed translated `missing` entry reads unreviewed (row OM2). scripts/apk3d-import-bank.ts:299-329 keeps source.review only when every approved output entry matches a saved approved entry (row BI19). Review B F1 asked to amend spec.md:212; no commit of the remediation changed spec.md. test-strategy.md MU14 ('An `origin: 'missing'` entry counts as unreviewed') now describes intended behavior for a translated entry, and D1 quotes the old rule 6. Rationale: the code follows the review findings and is stricter, but the spec is the contract for Review A and the closeout. Fix (orchestrator, before closeout): amend spec.md:115 to 'An entry with no translation is not counted. The schema rejects origin `missing` with a translation.'; amend spec.md:212 to 'The saved `source.review` survives only when every approved output entry is an unchanged saved approved entry and the record file exists.'; reword MU14 to name an untranslated `missing` entry.",
+    "F2 [Minor] review-a: scripts/apk3d-import-bank.ts:306, :311, :317 compare `old?.review === 'approved'`. No row fails when the check becomes `old !== undefined`. BI19 changes the text in all three cases, so `old` is undefined. BI12 case 2 (tests/apk3d/bank-import.test.ts:646-654) approves an unchanged word that the saved pack holds as unreviewed, but it asserts only the word review. With the mutation, a package marker approves a word that the reviewer left unreviewed, the importer keeps the record, and the pack reads reviewed true. That is the harm of review B F1 by a second path. The Green decision that a re-asserted approved marker on unchanged saved-approved text keeps the record is also not pinned (plan.md:530-531 names the gap). Fix (Red): in BI12 case 2, assert that source.review is undefined and that toStoryIndexEntry(...).reviewed is false; add one BI19 case that re-asserts an approved marker on unchanged saved-approved text and expects the record kept.",
+    "F3 [Nit] review-a: src/apk3d/contracts/story-input.ts:332-333 says that a translated `missing` entry on an unparsed object 'counts as unreviewed, because origin `missing` never approves text'. entryState (story-input.ts:343) returns approved for that entry when it has review 'approved', so with a documented approval the pack reads true. OM2 tests only review 'unreviewed' and an absent review. Fix: reword the comment to 'counts like any translated entry; with no approved review it reads unreviewed', or return unreviewed for origin `missing` before rule 2 and add the case to OM2.",
+    "F4 [Nit] review-a: scripts/thai-sentence-review-list.mjs:97 skips a sentence with origin `missing` also when it holds a translation, and line 87 returns false for that origin. The contract now counts that entry and reads it unreviewed (story-input.ts:335, :347). The script reads raw files without the parser (review C F6), so such a sentence shows a warning in the reader but is absent from the review list. The remediation made the C F6 gap wider, and TD-85 names C F6 only by number. Fix: delete line 97 (hasText already filters untranslated entries), return true at line 87, and write the C F6 content in TD-85.",
+    "F5 [Nit] review-a: anti-pattern A11. docs/thai-pipeline-scope.md:13, :15, :20, :58-63 and docs/thai-gloss-audit.md:11 cite lines that c67a99cd refreshed against d9f43bd8. Green 4559a844 then moved them. At HEAD toStoryIndexEntry is story-input.ts:389 (the derivation is :315-399), the index schema is :289-301, the legacy field is :533 and :548, and the bank index call is apk3d-import-bank.ts:410. Lines 250-262 now hold the paragraph-index check of storyInputSchema. Fix: refresh the citations at closeout, after the last code commit.",
+    "F6 [Nit] review-a: measure/tech-debt.md:12 TD-85 says 'An unknown flag, a missing option value, or a bad pack folder ends in a stack trace.' After 4559a844 the script prints one line and exits 1 (rows RL12 and RL13 pass). TD-86 names review B F7 only by number: its text and its exit criterion do not name the missing test matrix for isRecordFile (scripts/apk3d-import-bank.ts:171-181). Fix: delete the stack-trace sentence from TD-85, and add 'test isRecordFile with an absolute path, a `..` segment, an outside symlink, a directory, and a FIFO' to TD-86.",
+    "F7 [Nit] review-a: src/apk3d/contracts/story-input.ts:68-75 (isPlainRelativePath) rejects '://' but accepts a scheme with no slashes, for example 'javascript:alert(1)', 'data:text/html,x', and 'mailto:x'. Review B F4 asked for 'no scheme'. No code renders recordPath, and the bank importer needs an existing file, so the risk is latent. Fix: reject /^[A-Za-z][A-Za-z0-9+.-]*:/ and add the three values to EV3.",
+    "F8 [Nit] review-a: scripts/apk3d-import-bank.ts:369-414. No row covers the build-before-write order (H7), and Green did not add the pure helper seam that the Red note for R2 asked for. The write loop still converts pictures with sharp (line 397) and copies audio after the loop wrote the story.json of earlier stories, so a sharp failure on a later story leaves index.json stale. Fix: convert pictures and copy audio for every story before the first story.json write, or extract a pure plan step with a row for a bad later package; otherwise record the gap in TD-86.",
+    "F9 [Nit] review-a: tests/apk3d/contracts.test.ts:627 and :1013 cite 'rows OM1 to OM3'. Only OM1 and OM2 exist. Fix: write 'rows OM1 and OM2'."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD gives fad385e9c6cf6dee8f84d6a985510c2422f506ec, equal to audited_head_sha and role_base_sha. git status shows no change to a Thai-track path (only other-session files).",
+    "Thai-track commits in 69c7e96c..fad385e9: 44 by track_id. The remediation adds c67a99cd (docs, strategy, tech-debt), 59ef1470 (Red tests), 4a915d86 (Red log), 4559a844 (Green: apk3d-import-bank.ts, thai-sentence-review-list.mjs, story-input.ts, strings.en.ts), and fad385e9 (Green evidence). Every path is on the updated CO5 allowlist.",
+    "Earlier findings. Review A: F1 closed (the three comments name no measure/ path; grep of the nine test files finds none); F2 closed by c67a99cd but the citations moved again (F5 here); F3 closed (CO5, CO7, H4, MU16, MU27, A9 updated in test-strategy.md); F4 closed (--force guard, RL8 to RL11); F5 closed (DM3 guard, tests/host/demo-stories.test.ts:139-143). Review B: F1 closed in code (BI19) but spec.md:212 is not amended (F1 here); F2 closed in code, not tested (F8 here); F3 accepted as TD-84; F4 closed by EV1 to EV3 except a scheme with no slashes (F7 here); F5 closed by OM1 and OM2; F6 accepted as TD-85; F7 accepted in TD-86 by number only (F6 here); F8 closed by the status note in docs/thai-review-record.md:63-68. Review C: F1 closed (guard); F2 closed for tense and truth, the PM confirmation stays openly pending (plan.md Green notes), and the two keys keep 'of' and 'in'; F3 closed; F4 closed (docs refreshed, docs/apk-port.md:337-343 records the three fields); F5 closed for plain errors, escaping accepted as TD-85; F6 accepted in TD-85 by number only (F4 here); F7, F8, F9 accepted as TD-86.",
+    "Bank importer: buildBankStory (scripts/apk3d-import-bank.ts:299-329) lists each approved paragraph, word, and sentence and keeps source.review only when at least one exists, each matches a saved approved entry by the S2 match keys, and isRecordFile passes. kept() no longer counts survivors. A saved `missing` entry cannot reach kept() with a translation, because savedParagraph and savedSentence match on the Thai text and the saved pack passes the new schema.",
+    "main() (scripts/apk3d-import-bank.ts:369-414) reads each package, its saved pack, and its audio paths, and calls buildBankStory for every story before the first mkdirSync or write. The removed `keep` set had no reader at d9f43bd8 (git grep shows only its declaration and add).",
+    "Schema: storyParagraphSchema, storyVocabularySchema, and storySentenceSchema keep .strict() and add the missing-translation refine; practiceWordSchema extends vocabularyFields (zod 4 forbids extend on a refined object) and adds the same refine. No caller uses .extend, .shape, .pick, or .omit on these schemas (grep over src, scripts, tests). source.review checks a calendar date, a visible reviewer character, and a plain relative path.",
+    "Derivation: entryState (story-input.ts:341-348) and isStoryReviewed (:368-386) keep rules 1 to 5, D1 (the translation filter runs first), and D2 (incomplete evidence returns false). Only isCounted changed (:335). For a parsed pack the result is the same as before, because the schema allows origin missing only with no translation.",
+    "Edited old rows: the G1 row 'strict schemas accept origin and review' still checks workbook and model on all three kinds and missing on the two kinds with an optional translation, and the field-alone loop; it proves acceptance of every valid pair. DV10 now uses an untranslated paragraph with origin missing and review unreviewed under a documented approval and expects true; a mutation that counts untranslated entries makes it false, so it still catches MU14 in its untranslated form.",
+    "Warnings: src/host/strings.en.ts:25 and :38 read 'A Thai reviewer must still check the Thai meanings of this story.' and '... in this story.'. Each has 12 words, uses 'must' with the simple present, and is true for each false state of the spec table (partial, unreviewed, approved false, missing evidence, approved entries with no evidence). Both pass through esc() (selector.ts:176, reader.ts:104).",
+    "List script: parseArgs accepts --force; main() refuses an empty list over an existing file without --force; the catch prints the first line of the message and sets exit code 1. RL8 runs a copy of the script in a temporary root and every RL row asserts the hash of docs/thai-sentence-review-list.md. git diff --stat d9f43bd8 fad385e9 -- docs/thai-sentence-review-list.md is empty.",
+    "Thai text: git diff --stat d9f43bd8 fad385e9 -- demo tests/fixtures is empty. git diff --word-diff-regex=. 5217c621^ fad385e9 over the 13 packs shows only an added comma after each Thai translation line and added origin, review, and source.review lines; no Thai character is added or removed. grep -c of Thai lines over the 13 story.json files gives 24+22+27+26+5+5+12+15+15+16+14+18+13 = 212, equal to thai_strings_compared 212 in the strategy and the Green log. The exact CO3 heredoc could not run: the shell tool denies node with node:child_process and the scratchpad write. DM6, WI9, and PP5 passed in the vitest run.",
+    "No Thai literal: grep -nP for the Thai range over the four changed test files, the list script, the bank importer, story-input.ts, and strings.en.ts finds only src/host/strings.en.ts:32 (the language name, present before this phase).",
+    "Plan evidence (A5): plan.md Red block quotes 'Tests 11 failed | 109 passed (120)', equal to red-remediation-d9f43bd-vitest.log:295-296, and the 11 failing rows match lines 6-21 of that log. red-remediation-d9f43bd-tsc.log holds 53 'error TS' lines. The Green block quotes 'Tests 182 passed (182)', equal to this run. git diff 59ef1470 4559a844 -- tests/ is empty. Every [x] task of Phase 3 carries a commit sha (plan.md:35, 67, 100, 146, 185, 229, 278, 351, 410).",
+    "Callers: buildBankStory is called by main() and tests only; toStoryIndexEntry by scripts/apk3d-import.ts:458, :477, scripts/apk3d-import-bank.ts:410, src/host/reader.ts:104, and tests; the refined schemas are reached only through parseStoryInput and parsePracticeInput. Green reports that all 13 packs parse and the tsc count stays 53; the demo-stories and contracts rows that parse every pack passed here.",
+    "Round: the brief supplied no CONTEST item, so no earlier review-a finding needs a withdrawal. The earlier review-a findings F1 to F5 are closed as listed above."
+  ],
+  "commands": [
+    "git rev-parse HEAD => fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+    "git log --oneline 69c7e96c..fad385e9 --grep=game_thai_localization => 44 Thai-track commits; remediation commits c67a99cd, 59ef1470, 4a915d86, 4559a844, fad385e9",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1\" => exit 0; Test Files 9 passed (9); Tests 182 passed (182)",
+    "git show 4559a844 => four files changed: scripts/apk3d-import-bank.ts, scripts/thai-sentence-review-list.mjs, src/apk3d/contracts/story-input.ts, src/host/strings.en.ts",
+    "git show 59ef1470 -- tests/ => BI19, OM1, OM2, EV1 to EV3, RL8 to RL13 added; G1 acceptance row and DV10 edited; three comments reworded; DM3 guard added",
+    "git diff --stat 59ef1470 4559a844 -- tests/ => empty",
+    "git diff --stat d9f43bd8 fad385e9 -- demo tests/fixtures docs/thai-sentence-review-list.md => empty",
+    "git diff --word-diff=porcelain --word-diff-regex=. -U0 5217c621^ fad385e9 -- demo/public/stories tests/fixtures/stories => only commas and origin, review, source.review, reviewed, translationsGenerated lines change; no Thai character added or removed",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' <the 13 story.json files> => 212 Thai lines in 13 files",
+    "node --input-type=module -e <CO3 command> 5217c621^ => denied by the shell permission (node:child_process); scratchpad write also denied",
+    "grep -nP '[\\x{0E00}-\\x{0E7F}]' <changed tests, scripts, src files> => only src/host/strings.en.ts:32 (pre-existing language name)",
+    "grep measure/ over the nine test and helper files => no match",
+    "grep -c 'error TS' measure/runs/game_thai_localization_20260928/red-remediation-d9f43bd-tsc.log => 53",
+    "git grep -n keep d9f43bd8 -- scripts/apk3d-import-bank.ts => the removed keep set had no reader",
+    "grep OM3 over *.ts and *.md => tests/apk3d/contracts.test.ts:627 and :1013 only"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-a-fad385e.json",
+    "measure/runs/game_thai_localization_20260928/review-a-fad385e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "scripts/apk3d-import-bank.ts:299-329 closes review B F1 and the schema refines close B F4 and B F5, with edge gaps at story-input.ts:332-333 (comment), thai-sentence-review-list.mjs:97 (raw-file divergence), and story-input.ts:68-75 (scheme with no slashes)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 11 new rows failed first (red-remediation-d9f43bd-vitest.log:295-296) and carry controls, but the mutation old !== undefined at apk3d-import-bank.ts:306 survives BI12 and BI19, and the main() reorder has no row."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 4559a844 lists only the four owned files, and git diff --stat d9f43bd8 fad385e9 -- demo tests/fixtures is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The plan quotes match the logs (Tests 11 failed | 109 passed (120); Tests 182 passed (182); 53 error TS lines), but spec.md:115 and :212 and the doc citations at docs/thai-pipeline-scope.md:13-63 are stale after 4559a844."
+    }
+  ]
+}

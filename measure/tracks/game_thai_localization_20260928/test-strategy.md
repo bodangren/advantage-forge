@@ -451,7 +451,7 @@ No gap blocks a test. The points below need a default. Each row of section 6 use
 | CO7 | `docs/thai-review-record.md` and the other fixture packs. | The record diff is empty. A fixture pack other than the practice pack changes only if CO3 passes. (updated 2026-12-17 after the gate: the record diff is NOT empty. It holds Daniel's two answers and the status note.) |
 | CO8 | `./measure/doctor.sh --structural-only` and `node measure/tools/generate.mjs --check`. | Both exit 0. The orchestrator runs the generator and commits `measure/generated/*` (A10). |
 | CO9 | Mutation record. | Each MU row of the closed tasks has a recorded failing row. |
-| CO10 | Registry text (A6). | `measure/tracks.md`, `measure/status.md`, and TD-12 do not say that the Thai content is reviewed, approved, or resolved. The four demo rows read `reviewed: false` until the deferred gate. |
+| CO10 | Registry text (A6). | `measure/tracks.md`, `measure/generated/status.md`, and TD-12 do not say that the Thai content is reviewed, approved, or resolved. The four demo rows read `reviewed: false` until the deferred gate. (updated 2026-12-18: the sentence gate released on 2026-12-17; the four demo rows now read reviewed: true; the status file is measure/generated/status.md) |
 
 CO3 command. Run it from the repository root. It prints labeled integers:
 

@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+run_id: 11852
+role: measure-review-a-correctness
+status: pass
+track: game_thai_localization_20260928
+phase: P3 (r2) (Phase 3: Integration)
+phase_base_sha: 69c7e96c17c7052c7a125c963842419f1f900e8b
+role_base_sha: fad385e9c6cf6dee8f84d6a985510c2422f506ec
+audited_head_sha: fad385e9c6cf6dee8f84d6a985510c2422f506ec
+current_head_sha: fad385e9c6cf6dee8f84d6a985510c2422f506ec
+commits: audited the 44 Thai-track commits in 69c7e96c..fad385e9, with focus on the remediation c67a99cd, 59ef1470, 4a915d86, 4559a844, fad385e9; HEAD equals the audited head
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"; exit 0; Test Files 9 passed (9); Tests 182 passed (182)
+files: measure/runs/game_thai_localization_20260928/review-a-fad385e.json; measure/runs/game_thai_localization_20260928/review-a-fad385e.log
+plan_updates: none (audit only)
+proof: No blocker. Review B F1 is closed in code (apk3d-import-bank.ts:299-329, BI19); every earlier finding of reviews A, B, and C is closed, or accepted as TD-84 to TD-86, or openly pending (PM wording confirmation). Thai text is unchanged: no pack changed in d9f43bd8..fad385e9, the character word-diff against 5217c621^ adds or removes no Thai character, and the 13 packs hold 212 Thai lines (the CO3 heredoc itself was denied by the shell permission). Plan counts match the logs (Red 11 failed, 109 passed, 120; Green 182 passed; tsc 53). Non-blocking: F1 [Major] spec.md:115 (rule 6) and spec.md:212 (source.review survival) disagree with the new code; MU14 and D1 quote the old rule. F2 [Minor] the mutation old !== undefined at apk3d-import-bank.ts:306/:311/:317 survives; BI12 case 2 does not assert source.review or reviewed. F3 [Nit] story-input.ts:332-333 comment is false for a translated missing entry with review approved. F4 [Nit] thai-sentence-review-list.mjs:97 and :87 skip a translated missing sentence that the contract reads unreviewed. F5 [Nit] doc line citations (thai-pipeline-scope.md:13-63, thai-gloss-audit.md:11) moved again after 4559a844. F6 [Nit] TD-85 stack-trace text is stale; TD-86 names B F7 only by number. F7 [Nit] isPlainRelativePath accepts 'javascript:x' and 'data:x'. F8 [Nit] the main() reorder has no row and a sharp failure still leaves a stale index. F9 [Nit] contracts.test.ts:627 and :1013 cite OM3, which does not exist.
+known_failures: tests/preset-colour.test.ts; tsc 53 errors in 15 files (none Thai)
+handoff: Orchestrator: accept Phase 3 review A (r2) as pass. Default for F1: amend spec.md:115 and spec.md:212 to the code behavior and reword MU14 and D1 before closeout; reverse only if the PM wants the old rule 6. Route F2 (and F9) to Red as a test-only round, or record F2 in TD-86 at your choice. Refresh F5 citations at closeout after the last code commit. F3, F4, F6, F7, F8 go to Green or TD-85/TD-86; none blocks the phase gate. The PM confirmation of the warning wording stays pending.
+END_MEASURE_AGENT_RESULT

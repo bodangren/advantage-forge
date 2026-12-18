@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 11853
+role: review-b
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 3: Integration
+commits: none
+tests_run: git rev-parse HEAD (fad385e9, the audited head, at the start and at the end). heavy-run.sh vitest run tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/unreviewed-warning.test.ts --maxWorkers=1: Test Files 4 passed (4), Tests 112 passed (112). Inline tsx probes: 25 F1 variants, 44 record paths, 25 dates, 22 reviewers, missing-origin kinds, timing at 1,000,000 characters, 12 prototype inputs, 7 main() scenarios S0 to S6, the real importer with the real packages (index.json byte-identical, review fields equal in 4 of 4), 14 list-script runs, and a parse of all 13 packs. Nothing written in the repository outside measure/runs.
+files: measure/runs/game_thai_localization_20260928/review-b-fad385e.json, measure/runs/game_thai_localization_20260928/review-b-fad385e.log
+plan_updates: none
+known_failures: No blocking finding. F1 of the first review is closed. Nonblocking: N1 [Minor] scripts/apk3d-import-bank.ts:391-411 a failed image conversion leaves stale index.json after earlier story.json writes; N2 story-input.ts:67-74 recordPath accepts 'javascript:' style schemes; N3 story-input.ts:49-52 reviewer deny-list misses U+00AD, U+3164, and others; N4 thai-sentence-review-list.mjs:141-145 the guard refuses an empty list only, and --out follows a symlink; N5 measure/tech-debt.md:12 stale cites and stack-trace text in TD-84 and TD-85, and TD-86 omits the F7 matrix; N6 apk3d-import-bank.ts:306,311,317 the mutation old !== undefined survives every row. Known baselines (tests/preset-colour.test.ts, 53 tsc errors) are not findings.
+handoff: Orchestrator, no blocker, so continue to the phase gate. Route N5 to the closeout (the orchestrator owns tech-debt.md), and N1, N2, N3, N4, and N6 to one optional Red and Green round or to TD-86. TD-84 (path containment for audio and image paths) is an acceptable deferral if the cites are corrected and TD-84 to TD-86 move to their own rows before TD-12 closes. No question for the user. I still cannot read Daniel's Google Task replies, and the DM rows check that docs/thai-review-record.md names them.
+END_MEASURE_AGENT_RESULT

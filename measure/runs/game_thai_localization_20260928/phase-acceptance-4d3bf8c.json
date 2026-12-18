@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 3: Integration",
+  "run_id": "11901",
+  "baseline_sha": "69c7e96c17c7052c7a125c963842419f1f900e8b",
+  "phase_base_sha": "69c7e96c17c7052c7a125c963842419f1f900e8b",
+  "role_base_sha": "4d3bf8c352b3432debed34d0f46471e9ad641edb",
+  "audited_head_sha": "4d3bf8c352b3432debed34d0f46471e9ad641edb",
+  "current_head_sha": "4d3bf8c352b3432debed34d0f46471e9ad641edb",
+  "audited_head_is_current": true,
+  "status": "pass",
+  "summary": "Phase 3 passes acceptance at 4d3bf8c3 with run_id 11901. All nine Phase 3 tasks are [x] with implementation shas in plan.md; G7 and G8 stay with the monorepo by design and Phase 4 is not started. The prerequisites bind correctly: Reviews A, B, C round 1 at d9f43bd8 (B fail on blocker F1), the remediation commits c67a99cd, 59ef1470, 4a915d86, 4559a844, fad385e9, Reviews A, B, C round 2 at fad385e9 (runs 11852-11854, all pass), the adversarial duel d-11858 (side a run 11858 with test commit 27c60174, side b run 11859 with test commit fe320b7f, both pass), and the role gate ran the full suite at that state. Every Thai-track commit after fad385e9 is test-only or docs-only (27c60174, fe320b7f, 8dd45e73, 4d3bf8c3), so the prerequisite results still apply. The three late-finding dispositions are recorded in plan.md and measure/tech-debt.md. The acceptance re-ran the live checks at the audited HEAD: CO3 Thai-unchanged gives thai_files_checked 13, thai_strings_compared 212, thai_pack_diffs 0 against 5217c621^ and against the phase base 69c7e96c; the 12-file Phase 3 suite through the heavy runner gives Test Files 12 passed (12), Tests 249 passed | 9 expected fail (258) with the 9 expected fails being exactly the recorded it.fails pins; generate.mjs --check and doctor.sh --structural-only exit 0.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "notes": [
+    "Full suite: not rerun by the acceptance, per the brief. The adversarial role gate ran it at the prerequisite state fad385e9 with tests/preset-colour.test.ts excluded (known baseline, card tests_preset_colour_pin_20261216); the first run had two transient Phaser import failures in tests/games/magic-defense/ (known flake, the files pass alone) and the next run passed. plan.md:608-611 records this. The acceptance re-executed the full 12-file Phase 3 surface itself instead.",
+    "Riven-track commits interleave on the same branch and are out of scope per the brief. Between fad385e9 and 4d3bf8c3 they touch packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, scripts/preset-colour-check.mjs, tests/riven-variants.test.ts, tests/preset-colour.test.ts, and Riven measure files only. The production-path diff fad385e9..4d3bf8c3 over src, scripts, demo, packs holds no Thai path, so the Thai production content at the audited HEAD equals the prerequisite state fad385e9.",
+    "Test-only commits allowed after the prerequisite HEAD fad385e9: 27c60174 (adds tests/apk3d/thai-adversarial-a.test.ts plus its run files), fe320b7f (adds tests/apk3d/thai-adversarial-b.test.ts plus its run files), 8dd45e73 (one line in tests/old-browser/index-math.test.ts), and the docs-only commit 4d3bf8c3 (docs, spec, strategy, plan, tech-debt). None touches production code.",
+    "A5 check of the plan gate record against the artifacts: Review A round 1 pass with 5 nits, Review B round 1 fail with blocker F1, Review C round 1 pass with 4 Majors, round 2 runs 11852/11853/11854 all pass, duel runs 11858/11859 both pass, test repair 8dd45e73, and the full-suite gate record all match the JSON files and logs. The plan claims no clean full-suite pass of its own, so no false-claim text stands.",
+    "Open items that are NOT findings: the PM confirmation of the two warning strings (strategy D7; plan.md:614) and Phase 4 (the missing .unreviewed style and the real-DOM screenshots). Both stay with their owners by design.",
+    "Housekeeping: the six round-1 and round-2 review result files, both adversarial run files, and this acceptance result are untracked worktree files. The orchestrator commits the run folder at closeout. The scratch script co3-thai-unchanged.mjs in this run folder documents the exact equivalent CO3 check that the acceptance ran (the heredoc form of the strategy command is denied by the shell rules, the same reason Review A round 1 used an equivalent check).",
+    "The strategy-correction violation recorded by duel side b (test-strategy.md section 7 rows MU34, MU35, MU38 killed only word variants) is closed by 4d3bf8c3, which adds dated update notes to those rows, to MU14, MU16, and to default D1. Verified in the commit diff."
+  ],
+  "evidence": [
+    "HEAD: git rev-parse HEAD gives 4d3bf8c352b3432debed34d0f46471e9ad641edb, equal to the immutable audited HEAD; the tree holds no change to any Thai-track path (the dirty files belong to other sessions).",
+    "Phase scope: git log --oneline 69c7e96c..4d3bf8c3 lists 99 commits; 48 carry track_id game_thai_localization_20260928 (the audit set) and the rest are Riven-track or other-track commits, out of scope. The 48-commit path union from git log --name-only stays on the CO5 allowlist of test-strategy.md section 12 (the four demo story.json files and the demo index, the practice pack and fixture index, story-input.ts, the three host files, the two importers and the list script, the five docs, tests/, and the Measure registry, generated, track, and run files). No off-allowlist path appears.",
+    "Tasks: all nine Phase 3 tasks are [x] with shas in plan.md — G1 312c0f2d, G5a 92dae2c0, G5b e769a2fc, G5c 840d8995, G5 task 4 3ee85f04, G2 916c48b9, G3 ebf2be56, G4 b0612e43, G6 bd44d2d5; the remediation Green 4559a844 is recorded in the plan round section. G7 and G8 are named monorepo tasks (plan.md:594-595) and Phase 4 is [ ] (plan.md:618).",
+    "Prerequisite binding: review-a-d9f43bd.json, review-b-d9f43bd.json, and review-c-d9f43bd.json all bind audited_head_sha d9f43bd8 (round 1; B status fail on blocker F1, run 11839); review-a-fad385e.json (run 11852), review-b-fad385e.json (run 11853), review-c-fad385e.json (run 11854), adversarial-fad385e.json (run 11858, side a), and adversarial-duel-fad385e.json (run 11859, side b) all bind audited_head_sha fad385e9 with status pass.",
+    "Late-finding dispositions: plan.md:612-613 records late finding F1 (blank Thai pair loses a saved approval or stops the import; both results safe) and F3 (seven known gaps pinned by ADV24, ADV25, ADV27, ADV28, ADV30, ADV34, ADV38b as it.fails), and plan.md:612 names the Review B F3 ruling; measure/tech-debt.md:12 (TD-12 row) records TD-84 (bank importer path handling, review B F3, accepted as a deferral in round 2, with the remediation plan and the reopen trigger) and both round-3 late findings. All three dispositions are present in both files as the brief requires.",
+    "CO3 Thai-unchanged at the audited HEAD: node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs '5217c621^' prints thai_files_checked: 13, thai_strings_compared: 212, thai_pack_diffs: 0 and exits 0; the same script against the phase base 69c7e96c prints the same three counts and exits 0. Both match the strategy pass rule (thai_pack_diffs 0 and thai_strings_compared above 0) and the expected 212 strings.",
+    "Phase 3 suite at the audited HEAD: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/apk3d/thai-adversarial-a.test.ts tests/apk3d/thai-adversarial-b.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/old-browser/index-math.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1' gives exit 0, Test Files 12 passed (12), Tests 249 passed | 9 expected fail (258). The 9 expected fails match the nine it.fails rows named in adversarial-fad385e.json (ADV13b, ADV17b, ADV24, ADV25, ADV27, ADV28, ADV30, ADV34, ADV38b), so no stale intentional-red row hides in the aggregate. The count is consistent with the remediation Green claim (9 files, 182 tests) plus the 48 side-a rows and 23 side-b rows plus the repaired old-browser file.",
+    "Measure gates at the audited HEAD: node measure/tools/generate.mjs --check prints Measure facts are current (4 files). and exits 0; ./measure/doctor.sh --structural-only prints Measure doctor found no structural errors. and exits 0.",
+    "A6/CO10 registry text: measure/tracks.md:36 holds the Thai track at [~] with no resolved claim; measure/generated/status.md:56 reads in_progress 12/13; the TD-12 row reads Open. No registry file says the Thai content is reviewed, approved, or resolved.",
+    "Post-gate data state: demo/public/stories/index.json reads reviewed: true on all four rows, which matches the released sentence gate (plan.md G5 task 4 Green evidence: 39 sentences approved by Daniel on 2026-12-17) and the committed packs.",
+    "Adversarial depth: side a ran 138 mutations (132 killed with the new rows, 6 alive with reasons: 5 equivalent or unreachable, S2 pinned by ADV30) and a 1500-run seeded property with no false reviewed true; side b ran 144 mutations on a detached worktree of fad385e9 (28 real survivors closed by ADVB1 to ADVB23, 11 alive with reasons) and 41 edge probes. Both JSONs record empty blocking_findings and the plan routes their late findings to tech-debt.",
+    "The 8dd45e73 repair is real: git show --stat 8dd45e73 lists one changed line in tests/old-browser/index-math.test.ts (the reader.ts pin moved from line 198 to 200 after G6), and tests/old-browser/index-math.test.ts passes in the 12-file run."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 4d3bf8c352b3432debed34d0f46471e9ad641edb (equals the immutable audited HEAD; audited_head_is_current true)",
+    "git log --oneline 69c7e96c17c7052c7a125c963842419f1f900e8b..4d3bf8c352b3432debed34d0f46471e9ad641edb => 99 commits; 48 with track_id game_thai_localization_20260928 (audit set), the rest Riven or other tracks (out of scope per brief)",
+    "git log --format=%H --grep='track_id: game_thai_localization_20260928' 69c7e96c..4d3bf8c3 => the 48 Thai-track commit SHAs, from 1deead33 (G1 Red) to 4d3bf8c3 (gate docs)",
+    "git diff --name-status fad385e9..4d3bf8c3 => Thai paths are tests/apk3d/thai-adversarial-a.test.ts (A), tests/apk3d/thai-adversarial-b.test.ts (A), tests/old-browser/index-math.test.ts (M), five docs, Measure track, run, and tech-debt files; the remaining paths are Riven-track (packs/riven-lands assets, scripts/preset-colour-check.mjs, tests/riven-variants.test.ts, tests/preset-colour.test.ts, Riven measure files)",
+    "git diff --stat fad385e9..4d3bf8c3 -- src scripts demo packs => only packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, scripts/preset-colour-check.mjs (Riven track_ids cc16e930, 38d67d2c, 9e8b8463); empty for every Thai path, so no Thai production code changed after the prerequisite HEAD",
+    "git show --stat 27c60174 fe320b7f 8dd45e73 4d3bf8c3 => 27c60174 adds tests/apk3d/thai-adversarial-a.test.ts plus 2 run files; fe320b7f adds tests/apk3d/thai-adversarial-b.test.ts plus 2 run files; 8dd45e73 changes 1 line in tests/old-browser/index-math.test.ts; 4d3bf8c3 changes docs and Measure files only. All four are test-only or docs-only",
+    "grep audited_head_sha over review-a-d9f43bd.json review-b-d9f43bd.json review-c-d9f43bd.json => all three bind d9f43bd842482dfc82690812d778dc726fd6ac8a (round 1)",
+    "grep audited_head_sha over review-a-fad385e.json review-b-fad385e.json review-c-fad385e.json adversarial-fad385e.json adversarial-duel-fad385e.json => all five bind fad385e9c6cf6dee8f84d6a985510c2422f506ec (round 2 and adversarial)",
+    "grep status/run_id over the prerequisite artifacts => round 1: A pass, B fail (run 11839, blocker F1), C pass (run 11840); round 2: A pass (11852), B pass (11853), C pass (11854); adversarial side a pass (11858), duel side b pass (11859)",
+    "node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs '5217c621^' => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0",
+    "node measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs '69c7e96c' => thai_files_checked: 13; thai_strings_compared: 212; thai_pack_diffs: 0; exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/apk3d/thai-adversarial-a.test.ts tests/apk3d/thai-adversarial-b.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/old-browser/index-math.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1' => exit 0; Test Files 12 passed (12); Tests 249 passed | 9 expected fail (258); the 9 expected fails are the recorded it.fails pins ADV13b, ADV17b, ADV24, ADV25, ADV27, ADV28, ADV30, ADV34, ADV38b",
+    "node measure/tools/generate.mjs --check => Measure facts are current (4 files).; exit 0",
+    "./measure/doctor.sh --structural-only => Measure doctor found no structural errors.; exit 0",
+    "grep -n TD-84 measure/tech-debt.md => TD-12 row holds TD-84 with the path-handling description, the round-2 deferral ruling, the remediation plan, and the reopen trigger, plus the round-3 late findings F1 and F3",
+    "grep -n game_thai_localization measure/tracks.md measure/generated/status.md => tracks.md:36 reads [~]; status.md:56 reads in_progress 12/13; no resolved claim",
+    "grep reviewed demo/public/stories/index.json => four rows read reviewed: true (post-gate state recorded by plan.md G5 task 4)",
+    "git show 4d3bf8c3 -- measure/tracks/game_thai_localization_20260928/test-strategy.md => dated update notes added to MU14, MU34, MU35, MU38, and D1 (closes the duel side b strategy violation)"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/phase-acceptance-4d3bf8c.json",
+    "measure/runs/game_thai_localization_20260928/phase-acceptance-4d3bf8c.log",
+    "measure/runs/game_thai_localization_20260928/co3-thai-unchanged.mjs"
+  ],
+  "test_strategy_violations": [
+    "test-strategy.md section 12 row CO10 keeps the pre-gate clause 'The four demo rows read reviewed: false until the deferred gate' with no dated update note, while the sentence gate released on 2026-12-17 and the four demo rows now read reviewed: true (demo/public/stories/index.json; recorded by plan.md G5 task 4 and the plan gate record). Rows CO5, CO7, MU14, MU16, MU34, MU35, MU38, and D1 carry dated notes in 4d3bf8c3, CO10 does not, and the CO10 row also names measure/status.md where the file is measure/generated/status.md. No gate effect: the CO10 registry clause holds (tracks.md [~], status.md in_progress 12/13, TD-12 Open), the post-gate state is the more-reviewed direction, and Daniel's answer is recorded in docs/thai-review-record.md. Fix: one dated note on the CO10 row in the next docs refresh."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The 12-file Phase 3 suite passes at the audited HEAD (249 passed | 9 expected fail, the 9 being the recorded it.fails pins), CO3 gives thai_pack_diffs 0 for both required bases, and the four demo rows read reviewed: true from the released sentence gate."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Every task has failing-first Red evidence with row names and run logs in plan.md, the adversarial round killed 132 of 138 (side a) and 28 of 39 real survivors (side b) mutations, and the acceptance re-executed 258 tests including both adversarial files at 4d3bf8c3."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The 48 Thai-track commits touch only CO5-allowlisted paths, the four post-prerequisite commits are test-only or docs-only, and the production-path diff fad385e9..4d3bf8c3 over src scripts demo packs holds only Riven-track files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every plan claim cites a saved log or run JSON and the acceptance re-ran the live checks, but the six review result files are still untracked worktree files and the strategy CO10 row keeps a stale pre-gate clause."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 3,
+      "evidence": "Its pass verdict at d9f43bd8 missed Review B's F1 blocker (changed approved text kept source.review and the pack read reviewed true), which sat in its spec-rule scope; the five nits it raised each reproduced and the remediation closed them (A9 comments, DM3 non-empty guard, RL8 to RL13)."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its fail verdict named the blocker with a live probe (saved pack plus a changed Thai paragraph and approved markers reads reviewed true) and the fix in 4559a844 holds: the BI19 rows pass in the acceptance 12-file run."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 3,
+      "evidence": "Its pass verdict at d9f43bd8 missed the same cross-scope blocker; its own probes were real and became remediation items (the origin-missing hole became OM1/OM2, the list-script default became RL8 to RL13, the warning text changed in 4559a844)."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "claude-agent/opus#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Round 2 at fad385e9: I checked its closure ledger against c67a99cd, 59ef1470, 4a915d86, 4559a844, and fad385e9 and against the passing suite; it kept the PM wording item open, which plan.md:614 still records as open."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Round 2 re-probed its own F1 with 25 variants and found no blocker, ruled F3 into TD-84, and the TD-84 row in measure/tech-debt.md:12 carries the ruling, the owner, and the reopen trigger."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Round 2 probe-verified the --force guard and the one-line error behavior (rows RL8 to RL13 pass in the acceptance run) and routed the residuals to TD-85 and TD-86 by number."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Side a (run 11858): its 48-row test file runs in the acceptance suite and the 9 expected fails match its it.fails list exactly; its late findings F1 and F3 sit in plan.md:612-613 and tech-debt.md:12 per the round-3 stop rule."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "claude-agent/opus#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Duel side b (run 11859): its 23-row test file passes in the acceptance suite, and the test_strategy_violation it recorded (MU34, MU35, MU38 kill word variants only) is closed by the dated notes in 4d3bf8c3 that I read in the commit diff."
+    }
+  ],
+  "handoff": "No blocker. Phase 3 is accepted at 4d3bf8c3 with run_id 11901. Next: the PM confirms the wording of the two warning strings (strategy D7, plan.md:614), then Phase 4 (test the reading flow in both renderers and review localized screenshots; it owns the missing .unreviewed style). G7 and G8 stay with the monorepo per plan.md. Housekeeping: commit the untracked Thai run files (round-1 and round-2 review results, adversarial files, this acceptance) and add a dated note to the stale CO10 clause in test-strategy.md section 12."
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 3: Integration",
+  "run_id": 11854,
+  "route": "claude-agent/sonnet#xhigh",
+  "phase_base_sha": "69c7e96c17c7052c7a125c963842419f1f900e8b",
+  "role_base_sha": "fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+  "audited_head_sha": "fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "F1 to F4 of the first review are closed in substance. The list script refuses an empty overwrite and prints one plain line with exit 1. The schema rejects origin missing with a translation on all four entry kinds and names the field. The two warning texts are in the simple present, true for every unreviewed state, and neutral. 116 plus 66 targeted tests pass. No blocking finding. Seven nonblocking findings stay: stale line cites in two documents, four validation rules missing from apk-port.md, the list script still differs from the contract for three raw inputs, TD-85 text is stale, one ambiguous message, two warning texts that differ by one word, and one unfinished F1 detail. The PM confirmation of the warning wording (D7) is still pending.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Minor] review-c docs/thai-pipeline-scope.md:13,15,20,60-63 and docs/thai-gloss-audit.md:11: The docs refresh c67a99cd cited story-input.ts lines that were right at c67a99cd. The Green commit 4559a844 then added 39 to 42 lines above them. Now toStoryIndexEntry is at 389-400 (cited 329-365), isStoryReviewed at 368-386, storyIndexEntrySchema at 289-301 (cited 250-262), thaiGlossesGenerated at 533 and 548 (cited 491 and 506). The schema cite 48-164 now ends inside storySourceSchema, which starts at 174, and storyInputSchema starts at 224. The text and the tables are right and only the numbers moved. Fix: refresh the numbers in the closeout (test-strategy.md A11 assigns this step there) or cite function names only. Rationale: a volatile claim of the record-drift class, no reader gets a wrong behaviour, so this is not a Green round.",
+    "N2 [Minor] review-c docs/apk-port.md:337-343: The block 'Differences of the Forge story contract' lists the three new fields but not the four rules that 4559a844 added. A monorepo mirror (gap G7) must copy them: origin missing with a translation is rejected on a paragraph, a vocabulary item, a sentence, and a practice word (story-input.ts:77,95,113,133,440); source.review.date must be a real calendar day (:55); recordPath must be a plain relative path (:68); reviewer must hold a visible character (:52). A mirror that copies the field list only accepts packs that Forge rejects, and an origin missing entry with a translation reads reviewed true there. Fix: add four bullets to the block. Rationale: the block is the handoff of the contract to the monorepo.",
+    "N3 [Nit] review-c scripts/thai-sentence-review-list.mjs:82,87,97 against src/apk3d/contracts/story-input.ts:335,347: The script reads raw files and still differs from the contract for three inputs (probe on a scratch copy of lilys-toy-box: sentences s-1 to s-3 changed, s-4 set to review unreviewed as control; the script listed only s-4). A translated sentence with origin missing is skipped at line 97, but the contract now counts it as unreviewed (isCounted no longer skips it). An unknown origin returns false at line 87, but the contract returns unreviewed. An unknown review value returns false at line 82, but the contract falls through to the origin rules. The schema rejects all three values, so no shipped pack holds them. Earlier F6 is open, and TD-85 cites 'review C F5 and F6' without the content of F6. Fix: delete line 97, return true at lines 82 and 87, or add a comment that the script lists schema-valid values only, and add one clause for F6 to TD-85. Rationale: the list is the input of a human gate.",
+    "N4 [Nit] review-c measure/tech-debt.md:12 (TD-85): The row says that an unknown flag, a missing option value, or a bad pack folder ends in a stack trace, and its fix text asks for err.message with exit 1. Green fixed both in 4559a844 (probe: --bogus, --out with no value, and --packs /nonexistent each print one line and exit 1). The newline and backslash-pipe parts stay open. A new quirk: --out --force takes '--force' as the file name and writes a file with that name (verified in the scratchpad, exit 0). Fix: remove the stack-trace clause, add the --out --force quirk, and add the F6 clause of N3. The orchestrator owns this file and the 50-line limit, so the edit goes in the closeout.",
+    "N5 [Nit] review-c src/apk3d/contracts/story-input.ts:95,113-116,133,440: The message 'origin missing cannot carry a translation' reads as 'the origin is missing', the opposite of the cause. The path (vocabulary[0].origin) names the field, and prettifyError prints it, so the author finds the entry. The message gives no repair step. Fix: quote the value and name the repair, for example \"origin 'missing' cannot carry a translation: remove the translation or set origin to workbook or model\". Rows OM1 and OM2 match /origin|translation/ and the path, so the row stays green. Rationale: the text is the first thing a lesson-package author reads. It is a clarity nit, not a wrong result.",
+    "N6 [Nit] review-c src/host/strings.en.ts:25,38: The two warning texts differ by one word ('of this story' and 'in this story') with the same meaning. ASD-STE100 uses one word for one meaning, and the first review asked for one text. Fix: use 'of' in both. The PM confirmation of the wording (strategy D7) is still pending (plan.md:577); the orchestrator asks the PM. Rationale: public-facing text.",
+    "N7 [Nit] review-c scripts/thai-sentence-review-list.mjs:5,116: The usage line does not name docs/thai-sentence-review-list.md as the record of the 39 approved sentences, and the embedded header still says Daniel reviews the sentences in a separate gate. This is the rest of earlier F1. The header is the exact-equality row RL4, so Red owns the change. docs/thai-review-record.md:58 says the list stays unchanged, which explains the committed file. Fix: add the record name to the usage comment, which no test pins. Leave the header."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD prints fad385e9c6cf6dee8f84d6a985510c2422f506ec, the audited HEAD. contract_applicability: applicable. Round: this is the first re-review of Review C for the phase (round 2). No routed CONTEST item was supplied, so no finding is kept or withdrawn by CONTEST. Re-review scope (contracts.md:158): each new finding is nonblocking unless it is a defect in a line that the remediation changed. N1 and N4 are drift made by a later code move and a closeout step covers them, N5 is wording, so none is a wrong result.",
+    "F1 closed (harm). scripts/thai-sentence-review-list.mjs:141-143 refuses to replace an existing --out file when the list is empty and --force is absent. Probes with --out in the scratchpad: first run prints 'entries: 0', exit 0 (new file); second run prints 'refusing to replace <path> with an empty list; pass --force to overwrite' on one line, exit 1; --force (before or after --out) and --force --out=<file> print 'entries: 0', exit 0. The committed docs/thai-sentence-review-list.md still has 48 lines and git status shows no change. Rows RL8 to RL13 pass and each has a control; RL8 runs a copy of the script in a temporary root, so the default output is never the committed list. Open part: N7.",
+    "F2 closed (tense and truth). strings.en.ts:25 'A Thai reviewer must still check the Thai meanings of this story.' and :38 'A Thai reviewer must still check the Thai meanings in this story.' Each has 12 words, the simple present with the modal must, no noun cluster above 2 nouns, no digit, no Thai, no HTML. Both views escape the text (selector.ts:176, reader.ts:104). The statement is true for each state in which isStoryReviewed returns false (story-input.ts:368-386): no source.review (never reviewed), approved false (rejected), one or more unreviewed entries (partial, or changed by a repeat import), and an approval with incomplete evidence (the product holds no proof of a check). It names no count and does not claim bad quality. It is a 'not yet' caveat by nature (AGENTS.md section 6). The spec requires it (Typing Duel D8: unreviewed Thai text must not present as approved), it shows only for a story with reviewed false, and no shipped demo row shows it (all four index rows read true). Open: N6 and the PM confirmation D7.",
+    "F3 closed. Probe with parseStoryInput on a clone of lilys-toy-box: origin missing plus a translation is rejected on paragraphs[0], vocabulary[0], sentences[0] (message 'origin missing cannot carry a translation', path at <entry>.origin) and on a practice word (practiceInputSchema issue path vocabulary,0,origin). Controls: origin missing without a translation parses on a paragraph and a sentence (rule 6, reads reviewed true, by design: no Thai text exists to review) and fails on a vocabulary item at translation, because a vocabulary translation is mandatory. The shipped pack parses and reads reviewed true. An unparsed object with origin missing and a translation now reads unreviewed (story-input.ts:335,347); row OM2 pins this. practiceWordSchema is built from vocabularyFields (story-input.ts:437) so that .extend() does not run on a refined schema. Open: N5.",
+    "F4 closed in substance. Status notes with a date now sit in docs/thai-gloss-audit.md:7-11, docs/thai-review-record.md:64-68, docs/thai-pipeline-scope.md (section 2 and section 5), and docs/apk-port.md:337-343. Test-strategy CO5 and CO7 hold the amended allowlist and the 'record diff is not empty' text. CO5 holds by inspection: 4559a844 touches four allowlisted paths, c67a99cd touches docs and measure paths on the allowlist, and 59ef1470 touches tests, plan.md, and run logs. Open: N1, N2.",
+    "F5 partly closed. Unknown flag, option with no value, and a missing --packs folder each print one line on stderr and exit 1 (probes: 'unknown argument: --bogus', 'missing value for --out', 'packs folder not found: /nonexistent'); no stack trace. Success prints 'entries: <n>' and exits 0. The newline and backslash-pipe cell cases and --help stay open in TD-85 (row text is stale: N4). F6 is open (N3). F7 stays in TD-86: the diff of 4559a844 does not touch markerOf or the saved-pack JSON.parse. F8 partly closed: the date field now rejects 2026-99-99 and 2026-02-30 with 'date must be a real calendar date (YYYY-MM-DD)' at source.review.date; the date difference is in the record status note (thai-review-record.md:64-68) and TD-86. F9 stays in TD-86.",
+    "Schema errors a lesson-package author sees (prettifyError output, label 'lilys-toy-box'): 'approved review requires reviewer' at source.review.reviewer; 'reviewer must include a visible character' at source.review.reviewer for a zero-width mark; 'recordPath must be a plain relative path' at source.review.recordPath for '/etc/passwd' and '../x.md'; 'date must be a real calendar date (YYYY-MM-DD)' at source.review.date. Each names the field and the rule. The message for origin missing is ambiguous (N5).",
+    "Tests: 4 target files, 116 tests passed through heavy-run. Second set (bank-import, story-import, i18n, imports, monster-encounters content): 5 files, 66 tests passed (65 in the first review, one new row). No full suite run. Baselines not counted: tests/preset-colour.test.ts and 53 tsc errors (the Green evidence in plan.md:579-582 shows 53 and an empty comm -13; I did not rerun tsc).",
+    "Remediation importer check (read only): apk3d-import-bank.ts main() builds every story before the first write (plans array, then the write loop), so a bad package leaves the packs and index.json untouched; buildBankStory keeps source.review only when every approved output entry matches a saved approved entry with the same text. Review A and Review B own these rows; I did not rerun their probes.",
+    "Views: the .unreviewed class has no rule in src/host CSS (grep over src/host finds the class only in reader.ts:104 and selector.ts:176). The warning shows as plain text in the card (small tag) and in the reader (div role=note). Phase 4 owns the style (advisory). I did not inspect the cartridges."
+  ],
+  "commands": [
+    "git rev-parse HEAD => fad385e9c6cf6dee8f84d6a985510c2422f506ec",
+    "git log --oneline 69c7e96c..fad385e9 --first-parent => Thai commits 59ef1470, c67a99cd, 4559a844, 4a915d86, fad385e9 plus Riven commits (out of scope)",
+    "git show 4559a844 -- scripts/thai-sentence-review-list.mjs src/host/strings.en.ts src/apk3d/contracts/story-input.ts => diff read",
+    "git show 4559a844 -- scripts/apk3d-import-bank.ts => diff read",
+    "git diff c67a99cd~1 c67a99cd -- docs measure/tech-debt.md measure/tracks/game_thai_localization_20260928/test-strategy.md => diff read",
+    "git diff 59ef1470~1 59ef1470 -- tests/apk3d/thai-sentence-review-list.test.ts => rows RL7 to RL13 read",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/contracts.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts --maxWorkers=1\" => exit 0, Test Files 4 passed (4), Tests 116 passed (116)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/bank-import.test.ts tests/apk3d/story-import.test.ts tests/apk3d/i18n.test.ts tests/apk3d/imports.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1\" => exit 0, Test Files 5 passed (5), Tests 66 passed (66)",
+    "node scripts/thai-sentence-review-list.mjs --out <scratchpad>/new-list.md => 'entries: 0', exit 0 (file did not exist)",
+    "node scripts/thai-sentence-review-list.mjs --out <scratchpad>/new-list.md (second run) => 'refusing to replace <path> with an empty list; pass --force to overwrite', exit 1",
+    "node scripts/thai-sentence-review-list.mjs --out <scratchpad>/new-list.md --force => 'entries: 0', exit 0",
+    "node scripts/thai-sentence-review-list.mjs --force --out=<scratchpad>/new-list2.md => 'entries: 0', exit 0, 9 lines",
+    "node scripts/thai-sentence-review-list.mjs --bogus => 'unknown argument: --bogus', exit 1 (no write, parse fails first)",
+    "node scripts/thai-sentence-review-list.mjs --out => 'missing value for --out', exit 1",
+    "node scripts/thai-sentence-review-list.mjs --packs /nonexistent --out <scratchpad>/np.md => 'packs folder not found: /nonexistent', exit 1",
+    "node <repo>/scripts/thai-sentence-review-list.mjs --out --force (workdir scratchpad) => 'entries: 0', exit 0, a file named --force written in the scratchpad",
+    "node -e <copy lilys-toy-box to <scratchpad>/packs-f6, edit sentences s-1 to s-4, run the list script with --packs and --out in the scratchpad> => 'entries: 1', listed s-4 only, exit 0",
+    "node --import tsx --input-type=module -e <probe of parseStoryInput, toStoryIndexEntry, and practiceInputSchema on clones of lilys-toy-box: origin missing with and without a translation on four entry kinds, date, recordPath, reviewer cases, control> => see evidence F3 and schema errors",
+    "git status --short docs/ scripts/thai-sentence-review-list.mjs src/host src/apk3d demo/public/stories tests/apk3d tests/host => only untracked mockup images of other sessions; no Thai-track path is dirty",
+    "grep over story-input.ts, docs, tests, and src/host for line cites, helper names, the warning keys, and .unreviewed => results in N1, N2, and the views evidence"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-c-fad385e.json",
+    "measure/runs/game_thai_localization_20260928/review-c-fad385e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The empty-overwrite refusal, the four origin missing refinements, and the two warning texts behave as specified (probes and 116 tests pass), with edge gaps at thai-sentence-review-list.mjs:82,87,97 and the ambiguous message at story-input.ts:95."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Rows RL8 to RL13 and OM1, OM2, EV1 to EV3 assert real behaviour with controls, but no row covers the practiceWordSchema refine (story-input.ts:440) or the tense and truth of the warning texts."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show 4559a844 --stat lists four files that the plan names in the remediation tasks R1 to R5 (plan.md:562-578), and the CO5 path check finds no path off the allowlist."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The Green evidence in plan.md:562-592 holds commands and counts, but docs/thai-pipeline-scope.md:15 cites story-input.ts:329-365 and toStoryIndexEntry is now at :389."
+    }
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

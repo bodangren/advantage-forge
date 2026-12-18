@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 11839
+role: review-b
+status: fail
+track: game_thai_localization_20260928
+phase: Phase 3: Integration
+commits: none
+tests_run: git rev-parse HEAD (f486bad2; later commits are Riven-only, audited head d9f43bd8). heavy-run.sh vitest run tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts tests/host/unreviewed-warning.test.ts --maxWorkers=1: Test Files 3 passed (3), Tests 93 passed (93). Nine scratch probes in the scratchpad (record-path matrix, saved-pack scenarios, JSON keys, markers, contract evidence, review-list escaping, real main() in a scratch root, regex timing, added-line scan). Nothing written in the repository outside measure/runs.
+files: measure/runs/game_thai_localization_20260928/review-b-d9f43bd.json, measure/runs/game_thai_localization_20260928/review-b-d9f43bd.log
+plan_updates: none
+known_failures: F1 [Blocker] scripts/apk3d-import-bank.ts:304-309: a package marker approves changed Thai text and the importer keeps Daniel's old source.review for it, so reviewed reads true. Nonblocking: F2 stale index.json after a failed multi-story run (apk3d-import-bank.ts:352-384); F3 pre-existing path traversal for audio and image paths from package JSON (:345, :372-373); F4 weak evidence strings (story-input.ts:146-151); F5 origin missing with a translation is not counted (story-input.ts:295); F6 review-list escaping gap (thai-sentence-review-list.mjs:107-109); F7 no test for the isRecordFile traversal checks; F8 stale docs/thai-review-record.md. Known baselines tests/preset-colour.test.ts and tsc 53 errors are not findings.
+handoff: Orchestrator, route F1 to Green (default FIX): keep source.review only when the count of approved output entries equals the count of saved survivors, add one Red row, and amend spec.md:212 (it conflicts with spec.md:213). Question for the PM, default FIX: do you accept that a package marker may approve changed text under Daniel's old record? Send F2 and F4 to Green if the round has room. Send F3, F5, F6, F7, and F8 to measure/tech-debt.md. Please confirm that Daniel's reply on Google Task Z28zcy1Xa3czS1QtaFhUZw says Ok for the 39 sentences, because I cannot read it. The PM should also confirm the warning wording (strategy default D7).
+END_MEASURE_AGENT_RESULT

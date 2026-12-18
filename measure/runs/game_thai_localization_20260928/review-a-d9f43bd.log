@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+run_id: 11836
+role: measure-review-a-correctness
+status: pass
+track: game_thai_localization_20260928
+phase: P3 (Phase 3: Integration)
+phase_base_sha: 69c7e96c17c7052c7a125c963842419f1f900e8b
+role_base_sha: d9f43bd842482dfc82690812d778dc726fd6ac8a
+audited_head_sha: d9f43bd842482dfc82690812d778dc726fd6ac8a
+current_head_sha: f486bad2040a98dd44d0e1d951803fb6a305c6bd
+commits: audited the 39 Thai-track commits in 69c7e96c..d9f43bd8; HEAD moved past d9f43bd8 only by Riven-track commits (measure/runs/riven_base_character_20261009, measure/tracks/riven_base_character_20261009/plan.md, tests/riven-clips.test.ts), no Thai-track path differs
+tests_run: HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "node node_modules/vitest/vitest.mjs run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1"; exit 0; Test Files 9 passed (9); Tests 170 passed (170)
+files: measure/runs/game_thai_localization_20260928/review-a-d9f43bd.json; measure/runs/game_thai_localization_20260928/review-a-d9f43bd.log
+plan_updates: none (audit only)
+proof: F1 [Nit] review-a: tests/apk3d/contracts.test.ts:573, tests/apk3d/contracts.test.ts:822, and tests/host/demo-stories.test.ts:48 name a measure/tracks path in comments (anti-pattern A9; the section 14 A9 proof greps only four other test files). Fix: reword the three comments or widen the A9 proof command. F2 [Nit] review-a: docs/thai-pipeline-scope.md:15, :53-61, :63, :70 and docs/thai-review-record.md:22-23, :37 cite story-input.ts:254, describe the old flag-only derivation, and say no view reads reviewed; the current derivation is src/apk3d/contracts/story-input.ts:329-365. Fix: refresh at closeout per A11 and record the CO7 choice for the record. F3 [Nit] review-a: test-strategy CO5 omits docs/thai-review-record.md (changed by 3ee85f04 per plan G5 task 4), CO7 wants the record diff empty, H4 forbids the task that the released gate ran, and MU16/MU27 row lists are stale after the DM3/DM4/DM5 retarget (DM2 counts paragraphs and vocabulary only; PP3 stays false without the stored flag). Fix: update CO5, CO7, H4, MU16, and MU27 before closeout. F4 [Nit] review-a: scripts/thai-sentence-review-list.mjs:14 defaults --out to docs/thai-sentence-review-list.md, so a run without --out now overwrites Daniel's approved list record with 0 rows. Fix: require --out or guard the overwrite. F5 [Nit] review-a: tests/host/demo-stories.test.ts:143-152 DM3 loops over untranslated sentences with no non-empty guard (A4). Fix: assert the untranslated list is not empty. Verification: thaiHash and projectionHash of all 13 packs match the baseline table (13 of 13) and the 13 packs hold 212 Thai strings; the exact CO3 heredoc command could not run because the shell tool denies node:child_process; all plan evidence counts match the red and green logs; every [x] task has a commit sha.
+known_failures: tests/preset-colour.test.ts; tsc 53 errors in 15 files (none Thai)
+handoff: Orchestrator: accept Phase 3 review A as pass. Before closeout, update the strategy items in F3 (CO5 allowlist for docs/thai-review-record.md, CO7, H4, MU16, MU27) and refresh the doc citations in F2 (A11). Route F1, F4, and F5 to Green or tech-debt at the orchestrator's choice; none blocks the phase gate.
+END_MEASURE_AGENT_RESULT

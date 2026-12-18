@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Phase 3 code, data, and tests meet spec.md and test-strategy.md. The targeted vitest run passed (9 files, 170 tests). The derivation matches spec rules 1 to 6 and defaults D1 to D7. The schemas stay strict with optional fields. The two importers and withPractice write the planned markers. The four demo packs, the practice pack, and both index files agree with the derivation. All 13 packs keep the Thai hashes of the baseline table (212 Thai strings). The selector and reader warnings follow the spec table. Plan evidence counts match the red and green logs. Five non-blocking documentation and closeout items remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-a: tests/apk3d/contracts.test.ts:573, tests/apk3d/contracts.test.ts:822, and tests/host/demo-stories.test.ts:48 name a measure/tracks path in comments. Anti-pattern A9 says no test names a measure/ path, and the A9 proof command in test-strategy.md section 14 greps only four other test files, so it misses these three. Rationale: A9 keeps archived track paths out of tests; the lines are comments with no runtime effect. Fix: reword the three comments to cite the strategy section without the measure/ path, or extend the A9 proof command to every changed test file.",
+    "F2 [Nit] review-a: docs/thai-pipeline-scope.md:15, :53-61, :63, :70 and docs/thai-review-record.md:22-23, :37 cite src/apk3d/contracts/story-input.ts:254 and describe the old flag-only derivation, say no view reads the reviewed flag, and say the four demo rows read false. The current derivation is at src/apk3d/contracts/story-input.ts:329-365 and the selector and reader read it. Rationale: anti-pattern A11 assigns a closeout refresh of the cited lines. Fix: at closeout, refresh the cited lines and state that G1 to G6 landed in docs/thai-pipeline-scope.md; for docs/thai-review-record.md, either add a historical note or record the CO7 decision. docs/thai-gloss-audit.md:31, :120 is a Phase 1 historical record and needs no change.",
+    "F3 [Nit] review-a: test-strategy.md section 12 CO5 allowlist omits docs/thai-review-record.md, but commit 3ee85f04 changed that file as plan.md G5 task 4 requires. CO7 says the record diff is empty, and section 1 H4 says G5 task 4 gets no Red and no Green and no test expects an approved sentence. The gate release of 2026-12-17 made those strategy lines stale. MU16 (DM2, DM3, DM5) and MU27 (PP2, PP3) no longer match the retargeted rows: DM2 counts only paragraphs and vocabulary, and PP3 stays false without the stored flag because its sentences read unreviewed. Rationale: the plan supersedes the strategy after the gate; a literal CO5 run prints docs/thai-review-record.md and CO9 expects failing rows that will not fail. Fix: the orchestrator updates CO5, CO7, H4, and the MU16 and MU27 row lists to the released-gate state before closeout.",
+    "F4 [Nit] review-a: scripts/thai-sentence-review-list.mjs:14 sets the default --out to docs/thai-sentence-review-list.md. After G5 task 4 the real packs list 0 entries (RL7), so a run without --out replaces Daniel's approved list record with an empty table. Rationale: plan.md G5 task 4 keeps the committed list as the record; the tests avoid this by passing --out to a temporary file. Fix: require --out, or refuse to overwrite the committed list when rows.length is 0, or note the risk in the script header.",
+    "F5 [Nit] review-a: tests/host/demo-stories.test.ts:143-152 DM3 loops over the untranslated sentences without a non-empty assertion (anti-pattern A4). The loop passes vacuously if every sentence gains a translation. Rationale: aunt-anna-and-the-band holds 3 untranslated sentences today and DM6 rejects new Thai text, so the risk is low. Fix: add a length assertion above 0 for the untranslated list, or sum the list and assert above 0."
+  ],
+  "evidence": [
+    "audited_head_sha d9f43bd842482dfc82690812d778dc726fd6ac8a equals role_base_sha and phase_base_sha 69c7e96c17c7052c7a125c963842419f1f900e8b is the parent range start. HEAD is f486bad2040a98dd44d0e1d951803fb6a305c6bd; git diff --stat d9f43bd8..HEAD lists only measure/runs/riven_base_character_20261009/*, measure/tracks/riven_base_character_20261009/plan.md, and tests/riven-clips.test.ts (Riven track, out of scope). No Thai-track path differs between d9f43bd8 and HEAD.",
+    "Thai-track commits in 69c7e96c..d9f43bd8: 39 commits filtered by track_id. Every path is on the strategy allowlist except docs/thai-review-record.md, which plan.md G5 task 4 lists.",
+    "CO3 equivalent: the exact heredoc command needs node:child_process, which the shell tool denies. Verified instead: thaiHash and projectionHash of all 13 packs at HEAD equal the section 5 baseline table (13 of 13 match), the table in tests/apk3d/thai-hash.ts equals the section 5 table (13 of 13), and the 13 packs hold 212 Thai strings. Rows DM6, WI9, and PP5 passed in the vitest run.",
+    "Derivation: src/apk3d/contracts/story-input.ts:329-365 filters uncounted entries first (D1), returns false for approved false, incomplete evidence (D2), an unreviewed counted entry, and an explicit approved entry without documented approval; DV12 passes all nine rows of the spec table and checks both true and false results.",
+    "Schemas: storyParagraphSchema, storyVocabularySchema, storySentenceSchema, and storySourceSchema keep .strict(); origin and review are optional enums; source.review requires reviewer, date (ISO regex), and recordPath when approved is true (src/apk3d/contracts/story-input.ts:121-155).",
+    "Importers: scripts/apk3d-import.ts:298-331 sets workbook or missing origin on paragraphs and workbook or model origin on words; withPractice (scripts/apk3d-import.ts:422-441) exports and marks sentences model and unreviewed with translationsGenerated true. scripts/apk3d-import-bank.ts:113-337 reads and validates pair and glossary markers, detects conflicts, applies approval.thai.status as a permit only, keeps saved decisions for unchanged text with no incoming marker, and keeps source.review only with a surviving saved approved entry and an existing in-repo record file.",
+    "Demo packs: each of the four packs has translationsGenerated true, source.review approved true with reviewer Daniel, date 2026-12-16, recordPath docs/thai-review-record.md; 3 paragraph and 12 vocabulary entries with origin model and review approved (15 each, equal to the Glosses cell of docs/thai-review-record.md); 39 translated sentences with origin model and review approved (7, 11, 12, 9); the 3 untranslated sentences of aunt-anna-and-the-band have no marker. demo/public/stories/index.json rows all read reviewed true and equal toStoryIndexEntry(pack); tests/host/demo-stories.test.ts DM4 passed.",
+    "Practice pack: tests/fixtures/stories/pip-the-curious-puppy-feels/story.json has translationsGenerated true and three sentence entries origin model and review unreviewed; tests/fixtures/stories/index.json row reads reviewed false and equals the derivation; the two A1 fixtures are unchanged (git diff 69c7e96c..d9f43bd8 for the-new-student and the-school-garden is empty) and read false.",
+    "Warnings: src/host/strings.en.ts:25 and :38 hold the two English strings; src/host/selector.ts:176 shows the warning only when the index row reviewed is false; src/host/reader.ts:104 derives toStoryIndexEntry(story).reviewed in show for read and lookback modes; src/host/main.ts:297 and :383 pass only the pack. Rows UW1 to UW13 pass.",
+    "Tests: 9 files, 170 tests passed (contracts, story-import, bank-import, imports, i18n, thai-sentence-review-list, demo-stories, unreviewed-warning, monster-encounters content). No changed test file or the new list script holds a Thai character (PCRE grep over the Thai range); the only Thai in scripts/apk3d-import.ts and src/host/strings.en.ts predates this phase.",
+    "Plan evidence: quoted Test Files and Tests counts match red-g1-69c7e96.log, mid-red-717299c.log, mid-red-557d542.log, mid-red-d515771.log, mid-red-865e7f2.log, mid-red-bc3f751.log, mid-red-3f9b740.log, mid-red-2f2bc33.log, mid-red-b6fc907.log and the matching jr-green logs. Each tsc log holds 53 error TS lines. Every [x] task in Phase 3 carries a commit sha. Red test files are unchanged between each Red commit and its Green commit (git diff b4452dfb 3ee85f04 -- tests/ is empty; b0612e43 changes no test).",
+    "Callers: toStoryIndexEntry is called in scripts/apk3d-import.ts:458, :477, scripts/apk3d-import-bank.ts:382, src/host/reader.ts:104, and tests; buildStory and withPractice are called in scripts/apk3d-import.ts main and tests; buildBankStory is called in scripts/apk3d-import-bank.ts main (with the saved pack) and tests. No caller is broken and no monorepo path appears in changed tests or scripts (H3)."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"node node_modules/vitest/vitest.mjs run tests/apk3d/contracts.test.ts tests/apk3d/story-import.test.ts tests/apk3d/bank-import.test.ts tests/apk3d/imports.test.ts tests/apk3d/i18n.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/demo-stories.test.ts tests/host/unreviewed-warning.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1\" => exit 0; Test Files 9 passed (9); Tests 170 passed (170)",
+    "node --input-type=module -e <hash and count check over the 13 packs and the strategy baseline table> => baseline table rows ok 13 bad 0; head packs match baseline 13 mismatched 0; files 13 strings 212",
+    "grep -rnP '[\\x{0E00}-\\x{0E7F}]' <changed tests, scripts, src files> => no Thai in any changed test file or scripts/thai-sentence-review-list.mjs; only pre-existing THAI_GLOSSES/STORIES entries in scripts/apk3d-import.ts and the language name in src/host/strings.en.ts",
+    "git log --format='%H %s' --grep='track_id: game_thai_localization_20260928' 69c7e96c..d9f43bd8 => 39 Thai-track commits; git log --name-only lists only plan paths plus docs/thai-review-record.md"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-a-d9f43bd.json",
+    "measure/runs/game_thai_localization_20260928/review-a-d9f43bd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "toStoryIndexEntry (src/apk3d/contracts/story-input.ts:329-365) matches spec rules 1 to 6 and defaults D1 to D7, and DV12 in tests/apk3d/contracts.test.ts passes all nine table rows."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The targeted run passed 9 files and 170 tests; DM5 flips the sentence approvals and fails, DV12 checks both true and false, and RL3 has synthetic controls; the DM3 untranslated loop has no non-empty guard and MU16/MU27 strategy rows are stale."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "All 39 Thai-track commits in 69c7e96c..d9f43bd8 touch only plan paths, with no Thai text added outside packs and no monorepo file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The plan counts match the red and green logs (for example jr-green-b6fc907.log: Test Files 4 passed (4); Tests 54 passed (54)) and every [x] has a commit sha; docs/thai-pipeline-scope.md:15 and :53-61 and the strategy CO5/CO7/H4 text are stale."
+    }
+  ]
+}

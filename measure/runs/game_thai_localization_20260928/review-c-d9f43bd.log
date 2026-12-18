@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 11840
+role: review-c
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 3: Integration
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 heavy-run vitest run tests/apk3d/contracts.test.ts tests/apk3d/thai-sentence-review-list.test.ts tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts --maxWorkers=1: exit 0, Test Files 4 passed (4), Tests 105 passed (105). Heavy-run vitest run tests/apk3d/bank-import.test.ts tests/apk3d/story-import.test.ts tests/apk3d/i18n.test.ts tests/apk3d/imports.test.ts tests/games/monster-encounters/content.test.ts --maxWorkers=1: exit 0, Test Files 5 passed (5), Tests 65 passed (65). node scripts/thai-sentence-review-list.mjs --out <scratchpad file>: entries: 0, exit 0. Read-only buildBankStory repeat-import dry run on the four real packages: reviewed stays true with the saved pack, false without it. No full suite run.
+files: measure/runs/game_thai_localization_20260928/review-c-d9f43bd.json, measure/runs/game_thai_localization_20260928/review-c-d9f43bd.log
+plan_updates: none
+known_failures: none blocking. Four Major and five Nit findings stay (F1 list script default overwrites the approved-list record, F2 warning texts overbroad and in the present perfect, F3 origin missing hides a translated entry, F4 documents that disagree with the code, F5-F9 nits). Known baselines not counted: tests/preset-colour.test.ts and 53 tsc errors.
+handoff: Review C passes on audited HEAD d9f43bd842482dfc82690812d778dc726fd6ac8a (repository HEAD f486bad2 adds Riven commits only). Orchestrator: route F1 to F4 to Green by default, or to measure/tech-debt.md if this is a late round. Default for F2 is the text 'A Thai reviewer must still check the Thai meanings of this story.' for both keys; the PM confirms the wording (strategy D7) and the PM can reverse the default. Amend the CO5 allowlist and CO7 before the closeout: the plan authorizes the edit of docs/thai-review-record.md (plan.md:187-188), but the CO5 command lists that path. Phase 4 owns the missing .unreviewed style.
+END_MEASURE_AGENT_RESULT

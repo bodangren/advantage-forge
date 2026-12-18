@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 3: Integration",
+  "run_id": 11839,
+  "route": "claude-agent/sonnet#xhigh",
+  "phase_base_sha": "69c7e96c17c7052c7a125c963842419f1f900e8b",
+  "baseline_sha": "69c7e96c17c7052c7a125c963842419f1f900e8b",
+  "role_base_sha": "d9f43bd842482dfc82690812d778dc726fd6ac8a",
+  "audited_head_sha": "d9f43bd842482dfc82690812d778dc726fd6ac8a",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "src/apk3d/contracts/story-input.ts: approval evidence schema (lines 142-165) and the reviewed derivation (lines 276-361) changed in 312c0f2d and 92dae2c0.",
+    "scripts/apk3d-import-bank.ts: reads untrusted package JSON and a saved pack, and checks a record path from JSON (isRecordFile, lines 171-181), changed in ebf2be56.",
+    "src/host/reader.ts:104 and src/host/selector.ts:176-177: new HTML built from the pack and the index, changed in bd44d2d5.",
+    "scripts/thai-sentence-review-list.mjs: new script that copies pack text into a Markdown consent list, added in 840d8995.",
+    "demo/public/stories/*/story.json and docs/thai-review-record.md: 3ee85f04 flips 39 sentences to approved and the four index rows to reviewed: true."
+  ],
+  "status": "fail",
+  "summary": "One blocker. A package marker can approve changed Thai text, and the importer then keeps Daniel's old approval record for it (F1). Seven nonblocking findings follow. Record-path checks, JSON key handling, marker validation, HTML escaping, and the saved-pack match keys all held under probes. The three required test files pass (93 tests). No secret, no network call, and no new dependency.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: scripts/apk3d-import-bank.ts:304-309 keeps the saved source.review when any one saved approved entry survives. It does not check that every other approved entry is a saved survivor. Package markers approve entries at lines 245, 257, and 266 (status approved plus an approved marker). Probe: a saved pack approved by Daniel (2026-12-16, docs record) plus a package that changes the Thai text of paragraph 0, marks both pairs approved, and sets status approved. Result: the new text reads approved, source.review is kept, and toStoryIndexEntry gives reviewed: true. Daniel never saw the new text. This breaks the G3 done-when 'approval applies only to matching reviewed content' (plan.md G3) and spec.md:213. Spec.md:211-212 allow the path, so spec.md:212 conflicts with spec.md:213. Fix: keep source.review only when the count of approved output entries equals the count of saved survivors, otherwise drop it. Add one Red row. I checked by reading that BI10 to BI13 stay green, because BI12 asserts only the entry review. I did not run the fix. Amend spec.md:212. If the PM accepts the risk, record it and downgrade this finding."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-b: scripts/apk3d-import-bank.ts:352-384 writes each story before it builds the next, and writes index.json after the loop. Probe in a scratch root: bank-one rebuilt with changed Thai text (derived reviewed false), bank-two had a bad marker and threw, exit code 1. index.json still read reviewed: true for bank-one. The selector then shows no warning while the reader warns. The failing story also had its folder created (line 362) and its audio copied (lines 372-373) before validation. Fix: build every story with buildBankStory first, then write all packs and the index. Test the build step through a seam that does not call main() (H7).",
+    "F3 [Major] review-b: PRE-EXISTING, not changed by Phase 3 (the diff shows the lines as context). scripts/apk3d-import-bank.ts:345 and :372-373 pass images[].file, audio.article, and audio.words from package JSON to join(PACKAGES, value) with no containment check. Probe: audio.article '../secret.txt' copied a file outside the packages folder to demo/public/stories/bank-one/article.mp3, a folder that the demo serves. Images go to sharp, which reads images only. Fix: reuse the isRecordFile pattern (reject absolute paths and '..', require a realpath inside PACKAGES and a regular file). Route to measure/tech-debt.md, not to a Phase 3 fix round.",
+    "F4 [Nit] review-b: src/apk3d/contracts/story-input.ts:146-151 accepts weak evidence. date '2026-99-99' and '0000-00-00' pass the regex. A reviewer that holds only U+200B passes. recordPath accepts '/etc/passwd', '../../etc/passwd', 'http://evil.example/x', and a NUL byte, and toStoryIndexEntry still reads reviewed: true. Only the bank importer checks the path, and only when it keeps the record. No code in src/ or scripts/ reads or renders recordPath today (grep). Fix: add schema refines: a date that survives a Date round trip, a reviewer without zero-width characters, and a relative recordPath with no '..', no scheme, and no NUL. These are string checks, so the zod-only import rule holds.",
+    "F5 [Nit] review-b: src/apk3d/contracts/story-input.ts:295 (isCounted) skips an entry with origin 'missing' even when it has a translation, so an explicit review 'unreviewed' is ignored. Probe: the 7 translated sentences of lilys-toy-box set to origin 'missing' and review 'unreviewed' parse, and reviewed reads true. The reader still shows that Thai text. The importers never write this pair, but kept() (apk3d-import-bank.ts:228-231) copies a saved 'missing' entry and counts it as a survivor (probe: an approved 'missing' word kept the record alive). Default D1 chose this order. Fix: add a schema refine that allows origin 'missing' only with no translation.",
+    "F6 [Nit] review-b: scripts/thai-sentence-review-list.mjs:107-109 escapes only the pipe. A backslash before a pipe becomes '\\\\|', which ends the cell: the probe row had 6 cells, not 4. A newline or a CR in a cell splits the row. Pipes in a split-off line stay escaped, so the probe could not forge a row. The list is the document that Daniel approves. The real packs hold 0 of 249 such strings, and the committed list is byte-identical to a list regenerated from the approved text, so the gap is latent. Fix: escape the backslash first, then the pipe, and replace CR and LF with a space. Add an RL row with a backslash and a newline.",
+    "F7 [Nit] review-b: tests/apk3d/bank-import.test.ts:614-632 (BI11) tests only a record path that does not exist. No row covers an absolute path, a '..' segment, a symlink that leaves the repository, a directory, or a FIFO. A mutation that deletes those checks in isRecordFile (scripts/apk3d-import-bank.ts:171-181) leaves every row green. My probe matrix shows the current code is correct for 22 inputs. Fix: export isRecordFile or give it a root parameter, then add the matrix as rows with a temporary folder as the root.",
+    "F8 [Nit] review-b: docs/thai-review-record.md:21-30 is stale. It says the translationsGenerated flag was removed and that the contract derives reviewed from the flag. Both statements are false at d9f43bd8. None of the four 'SHA-256 after' values matches a current pack (0 of 4). The packs hold source.review.date 2026-12-16, but the 39 sentences were approved on 2026-12-17 (record line 56). Fix: add a 'superseded by' note with the two dates and the commits e769a2fc and 3ee85f04. No claim of 'resolved' exists in measure/tracks.md:36 (in progress) or in TD-12 (Open), so A6 is clean."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD gives f486bad2, which is after the audited head d9f43bd8. git diff --stat d9f43bd8 HEAD lists 8 Riven files only, and git status shows no change to the audited Thai paths. d9f43bd8 is the last Thai-track commit.",
+    "Required run: heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts tests/host/unreviewed-warning.test.ts --maxWorkers=1' gave Test Files 3 passed (3) and Tests 93 passed (93).",
+    "Record path (22 inputs through the real buildBankStory, cwd set to a scratch root): kept for docs/rec.md, ./docs/rec.md, docs//rec.md, docs/rec.md/, an in-repo symlink, and README.md. Dropped for '..', an absolute path, a symlink out of the root, a symlink to a directory outside, a symlink loop, a directory, a FIFO, a missing file, a backslash path, a NUL byte, '.', a 5000-character path, a file: URL, and a '#frag' path. The function never reads file content, so nothing reads the path as code. README.md passes, so the check proves existence only (matches spec.md:203).",
+    "Match keys (probe B, E, A0): a changed Thai text with no marker gave unreviewed paragraph and sentences while the unchanged entries stayed approved. A changed English text with identical Thai gave unreviewed. The unchanged package kept every saved decision. The result matches BI9.",
+    "Probe D: every marker approved with no saved pack gave reviewed false and no source.review, so the package alone cannot create evidence (BI14 holds).",
+    "Probe C: with the package status set to pending, unchanged saved approvals survive and reviewed stays true. The spec allows it (spec.md:206-209), but an approval revoked upstream does not reach the pack.",
+    "JSON keys: own '__proto__' and 'constructor' keys in a pair, a glossary item, and a saved pack never set a marker. Object.prototype stayed clean. The strict schema rejected a saved pack, a saved source.review, and a saved paragraph that held '__proto__' (Unrecognized key). LEVELS['__proto__'], 'constructor', 'toString', and 'hasOwnProperty' pass the truthy check at apk3d-import-bank.ts:312 but zod rejects them, so the import stops.",
+    "Marker validation: 24 bad inputs (origin 'missing', 'Model', null, 5, [], {}, true, '', and review 'pending', null, true, ['approved'], 'Approved', '') all threw with the field name. A pair with no th, a null pair list, and a missing approval object threw a TypeError with no id. These fail closed.",
+    "Contract probes: reviewer '   ' and a tab/newline reviewer are rejected. date '2026-12-16\\n', a trailing space, fullwidth digits, and Arabic-Indic digits are rejected. approved:false alone gives reviewed false. An own '__proto__' key in source.review is rejected. A pack with every marker and the flag removed reads reviewed true, as spec rule 5 says, so the label is an honesty label and not a tamper-proof control.",
+    "HTML: src/host/reader.ts:92-112 and src/host/selector.ts:175-177 pass every pack and index field (title, level, text, translation, id, image path) through esc() (src/apk3d/hud/dom.ts:4). The new warnings come from t('host.reader.unreviewed') and t('host.selector.unreviewed') and pass through esc(). No pack text enters either warning. The only unescaped t() call is the existing readHint catalog string.",
+    "ReDoS: the new regexes are linear: the date regex took 0.4 ms on 1,000,000 digits, and the record-path split took 22.7 ms on 1,000,000 characters. Two older patterns are quadratic and were not changed by Phase 3: splitSentences (scripts/apk3d-import.ts:244) took 1105 ms on 40,000 characters, and the fill HTML check took 480 ms on 40,000 characters. Neither takes network input, so I raised no finding. Loops over input are bounded by the input size.",
+    "No secret, network, or dependency: git diff --name-only shows no package.json or lockfile. A scan of the added lines in src/, scripts/, and tests/ found no fetch, XMLHttpRequest, key, token, or password. The only matches were test spawns of node and 'git status', one dynamic import of a repo catalog in a test, and the existing source.url in the pip fixture (only a comma changed).",
+    "A2 (consent for the approval flip): the gate needs a documented approval with reviewer, date, and recordPath (story-input.ts:312-320). DM1 and DM9 check that the record exists and names the Task id Z28zcy1Xa3czS1QtaFhUZw, the reply id, and 2026-12-17. The 39 approved sentences equal the committed list: the script run on a copy with those sentences reset to unreviewed gave a file identical to docs/thai-sentence-review-list.md, and the list has had one commit (840d8995). The Thai text of the four packs is unchanged against 69c7e96c: 99 Thai strings, 0 differences. I cannot read Daniel's reply on the Google Task, so that link rests on the PM fact in plan.md:186. The packs name only fictional characters, so no person or school consent applies.",
+    "A6 (registry): measure/tracks.md:36 marks the track in progress. TD-12 reads Open. measure/generated/status.md shows 12/13. No registry file says the Thai content is resolved. F8 covers the stale record text.",
+    "Importer ordering: main() reads the saved pack (line 361) before the mkdirSync (line 362) and the writes for that story. The read is per story, not before all writes (F2). A corrupt saved story.json stops the run with a JSON syntax error that names no file.",
+    "Round: this is the first review-b run for this phase. The brief held no CONTEST item, so no earlier finding needs a withdrawal."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline 69c7e96c17c7052c7a125c963842419f1f900e8b..d9f43bd842482dfc82690812d778dc726fd6ac8a",
+    "git diff --stat 69c7e96c17c7052c7a125c963842419f1f900e8b d9f43bd842482dfc82690812d778dc726fd6ac8a -- . ':!measure/runs'",
+    "git diff --stat d9f43bd842482dfc82690812d778dc726fd6ac8a HEAD",
+    "git diff -U0 69c7e96c17c7052c7a125c963842419f1f900e8b d9f43bd842482dfc82690812d778dc726fd6ac8a -- scripts src",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node node_modules/vitest/vitest.mjs run tests/apk3d/bank-import.test.ts tests/apk3d/contracts.test.ts tests/host/unreviewed-warning.test.ts --maxWorkers=1'",
+    "tsx -e probe 1: record-path matrix through buildBankStory (scratch root, 22 inputs)",
+    "tsx -e probe 2: changed-entry, marker, status, and saved-pack scenarios A0, A, B, C, D, E, F",
+    "tsx -e probe 3: __proto__ and constructor keys, LEVELS prototype names, 24 bad markers, malformed package shapes",
+    "tsx -e probe 4: parseStoryInput and toStoryIndexEntry evidence probes on a copy of lilys-toy-box",
+    "node -e probe 5: scripts/thai-sentence-review-list.mjs on a scratch pack with backslash, pipe, newline, CR, HTML, and backtick text",
+    "node -e probe 6: special-character scan of the real packs, Thai text compare against 69c7e96c, and list regeneration from approved text",
+    "tsx -e probe 7: real main() of apk3d-import-bank.ts in a scratch root with DEMO_PACKAGES set (stale index, partial write, audio path traversal)",
+    "tsx -e probe 8: regex timing for splitSentences, the date regex, the path split, and the fill HTML check",
+    "node -e probe 9: added-line scan of src, scripts, and tests for network, key, and dependency patterns; SHA-256 compare of the record hashes with the current packs"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-b-d9f43bd.json",
+    "measure/runs/game_thai_localization_20260928/review-b-d9f43bd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The match keys, record-path checks, and escaping hold under probes, but scripts/apk3d-import-bank.ts:304-309 keeps Daniel's record for package-approved changed text (F1)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "BI1 to BI18 and the DM rows use controls and falsifiers and pass (93 tests), but no row covers the isRecordFile traversal checks (F7) or the F1 case."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 69c7e96c..d9f43bd8 shows only planned Thai-track paths, with no package.json, lockfile, or new import outside node:fs, node:path, and zod."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "plan.md G3 and G5 task 4 quote commands, counts, and Task ids and docs/thai-review-record.md names them, but the record hashes at lines 27-30 are stale (F8)."
+    }
+  ]
+}
