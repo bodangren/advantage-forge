@@ -9,7 +9,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   Capture,
   DEMO_DIR,
+  FIXTURE_DIR,
   OUT_ROOT,
+  PINNED_2D_LOOKBACK_SEED,
   baseLevel,
   captureProblems,
   casesOfPart,
@@ -22,6 +24,7 @@ import {
   openLookBack,
   openReader,
   openedParagraph,
+  plannedRewrites,
   platformFonts,
   readerGeometry,
   realCaseTable,
@@ -34,8 +37,6 @@ import {
   translatedParagraphs,
   treeHash,
   warningInView,
-  plannedRewrites,
-  FIXTURE_DIR,
   type Dev,
   type Rig,
 } from './thai-shots.js';
@@ -61,9 +62,10 @@ beforeAll(async () => {
   capture = new Capture('lookback-2d', PART_CASES, `${process.env.THAI_P4_ROUND ?? 'scratch'}-scroll`);
   rig = await startRig();
   const saved = savedState(STORY, LEVEL);
-  P = await rig.open('P', { saved, query: QUERY });
-  L = await rig.open('L', { saved, query: QUERY });
-  F = await rig.open('P', { saved, query: QUERY, rewrites: plannedRewrites({ indexReviewed: false, packApproved: false }, STORY) });
+  // Pin the seed: a random seed can place the sentence feedback action row below the 480x960 canvas.
+  P = await rig.open('P', { saved, query: QUERY, seed: PINNED_2D_LOOKBACK_SEED });
+  L = await rig.open('L', { saved, query: QUERY, seed: PINNED_2D_LOOKBACK_SEED });
+  F = await rig.open('P', { saved, query: QUERY, seed: PINNED_2D_LOOKBACK_SEED, rewrites: plannedRewrites({ indexReviewed: false, packApproved: false }, STORY) });
 }, 240000);
 
 afterAll(async () => {

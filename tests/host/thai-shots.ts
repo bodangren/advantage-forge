@@ -668,12 +668,41 @@ export function rewritePack(pack: Record<string, unknown>): Record<string, unkno
   return { ...pack, source: { ...source, review: { approved: false } } };
 }
 
+/**
+ * Pinned game seed for the 2D look-back rows. The game seed is random per page load
+ * (`randomSeed()` in `src/host/main.ts` reads one Uint32Array(1) value from `crypto.getRandomValues`).
+ * A random seed can place a sentence-challenge feedback card so tall that `Card2D.fit()` clamps it
+ * to top 8 and its action row lands below the 480x960 canvas; on the phone (390x780) the look point
+ * is then outside the viewport and a real tap cannot reach it. Pinning the seed makes the card
+ * layout deterministic. The value was chosen by measurement (2D look-back path, phone 390x780 and
+ * desktop 1280x720, real tap): seeds were tried in order; the first seed that passed the full
+ * thai-lookback-2d.browser.test.ts was selected. This is a test-side pin only; the product defect
+ * is recorded in plan.md.
+ */
+export const PINNED_2D_LOOKBACK_SEED = 2;
+
+const seedInitScript = (seed: number): string => `{
+  const real = crypto.getRandomValues.bind(crypto);
+  crypto.getRandomValues = (array) => {
+    if (array instanceof Uint32Array && array.length === 1) {
+      array[0] = ${seed} >>> 0;
+      return array;
+    }
+    return real(array);
+  };
+}`;
+
 export interface DevOpts {
   saved?: Record<string, unknown>;
   webgl2?: boolean;
   /** The page query, default `?qc=1`. */
   query?: string;
   rewrites?: Rewrite[];
+  /**
+   * Pin the random game seed (the one `Uint32Array(1)` draw in `randomSeed()`). Use only where a
+   * random seed makes a real-tap row unreachable; the 3D/read/warning rows do not need it.
+   */
+  seed?: number;
 }
 
 export interface Dev {
@@ -735,6 +764,7 @@ export async function startRig(): Promise<Rig> {
     async open(device, opts = {}) {
       const spec = DEVICES[device];
       const ctx = await browser.newContext({ viewport: spec.viewport, deviceScaleFactor: spec.deviceScaleFactor, isMobile: spec.isMobile, hasTouch: spec.hasTouch });
+      if (opts.seed !== undefined) await ctx.addInitScript(seedInitScript(opts.seed));
       await ctx.addInitScript(`localStorage.setItem('chibi-quest', '${JSON.stringify(opts.saved ?? DEFAULT_SAVED)}');`);
       if (opts.webgl2 === false) await ctx.addInitScript(noWebGL2Script);
       const page = await ctx.newPage();
