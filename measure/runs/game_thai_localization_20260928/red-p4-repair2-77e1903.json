@@ -1,0 +1,48 @@
+{
+  "role": "red",
+  "status": "blocked",
+  "track_id": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "session": "P4 r5",
+  "run_id": "12101",
+  "route": "opencode/subq-savant-1.4-free (ra-quota pick red, run 12101)",
+  "baseline_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "77e19034ffb3d4220ee5627f7829112fbc919519",
+  "resulting_head_sha": "757346224c98966b5245d2d7cbe774b45233ad71",
+  "red_repair": "blocked (root cause found: the 2D card action row can lie below the game canvas; the fix is in src, which belongs to Green)",
+  "commits": [
+    "75734622 test(thai): make the 2D look-back look tap deterministic (track_id: game_thai_localization_20260928)"
+  ],
+  "tests": [
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1\" => exit 1; Test Files 1 failed (1); Tests 3 failed | 5 passed (8); Duration 201.25s; CAP fails with a clear look-tap trace, CP1 and CP2 cascade with no capture record",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d-scroll.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 6 passed (6); Duration 127.19s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 9 passed (9)"
+  ],
+  "files": [
+    "tests/host/thai-shots.ts => committed in 75734622 (stable-target look tap, bounded 3 retries, trace, fail fast; no row or assertion weakened)",
+    "measure/tracks/game_thai_localization_20260928/plan.md => Phase 4 round-2 evidence added; committed in the docs commit with this result",
+    "measure/runs/game_thai_localization_20260928/red-p4-repair2-77e1903.json => this result",
+    "measure/runs/game_thai_localization_20260928/red-p4-repair2-77e1903.log => this log"
+  ],
+  "evidence": [
+    "root cause => a sentence-challenge feedback card puts action:look at game (130,1034) and action:go at (350,1034); the game canvas is 480x960, so both actions lie below the game; on the phone the canvas is 390x780 at y=32, so the look CSS point (105.625,872.125) is outside the viewport and elementFromPoint is null",
+    "production cause => Card2D.fit() clamps a bottom-anchored card to top 8, so a card taller than the screen overflows at the bottom and its action row cannot be reached by real input",
+    "flake cause => the game seed is random on each page load (randomSeed() in src/host/main.ts:45), so the tall sentence card appears in some runs only; BR-LB2-SCROLL passed with a different seed",
+    "trace from the target run => [thai-p4] look tap: attempt 1: challenge sentence target {\"x\":130,\"y\":1034} css {\"x\":105.625,\"y\":872.125} at null awaiting feedback canvas {\"x\":0,\"y\":32,\"width\":390,\"height\":780} size {\"width\":480,\"height\":960} opened false targets action:look@130,1034,action:go@350,1034,token:t1@57,863,token:t2@123,863,token:t3@180,863,token:t4@237,863,token:t5@291,863,clear:clear@130,915,check:check@350,915",
+    "scratch diagnostic (not committed) => repeated open and close of the 2D look-back 6 times on a fresh page; every cycle opened the reader; the miss needs the tall sentence card, which the random seed decides",
+    "./measure/generate.sh => exit 0; Generated 4 Measure facts; no generated file changed",
+    "./measure/doctor.sh => exit 0; Measure doctor found no structural errors; Tests 4 passed (4)",
+    "git status --short before editing => scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs modified, plus untracked bench/, docs mockups, download.html and others; all are other sessions' work and were not touched or committed"
+  ],
+  "remaining_failures": "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1\" => exit 1; CAP plus CP1 and CP2 fail because the sentence feedback action row is below the canvas",
+  "next_actions": "Green fixes the Card2D layout in src/apk3d/view2d/card2d.ts (keep the action row on screen for an over-tall card); then rerun BR-LB2 three times alone, then BR-LB2-SCROLL, BR-LB3, BR-READ, BR-WARN and UNIT",
+  "handoff": {
+    "question": "The 2D sentence feedback card is taller than the screen, so its look and continue actions are below the canvas and cannot be tapped. How should Phase 4 proceed?",
+    "options": [
+      "A) Green fixes src/apk3d/view2d/card2d.ts so an over-tall bottom-anchored card keeps its action row on screen (recommended: it is the real product fix and the rows stay as they are)",
+      "B) Red adds a bounded page restart when the action row is unreachable (probably passes, but it is slower, can exceed the 300 s timeout, and hides the product limit)",
+      "C) Red falls back to the HUD book icon look-back when the action row is unreachable (deterministic, but it weakens the feedback-action guard)"
+    ]
+  },
+  "blocker": "The look action of a sentence-challenge feedback card is below the 480x960 game canvas, so real input cannot reach it; the fix belongs to Card2D in src, which only Green may edit."
+}
