@@ -1,0 +1,47 @@
+{
+  "role": "measure-mid-red",
+  "status": "complete",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": "12156",
+  "route": "opencode/iceman-free (ra-quota pick red, run_id 12156)",
+  "baseline_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "44051795bd15a152024aa2b4b82493d67036073d",
+  "resulting_head": "8a27563f (test commit); docs commit follows in same run",
+  "commits": [
+    "8a27563f test(thai): fix the vision record manifest lookup and tighten the Phase 4 helper rows (track_id: game_thai_localization_20260928)",
+    "pending docs commit (this run): docs(measure): record the Thai Phase 4 review remediation (track_id: game_thai_localization_20260928)"
+  ],
+  "tests": [
+    "mkdir -p /home/daniebo/.cache/opencode-scratch && echo scratch ok => exit 0; scratch ok",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 10 passed (10); Duration 422ms",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node node_modules/typescript/bin/tsc --noEmit\" => exit 2; error TS lines 53; files with errors 15; 0 new errors in changed files (baseline match)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 42.25s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-read.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 17 passed (17); Duration 72.34s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-3d.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 9 passed (9); Duration 142.11s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 8 passed (8); Duration 126.34s (seed pin stays; TD-87 stays open)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d-scroll.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 6 passed (6); Duration 123.09s",
+    "./measure/generate.sh => exit 0; Generated 4 Measure facts",
+    "./measure/doctor.sh => exit 0; Measure doctor found no structural errors; boundary check 4 passed (4)"
+  ],
+  "files": [
+    "tests/host/thai-shots.ts => F1 normalized manifest hash lookup by absolute/relative/raw key; F3 CP2 asserts head_sha, dirty, item metadata values, and capture sizes/hashes",
+    "tests/host/thai-shots.test.ts => F1 added U4b good-record relative-path pass row and wrong-hash fail row; F2 added thai-lookback-2d-scroll.browser.test.ts to U7 list (count 7)",
+    "tests/host/thai-lookback-2d.browser.test.ts => F5 added LB6 assertion mitr_missing === 0",
+    "measure/tracks/game_thai_localization_20260928/plan.md => Phase 4 remediation evidence recorded (run 12156)",
+    "measure/tech-debt.md => appended D11/D9/Review C N4 notes inside TD-81/TD-87 text; 50 lines kept",
+    "measure/runs/game_thai_localization_20260928/red-p4-remediation-4405179.json => this result",
+    "measure/runs/game_thai_localization_20260928/red-p4-remediation-4405179.log => this log"
+  ],
+  "evidence": [
+    "F1 fixed: checkRealRecords now resolves capture_manifest_sha256 by resolved absolute path, repo-relative path, or raw manifest path; new U4b row proves relative-path record passes and wrong hash fails",
+    "F2 fixed: U7 newFiles includes tests/host/thai-lookback-2d-scroll.browser.test.ts (7 files total)",
+    "F3 fixed: manifestProblems asserts head_sha===headSha(), dirty===treeDirty(), item set/device/renderer/story/lang_view/warning/forced values, and file/width/height/sha256 against capture record",
+    "F5 fixed: 2D look-back LB6 asserts report.mitr_missing === 0",
+    "F4 evidence only: warning_above_fold key suffix is warning_above_fold_3d / warning_above_fold_2d in manifests (both false in scratch manifests); strategy/plan text names warning_above_fold",
+    "F6 evidence only: settle() treats infinite running animations as settled (waits only for finite running animations); 2D scroll writes manifest-lookback-2d.json and captures under out/thai-p4/<round>-scroll/ (separate suffix); P4V must include only the four r<k> manifests from the four BR files"
+  ],
+  "remaining_failures": "none for requested remediation scope; P4V vision gate task remains [~] deferred; TD-87 remains open (seed pin stays, no src/ fix)",
+  "handoff": "F1/F2/F3/F5 fixed in tests only. F4/F6 recorded in plan.md evidence only. No production code, no Thai text/character, no Riven file touched. Next: orchestrator proceeds to P4V after required gates; P4V must include only r<k> manifests (not -scroll)."
+}
