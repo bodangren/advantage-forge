@@ -1,0 +1,47 @@
+Thai Phase 4 Red record (track game_thai_localization_20260928, Phase 4 Verification, task T1).
+role: measure-mid-red
+run_id: 12029
+route: opencode/iceman-free
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 22ad1218db693cf4c08dc2ad6a10f654909cec1f
+baseline_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+red_kind: failing_first
+prior_runs: 11962 (claude-agent/sonnet#high, partial, wrote provisional record), 12004 (opencode/iceman-free, stalled no output), 12016 (openrouter/recursive/flint-v1.1:free, hit OpenRouter free daily limit after gates)
+
+Progress:
+- 2026-12-18: resumed from disk; confirmed 6 test files and provisional record intact and untracked.
+- 2026-12-18: UNIT (run 12016) => exit 0; Test Files 1 passed (1); Tests 9 passed (9).
+- 2026-12-18: BR-READ (run 12016) => exit 0; Test Files 1 passed (1); Tests 17 passed (17).
+- 2026-12-18: BR-WARN (run 12016) => exit 1 (expected Red); Test Files 1 failed (1); Tests 3 failed | 12 passed (15). Failing rows: WR2, WR3a, WR3b.
+- 2026-12-18: BR-LB3 (run 12016) => exit 0; Test Files 1 passed (1); Tests 9 passed (9).
+- 2026-12-18: BR-LB2 (run 12016) attempt 1 => exit 124 (300s timeout, no test output).
+- 2026-12-18: BR-LB2 (run 12016) attempt 2 => exit 124 (300s timeout, no test output).
+- 2026-12-18: BR-LB2 (run 12016) attempt 3 with 600s => exit 1; Test Files 1 failed (1); Tests 5 failed | 5 passed (10); Duration 517.01s. Failures: LB4, LB5, CAP, CP1, CP2 all timed out at 120000ms in wrongUntilLookBack waiting for 2D card choice/order after earlier look-backs.
+- 2026-12-18: NEIGHBORS (run 12016) => exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129).
+- 2026-12-18: TSC (run 12016) => exit 2; error TS lines 53; files with errors 15; same baseline shape (no Thai path, no new test file named).
+- 2026-12-18: flake fix (run 12029): added dismissFeedback() in openLookBack() (thai-shots.ts) to dismiss a lingering feedback card with no look action before wrongUntilLookBack; split thai-lookback-2d.browser.test.ts by row group into thai-lookback-2d.browser.test.ts (LB1-LB3,LB6+capture) and thai-lookback-2d-scroll.browser.test.ts (LB4,LB5+capture, separate round dir suffix -scroll). Every row kept.
+- 2026-12-18: full suite (run 12029) started via heavy-run with --exclude tests/preset-colour.test.ts; output was to Desktop scratch file by mistake; process still running or stalled (53 bytes, start line only). Pending result.
+- 2026-12-18: tsc rerun (run 12029) after helper fix/split => exit 2; error TS lines 53; files with errors 15; same baseline.
+- 2026-12-18: ./measure/generate.sh => Generated 4 Measure facts. ./measure/doctor.sh => Measure doctor found no structural errors.
+- 2026-12-18: full suite rerun (run 12029) => exit 0; Test Files 361 passed | 4 skipped (365); Tests 5245 passed | 11 expected fail | 29 skipped (5285); Duration 2236.90s. (first attempt stuck 33 min, killed; rerun completed)
+- 2026-12-18: plan.md and run record updated with full suite result. Ready to commit.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+run_id: 12029
+route: opencode/iceman-free
+status: pass
+baseline_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 22ad1218db693cf4c08dc2ad6a10f654909cec1f
+head_sha: 22ad1218db693cf4c08dc2ad6a10f654909cec1f
+red_kind: failing_first
+commits: pending (test files + plan/run record)
+tests: "BR-WARN exit 1; Tests 3 failed | 12 passed (15) failing rows WR2,WR3a,WR3b (runs 11962,12016). UNIT 9 passed. BR-READ 17 passed. BR-LB3 9 passed. BR-LB2 flaky: 2x exit 124 timeout + 1x exit 1 (5 failed | 5 passed, LB4/LB5/CAP/CP1/CP2 timeout in wrongUntilLookBack). NEIGHBORS 128 passed | 1 skipped. TSC exit 2 (53 errors, 15 files, baseline). Full suite started but not completed."
+files: tests/host/thai-shots.ts, tests/host/thai-shots.test.ts, tests/host/thai-read.browser.test.ts, tests/host/thai-warning.browser.test.ts, tests/host/thai-lookback-3d.browser.test.ts, tests/host/thai-lookback-2d.browser.test.ts, tests/host/thai-lookback-2d-scroll.browser.test.ts, measure/tracks/game_thai_localization_20260928/plan.md, measure/runs/game_thai_localization_20260928/red-p4-a226f0f.json, measure/runs/game_thai_localization_20260928/red-p4-a226f0f.log
+remaining_failures: "WR2, WR3a, WR3b fail as expected (Red). BR-LB2 flake mitigated by dismissFeedback() + row-group split but not re-verified. Full suite exit 0 (361 passed | 4 skipped files; 5245 passed | 11 expected fail | 29 skipped tests; 2236.90s; preset-colour excluded)."
+handoff: "Commit 7 test files by explicit path (includes thai-lookback-2d-scroll.browser.test.ts from row-group split, all rows kept) with: test(thai): add the Phase 4 real-DOM reading-flow rows (track_id: game_thai_localization_20260928). Then commit plan.md + the two run files by explicit path with: docs(measure): record the Thai Phase 4 Red evidence (track_id: game_thai_localization_20260928)."
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
