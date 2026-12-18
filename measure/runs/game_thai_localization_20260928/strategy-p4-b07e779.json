@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "role": "measure-strategy",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": "11960",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "complete",
+  "verdict": "pass",
+  "role_base_sha": "b07e779de87a39639867a14097a1c022da69d4d5",
+  "strategy_file": "measure/tracks/game_thai_localization_20260928/test-strategy-phase4.md",
+  "files": [
+    "measure/tracks/game_thai_localization_20260928/test-strategy-phase4.md",
+    "measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.json",
+    "measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.log"
+  ],
+  "commit": "One commit adds the three files. Find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.log",
+  "phase_base_sha_capture": "After the commit that adds the three files and before Red writes the first test line. Value: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.log . Do not use git rev-parse HEAD, because other sessions commit to the same branch. The strategy names no phase base SHA.",
+  "risk": {
+    "phase_4": "medium",
+    "helpers_and_unit_rows": "low",
+    "read_flow_rows": "medium",
+    "warning_rows_and_style": "medium",
+    "lookback_rows": "medium",
+    "vision_gate": "medium"
+  },
+  "applicability": {
+    "security_review": "no: no parser, network, secret, shell, login, or contract change; the route rewrite runs in a test browser only",
+    "ux_review": "yes: warning look and size in both views, look-back reading flow, Thai layout, advisory items D9 and D11",
+    "api_review": "no: no contract or API change",
+    "adversarial_testing": "yes: mutations MU49 to MU71 and the recorded probes of section 9",
+    "browser_review": "yes: four Playwright browser files, the P4V vision gate, and the ux-browser-review role on a dev URL (D15)"
+  },
+  "row_ids": {
+    "unit_rows": "U1 to U7 in tests/host/thai-shots.test.ts",
+    "harness_and_read_flow": "HX1 to HX3, RF1 to RF10 in tests/host/thai-read.browser.test.ts",
+    "warning": "WR1, WR2, WR3a, WR3b, WR4 to WR7 in tests/host/thai-warning.browser.test.ts",
+    "lookback": "LB1 to LB6 in tests/host/thai-lookback-3d.browser.test.ts and thai-lookback-2d.browser.test.ts",
+    "capture": "CP1 to CP3 in each browser file",
+    "closeout": "PC1 to PC12",
+    "mutations": "MU49 to MU71 (23 rows)",
+    "defaults": "D8 to D17",
+    "hard_rules": "P4H1 to P4H9"
+  },
+  "red_expectation": "Rows WR2, WR3a, and WR3b fail at Red on their own assertions (the missing .unreviewed style). Every other row is a guard or a guard? row. A guard that fails at Red is a finding (D8).",
+  "commands": {
+    "unit": "HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1'",
+    "browser_read": "HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-read.browser.test.ts --maxWorkers=1'",
+    "browser_warning": "the same command with tests/host/thai-warning.browser.test.ts",
+    "browser_lookback_3d": "the same command with tests/host/thai-lookback-3d.browser.test.ts",
+    "browser_lookback_2d": "the same command with tests/host/thai-lookback-2d.browser.test.ts",
+    "neighbors": "timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser --maxWorkers=1",
+    "full_suite": "timeout -k 30 3600 node node_modules/vitest/vitest.mjs run --maxWorkers=1",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "capture_round": "the four browser commands with THAI_P4_ROUND=r1, r2, or r3 before node_modules/.bin/vitest",
+    "record_check": "node --import tsx -e \"import('./tests/host/thai-shots.ts').then(async (m) => { const r = await m.checkRealRecords({ runDir: 'measure/runs/game_thai_localization_20260928', outDir: 'out/thai-p4' }); console.log(r.lines.join('\\n')); process.exit(r.ok ? 0 : 1); })\""
+  },
+  "baselines": {
+    "typecheck": "exit 2, 53 error TS lines, 15 files with errors, key file strategy-tsc-baseline-078f60c.txt, comm -13 empty at e3f34c4b",
+    "known_failure": "tests/preset-colour.test.ts (card tests_preset_colour_pin_20261216)",
+    "known_flake": "two Phaser import failures in tests/games/magic-defense under load; the files pass alone",
+    "thai_check_co3": "thai_files_checked 13, thai_strings_compared 212, thai_pack_diffs 0",
+    "phase_3_surface": "12 files, 249 passed and 9 expected fail (258) at e3f34c4b",
+    "browser_files": "no baseline; the first Red run records the exit code, the counts, and the wall time of each file"
+  },
+  "vision_gate": {
+    "name": "P4V",
+    "rounds_limit": "3",
+    "keys": "22: PH, PG, WD, and OG each with glyphs_complete, one_face, marks_clear, lines_ok; WN with legible, distinct, not_blocking, not_approved_look; NW.none_shown; EN.english_ok",
+    "images": "35 when the index lists 4 stories: PH 12, PG 8, WD 4, OG 4, WN 7",
+    "storage": "out/thai-p4/<round>/ (Git ignores it); manifests are committed as p4v-round<k>-manifest-<part>.json",
+    "record": "p4v-round<k>-<sha7>.json and .log in the run folder, with explicit true or false keys",
+    "freshness": "image hash equals manifest, image mtime not older than the freshness sources, dirty false, head equals audited head or no diff in the sources, round differs from the round before",
+    "judge_default": "claude-agent/sonnet#xhigh; family differs from the Green builder family and is not minimax",
+    "thai_scope": "visual defects only; the judge never judges meaning, spelling, or tone; records hold no Thai character"
+  },
+  "not_measured": [
+    "No browser run, font probe, timing, or screenshot was made by this role. The measure-guard hook blocked the probe because no task was marked in progress.",
+    "The Mitr subset cmap check ran: all 54 Thai code points of the 13 packs are covered by both subsets."
+  ],
+  "questions": [
+    "Q1 (D16): Mark the Phase 4 task [~] in plan.md and capture phase_base_sha before Red starts. Default: the orchestrator does both. The measure-guard hook blocks any file change outside measure/ until then.",
+    "Q2 (V1): Confirm the vision judge route and that its family differs from the Green builder family. Default: claude-agent/sonnet#xhigh, and another vision route if Green runs on the claude family. Never minimax.",
+    "Q3 (D9): The look-back reader opens at a paragraph and scrolls the warning above the fold. Default: record it as an advisory and change nothing in Phase 4.",
+    "Q4 (D11): The Thai elements carry no lang attribute. Default: an advisory and a Low tech-debt entry, no fix in Phase 4.",
+    "Q5 (D10): Thai text on game canvases is out of scope. Default: out, and it stays with open decision 2 of spec.md (game strings).",
+    "Q6 (D12): Screenshots stay in out/thai-p4 and are not committed; manifests and records are committed. Default: delete out/thai-p4 after the PM accepts.",
+    "Q7 (D15): The ux-browser-review role needs PROJECT_DEV_URL. Default: the orchestrator starts the demo Vite server on port 5190 with --strictPort and sets PROJECT_DEV_URL=http://127.0.0.1:5190/?qc=1 for that role."
+  ],
+  "facts_changed": "none: the strategy changes no company-facing fact",
+  "handoff": "The Phase 4 strategy is written and committed. Mark the task [~], capture phase_base_sha with the git log command, then start Red. Red writes tests/host/thai-shots.ts, thai-shots.test.ts, and four browser files. Only WR2, WR3a, and WR3b are expected to fail at Red. Green changes src/host/host.css only. Then run the P4V vision gate in at most 3 rounds."
+}

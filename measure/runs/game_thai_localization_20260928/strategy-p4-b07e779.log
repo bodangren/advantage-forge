@@ -1,0 +1,67 @@
+MEASURE_AGENT_RESULT
+run_id: 11960
+role: measure-strategy
+status: complete
+track: game_thai_localization_20260928
+phase: P4 "Phase 4: Verification" (one task: test the reading flow in both renderers and review localized screenshots)
+route: claude-agent/sonnet#xhigh
+role_base_sha: b07e779de87a39639867a14097a1c022da69d4d5
+commits:
+  - One commit adds the three files below. Find it with: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.log
+files:
+  - measure/tracks/game_thai_localization_20260928/test-strategy-phase4.md
+  - measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.json
+  - measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.log
+phase_base_sha_capture: after the commit that adds the three files and before Red writes the first test line. Value: git log -1 --format=%H -- measure/runs/game_thai_localization_20260928/strategy-p4-b07e779.log . Do not use git rev-parse HEAD, because other sessions commit to the same branch. test-strategy-phase4.md names no phase base SHA. The orchestrator also marks the Phase 4 task [~] in plan.md first (the measure-guard hook needs it).
+risk:
+  phase_4: medium
+  helpers_and_unit_rows: low
+  read_flow_rows: medium
+  warning_rows_and_style: medium
+  lookback_rows: medium
+  vision_gate: medium
+applicability:
+  security_review: no (no parser, network, secret, shell, login, or contract change)
+  ux_review: yes
+  api_review: no
+  adversarial_testing: yes (MU49 to MU71 and recorded probes)
+  browser_review: yes (four Playwright files, the P4V vision gate, and the ux-browser-review role on a dev URL)
+row_ids:
+  unit: U1-U7
+  harness_and_read_flow: HX1-HX3, RF1-RF10
+  warning: WR1, WR2, WR3a, WR3b, WR4-WR7
+  lookback: LB1-LB6
+  capture: CP1-CP3
+  closeout: PC1-PC12
+  mutations: MU49-MU71
+  defaults: D8-D17
+  hard_rules: P4H1-P4H9
+red_expectation: WR2, WR3a, and WR3b fail at Red (the missing .unreviewed style). Every other row is a guard or a guard? row. A guard that fails at Red is a finding (D8).
+red_command: UNIT, then the four browser commands (read, warning, lookback-3d, lookback-2d), each through heavy-run.sh; the exact strings are in section 5 of the strategy.
+green_gate: Green changes src/host/host.css only (reader.ts or selector.ts only for a defect that a failing row proves). The five Red commands exit 0, then NEIGHBORS exits 0, then the 23 mutations each fail their row.
+closeout_gate: PC1 to PC12 (full suite with the known tests/preset-colour.test.ts failure only; the four browser files; tsc 53 errors in 15 files with no new key line; Thai unchanged and no added Thai line; path allowlist; vision record check; Phase 3 stub tests unchanged; measure facts; mutation record; registry text; cleanup report).
+vision_gate:
+  name: P4V
+  keys_total: 22
+  images: 35 (PH 12, PG 8, WD 4, OG 4, WN 7 when the index lists 4 stories)
+  rounds_limit: 3
+  record: p4v-round<k>-<sha7>.json and .log in the run folder
+  judge_default: claude-agent/sonnet#xhigh (family differs from the Green builder family; never minimax)
+baselines:
+  typecheck: exit 2, 53 error TS lines, 15 files, key file strategy-tsc-baseline-078f60c.txt
+  known_failure: tests/preset-colour.test.ts
+  thai_check_co3: thai_files_checked 13, thai_strings_compared 212, thai_pack_diffs 0
+  browser_files: no baseline; the first Red run records it
+not_measured: This role ran no browser, font probe, timing, or screenshot. The measure-guard hook blocked the probe because no task was marked in progress. The Mitr cmap check ran: both subsets cover all 54 Thai code points of the 13 packs.
+questions:
+  Q1: Mark the Phase 4 task [~] and capture phase_base_sha before Red. Default: the orchestrator does both.
+  Q2: Confirm the vision judge route and that its family differs from the Green builder family. Default: claude-agent/sonnet#xhigh, or another vision route if Green runs on the claude family.
+  Q3: Warning above the fold in look-back. Default: advisory only.
+  Q4: No lang attribute on Thai elements. Default: advisory and a Low tech-debt entry.
+  Q5: Thai text on game canvases. Default: out of scope (spec open decision 2).
+  Q6: Screenshots stay in out/thai-p4 and are not committed. Default: delete after the PM accepts.
+  Q7: PROJECT_DEV_URL for the ux-browser-review role. Default: demo Vite server on port 5190 with --strictPort.
+facts_changed: none
+handoff: The Phase 4 strategy is written and committed. Mark the task [~], capture phase_base_sha with the git log command above, then start Red. Red writes tests/host/thai-shots.ts, thai-shots.test.ts, and four browser files. Green changes src/host/host.css only. Then run the P4V vision gate in at most 3 rounds.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
