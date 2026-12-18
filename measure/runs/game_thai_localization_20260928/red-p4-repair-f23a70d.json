@@ -1,0 +1,30 @@
+{
+  "role": "red",
+  "status": "blocked",
+  "track_id": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "session": "P4 r4",
+  "run_id": "12087",
+  "route": "opencode/iceman-free (ra-quota pick red, run 12087)",
+  "baseline_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "f23a70dd5747352cb5c957f69eb242e83299e6db",
+  "resulting_head_sha": "523c34c4f5bddc9777cccb883f6b35bc4f254afc",
+  "commits": [
+    "e78ba13b docs(measure): start the Thai Phase 4 look-back repair (track_id: game_thai_localization_20260928)",
+    "523c34c4 test(thai): repair the 2D look-back capture loop (track_id: game_thai_localization_20260928)"
+  ],
+  "tests": [
+    "tests/host/thai-shots.test.ts",
+    "tests/host/thai-lookback-2d.browser.test.ts (target, not passing alone 3x)",
+    "tests/host/thai-lookback-2d-scroll.browser.test.ts (not rerun this turn)",
+    "tests/host/thai-lookback-3d.browser.test.ts (not rerun this turn)",
+    "tests/host/thai-read.browser.test.ts (not rerun this turn)"
+  ],
+  "files": [
+    "tests/host/thai-shots.ts",
+    "measure/tracks/game_thai_localization_20260928/plan.md",
+    "measure/runs/game_thai_localization_20260928/red-p4-repair-f23a70d.json",
+    "measure/runs/game_thai_localization_20260928/red-p4-repair-f23a70d.log"
+  ],
+  "blocker": "2D look-back canvas tap still misses after resume; wrongUntilLookBack no longer hangs 120s but CAP does not pass alone 3x."
+}

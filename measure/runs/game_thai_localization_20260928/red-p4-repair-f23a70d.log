@@ -1,0 +1,27 @@
+MEASURE_AGENT_RESULT
+role: red
+status: blocked
+track_id: game_thai_localization_20260928
+phase: Phase 4: Verification
+session: P4 r4
+run_id: 12087
+route: opencode/iceman-free (ra-quota pick red, run 12087)
+baseline_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: f23a70dd5747352cb5c957f69eb242e83299e6db
+resulting_head_sha: 523c34c4f5bddc9777cccb883f6b35bc4f254afc
+red_repair: partial (hang fixed to fail-fast, flake not eliminated)
+commits: e78ba13b docs(measure): start the Thai Phase 4 look-back repair (track_id: game_thai_localization_20260928); 523c34c4 test(thai): repair the 2D look-back capture loop (track_id: game_thai_localization_20260928)
+tests: tests/host/thai-shots.test.ts; tests/host/thai-lookback-2d.browser.test.ts (target); tests/host/thai-lookback-2d-scroll.browser.test.ts (not rerun); tests/host/thai-lookback-3d.browser.test.ts (not rerun); tests/host/thai-read.browser.test.ts (not rerun)
+files: tests/host/thai-shots.ts; measure/tracks/game_thai_localization_20260928/plan.md; measure/runs/game_thai_localization_20260928/red-p4-repair-f23a70d.json; measure/runs/game_thai_localization_20260928/red-p4-repair-f23a70d.log
+evidence:
+  - Red repair: root cause confirmed. After a 2D look-back closes, the game returns to feedback state with the look action available. openLookBack() tries take() (3 canvas taps) and if taps miss the reader it calls dismissFeedback() which skips feedback that still has a look action, then calls wrongUntilLookBack() which waits 120000 ms for choice/order and hangs.
+  - role_base_sha confirmed: git rev-parse HEAD => f23a70dd5747352cb5c957f69eb242e83299e6db (before edits)
+  - phase_base_sha supplied: a226f0f3817184167b5595a51b9be54a8bd89950
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 9 passed (9)
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1" (run 1, before fix) => exit 1; Test Files 1 failed (1); Tests 3 failed | 5 passed (8); Duration 251.27s; CAP timeout 120000ms in wrongUntilLookBack (tests/host/thai-shots.ts:1565)
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1" (run 2, after first fix) => exit 1; Test Files 1 failed (1); Tests 3 failed | 5 passed (8); CAP timeout 120000ms waiting for .reader.on.over-game in openLookBack (tests/host/thai-shots.ts:1700) because a missed look tap returned offered true
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1" (run 3, after fail-fast fix) => exit 124; Test Files 1 failed (1); Tests 3 failed | 5 passed (8); CAP did not complete before 300s outer timeout; tap-miss loop remained
+  - src/ unchanged; no Thai text changed; no Riven file touched.
+remaining_failures: tests/host/thai-lookback-2d.browser.test.ts alone does not pass 3 runs in a row; CAP look tap misses after resume and reader does not open.
+next_actions: Inspect 2D tapCard/tap2d coordinates and Phaser input resume state after closeLookBack(); make look action activation deterministic (e.g. retry with pointer event dispatch on canvas at target coords, or wait for card.targets stability) while keeping real-input intent; then rerun BR-LB2 3x alone and BR-LB2-SCROLL/BR-LB3/BR-READ/UNIT.
+END_MEASURE_AGENT_RESULT
