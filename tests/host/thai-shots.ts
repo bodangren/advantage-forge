@@ -1536,8 +1536,35 @@ async function challengeNamesParagraph(page: Page, renderer: '3D' | '2D'): Promi
  */
 export async function wrongUntilLookBack(dev: Dev, renderer: '3D' | '2D', maxTurns = 40): Promise<LookbackResult> {
   const page = dev.page;
+  let lookTaps = 0;
   for (let turn = 1; turn <= maxTurns; turn++) {
     if (renderer === '3D') {
+      // A feedback card left open (for example after a look-back) must be handled before
+      // waiting for the next choice. Waiting for a non-feedback card here would hang.
+      const feedback = await page.evaluate(() => {
+        const card = document.querySelector('.card.on');
+        if (!card || card.querySelector('.feedback') === null) return null;
+        return {
+          look: card.querySelector('[data-action="look"]') !== null,
+          go: card.querySelector('[data-action="go"]') !== null,
+        };
+      });
+      if (feedback) {
+        if (feedback.look) {
+          lookTaps += 1;
+          if (lookTaps > 6) throw new Error(`Look action stayed available but the reader did not open after ${lookTaps - 1} taps (${renderer}, turn ${turn})`);
+          await page.click('[data-action="look"]');
+          const open = await page.waitForSelector('.reader.on.over-game', { timeout: 4000 }).then(() => true, () => false);
+          if (open) return { offered: true, turns: turn };
+          await page.waitForTimeout(600);
+          continue;
+        }
+        if (feedback.go) {
+          await page.click('[data-action="go"]');
+          await page.waitForTimeout(1600);
+        }
+        continue;
+      }
       await page.waitForFunction(
         () => {
           const card = document.querySelector('.card.on');
@@ -1556,12 +1583,44 @@ export async function wrongUntilLookBack(dev: Dev, renderer: '3D' | '2D', maxTur
       await page.waitForSelector('.feedback.bad');
       await page.waitForTimeout(300);
       if ((await page.$('[data-action="look"]')) !== null) {
+        lookTaps += 1;
+        if (lookTaps > 6) throw new Error(`Look action stayed available but the reader did not open after ${lookTaps - 1} taps (${renderer}, turn ${turn})`);
         await page.click('[data-action="look"]');
-        return { offered: true, turns: turn };
+        const open = await page.waitForSelector('.reader.on.over-game', { timeout: 4000 }).then(() => true, () => false);
+        if (open) return { offered: true, turns: turn };
+        await page.waitForTimeout(600);
+        continue;
       }
       await page.click('[data-action="go"]');
       await page.waitForTimeout(1600);
     } else {
+      // A feedback card left open (for example after a look-back) must be handled before
+      // waiting for the next choice. Waiting for choice/order here would hang.
+      const feedback = await page.evaluate(() => {
+        const game = (window as any).__apk3d.game();
+        const card = game?.card();
+        if (card?.awaiting !== 'feedback') return null;
+        return {
+          look: card.targets.some((x: any) => x.kind === 'action' && x.id === 'look'),
+          go: card.targets.some((x: any) => x.kind === 'action' && x.id === 'go'),
+        };
+      });
+      if (feedback) {
+        if (feedback.look) {
+          lookTaps += 1;
+          if (lookTaps > 6) throw new Error(`Look action stayed available but the reader did not open after ${lookTaps - 1} taps (${renderer}, turn ${turn})`);
+          await tapCard(page, 'action', 'look');
+          const open = await page.waitForSelector('.reader.on.over-game', { timeout: 4000 }).then(() => true, () => false);
+          if (open) return { offered: true, turns: turn };
+          await page.waitForTimeout(600);
+          continue;
+        }
+        if (feedback.go) {
+          await tapCard(page, 'action', 'go');
+          await page.waitForTimeout(1600);
+        }
+        continue;
+      }
       await page.waitForFunction(
         () => {
           const w = (window as any).__apk3d.game()?.card().awaiting;
@@ -1581,8 +1640,13 @@ export async function wrongUntilLookBack(dev: Dev, renderer: '3D' | '2D', maxTur
       await page.waitForTimeout(300);
       const canLook = await page.evaluate(() => (window as any).__apk3d.game().card().targets.some((x: any) => x.kind === 'action' && x.id === 'look'));
       if (canLook) {
+        lookTaps += 1;
+        if (lookTaps > 6) throw new Error(`Look action stayed available but the reader did not open after ${lookTaps - 1} taps (${renderer}, turn ${turn})`);
         await tapCard(page, 'action', 'look');
-        return { offered: true, turns: turn };
+        const open = await page.waitForSelector('.reader.on.over-game', { timeout: 4000 }).then(() => true, () => false);
+        if (open) return { offered: true, turns: turn };
+        await page.waitForTimeout(600);
+        continue;
       }
       await tapCard(page, 'action', 'go');
       await page.waitForTimeout(1600);
