@@ -1,0 +1,73 @@
+start run_id=12053 role=measure-jr-green route=opencode-go/deepseek-v4.1-flash (effort default) phase_base_sha=a226f0f3817184167b5595a51b9be54a8bd89950 role_base_sha=d78c115f209471d82b3d73f1fafb6d353145bdbe
+confirmed Red commits in range: 92d1452f (tests), 8e098e63, d78c115f (plan/run docs)
+prior run: 12044 (opencode/big-pickle) stalled; its uncommitted src/host/host.css diff (23 lines, .unreviewed styles for reader and selector) reviewed and kept
+change: src/host/host.css only (.unreviewed styles for reader and selector)
+- 2026-12-18: start; git status checked; unrelated dirty files preserved (scripts/cover-headroom-*.mjs, bench/, etc.)
+
+gates:
+- 2026-12-18: BR-WARN (targeted) => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 32.42s
+- 2026-12-18: UNIT => exit 0; Test Files 1 passed (1); Tests 9 passed (9); Duration 209ms
+- 2026-12-18: BR-READ => exit 0; Test Files 1 passed (1); Tests 17 passed (17); Duration 55.25s
+- 2026-12-18: BR-LB3 => exit 0; Test Files 1 passed (1); Tests 9 passed (9); Duration 139.34s
+- 2026-12-18: BR-LB2 => exit 1; Test Files 1 failed (1); Tests 3 failed | 5 passed (8); Duration 251.06s. Failing tests: "CAP the 2D look-back screenshots are written" (TimeoutError 120000ms in wrongUntilLookBack at tests/host/thai-shots.ts:1565, via openLookBack:1654, lookBack:84, CAP:192), plus cascading CP1 and CP2 (no capture record). LB1, LB2, LB3, LB6 pass. Same known 2D look-back flake as Red run 12016 (no test edit allowed).
+- 2026-12-18: BR-LB2-SCROLL => exit 0; Test Files 1 passed (1); Tests 6 passed (6); Duration 120.40s
+- 2026-12-18: NEIGHBORS => exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129); Duration 1.98s
+- 2026-12-18: TSC => exit 2; error TS lines 53; files with errors 15; comm -13 baseline vs after = 0 new lines; no Thai path or new test file named.
+- 2026-12-18: FULL (starts now, exclude tests/preset-colour.test.ts) — run 12053 stalled with no result; run 12071 ran it to completion, see below
+- 2026-12-18 run 12071 start: role=measure-jr-green route=opencode-go/mimo-v2.6-flash effort=as run (ra-quota pick green) phase_base_sha=a226f0f3817184167b5595a51b9be54a8bd89950 role_base_sha=d78c115f209471d82b3d73f1fafb6d353145bdbe confirmed with git rev-parse HEAD; Red commits 92d1452f, 8e098e63, d78c115f inside phase_base_sha..HEAD
+- 2026-12-18 run 12071: BR-WARN re-run => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 34.99s
+- 2026-12-18 run 12071: host.css committed alone as ad6b764b (only production change; unrelated dirty scripts/cover-headroom-*.mjs preserved)
+- 2026-12-18 run 12071: FULL suite starts (exclude tests/preset-colour.test.ts), log /home/daniebo/.cache/opencode-scratch/p4-green-full-12071.log
+20:47:34 progress: 0 bytes in p4-green-full-12071.log
+20:50:34 progress: 53 bytes in p4-green-full-12071.log
+20:53:34 progress: 53 bytes in p4-green-full-12071.log
+20:56:34 progress: 53 bytes in p4-green-full-12071.log
+20:59:34 progress: 53 bytes in p4-green-full-12071.log
+21:02:34 progress: 53 bytes in p4-green-full-12071.log
+21:05:34 progress: 53 bytes in p4-green-full-12071.log
+21:08:34 progress: 53 bytes in p4-green-full-12071.log
+21:11:34 progress: 53 bytes in p4-green-full-12071.log
+21:14:34 progress: 53 bytes in p4-green-full-12071.log
+21:17:34 progress: 53 bytes in p4-green-full-12071.log
+21:20:34 progress: 53 bytes in p4-green-full-12071.log
+21:23:34 progress: 53 bytes in p4-green-full-12071.log
+21:26:34 progress: 53 bytes in p4-green-full-12071.log
+- 2026-12-18 run 12071: FULL => exit 0; Test Files 361 passed | 4 skipped (365); Tests 5245 passed | 11 expected fail | 29 skipped (5285); Duration 2379.69s; log /home/daniebo/.cache/opencode-scratch/p4-green-full-12071.log
+- 2026-12-18 run 12071: ./measure/generate.sh => exit 0; ./measure/doctor.sh => exit 0
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+task: T1 (session P4)
+run_id: 12071
+route: opencode-go/mimo-v2.6-flash
+effort: as run (ra-quota pick green, run_id 12071)
+status: pass
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: d78c115f209471d82b3d73f1fafb6d353145bdbe
+final_green_head: ad6b764bc3601035d5a9c712971cac56da9d0767
+red_commits_in_range: 92d1452f (tests), 8e098e63 (plan/run docs), d78c115f (plan/run docs) inside phase_base_sha..HEAD
+prior_runs: 12044 opencode/big-pickle stalled; 12053 opencode/deepseek-v4.1-flash stalled after measuring the gates
+red_routes: claude-agent/sonnet#high (11962), opencode/iceman-free (12029)
+implementation_commit: ad6b764bc3601035d5a9c712971cac56da9d0767 fix(host): style the unreviewed Thai story warning (track_id: game_thai_localization_20260928)
+commands:
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 34.99s (targeted BR-WARN on the committed tree, run 12071)
+git add src/host/host.css && git commit -m "fix(host): style the unreviewed Thai story warning (track_id: game_thai_localization_20260928)" => commit ad6b764b, 1 file changed, 23 insertions
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 3600 node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts" => exit 0; Test Files 361 passed | 4 skipped (365); Tests 5245 passed | 11 expected fail | 29 skipped (5285); Duration 2379.69s (run 12071, log /home/daniebo/.cache/opencode-scratch/p4-green-full-12071.log)
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 9 passed (9) (UNIT, run 12053)
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-read.browser.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 17 passed (17) (BR-READ, run 12053)
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-3d.browser.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 9 passed (9) (BR-LB3, run 12053)
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d.browser.test.ts --maxWorkers=1" => exit 1; Test Files 1 failed (1); Tests 3 failed | 5 passed (8) (BR-LB2, run 12053) — open Red-side defect, see below
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-2d-scroll.browser.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 6 passed (6) (BR-LB2-SCROLL, run 12053)
+HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 300 node_modules/.bin/vitest run tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser --maxWorkers=1" => exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129) (NEIGHBORS, run 12053)
+node node_modules/typescript/bin/tsc --noEmit => exit 2; error TS lines 53; files with errors 15; comm -13 baseline vs after = 0 new lines; no Thai path and no new test file named (TSC, run 12053)
+./measure/generate.sh => exit 0 (run 12071)
+./measure/doctor.sh => exit 0 (run 12071)
+tasks_done: Phase 4 task T1 flipped to [~] with Green evidence and implementation SHA ad6b764b; the task stays [~] until the orchestrator runs the phase gate
+tasks_blocked: none
+new_files: measure/runs/game_thai_localization_20260928/green-p4-d78c115f.json; measure/runs/game_thai_localization_20260928/green-p4-d78c115f.log
+open_defect: BR-LB2 exit 1 is a Red-side defect in committed test files. CAP "the 2D look-back screenshots are written" times out at 120000 ms in wrongUntilLookBack (tests/host/thai-shots.ts:1565, via openLookBack:1654, lookBack:84, CAP:192) plus cascading CP1 and CP2. LB1, LB2, LB3, LB6 pass and the file passes inside the full suite. Same known 2D look-back flake as Red run 12016. Green edited no test file, so the orchestrator decides the Red retry or repair route.
+gate_not_run: the phase gate (CO1) is not run by Green; the orchestrator runs it
+handoff: Green complete at run 12071 on route opencode-go/mimo-v2.6-flash. Implementation commit ad6b764b changed src/host/host.css only (23 added .unreviewed style lines, no test, no Thai character, no Riven file). Targeted BR-WARN exit 0 with 15 passed on the committed tree; full suite exit 0 with 5245 passed | 11 expected fail | 29 skipped. BR-LB2 stays exit 1 as an open Red-side defect in committed test files for the orchestrator. Unrelated dirty files (scripts/cover-headroom-*.mjs, bench/, docs/*-mockups/) preserved uncommitted.
+END_MEASURE_AGENT_RESULT
