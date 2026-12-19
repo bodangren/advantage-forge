@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12343,
+  "route": "claude-agent/opus#high",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "5e6d4ad5d4e7827845ec0009f3d3f4888e64e642",
+  "audited_head_sha": "5e6d4ad5d4e7827845ec0009f3d3f4888e64e642",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "Round 3 audit of Phase 4 at 5e6d4ad5. The CSS change a31d425f is correct and minimal: it changes only the .para .th rule (the reader translation box), RF8 holds (29px >= 1.35 x 18px = 24.3px), no other selector matches, no test changed after 39f77404, and BR-READ 17/17, BR-LB3 9/9, UNIT and neighbors pass at HEAD. P4V round 2 is bound to cdf6b662 (contains a31d425f), dirty false, 35 images, checkRealRecords ok 22/22. TD-87 isolation is intact. One Blocker: the docs correction 5e6d4ad5 replaced one false claim with another. It states that the three BR-LB3 exit-1 runs and the base-CSS control at a31d425f were an environment fault caused by no XAUTHORITY. The same Green record states that every browser run carried XAUTHORITY and that only the earlier exit-124 runs came before the XAUTHORITY fix. So the cause of the four exit-1 runs is not known, and the record hides an intermittent BR-LB3 failure. Two Nits go to tech-debt under the late-finding stop rule.",
+  "blocking_findings": [
+    "F8 [Blocker] review-a: False cause claim in the lines that the remediation 5e6d4ad5 changed (anti-pattern A5). plan.md:717, green-p4-fix1-39f7740.json:27 (br_lb3) and :30 (full_suite), and green-p4-fix1-39f7740.log:39 and :44 say that BR-LB3 exited 1 three times at a31d425f and once with the base CSS because of 'an environment fault (no XAUTHORITY after the 04:58 restart made WebGL2 unavailable)'. The same record refutes this. green-p4-fix1-39f7740.log:41 says 'every browser run above carries that variable', plan.md:707 says 'Every browser run below carries that variable', and green-p4-fix1-39f7740.log:36 and plan.md:716 say that 'before the XAUTHORITY fix the same command exited 124'. Without XAUTHORITY the file hung (exit 124). The four exit-1 runs had XAUTHORITY set and failed on the assertion at tests/host/thai-lookback-3d.browser.test.ts:80 ('the feedback card offers Look in the story'). The 3D look-back plays an unpinned random seed (randomSeed in src/host/main.ts; only the 2D look-back files pin PINNED_2D_LOOKBACK_SEED). Later standalone runs passed: the capture at cdf6b662 (manifest started_ms 07:43:29 +07), the acceptance run at 49a2b58f, and my run at 5e6d4ad5 (9 passed (9), 144.52s). Fix: in plan.md:717 and in the two green-p4-fix1-39f7740 files, replace the cause text with the measured facts: 4 exit-1 runs with XAUTHORITY set on the feedback-card look assertion (3 with a31d425f, 1 with the base CSS), cause not known, not caused by a31d425f, and 3 later standalone passes. Record the intermittent 3D look-back failure as a tech-debt item (possible seed dependence, like TD-87 in 2D). Rationale: closeout rejects anti-A5 text in plan.md, and the claim blames a fixed environment fault for a gate file that can still fail on some runs."
+  ],
+  "nonblocking_findings": [
+    "F9 [Nit] review-a: src/host/host.css:281-282 sets line-height 29px with the comment 'A whole-pixel line box keeps the CP1 crop size inside its tolerance'. Production CSS is now tuned to the rounding of a test crop check, and the px value does not follow the font size. Today no media query changes the .para .th font size (18px), so the result is correct: RF8 passes and P4V round 2 passes. A later font-size change can break CP1 again without a product defect. The durable fix is in the CP1 crop tolerance for fractional layout boxes (tests/host/thai-shots.ts). Rationale: late finding (round 3), test tooling, no wrong product output; send to measure/tech-debt.md.",
+    "F10 [Nit] review-a: The 'Phase 4 gate record (2026-12-19)' block at plan.md:727-743 has no line for P4V round 1 (run 12264, fail, 3 keys), the Green fix a31d425f (run 12272), P4V round 2 (run 12319, pass, 22 of 22), or the phase acceptance fail at 49a2b58f (run 12334). plan.md:743 still says 'The next gates are the P4V vision rounds, then phase acceptance.' The facts are true in the task blocks above, so the gate record is stale, not false. Rationale: late finding (round 3), record only, no wrong product output; send to measure/tech-debt.md or fix in the next docs commit."
+  ],
+  "evidence": [
+    "HEAD binding: git rev-parse HEAD => 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642, equal to role_base_sha and the audited HEAD. git log a226f0f3..HEAD lists 32 commits; after cafc6a9f (round 2) the commits are f0d5dcad and 14d4c77b and 7ea21647 (adversarial), 12e1d210 and 39f77404 (P4V round 1), a31d425f (src/host/host.css), and cdf6b662, 3dcc2d13, 9c7b0121, 49a2b58f, 5e6d4ad5 (measure/ only). git diff --stat 39f77404..HEAD -- tests is empty.",
+    "Scope of a31d425f: git show a31d425f changes only src/host/host.css (4 insertions, 1 deletion) in the .para .th rule: letter-spacing 0.05em, line-height 1.6 -> 29px, two comments. git diff --stat a226f0f3..HEAD -- src demo packs => only src/host/host.css (27 insertions incl. the earlier .unreviewed style ad6b764b).",
+    "Selector reach: .para appears only in src/host/host.css:254-325. src/host/reader.ts:93 builds the only .th inside section.para (the hidden translation div). The gloss uses .gloss .thm (reader.ts:234), outside .para. The game classes .gate-tag.th, b.th, .opt.th, .anchored.th and .board .rune.th (src/games/**, src/apk3d/hud/hud.css) do not match '.para .th'. No @media rule in host.css (lines 230, 767, 789, 953) changes .para .th, so the 18px font size and the 29px line box hold on every screen. The selector page and fixtures have no .para.",
+    "Row meaning: RF8 (tests/host/thai-read.browser.test.ts:365-380) requires line-height normal or >= 1.35 x font size; 29px >= 24.3px. MU57 (.para .th line-height 1) stays a valid mutant. RF7 line breaks and RF9 clipping pass in my BR-READ run. No test file changed after 39f77404, so no row was weakened to fit the CSS.",
+    "Old-browser pin: tests/old-browser/index-math.test.ts:297 pins src/host/reader.ts, which a31d425f does not change; letter-spacing and px line-height are CSS level 1 properties. tests/old-browser passes in my neighbors run.",
+    "Letter-spacing minimality: the Green record (plan.md:703) measured 0.02em (contact on L), 0.03em (P only), 0.05em (all pairs on P and L), and 0.07em/0.1em (pair 66-67 moves to the next line on L); font-kerning none and text-rendering optimizeLegibility changed nothing. 0.05em is the smallest measured value that separates all judge-named pairs. The P4V round 2 advisory tight_mark_clearance records a 1 px gap at 1x in wd-aunt-anna-and-the-band-l-page; the judge set marks_clear true.",
+    "P4V round 2 binding: p4v-round2-cdf6b66.json verdict pass, audited_head and built_by_commit cdf6b662, 22 of 22 checks true, 4 capture manifests (read 24, warning 5, lookback-3d 3, lookback-2d 3 = 35 images), each manifest head_sha cdf6b6624f46f23f71859f5031b246b181f5d235 and dirty false. cdf6b662 contains a31d425f, and later commits touch measure/ only. checkRealRecords({runDir, outDir: 'out/thai-p4'}) => ok true; p4v_latest_round: 2; p4v_keys_total: 22; p4v_keys_true: 22; p4v_stale_images: 0; p4v_hash_mismatch: 0; p4v_thai_chars: 0. My browser runs used THAI_P4_ROUND=scratch (the default, tests/host/thai-shots.ts:300), so the r2 images stayed unchanged.",
+    "Full-suite claim fix 5e6d4ad5: vitest.config.ts:5 excludes '**/*.browser.test.ts'; find tests counts 23 browser files and 367 other test files. The corrected text 'the full suite does not run this file' at plan.md:638, 643, 656 and 717 is true. The new cause text in the same lines is false (F8).",
+    "F8 detail: green-p4-fix1-39f7740.log:36 'br_lb3: same command ... => exit 1 in three runs ... before the XAUTHORITY fix the same command exited 124'; :41 'every browser run above carries that variable'; plan.md:707 'Every browser run below carries that variable'. The 5e6d4ad5 text at plan.md:717 and log:39,44 calls the exit-1 runs 'an environment fault (no XAUTHORITY ...)'. Manifest p4v-round2-manifest-lookback-3d.json started_ms 1797641009197 = 2026-12-19 07:43:29 +07 matches the '07:43' capture claim.",
+    "TD-87 isolation: git log a226f0f3..HEAD -- src/apk3d/view2d/card2d.ts src/host/main.ts is empty. PINNED_2D_LOOKBACK_SEED is used only in tests/host/thai-lookback-2d.browser.test.ts:68, tests/host/thai-lookback-2d-scroll.browser.test.ts:66, and tests/host/thai-adversarial.browser.test.ts (the pin probe). The 3D, read and warning files are not pinned. measure/tech-debt.md:48 holds the TD-87 text (Medium, Open, owner games 2D view). The unfunded card game_card2d_overtall_card_20261219 exists (commit 03fe43f8).",
+    "Thai characters: git diff --name-only cafc6a9f..HEAD (story paths excluded) | xargs grep -lP U+0E00..U+0E7F => no file (xargs exit 123). This result file and log hold no Thai character.",
+    "Known baselines (not findings): tests/preset-colour.test.ts; tsc 53 errors in 15 files. F7 (U4b hard-coded root) is recorded and is not reported again.",
+    "Anti-pattern checks: A4 - checkRealRecords on the real records passes only with the r2 record and hashes; the round 2 probes of missing or wrong deliverables stand, and no test changed. A3 - plan counts use labeled forms (Tests 9 passed (9)). A5 - one false claim found (F8); the earlier 'passes inside the full suite' claims are fixed."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642",
+    "git show a31d425f -- src/ => src/host/host.css .para .th: +letter-spacing 0.05em, line-height 1.6 -> 29px, +2 comments",
+    "git diff --stat a226f0f3817184167b5595a51b9be54a8bd89950..HEAD -- src demo packs => src/host/host.css | 28 +++++++++++++++++++++++++++-",
+    "git diff --stat 39f77404..HEAD -- tests => empty",
+    "XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"THAI_P4_ROUND=scratch timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-lookback-3d.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 9 passed (9); Duration 144.52s",
+    "XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"THAI_P4_ROUND=scratch timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-read.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 17 passed (17); Duration 61.09s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts tests/host/thai-adversarial.test.ts tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser --maxWorkers=1\" => exit 0; Test Files 9 passed | 1 skipped (10); Tests 151 passed | 1 expected fail | 1 skipped (153)",
+    "node --import tsx -e checkRealRecords({runDir:'measure/runs/game_thai_localization_20260928',outDir:'out/thai-p4'}) => true p4v_latest_round: 2 | p4v_keys_total: 22 | p4v_keys_true: 22 | p4v_stale_images: 0 | p4v_hash_mismatch: 0 | p4v_thai_chars: 0",
+    "TZ=Asia/Bangkok date -d @1797641009 => Sat Dec 19 07:43:29 AM +07 2026",
+    "node measure/tools/generate.mjs --check => Measure facts are current (4 files); exit 0",
+    "./measure/doctor.sh --structural-only => Measure doctor found no structural errors; exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-a-5e6d4ad.json",
+    "measure/runs/game_thai_localization_20260928/review-a-5e6d4ad.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "a31d425f changes only the .para .th rule at src/host/host.css:271-283, RF8 holds at 29px >= 24.3px, and BR-READ 17/17 and BR-LB3 9/9 pass at HEAD; the 1 px gap at 1x (P4V advisory tight_mark_clearance) is the thin edge."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "No test changed after 39f77404, RF7/RF8/RF9 and P4V round 2 (22/22) read the changed box, but the mark-contact defect has no DOM row and BR-LB3 is intermittent with an unknown cause (F8)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show a31d425f touches src/host/host.css alone (4+/1-), and every later commit is under measure/."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 2,
+      "evidence": "plan.md:717 and green-p4-fix1-39f7740.log:39,44 blame the BR-LB3 exit-1 runs on no XAUTHORITY, while green-p4-fix1-39f7740.log:41 and plan.md:707 say every browser run had XAUTHORITY."
+    }
+  ],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high"
+}

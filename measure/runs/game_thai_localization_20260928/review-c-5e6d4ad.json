@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "game_thai_localization_20260928",
+  "phase": "Phase 4: Verification",
+  "run_id": 12344,
+  "route": "claude-agent/sonnet#xhigh",
+  "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
+  "role_base_sha": "5e6d4ad5d4e7827845ec0009f3d3f4888e64e642",
+  "audited_head_sha": "5e6d4ad5d4e7827845ec0009f3d3f4888e64e642",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [
+      "out/thai-p4/r2/ph-aunt-anna-and-the-band-p-page.png",
+      "out/thai-p4/r2/wd-aunt-anna-and-the-band-l-page.png",
+      "out/thai-p4/r2/pg-aunt-anna-and-the-band-p-gloss-long.png",
+      "out/thai-p4/r2/wn-fixtures-a0-p-selector.png",
+      "out/thai-p4/r2/wn-fixtures-a0-l-selector.png",
+      "out/thai-p4/r2/og-mias-balloon-animals-p-2d.png",
+      "out/thai-p4/r2/og-mias-balloon-animals-l-3d.png",
+      "out/thai-p4/r2/wn-mias-balloon-animals-p-lookback-3d.png"
+    ],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "Playwright trial click (visible, stable, receives pointer events) on 9 reader and gloss controls at 320x640, 360x740, 390x844, 1280x720: all ok",
+      "Chromium probes at HEAD through heavy-run: layout metrics, ink-gap scan of 51 real pairs at 6 pixel densities, synthetic gloss pairs, selector and reader warning geometry, font-size scale test"
+    ]
+  },
+  "status": "pass",
+  "summary": "Round 3 Review C passes with no blocking finding. HEAD 5e6d4ad5 is current. The only production change since round 2 is src/host/host.css in commit a31d425f: letter-spacing 0.05em and line-height 29px on .para .th. I measured it in Chromium at 320, 360, 390, and 1280 px wide for the four shipped stories. No overflow, clip, wrap defect, or unreachable control appears. The new spacing separates every measured real pair of a tone mark or upper vowel before a leading vowel (51 pairs, 6 pixel densities; a line break splits 1 or 2 pairs, which I did not measure). The old CSS fuses 3 pairs in the same scan. The four vision advisories stay Nits and need no blocking decision. Three nonblocking findings remain. R3-1 is Major but latent: the same collision shows in .gloss .thm, which has no letter-spacing, and no shipped or fixture gloss string triggers it today. R3-2 is a Nit: the fixed 29px line-height does not follow a text-size change. R3-3 is a Nit: the green level pill sits next to the notice. All three are late findings and go to measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R3-1 [Major] review-c src/host/host.css:346-377 (.gloss .thm), src/host/host.css:271-283 (.para .th): The a31d425f fix covers only the Thai paragraph box. The P4V round 1 collision, a tone mark or silencer that touches the next hook vowel, still reproduces in the gloss, which has no letter-spacing. I built three syllable pairs from code points (U+0E48 then U+0E43, U+0E4C then U+0E44, U+0E48 then U+0E44) and set them as the text of .gloss .thm under the real CSS. The U+0E4C then U+0E44 pair fuses (gap 0) at 390 px x2 and at 1280 px x1, and 3 of 3 pairs fuse at 1280 px x1.5. The same text with .gloss .thm letter-spacing 0.05em clears every pair (1 to 3 device px). No wrong output exists today: 0 such pairs in the 137 gloss strings (48 in the four shipped packs, 89 in the nine fixture packs), and the 4 fixture words with an upper vowel before a leading vowel measure 0.67 to 2 CSS px clear. Rationale: a later pack with a gloss meaning that holds this pattern shows the round 1 defect in the gloss. This is a late finding (round 3, no wrong output in delivered data), so it goes to measure/tech-debt.md as Medium, not to Green. Fix with the next pack that adds gloss meanings: add letter-spacing 0.05em to .gloss .thm, check the gloss sheet at 320 px, and add a probe or vision row for a gloss pair. Any host.css edit makes the P4V round 2 record stale, so it needs a new P4V round.",
+    "R3-2 [Nit] review-c src/host/host.css:279-283: The comment states that the fixed line-height of 29px replaces 1.6 so the CP1 crop size stays inside its test tolerance. A length does not follow the font size, and the unitless 1.6 did. I simulated a larger font on the real page with .para .th font-size 27px: the line-height stays 29px (ratio 1.07) and tone marks touch the line above in the screenshot. The same test with line-height 1.6111 gives 43.5px and clean lines. At the shipped 18px both values give the same 29.0px box. Rationale: tests/host/thai-shots.ts:1294 treats a ratio under 1.35 as a problem, so a text-size scale above 1.19 breaks the project rule. No shipped state or tested zoom shows it, so I rate it a Nit and not a blocking defect in the changed lines. Fix: line-height calc(29 / 18) gives the same 29px box at 18px, scales with the font, and keeps the CP1 crop size. A new P4V round follows any host.css edit.",
+    "R3-3 [Nit] review-c src/host/host.css:142-146 (.story-card .pill), measure/tracks/game_thai_localization_20260928/test-strategy-phase4.md:282 (key WN.not_approved_look): The key says there is no green label near the notice. In every selector card the green level pill (A0 or A1) sits directly above the amber notice (wn-fixtures-a0-p-selector, wn-fixtures-a0-l-selector). The P4V judge read the pill as a level label and kept the key true with the advisory green_level_pill. Rationale: the literal key text and the judge reading differ, so a reader of the record sees a gap. The pill shows on every card, reviewed or not, and the notice has its own amber fill, orange border, and bold text, so I rate it a Nit. Fix: the PM confirms the reading, or a card that shows a notice uses a neutral pill colour. Record it in measure/tech-debt.md as Low."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD prints 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642, the audited head and the role base. phase_base_sha is a226f0f3817184167b5595a51b9be54a8bd89950. contract_applicability is applicable from test-strategy-phase4.md section 15 (UX yes, API no). No CONTEST item was supplied. No endpoint, route, or contract changes in the phase diff.",
+    "Production diff: git diff --stat a226f0f3..HEAD -- src demo packs shows src/host/host.css only (27 insertions, 1 deletion). git diff --stat a31d425f..HEAD -- src demo packs is empty, so no production file changed after the fix. git diff --stat a226f0f3..HEAD -- src/host/strings.en.ts demo/public/stories tests/fixtures/stories demo/index.html is empty (P4H1, P4H2, P4H8 hold). The a31d425f change is .para .th letter-spacing 0.05em and line-height 29px (was 1.6, 28.8px) at src/host/host.css:271-283. It touches no English paragraph, no gloss, and no warning rule.",
+    "Layout probe (390x844, 320x640, 360x740, 1280x720; 4 shipped stories; 3 Thai boxes each; 48 boxes; new CSS against the old CSS injected as letter-spacing normal and line-height 1.6): overflow X 0 and overflow Y 0 in every box, every box inside .page, document and reader overflow 0, computed letter-spacing 0.9px and line-height 29px. Lines that start with a mark or following vowel: 0 in new and old. Leading vowel at a line end: 0 in new and old. The Thai box grows by 0.6% to 14.8% (sum of 3 boxes: 320 px aunt-anna 1139 against 1016, 390 px aunt-anna 907 against 815, 1280 px aunt-anna 530 against 469). The largest line gain is 2 lines in one box (320 px, aunt-anna, second box: 12 against 10). The longest box is 14 lines at 320 px.",
+    "Ink-gap scan of the real pairs: for every upper mark or upper vowel followed by a leading vowel in the Thai boxes of the 4 shipped stories (31, 4, 6, and 10 pairs = 51), I took an element-clip screenshot of the pair and read the dark ink columns (grey under 150) in the top 45% of the glyph box. A line break splits 1 or 2 pairs in each run; I skipped those, so 298 pair renders were measured. Densities: 390x2, 390x3, 1280x1, 1280x1.25, 1280x1.5, 1280x2. New CSS: 0 fused and 0 zero-gap pairs in all 6 densities. Smallest clear gap: 2 device px at 390x2, 2 at 390x3 (0.67 CSS px), 1 at 1280x1, 1 at 1280x1.25, 1 at 1280x1.5, 1 at 1280x2 (0.5 CSS px, one pair). Control (old CSS, aunt-anna): 3 fused pairs at 390x2 and 3 at 1280x1. The round 1 pair (paragraph 0, code points 66 and 67) reads gap 0 and fused with the old CSS and gap 2 (390x2) and 1 (1280x1) with the new CSS. This is within 1 px of the P4V round 2 values (3 and 1), so the scan separates fused from apart.",
+    "Gloss probe: the shipped packs hold no tone-mark-or-silencer then leading-vowel pair in 137 gloss strings (node scan of demo/public/stories and tests/fixtures/stories, code points U+0E48 to U+0E4C then U+0E40 to U+0E44: 0). Four fixture gloss words hold an upper vowel before a leading vowel (w-yellow x2, w-green, w-special). In .gloss .thm without spacing they measure 2, 2, 1.5, and 2 CSS px clear at 390x2 and 1 to 2 CSS px at 1280x1; none touches. Synthetic text built from code points in .gloss .thm (finding R3-1) fuses 1 of 3 pairs at 390x2, 1 of 3 at 1280x1, and 3 of 3 at 1280x1.5. The same synthetic text in .para .th with the new CSS fuses 0 of 28 pairs at all three densities and with the old CSS fuses 5, 5, and 7 of 26 to 28.",
+    "Reachability: Playwright locator.click with trial true passes for the back button, listen-all, read-to-me, the Thai toggle (first and last paragraph), a vocabulary chip, the next button, the gloss close, and the gloss listen button, at 320x640, 360x740, 390x844, and 1280x720 with every Thai box open. Sizes in CSS px: back 44x37, listen-all 247x44, read-to-me 117x36, Thai toggle 51x36, vocabulary chip 54x34, gloss close 30x28, gloss listen 40x28. All are at least 24x24 and all are below 44 px in height. None of these rules is in the phase diff, so I raise no finding. The gloss sheet stays inside the viewport at all four widths (320x640: left 13, right 307, bottom 622). The Thai toggle sits below its box, so it moves down by the box height when the box opens; this is the Phase 3 design, not a Phase 4 change, and the new spacing adds at most 2 lines.",
+    "Warning look and size: the selector card is 132 px wide at every viewport. The notice is 11px, weight 700, 4 lines, 110 px wide, inside the card, not clipped, contrast 9.66:1 (#5c3310 on #fff1cc), for levels A0 and A1 at 320, 360, 390, and 1280 px. A1 cards use the plain cover (book icon and first letter); I read that card at 320 px and the notice fits. The reader notice is 15px, weight 700, 3 lines at 320 to 390 px and 2 lines at 1280 px. warningInView (visible, on top, before the first paragraph at scrollTop 0) is true at all four widths. BR-WARN at HEAD: exit 0, Test Files 1 passed (1), Tests 15 passed (15), Duration 34.06s. UNIT at HEAD: exit 0, Tests 10 passed (10), Duration 202ms.",
+    "Look-back reading flow: the look-back reader is the same markup and the same CSS as the read view (.reader.on.over-game), so the new spacing applies the same way. I read the round 2 images og-mias-balloon-animals-p-2d, og-mias-balloon-animals-l-3d, and wn-mias-balloon-animals-p-lookback-3d. The Thai box shows the new spacing, stays inside its box with margin, and covers no button. The back button is at the top left. The forced notice shows at scroll top in the WN image. I did not re-run BR-LB3, BR-LB2, or BR-READ: git diff a31d425f..HEAD -- src demo packs is empty, and the plan and the Green log record those runs.",
+    "Advisory decision tight_mark_clearance: stays a Nit. The scan above finds 0 fused and 0 zero-gap pairs in 298 measured pair renders, and the old CSS control fuses 3. The Green lever test (plan.md:702) shows 0.07em moves the round 1 pair to the next line on desktop, so 0.05em is the measured limit. No larger spacing is needed.",
+    "Advisory decision warning_above_fold (D9): stays Low, already recorded at measure/tech-debt.md:48. The notice shows on the selector card before any story opens, and in the read view at scroll top (above). Only the look-back reader opens at a paragraph. The four shipped stories read reviewed true. A later task is needed only when an unreviewed pack ships to students.",
+    "Advisory decision lang_attribute_missing (D11): stays Low, already at measure/tech-debt.md:48. I set lang th on every .th box and compared the first character of each line with and without it at 390 and 1280 px: 24 of 24 boxes have identical line starts. The missing attribute has no layout effect. The open reason is the language that a screen reader uses. The P4V guess that the missing attribute causes the mid-word breaks is false.",
+    "Advisory decision mid_word_line_breaks: stays a Nit. D-break counts are 0 in the layout probe (no line starts with a mark or following vowel; no leading vowel at a line end), and the line starts do not change with lang th. The browser chooses the break points with its own Thai dictionary. I judged layout only, not the Thai words. The other P4V advisories (ascii_punctuation_weight, english_punctuation_orphan, gloss_sheet_overlay, identical_images, gloss_font_report_missing) have no Thai spacing cause and stay Nits.",
+    "Not reported as new: TD-87, the over-tall 2D feedback card (card game_card2d_overtall_card_20261219), and the known baselines (tests/preset-colour.test.ts, 53 TypeScript errors in 15 files). Late-finding rule: round 3 findings go to measure/tech-debt.md unless a delivered file gives a wrong output that a user sees. R3-1 has no such output in delivered data. measure/tech-debt.md holds 50 lines (the limit), so an archive of one resolved row is needed before new rows.",
+    "Method note: my probe scripts and screenshots are untracked files named measure/runs/game_thai_localization_20260928/_tmp-* (5 scripts, 4 JSON files, 8 PNG files). My shell rule denies rm, so I could not delete them; I do not commit them. The shell also denied git add for this role, so the two result files stay uncommitted and the orchestrator commits them by explicit path. They hold no Thai character (the Thai text came from pack files in memory or from code points). A re-run needs only the method above: startRig and openReader from tests/host/thai-shots.ts, a clip screenshot per pair, and ink columns under grey 150."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 5e6d4ad5d4e7827845ec0009f3d3f4888e64e642",
+    "git diff --stat a226f0f3..HEAD -- src demo packs => src/host/host.css | 28 (27 insertions, 1 deletion)",
+    "git diff --stat a31d425f..HEAD -- src demo packs => empty (exit 0)",
+    "git diff --stat a226f0f3..HEAD -- src/host/strings.en.ts demo/public/stories tests/fixtures/stories demo/index.html => empty",
+    "git show a31d425f -- src/host/host.css => .para .th letter-spacing 0.05em, line-height 1.6 -> 29px",
+    "node -e (scan of demo/public/stories and tests/fixtures/stories story.json gloss and paragraph strings, code points only) => 137 gloss strings, 0 tone-mark-or-silencer then leading-vowel pairs; 4 upper-vowel pairs in fixture gloss words; paragraph pairs 23 (tone mark) and 51 (all upper) in the shipped packs",
+    "XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node --import tsx measure/runs/game_thai_localization_20260928/_tmp-review-c-probe-a.mjs\" => completed and printed results (layout, reachability, lang experiment)",
+    "same form with _tmp-review-c-probe-b.mjs => completed and printed results (51 real pairs x 6 densities; gloss fixture words)",
+    "same form with _tmp-review-c-probe-c.mjs => completed and printed results (synthetic pairs in the gloss and in a paragraph box)",
+    "same form with _tmp-review-c-probe-d.mjs => completed and printed results (selector A0 and A1 notice, reader notice, 4 widths)",
+    "same form with _tmp-review-c-probe-e.mjs => completed and printed results (font-size 27px with fixed and unitless line-height)",
+    "XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 34.06s",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1\" => exit 0; Test Files 1 passed (1); Tests 10 passed (10); Duration 202ms"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-c-5e6d4ad.json",
+    "measure/runs/game_thai_localization_20260928/review-c-5e6d4ad.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The new .para .th rule (src/host/host.css:271-283) clears every measured real pair (51 pairs, 6 pixel densities) with no overflow at 320 to 1280 px; the same fix is missing for .gloss .thm (host.css:372-377, finding R3-1, latent)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Ink contact is read only by the P4V vision gate; green-p4-fix1-39f7740.log states no repo row fails for this defect, and no row scans .gloss .thm pairs."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat a226f0f3..HEAD -- src demo packs shows src/host/host.css only, and a31d425f changes 4 lines in .para .th."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim above has a probe number or a command result (5 heavy-run probes, BR-WARN 15 of 15, UNIT 10 of 10), with an old-CSS control that fuses 3 pairs."
+    }
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
