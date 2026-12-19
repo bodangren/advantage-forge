@@ -596,23 +596,31 @@ describe('riven adversarial: the preset colour checker', () => {
     expect(row!.meanError, 'the mean error of the slot stays under the limit').toBeLessThan(8);
   });
 
-  it('[checker] ADV-P14 15 anchor texels make the mean decide', CHECKER_OPTS, async () => {
-    // 15 anchors with a drift of 20 and 81 texels without a drift. The mean decides, so the slot
-    // does not drift.
-    const sky = hexBytes(SKY);
-    const moss = hexBytes(MOSS);
-    const texels: Texel[] = [];
-    for (let i = 0; i < 15; i++) texels.push({ mask: [255, 0, 0, 0], base: sky, preset: [moss[0] + 20, moss[1], moss[2]] });
-    for (let i = 0; i < 81; i++)
-      texels.push({ mask: [255, 0, 0, 0], base: [sky[0] + 30, sky[1], sky[2]], preset: moss });
-    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
-    const result = runCheck(root, [ASSET]);
-    expect(result.status, report(result)).toBe(0);
-    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
-    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
-    expect(row!.anchors, 'the anchor count of the slot').toBe(15);
-    expect(row!.meanError, 'the mean error of the slot stays under the limit').toBeLessThan(8);
-  });
+  it(
+    '[checker] ADV-P14 a stored colour 25/255 off the formula exits 1 because the formula decides a low-anchor slot',
+    CHECKER_OPTS,
+    async () => {
+      // 15 anchors hold a colour 20/255 off the option and 81 texels of a shaded base hold the flat
+      // option, 25/255 off the formula of their base. The mean of the stored colours stays under the
+      // limit, so a mean decision exits 0 and hides the drift. The formula of docs/color-variants.md
+      // decides a slot with fewer than 16 anchors, so this slot must exit 1 with DRIFT.
+      const sky = hexBytes(SKY);
+      const moss = hexBytes(MOSS);
+      const texels: Texel[] = [];
+      for (let i = 0; i < 15; i++) texels.push({ mask: [255, 0, 0, 0], base: sky, preset: [moss[0] + 20, moss[1], moss[2]] });
+      for (let i = 0; i < 81; i++)
+        texels.push({ mask: [255, 0, 0, 0], base: [sky[0] + 30, sky[1], sky[2]], preset: moss });
+      const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+      const result = runCheck(root, [ASSET]);
+      expect(result.status, report(result)).toBe(1);
+      const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+      expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+      expect(row!.anchors, 'the anchor count of the slot').toBe(15);
+      expect(row!.meanError, 'the mean error stays under the limit, so the mean cannot decide').toBeLessThan(8);
+      expect(row!.residual, 'the stored colour is 25/255 off the formula').toBeGreaterThan(8);
+      expect(result.stdout, 'the drift is reported').toContain(`DRIFT: ${ASSET}/moss/cloth`);
+    },
+  );
 
   it('[checker] ADV-P15 a texel that another slot masks at 5/255 is not an anchor', CHECKER_OPTS, async () => {
     // The other slot blends into this texel, so the texel is not an anchor of the cloth slot. It
@@ -821,33 +829,38 @@ describe('riven adversarial: the preset colour checker', () => {
     },
   );
 
-  it('[checker] ADV-P30 a painted slot with a stored colour off the formula is drift', CHECKER_OPTS, async () => {
-    // Control for ADV-P27: the same low-anchor, painted fixture, but the painted texels hold a
-    // colour that the recolour formula does not produce. The stored colour is wrong, so the slot
-    // must still report a drift with the combined deciding metric.
+  it('[checker] ADV-P30 15 default texels 40/255 off the formula make the low-anchor slot drift', CHECKER_OPTS, async () => {
+    // Drift control for ADV-P27: 15 default texels hold a colour 40/255 off the formula and 81
+    // shaded texels hold the formula of their base, baked by the product recolour function. The mean
+    // of the 96 stored colours stays under the limit, so the mean rule that this fix replaced exits 0
+    // and hides the drift. The formula residual of 40 must exit 1 with DRIFT.
     const slots = slotTable({ cloth: { sky: SKY, moss: MOSS } });
-    const painted = hexBytes('#8a8a7c');
+    const sky = hexBytes(SKY);
+    const shaded: [number, number, number] = [sky[0] - 7, sky[1], sky[2]];
     const texels: Texel[] = [];
-    for (let i = 0; i < 8; i++) texels.push({ mask: [255, 0, 0, 0], base: hexBytes(SKY), preset: hexBytes(MOSS) });
-    for (let i = 0; i < 88; i++) texels.push({ mask: [255, 0, 0, 0], base: painted, preset: hexBytes(MOSS) });
+    for (let i = 0; i < 15; i++) texels.push({ mask: [255, 0, 0, 0], base: sky, preset: hexBytes(MOSS) });
+    for (let i = 0; i < 81; i++) texels.push({ mask: [255, 0, 0, 0], base: shaded, preset: hexBytes(MOSS) });
     const base = new Uint8Array(texels.flatMap((t) => [...t.base]));
     const mask = new Uint8Array(texels.flatMap((t) => [...t.mask]));
     const baked = recolor(base, mask, slots, { cloth: 'moss' });
-    const corrupt = texels.map((t, i) => ({
+    // the preset atlas is the output of the product recolour function, then 15 default texels are
+    // stored 40/255 off it on red
+    const fixture = texels.map((t, i) => ({
       ...t,
       preset:
-        i < 8
-          ? ([baked[i * 3]!, baked[i * 3 + 1]!, baked[i * 3 + 2]!] as [number, number, number])
-          : ([baked[i * 3]! + 40, baked[i * 3 + 1]!, baked[i * 3 + 2]!] as [number, number, number]),
+        i < 15
+          ? ([baked[i * 3]! + 40, baked[i * 3 + 1]!, baked[i * 3 + 2]!] as [number, number, number])
+          : ([baked[i * 3]!, baked[i * 3 + 1]!, baked[i * 3 + 2]!] as [number, number, number]),
     }));
-    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, corrupt, { chibi: true });
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, fixture, { chibi: true });
     const result = runCheck(root, [ASSET]);
     const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
     expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
-    expect(row!.anchors, 'the default texels are the anchors of the slot').toBe(8);
-    expect(row!.residual, 'the painted texels do not match the recolour formula').toBeGreaterThan(8);
+    expect(row!.anchors, 'the 15 default texels are the anchors of the slot').toBe(15);
+    expect(row!.meanError, 'the mean error of the stored colours stays under the limit').toBeLessThan(8);
+    expect(row!.residual, 'the 15 default texels are 40/255 off the formula').toBeGreaterThanOrEqual(40);
     expect(result.status, report(result)).toBe(1);
-    expect(result.stdout, 'a real drift is reported').toContain(`DRIFT: ${ASSET}/moss/cloth`);
+    expect(result.stdout, 'the drift is reported').toContain(`DRIFT: ${ASSET}/moss/cloth`);
   });
 
   it('[checker] ADV-P28 a texel another slot masks softly is judged by the blend', CHECKER_OPTS, async () => {
