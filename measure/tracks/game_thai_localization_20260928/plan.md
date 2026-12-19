@@ -745,6 +745,6 @@ Follow-ups stay with the Thai track. No new row is needed in `measure/tech-debt.
 - P4V vision round 2 passed at head cdf6b662 (run 12319; recorded in 3dcc2d13): 22 of 22 keys true.
 - Phase acceptance run 12334 failed at 49a2b58f on two blockers: the Review A, Review C, and adversarial results were stale after a31d425f, and no UX browser review ran.
 - Review A round 3 (run 12343) and Review C round 3 (run 12344) audited 5e6d4ad5. Review C passed. Review A failed on the BR-LB3 cause text (F8), fixed in this docs commit.
-- Round 3 late findings (Review A F9; Review C R3-1, R3-2, R3-3) are not yet rows in `measure/tech-debt.md`: the file is at its 50-line limit, and the archive moves only resolved rows.
+- Round 3 late findings (Review A F9; Review C R3-1, R3-2, R3-3) are recorded as TD-88 to TD-92 inside the TD-12 row of `measure/tech-debt.md` (commit c4911a9c).
 - Next: Review A re-check, adversarial testing, and the UX browser review on the head that contains a31d425f, then Phase 4 acceptance.
 
