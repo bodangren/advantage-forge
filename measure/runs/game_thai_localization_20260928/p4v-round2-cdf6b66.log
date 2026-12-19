@@ -1,0 +1,42 @@
+P4V round 2 vision gate log
+judge_route: claude-agent/sonnet#xhigh
+audited_head: cdf6b6624f46f23f71859f5031b246b181f5d235
+progress: 0 of 35 images read; manifests checked (head_sha equals audited head, dirty false, 24+5+3+3 images)
+progress: 5 of 35 images read (lilys-toy-box PH 3, PG 2); no defect seen at 1x
+progress: 10 of 35 images read (mias-balloon-animals PH 3, PG 2); no defect seen at 1x
+progress: 15 of 35 images read (mia-is-a-big-bear PH 3, PG 2); no defect seen at 1x
+progress: 20 of 35 images read (aunt-anna PH 3, PG 2); the round-1 pairs look open at 1x; enlargements to follow
+progress: 25 of 35 images read (WD 4, WN selector 1)
+progress: 30 of 35 images read (WN 4 more, OG 1)
+progress: 35 of 35 images read (OG 4, WN look-back 2); all 35 read at 1x; the OG 3D and 2D pairs are not byte-identical this round, the WN look-back pair is
+progress: enlargements 6x to 16x of the five round-1 instances done; all five are apart (2x gaps of 2 to 4 pixels; 1 pixel at 1x in the wide reader)
+progress: pixel scans done: mark band runs and gaps for every Thai text region, vertical clearance between lines, box margins; no run wide enough to be a fused pair, no line-to-line contact, no overflow, no crop-edge cut
+progress: the 1-pixel gaps found by the scan were read at 10x to 16x; they are a mark beside its own base letter, stacked marks of one base letter, a quote mark before a hook, or tight pairs that stay apart (advisory tight_mark_clearance)
+progress: judgement written; 22 of 22 keys true
+
+keys_true: 22
+keys_total: 22
+images_read: 35
+verdict: pass
+
+MEASURE_AGENT_RESULT
+run_id: 12319
+role: vision-review (gate P4V, round 2)
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+audited_head_sha: cdf6b6624f46f23f71859f5031b246b181f5d235
+built_by_commit: cdf6b6624f46f23f71859f5031b246b181f5d235
+judge_route: claude-agent/sonnet#xhigh (judge family claude; builder family mimo)
+verdict: pass
+keys_true: 22
+keys_total: 22
+images_read: 35
+false_keys: none
+commits: the one docs commit that adds the p4v-round2 files (the sha is in the report of this run)
+tests_run: node --import tsx with checkRealRecords from tests/host/thai-shots.ts on measure/runs/game_thai_localization_20260928 with out/thai-p4. First run passed with no change: ok true, p4v_latest_round 2, p4v_keys_total 22, p4v_keys_true 22, p4v_stale_images 0, p4v_hash_mismatch 0, p4v_thai_chars 0, no problem line. Pixel scans and enlargements ran under /home/daniebo/.cache/opencode-scratch/p4v-r2. No test suite ran.
+files: measure/runs/game_thai_localization_20260928/p4v-round2-cdf6b66.json; measure/runs/game_thai_localization_20260928/p4v-round2-cdf6b66.log; measure/runs/game_thai_localization_20260928/p4v-round2-manifest-read.json; measure/runs/game_thai_localization_20260928/p4v-round2-manifest-warning.json; measure/runs/game_thai_localization_20260928/p4v-round2-manifest-lookback-3d.json; measure/runs/game_thai_localization_20260928/p4v-round2-manifest-lookback-2d.json
+plan_updates: none
+known_failures: none for the 22 keys. Advisories (V6, no effect on the verdict): warning_above_fold, lang_attribute_missing (D11), ascii_punctuation_weight, mid_word_line_breaks, tight_mark_clearance (the round-1 pair in the wide reader at 1x is one pixel apart), green_level_pill, english_punctuation_orphan, gloss_sheet_overlay, identical_images (the WN look-back pair only), gloss_font_report_missing.
+handoff: Orchestrator: the gate verdict is pass at round 2. Record the advisories in the review and the debt list. Decide if Review C wants a larger letter spacing for the 1-pixel margin at 1x (tight_mark_clearance). Facts changed: none.
+END_MEASURE_AGENT_RESULT

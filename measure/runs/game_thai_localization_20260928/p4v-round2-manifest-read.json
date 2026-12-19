@@ -1,0 +1,733 @@
+{
+  "round": "r2",
+  "part": "read",
+  "head_sha": "cdf6b6624f46f23f71859f5031b246b181f5d235",
+  "dirty": false,
+  "started_ms": 1797640916655,
+  "images": 24,
+  "advisory": {},
+  "items": [
+    {
+      "id": "ph-lilys-toy-box-p-page",
+      "set": "PH",
+      "file": "ph-lilys-toy-box-p-page.png",
+      "sha256": "4ca2e9f0bea22b956bc2f9ed91bfe99d58390e0ba19a7be4f7e8195db01d7609",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "lilys-toy-box",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 157,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "ph-lilys-toy-box-p-long",
+      "set": "PH",
+      "file": "ph-lilys-toy-box-p-long.png",
+      "sha256": "e9e0f9e12c2214888f59a55a5fc343bfd94eb91419a8f0a9fbf2ab7bffea49fc",
+      "width": 672,
+      "height": 336,
+      "device": "P",
+      "renderer": "3D",
+      "story": "lilys-toy-box",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 157,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 334
+    },
+    {
+      "id": "ph-lilys-toy-box-p-marks",
+      "set": "PH",
+      "file": "ph-lilys-toy-box-p-marks.png",
+      "sha256": "0d43125fc13f5a9848630aab306da9cdbbf1d31e558d51199bf6f09501e1c5b5",
+      "width": 672,
+      "height": 278,
+      "device": "P",
+      "renderer": "3D",
+      "story": "lilys-toy-box",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 129,
+          "fallback_glyphs": 0
+        },
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 157,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 276
+    },
+    {
+      "id": "pg-lilys-toy-box-p-gloss-long",
+      "set": "PG",
+      "file": "pg-lilys-toy-box-p-gloss-long.png",
+      "sha256": "5798cff78fc06d97bec4e86f78347bc960fc60a2592ef27b644e9ba26fa6c0f8",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "lilys-toy-box",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Fredoka Light",
+            "postScriptName": "FredokaLight-Regular",
+            "isCustomFont": true,
+            "glyphCount": 2
+          },
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 21
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "pg-lilys-toy-box-p-gloss-marks",
+      "set": "PG",
+      "file": "pg-lilys-toy-box-p-gloss-marks.png",
+      "sha256": "9b433c1657509b9a4cd0cf22c644491c2fa2a45e54a0f4ac5f6438e586de6784",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "lilys-toy-box",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 3
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "ph-mias-balloon-animals-p-page",
+      "set": "PH",
+      "file": "ph-mias-balloon-animals-p-page.png",
+      "sha256": "1152a187b7c31d59d9e3181293f51828faa9653c011cc71e2f5b5de8c519f056",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mias-balloon-animals",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 180,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "ph-mias-balloon-animals-p-long",
+      "set": "PH",
+      "file": "ph-mias-balloon-animals-p-long.png",
+      "sha256": "d0d9e90ecc2bf9ffb3e19784ee41c094a125e2e6190b34e8d6c7d629e91256dc",
+      "width": 672,
+      "height": 394,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mias-balloon-animals",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 180,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 392
+    },
+    {
+      "id": "ph-mias-balloon-animals-p-marks",
+      "set": "PH",
+      "file": "ph-mias-balloon-animals-p-marks.png",
+      "sha256": "807352dfb122c21f83194a831b8c882c85780ec31a9e6b07e115a2ee30dad90e",
+      "width": 672,
+      "height": 336,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mias-balloon-animals",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 157,
+          "fallback_glyphs": 0
+        },
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 180,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 334
+    },
+    {
+      "id": "pg-mias-balloon-animals-p-gloss-long",
+      "set": "PG",
+      "file": "pg-mias-balloon-animals-p-gloss-long.png",
+      "sha256": "426b1950d021512536cb454c6fc17b1886b38cb8a713af898499d19975bcbe25",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mias-balloon-animals",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Fredoka Light",
+            "postScriptName": "FredokaLight-Regular",
+            "isCustomFont": true,
+            "glyphCount": 2
+          },
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 13
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "pg-mias-balloon-animals-p-gloss-marks",
+      "set": "PG",
+      "file": "pg-mias-balloon-animals-p-gloss-marks.png",
+      "sha256": "01f3a11ac4cbbb9586e41f26fb9169b8196f8525cdbacf7467071d37d554071b",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mias-balloon-animals",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 4
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "ph-mia-is-a-big-bear-p-page",
+      "set": "PH",
+      "file": "ph-mia-is-a-big-bear-p-page.png",
+      "sha256": "0d50857a334b5046fe8ff3c0bbdfc0ede6f1aaf67923c1f2a631165de81a35db",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mia-is-a-big-bear",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 224,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "ph-mia-is-a-big-bear-p-long",
+      "set": "PH",
+      "file": "ph-mia-is-a-big-bear-p-long.png",
+      "sha256": "85daa9671f2a768d0d75ff35a3830bd862dd9ee4d6f083c01c695ec0d5f1f7a3",
+      "width": 672,
+      "height": 452,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mia-is-a-big-bear",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 224,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 450
+    },
+    {
+      "id": "ph-mia-is-a-big-bear-p-marks",
+      "set": "PH",
+      "file": "ph-mia-is-a-big-bear-p-marks.png",
+      "sha256": "a97cc76348b267bf59400514b0585f65771ca6a3fc5d29d103697f91c8253bac",
+      "width": 672,
+      "height": 452,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mia-is-a-big-bear",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 224,
+          "fallback_glyphs": 0
+        },
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 209,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 450
+    },
+    {
+      "id": "pg-mia-is-a-big-bear-p-gloss-long",
+      "set": "PG",
+      "file": "pg-mia-is-a-big-bear-p-gloss-long.png",
+      "sha256": "d11534e34e297451a6babfd57dae6b61c35567987ccc36aa11e0ac10700da440",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mia-is-a-big-bear",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Fredoka Light",
+            "postScriptName": "FredokaLight-Regular",
+            "isCustomFont": true,
+            "glyphCount": 3
+          },
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 10
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "pg-mia-is-a-big-bear-p-gloss-marks",
+      "set": "PG",
+      "file": "pg-mia-is-a-big-bear-p-gloss-marks.png",
+      "sha256": "9d97efdf31372fdc6660532d50ffd1450b776925bed3eb601823a6d1c2838a7c",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "mia-is-a-big-bear",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 5
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "ph-aunt-anna-and-the-band-p-page",
+      "set": "PH",
+      "file": "ph-aunt-anna-and-the-band-p-page.png",
+      "sha256": "a1bc5ca8e414b1a92cfe446650b5306a2eec19b0bd84a85ded3fb19ad3f27337",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "aunt-anna-and-the-band",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 333,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "ph-aunt-anna-and-the-band-p-long",
+      "set": "PH",
+      "file": "ph-aunt-anna-and-the-band-p-long.png",
+      "sha256": "f3967843e2d14ee495c425966ef7cd3a651793da777ee680224a9fb38d0f16fa",
+      "width": 672,
+      "height": 684,
+      "device": "P",
+      "renderer": "3D",
+      "story": "aunt-anna-and-the-band",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 333,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 682
+    },
+    {
+      "id": "ph-aunt-anna-and-the-band-p-marks",
+      "set": "PH",
+      "file": "ph-aunt-anna-and-the-band-p-marks.png",
+      "sha256": "73391cdd617c5c1d4f6adc2f5e59ec08cb248b08e6e0c8a9ba0fe2e7a4fc2d34",
+      "width": 672,
+      "height": 568,
+      "device": "P",
+      "renderer": "3D",
+      "story": "aunt-anna-and-the-band",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 333,
+          "fallback_glyphs": 0
+        },
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 265,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "crop",
+      "expect_width": 672,
+      "expect_height": 566
+    },
+    {
+      "id": "pg-aunt-anna-and-the-band-p-gloss-long",
+      "set": "PG",
+      "file": "pg-aunt-anna-and-the-band-p-gloss-long.png",
+      "sha256": "c08c34560199db9477f64e4da8ce158eee06c5d74372f77dac04691e0d9502d8",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "aunt-anna-and-the-band",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Fredoka Light",
+            "postScriptName": "FredokaLight-Regular",
+            "isCustomFont": true,
+            "glyphCount": 7
+          },
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 34
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "pg-aunt-anna-and-the-band-p-gloss-marks",
+      "set": "PG",
+      "file": "pg-aunt-anna-and-the-band-p-gloss-marks.png",
+      "sha256": "62d6510f470c244d823fe44c491082f340a68fa7694350f5d4b9003af8ab5cb8",
+      "width": 780,
+      "height": 1688,
+      "device": "P",
+      "renderer": "3D",
+      "story": "aunt-anna-and-the-band",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Fredoka Light",
+            "postScriptName": "FredokaLight-Regular",
+            "isCustomFont": true,
+            "glyphCount": 2
+          },
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 11
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 780,
+      "expect_height": 1688
+    },
+    {
+      "id": "wd-aunt-anna-and-the-band-l-page",
+      "set": "WD",
+      "file": "wd-aunt-anna-and-the-band-l-page.png",
+      "sha256": "99a37c825a402871a2f1660c463bb6d53a882b491266030f0d9e0b9e553f8f95",
+      "width": 1280,
+      "height": 720,
+      "device": "L",
+      "renderer": "3D",
+      "story": "aunt-anna-and-the-band",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 333,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 1280,
+      "expect_height": 720
+    },
+    {
+      "id": "wd-aunt-anna-and-the-band-l-gloss-long",
+      "set": "WD",
+      "file": "wd-aunt-anna-and-the-band-l-gloss-long.png",
+      "sha256": "e9a0dbad57ae23d4a7cb5daec7924e508dd1504362e9b6551208748adef351d7",
+      "width": 1280,
+      "height": 720,
+      "device": "L",
+      "renderer": "3D",
+      "story": "aunt-anna-and-the-band",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Fredoka Light",
+            "postScriptName": "FredokaLight-Regular",
+            "isCustomFont": true,
+            "glyphCount": 7
+          },
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 34
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 1280,
+      "expect_height": 720
+    },
+    {
+      "id": "wd-lilys-toy-box-l-page",
+      "set": "WD",
+      "file": "wd-lilys-toy-box-l-page.png",
+      "sha256": "30baba2e0c143a30089aece09a134a8f93569d2e6bad6684943f585a7ade8051",
+      "width": 1280,
+      "height": 720,
+      "device": "L",
+      "renderer": "3D",
+      "story": "lilys-toy-box",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        {
+          "families": [
+            "Mitr Medium",
+            "Fredoka Light"
+          ],
+          "mitr_glyphs": 157,
+          "fallback_glyphs": 0
+        }
+      ],
+      "kind": "page",
+      "expect_width": 1280,
+      "expect_height": 720
+    },
+    {
+      "id": "wd-lilys-toy-box-l-gloss-long",
+      "set": "WD",
+      "file": "wd-lilys-toy-box-l-gloss-long.png",
+      "sha256": "775926b0f5c0f8ee5f77f1b65644c912d73fa58f4bf1387e55ec38b2af6f408b",
+      "width": 1280,
+      "height": 720,
+      "device": "L",
+      "renderer": "3D",
+      "story": "lilys-toy-box",
+      "lang_view": "th",
+      "warning": "none",
+      "forced": false,
+      "fonts": [
+        [
+          {
+            "familyName": "Fredoka Light",
+            "postScriptName": "FredokaLight-Regular",
+            "isCustomFont": true,
+            "glyphCount": 2
+          },
+          {
+            "familyName": "Mitr SemiBold",
+            "postScriptName": "Mitr-SemiBold",
+            "isCustomFont": true,
+            "glyphCount": 21
+          }
+        ]
+      ],
+      "kind": "page",
+      "expect_width": 1280,
+      "expect_height": 720
+    }
+  ]
+}
