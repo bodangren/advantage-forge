@@ -671,7 +671,7 @@ describe('riven adversarial: the preset colour checker', () => {
     expect(existsSync(marker), 'the child of the checker must not see FORGE_DEBUG').toBe(false);
   });
 
-  it.fails('[probe] ADV-P20 a correct asset whose slots overlap is not reported as drift', CHECKER_OPTS, async () => {
+  it('[probe] ADV-P20 a correct asset whose slots overlap is not reported as drift', CHECKER_OPTS, async () => {
     // Two slots mask every texel. The recolour formula of src/variants.ts mixes both ratios, so
     // the stored texel is the blend and the formula residual is 0. The checker must not call that
     // drift: the blend is the correct colour of a texel that two slots own.

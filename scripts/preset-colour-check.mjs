@@ -16,7 +16,7 @@
  *
  * Per preset and slot it reports, over texels where that slot's mask channel is at least 0.98:
  *   - the option hex (the contract target),
- *   - the mean preset hex and the mean default hex,
+ *   - the mean preset hex and the mean default hex (every eligible texel, shared ones included),
  *   - the anchor count: texels where only that slot's mask channel is non-zero, the slot channel is
  *     at least 0.98, and the default texel is within 6/255 of the slot default per channel. A texel
  *     that another slot also masks blends the two slots in the recolour formula, so it is not an
@@ -32,7 +32,11 @@
  *
  * Drift is above 8/255 for a slot when the anchor error is above 8/255. When the slot has fewer
  * than 16 anchor texels (the surface is shaded away from its default over the whole slot), the
- * mean preset colour against the option decides instead, with the same 8/255 limit.
+ * mean preset colour against the option decides instead, with the same 8/255 limit. That option
+ * mean is the truth only for a texel one slot owns, so the deciding mean runs over the single-slot
+ * texels. A shared texel has no single option: the documented blend of every slot that masks it
+ * (docs/color-variants.md, the sum of the slot contributions) decides it through the formula
+ * residual, with the same 8/255 limit.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -128,10 +132,13 @@ async function checkAsset(asset, outRoot) {
 
       let count = 0;
       let anchors = 0;
+      let singleCount = 0;
       const sumDefault = [0, 0, 0];
       const sumPreset = [0, 0, 0];
+      const sumSingle = [0, 0, 0];
       let anchorError = 0;
       let residual = 0;
+      let sharedResidual = 0;
       for (let i = 0; i < n; i++) {
         if (mask[i * 4 + slot.channel] < Math.round(MASK_IN * 255)) continue;
         count++;
@@ -150,9 +157,21 @@ async function checkAsset(asset, outRoot) {
           const q = presetRatios[k];
           for (let c = 0; c < 3; c++) factors[c] += (q[c] - 1) * m;
         });
+        let texelError = 0;
         for (let c = 0; c < 3; c++) {
           const expected = toByte(toLinear(d[c]) * Math.max(0, factors[c]));
-          residual = Math.max(residual, Math.abs(expected - p[c]));
+          const err = Math.abs(expected - p[c]);
+          residual = Math.max(residual, err);
+          texelError = Math.max(texelError, err);
+        }
+        // A texel that another slot also masks has no single option: its correct colour is the
+        // documented blend of every slot that masks it (docs/color-variants.md), so the formula
+        // residual decides it, not the mean against one option.
+        const shared = slots.some((other) => other !== slot && mask[i * 4 + other.channel] !== 0);
+        if (shared) sharedResidual = Math.max(sharedResidual, texelError);
+        else {
+          singleCount++;
+          for (let c = 0; c < 3; c++) sumSingle[c] += p[c];
         }
         const pure = [0, 1, 2, 3].every((c) => c === slot.channel || mask[i * 4 + c] === 0);
         const isAnchor = pure && [0, 1, 2].every((c) => Math.abs(d[c] - defBytes[c]) <= ANCHOR);
@@ -168,9 +187,17 @@ async function checkAsset(asset, outRoot) {
       const meanDefault = sumDefault.map((v) => v / count);
       const meanPreset = sumPreset.map((v) => v / count);
       const meanError = Math.max(...[0, 1, 2].map((c) => Math.abs(meanPreset[c] - optBytes[c])));
-      const decided = anchors >= 16 ? anchorError : meanError;
-      const basis = anchors >= 16 ? `anchor error ${anchorError}` : `no anchors (${anchors}); mean error ${meanError}`;
-      const bad = decided > LIMIT;
+      // The deciding mean runs over the texels this slot owns alone, because a shared texel blends
+      // the options of every slot that masks it. Its distance from that blend decides it instead.
+      const singleError =
+        singleCount === 0 ? 0 : Math.max(...[0, 1, 2].map((c) => Math.abs(sumSingle[c] / singleCount - optBytes[c])));
+      const decided = anchors >= 16 ? anchorError : singleError;
+      let basis;
+      if (anchors >= 16) basis = `anchor error ${anchorError}`;
+      else if (singleCount > 0) basis = `no anchors (${anchors}); mean error ${singleError}`;
+      else basis = `no anchors (${anchors}); formula residual ${sharedResidual}`;
+      if (sharedResidual > LIMIT && decided <= LIMIT) basis += `; shared formula residual ${sharedResidual}`;
+      const bad = decided > LIMIT || sharedResidual > LIMIT;
       if (bad) failures.push(`${asset}/${preset}/${slot.name}`);
       rows.push({
         slot: slot.name,
