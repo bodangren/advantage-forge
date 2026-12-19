@@ -1,0 +1,498 @@
+import { spawnSync } from 'node:child_process';
+import { cpSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import * as THREE from 'three';
+import { afterAll, describe, expect, it } from 'vitest';
+import sharp from 'sharp';
+import type { HumanoidProportions } from '../assets/parts/humanoid-kind.js';
+import { buildAsset } from '../src/asset.js';
+import type { AssetDefinition } from '../src/asset.js';
+import { lowestPoint } from '../src/grounding.js';
+import { rgb, type Rgb } from '../src/sdf/color.js';
+
+// Phase 2 adversarial rows for the Riven base and for the preset colour checker.
+//
+// The clip rows build the Riven base in process and measure the built motion, not the table.
+// The checker rows run a copied script in a temporary repository tree with a fixture atlas, so
+// no row reads or writes the real out/ folder and no row builds a textured asset.
+//
+// Row tags: [clip] the built Riven motion, [checker] scripts/preset-colour-check.mjs, [probe] a
+// boundary that the current implementation does not hold yet (an it.fails row).
+
+const ROOT = resolve(import.meta.dirname, '..');
+const PACK = 'riven-lands';
+const ASSET = 'avatar-base';
+const KIND_PATH = 'packs/riven-lands/assets/parts/humanoid-kind.ts';
+const BASE_PATH = 'packs/riven-lands/assets/avatar-base.ts';
+const LONG = { timeout: 300_000 };
+const CHECKER_TIMEOUT = 120_000;
+const CHECKER_OPTS = { timeout: CHECKER_TIMEOUT };
+
+// ------------------------------------------------------------------------------- the built base
+
+interface Built {
+  root: THREE.Object3D;
+  meshes: THREE.SkinnedMesh[];
+  /** The rest-pose floor of the built base, in meters. */
+  rest: number;
+  /** The rest height of the hips bone, in meters. */
+  hipsY: number;
+  /** The left ankle bone. */
+  footL: THREE.Object3D;
+}
+
+let builtOnce: Promise<Built> | undefined;
+
+/** The built Riven base, in the rest pose. */
+function built(): Promise<Built> {
+  builtOnce ??= (async () => {
+    const mod = (await import(pathToFileURL(resolve(ROOT, BASE_PATH)).href)) as { default: AssetDefinition };
+    const { root } = await buildAsset(mod.default, { textureSize: 0 });
+    const meshes: THREE.SkinnedMesh[] = [];
+    root.traverse((o) => {
+      if ((o as THREE.SkinnedMesh).isSkinnedMesh) meshes.push(o as THREE.SkinnedMesh);
+    });
+    const skeletons = [...new Set(meshes.map((m) => m.skeleton))];
+    skeletons.forEach((s) => s.pose());
+    root.updateMatrixWorld(true);
+    const hips = root.getObjectByName('hips');
+    const footL = root.getObjectByName('foot.L');
+    if (!hips) throw new Error('the Riven base has no hips bone');
+    if (!footL) throw new Error('the Riven base has no foot.L bone');
+    return { root, meshes, rest: lowestPoint(root, meshes).min, hipsY: hips.position.y, footL };
+  })();
+  return builtOnce;
+}
+
+async function rivenKind(): Promise<{ RIVEN: HumanoidProportions }> {
+  return (await import(pathToFileURL(resolve(ROOT, KIND_PATH)).href)) as { RIVEN: HumanoidProportions };
+}
+
+/** One frame of one clip: the phase, the world z of the left ankle, and the lowest point of the body. */
+interface Frame {
+  phase: number;
+  z: number;
+  low: number;
+}
+
+/** The frames of one clip, posed one after the other on the built base. */
+function frames(b: Built, clipName: string, count = 28): Frame[] {
+  const clip = b.root.animations.find((c) => c.name === clipName);
+  if (!clip) throw new Error(`the Riven base has no clip ${clipName}`);
+  const skeletons = [...new Set(b.meshes.map((m) => m.skeleton))];
+  skeletons.forEach((s) => s.pose());
+  b.root.updateMatrixWorld(true);
+  const mixer = new THREE.AnimationMixer(b.root);
+  const action = mixer.clipAction(clip);
+  action.reset().play();
+  const out: Frame[] = [];
+  const v = new THREE.Vector3();
+  for (let f = 0; f < count; f++) {
+    const phase = f / (count - 1);
+    mixer.setTime(phase * clip.duration * 0.9999);
+    b.root.updateMatrixWorld(true);
+    b.footL.getWorldPosition(v);
+    out.push({ phase, z: v.z, low: lowestPoint(b.root, b.meshes).min });
+  }
+  action.stop();
+  mixer.uncacheClip(clip);
+  return out;
+}
+
+// ------------------------------------------------------------------------------- checker fixture
+
+interface FixtureSlot {
+  name: string;
+  channel: 'R' | 'G' | 'B' | 'A';
+  default: string;
+  options: Record<string, string>;
+}
+
+interface Texel {
+  /** The tint mask, four channels, 0 to 255. */
+  readonly mask: readonly [number, number, number, number];
+  /** The base colour, three channels, 0 to 255. */
+  readonly base: readonly [number, number, number];
+  /** The preset colour, three channels, 0 to 255. */
+  readonly preset: readonly [number, number, number];
+}
+
+const SKY = '#7a826c';
+const MOSS = '#64773f';
+const ROSE = '#8f6a6e';
+
+const hexBytes = (hex: string): [number, number, number] => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const toLinear = (b: number): number => {
+  const c = b / 255;
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+};
+const toByte = (c: number): number => {
+  const v = c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(Math.max(0, c), 1 / 2.4) - 0.055;
+  return Math.max(0, Math.min(255, Math.round(v * 255)));
+};
+const linearToBytes = (color: Rgb): [number, number, number] => [toByte(color[0]), toByte(color[1]), toByte(color[2])];
+
+/** 64 texels that all carry the same mask, the same base colour, and the same preset colour. */
+function uniformTexels(
+  mask: readonly [number, number, number, number],
+  base: readonly [number, number, number],
+  preset: readonly [number, number, number],
+): Texel[] {
+  return Array.from({ length: 64 }, () => ({ mask, base, preset }));
+}
+
+/** A GLB with only a JSON chunk: the header, the chunk length, the chunk type, and the padded JSON. */
+function glbOf(json: unknown): Buffer {
+  const text = JSON.stringify(json);
+  const body = Buffer.from(text + ' '.repeat((4 - (text.length % 4)) % 4), 'utf8');
+  const head = Buffer.alloc(20);
+  head.writeUInt32LE(0x46546c67, 0);
+  head.writeUInt32LE(2, 4);
+  head.writeUInt32LE(20 + body.length, 8);
+  head.writeUInt32LE(body.length, 12);
+  head.writeUInt32LE(0x4e4f534a, 16);
+  return Buffer.concat([head, body]);
+}
+
+let tree: string | undefined;
+
+/** One temporary repository tree for the checker. It holds the real forge, src, and the pack manifest. */
+function getTree(): string {
+  if (tree) return tree;
+  const root = mkdtempSync(resolve(tmpdir(), 'riven-adversarial-'));
+  mkdirSync(resolve(root, 'scripts'));
+  mkdirSync(resolve(root, 'packs', PACK), { recursive: true });
+  cpSync(resolve(ROOT, 'src'), resolve(root, 'src'), { recursive: true });
+  for (const file of ['forge', 'package.json', 'tsconfig.json']) copyFileSync(resolve(ROOT, file), resolve(root, file));
+  copyFileSync(resolve(ROOT, 'scripts', 'preset-colour-check.mjs'), resolve(root, 'scripts', 'preset-colour-check.mjs'));
+  copyFileSync(resolve(ROOT, 'packs', PACK, 'pack.json'), resolve(root, 'packs', PACK, 'pack.json'));
+  symlinkSync(resolve(ROOT, 'node_modules'), resolve(root, 'node_modules'), 'dir');
+  tree = root;
+  return root;
+}
+afterAll(() => {
+  if (tree) rmSync(tree, { recursive: true, force: true });
+});
+
+/**
+ * One asset folder: the GLB slot table, the tint mask, the base colour atlas, and the preset
+ * atlas. Every texel comes from `texels`.
+ */
+async function writeFixture(
+  outDir: string,
+  slots: readonly FixtureSlot[],
+  choice: Readonly<Record<string, string>>,
+  texels: readonly Texel[],
+): Promise<void> {
+  const folder = resolve(outDir, ASSET);
+  mkdirSync(resolve(folder, 'textures'), { recursive: true });
+  const table: Record<string, { channel: string; default: string; options: Record<string, Rgb> }> = {};
+  for (const slot of slots) {
+    const options: Record<string, Rgb> = {};
+    for (const [name, hex] of Object.entries(slot.options)) options[name] = rgb(hex);
+    table[slot.name] = { channel: slot.channel, default: slot.default, options };
+  }
+  writeFileSync(
+    resolve(folder, `${ASSET}.glb`),
+    glbOf({ asset: { version: '2.0' }, extras: { forgeVariants: { slots: table, presets: { moss: choice } } } }),
+  );
+  const width = 8;
+  const count = texels.length;
+  const raw = (channels: 3 | 4, values: readonly number[]): Buffer => {
+    const data = Buffer.alloc(count * channels);
+    for (let i = 0; i < count; i++) for (let c = 0; c < channels; c++) data[i * channels + c] = values[i * channels + c]!;
+    return data;
+  };
+  const mask = texels.flatMap((t) => [...t.mask]);
+  const base = texels.flatMap((t) => [...t.base]);
+  const preset = texels.flatMap((t) => [...t.preset]);
+  const png = (name: string, channels: 3 | 4, values: readonly number[]): Promise<unknown> =>
+    sharp(raw(channels, values), { raw: { width, height: count / width, channels } })
+      .png()
+      .toFile(resolve(folder, 'textures', name));
+  await png('tint-mask.png', 4, mask);
+  await png('baseColor.png', 3, base);
+  await png('baseColor.moss.png', 3, preset);
+}
+
+/** Clear `out/`, then write the fixture into the default pack folder and, when asked, the pack folder. */
+async function setOut(
+  slots: readonly FixtureSlot[],
+  choice: Readonly<Record<string, string>>,
+  texels: readonly Texel[],
+  layout: { chibi?: boolean; riven?: boolean },
+): Promise<string> {
+  const root = getTree();
+  rmSync(resolve(root, 'out'), { recursive: true, force: true });
+  if (layout.chibi) await writeFixture(resolve(root, 'out'), slots, choice, texels);
+  if (layout.riven) await writeFixture(resolve(root, 'out', PACK), slots, choice, texels);
+  return root;
+}
+
+interface CheckRun {
+  status: number | null;
+  stdout: string;
+  stderr: string;
+}
+
+function runCheck(root: string, args: readonly string[], env: Readonly<Record<string, string>> = {}): CheckRun {
+  const full: NodeJS.ProcessEnv = { ...process.env, FORGE_SLOTS: '0', FORGE_WORKERS: '1' };
+  delete full.FORGE_DEBUG;
+  delete full.FORGE_PACK;
+  Object.assign(full, env);
+  const result = spawnSync(process.execPath, ['scripts/preset-colour-check.mjs', ...args], {
+    cwd: root,
+    env: full,
+    encoding: 'utf8',
+    timeout: 120_000,
+  });
+  return {
+    status: result.status,
+    stdout: result.stdout ?? '',
+    stderr: `${result.stderr ?? ''}${result.error ? String(result.error) : ''}`,
+  };
+}
+
+const report = (r: CheckRun): string => `status ${r.status}\nstdout:\n${r.stdout}\nstderr:\n${r.stderr}`;
+
+/** One printed slot row: the slot, the option, the counts, the errors, the residual, and the verdict. */
+interface SlotRow {
+  slot: string;
+  option: string;
+  texels: number;
+  anchors: number;
+  anchorError: number;
+  meanError: number;
+  residual: number;
+  verdict: string;
+  note: string;
+}
+
+function slotRows(stdout: string): SlotRow[] {
+  const rows: SlotRow[] = [];
+  for (const line of stdout.split('\n')) {
+    const m = /^(\S+)\s+(\S+)\s+#\S+\s+#\S+\s+#\S+\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(ok|DRIFT)\b/.exec(line);
+    if (m) {
+      rows.push({
+        slot: m[1]!,
+        option: m[2]!,
+        texels: Number(m[3]),
+        anchors: Number(m[4]),
+        anchorError: Number(m[5]),
+        meanError: Number(m[6]),
+        residual: Number(m[7]),
+        verdict: m[8]!,
+        note: '',
+      });
+      continue;
+    }
+    const n = /^(\S+)\s+(\S+)\s+(\d+)\s+no fully masked texel/.exec(line);
+    if (n) {
+      rows.push({
+        slot: n[1]!,
+        option: n[2]!,
+        texels: Number(n[3]),
+        anchors: 0,
+        anchorError: 0,
+        meanError: 0,
+        residual: 0,
+        verdict: 'note',
+        note: 'no fully masked texel (soft mask or no surface)',
+      });
+    }
+  }
+  return rows;
+}
+
+const ONE_SLOT: FixtureSlot[] = [{ name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } }];
+
+// ------------------------------------------------------------------------------- the clip rows
+
+describe('riven adversarial: the built motion', () => {
+  it('[clip] ADV-C1 the walk clip keeps the body on the floor in every frame', LONG, async () => {
+    const b = await built();
+    const walk = frames(b, 'walk');
+    const highest = Math.max(...walk.map((f) => f.low)) - b.rest;
+    const lowest = Math.min(...walk.map((f) => f.low)) - b.rest;
+    expect(highest, `the walk clip floats ${highest.toFixed(4)} m above the rest floor`).toBeLessThanOrEqual(0.015);
+    expect(lowest, `the walk clip sinks ${(-lowest).toFixed(4)} m below the rest floor`).toBeGreaterThanOrEqual(-0.015);
+  });
+
+  it('[clip] ADV-C2 the stance foot slides back under the body from the heel strike to the toe-off', LONG, async () => {
+    const b = await built();
+    const walk = frames(b, 'walk');
+    const zs = walk.map((f) => f.z);
+    const front = Math.max(...zs);
+    const back = Math.min(...zs);
+    const iFront = zs.indexOf(front);
+    const iBack = zs.indexOf(back);
+    expect(front - back, `the left foot travels ${(front - back).toFixed(4)} m in the walk clip`).toBeGreaterThanOrEqual(0.1);
+    expect(
+      walk[iBack]!.z - walk[iFront]!.z,
+      `the left foot travels ${(walk[iBack]!.z - walk[iFront]!.z).toFixed(4)} m from the heel strike to the toe-off`,
+    ).toBeLessThanOrEqual(-0.1);
+    // The planted foot only moves backwards. A foot that slides forward under the body is a fault.
+    for (let f = iFront + 1; f <= iBack; f++) {
+      expect(
+        walk[f]!.z - walk[f - 1]!.z,
+        `the left foot moves forward by ${(walk[f]!.z - walk[f - 1]!.z).toFixed(4)} m at phase ${walk[f]!.phase.toFixed(3)}`,
+      ).toBeLessThanOrEqual(0.001);
+    }
+  });
+
+  it('[clip] ADV-C3 RIVEN.clips.leg is the hips-to-ground length of the built base', LONG, async () => {
+    const b = await built();
+    const kind = await rivenKind();
+    const ground = b.hipsY - b.rest;
+    expect(ground, 'the hips bone stands above the rest floor').toBeGreaterThan(0);
+    expect(
+      Math.abs(kind.RIVEN.clips.leg - ground),
+      `RIVEN.clips.leg ${kind.RIVEN.clips.leg} differs from the hips-to-ground length ${ground.toFixed(4)} m of the built base`,
+    ).toBeLessThanOrEqual(0.02);
+  });
+});
+
+// ------------------------------------------------------------------------------- the checker rows
+
+describe('riven adversarial: the preset colour checker', () => {
+  it('[checker] ADV-P1 a drift of 9/255 on the option is drift and exits 1', CHECKER_OPTS, async () => {
+    const moss = hexBytes(MOSS);
+    const texels = uniformTexels([255, 0, 0, 0], hexBytes(SKY), [moss[0] + 9, moss[1], moss[2]]);
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(1);
+    expect(result.stdout).toContain(`DRIFT: ${ASSET}/moss/cloth`);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.anchors, 'every texel of the default is an anchor').toBe(64);
+    expect(row!.anchorError, 'the anchor error of the drifted slot').toBe(9);
+  });
+
+  it('[checker] ADV-P2 a base colour 6/255 off the default stays an anchor and its drift is reported', CHECKER_OPTS, async () => {
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const base: [number, number, number] = [sky[0] + 6, sky[1], sky[2]];
+    const texels = uniformTexels([255, 0, 0, 0], base, moss);
+    texels[0] = { mask: [255, 0, 0, 0], base, preset: [0, 0, 0] };
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(1);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.anchors, 'every texel of a shaded default is an anchor').toBe(64);
+    expect(row!.anchorError, 'the anchor error of the shaded default').toBeGreaterThan(8);
+    expect(result.stdout).toContain('anchor error');
+  });
+
+  it('[checker] ADV-P3 the formula residual sums every slot that masks the texel', CHECKER_OPTS, async () => {
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const rose = rgb(ROSE);
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'alt', channel: 'R', default: 'sky', options: { sky: SKY, rose: ROSE } },
+    ];
+    // Both slots mask the same channel, so the recolour formula mixes both ratios on every texel.
+    const factors = [0, 1, 2].map(
+      (c) => 1 + (moss[c]! / Math.max(sky[c]!, 1e-4) - 1) + (rose[c]! / Math.max(sky[c]!, 1e-4) - 1),
+    );
+    const base = linearToBytes(sky);
+    const preset = factors.map((f, c) => toByte(toLinear(base[c]!) * Math.max(0, f))) as [number, number, number];
+    const texels = uniformTexels([255, 0, 0, 0], base, preset);
+    const root = await setOut(slots, { cloth: 'moss', alt: 'rose' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    const alt = slotRows(result.stdout).find((r) => r.slot === 'alt');
+    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(alt, `the printed alt row:\n${result.stdout}`).toBeDefined();
+    expect(cloth!.residual, 'the formula residual of the cloth slot').toBe(0);
+    expect(alt!.residual, 'the formula residual of the alt slot').toBe(0);
+  });
+
+  it.fails('[probe] ADV-P4 FORGE_DEBUG=1 must not break the checker', CHECKER_OPTS, async () => {
+    // The checker reads the pack paths from `./forge pack-paths`. With FORGE_DEBUG=1 the CLI
+    // prints a timing line before its JSON, so the JSON parse fails and the checker exits 1.
+    const texels = uniformTexels([255, 0, 0, 0], hexBytes(SKY), hexBytes(MOSS));
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET], { FORGE_DEBUG: '1' });
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stderr, 'the debug line must not reach the checker').not.toContain('cli start');
+  });
+
+  it('[checker] ADV-P5 --pack reads the pack folder and not the default folder', CHECKER_OPTS, async () => {
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const clean = uniformTexels([255, 0, 0, 0], sky, moss);
+    const drifting = uniformTexels([255, 0, 0, 0], sky, [moss[0] + 40, moss[1], moss[2]]);
+    const root = getTree();
+    rmSync(resolve(root, 'out'), { recursive: true, force: true });
+    await writeFixture(resolve(root, 'out'), ONE_SLOT, { cloth: 'moss' }, drifting);
+    await writeFixture(resolve(root, 'out', PACK), ONE_SLOT, { cloth: 'moss' }, clean);
+    const result = runCheck(root, [ASSET, '--pack', PACK]);
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stdout).toContain('result ok: every checked preset slot lands on its option');
+  });
+
+  it('[checker] ADV-P6 FORGE_PACK names the pack folder when --pack is absent', CHECKER_OPTS, async () => {
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const clean = uniformTexels([255, 0, 0, 0], sky, moss);
+    const drifting = uniformTexels([255, 0, 0, 0], sky, [moss[0] + 40, moss[1], moss[2]]);
+    const root = getTree();
+    rmSync(resolve(root, 'out'), { recursive: true, force: true });
+    await writeFixture(resolve(root, 'out'), ONE_SLOT, { cloth: 'moss' }, drifting);
+    await writeFixture(resolve(root, 'out', PACK), ONE_SLOT, { cloth: 'moss' }, clean);
+    const withPack = runCheck(root, [ASSET], { FORGE_PACK: PACK });
+    expect(withPack.status, report(withPack)).toBe(0);
+    const withoutPack = runCheck(root, [ASSET]);
+    expect(withoutPack.status, report(withoutPack)).toBe(1);
+  });
+
+  it('[checker] ADV-P7 the --pack=<id> form reads the same folder as --pack <id>', CHECKER_OPTS, async () => {
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const clean = uniformTexels([255, 0, 0, 0], sky, moss);
+    const drifting = uniformTexels([255, 0, 0, 0], sky, [moss[0] + 40, moss[1], moss[2]]);
+    const root = getTree();
+    rmSync(resolve(root, 'out'), { recursive: true, force: true });
+    await writeFixture(resolve(root, 'out'), ONE_SLOT, { cloth: 'moss' }, drifting);
+    await writeFixture(resolve(root, 'out', PACK), ONE_SLOT, { cloth: 'moss' }, clean);
+    const equals = runCheck(root, [ASSET, `--pack=${PACK}`]);
+    const spaced = runCheck(root, [ASSET, '--pack', PACK]);
+    expect(equals.status, report(equals)).toBe(0);
+    expect(equals.stdout, 'both forms read the same folder').toBe(spaced.stdout);
+  });
+
+  it.fails('[probe] ADV-P8 a texel that two slots mask is reported when it drifts', CHECKER_OPTS, async () => {
+    // The trim option is 5/255 below the moss option on the red channel, so the shared texel can
+    // be 9/255 from the cloth option and 14/255 from the trim option at the same time.
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'trim', channel: 'G', default: 'sky', options: { sky: SKY, moss: '#5f6f3f' } },
+    ];
+    const texels = uniformTexels([255, 0, 0, 0], sky, moss);
+    texels[0] = { mask: [255, 255, 0, 0], base: sky, preset: [moss[0] + 9, moss[1], moss[2]] };
+    const root = await setOut(slots, { cloth: 'moss', trim: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(1);
+    expect(result.stdout).toContain(`DRIFT: ${ASSET}/moss/`);
+  });
+
+  it('[checker] ADV-P9 a missing input exits 2 with the checker text', CHECKER_OPTS, async () => {
+    const root = getTree();
+    rmSync(resolve(root, 'out'), { recursive: true, force: true });
+    mkdirSync(resolve(root, 'out', ASSET), { recursive: true });
+    writeFileSync(resolve(root, 'out', ASSET, `${ASSET}.glb`), glbOf({ asset: { version: '2.0' } }));
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(2);
+    expect(result.stderr).toContain('preset-colour-check:');
+    expect(result.stderr).toContain('tint-mask.png');
+  });
+});
