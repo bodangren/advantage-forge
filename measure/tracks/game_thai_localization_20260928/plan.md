@@ -747,4 +747,9 @@ Follow-ups stay with the Thai track. No new row is needed in `measure/tech-debt.
 - Review A round 3 (run 12343) and Review C round 3 (run 12344) audited 5e6d4ad5. Review C passed. Review A failed on the BR-LB3 cause text (F8), fixed in this docs commit.
 - Round 3 late findings (Review A F9; Review C R3-1, R3-2, R3-3) are recorded as TD-88 to TD-92 inside the TD-12 row of `measure/tech-debt.md` (commit c4911a9c).
 - Next: Review A re-check, adversarial testing, and the UX browser review on the head that contains a31d425f, then Phase 4 acceptance.
+- Adversarial round 2 passed (run 12352, test commit c040e800): 23 mutations, and 15 gaps closed by rows ADV-P4-15, ADV-P4-16, and B2 to B6.
+- Review A round 5 passed (run 12370, head 78152386). Rounds 3 and 4 failed only on docs lines, fixed in 6ad5a05b and 8ab941e4.
+- Review C round 3 passed (run 12344).
+- UX browser review passed (run 12376): no blocking finding. Six Nits are routed as TD-93 to TD-97 inside TD-12. One coverage gap remains on the 3D wrong-answer path.
+- Next: role gates, then Phase 4 acceptance on a fresh pick.
 
