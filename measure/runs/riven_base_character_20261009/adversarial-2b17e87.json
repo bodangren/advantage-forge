@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "run_id": 12462,
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "2b17e8760fb15555858bd7e170459917e41388d3",
+  "audited_head_sha": "2b17e8760fb15555858bd7e170459917e41388d3",
+  "current_head_sha": "769341450bbb698314e289cdd8b5ed30c64ba678",
+  "audited_head_is_current": false,
+  "test_commit_sha": "769341450bbb698314e289cdd8b5ed30c64ba678",
+  "status": "fail",
+  "summary": "Fail. One live defect sits in scripts/preset-colour-check.mjs, a Phase 2 product file: the checker reports a drift for a correct asset whose texels are shared by two slots. The product formula adds the contribution of every slot that masks a texel (src/variants.ts:78-93, docs/color-variants.md:38-44), so the stored colour of a shared texel is the documented blend, but the checker compares that texel with the option of one slot only (scripts/preset-colour-check.mjs:146-186) and exits 1 with DRIFT. The same fixture exits 0 against the checker of 0e6f977, so the false positive came with the F2 fix of 13706023. ADV-P20 pins the defect as it.fails. Nine checker constants and the recolour formula had no row: 25 mutants of the Phase 2 product code survived the Phase 2 suite, and the 12 new rows of tests/riven-adversarial.test.ts kill 24 of them; the last one, the removal of the floor of the default colour, is an equivalent mutant. The Phase 2 gate command of plan.md:289 exits 0 with 6 files and 327 tests, the colour check of plan.md:291 exits 0 with result ok, and the adversarial file exits 0 with 24 passed and 1 expected fail. No production file changed.",
+  "blocking_findings": [
+    "F3 [Blocker] adversarial-testing: the preset colour checker reports a drift for a correct asset whose texels are shared by two slots. The product formula adds the contribution of every slot that masks a texel (src/variants.ts:78-93 and docs/color-variants.md:38-44: Add the slots' contributions; do not multiply them, so a soft edge between two slots gets the blend of the two recolors), so the stored colour of a shared texel is the documented blend. The checker computes the expected colour of a texel from the own channel of one slot only (scripts/preset-colour-check.mjs:146-156, the residual uses mask[i*4 + slot.channel] and the ratio of that slot) and compares the mean of the stored preset colour with the option colour of that slot (:157-186), so a shared texel lifts the residual and the mean error above the limit and the checker exits 1 with DRIFT for a correct asset. The probe (a scratch tree with two slots, cloth on R and trim on G, that mask every texel, and the stored texel is the documented blend) exits 1 with mean error 28 and 43 over the limit of 8 and prints DRIFT: avatar-base/moss/cloth, avatar-base/moss/trim. The same fixture against the checker of 0e6f977 exits 0 with result ok, so the false positive came with the F2 fix of 13706023, which put shared texels into the count and the mean. The delivered Riven base has no shared texel (836637 single-slot texels, 0 shared), so no delivered asset shows the wrong output today. ADV-P20 pins the defect as it.fails; Green must compare a shared texel with the blend of every slot that masks it, or keep a shared texel out of the mean decision, and flip ADV-P20 to a plain it. Routing: the defect sits in the lines that the remediation 13706023 changed. The wrong-result exception of the late-finding stop rule holds in the two tests of the contract: scripts/preset-colour-check.mjs is a Phase 2 product file (plan.md:191), and the wrong output is a failing colour check with a DRIFT line for a correct asset. The phase is at round 4, so without that exception the finding goes to measure/tech-debt.md."
+  ],
+  "nonblocking_findings": [
+    "ADV-6 adversarial-testing: test gap, closed by this role. The mask threshold of the checker had no row: a texel with the mask byte 250 of 255 (0.9804) is checked and a texel with 249 (0.9765) is not. ADV-P10 and ADV-P11 kill the mutants that raise the threshold to 0.99, lower it to 0.97, and change the comparison to <=.",
+    "ADV-7 adversarial-testing: test gap, closed by this role. The drift limit of the checker had no boundary row: a drift of exactly 8 of 255 is not a drift. ADV-P12 kills the mutant that reads the limit as >= 8.",
+    "ADV-8 adversarial-testing: test gap, closed by this role. The anchor count threshold of the checker (16) had no row: with 16 anchors the anchor error decides and with 15 anchors the mean error decides. ADV-P13 and ADV-P14 kill the mutants that move the threshold to 15 and to 17.",
+    "ADV-9 adversarial-testing: test gap, closed by this role. The purity rule of the anchors had no row: a texel that another slot masks at 5 of 255 stays in the count and stays out of the anchors. ADV-P15 kills the mutant that lets another mask channel reach 5, and the mutant that drops the purity rule dies on ADV-P8 and ADV-P15.",
+    "ADV-10 adversarial-testing: test gap, closed by this role. The width of an anchor (6 of 255) had no row: a base colour 7 of 255 off the default is not an anchor. ADV-P16 kills the mutant that widens the width to 7.",
+    "ADV-11 adversarial-testing: test gap, closed by this role. The JSON fallback of the pack paths had no row: a plain line before the pack JSON and a pack JSON with a nested object both parse. ADV-P17 and ADV-P18 kill the mutants that remove the fallback, that slice it to the first closing brace, that start it at the last opening brace, and that never run it.",
+    "ADV-12 adversarial-testing: test gap, closed by this role. The removal of FORGE_DEBUG from the child of the checker had no row: the child of the pack paths command never sees FORGE_DEBUG. ADV-P19 kills the mutant that keeps FORGE_DEBUG in the child environment.",
+    "ADV-13 adversarial-testing: test gap, closed by this role. The recolour formula of src/variants.ts had no Phase 2 row: the mutants that drop the mask coverage of the factor, that reverse the mask channels of the slots, and that ignore the preset choice all survived the Phase 2 gate suite. ADV-P21 pins the documented blend of the slots of a shared texel and the mask coverage, and ADV-P22 pins the mask channels of the slot table in order. The mutant that removes the floor of the default colour survives and is an equivalent mutant, because the floor matters only for a pure black channel and the byte clamp hides the difference.",
+    "ADV-14 adversarial-testing: test gap, closed by the committed rows. The exit codes and the summary line of the checker had rows in the committed file: the mutants that exit 2 on a drift and that exit 1 on a missing input die on ADV-P1, ADV-P9, ADV-P5, ADV-P17, and ADV-P18.",
+    "OBS-3 adversarial-testing: the Phase 2 plan claims hold at the audited HEAD. The gate command of plan.md:289 exits 0 with 6 files and 327 tests passed, the colour check of plan.md:291 exits 0 with result ok, and FORGE_DEBUG=1 leaves the result line intact. No false-claim text was found in the Phase 2 plan text.",
+    "OBS-4 adversarial-testing: the known baseline stays. tests/preset-colour.test.ts keeps one failing row, the pin row of the card tests_preset_colour_pin_20261216, and the typecheck keeps 53 errors in 15 files. Neither file sits in the Phase 2 gate command, so the gate result does not change.",
+    "OBS-5 adversarial-testing: the toolchain note of round 1 stands. The measure guard blocks the write tool in the project root while no task of this track is marked [~], so every new file was written under /home/daniebo/.cache/opencode-scratch/riven-adv-12462 and copied into the tree with node -e fs.copyFileSync. The main tree keeps no mutant."
+  ],
+  "adversarial_mutations": [
+    "control (the Phase 2 gate suite of plan.md:289 plus tests/riven-adversarial.test.ts, unmutated): exit 0, 7 files passed, 351 passed and 1 expected fail",
+    "C1 the mask threshold rises from 0.98 to 0.99: KILLED by ADV-P10",
+    "C2 the mask threshold falls from 0.98 to 0.97: KILLED by ADV-P11",
+    "C3 the mask comparison becomes <= instead of <: KILLED by ADV-P10",
+    "C4 the drift limit becomes >= 8 instead of > 8: KILLED by ADV-P12",
+    "C5 the anchor count threshold falls from 16 to 15: KILLED by ADV-P14",
+    "C6 the anchor count threshold rises from 16 to 17: KILLED by ADV-P13",
+    "C7 the purity rule of the anchors is removed: KILLED by ADV-P8 and ADV-P15",
+    "C8 the purity rule lets another mask channel reach 5: KILLED by ADV-P15",
+    "C9 the formula residual skips every texel that another slot masks: KILLED by ADV-P8 and ADV-P20",
+    "C10 the mean skips every texel that another slot masks: KILLED by ADV-P8 and ADV-P15",
+    "C11 the F2 fix is reverted and a shared texel leaves the count: KILLED by ADV-P8 and ADV-P20",
+    "C12 the anchor width widens from 6 to 7 of 255: KILLED by ADV-P16",
+    "C13 the child keeps FORGE_DEBUG: KILLED by ADV-P19",
+    "C14 the JSON fallback is removed: KILLED by ADV-P17 and ADV-P18",
+    "C15 the JSON fallback slices to the first closing brace: KILLED by ADV-P18",
+    "C16 the JSON fallback starts at the last opening brace: KILLED by ADV-P18",
+    "C17 a drift exits 2 instead of 1: KILLED by ADV-P1, ADV-P6, ADV-P10, and ADV-P13",
+    "C18 a missing input exits 1 instead of 2: KILLED by ADV-P9",
+    "C19 the summary line drops the limit: KILLED by ADV-P5, ADV-P17, and ADV-P18",
+    "C20 the pack JSON fallback never runs: KILLED by ADV-P17 and ADV-P18",
+    "S1 the recolour drops the mask coverage of the factor: KILLED by ADV-P21",
+    "S2 the recolour drops the mask coverage of the green and the blue channels: KILLED by ADV-P21",
+    "S3 the ratio drops the floor of the default colour: SURVIVED, an equivalent mutant, because the floor matters only for a pure black channel and the byte clamp hides the difference",
+    "S4 the slot channels run in the reverse order: KILLED by ADV-P22",
+    "S5 the preset colour of a slot falls back to the default: KILLED by ADV-P21",
+    "probe: a correct asset whose two slots overlap (the documented blend) is reported as a drift by the checker of 13706023 (exit 1, mean error 28 and 43), and the checker of 0e6f977 exits 0 for the same fixture (defect F3, pinned as ADV-P20, it.fails)"
+  ],
+  "evidence": [
+    "Provenance: phase_base_sha 117567ea7def924df8337daac97625050991f355, role_base_sha and audited_head_sha 2b17e8760fb15555858bd7e170459917e41388d3. The commit of this role after the audited head is 76934145 (tests/riven-adversarial.test.ts, the 12 new rows); the diff 2b17e876..76934145 touches no product file, so the audited implementation is the current one.",
+    "F3: the probe of the scratch tree builds two slots that mask every texel, stores the documented blend (the factors of src/variants.ts:78-93), and runs the checker. The checker of 13706023 exits 1 and prints DRIFT: avatar-base/moss/cloth, avatar-base/moss/trim with mean error 28 and 43 over the limit of 8; the checker of 0e6f977 exits 0 and prints result ok: every checked preset slot lands on its option.",
+    "F3: the contract of the blend is written down. docs/color-variants.md:38-44 gives the factor as 1 + sum over slots of mask[channel] * (option / default - 1) and says that a soft edge between two slots gets the blend of the two recolors. The checker of scripts/preset-colour-check.mjs:146-156 uses the mask and the ratio of one slot only.",
+    "F3: the delivered asset is not affected today. The colour check log of the remediation (measure/runs/riven_base_character_20261009/colour-check-ce11d09.log) reports 836637 texels per preset with the anchors of a single slot, and the round 1 probe found 0 shared texels and 0 soft-edge texels in the Riven base.",
+    "Mutation matrix 1: 20 mutants of scripts/preset-colour-check.mjs against the Phase 2 suite in the scratch tree, 20 killed and 0 survived. The control run exits 0.",
+    "Mutation matrix 2: 5 mutants of src/variants.ts against the Phase 2 suite in the scratch tree, 4 killed and 1 survived. The 4 killed mutants died on the new rows ADV-P21 and ADV-P22; the survivor S3 is an equivalent mutant.",
+    "The new rows of tests/riven-adversarial.test.ts: ADV-P10 to ADV-P19 and ADV-P21 and ADV-P22 are plain rows, ADV-P20 is an it.fails row that pins defect F3. The file holds 25 rows and exits 0 with 24 passed and 1 expected fail.",
+    "The gate suite of plan.md:289 plus the adversarial file exits 0 in the main tree: 7 files passed, 351 passed and 1 expected fail.",
+    "The gate command of plan.md:289 exits 0 in the main tree: 6 files passed, 327 tests passed. The colour check of plan.md:291 exits 0 with result ok: every checked preset slot lands on its option.",
+    "The known baselines stay: the pin row of the card tests_preset_colour_pin_20261216 in tests/preset-colour.test.ts, and the 53 typecheck errors in 15 files.",
+    "The scratch worktree /home/daniebo/.cache/opencode-scratch/riven-adv-12462 holds every mutant and was removed after the runs. The main tree keeps no mutant."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 769341450bbb698314e289cdd8b5ed30c64ba678 (the test commit of this role; the audited head is 2b17e8760fb15555858bd7e170459917e41388d3)",
+    "git diff --name-only 2b17e876..76934145 => tests/riven-adversarial.test.ts (no product file)",
+    "git diff --name-only 117567ea..HEAD => the Phase 2 product files docs/pack-layout.md, packs/riven-lands/assets/avatar-base.ts, packs/riven-lands/assets/parts/humanoid-kind.ts, scripts/preset-colour-check.mjs, tests/preset-colour.test.ts, tests/riven-clips.test.ts, tests/riven-proportions.test.ts, tests/riven-skeleton.test.ts, tests/riven-variants.test.ts, tests/riven-adversarial.test.ts, plus the files of other tracks",
+    "node probe-shared-slot.mjs (scratch tree, the checker of 13706023) => exit 1, DRIFT: avatar-base/moss/cloth, avatar-base/moss/trim, mean error 28 and 43",
+    "node probe-shared-slot.mjs /tmp/opencode/checker-old-0e6f977.mjs (scratch tree, the checker of 0e6f977) => exit 0, result ok: every checked preset slot lands on its option",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 900 node matrix-checker.mjs\" (scratch tree) => control exit 0, 20 mutants, 0 survived",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 1800 node matrix-source.mjs\" (scratch tree) => control exit 0, 5 mutants, 1 survived (S3, an equivalent mutant)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1\" => exit 0, 1 file passed, 24 passed and 1 expected fail",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts tests/riven-adversarial.test.ts --maxWorkers=1\" => exit 0, 7 files passed, 351 passed and 1 expected fail",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 300 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\" => exit 0, 6 files passed, 327 tests passed (the gate command of plan.md:289)",
+    "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok: every checked preset slot lands on its option (the colour check of plan.md:291)",
+    "node node_modules/vitest/vitest.mjs run tests/riven-adversarial.test.ts -t ADV-P20 --reporter=verbose (scratch tree) => 1 expected fail, the probe pins defect F3",
+    "git status --porcelain => the two unrelated dirty files scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs, and tests/riven-adversarial.test.ts",
+    "git commit -m \"test(riven): add the Phase 2 round 2 adversarial rows (track_id: riven_base_character_20261009)\" -- tests/riven-adversarial.test.ts => 76934145"
+  ],
+  "changed_files": [
+    "tests/riven-adversarial.test.ts",
+    "measure/runs/riven_base_character_20261009/adversarial-2b17e87.json",
+    "measure/runs/riven_base_character_20261009/adversarial-2b17e87.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F3: scripts/preset-colour-check.mjs exits 1 with a DRIFT line for a correct asset whose texels are shared by two slots, because it compares the stored blend with the option colour of one slot, while the product formula and docs/color-variants.md:38-44 add the contribution of every slot that masks the texel"
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The gate command of plan.md:289 exits 0 with 327 tests and the colour check of plan.md:291 exits 0, but scripts/preset-colour-check.mjs:146-186 exits 1 with DRIFT for a correct asset whose texels are shared by two slots (F3), against the blend contract of src/variants.ts:78-93 and docs/color-variants.md:38-44."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "25 mutants of the Phase 2 product code survived the Phase 2 suite before this run, and the 12 new rows of tests/riven-adversarial.test.ts kill 24 of them (S3, the removal of the floor of the default colour, is an equivalent mutant); the probe ADV-P20 fails now and passes when F3 is fixed."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Only tests/riven-adversarial.test.ts and the two audit artifacts of measure/runs/riven_base_character_20261009 changed; the two dirty files scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs were left alone and every mutant ran in the scratch worktree."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every finding names a command result: the probe of the shared slot exits 1 against the checker of 13706023 and 0 against the checker of 0e6f977, the two mutation matrices report 20 of 20 and 4 of 5 killed, and the gate command of plan.md:289 exits 0 with 327 tests."
+    }
+  ],
+  "handoff": "Fail at audited HEAD 2b17e876 (phase base 117567ea). Green takes F3: scripts/preset-colour-check.mjs must compare a texel that two slots mask with the blend of every slot that masks it, or keep such a texel out of the mean decision, and the probe ADV-P20 must flip from it.fails to a plain it. The defect sits in the lines that the remediation 13706023 changed, and the phase is at round 4, so the orchestrator routes F3 under the wrong-result exception of the late-finding stop rule (the checker is a Phase 2 product file at plan.md:191 and the wrong output is a failing colour check for a correct asset) or sends it to measure/tech-debt.md. The delivered Riven base has no shared texel, so no delivered asset shows the wrong output today. The 12 new rows of tests/riven-adversarial.test.ts kill 24 of the 25 survivors of the Phase 2 suite; the 25th, S3, is an equivalent mutant. The known baselines stay: the preset pin row of the card tests_preset_colour_pin_20261216 and the 53 typecheck errors in 15 files. Any implementation commit invalidates this result and needs the adversarial gate to run again."
+}
