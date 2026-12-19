@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "measure-jr-green",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "run_id": 12656,
+  "route": "opencode-go/hy4-flash#high",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "acfd1738c5397c401d548df184b9cdd680f913b7",
+  "status": "pass",
+  "summary": "Fixed F4 in scripts/preset-colour-check.mjs. For a slot with fewer than 16 anchors the deciding error is now the smaller of the single-slot mean error and the product formula residual. A formula-correct baked slot with painted texels passes; a stored colour off the formula still reports DRIFT. ADV-P27 is a plain it and passes. ADV-P30 is a new plain-it drift control. All required gates pass; the delivered Riven base and the legacy chibi checker outputs stay byte-identical.",
+  "commits": [
+    "77778923726ea80b61232af35fb62ff4e438c0ea (test(riven): add the fewer-than-16-anchors drift control)",
+    "27c9c9a160db190f77d2c6c5d3a881c31de31ab7 (fix(riven): decide the preset colour check of a low-anchor slot with the formula residual; ADV-P27 flip)",
+    "the plan-evidence commit follows this record"
+  ],
+  "commands": [
+    "git rev-parse HEAD => acfd1738c5397c401d548df184b9cdd680f913b7",
+    "node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 (before the fix) => exit 0, Test Files 1 passed (1), Tests 31 passed | 1 expected fail (32); ADV-P27 pins F4 as it.fails",
+    "node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 (candidate residual-only metric) => exit 1, ADV-P14 failed with status 1 and formula res 25; the boundary row requires the mean decision",
+    "node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 (after the fix and ADV-P30) => exit 0, Test Files 1 passed (1), Tests 33 passed (33), no expected fail",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\" => exit 0, Test Files 7 passed (7), Tests 360 passed (360)",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/preset-colour.test.ts --maxWorkers=1\" => exit 1, Test Files 1 failed (1), Tests 1 failed | 14 passed (15); the only failure is the known pin row keeps every pinned asset, preset, and slot, and reports each change by name",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\" => exit 0, Test Files 6 passed (6), Tests 327 passed (327)",
+    "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok: every checked preset slot lands on its option; byte-identical to the checker at role_base_sha",
+    "FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok; byte-identical to the checker at role_base_sha",
+    "node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot => exit 0, byte-identical to the checker at role_base_sha",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/tsc --noEmit\" => exit 2, 53 errors; the sorted error lines are identical to tsc-before-ee4f266.log",
+    "./measure/generate.sh => exit 0, Generated 4 Measure facts",
+    "bash measure/doctor.sh => exit 0, Measure doctor found no structural errors"
+  ],
+  "files_changed": [
+    "scripts/preset-colour-check.mjs",
+    "tests/riven-adversarial.test.ts",
+    "measure/tracks/riven_base_character_20261009/plan.md",
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.json",
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.log"
+  ],
+  "new_files": [
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.json",
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.log"
+  ],
+  "tasks_flipped_to_x": [],
+  "tasks_flipped_to_b": [],
+  "known_failures": [
+    "the preset pin row of the card tests_preset_colour_pin_20261216 stays failing",
+    "tsc keeps 53 errors in 15 files"
+  ],
+  "handoff": "F4 is fixed at 27c9c9a1. No task was flipped to [x] or [b]. No deferred owner. The targeted Red command before the fix exited 0 with 31 passed and 1 expected fail; ADV-P27 now passes as a plain it and the file exits 0 with 33 passed. The seven-file gate exits 0 with 360 passed and no expected fail. New files are the two result files under measure/runs/riven_base_character_20261009/. The immutable phase_base_sha is 117567ea7def924df8337daac97625050991f355 and the final Green implementation HEAD is 27c9c9a160db190f77d2c6c5d3a881c31de31ab7. The delivered Riven base output and the legacy chibi output are byte-identical to the checker at acfd1738.",
+  "dispositions": "F4=FIX"
+}

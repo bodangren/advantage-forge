@@ -1,0 +1,34 @@
+MEASURE_AGENT_RESULT
+run_id: 12656
+role: measure-jr-green
+status: pass
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+route: opencode-go/hy4-flash#high
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: acfd1738c5397c401d548df184b9cdd680f913b7
+commits: 77778923726ea80b61232af35fb62ff4e438c0ea (the ADV-P30 drift control), 27c9c9a160db190f77d2c6c5d3a881c31de31ab7 (the checker fix and the ADV-P27 flip), the plan-evidence commit follows
+summary: F4 is fixed. A slot with fewer than 16 anchors now decides with the smaller of the single-slot mean error and the product formula residual. A formula-correct baked slot with painted texels passes. A stored colour off the formula still exits 1 with DRIFT.
+commands:
+  git rev-parse HEAD => acfd1738c5397c401d548df184b9cdd680f913b7 at the start of the round
+  node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 => exit 0, 1 file passed, 31 passed and 1 expected fail (32), ADV-P27 pins F4 before the fix
+  node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 under a residual-only candidate => exit 1, ADV-P14 failed with status 1 and formula res 25, so the boundary row keeps the mean decision
+  node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 after the fix and ADV-P30 => exit 0, 1 file passed, 33 passed (33), no expected fail
+  HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1" => exit 0, 7 files passed, 360 passed (360)
+  HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/preset-colour.test.ts --maxWorkers=1" => exit 1, 14 passed and 1 failed (15), the known pin row only
+  HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1" => exit 0, 6 files passed, 327 passed (327)
+  node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok, byte-identical to the checker at role_base_sha
+  FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok, byte-identical to the checker at role_base_sha
+  node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot => exit 0, byte-identical to the checker at role_base_sha
+  HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/tsc --noEmit" => exit 2, 53 errors, sorted lines identical to tsc-before-ee4f266.log
+  ./measure/generate.sh => exit 0, Generated 4 Measure facts
+  bash measure/doctor.sh => exit 0, Measure doctor found no structural errors
+files_changed: scripts/preset-colour-check.mjs, tests/riven-adversarial.test.ts, measure/tracks/riven_base_character_20261009/plan.md, measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.json, measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.log
+new_files: measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.json, measure/runs/riven_base_character_20261009/jr-green-remediation-f4-acfd173.log
+plan_updates: a short F4 evidence block after the last Phase 2 evidence line; no task checkbox changed
+tasks_flipped_to_x: none
+tasks_flipped_to_b: none
+known_failures: the preset pin row of the card tests_preset_colour_pin_20261216, and 53 tsc errors in 15 files
+handoff: F4 is fixed at 27c9c9a1. No task was flipped to [x] or [b] and no deferred owner was recorded. The targeted Red command before the fix exited 0 with 31 passed and 1 expected fail. ADV-P27 now passes as a plain it, and the adversarial file exits 0 with 33 passed. The seven-file gate exits 0 with 360 passed and no expected fail. The two result files are new. The immutable phase_base_sha is 117567ea7def924df8337daac97625050991f355, and the final Green implementation HEAD is 27c9c9a160db190f77d2c6c5d3a881c31de31ab7. The Riven and legacy checker outputs are byte-identical to the checker at acfd1738.
+dispositions: F4=FIX
+END_MEASURE_AGENT_RESULT
