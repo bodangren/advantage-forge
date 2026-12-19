@@ -1,0 +1,46 @@
+P4V round 1 remediation, Green (measure-jr-green)
+run_id: 12272
+route: opencode-go/mimo-v2.6-flash (ra-quota pick green, run_id 12272)
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 39f7740430f18e69d363df5f64e65ba6e54703a6 (git rev-parse HEAD before editing)
+Red routes of this phase: claude-agent/sonnet#high (11962), opencode/iceman-free (12029, 12087, 12123, 12156), opencode/subq-savant-1.4-free (12101); P4V round 1 judge claude-agent/sonnet#xhigh (run 12264).
+progress: read the judge record p4v-round1-12e1d21.json and .log, and the r1 crops
+progress: baseline measured on r1 crops, all five judge-named image instances are one connected ink component
+progress: host.css letter-spacing 0.05em applied to .para .th; probe measured 0.02em still in contact on device L, 0.05em separates all three pairs on P and L, font-kerning none and text-rendering optimizeLegibility change nothing
+progress: CP1 crop-size failure traced to fractional 28.8px line boxes; line-height 29px makes the box height integral and CP1 passes
+progress: root cause of the HX1 and BR-LB3 failures found: DISPLAY=:0 with no XAUTHORITY after the 04:58 session restart, so ANGLE cannot connect to XWayland and WebGL2 is unavailable; bare chromium webgl2 false with every flag set, true with XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03
+progress: after-fix measurements on out/thai-p4/scratch give two components per pair with gaps 3, 2, 2, 2 and 1 device px; 8x enlargements in /home/daniebo/.cache/opencode-scratch/p4-enlarge
+progress: control run with host.css reverted to base still fails BR-LB3 (LB1, device L), so the 3D feedback-card look failure is not caused by this change
+progress: implementation commit a31d425f6c332b004fabf8131d757ad61addbb8a holds src/host/host.css alone
+progress: full suite exit 0; generate.sh and doctor.sh exit 0; plan.md evidence written; docs commit follows
+
+MEASURE_AGENT_RESULT
+run_id: 12272
+role: measure-jr-green (P4V round 1 remediation, src/host/host.css only)
+status: pass
+track: game_thai_localization_20260928
+phase: Phase 4: Verification
+phase_base_sha: a226f0f3817184167b5595a51b9be54a8bd89950
+role_base_sha: 39f7740430f18e69d363df5f64e65ba6e54703a6
+route: opencode-go/mimo-v2.6-flash (ra-quota pick green, run_id 12272)
+defect: three false keys in P4V round 1 (PH.marks_clear, PG.marks_clear, WD.marks_clear), one cause: in story aunt-anna-and-the-band a tone mark or silencer mark at the right end of a syllable touches the hook of the next leading vowel (paragraph 0 indexes 66 and 67; paragraph 2 indexes 13 and 14 and 142 and 143).
+targeted_command: no repo row fails for this visual defect; vision gate P4V not run by Green (V4, V5); proxy measured as connected components at the judge boxes => before 1 component for all five image instances on out/thai-p4/r1 (ph-page 66-67 x411-439 y901-929 274 px 2x, pg-gloss-long 66-67 x411-439 y1668-1687 2x, ph-marks 13-14 x227-254 y35-63 2x, ph-marks 142-143 x456-480 y207-235 2x, wd-page 66-67 x824-837 y359-373 1x), after 2 components each on out/thai-p4/scratch with gaps 3, 2, 2, 2 and 1 device px
+implementation_commit: a31d425f6c332b004fabf8131d757ad61addbb8a fix(host): keep Thai tone marks clear of the next vowel hook (track_id: game_thai_localization_20260928)
+changed_files: src/host/host.css only (P4H3), .para .th letter-spacing 0.05em and line-height 29px replacing 1.6, with two comments; no Thai string, no pack, no fixture, no test file, no Thai character written
+levers: font-kerning none and text-rendering optimizeLegibility change nothing; letter-spacing 0.02em still contacts on L, 0.03em separates on P only, 0.05em separates all three pairs on P and L, 0.07em and 0.1em also separate but move pair 66-67 to the next line on L; line-height does not change horizontal contact
+green_gate: XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 10 300 node_modules/.bin/vitest run --config vitest.browser.config.ts tests/host/thai-warning.browser.test.ts --maxWorkers=1" => exit 0; Test Files 1 passed (1); Tests 15 passed (15); Duration 31.72s
+br_read: same command with THAI_P4_ROUND=scratch and tests/host/thai-read.browser.test.ts => exit 0; Test Files 1 passed (1); Tests 17 passed (17); Duration 56.19s (two earlier attempts exited 1 on HX1 WebGL console errors and on CP1 crop size 672x566 against 672x562; both fixed)
+unit: same command with timeout -k 30 300 node_modules/.bin/vitest run tests/host/thai-shots.test.ts --maxWorkers=1 => exit 0; Test Files 1 passed (1); Tests 10 passed (10)
+br_lb2: same command with tests/host/thai-lookback-2d.browser.test.ts => exit 0; Test Files 1 passed (1); Tests 8 passed (8); Duration 125.61s (seed pin stays; TD-87 stays open)
+br_lb2_scroll: same command with tests/host/thai-lookback-2d-scroll.browser.test.ts => exit 0; Test Files 1 passed (1); Tests 6 passed (6); Duration 121.08s
+br_lb3: same command with tests/host/thai-lookback-3d.browser.test.ts => exit 1 in three runs with the change (LB2, LB2, LB1+LB2) on the feedback-card look assertion; control with src/host/host.css reverted to base => exit 1 (LB1, device L); not caused by this change, reported not fixed; before the XAUTHORITY fix the same command exited 124
+neighbors: same command with tests/host/unreviewed-warning.test.ts tests/host/demo-stories.test.ts tests/apk3d/i18n.test.ts tests/apk3d/contracts.test.ts tests/old-browser --maxWorkers=1 => exit 0; Test Files 7 passed | 1 skipped (8); Tests 128 passed | 1 skipped (129)
+tsc: node node_modules/typescript/bin/tsc --noEmit => exit 2; error TS lines 53; files with errors 15; no error in src/host or tests/host (baseline match, 0 new)
+full_suite: XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 3600 node node_modules/vitest/vitest.mjs run --maxWorkers=1 --exclude tests/preset-colour.test.ts > /home/daniebo/.cache/opencode-scratch/p4-green-full-12272.log 2>&1" => exit 0; Test Files 362 passed | 4 skipped (366); Tests 5259 passed | 12 expected fail | 29 skipped (5300); Duration 2202.50s; BR-LB3 passed inside the full suite
+measure_tools: ./measure/generate.sh => exit 0; ./measure/doctor.sh => exit 0; measure/generated/status.md unchanged
+environment: DISPLAY=:0 with no XAUTHORITY after the 04:58 session restart makes WebGL2 unavailable in every flag set (bare chromium webgl2 false with the pinned S10 args, with --disable-gpu, with --use-gl=swiftshader and with --use-angle=swiftshader; webgl2 true with XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03); every browser run above carries that variable; the file name is session-specific and changes at the next login
+new_files: measure/runs/game_thai_localization_20260928/green-p4-fix1-39f7740.json; measure/runs/game_thai_localization_20260928/green-p4-fix1-39f7740.log
+preserved_dirty: scripts/cover-headroom-local.mjs, scripts/cover-headroom-repair-local.mjs, bench/, docs/*-mockups/ belong to other sessions and stayed uncommitted
+known_failures: BR-LB3 alone exits 1 on the 3D feedback-card look assertion in three runs with the change; the control with base host.css exits 1 as well (LB1, device L), and the file passes inside the full suite; reported, not fixed
+handoff: Green remediation complete at run 12272. Implementation commit a31d425f6c332b004fabf8131d757ad61addbb8a holds src/host/host.css alone. Before = one connected component for each of the five judge-named image instances; after = two components with gaps 3, 2, 2, 2 and 1 device px, with 8x enlargements in /home/daniebo/.cache/opencode-scratch/p4-enlarge. GREEN_TEST_COMMAND exit 0 (15), UNIT exit 0 (10), BR-READ exit 0 (17), BR-LB2 exit 0 (8), BR-LB2-SCROLL exit 0 (6), NEIGHBORS exit 0 (128 passed | 1 skipped), tsc 53 errors in 15 files (baseline, 0 new), full suite exit 0 (5259 passed | 12 expected fail | 29 skipped). The orchestrator captures P4V round 2 on the new head with THAI_P4_ROUND=r2 and needs XAUTHORITY=/run/user/1001/.mutter-Xwaylandauth.9ROC03 for the browser runs. Task markers stay unchanged: the P4V task remains [~] deferred:vision-gate.
+END_MEASURE_AGENT_RESULT
