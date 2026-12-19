@@ -1,0 +1,46 @@
+
+ RUN  v5.1.1 /home/daniebo/.cache/opencode-scratch/f4b-kill
+
+ ❯ tests/riven-adversarial.test.ts (33 tests | 1 failed | 32 skipped) 1064ms
+   ❯ riven adversarial: the preset colour checker (28)
+     × [checker] ADV-P30 15 default texels 40/255 off the formula make the low-anchor slot drift 1055ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/riven-adversarial.test.ts > riven adversarial: the preset colour checker > [checker] ADV-P30 15 default texels 40/255 off the formula make the low-anchor slot drift
+AssertionError: status 0
+stdout:
+
+## avatar-base preset "moss" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+cloth      moss     #64773f  #74826c       #65773f          96       15          40    1.1875           40  ok (no anchors (15); mean error 1.1875)
+
+avatar-base: every preset slot lands on its option within 8/255
+
+result ok: every checked preset slot lands on its option
+
+stderr:
+: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/riven-adversarial.test.ts:862:43
+    860|     expect(row!.meanError, 'the mean error of the stored colours stays…
+    861|     expect(row!.residual, 'the 15 default texels are 40/255 off the fo…
+    862|     expect(result.status, report(result)).toBe(1);
+       |                                           ^
+    863|     expect(result.stdout, 'the drift is reported').toContain(`DRIFT: $…
+    864|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 skipped (33)
+   Start at  05:35:45
+   Duration  1.35s (tests 83%, transform 10%, import 6%)
+

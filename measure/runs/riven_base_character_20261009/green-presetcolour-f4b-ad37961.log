@@ -1,0 +1,39 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+ ❯ tests/preset-colour.test.ts (15 tests | 1 failed) 12350ms
+   ❯ preset colour contract: the pinned table of every variant asset (1)
+     × keeps every pinned asset, preset, and slot, and reports each change by name 2138ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/preset-colour.test.ts > preset colour contract: the pinned table of every variant asset > keeps every pinned asset, preset, and slot, and reports each change by name
+AssertionError: preset pin changed:
+science-p3-ben: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)
+science-p3-lily: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs): expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "science-p3-ben: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)",
++   "science-p3-lily: asset is not in the pin (regenerate with scripts/make-preset-pin.mjs)",
++ ]
+
+ ❯ tests/preset-colour.test.ts:178:67
+    176|     for (const name of pinAssetNames) if (!seen.has(name)) changes.pus…
+    177|     expect(compared, 'every pinned preset slot must be compared').toBe…
+    178|     expect(changes, `preset pin changed:\n${changes.join('\n')}`).toEq…
+       |                                                                   ^
+    179|   }, 240_000);
+    180| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  05:36:57
+   Duration  12.50s (tests 99%)
+

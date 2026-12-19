@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "measure-jr-green",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "run_id": 12682,
+  "route": "opencode-go/mimo-v2.6-flash",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "ad37961b55112c20b07a8ff1673cfd456dfea726",
+  "status": "pass",
+  "summary": "Fixed F7 to F10 of Review A round 4 in scripts/preset-colour-check.mjs. A slot with fewer than 16 anchors now decides on the formula residual alone: a stored texel within 8/255 of the documented blend passes and one outside it exits 1 with DRIFT. The mean of the texels the slot owns alone stays as the fallback for a slot with no base colour. ADV-P14 exits 1 with DRIFT and states why in its title. ADV-P30 is the F7 probe and fails under the old min rule. ADV-P27 stays a plain passing row. The delivered Riven output and the legacy chibi output stay byte-identical to the checker at acfd1738.",
+  "commits": [
+    "3e482e7a08e35ca4e482958180f1a984b861ef97 (test(riven): pin the documented formula rule for a low-anchor preset colour slot; the ADV-P14 rewrite and the F7 drift control)",
+    "3c022d68781a6a00ef3baa262922ff2cdc92a3c9 (fix(riven): decide the low-anchor preset colour check on the documented formula)",
+    "the plan-evidence commit follows this record"
+  ],
+  "commands": [
+    "git rev-parse HEAD => ad37961b55112c20b07a8ff1673cfd456dfea726 at the start of the round",
+    "git merge-base --is-ancestor 117567ea7def924df8337daac97625050991f355 HEAD => exit 0, the Red commits 77778923, 27c9c9a1 and ad37961b sit inside phase_base_sha..HEAD",
+    "node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 (targeted Red rerun at role_base_sha) => exit 0, Test Files 1 passed (1), Tests 33 passed (33); ADV-P14 pinned the mean rule and ADV-P30 passed under both rules, so the row set no longer fails",
+    "node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 (rewritten rows against the checker of role_base_sha) => exit 1, Test Files 1 failed (1), Tests 2 failed | 31 passed (33), ADV-P14 and ADV-P30 both report status 0",
+    "node_modules/.bin/vitest run tests/riven-adversarial.test.ts -t ADV-P30 in /home/daniebo/.cache/opencode-scratch/f4b-kill (the old min rule at line 194) => exit 1, Test Files 1 failed (1), Tests 1 failed | 32 skipped (33), status 0, so the control dies under the rule it replaced",
+    "node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1 (after the fix) => exit 0, Test Files 1 passed (1), Tests 33 passed (33), no expected fail",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\" => exit 0, Test Files 7 passed (7), Tests 360 passed (360), no expected fail",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/preset-colour.test.ts --maxWorkers=1\" => exit 1, Test Files 1 failed (1), Tests 1 failed | 14 passed (15), the only failure is the known pin row keeps every pinned asset, preset, and slot, and reports each change by name",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\" => exit 0, Test Files 6 passed (6), Tests 327 passed (327)",
+    "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok: every checked preset slot lands on its option, 2977 bytes, cmp exit 0 against the checker at acfd1738",
+    "FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, result ok, no cli start line, 2977 bytes, cmp exit 0 against the checker at acfd1738",
+    "node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot => exit 0, 5684 bytes, cmp exit 0 against the checker at acfd1738",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node node_modules/typescript/bin/tsc --noEmit\" => exit 2, 53 errors in 15 files, none in a riven file, sorted lines identical to tsc-before-ee4f266.log with diff exit 0",
+    "./measure/generate.sh => exit 0, Generated 4 Measure facts",
+    "bash measure/doctor.sh => exit 0, Measure doctor found no structural errors"
+  ],
+  "files_changed": [
+    "tests/riven-adversarial.test.ts",
+    "scripts/preset-colour-check.mjs",
+    "measure/tracks/riven_base_character_20261009/plan.md",
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4b-ad37961.json",
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4b-ad37961.log"
+  ],
+  "new_files": [
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4b-ad37961.json",
+    "measure/runs/riven_base_character_20261009/jr-green-remediation-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/red-before-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/red-f4b-tests-ad37961.log",
+    "measure/runs/riven_base_character_20261009/kill-adv-p30-minrule-ad37961.log",
+    "measure/runs/riven_base_character_20261009/green-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/green-gate-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/green-presetcolour-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/gate-p2-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/colour-check-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/colour-check-debug-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/colour-check-legacy-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/colour-acfd1738-riven-ad37961.log",
+    "measure/runs/riven_base_character_20261009/colour-acfd1738-riven-debug-ad37961.log",
+    "measure/runs/riven_base_character_20261009/colour-acfd1738-legacy-ad37961.log",
+    "measure/runs/riven_base_character_20261009/tsc-after-f4b-ad37961.log",
+    "measure/runs/riven_base_character_20261009/review-a-ad37961.json",
+    "measure/runs/riven_base_character_20261009/review-a-ad37961.log"
+  ],
+  "plan_updates": "the F4 block Fix line of Phase 2 now states the real rule, and a new F4b remediation evidence block follows it; no task checkbox changed",
+  "tasks_flipped_to_x": [],
+  "tasks_flipped_to_b": [],
+  "known_failures": [
+    "the preset pin row of the card tests_preset_colour_pin_20261216 stays failing",
+    "tsc keeps 53 errors in 15 files"
+  ],
+  "handoff": "run_id 12682. F7, F8, F9 and F10 are fixed. No task was flipped to [x] or [b] and no deferred owner was recorded. The targeted Red command at role_base_sha exited 0 with Tests 33 passed (33), because ADV-P14 pinned the mean rule and ADV-P30 passed under both rules. The rewritten rows exit 1 with status 0 against the old checker, and the scratch copy at /home/daniebo/.cache/opencode-scratch/f4b-kill with the old min rule fails the new ADV-P30 control. After the fix the file exits 0 with Tests 33 passed (33). The seven-file gate exits 0 with Test Files 7 passed (7) and Tests 360 passed (360), and the plan gate of line 289 exits 0 with Tests 327 passed (327). tests/preset-colour.test.ts keeps its one known pin-row failure. The delivered Riven output and the legacy chibi output are byte-identical to the checker at acfd1738: 2977, 2977 and 5684 bytes with cmp exit 0. ADV-P26 keeps its Red title about the deciding mean and was not edited. New files are listed above. The immutable phase_base_sha is 117567ea7def924df8337daac97625050991f355, role_base_sha is ad37961b55112c20b07a8ff1673cfd456dfea726, and the final Green implementation HEAD is 3c022d68781a6a00ef3baa262922ff2cdc92a3c9; the plan-evidence commit follows this record.",
+  "dispositions": "F7=FIX; F8=FIX; F9=FIX; F10=FIX"
+}

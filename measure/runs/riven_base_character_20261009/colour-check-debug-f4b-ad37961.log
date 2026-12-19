@@ -1,0 +1,32 @@
+
+## avatar-base preset "sunny" (4 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+skin       fair     #c99a78  #c99a78       #c99a78      671214   671188           3  0.00032776431956449414            0  ok (anchor error 3)
+hair       blond    #9c8760  #3d2f26       #9d8760       83101    81802           1  1.0280020697705083            0  ok (anchor error 1)
+eyes       blue     #465f78  #805730       #647f77         157       64           5  32.09554140127389            0  ok (anchor error 5)
+cloth      rose     #8f6a6e  #7a826c       #8f6a6e       82165    82165           3  0.0007910910971702378            0  ok (anchor error 3)
+
+## avatar-base preset "forest" (4 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+skin       tan      #a9866a  #c99a78       #a9866a      671214   671188           2  0.00029498788761372907            0  ok (anchor error 2)
+hair       auburn   #7a4a38  #3d2f26       #7b4a38       83101    81802           1  0.8254172633301664            1  ok (anchor error 1)
+eyes       green    #4f6445  #805730       #718645         157       64           5  33.5859872611465            0  ok (anchor error 5)
+cloth      moss     #5e6b48  #7a826c       #5e6b48       82165    82165           1  0.0004746546583049849            0  ok (anchor error 1)
+
+## avatar-base preset "night" (4 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+skin       deep     #5a4032  #c99a78       #5a4032      671214   671188           4  0.00075236809720991            1  ok (anchor error 4)
+hair       black    #211b18  #3d2f26       #211b18       83101    81802           1  0.2805140732361835            0  ok (anchor error 1)
+eyes       brown    #5a4030  #805730       #805730         157       64           6  37.51592356687898            0  ok (anchor error 6)
+cloth      slate    #596066  #7a826c       #596066       82165    82165           2  0.0006693847745395942            0  ok (anchor error 2)
+
+## avatar-base preset "frost" (4 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+skin       light    #bfa083  #c99a78       #bfa083      671214   671188           3  0.000280089509459458            0  ok (anchor error 3)
+hair       silver   #a6a4ad  #3d2f26       #a7a4ad       83101    81802           1  1.0902516215207925            1  ok (anchor error 1)
+eyes       violet   #5c5068  #805730       #826c67         157       64           6  38.06369426751593            0  ok (anchor error 6)
+cloth      linen    #b3a68a  #7a826c       #b3a68a       82165    82165           4  0.001375281445859855            0  ok (anchor error 4)
+
+avatar-base: every preset slot lands on its option within 8/255
+
+result ok: every checked preset slot lands on its option

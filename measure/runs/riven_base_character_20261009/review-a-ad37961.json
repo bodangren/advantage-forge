@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "riven_base_character_20261009",
+  "phase": "Phase 2: Build the base",
+  "phase_base_sha": "117567ea7def924df8337daac97625050991f355",
+  "role_base_sha": "ad37961b",
+  "baseline_sha": "117567ea7def924df8337daac97625050991f355",
+  "audited_head_sha": "ad37961b55112c20b07a8ff1673cfd456dfea726",
+  "status": "fail",
+  "summary": "Fail on one blocking finding. The F4 fix removed the reported false drift, and the delivered Riven base is unchanged: the checker at HEAD and the checker at acfd1738 give the same stdout, stderr and exit status for the Riven call, the FORGE_DEBUG call and the legacy chibi call, and every delivered slot of the four presets has at least 64 anchors, so the changed branch never runs for the delivered asset. The new rule is a disjunction. scripts/preset-colour-check.mjs:194 decides a slot with fewer than 16 anchors with the smaller of the single-slot mean error and the formula residual, so the slot passes when the aggregate mean is inside the limit OR the stored texels match the recolour formula. A stored colour 40/255 off the formula then never drifts on its own. Probe outside the repo: 15 default texels off by 40 on red plus 81 formula-correct shaded texels give exit 0 with verdict ok, anchor err 40 and formula res 40, while the same fixture with 16 anchors gives exit 1 with DRIFT. plan.md:334 states the opposite rule. ADV-P27 is a true failing-first test, ADV-P30 passes under the replaced rule too, and ADV-P14 pins the wrong expectation and is the reason the residual cannot decide the branch. One blocker, one major and two nits.",
+  "blocking_findings": [
+    "F7 [Blocker] review-a: the low-anchor branch of scripts/preset-colour-check.mjs:194 decides with the smaller of the single-slot mean error and the formula residual, so a slot passes when the aggregate mean is inside the limit OR the stored texels match the recolour formula, and a stored colour that leaves the documented formula never drifts on its own. The product contract stores base times option over default for every texel (src/variants.ts:69-94, docs/color-variants.md:38-44), and measure/tracks/riven_base_character_20261009/plan.md:334 states that such a colour keeps a high residual and still drifts. Probe outside the repo: 15 default texels off by 40 on red plus 81 formula-correct shaded texels give exit 0 with verdict ok (no anchors (15); mean error 0.5), anchor err 40 and formula res 40, while the same fixture with 16 anchors gives exit 1 with DRIFT (anchor error 40). Rationale: the fix closed the reported symptom but kept the mean as an acceptance path, so the branch accepts a violation of the documented formula and the phase evidence overstates the rule. Repair: decide the low-anchor slot on the formula residual alone and rewrite ADV-P14 to a formula-correct fixture, or keep the disjunction, correct the header at scripts/preset-colour-check.mjs:33-39, the printed basis at :197 and plan.md:334, and add a row that pins a stored colour off the formula while the single-slot mean stays inside the limit."
+  ],
+  "nonblocking_findings": [
+    "F8 [Major] review-a: the row ADV-P14 in tests/riven-adversarial.test.ts:599 pins the wrong expectation. Its fixture stores 15 anchor texels 20/255 off the option and 81 texels 25/255 off the recolour formula, and the row asserts exit 0 with the comment that the slot does not drift. The product contract (src/variants.ts:69-94, docs/color-variants.md:38-44) makes that stored colour a drift. Probe: the same fixture gives exit 0 with anchors 15, anchor err 20, mean err 3.125 and formula res 25 under the checker at HEAD and under the checker at acfd1738. Rationale: this row is the reason the residual cannot decide the low-anchor branch, so the rule bent to keep the row green. The row must change, not the contract.",
+    "F9 [Nit] review-a: the control row ADV-P30 in tests/riven-adversarial.test.ts:824 cannot fail first for commit 27c9c9a1 and pins nothing that separates the new rule from the rule it replaced. The corrupted texels move the single-slot mean to 48.58 over the limit 8, so the fixture gives exit 1 with DRIFT (no anchors (8); mean error 48.58) and formula res 40 under the checker at HEAD and under the checker at acfd1738. The row needs a fixture whose single-slot mean stays inside the limit while the stored colour leaves the formula, because that is the case the rule must decide. Rationale: plan.md:332 offers ADV-P30 as the proof that the combined deciding metric still reports a drift, and the proof does not hold.",
+    "F10 [Nit] review-a: the header of scripts/preset-colour-check.mjs:33-39 still documents the rule that commit 27c9c9a1 replaced. It says that a slot with fewer than 16 anchors is decided by the mean preset colour against the option, and the printed basis at :197 still reads mean error when the residual is the deciding metric, while the code takes the smaller of the two. The product diff of the audited range is the single line :194. Rationale: the tool states its own contract in the header, so a reader of the code and of a printed row cannot tell which metric decided the row."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned ad37961b55112c20b07a8ff1673cfd456dfea726, equal to audited_head_sha. The riven commits of the audited range 117567ea..ad37961b are 13747035, 13706023, 2b17e876, 76934145, 46fe1b55, b0d19621, 39e3c887, 597ee235, acfd1738, 77778923, 27c9c9a1 and ad37961b.",
+    "The product diff of the F4 fix is one line: scripts/preset-colour-check.mjs:194 reads const decided = anchors >= 16 ? anchorError : Math.min(singleError, residual);. The header text at :33-39 is the same as at acfd1738.",
+    "ADV-P27 is a true failing-first test: its fixture, 8 default texels and 88 painted texels baked by recolor() from src/variants.ts, gives exit 1 with DRIFT (no anchors (8); mean error 11.92) under the checker at acfd1738 and exit 0 with ok and formula res 0 under the checker at HEAD.",
+    "ADV-P30 is not: the same fixture with the painted texels 40/255 off the formula gives exit 1 with DRIFT (no anchors (8); mean error 48.58) and formula res 40 under the checker at HEAD and under the checker at acfd1738, because the corrupted texels move the single-slot mean to 48.58 over the limit 8.",
+    "The low-anchor branch hides a stored colour 40/255 off the formula: 15 default texels off by 40 on red plus 81 formula-correct shaded texels give exit 0 with ok (no anchors (15); mean error 0.5), anchor err 40 and formula res 40 under both checkers, while the same fixture with 16 anchors gives exit 1 with DRIFT (anchor error 40) under both.",
+    "A second hidden drift: 15 anchors each 20/255 off the option plus 81 texels that store the flat option over a brighter base give exit 0 with anchor err 40, mean err 6.25 and formula res 40. The anchor error is not part of the min, so it is discarded below 16 anchors.",
+    "ADV-P14's own fixture stores a colour 25/255 off the formula and the checker accepts it: 15 anchors with a drift of 20 on red and 81 texels storing the flat option over a brighter base give exit 0 with anchors 15, anchor err 20, mean err 3.125 and formula res 25 under both checkers. That row is the reason the residual-only rule was not used.",
+    "Delivered outputs are byte-identical: the checker at HEAD and the checker at acfd1738 give the same stdout, stderr and exit status for node scripts/preset-colour-check.mjs avatar-base --pack riven-lands (2977 bytes, exit 0), for the same call with FORGE_DEBUG=1 (2977 bytes, exit 0) and for node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot (5684 bytes, exit 0).",
+    "The delivered base keeps exit 0 with the line result ok: every checked preset slot lands on its option. Every slot of the four presets has at least 64 anchors (skin 671188, hair 81802, eyes 64, cloth 82165), so the changed branch is never taken for the delivered asset.",
+    "Tests: the seven riven files give exit 0, Test Files 7 passed (7), Tests 360 passed (360). The six other Phase 2 files of plan.md:289 give exit 0, Test Files 6 passed (6), Tests 327 passed (327). Both match plan.md:336-337.",
+    "Typecheck: node_modules/.bin/tsc --noEmit exits 2 with 53 errors in 15 files and no error in any riven file. The baseline of 53 errors in 15 files holds.",
+    "The plan text at plan.md:334 states that a stored colour off the formula keeps a high residual and still drifts. The probe in the fifth evidence entry contradicts it: that colour gives exit 0 and ok.",
+    "The F4 trigger, measure/runs/riven_base_character_20261009/adversarial-6cd39b4.json, asked for the residual to decide the low-anchor branch (mutant N36). The implemented rule lets the residual only accept a slot and never reject it.",
+    "Scope: git show --stat for 77778923, 27c9c9a1 and ad37961b lists only tests/riven-adversarial.test.ts, scripts/preset-colour-check.mjs, the track plan and the run record of the track. The dirty scripts/cover-headroom-local.mjs and scripts/cover-headroom-repair-local.mjs belong to other work and stayed untouched.",
+    "The round 3 nit F6 of this role was already routed and is not repeated here."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --format='%h %s' 117567ea7def924df8337daac97625050991f355..ad37961b",
+    "git show --stat --format='%h %s' 77778923 27c9c9a1 ad37961b",
+    "git log --oneline -- scripts/preset-colour-check.mjs",
+    "git diff acfd1738..ad37961b -- scripts/preset-colour-check.mjs",
+    "sed -n '28,45p' scripts/preset-colour-check.mjs",
+    "sed -n '185,205p' scripts/preset-colour-check.mjs",
+    "sed -n '330,343p' measure/tracks/riven_base_character_20261009/plan.md",
+    "sed -n '575,640p' tests/riven-adversarial.test.ts",
+    "sed -n '785,860p' tests/riven-adversarial.test.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\"",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1\"",
+    "HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"timeout -k 30 600 node_modules/.bin/tsc --noEmit\"",
+    "node scripts/preset-colour-check.mjs avatar-base --pack riven-lands",
+    "node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot",
+    "node /home/daniebo/.cache/opencode-scratch/compare-checker.mjs (HEAD checker against git show acfd1738 checker, 3 cases: Riven call, Riven call with FORGE_DEBUG=1, legacy chibi call)",
+    "node /home/daniebo/.cache/opencode-scratch/probe-min-rule.mjs (6 fixtures under the HEAD checker and under the checker at acfd1738: ADV-P27 shape, ADV-P30 shape, 15 anchors drifted 40, 16 anchors drifted 40, ADV-P14 fixture, flat option over a shaded base)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-review-a-correctness --track riven_base_character_20261009 --phase \"Phase 2: Build the base\" --baseline 117567ea7def924df8337daac97625050991f355 --result-file measure/runs/riven_base_character_20261009/review-a-ad37961.json --log-file measure/runs/riven_base_character_20261009/review-a-ad37961.log"
+  ],
+  "changed_files": [
+    "measure/runs/riven_base_character_20261009/review-a-ad37961.json",
+    "measure/runs/riven_base_character_20261009/review-a-ad37961.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The F4 rule removes the false drift on a formula-correct painted slot (the ADV-P27 fixture gives exit 1 under the checker at acfd1738 and exit 0 at HEAD), but the low-anchor branch accepts a stored colour 40/255 off the documented formula whenever the aggregate mean stays inside the limit (probe exit 0 with anchor err 40 and formula res 40), so the branch does not enforce docs/color-variants.md:38-44."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "ADV-P27 is a failing-first test for commit 27c9c9a1, but ADV-P30 passes under the checker at acfd1738 as well (probe exit 1 with mean err 48.58) and ADV-P14 pins exit 0 for a fixture that leaves the formula by 25/255 (tests/riven-adversarial.test.ts:599)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat for 77778923, 27c9c9a1 and ad37961b lists only tests/riven-adversarial.test.ts, scripts/preset-colour-check.mjs, the track plan and the run record of the track."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim I checked has a command result (the 7-file run with 360 tests, the plan gate run with 327 tests, three byte-identity comparisons, the 6-fixture rule probe under both checkers, the colour check of the delivered base, tsc with 53 errors in 15 files), but the plan claim at plan.md:334 about the behaviour of a stored colour off the formula carries no command and the probe contradicts it."
+    }
+  ]
+}
