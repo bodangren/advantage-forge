@@ -191,7 +191,7 @@ async function checkAsset(asset, outRoot) {
       // the options of every slot that masks it. Its distance from that blend decides it instead.
       const singleError =
         singleCount === 0 ? 0 : Math.max(...[0, 1, 2].map((c) => Math.abs(sumSingle[c] / singleCount - optBytes[c])));
-      const decided = anchors >= 16 ? anchorError : singleError;
+      const decided = anchors >= 16 ? anchorError : Math.min(singleError, residual);
       let basis;
       if (anchors >= 16) basis = `anchor error ${anchorError}`;
       else if (singleCount > 0) basis = `no anchors (${anchors}); mean error ${singleError}`;

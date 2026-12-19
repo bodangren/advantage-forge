@@ -788,7 +788,7 @@ describe('riven adversarial: the preset colour checker', () => {
     expect(cloth!.verdict, 'the verdict of the cloth slot').toBe('ok');
   });
 
-  it.fails(
+  it(
     '[probe] ADV-P27 a slot with painted texels is not a drift when the bake follows the formula',
     CHECKER_OPTS,
     async () => {
