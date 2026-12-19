@@ -1,0 +1,78 @@
+
+## ball preset "redyellow" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+panelA     red      #d9443a  #d64339       #d64339       62257    62257           6  2.6970943026487078            0  ok (anchor error 6)
+panelB     yellow   #f2c230  #efbf2f       #efbf2f       63752    63751           6  3.1633831095494997            0  ok (anchor error 6)
+
+## ball preset "bluewhite" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+panelA     blue     #3f6fa8  #d64339       #3e6da5       62257    62257           7  2.8908395843037624            0  ok (anchor error 7)
+panelB     white    #f4f1ea  #efbf2f       #f1eee6       63752    63751           7  3.919516250470565            0  ok (anchor error 7)
+
+## ball preset "greenyellow" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+panelA     green    #4f9a4a  #d64339       #4e9849       62257    62257           5  2.001333183417131            1  ok (anchor error 5)
+panelB     yellow   #f2c230  #efbf2f       #efbf2f       63752    63751           6  3.1633831095494997            0  ok (anchor error 6)
+
+## ball preset "orangewhite" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+panelA     orange   #e8892c  #d64339       #e5872b       62257    62257           7  2.7028607224890493            0  ok (anchor error 7)
+panelB     white    #f4f1ea  #efbf2f       #f1eee6       63752    63751           7  3.919516250470565            0  ok (anchor error 7)
+
+## ball preset "purplewhite" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+panelA     purple   #7b4a9e  #d64339       #79499c       62257    62257           6  1.949306905247596            0  ok (anchor error 6)
+panelB     white    #f4f1ea  #efbf2f       #f1eee6       63752    63751           7  3.919516250470565            0  ok (anchor error 7)
+
+ball: every preset slot lands on its option within 8/255
+
+## kite preset "redyellow" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+sailA      red      #d9443a  #d9443a       #d9443a      162925   162925           0         0            0  ok (anchor error 0)
+sailB      yellow   #f2c230  #f2c230       #f2c230      162810   162810           0         0            0  ok (anchor error 0)
+
+## kite preset "red" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+sailA      red      #d9443a  #d9443a       #d9443a      162925   162925           0         0            0  ok (anchor error 0)
+sailB      red      #d9443a  #f2c230       #d9443a      162810   162810           0         0            0  ok (anchor error 0)
+
+## kite preset "yellow" (2 slots)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+sailA      yellow   #f2c230  #d9443a       #f2c230      162925   162925           0         0            0  ok (anchor error 0)
+sailB      yellow   #f2c230  #f2c230       #f2c230      162810   162810           0         0            0  ok (anchor error 0)
+
+kite: every preset slot lands on its option within 8/255
+
+## paint-splash preset "red" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+paint      red      #d9443a  #cb3f36       #cb3f36      217580   102376           6  13.694383674970112            0  ok (anchor error 6)
+
+## paint-splash preset "blue" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+paint      blue     #3f6fa8  #cb3f36       #3a689d      217580   102376           8  10.538794926004215            0  ok (anchor error 8)
+
+## paint-splash preset "yellow" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+paint      yellow   #f2c230  #cb3f36       #e3b62c      217580   102376           8  15.273632686827824            0  ok (anchor error 8)
+
+paint-splash: every preset slot lands on its option within 8/255
+
+## paint-pot preset "red" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+paint      red      #c0503c  #c0503c       #c0503c       24977    24977           0         0            0  ok (anchor error 0)
+
+## paint-pot preset "blue" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+paint      blue     #3f6fa8  #c0503c       #3f6fa8       24977    24977           0         0            0  ok (anchor error 0)
+
+## paint-pot preset "yellow" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+paint      yellow   #e0b23c  #c0503c       #e0b23c       24977    24977           0         0            0  ok (anchor error 0)
+
+## paint-pot preset "green" (1 slot)
+slot       option   opt hex  mean default  mean preset  texels  anchors  anchor err  mean err  formula res  verdict
+paint      green    #4f8f5a  #c0503c       #4f8f5a       24977    24977           0         0            0  ok (anchor error 0)
+
+paint-pot: every preset slot lands on its option within 8/255
+
+result ok: every checked preset slot lands on its option
