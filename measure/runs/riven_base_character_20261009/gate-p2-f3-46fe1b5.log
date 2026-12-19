@@ -1,0 +1,12 @@
+
+ RUN  v5.1.1 /home/daniebo/Desktop/advantage-forge
+
+
+ Test Files  6 passed (6)
+      Tests  327 passed (327)
+   Start at  15:07:39
+   Duration  6.30s (tests 95%, import 4%, transform 1%)
+
+    Isolate  6 workers spawned · ~73ms startup each (spawn + environment, per file)
+             at least ~365ms faster with isolate: false — reuses workers across files instead of one per file
+

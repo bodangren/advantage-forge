@@ -1,0 +1,59 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: riven_base_character_20261009
+phase: Phase 2: Build the base
+task: remediation of the Phase 2 adversarial round 2 FAIL (adversarial-2b17e87.json, finding F3)
+run_id: 12515
+route: opencode-go/mimo-v2.6-flash
+phase_base_sha: 117567ea7def924df8337daac97625050991f355
+role_base_sha: 46fe1b55340c1bbe0f4778737e3680104d76c512
+commits:
+  - b0d19621487feb775321219c1dec44d951fb70b2 fix(riven): compare a shared texel with the blend of every masking slot in the preset colour checker (track_id: riven_base_character_20261009)
+  - the docs commit that holds this file (a commit cannot contain its own SHA)
+findings:
+  - F3: scripts/preset-colour-check.mjs compared a shared texel with the option of one slot, while the product formula adds the contribution of every slot that masks the texel (src/variants.ts:78-93 and docs/color-variants.md:38-44). A correct asset with shared texels exited 1 with DRIFT (probe mean error 28 and 43 over the limit 8). Fix: the deciding mean runs over the texels one slot owns alone, and a shared texel is decided by its distance from the documented blend of every masking slot through the formula residual, with the same 8/255 limit. The printed count, printed mean, anchors, and printed residual keep every eligible texel. Exit codes 0, 1, 2 and the pinned messages stay unchanged.
+dispositions: F3=FIX
+commands:
+  - git rev-parse HEAD => 46fe1b55340c1bbe0f4778737e3680104d76c512 (role_base_sha, the start of this role)
+  - git merge-base --is-ancestor 117567ea7def924df8337daac97625050991f355 HEAD => exit 0, the phase base is an ancestor of HEAD
+  - git merge-base --is-ancestor 769341450bbb698314e289cdd8b5ed30c64ba678 HEAD => exit 0, the committed Red change of run 12462 lies inside phase_base_sha..HEAD
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts --maxWorkers=1" (before the fix) => exit 0, 1 file passed, 24 passed and 1 expected fail (ADV-P20 body fails, the defect stands), log measure/runs/riven_base_character_20261009/red-before-f3-46fe1b5.log
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/riven-adversarial.test.ts tests/riven-clips.test.ts tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1" (GREEN_TEST_COMMAND, after the fix) => exit 0, Test Files 7 passed (7), Tests 352 passed (352); ADV-P20 passes as a plain row, log measure/runs/riven_base_character_20261009/green-test-f3-46fe1b5.log
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/riven-variants.test.ts tests/riven-skeleton.test.ts tests/riven-proportions.test.ts tests/riven-clips.test.ts tests/riven-fit-table.test.ts tests/riven-fit-table.adversarial.test.ts --maxWorkers=1" (the plan.md line 289 gate command) => exit 0, Test Files 6 passed (6), Tests 327 passed (327), log measure/runs/riven_base_character_20261009/gate-p2-f3-46fe1b5.log
+  - HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "timeout -k 30 600 node_modules/.bin/vitest run tests/preset-colour.test.ts --maxWorkers=1" => exit 1, Test Files 1 failed (1), Tests 1 failed | 14 passed (15); the one failure is the known pin row "keeps every pinned asset, preset, and slot, and reports each change by name" (card tests_preset_colour_pin_20261216), log measure/runs/riven_base_character_20261009/preset-colour-f3-46fe1b5.log
+  - node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, last line "result ok: every checked preset slot lands on its option"; the output is byte-identical to the pre-fix run (diff exit 0), log measure/runs/riven_base_character_20261009/colour-check-f3-46fe1b5.log
+  - FORGE_DEBUG=1 node scripts/preset-colour-check.mjs avatar-base --pack riven-lands => exit 0, the same result line, no "cli start" line (0 hits), log measure/runs/riven_base_character_20261009/colour-check-debug-f3-46fe1b5.log
+  - node scripts/preset-colour-check.mjs ball kite paint-splash paint-pot => exit 0, last line "result ok: every checked preset slot lands on its option"; byte-identical to the pre-fix run (diff exit 0), log measure/runs/riven_base_character_20261009/colour-check-legacy-f3-46fe1b5.log
+  - node /tmp/opencode/f3-shared-count.mjs out/riven-lands avatar-base strict => at the 0.98 threshold of the other slot: 836637 single-slot texels and 0 shared (skin 671214, hair 83101, eyes 157, cloth 82165); with any nonzero byte of another slot: skin 26 and hair 13 shared soft edges; both runs give the same checker output, log measure/runs/riven_base_character_20261009/shared-texels-f3-46fe1b5.log
+  - node_modules/.bin/tsc --noEmit => exit 2, 53 errors; the sorted lines are identical to measure/runs/riven_base_character_20261009/tsc-before-ee4f266.log (diff exit 0), log measure/runs/riven_base_character_20261009/tsc-after-f3-46fe1b5.log
+  - ./measure/generate.sh => exit 0, Generated 4 Measure facts
+  - bash measure/doctor.sh => exit 0, Measure doctor found no structural errors
+files:
+  - scripts/preset-colour-check.mjs (changed in b0d19621)
+  - tests/riven-adversarial.test.ts (the ADV-P20 flip from it.fails to plain it in b0d19621; nothing else in the file changed)
+  - measure/tracks/riven_base_character_20261009/plan.md (plan evidence)
+  - measure/runs/riven_base_character_20261009/red-before-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/green-test-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/gate-p2-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/preset-colour-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/colour-check-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/colour-check-debug-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/colour-check-legacy-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/shared-texels-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/tsc-after-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/jr-green-remediation-f3-46fe1b5.log (new)
+  - measure/runs/riven_base_character_20261009/jr-green-remediation-f3-46fe1b5.json (new)
+known_failures:
+  - tests/preset-colour.test.ts pin row "keeps every pinned asset, preset, and slot, and reports each change by name" (baseline card tests_preset_colour_pin_20261216); it is the only failure of that file, with or without this change.
+  - tsc 53 errors in 15 files (baseline); this change adds no error line.
+  - The full suite was not run; the orchestrator runs it.
+tasks:
+  - No plan.md task checkbox changed. No task flipped to [x] or [b].
+  - tests/riven-adversarial.test.ts: ADV-P20 flipped from it.fails to plain it (the single permitted test edit); nothing else in that file or any other test file changed.
+new_files_for_review:
+  - scripts/preset-colour-check.mjs (changed), tests/riven-adversarial.test.ts (one flip), the nine evidence logs, and the two result files listed above.
+facts_changed: none
+handoff: F3 is fixed in commit b0d19621487feb775321219c1dec44d951fb70b2. The checker decides a shared texel against the documented blend of every masking slot through the formula residual, and the option mean runs over single-slot texels only. ADV-P20 passes as a plain row: GREEN_TEST_COMMAND exits 0 with 7 files and 352 tests. The Phase 2 gate command exits 0 with 6 files and 327 tests. The Riven colour check and the legacy call exit 0 and are byte-identical to the pre-fix output, with and without FORGE_DEBUG=1. tests/preset-colour.test.ts keeps its one known pin-row failure. tsc stays at 53 errors with identical lines. phase_base_sha 117567ea7def924df8337daac97625050991f355; role_base_sha 46fe1b55340c1bbe0f4778737e3680104d76c512; final Green HEAD is the docs commit that holds this file. No task checkbox moved, so the reviewers audit the same plan state. No question for the orchestrator.
+final_green_head: the commit that holds this file (run git log -1 for measure/runs/riven_base_character_20261009/jr-green-remediation-f3-46fe1b5.log); the fix commit is b0d19621487feb775321219c1dec44d951fb70b2
+END_MEASURE_AGENT_RESULT

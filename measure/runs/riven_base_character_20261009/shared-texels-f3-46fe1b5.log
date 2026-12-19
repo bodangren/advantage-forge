@@ -1,0 +1,10 @@
+definition: any nonzero byte of another slot
+avatar-base/skin: eligible=671214 shared=26 single=671188
+avatar-base/hair: eligible=83101 shared=13 single=83088
+avatar-base/eyes: eligible=157 shared=0 single=157
+avatar-base/cloth: eligible=82165 shared=0 single=82165
+definition: another slot at the 0.98 mask threshold
+avatar-base/skin: eligible=671214 shared=0 single=671214
+avatar-base/hair: eligible=83101 shared=0 single=83101
+avatar-base/eyes: eligible=157 shared=0 single=157
+avatar-base/cloth: eligible=82165 shared=0 single=82165
