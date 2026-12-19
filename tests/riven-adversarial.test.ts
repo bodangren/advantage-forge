@@ -693,6 +693,191 @@ describe('riven adversarial: the preset colour checker', () => {
     expect(result.status, report(result)).toBe(0);
     for (const row of slotRows(result.stdout)) expect(row.residual, `the formula residual of the ${row.slot} slot`).toBe(0);
   });
+
+  it('[checker] ADV-P23 a shared texel with a residual of exactly 8/255 is not a drift', CHECKER_OPTS, async () => {
+    // The checker reports a drift above 8/255, so a shared texel 8/255 from the blend of the two
+    // slots still lands on the blend.
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const rose = rgb(ROSE);
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'trim', channel: 'G', default: 'sky', options: { sky: SKY, rose: ROSE } },
+    ];
+    const factors = [0, 1, 2].map(
+      (c) => 1 + (moss[c]! / Math.max(sky[c]!, 1e-4) - 1) + (rose[c]! / Math.max(sky[c]!, 1e-4) - 1),
+    );
+    const base = linearToBytes(sky);
+    const blend = factors.map((f, c) => toByte(toLinear(base[c]!) * Math.max(0, f))) as [number, number, number];
+    const texels = uniformTexels([255, 255, 0, 0], base, blend);
+    texels[0] = { mask: [255, 255, 0, 0], base, preset: [blend[0] + 8, blend[1], blend[2]] };
+    const root = await setOut(slots, { cloth: 'moss', trim: 'rose' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(cloth!.residual, 'the formula residual of the shared texel').toBe(8);
+    expect(cloth!.verdict, 'the verdict of the slot').toBe('ok');
+  });
+
+  it('[checker] ADV-P24 a slot on the A channel shares its texels with a slot on the R channel', CHECKER_OPTS, async () => {
+    // The tint mask has four channels and a slot may own the A channel, so the shared rule must
+    // read the A channel too: the texel holds the blend of the two slots, not the option of one.
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const belt = rgb('#5f6f3f');
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'belt', channel: 'A', default: 'sky', options: { sky: SKY, moss: '#5f6f3f' } },
+    ];
+    const factors = [0, 1, 2].map(
+      (c) => 1 + (moss[c]! / Math.max(sky[c]!, 1e-4) - 1) + (belt[c]! / Math.max(sky[c]!, 1e-4) - 1),
+    );
+    const base = linearToBytes(sky);
+    const blend = factors.map((f, c) => toByte(toLinear(base[c]!) * Math.max(0, f))) as [number, number, number];
+    const texels = uniformTexels([255, 0, 0, 255], base, blend);
+    const root = await setOut(slots, { cloth: 'moss', belt: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    const beltRow = slotRows(result.stdout).find((r) => r.slot === 'belt');
+    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(beltRow, `the printed belt row:\n${result.stdout}`).toBeDefined();
+    expect(cloth!.residual, 'the formula residual of the cloth slot').toBe(0);
+    expect(beltRow!.residual, 'the formula residual of the belt slot').toBe(0);
+  });
+
+  it('[checker] ADV-P25 a non-zero alpha channel with no slot on it keeps the texel out of the anchors', CHECKER_OPTS, async () => {
+    // The anchor rule asks that only the slot channel is non-zero, so a non-zero alpha channel
+    // keeps the texel out of the anchors even when no slot owns the alpha channel.
+    const texels = uniformTexels([255, 0, 0, 255], hexBytes(SKY), hexBytes(MOSS));
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.texels, 'the texel is in the count of the slot').toBe(64);
+    expect(row!.anchors, 'the texel is not an anchor of the slot').toBe(0);
+  });
+
+  it('[checker] ADV-P26 the deciding mean runs over the texels one slot owns alone', CHECKER_OPTS, async () => {
+    // 15 owned texels and 15 shared texels. The owned texels hold the option and the shared
+    // texels hold the blend of the two slots, so the deciding mean of the cloth slot must not
+    // count the shared texels: they have no single option.
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const rose = rgb(ROSE);
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'trim', channel: 'G', default: 'sky', options: { sky: SKY, rose: ROSE } },
+    ];
+    const factors = [0, 1, 2].map(
+      (c) => 1 + (moss[c]! / Math.max(sky[c]!, 1e-4) - 1) + (rose[c]! / Math.max(sky[c]!, 1e-4) - 1),
+    );
+    const base = linearToBytes(sky);
+    const blend = factors.map((f, c) => toByte(toLinear(base[c]!) * Math.max(0, f))) as [number, number, number];
+    const texels: Texel[] = [];
+    for (let i = 0; i < 15; i++) texels.push({ mask: [255, 0, 0, 0], base, preset: hexBytes(MOSS) });
+    for (let i = 0; i < 9; i++) texels.push({ mask: [255, 255, 0, 0], base, preset: blend });
+    const root = await setOut(slots, { cloth: 'moss', trim: 'rose' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(cloth!.anchors, 'the owned texels are the anchors of the cloth slot').toBe(15);
+    expect(cloth!.verdict, 'the verdict of the cloth slot').toBe('ok');
+  });
+
+  it.fails(
+    '[probe] ADV-P27 a slot with painted texels is not a drift when the bake follows the formula',
+    CHECKER_OPTS,
+    async () => {
+      // A slot can carry texels that are not the slot default (a hem band, an iris white). The
+      // recolour formula of src/variants.ts multiplies the base colour by option / default, so
+      // the stored preset texel of a painted texel is the painted option, not the option. With
+      // fewer than 16 anchors the checker compares the mean of the owned texels with the option
+      // and reports the painting as a drift.
+      const slots = slotTable({ cloth: { sky: SKY, moss: MOSS } });
+      const painted = hexBytes('#8a8a7c');
+      const texels: Texel[] = [];
+      for (let i = 0; i < 8; i++) texels.push({ mask: [255, 0, 0, 0], base: hexBytes(SKY), preset: hexBytes(MOSS) });
+      for (let i = 0; i < 88; i++) texels.push({ mask: [255, 0, 0, 0], base: painted, preset: hexBytes(MOSS) });
+      // the preset atlas is the output of the product recolour function
+      const base = new Uint8Array(texels.flatMap((t) => [...t.base]));
+      const mask = new Uint8Array(texels.flatMap((t) => [...t.mask]));
+      const preset = recolor(base, mask, slots, { cloth: 'moss' });
+      const baked = texels.map((t, i) => ({
+        ...t,
+        preset: [preset[i * 3]!, preset[i * 3 + 1]!, preset[i * 3 + 2]!] as [number, number, number],
+      }));
+      const root = await setOut(ONE_SLOT, { cloth: 'moss' }, baked, { chibi: true });
+      const result = runCheck(root, [ASSET]);
+      const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+      expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+      expect(row!.residual, 'the stored texels match the recolour formula').toBe(0);
+      expect(row!.anchors, 'the default texels are the anchors of the slot').toBe(8);
+      expect(result.status, report(result)).toBe(0);
+      expect(result.stdout, 'a correctly baked slot is not a drift').not.toContain('DRIFT');
+    },
+  );
+
+  it('[checker] ADV-P28 a texel another slot masks softly is judged by the blend', CHECKER_OPTS, async () => {
+    // The formula adds the contribution of every slot that masks a texel, as far as the mask
+    // covers it (docs/color-variants.md), so a texel that another slot masks below the 0.98
+    // threshold is a blend too. The checker must not decide such a texel against the option of
+    // one slot.
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const rose = rgb(ROSE);
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'trim', channel: 'G', default: 'sky', options: { sky: SKY, rose: ROSE } },
+    ];
+    const factors = [0, 1, 2].map(
+      (c) => 1 + (moss[c]! / Math.max(sky[c]!, 1e-4) - 1) + (rose[c]! / Math.max(sky[c]!, 1e-4) - 1) * (200 / 255),
+    );
+    const base = linearToBytes(sky);
+    const blend = factors.map((f, c) => toByte(toLinear(base[c]!) * Math.max(0, f))) as [number, number, number];
+    const texels = uniformTexels([255, 200, 0, 0], base, blend);
+    const root = await setOut(slots, { cloth: 'moss', trim: 'rose' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(cloth!.anchors, 'the soft edge texel is not an anchor').toBe(0);
+    expect(cloth!.verdict, 'the verdict of the cloth slot').toBe('ok');
+  });
+
+  it('[checker] ADV-P29 the printed formula residual is the largest over every eligible texel', CHECKER_OPTS, async () => {
+    // The docstring of the checker says the formula residual is the max per-channel error over
+    // every eligible texel. One texel that the slot owns alone sits 8 of 255 from the formula and
+    // one shared texel sits 5 of 255 from it, so the printed residual is 8 and not the 5 of the
+    // shared texel. Both errors are at or under the limit of 8, so the slot does not drift.
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const rose = rgb(ROSE);
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'trim', channel: 'G', default: 'sky', options: { sky: SKY, rose: ROSE } },
+    ];
+    const factors = [0, 1, 2].map(
+      (c) => 1 + (moss[c]! / Math.max(sky[c]!, 1e-4) - 1) + (rose[c]! / Math.max(sky[c]!, 1e-4) - 1),
+    );
+    const base = linearToBytes(sky);
+    const blend = factors.map((f, c) => toByte(toLinear(base[c]!) * Math.max(0, f))) as [number, number, number];
+    const texels: Texel[] = [];
+    for (let i = 0; i < 31; i++) texels.push({ mask: [255, 0, 0, 0], base, preset: hexBytes(MOSS) });
+    texels.push({ mask: [255, 0, 0, 0], base, preset: [hexBytes(MOSS)[0] + 8, hexBytes(MOSS)[1], hexBytes(MOSS)[2]] });
+    for (let i = 0; i < 32; i++)
+      texels.push({ mask: [255, 255, 0, 0], base, preset: [blend[0] + 5, blend[1], blend[2]] });
+    const root = await setOut(slots, { cloth: 'moss', trim: 'rose' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(cloth!.residual, 'the printed formula residual of the cloth slot').toBe(8);
+    expect(cloth!.verdict, 'the verdict of the cloth slot').toBe('ok');
+  });
 });
 
 
