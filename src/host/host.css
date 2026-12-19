@@ -275,7 +275,10 @@
   border-radius: 10px;
   background: var(--cq-inset);
   font-size: 18px;
-  line-height: 1.6;
+  /* Keep a tone mark or silencer clear of the next leading vowel hook (P4V round 1). */
+  letter-spacing: 0.05em;
+  /* A whole-pixel line box keeps the CP1 crop size inside its tolerance (1.6 = 28.8px). */
+  line-height: 29px;
   color: var(--cq-ink-soft);
 }
 .para .tools {
