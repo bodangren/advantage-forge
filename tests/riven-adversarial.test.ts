@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,6 +11,7 @@ import { buildAsset } from '../src/asset.js';
 import type { AssetDefinition } from '../src/asset.js';
 import { lowestPoint } from '../src/grounding.js';
 import { rgb, type Rgb } from '../src/sdf/color.js';
+import { recolor, slotTable, type Slot } from '../src/variants.js';
 
 // Phase 2 adversarial rows for the Riven base and for the preset colour checker.
 //
@@ -160,6 +161,7 @@ function glbOf(json: unknown): Buffer {
 }
 
 let tree: string | undefined;
+let stubTrees: string[] = [];
 
 /** One temporary repository tree for the checker. It holds the real forge, src, and the pack manifest. */
 function getTree(): string {
@@ -177,7 +179,37 @@ function getTree(): string {
 }
 afterAll(() => {
   if (tree) rmSync(tree, { recursive: true, force: true });
+  for (const root of stubTrees) rmSync(root, { recursive: true, force: true });
 });
+
+/** A stub of ./forge pack-paths: it records FORGE_DEBUG and prints a prefix line and the pack JSON. */
+const STUB_FORGE = `#!/usr/bin/env sh
+if [ -n "\${FORGE_DEBUG:-}" ]; then
+  printf '%s' "\${FORGE_DEBUG}" > "\${STUB_DEBUG_FILE:-/dev/null}"
+fi
+if [ -n "\${STUB_PREFIX:-}" ]; then
+  printf '%s\\n' "\${STUB_PREFIX}"
+fi
+printf '%s\\n' "\${STUB_JSON:-}"
+`;
+
+/** The pack JSON of the riven-lands pack, as ./forge pack-paths prints it. */
+const PACK_JSON = '{"id": "riven-lands", "isDefault": false, "outDir": "out/riven-lands"}';
+
+/** One temporary repository tree whose forge is the stub, so the checker reads a chosen stdout. */
+function makeStubTree(): string {
+  const root = mkdtempSync(resolve(tmpdir(), 'riven-adversarial-stub-'));
+  mkdirSync(resolve(root, 'scripts'));
+  mkdirSync(resolve(root, 'packs', PACK), { recursive: true });
+  cpSync(resolve(ROOT, 'src'), resolve(root, 'src'), { recursive: true });
+  for (const file of ['package.json', 'tsconfig.json']) copyFileSync(resolve(ROOT, file), resolve(root, file));
+  copyFileSync(resolve(ROOT, 'scripts', 'preset-colour-check.mjs'), resolve(root, 'scripts', 'preset-colour-check.mjs'));
+  copyFileSync(resolve(ROOT, 'packs', PACK, 'pack.json'), resolve(root, 'packs', PACK, 'pack.json'));
+  symlinkSync(resolve(ROOT, 'node_modules'), resolve(root, 'node_modules'), 'dir');
+  writeFileSync(resolve(root, 'forge'), STUB_FORGE, { mode: 0o755 });
+  stubTrees.push(root);
+  return root;
+}
 
 /**
  * One asset folder: the GLB slot table, the tint mask, the base colour atlas, and the preset
@@ -226,8 +258,8 @@ async function setOut(
   choice: Readonly<Record<string, string>>,
   texels: readonly Texel[],
   layout: { chibi?: boolean; riven?: boolean },
+  root: string = getTree(),
 ): Promise<string> {
-  const root = getTree();
   rmSync(resolve(root, 'out'), { recursive: true, force: true });
   if (layout.chibi) await writeFixture(resolve(root, 'out'), slots, choice, texels);
   if (layout.riven) await writeFixture(resolve(root, 'out', PACK), slots, choice, texels);
@@ -483,6 +515,18 @@ describe('riven adversarial: the preset colour checker', () => {
     const result = runCheck(root, [ASSET]);
     expect(result.status, report(result)).toBe(1);
     expect(result.stdout).toContain(`DRIFT: ${ASSET}/moss/`);
+    // The shared texel is in the count, out of the anchors, in the mean, and in the residual.
+    const cloth = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    const trim = slotRows(result.stdout).find((r) => r.slot === 'trim');
+    expect(cloth, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(trim, `the printed trim row:\n${result.stdout}`).toBeDefined();
+    expect(cloth!.texels, 'the shared texel is in the count of the cloth slot').toBe(64);
+    expect(cloth!.anchors, 'the shared texel is not an anchor of the cloth slot').toBe(63);
+    expect(cloth!.meanError, 'the mean of the cloth slot holds the shared texel').toBeCloseTo(9 / 64, 9);
+    expect(cloth!.residual, 'the formula residual holds the shared texel').toBeGreaterThan(0);
+    expect(trim!.texels, 'the shared texel is in the count of the trim slot').toBe(1);
+    expect(trim!.anchors, 'the shared texel is not an anchor of the trim slot').toBe(0);
+    expect(trim!.meanError, 'the mean error of the trim slot').toBe(14);
   });
 
   it('[checker] ADV-P9 a missing input exits 2 with the checker text', CHECKER_OPTS, async () => {
@@ -494,5 +538,197 @@ describe('riven adversarial: the preset colour checker', () => {
     expect(result.status, report(result)).toBe(2);
     expect(result.stderr).toContain('preset-colour-check:');
     expect(result.stderr).toContain('tint-mask.png');
+  });
+
+  it('[checker] ADV-P10 a texel at the 0.98 mask threshold is checked', CHECKER_OPTS, async () => {
+    // 250 of 255 is 0.9804, so the texel is inside the mask threshold of the checker.
+    const moss = hexBytes(MOSS);
+    const texels = uniformTexels([250, 0, 0, 0], hexBytes(SKY), [moss[0] + 20, moss[1], moss[2]]);
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(1);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.texels, 'the texel at the threshold is counted').toBe(64);
+    expect(row!.anchorError, 'the anchor error of the texel at the threshold').toBe(20);
+  });
+
+  it('[checker] ADV-P11 a texel below the 0.98 mask threshold is not checked', CHECKER_OPTS, async () => {
+    // 249 of 255 is 0.9765, so the texel is a soft edge and no slot owns it.
+    const moss = hexBytes(MOSS);
+    const texels = uniformTexels([249, 0, 0, 0], hexBytes(SKY), [moss[0] + 20, moss[1], moss[2]]);
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.note, 'the soft edge gives no fully masked texel').toContain('no fully masked texel');
+  });
+
+  it('[checker] ADV-P12 a drift of exactly 8/255 is not a drift', CHECKER_OPTS, async () => {
+    // The checker reports a drift above 8/255, so 8/255 still lands on the option.
+    const moss = hexBytes(MOSS);
+    const texels = uniformTexels([255, 0, 0, 0], hexBytes(SKY), [moss[0] + 8, moss[1], moss[2]]);
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.anchorError, 'the anchor error of the slot').toBe(8);
+    expect(row!.verdict, 'the verdict of the slot').toBe('ok');
+  });
+
+  it('[checker] ADV-P13 16 anchor texels make the anchor error decide', CHECKER_OPTS, async () => {
+    // 16 anchors with a drift of 20 and 80 texels without a drift. The anchor error decides, so
+    // the slot drifts. The mean error stays under the limit.
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const texels: Texel[] = [];
+    for (let i = 0; i < 16; i++) texels.push({ mask: [255, 0, 0, 0], base: sky, preset: [moss[0] + 20, moss[1], moss[2]] });
+    for (let i = 0; i < 80; i++)
+      texels.push({ mask: [255, 0, 0, 0], base: [sky[0] + 30, sky[1], sky[2]], preset: moss });
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(1);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.anchors, 'the anchor count of the slot').toBe(16);
+    expect(row!.meanError, 'the mean error of the slot stays under the limit').toBeLessThan(8);
+  });
+
+  it('[checker] ADV-P14 15 anchor texels make the mean decide', CHECKER_OPTS, async () => {
+    // 15 anchors with a drift of 20 and 81 texels without a drift. The mean decides, so the slot
+    // does not drift.
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const texels: Texel[] = [];
+    for (let i = 0; i < 15; i++) texels.push({ mask: [255, 0, 0, 0], base: sky, preset: [moss[0] + 20, moss[1], moss[2]] });
+    for (let i = 0; i < 81; i++)
+      texels.push({ mask: [255, 0, 0, 0], base: [sky[0] + 30, sky[1], sky[2]], preset: moss });
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.anchors, 'the anchor count of the slot').toBe(15);
+    expect(row!.meanError, 'the mean error of the slot stays under the limit').toBeLessThan(8);
+  });
+
+  it('[checker] ADV-P15 a texel that another slot masks at 5/255 is not an anchor', CHECKER_OPTS, async () => {
+    // The other slot blends into this texel, so the texel is not an anchor of the cloth slot. It
+    // still counts in the count of the slot.
+    const moss = hexBytes(MOSS);
+    const texels = uniformTexels([255, 5, 0, 0], hexBytes(SKY), moss);
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.texels, 'the texel is in the count of the slot').toBe(64);
+    expect(row!.anchors, 'the texel is not an anchor of the slot').toBe(0);
+  });
+
+  it('[checker] ADV-P16 a base 7/255 off the default is not an anchor', CHECKER_OPTS, async () => {
+    // The anchor rule holds the default texel within 6/255 of the slot default, so 7/255 is out.
+    const sky = hexBytes(SKY);
+    const moss = hexBytes(MOSS);
+    const base: [number, number, number] = [sky[0] + 7, sky[1], sky[2]];
+    const texels = uniformTexels([255, 0, 0, 0], base, moss);
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    const row = slotRows(result.stdout).find((r) => r.slot === 'cloth');
+    expect(row, `the printed cloth row:\n${result.stdout}`).toBeDefined();
+    expect(row!.texels, 'the texel is in the count of the slot').toBe(64);
+    expect(row!.anchors, 'the texel is not an anchor of the slot').toBe(0);
+  });
+
+  it('[checker] ADV-P17 a plain line before the pack JSON does not stop the checker', CHECKER_OPTS, async () => {
+    const texels = uniformTexels([255, 0, 0, 0], hexBytes(SKY), hexBytes(MOSS));
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { riven: true }, makeStubTree());
+    const result = runCheck(root, [ASSET], { STUB_PREFIX: 'forge: starting', STUB_JSON: PACK_JSON });
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stdout).toContain('result ok: every checked preset slot lands on its option');
+  });
+
+  it('[checker] ADV-P18 a pack JSON with a nested object does not stop the checker', CHECKER_OPTS, async () => {
+    const texels = uniformTexels([255, 0, 0, 0], hexBytes(SKY), hexBytes(MOSS));
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { riven: true }, makeStubTree());
+    const nested = '{"id": "riven-lands", "outDir": "out/riven-lands", "nested": {"a": 1}}';
+    const result = runCheck(root, [ASSET], { STUB_PREFIX: 'forge: starting', STUB_JSON: nested });
+    expect(result.status, report(result)).toBe(0);
+    expect(result.stdout).toContain('result ok: every checked preset slot lands on its option');
+  });
+
+  it('[checker] ADV-P19 the pack-paths child runs without FORGE_DEBUG', CHECKER_OPTS, async () => {
+    // The CLI prints a timing line on stdout with FORGE_DEBUG, so the child of the checker runs
+    // without it and the JSON stays clean.
+    const texels = uniformTexels([255, 0, 0, 0], hexBytes(SKY), hexBytes(MOSS));
+    const root = await setOut(ONE_SLOT, { cloth: 'moss' }, texels, { riven: true }, makeStubTree());
+    const marker = resolve(root, 'forge-debug.txt');
+    const result = runCheck(root, [ASSET], { FORGE_DEBUG: '1', STUB_DEBUG_FILE: marker, STUB_JSON: PACK_JSON });
+    expect(result.status, report(result)).toBe(0);
+    expect(existsSync(marker), 'the child of the checker must not see FORGE_DEBUG').toBe(false);
+  });
+
+  it.fails('[probe] ADV-P20 a correct asset whose slots overlap is not reported as drift', CHECKER_OPTS, async () => {
+    // Two slots mask every texel. The recolour formula of src/variants.ts mixes both ratios, so
+    // the stored texel is the blend and the formula residual is 0. The checker must not call that
+    // drift: the blend is the correct colour of a texel that two slots own.
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const rose = rgb(ROSE);
+    const slots: FixtureSlot[] = [
+      { name: 'cloth', channel: 'R', default: 'sky', options: { sky: SKY, moss: MOSS } },
+      { name: 'trim', channel: 'G', default: 'sky', options: { sky: SKY, rose: ROSE } },
+    ];
+    const factors = [0, 1, 2].map(
+      (c) => 1 + (moss[c]! / Math.max(sky[c]!, 1e-4) - 1) + (rose[c]! / Math.max(sky[c]!, 1e-4) - 1),
+    );
+    const base = linearToBytes(sky);
+    const blend = factors.map((f, c) => toByte(toLinear(base[c]!) * Math.max(0, f))) as [number, number, number];
+    const texels = uniformTexels([255, 255, 0, 0], base, blend);
+    const root = await setOut(slots, { cloth: 'moss', trim: 'rose' }, texels, { chibi: true });
+    const result = runCheck(root, [ASSET]);
+    expect(result.status, report(result)).toBe(0);
+    for (const row of slotRows(result.stdout)) expect(row.residual, `the formula residual of the ${row.slot} slot`).toBe(0);
+  });
+});
+
+
+describe('riven adversarial: the recolour formula', () => {
+  it('[formula] ADV-P21 the recolour adds the slots of a shared texel and keeps the mask coverage', async () => {
+    // docs/color-variants.md:40: "Add the slots' contributions; do not multiply them, so a soft
+    // edge between two slots gets the blend of the two recolors."
+    const sky = rgb(SKY);
+    const moss = rgb(MOSS);
+    const rose = rgb(ROSE);
+    const slots: Slot[] = [
+      { name: 'cloth', channel: 0, default: 'sky', options: { sky, moss } },
+      { name: 'trim', channel: 1, default: 'sky', options: { sky, rose } },
+    ];
+    const base = hexBytes(SKY);
+    // Texel 0 is fully in cloth and half in trim, texel 1 is fully in cloth only.
+    const mask = new Uint8Array([255, 128, 0, 0, 255, 0, 0, 0]);
+    const out = recolor(new Uint8Array([...base, ...base]), mask, slots, { cloth: 'moss', trim: 'rose' });
+    const expected = (c: number, mCloth: number, mTrim: number) =>
+      toByte(toLinear(base[c]!) * Math.max(0, 1 + (moss[c]! / sky[c]! - 1) * mCloth + (rose[c]! / sky[c]! - 1) * mTrim));
+    for (let c = 0; c < 3; c++) {
+      expect(out[c], `the shared texel, channel ${c}`).toBe(expected(c, 1, 128 / 255));
+      expect(out[3 + c], `the cloth only texel, channel ${c}`).toBe(expected(c, 1, 0));
+    }
+  });
+
+  it('[formula] ADV-P22 the slot table gives the slots the mask channels in order', async () => {
+    // docs/color-variants.md:5: "At most 4 color slots (one channel of the tint mask: R, G, B, A
+    // in order)."
+    const slots = slotTable({
+      cloth: { sky: SKY, moss: MOSS },
+      trim: { sky: SKY, rose: ROSE },
+    });
+    expect(slots.map((s) => s.name)).toEqual(['cloth', 'trim']);
+    expect(slots.map((s) => s.channel)).toEqual([0, 1]);
+    expect(slots[0]!.default).toBe('sky');
+    expect(slots[1]!.default).toBe('sky');
   });
 });
