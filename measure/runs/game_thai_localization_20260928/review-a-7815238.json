@@ -1,15 +1,15 @@
 {
-  "role": "measure-review-a-correctness",
-  "run_id": 12370,
-  "round": 5,
-  "track_id": "game_thai_localization_20260928",
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "game_thai_localization_20260928",
   "phase": "Phase 4: Verification",
+  "run_id": 12370,
+  "route": "claude-agent/opus#high",
   "phase_base_sha": "a226f0f3817184167b5595a51b9be54a8bd89950",
   "role_base_sha": "781523869f13b6ad8448b72331340d0465e69ce8",
   "audited_head_sha": "781523869f13b6ad8448b72331340d0465e69ce8",
-  "head_at_end": "781523869f13b6ad8448b72331340d0465e69ce8",
+  "contract_applicability": "applicable",
   "status": "pass",
-  "verdict": "pass",
   "summary": "Round 5 narrow re-check at 78152386. F11 and F12 are fixed by commit 8ab941e4. No statement in plan.md, the green-p4 records, or the Phase 4 gate record says that a browser file or a BR row passed or failed inside the full suite. No src, packs, demo, or tests commit follows a31d425f or c4911a9c.",
   "blocking_findings": [],
   "nonblocking_findings": [],
@@ -17,23 +17,58 @@
     "git rev-parse HEAD => 781523869f13b6ad8448b72331340d0465e69ce8 at start and at end. HEAD did not move during the audit.",
     "Commits seen in a31d425f..HEAD: cdf6b662, 3dcc2d13, 9c7b0121, 49a2b58f, 5e6d4ad5, 6ad5a05b, c4911a9c, 8ab941e4, 78152386. All are docs(measure) commits.",
     "git diff --stat a31d425f..HEAD -- src packs demo => empty. git log c4911a9c..HEAD -- tests src packs demo => 0 commits. The adversarial run 12352 left untracked files adversarial-c4911a9.json and .log under measure/runs and added no tests/ commit.",
-    "F11 withdrawn as fixed: plan.md:748 now says 'Round 3 late findings (Review A F9; Review C R3-1, R3-2, R3-3) are recorded as TD-88 to TD-92 inside the TD-12 row of `measure/tech-debt.md` (commit c4911a9c).' measure/tech-debt.md:12 (row TD-12) holds TD-88 to TD-92. grep 'not yet rows' in plan.md => no hit.",
-    "F12 withdrawn as fixed: green-p4-d78c115f.json:24 now says 'the full suite does not run browser files (vitest.config.ts excludes **/*.browser.test.ts)'; green-p4-d78c115f.log:70 now says 'the full suite does not run browser files'. Commit 8ab941e4 word diff removes 'file passes inside the full suite'.",
+    "F11 withdrawn: plan.md:748 now says 'Round 3 late findings (Review A F9; Review C R3-1, R3-2, R3-3) are recorded as TD-88 to TD-92 inside the TD-12 row of `measure/tech-debt.md` (commit c4911a9c).' measure/tech-debt.md:12 (row TD-12) holds TD-88 to TD-92. grep 'not yet rows' in plan.md => no hit.",
+    "F12 withdrawn: green-p4-d78c115f.json:24 now says 'the full suite does not run browser files (vitest.config.ts excludes **/*.browser.test.ts)'; green-p4-d78c115f.log:70 now says 'the full suite does not run browser files'. Commit 8ab941e4 word diff removes 'file passes inside the full suite'.",
     "vitest.config.ts:6 exclude contains '**/*.browser.test.ts', so each 'does not run' statement is true.",
     "grep -i 'inside the full suite|in the full suite|in aggregate|environment fault|not yet rows' on plan.md and measure/runs/game_thai_localization_20260928/green-p4-* => no hit except plan.md:748 (the fixed TD-88 line).",
     "grep -i 'full suite|aggregate|browser|BR-' on the same files: every browser hit states the true standalone fact. plan.md:638, 643, 656, 717 and green-p4-fix1-39f7740.json:27,30 and .log:39,44 say the suite excludes browser files. plan.md:627 says BR-LB2 was not re-run after the split (a true historical fact, not a pass claim).",
     "plan.md:707 and green-p4-fix1-39f7740.json:21, .log:11,41 are the XAUTHORITY environment note. They state a measured WebGL2 fact and do not blame the a31d425f BR-LB3 failure on the environment (plan.md:717 says the four exit 1 runs had XAUTHORITY set and the cause is not known).",
     "The standalone pass claims are true: 75734622 and fb0f8470 are the Red test commits, 003184e8 is the Red evidence commit, and plan.md:669-675, 696, 712 and 717 record BR-LB2 8 of 8 standalone.",
     "plan.md:738 'No new row is needed in measure/tech-debt.md' agrees with plan.md:748: TD-88 to TD-92 sit inside the existing TD-12 row, not a new row.",
-    "Browser tests were not re-run, as the brief instructs."
+    "Browser tests were not re-run, as the brief instructs.",
+    "Anti-pattern checks: A5 - no false claim found in the re-check scope. A3 - counts in the changed lines use labeled forms ('8 of 8', 'Tests 3 failed | 5 passed (8)'). A4 - not applicable: no check, test or registry changed since round 4."
   ],
-  "anti_pattern_checks": "A5: no false claim found in the re-check scope. A3: counts in the changed lines use labeled forms ('8 of 8', 'Tests 3 failed | 5 passed (8)'). A4: not applicable, no check, test or registry changed since round 4.",
-  "retry_recommendation": "none",
-  "route": "claude-agent/opus#high",
+  "commands": [
+    "git rev-parse HEAD => 781523869f13b6ad8448b72331340d0465e69ce8",
+    "git log --oneline a31d425f..HEAD => cdf6b662 3dcc2d13 9c7b0121 49a2b58f 5e6d4ad5 6ad5a05b c4911a9c 8ab941e4 78152386 (docs only)",
+    "git diff --stat a31d425f..HEAD -- src packs demo => empty",
+    "git log --oneline c4911a9c..HEAD -- tests src packs demo => 0 commits",
+    "git show 8ab941e4 --word-diff=plain => plan.md:748, green-p4-d78c115f.json:24 and green-p4-d78c115f.log:70 corrected",
+    "grep -i 'inside the full suite|in the full suite|in aggregate|environment fault|not yet rows' plan.md and green-p4-* => plan.md:748 only (fixed text)",
+    "grep -i 'full suite|aggregate|browser|BR-' plan.md and green-p4-* => all browser hits state the standalone fact",
+    "grep browser vitest.config.ts => line 6 excludes '**/*.browser.test.ts'",
+    "grep -n TD-88..TD-92 measure/tech-debt.md => line 12 (row TD-12)"
+  ],
+  "changed_files": [
+    "measure/runs/game_thai_localization_20260928/review-a-7815238.json",
+    "measure/runs/game_thai_localization_20260928/review-a-7815238.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
   "ratings": [
-    {"axis": "correctness", "score": 5, "evidence": "plan.md:748 and green-p4-d78c115f.json:24 / .log:70 now match vitest.config.ts:6 and measure/tech-debt.md:12."},
-    {"axis": "test_meaning", "score": 3, "evidence": "Docs-only round; no test changed (git log c4911a9c..HEAD -- tests => 0 commits), so the axis carries over from round 3."},
-    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat 8ab941e4 changes exactly plan.md and the two green-p4-d78c115f records; 78152386 adds run records only."},
-    {"axis": "evidence_quality", "score": 5, "evidence": "Each fixed line names a commit or a file (c4911a9c, vitest.config.ts excludes **/*.browser.test.ts, Red commits 75734622, fb0f8470, 003184e8)."}
-  ]
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "plan.md:748 and green-p4-d78c115f.json:24 / .log:70 now match vitest.config.ts:6 and measure/tech-debt.md:12."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Docs-only round; no test changed (git log c4911a9c..HEAD -- tests => 0 commits), so the axis carries over from round 3."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 8ab941e4 changes exactly plan.md and the two green-p4-d78c115f records; 78152386 adds run records only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each fixed line names a commit or a file (c4911a9c, vitest.config.ts excludes **/*.browser.test.ts, Red commits 75734622, fb0f8470, 003184e8)."
+    }
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
 }
