@@ -30,13 +30,13 @@
  *
  * Exit codes: 0 when no slot drifts, 1 when a slot drifts, 2 when an input is missing.
  *
- * Drift is above 8/255 for a slot when the anchor error is above 8/255. When the slot has fewer
- * than 16 anchor texels (the surface is shaded away from its default over the whole slot), the
- * mean preset colour against the option decides instead, with the same 8/255 limit. That option
- * mean is the truth only for a texel one slot owns, so the deciding mean runs over the single-slot
- * texels. A shared texel has no single option: the documented blend of every slot that masks it
- * (docs/color-variants.md, the sum of the slot contributions) decides it through the formula
- * residual, with the same 8/255 limit.
+ * Drift is above 8/255 for a slot when the anchor error is above 8/255. Fewer than 16 anchors
+ * mean that the surface is shaded away from its default over the whole slot. The documented
+ * formula decides that case. A stored texel passes when it is within 8/255 of the blend of every
+ * slot that masks it (docs/color-variants.md, base times option over default). The slot drifts
+ * when the formula residual goes above 8/255. The formula needs the base colour of the slot's
+ * texels. When the checker has no base colour for them, the mean preset colour against the option
+ * decides instead. That mean runs over the texels one slot owns alone, with the same 8/255 limit.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -139,6 +139,9 @@ async function checkAsset(asset, outRoot) {
       let anchorError = 0;
       let residual = 0;
       let sharedResidual = 0;
+      // Set when the documented formula ran for an eligible texel of this slot. A slot whose texels
+      // carry no base colour cannot run it, and the mean below decides that slot instead.
+      let formulaKnown = false;
       for (let i = 0; i < n; i++) {
         if (mask[i * 4 + slot.channel] < Math.round(MASK_IN * 255)) continue;
         count++;
@@ -164,6 +167,7 @@ async function checkAsset(asset, outRoot) {
           residual = Math.max(residual, err);
           texelError = Math.max(texelError, err);
         }
+        formulaKnown = true;
         // A texel that another slot also masks has no single option: its correct colour is the
         // documented blend of every slot that masks it (docs/color-variants.md), so the formula
         // residual decides it, not the mean against one option.
@@ -187,15 +191,26 @@ async function checkAsset(asset, outRoot) {
       const meanDefault = sumDefault.map((v) => v / count);
       const meanPreset = sumPreset.map((v) => v / count);
       const meanError = Math.max(...[0, 1, 2].map((c) => Math.abs(meanPreset[c] - optBytes[c])));
-      // The deciding mean runs over the texels this slot owns alone, because a shared texel blends
-      // the options of every slot that masks it. Its distance from that blend decides it instead.
+      // The mean runs over the texels this slot owns alone, because a shared texel blends the
+      // options of every slot that masks it. It is the fallback when the formula cannot run.
       const singleError =
         singleCount === 0 ? 0 : Math.max(...[0, 1, 2].map((c) => Math.abs(sumSingle[c] / singleCount - optBytes[c])));
-      const decided = anchors >= 16 ? anchorError : Math.min(singleError, residual);
+      // A slot with fewer than 16 anchors decides on the documented formula. A stored colour within
+      // 8/255 of the recolour blend passes; one outside it drifts. The formula needs the base colour
+      // of the slot's texels. When the checker has no base colour for them, the mean of the texels
+      // this slot owns alone decides, as before the formula rule.
+      let decided;
       let basis;
-      if (anchors >= 16) basis = `anchor error ${anchorError}`;
-      else if (singleCount > 0) basis = `no anchors (${anchors}); mean error ${singleError}`;
-      else basis = `no anchors (${anchors}); formula residual ${sharedResidual}`;
+      if (anchors >= 16) {
+        decided = anchorError;
+        basis = `anchor error ${anchorError}`;
+      } else if (formulaKnown) {
+        decided = residual;
+        basis = `no anchors (${anchors}); formula residual ${residual}`;
+      } else {
+        decided = singleError;
+        basis = `no anchors (${anchors}); mean error ${singleError}`;
+      }
       if (sharedResidual > LIMIT && decided <= LIMIT) basis += `; shared formula residual ${sharedResidual}`;
       const bad = decided > LIMIT || sharedResidual > LIMIT;
       if (bad) failures.push(`${asset}/${preset}/${slot.name}`);
