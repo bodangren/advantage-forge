@@ -720,6 +720,8 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
     - `./measure/generate.sh` and `./measure/doctor.sh` exit 0 before this docs commit.
     - The vision gate round 2 is not run here. The orchestrator captures it on the new head with `THAI_P4_ROUND=r2` (V4).
 
+- [ ] Task: Accept Phase 4, then accept the track and close it out. Pending: the phase acceptance role waits for an eligible route (no pick on 2026-12-19).
+
 #### Phase 4 gate record (2026-12-19)
 
 - Review A round 1: pass (run 12140, commit 44051795). Finding F1 is Major and was fixed. Findings F2, F3, and F5 were fixed. Findings F4 and F6 were recorded as evidence only.
