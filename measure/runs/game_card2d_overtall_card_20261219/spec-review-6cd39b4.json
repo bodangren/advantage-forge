@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "game_card2d_overtall_card_20261219",
+  "phase": "track setup",
+  "round": 4,
+  "run_id": 12687,
+  "baseline_sha": "6cd39b45e476456de06e8236d69aba2817c6af05",
+  "audited_head_sha": "6cd39b45e476456de06e8236d69aba2817c6af05",
+  "status": "fail",
+  "summary": "Round 4 resolves F19 to F26. Red and Green have one fix policy and a usable regression case. The plan puts a required acceptance criterion and a gated task after the gates that require them.",
+  "paraphrase": {
+    "proposes": "The track makes Card2D lay out the feedback again after a tray redraw and moves an overflowing card up to keep its actions inside the canvas. Browser rows check real taps and preserve the geometry of a fitting card. Green removes the Thai look-back seed pin. The track resolves TD-87 and leaves TD-93 open.",
+    "current_system": "Card2D stacks content at this.y and uses that height to place the card. After Check, Clear can reset the cursor to the tray and move the card without moving the feedback inside it. This places the actions below the phone canvas. A separate desktop case can overflow the paper at the top-8 clamp without putting the action row outside the canvas."
+  },
+  "blocking_findings": [
+    "F27 [Blocker] plan.md Phase acceptance and Closeout; spec.md criterion 5: Phase acceptance requires criteria 1 to 5 at fixed HEAD, but Closeout alone makes the criterion 5 debt commit. Closeout must follow Final Acceptance, and the Phase and Final Acceptance gates count the open Closeout task. Rationale: The current order cannot pass both gates without marking the archive task complete before it happens. Assign the debt commit before Phase acceptance and keep post-acceptance archival work outside gated tasks."
+  ],
+  "nonblocking_findings": [
+    "F28 [Major] plan.md Red Row c and Done-when: Row c requires a height greater than the canvas, but Done-when requires an off-canvas action point. The old clamp can leave the action point in bounds when the paper extends below the canvas. Rationale: For content height H+1 and a 42 px chip, the baseline bottom is H+9 and the action centre is H-26. Use paper overflow as the required baseline failure, or select a fixture that also puts the action outside.",
+    "F29 [Major] plan.md Red harness item 6, Row a, and Adversarial testing; spec.md Fix policy part 1: The named redraw checks do not assert the feedback gap or count the action targets. Rationale: Finding and tapping one target of each ID can pass while the redraw leaves a duplicate or places the feedback at the wrong gap. Check the gap and exact target counts after Clear and after the next token tap.",
+    "F30 [Major] plan.md Red Row b; spec.md criterion 1: Row b uses loss of the action targets as proof that Continue ends the live card. Card2D.buttons() removes both targets before the game runs card.hide(). Rationale: The test can pass when the button handler runs but the feedback stays open. Also wait for the game to leave awaiting === 'feedback', or check that the old card closes."
+  ],
+  "evidence": [
+    "HEAD matched 6cd39b45e476456de06e8236d69aba2817c6af05. The amendment changed only the track spec, plan, and records of round 3.",
+    "F19 withdrawn: spec.md:149-165 and plan.md:66-99 separate the injected promises from live game behavior. Card2D.feedback() and buttons() resolve the action ID; buttons() removes the action row. Monster Encounters opens the reader and hides the card in game.ts:146-156.",
+    "F20 withdrawn: plan.md:115-146 specifies the story, level, query, Continue step, labeled bound, and two file allocations. The demo index lists A0. The quest starts with four word hits and then uses sentences. All 11 balloon story sentences name a paragraph and differ from their reverse. Thus the first eligible wrong answer offers Look on a sentence for every seed, if the gameplay runs.",
+    "F21 withdrawn: spec.md:44-49 and :60-68 distinguish the measured 768x480 case from DEVICES.L. The area formula and fit() give top 8 and bottom 487 for height 479, then top 1 and bottom 480 under the new policy. This audit checks the arithmetic, not the measured height.",
+    "F22 withdrawn: spec.md:91-98 and plan.md:75-85 name the exact token order and both markup sources. The s-1 pack entry has eight matching words. Confirmed strings.en.ts:36, core/quest.ts:270, and view2d/game.ts:149.",
+    "F23 withdrawn: plan.md:62-74 identifies the captured instance and the hook snapshot. Monster Encounters game.ts:111-129 and :280-284 confirm that injection leaves the game waiting on its original answer.",
+    "F24 withdrawn: spec.md:180-187 and plan.md:290-303 specify one removal and one archive addition. The registry has 50 lines. TD-87 is item text in open TD-81 at line 48. TD-93 stays open in TD-12 at line 12. F27 concerns the order of the edit, not its content.",
+    "F25 withdrawn: spec.md:100-106 and plan.md:45-55, :250-268 designate the file that defines PHONE_780 and the two later consumers. Rig.open accepts only P and L. The rig exposes the browser and base URL.",
+    "F26 withdrawn: plan.md:276-285 includes the adversarial browser file and all other required browser files at Phase acceptance.",
+    "Card2D source: arrange() resets this.y and redraws the tray at card2d.ts:574-659. fit() uses that height at :794-808. Feedback and action objects do not join the tray parts. The new rules address both the stale layout and actual overflow without changing the API.",
+    "Devices: thai-shots.ts:290-296 confirms DEVICES.P 390x844 and DEVICES.L 1280x720. Projection.ts:57-59 gives game sizes 480x960 and 853x480. The 390x780 local viewport gives 480x960. The live rows read the canvas rectangle and game size.",
+    "Helpers: thai-shots.ts:1522-1583 keeps all four tap helpers private and exports TapReading. It exports tapLookUntilReader at :1590, startGame at :1657, wrongUntilLookBack at :1699, openLookBack at :1821, and closeLookBack at :1892. The 2D answer helper never taps Clear after Check.",
+    "Callers: monster-encounters:88, castle-defense:81, archers-revenge:79, and rpg-battle:100 use the default canvas path. Magic-defense:282 sets nativeAnswers. The index re-exports Card2D at line 36.",
+    "Red: Row a has a specific baseline failure after Clear. Plan.md:164-175 pins the passing canvas-only control. Plan.md:32-43 and :140-146 split the seeds across two files with a 300 s limit and require measured durations. No browser timings were measured in this audit.",
+    "Green: plan.md:179-217 specifies the source file, fixes, and test commands. Verified the only three consumers of PINNED_2D_LOOKBACK_SEED. ADV-P4-B1 still tests DevOpts.seed via a local probe value; the two live look-back files drop the seed option.",
+    "F27 check: the installed phase_counts function reports nine tasks in Phase 1 and counts the open Closeout task. The gate checks phase_counts for Phase acceptance and track_incomplete for Final Acceptance. The role order requires passing Final Acceptance before Closeout.",
+    "Spec-review role gate exited 1: FAIL: audit status must be pass, got 'fail'; the checker printed F27. The checker reported no schema, log, or path error.",
+    "No browser, heavy job, build, or application test ran. The reported browser coordinates and durations come from the card and its historical logs. Only the two report artifacts changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git show --stat --oneline HEAD",
+    "git diff --name-only 22329db..HEAD",
+    "git status --short",
+    "nl -ba and sed on the spec, plan, Card2D source, game view, quest, test helpers, and archive plan",
+    "rg on Card2D callers, seed pin references, debt items, and gate counting rules",
+    "python3 -: checked the story fixtures and calculated viewport and overflow geometry from the source formulas",
+    "python3 -B -: read the installed phase_counts function and checked the Closeout task",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role measure-spec-review --track game_card2d_overtall_card_20261219 --repo /home/daniebo/.cache/opencode-scratch/card2d-spec-r4 --baseline 6cd39b45 --result-file measure/runs/game_card2d_overtall_card_20261219/spec-review-6cd39b4.json --log-file measure/runs/game_card2d_overtall_card_20261219/spec-review-6cd39b4.log"
+  ],
+  "changed_files": ["measure/runs/game_card2d_overtall_card_20261219/spec-review-6cd39b4.json", "measure/runs/game_card2d_overtall_card_20261219/spec-review-6cd39b4.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

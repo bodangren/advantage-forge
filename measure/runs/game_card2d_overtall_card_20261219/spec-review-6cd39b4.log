@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 12687
+role: spec-review
+status: fail
+track: game_card2d_overtall_card_20261219
+phase: track setup
+commits: none
+tests_run: HEAD matched; static checks complete; role-gate exit 1: FAIL: audit status must be pass, got 'fail'; F27. No browser or heavy jobs.
+files: spec-review-6cd39b4.json, spec-review-6cd39b4.log
+plan_updates: none
+known_failures: F27 blocks the acceptance sequence. F28 to F30 concern test assertions.
+handoff: F19 to F26 are resolved. Put the TD-87 edit before acceptance and separate archival work from gated tasks. Facts changed: none.
+END_MEASURE_AGENT_RESULT

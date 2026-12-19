@@ -97,6 +97,17 @@ inside the canvas. No scroll, no clip, no shrink.
        calls `window.__card2dLive.buttons([look, go])` again (the look tap destroyed the action
        row), stores that promise, reads the new targets, taps `go`, and observes that promise
        resolve to `go`. Injected rows assert no reader open and no card end.
+     7. Redraw checks (Row a, the desktop row, and the Adversarial redraw row). After the Clear tap,
+        and again after the next token tap (the first `token` target of `card().targets`) while the
+        feedback is open, read the layout and assert:
+        - the gap: the action row top minus the bottom of the feedback box equals `GAP`, 8 game px
+          (`src/apk3d/view2d/card2d.ts:99`). The action row top is the `look` target centre y minus
+          21 game px (half the 42 px chip height, the minimum of `card2d.ts:766`). The feedback box
+          bottom is read from the feedback paper, the Phaser Graphics object that `feedback()` adds
+          (`card2d.ts:670`). The Red task finds that object on the live card and records how. The
+          first layout, before Clear, gives the same gap; Red records it;
+        - the counts: `card().targets` holds exactly one target of kind `action` with id `look` and
+          exactly one of kind `action` with id `go`.
   - Helpers of `thai-shots.ts`: `openLookBack`, `wrongUntilLookBack`, `tapLookUntilReader`,
     `closeLookBack`, `startGame`, `startRig`, `savedState`, and `DEVICES` are exported. `readTap`
     (`:1522`), `stableTap` (`:1559`), `tapPoint` (`:1572`), and `tapCard` (`:1578`) are private.
@@ -109,7 +120,8 @@ inside the canvas. No scroll, no clip, no shrink.
     null and returns the element that carries the button (the canvas for a canvas chip), the
     look tap resolves the stored feedback promise to `look`, then `buttons([look, go])` is
     called again and the go tap resolves the new promise to `go`. Row a does not assert the
-    reader open or the card end; those assertions stay in Row b. Before the fix the action row
+    reader open or the card end; those assertions stay in Row b. Row a also runs the redraw checks of
+    harness item 7, after the Clear tap and after the next token tap. Before the fix the action row
     sits at game y 1059 for the tallest card (1034 for a one-row tray), below the 960 px canvas,
     so row a fails.
   - Row b, live look-back flow with a fixed seed: story `mias-balloon-animals`, level `A0`
@@ -126,9 +138,9 @@ inside the canvas. No scroll, no clip, no shrink.
     are reachable again, taps Look with `tapLookUntilReader` and asserts `opened` true (the
     reader opens `.reader.on.over-game`; failure is reported with `lookTapFailure`), closes the
     reader with `closeLookBack` (waits for `.reader.on` to be null), then taps Continue with the
-    copied `tapCard` and waits for the action targets to leave `card().targets` (the go tap ends
+    copied `tapCard` and waits until `card().awaiting` is not `'feedback'` (bounded to 8000 ms; the go tap ends
     the card). At a feedback card without `clear`, it taps Continue with the copied `tapCard`,
-    waits for the action targets to leave `card().targets`, and starts the next look-back turn.
+    waits until `card().awaiting` is not `'feedback'` (bounded to 8000 ms), and starts the next look-back turn.
     Precondition: one of the first 4 look-back turns reaches a sentence-challenge feedback card
     (a card with a `clear` target). The precondition counts look-back turns (feedback cards
     with Look), not the challenges inside `wrongUntilLookBack`. The seed fixes the shuffled
@@ -136,7 +148,12 @@ inside the canvas. No scroll, no clip, no shrink.
     the row fails with a labeled message naming the seed and stating that 4 look-back turns
     reached no sentence-challenge feedback card. Row b alone carries the game-level assertions:
     the look tap opens `.reader.on.over-game`, `closeLookBack` closes it, and the Continue tap
-    ends the feedback card.
+    ends the feedback card. Row b proves the Continue end with the wait above, not with the action targets.
+    The game sets `awaiting` to null at `src/games/monster-encounters/view2d/game.ts:155`, after the
+    go tap resolves the feedback (line 149) and before `card.hide()` (line 156). A timeout fails the
+    row with the seed, the turn, and `Continue did not end the feedback card`. The action targets do
+    not prove the end, because `Card2D.buttons()` removes both targets before the game runs
+    `card.hide()`.
   - Row b files: `card2d-overtall.browser.test.ts` sweeps seeds 1 to 4 and
     `card2d-overtall-sweep.browser.test.ts` sweeps seeds 5 to 8. Each seed is its own `it` with a
     120000 ms timeout (the `testTimeout` of `vitest.browser.config.ts`). Each file must stay
@@ -150,14 +167,20 @@ inside the canvas. No scroll, no clip, no shrink.
     and fails on a later sentence card (`measure/archive/game_thai_localization_20260928/plan.md:669`).
     A seed that passes before the fix is allowed. Red records each seed result.
   - Row c, synthetic over-tall card (fix part 2): on `DEVICES.P` and on `DEVICES.L`, inject the
-    tallest feedback card with the explanation text repeated until the content height of the
-    live card (`this.y`, read in the page) exceeds the game height from `game.size()`. Assert the
+    tallest feedback card with the explanation text repeated until the height of the
+    live card (`this.y` at `fit()`, read in the page) equals H+1, where H is the game height from `game.size()`.
+    The height includes the trailing padding of 14 game px (`PAD`, `card2d.ts:98`). Assert the
     card bottom (box top plus height) is at most the game height, and both actions are
     reachable and tappable as in harness item 6 (reachability only, observed through the stored
     feedback promises, no reader open or card end). Before the fix the box pins at top 8, so the
-    bottom lies below the canvas and the row fails.
+    bottom lies below the canvas. For H = 960 (phone) and H = 480 (desktop) alike, the `fit()` formula
+    (`card2d.ts:799-802`) gives these baseline values: the box top pins at 8, the paper bottom is H+9
+    (outside the canvas), and the action centre is H-26 (inside: 8 + (H+1) - 14 - 21). So the paper
+    overflow is the required baseline failure, and the action point is inside at this height. After
+    the fix the top is -1, the bottom is H, and the action centre is H-35.
   - Desktop row, `DEVICES.L` (game 853x480, top anchor): the row a flow of the tallest card with
-    the Clear tap and the same reachability-only assertions as Row a (no reader open or card end).
+    the Clear tap and the same reachability-only assertions as Row a (no reader open or card end), and the redraw checks of
+    harness item 7.
     Red records the tallest card height at 853x480 and whether this row fails before the fix. A
     pass before the fix is allowed and recorded: the tallest card measured 479 px at game
     768x480 only.
@@ -170,7 +193,9 @@ inside the canvas. No scroll, no clip, no shrink.
     node default-card row at `tests/games/magic-defense/views-regress.test.ts:995` asserts on its
     fake DOM. This row proves that a fitting card keeps its geometry.
   - Done-when: row a, row c, and the control row are committed; row a and row c fail before the
-    fix and each failure names the action point that lies outside the canvas; the control row
+    fix and row a names the action point outside the canvas (game y 1059 for the tallest card), and row c names the
+    paper bottom H+9 outside the canvas (its action point is inside, so the paper overflow is the
+    required baseline failure); the control row
     passes before the fix; row b and the desktop row each have a recorded result per seed or
     device (Row b also records the sentence-card precondition result for each seed).
   - Record: the two test files, the commands, the exit codes, the duration of each file, and the
@@ -215,6 +240,16 @@ inside the canvas. No scroll, no clip, no shrink.
     baseline is 53 TypeScript errors in 15 files).
   - Record: the changed files, the commands, the exit codes, the test results, and the
     typecheck error count before and after.
+  - Debt commit (the last step of this task, after the code commit and the test runs). One commit
+    removes the TD-87 item text from the TD-81 row of `measure/tech-debt.md` and adds a Resolved row
+    TD-87 to `measure/tech-debt-archive.md`. The item text starts at `TD-87 (Medium, Open` and ends
+    with `funded first.`, before `D11 (Review C N1, Low)`. The other items of the row stay. The
+    archive row has: Date 2026-12-18; Track `game_card2d_overtall_card_20261219` as plain text; Item
+    the defect; Severity Medium; Status Resolved; and Evidence that names the Green code commit (the
+    sha of the commit that changed `src/apk3d/view2d/card2d.ts`), the track, and the corrected cause:
+    a stale layout after an `arrange()` tray redraw while the feedback is open, not the `fit()` top-8
+    clamp. TD-81 stays Open, TD-93 stays Open in the TD-12 row, and `wc -l measure/tech-debt.md`
+    prints 50. Record the commit sha and the three checks.
 
 - [ ] Task: Review A: correctness review of the Card2D fix
   - Audit the changed code, the callers, and the test meaning.
@@ -251,7 +286,7 @@ inside the canvas. No scroll, no clip, no shrink.
   - Add the risk-based rows to `tests/host/card2d-overtall-adversarial.browser.test.ts`, a new
     file, so that each browser file stays under the 300 s command timeout: the tallest card on
     all three devices, a one-row and a two-row tray, a card that fits (it must not move), a tray
-    redraw during the feedback (Clear, then one token), a content height of 0, and the
+    redraw during the feedback (Clear, then one token) with the redraw checks of harness item 7, a content height of 0, and the
     `nativeAnswers` card of magic-defense. The file copies the local `PHONE_780` constant and
     the `rig.browser.newContext(...)` recipe from
     `tests/host/card2d-overtall.browser.test.ts`; injected cards use the reachability-only
@@ -283,22 +318,21 @@ inside the canvas. No scroll, no clip, no shrink.
     `tests/host/thai-lookback-2d-scroll.browser.test.ts`, and
     `tests/host/thai-adversarial.browser.test.ts` with the browser command above, one run per
     file, with the live random seed in effect.
+  - Verify criterion 5 (the debt commit of the Green task). Run `wc -l measure/tech-debt.md` (it must print 50) and `grep -c 'TD-87 (Medium' measure/tech-debt.md` (it must print 0). Check that `measure/tech-debt-archive.md` holds one Resolved TD-87 row and that the TD-12 row still lists TD-93. Record each result.
   - Done-when: criteria 1 to 5 each have a pass or a fail with the command that produced it.
   - Record: the HEAD, the commands, the exit codes, and each result in
     `measure/runs/game_card2d_overtall_card_20261219/phase-acceptance-<sha>.json`.
 
-- [ ] Task: Closeout: resolve TD-87 and archive the track
-  - Record the pass of the three Thai browser files without the pin (the Green task removed it).
-  - In one commit, remove the TD-87 item text from the TD-81 row of `measure/tech-debt.md` and
-    add a Resolved row TD-87 to `measure/tech-debt-archive.md`. TD-87 is item text inside the
-    TD-81 row, not a row of its own. TD-81 stays Open with its other open items; the registry
-    holds 50 lines (the limit). The archive row's Evidence text names the commit, the track
-    `game_card2d_overtall_card_20261219`, and the corrected cause: a stale layout after an
-    `arrange()` tray redraw while the feedback is open, not the `fit()` top-8 clamp.
-  - Re-check TD-93 after the fix (the HUD strip covers the turn pill of a tall feedback card on
-    the desktop). It stays Open in the TD-12 row and out of scope for this track. Record the
-    result of the re-check.
+- [ ] Task (deferred:closeout): archive the track and re-check TD-93 after Final acceptance
+  - This task runs only after Final acceptance. The phase and final gates do not count this line,
+    because the word `deferred` marks it. The closeout role resolves it. The TD-87 debt edit is not
+    here: the Green task made it before Phase acceptance.
+  - Archive the track: move its folder to `measure/archive/game_card2d_overtall_card_20261219/`, as
+    the archived tracks do.
+  - Re-check TD-93 after the fix (the HUD strip covers the turn pill of a tall feedback card on the
+    desktop). It stays Open in the TD-12 row and out of scope for this track. Record the result of
+    the re-check.
   - Run `./measure/generate.sh` and `./measure/doctor.sh`.
-  - Done-when: TD-87 has its Resolved row in the archive and no item text in the TD-81 row,
-    TD-81 and TD-93 read Open, both scripts exit 0, and the track is archived.
-  - Record: the commit, both exit codes, and the archive path.
+  - Done-when: TD-93 reads Open in the TD-12 row, both scripts exit 0, and the track folder sits
+    under `measure/archive/`.
+  - Record: the TD-93 re-check result, both exit codes, and the archive path.

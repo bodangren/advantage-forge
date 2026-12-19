@@ -53,9 +53,13 @@ y 480, 460x470, bottom anchor):
 The fix has two parts and no other. The card does not scroll, clip, or shrink its text.
 
 1. A redraw while the feedback is open lays out the whole card again from the new `this.y`: the
-   feedback box, the feedback text, and the action row. After the redraw:
-   - the feedback sits directly under the redrawn tray content, with the gap of the first layout;
-   - exactly one look target and one continue target exist, and both lie inside the canvas;
+   feedback box, the feedback text, and the action row. The action row is laid out again, so no
+   target of the old row stays. After each redraw (a Clear tap, and then the next token tap, both
+   while the feedback is open):
+   - the feedback box bottom lies `GAP` (8 game px, `src/apk3d/view2d/card2d.ts:99`) above the
+     top of the action row, the same gap as the first layout;
+   - exactly one `look` target and exactly one `go` target of kind `action` exist, and both lie
+     inside the canvas;
    - a tap on each action resolves the same pending feedback result as before the redraw.
 2. `fit()` keeps the action row inside the canvas. When `top + h` (the card bottom) is greater
    than the canvas height, `fit()` moves the card up until its bottom is at the canvas height.
@@ -156,6 +160,8 @@ Test commands:
      button handler. A look tap resolves the stored feedback promise to `look`; the harness
      then calls `buttons([look, go])` again before the go tap, which resolves its promise to
      `go`. The injected rows assert no reader open and no card end.
+      Row a, the desktop row, and the Adversarial redraw row also run the redraw checks of Fix
+      policy part 1 (the gap and the exact target counts), as harness item 7 of the plan states.
    - Row a injects the tallest card on `DEVICES.P` and `PHONE_780`, so it does not depend on
      the seed. Row c injects the synthetic card on `DEVICES.P` and `DEVICES.L`. The desktop
      row injects the tallest card on `DEVICES.L`.
@@ -163,6 +169,9 @@ Test commands:
      8 on `DEVICES.P`, story `mias-balloon-animals`, level `A0`, query
      `?qc=1&renderer=phaser`. Row b alone asserts the game-level results: a look tap opens
      `.reader.on.over-game`, `closeLookBack` closes it, and a go tap ends the feedback card.
+      The go tap ends the card when `card().awaiting` leaves `'feedback'`. Row b waits up to 8000 ms
+      for that state. The action targets do not prove it, because `Card2D.buttons()` removes both
+      targets before the game runs `card.hide()`.
      Row b requires a sentence-challenge feedback card (a `clear` target) within 4 look-back
      turns. The plan states the loop, the precondition, and the labeled failure message.
 2. The same case passes on `DEVICES.L` (game 853x480). A synthetic card, whose feedback text is
@@ -177,11 +186,13 @@ Test commands:
    `tests/host/thai-lookback-2d-scroll.browser.test.ts`, and
    `tests/host/thai-adversarial.browser.test.ts` (ADV-P4-B1, line 94). The pin is removed in
    the Green task. `DevOpts.seed` and `seedInitScript` stay, because Row b needs them.
-5. One commit removes the TD-87 item text from the TD-81 row of `measure/tech-debt.md` and
-   adds a Resolved row TD-87 to `measure/tech-debt-archive.md`. The remove and the add are one
-   edit. TD-81 stays Open with its other open items; the registry holds 50 lines (the limit).
-   The archive row's Evidence text names the commit, the track
-   `game_card2d_overtall_card_20261219`, and the corrected cause: a stale layout after an
-   `arrange()` tray redraw while the feedback is open, not the `fit()` top-8 clamp. TD-93
-   (the desktop 2D HUD strip covers the turn pill of a tall feedback card, joined to TD-87) is
-   out of scope for this track and stays Open. Closeout re-checks that after the fix.
+5. The Green task makes one debt commit as its last step, after its code commit. The commit
+   removes the TD-87 item text from the TD-81 row of `measure/tech-debt.md` and adds a Resolved
+   row TD-87 to `measure/tech-debt-archive.md`. The remove and the add are one edit. TD-81 stays
+   Open with its other open items; the registry holds 50 lines (the limit). Phase acceptance
+   verifies this criterion at the fixed HEAD. The archive row's Evidence text names the Green
+   code commit, the track `game_card2d_overtall_card_20261219`, and the corrected cause: a stale
+   layout after an `arrange()` tray redraw while the feedback is open, not the `fit()` top-8
+   clamp. TD-93 (the desktop 2D HUD strip covers the turn pill of a tall feedback card, joined to
+   TD-87) is out of scope for this track and stays Open. Closeout re-checks TD-93 after Final
+   acceptance.
