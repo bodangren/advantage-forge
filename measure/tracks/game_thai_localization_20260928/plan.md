@@ -720,7 +720,7 @@ Forge writes no monorepo file and runs no mirror test for those gaps.
     - `./measure/generate.sh` and `./measure/doctor.sh` exit 0 before this docs commit.
     - The vision gate round 2 is not run here. The orchestrator captures it on the new head with `THAI_P4_ROUND=r2` (V4).
 
-- [ ] Task: Accept Phase 4, then accept the track and close it out. — deferred:acceptance (fresh Review A, Review C, adversarial testing and UX browser review on the head that contains a31d425f, then Phase 4 acceptance, final acceptance, closeout and safe-push)
+- [ ] Task: Accept the track and close it out. — deferred:acceptance (Phase 4 accepted: run 12411 pass at 033d8d91, record measure/runs/game_thai_localization_20260928/phase-acceptance-033d8d91.json; next: final acceptance, closeout, safe-push)
 
 #### Phase 4 gate record (2026-12-19)
 
@@ -746,10 +746,10 @@ Follow-ups stay with the Thai track. No new row is needed in `measure/tech-debt.
 - Phase acceptance run 12334 failed at 49a2b58f on two blockers: the Review A, Review C, and adversarial results were stale after a31d425f, and no UX browser review ran.
 - Review A round 3 (run 12343) and Review C round 3 (run 12344) audited 5e6d4ad5. Review C passed. Review A failed on the BR-LB3 cause text (F8), fixed in this docs commit.
 - Round 3 late findings (Review A F9; Review C R3-1, R3-2, R3-3) are recorded as TD-88 to TD-92 inside the TD-12 row of `measure/tech-debt.md` (commit c4911a9c).
-- Next: Review A re-check, adversarial testing, and the UX browser review on the head that contains a31d425f, then Phase 4 acceptance.
 - Adversarial round 2 passed (run 12352, test commit c040e800): 23 mutations, and 15 gaps closed by rows ADV-P4-15, ADV-P4-16, and B2 to B6.
 - Review A round 5 passed (run 12370, head 78152386). Rounds 3 and 4 failed only on docs lines, fixed in 6ad5a05b and 8ab941e4.
 - Review C round 3 passed (run 12344).
 - UX browser review passed (run 12376): no blocking finding. Six Nits are routed as TD-93 to TD-97 inside TD-12. One coverage gap remains on the 3D wrong-answer path.
 - Next: role gates, then Phase 4 acceptance on a fresh pick.
+- Phase 4 acceptance round 2 passed (run 12411, deepseek family, audited head 033d8d91; round 1 run 12334 failed at 49a2b58f on two blockers, now closed). Next: final acceptance, closeout, safe-push.
 
